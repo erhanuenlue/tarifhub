@@ -136,8 +136,9 @@ ingestion PostgreSQL legs need network.
   is in no lockfile, service environment or image. It runs in an ephemeral environment with an
   exact pin, `uv run --no-project --with liteparse==2.21.4 python tools/commentary_rag/liteparse_ocr.py`
   (the official Python package of `run-llama/liteparse`, Apache-2.0, checked on 2026-11-28).
-  liteparse is imported only when the package Python would import is that distribution's own, at
-  that version, which the tool reads before any of liteparse's code runs: another release, one
+  liteparse is imported only when the package folder Python would import from (its initialiser and
+  its submodules) is that distribution's own, at that version, which the tool reads before any of
+  liteparse's code runs: another release, one
   without metadata, a checkout on `PYTHONPATH` that shadows it, or an import that fails stops both
   commands (exit 2). The wheel's own files are not checked.
 - **Output:** the report goes to stdout only, as ASCII-only JSON bytes (every other character as a
@@ -164,7 +165,7 @@ ingestion PostgreSQL legs need network.
   Linux it keeps no name in the directory, on Windows it does until it is closed) and is then
   passed on to stderr; it is gone when the parse ends. Python may first write and remove a small
   probe file there to check that the directory is writable. So a parse needs a writable temporary
-  directory. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
+  directory and is refused without one. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
   private folder from `tempfile.mkdtemp`, which liteparse lists and loads, and removes it when the
   parse ends; a process of the same account that changes that copy during the parse is not
   detected. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse
@@ -222,16 +223,17 @@ ingestion PostgreSQL legs need network.
   line, so nothing reaches stdout; a page without OCR text in a printed report had no OCR failure.
 - **Input:** the PDF an edition (`--edition`, an effective date) or a source ID (`--source-id`, a
   `sources` entry's `source_id`, for a date two commentaries share, such as 2023-01-01) names must
-  be the only one it names, must lie inside `--root` once links are resolved, must not be a link
-  itself and must match its manifest's SHA-256. Each component of a manifest path is matched among
-  its folder's entries by its Unicode NFC form, as the corpus loader does (ADR-021): a name saved in
-  NFD is found on any file system, case must match, and names that differ only in normalisation are
-  refused. Every PDF and manifest, a `--pdf` file too, must be a regular file (a FIFO is refused
-  without waiting for a writer), and a PDF must start with `%PDF-`: liteparse converts other formats and numbers the pages of the conversion (an image
-  became a one-page document on 2026-11-28; observed, not a test); both are read whole, with no size
-  limit. A manifest that cannot be read
-  (one nested too
-  deeply for the JSON parser included), has neither a `sources` nor an `editions` list (a section
+  be the only one it names and must match its manifest's SHA-256; the report gives the entry's
+  `source_id` (none in an `editions` manifest). The path is opened from an open descriptor of
+  `--root` one component at a time (macOS and Linux; elsewhere a manifest path is refused). Each
+  component is matched among its folder's entries by its Unicode NFC form, as the corpus loader does
+  (ADR-021): a name saved in NFD is found on any file system, case must match, and names that differ
+  only in normalisation are refused. No component may be a link, inside `--root` too, so no link
+  introduced after a check is followed. Every PDF and manifest, a `--pdf` file too, must be a regular file (a FIFO is refused
+  without waiting for a writer), and a PDF must start with `%PDF-`: liteparse converts other
+  formats and numbers the pages of the conversion (an image became a one-page document on
+  2026-11-28; observed, not a test); both are read whole, with no size limit. A manifest that cannot
+  be read (one nested too deeply for the JSON parser included), has neither a `sources` nor an `editions` list (a section
   that is not a list counts), or names a commentary path no file system can take (an embedded NUL)
   is refused by name. The checks see the manifest as the JSON parser decodes it, in which a
   repeated key keeps only its last value. `sources` and `editions`, whichever it holds, are each

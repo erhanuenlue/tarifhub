@@ -11,6 +11,7 @@ to file descriptor 2, the only place liteparse reports a page whose OCR failed.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -1756,26 +1757,19 @@ def test_a_download_that_passes_its_pins_is_moved_into_place(lib, tmp_path, caps
 UMLAUT = unicodedata.normalize("NFC", "Kommentar zu den " + chr(0xC4) + "nderungen.pdf")
 
 
-def listing_of(folder: Path, names: list[str]):
-    real = Path.iterdir
-
-    def iterdir(self: Path):
-        return iter([folder / name for name in names]) if self == folder else real(self)
-
-    return iterdir
-
-
-def test_a_manifest_path_finds_its_nfd_twin_on_any_file_system(tmp_path, monkeypatch) -> None:
+def test_a_manifest_path_finds_its_nfd_twin_on_any_file_system(tmp_path) -> None:
     nfd = unicodedata.normalize("NFD", UMLAUT)
-    monkeypatch.setattr(Path, "iterdir", listing_of(tmp_path, [nfd]))
-    assert liteparse_ocr._locate(tmp_path, UMLAUT) == tmp_path / nfd
+    (tmp_path / nfd).write_bytes(PDF)
+    path, data = liteparse_ocr._read_under(tmp_path, UMLAUT)
+    assert path.name == unicodedata.normalize("NFD", path.name)  # the name on disk, in NFD
+    assert data == PDF
 
 
 def test_names_that_differ_only_in_normalisation_are_refused(tmp_path, monkeypatch) -> None:
     names = [UMLAUT, unicodedata.normalize("NFD", UMLAUT)]
-    monkeypatch.setattr(Path, "iterdir", listing_of(tmp_path, names))
+    monkeypatch.setattr(liteparse_ocr.os, "listdir", lambda folder: names)
     with pytest.raises(liteparse_ocr.Refused, match="differ only in Unicode normalisation"):
-        liteparse_ocr._locate(tmp_path, UMLAUT)
+        liteparse_ocr._read_under(tmp_path, UMLAUT)
 
 
 def test_an_edition_saved_under_an_nfd_name_is_read(lib, tmp_path, capsys) -> None:
@@ -1949,3 +1943,87 @@ def test_a_liteparse_that_fails_to_import_exits_2(tmp_path, monkeypatch, capsys)
     err = capsys.readouterr().err
     assert "RuntimeError" in err
     assert "liteparse==2.21.4" in err
+
+
+# Review round 16, P2: Python loads liteparse's submodules from the folder it imports the package
+# from, so that folder, not only its initialiser, must be the distribution's own.
+
+
+def test_a_checkout_whose_initialiser_links_to_the_distribution_is_refused(
+    tmp_path, monkeypatch, capsys
+) -> None:
+    site = installed_site(tmp_path)
+    checkout = tmp_path / "checkout"
+    (checkout / "liteparse").mkdir(parents=True)
+    (checkout / "liteparse" / "__init__.py").symlink_to(site / "liteparse" / "__init__.py")
+    without_liteparse(monkeypatch, site, checkout)
+    assert run("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none") == 2
+    assert "outside its distribution" in capsys.readouterr().err
+
+
+# Review round 16, P3: a manifest path is opened from --root one component at a time and no
+# component may be a link, so no link introduced after a check can lead outside --root.
+
+
+def test_a_manifest_path_through_a_linked_folder_is_refused_even_inside_root(
+    lib, tmp_path, capsys
+) -> None:
+    root = tmp_path / "root"
+    real = root / "data" / "real"
+    real.mkdir(parents=True)
+    (real / "commentary.pdf").write_bytes(PDF)
+    (root / "data" / "raw").symlink_to(real)
+    source = {"path": "data/raw/commentary.pdf", "sha256": sha(PDF), "effective_dates": [EDITION]}
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps({"kind": "commentary_sources", "sources": [source]}), encoding="utf-8"
+    )
+    lib.models.installed = [package(tmp_path)]
+    assert parse_edition(root, manifest) == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "symbolic link" in err
+    assert lib.built == []
+
+
+# Review round 16, P3: the report gives the selected manifest entry's source ID, also for --edition.
+
+
+def test_an_edition_reports_its_manifest_entrys_source_id(lib, tmp_path, capsys) -> None:
+    root = tmp_path / "root"
+    raw = root / "data" / "raw"
+    raw.mkdir(parents=True)
+    (raw / "only.pdf").write_bytes(PDF)
+    source = {
+        "source_id": "only",
+        "path": "data/raw/only.pdf",
+        "sha256": sha(PDF),
+        "effective_dates": [EDITION],
+    }
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps({"kind": "commentary_sources", "sources": [source]}), encoding="utf-8"
+    )
+    lib.models.installed = [package(tmp_path)]
+    assert parse_edition(root, manifest) == 0
+    assert json.loads(capsys.readouterr().out)["source"]["source_id"] == "only"
+
+
+# Review round 16, P3: a capture of liteparse's native stderr that cannot be set up is a refusal,
+# with no descriptor left open.
+
+
+def test_a_failed_stderr_capture_setup_is_a_refusal_without_a_leaked_descriptor(
+    lib, tmp_path, capsys, monkeypatch
+) -> None:
+    def no_space(*args, **kwargs):
+        raise OSError(errno.ENOSPC, "No space left on device")
+
+    pdf = a_pdf(tmp_path)
+    before = len(os.listdir("/dev/fd"))
+    monkeypatch.setattr(liteparse_ocr.tempfile, "TemporaryFile", no_space)
+    assert run("parse", "--pdf", pdf, "--pages", "3", "--ocr-backend", "none") == 1
+    assert len(os.listdir("/dev/fd")) == before
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "No space left on device" in err

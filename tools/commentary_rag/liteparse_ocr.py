@@ -42,10 +42,11 @@ covers.
 What the offline tests check (with liteparse replaced at its import seam): the backend must be
 named (``--ocr-backend ocria-nano`` or ``none``, no Tesseract), and a parser that resolves another
 backend is refused before it parses. The PDF an edition or a source ID names (a source ID tells two
-commentaries of one date apart) must be the only one it names, be found by the NFC form of each path
-component (a name saved in NFD too; names that differ only in normalisation are refused), lie inside
-``--root``, not be a link and match its manifest's SHA-256; a manifest that cannot be read, has neither a
-``sources`` nor an ``editions`` list, or names a commentary path with a NUL is refused by name, and
+commentaries of one date apart) must be the only one it names, be opened from ``--root`` one
+component at a time, each found by its NFC form (a name saved in NFD too; names that differ only in
+normalisation are refused) and none a link, and match its manifest's SHA-256, the report giving
+the entry's source ID; a manifest that cannot be read, has neither a ``sources`` nor an
+``editions`` list, or names a commentary path with a NUL is refused by name, and
 so is a malformed ``editions`` section beside a valid ``sources`` section (with both sections
 valid, the PDF comes from ``sources``). Both backends refuse any variable named ``DYLD_*``,
 ``LD_*``, ``PDFIUM_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), or ``ORT_DYLIB_PATH``, even
@@ -64,10 +65,11 @@ liteparse's, no ``HF_TOKEN`` and ``HF_HOME`` naming an empty directory, and move
 place only after its pins pass there (a refused download leaves no folder behind); an occupied
 package folder is checked instead and left in place, without that call. A PDF or manifest that is
 not a regular file (a FIFO is refused without waiting) or does not start with ``%PDF-`` is refused
-before a parser exists. liteparse is imported only when the package Python would import is the
-installed 2.21.4 distribution's own (read before any of its code runs): another release, one
-without metadata, a checkout that shadows it or one that fails to import exits 2 before either
-command acts. A refusal exits 1 with nothing on stdout.
+before a parser exists, and so is a capture of native stderr that cannot be set up. liteparse is
+imported only when the package folder Python would import from is the installed 2.21.4
+distribution's own (read before any of its code runs): another release, one without metadata, a
+checkout that shadows it or one that fails to import exits 2 before either command acts. A refusal
+exits 1 with nothing on stdout.
 
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
@@ -78,6 +80,7 @@ Exit codes: 0 done, 1 refused, 2 without liteparse 2.21.4 or on a usage error.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import importlib.util
 import json
@@ -116,6 +119,8 @@ CHECKED_VARIABLES = [
 COMMENTARY_KIND = "commentary_pdf"
 PIN = "2.21.4"  # the liteparse release this tool was checked against; main() refuses any other
 PDF_HEADER = b"%PDF-"
+# Opening a manifest path from a folder descriptor, one component at a time, without links.
+FOLDER_DESCRIPTORS = os.open in os.supports_dir_fd and os.listdir in os.supports_fd
 MODEL = "ocria-nano"
 MODEL_VERSION = "1.0.0"  # the package liteparse 2.21.4 installs and pins file by file
 BACKENDS = (MODEL, "none")
@@ -233,9 +238,9 @@ def liteparse_version() -> str:
     no version, so that the version check refuses it."""
 
     dist = metadata.distribution("liteparse")
-    own = Path(dist.locate_file("liteparse/__init__.py")).resolve()
+    own = Path(dist.locate_file("liteparse")).resolve()
     imported = getattr(sys.modules.get("liteparse"), "__file__", None)
-    if imported is None or Path(imported).resolve() != own:
+    if imported is None or Path(imported).parent.resolve() != own:
         return f"{dist.version} imported from outside its distribution ({imported})"
     return dist.version
 
@@ -250,13 +255,12 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _regular_bytes(path: Path, *, pdf: bool) -> bytes:
-    """A regular file's bytes. The file is opened without waiting (a FIFO would wait for a
-    writer), and its type, and for a PDF its first bytes, are checked before the rest is read:
-    liteparse converts other formats (an image into a one-page document) and would number the
-    pages of the conversion, not the source's. An OSError passes on to the caller."""
+def _fd_bytes(fd: int, path: Path, *, pdf: bool) -> bytes:
+    """The bytes of the file open as ``fd``, which is closed here: it must be a regular file, and
+    for a PDF its first bytes are checked before the rest is read (liteparse converts other
+    formats, an image into a one-page document, and would number the pages of the conversion,
+    not the source's). An OSError passes on to the caller."""
 
-    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
     try:
         if not stat.S_ISREG(os.fstat(fd).st_mode):
             raise Refused(f"{path}: not a regular file")
@@ -274,6 +278,13 @@ def _regular_bytes(path: Path, *, pdf: bool) -> bytes:
             os.close(fd)
 
 
+def _regular_bytes(path: Path, *, pdf: bool) -> bytes:
+    """A regular file's bytes (see _fd_bytes), opened without waiting (a FIFO would wait for a
+    writer). An OSError passes on to the caller."""
+
+    return _fd_bytes(os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0)), path, pdf=pdf)
+
+
 def _read(path: Path) -> bytes:
     """A PDF's bytes (see _regular_bytes), or Refused."""
 
@@ -286,36 +297,75 @@ def _read(path: Path) -> bytes:
         ) from exc
 
 
-def _locate(root: Path, relative: str) -> Path:
-    """The file a manifest path names under ``root``, each component matched among its folder's
-    entries by its Unicode NFC form, as the corpus loader does (ADR-021): a name macOS saved in
-    NFD is found on any file system, case must match, and names that differ only in normalisation
-    are refused as ambiguous. A path that is absolute or steps through ``.`` or ``..`` is refused."""
+def _is_link(name: str, folder: int) -> bool:
+    """Whether the entry name in the folder open as folder is a link (macOS refuses a linked
+    folder opened with O_NOFOLLOW as not a directory, not as a loop)."""
+
+    try:
+        return stat.S_ISLNK(os.stat(name, dir_fd=folder, follow_symlinks=False).st_mode)
+    except OSError:
+        return False
+
+
+def _read_under(root: Path, relative: str) -> tuple[Path, bytes]:
+    """The PDF a manifest path names under ``root``, opened from an open descriptor of ``root`` one
+    component at a time. Each name is matched among its folder's entries by its Unicode NFC form,
+    as the corpus loader does (ADR-021): a name macOS saved in NFD is found on any file system,
+    case must match, and names that differ only in normalisation are refused. No component may be
+    a link: none is followed, so none introduced after a check can lead outside ``root``. The file
+    is read as _fd_bytes reads it. A path that is absolute or steps through ``.`` or ``..`` is
+    refused, and so is every manifest path on a platform that cannot open relative to a folder
+    descriptor."""
 
     parts = relative.split("/")
     if any(part in ("", ".", "..") for part in parts):
         raise Refused(f"{relative}: not a plain relative path, so it could lead outside --root")
+    if not FOLDER_DESCRIPTORS:
+        raise Refused(f"{relative}: this platform cannot open it from --root without following links")
+    hint = "(the BAG PDFs are git-ignored; --root names the checkout that holds them)"
+    try:
+        fd = os.open(root, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    except OSError as exc:
+        raise Refused(f"{root}: {exc.strerror} {hint}") from exc
     path = root
-    for part in parts:
-        wanted = unicodedata.normalize("NFC", part)
+    try:
+        for index, part in enumerate(parts):
+            wanted = unicodedata.normalize("NFC", part)
+            try:
+                names = os.listdir(fd)
+            except OSError as exc:
+                raise Refused(f"{relative}: {path} cannot be listed ({exc.strerror})") from exc
+            matches = [name for name in names if unicodedata.normalize("NFC", name) == wanted]
+            if len(matches) > 1:
+                raise Refused(
+                    f"{relative}: {len(matches)} entries in {path} differ only in Unicode"
+                    " normalisation; keep one"
+                )
+            if not matches:
+                raise Refused(f"{relative}: not found under {root} {hint}")
+            path = path / matches[0]
+            last = index == len(parts) - 1
+            kind = getattr(os, "O_NONBLOCK", 0) if last else getattr(os, "O_DIRECTORY", 0)
+            flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | kind
+            try:
+                child = os.open(matches[0], flags, dir_fd=fd)
+            except OSError as exc:
+                if exc.errno == errno.ELOOP or _is_link(matches[0], fd):
+                    raise Refused(
+                        f"{relative}: {path} is a symbolic link; the manifest must name the file"
+                        " itself, inside --root"
+                    ) from exc
+                raise Refused(f"{path}: {exc.strerror}") from exc
+            os.close(fd)
+            fd = child
+        owned, fd = fd, -1
         try:
-            matches = [e for e in path.iterdir() if unicodedata.normalize("NFC", e.name) == wanted]
-        except (FileNotFoundError, NotADirectoryError):
-            matches = []
+            return path, _fd_bytes(owned, path, pdf=True)
         except OSError as exc:
-            raise Refused(f"{relative}: {path} cannot be listed ({exc.strerror})") from exc
-        if len(matches) > 1:
-            raise Refused(
-                f"{relative}: {len(matches)} entries in {path} differ only in Unicode"
-                " normalisation; keep one"
-            )
-        if not matches:
-            raise Refused(
-                f"{relative}: not found under {root} (the BAG PDFs are git-ignored; --root names"
-                " the checkout that holds them)"
-            )
-        path = matches[0]
-    return path
+            raise Refused(f"{path}: {exc.strerror}") from exc
+    finally:
+        if fd >= 0:
+            os.close(fd)
 
 
 def _sources(section: object) -> list[tuple]:
@@ -394,8 +444,8 @@ def _manifest_documents(manifest: Path) -> list[dict]:
 
 def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
     """The PDF to parse, read once from a regular file and refused unless it starts with %PDF-;
-    the file an edition or source ID names must lie inside --root, must not be a link, and its
-    bytes must match the manifest's SHA-256."""
+    the file an edition or source ID names is opened from --root without following a link (see
+    _read_under), and its bytes must match the manifest's SHA-256."""
 
     if args.pdf is not None:
         content = _read(args.pdf)
@@ -427,23 +477,7 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
             f"{chosen}: {len(found)} commentary PDFs in {names}, expected one"
         )
     entry = found[0]
-    located = _locate(args.root, entry["path"])
-    try:
-        linked = located.is_symlink()
-        target = located.resolve()
-    except (
-        OSError,
-        RuntimeError,
-        ValueError,
-    ) as exc:  # a link loop, an unreadable folder
-        raise Refused(f"{entry['path']!r}: {type(exc).__name__}: {exc}") from exc
-    if linked:
-        raise Refused(
-            f"{entry['path']}: a symbolic link; the manifest must name the file itself"
-        )
-    if not target.is_relative_to(args.root.resolve()):
-        raise Refused(f"{entry['path']}: resolves outside --root ({args.root})")
-    content = _read(target)
+    _, content = _read_under(args.root, entry["path"])
     digest = _sha256(content)
     if digest != entry["sha256"]:
         raise Refused(
@@ -453,7 +487,7 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
         "path": entry["path"],
         "sha256": digest,
         "edition": args.edition,
-        "source_id": args.source_id,
+        "source_id": entry["source_id"],
     }, content
 
 
@@ -770,10 +804,17 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
     """
 
     sys.stderr.flush()
-    saved = os.dup(2)
-    with tempfile.TemporaryFile() as sink:
-        os.dup2(sink.fileno(), 2)
+    try:
+        sink = tempfile.TemporaryFile()  # made before stderr is touched
+    except OSError as exc:
+        raise Refused(f"no temporary file for liteparse's native stderr: {exc.strerror}") from exc
+    with sink:
         try:
+            saved = os.dup(2)
+        except OSError as exc:
+            raise Refused(f"stderr cannot be captured: {exc.strerror}") from exc
+        try:
+            os.dup2(sink.fileno(), 2)
             result = parser.parse(content)
         finally:
             os.dup2(saved, 2)
@@ -973,8 +1014,9 @@ def _load_liteparse() -> str | None:
         dist = metadata.distribution("liteparse")
     except metadata.PackageNotFoundError:
         return _wrong_release("a release without metadata")
-    own = Path(dist.locate_file("liteparse/__init__.py")).resolve()
-    if Path(spec.origin).resolve() != own:
+    own = Path(dist.locate_file("liteparse")).resolve()
+    folders = [Path(place).resolve() for place in spec.submodule_search_locations or []]
+    if Path(spec.origin).parent.resolve() != own or folders != [own]:
         return _wrong_release(f"{dist.version} from outside its distribution ({spec.origin})")
     if dist.version != PIN:
         return _wrong_release(dist.version)
