@@ -71,7 +71,8 @@ distribution's own (read before any of its code runs): another release, one with
 checkout that shadows it or one that fails to import exits 2 before either command acts. A refusal
 exits 1 with nothing on stdout. Diagnostics go to stderr: a closed file descriptor 2 is bound to the
 null device before anything runs (diagnostics then go nowhere), a closed stdout is refused before
-anything runs, and a report value JSON cannot carry (NaN, infinity) is refused.
+anything runs, and a report value JSON cannot carry (NaN, infinity) is refused, as is a document
+liteparse returns without pages.
 
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
@@ -119,6 +120,7 @@ CHECKED_VARIABLES = [
     "LITEPARSE_* but LITEPARSE_MODEL_DIR",
 ]  # as the report names the check
 COMMENTARY_KIND = "commentary_pdf"
+ABSENT = object()  # a manifest key left out, which a present null is not
 PIN = "2.21.4"  # the liteparse release this tool was checked against; main() refuses any other
 PDF_HEADER = b"%PDF-"
 # Opening a manifest path from a folder descriptor, one component at a time, without links.
@@ -374,7 +376,8 @@ def _sources(section: object) -> list[tuple]:
     if not isinstance(section, list):
         raise ValueError("the sources section is not a list")
     return [
-        (s["path"], s["sha256"], s["effective_dates"], s.get("source_id")) for s in section
+        (s["path"], s["sha256"], s["effective_dates"], s.get("source_id", ABSENT))
+        for s in section
     ]
 
 
@@ -384,7 +387,7 @@ def _editions(section: object) -> list[tuple]:
     ):
         raise ValueError("the editions section is not a list of editions with documents")
     return [
-        (d["path"], d["sha256"], [e["effective_date"]], None)
+        (d["path"], d["sha256"], [e["effective_date"]], ABSENT)
         for e in section
         for d in e["documents"]
         if d["kind"] == COMMENTARY_KIND
@@ -397,7 +400,7 @@ def _checked(name: str, listed: list[tuple]) -> list[tuple]:
         and "\x00" not in path
         and isinstance(digest, str)
         and isinstance(dates, list)
-        and (source_id is None or isinstance(source_id, str))
+        and (source_id is ABSENT or isinstance(source_id, str))
         for path, digest, dates, source_id in listed
     ):
         raise ValueError(
@@ -430,7 +433,12 @@ def documents(data: dict) -> list[dict]:
     }
     listed = sections["sources"] if "sources" in sections else sections["editions"]
     return [
-        {"path": path, "sha256": digest, "editions": dates, "source_id": source_id}
+        {
+            "path": path,
+            "sha256": digest,
+            "editions": dates,
+            "source_id": None if source_id is ABSENT else source_id,
+        }
         for path, digest, dates, source_id in listed
     ]
 
@@ -869,6 +877,8 @@ def _parse(args: argparse.Namespace, source: dict, content: bytes, model: dict |
             f"liteparse reported failed OCR ({' / '.join(failures)}); it returns such"
             " a page anyway, as if it had no text, so no report is written"
         )
+    if not result.pages:
+        raise Refused(f"liteparse returned no pages for {source['path']}: nothing was parsed")
     numbers = sorted(page.page_num for page in result.pages)
     expected = args.pages or list(range(1, result.total_pages + 1))
     if numbers != expected:
@@ -1042,7 +1052,8 @@ def _standard_streams() -> bool:
     """Bind a closed file descriptor 2 to the null device before anything else opens a file: a
     closed one would be reused (by liteparse's runtime among others), the stderr capture would then
     replace that live descriptor, and argparse would print its usage to stdout. Diagnostics then go
-    nowhere. Returns whether stdout is open, which the report needs."""
+    nowhere. Python gets a stream for descriptor 2 whenever it has none. Returns whether stdout is
+    open, which the report needs."""
 
     try:
         os.fstat(2)
@@ -1051,6 +1062,8 @@ def _standard_streams() -> bool:
         if null != 2:
             os.dup2(null, 2)
             os.close(null)
+        sys.stderr = None  # rebound to the null device below
+    if sys.stderr is None:  # a Python stream for file descriptor 2, which argparse writes to
         sys.stderr = open(2, "w", closefd=False)  # the process's stderr, kept open
     try:
         os.fstat(1)

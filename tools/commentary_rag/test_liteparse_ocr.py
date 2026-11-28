@@ -2102,3 +2102,48 @@ def test_a_report_value_json_cannot_carry_is_refused(lib, tmp_path, capsys) -> N
     out, err = capsys.readouterr()
     assert out == ""
     assert "JSON" in err
+
+
+# Review round 19, P3: a document with no pages is refused, not reported as parsed; argparse
+# always has a stderr stream; and a manifest key that is present must have its type.
+
+
+def test_a_document_without_pages_is_refused(lib, tmp_path, capsys) -> None:
+    lib.pages = []
+    lib.total_pages = 0
+    assert run("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none") == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "no pages" in err
+
+
+def test_a_usage_error_without_a_python_stderr_stream_writes_nothing_to_stdout(
+    capsys, monkeypatch
+) -> None:
+    monkeypatch.setattr(sys, "stderr", None)
+    with pytest.raises(SystemExit) as stop:
+        run("parse")
+    assert stop.value.code == 2
+    assert capsys.readouterr().out == ""
+
+
+def test_an_explicit_null_source_id_is_refused_by_name(lib, tmp_path, capsys) -> None:
+    root = tmp_path / "root"
+    raw = root / "data" / "raw"
+    raw.mkdir(parents=True)
+    (raw / "only.pdf").write_bytes(PDF)
+    source = {
+        "source_id": None,
+        "path": "data/raw/only.pdf",
+        "sha256": sha(PDF),
+        "effective_dates": [EDITION],
+    }
+    manifest = tmp_path / "null-id-manifest.json"
+    manifest.write_text(
+        json.dumps({"kind": "commentary_sources", "sources": [source]}), encoding="utf-8"
+    )
+    lib.models.installed = [package(tmp_path)]
+    assert parse_edition(root, manifest) == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "null-id-manifest.json" in err

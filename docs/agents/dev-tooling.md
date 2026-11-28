@@ -144,7 +144,8 @@ ingestion PostgreSQL legs need network.
 - **Output:** the report goes to stdout only, and diagnostics to stderr: a closed file descriptor 2
   is bound to the null device before anything runs, so nothing else (liteparse's runtime, argparse)
   takes it and diagnostics go nowhere; a closed stdout is refused before anything runs, and a report
-  value JSON cannot carry (NaN, infinity) is refused. The report is ASCII-only JSON bytes (every other character as a
+  value JSON cannot carry (NaN, infinity) is refused, as is a document liteparse returns without
+  pages. The report is ASCII-only JSON bytes (every other character as a
   JSON escape) written past Python's text layer, so they read as UTF-8 whatever encoding stdout is
   set to (the locale or `PYTHONIOENCODING`); the tool has no output option. Write each report into
   a new folder under the git-ignored `tools/commentary_rag/local/` (or outside the repository), so
@@ -244,7 +245,8 @@ ingestion PostgreSQL legs need network.
   repeated key keeps only its last value. `sources` and `editions`, whichever it holds, are each
   checked by their own structure, so a valid `sources` section cannot hide an `editions` section
   that fails its checks: `sources` is a list of objects with a string path without NUL, a string
-  SHA-256, a list of effective dates and, when given, a string `source_id`;
+  SHA-256, a list of effective dates and, when the key is present, a string `source_id` (a null is
+  refused);
   `editions` is a list of objects, each with a `documents` list, in which every document is an
   object with a `kind`, every commentary document has a string path without NUL and a string
   SHA-256, and every edition holding a commentary document has an `effective_date`. Paths of other
