@@ -15,13 +15,13 @@ Project facts, safety boundaries, commands and the definition of done live in AG
 ## Model and effort
 
 - One pin: `"model"` in `.claude/settings.json` (`claude-opus-5-5`). Change it only with `bash tools/switch_model.sh opus|fable`, which writes that key; never switch mid-task.
-- Every agent in `.claude/agents/` declares `model: inherit` and `effort: max`: subagents run on the main model at max effort (a `CLAUDE_CODE_EFFORT_LEVEL` environment variable would override the effort).
-- Settings files cannot store `max` effort; for the main session use `/effort max` or `claude --effort max`.
+- Every worker and reviewer agent in `.claude/agents/` declares `model: inherit` and `effort: max`: subagents run on the main model at max effort (a `CLAUDE_CODE_EFFORT_LEVEL` environment variable would override the effort).
+- The lead profile, `lead-engineer`, declares `effort: xhigh`: Erhan runs the top-level lead on `claude-opus-5-5` at xhigh with Ultracode off. Start it with `claude --agent lead-engineer --effort xhigh`. No global effort override: neither a settings file nor `CLAUDE_CODE_EFFORT_LEVEL` sets one.
 - `"ultracode": false` keeps automatic dynamic workflows off. Start a multi-agent workflow only when Erhan asks for one.
 
 ## Agents, Codex, skills
 
-- Lead: `lead-engineer` (`.claude/agents/lead-engineer.md`) owns a milestone end to end; start it with `claude --agent lead-engineer`. Course frame: `docs/agents/cas-ai-engineering.md`.
+- Lead: `lead-engineer` (`.claude/agents/lead-engineer.md`) owns a milestone end to end; start it with `claude --agent lead-engineer --effort xhigh`. Course frame: `docs/agents/cas-ai-engineering.md`.
 - Reviewers: `verifier` (fresh-context diff vs. spec), `determinism-auditor` (services/ value-path changes), `security-reviewer` (secrets, input parsing, de-identification seam, internet-facing code). Workers: `implementer` (one scoped TDD task), `e2e-tester` (runtime evidence, only when a change needs it).
 - Codex is the independent second model family: use the read-only commands in `.claude/agents/codex-reviewer.md`, one run at a time. Running them yourself is not delegation and needs no authorization; going through that agent is delegation. Either way every restriction in that file holds, and a denied run is a skipped review. Its model is pinned per run in those commands (`-c model=gpt-6.2-sol`, plus `-c review_model=gpt-6.2-sol` for `codex review`; TarifHub only; `~/.codex/config.toml` stays untouched), verified with codex-cli 0.171.0. A run counts only when it reports `gpt-6.2-sol` at `max` and completes its review; cite the model a run reports, never one from a description.
 - Matt Pocock skills: all 39 of `mattpocock/skills` at one pinned commit, in `.claude/skills/` and `skills-lock.json` (sync, check and update: `tools/skills/` and `docs/agents/dev-tooling.md`). 24 are user-invoked only, among them `wayfinder`, `triage`, `to-spec`, `to-tickets`, `handoff`, `retro` and the eight experimental in-progress skills (`chief-of-staff`, `claude-handoff`, `loop-me`, `setup-ts-deep-modules`, `software-factory`, `writing-beats`, `writing-fragments`, `writing-shape`).
