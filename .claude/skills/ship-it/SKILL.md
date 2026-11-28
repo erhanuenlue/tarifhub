@@ -25,7 +25,7 @@ Every gate below names one **candidate**: a commit, never a working tree, given 
 
    ```bash
    (
-     fail() { echo "merge guard: $1; no merge" >&2; exit 1; }
+     fail() { echo "merge guard: $*; no merge" >&2; exit 1; }
      sha=${CANDIDATE_SHA:-}
      case $sha in ''|*[!0-9a-f]*) fail "CANDIDATE_SHA is not a full commit SHA" ;; esac
      [ ${#sha} -eq 40 ] || fail "CANDIDATE_SHA is not a full commit SHA"
