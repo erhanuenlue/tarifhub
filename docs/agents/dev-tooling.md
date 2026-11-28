@@ -162,7 +162,8 @@ ingestion PostgreSQL legs need network.
   passed on to stderr; it is gone when the parse ends. Python may first write and remove a small
   probe file there to check that the directory is writable. So a parse needs a writable temporary
   directory. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse
-  install the model files into the model directory. Temporary files of liteparse's own native code
+  install the model files into a staging folder inside the model directory (`.liteparse_ocr-pull-*`),
+  removed when `pull` finishes or is refused. Temporary files of liteparse's own native code
   are not checked here.
 - **Backend:** always named, `--ocr-backend ocria-nano` or `--ocr-backend none`; there is no default
   and no Tesseract choice, and a parser that resolves another backend is refused before it parses.
@@ -195,11 +196,12 @@ ingestion PostgreSQL legs need network.
   or refuses, and leaves the folder as it is (remove it to pull again). liteparse's pull removes an installed
   package before it moves the new one in, and when NuGet fails it takes the ONNX Runtime from
   Microsoft's GitHub release, which the pins (the NuGet build) refuse (read in its `models.rs` at
-  `python-v2.21.4`, not run). Otherwise `pull` runs liteparse's pull with the one absolute
-  model directory set, without `HF_TOKEN` and with `HF_HOME` naming an empty directory, and checks
-  the sixteen pins after the download. While downloading, liteparse checks the model files and the
+  `python-v2.21.4`, not run). Otherwise `pull` runs liteparse's pull into a staging folder
+  inside the one absolute model directory, without `HF_TOKEN` and with `HF_HOME` naming an empty
+  directory, checks the sixteen pins there and only then moves the package into place, so a download
+  the pins refuse (that fallback runtime, say) never reaches the model directory. While downloading, liteparse checks the model files and the
   ONNX Runtime against pins built into its release. The offline tests replace liteparse's pull with
-  a stand-in that only records the call, so the transfer, what it sends and liteparse's own checks
+  a stand-in that records the call and writes fixture files, so the transfer, what it sends and liteparse's own checks
   are not tested.
 - **OCR failures:** liteparse 2.21.4 reports a page whose OCR failed only on native stderr
   (`[ocr] failed for page N: ...`, then `[ocr] k/n page(s) failed OCR; continuing with partial
@@ -210,8 +212,11 @@ ingestion PostgreSQL legs need network.
 - **Input:** the PDF an edition (`--edition`, an effective date) or a source ID (`--source-id`, a
   `sources` entry's `source_id`, for a date two commentaries share, such as 2023-01-01) names must
   be the only one it names, must lie inside `--root` once links are resolved, must not be a link
-  itself and must match its manifest's SHA-256. Any input, a `--pdf` file too, must be a regular file
-  (a FIFO is refused without waiting for a writer) and start with `%PDF-`: liteparse converts other formats and numbers the pages of the conversion (an image
+  itself and must match its manifest's SHA-256. Each component of a manifest path is matched among
+  its folder's entries by its Unicode NFC form, as the corpus loader does (ADR-021): a name saved in
+  NFD is found on any file system, case must match, and names that differ only in normalisation are
+  refused. Every PDF and manifest, a `--pdf` file too, must be a regular file (a FIFO is refused
+  without waiting for a writer), and a PDF must start with `%PDF-`: liteparse converts other formats and numbers the pages of the conversion (an image
   became a one-page document on 2026-11-28; observed, not a test). A manifest that cannot be read
   (one nested too
   deeply for the JSON parser included), has neither a `sources` nor an `editions` list (a section

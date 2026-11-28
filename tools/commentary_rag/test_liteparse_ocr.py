@@ -17,6 +17,7 @@ import os
 import platform
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -75,12 +76,20 @@ class FakeModels:
             str | None
         ] = []  # LITEPARSE_MODEL_DIR when list() was asked
         self.pulled_into: list[str | None] = []  # LITEPARSE_MODEL_DIR when pull() ran
-        self.on_pull: list = []  # what a pull installs (package factories), as liteparse would
+        self.on_pull: list = []  # what a pull installs (factories, given the model directory)
 
     def list(self) -> list[SimpleNamespace]:
-        """The installed packages, as liteparse.models.list() returns them."""
-        self.seen_dirs.append(os.environ.get("LITEPARSE_MODEL_DIR"))
-        return list(self.installed)
+        """The installed packages, as liteparse.models.list() returns them: a package moved into
+        the model directory is listed there."""
+        here = os.environ.get("LITEPARSE_MODEL_DIR")
+        self.seen_dirs.append(here)
+        listed = []
+        for entry in self.installed:
+            moved = here and (Path(here) / entry.name).is_dir()
+            if moved and not Path(entry.path).exists():
+                entry = SimpleNamespace(**{**vars(entry), "path": str(Path(here) / entry.name)})
+            listed.append(entry)
+        return listed
 
     def pull(
         self, spec: str, *, from_dir: str | None = None, quiet: bool = False
@@ -91,7 +100,8 @@ class FakeModels:
         home = os.environ.get("HF_HOME")
         stored = sorted(os.listdir(home)) if home else None
         self.credentials.append((os.environ.get("HF_TOKEN"), home is not None, stored))
-        self.installed.extend(make() for make in self.on_pull)
+        here = Path(os.environ["LITEPARSE_MODEL_DIR"])
+        self.installed.extend(make(here) for make in self.on_pull)
         return "/models/ocria-nano"
 
 
@@ -559,7 +569,7 @@ def test_the_model_identity_is_hashed_from_the_package_the_library_resolved(
 def test_pull_is_the_one_command_that_downloads_and_it_pins_the_model_version(
     lib, tmp_path, capsys
 ) -> None:
-    lib.models.on_pull = [lambda: package(tmp_path)]  # what the pull installs
+    lib.models.on_pull = [lambda base: package(tmp_path, base=base)]  # what the pull installs
     assert run("pull") == 0
     assert lib.models.pulled == ["ocria-nano@1.0.0"]
     assert lib.built == []
@@ -572,7 +582,7 @@ def test_pull_sends_no_hugging_face_token_and_leaves_the_environment_as_it_was(
 ) -> None:
     monkeypatch.setenv("HF_TOKEN", "synthetic-token")
     monkeypatch.setenv("HF_HOME", str(tmp_path / "hf-home-with-a-stored-token"))
-    lib.models.on_pull = [lambda: package(tmp_path)]
+    lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
     assert run("pull") == 0
     # during the pull: no token variable, and HF_HOME names an empty directory
     assert lib.models.credentials == [(None, True, [])]
@@ -1107,15 +1117,16 @@ def test_pull_installs_into_the_one_absolute_model_directory(
     default = home / ".cache" / "liteparse" / "models"
     monkeypatch.delenv("LITEPARSE_MODEL_DIR")
     monkeypatch.setenv("HOME", str(home))
-    lib.models.on_pull = [lambda: package(tmp_path, base=default)]
+    lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
     assert run("pull") == 0
-    assert lib.models.pulled_into == [str(default)]
+    assert Path(lib.models.pulled_into[0]).parent == default  # staged inside it, then moved
+    assert (default / NANO).is_dir()
     assert json.loads(capsys.readouterr().out)["model"]["directory"] == str(default)
 
 
 def test_pull_checks_the_pins_after_the_download(lib, tmp_path, capsys) -> None:
-    def altered() -> SimpleNamespace:
-        entry = package(tmp_path)
+    def altered(base: Path) -> SimpleNamespace:
+        entry = package(tmp_path, base=base)
         (Path(entry.path) / "det.onnx").write_bytes(b"detectoR")  # same size, other bytes
         return entry
 
@@ -1627,7 +1638,7 @@ def test_pull_leaves_an_occupied_model_folder_in_place(lib, tmp_path, capsys, ca
         lib.models.installed = [entry]
     else:  # a folder liteparse does not list (no manifest, say)
         folder.mkdir(parents=True)
-    lib.models.on_pull = [lambda: package(tmp_path)]
+    lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
     assert run("pull") == 1
     assert lib.models.pulled == []
     out, err = capsys.readouterr()
@@ -1692,3 +1703,95 @@ def test_a_folder_is_refused_as_input(lib, tmp_path, capsys) -> None:
     assert out == ""
     assert "not a regular file" in err
     assert lib.built == []
+
+
+# Review round 13, P2: pull downloads into a folder of its own inside the model directory and moves
+# the package into place only after its pins pass, so a download the pins refuse (liteparse's
+# GitHub fallback runtime, say) never reaches the model directory.
+
+
+def test_a_download_the_pins_refuse_never_reaches_the_model_directory(
+    lib, tmp_path, capsys
+) -> None:
+    def fallback(base: Path) -> SimpleNamespace:
+        entry = package(tmp_path, base=base)
+        runtime = Path(entry.path) / "runtime" / "libonnxruntime.dylib"
+        runtime.write_bytes(b"fallbak")  # same size, other bytes
+        return entry
+
+    lib.models.on_pull = [fallback]
+    assert run("pull") == 1
+    assert lib.models.pulled == ["ocria-nano@1.0.0"]
+    assert list((tmp_path / "models").iterdir()) == []  # no package, no staging folder left
+    assert "libonnxruntime.dylib" in capsys.readouterr().err
+
+
+def test_a_download_that_passes_its_pins_is_moved_into_place(lib, tmp_path, capsys) -> None:
+    lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
+    assert run("pull") == 0
+    staged = Path(lib.models.pulled_into[0])
+    assert staged.parent == tmp_path / "models"
+    assert staged.name.startswith(".liteparse_ocr-pull-")
+    assert [entry.name for entry in (tmp_path / "models").iterdir()] == [NANO]
+    model = json.loads(capsys.readouterr().out)["model"]
+    assert model["path"] == str(tmp_path / "models" / NANO)
+
+
+# Review round 13, P2: a manifest path is matched on disk component by component by its Unicode
+# NFC form, as the corpus loader does (ADR-021): macOS can save a name in NFD, which a byte-exact
+# file system (Linux) does not match, and names that differ only in normalisation are refused.
+
+UMLAUT = unicodedata.normalize("NFC", "Kommentar zu den " + chr(0xC4) + "nderungen.pdf")
+
+
+def listing_of(folder: Path, names: list[str]):
+    real = Path.iterdir
+
+    def iterdir(self: Path):
+        return iter([folder / name for name in names]) if self == folder else real(self)
+
+    return iterdir
+
+
+def test_a_manifest_path_finds_its_nfd_twin_on_any_file_system(tmp_path, monkeypatch) -> None:
+    nfd = unicodedata.normalize("NFD", UMLAUT)
+    monkeypatch.setattr(Path, "iterdir", listing_of(tmp_path, [nfd]))
+    assert liteparse_ocr._locate(tmp_path, UMLAUT) == tmp_path / nfd
+
+
+def test_names_that_differ_only_in_normalisation_are_refused(tmp_path, monkeypatch) -> None:
+    names = [UMLAUT, unicodedata.normalize("NFD", UMLAUT)]
+    monkeypatch.setattr(Path, "iterdir", listing_of(tmp_path, names))
+    with pytest.raises(liteparse_ocr.Refused, match="differ only in Unicode normalisation"):
+        liteparse_ocr._locate(tmp_path, UMLAUT)
+
+
+def test_an_edition_saved_under_an_nfd_name_is_read(lib, tmp_path, capsys) -> None:
+    """End to end with a real NFD file name (APFS would match either form; Linux would not)."""
+    root = tmp_path / "root"
+    raw = root / "data" / "raw"
+    raw.mkdir(parents=True)
+    (raw / unicodedata.normalize("NFD", UMLAUT)).write_bytes(PDF)
+    path = f"data/raw/{UMLAUT}"
+    source = {"path": path, "sha256": sha(PDF), "effective_dates": [EDITION]}
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps({"kind": "commentary_sources", "sources": [source]}), encoding="utf-8"
+    )
+    lib.models.installed = [package(tmp_path)]
+    assert parse_edition(root, manifest) == 0
+    assert json.loads(capsys.readouterr().out)["source"]["path"] == path
+    assert lib.built[0].parsed == [PDF]
+
+
+# Review round 13, P3: a manifest is read like a PDF, from a regular file opened without waiting.
+
+
+def test_a_manifest_that_is_a_fifo_is_refused_without_waiting(tmp_path) -> None:
+    fifo = tmp_path / "manifest.json"
+    os.mkfifo(fifo)
+    argv = ["parse", "--edition", EDITION, "--manifest", str(fifo), "--ocr-backend", "none"]
+    done, report = command_line(tmp_path, "unused", "utf-8", *argv)
+    assert done.returncode == 1
+    assert report == b""
+    assert b"not a regular file" in done.stderr

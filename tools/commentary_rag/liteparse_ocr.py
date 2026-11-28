@@ -15,7 +15,8 @@ system temporary directory (on macOS and Linux it keeps no name there, on Window
 is closed; it is gone when the parse ends) and then passes it on to stderr, and Python may first
 write and remove a small probe file there to check that the directory is writable; ``pull``
 downloads with ``HF_HOME`` naming an empty temporary directory and lets liteparse install the model
-files into the model directory.
+files into a staging folder inside the model directory (``.liteparse_ocr-pull-*``), removed when
+``pull`` finishes or is refused.
 
 liteparse is not a dependency of this repository. Run the tool in an ephemeral environment, from a
 checkout that holds the git-ignored BAG PDFs (or name that checkout with ``--root``):
@@ -39,8 +40,9 @@ covers.
 What the offline tests check (with liteparse replaced at its import seam): the backend must be
 named (``--ocr-backend ocria-nano`` or ``none``, no Tesseract), and a parser that resolves another
 backend is refused before it parses. The PDF an edition or a source ID names (a source ID tells two
-commentaries of one date apart) must be the only one it names, lie inside ``--root``, not be a link
-and match its manifest's SHA-256; a manifest that cannot be read, has neither a
+commentaries of one date apart) must be the only one it names, be found by the NFC form of each path
+component (a name saved in NFD too; names that differ only in normalisation are refused), lie inside
+``--root``, not be a link and match its manifest's SHA-256; a manifest that cannot be read, has neither a
 ``sources`` nor an ``editions`` list, or names a commentary path with a NUL is refused by name, and
 so is a malformed ``editions`` section beside a valid ``sources`` section (with both sections
 valid, the PDF comes from ``sources``). Both backends refuse any variable named ``DYLD_*``,
@@ -53,9 +55,10 @@ matching its size and SHA-256. An OCR failure that liteparse reports only on nat
 descriptor 2 is captured during the parse) refuses the run, and so do pages the request did not
 name or did not get; the parser is always handed ``max_pages``. ``--ocr-backend none`` needs no
 model. ``pull`` refuses the platform, variable and directory cases before it calls liteparse's
-pull, calls it for ``ocria-nano@1.0.0`` with the model directory set, no ``HF_TOKEN`` and
-``HF_HOME`` naming an empty directory, and checks the listed package against the pins afterwards;
-an occupied package folder is checked instead and left in place, without that call. Input that is
+pull, calls it for ``ocria-nano@1.0.0`` with a staging folder inside the model directory set as
+liteparse's, no ``HF_TOKEN`` and ``HF_HOME`` naming an empty directory, and moves the package into
+place only after its pins pass there (a refused download leaves no folder behind); an occupied
+package folder is checked instead and left in place, without that call. A PDF or manifest that is
 not a regular file (a FIFO is refused without waiting) or does not start with ``%PDF-`` is refused
 before a parser exists, and another liteparse
 release than 2.21.4 (or one without metadata) exits 2 before either command acts. A refusal
@@ -74,9 +77,11 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import stat
 import sys
 import tempfile
+import unicodedata
 from importlib import metadata
 from pathlib import Path
 
@@ -232,36 +237,72 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _read(path: Path) -> bytes:
-    """A regular file's bytes, refused unless they start with %PDF-. The file is opened without
-    waiting (a FIFO would wait for a writer), and its type and first bytes are checked before the
-    rest is read: liteparse converts other formats (an image into a one-page document) and would
-    number the pages of the conversion, not the source's."""
+def _regular_bytes(path: Path, *, pdf: bool) -> bytes:
+    """A regular file's bytes. The file is opened without waiting (a FIFO would wait for a
+    writer), and its type, and for a PDF its first bytes, are checked before the rest is read:
+    liteparse converts other formats (an image into a one-page document) and would number the
+    pages of the conversion, not the source's. An OSError passes on to the caller."""
 
-    try:
-        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
-    except OSError as exc:
-        raise Refused(
-            f"{path}: {exc.strerror} (the BAG PDFs are git-ignored; --root names the"
-            " checkout that holds them)"
-        ) from exc
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
     try:
         if not stat.S_ISREG(os.fstat(fd).st_mode):
             raise Refused(f"{path}: not a regular file")
         with os.fdopen(fd, "rb") as handle:
             fd = -1  # the handle closes it
-            head = handle.read(len(PDF_HEADER))
-            if head != PDF_HEADER:
+            head = handle.read(len(PDF_HEADER)) if pdf else b""
+            if pdf and head != PDF_HEADER:
                 raise Refused(
                     f"{path}: not a PDF (it does not start with %PDF-); liteparse would convert"
                     " it and number the pages of the conversion"
                 )
             return head + handle.read()
-    except OSError as exc:
-        raise Refused(f"{path}: {exc.strerror}") from exc
     finally:
         if fd >= 0:
             os.close(fd)
+
+
+def _read(path: Path) -> bytes:
+    """A PDF's bytes (see _regular_bytes), or Refused."""
+
+    try:
+        return _regular_bytes(path, pdf=True)
+    except OSError as exc:
+        raise Refused(
+            f"{path}: {exc.strerror} (the BAG PDFs are git-ignored; --root names the"
+            " checkout that holds them)"
+        ) from exc
+
+
+def _locate(root: Path, relative: str) -> Path:
+    """The file a manifest path names under ``root``, each component matched among its folder's
+    entries by its Unicode NFC form, as the corpus loader does (ADR-021): a name macOS saved in
+    NFD is found on any file system, case must match, and names that differ only in normalisation
+    are refused as ambiguous. A path that is absolute or steps through ``.`` or ``..`` is refused."""
+
+    parts = relative.split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        raise Refused(f"{relative}: not a plain relative path, so it could lead outside --root")
+    path = root
+    for part in parts:
+        wanted = unicodedata.normalize("NFC", part)
+        try:
+            matches = [e for e in path.iterdir() if unicodedata.normalize("NFC", e.name) == wanted]
+        except (FileNotFoundError, NotADirectoryError):
+            matches = []
+        except OSError as exc:
+            raise Refused(f"{relative}: {path} cannot be listed ({exc.strerror})") from exc
+        if len(matches) > 1:
+            raise Refused(
+                f"{relative}: {len(matches)} entries in {path} differ only in Unicode"
+                " normalisation; keep one"
+            )
+        if not matches:
+            raise Refused(
+                f"{relative}: not found under {root} (the BAG PDFs are git-ignored; --root names"
+                " the checkout that holds them)"
+            )
+        path = matches[0]
+    return path
 
 
 def _sources(section: object) -> list[tuple]:
@@ -330,7 +371,7 @@ def documents(data: dict) -> list[dict]:
 
 def _manifest_documents(manifest: Path) -> list[dict]:
     try:
-        return documents(json.loads(manifest.read_text(encoding="utf-8")))
+        return documents(json.loads(_regular_bytes(manifest, pdf=False).decode("utf-8")))
     # RecursionError: nested past the JSON parser's depth, a manifest that cannot be read
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
         raise Refused(
@@ -373,7 +414,7 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
             f"{chosen}: {len(found)} commentary PDFs in {names}, expected one"
         )
     entry = found[0]
-    located = args.root / entry["path"]
+    located = _locate(args.root, entry["path"])
     try:
         linked = located.is_symlink()
         target = located.resolve()
@@ -731,19 +772,31 @@ def pull() -> dict:
             "liteparse_version": liteparse_version(),
             "model": model,
         }
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        stage = Path(tempfile.mkdtemp(prefix=".liteparse_ocr-pull-", dir=folder))
+    except OSError as exc:
+        raise Refused(f"{folder}: {exc.strerror}; nothing was downloaded") from exc
     saved = {key: os.environ.pop(key, None) for key in ("HF_TOKEN", "HF_HOME")}
     try:
         with tempfile.TemporaryDirectory() as empty:
             os.environ["HF_HOME"] = empty
-            where = models.pull(f"{MODEL}@{MODEL_VERSION}")
+            os.environ["LITEPARSE_MODEL_DIR"] = str(stage)
+            models.pull(f"{MODEL}@{MODEL_VERSION}")
+        installed_model(stage)  # the pins, checked before anything reaches the model directory
+        os.rename(stage / MODEL, package)
     except RuntimeError as exc:
         raise Refused(f"the pull failed: {exc}") from exc
+    except OSError as exc:
+        raise Refused(f"{package}: {exc.strerror}; the download was not moved there") from exc
     finally:
+        os.environ["LITEPARSE_MODEL_DIR"] = str(folder)
         os.environ.pop("HF_HOME", None)
         os.environ.update(
             {key: value for key, value in saved.items() if value is not None}
         )
-    print(f"installed {MODEL}@{MODEL_VERSION} into {where}", file=sys.stderr)
+        shutil.rmtree(stage, ignore_errors=True)
+    print(f"installed {MODEL}@{MODEL_VERSION} into {package}", file=sys.stderr)
     return {
         "tool": "liteparse_ocr",
         "liteparse_version": liteparse_version(),
