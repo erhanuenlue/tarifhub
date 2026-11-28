@@ -1795,3 +1795,64 @@ def test_a_manifest_that_is_a_fifo_is_refused_without_waiting(tmp_path) -> None:
     assert done.returncode == 1
     assert report == b""
     assert b"not a regular file" in done.stderr
+
+
+# Review round 14, P3: the version is read for the liteparse actually imported; a checkout on
+# PYTHONPATH that shadows the installed distribution gives no version, so the check refuses it.
+
+
+def installed_site(tmp_path: Path) -> Path:
+    site = tmp_path / "site"
+    (site / "liteparse").mkdir(parents=True)
+    (site / "liteparse" / "__init__.py").write_text("", encoding="utf-8")
+    (site / "liteparse-2.21.4.dist-info").mkdir()
+    (site / "liteparse-2.21.4.dist-info" / "METADATA").write_text(
+        "Metadata-Version: 2.1\nName: liteparse\nVersion: 2.21.4\n", encoding="utf-8"
+    )
+    return site
+
+
+@pytest.mark.parametrize("imported", ["distribution", "checkout"])
+def test_the_version_is_read_for_the_liteparse_actually_imported(
+    tmp_path, monkeypatch, imported
+) -> None:
+    site = installed_site(tmp_path)
+    dist = liteparse_ocr.metadata.PathDistribution(site / "liteparse-2.21.4.dist-info")
+    monkeypatch.setattr(liteparse_ocr.metadata, "distribution", lambda name: dist)
+    module = SimpleNamespace(__file__=str(site / "liteparse" / "__init__.py"))
+    if imported == "checkout":
+        checkout = tmp_path / "checkout" / "liteparse"
+        checkout.mkdir(parents=True)
+        (checkout / "__init__.py").write_text("", encoding="utf-8")
+        module = SimpleNamespace(__file__=str(checkout / "__init__.py"))
+    monkeypatch.setitem(sys.modules, "liteparse", module)
+    version = liteparse_ocr.liteparse_version()
+    if imported == "distribution":
+        assert version == "2.21.4"
+    else:
+        assert version != "2.21.4"
+        assert "outside its distribution" in version
+
+
+# Review round 14, P3: liteparse's models.list() opens a package's manifest.json without checking
+# what it is (a FIFO would make it wait), so a package folder holding anything but regular files
+# and folders is refused before liteparse lists it.
+
+
+@pytest.mark.parametrize("kind", ["fifo", "link"])
+def test_a_package_entry_that_is_not_a_regular_file_is_refused_before_listing(
+    lib, tmp_path, capsys, kind
+) -> None:
+    entry = package(tmp_path)
+    odd = Path(entry.path) / "manifest.json"
+    if kind == "fifo":
+        os.mkfifo(odd)
+    else:
+        odd.symlink_to(Path(entry.path) / "det.onnx")
+    lib.models.installed = [entry]
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "not a regular file or folder" in err
+    assert lib.models.seen_dirs == []  # liteparse was not asked to list it
+    assert lib.built == []

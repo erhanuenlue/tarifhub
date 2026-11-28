@@ -136,7 +136,8 @@ ingestion PostgreSQL legs need network.
   is in no lockfile, service environment or image. It runs in an ephemeral environment with an
   exact pin, `uv run --no-project --with liteparse==2.21.4 python tools/commentary_rag/liteparse_ocr.py`
   (the official Python package of `run-llama/liteparse`, Apache-2.0, checked on 2026-11-28), and
-  with no other release: another one, or one without metadata, stops both commands (exit 2).
+  with no other release: another one, one without metadata, or one imported from outside its
+  installed distribution (a checkout on `PYTHONPATH`, say) stops both commands (exit 2).
 - **Output:** the report goes to stdout only, as ASCII-only JSON bytes (every other character as a
   JSON escape) written past Python's text layer, so they read as UTF-8 whatever encoding stdout is
   set to (the locale or `PYTHONIOENCODING`); the tool has no output option. Write each report into
@@ -184,7 +185,10 @@ ingestion PostgreSQL legs need network.
   liteparse lists that folder and parses with it set; a package liteparse lists elsewhere is
   refused. The package must be ocria-nano 1.0.0 with exactly the sixteen pinned files, each matching
   its bytes and SHA-256: a missing or incomplete package, another version, or a changed, missing or
-  additional file (a stray `.DS_Store` counts) is refused.
+  additional file (a stray `.DS_Store` counts) is refused. Before liteparse lists the package, any
+  entry in its folder that is not a regular file or folder (a FIFO, a link) is refused, since
+  liteparse 2.21.4 reads `manifest.json` there without checking what it is (read in its
+  `models.rs`, not run).
 - **Asset pins:** the sixteen files of ocria-nano 1.0.0 as installed on macOS arm64, checked on
   2026-11-28: the model files equal liteparse's release pins and Hugging Face's files at revision
   v1.0.0, the ONNX Runtime 1.31.1 library liteparse's NuGet pin, `LICENSE` Hugging Face's file

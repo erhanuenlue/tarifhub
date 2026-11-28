@@ -51,8 +51,9 @@ empty. The OCRia-nano path also refuses another platform than macOS arm64 and an
 ``LITEPARSE_MODEL_DIR``. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
 ``$HOME/.cache/liteparse/models``), handed to liteparse, both for parsing and for the check that the
 package liteparse lists there is ocria-nano 1.0.0 with exactly the sixteen files pinned below, each
-matching its size and SHA-256. An OCR failure that liteparse reports only on native stderr (file
-descriptor 2 is captured during the parse) refuses the run, and so do pages the request did not
+matching its size and SHA-256; a package folder that holds anything but regular files and
+folders (a FIFO, a link) is refused before liteparse lists it. An OCR failure that liteparse
+reports only on native stderr (file descriptor 2 is captured during the parse) refuses the run, and so do pages the request did not
 name or did not get; the parser is always handed ``max_pages``. ``--ocr-backend none`` needs no
 model. ``pull`` refuses the platform, variable and directory cases before it calls liteparse's
 pull, calls it for ``ocria-nano@1.0.0`` with a staging folder inside the model directory set as
@@ -61,8 +62,8 @@ place only after its pins pass there (a refused download leaves no folder behind
 package folder is checked instead and left in place, without that call. A PDF or manifest that is
 not a regular file (a FIFO is refused without waiting) or does not start with ``%PDF-`` is refused
 before a parser exists, and another liteparse
-release than 2.21.4 (or one without metadata) exits 2 before either command acts. A refusal
-exits 1 with nothing on stdout.
+release than 2.21.4 (or one without metadata, or one imported from outside its distribution)
+exits 2 before either command acts. A refusal exits 1 with nothing on stdout.
 
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
@@ -222,9 +223,16 @@ def page_list(text: str) -> list[int]:
 
 
 def liteparse_version() -> str:
-    """The version of the installed liteparse distribution."""
+    """The version of the installed liteparse distribution, when the liteparse imported is that
+    distribution's own (a checkout on PYTHONPATH can shadow it); otherwise a description that is
+    no version, so that the version check refuses it."""
 
-    return metadata.version("liteparse")
+    dist = metadata.distribution("liteparse")
+    own = Path(dist.locate_file("liteparse/__init__.py")).resolve()
+    imported = getattr(sys.modules.get("liteparse"), "__file__", None)
+    if imported is None or Path(imported).resolve() != own:
+        return f"{dist.version} imported from outside its distribution ({imported})"
+    return dist.version
 
 
 def this_platform() -> tuple[str, str]:
@@ -498,10 +506,37 @@ def check_runtime_environment() -> Path:
     return folder
 
 
+def _plain_entries(package: Path) -> None:
+    """Refuse a package folder that holds anything but folders and regular files (a FIFO, a link,
+    a device): liteparse's models.list() reads its manifest.json unchecked, and a FIFO would make
+    it wait."""
+
+    if not package.is_dir():
+        return
+
+    def unreadable(exc: OSError) -> None:
+        raise Refused(f"{exc.filename}: {exc.strerror}") from exc
+
+    for top, folders, files in os.walk(package, onerror=unreadable):  # follows no link
+        for name in folders + files:
+            path = Path(top, name)
+            try:
+                mode = path.lstat().st_mode
+            except OSError as exc:
+                raise Refused(f"{path}: {exc.strerror}") from exc
+            if not (stat.S_ISREG(mode) or stat.S_ISDIR(mode)):
+                raise Refused(
+                    f"{path}: not a regular file or folder; {MODEL} in {package} does not match"
+                    " its pins"
+                )
+
+
 def installed_model(folder: Path) -> dict:
     """The ocria-nano package liteparse lists in ``folder``, refused unless it lies there and is
-    version 1.0.0 with exactly the pinned files, each matching its pinned size and SHA-256."""
+    version 1.0.0 with exactly the pinned files, each matching its pinned size and SHA-256. Its
+    folder is checked for entries other than regular files and folders before liteparse lists it."""
 
+    _plain_entries(folder / MODEL)
     found = [entry for entry in models.list() if entry.name == MODEL]
     if not found:
         raise Refused(
