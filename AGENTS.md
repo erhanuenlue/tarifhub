@@ -138,7 +138,7 @@ All `.env*` files at any depth (including `.env.example`) are read- and edit-den
 
 Run the checks that apply before calling any work finished; report each result honestly (failing test = say so with output; skipped step = say so and why):
 
-1. Per touched service: `cd services/<svc> && uv run --no-sync pytest -q` green (offline). Touched `tools/commentary_rag/`: its suite green (Commands).
+1. Per touched service: `cd services/<svc> && uv run --no-sync pytest -q` green (offline). Touched `tools/commentary_rag/`: its suite green (Commands). Touched `.claude/skills/ship-it/SKILL.md` or `tools/skills/`: `python3 -m unittest discover -s tools/skills -p 'test_*.py'` green.
 2. `uvx ruff check .` inside each touched service dir, clean (never `ruff format .`, see Commands).
 3. If `docs/` changed: `mkdocs build -f docs/mkdocs.yml --strict` green AND `python3 tools/cas_check.py --ci` green (ratchet). If `apps/tarifguard/` changed: `npm run lint && npm run build && npm test` (all three are CI gates).
 4. `git diff --name-only main...HEAD` and `git status --porcelain` contain no freeze-line path (see The one inviolable rule).

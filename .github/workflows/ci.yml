@@ -226,6 +226,12 @@ jobs:
       - uses: actions/checkout@v6
       - name: CAS anchor ratchet (fails only on regressions)
         run: python3 tools/cas_check.py --ci
+      - name: /ship-it merge guard against a stubbed gh (bash, zsh, sh)
+        # The guard block is read from .claude/skills/ship-it/SKILL.md and run unchanged; the test
+        # refuses to run without all three shells, so zsh is installed where the runner lacks it.
+        run: |
+          command -v zsh >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q zsh; }
+          python3 -m unittest discover -s tools/skills -p 'test_*.py' -v
       - name: CAS status artifact
         if: always()
         run: python3 tools/cas_check.py --ci --json > cas-status.json

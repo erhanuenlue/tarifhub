@@ -21,7 +21,10 @@ decisions and the .env rule are not altered by any of them.
   when the loader cannot establish the source, the file is read directly and the direct-file
   fallback is named. No global, bundled or plugin shipping procedure stands in for it. The tooling
   below changes none of its steps: there is one release procedure, with the same checks,
-  protection tests and merge conditions.
+  protection tests and merge conditions. Its merge guard has a test:
+  `python3 -m unittest discover -s tools/skills -p 'test_*.py'` (standard library only, also in the
+  CI job `structure-floor`) runs the block from the file unchanged under bash, zsh and sh against a
+  stubbed `gh`.
 
 ## Matt Pocock skills (all 39, pinned)
 

@@ -256,6 +256,7 @@ From `.github/workflows/ci.yml`, on every push to `main` and every pull request:
 | `console` | When `apps/tarifguard/package.json` exists: `npm ci` → `npm run lint` → `npm run build` → `npm run test --if-present`. |
 | `security` | `gitleaks` (secrets) → `Trivy` (fs scan, fail on HIGH/CRITICAL) → `Syft` SBOM (`spdx-json`, uploaded as an artifact). |
 | `docs` | `mkdocs build -f docs/mkdocs.yml --strict`: a broken link or nav entry fails the build. |
+| `structure-floor` | `python3 tools/cas_check.py --ci`, the CAS ratchet (its status uploaded as an artifact), and `tools/skills/test_ship_it_guard.py` (standard library only): the merge guard of `/ship-it`, read from its SKILL.md, run unchanged under bash, zsh and sh against a stubbed `gh`, one merge call bound to the candidate when every gate holds and none otherwise (zsh installed when the runner lacks it). |
 | `images` | On pull requests and on `main`, after `python` + `security`: checks each service's `uv.lock` against its `pyproject.toml` (`uv lock --check`), then builds every sub-system Docker image as distribution evidence, never pushed. The Python images install exactly what the lockfiles pin. |
 
 Lockfiles are committed and CI never re-resolves (`UV_FROZEN=1`, owner decision).
