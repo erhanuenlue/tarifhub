@@ -141,8 +141,10 @@ ingestion PostgreSQL legs need network.
   liteparse's code runs: another release, one
   without metadata, a checkout on `PYTHONPATH` that shadows it, or an import that fails stops both
   commands (exit 2). The wheel's own files are not checked.
-- **Output:** the report goes to stdout only (diagnostics go to stderr, or nowhere when file
-  descriptor 2 is closed), as ASCII-only JSON bytes (every other character as a
+- **Output:** the report goes to stdout only, and diagnostics to stderr: a closed file descriptor 2
+  is bound to the null device before anything runs, so nothing else (liteparse's runtime, argparse)
+  takes it and diagnostics go nowhere; a closed stdout is refused before anything runs, and a report
+  value JSON cannot carry (NaN, infinity) is refused. The report is ASCII-only JSON bytes (every other character as a
   JSON escape) written past Python's text layer, so they read as UTF-8 whatever encoding stdout is
   set to (the locale or `PYTHONIOENCODING`); the tool has no output option. Write each report into
   a new folder under the git-ignored `tools/commentary_rag/local/` (or outside the repository), so
@@ -242,7 +244,7 @@ ingestion PostgreSQL legs need network.
   repeated key keeps only its last value. `sources` and `editions`, whichever it holds, are each
   checked by their own structure, so a valid `sources` section cannot hide an `editions` section
   that fails its checks: `sources` is a list of objects with a string path without NUL, a string
-  SHA-256 and a list of effective dates;
+  SHA-256, a list of effective dates and, when given, a string `source_id`;
   `editions` is a list of objects, each with a `documents` list, in which every document is an
   object with a `kind`, every commentary document has a string path without NUL and a string
   SHA-256, and every edition holding a commentary document has an `effective_date`. Paths of other

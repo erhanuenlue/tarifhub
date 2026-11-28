@@ -1351,10 +1351,10 @@ GERMAN = "Zuschlag für Überzeit, Größe"  # in Windows-1252, not in ASCII
 
 
 def command_line(
-    tmp_path: Path, text: str, encoding: str, *argv: str
+    tmp_path: Path, text: str, encoding: str, *argv: str, closed: tuple[int, ...] = ()
 ) -> tuple[subprocess.CompletedProcess, bytes]:
-    """Run the script as a command with stdout redirected into a file; return the process and
-    the file's bytes."""
+    """Run the script as a command with stdout redirected into a file, and the descriptors in
+    closed closed before it starts; return the process and the file's bytes."""
     site = tmp_path / "site"
     (site / "liteparse").mkdir(parents=True)
     (site / "liteparse" / "__init__.py").write_text(
@@ -1379,6 +1379,7 @@ def command_line(
             env=env,
             timeout=120,
             check=False,
+            preexec_fn=(lambda: [os.close(fd) for fd in closed]) if closed else None,
         )
     return done, report.read_bytes()
 
@@ -2044,3 +2045,60 @@ def test_without_a_stderr_stream_no_diagnostic_reaches_stdout(
         lib.models.installed = [package(tmp_path)]
         assert run("pull") == 0
         assert json.loads(capsys.readouterr().out)["model"]["name"] == NANO
+
+
+# Review round 18, P2: a closed file descriptor 2 is bound to the null device before anything runs,
+# so neither argparse nor liteparse's runtime takes it and no diagnostic reaches stdout; with
+# stdout closed there is nowhere for the report, and nothing runs.
+
+
+def test_with_stderr_closed_a_usage_error_writes_nothing_to_stdout(tmp_path) -> None:
+    done, report = command_line(tmp_path, "unused", "utf-8", "parse", closed=(2,))
+    assert done.returncode == 2
+    assert report == b""
+
+
+def test_with_stderr_closed_a_parse_still_writes_its_report(tmp_path) -> None:
+    argv = ["parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none"]
+    done, report = command_line(tmp_path, "Text", "utf-8", *argv, closed=(2,))
+    assert done.returncode == 0
+    assert json.loads(report)["pages"]
+
+
+def test_with_stdout_closed_nothing_runs(tmp_path) -> None:
+    argv = ["parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none"]
+    done, _ = command_line(tmp_path, "Text", "utf-8", *argv, closed=(1,))
+    assert done.returncode == 1
+    assert b"no stdout" in done.stderr
+
+
+# Review round 18, P3: every value the report repeats is valid JSON: a source ID must be a string
+# when given, and a report value JSON cannot carry (NaN, infinity) refuses the run.
+
+
+def test_a_source_id_that_is_not_a_string_is_refused_by_name(lib, tmp_path, capsys) -> None:
+    root = tmp_path / "root"
+    raw = root / "data" / "raw"
+    raw.mkdir(parents=True)
+    (raw / "only.pdf").write_bytes(PDF)
+    manifest = tmp_path / "numeric-id-manifest.json"
+    manifest.write_text(
+        '{"kind": "commentary_sources", "sources": [{"source_id": 1e400,'
+        f' "path": "data/raw/only.pdf", "sha256": "{sha(PDF)}", "effective_dates": ["{EDITION}"]}}]}}',
+        encoding="utf-8",
+    )
+    lib.models.installed = [package(tmp_path)]
+    assert parse_edition(root, manifest) == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "numeric-id-manifest.json" in err
+
+
+def test_a_report_value_json_cannot_carry_is_refused(lib, tmp_path, capsys) -> None:
+    odd = item("text")
+    odd.x = float("nan")
+    lib.pages = [page(3, items=[odd])]
+    assert run("parse", "--pdf", a_pdf(tmp_path), "--pages", "3", "--ocr-backend", "none") == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "JSON" in err

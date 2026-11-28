@@ -69,7 +69,9 @@ before a parser exists, and so is a capture of native stderr that cannot be set 
 imported only when the package folder Python would import from is the installed 2.21.4
 distribution's own (read before any of its code runs): another release, one without metadata, a
 checkout that shadows it or one that fails to import exits 2 before either command acts. A refusal
-exits 1 with nothing on stdout; diagnostics go to stderr, or nowhere when there is none.
+exits 1 with nothing on stdout. Diagnostics go to stderr: a closed file descriptor 2 is bound to the
+null device before anything runs (diagnostics then go nowhere), a closed stdout is refused before
+anything runs, and a report value JSON cannot carry (NaN, infinity) is refused.
 
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
@@ -395,11 +397,12 @@ def _checked(name: str, listed: list[tuple]) -> list[tuple]:
         and "\x00" not in path
         and isinstance(digest, str)
         and isinstance(dates, list)
-        for path, digest, dates, _ in listed
+        and (source_id is None or isinstance(source_id, str))
+        for path, digest, dates, source_id in listed
     ):
         raise ValueError(
-            f"in the {name} section, a path (an embedded NUL included), SHA-256 or list of"
-            " effective dates is malformed"
+            f"in the {name} section, a path (an embedded NUL included), SHA-256, list of"
+            " effective dates or source ID is malformed"
         )
     return listed
 
@@ -1035,9 +1038,33 @@ def _load_liteparse() -> str | None:
     return None
 
 
+def _standard_streams() -> bool:
+    """Bind a closed file descriptor 2 to the null device before anything else opens a file: a
+    closed one would be reused (by liteparse's runtime among others), the stderr capture would then
+    replace that live descriptor, and argparse would print its usage to stdout. Diagnostics then go
+    nowhere. Returns whether stdout is open, which the report needs."""
+
+    try:
+        os.fstat(2)
+    except OSError:
+        null = os.open(os.devnull, os.O_WRONLY)
+        if null != 2:
+            os.dup2(null, 2)
+            os.close(null)
+        sys.stderr = open(2, "w", closefd=False)  # the process's stderr, kept open
+    try:
+        os.fstat(1)
+    except OSError:
+        return False
+    return sys.stdout is not None
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run one command: 0 done, 1 refused, 2 without liteparse 2.21.4."""
 
+    if not _standard_streams():
+        _say("liteparse_ocr refused: no stdout to write the report to; nothing was run")
+        return 1
     args = _parser().parse_args(argv)
     if LiteParse is None or models is None:
         refusal = _load_liteparse()
@@ -1058,7 +1085,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     # the report, on stdout as bytes: ASCII-only JSON (any other character as a \u escape),
     # written past the text layer, so it reads as UTF-8 whatever encoding stdout is set to
-    data = json.dumps(report, ensure_ascii=True, indent=1).encode("ascii") + b"\n"
+    try:
+        text = json.dumps(report, ensure_ascii=True, indent=1, allow_nan=False)
+    except ValueError as exc:  # NaN or infinity, which JSON cannot carry
+        _say(f"liteparse_ocr refused: the report holds a value JSON cannot carry ({exc})")
+        return 1
+    data = text.encode("ascii") + b"\n"
     sys.stdout.flush()
     sys.stdout.buffer.write(data)
     sys.stdout.buffer.flush()
