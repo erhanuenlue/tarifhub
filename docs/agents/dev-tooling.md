@@ -152,7 +152,9 @@ ingestion PostgreSQL legs need network.
   that a repeat cannot overwrite an earlier one, and chain the folder steps with the parse, so that
   a failed `mkdir` or `mktemp` stops before the redirect:
   `mkdir -p tools/commentary_rag/local && out=$(mktemp -d tools/commentary_rag/local/liteparse-XXXXXX) && ... > "$out/2021-07-01-p3-4.json"`;
-  a refused run leaves that file empty and exits 1. The JSON holds every text item and layout
+  a refused run leaves that file empty and exits 1. A report that cannot be written in full (a
+  full disk, a closed pipe) also exits 1 and says so on stderr, and the file then holds part of
+  it. The JSON holds every text item and layout
   block (every field of liteparse's Python `LayoutBlock`: table header and rows with each cell's text,
   box and items, code and grid lines), each with its bounding box and 1-based source page; a
   `merged_table` block also carries `"structure_complete": false`, because liteparse 2.21.4's Python
@@ -203,8 +205,8 @@ ingestion PostgreSQL legs need network.
   refused. The package must be ocria-nano 1.0.0 with exactly the sixteen pinned files, each matching
   its bytes and SHA-256: a missing or incomplete package, another version, or a changed, missing or
   additional file (a stray `.DS_Store` counts) is refused. The tool checks the package itself
-  before liteparse lists it: any entry in its folder that is not a regular file or folder (a FIFO,
-  a link) is refused, and each pinned file is read only when its size matches the pin, then hashed
+  before liteparse lists it: its folder must be a folder, not a link to one, and any entry in it
+  that is not a regular file or folder (a FIFO, a link) is refused, and each pinned file is read only when its size matches the pin, then hashed
   in chunks, since liteparse 2.21.4 reads `manifest.json` there without checking what it is (read
   in its `models.rs`, not run).
 - **Asset pins:** the sixteen files of ocria-nano 1.0.0 as installed on macOS arm64, checked on
@@ -219,9 +221,11 @@ ingestion PostgreSQL legs need network.
   package before it moves the new one in, and when NuGet fails it takes the ONNX Runtime from
   Microsoft's GitHub release, which the pins (the NuGet build) refuse (read in its `models.rs` at
   `python-v2.21.4`, not run). Otherwise `pull` runs liteparse's pull into a staging folder
-  inside the one absolute model directory, which it first resolves to the folder the file system
-  means (each link and `..` resolved, so that the staging folder is made, used and removed in one
-  folder, the one the report names), without `HF_TOKEN` and with `HF_HOME` naming an empty
+  inside the one absolute model directory, which it first makes through the name as given (so the
+  file system follows each link and `..` in it as a later parse with that name does; a name it
+  cannot follow, such as a file before `..`, is refused before anything is downloaded) and then
+  resolves to that folder, so that the staging folder is made, used and removed in one folder, the
+  one the report names, without `HF_TOKEN` and with `HF_HOME` naming an empty
   directory, checks the sixteen pins there and only then moves the package into place, so a download
   the pins refuse (that fallback runtime, say) never reaches the model directory. While downloading, liteparse checks the model files and the
   ONNX Runtime against pins built into its release. The offline tests replace liteparse's pull with

@@ -24,6 +24,9 @@ from types import SimpleNamespace
 
 import pytest
 
+if sys.platform != "win32":
+    import resource
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import liteparse_ocr
@@ -1362,10 +1365,24 @@ GERMAN = "Zuschlag für Überzeit, Größe"  # in Windows-1252, not in ASCII
 
 
 def command_line(
-    tmp_path: Path, text: str, encoding: str, *argv: str, closed: tuple[int, ...] = ()
+    tmp_path: Path,
+    text: str,
+    encoding: str,
+    *argv: str,
+    closed: tuple[int, ...] = (),
+    failing_stdout: str | None = None,
 ) -> tuple[subprocess.CompletedProcess, bytes]:
     """Run the script as a command with stdout redirected into a file, and the descriptors in
-    closed closed before it starts; return the process and the file's bytes."""
+    closed closed before it starts; return the process and the file's bytes. failing_stdout makes
+    the report's write fail: "size-limit" caps any file the command writes at 300 bytes (as a full
+    disk would), "closed-pipe" sends stdout into a pipe whose reader is gone instead of the file."""
+
+    def prepare() -> None:
+        for fd in closed:
+            os.close(fd)
+        if failing_stdout == "size-limit":
+            resource.setrlimit(resource.RLIMIT_FSIZE, (300, 300))
+
     site = tmp_path / "site"
     (site / "liteparse").mkdir(parents=True)
     (site / "liteparse" / "__init__.py").write_text(
@@ -1382,16 +1399,21 @@ def command_line(
     )
     report = tmp_path / "report.json"
     with report.open("wb") as sink:
+        reader, writer = os.pipe() if failing_stdout == "closed-pipe" else (None, None)
+        if reader is not None:
+            os.close(reader)
         done = subprocess.run(
             [sys.executable, str(SCRIPT), *argv],
             stdin=subprocess.DEVNULL,
-            stdout=sink,
+            stdout=sink if writer is None else writer,
             stderr=subprocess.PIPE,
             env=env,
             timeout=120,
             check=False,
-            preexec_fn=(lambda: [os.close(fd) for fd in closed]) if closed else None,
+            preexec_fn=prepare if closed or failing_stdout == "size-limit" else None,
         )
+        if writer is not None:
+            os.close(writer)
     return done, report.read_bytes()
 
 
@@ -2289,3 +2311,124 @@ def test_pull_stages_and_cleans_up_in_the_physical_model_directory(
     assert Path(lib.models.pulled_into[0]).parent == physical
     model = json.loads(capsys.readouterr().out)["model"]
     assert (model["directory"], model["path"]) == (str(physical), str(physical / NANO))
+
+
+# pull installs where parse looks: for every accepted spelling of LITEPARSE_MODEL_DIR, a parse with
+# the same variable finds the package pull installed, and a spelling the file system cannot follow
+# (a regular file before "..") is refused before anything is downloaded.
+
+
+@pytest.mark.parametrize("spelling", ["link/../models", "missing/../models"])
+def test_a_parse_finds_the_package_pull_installed_under_the_same_spelling(
+    lib, tmp_path, capsys, monkeypatch, spelling
+) -> None:
+    (tmp_path / "real" / "deep").mkdir(parents=True)
+    (tmp_path / "link").symlink_to(tmp_path / "real" / "deep")
+    spelled = f"{tmp_path}/{spelling}"
+    monkeypatch.setenv("LITEPARSE_MODEL_DIR", spelled)
+    lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
+    assert run("pull") == 0
+    capsys.readouterr()
+    monkeypatch.setenv("LITEPARSE_MODEL_DIR", spelled)  # a later run has the same variable
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 0, capsys.readouterr().err
+    assert lib.parse_files == [[f"{NANO}/det.onnx", f"{NANO}/runtime/libonnxruntime.dylib"]]
+
+
+def test_pull_refuses_a_model_directory_the_file_system_cannot_follow(
+    lib, tmp_path, capsys, monkeypatch
+) -> None:
+    (tmp_path / "file").write_bytes(b"not a folder")
+    monkeypatch.setenv("LITEPARSE_MODEL_DIR", f"{tmp_path}/file/../models")
+    lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
+    assert run("pull") == 1
+    assert lib.models.pulled == []
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "nothing was downloaded" in err
+    assert not (tmp_path / "models").exists()
+
+
+# The package folder itself must be a folder in the model directory, not a link to one elsewhere:
+# its files would pass their pins, but the package would not be where the report says it is.
+
+
+def test_a_package_folder_that_is_a_link_is_refused(lib, tmp_path, capsys) -> None:
+    elsewhere = package(tmp_path, base=tmp_path / "elsewhere")
+    (tmp_path / "models").mkdir()
+    (tmp_path / "models" / NANO).symlink_to(elsewhere.path)
+    lib.models.installed = [elsewhere]
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 1
+    assert "not a folder" in capsys.readouterr().err
+    assert lib.built == []
+    assert run("pull") == 1
+    assert "not a folder" in capsys.readouterr().err
+    assert lib.models.pulled == []
+
+
+# A capture of liteparse's native stderr whose redirection fails, or whose stderr cannot be put
+# back, is a refusal, with no descriptor left open.
+
+
+def test_a_failed_stderr_redirection_is_a_refusal_without_a_leaked_descriptor(
+    lib, tmp_path, capsys, monkeypatch
+) -> None:
+    def refused(*args) -> None:
+        raise OSError(errno.EBADF, "Bad file descriptor")
+
+    pdf = a_pdf(tmp_path)
+    before = len(os.listdir("/dev/fd"))
+    monkeypatch.setattr(liteparse_ocr.os, "dup2", refused)
+    assert run("parse", "--pdf", pdf, "--pages", "3", "--ocr-backend", "none") == 1
+    monkeypatch.undo()
+    assert len(os.listdir("/dev/fd")) == before
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "Bad file descriptor" in err
+    assert [parser.parsed for parser in lib.built] == [[]]  # nothing was parsed
+
+
+def test_a_stderr_that_cannot_be_put_back_is_a_refusal_without_a_leaked_descriptor(
+    lib, tmp_path, capsys, monkeypatch
+) -> None:
+    real_dup2 = os.dup2
+    calls = []
+
+    def put_back_fails(fd: int, fd2: int, *args) -> int:
+        calls.append(fd2)
+        if len(calls) == 1:
+            return real_dup2(fd, fd2)  # the capture itself works
+        raise OSError(errno.EBADF, "Bad file descriptor")
+
+    pdf = a_pdf(tmp_path)
+    keep = os.dup(2)
+    before = len(os.listdir("/dev/fd"))
+    monkeypatch.setattr(liteparse_ocr.os, "dup2", put_back_fails)
+    try:
+        code = run("parse", "--pdf", pdf, "--pages", "3", "--ocr-backend", "none")
+    finally:
+        monkeypatch.undo()
+        real_dup2(keep, 2)  # this process's own stderr, put back by the test
+        os.close(keep)
+    assert code == 1
+    assert len(os.listdir("/dev/fd")) == before - 1  # all but the test's own copy, now closed
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "Bad file descriptor" in err
+
+
+# A report that cannot be written in full (the file reaches a size limit, as on a full disk, or
+# the pipe's reader is gone) is said on stderr and exits 1 without a traceback; what reached the
+# file is then incomplete.
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the size limit is a POSIX resource limit")
+@pytest.mark.parametrize("sink", ["size-limit", "closed-pipe"])
+def test_a_report_that_cannot_be_written_in_full_exits_1_and_says_so(tmp_path, sink) -> None:
+    argv = ("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none")
+    done, raw = command_line(tmp_path, "x" * 4000, "utf-8", *argv, failing_stdout=sink)
+    err = done.stderr.decode("utf-8", "replace")
+    assert done.returncode == 1, err
+    assert "could not be written in full" in err
+    assert "Traceback" not in err
+    assert "Exception ignored" not in err
+    assert len(raw) == (300 if sink == "size-limit" else 0)  # what reached the file

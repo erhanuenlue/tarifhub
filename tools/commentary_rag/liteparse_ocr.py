@@ -33,7 +33,9 @@ checkout that holds the git-ignored BAG PDFs (or name that checkout with ``--roo
 
 Each report goes into a new folder, so a repeat never overwrites an earlier one. The folder steps
 are chained with the parse, so a failed ``mkdir`` or ``mktemp`` stops before the redirect; a
-refused run (after a failed ``pull``, say) leaves its file empty and exits 1.
+refused run (after a failed ``pull``, say) leaves its file empty and exits 1. A report that cannot
+be written in full (a full disk, a closed pipe) also exits 1 and says so on stderr; its file then
+holds part of the report.
 
 ``uv run --with`` fetches liteparse when uv's cache lacks it, and ``uv --offline`` stops only uv's
 own fetches. A parse without network was observed under the network-denying sandbox
@@ -54,8 +56,8 @@ valid, the PDF comes from ``sources``). Both backends refuse any variable named 
 before liteparse is imported.
 The OCRia-nano path also refuses another platform than macOS arm64 and an empty or relative
 ``LITEPARSE_MODEL_DIR``. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
-``$HOME/.cache/liteparse/models``), whose package is checked before liteparse is asked: only
-folders and regular files, exactly the sixteen files pinned below, each read only when its size
+``$HOME/.cache/liteparse/models``), whose package is checked before liteparse is asked: a folder (not a
+link to one) holding only folders and regular files, exactly the sixteen files pinned below, each read only when its size
 matches its pin and then matching its SHA-256. A parse has liteparse list and load a private copy
 made from those checked bytes (ocria-nano 1.0.0, complete), removed afterwards, also after a
 refusal. An OCR failure that liteparse reports only on native stderr (file descriptor 2 is
@@ -64,10 +66,12 @@ get; the parser is always handed ``max_pages``. ``--ocr-backend none`` needs no 
 refuses the platform, variable and directory cases before it calls liteparse's
 pull, calls it for ``ocria-nano@1.0.0`` with a staging folder inside the model directory set as
 liteparse's, no ``HF_TOKEN`` and ``HF_HOME`` naming an empty directory, and moves the package into
-place only after its pins pass there (a refused download leaves no folder behind); an occupied
+place only after its pins pass there (a refused download leaves no staging or package folder
+behind); an occupied
 package folder is checked instead and left in place, without that call. A PDF or manifest that is
 not a regular file (a FIFO is refused without waiting) or does not start with ``%PDF-`` is refused
-before a parser exists, and so is a capture of native stderr that cannot be set up. liteparse is
+before a parser exists, and so is a capture of native stderr that cannot be set up, redirected
+or put back. liteparse is
 imported only when the package folder Python would import from is the installed 2.21.4
 distribution's own (read before any of its code runs): another release, one without metadata, a
 checkout that shadows it or one that fails to import exits 2 before either command acts. A refusal
@@ -557,13 +561,23 @@ def check_runtime_environment() -> Path:
 
 
 def _package_files(package: Path) -> list[str]:
-    """The relative paths of the regular files in a package folder, refused when it holds anything
-    but folders and regular files (a FIFO, a link, a device): liteparse's models.list() reads its
-    manifest.json unchecked, and a FIFO would make it wait."""
+    """The relative paths of the regular files in a package folder, refused when the folder is not
+    itself a folder (a link to one included: its files could pass their pins from elsewhere) or
+    holds anything but folders and regular files (a FIFO, a link, a device): liteparse's
+    models.list() reads its manifest.json unchecked, and a FIFO would make it wait."""
 
     def unreadable(exc: OSError) -> None:
         raise Refused(f"{exc.filename}: {exc.strerror}") from exc
 
+    try:
+        root = package.lstat().st_mode
+    except OSError as exc:
+        raise Refused(f"{package}: {exc.strerror}") from exc
+    if not stat.S_ISDIR(root):
+        raise Refused(
+            f"{package}: not a folder (a link to one counts as none); {MODEL} must be installed"
+            f" in {package.parent} itself"
+        )
     files = []
     for top, folders, names in os.walk(package, onerror=unreadable):  # follows no link
         for name in folders + names:
@@ -841,10 +855,20 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
             raise Refused(f"stderr cannot be captured: {exc.strerror}") from exc
         try:
             os.dup2(sink.fileno(), 2)
+        except OSError as exc:
+            os.close(saved)
+            raise Refused(f"stderr cannot be captured: {exc.strerror}") from exc
+        try:
             result = parser.parse(content)
         finally:
-            os.dup2(saved, 2)
-            os.close(saved)
+            try:
+                os.dup2(saved, 2)
+            except OSError as exc:
+                raise Refused(
+                    f"stderr could not be put back after the parse: {exc.strerror}"
+                ) from exc
+            finally:
+                os.close(saved)
             sink.seek(0)
             native = sink.read().decode("utf-8", "replace")
             if sys.stderr is not None:
@@ -925,15 +949,22 @@ def pull() -> dict:
     What could not be verified afterwards (a variable, the platform, the model directory) is
     refused before anything is downloaded. An installed package is checked and left in place:
     liteparse's pull removes it before it moves the new one in, and a fallback runtime it may
-    download would fail the pins. The model directory is first resolved to the folder the file
-    system means (each link and ``..`` resolved), and the staging folder is made, pulled into,
-    checked, moved from and removed in that folder, which the report names.
+    download would fail the pins. The model directory is first made through the name as given, so
+    that the file system follows each link and ``..`` in it as a later parse with that name does
+    (a name it cannot follow is refused before anything is downloaded), and then resolved to that
+    folder: the staging folder is made, pulled into, checked, moved from and removed there, and
+    the report names it.
     """
 
     check_variables()
-    # Resolved before anything is created: tempfile names the staging folder with ".." collapsed,
-    # which after a link is another folder than the one it made.
-    folder = Path(os.path.realpath(check_runtime_environment()))
+    named = check_runtime_environment()
+    # tempfile names the staging folder with ".." collapsed, which after a link is another folder
+    # than the one it made: so the folder is made through the name, then resolved once it exists.
+    try:
+        named.mkdir(parents=True, exist_ok=True)
+        folder = Path(os.path.realpath(named, strict=True))
+    except OSError as exc:
+        raise Refused(f"{named}: {exc.strerror}; nothing was downloaded") from exc
     os.environ["LITEPARSE_MODEL_DIR"] = str(folder)
     package = folder / MODEL
     if os.path.lexists(package):
@@ -951,7 +982,6 @@ def pull() -> dict:
             "model": model,
         }
     try:
-        folder.mkdir(parents=True, exist_ok=True)
         stage = Path(tempfile.mkdtemp(prefix=".liteparse_ocr-pull-", dir=folder))
     except OSError as exc:
         raise Refused(f"{folder}: {exc.strerror}; nothing was downloaded") from exc
@@ -1131,10 +1161,34 @@ def main(argv: list[str] | None = None) -> int:
         _say(f"liteparse_ocr refused: the report holds a value JSON cannot carry ({exc})")
         return 1
     data = text.encode("ascii") + b"\n"
-    sys.stdout.flush()
-    sys.stdout.buffer.write(data)
-    sys.stdout.buffer.flush()
+    try:
+        sys.stdout.flush()
+        sys.stdout.buffer.write(data)
+        sys.stdout.buffer.flush()
+    except OSError as exc:  # a full disk, a closed pipe: part of the report may have gone out
+        _say(
+            "liteparse_ocr: the report could not be written in full"
+            f" ({exc.strerror or exc}); what reached stdout is incomplete"
+        )
+        _drop_stdout()
+        return 1
     return 0
+
+
+def _drop_stdout() -> None:
+    """Point file descriptor 1 at the null device, so that what stdout still holds goes nowhere when
+    Python flushes it at exit: a flush that failed there would change the exit status."""
+
+    try:
+        null = os.open(os.devnull, os.O_WRONLY)
+    except OSError:
+        return
+    try:
+        os.dup2(null, sys.stdout.fileno())
+    except (OSError, ValueError):  # no descriptor behind this stdout
+        pass
+    finally:
+        os.close(null)
 
 
 if __name__ == "__main__":
