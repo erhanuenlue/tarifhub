@@ -143,7 +143,7 @@ ingestion PostgreSQL legs need network.
   commands (exit 2). The wheel's own files are not checked.
 - **Output:** the report goes to stdout only, and diagnostics to stderr: a closed file descriptor 2
   is bound to the null device before anything runs, so nothing else (liteparse's runtime, argparse)
-  takes it and diagnostics go nowhere; a closed stdout is refused before anything runs, and a report
+  takes it and diagnostics go nowhere (a stream the tool opens for it escapes what it cannot encode); a closed stdout is refused before anything runs, and a report
   value JSON cannot carry (NaN, infinity) is refused, as is a document liteparse returns without
   pages. The report is ASCII-only JSON bytes (every other character as a
   JSON escape) written past Python's text layer, so they read as UTF-8 whatever encoding stdout is
@@ -183,8 +183,8 @@ ingestion PostgreSQL legs need network.
   resolved backend and its layout model changes the blocks of born-digital pages (seen in the
   2026-11-28 evaluation, not a test).
 - **Variables, on both backends:** any variable named `DYLD_*`, `LD_*`, `PDFIUM_*`, `ORT_*` or
-  `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`), present at all, even empty, is refused before a parser
-  exists, since the dynamic loader, liteparse or ONNX Runtime could then load native code the report
+  `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`), present at all, even empty, is refused before liteparse
+  (a native extension) is imported, since the dynamic loader, liteparse or ONNX Runtime could then load native code the report
   does not name, or change the settings they run with: liteparse turns ONNX Runtime's telemetry
   client off only when `ORT_DISABLE_TELEMETRY` is unset, so an inherited `0` would keep it on (read
   in its `ocr/ocria/mod.rs`, not run). The 2.21.4 library names, among others,

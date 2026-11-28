@@ -43,6 +43,9 @@ PINS = {
     "runtime/libonnxruntime.dylib": (7, sha(b"runtime")),
 }
 HOST = (sys.platform, platform.machine())
+# the variable names the tool refuses (but LITEPARSE_MODEL_DIR), cleared where a test needs a
+# clean environment without the lib fixture
+REFUSED_PREFIXES = ("DYLD_", "LD_", "PDFIUM_", "LITEPARSE_", "ORT_")
 # The OCRia-nano path refuses any variable named DYLD_* or LD_*, and ORT_DYLIB_PATH, when present
 # at all, even empty: the names known today and ones no list could foresee.
 LOADER = [
@@ -358,6 +361,14 @@ def test_pages_come_out_sorted_and_once() -> None:
 def test_without_liteparse_both_commands_exit_2_and_name_the_ephemeral_run(
     monkeypatch, tmp_path, capsys
 ) -> None:
+    real = liteparse_ocr.importlib.util.find_spec  # absent even where a liteparse is installed
+    monkeypatch.setattr(
+        liteparse_ocr.importlib.util,
+        "find_spec",
+        lambda name, *rest: None if name == "liteparse" else real(name, *rest),
+    )
+    for name in [n for n in os.environ if n.startswith(REFUSED_PREFIXES)]:
+        monkeypatch.delenv(name)
     monkeypatch.setattr(liteparse_ocr, "LiteParse", None)
     monkeypatch.setattr(liteparse_ocr, "models", None)
     assert nano(a_pdf(tmp_path)) == 2
@@ -1909,6 +1920,8 @@ def test_an_asset_whose_size_differs_from_its_pin_is_refused_before_listing(
 
 
 def without_liteparse(monkeypatch, *paths: Path) -> None:
+    for name in [n for n in os.environ if n.startswith(REFUSED_PREFIXES)]:
+        monkeypatch.delenv(name)
     for path in paths:
         monkeypatch.syspath_prepend(str(path))
     monkeypatch.delitem(sys.modules, "liteparse", raising=False)
@@ -2147,3 +2160,32 @@ def test_an_explicit_null_source_id_is_refused_by_name(lib, tmp_path, capsys) ->
     out, err = capsys.readouterr()
     assert out == ""
     assert "null-id-manifest.json" in err
+
+
+# Review round 20, P2: the variables are checked before liteparse (a native extension) is imported,
+# so none of them is in force while its code loads.
+
+
+def test_a_loader_variable_is_refused_before_liteparse_is_imported(
+    tmp_path, monkeypatch, capsys
+) -> None:
+    site = installed_site(tmp_path)
+    ran = tmp_path / "liteparse was imported"
+    (site / "liteparse" / "__init__.py").write_text(
+        f"open({str(ran)!r}, 'w').close()\n", encoding="utf-8"
+    )
+    without_liteparse(monkeypatch, site)
+    monkeypatch.setenv("PDFIUM_LIB_PATH", "")
+    assert run("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none") == 1
+    assert "PDFIUM_LIB_PATH" in capsys.readouterr().err
+    assert not ran.exists()
+
+
+# Review round 20, P3: a stderr stream the tool opens itself escapes what it cannot encode, so a
+# diagnostic never stops a run.
+
+
+def test_a_replacement_stderr_stream_escapes_what_it_cannot_encode(monkeypatch) -> None:
+    monkeypatch.setattr(sys, "stderr", None)
+    assert liteparse_ocr._standard_streams()
+    assert sys.stderr.errors == "backslashreplace"

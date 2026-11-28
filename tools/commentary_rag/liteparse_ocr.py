@@ -49,7 +49,8 @@ the entry's source ID; a manifest that cannot be read, has neither a ``sources``
 ``editions`` list, or names a commentary path with a NUL is refused by name, and
 so is a malformed ``editions`` section beside a valid ``sources`` section (with both sections
 valid, the PDF comes from ``sources``). Both backends refuse any variable named ``DYLD_*``,
-``LD_*``, ``PDFIUM_*``, ``ORT_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), even empty.
+``LD_*``, ``PDFIUM_*``, ``ORT_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), even empty,
+before liteparse is imported.
 The OCRia-nano path also refuses another platform than macOS arm64 and an empty or relative
 ``LITEPARSE_MODEL_DIR``. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
 ``$HOME/.cache/liteparse/models``), whose package is checked before liteparse is asked: only
@@ -1064,7 +1065,8 @@ def _standard_streams() -> bool:
             os.close(null)
         sys.stderr = None  # rebound to the null device below
     if sys.stderr is None:  # a Python stream for file descriptor 2, which argparse writes to
-        sys.stderr = open(2, "w", closefd=False)  # the process's stderr, kept open
+        # the process's stderr, kept open; what it cannot encode is escaped, never fatal
+        sys.stderr = open(2, "w", errors="backslashreplace", closefd=False)
     try:
         os.fstat(1)
     except OSError:
@@ -1079,6 +1081,11 @@ def main(argv: list[str] | None = None) -> int:
         _say("liteparse_ocr refused: no stdout to write the report to; nothing was run")
         return 1
     args = _parser().parse_args(argv)
+    try:
+        check_variables()  # before liteparse, a native extension, is imported
+    except Refused as exc:
+        _say(f"liteparse_ocr refused: {exc}")
+        return 1
     if LiteParse is None or models is None:
         refusal = _load_liteparse()
         if refusal is not None:
