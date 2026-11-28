@@ -13,10 +13,12 @@ option, and the report goes nowhere but stdout: redirect it into a new file unde
 parse captures liteparse's native stderr in a file from Python's ``tempfile.TemporaryFile`` in the
 system temporary directory (on macOS and Linux it keeps no name there, on Windows it does until it
 is closed; it is gone when the parse ends) and then passes it on to stderr, and Python may first
-write and remove a small probe file there to check that the directory is writable; ``pull``
-downloads with ``HF_HOME`` naming an empty temporary directory and lets liteparse install the model
-files into a staging folder inside the model directory (``.liteparse_ocr-pull-*``), removed when
-``pull`` finishes or is refused.
+write and remove a small probe file there to check that the directory is writable. With
+OCRia-nano-1, a parse also copies the checked model package (about 72 MB) into a private folder from
+``tempfile.mkdtemp`` there, which liteparse lists and loads, and removes it when the parse ends.
+``pull`` downloads with ``HF_HOME`` naming an empty temporary directory and lets liteparse install
+the model files into a staging folder inside the model directory (``.liteparse_ocr-pull-*``),
+removed when ``pull`` finishes or is refused.
 
 liteparse is not a dependency of this repository. Run the tool in an ephemeral environment, from a
 checkout that holds the git-ignored BAG PDFs (or name that checkout with ``--root``):
@@ -49,21 +51,23 @@ valid, the PDF comes from ``sources``). Both backends refuse any variable named 
 ``LD_*``, ``PDFIUM_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), or ``ORT_DYLIB_PATH``, even
 empty. The OCRia-nano path also refuses another platform than macOS arm64 and an empty or relative
 ``LITEPARSE_MODEL_DIR``. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
-``$HOME/.cache/liteparse/models``), handed to liteparse, both for parsing and for the check that the
-package liteparse lists there is ocria-nano 1.0.0 with exactly the sixteen files pinned below, each
-matching its size and SHA-256; a package folder that holds anything but regular files and
-folders (a FIFO, a link) is refused before liteparse lists it. An OCR failure that liteparse
-reports only on native stderr (file descriptor 2 is captured during the parse) refuses the run, and so do pages the request did not
-name or did not get; the parser is always handed ``max_pages``. ``--ocr-backend none`` needs no
-model. ``pull`` refuses the platform, variable and directory cases before it calls liteparse's
+``$HOME/.cache/liteparse/models``), whose package is checked before liteparse is asked: only
+folders and regular files, exactly the sixteen files pinned below, each read only when its size
+matches its pin and then matching its SHA-256. A parse has liteparse list and load a private copy
+made from those checked bytes (ocria-nano 1.0.0, complete), removed afterwards, also after a
+refusal. An OCR failure that liteparse reports only on native stderr (file descriptor 2 is
+captured during the parse) refuses the run, and so do pages the request did not name or did not
+get; the parser is always handed ``max_pages``. ``--ocr-backend none`` needs no model. ``pull``
+refuses the platform, variable and directory cases before it calls liteparse's
 pull, calls it for ``ocria-nano@1.0.0`` with a staging folder inside the model directory set as
 liteparse's, no ``HF_TOKEN`` and ``HF_HOME`` naming an empty directory, and moves the package into
 place only after its pins pass there (a refused download leaves no folder behind); an occupied
 package folder is checked instead and left in place, without that call. A PDF or manifest that is
 not a regular file (a FIFO is refused without waiting) or does not start with ``%PDF-`` is refused
-before a parser exists, and another liteparse
-release than 2.21.4 (or one without metadata, or one imported from outside its distribution)
-exits 2 before either command acts. A refusal exits 1 with nothing on stdout.
+before a parser exists. liteparse is imported only when the package Python would import is the
+installed 2.21.4 distribution's own (read before any of its code runs): another release, one
+without metadata, a checkout that shadows it or one that fails to import exits 2 before either
+command acts. A refusal exits 1 with nothing on stdout.
 
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
@@ -75,6 +79,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import platform
@@ -83,13 +88,13 @@ import stat
 import sys
 import tempfile
 import unicodedata
+from contextlib import nullcontext
 from importlib import metadata
 from pathlib import Path
 
-try:
-    from liteparse import LiteParse, ParseError, models
-except ImportError:  # deliberately absent from every environment of the pilot
-    LiteParse = ParseError = models = None
+# Bound by _load_liteparse() in main(), once the package's origin and version are checked (the
+# tests replace them with stand-ins); liteparse is in no environment of the pilot.
+LiteParse = ParseError = models = None
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -506,47 +511,76 @@ def check_runtime_environment() -> Path:
     return folder
 
 
-def _plain_entries(package: Path) -> None:
-    """Refuse a package folder that holds anything but folders and regular files (a FIFO, a link,
-    a device): liteparse's models.list() reads its manifest.json unchecked, and a FIFO would make
-    it wait."""
-
-    if not package.is_dir():
-        return
+def _package_files(package: Path) -> list[str]:
+    """The relative paths of the regular files in a package folder, refused when it holds anything
+    but folders and regular files (a FIFO, a link, a device): liteparse's models.list() reads its
+    manifest.json unchecked, and a FIFO would make it wait."""
 
     def unreadable(exc: OSError) -> None:
         raise Refused(f"{exc.filename}: {exc.strerror}") from exc
 
-    for top, folders, files in os.walk(package, onerror=unreadable):  # follows no link
-        for name in folders + files:
+    files = []
+    for top, folders, names in os.walk(package, onerror=unreadable):  # follows no link
+        for name in folders + names:
             path = Path(top, name)
             try:
                 mode = path.lstat().st_mode
             except OSError as exc:
                 raise Refused(f"{path}: {exc.strerror}") from exc
-            if not (stat.S_ISREG(mode) or stat.S_ISDIR(mode)):
+            if stat.S_ISREG(mode):
+                files.append(path.relative_to(package).as_posix())
+            elif not stat.S_ISDIR(mode):
                 raise Refused(
                     f"{path}: not a regular file or folder; {MODEL} in {package} does not match"
                     " its pins"
                 )
+    return sorted(files)
 
 
-def installed_model(folder: Path) -> dict:
-    """The ocria-nano package liteparse lists in ``folder``, refused unless it lies there and is
-    version 1.0.0 with exactly the pinned files, each matching its pinned size and SHA-256. Its
-    folder is checked for entries other than regular files and folders before liteparse lists it."""
+def _hash_pinned(path: Path, size: int, copy: Path | None) -> tuple[int, str | None]:
+    """Size and SHA-256 of a regular file, read only when its size is the pinned one (opened
+    without waiting, read in chunks, never past one byte more than the pin); with ``copy``, the
+    bytes read are written there too."""
 
-    _plain_entries(folder / MODEL)
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode):
+            raise Refused(f"{path}: not a regular file or folder; {MODEL} does not match its pins")
+        if info.st_size != size:
+            return info.st_size, None
+        digest = hashlib.sha256()
+        read = 0
+        with os.fdopen(fd, "rb") as handle:
+            fd = -1  # the handle closes it
+            if copy is not None:
+                copy.parent.mkdir(parents=True, exist_ok=True)
+            with copy.open("xb") if copy is not None else nullcontext() as sink:
+                while chunk := handle.read(min(1 << 20, size + 1 - read)):
+                    digest.update(chunk)
+                    read += len(chunk)
+                    if sink is not None:
+                        sink.write(chunk)
+        return read, digest.hexdigest()
+    finally:
+        if fd >= 0:
+            os.close(fd)
+
+
+def _listed(where: Path) -> object:
+    """The ocria-nano package liteparse lists while LITEPARSE_MODEL_DIR names ``where``, refused
+    unless it lies in ``where``, is complete and is version 1.0.0."""
+
     found = [entry for entry in models.list() if entry.name == MODEL]
     if not found:
         raise Refused(
-            f"{MODEL} is not installed in {folder}; install it once with: {RUN}"
+            f"{MODEL} is not installed in {where}; install it once with: {RUN}"
             " pull. No fallback: no other OCR engine runs instead"
         )
     entry = found[0]
-    if Path(entry.path) != folder / MODEL:
+    if Path(entry.path) != where / MODEL:
         raise Refused(
-            f"liteparse lists {MODEL} in {entry.path}, not in {folder / MODEL}, the folder this"
+            f"liteparse lists {MODEL} in {entry.path}, not in {where / MODEL}, the folder this"
             " run resolved and checks"
         )
     if not entry.complete:
@@ -556,12 +590,21 @@ def installed_model(folder: Path) -> dict:
             f"{MODEL} {entry.version} is installed; the asset pins are for"
             f" {MODEL_VERSION}"
         )
-    package = Path(entry.path)
-    present = {
-        path.relative_to(package).as_posix(): path
-        for path in package.rglob("*")
-        if path.is_file()
-    }
+    return entry
+
+
+def installed_model(folder: Path, copy_to: Path | None = None) -> dict:
+    """The ocria-nano package in ``folder``, checked file by file before liteparse is asked about
+    it: only folders and regular files, exactly the pinned names, each read only when its size is
+    the pinned one and hashed in chunks. With ``copy_to``, the checked bytes are copied there as
+    they are read, and liteparse lists the copy (LITEPARSE_MODEL_DIR is set to it; the caller
+    restores it). Refused unless liteparse then lists the package where it was checked, complete
+    and at version 1.0.0."""
+
+    package = folder / MODEL
+    if not os.path.lexists(package):
+        _listed(folder)  # refuses: not installed there, or listed elsewhere
+    present = _package_files(package)
     missing, extra = (
         sorted(set(PACKAGE) - set(present)),
         sorted(set(present) - set(PACKAGE)),
@@ -573,14 +616,21 @@ def installed_model(folder: Path) -> dict:
         )
     files = []
     for name in sorted(PACKAGE):
-        data = present[name].read_bytes()
         size, digest = PACKAGE[name]
-        if len(data) != size or _sha256(data) != digest:
+        copy = copy_to / MODEL / name if copy_to is not None else None
+        try:
+            found, sha = _hash_pinned(package / name, size, copy)
+        except OSError as exc:
+            raise Refused(f"{package / name}: {exc.strerror}") from exc
+        if found != size or sha != digest:
             raise Refused(
-                f"{MODEL} file {name}: {len(data)} bytes, SHA-256 {_sha256(data)};"
+                f"{MODEL} file {name}: {found} bytes, SHA-256 {sha or 'not read'};"
                 f" its pin is {size} bytes, {digest}"
             )
         files.append({"file": name, "bytes": size, "sha256": digest})
+    if copy_to is not None:
+        os.environ["LITEPARSE_MODEL_DIR"] = str(copy_to)
+    entry = _listed(copy_to or folder)
     # only what was checked on disk and in the environment, never which runtime was loaded
     return {
         "name": entry.name,
@@ -589,6 +639,7 @@ def installed_model(folder: Path) -> dict:
         "path": str(package),
         "complete": entry.complete,
         "assets_match_pins": True,
+        "private_copy": copy_to is not None,
         "environment": {"refused_if_set": CHECKED_VARIABLES, "set": []},
         "files": files,
     }
@@ -734,12 +785,29 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
 
 
 def parse(args: argparse.Namespace) -> dict:
-    """Parse the requested pages with the requested backend, or refuse."""
+    """Parse the requested pages with the requested backend, or refuse. On the OCRia-nano path
+    liteparse lists and loads a private copy of the model package, made from the bytes that passed
+    the pins and removed after the parse, so OCR uses what was checked."""
 
     check_variables()
     folder = check_runtime_environment() if args.ocr_backend == MODEL else None
     source, content = pdf_input(args)
-    model = installed_model(folder) if folder is not None else None
+    if folder is None:
+        return _parse(args, source, content, None)
+    try:
+        private = Path(tempfile.mkdtemp(prefix="liteparse_ocr-model-"))
+    except OSError as exc:
+        raise Refused(f"no private folder for the model copy: {exc.strerror}") from exc
+    try:
+        return _parse(args, source, content, installed_model(folder, copy_to=private))
+    finally:
+        os.environ["LITEPARSE_MODEL_DIR"] = str(folder)
+        shutil.rmtree(private, ignore_errors=True)
+
+
+def _parse(args: argparse.Namespace, source: dict, content: bytes, model: dict | None) -> dict:
+    """The parse itself, with the model package (if any) already checked."""
+
     parser = LiteParse(**options(args.ocr_backend, args.pages))
     config = resolved_config(parser)
     backend = config.ocr_backend if config.ocr_enabled else "none"
@@ -881,23 +949,57 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _wrong_release(found: str) -> str:
+    return (
+        f"liteparse_ocr was checked against liteparse {PIN} only, and {found} is installed;"
+        f" nothing was run. Run it with that release:\n  {RUN} ..."
+    )
+
+
+def _load_liteparse() -> str | None:
+    """Import liteparse, and bind its names, only when the package Python would import is the
+    installed liteparse 2.21.4 distribution's own: its origin and version are read before any of
+    its code runs (a checkout on PYTHONPATH can shadow the distribution). Returns the refusal
+    otherwise; an import that fails in any way is one."""
+
+    global LiteParse, ParseError, models
+    try:
+        spec = importlib.util.find_spec("liteparse")
+    except (ImportError, ValueError):
+        spec = None
+    if spec is None or spec.origin is None:
+        return REFUSAL
+    try:
+        dist = metadata.distribution("liteparse")
+    except metadata.PackageNotFoundError:
+        return _wrong_release("a release without metadata")
+    own = Path(dist.locate_file("liteparse/__init__.py")).resolve()
+    if Path(spec.origin).resolve() != own:
+        return _wrong_release(f"{dist.version} from outside its distribution ({spec.origin})")
+    if dist.version != PIN:
+        return _wrong_release(dist.version)
+    try:
+        from liteparse import LiteParse, ParseError, models  # noqa: PLC0415 - only once checked
+    except Exception as exc:  # noqa: BLE001 - an import that fails in any way leaves no liteparse
+        return _wrong_release(f"{PIN} that fails to import ({type(exc).__name__}: {exc})")
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run one command: 0 done, 1 refused, 2 without liteparse 2.21.4."""
 
     args = _parser().parse_args(argv)
     if LiteParse is None or models is None:
-        print(REFUSAL, file=sys.stderr)
-        return 2
+        refusal = _load_liteparse()
+        if refusal is not None:
+            print(refusal, file=sys.stderr)
+            return 2
     try:
         installed = liteparse_version()
     except metadata.PackageNotFoundError:
         installed = "a release without metadata"
     if installed != PIN:
-        print(
-            f"liteparse_ocr was checked against liteparse {PIN} only, and {installed} is"
-            f" installed; nothing was run. Run it with that release:\n  {RUN} {args.command}",
-            file=sys.stderr,
-        )
+        print(_wrong_release(installed), file=sys.stderr)
         return 2
     try:
         report = pull() if args.command == "pull" else parse(args)

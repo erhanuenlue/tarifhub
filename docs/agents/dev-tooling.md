@@ -135,9 +135,11 @@ ingestion PostgreSQL legs need network.
   the pilot never imports it, its offline tests replace liteparse at the import seam, and liteparse
   is in no lockfile, service environment or image. It runs in an ephemeral environment with an
   exact pin, `uv run --no-project --with liteparse==2.21.4 python tools/commentary_rag/liteparse_ocr.py`
-  (the official Python package of `run-llama/liteparse`, Apache-2.0, checked on 2026-11-28), and
-  with no other release: another one, one without metadata, or one imported from outside its
-  installed distribution (a checkout on `PYTHONPATH`, say) stops both commands (exit 2).
+  (the official Python package of `run-llama/liteparse`, Apache-2.0, checked on 2026-11-28).
+  liteparse is imported only when the package Python would import is that distribution's own, at
+  that version, which the tool reads before any of liteparse's code runs: another release, one
+  without metadata, a checkout on `PYTHONPATH` that shadows it, or an import that fails stops both
+  commands (exit 2). The wheel's own files are not checked.
 - **Output:** the report goes to stdout only, as ASCII-only JSON bytes (every other character as a
   JSON escape) written past Python's text layer, so they read as UTF-8 whatever encoding stdout is
   set to (the locale or `PYTHONIOENCODING`); the tool has no output option. Write each report into
@@ -157,12 +159,15 @@ ingestion PostgreSQL legs need network.
   liteparse 2.21.4 returned 1,000 pages of a generated 1,005-page PDF parsed without `--pages`
   (OCR off, 2026-11-28; observed, not a test), which the tool refuses as incomplete.
 - **Temporary files:** besides the report on stdout, `parse` writes one temporary file with either
-  backend: liteparse's native stderr (file descriptor 2) goes into a file from Python's
+  backend (and, with OCRia-nano-1, the model copy below): liteparse's native stderr (file descriptor 2) goes into a file from Python's
   `tempfile.TemporaryFile` in the system temporary directory while the parser runs (on macOS and
   Linux it keeps no name in the directory, on Windows it does until it is closed) and is then
   passed on to stderr; it is gone when the parse ends. Python may first write and remove a small
   probe file there to check that the directory is writable. So a parse needs a writable temporary
-  directory. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse
+  directory. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
+  private folder from `tempfile.mkdtemp`, which liteparse lists and loads, and removes it when the
+  parse ends; a process of the same account that changes that copy during the parse is not
+  detected. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse
   install the model files into a staging folder inside the model directory (`.liteparse_ocr-pull-*`),
   removed when `pull` finishes or is refused. Temporary files of liteparse's own native code
   are not checked here.
@@ -182,13 +187,15 @@ ingestion PostgreSQL legs need network.
   missing model is mentioned. The tool then resolves one absolute model directory,
   `LITEPARSE_MODEL_DIR` (refused when empty or relative) or else `$HOME/.cache/liteparse/models`
   (refused without an absolute `HOME`), and writes it back to `LITEPARSE_MODEL_DIR`, so that
-  liteparse lists that folder and parses with it set; a package liteparse lists elsewhere is
+  liteparse lists that folder (a parse then points it at the private copy described under Temporary
+  files); a package liteparse lists elsewhere is
   refused. The package must be ocria-nano 1.0.0 with exactly the sixteen pinned files, each matching
   its bytes and SHA-256: a missing or incomplete package, another version, or a changed, missing or
-  additional file (a stray `.DS_Store` counts) is refused. Before liteparse lists the package, any
-  entry in its folder that is not a regular file or folder (a FIFO, a link) is refused, since
-  liteparse 2.21.4 reads `manifest.json` there without checking what it is (read in its
-  `models.rs`, not run).
+  additional file (a stray `.DS_Store` counts) is refused. The tool checks the package itself
+  before liteparse lists it: any entry in its folder that is not a regular file or folder (a FIFO,
+  a link) is refused, and each pinned file is read only when its size matches the pin, then hashed
+  in chunks, since liteparse 2.21.4 reads `manifest.json` there without checking what it is (read
+  in its `models.rs`, not run).
 - **Asset pins:** the sixteen files of ocria-nano 1.0.0 as installed on macOS arm64, checked on
   2026-11-28: the model files equal liteparse's release pins and Hugging Face's files at revision
   v1.0.0, the ONNX Runtime 1.31.1 library liteparse's NuGet pin, `LICENSE` Hugging Face's file
@@ -221,7 +228,8 @@ ingestion PostgreSQL legs need network.
   NFD is found on any file system, case must match, and names that differ only in normalisation are
   refused. Every PDF and manifest, a `--pdf` file too, must be a regular file (a FIFO is refused
   without waiting for a writer), and a PDF must start with `%PDF-`: liteparse converts other formats and numbers the pages of the conversion (an image
-  became a one-page document on 2026-11-28; observed, not a test). A manifest that cannot be read
+  became a one-page document on 2026-11-28; observed, not a test); both are read whole, with no size
+  limit. A manifest that cannot be read
   (one nested too
   deeply for the JSON parser included), has neither a `sources` nor an `editions` list (a section
   that is not a list counts), or names a commentary path no file system can take (an embedded NUL)

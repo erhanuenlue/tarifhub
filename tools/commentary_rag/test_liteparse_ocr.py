@@ -85,8 +85,7 @@ class FakeModels:
         self.seen_dirs.append(here)
         listed = []
         for entry in self.installed:
-            moved = here and (Path(here) / entry.name).is_dir()
-            if moved and not Path(entry.path).exists():
+            if here and (Path(here) / entry.name).is_dir():  # a package in the model directory
                 entry = SimpleNamespace(**{**vars(entry), "path": str(Path(here) / entry.name)})
             listed.append(entry)
         return listed
@@ -117,6 +116,7 @@ class Library:
         self.error: Exception | None = None
         self.native_stderr = b""  # what the native parse writes to file descriptor 2
         self.parse_dirs: list[str | None] = []  # LITEPARSE_MODEL_DIR when parse() ran
+        self.parse_files: list = []  # the files in that folder when parse() ran
         library = self
 
         class Parser:
@@ -149,7 +149,17 @@ class Library:
             def parse(self, data: bytes) -> SimpleNamespace:
                 """Return the test's pages, or raise the test's error."""
                 self.parsed.append(data)
-                library.parse_dirs.append(os.environ.get("LITEPARSE_MODEL_DIR"))
+                here = os.environ.get("LITEPARSE_MODEL_DIR")
+                library.parse_dirs.append(here)
+                library.parse_files.append(
+                    sorted(
+                        p.relative_to(here).as_posix()
+                        for p in Path(here).rglob("*")
+                        if p.is_file()
+                    )
+                    if here and Path(here).is_dir()
+                    else None
+                )
                 if library.native_stderr:
                     os.write(2, library.native_stderr)
                 if library.error is not None:
@@ -1014,8 +1024,10 @@ def test_without_a_model_dir_the_default_under_home_is_used_and_handed_to_litepa
     lib.models.installed = [package(tmp_path, base=default)]
     assert nano(a_pdf(tmp_path), "--pages", "3") == 0
     assert json.loads(capsys.readouterr().out)["model"]["directory"] == str(default)
-    assert lib.models.seen_dirs == [str(default)]  # liteparse listed this very folder
-    assert lib.parse_dirs == [str(default)]  # and parsed with it set
+    # liteparse listed and parsed with one folder set: the private copy made from this one
+    assert lib.models.seen_dirs == lib.parse_dirs
+    assert lib.parse_dirs[0] != str(default)
+    assert lib.parse_files == [[f"{NANO}/det.onnx", f"{NANO}/runtime/libonnxruntime.dylib"]]
 
 
 def test_without_a_model_dir_or_home_the_ocr_path_is_refused(
@@ -1856,3 +1868,84 @@ def test_a_package_entry_that_is_not_a_regular_file_is_refused_before_listing(
     assert "not a regular file or folder" in err
     assert lib.models.seen_dirs == []  # liteparse was not asked to list it
     assert lib.built == []
+
+
+# Review round 15, P2: liteparse lists and loads a private copy of the model package, made from the
+# bytes that passed the pins and removed after the parse, so OCR uses what was checked.
+
+
+def test_the_ocr_parse_uses_a_private_copy_of_the_checked_package(lib, tmp_path, capsys) -> None:
+    lib.models.installed = [package(tmp_path)]
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 0
+    private = Path(lib.parse_dirs[0])
+    assert private != tmp_path / "models"
+    assert lib.models.seen_dirs == [str(private)]  # liteparse listed the copy
+    assert lib.parse_files == [[f"{NANO}/det.onnx", f"{NANO}/runtime/libonnxruntime.dylib"]]
+    assert not private.exists()  # removed after the parse
+    model = json.loads(capsys.readouterr().out)["model"]
+    assert model["directory"] == str(tmp_path / "models")
+    assert model["private_copy"] is True
+
+
+def test_the_private_copy_is_removed_after_a_refused_parse(lib, tmp_path) -> None:
+    lib.models.installed = [package(tmp_path)]
+    lib.native_stderr = b"[ocr] failed for page 3: synthetic\n"
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 1
+    assert not Path(lib.parse_dirs[0]).exists()
+
+
+# Review round 15, P3: an asset whose size differs from its pin is refused before it is read and
+# before liteparse lists the package.
+
+
+def test_an_asset_whose_size_differs_from_its_pin_is_refused_before_listing(
+    lib, tmp_path, capsys
+) -> None:
+    entry = package(tmp_path)
+    (Path(entry.path) / "det.onnx").write_bytes(b"detector+")  # 9 bytes, its pin is 8
+    lib.models.installed = [entry]
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "det.onnx: 9 bytes" in err
+    assert lib.models.seen_dirs == []
+
+
+# Review round 15, P3: liteparse is imported only after the package Python would import is found
+# to be the installed 2.21.4 distribution's own, and an import that fails in any way exits 2.
+
+
+def without_liteparse(monkeypatch, *paths: Path) -> None:
+    for path in paths:
+        monkeypatch.syspath_prepend(str(path))
+    monkeypatch.delitem(sys.modules, "liteparse", raising=False)
+    monkeypatch.setattr(liteparse_ocr, "LiteParse", None)
+    monkeypatch.setattr(liteparse_ocr, "models", None)
+
+
+def test_a_shadowing_checkout_is_refused_before_it_is_imported(
+    tmp_path, monkeypatch, capsys
+) -> None:
+    site = installed_site(tmp_path)
+    checkout = tmp_path / "checkout"
+    (checkout / "liteparse").mkdir(parents=True)
+    ran = tmp_path / "the checkout ran"
+    (checkout / "liteparse" / "__init__.py").write_text(
+        f"open({str(ran)!r}, 'w').close()\n", encoding="utf-8"
+    )
+    without_liteparse(monkeypatch, site, checkout)  # the checkout first, as PYTHONPATH puts it
+    assert run("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none") == 2
+    assert "outside its distribution" in capsys.readouterr().err
+    assert not ran.exists()  # none of its code ran
+
+
+def test_a_liteparse_that_fails_to_import_exits_2(tmp_path, monkeypatch, capsys) -> None:
+    site = installed_site(tmp_path)
+    (site / "liteparse" / "__init__.py").write_text(
+        "raise RuntimeError('initialisation failed')\n", encoding="utf-8"
+    )
+    without_liteparse(monkeypatch, site)
+    assert run("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none") == 2
+    err = capsys.readouterr().err
+    assert "RuntimeError" in err
+    assert "liteparse==2.21.4" in err

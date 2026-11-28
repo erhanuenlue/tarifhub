@@ -143,7 +143,9 @@ observation on this set, not an accuracy figure.
   read as UTF-8 whatever encoding stdout is set to: each text item and block (table cells, code
   and grid lines included) with its source page, the backend the parser resolved and a per-page count of OCR items. While it
   parses, with either backend, it captures liteparse's native stderr in a temporary file and then
-  passes it on to stderr, so a parse needs a writable temporary directory. Both backends refuse a
+  passes it on to stderr, so a parse needs a writable temporary directory; with OCRia-nano-1 it
+  also works from a private copy of the checked model package (about 72 MB), removed when the parse
+  ends. Both backends refuse a
   variable named `DYLD_*`, `LD_*`, `PDFIUM_*` or `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`), or
   `ORT_DYLIB_PATH`, even empty. Only the OCRia-nano backend needs the model and its checks: macOS
   arm64, one absolute model directory, and a package matching the sixteen
