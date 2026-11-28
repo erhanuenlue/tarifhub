@@ -12,16 +12,52 @@ decisions and the .env rule are not altered by any of them.
 - Superpowers is a user-level Claude Code plugin. Its `systematic-debugging` (a failing test or
   unexpected behaviour) and `verification-before-completion` (before calling work done) fit this
   repository's way of working; they never override AGENTS.md or CLAUDE.md. Matt Pocock's skills in
-  `.claude/skills/` (locked in `skills-lock.json`) stay the repository's TDD, design, domain and
-  grilling skills; for test-first work use `tdd`.
+  `.claude/skills/` (all 39, see below) are the repository's skills for diagnosis, TDD, design,
+  domain language, review and planning; for test-first work use `tdd`.
 - `/ship-it` is `.claude/skills/ship-it/SKILL.md`, the repository's one release procedure (renamed
-  from `ship` to `tarifhub-ship` on 2026-11-24, since a user-global gstack skill is named `/ship`,
+  from `ship` to `tarifhub-ship` on 2026-11-24, since a user-global gstack skill was named `/ship`,
   and to `ship-it` on 2026-11-27). Before acting on release authority the loaded skill is checked
   against that file under the current Git root (`/ship-it source-only` reports the loaded path);
   when the loader cannot establish the source, the file is read directly and the direct-file
   fallback is named. No global, bundled or plugin shipping procedure stands in for it. The tooling
   below changes none of its steps: there is one release procedure, with the same checks,
   protection tests and merge conditions.
+
+## Matt Pocock skills (all 39, pinned)
+
+- **Install:** every skill under `skills/` of `mattpocock/skills` at commit
+  `bbadaa631c37af594e5a05c9cefacd9956136b18` (20 engineering, 7 productivity, 4 misc, 8 in-progress;
+  `skills/deprecated/` is left out), copied into `.claude/skills/` by the `skills` CLI 1.9.1 in copy
+  mode for Claude Code, with its telemetry off. `skills-lock.json` (version 2) records each skill's
+  commit and content hash. `tools/skills/sync_matt_skills.sh` is the one install method;
+  `tools/skills/verify_matt_skills.py` checks every file, byte and executable bit and every lock entry
+  against the commit's Git tree and lists the project's own skills (`cas-audit`, `cas-status`,
+  `new-source`, `ship-it`), which the sync never touches. The CLI's `install` (restore) command is not
+  used: it adds a `.agents/skills/` copy that other agents would also read.
+- **Invocation:** each skill keeps its upstream frontmatter. 24 set `disable-model-invocation`, so
+  they run only when typed (`/wayfinder`, `/triage`, `/to-tickets`, `/handoff`, `/retro`, ...); the
+  eight in-progress skills are upstream experiments and are all of this kind. The CLAUDE.md authority
+  rules apply to every skill (delegation, tracker writes, hooks, secrets, spending, release).
+- **Name collisions** (checked 2026-11-28 with `/skill-doctor` in a fresh session, which lists each
+  skill's source; `/skills` is interactive only): `code-review` is Matt's here, because a project
+  skill overrides Claude Code's bundled skill of the same name (the plugin's `code-review:code-review`
+  is namespaced and unaffected). `retro` resolves to Matt's since Erhan had gstack removed from this
+  Mac on 2026-11-28: a personal skill outranks a project skill, and gstack's personal `retro` would
+  have shadowed it (gstack's skills and the five hooks it had added to `~/.claude/settings.json` are
+  kept in `~/.claude/removed-gstack-2026-11-28/`). A new personal skill with one of these names
+  would shadow it again.
+- **Update** (one batch, then `/ship-it`):
+  1. In a clone of `mattpocock/skills`, read `git log --oneline <pinned>..<new>` and `CHANGELOG.md`:
+     skills added, removed, moved or renamed, and changed `disable-model-invocation` fields.
+  2. Read the Claude Code release notes since the last update for changes to skill discovery,
+     precedence, frontmatter or the skill listing.
+  3. Pass the new commit: `tools/skills/sync_matt_skills.sh <commit>`, then
+     `python3 tools/skills/verify_matt_skills.py <commit>` (all match), and run the sync again: no
+     diff. A skill removed upstream stays until `npx skills@1.9.1 remove <name> -a claude-code -y`;
+     the verifier names it.
+  4. For a new skill, check its name in a fresh session with `/skill-doctor` (personal, plugin and
+     bundled skills) and its authority against CLAUDE.md, then update the pinned commit in both
+     scripts, the counts in CLAUDE.md and this section.
 
 ## OpenRig (trial, pinned 0.7.21)
 
