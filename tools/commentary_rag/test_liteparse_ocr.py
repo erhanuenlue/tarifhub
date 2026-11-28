@@ -623,7 +623,7 @@ def test_a_parse_error_is_refused_with_the_librarys_message(
     assert "synthetic: ocria-nano models not found" in err
 
 
-# Review round 1, P2: the model assets must match the pins before anything is parsed.
+# The model assets must match the pins before anything is parsed.
 
 
 def test_the_pins_cover_the_sixteen_files_of_ocria_nano_1_0_0_on_macos_arm64() -> None:
@@ -717,7 +717,7 @@ def test_a_platform_without_verified_pins_is_refused(
     assert lib.built == []
 
 
-# Review round 1, P2: tables, code and grids keep their content, each with its page.
+# Tables, code and grids keep their content, each with its page.
 
 
 def test_tables_code_and_grids_keep_their_cells_and_lines_with_their_page(
@@ -778,7 +778,7 @@ def test_tables_code_and_grids_keep_their_cells_and_lines_with_their_page(
     assert {b["page"] for b in blocks} == {3}
 
 
-# Review round 1, P2: a manifest may select only a file inside --root, never a link.
+# A manifest may select only a file inside --root, never a link.
 
 
 @pytest.mark.parametrize(
@@ -841,7 +841,7 @@ def test_a_manifest_path_that_leaves_the_checkout_or_is_a_link_is_refused(
     assert lib.built == []
 
 
-# Review round 1, P2: an OCR failure that liteparse reports only on stderr fails the run.
+# An OCR failure that liteparse reports only on stderr fails the run.
 
 
 def test_an_ocr_failure_reported_only_on_native_stderr_refuses_the_run(
@@ -875,7 +875,7 @@ def test_a_page_without_ocr_text_and_without_a_failure_is_reported(
     assert "[liteparse] ocr: 10.5ms" in err
 
 
-# Review round 1, P3: an unreadable or malformed manifest is an input refusal naming it.
+# An unreadable or malformed manifest is an input refusal naming it.
 
 
 @pytest.mark.parametrize(
@@ -907,7 +907,7 @@ def test_an_unreadable_or_malformed_manifest_is_refused_by_name(
     assert lib.built == []
 
 
-# Review round 2, P3: a manifest without either section, or with a path no file system can
+# A manifest without either section, or with a path no file system can
 # take, is refused by name.
 
 
@@ -978,7 +978,7 @@ def test_a_manifest_path_with_an_embedded_nul_is_refused_by_name(
     assert lib.built == []
 
 
-# Review round 3: there is no output option; the report goes to stdout only.
+# There is no output option; the report goes to stdout only.
 
 
 def test_out_is_no_longer_an_option(lib, tmp_path, capsys) -> None:
@@ -991,7 +991,7 @@ def test_out_is_no_longer_an_option(lib, tmp_path, capsys) -> None:
     assert lib.built == []
 
 
-# Review round 3: any DYLD_* or LD_* variable, or ORT_DYLIB_PATH, set even empty, is refused.
+# Any DYLD_* or LD_* variable, or ORT_DYLIB_PATH, set even empty, is refused.
 
 
 @pytest.mark.parametrize(
@@ -1008,7 +1008,7 @@ def test_a_runtime_or_loader_variable_is_refused_by_its_prefix_even_when_empty(
     assert lib.built == []
 
 
-# Review round 3: one absolute model directory, resolved first, used by the checks and liteparse.
+# One absolute model directory, resolved first, used by the checks and liteparse.
 
 
 @pytest.mark.parametrize("value", ["", "models", "./models"])
@@ -1096,7 +1096,7 @@ def test_an_unsupported_platform_is_refused_before_a_missing_model_is_mentioned(
     assert "pull" not in err
 
 
-# Review round 3: pull refuses before downloading what it could not verify, then checks the pins.
+# pull refuses before downloading what it could not verify, then checks the pins.
 
 
 @pytest.mark.parametrize(
@@ -1162,7 +1162,7 @@ def test_pull_checks_the_pins_after_the_download(lib, tmp_path, capsys) -> None:
     assert "det.onnx" in err
 
 
-# Review round 3: a manifest section that is not a list is refused by name.
+# A manifest section that is not a list is refused by name.
 
 
 @pytest.mark.parametrize(
@@ -1204,7 +1204,7 @@ def test_a_manifest_section_that_is_not_a_list_is_refused_by_name(
     assert lib.built == []
 
 
-# Review round 4, P3: a manifest with both sections has both validated, so a valid sources
+# A manifest with both sections has both validated, so a valid sources
 # section cannot hide a malformed editions section; sources keeps its precedence.
 
 SOURCE = {
@@ -1307,7 +1307,7 @@ def test_with_both_sections_valid_the_pdf_still_comes_from_sources(
     assert lib.built[0].parsed == [PDF]
 
 
-# Review round 4, P3: the report does not depend on the stdout encoding. Checked at the command
+# The report does not depend on the stdout encoding. Checked at the command
 # line: the script runs in a child process, its stdout redirected into a file, against a
 # stand-in liteparse package on PYTHONPATH (with its distribution metadata, which the version
 # lookup reads).
@@ -1440,7 +1440,7 @@ def test_a_manifest_nested_past_the_json_parser_is_refused_by_name(
     assert lib.built == []
 
 
-# Review round 10, P2: two pinned commentaries share an effective date (2023-01-01 in
+# Two pinned commentaries share an effective date (2023-01-01 in
 # bag-al-commentaries-2021-2023.json), so --source-id selects one by its manifest source_id.
 
 OTHER = b"%PDF-1.7\n% a second synthetic commentary of the same date\n"
@@ -1542,7 +1542,8 @@ def test_a_source_id_keeps_the_manifest_hash_check(lib, tmp_path, capsys) -> Non
 
 
 def test_the_committed_commentary_manifest_tells_its_2023_01_01_sources_apart() -> None:
-    """The finding's case, read from the committed manifest (its PDFs are git-ignored)."""
+    """Two sources that share 2023-01-01, read from the committed manifest (its PDFs are
+    git-ignored)."""
     manifest = (
         liteparse_ocr.REPO / "data" / "manifests" / "bag-al-commentaries-2021-2023.json"
     )
@@ -1555,7 +1556,7 @@ def test_the_committed_commentary_manifest_tells_its_2023_01_01_sources_apart() 
     assert len({doc["path"] for doc in shared}) == 2
 
 
-# Review round 10, P3: liteparse 2.21.4 returns at most 1,000 pages when no target pages are set
+# liteparse 2.21.4 returns at most 1,000 pages when no target pages are set
 # and max_pages is left at its default (seen on 2026-11-28, not a test), so max_pages is set.
 
 
@@ -1568,7 +1569,7 @@ def test_the_library_page_cap_is_set_with_or_without_pages(lib, tmp_path, pages)
     assert lib.built[0].options["max_pages"] == sys.maxsize
 
 
-# Review round 11, P2: only PDF bytes reach liteparse. It converts other formats (an image became a
+# Only PDF bytes reach liteparse. It converts other formats (an image became a
 # one-page document on 2026-11-28, not a test) and would number the converted pages.
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
@@ -1603,7 +1604,7 @@ def test_a_manifest_that_pins_bytes_that_are_not_a_pdf_is_refused(
     assert lib.built == []
 
 
-# Review round 11, P3: the tool runs with the liteparse release it was checked against, or not at
+# The tool runs with the liteparse release it was checked against, or not at
 # all: another release, or one whose version cannot be read, stops both commands before they act.
 
 
@@ -1636,7 +1637,7 @@ def test_another_liteparse_release_is_refused_before_either_command(
     assert lib.built == []
 
 
-# Review round 12, P2: liteparse's pull removes an installed package before it moves the new one
+# liteparse's pull removes an installed package before it moves the new one
 # into place, and a fallback runtime it downloads would fail the pins (models.rs at python-v2.21.4,
 # read in source), so pull checks an installed package and leaves it in place.
 
@@ -1669,7 +1670,7 @@ def test_pull_leaves_an_occupied_model_folder_in_place(lib, tmp_path, capsys, ca
         assert (folder / "det.onnx").read_bytes() == b"detectoR"
 
 
-# Review round 12, P2: the PDF engine and liteparse's own settings come into play on both
+# The PDF engine and liteparse's own settings come into play on both
 # backends, so both refuse a variable named DYLD_*, LD_*, PDFIUM_* or LITEPARSE_* (but the model
 # directory), or ORT_DYLIB_PATH, even empty.
 
@@ -1706,7 +1707,7 @@ def test_an_engine_or_liteparse_variable_is_refused_on_both_backends(
     assert lib.built == []
 
 
-# Review round 12, P3: the input must be a regular file, checked before it is read: a FIFO would
+# The input must be a regular file, checked before it is read: a FIFO would
 # wait for a writer (so this test runs the script as a child process with a time limit).
 
 
@@ -1728,7 +1729,7 @@ def test_a_folder_is_refused_as_input(lib, tmp_path, capsys) -> None:
     assert lib.built == []
 
 
-# Review round 13, P2: pull downloads into a folder of its own inside the model directory and moves
+# pull downloads into a folder of its own inside the model directory and moves
 # the package into place only after its pins pass, so a download the pins refuse (liteparse's
 # GitHub fallback runtime, say) never reaches the model directory.
 
@@ -1760,7 +1761,7 @@ def test_a_download_that_passes_its_pins_is_moved_into_place(lib, tmp_path, caps
     assert model["path"] == str(tmp_path / "models" / NANO)
 
 
-# Review round 13, P2: a manifest path is matched on disk component by component by its Unicode
+# A manifest path is matched on disk component by component by its Unicode
 # NFC form, as the corpus loader does (ADR-021): macOS can save a name in NFD, which a byte-exact
 # file system (Linux) does not match, and names that differ only in normalisation are refused.
 
@@ -1800,7 +1801,7 @@ def test_an_edition_saved_under_an_nfd_name_is_read(lib, tmp_path, capsys) -> No
     assert lib.built[0].parsed == [PDF]
 
 
-# Review round 13, P3: a manifest is read like a PDF, from a regular file opened without waiting.
+# A manifest is read like a PDF, from a regular file opened without waiting.
 
 
 def test_a_manifest_that_is_a_fifo_is_refused_without_waiting(tmp_path) -> None:
@@ -1813,7 +1814,7 @@ def test_a_manifest_that_is_a_fifo_is_refused_without_waiting(tmp_path) -> None:
     assert b"not a regular file" in done.stderr
 
 
-# Review round 14, P3: the version is read for the liteparse actually imported; a checkout on
+# The version is read for the liteparse actually imported; a checkout on
 # PYTHONPATH that shadows the installed distribution gives no version, so the check refuses it.
 
 
@@ -1850,7 +1851,7 @@ def test_the_version_is_read_for_the_liteparse_actually_imported(
         assert "outside its distribution" in version
 
 
-# Review round 14, P3: liteparse's models.list() opens a package's manifest.json without checking
+# liteparse's models.list() opens a package's manifest.json without checking
 # what it is (a FIFO would make it wait), so a package folder holding anything but regular files
 # and folders is refused before liteparse lists it.
 
@@ -1874,7 +1875,7 @@ def test_a_package_entry_that_is_not_a_regular_file_is_refused_before_listing(
     assert lib.built == []
 
 
-# Review round 15, P2: liteparse lists and loads a private copy of the model package, made from the
+# liteparse lists and loads a private copy of the model package, made from the
 # bytes that passed the pins and removed after the parse, so OCR uses what was checked.
 
 
@@ -1898,7 +1899,7 @@ def test_the_private_copy_is_removed_after_a_refused_parse(lib, tmp_path) -> Non
     assert not Path(lib.parse_dirs[0]).exists()
 
 
-# Review round 15, P3: an asset whose size differs from its pin is refused before it is read and
+# An asset whose size differs from its pin is refused before it is read and
 # before liteparse lists the package.
 
 
@@ -1915,7 +1916,7 @@ def test_an_asset_whose_size_differs_from_its_pin_is_refused_before_listing(
     assert lib.models.seen_dirs == []
 
 
-# Review round 15, P3: liteparse is imported only after the package Python would import is found
+# liteparse is imported only after the package Python would import is found
 # to be the installed 2.21.4 distribution's own, and an import that fails in any way exits 2.
 
 
@@ -1957,7 +1958,7 @@ def test_a_liteparse_that_fails_to_import_exits_2(tmp_path, monkeypatch, capsys)
     assert "liteparse==2.21.4" in err
 
 
-# Review round 16, P2: Python loads liteparse's submodules from the folder it imports the package
+# Python loads liteparse's submodules from the folder it imports the package
 # from, so that folder, not only its initialiser, must be the distribution's own.
 
 
@@ -1973,7 +1974,7 @@ def test_a_checkout_whose_initialiser_links_to_the_distribution_is_refused(
     assert "outside its distribution" in capsys.readouterr().err
 
 
-# Review round 16, P3: a manifest path is opened from --root one component at a time and no
+# A manifest path is opened from --root one component at a time and no
 # component may be a link, so no link introduced after a check can lead outside --root.
 
 
@@ -1998,7 +1999,7 @@ def test_a_manifest_path_through_a_linked_folder_is_refused_even_inside_root(
     assert lib.built == []
 
 
-# Review round 16, P3: the report gives the selected manifest entry's source ID, also for --edition.
+# The report gives the selected manifest entry's source ID, also for --edition.
 
 
 def test_an_edition_reports_its_manifest_entrys_source_id(lib, tmp_path, capsys) -> None:
@@ -2021,7 +2022,7 @@ def test_an_edition_reports_its_manifest_entrys_source_id(lib, tmp_path, capsys)
     assert json.loads(capsys.readouterr().out)["source"]["source_id"] == "only"
 
 
-# Review round 16, P3: a capture of liteparse's native stderr that cannot be set up is a refusal,
+# A capture of liteparse's native stderr that cannot be set up is a refusal,
 # with no descriptor left open.
 
 
@@ -2041,7 +2042,7 @@ def test_a_failed_stderr_capture_setup_is_a_refusal_without_a_leaked_descriptor(
     assert "No space left on device" in err
 
 
-# Review round 17, P3: with no stderr stream (file descriptor 2 closed), diagnostics go nowhere,
+# With no stderr stream (file descriptor 2 closed), diagnostics go nowhere,
 # never to stdout, which holds the report only.
 
 
@@ -2060,7 +2061,7 @@ def test_without_a_stderr_stream_no_diagnostic_reaches_stdout(
         assert json.loads(capsys.readouterr().out)["model"]["name"] == NANO
 
 
-# Review round 18, P2: a closed file descriptor 2 is bound to the null device before anything runs,
+# A closed file descriptor 2 is bound to the null device before anything runs,
 # so neither argparse nor liteparse's runtime takes it and no diagnostic reaches stdout; with
 # stdout closed there is nowhere for the report, and nothing runs.
 
@@ -2085,7 +2086,7 @@ def test_with_stdout_closed_nothing_runs(tmp_path) -> None:
     assert b"no stdout" in done.stderr
 
 
-# Review round 18, P3: every value the report repeats is valid JSON: a source ID must be a string
+# Every value the report repeats is valid JSON: a source ID must be a string
 # when given, and a report value JSON cannot carry (NaN, infinity) refuses the run.
 
 
@@ -2117,7 +2118,7 @@ def test_a_report_value_json_cannot_carry_is_refused(lib, tmp_path, capsys) -> N
     assert "JSON" in err
 
 
-# Review round 19, P3: a document with no pages is refused, not reported as parsed; argparse
+# A document with no pages is refused, not reported as parsed; argparse
 # always has a stderr stream; and a manifest key that is present must have its type.
 
 
@@ -2162,7 +2163,7 @@ def test_an_explicit_null_source_id_is_refused_by_name(lib, tmp_path, capsys) ->
     assert "null-id-manifest.json" in err
 
 
-# Review round 20, P2: the variables are checked before liteparse (a native extension) is imported,
+# The variables are checked before liteparse (a native extension) is imported,
 # so none of them is in force while its code loads.
 
 
@@ -2181,7 +2182,7 @@ def test_a_loader_variable_is_refused_before_liteparse_is_imported(
     assert not ran.exists()
 
 
-# Review round 20, P3: a stderr stream the tool opens itself escapes what it cannot encode, so a
+# A stderr stream the tool opens itself escapes what it cannot encode, so a
 # diagnostic never stops a run.
 
 
@@ -2189,3 +2190,102 @@ def test_a_replacement_stderr_stream_escapes_what_it_cannot_encode(monkeypatch) 
     monkeypatch.setattr(sys, "stderr", None)
     assert liteparse_ocr._standard_streams()
     assert sys.stderr.errors == "backslashreplace"
+
+
+# A merged table keeps what liteparse 2.21.4's Python binding gives for it (its rows of cells, each
+# cell with its text, box and items, and the block's page, box and items) and says that its
+# structure is incomplete: the binding's LayoutBlock has no header-row field and its LayoutCell no
+# span, so which rows are headers and which columns or rows a cell covers is not in the report. An
+# ordinary table is the control: it is not marked.
+
+
+@pytest.mark.parametrize("backend", [NANO, "none"])
+def test_a_merged_table_keeps_its_rows_and_is_marked_structurally_incomplete(
+    lib, tmp_path, capsys, backend
+) -> None:
+    lib.models.installed = [package(tmp_path)]
+    merged = block(
+        None,
+        "merged_table",
+        rows=[
+            [cell("Synthetic heading", 10.0), cell("Code", 30.0)],
+            [cell("Synthetic entry", 10.0), cell("", None)],
+        ],
+        text_item_indices=[0, 1],
+    )
+    lib.pages = [page(3, [item("Synthetic heading"), item("Code")], [merged])]
+    pdf = a_pdf(tmp_path)
+    assert run("parse", "--pdf", pdf, "--ocr-backend", backend, "--pages", "3") == 0
+    [reported] = json.loads(capsys.readouterr().out)["pages"][0]["blocks"]
+    assert reported["structure_complete"] is False
+    assert (reported["page"], reported["kind"], reported["text"], reported["header"]) == (
+        3,
+        "merged_table",
+        None,
+        None,
+    )
+    assert reported["rows"] == [
+        [
+            {
+                "page": 3,
+                "text": "Synthetic heading",
+                "bbox": [10.0, 40.0, 30.0, 46.0],
+                "text_items": [1],
+            },
+            {
+                "page": 3,
+                "text": "Code",
+                "bbox": [30.0, 40.0, 50.0, 46.0],
+                "text_items": [1],
+            },
+        ],
+        [
+            {
+                "page": 3,
+                "text": "Synthetic entry",
+                "bbox": [10.0, 40.0, 30.0, 46.0],
+                "text_items": [1],
+            },
+            {"page": 3, "text": "", "bbox": None, "text_items": []},
+        ],
+    ]
+    assert (reported["bbox"], reported["text_items"]) == ([10.0, 20.0, 40.0, 28.0], [0, 1])
+
+
+def test_an_ordinary_table_is_not_marked(lib, tmp_path, capsys) -> None:
+    lib.models.installed = [package(tmp_path)]
+    table = block(
+        None,
+        "table",
+        header=[cell("Code", 10.0), cell("Name", 30.0)],
+        rows=[[cell("1234.56", 10.0), cell("", None)]],
+    )
+    lib.pages = [page(3, [item("Code"), item("1234.56")], [table])]
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 0
+    [reported] = json.loads(capsys.readouterr().out)["pages"][0]["blocks"]
+    assert "structure_complete" not in reported
+    assert [c["text"] for c in reported["header"]] == ["Code", "Name"]
+    assert [[c["text"] for c in row] for row in reported["rows"]] == [["1234.56", ""]]
+
+
+# pull resolves the model directory to the folder the file system means before it creates
+# anything: an absolute LITEPARSE_MODEL_DIR with a link followed by ".." is accepted, and the
+# staging folder is made, pulled into, moved from and removed in that one physical folder, never
+# in the folder the name reads as.
+
+
+def test_pull_stages_and_cleans_up_in_the_physical_model_directory(
+    lib, tmp_path, capsys, monkeypatch
+) -> None:
+    (tmp_path / "real" / "deep").mkdir(parents=True)
+    (tmp_path / "link").symlink_to(tmp_path / "real" / "deep")
+    physical = tmp_path / "real" / "models"
+    # the file system reads this as real/models; the name, collapsed, reads as tmp_path/models
+    monkeypatch.setenv("LITEPARSE_MODEL_DIR", f"{tmp_path}/link/../models")
+    lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
+    assert run("pull") == 0
+    assert [entry.name for entry in physical.iterdir()] == [NANO]  # no staging folder left
+    assert not (tmp_path / "models").exists()  # nothing where the name reads
+    assert Path(lib.models.pulled_into[0]).parent == physical
+    model = json.loads(capsys.readouterr().out)["model"]
+    assert (model["directory"], model["path"]) == (str(physical), str(physical / NANO))

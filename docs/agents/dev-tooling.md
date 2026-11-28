@@ -153,8 +153,12 @@ ingestion PostgreSQL legs need network.
   a failed `mkdir` or `mktemp` stops before the redirect:
   `mkdir -p tools/commentary_rag/local && out=$(mktemp -d tools/commentary_rag/local/liteparse-XXXXXX) && ... > "$out/2021-07-01-p3-4.json"`;
   a refused run leaves that file empty and exits 1. The JSON holds every text item and layout
-  block (every field of liteparse's block: table header and rows with each cell's text,
-  box and items, code and grid lines), each with its bounding box and 1-based source page; the
+  block (every field of liteparse's Python `LayoutBlock`: table header and rows with each cell's text,
+  box and items, code and grid lines), each with its bounding box and 1-based source page; a
+  `merged_table` block also carries `"structure_complete": false`, because liteparse 2.21.4's Python
+  binding gives it as rows of cells only, with no field for header rows (its `LayoutBlock`) or for a
+  cell's row or column span (its `LayoutCell`): which rows are headers and which columns or rows a
+  cell covers is not reported, and no other block carries the field; the
   backend liteparse reports; the liteparse version; and, for OCRia-nano-1, the model directory, the
   files with their pinned SHA-256 and the environment check, never which runtime the loader chose.
   In liteparse 2.21.4 `get_config()` fails (AttributeError on `keep_clipped_text`), so the tool
@@ -174,7 +178,7 @@ ingestion PostgreSQL legs need network.
   parse ends; a process of the same account that changes that copy during the parse is not
   detected. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse
   install the model files into a staging folder inside the model directory (`.liteparse_ocr-pull-*`),
-  removed when `pull` finishes or is refused. Temporary files of liteparse's own native code
+  resolved first to the folder the file system means, removed when `pull` finishes or is refused. Temporary files of liteparse's own native code
   are not checked here.
 - **Backend:** always named, `--ocr-backend ocria-nano` or `--ocr-backend none`; there is no default
   and no Tesseract choice, and a parser that resolves another backend is refused before it parses.
@@ -215,7 +219,9 @@ ingestion PostgreSQL legs need network.
   package before it moves the new one in, and when NuGet fails it takes the ONNX Runtime from
   Microsoft's GitHub release, which the pins (the NuGet build) refuse (read in its `models.rs` at
   `python-v2.21.4`, not run). Otherwise `pull` runs liteparse's pull into a staging folder
-  inside the one absolute model directory, without `HF_TOKEN` and with `HF_HOME` naming an empty
+  inside the one absolute model directory, which it first resolves to the folder the file system
+  means (each link and `..` resolved, so that the staging folder is made, used and removed in one
+  folder, the one the report names), without `HF_TOKEN` and with `HF_HOME` naming an empty
   directory, checks the sixteen pins there and only then moves the package into place, so a download
   the pins refuse (that fallback runtime, say) never reaches the model directory. While downloading, liteparse checks the model files and the
   ONNX Runtime against pins built into its release. The offline tests replace liteparse's pull with

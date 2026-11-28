@@ -4,7 +4,8 @@ The pilot never imports this module and it changes nothing. It parses one PDF (a
 commentary edition or source read from a manifest) with LiteParse and prints its report to stdout as
 ASCII-only JSON bytes (every other character as a JSON escape), written past Python's text layer
 so that they read as UTF-8 whatever encoding stdout is set to. The report holds every text item
-and layout block (table cells, code and grid lines included) with its text, bounding box (PDF
+and layout block (table cells, code and grid lines included; a merged table marked as
+structurally incomplete) with its text, bounding box (PDF
 points, top-left origin, ``[x0, top, x1, bottom]``) and 1-based source page; the backend the
 parser reports it resolved; the liteparse version; and, for OCRia-nano-1, the model directory, the
 sixteen files with their pinned size and SHA-256, and the environment check. There is no output
@@ -17,8 +18,8 @@ write and remove a small probe file there to check that the directory is writabl
 OCRia-nano-1, a parse also copies the checked model package (about 72 MB) into a private folder from
 ``tempfile.mkdtemp`` there, which liteparse lists and loads, and removes it when the parse ends.
 ``pull`` downloads with ``HF_HOME`` naming an empty temporary directory and lets liteparse install
-the model files into a staging folder inside the model directory (``.liteparse_ocr-pull-*``),
-removed when ``pull`` finishes or is refused.
+the model files into a staging folder inside the model directory, resolved first to the folder the
+file system means (``.liteparse_ocr-pull-*``), removed when ``pull`` finishes or is refused.
 
 liteparse is not a dependency of this repository. Run the tool in an ephemeral environment, from a
 checkout that holds the git-ignored BAG PDFs (or name that checkout with ``--root``):
@@ -737,9 +738,22 @@ def _cells(cells: list | None, number: int) -> list[dict] | None:
     ]
 
 
+def _structure(kind: str) -> dict:
+    """``{"structure_complete": False}`` for a merged table, nothing for any other block.
+
+    liteparse 2.21.4's Python binding gives a merged table as rows of cells only: its LayoutBlock
+    has no field for header rows and its LayoutCell none for a row or column span. So which rows
+    are headers, and which columns or rows a cell covers, is not in the report, and the block says
+    so instead of passing for a complete table.
+    """
+
+    return {"structure_complete": False} if kind == "merged_table" else {}
+
+
 def page_record(page: object) -> dict:
     """One parsed page: its text items and blocks (every field of liteparse's LayoutBlock, table
-    cells with their boxes), each carrying the page's source number."""
+    cells with their boxes, a merged table marked as structurally incomplete), each carrying the
+    page's source number."""
 
     number = page.page_num
     items = [
@@ -778,6 +792,7 @@ def page_record(page: object) -> dict:
             "bbox": _rect(block.bbox),
             # indices into this page's text_items
             "text_items": list(block.text_item_indices),
+            **_structure(block.kind),
         }
         for block in page.blocks or []
     ]
@@ -910,11 +925,16 @@ def pull() -> dict:
     What could not be verified afterwards (a variable, the platform, the model directory) is
     refused before anything is downloaded. An installed package is checked and left in place:
     liteparse's pull removes it before it moves the new one in, and a fallback runtime it may
-    download would fail the pins.
+    download would fail the pins. The model directory is first resolved to the folder the file
+    system means (each link and ``..`` resolved), and the staging folder is made, pulled into,
+    checked, moved from and removed in that folder, which the report names.
     """
 
     check_variables()
-    folder = check_runtime_environment()
+    # Resolved before anything is created: tempfile names the staging folder with ".." collapsed,
+    # which after a link is another folder than the one it made.
+    folder = Path(os.path.realpath(check_runtime_environment()))
+    os.environ["LITEPARSE_MODEL_DIR"] = str(folder)
     package = folder / MODEL
     if os.path.lexists(package):
         try:
