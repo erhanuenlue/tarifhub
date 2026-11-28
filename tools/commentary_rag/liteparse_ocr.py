@@ -43,9 +43,9 @@ commentaries of one date apart) must be the only one it names, lie inside ``--ro
 and match its manifest's SHA-256; a manifest that cannot be read, has neither a
 ``sources`` nor an ``editions`` list, or names a commentary path with a NUL is refused by name, and
 so is a malformed ``editions`` section beside a valid ``sources`` section (with both sections
-valid, the PDF comes from ``sources``). The OCRia-nano path first refuses another platform than
-macOS arm64, any variable
-named ``DYLD_*`` or ``LD_*`` or ``ORT_DYLIB_PATH`` (even empty), and an empty or relative
+valid, the PDF comes from ``sources``). Both backends refuse any variable named ``DYLD_*``,
+``LD_*``, ``PDFIUM_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), or ``ORT_DYLIB_PATH``, even
+empty. The OCRia-nano path also refuses another platform than macOS arm64 and an empty or relative
 ``LITEPARSE_MODEL_DIR``. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
 ``$HOME/.cache/liteparse/models``), handed to liteparse, both for parsing and for the check that the
 package liteparse lists there is ocria-nano 1.0.0 with exactly the sixteen files pinned below, each
@@ -54,8 +54,10 @@ descriptor 2 is captured during the parse) refuses the run, and so do pages the 
 name or did not get; the parser is always handed ``max_pages``. ``--ocr-backend none`` needs no
 model. ``pull`` refuses the platform, variable and directory cases before it calls liteparse's
 pull, calls it for ``ocria-nano@1.0.0`` with the model directory set, no ``HF_TOKEN`` and
-``HF_HOME`` naming an empty directory, and checks the listed package against the pins afterwards.
-Bytes that do not start with ``%PDF-`` are refused before a parser exists, and another liteparse
+``HF_HOME`` naming an empty directory, and checks the listed package against the pins afterwards;
+an occupied package folder is checked instead and left in place, without that call. Input that is
+not a regular file (a FIFO is refused without waiting) or does not start with ``%PDF-`` is refused
+before a parser exists, and another liteparse
 release than 2.21.4 (or one without metadata) exits 2 before either command acts. A refusal
 exits 1 with nothing on stdout.
 
@@ -72,6 +74,7 @@ import hashlib
 import json
 import os
 import platform
+import stat
 import sys
 import tempfile
 from importlib import metadata
@@ -85,17 +88,22 @@ except ImportError:  # deliberately absent from every environment of the pilot
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 # A variable named with one of these prefixes, or ORT_DYLIB_PATH, could make the dynamic loader or
-# liteparse load an ONNX Runtime other than the pinned file: present at all, even empty, it refuses
-# the OCRia-nano path. A prefix, not a list, so that names no list foresaw are refused too.
-LOADER_PREFIXES = ("DYLD_", "LD_")
+# liteparse load other native code (a PDFium or ONNX Runtime) or change liteparse's settings, on
+# either backend: present at all, even empty, it refuses the run. LITEPARSE_MODEL_DIR is the one
+# exception, the model directory the OCRia-nano path resolves and checks. Prefixes, not a list,
+# so that names no list foresaw are refused too.
+LOADER_PREFIXES = ("DYLD_", "LD_", "PDFIUM_", "LITEPARSE_")
 RUNTIME_VARIABLE = "ORT_DYLIB_PATH"
+MODEL_DIR_VARIABLE = "LITEPARSE_MODEL_DIR"
 CHECKED_VARIABLES = [
     "DYLD_*",
     "LD_*",
+    "PDFIUM_*",
+    "LITEPARSE_* but LITEPARSE_MODEL_DIR",
     RUNTIME_VARIABLE,
 ]  # as the report names the check
 COMMENTARY_KIND = "commentary_pdf"
-PIN = "2.21.4"  # the liteparse release this tool was checked against, and the only one it runs
+PIN = "2.21.4"  # the liteparse release this tool was checked against; main() refuses any other
 PDF_HEADER = b"%PDF-"
 MODEL = "ocria-nano"
 MODEL_VERSION = "1.0.0"  # the package liteparse 2.21.4 installs and pins file by file
@@ -225,25 +233,35 @@ def _sha256(data: bytes) -> str:
 
 
 def _read(path: Path) -> bytes:
+    """A regular file's bytes, refused unless they start with %PDF-. The file is opened without
+    waiting (a FIFO would wait for a writer), and its type and first bytes are checked before the
+    rest is read: liteparse converts other formats (an image into a one-page document) and would
+    number the pages of the conversion, not the source's."""
+
     try:
-        return path.read_bytes()
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
     except OSError as exc:
         raise Refused(
             f"{path}: {exc.strerror} (the BAG PDFs are git-ignored; --root names the"
             " checkout that holds them)"
         ) from exc
-
-
-def _pdf(name: str, content: bytes) -> bytes:
-    """The bytes, when they start like a PDF: liteparse converts other formats (an image into a
-    one-page document) and would number the pages of the conversion, not the source's."""
-
-    if not content.startswith(PDF_HEADER):
-        raise Refused(
-            f"{name}: not a PDF (it does not start with %PDF-); liteparse would convert it"
-            " and number the pages of the conversion"
-        )
-    return content
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise Refused(f"{path}: not a regular file")
+        with os.fdopen(fd, "rb") as handle:
+            fd = -1  # the handle closes it
+            head = handle.read(len(PDF_HEADER))
+            if head != PDF_HEADER:
+                raise Refused(
+                    f"{path}: not a PDF (it does not start with %PDF-); liteparse would convert"
+                    " it and number the pages of the conversion"
+                )
+            return head + handle.read()
+    except OSError as exc:
+        raise Refused(f"{path}: {exc.strerror}") from exc
+    finally:
+        if fd >= 0:
+            os.close(fd)
 
 
 def _sources(section: object) -> list[tuple]:
@@ -321,12 +339,12 @@ def _manifest_documents(manifest: Path) -> list[dict]:
 
 
 def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
-    """The PDF to parse, read once, and refused unless it starts with %PDF-; the file an edition
-    or source ID names must lie inside --root, must not be a link, and its bytes must match the
-    manifest's SHA-256."""
+    """The PDF to parse, read once from a regular file and refused unless it starts with %PDF-;
+    the file an edition or source ID names must lie inside --root, must not be a link, and its
+    bytes must match the manifest's SHA-256."""
 
     if args.pdf is not None:
-        content = _pdf(str(args.pdf), _read(args.pdf))
+        content = _read(args.pdf)
         return {
             "path": str(args.pdf),
             "sha256": _sha256(content),
@@ -377,7 +395,6 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
         raise Refused(
             f"{entry['path']}: SHA-256 {digest}, the manifest pins {entry['sha256']}"
         )
-    _pdf(entry["path"], content)
     return {
         "path": entry["path"],
         "sha256": digest,
@@ -386,31 +403,39 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
     }, content
 
 
+def check_variables() -> None:
+    """Refuse, on either backend, any variable that could change the native code or the settings
+    liteparse runs with: named DYLD_*, LD_*, PDFIUM_* or LITEPARSE_* (but LITEPARSE_MODEL_DIR), or
+    ORT_DYLIB_PATH, present at all, even empty."""
+
+    present = sorted(
+        name
+        for name in os.environ
+        if (name.startswith(LOADER_PREFIXES) and name != MODEL_DIR_VARIABLE)
+        or name == RUNTIME_VARIABLE
+    )
+    if present:
+        raise Refused(
+            f"{', '.join(present)} set (any DYLD_*, LD_*, PDFIUM_* or LITEPARSE_* variable but"
+            " LITEPARSE_MODEL_DIR, or ORT_DYLIB_PATH, even empty): the dynamic loader or"
+            " liteparse could load a PDFium or ONNX Runtime this run does not report, or change"
+            " its settings; unset it"
+        )
+
+
 def check_runtime_environment() -> Path:
     """Check what the OCRia-nano path needs before anything else, and return the one absolute
     model directory of this run.
 
-    Refused: another platform than the pins cover; any variable named DYLD_* or LD_*, or
-    ORT_DYLIB_PATH, present at all; an empty or relative LITEPARSE_MODEL_DIR. Without it, the
-    folder is liteparse's default under an absolute HOME. Written back to LITEPARSE_MODEL_DIR, the
-    folder is the one liteparse then lists and loads from.
+    Refused (after check_variables): another platform than the pins cover; an empty or relative
+    LITEPARSE_MODEL_DIR. Without it, the folder is liteparse's default under an absolute HOME.
+    Written back to LITEPARSE_MODEL_DIR, the folder is the one liteparse then lists and loads from.
     """
 
     if this_platform() != PLATFORM:
         raise Refused(
             f"the asset pins of {MODEL} {MODEL_VERSION} are verified for macOS arm64"
             f" only, not for {' '.join(this_platform())}"
-        )
-    present = sorted(
-        name
-        for name in os.environ
-        if name.startswith(LOADER_PREFIXES) or name == RUNTIME_VARIABLE
-    )
-    if present:
-        raise Refused(
-            f"{', '.join(present)} set (any DYLD_* or LD_* variable, or ORT_DYLIB_PATH, even"
-            " empty): the dynamic loader or liteparse could load an ONNX Runtime the asset pins"
-            " do not cover; unset it"
         )
     if "LITEPARSE_MODEL_DIR" in os.environ:
         value = os.environ["LITEPARSE_MODEL_DIR"]
@@ -449,7 +474,7 @@ def installed_model(folder: Path) -> dict:
             " run resolved and checks"
         )
     if not entry.complete:
-        raise Refused(f"{MODEL} in {entry.path} is incomplete; run {RUN} pull again")
+        raise Refused(f"{MODEL} in {entry.path} is incomplete; remove it, then run {RUN} pull")
     if entry.version != MODEL_VERSION:
         raise Refused(
             f"{MODEL} {entry.version} is installed; the asset pins are for"
@@ -494,7 +519,8 @@ def installed_model(folder: Path) -> dict:
 
 
 def options(backend: str, pages: list[int] | None) -> dict:
-    """The LiteParse settings for one backend: always explicit, never the library's default."""
+    """The LiteParse settings this tool chooses for one backend; the others keep liteparse's
+    defaults."""
 
     chosen = {
         "output_format": "json",
@@ -634,6 +660,7 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
 def parse(args: argparse.Namespace) -> dict:
     """Parse the requested pages with the requested backend, or refuse."""
 
+    check_variables()
     folder = check_runtime_environment() if args.ocr_backend == MODEL else None
     source, content = pdf_input(args)
     model = installed_model(folder) if folder is not None else None
@@ -681,11 +708,29 @@ def pull() -> dict:
 
     The model repository is public. liteparse would send HF_TOKEN, or the token stored under
     HF_HOME, so the pull runs without the first and with the second naming an empty directory.
-    What could not be verified afterwards (the platform, a runtime or loader variable, the model
-    directory) is refused before anything is downloaded, so no cache is replaced in vain.
+    What could not be verified afterwards (a variable, the platform, the model directory) is
+    refused before anything is downloaded. An installed package is checked and left in place:
+    liteparse's pull removes it before it moves the new one in, and a fallback runtime it may
+    download would fail the pins.
     """
 
+    check_variables()
     folder = check_runtime_environment()
+    package = folder / MODEL
+    if os.path.lexists(package):
+        try:
+            model = installed_model(folder)
+        except Refused as exc:
+            raise Refused(
+                f"pull leaves {package} as it is, since it fails the check ({exc}): remove it,"
+                " then pull"
+            ) from exc
+        print(f"{MODEL} in {package} matches its pins; nothing was downloaded", file=sys.stderr)
+        return {
+            "tool": "liteparse_ocr",
+            "liteparse_version": liteparse_version(),
+            "model": model,
+        }
     saved = {key: os.environ.pop(key, None) for key in ("HF_TOKEN", "HF_HOME")}
     try:
         with tempfile.TemporaryDirectory() as empty:

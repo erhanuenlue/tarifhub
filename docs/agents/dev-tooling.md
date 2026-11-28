@@ -166,14 +166,18 @@ ingestion PostgreSQL legs need network.
   are not checked here.
 - **Backend:** always named, `--ocr-backend ocria-nano` or `--ocr-backend none`; there is no default
   and no Tesseract choice, and a parser that resolves another backend is refused before it parses.
-  `--ocr-backend none` needs no model, model directory or environment check. With OCR off the tool
+  `--ocr-backend none` needs no model or model directory. With OCR off the tool
   still names a backend, because liteparse otherwise makes an installed ocria-nano package the
   resolved backend and its layout model changes the blocks of born-digital pages (seen in the
   2026-11-28 evaluation, not a test).
+- **Variables, on both backends:** any variable named `DYLD_*`, `LD_*`, `PDFIUM_*` or `LITEPARSE_*`
+  (but `LITEPARSE_MODEL_DIR`), or `ORT_DYLIB_PATH`, present at all, even empty, is refused before a
+  parser exists, since the dynamic loader or liteparse could then load a PDFium or ONNX Runtime the
+  report does not name, or change liteparse's settings. The 2.21.4 library names, among others,
+  `PDFIUM_LIB_PATH`, `LITEPARSE_TABLE_MODEL` and `LITEPARSE_FONT_DB_DIR`; the prefixes also cover
+  names no list foresaw.
 - **OCRia-nano-1, before a parser exists:** another platform than macOS arm64 is refused, before a
-  missing model is mentioned; so is any variable named `DYLD_*` or `LD_*`, or `ORT_DYLIB_PATH`,
-  present at all, even empty, since the dynamic loader or liteparse could then load an ONNX Runtime
-  the pins do not cover. The tool then resolves one absolute model directory,
+  missing model is mentioned. The tool then resolves one absolute model directory,
   `LITEPARSE_MODEL_DIR` (refused when empty or relative) or else `$HOME/.cache/liteparse/models`
   (refused without an absolute `HOME`), and writes it back to `LITEPARSE_MODEL_DIR`, so that
   liteparse lists that folder and parses with it set; a package liteparse lists elsewhere is
@@ -186,7 +190,12 @@ ingestion PostgreSQL legs need network.
   (liteparse fetches it without a check) and `manifest.json` the one liteparse's pull writes.
 - **Model download:** `pull` is the only command that downloads (OCRia-nano-1, `ocria-nano` 1.0.0,
   Hugging Face `llamaindex/OCRia-nano-1`). Before liteparse downloads it refuses the platform,
-  variable and model-directory cases above; it then runs liteparse's pull with the one absolute
+  variable and model-directory cases above. `pull` leaves an installed package in place: when its
+  folder exists as `pull` starts, it checks it against the pins and reports it without downloading,
+  or refuses, and leaves the folder as it is (remove it to pull again). liteparse's pull removes an installed
+  package before it moves the new one in, and when NuGet fails it takes the ONNX Runtime from
+  Microsoft's GitHub release, which the pins (the NuGet build) refuse (read in its `models.rs` at
+  `python-v2.21.4`, not run). Otherwise `pull` runs liteparse's pull with the one absolute
   model directory set, without `HF_TOKEN` and with `HF_HOME` naming an empty directory, and checks
   the sixteen pins after the download. While downloading, liteparse checks the model files and the
   ONNX Runtime against pins built into its release. The offline tests replace liteparse's pull with
@@ -201,8 +210,8 @@ ingestion PostgreSQL legs need network.
 - **Input:** the PDF an edition (`--edition`, an effective date) or a source ID (`--source-id`, a
   `sources` entry's `source_id`, for a date two commentaries share, such as 2023-01-01) names must
   be the only one it names, must lie inside `--root` once links are resolved, must not be a link
-  itself and must match its manifest's SHA-256. Any input, a `--pdf` file too, must start with
-  `%PDF-`: liteparse converts other formats and numbers the pages of the conversion (an image
+  itself and must match its manifest's SHA-256. Any input, a `--pdf` file too, must be a regular file
+  (a FIFO is refused without waiting for a writer) and start with `%PDF-`: liteparse converts other formats and numbers the pages of the conversion (an image
   became a one-page document on 2026-11-28; observed, not a test). A manifest that cannot be read
   (one nested too
   deeply for the JSON parser included), has neither a `sources` nor an `editions` list (a section

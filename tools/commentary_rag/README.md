@@ -143,13 +143,14 @@ observation on this set, not an accuracy figure.
   read as UTF-8 whatever encoding stdout is set to: each text item and block (table cells, code
   and grid lines included) with its source page, the backend the parser resolved and a per-page count of OCR items. While it
   parses, with either backend, it captures liteparse's native stderr in a temporary file and then
-  passes it on to stderr, so a parse needs a writable temporary directory. Only the OCRia-nano
-  backend needs the model and its checks: macOS arm64, no variable named `DYLD_*` or `LD_*` and no
-  `ORT_DYLIB_PATH` (even empty), one absolute model directory, and a package matching the sixteen
+  passes it on to stderr, so a parse needs a writable temporary directory. Both backends refuse a
+  variable named `DYLD_*`, `LD_*`, `PDFIUM_*` or `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`), or
+  `ORT_DYLIB_PATH`, even empty. Only the OCRia-nano backend needs the model and its checks: macOS
+  arm64, one absolute model directory, and a package matching the sixteen
   pinned files of ocria-nano 1.0.0; on that backend an OCR failure that liteparse reports only on
   stderr refuses the run. liteparse is in no environment here: run
   `uv run --no-project --with liteparse==2.21.4 python tools/commentary_rag/liteparse_ocr.py pull`
-  once (the only model download). Then write each report into a new folder under the git-ignored
+  once (the only model download; it leaves an installed package in place). Then write each report into a new folder under the git-ignored
   `local/` (created when missing), so that a repeat never overwrites an earlier report:
 
   ```bash

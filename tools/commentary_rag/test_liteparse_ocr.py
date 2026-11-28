@@ -75,6 +75,7 @@ class FakeModels:
             str | None
         ] = []  # LITEPARSE_MODEL_DIR when list() was asked
         self.pulled_into: list[str | None] = []  # LITEPARSE_MODEL_DIR when pull() ran
+        self.on_pull: list = []  # what a pull installs (package factories), as liteparse would
 
     def list(self) -> list[SimpleNamespace]:
         """The installed packages, as liteparse.models.list() returns them."""
@@ -90,6 +91,7 @@ class FakeModels:
         home = os.environ.get("HF_HOME")
         stored = sorted(os.listdir(home)) if home else None
         self.credentials.append((os.environ.get("HF_TOKEN"), home is not None, stored))
+        self.installed.extend(make() for make in self.on_pull)
         return "/models/ocria-nano"
 
 
@@ -159,7 +161,9 @@ def lib(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Library:
     monkeypatch.setattr(liteparse_ocr, "PACKAGE", PINS, raising=False)
     monkeypatch.setattr(liteparse_ocr, "PLATFORM", HOST, raising=False)
     inherited = [
-        n for n in os.environ if n.startswith(("DYLD_", "LD_")) or n == "ORT_DYLIB_PATH"
+        n
+        for n in os.environ
+        if n.startswith(("DYLD_", "LD_", "PDFIUM_", "LITEPARSE_")) or n == "ORT_DYLIB_PATH"
     ]
     for name in inherited:  # a runner's environment must not decide a test
         monkeypatch.delenv(name)
@@ -555,9 +559,7 @@ def test_the_model_identity_is_hashed_from_the_package_the_library_resolved(
 def test_pull_is_the_one_command_that_downloads_and_it_pins_the_model_version(
     lib, tmp_path, capsys
 ) -> None:
-    lib.models.installed = [
-        package(tmp_path)
-    ]  # what models.list() shows after the pull
+    lib.models.on_pull = [lambda: package(tmp_path)]  # what the pull installs
     assert run("pull") == 0
     assert lib.models.pulled == ["ocria-nano@1.0.0"]
     assert lib.built == []
@@ -570,7 +572,7 @@ def test_pull_sends_no_hugging_face_token_and_leaves_the_environment_as_it_was(
 ) -> None:
     monkeypatch.setenv("HF_TOKEN", "synthetic-token")
     monkeypatch.setenv("HF_HOME", str(tmp_path / "hf-home-with-a-stored-token"))
-    lib.models.installed = [package(tmp_path)]
+    lib.models.on_pull = [lambda: package(tmp_path)]
     assert run("pull") == 0
     # during the pull: no token variable, and HF_HOME names an empty directory
     assert lib.models.credentials == [(None, True, [])]
@@ -627,7 +629,13 @@ def test_assets_that_match_their_pins_are_reported_as_matched(
     assert model["assets_match_pins"] is True
     assert model["directory"] == str(tmp_path / "models")
     assert model["environment"] == {
-        "refused_if_set": ["DYLD_*", "LD_*", "ORT_DYLIB_PATH"],
+        "refused_if_set": [
+            "DYLD_*",
+            "LD_*",
+            "PDFIUM_*",
+            "LITEPARSE_* but LITEPARSE_MODEL_DIR",
+            "ORT_DYLIB_PATH",
+        ],
         "set": [],
     }
     assert "loader_overrides" not in model  # what the loader chose is never claimed
@@ -1025,7 +1033,6 @@ def test_the_native_path_needs_no_model_directory_or_package(
 ) -> None:
     monkeypatch.delenv("LITEPARSE_MODEL_DIR")
     monkeypatch.delenv("HOME", raising=False)
-    monkeypatch.setenv("LD_PRELOAD", "")  # no ONNX Runtime is loaded without OCR
     assert (
         run("parse", "--pdf", a_pdf(tmp_path), "--pages", "3", "--ocr-backend", "none")
         == 0
@@ -1063,6 +1070,7 @@ def test_an_unsupported_platform_is_refused_before_a_missing_model_is_mentioned(
     [
         "platform",
         "loader variable",
+        "engine variable",
         "empty model directory",
         "relative model directory",
         "no home",
@@ -1077,6 +1085,8 @@ def test_pull_refuses_before_downloading_what_it_could_not_verify(
         )
     elif hazard == "loader variable":
         monkeypatch.setenv("DYLD_VERSIONED_LIBRARY_PATH", "")
+    elif hazard == "engine variable":
+        monkeypatch.setenv("PDFIUM_LIB_PATH", "")
     elif hazard == "empty model directory":
         monkeypatch.setenv("LITEPARSE_MODEL_DIR", "")
     elif hazard == "relative model directory":
@@ -1097,16 +1107,19 @@ def test_pull_installs_into_the_one_absolute_model_directory(
     default = home / ".cache" / "liteparse" / "models"
     monkeypatch.delenv("LITEPARSE_MODEL_DIR")
     monkeypatch.setenv("HOME", str(home))
-    lib.models.installed = [package(tmp_path, base=default)]
+    lib.models.on_pull = [lambda: package(tmp_path, base=default)]
     assert run("pull") == 0
     assert lib.models.pulled_into == [str(default)]
     assert json.loads(capsys.readouterr().out)["model"]["directory"] == str(default)
 
 
 def test_pull_checks_the_pins_after_the_download(lib, tmp_path, capsys) -> None:
-    entry = package(tmp_path)
-    (Path(entry.path) / "det.onnx").write_bytes(b"detectoR")  # same size, other bytes
-    lib.models.installed = [entry]
+    def altered() -> SimpleNamespace:
+        entry = package(tmp_path)
+        (Path(entry.path) / "det.onnx").write_bytes(b"detectoR")  # same size, other bytes
+        return entry
+
+    lib.models.on_pull = [altered]
     assert run("pull") == 1
     assert lib.models.pulled == ["ocria-nano@1.0.0"]  # downloaded, then refused
     out, err = capsys.readouterr()
@@ -1327,7 +1340,12 @@ def command_line(
     (site / "liteparse-2.21.4.dist-info" / "METADATA").write_text(
         "Metadata-Version: 2.1\nName: liteparse\nVersion: 2.21.4\n", encoding="utf-8"
     )
-    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+    checked = ("PYTHON", "DYLD_", "LD_", "PDFIUM_", "LITEPARSE_")  # the tool refuses the last four
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith(checked) and k != "ORT_DYLIB_PATH"
+    }
     env.update(
         PYTHONPATH=str(site), PYTHONIOENCODING=encoding, PYTHONDONTWRITEBYTECODE="1"
     )
@@ -1583,4 +1601,94 @@ def test_another_liteparse_release_is_refused_before_either_command(
     assert out == ""
     assert "liteparse==2.21.4" in err
     assert lib.models.pulled == []
+    assert lib.built == []
+
+
+# Review round 12, P2: liteparse's pull removes an installed package before it moves the new one
+# into place, and a fallback runtime it downloads would fail the pins (models.rs at python-v2.21.4,
+# read in source), so pull checks an installed package and leaves it in place.
+
+
+def test_pull_checks_an_installed_package_and_downloads_nothing(
+    lib, tmp_path, capsys
+) -> None:
+    lib.models.installed = [package(tmp_path)]
+    assert run("pull") == 0
+    assert lib.models.pulled == []
+    assert json.loads(capsys.readouterr().out)["model"]["assets_match_pins"] is True
+
+
+@pytest.mark.parametrize("case", ["fails-its-pins", "not-listed"])
+def test_pull_leaves_an_occupied_model_folder_in_place(lib, tmp_path, capsys, case) -> None:
+    folder = tmp_path / "models" / NANO
+    if case == "fails-its-pins":
+        entry = package(tmp_path)
+        (folder / "det.onnx").write_bytes(b"detectoR")  # same size, other bytes
+        lib.models.installed = [entry]
+    else:  # a folder liteparse does not list (no manifest, say)
+        folder.mkdir(parents=True)
+    lib.models.on_pull = [lambda: package(tmp_path)]
+    assert run("pull") == 1
+    assert lib.models.pulled == []
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert f"pull leaves {folder}" in err
+    if case == "fails-its-pins":
+        assert (folder / "det.onnx").read_bytes() == b"detectoR"
+
+
+# Review round 12, P2: the PDF engine and liteparse's own settings come into play on both
+# backends, so both refuse a variable named DYLD_*, LD_*, PDFIUM_* or LITEPARSE_* (but the model
+# directory), or ORT_DYLIB_PATH, even empty.
+
+ENGINE = [
+    "PDFIUM_LIB_PATH",
+    "PDFIUM_NOT_NAMED_YET",
+    "LITEPARSE_TABLE_MODEL",
+    "LITEPARSE_FONT_DB_DIR",
+    "LITEPARSE_DEBUG_OCR",
+    "LITEPARSE_NOT_NAMED_YET",
+    "LD_PRELOAD",
+    "DYLD_LIBRARY_PATH",
+]
+
+
+@pytest.mark.parametrize(
+    "case",
+    [(backend, name) for backend in (NANO, "none") for name in ENGINE],
+    ids=[f"{backend}-{name}" for backend in (NANO, "none") for name in ENGINE],
+)
+def test_an_engine_or_liteparse_variable_is_refused_on_both_backends(
+    lib, tmp_path, capsys, monkeypatch, case
+) -> None:
+    backend, name = case
+    monkeypatch.setenv(name, "")
+    lib.models.installed = [package(tmp_path)]
+    argv = ["--pdf", a_pdf(tmp_path), "--pages", "3", "--ocr-backend", backend]
+    assert run("parse", *argv) == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert name in err
+    assert lib.built == []
+
+
+# Review round 12, P3: the input must be a regular file, checked before it is read: a FIFO would
+# wait for a writer (so this test runs the script as a child process with a time limit).
+
+
+def test_a_fifo_is_refused_without_waiting_for_a_writer(tmp_path) -> None:
+    fifo = tmp_path / "pipe.pdf"
+    os.mkfifo(fifo)
+    argv = ["parse", "--pdf", str(fifo), "--ocr-backend", "none"]
+    done, report = command_line(tmp_path, "unused", "utf-8", *argv)
+    assert done.returncode == 1
+    assert report == b""
+    assert b"not a regular file" in done.stderr
+
+
+def test_a_folder_is_refused_as_input(lib, tmp_path, capsys) -> None:
+    assert run("parse", "--pdf", str(tmp_path), "--ocr-backend", "none") == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "not a regular file" in err
     assert lib.built == []
