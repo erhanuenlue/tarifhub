@@ -49,8 +49,8 @@ the entry's source ID; a manifest that cannot be read, has neither a ``sources``
 ``editions`` list, or names a commentary path with a NUL is refused by name, and
 so is a malformed ``editions`` section beside a valid ``sources`` section (with both sections
 valid, the PDF comes from ``sources``). Both backends refuse any variable named ``DYLD_*``,
-``LD_*``, ``PDFIUM_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), or ``ORT_DYLIB_PATH``, even
-empty. The OCRia-nano path also refuses another platform than macOS arm64 and an empty or relative
+``LD_*``, ``PDFIUM_*``, ``ORT_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), even empty.
+The OCRia-nano path also refuses another platform than macOS arm64 and an empty or relative
 ``LITEPARSE_MODEL_DIR``. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
 ``$HOME/.cache/liteparse/models``), whose package is checked before liteparse is asked: only
 folders and regular files, exactly the sixteen files pinned below, each read only when its size
@@ -69,7 +69,7 @@ before a parser exists, and so is a capture of native stderr that cannot be set 
 imported only when the package folder Python would import from is the installed 2.21.4
 distribution's own (read before any of its code runs): another release, one without metadata, a
 checkout that shadows it or one that fails to import exits 2 before either command acts. A refusal
-exits 1 with nothing on stdout.
+exits 1 with nothing on stdout; diagnostics go to stderr, or nowhere when there is none.
 
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
@@ -101,20 +101,20 @@ LiteParse = ParseError = models = None
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-# A variable named with one of these prefixes, or ORT_DYLIB_PATH, could make the dynamic loader or
-# liteparse load other native code (a PDFium or ONNX Runtime) or change liteparse's settings, on
-# either backend: present at all, even empty, it refuses the run. LITEPARSE_MODEL_DIR is the one
-# exception, the model directory the OCRia-nano path resolves and checks. Prefixes, not a list,
-# so that names no list foresaw are refused too.
-LOADER_PREFIXES = ("DYLD_", "LD_", "PDFIUM_", "LITEPARSE_")
-RUNTIME_VARIABLE = "ORT_DYLIB_PATH"
+# A variable named with one of these prefixes could make the dynamic loader or liteparse load other
+# native code (a PDFium or ONNX Runtime) or change the settings liteparse or ONNX Runtime run with
+# (an inherited ORT_DISABLE_TELEMETRY=0 would keep ONNX Runtime's telemetry client on: liteparse
+# turns it off only when the variable is unset), on either backend: present at all, even empty, it
+# refuses the run. LITEPARSE_MODEL_DIR is the one exception, the model directory the OCRia-nano path
+# resolves and checks. Prefixes, not a list, so that names no list foresaw are refused too.
+LOADER_PREFIXES = ("DYLD_", "LD_", "PDFIUM_", "ORT_", "LITEPARSE_")
 MODEL_DIR_VARIABLE = "LITEPARSE_MODEL_DIR"
 CHECKED_VARIABLES = [
     "DYLD_*",
     "LD_*",
     "PDFIUM_*",
+    "ORT_*",
     "LITEPARSE_* but LITEPARSE_MODEL_DIR",
-    RUNTIME_VARIABLE,
 ]  # as the report names the check
 COMMENTARY_KIND = "commentary_pdf"
 PIN = "2.21.4"  # the liteparse release this tool was checked against; main() refuses any other
@@ -493,21 +493,19 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
 
 def check_variables() -> None:
     """Refuse, on either backend, any variable that could change the native code or the settings
-    liteparse runs with: named DYLD_*, LD_*, PDFIUM_* or LITEPARSE_* (but LITEPARSE_MODEL_DIR), or
-    ORT_DYLIB_PATH, present at all, even empty."""
+    liteparse runs with: named DYLD_*, LD_*, PDFIUM_*, ORT_* or LITEPARSE_* (but
+    LITEPARSE_MODEL_DIR), present at all, even empty."""
 
     present = sorted(
         name
         for name in os.environ
-        if (name.startswith(LOADER_PREFIXES) and name != MODEL_DIR_VARIABLE)
-        or name == RUNTIME_VARIABLE
+        if name.startswith(LOADER_PREFIXES) and name != MODEL_DIR_VARIABLE
     )
     if present:
         raise Refused(
-            f"{', '.join(present)} set (any DYLD_*, LD_*, PDFIUM_* or LITEPARSE_* variable but"
-            " LITEPARSE_MODEL_DIR, or ORT_DYLIB_PATH, even empty): the dynamic loader or"
-            " liteparse could load a PDFium or ONNX Runtime this run does not report, or change"
-            " its settings; unset it"
+            f"{', '.join(present)} set (any DYLD_*, LD_*, PDFIUM_*, ORT_* or LITEPARSE_* variable"
+            " but LITEPARSE_MODEL_DIR, even empty): the dynamic loader, liteparse or ONNX Runtime"
+            " could load native code this run does not report, or change its settings; unset it"
         )
 
 
@@ -803,7 +801,8 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
     was captured is passed on to stderr.
     """
 
-    sys.stderr.flush()
+    if sys.stderr is not None:
+        sys.stderr.flush()
     try:
         sink = tempfile.TemporaryFile()  # made before stderr is touched
     except OSError as exc:
@@ -821,7 +820,8 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
             os.close(saved)
             sink.seek(0)
             native = sink.read().decode("utf-8", "replace")
-            sys.stderr.write(native)
+            if sys.stderr is not None:
+                sys.stderr.write(native)
     return result, [line for line in native.splitlines() if line.startswith("[ocr] ")]
 
 
@@ -910,7 +910,7 @@ def pull() -> dict:
                 f"pull leaves {package} as it is, since it fails the check ({exc}): remove it,"
                 " then pull"
             ) from exc
-        print(f"{MODEL} in {package} matches its pins; nothing was downloaded", file=sys.stderr)
+        _say(f"{MODEL} in {package} matches its pins; nothing was downloaded")
         return {
             "tool": "liteparse_ocr",
             "liteparse_version": liteparse_version(),
@@ -940,7 +940,7 @@ def pull() -> dict:
             {key: value for key, value in saved.items() if value is not None}
         )
         shutil.rmtree(stage, ignore_errors=True)
-    print(f"installed {MODEL}@{MODEL_VERSION} into {package}", file=sys.stderr)
+    _say(f"installed {MODEL}@{MODEL_VERSION} into {package}")
     return {
         "tool": "liteparse_ocr",
         "liteparse_version": liteparse_version(),
@@ -990,6 +990,14 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _say(text: str) -> None:
+    """A diagnostic on stderr, or nowhere when there is no stderr stream (file descriptor 2
+    closed): never on stdout, which holds the report only."""
+
+    if sys.stderr is not None:
+        print(text, file=sys.stderr)
+
+
 def _wrong_release(found: str) -> str:
     return (
         f"liteparse_ocr was checked against liteparse {PIN} only, and {found} is installed;"
@@ -1034,19 +1042,19 @@ def main(argv: list[str] | None = None) -> int:
     if LiteParse is None or models is None:
         refusal = _load_liteparse()
         if refusal is not None:
-            print(refusal, file=sys.stderr)
+            _say(refusal)
             return 2
     try:
         installed = liteparse_version()
     except metadata.PackageNotFoundError:
         installed = "a release without metadata"
     if installed != PIN:
-        print(_wrong_release(installed), file=sys.stderr)
+        _say(_wrong_release(installed))
         return 2
     try:
         report = pull() if args.command == "pull" else parse(args)
     except Refused as exc:
-        print(f"liteparse_ocr refused: {exc}", file=sys.stderr)
+        _say(f"liteparse_ocr refused: {exc}")
         return 1
     # the report, on stdout as bytes: ASCII-only JSON (any other character as a \u escape),
     # written past the text layer, so it reads as UTF-8 whatever encoding stdout is set to

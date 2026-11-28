@@ -184,7 +184,7 @@ def lib(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Library:
     inherited = [
         n
         for n in os.environ
-        if n.startswith(("DYLD_", "LD_", "PDFIUM_", "LITEPARSE_")) or n == "ORT_DYLIB_PATH"
+        if n.startswith(("DYLD_", "LD_", "PDFIUM_", "LITEPARSE_", "ORT_"))
     ]
     for name in inherited:  # a runner's environment must not decide a test
         monkeypatch.delenv(name)
@@ -654,8 +654,8 @@ def test_assets_that_match_their_pins_are_reported_as_matched(
             "DYLD_*",
             "LD_*",
             "PDFIUM_*",
+            "ORT_*",
             "LITEPARSE_* but LITEPARSE_MODEL_DIR",
-            "ORT_DYLIB_PATH",
         ],
         "set": [],
     }
@@ -1364,12 +1364,8 @@ def command_line(
     (site / "liteparse-2.21.4.dist-info" / "METADATA").write_text(
         "Metadata-Version: 2.1\nName: liteparse\nVersion: 2.21.4\n", encoding="utf-8"
     )
-    checked = ("PYTHON", "DYLD_", "LD_", "PDFIUM_", "LITEPARSE_")  # the tool refuses the last four
-    env = {
-        k: v
-        for k, v in os.environ.items()
-        if not k.startswith(checked) and k != "ORT_DYLIB_PATH"
-    }
+    checked = ("PYTHON", "DYLD_", "LD_", "PDFIUM_", "LITEPARSE_", "ORT_")  # the tool refuses all but
+    env = {k: v for k, v in os.environ.items() if not k.startswith(checked)}  # PYTHON*
     env.update(
         PYTHONPATH=str(site), PYTHONIOENCODING=encoding, PYTHONDONTWRITEBYTECODE="1"
     )
@@ -1674,6 +1670,8 @@ ENGINE = [
     "LITEPARSE_NOT_NAMED_YET",
     "LD_PRELOAD",
     "DYLD_LIBRARY_PATH",
+    "ORT_DISABLE_TELEMETRY",  # an inherited 0 would keep ONNX Runtime's telemetry on
+    "ORT_NOT_NAMED_YET",
 ]
 
 
@@ -2027,3 +2025,22 @@ def test_a_failed_stderr_capture_setup_is_a_refusal_without_a_leaked_descriptor(
     out, err = capsys.readouterr()
     assert out == ""
     assert "No space left on device" in err
+
+
+# Review round 17, P3: with no stderr stream (file descriptor 2 closed), diagnostics go nowhere,
+# never to stdout, which holds the report only.
+
+
+@pytest.mark.parametrize("command", ["parse-refused", "pull-installed"])
+def test_without_a_stderr_stream_no_diagnostic_reaches_stdout(
+    lib, tmp_path, capsys, monkeypatch, command
+) -> None:
+    monkeypatch.setattr(sys, "stderr", None)
+    if command == "parse-refused":
+        missing = str(tmp_path / "missing.pdf")
+        assert run("parse", "--pdf", missing, "--ocr-backend", "none") == 1
+        assert capsys.readouterr().out == ""
+    else:
+        lib.models.installed = [package(tmp_path)]
+        assert run("pull") == 0
+        assert json.loads(capsys.readouterr().out)["model"]["name"] == NANO

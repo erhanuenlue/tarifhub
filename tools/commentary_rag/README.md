@@ -146,8 +146,8 @@ observation on this set, not an accuracy figure.
   passes it on to stderr, so a parse needs a writable temporary directory; with OCRia-nano-1 it
   also works from a private copy of the checked model package (about 72 MB), removed when the parse
   ends. Both backends refuse a
-  variable named `DYLD_*`, `LD_*`, `PDFIUM_*` or `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`), or
-  `ORT_DYLIB_PATH`, even empty. Only the OCRia-nano backend needs the model and its checks: macOS
+  variable named `DYLD_*`, `LD_*`, `PDFIUM_*`, `ORT_*` or `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`),
+  even empty. Only the OCRia-nano backend needs the model and its checks: macOS
   arm64, one absolute model directory, and a package matching the sixteen
   pinned files of ocria-nano 1.0.0; on that backend an OCR failure that liteparse reports only on
   stderr refuses the run. liteparse is in no environment here: run

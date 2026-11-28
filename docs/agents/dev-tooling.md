@@ -141,7 +141,8 @@ ingestion PostgreSQL legs need network.
   liteparse's code runs: another release, one
   without metadata, a checkout on `PYTHONPATH` that shadows it, or an import that fails stops both
   commands (exit 2). The wheel's own files are not checked.
-- **Output:** the report goes to stdout only, as ASCII-only JSON bytes (every other character as a
+- **Output:** the report goes to stdout only (diagnostics go to stderr, or nowhere when file
+  descriptor 2 is closed), as ASCII-only JSON bytes (every other character as a
   JSON escape) written past Python's text layer, so they read as UTF-8 whatever encoding stdout is
   set to (the locale or `PYTHONIOENCODING`); the tool has no output option. Write each report into
   a new folder under the git-ignored `tools/commentary_rag/local/` (or outside the repository), so
@@ -178,10 +179,12 @@ ingestion PostgreSQL legs need network.
   still names a backend, because liteparse otherwise makes an installed ocria-nano package the
   resolved backend and its layout model changes the blocks of born-digital pages (seen in the
   2026-11-28 evaluation, not a test).
-- **Variables, on both backends:** any variable named `DYLD_*`, `LD_*`, `PDFIUM_*` or `LITEPARSE_*`
-  (but `LITEPARSE_MODEL_DIR`), or `ORT_DYLIB_PATH`, present at all, even empty, is refused before a
-  parser exists, since the dynamic loader or liteparse could then load a PDFium or ONNX Runtime the
-  report does not name, or change liteparse's settings. The 2.21.4 library names, among others,
+- **Variables, on both backends:** any variable named `DYLD_*`, `LD_*`, `PDFIUM_*`, `ORT_*` or
+  `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`), present at all, even empty, is refused before a parser
+  exists, since the dynamic loader, liteparse or ONNX Runtime could then load native code the report
+  does not name, or change the settings they run with: liteparse turns ONNX Runtime's telemetry
+  client off only when `ORT_DISABLE_TELEMETRY` is unset, so an inherited `0` would keep it on (read
+  in its `ocr/ocria/mod.rs`, not run). The 2.21.4 library names, among others,
   `PDFIUM_LIB_PATH`, `LITEPARSE_TABLE_MODEL` and `LITEPARSE_FONT_DB_DIR`; the prefixes also cover
   names no list foresaw.
 - **OCRia-nano-1, before a parser exists:** another platform than macOS arm64 is refused, before a
@@ -247,8 +250,8 @@ ingestion PostgreSQL legs need network.
   comes from `sources`.
 - **Network:** `parse` never downloads a model. `uv run --with` fetches liteparse itself when uv's
   cache lacks it, and `uv --offline` stops only uv's own fetches, not the parser process (liteparse
-  turns ONNX Runtime's telemetry off only when `ORT_DISABLE_TELEMETRY` is unset; an inherited value,
-  `0` included, is kept). A parse without network is therefore the one run, with a warm cache,
+  turns ONNX Runtime's telemetry off only when `ORT_DISABLE_TELEMETRY` is unset, which the refusal
+  of every `ORT_*` variable ensures). A parse without network is therefore the one run, with a warm cache,
   under the network-denying sandbox, as on 2026-11-28 (observed, not a test):
   `sandbox-exec -p "(version 1)(allow default)(deny network*)" uv run --offline --no-project --with liteparse==2.21.4 ...`.
 - **Licence:** the weights are not under LiteParse's licence but under the OCRia-nano-1 Model License
