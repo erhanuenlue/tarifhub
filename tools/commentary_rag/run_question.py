@@ -36,8 +36,11 @@ whatever the tag, a case booked before with another question or editions is refu
 either condition, and nothing is retried or renamed.
 
 Outputs, only when the run reserved at least one call or may have (a reservation whose ledger
-write failed); otherwise nothing of the cell is in the books and nothing is written, so a
-refused retry publishes nothing. The agent's outputs keep the names they had before conditions;
+write failed); otherwise the cell has no output and no reservation, so a refused retry publishes
+nothing. ``prepare`` and the runner's own refusals write nothing at all; a ``run`` that reaches
+``run_case`` on a new active ledger has written its baseline pin before the first count, and
+that line, which reserves nothing, stays when the cell is then refused. The agent's outputs
+keep the names they had before conditions;
 ``fixed10`` appends ``+fixed10`` to them, and as no tag or case ID may hold a ``+``
 (``evidence_agent.CASE_ID``), no agent cell can name a fixed10 output:
 

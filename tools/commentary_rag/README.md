@@ -572,8 +572,12 @@ The time budget starts when `run_case` starts (after the corpus and the model ar
 and is cooperative: a request already sent is not interrupted.
 
 Outputs, written only when the run reserved at least one call or may have (a reservation whose
-ledger write failed, reported as uncertain accounting); otherwise nothing of the cell is in the
-books, nothing is written, and the cell can be run again. The agent's outputs keep the names they
+ledger write failed, reported as uncertain accounting); otherwise the cell has no output and no
+reservation, and it can be run again. That is not the same as nothing written: `prepare` and the
+runner's own refusals write nothing at all, but a `run` that reaches `run_case` on a new active
+ledger has written the ledger's first line, the baseline pin, before its first count, and that
+line stays when the cell is then refused (a count over the input cap, say); it reserves nothing.
+The agent's outputs keep the names they
 had before conditions; `fixed10` appends `+fixed10`, and as no tag or case ID may hold a `+`
 (`evidence_agent.CASE_ID`), no agent cell, whatever its case ID, can name a fixed10 output (an
 existing output is still refused, never overwritten):

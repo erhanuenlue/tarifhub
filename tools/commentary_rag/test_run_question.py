@@ -942,3 +942,22 @@ def test_the_outputs_of_fixed10_and_of_the_agent_never_share_a_name_whatever_the
     assert all(path.exists() for path in (*fixed10, *agent))
     assert set(fixed10).isdisjoint(agent)
     assert evidence_agent.CASE_ID.fullmatch(fixed10[1].name.split("-question-", 1)[1]) is None
+
+
+def test_a_first_run_refused_at_its_count_leaves_the_ledgers_pin_and_nothing_else(
+        isolated, monkeypatch, capsys):
+    # On a new active ledger the books pin the historical ledger before the first count. A count
+    # over the input cap then refuses the cell before any reservation: no output and no
+    # reservation, only the pin, which reserves nothing, so the cell can run again.
+    env = large(isolated)
+    over = httpx.Response(200, json={"input_tokens": evidence_agent.MAX_INPUT_TOKENS + 1})
+    provider = live(env, monkeypatch, final(*LARGE_ANSWERED), count_reply=over)
+
+    code = run_question.main(argv(env, "run", editions=(JAN, JUL), condition=None))
+
+    assert code == 3
+    assert (len(provider.counts), provider.creates) == (1, [])
+    assert json.loads(capsys.readouterr().out)["execution"] == {
+        "outcome": "refused", "detail": "input_over_limit"}
+    assert set(written(env)) == {f"books/{evidence_agent.ACTIVE_LEDGER}"}
+    assert [e["event"] for e in ledger(env)] == ["baseline"]
