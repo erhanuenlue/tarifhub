@@ -66,6 +66,11 @@ services:
     build:
       args:
         WITH_E5: "1"
+    # The e5 batch writes to the db (below) and its CLI connects once at start, so it waits for
+    # a healthy db (the TCP healthcheck of the base file).
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       TARIFHUB_EMBEDDINGS: e5
       HF_HUB_OFFLINE: "1"

@@ -56,9 +56,11 @@ services:
       - ../db/schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
       - ../db/migrations/001_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
     healthcheck:
-      # The container's own POSTGRES_USER and POSTGRES_DB, set from the variables above
-      # ($$ defers the expansion to the container's shell).
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      # Over TCP on the container's loopback, so the db counts as healthy only once the final
+      # server accepts TCP connections (the image's init-time server listens on its Unix socket
+      # only). The container's own POSTGRES_USER and POSTGRES_DB, set from the variables above,
+      # quoted ($$ defers the expansion to the container's shell).
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
       timeout: 3s
       retries: 10
