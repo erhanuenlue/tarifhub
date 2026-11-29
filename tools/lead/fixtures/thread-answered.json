@@ -1,0 +1,22 @@
+{
+ "thread": {
+  "messages": [
+   {
+    "author": {"kind": "agent"},
+    "body": "Synthetic card body.",
+    "id": "inbox-message-0001",
+    "questions": [
+     {"answer": {"selected": ["Keep"]}, "choices": [{"label": "Keep"}, {"label": "Change"}], "key": "q-first", "kind": "single", "orphaned": false, "sent_reply_id": "inbox-reply-0001", "state": "sent", "superseded_by": null},
+     {"answer": {"selected": ["Green"]}, "choices": [{"label": "Red"}, {"label": "Green"}, {"label": "Blue"}], "key": "q-second", "kind": "single", "orphaned": false, "sent_reply_id": "inbox-reply-0001", "state": "sent", "superseded_by": null},
+     {"answer": {"selected": ["Later"]}, "choices": [{"label": "Now"}, {"label": "Later"}], "key": "q-third", "kind": "single", "orphaned": false, "sent_reply_id": "inbox-reply-0001", "state": "sent", "superseded_by": null}
+    ]
+   },
+   {
+    "author": {"kind": "person"},
+    "body": "Synthetic reply.",
+    "id": "inbox-reply-0001",
+    "reply_to": "inbox-message-0001"
+   }
+  ]
+ }
+}

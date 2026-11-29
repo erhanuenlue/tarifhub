@@ -1,0 +1,13 @@
+{
+ "id": "synthetic-message-0001",
+ "key": "mandate:synthetic-message-0001",
+ "kind": "mandate",
+ "scope": "synthetic test mandate: one review, then fixes and commits within the test PR",
+ "source": {
+  "session": "synthetic-session-0001",
+  "sha256": "c9d2488501af58ec2c75740902b59c1be74e3b3517a3dd69f0c7397effe016ef",
+  "text_file": "mandate.txt",
+  "timestamp": "2026-01-01T00:00:00Z",
+  "transcript_message": "synthetic-message-0001"
+ }
+}

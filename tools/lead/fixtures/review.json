@@ -1,0 +1,16 @@
+{
+ "cli": "synthetic-cli 0.0.0",
+ "effort": "max",
+ "exit": 0,
+ "finished": "2026-01-01T01:00:00Z",
+ "kind": "review",
+ "log": "reviews/c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00/review.log",
+ "model": "gpt-6.2-sol",
+ "p1": 1,
+ "p2": 2,
+ "pr": "4242",
+ "sandbox": "read-only",
+ "sha": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+ "started": "2026-01-01T00:30:00Z",
+ "verdict": "findings"
+}

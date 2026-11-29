@@ -1,0 +1,26 @@
+{
+ "key": "mandate:synthetic-message-0001:pr4242:c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+ "kind": "card",
+ "inbox_thread": "inbox-thread-0001",
+ "mandate": "mandate:synthetic-message-0001",
+ "message_id": "inbox-message-0001",
+ "pr": "4242",
+ "purpose": "synthetic card: dispositions of three invented review findings",
+ "questions": {
+  "q-first": {
+   "Change": "apply the change test-first",
+   "Keep": "record disposition: keep as is"
+  },
+  "q-second": {
+   "Blue": "use the blue variant",
+   "Green": "use the green variant",
+   "Red": "use the red variant"
+  },
+  "q-third": {
+   "Later": "record it for a later batch",
+   "Now": "do it in this batch"
+  }
+ },
+ "sent_at": "2026-01-01T02:00:00Z",
+ "sha": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00"
+}

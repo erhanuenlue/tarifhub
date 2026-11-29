@@ -1,0 +1,975 @@
+"""Tests for tools/lead/handoff.py, the Lead's handoff ledger.
+
+Standard library only; run with
+    python3 -m unittest discover -s tools/lead -p 'test_*.py'
+Every test works on a ledger in a temporary folder and on synthetic inputs: tools/lead/fixtures/
+holds an invented mandate, a counted review, a card and its Inbox thread before and after an
+answer, and the transcripts are built in the tests. No value comes from a real session. Nothing
+here calls Codex, GitHub or the Inbox; handoff.py runs as a separate process, as the Lead runs it.
+"""
+
+import copy
+import fcntl
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import uuid
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPT = os.path.join(HERE, "handoff.py")
+FIX = os.path.join(HERE, "fixtures")
+MOVED = "1" * 40
+
+
+def fixture(name):
+    with open(os.path.join(FIX, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+REVIEW = fixture("review.json")
+CANDIDATE = REVIEW["sha"]
+PR = str(fixture("card.json")["pr"])
+
+
+def synthetic_uuid(n):
+    """A UUID-shaped id built at run time, so that no id literal sits in this file."""
+    return str(uuid.UUID(int=n))
+
+
+class Ledger:
+    def __init__(self, folder):
+        self.folder = folder
+        self.path = os.path.join(folder, "ledger.jsonl")
+
+    def call(self, *args, stdin=None):
+        """Runs handoff.py once; returns (exit status, parsed stdout or None, stderr)."""
+        proc = subprocess.run(
+            [sys.executable, "-I", SCRIPT, "--ledger", self.path, *args],
+            input=stdin,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        try:
+            out = json.loads(proc.stdout)
+        except ValueError:
+            out = None
+        return proc.returncode, out, proc.stderr
+
+    def run(self, *args, stdin=None):
+        code, out, err = self.call(*args, stdin=stdin)
+        if code != 0 or out is None:
+            raise AssertionError(f"handoff.py {args} exited {code}: {err}")
+        return out
+
+    def record(self, event):
+        return self.run("record", stdin=json.dumps(event))
+
+    def next(self, head, thread=None):
+        args = ["next", "--pr", PR, "--head", head]
+        if thread is not None:
+            inbox_file = os.path.join(self.folder, "thread.json")
+            with open(inbox_file, "w", encoding="utf-8") as f:
+                json.dump(thread, f)
+            args += ["--thread", inbox_file]
+        return self.run(*args)
+
+    def kinds(self):
+        if not os.path.exists(self.path):
+            return []
+        with open(self.path, encoding="utf-8") as f:
+            return [json.loads(line)["kind"] for line in f if line.strip()]
+
+
+class HandoffReplayTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(fixture("mandate.json"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def replay_until_card(self):
+        self.ledger.record(
+            started(1)
+        )  # helper defined below, with the review-run tests
+        self.ledger.record(REVIEW)
+        self.ledger.record(fixture("card.json"))
+
+    def test_a_fresh_candidate_needs_its_review_first(self):
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "run_review")
+
+    def test_a_review_in_flight_is_not_started_again(self):
+        self.ledger.record(started(1))
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "wait_review")
+
+    def test_review_findings_are_resolved_before_any_card(self):
+        self.ledger.record(REVIEW)  # the fixture's verdict: findings
+        decision = self.ledger.next(CANDIDATE)
+        self.assertEqual(decision["next"], "resolve_findings")
+        self.assertEqual(decision["idempotency_key"], fixture("card.json")["key"])
+
+    def test_a_passing_review_leads_to_exactly_one_card(self):
+        self.ledger.record(dict(copy.deepcopy(REVIEW), verdict="pass"))
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "send_card")
+
+    def test_a_duplicate_event_replays_neither_review_nor_card(self):
+        # the same events delivered twice, as after a crash and a restart
+        for _ in range(2):
+            self.replay_until_card()
+        kinds = self.ledger.kinds()
+        self.assertEqual(kinds.count("review_started"), 1)
+        self.assertEqual(kinds.count("review"), 1)
+        self.assertEqual(kinds.count("card"), 1)
+        decision = self.ledger.next(CANDIDATE, fixture("thread-pending.json"))
+        self.assertEqual(decision["next"], "wait")
+
+    def test_a_pending_answer_is_recovered_after_a_process_exit(self):
+        self.replay_until_card()
+        self.assertEqual(
+            self.ledger.next(CANDIDATE, fixture("thread-pending.json"))["next"], "wait"
+        )
+        # The Lead process exits here. A new one reads the same ledger and the thread as the
+        # Inbox now records it, with the answers sent.
+        answered = fixture("thread-answered.json")
+        card = fixture("card.json")
+        seen = []
+        while True:
+            decision = self.ledger.next(CANDIDATE, answered)
+            if decision["next"] != "act":
+                break
+            self.assertEqual(decision["sha"], CANDIDATE)
+            self.assertEqual(
+                decision["action"],
+                card["questions"][decision["question"]][decision["answer"]],
+            )
+            self.assertTrue(decision["reply_message_id"])
+            seen.append(decision["question"])
+            self.ledger.record(
+                {
+                    "kind": "action",
+                    "card": card["key"],
+                    "question": decision["question"],
+                    "action": decision["action"],
+                    "sha": CANDIDATE,
+                    "outcome": "done",
+                }
+            )
+        self.assertTrue(seen)
+        self.assertEqual(len(seen), len(set(seen)))  # each answer is acted on once
+        self.assertIn(decision["next"], ("done", "wait"))
+
+    def test_a_moved_head_voids_the_answers_and_asks_for_a_new_review(self):
+        self.replay_until_card()
+        decision = self.ledger.next(MOVED, fixture("thread-answered.json"))
+        self.assertEqual(decision["next"], "run_review")
+        self.assertEqual(decision["sha"], MOVED)
+        self.assertEqual(decision["stale_cards"], [fixture("card.json")["key"]])
+
+
+REPO = os.path.dirname(os.path.dirname(HERE))  # this checkout, as a transcript's cwd
+
+
+class VerifyMandateTest(unittest.TestCase):
+    """verify-mandate checks the stored copy of a mandate against the transcript itself.
+
+    The records copy the key shapes of real Claude Code transcript records (a typed prompt,
+    a slash command, an accepted suggestion, command output, a task notification, an agent
+    turn); every text and id in them is invented.
+    """
+
+    SESSION = synthetic_uuid(0x5E55)
+    # Long enough that a 90 % share rule would accept every wrapped case below.
+    WORDS = " ".join(
+        [
+            "Synthetic typed turn for the test, no real words: fix and commit in the test PR."
+        ]
+        * 20
+    )
+    SHORT = "Synthetic short turn: commit the fix."
+    RESTRICTION = " Synthetic restriction: never push to any other branch."
+    INJECTED = (
+        '<hc from="child-terminal">',
+        "<local-command-stdout>",
+        "<command-message>",
+        "<system-reminder>",
+        '<agent-message from="worker">',
+        "<task-notification>",
+    )
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.transcripts = os.path.join(self.tmp.name, "projects")
+        os.makedirs(os.path.join(self.transcripts, "-synthetic-project"))
+        self.ids, self.records = {}, []
+        words, pasted = (
+            self.WORDS,
+            "<pasted_content>" + self.WORDS + "</pasted_content>",
+        )
+        self.add("typed", self.typed(pasted))
+        self.add("plain", self.typed(words))
+        self.add(
+            "attributes",
+            self.typed(
+                '<pasted_content lines="12">\n' + words + "\n</pasted_content>\n"
+            ),
+        )
+        self.add("short", self.typed(self.SHORT))
+        self.add("restricted", self.typed(words + self.RESTRICTION))
+        self.add(
+            "elsewhere", self.typed(words, cwd=os.path.join(self.tmp.name, "other"))
+        )
+        self.add(
+            "command",
+            self.base(
+                message={
+                    "role": "user",
+                    "content": "<command-message>synthetic is running</command-message>\n"
+                    "<command-name>/synthetic</command-name>\n"
+                    "<command-args>" + words + "</command-args>",
+                },
+                origin={"kind": "human"},
+                turnOrigin="human",
+            ),
+        )
+        self.add(
+            "suggestion",
+            self.base(
+                message={"role": "user", "content": words},
+                origin={"kind": "human"},
+                promptSource="suggestion_accepted",
+                turnOrigin="human",
+            ),
+        )
+        self.add(  # command output: tagged human, no origin
+            "stdout",
+            self.base(
+                message={
+                    "role": "user",
+                    "content": "<local-command-stdout>"
+                    + words
+                    + "</local-command-stdout>",
+                },
+                turnOrigin="human",
+            ),
+        )
+        self.add(
+            "task",
+            self.base(
+                message={
+                    "role": "user",
+                    "content": "<task-notification>" + words + "</task-notification>",
+                },
+                origin={"kind": "task-notification"},
+                promptSource="system",
+                turnOrigin="task_notification",
+            ),
+        )
+        self.add(
+            "agent",
+            self.base(
+                type="assistant",
+                message={
+                    "role": "assistant",
+                    "content": [{"type": "text", "text": pasted}],
+                },
+            ),
+        )
+        self.add("bare", self.base(message={"role": "user", "content": pasted}))
+        self.add("summary", self.typed(pasted, isCompactSummary=True))
+        self.add("meta", self.typed(pasted, isMeta=True))
+        self.add("sidechain", self.typed(pasted, isSidechain=True))
+        for n, wrapper in enumerate(self.INJECTED):
+            tag = wrapper[1:].split(" ")[0].rstrip(">")
+            self.add(f"injected-{n}", self.typed(wrapper + words + f"</{tag}>"))
+        self.add(
+            "pasted-injected",
+            self.typed(
+                '<pasted_content><hc from="child-terminal">'
+                + words
+                + "</hc></pasted_content>"
+            ),
+        )
+        self.transcript = os.path.join(
+            self.transcripts, "-synthetic-project", self.SESSION + ".jsonl"
+        )
+        with open(self.transcript, "w", encoding="utf-8") as f:
+            f.writelines(json.dumps(r) + "\n" for r in self.records)
+        self.text_file = os.path.join(self.tmp.name, "mandate.txt")
+        self.ledger = Ledger(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def base(self, **extra):
+        return dict(
+            {
+                "parentUuid": None,
+                "isSidechain": False,
+                "userType": "external",
+                "entrypoint": "cli",
+                "cwd": REPO,
+                "sessionId": self.SESSION,
+                "version": "0.0.0",
+                "gitBranch": "main",
+                "type": "user",
+                "timestamp": "2026-01-01T00:00:00Z",
+            },
+            **extra,
+        )
+
+    def typed(self, text, **extra):
+        return self.base(
+            **dict(
+                {
+                    "message": {"role": "user", "content": text},
+                    "origin": {"kind": "human"},
+                    "promptSource": "typed",
+                    "turnOrigin": "human",
+                },
+                **extra,
+            )
+        )
+
+    def add(self, name, record):
+        self.ids[name] = synthetic_uuid(len(self.records) + 1)
+        self.records.append(dict(record, uuid=self.ids[name]))
+
+    def verify(self, name="typed", words=None, session=None):
+        words = self.WORDS if words is None else words
+        with open(self.text_file, "w", encoding="utf-8") as f:
+            f.write(words)
+        message = self.ids.get(name, name)
+        self.ledger.record(
+            {
+                "kind": "mandate",
+                "key": "mandate:" + message,
+                "id": message,
+                "source": {
+                    "session": session or self.SESSION,
+                    "transcript_message": message,
+                    "sha256": hashlib.sha256(words.encode()).hexdigest(),
+                    "text_file": self.text_file,
+                },
+            }
+        )
+        return self.again()
+
+    def again(self):
+        return self.ledger.call("verify-mandate", "--transcripts", self.transcripts)
+
+    def assertVerified(self, result):
+        code, out, err = result
+        self.assertEqual((code, (out or {}).get("verified")), (0, True), out or err)
+
+    def assertNotVerified(self, result, why=None):
+        """Not verified, as one JSON object with a reason: never a traceback."""
+        code, out, err = result
+        self.assertNotIn("Traceback", err)
+        self.assertIsInstance(out, dict, err)
+        self.assertEqual((code, out.get("verified")), (1, False), out)
+        if why is not None:
+            self.assertIn(why, out.get("why", ""))
+
+    def test_the_typed_turn_verifies(self):
+        self.assertVerified(self.verify())
+
+    def test_a_typed_turn_without_a_paste_wrapper_verifies(self):
+        self.assertVerified(self.verify("plain"))
+
+    def test_a_paste_wrapper_with_attributes_and_newlines_verifies(self):
+        self.assertVerified(self.verify("attributes"))
+
+    def test_a_short_typed_turn_stored_whole_verifies(self):
+        self.assertVerified(self.verify("short", words=self.SHORT))
+
+    def test_an_edited_copy_does_not_verify(self):
+        self.verify()
+        with open(self.text_file, "a", encoding="utf-8") as f:
+            f.write(" And merges.")
+        self.assertNotVerified(self.again())
+
+    def test_an_agent_turn_does_not_verify(self):
+        self.assertNotVerified(self.verify("agent"))
+
+    def test_a_turn_without_its_origin_does_not_verify(self):
+        self.assertNotVerified(self.verify("bare"))
+
+    def test_a_summary_meta_or_sidechain_record_does_not_verify(self):
+        for name in ("summary", "meta", "sidechain", "task"):
+            with self.subTest(record=name):
+                self.assertNotVerified(self.verify(name))
+
+    def test_words_the_turn_does_not_contain_do_not_verify(self):
+        self.assertNotVerified(self.verify(words=self.WORDS.replace("commit", "merge")))
+
+    def test_a_short_fragment_of_the_turn_does_not_verify(self):
+        self.assertNotVerified(self.verify(words="fix and commit"))
+
+    def test_a_session_pattern_cannot_reach_other_transcripts(self):
+        self.assertNotVerified(self.verify(session="*"))
+
+    def test_a_closed_mandate_does_not_verify(self):
+        self.assertVerified(self.verify())
+        self.ledger.record(closure("mandate:" + self.ids["typed"]))
+        code, out, _ = self.again()
+        self.assertEqual((code, out["verified"], out.get("closed")), (1, False, True))
+        self.assertEqual(out["reason"], closure()["reason"])
+
+    def test_command_output_does_not_verify(self):
+        self.assertNotVerified(self.verify("stdout"), why="not a typed human turn")
+
+    def test_slash_command_arguments_do_not_verify(self):
+        self.assertNotVerified(self.verify("command"), why="not a typed human turn")
+
+    def test_an_accepted_suggestion_does_not_verify(self):
+        self.assertNotVerified(self.verify("suggestion"), why="not a typed human turn")
+
+    def test_a_turn_that_starts_with_an_injected_wrapper_does_not_verify(self):
+        names = [f"injected-{n}" for n in range(len(self.INJECTED))] + [
+            "pasted-injected"
+        ]
+        for name in names:
+            with self.subTest(record=name):
+                self.assertNotVerified(self.verify(name), why="wrapper")
+
+    def test_a_copy_that_leaves_out_part_of_the_turn_does_not_verify(self):
+        self.assertNotVerified(self.verify("restricted"), why="whole")
+
+    def test_a_turn_typed_in_another_checkout_does_not_verify(self):
+        self.assertNotVerified(self.verify("elsewhere"), why="checkout")
+
+    def test_a_missing_stored_copy_is_a_clean_refusal(self):
+        self.assertVerified(self.verify())
+        os.remove(self.text_file)
+        self.assertNotVerified(self.again(), why="stored copy")
+
+    def test_a_torn_transcript_line_is_a_clean_refusal(self):
+        with open(self.transcript, encoding="utf-8") as f:
+            content = f.read()
+        with open(self.transcript, "w", encoding="utf-8") as f:
+            f.write('{"type": "user", "uuid": "zz\n' + content)
+        self.assertNotVerified(self.verify(), why="line 1")
+
+
+class RefusalAsserts:
+    def assertRefused(self, result, line=None):
+        """A refusal is one JSON object with an error, exit status 2 and no traceback."""
+        code, out, err = result
+        self.assertEqual(code, 2, err)
+        self.assertIsInstance(out, dict, err)
+        self.assertIn("error", out)
+        self.assertNotIn("Traceback", err)
+        if line is not None:
+            self.assertEqual(out.get("line"), line)
+            self.assertIn(f"line {line}", out["error"])
+
+
+class LedgerFileTest(RefusalAsserts, unittest.TestCase):
+    """A damaged ledger file is refused by line; a missing final newline is completed."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.mandate_line = json.dumps(fixture("mandate.json"), sort_keys=True)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, text):
+        with open(self.ledger.path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def content(self):
+        with open(self.ledger.path, encoding="utf-8") as f:
+            return f.read()
+
+    def test_a_torn_last_line_is_refused_and_named(self):
+        review_line = json.dumps(REVIEW, sort_keys=True)
+        self.write(self.mandate_line + "\n" + review_line[: len(review_line) // 2])
+        before = self.content()
+        self.assertRefused(
+            self.ledger.call("next", "--pr", PR, "--head", CANDIDATE), line=2
+        )
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(REVIEW)), line=2)
+        self.assertRefused(self.ledger.call("verify-mandate"), line=2)
+        self.assertEqual(self.content(), before)  # nothing appended after the torn line
+
+    def test_a_damaged_line_inside_the_ledger_is_named(self):
+        self.write(self.mandate_line + "\n" + "{not json\n" + self.mandate_line + "\n")
+        self.assertRefused(
+            self.ledger.call("next", "--pr", PR, "--head", CANDIDATE), line=2
+        )
+
+    def test_a_last_line_without_its_newline_gets_one_before_the_append(self):
+        self.write(self.mandate_line)  # complete JSON, no final newline
+        self.assertTrue(self.ledger.record(REVIEW)["recorded"])
+        lines = self.content().split("\n")
+        self.assertEqual(lines[-1], "")  # the file ends with a newline
+        self.assertEqual(
+            [json.loads(line)["kind"] for line in lines[:-1]], ["mandate", "review"]
+        )
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "resolve_findings")
+
+
+class ShaTest(RefusalAsserts, unittest.TestCase):
+    """A SHA that keys an event or a query is exactly 40 lowercase hex characters."""
+
+    BAD = (
+        CANDIDATE[:7],
+        CANDIDATE.upper(),
+        CANDIDATE + "0",
+        CANDIDATE[:-1],
+        "g" * 40,
+        "",
+    )
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(fixture("mandate.json"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def card(self, sha):
+        card = fixture("card.json")
+        card["sha"] = sha
+        card["key"] = f"{card['mandate']}:pr{card['pr']}:{sha}"
+        return card
+
+    def test_a_bad_sha_in_an_event_is_refused(self):
+        for bad in self.BAD:
+            events = (
+                {"kind": "review_started", "sha": bad, "attempt": 1},
+                dict(REVIEW, sha=bad),
+                self.card(bad),
+                {
+                    "kind": "action",
+                    "card": self.card(bad)["key"],
+                    "question": "q-first",
+                    "action": "record disposition: keep as is",
+                },
+            )
+            for event in events:
+                with self.subTest(sha=bad, kind=event["kind"]):
+                    result = self.ledger.call("record", stdin=json.dumps(event))
+                    self.assertRefused(result)
+                    self.assertIn("40 lowercase hex", result[1]["error"])
+        self.assertEqual(self.ledger.kinds(), ["mandate"])
+
+    def test_a_bad_head_is_refused(self):
+        self.ledger.record(REVIEW)
+        for bad in self.BAD:
+            with self.subTest(head=bad):
+                self.assertRefused(self.ledger.call("next", "--pr", PR, "--head", bad))
+        self.assertRefused(
+            self.ledger.call("next", "--pr", PR + "x", "--head", CANDIDATE)
+        )
+
+    def test_a_card_key_carries_the_cards_own_sha(self):
+        card = self.card(CANDIDATE)
+        card["key"] = card["key"].replace(CANDIDATE, MOVED)
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(card)))
+
+    def test_a_hand_edited_sha_in_the_ledger_is_refused_by_line(self):
+        edited = dict(REVIEW, sha=CANDIDATE.upper(), key="review:" + CANDIDATE.upper())
+        with open(self.ledger.path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(edited, sort_keys=True) + "\n")
+        self.assertRefused(
+            self.ledger.call("next", "--pr", PR, "--head", CANDIDATE), line=2
+        )
+
+
+NOT_COUNTED = dict(REVIEW, model="gpt-5.5", effort="high")
+
+
+class CountedReviewTest(RefusalAsserts, unittest.TestCase):
+    """Only a gpt-6.2-sol review at effort max counts; another run never blocks it."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(fixture("mandate.json"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_non_counted_review_does_not_block_the_counted_one(self):
+        self.assertTrue(self.ledger.record(NOT_COUNTED)["recorded"])
+        counted = self.ledger.record(REVIEW)
+        self.assertTrue(counted["recorded"])
+        decision = self.ledger.next(CANDIDATE)
+        self.assertEqual(decision["next"], "resolve_findings")
+        self.assertEqual(decision["review"], counted["key"])
+
+    def test_a_non_counted_review_alone_is_not_a_review(self):
+        self.ledger.record(NOT_COUNTED)
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "run_review")
+
+    def test_the_counted_review_is_recorded_once(self):
+        first, second = self.ledger.record(REVIEW), self.ledger.record(REVIEW)
+        self.assertEqual((first["recorded"], second["recorded"]), (True, False))
+
+
+def started(attempt, **extra):
+    return dict(
+        {"kind": "review_started", "sha": CANDIDATE, "attempt": attempt}, **extra
+    )
+
+
+def ended(attempt, status):
+    return {
+        "kind": "review_ended",
+        "sha": CANDIDATE,
+        "attempt": attempt,
+        "exit": status,
+    }
+
+
+class ReviewRunTest(RefusalAsserts, unittest.TestCase):
+    """A review run is claimed per attempt; a dead or failed run is closed with review_ended."""
+
+    RUN_DIR = "reviews/" + CANDIDATE + "/1"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(fixture("mandate.json"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def step(self):
+        return self.ledger.next(CANDIDATE)
+
+    def test_a_dead_review_is_closed_and_a_new_attempt_claimed(self):
+        self.assertEqual(
+            (self.step()["next"], self.step()["attempt"]), ("run_review", 1)
+        )
+        self.assertTrue(
+            self.ledger.record(started(1, run_dir=self.RUN_DIR))["recorded"]
+        )
+        waiting = self.step()
+        self.assertEqual(waiting["next"], "wait_review")
+        self.assertEqual((waiting["attempt"], waiting["run_dir"]), (1, self.RUN_DIR))
+        # the run died with the lead process; its folder shows no result
+        self.assertTrue(self.ledger.record(ended(1, 137))["recorded"])
+        self.assertEqual(
+            (self.step()["next"], self.step()["attempt"]), ("run_review", 2)
+        )
+        self.assertTrue(self.ledger.record(started(2))["recorded"])
+        self.assertEqual(self.step()["next"], "wait_review")
+        self.assertTrue(self.ledger.record(REVIEW)["recorded"])
+        self.assertEqual(self.step()["next"], "resolve_findings")
+
+    def test_a_non_counted_result_does_not_wedge_the_claim(self):
+        self.ledger.record(started(1))
+        self.assertTrue(self.ledger.record(NOT_COUNTED)["recorded"])
+        self.assertTrue(self.ledger.record(ended(1, 0))["recorded"])
+        self.assertEqual(
+            (self.step()["next"], self.step()["attempt"]), ("run_review", 2)
+        )
+        self.ledger.record(started(2))
+        self.assertTrue(self.ledger.record(REVIEW)["recorded"])
+        self.assertEqual(self.step()["next"], "resolve_findings")
+
+    def test_a_second_claim_while_one_is_open_is_not_recorded(self):
+        self.assertTrue(self.ledger.record(started(1))["recorded"])
+        self.assertFalse(self.ledger.record(started(1))["recorded"])  # a replay
+        second = self.ledger.record(started(2))
+        self.assertFalse(second["recorded"])
+        self.assertIn("open", second["why"])
+        self.assertEqual(self.ledger.kinds().count("review_started"), 1)
+        self.assertEqual(
+            (self.step()["next"], self.step()["attempt"]), ("wait_review", 1)
+        )
+
+    def test_no_claim_after_a_counted_review(self):
+        self.ledger.record(REVIEW)
+        claim = self.ledger.record(started(1))
+        self.assertFalse(claim["recorded"])
+        self.assertIn("counted review", claim["why"])
+
+    def test_a_claim_names_the_attempt_next_gives(self):
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(started(2))))
+        no_attempt = {"kind": "review_started", "sha": CANDIDATE}
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(no_attempt)))
+        self.assertEqual(self.ledger.kinds(), ["mandate"])
+
+    def test_review_ended_closes_a_recorded_claim_with_its_exit_status(self):
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(ended(1, 1))))
+        self.ledger.record(started(1))
+        no_status = {"kind": "review_ended", "sha": CANDIDATE, "attempt": 1}
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(no_status)))
+        self.assertEqual(self.step()["next"], "wait_review")
+
+    def test_a_failed_run_is_not_a_review(self):
+        failed = dict(REVIEW, verdict="error")
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(failed)))
+        self.assertEqual(self.step()["next"], "run_review")
+
+
+def spawn(ledger_path, *args):
+    """Starts handoff.py with its stdin still open: it waits there until release()."""
+    return subprocess.Popen(
+        [sys.executable, "-I", SCRIPT, "--ledger", ledger_path, *args],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+
+
+def release(procs, stdin):
+    for proc in procs:
+        proc.stdin.write(stdin)
+    for proc in procs:  # all at once, as a barrier
+        proc.stdin.close()
+
+
+def start(ledger_path, *args, stdin=""):
+    """Starts handoff.py without waiting for it; stdin is written and closed at once."""
+    proc = spawn(ledger_path, *args)
+    release([proc], stdin)
+    return proc
+
+
+def finish(proc):
+    out = proc.stdout.read()
+    err = proc.stderr.read()
+    proc.wait(timeout=60)
+    proc.stdout.close()
+    proc.stderr.close()
+    return proc.returncode, out, err
+
+
+class LedgerLockTest(unittest.TestCase):
+    """record holds an exclusive fcntl lock on <ledger>.lock around its check and append."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(fixture("mandate.json"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def assertWaitsForTheLock(self, *args, stdin=""):
+        before = self.ledger.kinds()
+        with open(self.ledger.path + ".lock", "a") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            proc = start(self.ledger.path, *args, stdin=stdin)
+            try:
+                time.sleep(1.0)
+                still_waiting = proc.poll() is None
+                self.assertEqual(self.ledger.kinds(), before)
+            finally:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+                code, out, err = finish(proc)
+        self.assertTrue(
+            still_waiting, f"handoff.py {args[0]} did not wait for the lock"
+        )
+        self.assertEqual(code, 0, err)
+        return json.loads(out)
+
+    def test_record_waits_for_the_ledger_lock(self):
+        out = self.assertWaitsForTheLock("record", stdin=json.dumps(started(1)))
+        self.assertTrue(out["recorded"])
+
+    def test_next_waits_while_a_record_holds_the_lock(self):
+        out = self.assertWaitsForTheLock("next", "--pr", PR, "--head", CANDIDATE)
+        self.assertEqual(out["next"], "run_review")
+
+    def test_concurrent_claims_record_the_key_once(self):
+        # A long ledger widens the window between a writer's check and its append.
+        mandate = json.dumps(fixture("mandate.json"), sort_keys=True)
+        notes = "".join(
+            json.dumps({"kind": "note", "key": f"note:{n}", "text": "padding"}) + "\n"
+            for n in range(3000)
+        )
+        for trial in range(2):
+            with self.subTest(trial=trial):
+                path = os.path.join(self.tmp.name, f"race-{trial}.jsonl")
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(mandate + "\n" + notes)
+                procs = [spawn(path, "record") for _ in range(16)]
+                time.sleep(0.5)  # every process is up and blocked on its stdin
+                release(procs, json.dumps(started(1)))
+                results = [finish(proc) for proc in procs]
+                self.assertEqual([code for code, _, _ in results], [0] * 16)
+                recorded = sum(json.loads(out)["recorded"] for _, out, _ in results)
+                with open(path, encoding="utf-8") as f:
+                    claims = sum('"review_started"' in line for line in f)
+                self.assertEqual((recorded, claims), (1, 1))
+
+
+class AnswerSourceTest(unittest.TestCase):
+    """An answer counts only from the card's thread read fresh; a ledger answer never acts."""
+
+    CARD = fixture("card.json")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(fixture("mandate.json"))
+        self.ledger.record(started(1))
+        self.ledger.record(REVIEW)
+        self.ledger.record(self.CARD)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def record_answer(self, answer, reply="ledger-reply-0001"):
+        self.ledger.record(
+            {
+                "kind": "answer",
+                "card": self.CARD["key"],
+                "question": "q-first",
+                "answer": answer,
+                "reply_message_id": reply,
+            }
+        )
+
+    def test_a_ledger_answer_alone_never_acts(self):
+        self.record_answer("Change")
+        decision = self.ledger.next(CANDIDATE)  # no thread read
+        self.assertEqual(decision["next"], "wait")
+        self.assertIn("q-first", decision["questions"])
+        self.assertEqual(decision["inbox_thread"], self.CARD["inbox_thread"])
+
+    def test_a_ledger_answer_missing_from_the_fresh_read_is_ignored(self):
+        self.record_answer("Change")
+        decision = self.ledger.next(CANDIDATE, fixture("thread-pending.json"))
+        self.assertEqual(decision["next"], "wait")
+
+    def test_a_ledger_answer_the_fresh_read_contradicts_is_refused(self):
+        self.record_answer("Change")  # the thread read fresh says Keep
+        decision = self.ledger.next(CANDIDATE, fixture("thread-answered.json"))
+        self.assertEqual(decision["next"], "ask")
+        self.assertEqual(
+            (decision["answer"], decision["ledger_answer"]), ("Keep", "Change")
+        )
+
+    def test_the_answer_and_its_reply_id_come_from_the_thread(self):
+        self.record_answer("Keep")
+        decision = self.ledger.next(CANDIDATE, fixture("thread-answered.json"))
+        self.assertEqual((decision["next"], decision["question"]), ("act", "q-first"))
+        self.assertEqual(decision["reply_message_id"], "inbox-reply-0001")
+
+
+MANDATE = fixture("mandate.json")
+
+
+def closure(mandate_key=MANDATE["key"]):
+    return {
+        "kind": "mandate_closed",
+        "key": "mandate_closed:" + mandate_key,
+        "mandate": mandate_key,
+        "at": "2026-01-02T00:00:00Z",
+        "reason": "synthetic closure: the batch ends here",
+    }
+
+
+class MandateClosureTest(RefusalAsserts, unittest.TestCase):
+    """mandate_closed ends a mandate: next answers closed, never a work step."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(MANDATE)
+        self.ledger.record(started(1))
+        self.ledger.record(REVIEW)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_closed_mandate_gets_no_work_step(self):
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "resolve_findings")
+        self.assertTrue(self.ledger.record(closure())["recorded"])
+        for head in (CANDIDATE, MOVED):
+            decision = self.ledger.next(head)
+            self.assertEqual(decision["next"], "closed")
+            self.assertEqual(decision["closed_at"], "2026-01-02T00:00:00Z")
+            self.assertEqual(decision["reason"], closure()["reason"])
+
+    def test_recording_the_mandate_again_does_not_reopen_it(self):
+        self.ledger.record(closure())
+        self.assertFalse(self.ledger.record(MANDATE)["recorded"])
+        same_turn = dict(MANDATE, id="another-id", key="mandate:another-id")
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(same_turn)))
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "closed")
+
+    def test_a_closure_names_a_recorded_mandate(self):
+        self.assertRefused(
+            self.ledger.call("record", stdin=json.dumps(closure("mandate:unknown")))
+        )
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "resolve_findings")
+
+    def test_a_misspelt_kind_is_refused_not_ignored(self):
+        misspelt = dict(closure(), kind="mandate_close")
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(misspelt)))
+
+    def test_a_new_mandate_after_a_closure_is_its_own(self):
+        self.ledger.record(closure())
+        source = dict(MANDATE["source"], transcript_message="synthetic-message-0002")
+        newer = {"kind": "mandate", "id": "synthetic-message-0002", "source": source}
+        self.assertTrue(self.ledger.record(newer)["recorded"])
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "resolve_findings")
+
+
+# Built with "+" so that neither this file nor a formatter joining literals matches itself.
+DISCLOSURE_PATTERNS = {
+    "a home path": re.escape("/Us" + "ers/"),
+    "the live state folder": re.escape(".local/state/" + "tarifhub-lead"),
+    "a UUID": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-",
+    "an Inbox message id": "ms" + "g_",
+    "an Inbox thread id": "thre" + "ad_",
+    "an Inbox project id": "pr" + "j_",
+    "an Inbox attachment id": "at" + "t_",
+    "a local URL": "local" + "host|127" + r"\.0\.0\.1",
+}
+DOCUMENTED_LEDGER = "~/.local/state/" + "tarifhub-lead/ledger.jsonl"
+
+
+class DisclosureTest(unittest.TestCase):
+    """No file in tools/lead carries a real identifier, a home path or a local URL.
+
+    The patterns are assembled from fragments, so this file does not match itself. The one
+    allowed hit is the documented default ledger location in handoff.py. A hit is reported by
+    file, line and kind only, never with the matched text.
+    """
+
+    maxDiff = None
+
+    def test_no_real_identifier_home_path_or_local_url(self):
+        hits = []
+        for folder, dirs, files in os.walk(HERE):
+            dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+            for name in sorted(files):
+                path = os.path.join(folder, name)
+                rel = os.path.relpath(path, HERE)
+                with open(path, encoding="utf-8", errors="replace") as f:
+                    for number, line in enumerate(f, 1):
+                        for label, pattern in DISCLOSURE_PATTERNS.items():
+                            if not re.search(pattern, line):
+                                continue
+                            if (
+                                label == "the live state folder"
+                                and rel == "handoff.py"
+                                and DOCUMENTED_LEDGER in line
+                            ):
+                                continue
+                            hits.append(f"{rel}:{number}: {label}")
+        self.assertEqual(hits, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

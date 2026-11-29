@@ -1,0 +1,681 @@
+"""The Lead's handoff ledger: bookkeeping of what was asked, reviewed and answered, per PR head.
+
+The ledger is bookkeeping and an integrity check, and it grants no authority. Neither the
+ledger, nor a verified mandate, nor the resume prompt (tools/lead/resume-prompt.md) permits
+anything: authority comes from Erhan in the current session (lead-engineer rule 3), never
+from recorded words. `next` names the step the records point to; whether to take it is his
+call.
+
+An append-only JSONL file outside the repository (default
+~/.local/state/tarifhub-lead/ledger.jsonl, or TARIFHUB_LEAD_LEDGER, or --ledger) that
+survives a Lead process exit. Standard library only. Every command prints one JSON object.
+Exit status 0; 1 when verify-mandate does not verify; 2 for a refusal ({"error": ...}, with
+"line" for a damaged ledger line): invalid input or a damaged ledger, and nothing is written.
+
+  handoff.py record < event.json
+      Appends the event unless an event with the same key is already there (a replayed or
+      duplicate event changes nothing). Prints {"recorded": bool, "key": ...}, with "why"
+      when nothing was recorded. The check and the append hold an exclusive fcntl lock on
+      <ledger>.lock, so concurrent writers record a key once; readers hold it shared. A
+      complete last line without its final newline gets one before the append.
+  handoff.py next --pr N --head SHA [--thread read_thread.json]
+      Prints the one next step for that PR head: run_review, wait_review, resolve_findings,
+      send_card, wait, act, ask, done, closed or stop. --thread is the Inbox's own record of
+      the card's thread (read_thread), read fresh by the Lead: an answer counts only from
+      there. A ledger answer never makes a step: one the thread does not show is ignored,
+      one the thread contradicts gives ask.
+  handoff.py verify-mandate [--transcripts DIR]
+      An integrity check of the latest mandate's stored copy against the typed turn it names
+      in this checkout's session transcript (see verify_mandate). It detects drift; it does
+      not authenticate anyone.
+
+Event kinds; every key is derived from the event, so a replay cannot add a second copy:
+  mandate         key "mandate:<transcript message id>"; source: session,
+                  transcript_message, sha256 and text_file of the stored copy of a typed turn
+  mandate_closed  key "mandate_closed:<mandate key>"; at, reason. Ends that mandate: next
+                  answers closed and verify-mandate does not verify
+  review_started  key "review_started:<sha>#<attempt>"; claims attempt <attempt> (next gives
+                  it with run_review) of a review run, optionally with its run_dir. Start
+                  the run only on "recorded": true; no claim is recorded while one is open
+  review_ended    key "review_ended:<sha>#<attempt>"; exit, the run's exit status. Closes a
+                  claim whose run ended without a counted review: failed, killed, or
+                  reporting another model or effort
+  review          key "review:<sha>:<model>:<effort>"; verdict "pass" or "findings" (a
+                  failed run is a review_ended, never a review). Only model gpt-6.2-sol at
+                  effort max counts, and another run never blocks it
+  card            key = the Inbox idempotency_key "<mandate key>:pr<N>:<sha>"; inbox_thread
+                  (the Inbox thread id), message_id and questions
+                  {question key: {answer label: action}}
+  answer          key "answer:<card>#<question>"; bookkeeping of an answer seen in the thread
+  action          key "action:<card>#<question>"; what the Lead did and the outcome
+  note            any key; free bookkeeping that next never reads
+
+A SHA in an event or in --head is exactly 40 lowercase hex characters; anything else is
+refused. Every ledger line must be an event that record would accept: a torn line (a crash
+during an append) is refused by its number, and the tool never rewrites the ledger, so the
+damaged line is moved aside by hand. A moved PR head leaves every card of the old commit
+stale.
+"""
+
+import argparse
+import fcntl
+import glob
+import hashlib
+import json
+import os
+import re
+import sys
+from contextlib import contextmanager
+
+DEFAULT_LEDGER = os.path.expanduser("~/.local/state/tarifhub-lead/ledger.jsonl")
+COUNTED = {"model": "gpt-6.2-sol", "effort": "max"}
+SHA = re.compile(r"[0-9a-f]{40}")
+PR_NUMBER = re.compile(r"[0-9]+")
+CARD_KEY = re.compile(r".+:pr[0-9]+:[0-9a-f]{40}")
+VERDICTS = ("pass", "findings")
+HEX64 = re.compile(r"[0-9a-f]{64}")
+KINDS = (
+    "mandate",
+    "mandate_closed",
+    "review_started",
+    "review_ended",
+    "review",
+    "card",
+    "answer",
+    "action",
+    "note",
+)
+
+
+class Refused(Exception):
+    """Input or a ledger the tool will not act on: printed as {"error": ...}, exit status 2."""
+
+    def __init__(self, message, line=None):
+        super().__init__(message)
+        self.line = line
+
+
+def load(path):
+    """The ledger's events, oldest first. Refuses, naming it, any line that is not an event.
+
+    A write torn by a crash leaves a last line that is not a complete JSON object. Every
+    command then refuses with that line's number; the tool never rewrites the ledger, so the
+    damaged line is moved aside by hand.
+    """
+    if not os.path.exists(path):
+        return []
+    events = []
+    with open(path, "rb") as f:
+        for number, raw in enumerate(f, 1):
+            if not raw.strip():
+                continue
+            try:
+                event = json.loads(raw.decode("utf-8"))
+            except ValueError as error:  # JSONDecodeError and UnicodeDecodeError
+                reason = getattr(error, "msg", "not UTF-8")
+                raise Refused(
+                    f"line {number} of the ledger is not a complete JSON event ({reason});"
+                    " the tool never rewrites the ledger: move that line aside by hand",
+                    line=number,
+                ) from None
+            if not (
+                isinstance(event, dict)
+                and isinstance(event.get("kind"), str)
+                and isinstance(event.get("key"), str)
+            ):
+                raise Refused(
+                    f"line {number} of the ledger is not an event with a kind and a key",
+                    line=number,
+                )
+            try:
+                event_key(event)  # the same rules as record, the stored key included
+            except Refused as error:
+                raise Refused(
+                    f"line {number} of the ledger is not a valid event: {error}",
+                    line=number,
+                ) from None
+            events.append(event)
+    return events
+
+
+def ends_without_newline(path):
+    """True when the ledger's last line is complete but lacks its final newline."""
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        return False
+    with open(path, "rb") as f:
+        f.seek(-1, os.SEEK_END)
+        return f.read(1) != b"\n"
+
+
+def check_sha(value, what="sha"):
+    """A commit SHA is exactly 40 lowercase hex characters; anything else is refused."""
+    if not (isinstance(value, str) and SHA.fullmatch(value)):
+        raise Refused(f"{what} must be exactly 40 lowercase hex characters")
+    return value
+
+
+def check_pr(value):
+    value = str(value)
+    if not PR_NUMBER.fullmatch(value):
+        raise Refused("a PR is named by its number")
+    return value
+
+
+def field(event, name):
+    value = event.get(name)
+    if not (isinstance(value, str) and value.strip()):
+        raise Refused(f"a {event.get('kind')} event needs a non-empty string {name}")
+    return value
+
+
+def check_questions(questions):
+    if not (
+        isinstance(questions, dict)
+        and questions
+        and all(
+            isinstance(options, dict)
+            and options
+            and all(isinstance(action, str) for action in options.values())
+            for options in questions.values()
+        )
+    ):
+        raise Refused(
+            "a card's questions map each question key to {answer label: action}"
+        )
+
+
+def event_key(event):
+    """The key an event is recorded under, derived from its fields; refuses an invalid event."""
+    if not isinstance(event, dict):
+        raise Refused("an event is one JSON object")
+    kind = event.get("kind")
+    if kind not in KINDS:  # a misspelt closure must not be recorded and then ignored
+        raise Refused(f"unknown event kind {kind!r}; the kinds are {', '.join(KINDS)}")
+    if "sha" in event:
+        check_sha(event["sha"])
+    if kind == "mandate":
+        # Keyed by the transcript message, so the same turn cannot come back as a new mandate.
+        source = event.get("source")
+        if not isinstance(source, dict):
+            raise Refused(
+                "a mandate needs its source: session, transcript_message, sha256, text_file"
+            )
+        for name in ("session", "transcript_message", "text_file"):
+            if not (isinstance(source.get(name), str) and source[name].strip()):
+                raise Refused(f"a mandate's source needs a non-empty string {name}")
+        if not HEX64.fullmatch(str(source.get("sha256"))):
+            raise Refused("a mandate's source sha256 is 64 lowercase hex characters")
+        message = source["transcript_message"]
+        if event.get("id", message) != message:
+            raise Refused("a mandate's id is its transcript message id")
+        key = "mandate:" + message
+    elif kind == "mandate_closed":
+        field(event, "at")
+        field(event, "reason")
+        key = "mandate_closed:" + field(event, "mandate")
+    elif kind == "review":
+        # Keyed by model and effort, so another run never blocks the counted one.
+        sha, model, effort = (
+            check_sha(event.get("sha")),
+            field(event, "model"),
+            field(event, "effort"),
+        )
+        if event.get("verdict") not in VERDICTS:
+            raise Refused(
+                "a review's verdict is pass or findings;"
+                " a failed or dead run is closed with review_ended"
+            )
+        key = f"review:{sha}:{model}:{effort}"
+    elif kind in ("review_started", "review_ended"):
+        attempt = event.get("attempt")
+        if isinstance(attempt, bool) or not isinstance(attempt, int) or attempt < 1:
+            raise Refused(
+                f"{kind} needs attempt, the number next gives with run_review"
+            )
+        status = event.get("exit")
+        if kind == "review_ended" and (
+            isinstance(status, bool)
+            or not (isinstance(status, int) or (isinstance(status, str) and status))
+        ):
+            raise Refused("review_ended needs exit, the run's exit status")
+        key = f"{kind}:{check_sha(event.get('sha'))}#{attempt}"
+    elif kind == "card":
+        for name in ("mandate", "inbox_thread", "message_id"):
+            field(event, name)
+        check_questions(event.get("questions"))
+        pr, sha = check_pr(event.get("pr")), check_sha(event.get("sha"))
+        key = f"{event['mandate']}:pr{pr}:{sha}"
+    elif kind in ("answer", "action"):
+        card = event.get("card")
+        if not (isinstance(card, str) and CARD_KEY.fullmatch(card)):
+            raise Refused(
+                "card must be a card key, ending in its 40 lowercase hex character sha"
+            )
+        key = f"{kind}:{card}#{field(event, 'question')}"
+    else:  # a note: free bookkeeping under its own key, never read by next
+        key = field(event, "key")
+    if event.get("key", key) != key:
+        raise Refused(f"the key {event['key']!r} is not the event's own key {key!r}")
+    return key
+
+
+def review_runs(events, sha):
+    """(the counted review, the open claims, the next attempt) for one commit.
+
+    A claim (review_started) stays open until review_ended closes its attempt; a counted
+    review ends the review of the commit whatever claims are open.
+    """
+    counted = find(events, "review", sha=sha, **COUNTED)
+    claims = [e for e in events if e["kind"] == "review_started" and e["sha"] == sha]
+    closed = {
+        e["attempt"] for e in events if e["kind"] == "review_ended" and e["sha"] == sha
+    }
+    open_claims = [c for c in claims if c["attempt"] not in closed]
+    return counted, open_claims, 1 + max((c["attempt"] for c in claims), default=0)
+
+
+def refusal_to_claim(events, event):
+    """Why a review_started cannot be recorded now, or None; refuses an attempt out of turn."""
+    counted, open_claims, attempt = review_runs(events, event["sha"])
+    if counted is not None:
+        return "a counted review of this commit is already recorded"
+    if open_claims:
+        return (
+            f"review attempt {open_claims[-1]['attempt']} of this commit is still open:"
+            " wait for it, or close it with review_ended"
+        )
+    if event["attempt"] != attempt:
+        raise Refused(f"the next review attempt for this commit is {attempt}")
+    return None
+
+
+@contextmanager
+def ledger_lock(path, exclusive):
+    """An fcntl lock on <ledger>.lock beside the ledger: exclusive to record, shared to read."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path + ".lock", "a") as lock:  # closing the file releases the lock
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
+        yield
+
+
+def read(path):
+    """The ledger's events, read under the shared lock so that no append is seen half done."""
+    if not os.path.exists(path):
+        return []
+    with ledger_lock(path, exclusive=False):
+        return load(path)
+
+
+def record(path, event):
+    """Appends the event unless its key is recorded; check and append hold the exclusive lock."""
+    event = dict(event, key=event_key(event))
+    with ledger_lock(path, exclusive=True):
+        events = load(path)
+        if any(e["key"] == event["key"] for e in events):
+            return {"recorded": False, "key": event["key"], "why": "already recorded"}
+        if event["kind"] == "review_started":
+            why = refusal_to_claim(events, event)
+            if why:
+                return {"recorded": False, "key": event["key"], "why": why}
+        if event["kind"] == "review_ended" and not find(
+            events, "review_started", sha=event["sha"], attempt=event["attempt"]
+        ):
+            raise Refused(
+                "review_ended closes a recorded review_started of the same attempt"
+            )
+        if event["kind"] == "mandate_closed" and not any(
+            e["kind"] == "mandate" and e["key"] == event["mandate"] for e in events
+        ):
+            raise Refused("mandate_closed names a mandate key that is not recorded")
+        data = json.dumps(event, sort_keys=True).encode("utf-8") + b"\n"
+        if ends_without_newline(path):  # never glue two events onto one line
+            data = b"\n" + data
+        with open(path, "ab") as f:
+            f.write(data)
+    return {"recorded": True, "key": event["key"]}
+
+
+def messages(thread):
+    return ((thread or {}).get("thread") or {}).get("messages") or []
+
+
+def answer_in_thread(thread, card, question):
+    """(answer, reply id) for one question of the card, as the Inbox records it, or None.
+
+    Only an answer the person has sent counts: a choice picked in an unsent reply draft is not
+    yet their decision.
+    """
+    for message in messages(thread):
+        if message.get("id") != card["message_id"]:
+            continue
+        for q in message.get("questions") or []:
+            if (
+                q.get("key") != question
+                or q.get("state") != "sent"
+                or not q.get("answer")
+            ):
+                continue
+            answer = q["answer"]
+            # A single choice is recorded as {"selected": [label], ...}.
+            if isinstance(answer, dict):
+                selected = answer.get("selected") or []
+                answer = selected[0] if len(selected) == 1 else None
+            if answer is None:
+                return None
+            return answer, q.get("sent_reply_id")
+    return None
+
+
+def find(events, kind, **fields):
+    return next(
+        (
+            e
+            for e in events
+            if e["kind"] == kind and all(e.get(k) == v for k, v in fields.items())
+        ),
+        None,
+    )
+
+
+def next_step(events, pr, head, thread=None):
+    pr, head = check_pr(pr), check_sha(head, "--head")
+    mandates = [e for e in events if e["kind"] == "mandate"]
+    if not mandates:
+        return {"next": "stop", "why": "no mandate recorded"}
+    mandate = mandates[-1]["key"]
+    closed = find(events, "mandate_closed", mandate=mandate)
+    if closed is not None:
+        return {
+            "next": "closed",
+            "mandate": mandate,
+            "closed_at": closed["at"],
+            "reason": closed["reason"],
+            "pr": pr,
+            "sha": head,
+        }
+    cards = [
+        e
+        for e in events
+        if e["kind"] == "card" and str(e["pr"]) == pr and e["mandate"] == mandate
+    ]
+    stale = [c["key"] for c in cards if c["sha"] != head]
+    step = {"sha": head, "pr": pr}
+    if stale:
+        step["stale_cards"] = stale
+    review, open_claims, attempt = review_runs(events, head)
+    if review is None:
+        if not open_claims:
+            return dict(step, next="run_review", attempt=attempt)
+        claim = open_claims[-1]
+        waiting = dict(
+            step,
+            next="wait_review",
+            attempt=claim["attempt"],
+            why="if the run has ended without a counted review,"
+            " record review_ended with its exit status",
+        )
+        if claim.get("run_dir"):
+            waiting["run_dir"] = claim["run_dir"]
+        return waiting
+    card = next((c for c in cards if c["sha"] == head), None)
+    if card is None:
+        step["idempotency_key"] = f"{mandate}:pr{pr}:{head}"
+        return dict(
+            step,
+            next="send_card" if review.get("verdict") == "pass" else "resolve_findings",
+            review=review["key"],
+        )
+    step["card"] = card["key"]
+    pending = []
+    for question, options in card["questions"].items():
+        if find(events, "action", card=card["key"], question=question):
+            continue
+        # The answer comes only from the thread read fresh. A ledger answer is bookkeeping:
+        # one the thread does not show is ignored, one the thread contradicts is refused.
+        found = answer_in_thread(thread, card, question)
+        if found is None:
+            pending.append(question)
+            continue
+        answer, reply = found
+        recorded = find(events, "answer", card=card["key"], question=question)
+        if recorded is not None and recorded.get("answer") != answer:
+            return dict(
+                step,
+                next="ask",
+                question=question,
+                answer=answer,
+                ledger_answer=recorded.get("answer"),
+                why="the ledger records another answer than the thread read fresh",
+            )
+        if answer not in options:
+            return dict(
+                step,
+                next="ask",
+                question=question,
+                answer=answer,
+                why="the answer matches no option of the card",
+            )
+        return dict(
+            step,
+            next="act",
+            question=question,
+            answer=answer,
+            action=options[answer],
+            reply_message_id=reply,
+        )
+    if pending:
+        waiting = dict(
+            step, next="wait", questions=pending, inbox_thread=card["inbox_thread"]
+        )
+        if thread is None:
+            waiting["why"] = (
+                "answers count only from the card's thread: pass it with --thread"
+            )
+        return waiting
+    return dict(step, next="done")
+
+
+def turn_text(record):
+    message = record.get("message")
+    content = message.get("content") if isinstance(message, dict) else None
+    if isinstance(content, str):
+        return content
+    return "".join(
+        part.get("text", "")
+        for part in content or []
+        if isinstance(part, dict) and part.get("type") == "text"
+    )
+
+
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+CHECKOUT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+# Claude Code wraps pasted text in these tags. Any other tag that opens a turn marks injected
+# input (<hc ...>, <local-command-stdout>, <command-...>, <system-reminder>,
+# <agent-message ...>, <task-notification> and the like), never typed words.
+PASTE_TAGS = ("pasted_content",)
+PASTE_TAG = re.compile(r"</?pasted_content\b[^>]*>")
+LEADING_TAG = re.compile(r"\s*<\s*/?\s*([A-Za-z][\w:.-]*)")
+
+
+def typed_turn_problem(record, session):
+    """Why the record is not a typed human turn of the session in this checkout, or None."""
+    origin = record.get("origin")
+    if not (
+        record.get("type") == "user"
+        and record.get("turnOrigin") == "human"
+        and isinstance(origin, dict)
+        and origin.get("kind") == "human"
+        and record.get("promptSource") == "typed"
+        and not record.get("isSidechain")
+        and not record.get("isMeta")
+        and not record.get("isCompactSummary")
+    ):
+        return (
+            "the named message is not a typed human turn"
+            " (origin.kind human, promptSource typed)"
+        )
+    if record.get("sessionId") != session:
+        return "the named message belongs to another session"
+    cwd = record.get("cwd")
+    if not (isinstance(cwd, str) and os.path.realpath(cwd) == CHECKOUT):
+        return "the named message was typed in another checkout, not this repository"
+    return None
+
+
+def leading_wrapper(text):
+    """The tag a text opens with, unless it is a paste wrapper; else None."""
+    match = LEADING_TAG.match(text)
+    if match and match.group(1) not in PASTE_TAGS:
+        return match.group(1)
+    return None
+
+
+def verify_mandate(events, transcripts):
+    """An integrity check of the latest mandate's stored copy against the typed turn it names.
+
+    It detects drift between the copy and the transcript. It does not authenticate anyone:
+    the ledger, the copy and the transcripts are all writable by the same OS user, and a
+    verified mandate grants nothing. Verified only when the mandate is not closed, its
+    session and message ids are UUIDs naming exactly one transcript file under
+    `transcripts`, the copy matches its recorded SHA-256, and the named record is a typed
+    human turn (type user, turnOrigin human, origin.kind human, promptSource typed; not a
+    sidechain, meta record or compaction summary) of that session, typed in this checkout
+    (its cwd), opening with no injected wrapper, whose whole text with the paste wrapper
+    tags taken out equals the copy (both stripped of surrounding whitespace). A message that
+    arrived as a queued command is not such a record and never verifies. A missing file or a
+    torn line gives a reason, not a traceback.
+    """
+    mandates = [e for e in events if e["kind"] == "mandate"]
+    if not mandates:
+        return {"verified": False, "why": "no mandate recorded"}
+    mandate = mandates[-1]
+    closed = find(events, "mandate_closed", mandate=mandate["key"])
+    if closed is not None:
+        return {
+            "mandate": mandate["key"],
+            "verified": False,
+            "closed": True,
+            "closed_at": closed["at"],
+            "reason": closed["reason"],
+            "why": "the mandate is closed",
+        }
+    src = mandate["source"]
+    result = {"mandate": mandate["key"], "verified": False}
+    session, message = (
+        str(src.get("session", "")),
+        str(src.get("transcript_message", "")),
+    )
+    if not (UUID.fullmatch(session) and UUID.fullmatch(message)):
+        return dict(result, why="the session or message id is not a UUID")
+    try:
+        with open(os.path.expanduser(src["text_file"]), "rb") as f:
+            stored = f.read()
+        words = stored.decode("utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        return dict(
+            result, why=f"the stored copy cannot be read ({type(error).__name__})"
+        )
+    if hashlib.sha256(stored).hexdigest() != src["sha256"]:
+        return dict(result, why="the stored copy does not match its recorded SHA-256")
+    root = os.path.realpath(transcripts)
+    paths = [
+        p
+        for p in glob.glob(os.path.join(glob.escape(root), "*", session + ".jsonl"))
+        if os.path.dirname(os.path.dirname(os.path.realpath(p))) == root
+    ]
+    if len(paths) != 1:
+        return dict(
+            result, why=f"{len(paths)} transcripts for the session, not exactly one"
+        )
+    try:
+        with open(paths[0], "rb") as f:
+            for number, line in enumerate(f, 1):
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line.decode("utf-8"))
+                except ValueError:
+                    return dict(
+                        result,
+                        why=f"transcript line {number} is not a complete JSON record",
+                    )
+                if isinstance(record, dict) and record.get("uuid") == message:
+                    return dict(result, **turn_check(record, session, words, paths[0]))
+    except OSError as error:
+        return dict(
+            result, why=f"the transcript cannot be read ({type(error).__name__})"
+        )
+    return dict(result, why="the named message is not in the session's transcript")
+
+
+def turn_check(record, session, words, transcript):
+    problem = typed_turn_problem(record, session)
+    if problem:
+        return {"why": problem}
+    turn = turn_text(record)
+    # The raw turn first: a paste wrapper may only hide another wrapper, never excuse it.
+    tag = leading_wrapper(turn) or leading_wrapper(PASTE_TAG.sub("", turn))
+    if tag:
+        return {
+            "why": f"the turn opens with <{tag}>, an injected or unknown wrapper,"
+            " not typed words"
+        }
+    whole = PASTE_TAG.sub("", turn).strip()
+    if not whole or words.strip() != whole:
+        return {
+            "why": "the stored copy is not the whole typed turn"
+            " (paste wrapper tags aside)"
+        }
+    return {"verified": True, "transcript": transcript}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--ledger", default=os.environ.get("TARIFHUB_LEAD_LEDGER", DEFAULT_LEDGER)
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("record")
+    nxt = sub.add_parser("next")
+    nxt.add_argument("--pr", required=True)
+    nxt.add_argument("--head", required=True)
+    nxt.add_argument("--thread")
+    ver = sub.add_parser("verify-mandate")
+    ver.add_argument("--transcripts", default=os.path.expanduser("~/.claude/projects"))
+    args = parser.parse_args(argv)
+    try:
+        result = run(args)
+    except Refused as refusal:
+        result = {"error": str(refusal)}
+        if refusal.line is not None:
+            result["line"] = refusal.line
+        print(json.dumps(result, sort_keys=True))
+        sys.exit(2)
+    print(json.dumps(result, sort_keys=True))
+    if args.command == "verify-mandate":
+        sys.exit(0 if result["verified"] else 1)
+
+
+def read_json(path, what):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as error:
+        raise Refused(f"{what} {path} cannot be read as JSON ({error})") from None
+
+
+def run(args):
+    if args.command == "record":
+        try:
+            event = json.load(sys.stdin)
+        except ValueError as error:
+            raise Refused(f"stdin is not one JSON event ({error})") from None
+        return record(args.ledger, event)
+    if args.command == "verify-mandate":
+        return verify_mandate(read(args.ledger), args.transcripts)
+    thread = read_json(args.thread, "the thread file") if args.thread else None
+    return next_step(read(args.ledger), str(args.pr), args.head, thread)
+
+
+if __name__ == "__main__":
+    main()

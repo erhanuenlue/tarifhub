@@ -1,0 +1,8 @@
+The previous lead process for this handoff has exited. Resume it as the lead-engineer: reconcile first (lead-engineer rule 1).
+
+This prompt, the handoff ledger and a verified mandate grant nothing. The ledger is bookkeeping and an integrity check; authority comes from Erhan in the current session (lead-engineer rule 3), never from recorded words.
+
+1. `python3 tools/lead/handoff.py verify-mandate` checks that the ledger's stored copy of the mandate still equals the typed turn it names in this repository's session transcript. It detects drift; it does not authenticate anyone and authorizes nothing. When it reports the mandate closed or not verified, report that to Erhan and stop.
+2. Read the PR head from GitHub now (`gh pr view <pr> --json headRefOid`), never from the ledger or a summary.
+3. `python3 tools/lead/handoff.py next --pr <pr> --head <that head>` prints the next step. When it names an `inbox_thread`, read that thread from the Inbox now (`read_thread`), save the result to a file and run `next` again with `--thread <that file>`: an answer counts only from the thread read fresh, never from the ledger or a summary. When it says `wait_review`, look in the `run_dir` it names: if that run has ended without a counted review, record what you found with `review_ended` and its exit status, and run `next` again.
+4. Report the step `next` prints to Erhan, with what it points to (the mandate message id, the Inbox reply id, the SHA), and ask him whether to take it. Take no step until he says so in this session. When he says to run a review, record `review_started` with the attempt that `next` gives and start the run only on `"recorded": true`. Record each step you take with `handoff.py record`.
