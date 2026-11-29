@@ -14,9 +14,11 @@ sixteen files with their pinned size and SHA-256, and the environment check. The
 option, and the report goes nowhere but stdout: redirect it into a new file under the git-ignored
 ``tools/commentary_rag/local/`` or outside the repository. Other writes: with either backend, a
 parse captures liteparse's native stderr in a file from Python's ``tempfile.TemporaryFile`` in the
-system temporary directory (on macOS and Linux it keeps no name there, on Windows it does until it
-is closed; it is gone when the parse ends) and then passes it on to stderr, and Python may first
-write and remove a small probe file there to check that the directory is writable. With
+temporary directory (on macOS and Linux it keeps no name there, on Windows it does until it is
+closed; it is gone when the parse ends) and then passes it on to stderr. The temporary directory
+is the one ``TMPDIR`` (else ``TEMP``, else ``TMP``) names, resolved as the file system resolves
+the name, through its links; without any of them, the one Python chooses (where it may first
+write and remove a small probe file). There is no fallback to another folder. With
 OCRia-nano-1, a parse also copies the checked model package (about 72 MB) into a private folder from
 ``tempfile.mkdtemp`` there, which liteparse lists and, when it recognises a page, loads, and
 removes it when the parse ends.
@@ -869,6 +871,20 @@ def resolved_config(parser: object) -> object:
     return parser._native.config
 
 
+def _temporary_folder() -> str:
+    """The folder for this run's temporary files and folders: the one TMPDIR (else TEMP, else TMP)
+    names, resolved as the file system resolves the name, through each link before a ``..``
+    (Python's own lookup collapses ``..`` first, which after a link is another folder); without any
+    of them, the folder Python chooses. Every temporary file and folder of a run is made there, so
+    there is no fallback to another folder: one that cannot be written refuses the run."""
+
+    for name in ("TMPDIR", "TEMP", "TMP"):
+        value = os.environ.get(name)
+        if value:
+            return os.path.realpath(value)
+    return tempfile.gettempdir()
+
+
 def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[str]]:
     """Parse ``content`` with file descriptor 2 captured, and return the result with liteparse's
     OCR failure lines.
@@ -882,10 +898,13 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
 
     if sys.stderr is not None:
         sys.stderr.flush()
+    scratch = _temporary_folder()
     try:
-        sink = tempfile.TemporaryFile()  # made before stderr is touched
+        sink = tempfile.TemporaryFile(dir=scratch)  # made before stderr is touched
     except OSError as exc:
-        raise Refused(f"no temporary file for liteparse's native stderr: {exc.strerror}") from exc
+        raise Refused(
+            f"no temporary file for liteparse's native stderr in {scratch}: {exc.strerror}"
+        ) from exc
     with sink:
         try:
             saved = os.dup(2)
@@ -947,10 +966,11 @@ def parse(args: argparse.Namespace) -> dict:
     source, content = pdf_input(args)
     if folder is None:
         return _parse(args, source, content, None)
+    scratch = _temporary_folder()
     try:
-        private = Path(tempfile.mkdtemp(prefix="liteparse_ocr-model-"))
+        private = Path(tempfile.mkdtemp(prefix="liteparse_ocr-model-", dir=scratch))
     except OSError as exc:
-        raise Refused(f"no private folder for the model copy: {exc.strerror}") from exc
+        raise Refused(f"no private folder for the model copy in {scratch}: {exc.strerror}") from exc
     try:
         return _parse(args, source, content, installed_model(folder, copy_to=private))
     finally:
@@ -1050,7 +1070,7 @@ def pull() -> dict:
         raise Refused(f"{folder}: {exc.strerror}; nothing was downloaded") from exc
     saved = {key: os.environ.pop(key, None) for key in ("HF_TOKEN", "HF_HOME")}
     try:
-        with tempfile.TemporaryDirectory() as empty:
+        with tempfile.TemporaryDirectory(dir=_temporary_folder()) as empty:
             os.environ["HF_HOME"] = empty
             os.environ["LITEPARSE_MODEL_DIR"] = str(stage)
             models.pull(f"{MODEL}@{MODEL_VERSION}")

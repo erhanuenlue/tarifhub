@@ -2608,8 +2608,8 @@ AS_ROOT = hasattr(os, "geteuid") and os.geteuid() == 0
 def test_a_private_copy_that_cannot_be_removed_is_named_and_the_parse_still_succeeds(
     lib, tmp_path, capsys, monkeypatch, locked
 ) -> None:
-    (tmp_path / "tmp").mkdir()  # the system temporary directory of this test
-    monkeypatch.setattr(liteparse_ocr.tempfile, "tempdir", str(tmp_path / "tmp"))
+    (tmp_path / "tmp").mkdir()  # the temporary directory of this test
+    monkeypatch.setenv("TMPDIR", str(tmp_path / "tmp"))
     lib.models.installed = [package(tmp_path)]
     parse = lib.parser.parse
     read_only = []
@@ -2745,3 +2745,64 @@ def test_a_model_directory_named_with_dot_dot_is_refused_before_anything_is_made
     assert (lib.models.pulled, lib.built) == ([], [])
     assert not (tmp_path / "missing").exists()
     assert not (tmp_path / "models").exists()
+
+
+# The temporary directory is the one TMPDIR names, as the file system resolves the name: through a
+# link followed by "..", Python's own lookup collapses the ".." first and lands in another folder
+# (tmp_path/T here, which must stay unused). The private model copy, the capture of native stderr
+# and pull's empty HF_HOME are all made where the name leads.
+
+
+@pytest.mark.parametrize("command", ["parse", "pull"])
+def test_temporary_files_go_where_tmpdir_leads_through_a_link_and_dot_dot(
+    lib, tmp_path, capsys, monkeypatch, command
+) -> None:
+    (tmp_path / "real" / "deep").mkdir(parents=True)
+    (tmp_path / "real" / "T").mkdir()  # where the name leads
+    (tmp_path / "T").mkdir()  # where it leads with ".." collapsed first
+    (tmp_path / "link").symlink_to(tmp_path / "real" / "deep")
+    for name in ("TEMP", "TMP"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("TMPDIR", f"{tmp_path}/link/../T")
+    monkeypatch.setattr(liteparse_ocr.tempfile, "tempdir", None)  # Python's lookup, not a cached one
+    made = []
+    temporary_file = liteparse_ocr.tempfile.TemporaryFile
+
+    def recording(*args, **kwargs) -> object:
+        made.append(kwargs.get("dir"))
+        return temporary_file(*args, **kwargs)
+
+    monkeypatch.setattr(liteparse_ocr.tempfile, "TemporaryFile", recording)
+    if command == "parse":
+        lib.models.installed = [package(tmp_path)]
+        assert nano(a_pdf(tmp_path), "--pages", "3") == 0, capsys.readouterr().err
+        used = [Path(lib.parse_dirs[0]).parent, *(Path(d) if d else None for d in made)]
+    else:
+        used = []
+        pull = lib.models.pull
+
+        def pull_recording_hf_home(spec: str, **options) -> str:
+            used.append(Path(os.environ["HF_HOME"]).parent)
+            return pull(spec, **options)
+
+        monkeypatch.setattr(lib.models, "pull", pull_recording_hf_home)
+        lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
+        assert run("pull") == 0, capsys.readouterr().err
+    assert used
+    assert set(used) == {tmp_path / "real" / "T"}
+    assert list((tmp_path / "T").iterdir()) == []
+
+
+# Without TMPDIR, TEMP or TMP (as on the CI runner, say), the folder Python chooses is used.
+
+
+def test_without_tmpdir_temp_or_tmp_the_folder_python_chooses_is_used(
+    lib, tmp_path, capsys, monkeypatch
+) -> None:
+    for name in ("TMPDIR", "TEMP", "TMP"):
+        monkeypatch.delenv(name, raising=False)
+    (tmp_path / "chosen").mkdir()
+    monkeypatch.setattr(liteparse_ocr.tempfile, "tempdir", str(tmp_path / "chosen"))
+    lib.models.installed = [package(tmp_path)]
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 0, capsys.readouterr().err
+    assert Path(lib.parse_dirs[0]).parent == tmp_path / "chosen"

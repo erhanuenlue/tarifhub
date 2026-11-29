@@ -198,10 +198,14 @@ ingestion PostgreSQL legs need network.
   (OCR off, 2026-11-28; observed, not a test), which the tool refuses as incomplete.
 - **Temporary files:** besides the report on stdout, `parse` writes one temporary file with either
   backend (and, with OCRia-nano-1, the model copy below): liteparse's native stderr (file descriptor 2) goes into a file from Python's
-  `tempfile.TemporaryFile` in the system temporary directory while the parser runs (on macOS and
+  `tempfile.TemporaryFile` in the temporary directory while the parser runs (on macOS and
   Linux it keeps no name in the directory, on Windows it does until it is closed) and is then
-  passed on to stderr; it is gone when the parse ends. Python may first write and remove a small
-  probe file there to check that the directory is writable. So a parse needs a writable temporary
+  passed on to stderr; it is gone when the parse ends. The temporary directory is the one `TMPDIR`
+  (else `TEMP`, else `TMP`) names, resolved as the file system resolves the name, through its
+  links (Python's own lookup collapses a `..` first, which after a link names another folder),
+  and every temporary file and folder of a run is made there, with no fallback to another folder.
+  Without any of these variables it is the folder Python chooses, where Python may first write and
+  remove a small probe file to check that it is writable. So a parse needs a writable temporary
   directory and is refused without one, as it is when file descriptor 2 cannot be redirected there
   or put back; descriptor 2 then still leads into that file, so the tool says this last refusal on
   the stderr the run started with. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
