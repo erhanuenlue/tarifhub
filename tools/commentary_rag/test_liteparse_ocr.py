@@ -2589,8 +2589,8 @@ def test_a_stdout_that_takes_part_of_a_write_gets_the_rest_or_a_refusal(
         assert len(stdout.taken) == 300
 
 
-# The stand-in's parse makes the os.dup2 call that follows it, the one that puts file descriptor 2
-# back, fail once.
+# The stand-in's parse writes a native line to file descriptor 2, as liteparse does for a failed
+# OCR, then makes the os.dup2 call that follows it, the one that puts descriptor 2 back, fail once.
 BREAKS_THE_RESTORE = """
 
 import errno as _errno
@@ -2600,6 +2600,7 @@ _parse = LiteParse.parse
 
 
 def _parse_then_fail_the_restore(self, data):
+    _os.write(2, b"[ocr] failed for page 1: a synthetic native diagnostic\\n")
     real = _os.dup2
 
     def put_back_fails(fd, fd2, *args):
@@ -2615,11 +2616,12 @@ LiteParse.parse = _parse_then_fail_the_restore
 
 
 # When file descriptor 2 cannot be put back after a parse, it still leads into the capture file,
-# which goes with the parse: the refusal is said once on the stderr the run started with, and the
-# run exits 1 with nothing on stdout.
+# which goes with the parse: what liteparse wrote there is passed on to the stderr the run started
+# with, and so is everything said after it (the refusal, once), and the run exits 1 with nothing
+# on stdout.
 
 
-def test_a_stderr_that_cannot_be_put_back_is_refused_on_the_stderr_the_run_started_with(
+def test_a_stderr_that_cannot_be_put_back_passes_on_what_liteparse_wrote_and_the_refusal(
     tmp_path,
 ) -> None:
     argv = ("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none")
@@ -2627,6 +2629,7 @@ def test_a_stderr_that_cannot_be_put_back_is_refused_on_the_stderr_the_run_start
     err = done.stderr.decode("utf-8", "replace")
     assert done.returncode == 1, err
     assert raw == b""
+    assert err.count("[ocr] failed for page 1: a synthetic native diagnostic") == 1, err
     assert err.count("stderr could not be put back after the parse") == 1, err
     assert "Traceback" not in err
 

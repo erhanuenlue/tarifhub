@@ -86,8 +86,8 @@ behind); an occupied
 package folder is checked instead and left in place, without that call. A PDF or manifest that is
 not a regular file (a FIFO is refused without waiting) or does not start with ``%PDF-`` is refused
 before a parser exists, and so is a capture of native stderr that cannot be set up, redirected
-or put back (descriptor 2 then still leads into the capture file, so that refusal is said on the
-stderr the run started with). liteparse is
+or put back (descriptor 2 then still leads into the capture file, so what liteparse wrote there,
+that refusal and every later diagnostic go to the stderr the run started with). liteparse is
 imported only when the package folder Python would import from is the ``liteparse`` folder beside
 the first liteparse metadata on the import path, and that metadata says 2.21.4 (both read before
 any of its code runs): another release, one without metadata, a package from another folder than
@@ -909,8 +909,10 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
     liteparse 2.21.4 reports a page whose OCR failed only there (``[ocr] failed for page N: ...``
     for the first, then ``[ocr] k/n page(s) failed OCR; continuing with partial results``), not to
     Python, and returns the page anyway; every ``[ocr] `` line it prints is such a failure. What
-    was captured is passed on to stderr. When file descriptor 2 cannot be put back, the refusal is
-    said on the stderr the run started with, since descriptor 2 then still leads into the capture.
+    was captured is passed on to stderr. When file descriptor 2 cannot be put back, it still leads
+    into the capture file: what liteparse wrote there is passed on to the stderr the run started
+    with, and Python's stderr, when it wrote to descriptor 2, writes there from then on, so that
+    the refusal and what follows it are not lost.
     """
 
     if sys.stderr is not None:
@@ -938,13 +940,16 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
             try:
                 os.dup2(saved, 2)
             except OSError as exc:
-                refusal = Refused(f"stderr could not be put back after the parse: {exc.strerror}")
-                # descriptor 2 still leads into the capture file, which goes with this parse, and so
-                # does what main() says there: the refusal goes where saved leads as well
-                _say_to(saved, f"liteparse_ocr refused: {refusal}")
-                raise refusal from exc
-            finally:
-                os.close(saved)
+                # descriptor 2 still leads into the capture file, which goes with this parse: what
+                # liteparse wrote there goes to the stderr the run started with (saved), and so does
+                # Python's stderr from now on, when it wrote to descriptor 2
+                _pass_on(sink, saved)
+                if not _adopt_as_stderr(saved):
+                    os.close(saved)
+                raise Refused(
+                    f"stderr could not be put back after the parse: {exc.strerror}"
+                ) from exc
+            os.close(saved)
             sink.seek(0)
             native = sink.read().decode("utf-8", "replace")
             if sys.stderr is not None:
@@ -1173,15 +1178,41 @@ def _say(text: str) -> None:
         print(text, file=sys.stderr)
 
 
-def _say_to(fd: int, text: str) -> None:
-    """A diagnostic written straight to a file descriptor, as ASCII (any other character escaped),
-    where Python's stderr no longer leads; a write that fails is dropped, since there is nowhere
-    else to say it."""
+def _pass_on(capture: object, fd: int) -> None:
+    """What the capture file holds, written as it is to a file descriptor, as far as that goes; a
+    failure is dropped, since there is nowhere else to write it."""
 
     try:
-        os.write(fd, f"{text}\n".encode("ascii", "backslashreplace"))
+        capture.seek(0)
+        data = memoryview(capture.read())
+        while data:
+            written = os.write(fd, data)
+            if not written:
+                return
+            data = data[written:]
     except OSError:
-        pass
+        return
+
+
+def _adopt_as_stderr(fd: int) -> bool:
+    """Make Python's stderr write to ``fd`` from now on, when it wrote to file descriptor 2 (which a
+    failed restore leaves in the capture file), and say whether it took ``fd`` over. A stream on no
+    descriptor or on another one (a test's capture, say) is left as it is."""
+
+    try:
+        if sys.stderr is None or sys.stderr.fileno() != 2:
+            return False
+        encoding = sys.stderr.encoding
+        sys.stderr.flush()
+    except (AttributeError, OSError, ValueError):
+        return False
+    try:
+        sys.stderr = open(  # stays open as this process's stderr; buffering=1: line by line
+            fd, "w", buffering=1, encoding=encoding, errors="backslashreplace"
+        )
+    except OSError:
+        return False
+    return True
 
 
 def _wrong_release(found: str) -> str:

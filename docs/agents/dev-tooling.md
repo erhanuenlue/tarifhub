@@ -207,8 +207,10 @@ ingestion PostgreSQL legs need network.
   Without any of these variables it is the folder Python chooses, where Python may first write and
   remove a small probe file to check that it is writable. So a parse needs a writable temporary
   directory and is refused without one, as it is when file descriptor 2 cannot be redirected there
-  or put back; descriptor 2 then still leads into that file, so the tool says this last refusal on
-  the stderr the run started with. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
+  or put back. Descriptor 2 then still leads into that file, so the tool passes what liteparse
+  wrote there on to the stderr the run started with, and Python's stderr (when it wrote to
+  descriptor 2) writes there from then on: that refusal and every diagnostic after it reach the
+  user. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
   private folder from `tempfile.mkdtemp`, which liteparse lists and, when it recognises a page,
   loads, and removes it when the
   parse ends; a process of the same account that changes that copy during the parse is not
