@@ -1,0 +1,5900 @@
+{
+ "run": {
+  "tag": "2026-11-29-phase4-r1",
+  "design": "phase4",
+  "time_budget_s_per_cell": 600.0,
+  "cases": [
+   {
+    "case": "P4-F01",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "question_sha256": "056c39ae265143e6e817014fa3526058c66b510e5b72a3b2ea5002f528f1602c"
+   },
+   {
+    "case": "P4-F02",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "07695ac99a20cf2ea1fc70f7eb9646799c3fb292d98735557a0a7398c05b87c3"
+   },
+   {
+    "case": "P4-F03",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "23f39ef295cd571663e5d078760dda14c2ac083ebed49fdbaef1ffa85b7d76e8"
+   },
+   {
+    "case": "P4-F04",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "2447b895e69bf18a1c3fb9266073e069f776a4a2f1492122e2d3e22d2a0d47df"
+   },
+   {
+    "case": "P4-F05",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "24b475be71fdabb37eaa551eeba1556599699c4ec8a0e67f02655ba12c339806"
+   },
+   {
+    "case": "P4-F06",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "55bf0db693da3dfee75695d5b577ae5b7baf95381ccce5ae21c555bc21df96b5"
+   },
+   {
+    "case": "P4-F07",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "5e361d1949000bfeb94632ff0f205e9dca3489b3effd7ae587d0f3849c864f47"
+   },
+   {
+    "case": "P4-F08",
+    "editions": [
+     "2026-01-01"
+    ],
+    "question_sha256": "67b5f491d3cacdf15023481b54c85cbfdaef427ccd64a33b54959c9617ba5476"
+   },
+   {
+    "case": "P4-F09",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "86cde88bf96ff84f4578fba55a68f16f01ffe796960a056b7344c75df7f57266"
+   },
+   {
+    "case": "P4-F10",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "897ac6dc21367b3767f094bb6b91a31ab1eab79bc3bc1ad4ea7bc842427adcf8"
+   },
+   {
+    "case": "P4-F11",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "95f9b0dad2b2c1e35bc27e0e22188e4c57b8b38c03eac8e02ee500b8672a1fe1"
+   },
+   {
+    "case": "P4-F12",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "9b3cc1462ee6ed7b42e420556d728dcd034e462e0108c49eb01bc3d55763f12a"
+   },
+   {
+    "case": "P4-F13",
+    "editions": [
+     "2026-01-01"
+    ],
+    "question_sha256": "a651ea2bc6bc34d0e25615b3fb158974a84500395814fc07e8df9ccba2dc42c2"
+   },
+   {
+    "case": "P4-F14",
+    "editions": [
+     "2026-01-01"
+    ],
+    "question_sha256": "be0e094b02dca7f048649da7b3f049da69ddb1f4a7eabd4a296817b1a1c79e6a"
+   },
+   {
+    "case": "P4-F15",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "c331b5d60bc7e23a008277f2c19ec88cc32553b77d437c157094320dad0c0a48"
+   },
+   {
+    "case": "P4-F16",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "cb6aca169bb73d4b9a56ab9c247eff5e10a17c2329debf76bb87edf4fdd41fab"
+   },
+   {
+    "case": "P4-F17",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "df1de8fbc5bb92655527ac6c170e6207d30344ddd66a0c8e9edd6fe8f81f0cfd"
+   },
+   {
+    "case": "P4-F18",
+    "editions": [
+     "2026-07-01"
+    ],
+    "question_sha256": "ec0490f37ce4745ef94d10a2746e352b97564499fe0ebc3318c81aab7b89dbbe"
+   },
+   {
+    "case": "P4-F19",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "question_sha256": "fce4871767888668730577555a762b5443dbcaac6fd41c567c6570a56ef9226b"
+   }
+  ],
+  "configuration": {
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "thinking": {
+    "type": "adaptive"
+   },
+   "max_tokens": 32000,
+   "timeout_s": 1200.0,
+   "client_max_retries": 0,
+   "budget_usd": 40.0,
+   "input_margin": 1.1,
+   "max_input_tokens": 80000,
+   "search_limits": {
+    "max_rounds": 2,
+    "max_passages": 10,
+    "per_search": 5,
+    "window": 10,
+    "max_query_chars": 200,
+    "max_seeking_chars": 300
+   },
+   "answer_schema_sha256": "31f86409999f8e88212d79079edf199437d133db9bc9d0c977c2b6d288452d4c",
+   "conditions": {
+    "fixed10": {
+     "label": "B",
+     "initial_passages": 10,
+     "calls": 1,
+     "search_tool": false,
+     "system_prompt_sha256": "f8698c98e3742f40ad329b1f2d4df40e4eebf482d1990ec36fc8c8ca93945e40"
+    },
+    "agent": {
+     "label": "C",
+     "initial_passages": 5,
+     "calls": 3,
+     "search_tool": true,
+     "system_prompt_sha256": "9d066f4966a56f8d53a8a3899262a5e64f1f0a5ccc151bbdc98e275faa92db83"
+    },
+    "coverage": {
+     "label": "D",
+     "initial_passages": 5,
+     "calls": 3,
+     "search_tool": true,
+     "system_prompt_sha256": "d3bd0662f15d0d84407fe2c0334e8bf59b8b2d19dac433c2a63f705ab5867cbb",
+     "answer_format_sha256": "3911567f07f71cc3917ac93636db78480997e62d7d1c015f2917ff0fe05348b5"
+    }
+   }
+  },
+  "ranking": {
+   "method": "hybrid",
+   "mode": "edition_filter",
+   "k": 10,
+   "token_budget": 256,
+   "embedder": {
+    "model": "intfloat/multilingual-e5-large",
+    "device": "mps:0",
+    "cache_revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+    "max_seq_length": 512,
+    "packages": {
+     "sentence-transformers": "5.6.1",
+     "transformers": "5.11.0",
+     "tokenizers": "0.22.2",
+     "torch": "2.12.0"
+    }
+   }
+  },
+  "corpus": {
+   "manifest": {
+    "path": "data/manifests/bag-al.json",
+    "sha256": "3a3c98567a51dacaae6eef2abe976d789179f297fc3a612a82c6a51622e986b9"
+   },
+   "documents": [
+    {
+     "edition": "2026-01-01",
+     "sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+     "page_count": 5
+    },
+    {
+     "edition": "2026-07-01",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "page_count": 8
+    }
+   ],
+   "passages": 40
+  },
+  "books": {
+   "ledger": "phase4-ledger.jsonl",
+   "limit_usd": 40.0,
+   "repetition": 1,
+   "runner_input_sha256": "034e6947153b6344de73ddea4ab8d3fd1715e2ad6f962b8de946a685e583e15e"
+  },
+  "environment": {
+   "python": "3.13.12",
+   "packages": {
+    "anthropic": "0.109.1",
+    "httpx": "0.28.1"
+   },
+   "git_head": "09821ecd32db690d001b00403409e61d3341d598",
+   "tool_files_uncommitted": false,
+   "tool_files_sha256": {
+    "run_question.py": "00b9d988b4a793d55e4ad846be05c2f0b7b0a221868f763da45941f7053d11df",
+    "evidence_agent.py": "3c91c4889647cde2c684b8262f51cd29627af22507c7854c6020d83c1280fd81",
+    "evidence_search.py": "439e4c856bbcb62056eadd7672c22444eafdcbeed1bd7855012c813cf28710ef",
+    "generation.py": "4ee8822cae96985a5a9e0ec62bda34c9b12574625524913b16530ff54e416e3a",
+    "retrieval.py": "7803c83d4f0a3a9e4bcdb94450587878b64d715fd6d77e8176fc50b9f3cf0d5a",
+    "corpus.py": "31221e8924e05b967f8e6455a95ff1a13ebe769133a6522594307dfbe03bef7f",
+    "run_eval.py": "ada4ccf0e23a8f93e5793947a77a42e8ffd3752fddb8c58cf3402bb68de3701b",
+    "pricing.json": "f3d8bb8e65c5bbecb1dfd2f5c7f2b6c65b70934a1de1df3f500d96d02e31538e",
+    "run_comparison.py": "5c919c497a1271b2c2a1b5ddd9e2d6ff0ab80bec9fe8b9b92bf5878b5dea41aa"
+   }
+  },
+  "started_at": "2026-11-29T12:25:46+00:00",
+  "finished_at": "2026-11-29T13:31:04+00:00"
+ },
+ "plan": {
+  "order": [
+   {
+    "case": "P4-F01",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F01",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F01",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F02",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F02",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F02",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F03",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F03",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F03",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F04",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F04",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F04",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F05",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F05",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F05",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F06",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F06",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F06",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F07",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F07",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F07",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F08",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F08",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F08",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F09",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F09",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F09",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F10",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F10",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F10",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F11",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F11",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F11",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F12",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F12",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F12",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F13",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F13",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F13",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F14",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F14",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F14",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-01-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F15",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F15",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F15",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F16",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F16",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F16",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F17",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F17",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F17",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F18",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F18",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F18",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F19",
+    "condition": "fixed10",
+    "label": "B",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F19",
+    "condition": "agent",
+    "label": "C",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "in_books": false
+   },
+   {
+    "case": "P4-F19",
+    "condition": "coverage",
+    "label": "D",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "in_books": false
+   }
+  ],
+  "conditions": {
+   "fixed10": {
+    "label": "B",
+    "initial_passages": 10,
+    "most_passages": 10,
+    "calls": 1,
+    "searches": 0,
+    "search_tool": false,
+    "admission_usd": 1.4784
+   },
+   "agent": {
+    "label": "C",
+    "initial_passages": 5,
+    "most_passages": 10,
+    "calls": 3,
+    "searches": 2,
+    "search_tool": true,
+    "admission_usd": 4.4352
+   },
+   "coverage": {
+    "label": "D",
+    "initial_passages": 5,
+    "most_passages": 10,
+    "calls": 3,
+    "searches": 2,
+    "search_tool": true,
+    "admission_usd": 4.4352
+   }
+  },
+  "admission": {
+   "label": "BOUND, not an expected cost: a case starts only when every call of its cells still to run, at the input cap, fits beside everything committed in the Phase 4 books, under their limit; checked again under the lock before every cell",
+   "books": "phase4-ledger.jsonl",
+   "repetition": 1,
+   "time_budget_s": null,
+   "limit_usd": 40.0,
+   "committed_usd": 0.0,
+   "booked": {
+    "usage": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "retained": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "released": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "open": {
+     "calls": 0,
+     "usd": 0.0
+    }
+   },
+   "headroom_usd": 40.0,
+   "call_ceiling_at_input_cap_usd": 1.4784,
+   "case_ceiling_usd": 10.3488,
+   "cases_to_run": 19,
+   "next_case": "P4-F01",
+   "next_case_worst_case_usd": 10.3488,
+   "fits": true,
+   "worst_case_usd": 196.6272
+  },
+  "cases": [
+   {
+    "case": "P4-F01",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F02",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F03",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F04",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F05",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F06",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F07",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F08",
+    "editions": [
+     "2026-01-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F09",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F10",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F11",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F12",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F13",
+    "editions": [
+     "2026-01-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F14",
+    "editions": [
+     "2026-01-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F15",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F16",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F17",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F18",
+    "editions": [
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   },
+   {
+    "case": "P4-F19",
+    "editions": [
+     "2026-01-01",
+     "2026-07-01"
+    ],
+    "booked": [],
+    "pairing": "new"
+   }
+  ],
+  "assumptions": {
+   "label": "ASSUMPTIONS of the bounds, fixed in code and pricing.json: each call's ceiling is its counted input with the margin at the dearest input rate, plus every output token, times the US multiplier; prices as recorded, not a billing guarantee",
+   "model": "claude-opus-5-5",
+   "input_cap_tokens": 80000,
+   "input_margin": 1.1,
+   "max_output_tokens": 32000,
+   "us_multiplier": 1.1,
+   "ceiling_input_usd_per_mtok": 8.0,
+   "prices_usd_per_mtok": {
+    "input": 4.0,
+    "output": 20.0,
+    "cache_write_5m": 5.0,
+    "cache_write_1h": 8.0,
+    "cache_read": 0.2
+   },
+   "prices_source": "https://platform.claude.com/docs/en/about-claude/pricing.md (Model pricing table, row Claude Opus 5.5)",
+   "prices_retrieved": "2026-11-14"
+  },
+  "estimates": {
+   "label": "ESTIMATE, not a bound: the mean calculated cost of earlier cells priced from their usage, on development cases with few observations; not an invoice and not a prediction for the cases planned",
+   "per_condition": {
+    "fixed10": {
+     "observed_cells": 6,
+     "usd_per_cell": 0.246717,
+     "basis": "fixed10 cells of the active ledger"
+    },
+    "agent": {
+     "observed_cells": 7,
+     "usd_per_cell": 0.306056,
+     "basis": "agent cells of the active ledger (D1 is one)"
+    },
+    "coverage": {
+     "observed_cells": 0,
+     "usd_per_cell": null,
+     "basis": "coverage cells of the active ledger (Phase 4, condition D)"
+    }
+   },
+   "cells_to_run": 57,
+   "matrix_usd": null
+  }
+ },
+ "stopped_after": null,
+ "cases": [
+  {
+   "case": "P4-F01",
+   "editions": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "question_sha256": "056c39ae265143e6e817014fa3526058c66b510e5b72a3b2ea5002f528f1602c",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F01",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F01-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "f0dcc1bad4dd3665c79eb837f18052caeb4789c867608e61512347bd90a90acf",
+        "counted_input_tokens": 6097,
+        "reserved_usd": 0.763022,
+        "response_sha256": "1801dff494217c095d4b5dc4004096b8d88edff147e0838fa53c2948d404cefe",
+        "usage": {
+         "input_tokens": 6097,
+         "output_tokens": 16506,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 14501,
+         "us_inference": false
+        },
+        "cost_usd": 0.354508,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 0.0,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 124.70039979100693,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 9,
+      "searches": []
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 8,
+      "cited_passages": 9,
+      "missing_evidence_items": 3,
+      "answer_sha256": "2e1d34a6844e05681ab9c51547078a3afdeaddc05cf68cf3925c1fe9e5f4273e"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F01",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F01-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "67b99721323f0c2f23e7cef75d426d332a62551ca89f54cfe300aefbca1105f1",
+        "counted_input_tokens": 3954,
+        "reserved_usd": 0.74228,
+        "response_sha256": "33c2868e9dff5c744841636fe34554e08828cf947fd5332e6f4ad6389b16cda7",
+        "usage": {
+         "input_tokens": 3954,
+         "output_tokens": 817,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 592,
+         "us_inference": false
+        },
+        "cost_usd": 0.032156,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F01-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "049072020efd63045d77267b53c22132869ec52fe584111ac4abff174eda0470",
+        "counted_input_tokens": 7287,
+        "reserved_usd": 0.774541,
+        "response_sha256": "3d30905b886eda15b2eccb250d0f842fbd3856ad6eeb18a7775b5101d03c6f53",
+        "usage": {
+         "input_tokens": 7287,
+         "output_tokens": 14192,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 12369,
+         "us_inference": false
+        },
+        "cost_usd": 0.312988,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 0.354508,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 120.43948104104493,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 9,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 1
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 9,
+      "cited_passages": 9,
+      "missing_evidence_items": 3,
+      "answer_sha256": "279320a08ea6e80a89ee13c9e47148761cb8bbb9b1755b7a66cdff082010bdb7"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F01",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F01-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "b3bf43e515aa39e029a5889921d1932b9a8f6bbeaf9ce336f9493b17defda4d6",
+        "counted_input_tokens": 4819,
+        "reserved_usd": 0.750649,
+        "response_sha256": "9dc3590fdd47c214736c2ae36952f87c66df3e2efcc8bc9fc3eefc62b7e5f951",
+        "usage": {
+         "input_tokens": 4819,
+         "output_tokens": 1526,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1180,
+         "us_inference": false
+        },
+        "cost_usd": 0.049796,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F01-coverage-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "fe1a8ebd5e2f1cd47db06aeed6b4fb6fe5fe2dcdb7eaf4c092e46b88bbd368d7",
+        "counted_input_tokens": 9167,
+        "reserved_usd": 0.79274,
+        "response_sha256": "a4e27176e94927b8eae330de109693f4a5a5fafc74772c54188c8ce22967739e",
+        "usage": {
+         "input_tokens": 9167,
+         "output_tokens": 11881,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 10254,
+         "us_inference": false
+        },
+        "cost_usd": 0.274288,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 0.699652,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 112.76667549996637,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "search",
+        "check": "ok",
+        "parts": 2,
+        "covered": 0,
+        "missing": 2,
+        "search_for": 1,
+        "missing_not_reported": null
+       },
+       {
+        "call": 2,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 1,
+        "missing": 1,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 10,
+      "cited": 9,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 1
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 9,
+      "cited_passages": 9,
+      "missing_evidence_items": 2,
+      "answer_sha256": "58ef7a29292b2aa1b911f2af4536b1a83fbb55d433498c91039bcc7687d4d1b1"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F02",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "07695ac99a20cf2ea1fc70f7eb9646799c3fb292d98735557a0a7398c05b87c3",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F02",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F02-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "2e0d106aa3034fc663fbed786b74126b4aff59b45c31e44eea6e88528fb31b6e",
+        "counted_input_tokens": 6606,
+        "reserved_usd": 0.76795,
+        "response_sha256": "df78defe73dd3ddba2d791022090f993ca44b9555c4630a1eeec348beb83d689",
+        "usage": {
+         "input_tokens": 6606,
+         "output_tokens": 9833,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 8886,
+         "us_inference": false
+        },
+        "cost_usd": 0.223084,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 1.023736,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 74.90221195796039,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 3,
+      "searches": []
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 6,
+      "cited_passages": 3,
+      "missing_evidence_items": 1,
+      "answer_sha256": "c90cd3146c5bab187e76d8796152fd1b6391bd56dbbf571046919c5310984d16"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F02",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F02-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "5f03b2d09e0c37baf03e150e0b231e38d0e64bdf1610cc1bc041b492878032a0",
+        "counted_input_tokens": 4574,
+        "reserved_usd": 0.748282,
+        "response_sha256": "1721d262c68ba1acea4e89c4d8c88e75afa37137b1b85bfe69c12ae1c91cd950",
+        "usage": {
+         "input_tokens": 4574,
+         "output_tokens": 662,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 463,
+         "us_inference": false
+        },
+        "cost_usd": 0.031536,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F02-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "95ab9b6832619a7b0441fdd3e468ada25a6fab9af2b69ec1b6b3982edc063151",
+        "counted_input_tokens": 8335,
+        "reserved_usd": 0.784688,
+        "response_sha256": "9771c4aaa045abf0c14697cb304213cee5252f8b4024f8d70d8b8324eba17f3c",
+        "usage": {
+         "input_tokens": 8335,
+         "output_tokens": 3838,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 2833,
+         "us_inference": false
+        },
+        "cost_usd": 0.1101,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 1.24682,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 39.239847166929394,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 4,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 3
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 8,
+      "cited_passages": 4,
+      "missing_evidence_items": 1,
+      "answer_sha256": "f5db6e2f6c03e01a86134ccfdb40dc314cd5333130b6c8f29aaa97d64f92dd57"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F02",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F02-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "f733d4995dada5ef1ac795682dabe1f98a33509c767b5bcdc357488c0c5aff04",
+        "counted_input_tokens": 5439,
+        "reserved_usd": 0.756651,
+        "response_sha256": "917484f68129eeac878d436d69baeb0b084f6182933446376691c69c528ffc00",
+        "usage": {
+         "input_tokens": 5439,
+         "output_tokens": 954,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 541,
+         "us_inference": false
+        },
+        "cost_usd": 0.040836,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F02-coverage-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "9593b1ae318c851af1b35fc2531ea0601ccdab72b2a21010b3ab6f45abfa6dff",
+        "counted_input_tokens": 9396,
+        "reserved_usd": 0.794957,
+        "response_sha256": "0deaa7c99562056dfcad2967f4af0aef755ac4585e28db469adc741bee476334",
+        "usage": {
+         "input_tokens": 9396,
+         "output_tokens": 3709,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 2536,
+         "us_inference": false
+        },
+        "cost_usd": 0.111764,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 1.388456,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 42.04266999999527,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "search",
+        "check": "ok",
+        "parts": 3,
+        "covered": 2,
+        "missing": 1,
+        "search_for": 3,
+        "missing_not_reported": null
+       },
+       {
+        "call": 2,
+        "action": "answer",
+        "check": "ok",
+        "parts": 3,
+        "covered": 2,
+        "missing": 1,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 10,
+      "cited": 4,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 3
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 7,
+      "cited_passages": 4,
+      "missing_evidence_items": 1,
+      "answer_sha256": "3ab322d3b807839a1bc9b75a67f098f961156c1a6b06962620da5a40a9793548"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F03",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "23f39ef295cd571663e5d078760dda14c2ac083ebed49fdbaef1ffa85b7d76e8",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F03",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F03-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "dc3d0f69ea2706311cc8904c05902eccb2b63e410a132c49777169f56dd3578f",
+        "counted_input_tokens": 5875,
+        "reserved_usd": 0.760875,
+        "response_sha256": "ee1a39775cac6f0bbca7ff842eda53c3521c7900dd67677e4351aa6f71b7ebc7",
+        "usage": {
+         "input_tokens": 5875,
+         "output_tokens": 29007,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 25558,
+         "us_inference": false
+        },
+        "cost_usd": 0.60364,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 1.541056,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 218.55093941709492,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 7,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 22,
+      "cited_passages": 7,
+      "missing_evidence_items": 4,
+      "answer_sha256": "f245ace58edc75eac0446df07905fe9aa8cb9fb6d27bcb039c1cdc6f6258d469"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F03",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F03-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "3dfdc3930df00b3f720175b2e0640f78c1d93d519c882b5064538f233698b866",
+        "counted_input_tokens": 4593,
+        "reserved_usd": 0.748467,
+        "response_sha256": "460e37dd3e906bfc5d9ee4e83d321b9ceddb2e5c92c69d37fc4469cf582382ac",
+        "usage": {
+         "input_tokens": 4593,
+         "output_tokens": 3860,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3599,
+         "us_inference": false
+        },
+        "cost_usd": 0.095572,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F03-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "90dfadca2fc64addf48f360a2d1bfe96662a03b4e7e36747407f048ed3f56cd0",
+        "counted_input_tokens": 11463,
+        "reserved_usd": 0.814968,
+        "response_sha256": "f9efe8d13ab1c12d752c93ebfd2c5d36271415531f96d19f461ccf0603d5d6d1",
+        "usage": {
+         "input_tokens": 11463,
+         "output_tokens": 14693,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 11732,
+         "us_inference": false
+        },
+        "cost_usd": 0.339712,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 2.144696,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 142.81933454202954,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 10,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 16,
+      "cited_passages": 10,
+      "missing_evidence_items": 2,
+      "answer_sha256": "426db81df86c351b720853b7494779f847394a8cc8713011340213b1dbff6760"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F03",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F03-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "b9cd7e09466ffe0a3e61bc948829f96a2b5ce9dff2e5378f839aecca4325da0e",
+        "counted_input_tokens": 5458,
+        "reserved_usd": 0.756836,
+        "response_sha256": "1dc726faedaa1dc5b08970c10e7a2bfbd6bfa308d5159eeb6d064416023c7e36",
+        "usage": {
+         "input_tokens": 5458,
+         "output_tokens": 10159,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 7885,
+         "us_inference": false
+        },
+        "cost_usd": 0.225012,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 2.57998,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 76.78581879194826,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 2,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 5,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 12,
+      "cited_passages": 5,
+      "missing_evidence_items": 0,
+      "answer_sha256": "dce8cdd330cb346858a79791f3762ba59291416ebfd674436069e0935e5f5f7c"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F04",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "2447b895e69bf18a1c3fb9266073e069f776a4a2f1492122e2d3e22d2a0d47df",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F04",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F04-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "9d1833705066190000655bf3745cfd192d11d5371cc683c80fe1760f4db87903",
+        "counted_input_tokens": 7278,
+        "reserved_usd": 0.774453,
+        "response_sha256": "e98f1fa88e5f8791a4230b996d16772007583ce442b3a31e284ec88ed3c532de",
+        "usage": {
+         "input_tokens": 7278,
+         "output_tokens": 31861,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 30818,
+         "us_inference": false
+        },
+        "cost_usd": 0.666332,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 2.804992,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 272.0136974999914,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 7,
+      "cited_passages": 4,
+      "missing_evidence_items": 1,
+      "answer_sha256": "5b0540c61a8306d3c7523f29252fb75b2170ec5aa463518e282c7d3f74076cb9"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F04",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F04-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "01cf2793f9f1254deae4ff64c3c14e1b15fb5c57fe3dad3546bcbc29a17d24af",
+        "counted_input_tokens": 4839,
+        "reserved_usd": 0.750843,
+        "response_sha256": "420c98a56da16ca1f1304dc2a8f895d80956568750edd8daf1effb6c3e90374a",
+        "usage": {
+         "input_tokens": 4839,
+         "output_tokens": 14587,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 13591,
+         "us_inference": false
+        },
+        "cost_usd": 0.311096,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 3.471324,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 123.25270220893435,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 5,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 7,
+      "cited_passages": 4,
+      "missing_evidence_items": 0,
+      "answer_sha256": "c87b5825f6f36ebcae5685b70b53f1dc6294d171726417b0cb8af766d211a9f4"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F04",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F04-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "8a50d87f78aa3f4df6db8932669dd1f698abd609bbe2b2aaa52c4927e6ec0973",
+        "counted_input_tokens": 5704,
+        "reserved_usd": 0.75922,
+        "response_sha256": "5369d6cd138c21b698e06e6d9b0f1c82c5b6322e37d1992b8fd7bf98a6198b87",
+        "usage": {
+         "input_tokens": 5704,
+         "output_tokens": 8655,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 7437,
+         "us_inference": false
+        },
+        "cost_usd": 0.195916,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 3.78242,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 69.37205150001682,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 4,
+        "covered": 4,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 3,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 7,
+      "cited_passages": 3,
+      "missing_evidence_items": 0,
+      "answer_sha256": "fe6889e9d43a51f3e3b4bacb29d8c1fa4ea4d992ea9acf22f04a7f13742c00eb"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F05",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "24b475be71fdabb37eaa551eeba1556599699c4ec8a0e67f02655ba12c339806",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F05",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F05-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "702741f3a7b01c166e04979dae022c13a4d31fb2325e3622b586e99069ef9850",
+        "counted_input_tokens": 6612,
+        "reserved_usd": 0.768012,
+        "response_sha256": "7b905d2f7d35eef51417198e1300d15c12f2de2223ba023188cdad148f5f897f",
+        "usage": {
+         "input_tokens": 6612,
+         "output_tokens": 6523,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 5305,
+         "us_inference": false
+        },
+        "cost_usd": 0.156908,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 3.978336,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 50.26782475004438,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 3,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 10,
+      "cited_passages": 3,
+      "missing_evidence_items": 1,
+      "answer_sha256": "7c16a36144a880b2c76e86e0d5051862cae5a56cbcd9b395edd03c01a6f7818a"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F05",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F05-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "61b7cf9c7279f29bda2a8f182a0385b557b4cd148da8ac5d6eba2fe7e9ec6ede",
+        "counted_input_tokens": 4482,
+        "reserved_usd": 0.747393,
+        "response_sha256": "fe0b44f88b6a7da9817ac2f8d955df7249f9d7f3cc4883a723785948f39f073b",
+        "usage": {
+         "input_tokens": 4482,
+         "output_tokens": 4205,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3950,
+         "us_inference": false
+        },
+        "cost_usd": 0.102028,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F05-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "efe34a7018aa213a4f910ff5aa1cdcf37e1c5cd8815b80363e1575046e23213d",
+        "counted_input_tokens": 11264,
+        "reserved_usd": 0.813041,
+        "response_sha256": "0cdcc1f98c20af7cf244232be5b6d89ed081bf4191df21c568ffb6aec60a0529",
+        "usage": {
+         "input_tokens": 11264,
+         "output_tokens": 4296,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 2911,
+         "us_inference": false
+        },
+        "cost_usd": 0.130976,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 4.135244,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 69.28327220899519,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 3,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 4
+       }
+      ]
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 10,
+      "cited_passages": 3,
+      "missing_evidence_items": 2,
+      "answer_sha256": "515ff9101287225df1786651ab15e52a8f6ab23a27276644cec3d9ce259069d4"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F05",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F05-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "fc071b2883d1f6a0a6a3f0a669b8aab8eab1d75f3f4bb19fa19bbfbaa686a99a",
+        "counted_input_tokens": 5347,
+        "reserved_usd": 0.755762,
+        "response_sha256": "aba3bd6985c20dcd2210b31b78948d22f7636670b91d4359198e778adc98ce79",
+        "usage": {
+         "input_tokens": 5347,
+         "output_tokens": 4633,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3357,
+         "us_inference": false
+        },
+        "cost_usd": 0.114048,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 4.368248,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 36.039784750086255,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 3,
+        "covered": 3,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 3,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 9,
+      "cited_passages": 3,
+      "missing_evidence_items": 0,
+      "answer_sha256": "a9b58f4ad829caa50686fc8d8811ba6e5e74db330569a9a536bf3528c09250c0"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F06",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "55bf0db693da3dfee75695d5b577ae5b7baf95381ccce5ae21c555bc21df96b5",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F06",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F06-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "5d066d12a1aba2f3403138561cee4534b966967927ea8f59d6d2ef0b74bebac3",
+        "counted_input_tokens": 7170,
+        "reserved_usd": 0.773406,
+        "response_sha256": "d9674399428f04db97546ee85d41e766a7d26cdfea9ca021cc1cb47abe87b394",
+        "usage": {
+         "input_tokens": 7170,
+         "output_tokens": 17350,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 16140,
+         "us_inference": false
+        },
+        "cost_usd": 0.37568,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 4.482296,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 129.94377508293837,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 9,
+      "cited_passages": 4,
+      "missing_evidence_items": 0,
+      "answer_sha256": "d5acecbcda51f562b0677f0808b729909f7552a33f1ec240274c2b93f22f43d6"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F06",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F06-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "066efaae93cd536c88d79ca9492776f2680d1d814a553720f1557deb49b0b7b7",
+        "counted_input_tokens": 4677,
+        "reserved_usd": 0.749276,
+        "response_sha256": "1dadecb2e7f716df8e2771dff53bd5f6cf9e88117140caa65308b935ab905f96",
+        "usage": {
+         "input_tokens": 4677,
+         "output_tokens": 4926,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3832,
+         "us_inference": false
+        },
+        "cost_usd": 0.117228,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 4.857976,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 37.16920512507204,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 5,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 9,
+      "cited_passages": 4,
+      "missing_evidence_items": 0,
+      "answer_sha256": "aa530d5eb7f82435a156f8e0ca55a4c6b0b0cd73450a2a35ced6d4d963226f19"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F06",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F06-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "f2c6936b2bd1ac8dab3bd0ac668ea9b4574b35ab8ccc67723fb182bcbeb65e18",
+        "counted_input_tokens": 5542,
+        "reserved_usd": 0.757654,
+        "response_sha256": "282dd622418fad4d4b717df00e396c9cbed61535e3acd5e1d1eb6ae20552c024",
+        "usage": {
+         "input_tokens": 5542,
+         "output_tokens": 4227,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3131,
+         "us_inference": false
+        },
+        "cost_usd": 0.106708,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 4.975204,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 32.45958700007759,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 2,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 10,
+      "cited_passages": 4,
+      "missing_evidence_items": 0,
+      "answer_sha256": "24e64ce6bb9f52f6b123878e87ac80e1cfcf767ed252ac9be6054358b643df45"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F07",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "5e361d1949000bfeb94632ff0f205e9dca3489b3effd7ae587d0f3849c864f47",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F07",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F07-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "0c9161e4b60001e4b097b20b5f4093941ae706427267bb80f2709f08d7d2caa9",
+        "counted_input_tokens": 7006,
+        "reserved_usd": 0.771822,
+        "response_sha256": "5b1b2636421cd568a64973f63120717a8af16e6b4371b64dbff9c994c008bde2",
+        "usage": {
+         "input_tokens": 7006,
+         "output_tokens": 3897,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3384,
+         "us_inference": false
+        },
+        "cost_usd": 0.105964,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.081912,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 31.32379937497899,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 2,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 4,
+      "cited_passages": 2,
+      "missing_evidence_items": 0,
+      "answer_sha256": "d09b6abd92f97a9e5b248187892d71d710c5412c478a8d72f70666afd409c6f9"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F07",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F07-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "8de9f3e12635e220ccfad75eeec87a0a81e03b4626c9120d4149c18cc06f8e1b",
+        "counted_input_tokens": 4718,
+        "reserved_usd": 0.749672,
+        "response_sha256": "781cf2ef05c7f5915501d6c261d94d91331c0a82f32c282208da4da06a5d9bf5",
+        "usage": {
+         "input_tokens": 4718,
+         "output_tokens": 1558,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1110,
+         "us_inference": false
+        },
+        "cost_usd": 0.050032,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.187876,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 13.214526665979065,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 5,
+      "cited": 1,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 4,
+      "cited_passages": 1,
+      "missing_evidence_items": 0,
+      "answer_sha256": "0169b282d40a06adc9e735f3c6e3e38636b5cc79e666647b627bc2e9a9951fba"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F07",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F07-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "828175d8aed9667f2308649f39c6ed01e1a6a8e979fb255b829a08add52638da",
+        "counted_input_tokens": 5583,
+        "reserved_usd": 0.75805,
+        "response_sha256": "358a3d31a519d4db75cbd6920733d3ec9066512a9c6b96ca338189a9c5f79e8a",
+        "usage": {
+         "input_tokens": 5583,
+         "output_tokens": 1753,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1122,
+         "us_inference": false
+        },
+        "cost_usd": 0.057392,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.237908,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 15.25436829100363,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 3,
+        "covered": 3,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 1,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 4,
+      "cited_passages": 1,
+      "missing_evidence_items": 0,
+      "answer_sha256": "223e3d93800a031edb7cd1858469cdfecdc67af3e502b86daa91dde05bcd419c"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F08",
+   "editions": [
+    "2026-01-01"
+   ],
+   "question_sha256": "67b5f491d3cacdf15023481b54c85cbfdaef427ccd64a33b54959c9617ba5476",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F08",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F08-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "ebea37590e0bdb038ecb18b0fd910110c9900110126a6dad50b9576812713f48",
+        "counted_input_tokens": 6536,
+        "reserved_usd": 0.767272,
+        "response_sha256": "233797c05780f97160a187a7e19fa094b3f4ef341df828b66a867e806212c0fe",
+        "usage": {
+         "input_tokens": 6536,
+         "output_tokens": 5538,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 4777,
+         "us_inference": false
+        },
+        "cost_usd": 0.136904,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.2953,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 44.23718158295378,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 2,
+      "searches": []
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 3,
+      "cited_passages": 2,
+      "missing_evidence_items": 3,
+      "answer_sha256": "ebe48fb128dcf05f79edbf22782308a5a688c7f9cda0de1dd69f90f5d060d87e"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F08",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F08-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "1f09a69a1173247e056b2dc32636b551438b05300a536d5cf9d3ba19f33ce76b",
+        "counted_input_tokens": 4437,
+        "reserved_usd": 0.746953,
+        "response_sha256": "6038eeeeaba3eca171347be54bfbd4a946a56fcdb7a441e3396cd244d1fb7e12",
+        "usage": {
+         "input_tokens": 4437,
+         "output_tokens": 257,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 81,
+         "us_inference": false
+        },
+        "cost_usd": 0.022888,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F08-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "957473db83b1d0600b14f0cb0144612add51fd482ba11689ad8a0ecfd7fb5595",
+        "counted_input_tokens": 7737,
+        "reserved_usd": 0.778897,
+        "response_sha256": "544ae31b51dddbed0ab3333a7e2c60ac4a592a37d7ab7f237e8240b1162be048",
+        "usage": {
+         "input_tokens": 7737,
+         "output_tokens": 7632,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 6675,
+         "us_inference": false
+        },
+        "cost_usd": 0.183588,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.432204,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 66.00574100005906,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 3,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 3,
+      "cited_passages": 3,
+      "missing_evidence_items": 3,
+      "answer_sha256": "22391c6a6830153dbc2f613eb98c3e24c404d0c99d35ffbfb9ff27db5e1b6786"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F08",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F08-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "00f131e9e1da846e3126748a3ed1714b296ac24ee388b42fa48cff6eaa1114a1",
+        "counted_input_tokens": 5302,
+        "reserved_usd": 0.755331,
+        "response_sha256": "c55d3a41b01b8dec21da5ac53b55beb0f0c04f24c369e42055132350b471d221",
+        "usage": {
+         "input_tokens": 5302,
+         "output_tokens": 610,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 222,
+         "us_inference": false
+        },
+        "cost_usd": 0.033408,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F08-coverage-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "29879c9628affa221e1c59c6f6c434b628c6a5307325a007f5e8d35bab202f4e",
+        "counted_input_tokens": 8987,
+        "reserved_usd": 0.790997,
+        "response_sha256": "7ff00fe43bc17eeeba0a5ccb7ea0e9cd49023672876dca8883e697f705cf0ed1",
+        "usage": {
+         "input_tokens": 8987,
+         "output_tokens": 6183,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 5088,
+         "us_inference": false
+        },
+        "cost_usd": 0.159608,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.63868,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 57.275751500041224,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "search",
+        "check": "ok",
+        "parts": 2,
+        "covered": 0,
+        "missing": 2,
+        "search_for": 1,
+        "missing_not_reported": null
+       },
+       {
+        "call": 2,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 1,
+        "missing": 1,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 10,
+      "cited": 2,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 4,
+      "cited_passages": 2,
+      "missing_evidence_items": 3,
+      "answer_sha256": "f111a8e2b54ffc45455aade8735c2adebf9de4fa13b1da0cc60a194230d70276"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F09",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "86cde88bf96ff84f4578fba55a68f16f01ffe796960a056b7344c75df7f57266",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F09",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F09-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "af8e33f0c3931092a4a918826c50232e8fb656b101321ee03cc3171489eb880e",
+        "counted_input_tokens": 5975,
+        "reserved_usd": 0.761843,
+        "response_sha256": "1108080a903eee560f28333700f440f4d17ccc81c2d4b7ed0e67e98d364c445b",
+        "usage": {
+         "input_tokens": 5975,
+         "output_tokens": 1798,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1464,
+         "us_inference": false
+        },
+        "cost_usd": 0.05986,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.831696,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 15.15747662493959,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 1,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 3,
+      "cited_passages": 1,
+      "missing_evidence_items": 0,
+      "answer_sha256": "5ac2f819334d6014f748331431241f687782e5cb716caf0ae9bb7d0ab760e086"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F09",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F09-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "5ec9d2fd8bf3b39b43cd409c6f422993a3ecaa67bb03277a0acca136b77ddbae",
+        "counted_input_tokens": 4325,
+        "reserved_usd": 0.745871,
+        "response_sha256": "7e2c1479aa3c7b073be3bb0dfdf06f5254523b6fbb3dc18f9e6b9f6612554e79",
+        "usage": {
+         "input_tokens": 4325,
+         "output_tokens": 1479,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1089,
+         "us_inference": false
+        },
+        "cost_usd": 0.04688,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.891556,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 12.918844499974512,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 5,
+      "cited": 1,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 4,
+      "cited_passages": 1,
+      "missing_evidence_items": 0,
+      "answer_sha256": "77ef267ae3f6f8e698888723f22f65dd439ea0fcd80c6e18762a63498f4cd63e"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F09",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F09-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "4726f461e9dc03e372eda0f74e78008408566163552529ab4c68f6cc1b6c8439",
+        "counted_input_tokens": 5190,
+        "reserved_usd": 0.75424,
+        "response_sha256": "7c5b9a66977bcb7d4cf8c3c08f77c8ed89df3d210695dce64456b1a2d00887b5",
+        "usage": {
+         "input_tokens": 5190,
+         "output_tokens": 1545,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1060,
+         "us_inference": false
+        },
+        "cost_usd": 0.05166,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.938436,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 12.323650249978527,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 2,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 1,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 3,
+      "cited_passages": 1,
+      "missing_evidence_items": 0,
+      "answer_sha256": "d782d469508e74355e2afea6c783448d6dbc180e1b94be16bf3ff1d5250fe236"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F10",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "897ac6dc21367b3767f094bb6b91a31ab1eab79bc3bc1ad4ea7bc842427adcf8",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F10",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F10-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "6e0c764de5caf1faf76b74916f05dae69712eaef2f699ccf240cbb67bb44fe80",
+        "counted_input_tokens": 6955,
+        "reserved_usd": 0.771329,
+        "response_sha256": "3f99542cc11f558b1a804ee76b3bf2eb6b5f3c0b4d8fb09603c7f03b9168dbc9",
+        "usage": {
+         "input_tokens": 6955,
+         "output_tokens": 3377,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 2793,
+         "us_inference": false
+        },
+        "cost_usd": 0.09536,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 5.990096,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 26.419318165979348,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 2,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 4,
+      "cited_passages": 2,
+      "missing_evidence_items": 0,
+      "answer_sha256": "926167c730aad05e508caabe2a91af459d1b6905eec4ea6308d0b2d24faa4f28"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F10",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F10-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "da07acbe1401aa0f47facd3c7d9a99550ab34b742967548968be08a50b3d9cc1",
+        "counted_input_tokens": 4803,
+        "reserved_usd": 0.7505,
+        "response_sha256": "271a8bfbe545bdbe4df07871115c668e9d16c0c5109f4baad82f118df5438837",
+        "usage": {
+         "input_tokens": 4803,
+         "output_tokens": 1871,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1164,
+         "us_inference": false
+        },
+        "cost_usd": 0.056632,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 6.085456,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 15.07125262496993,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 5,
+      "cited": 2,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 5,
+      "cited_passages": 2,
+      "missing_evidence_items": 0,
+      "answer_sha256": "382483327fc904678e01cf90f260fa7f346b293195fc0ec2f572c277e1777fff"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F10",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F10-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "8f183125d45be92dc2a49ab3fcbcab579682829f6800a4a89b1cc44eb46192f5",
+        "counted_input_tokens": 5668,
+        "reserved_usd": 0.758868,
+        "response_sha256": "80c408b667c41b6191ce5c1c62af77eee61fc063ef852f5e771cb0efd37eacb2",
+        "usage": {
+         "input_tokens": 5668,
+         "output_tokens": 2450,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1628,
+         "us_inference": false
+        },
+        "cost_usd": 0.071672,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 6.142088,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 19.747975667007267,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 3,
+        "covered": 3,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 2,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 4,
+      "cited_passages": 2,
+      "missing_evidence_items": 0,
+      "answer_sha256": "a9fd6e1c0bd87fa1e462982bf0a4c46861ca88036d64b8d76bdf9a7bc1e664b2"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F11",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "95f9b0dad2b2c1e35bc27e0e22188e4c57b8b38c03eac8e02ee500b8672a1fe1",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F11",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F11-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "69e48a765afc97935c31bb360dae29c4e962660126cd587b0b01e04e0aef6adb",
+        "counted_input_tokens": 7152,
+        "reserved_usd": 0.773239,
+        "response_sha256": "e15aba6580848c7e2ec5abbb8e3ed72fc8721461820b275ca547de6906519237",
+        "usage": {
+         "input_tokens": 7152,
+         "output_tokens": 9369,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 7823,
+         "us_inference": false
+        },
+        "cost_usd": 0.215988,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 6.21376,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 71.47970825002994,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 11,
+      "cited_passages": 4,
+      "missing_evidence_items": 0,
+      "answer_sha256": "5d2955aefd7b754adadeb55ec1b15ac910dd3efb7be31c566544fd41d7a92641"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F11",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F11-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "75b013a2204e374693ce1eba47f770425ec7beb516a1eaefac9e95821aa1f4e4",
+        "counted_input_tokens": 4670,
+        "reserved_usd": 0.749206,
+        "response_sha256": "8877f49a9539444dd882de74b13fdc085b64ec7701cd2078845d5d66e3ab2927",
+        "usage": {
+         "input_tokens": 4670,
+         "output_tokens": 7681,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 6153,
+         "us_inference": false
+        },
+        "cost_usd": 0.1723,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 6.429748,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 59.59007229201961,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 5,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 9,
+      "cited_passages": 4,
+      "missing_evidence_items": 0,
+      "answer_sha256": "4de9a84d2729b606edbed78ec22233fee0817e874527c6a193adcd374cefa16d"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F11",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F11-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "2e80821a54416c51d6aa060cdc14ce4d90c3c61be970de4e8fb6db55da53f00f",
+        "counted_input_tokens": 5535,
+        "reserved_usd": 0.757584,
+        "response_sha256": "e5eda41037d0386e9fa7777b602ad2c9800b979c874896b8f10afde721e4b828",
+        "usage": {
+         "input_tokens": 5535,
+         "output_tokens": 9015,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 7284,
+         "us_inference": false
+        },
+        "cost_usd": 0.20244,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 6.602048,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 69.68292204197496,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 1,
+        "covered": 1,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 13,
+      "cited_passages": 4,
+      "missing_evidence_items": 0,
+      "answer_sha256": "93fed3905795531094b7533df475d7757a54fbfc0e23a1075537aa071e3acad0"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F12",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "9b3cc1462ee6ed7b42e420556d728dcd034e462e0108c49eb01bc3d55763f12a",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F12",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F12-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "4bfeecae882ff0f62a33202899765684c4dc5817f14e17b7630a6b34b7fb2185",
+        "counted_input_tokens": 6840,
+        "reserved_usd": 0.770212,
+        "response_sha256": "8dd82e0000cda81d452b2870c92d319d1daa45ac18c553df865a42507fdca0a7",
+        "usage": {
+         "input_tokens": 6840,
+         "output_tokens": 14799,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 13053,
+         "us_inference": false
+        },
+        "cost_usd": 0.32334,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 6.804488,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 113.35995075001847,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 8,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 10,
+      "cited_passages": 8,
+      "missing_evidence_items": 1,
+      "answer_sha256": "da646f31178b193421c9291d775f5fb5709791f7bd0a2bdb8ca1d95543612e9e"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F12",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F12-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "927b52a912fc8458653573fae8ae1213e5c5d3a153b9236f81e1358057462b8d",
+        "counted_input_tokens": 4630,
+        "reserved_usd": 0.748819,
+        "response_sha256": "50385d0c5b286c9114066c1ee78933b3133200986127778800177891d36accd5",
+        "usage": {
+         "input_tokens": 4630,
+         "output_tokens": 5063,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3780,
+         "us_inference": false
+        },
+        "cost_usd": 0.11978,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.127828,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 41.93489529204089,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 5,
+      "cited": 5,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 7,
+      "cited_passages": 5,
+      "missing_evidence_items": 1,
+      "answer_sha256": "da30c8e36f755a0d9bb483c16596e18db54d296daa74965fe00cb22f60d6fc3d"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F12",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F12-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "1c8ec4f65139a2295ca91f93c3da69fee09034c9fe5b1439b10d6c14e05646fa",
+        "counted_input_tokens": 5495,
+        "reserved_usd": 0.757196,
+        "response_sha256": "509f728de3fa79a20c058a30e627a5d023985b61df045ac1868dfc9a161fa6f9",
+        "usage": {
+         "input_tokens": 5495,
+         "output_tokens": 4888,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3589,
+         "us_inference": false
+        },
+        "cost_usd": 0.11974,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.247608,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 38.14059137494769,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 3,
+        "covered": 3,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 5,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 8,
+      "cited_passages": 5,
+      "missing_evidence_items": 0,
+      "answer_sha256": "e47ee048005d831612137ff2dfac7083d0c86341a70c5c66ae9d70b33ae10090"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F13",
+   "editions": [
+    "2026-01-01"
+   ],
+   "question_sha256": "a651ea2bc6bc34d0e25615b3fb158974a84500395814fc07e8df9ccba2dc42c2",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F13",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F13-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "e2e72921a3f5c42004c01a0d223f9f7df15a12e96b30341a58ab07d83204f451",
+        "counted_input_tokens": 6398,
+        "reserved_usd": 0.765935,
+        "response_sha256": "ce7316236702399c02a2fed649319ee1fc36ab1161c5c46b3c82bcea9e658bd0",
+        "usage": {
+         "input_tokens": 6398,
+         "output_tokens": 2889,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 2253,
+         "us_inference": false
+        },
+        "cost_usd": 0.083372,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.367348,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 22.718375292024575,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 3,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 7,
+      "cited_passages": 3,
+      "missing_evidence_items": 0,
+      "answer_sha256": "e8425ce91bb67a6e81094186b64aefa414281a85ed1036d016d0921236e186fc"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F13",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F13-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "ddd01dcbd54ec93d66c6864f1efbf5885f1e7b6d522030ae7c28495c88c52946",
+        "counted_input_tokens": 4631,
+        "reserved_usd": 0.748836,
+        "response_sha256": "fe6fd82952b95049739c6e8ebe068def1ec0bf03db7f166cd22172a4a5cbc9f8",
+        "usage": {
+         "input_tokens": 4631,
+         "output_tokens": 2286,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1695,
+         "us_inference": false
+        },
+        "cost_usd": 0.064244,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.45072,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 20.79129287507385,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 5,
+      "cited": 2,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 6,
+      "cited_passages": 2,
+      "missing_evidence_items": 0,
+      "answer_sha256": "d42535e2d311968e334817ecae61ef889b29f6b48570d39080631f9d96a4d031"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F13",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F13-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "d4e8b621928c9c93a476d55d9b305aeb4e4c7185cc95e4209d5d2fd567758d08",
+        "counted_input_tokens": 5496,
+        "reserved_usd": 0.757205,
+        "response_sha256": "96ccf3b6dcbf1ade217fd74427a82396190968198cac21e79040ca68107f7424",
+        "usage": {
+         "input_tokens": 5496,
+         "output_tokens": 2069,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1232,
+         "us_inference": false
+        },
+        "cost_usd": 0.063364,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.514964,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 16.814100582967512,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 4,
+        "covered": 4,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 2,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 6,
+      "cited_passages": 2,
+      "missing_evidence_items": 0,
+      "answer_sha256": "6214c0efb16892674429ef3e609dd50a0568e7aa4e824eb6bb3f96fdf22a28f5"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F14",
+   "editions": [
+    "2026-01-01"
+   ],
+   "question_sha256": "be0e094b02dca7f048649da7b3f049da69ddb1f4a7eabd4a296817b1a1c79e6a",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F14",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F14-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "a6c23ed2a09b40b0ff2c2b8ebf334983b0776273c17f6b18279ff353711fa9a1",
+        "counted_input_tokens": 6588,
+        "reserved_usd": 0.767774,
+        "response_sha256": "5c03604405a929b076bad4d0ebf752b38c413772d9725abd04f3f40ae844527f",
+        "usage": {
+         "input_tokens": 6588,
+         "output_tokens": 5412,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 4532,
+         "us_inference": false
+        },
+        "cost_usd": 0.134592,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.578328,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 43.66757254092954,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 1,
+      "searches": []
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 6,
+      "cited_passages": 1,
+      "missing_evidence_items": 2,
+      "answer_sha256": "a671118a90ec8fafc28cde12b30fc5165cd199c3e706857430d8170bbfdbfa61"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F14",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F14-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "f8882db8f49959bfedbbd6bb8bf6f780d08d29ab2a732f7d6fd855adb8154332",
+        "counted_input_tokens": 4885,
+        "reserved_usd": 0.751292,
+        "response_sha256": "3402ca7bc893f4d75efcf858857c4c8f2e9e525377e7d6db54c722fa8c562265",
+        "usage": {
+         "input_tokens": 4885,
+         "output_tokens": 412,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 182,
+         "us_inference": false
+        },
+        "cost_usd": 0.02778,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F14-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "0d265a60473801214cbf9fe9748b87d763f6ac5ff5ffeca123aab91bcdaebc50",
+        "counted_input_tokens": 7881,
+        "reserved_usd": 0.780296,
+        "response_sha256": "e4a5cc1eb865a53dc69c0204049ba85531abb0d7a774a3b2d461704fdef6c0ab",
+        "usage": {
+         "input_tokens": 7881,
+         "output_tokens": 3526,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 2623,
+         "us_inference": false
+        },
+        "cost_usd": 0.102044,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.71292,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 33.82473445800133,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 1,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 4,
+      "cited_passages": 1,
+      "missing_evidence_items": 2,
+      "answer_sha256": "b0c12c43254dbd8e5939605d662e36ef2c712882c2d6842d0746abc93ed84d8d"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F14",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F14-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "d5acf76f61b5aa0e7fde1c4a913b583e3eaee2ceefb4a2166be2cf749245a2a9",
+        "counted_input_tokens": 5750,
+        "reserved_usd": 0.75966,
+        "response_sha256": "51cc558bcb0a43a070b170dec0267b4539135ed00f121ce27a426eb1efc4f1df",
+        "usage": {
+         "input_tokens": 5750,
+         "output_tokens": 1023,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 633,
+         "us_inference": false
+        },
+        "cost_usd": 0.04346,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F14-coverage-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "a27ada8130ed696cc95794430ff526ce07da62b2434b6026e573609f83772054",
+        "counted_input_tokens": 9368,
+        "reserved_usd": 0.794684,
+        "response_sha256": "e89243d5a47f537fc58355ea57ed922d5f66153120d624f731066178fc50d616",
+        "usage": {
+         "input_tokens": 9368,
+         "output_tokens": 3315,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 2428,
+         "us_inference": false
+        },
+        "cost_usd": 0.103772,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.842744,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 36.514706999994814,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "search",
+        "check": "ok",
+        "parts": 1,
+        "covered": 0,
+        "missing": 1,
+        "search_for": 1,
+        "missing_not_reported": null
+       },
+       {
+        "call": 2,
+        "action": "answer",
+        "check": "ok",
+        "parts": 1,
+        "covered": 0,
+        "missing": 1,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 10,
+      "cited": 1,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 4,
+      "cited_passages": 1,
+      "missing_evidence_items": 1,
+      "answer_sha256": "df653a55e9039a20e6b77f618160618cc5b5d580653b42d3a096dadf77ecd396"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F15",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "c331b5d60bc7e23a008277f2c19ec88cc32553b77d437c157094320dad0c0a48",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F15",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F15-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "96c78c309039b10c2905f889bc6b4ee74b9dd6786e53860482f232aaf63cd6f1",
+        "counted_input_tokens": 7150,
+        "reserved_usd": 0.773212,
+        "response_sha256": "96c1c226aa3da4daae36c3922efb11671dfc9ade7c8c223d4e375b3fb9380149",
+        "usage": {
+         "input_tokens": 7150,
+         "output_tokens": 20776,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 18849,
+         "us_inference": false
+        },
+        "cost_usd": 0.44412,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 7.989976,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 162.79231883294415,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 5,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 12,
+      "cited_passages": 5,
+      "missing_evidence_items": 1,
+      "answer_sha256": "1dba4ac6cfddff512b6ee2cc837674182f595c0e7525969759f3828515cfe6c5"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F15",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F15-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "f297a64a9618a5bc5ab18e3cbfa512c491b35a77c1b453227814fc8774ca2e26",
+        "counted_input_tokens": 4668,
+        "reserved_usd": 0.749188,
+        "response_sha256": "3bfd094a28a988bb8b88c5656266fd442117796a3a299930600b950320feb4b8",
+        "usage": {
+         "input_tokens": 4668,
+         "output_tokens": 2181,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 1952,
+         "us_inference": false
+        },
+        "cost_usd": 0.062292,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F15-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "116dc82d51f023669ebdad71fce5170e4ce0b7e3e07ba430b6cff934746fa0d2",
+        "counted_input_tokens": 9833,
+        "reserved_usd": 0.79919,
+        "response_sha256": "f644e246dad9d5aaeb6e7b784c41bb59ee35a129ba7850570a25e7940fb6c306",
+        "usage": {
+         "input_tokens": 9833,
+         "output_tokens": 8844,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 6762,
+         "us_inference": false
+        },
+        "cost_usd": 0.216212,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 8.434096,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 86.69452712498605,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 6,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 12,
+      "cited_passages": 6,
+      "missing_evidence_items": 3,
+      "answer_sha256": "f63a5bca658ad0b16478f8ef1b0fb97c0618f6c9f8a8063e5370e57b61c3b2f7"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "answered",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F15",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F15-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "dfdc270b70d49abb18ecb91e790b74dafbe91fdc10ae8f2ee63e03addcabbb3d",
+        "counted_input_tokens": 5533,
+        "reserved_usd": 0.757566,
+        "response_sha256": "4dffe76f105e048ca1a21066f4749178861313c68f68a5873d9a34320a31f82d",
+        "usage": {
+         "input_tokens": 5533,
+         "output_tokens": 14677,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 12985,
+         "us_inference": false
+        },
+        "cost_usd": 0.315672,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 8.7126,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 113.66007783298846,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 2,
+        "missing": 0,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 5,
+      "cited": 4,
+      "searches": []
+     },
+     "answer": {
+      "status": "answered",
+      "claims": 10,
+      "cited_passages": 4,
+      "missing_evidence_items": 0,
+      "answer_sha256": "10f514f2f9b50eb3a2cc41fec6bc9fe4193bd6d96d64b6d49150b904ebf4fdb8"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F16",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "cb6aca169bb73d4b9a56ab9c247eff5e10a17c2329debf76bb87edf4fdd41fab",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F16",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F16-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "5be4580702461a5b98234e4be3316d6635e141a727e3a304adc75f44e00dc20f",
+        "counted_input_tokens": 6761,
+        "reserved_usd": 0.769455,
+        "response_sha256": "172facaef1e77001587d4ff11a9c9351469903fcbf5313dd8dd36d40663a9fbb",
+        "usage": {
+         "input_tokens": 6761,
+         "output_tokens": 7589,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 6651,
+         "us_inference": false
+        },
+        "cost_usd": 0.178824,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 9.028272,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 60.30901049997192,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 2,
+      "searches": []
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 4,
+      "cited_passages": 2,
+      "missing_evidence_items": 2,
+      "answer_sha256": "6593013dea4cdb27ade77c0d8aa6179dfe0504b1ea16c24e31b66088ede4c137"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F16",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F16-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "74f8382a61a8830334106032ec0935f40b996bff059103fa464b3e6bdc662fab",
+        "counted_input_tokens": 4781,
+        "reserved_usd": 0.750288,
+        "response_sha256": "bfe8be41c089a921a1e019a9d585e00be20b1a6ebc87e9b24881af21c9280fc8",
+        "usage": {
+         "input_tokens": 4781,
+         "output_tokens": 721,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 509,
+         "us_inference": false
+        },
+        "cost_usd": 0.033544,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F16-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "e1556495f1c4a84b2d52f2dcde1ab6e0f8fc771285c244217a6b7327fc0ed9be",
+        "counted_input_tokens": 8385,
+        "reserved_usd": 0.785172,
+        "response_sha256": "1ad7e4fdde7ca1074f51794de5ea10e722b5898285f96446c250a178fe2e1cb0",
+        "usage": {
+         "input_tokens": 8385,
+         "output_tokens": 3321,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 2268,
+         "us_inference": false
+        },
+        "cost_usd": 0.09996,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 9.207096,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 33.471718332963064,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 2,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 5,
+      "cited_passages": 2,
+      "missing_evidence_items": 3,
+      "answer_sha256": "94da562485e5684caf9f33d6d1ae1c124125a95cf496f58085a1586100765b58"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F16",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F16-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "fbf9893667c1f53b71f72bd04e89ed36e0fd14deca15fd197daa39a525827595",
+        "counted_input_tokens": 5646,
+        "reserved_usd": 0.758657,
+        "response_sha256": "a4d6a2d989aacedbabec28a6b03289830e8ef4dd11ebf9e618efb91cd1f578a7",
+        "usage": {
+         "input_tokens": 5646,
+         "output_tokens": 928,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 506,
+         "us_inference": false
+        },
+        "cost_usd": 0.041144,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F16-coverage-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "1176b93d61459dae900228fab1b50845559f3b8d7aba442703dad945a157dc27",
+        "counted_input_tokens": 9407,
+        "reserved_usd": 0.795063,
+        "response_sha256": "291d9eb8eb128845825e212af4698d52f06fc699776ae12aa03b2cf2a4f7c205",
+        "usage": {
+         "input_tokens": 9407,
+         "output_tokens": 3948,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 3059,
+         "us_inference": false
+        },
+        "cost_usd": 0.116588,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 9.3406,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 42.17449541692622,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "search",
+        "check": "ok",
+        "parts": 3,
+        "covered": 2,
+        "missing": 1,
+        "search_for": 3,
+        "missing_not_reported": null
+       },
+       {
+        "call": 2,
+        "action": "answer",
+        "check": "ok",
+        "parts": 3,
+        "covered": 2,
+        "missing": 1,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 10,
+      "cited": 1,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 3,
+      "cited_passages": 1,
+      "missing_evidence_items": 1,
+      "answer_sha256": "a0219b11394a3c88b32f5da9e18dd812a4a0785420647dea0779fc495dd2de71"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F17",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "df1de8fbc5bb92655527ac6c170e6207d30344ddd66a0c8e9edd6fe8f81f0cfd",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F17",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F17-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "548a38f895c929fe96728ab64f1e8257008f625660aaa2dfd52b77e9de233da1",
+        "counted_input_tokens": 6493,
+        "reserved_usd": 0.766859,
+        "response_sha256": "6a36a1117a41b05c2b421585c80da1f4d94a42a17f430205356592a9e5d11ef2",
+        "usage": {
+         "input_tokens": 6493,
+         "output_tokens": 26500,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 24479,
+         "us_inference": false
+        },
+        "cost_usd": 0.555972,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 9.498332,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 206.70607933297288,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 7,
+      "searches": []
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 11,
+      "cited_passages": 7,
+      "missing_evidence_items": 3,
+      "answer_sha256": "14d91c597b4318d7b2c7b14af4661018eb8c9c0e30cf5984a8a40b7b45fd3696"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F17",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F17-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "c6d710618beb871479ad512e65de90133c4e4a5def370cb011686b2c62d03b10",
+        "counted_input_tokens": 4646,
+        "reserved_usd": 0.748977,
+        "response_sha256": "0853d2a37d81fba03c282559a8178815114dac1703ad2beb6388518b5664dd9f",
+        "usage": {
+         "input_tokens": 4646,
+         "output_tokens": 631,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 410,
+         "us_inference": false
+        },
+        "cost_usd": 0.031204,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F17-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "3f52cc2c2bd1791c7ca099555dc149f2d3681356c58c49f930f2af8a4ba29764",
+        "counted_input_tokens": 7801,
+        "reserved_usd": 0.779522,
+        "response_sha256": "2f48831325e6d860b38c2be2d6a0189a91910af027b23e56da0ac0a5cdc3d366",
+        "usage": {
+         "input_tokens": 7801,
+         "output_tokens": 6853,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 5340,
+         "us_inference": false
+        },
+        "cost_usd": 0.168264,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 10.054304,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 58.435448250034824,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 6,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 5
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 6,
+      "cited_passages": 6,
+      "missing_evidence_items": 2,
+      "answer_sha256": "c9eb09a748b91cf59af698740599921b23498c97ad80b26e7426dc38ccdeab67"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "partial",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F17",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F17-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "055cb8f15fea5c9cdad23d4b937bc45a4cb10d4697ea56f770f72b857539fa00",
+        "counted_input_tokens": 5511,
+        "reserved_usd": 0.757355,
+        "response_sha256": "224e71d661f67fb4a9cb4aa774468969255fab48f8857cef91ee8276e3aef96a",
+        "usage": {
+         "input_tokens": 5511,
+         "output_tokens": 834,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 445,
+         "us_inference": false
+        },
+        "cost_usd": 0.038724,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F17-coverage-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "5d1354ea10ecf780be55d6775585a9c9acb3de4d0645fde0c2c833e6be44c6ae",
+        "counted_input_tokens": 8754,
+        "reserved_usd": 0.788744,
+        "response_sha256": "70b4c2e485ac9e2f54e3b9a774b3998ff2f82145397a243763283cf30922a83e",
+        "usage": {
+         "input_tokens": 8754,
+         "output_tokens": 12359,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 10676,
+         "us_inference": false
+        },
+        "cost_usd": 0.282196,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 10.253772,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 105.45709450007416,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "search",
+        "check": "ok",
+        "parts": 2,
+        "covered": 1,
+        "missing": 1,
+        "search_for": 2,
+        "missing_not_reported": null
+       },
+       {
+        "call": 2,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 1,
+        "missing": 1,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 10,
+      "cited": 5,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 3
+       }
+      ]
+     },
+     "answer": {
+      "status": "partial",
+      "claims": 10,
+      "cited_passages": 5,
+      "missing_evidence_items": 1,
+      "answer_sha256": "fdd878eb228cf62b4ea52b951506dea6058f9d48f95cbd1fd3fc1fd144b489d0"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F18",
+   "editions": [
+    "2026-07-01"
+   ],
+   "question_sha256": "ec0490f37ce4745ef94d10a2746e352b97564499fe0ebc3318c81aab7b89dbbe",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F18",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F18-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "091809f0ea87bfd2e757de39277c323b1798f66941e3719158dabd3c169a7d0d",
+        "counted_input_tokens": 6967,
+        "reserved_usd": 0.771444,
+        "response_sha256": "d2e3c289c41f25d67a5abbb2a8dd418eed210f432a0b3630bec5e704f460c929",
+        "usage": {
+         "input_tokens": 6967,
+         "output_tokens": 7699,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 6751,
+         "us_inference": false
+        },
+        "cost_usd": 0.181848,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 10.574692,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 62.3674060839694,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 3,
+      "searches": []
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 5,
+      "cited_passages": 3,
+      "missing_evidence_items": 3,
+      "answer_sha256": "6c9b4e80f233a9049a5667db5ba0acec651ced5c09fc2ff5a8c7fa546070d01d"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F18",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F18-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "eba4f7709a654577822a773fe19145e52943b4d5d579fd8d2bec7342fac9a794",
+        "counted_input_tokens": 4691,
+        "reserved_usd": 0.749417,
+        "response_sha256": "b6f83696b3ab217f6367176ed40b043da985f869c773ec66698856e95c6ed629",
+        "usage": {
+         "input_tokens": 4691,
+         "output_tokens": 417,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 207,
+         "us_inference": false
+        },
+        "cost_usd": 0.027104,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F18-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "6f4c25651a2e110125e48d3835ab033c5296e6252942a4244e7cc40359c755ef",
+        "counted_input_tokens": 7822,
+        "reserved_usd": 0.779724,
+        "response_sha256": "0ee28545b7db900cadeac136cd9ccd7e5e28d8bc86c7094b6d6b66c79495e2ca",
+        "usage": {
+         "input_tokens": 7822,
+         "output_tokens": 6453,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 5442,
+         "us_inference": false
+        },
+        "cost_usd": 0.160348,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 10.75654,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 56.73065587494057,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 3,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 3
+       }
+      ]
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 4,
+      "cited_passages": 3,
+      "missing_evidence_items": 4,
+      "answer_sha256": "74a619fc4db5942206803cfe0f416a719fe23725478b3e8254ebfa98768f04d5"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F18",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F18-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "8f3bf6fe8c97c53af1d8fd13e19f8920e184b39e2954474ac41d1cca14ab128e",
+        "counted_input_tokens": 5556,
+        "reserved_usd": 0.757786,
+        "response_sha256": "afd76959771431ccb0ef21b58d44de9d997748a4b85b3e5fc9d8de5267efa9f6",
+        "usage": {
+         "input_tokens": 5556,
+         "output_tokens": 603,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 257,
+         "us_inference": false
+        },
+        "cost_usd": 0.034284,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F18-coverage-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "865ffb4669510bf2a0582e76d8e3b3da3ee2a56c680ffae5ba05fc9b09193e3c",
+        "counted_input_tokens": 9108,
+        "reserved_usd": 0.792168,
+        "response_sha256": "2119c4e7480f77f712ae3142812e40efa9e7c7eacdb5a3794e8c06200e62bc4b",
+        "usage": {
+         "input_tokens": 9108,
+         "output_tokens": 6615,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 5348,
+         "us_inference": false
+        },
+        "cost_usd": 0.168732,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 10.943992,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 58.70964254101273,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "search",
+        "check": "ok",
+        "parts": 2,
+        "covered": 0,
+        "missing": 2,
+        "search_for": 1,
+        "missing_not_reported": null
+       },
+       {
+        "call": 2,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 0,
+        "missing": 2,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 10,
+      "cited": 4,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 3
+       }
+      ]
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 6,
+      "cited_passages": 4,
+      "missing_evidence_items": 2,
+      "answer_sha256": "ce249392e1b717988e43de188a0c881634ae700cd5f1e5381d1ddac85df5d5a1"
+     }
+    }
+   ]
+  },
+  {
+   "case": "P4-F19",
+   "editions": [
+    "2026-01-01",
+    "2026-07-01"
+   ],
+   "question_sha256": "fce4871767888668730577555a762b5443dbcaac6fd41c567c6570a56ef9226b",
+   "ranked_passages": 10,
+   "cells": [
+    {
+     "condition": "fixed10",
+     "label": "B",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F19",
+      "condition": "fixed10",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 1,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F19-fixed10-r1-call1",
+        "tool_choice": null,
+        "request_sha256": "c3351ee4f51f04e85231c195e59391ba7bf51f4ab62dce4ac743958d1ad04c46",
+        "counted_input_tokens": 6402,
+        "reserved_usd": 0.765979,
+        "response_sha256": "f17001380f4477b3bbba39cebf8583132e8235bd66255b4a4b29e828a9b31dfb",
+        "usage": {
+         "input_tokens": 6402,
+         "output_tokens": 9118,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 7716,
+         "us_inference": false
+        },
+        "cost_usd": 0.207968,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 11.147008,
+       "admission_usd": 1.4784,
+       "rest_usd": 8.8704
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 72.06760637497064,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 5,
+      "searches": []
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 7,
+      "cited_passages": 5,
+      "missing_evidence_items": 2,
+      "answer_sha256": "d99e7acdf41f08eab5b0218ba64ee08b5f524e120e0d9762cfaf24ebd6527375"
+     }
+    },
+    {
+     "condition": "agent",
+     "label": "C",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F19",
+      "condition": "agent",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F19-agent-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "ef398401624e27b026f220d99ca31d7e4dd2488379db3b4115a6a27dcf9e2090",
+        "counted_input_tokens": 4859,
+        "reserved_usd": 0.751036,
+        "response_sha256": "f45edaa5e170bf91c650962311f89667d62a8241b49c7b6a82646c80818c57cf",
+        "usage": {
+         "input_tokens": 4859,
+         "output_tokens": 786,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 581,
+         "us_inference": false
+        },
+        "cost_usd": 0.035156,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F19-agent-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "64727e53c615d83d01e5ea45c46b5a5fb651dab8fbb8254eb2b247b025d79e97",
+        "counted_input_tokens": 8258,
+        "reserved_usd": 0.78394,
+        "response_sha256": "08b2026a9ce4f96efd192824dd32031fb8e9e991769192c022351b3d611e15a8",
+        "usage": {
+         "input_tokens": 8258,
+         "output_tokens": 7654,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 6295,
+         "us_inference": false
+        },
+        "cost_usd": 0.186112,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 11.354976,
+       "admission_usd": 4.4352,
+       "rest_usd": 4.4352
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 68.57972637494095,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "supplied": 10,
+      "cited": 5,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 3
+       }
+      ]
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 6,
+      "cited_passages": 5,
+      "missing_evidence_items": 3,
+      "answer_sha256": "d76d5aada651a4fe23b4e8ef7c26c62256f66b487dae046cbcef191d486dd817"
+     }
+    },
+    {
+     "condition": "coverage",
+     "label": "D",
+     "status": {
+      "execution": "answer",
+      "detail": null,
+      "answer": "insufficient_evidence",
+      "accounting": "priced"
+     },
+     "exit_code": 0,
+     "agent": {
+      "case": "P4-F19",
+      "condition": "coverage",
+      "repetition": 1,
+      "budget_s": 600.0,
+      "generation_calls": 2,
+      "calls": [
+       {
+        "call": 1,
+        "attempt": "P4-F19-coverage-r1-call1",
+        "tool_choice": "auto",
+        "request_sha256": "57acec1a1c3a0efc40457b6a3301efca0c3baffd364009c4045cafa93089f8ce",
+        "counted_input_tokens": 5724,
+        "reserved_usd": 0.759414,
+        "response_sha256": "a852ecab3c828a40d749872357f2e817378a6096eb222ba7fbc7e9b52dc4301e",
+        "usage": {
+         "input_tokens": 5724,
+         "output_tokens": 1278,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 931,
+         "us_inference": false
+        },
+        "cost_usd": 0.048456,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "tool_use"
+       },
+       {
+        "call": 2,
+        "attempt": "P4-F19-coverage-r1-call2",
+        "tool_choice": "none",
+        "request_sha256": "1559e4ad0ccf054199ed40432f5f45935367dc4091f48e66d400c4445cb59795",
+        "counted_input_tokens": 9615,
+        "reserved_usd": 0.797078,
+        "response_sha256": "a1f72740485b2ba1cadfe4ce1ea2d7ed7481e32299e87827b984c6a550ce7b74",
+        "usage": {
+         "input_tokens": 9615,
+         "output_tokens": 5680,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation_1h_input_tokens": 0,
+         "thinking_tokens": 4646,
+         "us_inference": false
+        },
+        "cost_usd": 0.15206,
+        "cost_basis": "usage",
+        "above_reservation": false,
+        "returned_model": "claude-opus-5-5",
+        "stop_reason": "end_turn"
+       }
+      ],
+      "spending": {
+       "books": "phase4-ledger.jsonl",
+       "budget_usd": 40.0,
+       "committed_before_usd": 11.576244,
+       "admission_usd": 4.4352,
+       "rest_usd": 0.0
+      },
+      "outcome": "answer",
+      "detail": null,
+      "elapsed_s": 60.04192641598638,
+      "schema_problems": 0,
+      "citations_outside_supplied": 0,
+      "coverage": [
+       {
+        "call": 1,
+        "action": "search",
+        "check": "ok",
+        "parts": 2,
+        "covered": 0,
+        "missing": 2,
+        "search_for": 1,
+        "missing_not_reported": null
+       },
+       {
+        "call": 2,
+        "action": "answer",
+        "check": "ok",
+        "parts": 2,
+        "covered": 0,
+        "missing": 2,
+        "search_for": null,
+        "missing_not_reported": false
+       }
+      ],
+      "supplied": 10,
+      "cited": 3,
+      "searches": [
+       {
+        "round": 1,
+        "outcome": "passages",
+        "method": "hybrid",
+        "window": 10,
+        "rounds_left": 1,
+        "passages_left": 0,
+        "returned": 5,
+        "already_supplied": 3
+       }
+      ]
+     },
+     "answer": {
+      "status": "insufficient_evidence",
+      "claims": 4,
+      "cited_passages": 3,
+      "missing_evidence_items": 2,
+      "answer_sha256": "bb92f7bc7f01c39038afe4c68cf06f097e537bd2fcec0629e57e10c353953985"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "An answer is accepted when it matches the answer schema and cites only passages supplied to the model; that is a deterministic check, not evidence that its claims are correct or supported, which needs human review against the cited passages.",
+  "Costs are calculated from reported usage and pricing.json, or kept at the reservation where nothing could be priced; they are not an invoice.",
+  "The conditions differ by design: B sends the Phase 2 request with its own system prompt and no tool, once; C appends the search instruction, offers its one search tool and may make three calls; D is C with its coverage decision (its own appended instruction, a search tool that also takes the coverage and the missing part it looks for, and the answer format coverage beside answer), and reviewers see only its answer object. Model, settings, question, editions, initial ranking and answer checks are shared.",
+  "Admission figures are bounds (every call at the input cap), not expected costs; estimates come from earlier usage settlements of development cases.",
+  "Under the Phase 4 design this record names no passage: rankings, supplied, cited and returned passages and the coverage text stay in the local record."
+ ]
+}
