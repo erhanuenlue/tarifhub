@@ -13,6 +13,10 @@
 #   docker compose --profile apps up               # also TarifGuard + MCP + KassenFlow + MeldePilot
 #   docker compose --profile services --profile apps up   # everything
 #
+# Local only: every published port binds to 127.0.0.1 (http://127.0.0.1:<port> or
+# localhost), never to the host's other interfaces. The console and the services answer
+# without a login by design (ADR-013), so the stack is not published on the network.
+#
 # The app/intelligence sub-systems target the L1 serving service (FastAPI, :8000).
 # In the "services" profile it runs in-cluster as the `serving` container; on the host
 # it runs via scripts/run_serving.sh, reachable at host.docker.internal:8000.
@@ -26,7 +30,7 @@ services:
       POSTGRES_PASSWORD: tarifhub
       POSTGRES_DB: tarifhub
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - tarifhub-db-data:/var/lib/postgresql/data
       # Schema migrations (DDL only, no seed data) applied on first start (alphabetical order).
@@ -51,7 +55,7 @@ services:
     environment:
       TARIFHUB_DB_URL: ${TARIFHUB_DB_URL:-postgresql://tarifhub:tarifhub@db:5432/tarifhub}
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -64,8 +68,8 @@ services:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-tarifhub}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-tarifhub-dev-secret}
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     volumes:
       - tarifhub-minio-data:/data
     healthcheck:
@@ -84,7 +88,7 @@ services:
       # Server-side only; never exposed to the browser. Points at host serving (scripts/run_serving.sh).
       SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -98,7 +102,7 @@ services:
       MCP_HOST: "0.0.0.0"
       MCP_PORT: "8090"
     ports:
-      - "8090:8090"
+      - "127.0.0.1:8090:8090"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -113,7 +117,7 @@ services:
       TARIFIQ_OFFLINE: ${TARIFIQ_OFFLINE:-0}
       SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
     ports:
-      - "8070:8070"
+      - "127.0.0.1:8070:8070"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -128,7 +132,7 @@ services:
       SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
       TARIFIQ_BASE_URL: ${TARIFIQ_BASE_URL:-http://host.docker.internal:8070}
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -140,7 +144,7 @@ services:
       SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
       TARIFIQ_BASE_URL: ${TARIFIQ_BASE_URL:-http://host.docker.internal:8070}
     ports:
-      - "3002:3002"
+      - "127.0.0.1:3002:3002"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
