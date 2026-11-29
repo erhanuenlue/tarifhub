@@ -3,10 +3,14 @@
 Two steps, each run from the repository root (commands in the README). Both take exactly one
 question, a stable case ID, an explicit edition selection, a finite time budget and a condition
 of ``evidence_agent.CONDITIONS`` by name (``--condition``): ``fixed10``, the default, or
-``agent``. They check them before anything is loaded, refuse outputs that already exist, build
-the hash-verified commentary corpus with the cached multilingual-e5 model (offline mode forced: a
-missing model, package or the 16-dimensional stub is refused, nothing is downloaded), refuse a
-question longer than the model's input instead of truncating it, and rank the question afresh:
+``agent``. They check them before anything is loaded and refuse, before the key or the model
+is touched, outputs that already exist, a frozen Phase 4 case (by its ID or its question: only
+Phase 4's books take it) and a case whose cells in the books recorded no question (booked before
+conditions existed, as D1 was: no new cell can be paired with them, so the comparison refuses
+the case as unverifiable too). They build the hash-verified commentary corpus with the cached
+multilingual-e5 model (offline mode forced: a missing model, package or the 16-dimensional stub
+is refused, nothing is downloaded), refuse a question longer than the model's input instead of
+truncating it, and rank the question afresh:
 hybrid, the selected editions only, cut to the condition's initial context, the top 10 under
 ``fixed10`` and the top 5 under ``agent`` (the Phase 2 pilot's, ADR-025). The run's input is the
 question, its case ID and its editions only: no dev case, gold evidence, rubric or expected
@@ -27,8 +31,7 @@ reserved and settled in ``results/phase3-ledger.jsonl``. The case ID and the con
 cell's identity in the books (the comparison's B and C for the same case ID are the same cells),
 and one case ID names one question over one edition selection: a cell already there is refused
 whatever the tag, a case booked before with another question or editions is refused under
-either condition, and nothing is retried or renamed. Reservations written before conditions
-existed are the agent's.
+either condition, and nothing is retried or renamed.
 
 Outputs, only when the run reserved at least one call or may have (a reservation whose ledger
 write failed); otherwise nothing of the cell is in the books and nothing is written, so a
@@ -105,7 +108,9 @@ exit codes (when several apply, the higher row wins):
   5  spending stop: a call cost more than its reservation (an answer is still kept locally)
   6  accounting uncertain: a sent call could not be priced (its reservation stays committed)
      or its settlement is not confirmed in the ledger
-  3  refused: by the runner before any provider work, or by the agent's books
+  3  refused: by the runner before any provider work (existing outputs, a frozen Phase 4
+     case, a case whose booked cells recorded no question, unreadable books, no key, no
+     model), or by the agent's books
   4  not answered: invalid answer, cut-off generation, protocol or provider error, deadline
   0  a structurally accepted answer or abstention (answered, partial or
      insufficient_evidence), persisted, every call priced within its reservation
@@ -256,6 +261,32 @@ def _existing(paths: dict[str, Path]) -> list[str]:
     if local.exists() and (not local.is_dir() or any(p.is_file() for p in local.rglob("*"))):
         found.append(str(local))  # an earlier run's files, or a file where the folder goes
     return found
+
+
+def _bookable(args: argparse.Namespace) -> None:
+    """Refuse a case the Phase 2 and 3 books cannot take as asked, before the key is checked or
+    the model loads: a frozen Phase 4 case, by its ID or its question, which only Phase 4's
+    books take, and a case ID whose cells in the books recorded no question (booked before
+    conditions existed, as D1 was), with which no new cell can be paired; ``run_comparison``
+    refuses that case as unverifiable. The books are read strictly but without the lock, as a
+    plan reads them; a case booked with another question or editions is left to the books
+    (``case_redefined``)."""
+
+    if evidence_agent.frozen_case(args.case_id, _sha256(args.question),
+                                  args.editions) is not None:
+        raise _Stop(EXIT_REFUSED, f"refused: {args.case_id} names a frozen Phase 4 case (its ID "
+                    "or its question): it runs only under run_comparison.py --design phase4, "
+                    "in Phase 4's own books; nothing was loaded, counted or sent")
+    try:
+        cells = evidence_agent.spending_state()["cells"]
+    except ValueError as refusal:
+        raise _Stop(EXIT_REFUSED, f"refused: the books cannot be used as they are ({refusal})"
+                    ) from None
+    if any(cell["case"] == args.case_id
+           and (cell["question_sha256"] is None or cell["editions"] is None) for cell in cells):
+        raise _Stop(EXIT_REFUSED, "refused: case(s) with cells in the books whose question was "
+                    "not recorded cannot be paired with a new cell: "
+                    f"{args.case_id} (unverifiable); nothing was loaded, counted or sent")
 
 
 @dataclass(frozen=True)
@@ -563,6 +594,7 @@ def main(argv: list[str] | None = None) -> int:
             raise _Stop(EXIT_REFUSED, f"refused: {', '.join(existing)} already exists; a run "
                         "never overwrites an earlier output, and a new tag does not make a new "
                         "cell (the case ID and the condition are the identity in the books)")
+        _bookable(args)  # a frozen case or cells without a question: before key and model
         # The key is checked before the model loads; the client sends nothing by itself.
         client = _client(generation.Config()) if args.step == "run" else None
         prepared = _prepare(args)

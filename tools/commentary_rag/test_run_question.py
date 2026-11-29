@@ -793,25 +793,77 @@ def legacy_cell(case_id: str) -> list[dict]:
          "response_sha256": None, "at": at}]
 
 
-def test_reservations_written_before_conditions_still_read_as_the_agents(
-        isolated, monkeypatch, capsys):
+@pytest.mark.parametrize("condition", ["fixed10", "agent"])
+def test_reservations_written_before_conditions_still_read_and_another_case_runs_beside_them(
+        isolated, monkeypatch, condition):
     ledger_file = isolated["tmp"] / "books" / evidence_agent.ACTIVE_LEDGER
     ledger_file.write_text("".join(json.dumps(e) + "\n" for e in legacy_cell("L1")), "utf-8")
     old = ledger_file.read_text("utf-8")
-    provider = live(isolated, monkeypatch, final(*ANSWERED))
-
-    # A case booked before conditions existed is the agent's: never sent again as the agent.
-    assert run_question.main(argv(isolated, "run", case="L1")) == 3
-
-    assert (provider.counts, provider.creates) == ([], [])
-    assert ledger_file.read_text("utf-8") == old
-    assert json.loads(capsys.readouterr().out)["execution"] == {
-        "outcome": "refused", "detail": "already_run"}
     live(isolated, monkeypatch, final(*ANSWERED))
 
-    # The books read as they are: another case runs beside the old lines, by default.
-    assert run_question.main(argv(isolated, "run", condition=None)) == 0
+    # The books read as they are: another case runs beside the old lines.
+    assert run_question.main(argv(isolated, "run", condition=condition)) == 0
 
     assert ledger_file.read_text("utf-8").startswith(old)
     assert [(e["event"], e.get("attempt"), e.get("condition")) for e in ledger(isolated)][3:] == [
-        ("reserve", "Q1-fixed10-call1", "fixed10"), ("settle", "Q1-fixed10-call1", "fixed10")]
+        ("reserve", f"Q1-{condition}-call1", condition),
+        ("settle", f"Q1-{condition}-call1", condition)]
+
+
+@pytest.mark.parametrize("condition", ["fixed10", "agent"])
+@pytest.mark.parametrize("step", ["prepare", "run"])
+def test_a_case_whose_cells_recorded_no_question_is_refused_before_the_model_loads(
+        isolated, monkeypatch, capsys, step, condition):
+    # D1's cells were booked before conditions existed and recorded no question, so no new cell
+    # can be paired with them, whatever it asks: refused as the comparison refuses it.
+    ledger_file = isolated["tmp"] / "books" / evidence_agent.ACTIVE_LEDGER
+    ledger_file.write_text("".join(json.dumps(e) + "\n" for e in legacy_cell("D1")), "utf-8")
+    before = written(isolated)
+    provider = live(isolated, monkeypatch, final(*ANSWERED))
+
+    code = run_question.main(argv(isolated, step, case="D1", condition=condition,
+                                  question="Eine ganz andere Frage zur Pauschale?"))
+
+    assert code == 3
+    assert "D1 (unverifiable)" in capsys.readouterr().err
+    assert (isolated["loads"], provider.counts, provider.creates) == ([], [], [])
+    assert written(isolated) == before
+
+
+FROZEN = sorted(evidence_agent.PHASE4_CASES)[0]  # a frozen Phase 4 case ID
+
+
+@pytest.mark.parametrize("by", ["case_id", "question"])
+@pytest.mark.parametrize("step", ["prepare", "run"])
+def test_a_frozen_phase4_case_is_refused_before_the_model_loads(
+        isolated, monkeypatch, capsys, step, by):
+    if by == "question":  # the question of a frozen case, asked under another case ID
+        monkeypatch.setitem(evidence_agent.PHASE4_CASES, "P4-T99", (
+            hashlib.sha256(QUESTION.encode("utf-8")).hexdigest(), (JUL,)))
+    before = written(isolated)
+    provider = live(isolated, monkeypatch, final(*ANSWERED))
+
+    code = run_question.main(argv(isolated, step, condition=None,
+                                  case=FROZEN if by == "case_id" else "Q1"))
+
+    # Only Phase 4's books take a frozen case: refused like the runner's other refusals.
+    assert code == 3
+    assert "names a frozen Phase 4 case" in capsys.readouterr().err
+    assert (isolated["loads"], provider.counts, provider.creates) == ([], [], [])
+    assert written(isolated) == before
+
+
+@pytest.mark.parametrize("step", ["prepare", "run"])
+def test_books_that_cannot_be_read_are_refused_before_the_model_loads(
+        isolated, monkeypatch, capsys, step):
+    ledger_file = isolated["tmp"] / "books" / evidence_agent.ACTIVE_LEDGER
+    ledger_file.write_bytes(b"")  # emptied: what it committed is lost, not zero
+    before = written(isolated)
+    provider = live(isolated, monkeypatch, final(*ANSWERED))
+
+    code = run_question.main(argv(isolated, step, condition=None))
+
+    assert code == 3
+    assert "the books cannot be used as they are (ledger_damaged)" in capsys.readouterr().err
+    assert (isolated["loads"], provider.counts, provider.creates) == ([], [], [])
+    assert written(isolated) == before
