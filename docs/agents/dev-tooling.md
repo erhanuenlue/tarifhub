@@ -24,7 +24,9 @@ decisions and the .env rule are not altered by any of them.
   protection tests and merge conditions. Its merge guard has a test:
   `python3 -m unittest discover -s tools/skills -p 'test_*.py'` (standard library only, also in the
   CI job `structure-floor`) runs the block from the file unchanged under bash, zsh and sh against a
-  stubbed `gh`.
+  stubbed `gh` that accepts only the exact lookups the block must make, and checks that the nine
+  CI jobs the block requires are the job ids of `.github/workflows/ci.yml`. The same command runs
+  the offline tests of the sync and the verifier below.
 
 ## Matt Pocock skills (all 39, pinned)
 
@@ -32,9 +34,11 @@ decisions and the .env rule are not altered by any of them.
   `bbadaa631c37af594e5a05c9cefacd9956136b18` (20 engineering, 7 productivity, 4 misc, 8 in-progress;
   `skills/deprecated/` is left out), copied into `.claude/skills/` by the `skills` CLI 1.9.1 in copy
   mode for Claude Code, with its telemetry off. `skills-lock.json` (version 2) records each skill's
-  commit and content hash. `tools/skills/sync_matt_skills.sh` is the one install method;
-  `tools/skills/verify_matt_skills.py` checks every file, byte and executable bit and every lock entry
-  against the commit's Git tree and lists the project's own skills (`cas-audit`, `cas-status`,
+  commit and content hash. `tools/skills/sync_matt_skills.sh` is the one install method; it stops
+  before installing when the pin is not a full 40-character commit SHA or an upstream skill has the
+  name of a project skill. `tools/skills/verify_matt_skills.py` checks every file, byte and
+  executable bit, and every field of each lock entry (source, ref, commit, path, mode and the
+  recomputed content hash), against the commit's Git tree and lists the project's own skills (`cas-audit`, `cas-status`,
   `new-source`, `ship-it`), which the sync never touches. The CLI's `install` (restore) command is not
   used: it adds a `.agents/skills/` copy that other agents would also read.
 - **Invocation:** each skill keeps its upstream frontmatter. 24 set `disable-model-invocation`, so
