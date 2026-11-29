@@ -513,7 +513,9 @@ the cached e5 model (the runner forces Hugging Face offline mode: a missing mode
 the 16-dimensional stub is refused, nothing is downloaded), refuse a question longer than the
 model's 512-token input instead of truncating it, and rank the question afresh: hybrid, the
 selected editions only, the top 10 under `fixed10` or the top 5 under `agent` (the Phase 2
-pilot's initial context). Only the question, its case ID, its editions and those passages reach
+pilot's initial context). `fixed10` needs all ten: a selection holding fewer passages is refused
+(exit 3) once ranked, before anything is counted or booked, so the cell stays free for a
+selection that holds ten. Only the question, its case ID, its editions and those passages reach
 the run; no dev case, gold evidence, rubric or expected answer is read. The agent's own searches
 use the same corpus and retriever.
 
@@ -601,7 +603,7 @@ answer, not a correct one: its claims need human review against the cited passag
 | 7 | persistence: the agent or the runner could not write the ledger or an output |
 | 5 | spending stop: a call cost more than its reservation; an answer is still kept locally |
 | 6 | accounting uncertain: a sent call could not be priced (its reservation stays committed, as for every timeout and error response) or its settlement is not confirmed |
-| 3 | refused: by the runner before any provider work (existing outputs, a frozen Phase 4 case, a case whose booked cells recorded no question, books that cannot be read, no key, model, package or corpus unavailable) or by the agent's books (lock, cell already run, case asked another question or editions, damaged or changed books, admission, input over the cap) |
+| 3 | refused: by the runner before any provider work (existing outputs, a frozen Phase 4 case, a case whose booked cells recorded no question, books that cannot be read, no key, model, package or corpus unavailable, fewer than ten passages for `fixed10`) or by the agent's books (lock, cell already run, case asked another question or editions, damaged or changed books, admission, input over the cap) |
 | 4 | not answered: invalid answer, cut-off generation, protocol or provider error, deadline |
 | 0 | a structurally accepted answer or abstention (`answered`, `partial` or `insufficient_evidence`), persisted, every call priced within its reservation; it does not establish answer quality |
 | 2 | invalid input, nothing counted or sent: the arguments are checked before anything loads; an edition the corpus lacks and a question over the model's input are found once the corpus and the model are loaded |

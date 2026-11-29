@@ -78,6 +78,8 @@ LARGE = {
 LARGE_TOP10 = [f"{edition}/p2/s{section}/1" for edition, section in (
     (JAN, "2.1"), (JUL, "2.1"), (JAN, "2.2"), (JUL, "2.2"), (JUL, "2.3"), (JAN, "2.3"),
     (JUL, "2.4"), (JUL, "2.5"), (JAN, "2.4"), (JUL, "2.6"))]
+# An answer either condition can give on the second corpus: it cites its first passage.
+LARGE_ANSWERED = (("Die Pauschale Alpha gilt.", [LARGE_TOP10[0]]),)
 
 
 def _body(hits: int, place: str) -> str:
@@ -276,19 +278,21 @@ def test_run_answers_from_the_fresh_top_five_keeps_the_answer_local_and_publishe
 @pytest.mark.parametrize("condition", ["fixed10", "agent"])
 def test_a_case_in_the_books_is_never_sent_again_whatever_the_output_tag(
         isolated, monkeypatch, capsys, condition):
-    live(isolated, monkeypatch, final(*ANSWERED))
-    assert run_question.main(argv(isolated, "run", condition=condition)) == 0
-    before = written(isolated)
+    env = large(isolated)  # editions with ten passages or more, as fixed10 needs
+    live(env, monkeypatch, final(*LARGE_ANSWERED))
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition=condition)) == 0
+    before = written(env)
     capsys.readouterr()
-    again = live(isolated, monkeypatch, final(*ANSWERED))
+    again = live(env, monkeypatch, final(*LARGE_ANSWERED))
 
-    code = run_question.main(argv(isolated, "run", tag="2026-11-19", condition=condition))
+    code = run_question.main(argv(env, "run", editions=(JAN, JUL), tag="2026-11-19",
+                                  condition=condition))
 
     # The case ID under its condition is the accounting identity: a new tag names new files,
     # not a new cell, so nothing is counted, sent, booked or written.
     assert code == 3
     assert (again.counts, again.creates) == ([], [])
-    assert written(isolated) == before  # the refused rerun keeps and publishes nothing
+    assert written(env) == before  # the refused rerun keeps and publishes nothing
     shown = json.loads(capsys.readouterr().out)
     assert (shown["execution"], shown["exit_code"]) == (
         {"outcome": "refused", "detail": "already_run"}, 3)
@@ -735,44 +739,47 @@ def test_one_case_runs_once_under_each_condition_each_cell_with_its_own_outputs(
     # The identity in the books is the case and its condition. Both runs ask the same question
     # over the same editions, so the second is a cell of its own and runs, under the same tag.
     first, second = order
-    live(isolated, monkeypatch, final(*ANSWERED))
-    assert run_question.main(argv(isolated, "run", condition=first)) == 0
-    kept = {p: digest for p, digest in written(isolated).items() if not p.startswith("books/")}
+    env = large(isolated)  # editions with ten passages or more, as fixed10 needs
+    live(env, monkeypatch, final(*LARGE_ANSWERED))
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition=first)) == 0
+    kept = {p: digest for p, digest in written(env).items() if not p.startswith("books/")}
     assert kept
-    provider = live(isolated, monkeypatch, final(*ANSWERED))
+    provider = live(env, monkeypatch, final(*LARGE_ANSWERED))
 
-    assert run_question.main(argv(isolated, "run", condition=second)) == 0
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition=second)) == 0
 
     assert len(provider.creates) == 1
-    assert {p: digest for p, digest in written(isolated).items() if p in kept} == kept
-    assert [(e["event"], e.get("attempt")) for e in ledger(isolated)] == [
+    assert {p: digest for p, digest in written(env).items() if p in kept} == kept
+    assert [(e["event"], e.get("attempt")) for e in ledger(env)] == [
         ("baseline", None), ("reserve", f"Q1-{first}-call1"), ("settle", f"Q1-{first}-call1"),
         ("reserve", f"Q1-{second}-call1"), ("settle", f"Q1-{second}-call1")]
     for condition in order:
-        public, local = outputs(isolated, condition=condition)
+        public, local = outputs(env, condition=condition)
         assert json.loads(public.read_text("utf-8"))["run"]["condition"] == condition
         assert (local / "answer.json").exists()
 
 
 @pytest.mark.parametrize("change", [{"question": "Welche Pauschale gilt ab Juli?"},
-                                    {"editions": (JAN, JUL)}],
+                                    {"editions": (JAN, APR, JUL)}],
                          ids=["another_question", "other_editions"])
 @pytest.mark.parametrize(("booked", "again"), [
     ("agent", "agent"), ("agent", "fixed10"), ("fixed10", "fixed10"), ("fixed10", "agent")])
 def test_a_case_id_asked_something_else_is_refused_under_any_condition(  # noqa: PLR0913 - parameters
         isolated, monkeypatch, capsys, booked, again, change):
-    live(isolated, monkeypatch, final(*ANSWERED))
-    assert run_question.main(argv(isolated, "run", condition=booked)) == 0
-    before = written(isolated)
+    env = large(isolated)  # every selection here holds ten passages or more
+    live(env, monkeypatch, final(*LARGE_ANSWERED))
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition=booked)) == 0
+    before = written(env)
     capsys.readouterr()
-    provider = live(isolated, monkeypatch, final(*ANSWERED))
+    provider = live(env, monkeypatch, final(*LARGE_ANSWERED))
 
-    code = run_question.main(argv(isolated, "run", tag="2026-11-19", condition=again, **change))
+    code = run_question.main(argv(env, "run", tag="2026-11-19", condition=again,
+                                  **{"editions": (JAN, JUL), **change}))
 
     # One case ID names one question over one edition selection, whatever the condition.
     assert code == 3
     assert (provider.counts, provider.creates) == ([], [])
-    assert written(isolated) == before  # nothing new in the books, no output
+    assert written(env) == before  # nothing new in the books, no output
     assert json.loads(capsys.readouterr().out)["execution"] == {
         "outcome": "refused", "detail": "case_redefined"}
 
@@ -799,10 +806,11 @@ def test_reservations_written_before_conditions_still_read_and_another_case_runs
     ledger_file = isolated["tmp"] / "books" / evidence_agent.ACTIVE_LEDGER
     ledger_file.write_text("".join(json.dumps(e) + "\n" for e in legacy_cell("L1")), "utf-8")
     old = ledger_file.read_text("utf-8")
-    live(isolated, monkeypatch, final(*ANSWERED))
+    env = large(isolated)  # editions with ten passages or more, as fixed10 needs
+    live(env, monkeypatch, final(*LARGE_ANSWERED))
 
     # The books read as they are: another case runs beside the old lines.
-    assert run_question.main(argv(isolated, "run", condition=condition)) == 0
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition=condition)) == 0
 
     assert ledger_file.read_text("utf-8").startswith(old)
     assert [(e["event"], e.get("attempt"), e.get("condition")) for e in ledger(isolated)][3:] == [
@@ -895,3 +903,23 @@ def test_a_case_of_the_phase2_ledger_is_refused_before_the_client_or_the_model(
     assert "D2 (unverifiable)" in capsys.readouterr().err
     assert isolated["loads"] == []  # and no client: the fixture's stub fails any attempt
     assert written(env) == before
+
+
+@pytest.mark.parametrize("step", ["prepare", "run"])
+def test_fixed10_refuses_editions_holding_fewer_than_ten_passages_before_any_count(
+        isolated, monkeypatch, capsys, step):
+    # The first corpus's July holds seven passages. fixed10 is the top 10, never fewer, so the
+    # cell is refused before a count or a booking and stays free for a selection that has ten.
+    provider = live(isolated, monkeypatch, final(*ANSWERED))
+    before = written(isolated)
+
+    code = run_question.main(argv(isolated, step, condition=None))  # July only
+
+    assert code == 3
+    assert "hold 7 passages" in capsys.readouterr().err
+    assert (provider.counts, provider.creates) == ([], [])
+    assert written(isolated) == before  # no ledger, no pin, no output
+    env = large(isolated)
+    provider = live(env, monkeypatch, final(*LARGE_ANSWERED))
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition=None)) == 0
+    assert len(provider.creates) == 1

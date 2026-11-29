@@ -12,7 +12,9 @@ cached multilingual-e5 model (offline mode forced: a missing model, package or t
 16-dimensional stub is refused, nothing is downloaded), refuse a question longer than the
 model's input instead of truncating it, and rank the question afresh:
 hybrid, the selected editions only, cut to the condition's initial context, the top 10 under
-``fixed10`` and the top 5 under ``agent`` (the Phase 2 pilot's, ADR-025). The run's input is the
+``fixed10`` and the top 5 under ``agent`` (the Phase 2 pilot's, ADR-025). ``fixed10`` needs all
+ten: a selection holding fewer is refused once ranked, before anything is counted or booked.
+The run's input is the
 question, its case ID and its editions only: no dev case, gold evidence, rubric or expected
 answer is read.
 
@@ -110,7 +112,7 @@ exit codes (when several apply, the higher row wins):
      or its settlement is not confirmed in the ledger
   3  refused: by the runner before any provider work (existing outputs, a frozen Phase 4
      case, a case whose booked cells recorded no question, unreadable books, no key, no
-     model), or by the agent's books
+     model, fewer than ten passages for fixed10), or by the agent's books
   4  not answered: invalid answer, cut-off generation, protocol or provider error, deadline
   0  a structurally accepted answer or abstention (answered, partial or
      insufficient_evidence), persisted, every call priced within its reservation
@@ -352,6 +354,11 @@ def _prepare(args: argparse.Namespace) -> _Prepared:
     retriever = retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
     ranking = retriever.rank(args.question, method=METHOD,
                              editions=args.editions)[:condition.passages]
+    if not condition.search and len(ranking) < condition.passages:  # a fixed context is whole
+        raise _Stop(EXIT_REFUSED, f"refused: {condition.name} sends the top {condition.passages} "
+                    f"passages, but the selected editions ({', '.join(args.editions)}) hold "
+                    f"{len(ranking)} passages; select editions with {condition.passages} or more, "
+                    "or run --condition agent; nothing was counted, booked or sent")
     return _Prepared(retriever=retriever, passages=_records(loaded), ranking=ranking,
                      built=loaded.built, query_tokens=tokens,
                      embedder=dict(loaded.e5.provenance), condition=condition)
