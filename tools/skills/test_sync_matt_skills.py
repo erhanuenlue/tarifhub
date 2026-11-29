@@ -143,6 +143,29 @@ class SyncTest(unittest.TestCase):
         self.assertIn(f" add mattpocock/skills@{FULL} ", npx[0])
         self.assertTrue(npx[0].endswith(" --skill ship-it"), npx[0])
 
+    def test_an_upstream_name_that_is_a_project_skill_stops_before_npx(self) -> None:
+        # The folder ship-it exists and the lock does not record it: a project skill.
+        code, calls, err, root = self.run_sync([FULL], lock=())
+        npx = [call for call in calls if call.startswith("npx ")]
+        self.assertEqual(npx, [], "the installer ran over the project skill")
+        self.assertEqual(code, 3, err)
+        self.assertIn(
+            "sync: upstream skill 'ship-it' has the name of a project skill;"
+            " nothing installed",
+            err,
+        )
+        skill = root / ".claude" / "skills" / "ship-it" / "SKILL.md"
+        self.assertEqual(skill.read_text(encoding="utf-8"), PROJECT_BODY)
+
+    def test_a_new_upstream_name_reaches_npx(self) -> None:
+        # No folder and no lock entry of that name: nothing of the project's is at stake.
+        tree = "skills/engineering/fresh/SKILL.md"
+        code, calls, err, _ = self.run_sync([FULL], tree=tree, lock=())
+        self.assertEqual(code, 0, err)
+        npx = [call for call in calls if call.startswith("npx ")]
+        self.assertEqual(len(npx), 1, calls)
+        self.assertTrue(npx[0].endswith(" --skill fresh"), npx[0])
+
 
 if __name__ == "__main__":
     unittest.main()

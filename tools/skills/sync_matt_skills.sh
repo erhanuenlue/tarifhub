@@ -3,7 +3,7 @@
 # commit, with the skills CLI that writes skills-lock.json. One method, copies only: no .agents/
 # folder, no symlinks; the CLI's telemetry is off. Upstream skills/deprecated/ is left out.
 # Run it again with the same commit and nothing changes. It installs nothing when the commit is
-# not a full 40-character SHA (exit 2).
+# not a full 40-character SHA (exit 2) or an upstream name is a project skill (exit 3).
 #
 #   tools/skills/sync_matt_skills.sh [commit]   then   python3 tools/skills/verify_matt_skills.py [commit]
 set -euo pipefail
@@ -33,6 +33,16 @@ while IFS= read -r path; do
   names+=("$name")
 done < <(git -C "$checkout/skills" ls-tree -r --name-only HEAD skills \
   | grep '/SKILL.md$' | grep -v '^skills/deprecated/')
+
+# A folder here that skills-lock.json does not record is a project skill: stop before the CLI
+# replaces it with an upstream skill of the same name.
+for name in "${names[@]}"; do
+  if [ -e ".claude/skills/$name" ] && ! python3 -c \
+      'import json, sys; sys.exit(sys.argv[1] not in json.load(open("skills-lock.json"))["skills"])' "$name"; then
+    echo "sync: upstream skill '$name' has the name of a project skill; nothing installed" >&2
+    exit 3
+  fi
+done
 
 npx --yes "$CLI" add "$SOURCE" -a claude-code --copy -y --skill "${names[@]}"
 echo "installed ${#names[@]} skills from $SOURCE"
