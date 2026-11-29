@@ -1373,12 +1373,14 @@ def command_line(  # noqa: PLR0913 - one keyword per switch of the command line
     closed: tuple[int, ...] = (),
     failing_stdout: str | None = None,
     unbuffered: str | None = None,
+    stand_in: str = "",
 ) -> tuple[subprocess.CompletedProcess, bytes]:
     """Run the script as a command with stdout redirected into a file, and the descriptors in
     closed closed before it starts; return the process and the file's bytes. failing_stdout makes
     the report's write fail: "size-limit" caps any file the command writes at 300 bytes (as a full
     disk would), "closed-pipe" sends stdout into a pipe whose reader is gone instead of the file.
-    unbuffered gives the command an unbuffered stdout, by "-u" or by "PYTHONUNBUFFERED=1"."""
+    unbuffered gives the command an unbuffered stdout, by "-u" or by "PYTHONUNBUFFERED=1";
+    stand_in is code added at the end of the stand-in liteparse."""
 
     def prepare() -> None:
         for fd in closed:
@@ -1389,7 +1391,7 @@ def command_line(  # noqa: PLR0913 - one keyword per switch of the command line
     site = tmp_path / "site"
     (site / "liteparse").mkdir(parents=True)
     (site / "liteparse" / "__init__.py").write_text(
-        f"TEXT = {text!r}\n" + STAND_IN, encoding="utf-8"
+        f"TEXT = {text!r}\n" + STAND_IN + stand_in, encoding="utf-8"
     )
     (site / "liteparse-2.21.4.dist-info").mkdir()
     (site / "liteparse-2.21.4.dist-info" / "METADATA").write_text(
@@ -2517,3 +2519,45 @@ def test_a_stdout_that_takes_part_of_a_write_gets_the_rest_or_a_refusal(
         assert code == 1
         assert "could not be written in full" in err
         assert len(stdout.taken) == 300
+
+
+# The stand-in's parse makes the os.dup2 call that follows it, the one that puts file descriptor 2
+# back, fail once.
+BREAKS_THE_RESTORE = """
+
+import errno as _errno
+import os as _os
+
+_parse = LiteParse.parse
+
+
+def _parse_then_fail_the_restore(self, data):
+    real = _os.dup2
+
+    def put_back_fails(fd, fd2, *args):
+        _os.dup2 = real
+        raise OSError(_errno.EBADF, "Bad file descriptor")
+
+    _os.dup2 = put_back_fails
+    return _parse(self, data)
+
+
+LiteParse.parse = _parse_then_fail_the_restore
+"""
+
+
+# When file descriptor 2 cannot be put back after a parse, it still leads into the capture file,
+# which goes with the parse: the refusal is said once on the stderr the run started with, and the
+# run exits 1 with nothing on stdout.
+
+
+def test_a_stderr_that_cannot_be_put_back_is_refused_on_the_stderr_the_run_started_with(
+    tmp_path,
+) -> None:
+    argv = ("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none")
+    done, raw = command_line(tmp_path, "Text", "utf-8", *argv, stand_in=BREAKS_THE_RESTORE)
+    err = done.stderr.decode("utf-8", "replace")
+    assert done.returncode == 1, err
+    assert raw == b""
+    assert err.count("stderr could not be put back after the parse") == 1, err
+    assert "Traceback" not in err

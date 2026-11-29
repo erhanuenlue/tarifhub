@@ -177,7 +177,9 @@ ingestion PostgreSQL legs need network.
   Linux it keeps no name in the directory, on Windows it does until it is closed) and is then
   passed on to stderr; it is gone when the parse ends. Python may first write and remove a small
   probe file there to check that the directory is writable. So a parse needs a writable temporary
-  directory and is refused without one. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
+  directory and is refused without one, as it is when file descriptor 2 cannot be redirected there
+  or put back; descriptor 2 then still leads into that file, so the tool says this last refusal on
+  the stderr the run started with. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
   private folder from `tempfile.mkdtemp`, which liteparse lists and loads, and removes it when the
   parse ends; a process of the same account that changes that copy during the parse is not
   detected. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse

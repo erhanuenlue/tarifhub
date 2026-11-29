@@ -72,7 +72,8 @@ behind); an occupied
 package folder is checked instead and left in place, without that call. A PDF or manifest that is
 not a regular file (a FIFO is refused without waiting) or does not start with ``%PDF-`` is refused
 before a parser exists, and so is a capture of native stderr that cannot be set up, redirected
-or put back. liteparse is
+or put back (descriptor 2 then still leads into the capture file, so that refusal is said on the
+stderr the run started with). liteparse is
 imported only when the package folder Python would import from is the installed 2.21.4
 distribution's own (read before any of its code runs): another release, one without metadata, a
 checkout that shadows it or one that fails to import exits 2 before either command acts. A refusal
@@ -840,7 +841,8 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
     liteparse 2.21.4 reports a page whose OCR failed only there (``[ocr] failed for page N: ...``
     for the first, then ``[ocr] k/n page(s) failed OCR; continuing with partial results``), not to
     Python, and returns the page anyway; every ``[ocr] `` line it prints is such a failure. What
-    was captured is passed on to stderr.
+    was captured is passed on to stderr. When file descriptor 2 cannot be put back, the refusal is
+    said on the stderr the run started with, since descriptor 2 then still leads into the capture.
     """
 
     if sys.stderr is not None:
@@ -865,9 +867,11 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
             try:
                 os.dup2(saved, 2)
             except OSError as exc:
-                raise Refused(
-                    f"stderr could not be put back after the parse: {exc.strerror}"
-                ) from exc
+                refusal = Refused(f"stderr could not be put back after the parse: {exc.strerror}")
+                # descriptor 2 still leads into the capture file, which goes with this parse, and so
+                # does what main() says there: the refusal goes where saved leads as well
+                _say_to(saved, f"liteparse_ocr refused: {refusal}")
+                raise refusal from exc
             finally:
                 os.close(saved)
             sink.seek(0)
@@ -1061,6 +1065,17 @@ def _say(text: str) -> None:
 
     if sys.stderr is not None:
         print(text, file=sys.stderr)
+
+
+def _say_to(fd: int, text: str) -> None:
+    """A diagnostic written straight to a file descriptor, as ASCII (any other character escaped),
+    where Python's stderr no longer leads; a write that fails is dropped, since there is nowhere
+    else to say it."""
+
+    try:
+        os.write(fd, f"{text}\n".encode("ascii", "backslashreplace"))
+    except OSError:
+        pass
 
 
 def _wrong_release(found: str) -> str:
