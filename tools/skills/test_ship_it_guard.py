@@ -49,6 +49,7 @@ CANDIDATE = "9" * 39 + "a"
 OTHER = "1" * 40
 GREEN = "completed success\n" * 9
 UNSET = None  # a variable left out of the environment
+STUB_ONLY = "<the stub folder alone>"  # as PATH: only the stub folder, so grep is missing
 BASE = {
     "PR_NUMBER": "74",
     "CANDIDATE_SHA": CANDIDATE,
@@ -100,12 +101,28 @@ CASES = (
     ("review path invalid", {"INDEPENDENT_REVIEW": "yes"}, 0),
     ("PR number missing", {"PR_NUMBER": ""}, 0),
     ("no check run on the candidate", {"STUB_RUNS": ""}, 0),
+    ("one green row only", {"STUB_RUNS": "completed success\n"}, 0),
     ("a failed check run", {"STUB_RUNS": "completed success\n" * 8 + "completed failure\n"}, 0),
     ("a pending check run", {"STUB_RUNS": "completed success\n" * 8 + "in_progress null\n"}, 0),
     ("a skipped check run", {"STUB_RUNS": "completed success\n" * 8 + "completed skipped\n"}, 0),
+    (
+        "a failed check run while grep is missing",
+        {"PATH": STUB_ONLY, "STUB_RUNS": "completed success\n" * 8 + "completed failure\n"},
+        0,
+    ),
     ("check-run lookup fails", {"STUB_API_FAIL": "1"}, 0),
     ("optional path, moved head", {**NO_VERDICT, "STUB_HEAD": OTHER}, 0),
     ("optional path, failed lookup", {**NO_VERDICT, "STUB_VIEW_FAIL": "1"}, 0),
+    (
+        "optional path, verdict for another SHA",
+        {"INDEPENDENT_REVIEW": "optional", "VERDICT_SHA": OTHER},
+        0,
+    ),
+    (
+        "optional path, verdict not passing",
+        {"INDEPENDENT_REVIEW": "optional", "VERDICT": "findings"},
+        0,
+    ),
 )
 
 # (text a broken guard would lack, what replaces it, the case that must then fail)
@@ -165,6 +182,8 @@ class MergeGuardTest(unittest.TestCase):
         for name, value in {**BASE, **changes}.items():
             if value is not UNSET:
                 env[name] = value
+        if env["PATH"] == STUB_ONLY:
+            env["PATH"] = str(self.work / "bin")
         done = subprocess.run(
             [self.shells[shell], "-c", block],
             env=env,
