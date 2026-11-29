@@ -41,6 +41,10 @@ decisions and the .env rule are not altered by any of them.
   they run only when typed (`/wayfinder`, `/triage`, `/to-tickets`, `/handoff`, `/retro`, ...); the
   eight in-progress skills are upstream experiments and are all of this kind. The CLAUDE.md authority
   rules apply to every skill (delegation, tracker writes, hooks, secrets, spending, release).
+  `wizard` can start on its own and its discovery step says to read `.env`, `.env.example` and
+  `.env.*`: here it never reads a `.env*` file with any tool and takes variable names from the
+  workflows, compose files, README and each service's `config.py` instead (AGENTS.md, Environment;
+  Erhan's decision of 2026-11-29 on review finding 14). Its vendored files stay unchanged.
 - **Name collisions** (checked 2026-11-28 with `/skill-doctor` in a fresh session, which lists each
   skill's source; `/skills` is interactive only): `code-review` is Matt's here, because a project
   skill overrides Claude Code's bundled skill of the same name (the plugin's `code-review:code-review`
