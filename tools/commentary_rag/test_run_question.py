@@ -820,21 +820,20 @@ def test_reservations_written_before_conditions_still_read_and_another_case_runs
 
 @pytest.mark.parametrize("condition", ["fixed10", "agent"])
 @pytest.mark.parametrize("step", ["prepare", "run"])
-def test_a_case_whose_cells_recorded_no_question_is_refused_before_the_model_loads(
-        isolated, monkeypatch, capsys, step, condition):
+def test_a_case_whose_cells_recorded_no_question_is_refused_before_the_client_or_the_model(
+        isolated, capsys, step, condition):
     # D1's cells were booked before conditions existed and recorded no question, so no new cell
     # can be paired with them, whatever it asks: refused as the comparison refuses it.
     ledger_file = isolated["tmp"] / "books" / evidence_agent.ACTIVE_LEDGER
     ledger_file.write_text("".join(json.dumps(e) + "\n" for e in legacy_cell("D1")), "utf-8")
     before = written(isolated)
-    provider = live(isolated, monkeypatch, final(*ANSWERED))
 
     code = run_question.main(argv(isolated, step, case="D1", condition=condition,
                                   question="Eine ganz andere Frage zur Pauschale?"))
 
     assert code == 3
     assert "D1 (unverifiable)" in capsys.readouterr().err
-    assert (isolated["loads"], provider.counts, provider.creates) == ([], [], [])
+    assert isolated["loads"] == []  # and no client: the fixture's stub fails any attempt
     assert written(isolated) == before
 
 
@@ -843,13 +842,12 @@ FROZEN = sorted(evidence_agent.PHASE4_CASES)[0]  # a frozen Phase 4 case ID
 
 @pytest.mark.parametrize("by", ["case_id", "question"])
 @pytest.mark.parametrize("step", ["prepare", "run"])
-def test_a_frozen_phase4_case_is_refused_before_the_model_loads(
+def test_a_frozen_phase4_case_is_refused_before_the_client_or_the_model(
         isolated, monkeypatch, capsys, step, by):
     if by == "question":  # the question of a frozen case, asked under another case ID
         monkeypatch.setitem(evidence_agent.PHASE4_CASES, "P4-T99", (
             hashlib.sha256(QUESTION.encode("utf-8")).hexdigest(), (JUL,)))
     before = written(isolated)
-    provider = live(isolated, monkeypatch, final(*ANSWERED))
 
     code = run_question.main(argv(isolated, step, condition=None,
                                   case=FROZEN if by == "case_id" else "Q1"))
@@ -857,23 +855,22 @@ def test_a_frozen_phase4_case_is_refused_before_the_model_loads(
     # Only Phase 4's books take a frozen case: refused like the runner's other refusals.
     assert code == 3
     assert "names a frozen Phase 4 case" in capsys.readouterr().err
-    assert (isolated["loads"], provider.counts, provider.creates) == ([], [], [])
+    assert isolated["loads"] == []  # and no client: the fixture's stub fails any attempt
     assert written(isolated) == before
 
 
 @pytest.mark.parametrize("step", ["prepare", "run"])
-def test_books_that_cannot_be_read_are_refused_before_the_model_loads(
-        isolated, monkeypatch, capsys, step):
+def test_books_that_cannot_be_read_are_refused_before_the_client_or_the_model(
+        isolated, capsys, step):
     ledger_file = isolated["tmp"] / "books" / evidence_agent.ACTIVE_LEDGER
     ledger_file.write_bytes(b"")  # emptied: what it committed is lost, not zero
     before = written(isolated)
-    provider = live(isolated, monkeypatch, final(*ANSWERED))
 
     code = run_question.main(argv(isolated, step, condition=None))
 
     assert code == 3
     assert "the books cannot be used as they are (ledger_damaged)" in capsys.readouterr().err
-    assert (isolated["loads"], provider.counts, provider.creates) == ([], [], [])
+    assert isolated["loads"] == []  # and no client: the fixture's stub fails any attempt
     assert written(isolated) == before
 
 
