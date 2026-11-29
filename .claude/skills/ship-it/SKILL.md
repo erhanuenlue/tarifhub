@@ -26,6 +26,7 @@ Every gate below names one **candidate**: a commit, never a working tree, given 
    ```bash
    (
      fail() { echo "merge guard: $*; no merge" >&2; exit 1; }
+     repo=erhanuenlue/tarifhub
      sha=${CANDIDATE_SHA:-}
      case $sha in ''|*[!0-9a-f]*) fail "CANDIDATE_SHA is not a full commit SHA" ;; esac
      [ ${#sha} -eq 40 ] || fail "CANDIDATE_SHA is not a full commit SHA"
@@ -34,19 +35,24 @@ Every gate below names one **candidate**: a commit, never a working tree, given 
      case ${INDEPENDENT_REVIEW:-} in
        required) { [ "${VERDICT_SHA:-}" = "$sha" ] && [ "${VERDICT:-}" = pass ]; } ||
                    fail "no counted, passing independent verdict for $sha" ;;
-       optional) ;;
+       optional) [ -z "${VERDICT_SHA:-}${VERDICT:-}" ] ||
+                   { [ "${VERDICT_SHA:-}" = "$sha" ] && [ "${VERDICT:-}" = pass ]; } ||
+                   fail "an independent review ran without a passing verdict for $sha" ;;
        *) fail "INDEPENDENT_REVIEW is neither required nor optional" ;;
      esac
-     pr_head=$(gh pr view "$PR_NUMBER" --json headRefOid --jq .headRefOid) ||
-       fail "the head of PR $PR_NUMBER could not be read"
-     [ "$pr_head" = "$sha" ] || fail "the head of PR $PR_NUMBER is ${pr_head:-unknown}, not $sha"
-     runs=$(gh api "repos/{owner}/{repo}/commits/$sha/check-runs" --paginate \
-       --jq '.check_runs[] | "\(.status) \(.conclusion)"') || fail "the check runs of $sha could not be read"
+     pr=$(gh pr view "$PR_NUMBER" --repo "$repo" --json headRefOid,baseRefName \
+       --jq '"\(.headRefOid) \(.baseRefName)"') || fail "PR $PR_NUMBER could not be read"
+     [ "$pr" = "$sha main" ] || fail "PR $PR_NUMBER has head and base '${pr:-unknown}', not '$sha main'"
+     runs=$(gh api "repos/$repo/commits/$sha/check-runs" --paginate \
+       --jq '.check_runs[] | "\(.name) \(.status) \(.conclusion)"') || fail "the check runs of $sha could not be read"
      [ -n "$runs" ] || fail "no check run on $sha"
-     if printf '%s\n' "$runs" | grep -qvx 'completed success'; then
-       fail "a check run on $sha is not a completed success"
-     fi
-     gh pr merge "$PR_NUMBER" --squash --delete-branch --match-head-commit "$sha"
+     other=$(printf '%s\n' "$runs" | grep -cv ' completed success$')
+     [ "$other" = 0 ] || fail "a check run on $sha is not a completed success, or the rows could not be checked"
+     for job in python python-parity commentary-rag console cockpit security docs structure-floor images; do
+       printf '%s\n' "$runs" | grep -qx "$job completed success" ||
+         fail "CI job $job has no completed success on $sha"
+     done
+     gh pr merge "$PR_NUMBER" --repo "$repo" --squash --delete-branch --match-head-commit "$sha"
    )
    ```
 
