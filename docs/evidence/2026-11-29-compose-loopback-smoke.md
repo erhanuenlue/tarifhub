@@ -18,8 +18,10 @@ the shell. They appear in no output below; their occurrences in every captured l
 container log were counted, and the count was 0. Every command passed an empty `--env-file`
 (written `<empty>`), so nothing was read from a `.env` file. The deploy run used the non-default
 names `smoke75` for `TARIFHUB_PG_USER` and `TARIFHUB_PG_DB`, so any consumer still hard-coding
-`tarifhub` would have failed to connect; the root-file run used the defaults. Outputs are verbatim
-except that long scratch paths are shortened.
+`tarifhub` would have failed to connect; the root-file run used the defaults. The run was scripted,
+one raw log per step; the blocks below are taken from those logs, with command lines written in
+their interactive form, Compose progress lines left out, JSON responses condensed to the fields
+shown and long scratch paths shortened.
 
 ## 1. Configuration checks before any container ran
 
