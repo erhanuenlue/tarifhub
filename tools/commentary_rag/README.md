@@ -574,9 +574,19 @@ and is cooperative: a request already sent is not interrupted.
 Outputs, written only when the run reserved at least one call or may have (a reservation whose
 ledger write failed, reported as uncertain accounting); otherwise the cell has no output and no
 reservation, and it can be run again. That is not the same as nothing written: `prepare` and the
-runner's own refusals write nothing at all, but a `run` that reaches `run_case` on a new active
-ledger has written the ledger's first line, the baseline pin, before its first count, and that
-line stays when the cell is then refused (a count over the input cap, say); it reserves nothing.
+runner's own refusals write nothing at all, but a `run` that reaches its first provider token
+count on a new active ledger has already written the ledger's first line, the baseline pin, and
+that line stays when the cell is then refused (a count over the input cap, say); it reserves
+nothing. A `run` refused inside `run_case` before that point (another invocation holding the
+books' lock, say) may not have written it.
+
+Known limits, accepted on 2026-11-30 after the independent review: the historical Phase 2 ledger
+is checked against its pinned SHA-256 and then read again for its case IDs, so a file removed
+between those two reads in one invocation lets a Phase 2 case ID through to the books as a new
+cell (one accounted call); a verified edition whose PDF yields no passages ends with a traceback
+instead of exit 3, with nothing sent or written; and a tag and a case ID that both contain
+`-question-` can name the same `fixed10` output as another tag and case, so a second such run
+is refused, while two run at the same time (not supported) could share one output folder.
 The agent's outputs keep the names they
 had before conditions; `fixed10` appends `+fixed10`, and as no tag or case ID may hold a `+`
 (`evidence_agent.CASE_ID`), no agent cell, whatever its case ID, can name a fixed10 output (an
