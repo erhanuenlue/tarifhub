@@ -80,9 +80,12 @@ MCP, no `intelligence`, no demo stubs), not a second copy of the local-developme
   carries a `/health` healthcheck and reports healthy: it is a long-running service.
 - `--profile batch`: the run-to-completion **batch pipeline** (`ingestion-batch`), the same
   image with its CMD overridden to the ingestion CLI. It loads, harmonises and freezes a
-  bundled source into the database, then exits (`restart: "no"`, no healthcheck): a one-shot,
-  not a service. Run it with `docker compose -f deploy/docker-compose.yml --profile batch run
-  --rm ingestion-batch`.
+  bundled source, then exits (`restart: "no"`, no healthcheck): a one-shot, not a service. Run
+  it with `docker compose -f deploy/docker-compose.yml --profile batch run --rm ingestion-batch`.
+  In this file it writes its own offline SQLite mirror (a fixed, credential-free URL) with the
+  stub embedder; only under the e5 overlay (`deploy/docker-compose.e5.yml`) does it write to the
+  Compose Postgres, with a URL built from the same credential parts as the other containers,
+  because only the 1024-dim e5 vectors fit the `vector(1024)` column.
 - `--profile objects`: `minio` for raw source artifacts.
 
 The two files therefore differ on purpose in both service set and host ports. The root
@@ -104,21 +107,29 @@ containers the servers still listen on all interfaces, as the container network 
 host-side publish decides the exposure. `http://127.0.0.1:<port>` and `localhost` both work
 (clients fall back from `::1` to `127.0.0.1`).
 
+!!! warning "Every Compose command needs both passwords"
+    Every `docker compose` command on either file, overlays included and even `up -d db`, `ps`
+    or `logs`, needs `TARIFHUB_PG_PASSWORD` and `TARIFHUB_MINIO_ROOT_PASSWORD` set: Compose
+    interpolates every service, inactive profiles included, and stops with a message while one
+    is unset. `docker-compose.yml` reads the repository-root `.env`, but
+    `deploy/docker-compose.yml` reads `deploy/.env`, not the root one: from the repository
+    root pass `--env-file .env`, or export both passwords in the shell.
+
 The local credentials are configured once, as five variables with the same names in both files
 and the overlays. The Compose files hold no credential:
 
 | Variable | Used by | Required |
 |---|---|---|
-| `TARIFHUB_PG_USER`, `TARIFHUB_PG_DB` | `db`, its healthcheck, every container `TARIFHUB_DB_URL` | no, default `tarifhub` |
-| `TARIFHUB_PG_PASSWORD` | `db`, every container `TARIFHUB_DB_URL` | yes |
+| `TARIFHUB_PG_USER`, `TARIFHUB_PG_DB` | `db`, its healthcheck, every Postgres `TARIFHUB_DB_URL` of a container | no, default `tarifhub` |
+| `TARIFHUB_PG_PASSWORD` | `db`, every Postgres `TARIFHUB_DB_URL` of a container | yes |
 | `TARIFHUB_MINIO_ROOT_USER` | `minio` | no, default `tarifhub` |
 | `TARIFHUB_MINIO_ROOT_PASSWORD` | `minio` | yes, at least 8 characters |
 
-An unset password stops `docker compose config` and `up` with a message instead of falling back,
-and because Compose interpolates every service, inactive profiles included, every command on a
-file needs both passwords. Each container URL is built from the parts
-(`postgresql://<user>:<password>@db:5432/<db>`), so the password must be URL-safe, and the host's
-own `TARIFHUB_DB_URL` (the `localhost` form for host-run tools) is never passed into a container.
+An unset password stops `docker compose config` and `up` with a message instead of falling back.
+Each Postgres URL of a container, the e5 batch's included, is built from the parts
+(`postgresql://<user>:<password>@db:5432/<db>`), so the password must be URL-safe, and no
+container URL is taken whole from the host: the host's own `TARIFHUB_DB_URL` (the `localhost`
+form for host-run tools) never reaches a container.
 The serving image bakes no database URL: Compose and the Helm chart (which composes the URL from
 its `db` Secret) always set it. The values live in the developer's shell or `.env`; Compose reads
 the `.env` next to the first `-f` file (so `deploy/` for `deploy/docker-compose.yml`) or an
@@ -195,8 +206,9 @@ minio          minio/minio:latest       Up (healthy)    0.0.0.0:9000-9001->9000-
 boundaries from the building-block view are visible as eight running containers with
 distinct ports. Data serving is proved separately, against a serving instance backed by a
 Postgres populated with the 11 653 full-corpus frozen rows: a DB seeded through the
-`deploy/docker-compose.yml` batch write-back loop (`--profile batch`, with `INGEST_BATCH_DB_URL`
-pointed at Postgres and the e5 1024-dim embedder) run over the full corpus, or a host-run full
+`deploy/docker-compose.yml` batch write-back loop (`--profile batch` with the e5 1024-dim
+embedder writing to Postgres; at the time through an `INGEST_BATCH_DB_URL` override, which the e5
+overlay's own Postgres URL has since replaced) run over the full corpus, or a host-run full
 ingestion. There `serving` returns a real frozen record verbatim (`EAL/1000`, `tax_points "76.5"`,
 trilingual designation) at p95 = 15.8 ms over 200 warm point reads, inside the NFR-4 target of
 200 ms. Semantic search returns HTTP 501 whenever the serving container's embedder dimension does
