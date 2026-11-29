@@ -1686,8 +1686,10 @@ def test_a_manifest_that_pins_bytes_that_are_not_a_pdf_is_refused(
     assert lib.built == []
 
 
-# The tool runs with the liteparse release it was checked against, or not at
-# all: another release, or one whose version cannot be read, stops both commands before they act.
+# After loading, main() reads the version again for the liteparse actually imported (injected
+# here, so the loader is bypassed): another release, or one whose version cannot be read, still
+# stops both commands before they act. That the loader refuses another release before any of its
+# code runs is checked further down, through the loader itself.
 
 
 def version_lookup(installed: str | None):
@@ -1704,7 +1706,7 @@ def version_lookup(installed: str | None):
     [("pull", "2.21.5"), ("parse", "2.21.5"), ("pull", None), ("parse", None)],
     ids=["pull-other", "parse-other", "pull-unknown", "parse-unknown"],
 )
-def test_another_liteparse_release_is_refused_before_either_command(
+def test_the_version_check_after_loading_refuses_another_release_before_either_command(
     lib, tmp_path, capsys, monkeypatch, case
 ) -> None:
     command, installed = case
@@ -2048,8 +2050,8 @@ def test_a_liteparse_that_fails_to_import_exits_2(tmp_path, monkeypatch, capsys)
     assert "liteparse==2.21.4" in err
 
 
-# Python loads liteparse's submodules from the folder it imports the package
-# from, so that folder, not only its initialiser, must be the distribution's own.
+# Python loads liteparse's submodules from the folder it imports the package from, so that folder,
+# not only its initialiser, must be the liteparse folder beside the metadata the loader reads.
 
 
 def test_a_checkout_whose_initialiser_links_to_the_distribution_is_refused(
@@ -2062,6 +2064,34 @@ def test_a_checkout_whose_initialiser_links_to_the_distribution_is_refused(
     without_liteparse(monkeypatch, site, checkout)
     assert run("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none") == 2
     assert "outside its distribution" in capsys.readouterr().err
+
+
+# The loader reads the version from the liteparse metadata beside the package before it imports
+# anything, so the initialiser of another release (2.21.5 here, which leaves a mark when it runs)
+# never runs, on either command.
+
+
+@pytest.mark.parametrize("command", ["parse", "pull"])
+def test_another_release_is_refused_by_the_loader_before_its_code_runs(
+    tmp_path, monkeypatch, capsys, command
+) -> None:
+    site = tmp_path / "site"
+    (site / "liteparse").mkdir(parents=True)
+    ran = tmp_path / "the 2.21.5 initialiser ran"
+    (site / "liteparse" / "__init__.py").write_text(
+        f"open({str(ran)!r}, 'w').close()\n", encoding="utf-8"
+    )
+    (site / "liteparse-2.21.5.dist-info").mkdir()
+    (site / "liteparse-2.21.5.dist-info" / "METADATA").write_text(
+        "Metadata-Version: 2.1\nName: liteparse\nVersion: 2.21.5\n", encoding="utf-8"
+    )
+    without_liteparse(monkeypatch, site)
+    argv = ["--pdf", a_pdf(tmp_path), "--ocr-backend", "none"] if command == "parse" else []
+    assert run(command, *argv) == 2
+    assert not ran.exists()  # none of its code ran
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "2.21.5 is installed" in err
 
 
 # What the import check does not show (a documented limit): whether the liteparse metadata it reads
