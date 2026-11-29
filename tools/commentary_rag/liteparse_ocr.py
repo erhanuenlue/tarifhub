@@ -17,8 +17,9 @@ parse captures liteparse's native stderr in a file from Python's ``tempfile.Temp
 temporary directory (on macOS and Linux it keeps no name there, on Windows it does until it is
 closed; it is gone when the parse ends) and then passes it on to stderr. The temporary directory
 is the one ``TMPDIR`` (else ``TEMP``, else ``TMP``) names, resolved as the file system resolves
-the name, through its links; without any of them, the one Python chooses (where it may first
-write and remove a small probe file). There is no fallback to another folder. With
+the name, through its links (a name it cannot follow, such as a missing folder before ``..``, is
+refused); without any of them, the one Python chooses (where it may first write and remove a small
+probe file). There is no fallback to another folder. With
 OCRia-nano-1, a parse also copies the checked model package (about 72 MB) into a private folder from
 ``tempfile.mkdtemp`` there, which liteparse lists and, when it recognises a page, loads, and
 removes it when the parse ends.
@@ -891,14 +892,22 @@ def resolved_config(parser: object) -> object:
 def _temporary_folder() -> str:
     """The folder for this run's temporary files and folders: the one TMPDIR (else TEMP, else TMP)
     names, resolved as the file system resolves the name, through each link before a ``..``
-    (Python's own lookup collapses ``..`` first, which after a link is another folder); without any
-    of them, the folder Python chooses. Every temporary file and folder of a run is made there, so
-    there is no fallback to another folder: one that cannot be written refuses the run."""
+    (Python's own lookup collapses ``..`` first, which after a link is another folder), and refused
+    when the file system cannot follow it (a missing folder before ``..``, say); without any of
+    them, the folder Python chooses. The stderr capture, the private model copy and pull's empty
+    HF_HOME are made there (pull's staging folder is made in the model directory), so there is no
+    fallback to another folder: one that cannot be written refuses the run."""
 
     for name in ("TMPDIR", "TEMP", "TMP"):
         value = os.environ.get(name)
         if value:
-            return os.path.realpath(value)
+            try:
+                return os.path.realpath(value, strict=True)
+            except OSError as exc:
+                raise Refused(
+                    f"{name} is {value!r}, which the file system cannot follow ({exc.strerror}):"
+                    " it must name an existing folder for this run's temporary files"
+                ) from exc
     return tempfile.gettempdir()
 
 

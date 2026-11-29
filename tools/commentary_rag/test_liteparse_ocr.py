@@ -2877,6 +2877,27 @@ def test_temporary_files_go_where_tmpdir_leads_through_a_link_and_dot_dot(
     assert list((tmp_path / "T").iterdir()) == []
 
 
+# A TMPDIR the file system cannot follow (a missing folder before "..") is refused before anything
+# is made, not collapsed into the folder the name reads as past the missing one.
+
+
+def test_a_tmpdir_the_file_system_cannot_follow_is_refused(
+    lib, tmp_path, capsys, monkeypatch
+) -> None:
+    (tmp_path / "T").mkdir()  # what "missing/../T" reads as with ".." collapsed
+    for name in ("TEMP", "TMP"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("TMPDIR", f"{tmp_path}/missing/../T")
+    lib.models.installed = [package(tmp_path)]
+    assert nano(a_pdf(tmp_path), "--pages", "3") == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "TMPDIR" in err
+    assert list((tmp_path / "T").iterdir()) == []
+    assert not (tmp_path / "missing").exists()
+    assert lib.built == []
+
+
 # Without TMPDIR, TEMP or TMP (as on the CI runner, say), the folder Python chooses is used.
 
 

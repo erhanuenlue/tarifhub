@@ -202,8 +202,10 @@ ingestion PostgreSQL legs need network.
   Linux it keeps no name in the directory, on Windows it does until it is closed) and is then
   passed on to stderr; it is gone when the parse ends. The temporary directory is the one `TMPDIR`
   (else `TEMP`, else `TMP`) names, resolved as the file system resolves the name, through its
-  links (Python's own lookup collapses a `..` first, which after a link names another folder),
-  and every temporary file and folder of a run is made there, with no fallback to another folder.
+  links (Python's own lookup collapses a `..` first, which after a link names another folder; a
+  name the file system cannot follow, such as a missing folder before `..`, is refused). The
+  stderr capture, the private model copy and `pull`'s empty `HF_HOME` are made there (`pull`'s
+  staging folder is made in the model directory), with no fallback to another folder.
   Without any of these variables it is the folder Python chooses, where Python may first write and
   remove a small probe file to check that it is writable. So a parse needs a writable temporary
   directory and is refused without one, as it is when file descriptor 2 cannot be redirected there
