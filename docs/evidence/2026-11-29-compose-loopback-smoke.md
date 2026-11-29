@@ -381,3 +381,49 @@ Findings and limitations, stated plainly:
    machine and not from the internet.
 5. Container-to-host access was measured on Docker Desktop for Mac only; Linux Docker Engine was
    not measured.
+
+## 10. Follow-up: the batch's database per mode
+
+A later change on the same branch removed the last whole-URL override from the host,
+`INGEST_BATCH_DB_URL`. In `deploy/docker-compose.yml` the batch's `TARIFHUB_DB_URL` is now the
+fixed, credential-free `sqlite:////data/tarifhub.db`; only `deploy/docker-compose.e5.yml` points
+the batch at Postgres (the only mode in which the 1024-dim vectors fit `vector(1024)`), with a URL
+built from the same parts; the verification overlay no longer sets its own. Rendered with fresh
+passwords (23:13 UTC), masked, and in variable form (`config --no-interpolate`):
+
+```text
+## base, --profile batch
+  ingestion-batch TARIFHUB_DB_URL=sqlite:////data/tarifhub.db
+## e5, --profile batch (interpolated, masked)
+  ingestion-batch TARIFHUB_DB_URL=postgresql://tarifhub:<TARIFHUB_PG_PASSWORD>@db:5432/tarifhub
+## e5, --profile batch (variable form)
+  ingestion-batch TARIFHUB_DB_URL=postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}@db:5432/${TARIFHUB_PG_DB:-tarifhub}
+## e5 + verification overlay, --profile batch (interpolated, masked)
+  ingestion-batch TARIFHUB_DB_URL=postgresql://tarifhub:<TARIFHUB_PG_PASSWORD>@db:5432/tarifhub
+## a host INGEST_BATCH_DB_URL (probe value) no longer reaches the batch:
+  base: ingestion-batch TARIFHUB_DB_URL=sqlite:////data/tarifhub.db
+  e5:   ingestion-batch TARIFHUB_DB_URL=postgresql://tarifhub:<TARIFHUB_PG_PASSWORD>@db:5432/tarifhub
+```
+
+One live e5 batch on the verification stack (tmpfs Postgres on `127.0.0.1:55432`), with the e5
+ingestion image already present locally (`tarifhub-verify-ingestion`, built 2026-10-27 and not
+rebuilt, so it predates later ingestion changes such as the AL workbook-text comparison;
+`db/schema.sql` and the migrations are unchanged since then). The run therefore tests the Compose
+wiring, not the current ingestion code:
+
+```text
+$ docker compose "${V[@]}" up -d --wait db
+ Container tarifhub-verify-db Healthy
+$ docker compose "${V[@]}" --profile batch run --rm ingestion-batch    # default command: the bundled SL sample
+{"system": "SL", "path": "/app/sample-data/input/bag_epl_sample.ndjson", "refill": false, "processed": 3, "frozen": 3, "skipped_existing": 0, "flagged_for_review": 0, "parse_failures": 0}
+batch exit=0 after 13 s
+# read back from the host over 127.0.0.1:55432 with the URL composed from the same variables:
+  system=SL rows=3 embedding_dims=1024..1024 with_embedding=3
+  audit rows: 3
+$ docker compose "${V[@]}" --profile app --profile batch down -v --remove-orphans
+  left over: containers=[] volumes=[] networks=[]
+```
+
+The batch reached the db through the URL the e5 overlay builds from the parts and wrote 1024-dim
+vectors; the db log held 0 occurrences of either password. Docker created the missing, empty bind
+source `data/raw/bag/al` for the overlay's read-only mount; it was removed afterwards.
