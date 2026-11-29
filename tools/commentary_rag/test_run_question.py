@@ -51,8 +51,8 @@ import generation
 import retrieval
 import run_question
 from test_corpus import make_repo
-from test_evidence_agent import (Clock, Provider, _dearest, _fail_opening, _message, books, final,
-                                 search_call)
+from test_evidence_agent import (ACTIVE_RECORDED, RECORDED, RECORDED_SHA256, Clock, Provider,
+                                 _dearest, _fail_opening, _message, books, final, search_call)
 
 JUL, JAN = "2026-07-01", "2026-01-01"
 HERE = Path(__file__).resolve().parent
@@ -867,3 +867,31 @@ def test_books_that_cannot_be_read_are_refused_before_the_model_loads(
     assert "the books cannot be used as they are (ledger_damaged)" in capsys.readouterr().err
     assert (isolated["loads"], provider.counts, provider.creates) == ([], [], [])
     assert written(isolated) == before
+
+
+def recorded_books(env, monkeypatch) -> None:
+    """Byte copies of both recorded ledgers as the test's books, the historical one pinned as
+    the code pins it: Phase 2's requests (D1 to D6, U1, U2), then the Phase 3 cells."""
+    folder = env["tmp"] / "books"
+    (folder / evidence_agent.HISTORICAL_LEDGER).write_bytes(RECORDED.read_bytes())
+    (folder / evidence_agent.ACTIVE_LEDGER).write_bytes(ACTIVE_RECORDED.read_bytes())
+    monkeypatch.setattr(evidence_agent, "HISTORICAL_SHA256", RECORDED_SHA256)
+
+
+@pytest.mark.parametrize("condition", ["fixed10", "agent"])
+@pytest.mark.parametrize("step", ["prepare", "run"])
+def test_a_case_of_the_phase2_ledger_is_refused_before_the_client_or_the_model(
+        isolated, monkeypatch, capsys, step, condition):
+    # D2 is booked only in the recorded Phase 2 ledger, whose requests (ADR-025's fixed top 5)
+    # recorded no question or editions: no new cell can be paired with it, whatever it asks.
+    recorded_books(isolated, monkeypatch)
+    env = large(isolated)
+    before = written(env)
+
+    code = run_question.main(argv(env, step, case="D2", editions=(JAN, JUL), condition=condition,
+                                  question="Eine beliebige andere Frage zur Pauschale?"))
+
+    assert code == 3
+    assert "D2 (unverifiable)" in capsys.readouterr().err
+    assert isolated["loads"] == []  # and no client: the fixture's stub fails any attempt
+    assert written(env) == before

@@ -559,10 +559,12 @@ any of them. The case ID and the condition are the identity in the books (the co
 C for the same case ID are the same cells): a cell already in the active ledger is refused
 whatever `--tag` says, a case ID can run once under each condition, a case booked before with
 another question or editions is refused under either condition (`case_redefined`), and nothing is
-retried or renamed automatically. A case whose cells in the books recorded no question (booked
-before conditions existed, as the D1 run was) is refused under either condition before the key
-or the model is touched, as `run_comparison.py` refuses it (unverifiable): the books could not
-tell whether a new cell asks the same question. A frozen Phase 4 case, by its ID or its question,
+retried or renamed automatically. A case whose cells in the books recorded no question is refused
+as unverifiable under either condition before the key or the model is touched: Phase 2's
+requests in the historical ledger (D1 to D6, U1 and U2, ADR-025's fixed top 5) and the cells
+booked before conditions existed (the D1 run) recorded none, so the books could not tell whether
+a new cell asks the same question (`run_comparison.py` refuses a case whose active cells recorded
+none the same way). A frozen Phase 4 case, by its ID or its question,
 is refused there too: only `run_comparison.py --design phase4` books it, in Phase 4's own books.
 The time budget starts when `run_case` starts (after the corpus and the model are loaded)
 and is cooperative: a request already sent is not interrupted.

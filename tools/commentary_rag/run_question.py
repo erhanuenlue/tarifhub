@@ -5,12 +5,12 @@ question, a stable case ID, an explicit edition selection, a finite time budget 
 of ``evidence_agent.CONDITIONS`` by name (``--condition``): ``fixed10``, the default, or
 ``agent``. They check them before anything is loaded and refuse, before the key or the model
 is touched, outputs that already exist, a frozen Phase 4 case (by its ID or its question: only
-Phase 4's books take it) and a case whose cells in the books recorded no question (booked before
-conditions existed, as D1 was: no new cell can be paired with them, so the comparison refuses
-the case as unverifiable too). They build the hash-verified commentary corpus with the cached
-multilingual-e5 model (offline mode forced: a missing model, package or the 16-dimensional stub
-is refused, nothing is downloaded), refuse a question longer than the model's input instead of
-truncating it, and rank the question afresh:
+Phase 4's books take it) and a case whose cells in the books recorded no question (Phase 2's
+requests in the historical ledger, and cells booked before conditions existed, as D1's were),
+with which no new cell can be paired. They build the hash-verified commentary corpus with the
+cached multilingual-e5 model (offline mode forced: a missing model, package or the
+16-dimensional stub is refused, nothing is downloaded), refuse a question longer than the
+model's input instead of truncating it, and rank the question afresh:
 hybrid, the selected editions only, cut to the condition's initial context, the top 10 under
 ``fixed10`` and the top 5 under ``agent`` (the Phase 2 pilot's, ADR-025). The run's input is the
 question, its case ID and its editions only: no dev case, gold evidence, rubric or expected
@@ -266,11 +266,13 @@ def _existing(paths: dict[str, Path]) -> list[str]:
 def _bookable(args: argparse.Namespace) -> None:
     """Refuse a case the Phase 2 and 3 books cannot take as asked, before the key is checked or
     the model loads: a frozen Phase 4 case, by its ID or its question, which only Phase 4's
-    books take, and a case ID whose cells in the books recorded no question (booked before
-    conditions existed, as D1 was), with which no new cell can be paired; ``run_comparison``
-    refuses that case as unverifiable. The books are read strictly but without the lock, as a
-    plan reads them; a case booked with another question or editions is left to the books
-    (``case_redefined``)."""
+    books take, and a case ID with cells in the books that recorded no question, with which no
+    new cell can be paired: Phase 2's requests in the historical ledger (ADR-025's fixed top 5,
+    D1 to D6, U1 and U2, which the comparison counts as fixed5 cells) and cells booked before
+    conditions existed (D1's agent calls). ``run_comparison`` refuses a case whose active cells
+    recorded no question the same way, as unverifiable. The books are read strictly but without
+    the lock, as a plan reads them; a case booked with another question or editions is left to
+    the books (``case_redefined``)."""
 
     if evidence_agent.frozen_case(args.case_id, _sha256(args.question),
                                   args.editions) is not None:
@@ -278,12 +280,14 @@ def _bookable(args: argparse.Namespace) -> None:
                     "or its question): it runs only under run_comparison.py --design phase4, "
                     "in Phase 4's own books; nothing was loaded, counted or sent")
     try:
-        cells = evidence_agent.spending_state()["cells"]
+        state = evidence_agent.spending_state()
     except ValueError as refusal:
         raise _Stop(EXIT_REFUSED, f"refused: the books cannot be used as they are ({refusal})"
                     ) from None
-    if any(cell["case"] == args.case_id
-           and (cell["question_sha256"] is None or cell["editions"] is None) for cell in cells):
+    unrecorded = {call["case"] for call in state["historical_calls"]} | {
+        cell["case"] for cell in state["cells"]
+        if cell["question_sha256"] is None or cell["editions"] is None}
+    if args.case_id in unrecorded:
         raise _Stop(EXIT_REFUSED, "refused: case(s) with cells in the books whose question was "
                     "not recorded cannot be paired with a new cell: "
                     f"{args.case_id} (unverifiable); nothing was loaded, counted or sent")
