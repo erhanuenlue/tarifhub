@@ -163,7 +163,8 @@ rating tallies, the search-measure counts and the case-level results stay local.
   native text with OCR off), and prints its report to stdout only, as ASCII-only JSON bytes that
   read as UTF-8 whatever encoding stdout is set to: each text item and block (table cells, code
   and grid lines included; a merged table marked `"structure_complete": false`, since liteparse's
-  Python binding gives no header rows or cell spans for it) with its source page, the backend the parser resolved and a per-page count of OCR items. While it
+  Python binding gives no header rows or cell spans for it) with its source page, the backend the parser resolved and a per-page count of OCR items (above zero, recognition ran on
+  that page; zero shows nothing either way, as the report's `ocr_items_note` says). While it
   parses, with either backend, it captures liteparse's native stderr in a temporary file and then
   passes it on to stderr, so a parse needs a writable temporary directory; with OCRia-nano-1 it
   also works from a private copy of the checked model package (about 72 MB), removed when the parse

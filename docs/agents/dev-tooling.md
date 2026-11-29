@@ -156,8 +156,8 @@ ingestion PostgreSQL legs need network.
     check below), so a FIFO put there in between would leave the run waiting.
   - `TMPDIR` names a directory that other accounts can write and that has no sticky bit. The
     private copy's folder is the user's own (mode 700), but such a parent lets another account
-    rename it and put its own folder in its place between the copy and the load, so OCR could run
-    on files nobody checked while the report says the pins matched.
+    rename it and put its own folder in its place between the copy and liteparse's use of it, so
+    OCR could run on files nobody checked while the report says the pins matched.
 - **Output:** the report goes to stdout only, and diagnostics to stderr: a closed file descriptor 2
   is bound to the null device before anything runs, so nothing else (liteparse's runtime, argparse)
   takes it and diagnostics go nowhere (a stream the tool opens for it escapes what it cannot encode); a closed stdout is refused before anything runs, and a report
@@ -182,6 +182,14 @@ ingestion PostgreSQL legs need network.
   cell covers is not reported, and no other block carries the field; the
   backend liteparse reports; the liteparse version; and, for OCRia-nano-1, the model directory, the
   files with their pinned SHA-256 and the environment check, never which runtime the loader chose.
+  Each page also counts its OCR items (text items that carry an OCR confidence), and every parse
+  report says in `ocr_items_note` what that count can show: above zero, recognition ran on that
+  page; zero shows nothing either way, since it cannot tell skipped recognition from recognition
+  that found no text. liteparse 2.21.4 skips recognition on a page that does not need it, and its
+  engine then never loads the OCR weights (as the independent review of 2026-11-30 read its
+  `ocr_merge.rs` and `ocr/ocria/mod.rs` at `python-v2.21.4`; not run here). So a report with
+  `backend: ocria-nano`, `private_copy: true` and no OCR item does not show that the model was
+  loaded: it is a layout result.
   In liteparse 2.21.4 `get_config()` fails (AttributeError on `keep_clipped_text`), so the tool
   reads the same values from the native configuration object; there `table_model` is only an
   explicit override (with ocria-nano, liteparse uses the package's TableNet and still reports
@@ -197,7 +205,8 @@ ingestion PostgreSQL legs need network.
   directory and is refused without one, as it is when file descriptor 2 cannot be redirected there
   or put back; descriptor 2 then still leads into that file, so the tool says this last refusal on
   the stderr the run started with. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
-  private folder from `tempfile.mkdtemp`, which liteparse lists and loads, and removes it when the
+  private folder from `tempfile.mkdtemp`, which liteparse lists and, when it recognises a page,
+  loads, and removes it when the
   parse ends; a process of the same account that changes that copy during the parse is not
   detected. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse
   install the model files into a staging folder inside the model directory (`.liteparse_ocr-pull-*`),

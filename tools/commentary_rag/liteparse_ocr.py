@@ -6,8 +6,10 @@ ASCII-only JSON bytes (every other character as a JSON escape), written past Pyt
 so that they read as UTF-8 whatever encoding stdout is set to. The report holds every text item
 and layout block (table cells, code and grid lines included; a merged table marked as
 structurally incomplete) with its text, bounding box (PDF
-points, top-left origin, ``[x0, top, x1, bottom]``) and 1-based source page; the backend the
-parser reports it resolved; the liteparse version; and, for OCRia-nano-1, the model directory, the
+points, top-left origin, ``[x0, top, x1, bottom]``) and 1-based source page; per page, the count
+of OCR items, with a note that zero cannot tell skipped recognition from recognition that found no
+text; the backend the parser reports it resolved; the liteparse version; and, for OCRia-nano-1, the
+model directory, the
 sixteen files with their pinned size and SHA-256, and the environment check. There is no output
 option, and the report goes nowhere but stdout: redirect it into a new file under the git-ignored
 ``tools/commentary_rag/local/`` or outside the repository. Other writes: with either backend, a
@@ -16,7 +18,8 @@ system temporary directory (on macOS and Linux it keeps no name there, on Window
 is closed; it is gone when the parse ends) and then passes it on to stderr, and Python may first
 write and remove a small probe file there to check that the directory is writable. With
 OCRia-nano-1, a parse also copies the checked model package (about 72 MB) into a private folder from
-``tempfile.mkdtemp`` there, which liteparse lists and loads, and removes it when the parse ends.
+``tempfile.mkdtemp`` there, which liteparse lists and, when it recognises a page, loads, and
+removes it when the parse ends.
 ``pull`` downloads with ``HF_HOME`` naming an empty temporary directory and lets liteparse install
 the model files into a staging folder inside the model directory, resolved first to the folder the
 file system means (``.liteparse_ocr-pull-*``), removed when ``pull`` finishes or is refused.
@@ -61,8 +64,8 @@ The OCRia-nano path also refuses another platform than macOS arm64 and an empty 
 ``LITEPARSE_MODEL_DIR``. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
 ``$HOME/.cache/liteparse/models``), whose package is checked before liteparse is asked: a folder (not a
 link to one) holding only folders and regular files, exactly the sixteen files pinned below, each read only when its size
-matches its pin and then matching its SHA-256. A parse has liteparse list and load a private copy
-made from those checked bytes (ocria-nano 1.0.0, complete), removed afterwards, also after a
+matches its pin and then matching its SHA-256. A parse has liteparse list (and, when it
+recognises a page, load) a private copy made from those checked bytes (ocria-nano 1.0.0, complete), removed afterwards, also after a
 refusal. An OCR failure that liteparse reports only on native stderr (file descriptor 2 is
 captured during the parse) refuses the run, and so do pages the request did not name or did not
 get; the parser is always handed ``max_pages``. ``--ocr-backend none`` needs no model. ``pull``
@@ -229,6 +232,12 @@ PACKAGE = {
         "27b5f3ff2d6842d397a21954026b1e6411e8b35085b0b32c616e67e33852d1b4",
     ),
 }
+# What a page's ocr_items can show, said in every parse report.
+OCR_ITEMS_NOTE = (
+    "ocr_items counts a page's text items that carry an OCR confidence. Above zero, recognition"
+    " ran on that page; zero shows nothing either way: it cannot tell a page whose recognition was"
+    " skipped from one where recognition ran and found no text."
+)
 # What the output reports of the parser's resolved configuration (output key: config field).
 # liteparse reports only an explicit table model; the one ocria-nano brings is not shown there.
 REPORTED = {
@@ -550,7 +559,8 @@ def check_runtime_environment() -> Path:
 
     Refused (after check_variables): another platform than the pins cover; an empty or relative
     LITEPARSE_MODEL_DIR. Without it, the folder is liteparse's default under an absolute HOME.
-    Written back to LITEPARSE_MODEL_DIR, the folder is the one liteparse then lists and loads from.
+    Written back to LITEPARSE_MODEL_DIR, the folder is the one liteparse then lists (a parse then
+    points it at its private copy).
     """
 
     if this_platform() != PLATFORM:
@@ -563,7 +573,7 @@ def check_runtime_environment() -> Path:
         if not value or not os.path.isabs(value):
             raise Refused(
                 f"LITEPARSE_MODEL_DIR is {value!r}: it must name an absolute folder, the one"
-                " this run checks and liteparse loads from"
+                " this run checks and liteparse lists"
             )
         folder = Path(value)
     else:
@@ -919,8 +929,9 @@ def _remove(folder: Path) -> None:
 
 def parse(args: argparse.Namespace) -> dict:
     """Parse the requested pages with the requested backend, or refuse. On the OCRia-nano path
-    liteparse lists and loads a private copy of the model package, made from the bytes that passed
-    the pins and removed after the parse, so OCR uses what was checked."""
+    liteparse lists a private copy of the model package, made from the bytes that passed the pins
+    and removed after the parse, and loads the model from there when it recognises a page, so OCR
+    uses what was checked."""
 
     check_variables()
     folder = check_runtime_environment() if args.ocr_backend == MODEL else None
@@ -977,6 +988,7 @@ def _parse(args: argparse.Namespace, source: dict, content: bytes, model: dict |
         },
         "model": model,
         "source": {**source, "total_pages": result.total_pages},
+        "ocr_items_note": OCR_ITEMS_NOTE,
         "pages": [page_record(page) for page in result.pages],
     }
 

@@ -2680,3 +2680,27 @@ def test_a_staging_folder_that_cannot_be_removed_is_named_and_pull_keeps_its_exi
         assert out == ""
         assert "the pull failed" in err
         assert not (tmp_path / "models" / NANO).exists()
+
+
+# A page's ocr_items counts its text items that carry an OCR confidence: above zero, recognition
+# ran on that page; zero shows nothing either way, since recognition may have been skipped (the
+# model then never loaded) or have run and found no text. Every parse report says so beside the
+# counts, on either backend.
+
+ZERO_OCR_ITEMS = (
+    "ocr_items counts a page's text items that carry an OCR confidence. Above zero, recognition"
+    " ran on that page; zero shows nothing either way: it cannot tell a page whose recognition was"
+    " skipped from one where recognition ran and found no text."
+)
+
+
+@pytest.mark.parametrize("backend", [NANO, "none"])
+def test_every_parse_report_says_what_zero_ocr_items_cannot_show(
+    lib, tmp_path, capsys, backend
+) -> None:
+    lib.models.installed = [package(tmp_path)]
+    pdf = a_pdf(tmp_path)
+    assert run("parse", "--pdf", pdf, "--pages", "3", "--ocr-backend", backend) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert [page["ocr_items"] for page in report["pages"]] == [0]
+    assert report["ocr_items_note"] == ZERO_OCR_ITEMS
