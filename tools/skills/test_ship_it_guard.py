@@ -92,6 +92,7 @@ BASE = {
 }
 NO_VERDICT = {"INDEPENDENT_REVIEW": "optional", "VERDICT_SHA": "", "VERDICT": ""}
 SHORT = CANDIDATE[:7]
+UPPER = "9" * 35 + "ABCDE"  # uppercase, no F: bash 3.2 in a UTF-8 locale takes A to E into a-f
 
 # (name, changes to BASE, merge calls expected)
 CASES = (
@@ -127,6 +128,17 @@ CASES = (
         0,
     ),
     ("SHA with a second line", {"CANDIDATE_SHA": CANDIDATE + "\n" + CANDIDATE}, 0),
+    (
+        "uppercase SHA in a UTF-8 locale",
+        {
+            "CANDIDATE_SHA": UPPER,
+            "SELF_REVIEWED_SHA": UPPER,
+            "VERDICT_SHA": UPPER,
+            "STUB_HEAD": UPPER + " main",
+            "LC_ALL": "en_US.UTF-8",
+        },
+        0,
+    ),
     ("failed head lookup", {"STUB_VIEW_FAIL": "1"}, 0),
     ("head lookup prints nothing", {"STUB_HEAD": ""}, 0),
     ("missing required verdict", {"VERDICT_SHA": "", "VERDICT": ""}, 0),
