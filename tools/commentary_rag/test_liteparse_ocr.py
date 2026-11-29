@@ -1374,13 +1374,15 @@ def command_line(  # noqa: PLR0913 - one keyword per switch of the command line
     failing_stdout: str | None = None,
     unbuffered: str | None = None,
     stand_in: str = "",
+    before: Path | None = None,
 ) -> tuple[subprocess.CompletedProcess, bytes]:
     """Run the script as a command with stdout redirected into a file, and the descriptors in
     closed closed before it starts; return the process and the file's bytes. failing_stdout makes
     the report's write fail: "size-limit" caps any file the command writes at 300 bytes (as a full
     disk would), "closed-pipe" sends stdout into a pipe whose reader is gone instead of the file.
     unbuffered gives the command an unbuffered stdout, by "-u" or by "PYTHONUNBUFFERED=1";
-    stand_in is code added at the end of the stand-in liteparse."""
+    stand_in is code added at the end of the stand-in liteparse; before is a folder put ahead of
+    the stand-in's on PYTHONPATH."""
 
     def prepare() -> None:
         for fd in closed:
@@ -1399,8 +1401,11 @@ def command_line(  # noqa: PLR0913 - one keyword per switch of the command line
     )
     checked = ("PYTHON", "DYLD_", "LD_", "PDFIUM_", "LITEPARSE_", "ORT_")  # the tool refuses all but
     env = {k: v for k, v in os.environ.items() if not k.startswith(checked)}  # PYTHON*
+    search = [str(site)] if before is None else [str(before), str(site)]
     env.update(
-        PYTHONPATH=str(site), PYTHONIOENCODING=encoding, PYTHONDONTWRITEBYTECODE="1"
+        PYTHONPATH=os.pathsep.join(search),
+        PYTHONIOENCODING=encoding,
+        PYTHONDONTWRITEBYTECODE="1",
     )
     if unbuffered == "PYTHONUNBUFFERED=1":
         env["PYTHONUNBUFFERED"] = "1"
@@ -1844,8 +1849,9 @@ def test_a_manifest_that_is_a_fifo_is_refused_without_waiting(tmp_path) -> None:
     assert b"not a regular file" in done.stderr
 
 
-# The version is read for the liteparse actually imported; a checkout on
-# PYTHONPATH that shadows the installed distribution gives no version, so the check refuses it.
+# The version is read for the liteparse actually imported; a checkout on PYTHONPATH without
+# liteparse metadata of its own, which shadows the installed package but not its metadata, gives no
+# version, so the check refuses it.
 
 
 def installed_site(tmp_path: Path) -> Path:
@@ -1946,8 +1952,9 @@ def test_an_asset_whose_size_differs_from_its_pin_is_refused_before_listing(
     assert lib.models.seen_dirs == []
 
 
-# liteparse is imported only after the package Python would import is found
-# to be the installed 2.21.4 distribution's own, and an import that fails in any way exits 2.
+# liteparse is imported only after the package Python would import is found in the folder that
+# the first liteparse metadata on the path names, at 2.21.4, and an import that fails in any way
+# exits 2: a checkout ahead on the path without metadata of its own is refused before its code runs.
 
 
 def without_liteparse(monkeypatch, *paths: Path) -> None:
@@ -1960,7 +1967,7 @@ def without_liteparse(monkeypatch, *paths: Path) -> None:
     monkeypatch.setattr(liteparse_ocr, "models", None)
 
 
-def test_a_shadowing_checkout_is_refused_before_it_is_imported(
+def test_a_shadowing_checkout_without_metadata_of_its_own_is_refused_before_it_is_imported(
     tmp_path, monkeypatch, capsys
 ) -> None:
     site = installed_site(tmp_path)
@@ -2002,6 +2009,31 @@ def test_a_checkout_whose_initialiser_links_to_the_distribution_is_refused(
     without_liteparse(monkeypatch, site, checkout)
     assert run("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none") == 2
     assert "outside its distribution" in capsys.readouterr().err
+
+
+# What the import check does not show (a documented limit): whether the liteparse metadata it reads
+# belongs to an installed wheel. A checkout ahead on PYTHONPATH that carries its own liteparse
+# package beside matching 2.21.4 metadata is imported like the installed release: its text, not
+# that of the stand-in release behind it, comes back. Checked in a child process, since an import
+# here would bind the checkout's names in this one.
+
+
+def test_a_checkout_with_its_own_matching_metadata_is_imported_like_the_installed_release(
+    tmp_path,
+) -> None:
+    checkout = tmp_path / "checkout"
+    (checkout / "liteparse").mkdir(parents=True)
+    (checkout / "liteparse" / "__init__.py").write_text(
+        "TEXT = 'from the checkout'\n" + STAND_IN, encoding="utf-8"
+    )
+    (checkout / "liteparse-2.21.4.dist-info").mkdir()
+    (checkout / "liteparse-2.21.4.dist-info" / "METADATA").write_text(
+        "Metadata-Version: 2.1\nName: liteparse\nVersion: 2.21.4\n", encoding="utf-8"
+    )
+    argv = ("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none")
+    done, raw = command_line(tmp_path, "from the release", "utf-8", *argv, before=checkout)
+    assert done.returncode == 0, done.stderr
+    assert json.loads(raw)["pages"][0]["text_items"][0]["text"] == "from the checkout"
 
 
 # A manifest path is opened from --root one component at a time and no

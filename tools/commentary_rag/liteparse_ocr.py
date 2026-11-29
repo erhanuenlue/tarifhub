@@ -76,13 +76,26 @@ not a regular file (a FIFO is refused without waiting) or does not start with ``
 before a parser exists, and so is a capture of native stderr that cannot be set up, redirected
 or put back (descriptor 2 then still leads into the capture file, so that refusal is said on the
 stderr the run started with). liteparse is
-imported only when the package folder Python would import from is the installed 2.21.4
-distribution's own (read before any of its code runs): another release, one without metadata, a
-checkout that shadows it or one that fails to import exits 2 before either command acts. A refusal
+imported only when the package folder Python would import from is the ``liteparse`` folder beside
+the first liteparse metadata on the import path, and that metadata says 2.21.4 (both read before
+any of its code runs): another release, one without metadata, a package from another folder than
+its metadata names (a checkout on PYTHONPATH without metadata of its own, say) or one that fails to
+import exits 2 before either command acts. Whether that metadata is an installed wheel's, and the
+files the wheel's, is not checked: a checkout ahead on the path with its own matching 2.21.4
+metadata is imported like the installed release. A refusal
 exits 1 with nothing on stdout. Diagnostics go to stderr: a closed file descriptor 2 is bound to the
 null device before anything runs (diagnostics then go nowhere), a closed stdout is refused before
 anything runs, and a report value JSON cannot carry (NaN, infinity) is refused, as is a document
 liteparse returns without pages.
+
+Supported workflow: one user, on their own account, with their own private temporary directory
+(``TMPDIR``) and their own model directory, which no other account writes and no other process
+changes during a run. Two cases outside it are documented limits, not handled (see
+docs/agents/dev-tooling.md): another writer that changes the model directory between the check and
+liteparse's own listing of it (``pull``, or a package found missing) can leave liteparse waiting on
+``manifest.json``; and a ``TMPDIR`` that other accounts can write, without the sticky bit, lets one
+of them replace the private copy's folder, so OCR could load unchecked files while the report says
+the pins matched.
 
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
@@ -247,9 +260,10 @@ def page_list(text: str) -> list[int]:
 
 
 def liteparse_version() -> str:
-    """The version of the installed liteparse distribution, when the liteparse imported is that
-    distribution's own (a checkout on PYTHONPATH can shadow it); otherwise a description that is
-    no version, so that the version check refuses it."""
+    """The version of the first liteparse distribution metadata on the import path, when the
+    liteparse imported comes from the folder that metadata names (a checkout on PYTHONPATH without
+    metadata of its own can shadow the package); otherwise a description that is no version, so
+    that the version check refuses it."""
 
     dist = metadata.distribution("liteparse")
     own = Path(dist.locate_file("liteparse")).resolve()
@@ -1108,10 +1122,13 @@ def _wrong_release(found: str) -> str:
 
 
 def _load_liteparse() -> str | None:
-    """Import liteparse, and bind its names, only when the package Python would import is the
-    installed liteparse 2.21.4 distribution's own: its origin and version are read before any of
-    its code runs (a checkout on PYTHONPATH can shadow the distribution). Returns the refusal
-    otherwise; an import that fails in any way is one."""
+    """Import liteparse, and bind its names, only when the package Python would import (its
+    initialiser and its submodule folder) is the ``liteparse`` folder beside the first liteparse
+    distribution metadata on the import path, and that metadata says 2.21.4. Both are read before
+    any of its code runs, so a checkout on PYTHONPATH without metadata of its own is refused.
+    Whether the metadata is an installed wheel's, and the package's files the wheel's, is not
+    checked: a checkout ahead on the path with its own matching metadata passes. Returns the
+    refusal otherwise; an import that fails in any way is one."""
 
     global LiteParse, ParseError, models
     try:

@@ -137,10 +137,27 @@ ingestion PostgreSQL legs need network.
   exact pin, `uv run --no-project --with liteparse==2.21.4 python tools/commentary_rag/liteparse_ocr.py`
   (the official Python package of `run-llama/liteparse`, Apache-2.0, checked on 2026-11-28).
   liteparse is imported only when the package folder Python would import from (its initialiser and
-  its submodules) is that distribution's own, at that version, which the tool reads before any of
-  liteparse's code runs: another release, one
-  without metadata, a checkout on `PYTHONPATH` that shadows it, or an import that fails stops both
-  commands (exit 2). The wheel's own files are not checked.
+  its submodules) is the `liteparse` folder beside the first liteparse distribution metadata on the
+  import path, and that metadata gives 2.21.4; the tool reads both before any of liteparse's code
+  runs. Another release, one without metadata, a package from another folder than its metadata
+  names (a checkout on `PYTHONPATH` without metadata of its own, or an initialiser linked to the
+  distribution's) or an import that fails stops both commands (exit 2). The check does not show
+  that the metadata is an installed wheel's, nor that the files are the wheel's (no `RECORD` hash
+  is compared): a checkout earlier on `PYTHONPATH` that carries its own `liteparse` package beside
+  matching liteparse 2.21.4 metadata is imported like the installed release (a test shows it).
+- **Supported workflow:** one user runs the tool on their own account, with their own private
+  temporary directory (`TMPDIR`; the macOS default is a per-user folder only that user can open)
+  and their own model directory, which no other account writes and no other process changes while
+  a run is going. Two cases outside it are documented limits, not handled by the tool:
+  - Another writer changes the model directory between the tool's check and liteparse's own
+    listing of it. `pull` and the check of a package found missing have liteparse list the model
+    directory itself (a parse of an installed package lists its private copy instead), and
+    liteparse 2.21.4 reads `manifest.json` there without checking what it is (see the package
+    check below), so a FIFO put there in between would leave the run waiting.
+  - `TMPDIR` names a directory that other accounts can write and that has no sticky bit. The
+    private copy's folder is the user's own (mode 700), but such a parent lets another account
+    rename it and put its own folder in its place between the copy and the load, so OCR could run
+    on files nobody checked while the report says the pins matched.
 - **Output:** the report goes to stdout only, and diagnostics to stderr: a closed file descriptor 2
   is bound to the null device before anything runs, so nothing else (liteparse's runtime, argparse)
   takes it and diagnostics go nowhere (a stream the tool opens for it escapes what it cannot encode); a closed stdout is refused before anything runs, and a report
