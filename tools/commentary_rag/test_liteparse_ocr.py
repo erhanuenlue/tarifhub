@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import errno
 import hashlib
+import io
 import json
 import os
 import platform
@@ -1364,18 +1365,20 @@ class LiteParse:
 GERMAN = "Zuschlag für Überzeit, Größe"  # in Windows-1252, not in ASCII
 
 
-def command_line(
+def command_line(  # noqa: PLR0913 - one keyword per switch of the command line
     tmp_path: Path,
     text: str,
     encoding: str,
     *argv: str,
     closed: tuple[int, ...] = (),
     failing_stdout: str | None = None,
+    unbuffered: str | None = None,
 ) -> tuple[subprocess.CompletedProcess, bytes]:
     """Run the script as a command with stdout redirected into a file, and the descriptors in
     closed closed before it starts; return the process and the file's bytes. failing_stdout makes
     the report's write fail: "size-limit" caps any file the command writes at 300 bytes (as a full
-    disk would), "closed-pipe" sends stdout into a pipe whose reader is gone instead of the file."""
+    disk would), "closed-pipe" sends stdout into a pipe whose reader is gone instead of the file.
+    unbuffered gives the command an unbuffered stdout, by "-u" or by "PYTHONUNBUFFERED=1"."""
 
     def prepare() -> None:
         for fd in closed:
@@ -1397,13 +1400,16 @@ def command_line(
     env.update(
         PYTHONPATH=str(site), PYTHONIOENCODING=encoding, PYTHONDONTWRITEBYTECODE="1"
     )
+    if unbuffered == "PYTHONUNBUFFERED=1":
+        env["PYTHONUNBUFFERED"] = "1"
+    python = [sys.executable, "-u"] if unbuffered == "-u" else [sys.executable]
     report = tmp_path / "report.json"
     with report.open("wb") as sink:
         reader, writer = os.pipe() if failing_stdout == "closed-pipe" else (None, None)
         if reader is not None:
             os.close(reader)
         done = subprocess.run(
-            [sys.executable, str(SCRIPT), *argv],
+            [*python, str(SCRIPT), *argv],
             stdin=subprocess.DEVNULL,
             stdout=sink if writer is None else writer,
             stderr=subprocess.PIPE,
@@ -2432,3 +2438,82 @@ def test_a_report_that_cannot_be_written_in_full_exits_1_and_says_so(tmp_path, s
     assert "Traceback" not in err
     assert "Exception ignored" not in err
     assert len(raw) == (300 if sink == "size-limit" else 0)  # what reached the file
+
+
+# With an unbuffered stdout (python -u, PYTHONUNBUFFERED=1) the report goes out through the raw
+# file, whose write() is one system call: at a size limit (as on a full disk) the first call takes
+# what fits and reports no error. Such a report is refused all the same (exit 1, said on stderr,
+# part of it in the file), and an unbuffered stdout with room for the report gets all of it. The
+# closed pipe is a control: its first write already fails.
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the size limit is a POSIX resource limit")
+@pytest.mark.parametrize("sink", ["file", "size-limit", "closed-pipe"])
+@pytest.mark.parametrize("unbuffered", ["-u", "PYTHONUNBUFFERED=1"])
+def test_an_unbuffered_stdout_gets_the_whole_report_or_a_refusal(
+    tmp_path, unbuffered, sink
+) -> None:
+    argv = ("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none")
+    failing = None if sink == "file" else sink
+    done, raw = command_line(
+        tmp_path, "x" * 4000, "utf-8", *argv, failing_stdout=failing, unbuffered=unbuffered
+    )
+    err = done.stderr.decode("utf-8", "replace")
+    assert "Traceback" not in err
+    assert "Exception ignored" not in err
+    if sink == "file":
+        assert done.returncode == 0, err
+        assert json.loads(raw)["pages"][0]["text_items"][0]["text"] == "x" * 4000
+    else:
+        assert done.returncode == 1, err
+        assert "could not be written in full" in err
+        assert len(raw) == (300 if sink == "size-limit" else 0)  # what reached the file
+
+
+class PieceByPiece:
+    """A stdout whose binary layer takes at most ``piece`` bytes per write and, once ``room``
+    bytes are in (None: no limit), nothing more: a write then returns 0, as a raw file at its size
+    limit can. It has no file descriptor, so nothing redirects one."""
+
+    def __init__(self, piece: int, room: int | None) -> None:
+        self.piece, self.room = piece, room
+        self.taken = bytearray()
+        self.buffer = self
+
+    def write(self, data: bytes) -> int:
+        """Take up to ``piece`` bytes of ``data``, within the room left, and say how many."""
+        left = len(data) if self.room is None else self.room - len(self.taken)
+        chunk = bytes(data[: min(self.piece, left)])
+        self.taken += chunk
+        return len(chunk)
+
+    def flush(self) -> None:
+        """Nothing is held back."""
+
+    def fileno(self) -> int:
+        """There is none, as for a stream in memory."""
+        raise io.UnsupportedOperation("no file descriptor")
+
+
+# A write to stdout that takes fewer bytes than it was given is followed by the rest: a stdout that
+# takes the report in pieces gets all of it (exit 0), and one that stops taking bytes refuses the
+# run (exit 1, said on stderr).
+
+
+@pytest.mark.parametrize("room", [None, 300], ids=["all-in-pieces", "no-room-left"])
+def test_a_stdout_that_takes_part_of_a_write_gets_the_rest_or_a_refusal(
+    lib, tmp_path, capsys, monkeypatch, room
+) -> None:
+    stdout = PieceByPiece(100, room)
+    pdf = a_pdf(tmp_path)
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "stdout", stdout)
+        code = run("parse", "--pdf", pdf, "--pages", "3", "--ocr-backend", "none")
+    err = capsys.readouterr().err
+    if room is None:
+        assert code == 0, err
+        assert json.loads(bytes(stdout.taken))["pages"][0]["page"] == 3
+    else:
+        assert code == 1
+        assert "could not be written in full" in err
+        assert len(stdout.taken) == 300

@@ -154,7 +154,9 @@ ingestion PostgreSQL legs need network.
   `mkdir -p tools/commentary_rag/local && out=$(mktemp -d tools/commentary_rag/local/liteparse-XXXXXX) && ... > "$out/2021-07-01-p3-4.json"`;
   a refused run leaves that file empty and exits 1. A report that cannot be written in full (a
   full disk, a closed pipe) also exits 1 and says so on stderr, and the file then holds part of
-  it. The JSON holds every text item and layout
+  it; so does one with an unbuffered stdout (`python -u`, `PYTHONUNBUFFERED`), where one write
+  can take part of the report without an error: the tool writes the rest until it is taken or
+  refused. The JSON holds every text item and layout
   block (every field of liteparse's Python `LayoutBlock`: table header and rows with each cell's text,
   box and items, code and grid lines), each with its bounding box and 1-based source page; a
   `merged_table` block also carries `"structure_complete": false`, because liteparse 2.21.4's Python

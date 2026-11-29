@@ -165,8 +165,9 @@ observation on this set, not an accuracy figure.
 
   The folder steps are chained with the parse, so a failed `mkdir` or `mktemp` stops before the
   redirect; a refused run (after a failed `pull`, say) leaves that file empty and exits 1; a report that
-  cannot be written in full (a full disk, a closed pipe) also exits 1, says so on stderr and leaves
-  part of it in the file.
+  cannot be written in full (a full disk, a closed pipe), with a buffered or an unbuffered stdout
+  (`python -u`, `PYTHONUNBUFFERED`), also exits 1, says so on stderr and leaves part of it in the
+  file.
   `uv run --with` fetches liteparse when uv's cache lacks it, and `--offline` stops only uv's own
   fetches; a parse without network was observed under the network-denying sandbox
   (`sandbox-exec -p "(version 1)(allow default)(deny network*)" uv run --offline ...`), which no

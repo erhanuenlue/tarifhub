@@ -34,8 +34,9 @@ checkout that holds the git-ignored BAG PDFs (or name that checkout with ``--roo
 Each report goes into a new folder, so a repeat never overwrites an earlier one. The folder steps
 are chained with the parse, so a failed ``mkdir`` or ``mktemp`` stops before the redirect; a
 refused run (after a failed ``pull``, say) leaves its file empty and exits 1. A report that cannot
-be written in full (a full disk, a closed pipe) also exits 1 and says so on stderr; its file then
-holds part of the report.
+be written in full (a full disk, a closed pipe) also exits 1 and says so on stderr, with a buffered
+stdout or an unbuffered one (``python -u``, ``PYTHONUNBUFFERED``); its file then holds part of the
+report.
 
 ``uv run --with`` fetches liteparse when uv's cache lacks it, and ``uv --offline`` stops only uv's
 own fetches. A parse without network was observed under the network-denying sandbox
@@ -1163,8 +1164,7 @@ def main(argv: list[str] | None = None) -> int:
     data = text.encode("ascii") + b"\n"
     try:
         sys.stdout.flush()
-        sys.stdout.buffer.write(data)
-        sys.stdout.buffer.flush()
+        _write_all(sys.stdout.buffer, data)
     except OSError as exc:  # a full disk, a closed pipe: part of the report may have gone out
         _say(
             "liteparse_ocr: the report could not be written in full"
@@ -1173,6 +1173,25 @@ def main(argv: list[str] | None = None) -> int:
         _drop_stdout()
         return 1
     return 0
+
+
+def _write_all(stream: object, data: bytes) -> None:
+    """Write all of ``data`` to a binary stream, or raise OSError.
+
+    A buffered stdout takes it all or raises. An unbuffered one (``python -u``, ``PYTHONUNBUFFERED``)
+    is the raw file, whose write() is one system call and may take only part of it without an
+    error: at a size limit or on a full disk the first call takes what fits. So the rest follows
+    until it is taken or refused, and a write that takes nothing (0, or None when it would block)
+    is a failure too.
+    """
+
+    view = memoryview(data)
+    while view:
+        taken = stream.write(view)
+        if not taken:
+            raise OSError(f"stdout took {len(data) - len(view)} of its {len(data)} bytes")
+        view = view[taken:]
+    stream.flush()
 
 
 def _drop_stdout() -> None:
