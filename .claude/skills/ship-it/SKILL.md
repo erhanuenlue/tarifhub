@@ -10,7 +10,7 @@ This is TarifHub's release procedure, the repository file `.claude/skills/ship-i
 
 **Before acting on release authority** (commit, push, PR, merge), confirm that the loaded path is `.claude/skills/ship-it/SKILL.md` under the current Git root (`git rev-parse --show-toplevel`). When it is another file, or the loader cannot establish the source, read that repository file directly, follow it, and say that the direct-file fallback was used. Never substitute a global, bundled or plugin shipping procedure (Claude Code's `/ship` among them).
 
-Ship the current change. Commit, push, open a PR or merge only when Erhan has explicitly asked for that step in this session; without that request, stop after step 3 and leave the working tree as it is. The tools granted above only read: every shell command, edit, delegation and release step asks as usual.
+Ship the current change. Commit, push, open a PR or merge only when Erhan has explicitly asked for that step in this session; without that request, make no release write (steps 4 and 8), leave the working tree as it is and go from step 3 to the report (step 9). When the candidate is already the pushed head of a PR, steps 5 and 6 and the assessment in step 7 still apply first: they only read, so an independent review that applies, or that Erhan asked for, is not skipped. The tools granted above only read: every shell command, edit, delegation and release step asks as usual.
 
 Every gate below names one **candidate**: a commit, never a working tree, given by its full 40-character SHA. A gate passed on another commit does not count for it, and any change to the commit (a fix, a rebase, a new push) makes a new candidate on which every gate from step 2 on is passed again.
 
