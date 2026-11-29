@@ -2561,3 +2561,90 @@ def test_a_stderr_that_cannot_be_put_back_is_refused_on_the_stderr_the_run_start
     assert raw == b""
     assert err.count("stderr could not be put back after the parse") == 1, err
     assert "Traceback" not in err
+
+
+# A folder this run made that cannot be removed (a permission, a read-only file system) is named on
+# stderr, since it can hold the 72 MB model copy or a download, and the run keeps its exit status:
+# a parse or pull that succeeded still exits 0 with its report, a refused pull still exits 1. A
+# folder that goes leaves no such warning (the control). Root removes the entries of a read-only
+# folder, so these run as another user (as on the CI runner).
+
+AS_ROOT = hasattr(os, "geteuid") and os.geteuid() == 0
+
+
+@pytest.mark.skipif(AS_ROOT, reason="root removes the entries of a read-only folder")
+@pytest.mark.parametrize("locked", [False, True], ids=["removable", "locked"])
+def test_a_private_copy_that_cannot_be_removed_is_named_and_the_parse_still_succeeds(
+    lib, tmp_path, capsys, monkeypatch, locked
+) -> None:
+    (tmp_path / "tmp").mkdir()  # the system temporary directory of this test
+    monkeypatch.setattr(liteparse_ocr.tempfile, "tempdir", str(tmp_path / "tmp"))
+    lib.models.installed = [package(tmp_path)]
+    parse = lib.parser.parse
+    read_only = []
+
+    def parse_then_lock(self, data: bytes) -> SimpleNamespace:
+        result = parse(self, data)
+        if locked:  # a folder of the private copy whose entries cannot be removed
+            read_only.append(Path(os.environ["LITEPARSE_MODEL_DIR"]) / NANO / "runtime")
+            read_only[0].chmod(0o500)
+        return result
+
+    monkeypatch.setattr(lib.parser, "parse", parse_then_lock)
+    try:
+        code = nano(a_pdf(tmp_path), "--pages", "3")
+    finally:
+        for folder in read_only:
+            folder.chmod(0o700)
+    out, err = capsys.readouterr()
+    private = Path(lib.parse_dirs[0])
+    assert private.parent == tmp_path / "tmp"
+    assert code == 0, err
+    assert json.loads(out)["model"]["private_copy"] is True
+    assert private.exists() is locked
+    assert (f"{private} could not be removed" in err) is locked
+
+
+@pytest.mark.skipif(AS_ROOT, reason="root removes the entries of a read-only folder")
+@pytest.mark.parametrize("download", ["passes", "fails"])
+def test_a_staging_folder_that_cannot_be_removed_is_named_and_pull_keeps_its_exit_status(
+    lib, tmp_path, capsys, monkeypatch, download
+) -> None:
+    def fallback(base: Path) -> SimpleNamespace:
+        entry = package(tmp_path, base=base)
+        (Path(entry.path) / "runtime" / "libonnxruntime.dylib").write_bytes(b"fallbak")
+        return entry
+
+    passes = [lambda base: package(tmp_path, base=base)]
+    lib.models.on_pull = passes if download == "passes" else [fallback]
+    pull = lib.models.pull
+    read_only = []
+
+    def pull_and_leave_a_folder(spec: str, **options) -> str:
+        installed = pull(spec, **options)
+        partial = Path(os.environ["LITEPARSE_MODEL_DIR"]) / "partial"  # beside the package
+        partial.mkdir()
+        (partial / "download").write_bytes(b"left by the download")
+        partial.chmod(0o500)
+        read_only.append(partial)
+        return installed
+
+    monkeypatch.setattr(lib.models, "pull", pull_and_leave_a_folder)
+    try:
+        code = run("pull")
+    finally:
+        for folder in read_only:
+            folder.chmod(0o700)
+    out, err = capsys.readouterr()
+    stage = Path(lib.models.pulled_into[0])
+    assert stage.parent == tmp_path / "models"
+    assert stage.exists()
+    assert f"{stage} could not be removed" in err
+    if download == "passes":
+        assert code == 0, err
+        assert json.loads(out)["model"]["path"] == str(tmp_path / "models" / NANO)
+    else:
+        assert code == 1
+        assert out == ""
+        assert "the pull failed" in err
+        assert not (tmp_path / "models" / NANO).exists()

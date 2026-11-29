@@ -146,7 +146,8 @@ observation on this set, not an accuracy figure.
   parses, with either backend, it captures liteparse's native stderr in a temporary file and then
   passes it on to stderr, so a parse needs a writable temporary directory; with OCRia-nano-1 it
   also works from a private copy of the checked model package (about 72 MB), removed when the parse
-  ends. Both backends refuse a
+  ends (a copy, or a staging folder of `pull`, that cannot be removed is named on stderr, and the
+  exit status stays as it was). Both backends refuse a
   variable named `DYLD_*`, `LD_*`, `PDFIUM_*`, `ORT_*` or `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`),
   even empty. Only the OCRia-nano backend needs the model and its checks: macOS
   arm64, one absolute model directory, and a package matching the sixteen

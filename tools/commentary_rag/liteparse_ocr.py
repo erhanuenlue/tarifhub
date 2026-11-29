@@ -20,6 +20,8 @@ OCRia-nano-1, a parse also copies the checked model package (about 72 MB) into a
 ``pull`` downloads with ``HF_HOME`` naming an empty temporary directory and lets liteparse install
 the model files into a staging folder inside the model directory, resolved first to the folder the
 file system means (``.liteparse_ocr-pull-*``), removed when ``pull`` finishes or is refused.
+A folder of these that cannot be removed (a permission, a read-only file system) is named on
+stderr, and the run keeps its exit status.
 
 liteparse is not a dependency of this repository. Run the tool in an ephemeral environment, from a
 checkout that holds the git-ignored BAG PDFs (or name that checkout with ``--root``):
@@ -881,6 +883,26 @@ def parse_watching_stderr(parser: object, content: bytes) -> tuple[object, list[
     return result, [line for line in native.splitlines() if line.startswith("[ocr] ")]
 
 
+def _remove(folder: Path) -> None:
+    """Remove a folder this run made (the private model copy, a staging folder) as far as it goes,
+    and name it on stderr when it stays, since it can hold up to about 72 MB of model files.
+
+    The run keeps its exit status: a parse or pull that succeeded still exits 0 with its report,
+    which is complete (what stays takes disk space in the user's own folders), and a refused one
+    still exits 1.
+    """
+
+    try:
+        shutil.rmtree(folder)
+    except OSError as exc:
+        shutil.rmtree(folder, ignore_errors=True)  # whatever else can go
+        if os.path.lexists(folder):
+            _say(
+                f"liteparse_ocr: {folder} could not be removed ({exc.strerror or exc}); it can"
+                " hold up to about 72 MB of model files, remove it by hand"
+            )
+
+
 def parse(args: argparse.Namespace) -> dict:
     """Parse the requested pages with the requested backend, or refuse. On the OCRia-nano path
     liteparse lists and loads a private copy of the model package, made from the bytes that passed
@@ -899,7 +921,7 @@ def parse(args: argparse.Namespace) -> dict:
         return _parse(args, source, content, installed_model(folder, copy_to=private))
     finally:
         os.environ["LITEPARSE_MODEL_DIR"] = str(folder)
-        shutil.rmtree(private, ignore_errors=True)
+        _remove(private)
 
 
 def _parse(args: argparse.Namespace, source: dict, content: bytes, model: dict | None) -> dict:
@@ -1008,7 +1030,7 @@ def pull() -> dict:
         os.environ.update(
             {key: value for key, value in saved.items() if value is not None}
         )
-        shutil.rmtree(stage, ignore_errors=True)
+        _remove(stage)
     _say(f"installed {MODEL}@{MODEL_VERSION} into {package}")
     return {
         "tool": "liteparse_ocr",

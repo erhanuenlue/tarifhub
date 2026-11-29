@@ -184,7 +184,12 @@ ingestion PostgreSQL legs need network.
   parse ends; a process of the same account that changes that copy during the parse is not
   detected. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse
   install the model files into a staging folder inside the model directory (`.liteparse_ocr-pull-*`),
-  resolved first to the folder the file system means, removed when `pull` finishes or is refused. Temporary files of liteparse's own native code
+  resolved first to the folder the file system means, removed when `pull` finishes or is refused.
+  When the private copy or the staging folder cannot be removed (a permission, a read-only file
+  system), the tool removes what it can and names the folder on stderr, since it can hold up to
+  about 72 MB. The run keeps its exit status: a parse or `pull` that succeeded still exits 0 with
+  its report, which is complete (what stays only takes disk space in the user's own folders), and a
+  refused one still exits 1. Temporary files of liteparse's own native code
   are not checked here.
 - **Backend:** always named, `--ocr-backend ocria-nano` or `--ocr-backend none`; there is no default
   and no Tesseract choice, and a parser that resolves another backend is refused before it parses.
