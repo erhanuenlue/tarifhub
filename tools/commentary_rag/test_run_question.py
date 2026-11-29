@@ -225,8 +225,8 @@ def ledger(env) -> list[dict]:
 def outputs(env, *, tag: str = "2026-11-18", case: str = "Q1",
             condition: str = "agent") -> tuple[Path, Path]:
     """The public record and the local folder of one run: the agent's under the names of the
-    runs before conditions, another condition's with its name appended."""
-    name = f"{tag}-question-{case}" + ("" if condition == "agent" else f"-{condition}")
+    runs before conditions, another condition's with '+' and its name appended."""
+    name = f"{tag}-question-{case}" + ("" if condition == "agent" else f"+{condition}")
     return env["tmp"] / "results" / f"{name}.json", env["tmp"] / "local" / name
 
 
@@ -923,3 +923,25 @@ def test_fixed10_refuses_editions_holding_fewer_than_ten_passages_before_any_cou
     provider = live(env, monkeypatch, final(*LARGE_ANSWERED))
     assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition=None)) == 0
     assert len(provider.creates) == 1
+
+
+def test_the_outputs_of_fixed10_and_of_the_agent_never_share_a_name_whatever_the_case_ids(
+        isolated, monkeypatch):
+    # Q1 under fixed10 and Q1-fixed10 under the agent are two cells of two cases. The agent's
+    # names hold only what a tag and a case ID may hold; fixed10's add a '+', which neither may.
+    assert evidence_agent.CASE_ID.fullmatch("Q1-fixed10")  # a valid agent case ID
+    env = large(isolated)
+    live(env, monkeypatch, final(*LARGE_ANSWERED))
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition="fixed10")) == 0
+    kept = {p: digest for p, digest in written(env).items() if not p.startswith("books/")}
+    provider = live(env, monkeypatch, final(*LARGE_ANSWERED))
+
+    assert run_question.main(argv(env, "run", case="Q1-fixed10", editions=(JAN, JUL),
+                                  condition="agent")) == 0
+
+    assert len(provider.creates) == 1
+    assert {p: digest for p, digest in written(env).items() if p in kept} == kept
+    fixed10, agent = outputs(env, condition="fixed10"), outputs(env, case="Q1-fixed10")
+    assert all(path.exists() for path in (*fixed10, *agent))
+    assert set(fixed10).isdisjoint(agent)
+    assert evidence_agent.CASE_ID.fullmatch(fixed10[1].name.split("-question-", 1)[1]) is None

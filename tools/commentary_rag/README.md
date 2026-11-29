@@ -574,15 +574,16 @@ and is cooperative: a request already sent is not interrupted.
 Outputs, written only when the run reserved at least one call or may have (a reservation whose
 ledger write failed, reported as uncertain accounting); otherwise nothing of the cell is in the
 books, nothing is written, and the cell can be run again. The agent's outputs keep the names they
-had before conditions; `fixed10` appends `-fixed10`, so a case's two cells never share an output
-(an existing output is still refused, never overwritten):
+had before conditions; `fixed10` appends `+fixed10`, and as no tag or case ID may hold a `+`
+(`evidence_agent.CASE_ID`), no agent cell, whatever its case ID, can name a fixed10 output (an
+existing output is still refused, never overwritten):
 
-- `local/<tag>-question-<case>-fixed10/` (`fixed10`) or `local/<tag>-question-<case>/`
+- `local/<tag>-question-<case>+fixed10/` (`fixed10`) or `local/<tag>-question-<case>/`
   (`agent`), git-ignored: `requests/` and `responses/` (each call's raw request and response,
   saved by `run_case`), `answer.json` (an accepted answer) and `result.json` (question,
   condition, editions, statuses, answer, `CaseResult.record` and `CaseResult.local`: requests,
   responses, search arguments, errors).
-- `results/<tag>-question-<case>-fixed10.json` (`fixed10`) or
+- `results/<tag>-question-<case>+fixed10.json` (`fixed10`) or
   `results/<tag>-question-<case>.json` (`agent`): provenance (the condition, question by SHA-256,
   settings with the condition's calls, search tool and prompt hash, schema hash, corpus and
   tool-file hashes, the books, git head), the initial ranking by ID, score and hash, named keys

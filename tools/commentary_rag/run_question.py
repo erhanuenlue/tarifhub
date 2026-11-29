@@ -38,12 +38,13 @@ either condition, and nothing is retried or renamed.
 Outputs, only when the run reserved at least one call or may have (a reservation whose ledger
 write failed); otherwise nothing of the cell is in the books and nothing is written, so a
 refused retry publishes nothing. The agent's outputs keep the names they had before conditions;
-``fixed10`` appends ``-fixed10`` to them, so a case's two cells never share an output:
+``fixed10`` appends ``+fixed10`` to them, and as no tag or case ID may hold a ``+``
+(``evidence_agent.CASE_ID``), no agent cell can name a fixed10 output:
 
-- ``local/<tag>-question-<case>[-fixed10]/`` (git-ignored): the run's ``requests/`` and
+- ``local/<tag>-question-<case>[+fixed10]/`` (git-ignored): the run's ``requests/`` and
   ``responses/`` artifacts, ``answer.json`` (an accepted answer) and ``result.json`` (the
   question, the condition, the answer, ``CaseResult.record`` and ``CaseResult.local``);
-- ``results/<tag>-question-<case>[-fixed10].json``: provenance (the condition, question by
+- ``results/<tag>-question-<case>[+fixed10].json``: provenance (the condition, question by
   SHA-256, settings, corpus and tool hashes, books), the initial ranking by ID, named keys of
   ``CaseResult.record``, answer metadata (status, counts, cited IDs, hash; no claim text) and
   the separate execution, answer and accounting statuses.
@@ -249,9 +250,10 @@ def _invalid(args: argparse.Namespace) -> str | None:
 def _paths(tag: str, case_id: str, condition: str) -> dict[str, Path]:
     """The cell's public record and its local folder (the request and response artifacts, the
     accepted answer and the full result). The agent's keep the names of the runs before
-    conditions; another condition's name is appended, so one case's cells never share one."""
+    conditions; another condition's name follows a '+', which no tag or case ID may hold
+    (``evidence_agent.CASE_ID``), so no agent cell can name another condition's outputs."""
 
-    name = f"{tag}-question-{case_id}" + ("" if condition == "agent" else f"-{condition}")
+    name = f"{tag}-question-{case_id}" + ("" if condition == "agent" else f"+{condition}")
     return {"public": RESULTS / f"{name}.json", "local": LOCAL / name}
 
 
