@@ -16,6 +16,15 @@ rises with ``n``, so the dense order is the same and so is their reciprocal rank
 (page 2, sections 2.1 to 2.7) has 2, 6, 0, 4, 7, 1 and 5 occurrences: the July top 5 is 2.5, 2.2,
 2.7, 2.4, 2.1. January's one passage has 9, so it leads whenever January is selected.
 
+A second corpus (``LARGE``, built only by the tests that use it) is ranked the same way, with 15
+terms besides the place in every body: January (2.1 to 2.5) has 12, 10, 7, 4 and 1 occurrences,
+July (2.1 to 2.8) 11, 9, 8, 6, 5, 3, 2 and 0. A question on both editions has 13 passages to
+choose from, and its top 10 (12 down to 3 occurrences) takes passages of both. April (2.1 to 2.3:
+15, 14 and 13) is never selected; it would lead if the edition filter were dropped.
+
+The runner's condition is ``fixed10`` unless ``--condition agent`` is given. The tests written for
+the agent pass it explicitly (the default of ``argv``); the tests of the default leave it out.
+
     UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
         --project services/ingestion --frozen --extra ai --extra dev \\
         python -m pytest tools/commentary_rag -q
@@ -36,7 +45,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import corpus
 import evidence_agent
+import generation
+import retrieval
 import run_question
 from test_corpus import make_repo
 from test_evidence_agent import (Clock, Provider, _dearest, _fail_opening, _message, books, final,
@@ -54,6 +66,18 @@ JULY_SECTIONS = [("2.1", "Alpha", 2), ("2.2", "Beta", 6), ("2.3", "Gamma", 0),
                  ("2.7", "Eta", 5)]
 JUL_TOP5 = [f"{JUL}/p2/s{s}/1" for s in ("2.5", "2.2", "2.7", "2.4", "2.1")]
 BOTH_TOP5 = [f"{JAN}/p2/s2.1/1", *JUL_TOP5[:4]]
+APR = "2026-04-01"
+# The second corpus, by edition: section, title, occurrences of "Pauschale"
+LARGE = {
+    JAN: [("2.1", "Alpha", 12), ("2.2", "Beta", 10), ("2.3", "Gamma", 7), ("2.4", "Delta", 4),
+          ("2.5", "Epsilon", 1)],
+    APR: [("2.1", "Zeta", 15), ("2.2", "Eta", 14), ("2.3", "Theta", 13)],
+    JUL: [("2.1", "Iota", 11), ("2.2", "Kappa", 9), ("2.3", "Lambda", 8), ("2.4", "Omega", 6),
+          ("2.5", "Sigma", 5), ("2.6", "Tau", 3), ("2.7", "Rho", 2), ("2.8", "Phi", 0)],
+}
+LARGE_TOP10 = [f"{edition}/p2/s{section}/1" for edition, section in (
+    (JAN, "2.1"), (JUL, "2.1"), (JAN, "2.2"), (JUL, "2.2"), (JUL, "2.3"), (JAN, "2.3"),
+    (JUL, "2.4"), (JUL, "2.5"), (JAN, "2.4"), (JUL, "2.6"))]
 
 
 def _body(hits: int, place: str) -> str:
@@ -68,6 +92,29 @@ def _pages() -> dict[str, list[list[str]]]:
     january = [["Kommentar zu den Änderungen", "per 1. Januar 2026"],
                ["2.1 Position 2001.00 Theta", _body(9, PLACES[7]), "Seite 2 von 2"]]
     return {JUL: july, JAN: january}
+
+
+def _large_pages() -> dict[str, list[list[str]]]:
+    """The second corpus: one title page and one page of sections per edition, every passage
+    the same number of terms, every place once. A body takes two lines: a longer line would run
+    off the page, where ``pdftotext`` does not read it."""
+    places = iter(PLACES + ["Olten", "Sitten", "Thun", "Uster", "Zug", "Wil", "Visp", "Baden"])
+    months = {JAN: "Januar", APR: "April", JUL: "Juli"}
+    pages = {}
+    for prefix, (edition, sections) in enumerate(LARGE.items(), start=1):
+        lines = []
+        for section, title, hits in sections:
+            words = ["Pauschale"] * hits + ["Analyse"] * (15 - hits) + [next(places)]
+            lines += [f"{section} Position {prefix}00{section[-1]}.00 {title}",
+                      " ".join(words[:8]), " ".join(words[8:])]
+        pages[edition] = [["Kommentar zu den Änderungen", f"per 1. {months[edition]} 2026"],
+                          [*lines, "Seite 2 von 2"]]
+    return pages
+
+
+def large(env) -> dict:
+    """The test's environment with the second corpus as its manifest (under ``repo/``)."""
+    return {**env, "manifest": make_repo(env["tmp"] / "repo" / "large", _large_pages())}
 
 
 class StandInE5:
@@ -131,11 +178,14 @@ def isolated(tmp_path, monkeypatch):
 
 
 def argv(env, step: str, *, case: str = "Q1", editions=(JUL,),  # noqa: PLR0913 - keyword-only
-         question: str = QUESTION, tag: str = "2026-11-18", budget: str = "600") -> list[str]:
-    """The command line of one invocation, every argument given explicitly."""
+         question: str = QUESTION, tag: str = "2026-11-18", budget: str = "600",
+         condition: str | None = "agent") -> list[str]:
+    """The command line of one invocation, every argument given explicitly; a ``condition`` of
+    None leaves ``--condition`` out, so the runner's default applies."""
     return [step, "--case-id", case, "--question", question, "--tag", tag,
             "--time-budget-s", budget, "--manifest", str(env["manifest"]),
-            *(a for e in editions for a in ("--edition", e))]
+            *(a for e in editions for a in ("--edition", e)),
+            *(("--condition", condition) if condition is not None else ())]
 
 
 def written(env) -> dict[str, str]:
@@ -170,9 +220,11 @@ def ledger(env) -> list[dict]:
     return [json.loads(line) for line in path.read_text("utf-8").splitlines()]
 
 
-def outputs(env, *, tag: str = "2026-11-18", case: str = "Q1") -> tuple[Path, Path]:
-    """The public record and the local folder of one run."""
-    name = f"{tag}-question-{case}"
+def outputs(env, *, tag: str = "2026-11-18", case: str = "Q1",
+            condition: str = "agent") -> tuple[Path, Path]:
+    """The public record and the local folder of one run: the agent's under the names of the
+    runs before conditions, another condition's with its name appended."""
+    name = f"{tag}-question-{case}" + ("" if condition == "agent" else f"-{condition}")
     return env["tmp"] / "results" / f"{name}.json", env["tmp"] / "local" / name
 
 
@@ -208,6 +260,11 @@ def test_run_answers_from_the_fresh_top_five_keeps_the_answer_local_and_publishe
                                 "accounting": "priced"}
     assert [p["passage_id"] for p in record["initial_retrieval"]["passages"]] == JUL_TOP5
     assert record["agent"]["cited"] == [JUL_TOP5[0]]
+    configuration = record["run"]["configuration"]
+    assert (record["run"]["condition"], configuration["generation_calls"],
+            configuration["search_tool"]) == ("agent", 3, True)
+    assert configuration["system_prompt_sha256"] == hashlib.sha256(
+        body["system"].encode("utf-8")).hexdigest()  # the Phase 2 prompt and the instruction
     assert QUESTION not in public.read_text("utf-8")  # the question is published by hash only
     assert [(e["event"], e.get("attempt")) for e in ledger(isolated)] == [
         ("baseline", None), ("reserve", "Q1-agent-call1"), ("settle", "Q1-agent-call1")]
@@ -216,17 +273,19 @@ def test_run_answers_from_the_fresh_top_five_keeps_the_answer_local_and_publishe
         0, "answered", "priced")
 
 
+@pytest.mark.parametrize("condition", ["fixed10", "agent"])
 def test_a_case_in_the_books_is_never_sent_again_whatever_the_output_tag(
-        isolated, monkeypatch, capsys):
+        isolated, monkeypatch, capsys, condition):
     live(isolated, monkeypatch, final(*ANSWERED))
-    assert run_question.main(argv(isolated, "run")) == 0
+    assert run_question.main(argv(isolated, "run", condition=condition)) == 0
     before = written(isolated)
     capsys.readouterr()
     again = live(isolated, monkeypatch, final(*ANSWERED))
 
-    code = run_question.main(argv(isolated, "run", tag="2026-11-19"))
+    code = run_question.main(argv(isolated, "run", tag="2026-11-19", condition=condition))
 
-    # The case ID is the accounting identity: a new tag names new files, not a new case.
+    # The case ID under its condition is the accounting identity: a new tag names new files,
+    # not a new cell, so nothing is counted, sent, booked or written.
     assert code == 3
     assert (again.counts, again.creates) == ([], [])
     assert written(isolated) == before  # the refused rerun keeps and publishes nothing
@@ -235,24 +294,25 @@ def test_a_case_in_the_books_is_never_sent_again_whatever_the_output_tag(
         {"outcome": "refused", "detail": "already_run"}, 3)
 
 
+@pytest.mark.parametrize("condition", ["fixed10", "agent"])
 @pytest.mark.parametrize("step", ["prepare", "run"])
 @pytest.mark.parametrize("existing", ["public", "local", "local_file"])
 def test_existing_outputs_are_refused_before_the_model_loads_or_anything_is_sent(
-        isolated, monkeypatch, step, existing):
-    public, local = outputs(isolated)
+        isolated, monkeypatch, step, existing, condition):
+    public, local = outputs(isolated, condition=condition)
     if existing == "public":
         public.parent.mkdir(parents=True)
         public.write_text("recorded\n", encoding="utf-8")
     elif existing == "local":  # an earlier run's request and response artifacts
         (local / "requests").mkdir(parents=True)
-        (local / "requests" / "Q1-agent-call1.json").write_text("{}", encoding="utf-8")
+        (local / "requests" / f"Q1-{condition}-call1.json").write_text("{}", encoding="utf-8")
     else:  # a file where the run's local folder would go
         local.parent.mkdir(parents=True)
         local.write_text("not a folder", encoding="utf-8")
     before = written(isolated)
     provider = live(isolated, monkeypatch, final(*ANSWERED))
 
-    code = run_question.main(argv(isolated, step))
+    code = run_question.main(argv(isolated, step, condition=condition))
 
     assert code == 3
     assert (isolated["loads"], provider.counts, provider.creates) == ([], [], [])
@@ -273,6 +333,7 @@ def exit_code(argv_: list[str]) -> int:
     {"case": "../Q1"}, {"case": "Q/1"}, {"case": ".Q1"}, {"case": ""},
     {"tag": "../2026-11-18"}, {"tag": "2026/11/18"},
     {"editions": (JUL, JUL)}, {"editions": ("2026-7-1",)}, {"editions": ("Juli",)},
+    {"condition": "fixed5"}, {"condition": "coverage"},  # conditions this runner does not run
 ], ids=lambda change: "-".join(f"{k}={v}" for k, v in change.items()))
 def test_invalid_input_is_refused_before_the_model_loads_or_anything_is_sent(
         isolated, monkeypatch, change):
@@ -318,6 +379,8 @@ def test_help_loads_counts_sends_and_writes_nothing(isolated, capsys):
     assert code == 0
     shown = capsys.readouterr().out
     assert "prepare" in shown and "run" in shown and "exit codes" in shown
+    assert "--condition {fixed10,agent}" in shown
+    assert "fixed10 (the default)" in " ".join(shown.split())
     assert (isolated["loads"], written(isolated)) == ([], {})
 
 
@@ -590,3 +653,165 @@ def test_an_unavailable_e5_model_is_refused_before_any_request_or_reservation(
                                      if boundary == "model_files_missing" else [])
     assert (provider.counts, provider.creates) == ([], [])  # nothing counted or sent
     assert written(isolated) == {}  # no ledger, no reservation, no output
+
+
+def test_by_default_a_run_sends_the_prepared_top_ten_once_without_any_tool(
+        isolated, monkeypatch, capsys):
+    env = large(isolated)
+    # The ranking a retriever of the test's own makes from the same corpus and question, over
+    # the requested editions only. They hold more than ten passages, and April, not requested,
+    # would lead without the filter.
+    own = StandInE5()
+    built = corpus.build_corpus(env["manifest"], token_budget=run_question.TOKEN_BUDGET,
+                                count_passage_tokens=lambda text: own.count(text, "passage"),
+                                model_limit=own.limit)
+    retriever = retrieval.Retriever(built.passages, own.embedder)
+    ranked = retriever.rank(QUESTION, method=run_question.METHOD, editions=[JAN, JUL])
+    assert len(ranked) == 13
+    assert {hit.passage_id.split("/")[0] for hit in retriever.rank(
+        QUESTION, method=run_question.METHOD, editions=[JAN, APR, JUL])[:3]} == {APR}
+    top10 = [(hit.passage_id, hit.score) for hit in ranked[:10]]
+    assert [pid for pid, _ in top10] == LARGE_TOP10
+
+    assert run_question.main(argv(env, "prepare", editions=(JAN, JUL), condition=None)) == 0
+
+    shown = json.loads(capsys.readouterr().out)
+    assert [(p["passage_id"], p["score"]) for p in shown["initial_retrieval"]["passages"]] == top10
+    assert (shown["condition"], shown["initial_retrieval"]["k"]) == ("fixed10", 10)
+    assert written(env) == {}  # prepared: no output, no ledger
+    provider = live(env, monkeypatch, final(("Die Pauschale Alpha gilt.", [LARGE_TOP10[0]])),
+                    final(*ANSWERED))  # a second reply, never asked for
+
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL), condition=None)) == 0
+
+    (count,), (body,) = provider.counts, provider.creates
+    assert len(provider.replies) == 1
+    assert sent_passages(count) == sent_passages(body) == LARGE_TOP10  # those 10, in that order
+    assert all("tools" not in sent and "tool_choice" not in sent for sent in (count, body))
+    assert body["system"] == generation.SYSTEM_PROMPT  # the Phase 2 request as it is
+    assert isolated["e5"].queries == [QUESTION, QUESTION]  # each step ranked once; no search
+    assert [(e["event"], e.get("attempt"), e.get("condition")) for e in ledger(env)] == [
+        ("baseline", None, None), ("reserve", "Q1-fixed10-call1", "fixed10"),
+        ("settle", "Q1-fixed10-call1", "fixed10")]
+    public, local = outputs(env, condition="fixed10")
+    record = json.loads(public.read_text("utf-8"))
+    assert (record["run"]["condition"], record["agent"]["condition"]) == ("fixed10", "fixed10")
+    assert (record["agent"]["generation_calls"], record["agent"]["searches"]) == (1, [])
+    assert [p["passage_id"] for p in record["initial_retrieval"]["passages"]] == LARGE_TOP10
+    configuration = record["run"]["configuration"]
+    assert (configuration["generation_calls"], configuration["search_tool"]) == (1, False)
+    assert configuration["system_prompt_sha256"] == hashlib.sha256(
+        body["system"].encode("utf-8")).hexdigest()
+    assert (local / "answer.json").exists()
+    assert not any(path.exists() for path in outputs(env))  # the agent's names stay free
+
+
+def test_the_agent_on_request_starts_from_the_top_five_of_the_same_ranking(
+        isolated, monkeypatch, capsys):
+    env = large(isolated)
+
+    assert run_question.main(argv(env, "prepare", editions=(JAN, JUL))) == 0  # --condition agent
+
+    shown = json.loads(capsys.readouterr().out)
+    assert [p["passage_id"] for p in shown["initial_retrieval"]["passages"]] == LARGE_TOP10[:5]
+    assert (shown["condition"], shown["initial_retrieval"]["k"]) == ("agent", 5)
+    provider = live(env, monkeypatch, final(("Die Pauschale Alpha gilt.", [LARGE_TOP10[0]])))
+
+    assert run_question.main(argv(env, "run", editions=(JAN, JUL))) == 0
+
+    (body,) = provider.creates
+    assert sent_passages(body) == LARGE_TOP10[:5]
+    assert [tool["name"] for tool in body["tools"]] == [evidence_agent.TOOL_NAME]
+    assert body["tool_choice"]["type"] == "auto"  # a search was on offer
+    assert [e["attempt"] for e in ledger(env) if e["event"] == "reserve"] == ["Q1-agent-call1"]
+    public, _ = outputs(env)
+    assert json.loads(public.read_text("utf-8"))["run"]["condition"] == "agent"
+
+
+@pytest.mark.parametrize("order", [("agent", "fixed10"), ("fixed10", "agent")],
+                         ids=["agent_then_fixed10", "fixed10_then_agent"])
+def test_one_case_runs_once_under_each_condition_each_cell_with_its_own_outputs(
+        isolated, monkeypatch, order):
+    # The identity in the books is the case and its condition. Both runs ask the same question
+    # over the same editions, so the second is a cell of its own and runs, under the same tag.
+    first, second = order
+    live(isolated, monkeypatch, final(*ANSWERED))
+    assert run_question.main(argv(isolated, "run", condition=first)) == 0
+    kept = {p: digest for p, digest in written(isolated).items() if not p.startswith("books/")}
+    assert kept
+    provider = live(isolated, monkeypatch, final(*ANSWERED))
+
+    assert run_question.main(argv(isolated, "run", condition=second)) == 0
+
+    assert len(provider.creates) == 1
+    assert {p: digest for p, digest in written(isolated).items() if p in kept} == kept
+    assert [(e["event"], e.get("attempt")) for e in ledger(isolated)] == [
+        ("baseline", None), ("reserve", f"Q1-{first}-call1"), ("settle", f"Q1-{first}-call1"),
+        ("reserve", f"Q1-{second}-call1"), ("settle", f"Q1-{second}-call1")]
+    for condition in order:
+        public, local = outputs(isolated, condition=condition)
+        assert json.loads(public.read_text("utf-8"))["run"]["condition"] == condition
+        assert (local / "answer.json").exists()
+
+
+@pytest.mark.parametrize("change", [{"question": "Welche Pauschale gilt ab Juli?"},
+                                    {"editions": (JAN, JUL)}],
+                         ids=["another_question", "other_editions"])
+@pytest.mark.parametrize(("booked", "again"), [
+    ("agent", "agent"), ("agent", "fixed10"), ("fixed10", "fixed10"), ("fixed10", "agent")])
+def test_a_case_id_asked_something_else_is_refused_under_any_condition(  # noqa: PLR0913 - parameters
+        isolated, monkeypatch, capsys, booked, again, change):
+    live(isolated, monkeypatch, final(*ANSWERED))
+    assert run_question.main(argv(isolated, "run", condition=booked)) == 0
+    before = written(isolated)
+    capsys.readouterr()
+    provider = live(isolated, monkeypatch, final(*ANSWERED))
+
+    code = run_question.main(argv(isolated, "run", tag="2026-11-19", condition=again, **change))
+
+    # One case ID names one question over one edition selection, whatever the condition.
+    assert code == 3
+    assert (provider.counts, provider.creates) == ([], [])
+    assert written(isolated) == before  # nothing new in the books, no output
+    assert json.loads(capsys.readouterr().out)["execution"] == {
+        "outcome": "refused", "detail": "case_redefined"}
+
+
+def legacy_cell(case_id: str) -> list[dict]:
+    """The active ledger's pin for this test's stand-in history (nothing committed) and one
+    agent call of ``case_id`` from before conditions existed: no condition, question or
+    editions, the call ID ``<case>-call1``, kept at its reservation of 0.5 USD."""
+    attempt, at = f"{case_id}-call1", "2026-11-20T00:00:00+00:00"
+    return [
+        {"event": "baseline", "ledger": evidence_agent.HISTORICAL_LEDGER,
+         "sha256": evidence_agent.HISTORICAL_SHA256, "committed_usd": 0.0, "budget_usd": 100.0,
+         "at": at},
+        {"event": "reserve", "attempt": attempt, "case": case_id, "call": 1,
+         "request_sha256": "0" * 64, "counted_input_tokens": 1500, "reserved_usd": 0.5, "at": at},
+        {"event": "settle", "attempt": attempt, "case": case_id, "sent": True, "cost_usd": 0.5,
+         "cost_basis": "reservation_retained", "above_reservation": False, "usage": None,
+         "response_sha256": None, "at": at}]
+
+
+def test_reservations_written_before_conditions_still_read_as_the_agents(
+        isolated, monkeypatch, capsys):
+    ledger_file = isolated["tmp"] / "books" / evidence_agent.ACTIVE_LEDGER
+    ledger_file.write_text("".join(json.dumps(e) + "\n" for e in legacy_cell("L1")), "utf-8")
+    old = ledger_file.read_text("utf-8")
+    provider = live(isolated, monkeypatch, final(*ANSWERED))
+
+    # A case booked before conditions existed is the agent's: never sent again as the agent.
+    assert run_question.main(argv(isolated, "run", case="L1")) == 3
+
+    assert (provider.counts, provider.creates) == ([], [])
+    assert ledger_file.read_text("utf-8") == old
+    assert json.loads(capsys.readouterr().out)["execution"] == {
+        "outcome": "refused", "detail": "already_run"}
+    live(isolated, monkeypatch, final(*ANSWERED))
+
+    # The books read as they are: another case runs beside the old lines, by default.
+    assert run_question.main(argv(isolated, "run", condition=None)) == 0
+
+    assert ledger_file.read_text("utf-8").startswith(old)
+    assert [(e["event"], e.get("attempt"), e.get("condition")) for e in ledger(isolated)][3:] == [
+        ("reserve", "Q1-fixed10-call1", "fixed10"), ("settle", "Q1-fixed10-call1", "fixed10")]

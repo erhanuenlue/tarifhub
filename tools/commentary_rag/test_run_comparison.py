@@ -577,6 +577,8 @@ def test_a_cell_the_one_question_runner_booked_is_the_same_cell_in_the_compariso
                 str(isolated["manifest"]),
                 "--edition",
                 JUL,
+                "--condition",
+                "agent",
             ]
         )
         == 0
@@ -896,6 +898,8 @@ def test_a_case_whose_booked_cells_were_asked_something_else_is_refused_before_t
                 str(isolated["manifest"]),
                 "--edition",
                 JUL,
+                "--condition",
+                "agent",
             ]
         )
         == 0
@@ -1077,6 +1081,8 @@ def test_a_case_whose_booked_cells_cover_other_editions_is_refused_before_the_mo
                 str(isolated["manifest"]),
                 "--edition",
                 JUL,
+                "--condition",
+                "agent",
             ]
         )
         == 0
