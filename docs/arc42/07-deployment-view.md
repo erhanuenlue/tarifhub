@@ -94,6 +94,47 @@ everything on the Compose network, where the ingestion **review API** takes host
 the console reaches its backends container-to-container (`http://serving:8000`,
 `http://ingestion:8000`). There the host-port choice is only a developer-convenience detail.
 
+### Loopback binding and local credentials
+
+Both Compose files publish every port on `127.0.0.1` only, in every profile, both MinIO ports
+and the demo stubs included (the verification overlay already did). The console and the
+services answer without a login by design ([ADR-013](../adr/013-demo-scope.md)), so the local
+stacks are reachable from the developer's machine but not from its network. Inside the
+containers the servers still listen on all interfaces, as the container network needs; the
+host-side publish decides the exposure. `http://127.0.0.1:<port>` and `localhost` both work
+(clients fall back from `::1` to `127.0.0.1`).
+
+The local credentials are configured once, as five variables with the same names in both files
+and the overlays. The Compose files hold no credential:
+
+| Variable | Used by | Required |
+|---|---|---|
+| `TARIFHUB_PG_USER`, `TARIFHUB_PG_DB` | `db`, its healthcheck, every container `TARIFHUB_DB_URL` | no, default `tarifhub` |
+| `TARIFHUB_PG_PASSWORD` | `db`, every container `TARIFHUB_DB_URL` | yes |
+| `TARIFHUB_MINIO_ROOT_USER` | `minio` | no, default `tarifhub` |
+| `TARIFHUB_MINIO_ROOT_PASSWORD` | `minio` | yes, at least 8 characters |
+
+An unset password stops `docker compose config` and `up` with a message instead of falling back,
+and because Compose interpolates every service, inactive profiles included, every command on a
+file needs both passwords. Each container URL is built from the parts
+(`postgresql://<user>:<password>@db:5432/<db>`), so the password must be URL-safe, and the host's
+own `TARIFHUB_DB_URL` (the `localhost` form for host-run tools) is never passed into a container.
+The serving image bakes no database URL: Compose and the Helm chart (which composes the URL from
+its `db` Secret) always set it. The values live in the developer's shell or `.env`; Compose reads
+the `.env` next to the first `-f` file (so `deploy/` for `deploy/docker-compose.yml`) or an
+explicit `--env-file`, and the verification overlay takes fresh throwaway values from the shell.
+Postgres applies the password only when it initialises an empty data volume.
+
+Container-to-host access is unchanged on Docker Desktop for Mac, where it was measured: from a
+root-file app container, `host.docker.internal` reaches the in-Compose serving and Postgres
+published on `127.0.0.1`, and a host-run serving started by `scripts/run_serving.sh`. On Linux
+Docker Engine (not measured here), `host-gateway` resolves to the bridge address, on which a port
+published on `127.0.0.1` does not listen: there, set `SERVING_BASE_URL=http://serving:8000` when
+serving runs in the same Compose project. The captures quoted below (Evidence 2 and the 2026-06-19
+run) predate this change and still show `0.0.0.0`; the
+[compose loopback smoke (2026-11-29)](../evidence/2026-11-29-compose-loopback-smoke.md) records
+the new binding per port, the credential wiring and a review round trip through the console.
+
 ## Evidence 1: every sub-system image builds in CI
 
 The `images` job (`.github/workflows/ci.yml`, on pull requests and on `main`, after `python` +

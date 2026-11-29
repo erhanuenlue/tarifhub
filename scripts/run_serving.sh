@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 #
 # Run the tarifhub serving service (FastAPI) in dev mode with live reload on :8000.
-# Offline by default (SQLite). For Postgres+pgvector (enables semantic search):
-#   docker compose up -d db && export TARIFHUB_DB_URL=postgresql://tarifhub:tarifhub@localhost:5432/tarifhub
+# Offline by default (SQLite). For Postgres+pgvector (enables semantic search), with the
+# credential variables set as in the docker-compose.yml header (both passwords required):
+#   docker compose up -d db
+#   export TARIFHUB_DB_URL="postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD}@localhost:5432/${TARIFHUB_PG_DB:-tarifhub}"
 #
 set -euo pipefail
 
