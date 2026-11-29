@@ -110,8 +110,10 @@ the key was opened. B, C and D each solved 18 of 19 cases; T3 is the only
 assessable decision threshold that distinguished C from D. T1, T2, T3 and T5 are met, T4 and R1
 are not assessable in this run, R2 is met: the primary outcome is not established, reported as
 exploratory, and the frozen reference outcome keeps the fixed top 10 as the default for a
-single-call answer. That is the study's recommendation, not a code change: the Phase 2 pipeline
-(`run_generation.py`, Generation above) still sends the top 5, as ADR-025 specifies. Erhan closed
+single-call answer. That is the study's recommendation; the one-question runner
+(`run_question.py`, below) now follows it as its default condition, `fixed10`, while the Phase 2
+pipeline (`run_generation.py`, Generation above) still sends the top 5, as ADR-025 specifies.
+Erhan closed
 Phase 4 for this case set on
 2026-11-29: ADR-027 stays proposed, and no further runs or budget go to D. Aggregates only; the
 rating tallies, the search-measure counts and the case-level results stay local. Details under
@@ -503,8 +505,10 @@ ADR-026 from the top 5 (C). Both steps take the question, a stable case ID, an e
 selection, a finite time budget and the condition, and check their form before anything is
 loaded (a case ID and a tag are plain names, editions are distinct `YYYY-MM-DD` dates, the time
 budget is a finite number of seconds above 0, the condition is `fixed10` or `agent`); that the
-corpus has each edition is checked once it is built. They refuse outputs an earlier run left
-under the same tag and condition, build the hash-verified corpus with
+corpus has each edition is checked once it is built. Before the key or the model is touched,
+they refuse outputs an earlier run left under the same tag and condition, a frozen Phase 4 case
+(by its ID or its question) and a case whose cells in the books recorded no question (both
+below). They build the hash-verified corpus with
 the cached e5 model (the runner forces Hugging Face offline mode: a missing model or package or
 the 16-dimensional stub is refused, nothing is downloaded), refuse a question longer than the
 model's 512-token input instead of truncating it, and rank the question afresh: hybrid, the
@@ -555,10 +559,12 @@ any of them. The case ID and the condition are the identity in the books (the co
 C for the same case ID are the same cells): a cell already in the active ledger is refused
 whatever `--tag` says, a case ID can run once under each condition, a case booked before with
 another question or editions is refused under either condition (`case_redefined`), and nothing is
-retried or renamed automatically. A reservation written before conditions existed (the D1 run)
-is the agent's; it recorded no question, so the books cannot compare a later `fixed10` run under
-that case ID with it (`run_comparison.py` refuses such a case as unverifiable, this runner does
-not). The time budget starts when `run_case` starts (after the corpus and the model are loaded)
+retried or renamed automatically. A case whose cells in the books recorded no question (booked
+before conditions existed, as the D1 run was) is refused under either condition before the key
+or the model is touched, as `run_comparison.py` refuses it (unverifiable): the books could not
+tell whether a new cell asks the same question. A frozen Phase 4 case, by its ID or its question,
+is refused there too: only `run_comparison.py --design phase4` books it, in Phase 4's own books.
+The time budget starts when `run_case` starts (after the corpus and the model are loaded)
 and is cooperative: a request already sent is not interrupted.
 
 Outputs, written only when the run reserved at least one call or may have (a reservation whose
@@ -593,7 +599,7 @@ answer, not a correct one: its claims need human review against the cited passag
 | 7 | persistence: the agent or the runner could not write the ledger or an output |
 | 5 | spending stop: a call cost more than its reservation; an answer is still kept locally |
 | 6 | accounting uncertain: a sent call could not be priced (its reservation stays committed, as for every timeout and error response) or its settlement is not confirmed |
-| 3 | refused: by the runner before any provider work (existing outputs, no key, model, package or corpus unavailable) or by the agent's books (lock, cell already run, case asked another question or editions, damaged or changed books, admission, input over the cap) |
+| 3 | refused: by the runner before any provider work (existing outputs, a frozen Phase 4 case, a case whose booked cells recorded no question, books that cannot be read, no key, model, package or corpus unavailable) or by the agent's books (lock, cell already run, case asked another question or editions, damaged or changed books, admission, input over the cap) |
 | 4 | not answered: invalid answer, cut-off generation, protocol or provider error, deadline |
 | 0 | a structurally accepted answer or abstention (`answered`, `partial` or `insufficient_evidence`), persisted, every call priced within its reservation; it does not establish answer quality |
 | 2 | invalid input, nothing counted or sent: the arguments are checked before anything loads; an edition the corpus lacks and a question over the model's input are found once the corpus and the model are loaded |
