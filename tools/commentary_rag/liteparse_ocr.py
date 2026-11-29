@@ -62,8 +62,8 @@ so is a malformed ``editions`` section beside a valid ``sources`` section (with 
 valid, the PDF comes from ``sources``). Both backends refuse any variable named ``DYLD_*``,
 ``LD_*``, ``PDFIUM_*``, ``ORT_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), even empty,
 before liteparse is imported.
-The OCRia-nano path also refuses another platform than macOS arm64 and an empty or relative
-``LITEPARSE_MODEL_DIR``. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
+The OCRia-nano path also refuses another platform than macOS arm64, an empty or relative
+``LITEPARSE_MODEL_DIR`` and a model directory with a ``..`` component. It then uses one absolute model directory (``LITEPARSE_MODEL_DIR``, else
 ``$HOME/.cache/liteparse/models``), whose package is checked before liteparse is asked: a folder (not a
 link to one) holding only folders and regular files, exactly the sixteen files pinned below, each read only when its size
 matches its pin and then matching its SHA-256. A parse has liteparse list (and, when it
@@ -560,7 +560,9 @@ def check_runtime_environment() -> Path:
     model directory of this run.
 
     Refused (after check_variables): another platform than the pins cover; an empty or relative
-    LITEPARSE_MODEL_DIR. Without it, the folder is liteparse's default under an absolute HOME.
+    LITEPARSE_MODEL_DIR; a model directory with a ``..`` component, since pull would make the folder
+    before it and leave it behind, and one name must mean one folder for both commands. Without
+    LITEPARSE_MODEL_DIR, the folder is liteparse's default under an absolute HOME.
     Written back to LITEPARSE_MODEL_DIR, the folder is the one liteparse then lists (a parse then
     points it at its private copy).
     """
@@ -586,6 +588,11 @@ def check_runtime_environment() -> Path:
                 " LITEPARSE_MODEL_DIR to an absolute folder"
             )
         folder = Path(home) / ".cache" / "liteparse" / "models"
+    if ".." in folder.parts:
+        raise Refused(
+            f"the model directory {folder} has a '..' component: pull would make the folder"
+            " before it and leave it behind; name the folder without '..'"
+        )
     os.environ["LITEPARSE_MODEL_DIR"] = str(folder)  # liteparse reads this very folder
     return folder
 
@@ -1004,17 +1011,18 @@ def pull() -> dict:
     What could not be verified afterwards (a variable, the platform, the model directory) is
     refused before anything is downloaded. An installed package is checked and left in place:
     liteparse's pull removes it before it moves the new one in, and a fallback runtime it may
-    download would fail the pins. The model directory is first made through the name as given, so
-    that the file system follows each link and ``..`` in it as a later parse with that name does
-    (a name it cannot follow is refused before anything is downloaded), and then resolved to that
+    download would fail the pins. The model directory (a name without ``..``, see
+    check_runtime_environment) is made through the name as given, so that the file system follows
+    each link in it as a later parse with that name does (a name it cannot follow, such as a file
+    where a folder must be, is refused before anything is downloaded), and then resolved to that
     folder: the staging folder is made, pulled into, checked, moved from and removed there, and
     the report names it.
     """
 
     check_variables()
     named = check_runtime_environment()
-    # tempfile names the staging folder with ".." collapsed, which after a link is another folder
-    # than the one it made: so the folder is made through the name, then resolved once it exists.
+    # made through the name, so that the file system follows each link in it, then resolved to the
+    # folder it made: the staging folder and the report use that one folder
     try:
         named.mkdir(parents=True, exist_ok=True)
         folder = Path(os.path.realpath(named, strict=True))

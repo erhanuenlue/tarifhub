@@ -2332,10 +2332,9 @@ def test_an_ordinary_table_is_not_marked(lib, tmp_path, capsys) -> None:
     assert [[c["text"] for c in row] for row in reported["rows"]] == [["1234.56", ""]]
 
 
-# pull resolves the model directory to the folder the file system means before it creates
-# anything: an absolute LITEPARSE_MODEL_DIR with a link followed by ".." is accepted, and the
-# staging folder is made, pulled into, moved from and removed in that one physical folder, never
-# in the folder the name reads as.
+# pull resolves the model directory to the folder the file system means: with a link in its
+# name, the staging folder is made, pulled into, moved from and removed in that one physical
+# folder, and the report names that folder, not the name.
 
 
 def test_pull_stages_and_cleans_up_in_the_physical_model_directory(
@@ -2343,13 +2342,11 @@ def test_pull_stages_and_cleans_up_in_the_physical_model_directory(
 ) -> None:
     (tmp_path / "real" / "deep").mkdir(parents=True)
     (tmp_path / "link").symlink_to(tmp_path / "real" / "deep")
-    physical = tmp_path / "real" / "models"
-    # the file system reads this as real/models; the name, collapsed, reads as tmp_path/models
-    monkeypatch.setenv("LITEPARSE_MODEL_DIR", f"{tmp_path}/link/../models")
+    physical = tmp_path / "real" / "deep" / "models"  # what the file system reads link/models as
+    monkeypatch.setenv("LITEPARSE_MODEL_DIR", f"{tmp_path}/link/models")
     lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
     assert run("pull") == 0
     assert [entry.name for entry in physical.iterdir()] == [NANO]  # no staging folder left
-    assert not (tmp_path / "models").exists()  # nothing where the name reads
     assert Path(lib.models.pulled_into[0]).parent == physical
     model = json.loads(capsys.readouterr().out)["model"]
     assert (model["directory"], model["path"]) == (str(physical), str(physical / NANO))
@@ -2357,10 +2354,10 @@ def test_pull_stages_and_cleans_up_in_the_physical_model_directory(
 
 # pull installs where parse looks: for every accepted spelling of LITEPARSE_MODEL_DIR, a parse with
 # the same variable finds the package pull installed, and a spelling the file system cannot follow
-# (a regular file before "..") is refused before anything is downloaded.
+# (a regular file where a folder must be) is refused before anything is downloaded.
 
 
-@pytest.mark.parametrize("spelling", ["link/../models", "missing/../models"])
+@pytest.mark.parametrize("spelling", ["link/models", "missing/models"])
 def test_a_parse_finds_the_package_pull_installed_under_the_same_spelling(
     lib, tmp_path, capsys, monkeypatch, spelling
 ) -> None:
@@ -2380,14 +2377,14 @@ def test_pull_refuses_a_model_directory_the_file_system_cannot_follow(
     lib, tmp_path, capsys, monkeypatch
 ) -> None:
     (tmp_path / "file").write_bytes(b"not a folder")
-    monkeypatch.setenv("LITEPARSE_MODEL_DIR", f"{tmp_path}/file/../models")
+    monkeypatch.setenv("LITEPARSE_MODEL_DIR", f"{tmp_path}/file/models")
     lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
     assert run("pull") == 1
     assert lib.models.pulled == []
     out, err = capsys.readouterr()
     assert out == ""
     assert "nothing was downloaded" in err
-    assert not (tmp_path / "models").exists()
+    assert [entry.name for entry in tmp_path.iterdir()] == ["file"]  # nothing was made
 
 
 # The package folder itself must be a folder in the model directory, not a link to one elsewhere:
@@ -2720,3 +2717,31 @@ def test_importing_liteparse_writes_no_bytecode_into_its_environment(tmp_path) -
     assert done.returncode == 0, done.stderr
     assert json.loads(raw)["pages"]
     assert list((tmp_path / "site").rglob("__pycache__")) == []
+
+
+# A model directory named with a ".." component is refused on both commands before anything is
+# made or asked: pull would make the folder before the ".." (a missing one here) and leave it
+# behind, and a parse must not find, through a link followed by "..", what pull would refuse.
+
+
+@pytest.mark.parametrize("command", ["pull", "parse"])
+def test_a_model_directory_named_with_dot_dot_is_refused_before_anything_is_made(
+    lib, tmp_path, capsys, monkeypatch, command
+) -> None:
+    (tmp_path / "real" / "deep").mkdir(parents=True)
+    (tmp_path / "link").symlink_to(tmp_path / "real" / "deep")
+    if command == "pull":  # a missing folder before ".."
+        monkeypatch.setenv("LITEPARSE_MODEL_DIR", f"{tmp_path}/missing/../models")
+        lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
+        code = run("pull")
+    else:  # a package installed where a link followed by ".." leads
+        lib.models.installed = [package(tmp_path, base=tmp_path / "real" / "models")]
+        monkeypatch.setenv("LITEPARSE_MODEL_DIR", f"{tmp_path}/link/../models")
+        code = nano(a_pdf(tmp_path), "--pages", "3")
+    out, err = capsys.readouterr()
+    assert code == 1, err
+    assert out == ""
+    assert "'..'" in err
+    assert (lib.models.pulled, lib.built) == ([], [])
+    assert not (tmp_path / "missing").exists()
+    assert not (tmp_path / "models").exists()

@@ -236,7 +236,10 @@ ingestion PostgreSQL legs need network.
 - **OCRia-nano-1, before a parser exists:** another platform than macOS arm64 is refused, before a
   missing model is mentioned. The tool then resolves one absolute model directory,
   `LITEPARSE_MODEL_DIR` (refused when empty or relative) or else `$HOME/.cache/liteparse/models`
-  (refused without an absolute `HOME`), and writes it back to `LITEPARSE_MODEL_DIR`, so that
+  (refused without an absolute `HOME`); a model directory with a `..` component is refused on both
+  commands, since `pull` would make the folder before the `..` and leave it behind, and one name
+  must mean one folder for `pull` and `parse`. The tool writes the folder back to
+  `LITEPARSE_MODEL_DIR`, so that
   liteparse lists that folder (a parse then points it at the private copy described under Temporary
   files); a package liteparse lists elsewhere is
   refused. The package must be ocria-nano 1.0.0 with exactly the sixteen pinned files, each matching
@@ -259,9 +262,9 @@ ingestion PostgreSQL legs need network.
   Microsoft's GitHub release, which the pins (the NuGet build) refuse (read in its `models.rs` at
   `python-v2.21.4`, not run). Otherwise `pull` runs liteparse's pull into a staging folder
   inside the one absolute model directory, which it first makes through the name as given (so the
-  file system follows each link and `..` in it as a later parse with that name does; a name it
-  cannot follow, such as a file before `..`, is refused before anything is downloaded) and then
-  resolves to that folder, so that the staging folder is made, used and removed in one folder, the
+  file system follows each link in it as a later parse with that name does; a name it cannot
+  follow, such as a regular file where a folder must be, is refused before anything is
+  downloaded) and then resolves to that folder, so that the staging folder is made, used and removed in one folder, the
   one the report names, without `HF_TOKEN` and with `HF_HOME` naming an empty
   directory, checks the sixteen pins there and only then moves the package into place, so a download
   the pins refuse (that fallback runtime, say) never reaches the model directory. While downloading, liteparse checks the model files and the
