@@ -215,7 +215,9 @@ ingestion PostgreSQL legs need network.
   system), the tool removes what it can and names the folder on stderr, since it can hold up to
   about 72 MB. The run keeps its exit status: a parse or `pull` that succeeded still exits 0 with
   its report, which is complete (what stays only takes disk space in the user's own folders), and a
-  refused one still exits 1. Temporary files of liteparse's own native code
+  refused one still exits 1. Importing liteparse writes no bytecode (`sys.dont_write_bytecode` is
+  set before the import), so a first run leaves no `__pycache__` in the environment `uv run --with`
+  made for it. Temporary files of liteparse's own native code
   are not checked here.
 - **Backend:** always named, `--ocr-backend ocria-nano` or `--ocr-backend none`; there is no default
   and no Tesseract choice, and a parser that resolves another backend is refused before it parses.

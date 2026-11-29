@@ -24,7 +24,9 @@ removes it when the parse ends.
 the model files into a staging folder inside the model directory, resolved first to the folder the
 file system means (``.liteparse_ocr-pull-*``), removed when ``pull`` finishes or is refused.
 A folder of these that cannot be removed (a permission, a read-only file system) is named on
-stderr, and the run keeps its exit status.
+stderr, and the run keeps its exit status. Importing liteparse writes no bytecode
+(``sys.dont_write_bytecode`` is set first), so no ``__pycache__`` lands in the environment it is
+installed in.
 
 liteparse is not a dependency of this repository. Run the tool in an ephemeral environment, from a
 checkout that holds the git-ignored BAG PDFs (or name that checkout with ``--root``):
@@ -1159,6 +1161,9 @@ def _load_liteparse() -> str | None:
         return _wrong_release(f"{dist.version} from outside its distribution ({spec.origin})")
     if dist.version != PIN:
         return _wrong_release(dist.version)
+    # importing writes no bytecode into the environment liteparse is installed in, outside this
+    # run's report, model and temporary folders; it stays off for the rest of the run
+    sys.dont_write_bytecode = True
     try:
         from liteparse import LiteParse, ParseError, models  # noqa: PLC0415 - only once checked
     except Exception as exc:  # noqa: BLE001 - an import that fails in any way leaves no liteparse

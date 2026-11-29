@@ -1375,6 +1375,7 @@ def command_line(  # noqa: PLR0913 - one keyword per switch of the command line
     unbuffered: str | None = None,
     stand_in: str = "",
     before: Path | None = None,
+    default_bytecode: bool = False,
 ) -> tuple[subprocess.CompletedProcess, bytes]:
     """Run the script as a command with stdout redirected into a file, and the descriptors in
     closed closed before it starts; return the process and the file's bytes. failing_stdout makes
@@ -1382,7 +1383,8 @@ def command_line(  # noqa: PLR0913 - one keyword per switch of the command line
     disk would), "closed-pipe" sends stdout into a pipe whose reader is gone instead of the file.
     unbuffered gives the command an unbuffered stdout, by "-u" or by "PYTHONUNBUFFERED=1";
     stand_in is code added at the end of the stand-in liteparse; before is a folder put ahead of
-    the stand-in's on PYTHONPATH."""
+    the stand-in's on PYTHONPATH; default_bytecode leaves PYTHONDONTWRITEBYTECODE unset, so that
+    Python's own default (write bytecode) holds."""
 
     def prepare() -> None:
         for fd in closed:
@@ -1402,11 +1404,9 @@ def command_line(  # noqa: PLR0913 - one keyword per switch of the command line
     checked = ("PYTHON", "DYLD_", "LD_", "PDFIUM_", "LITEPARSE_", "ORT_")  # the tool refuses all but
     env = {k: v for k, v in os.environ.items() if not k.startswith(checked)}  # PYTHON*
     search = [str(site)] if before is None else [str(before), str(site)]
-    env.update(
-        PYTHONPATH=os.pathsep.join(search),
-        PYTHONIOENCODING=encoding,
-        PYTHONDONTWRITEBYTECODE="1",
-    )
+    env.update(PYTHONPATH=os.pathsep.join(search), PYTHONIOENCODING=encoding)
+    if not default_bytecode:
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
     if unbuffered == "PYTHONUNBUFFERED=1":
         env["PYTHONUNBUFFERED"] = "1"
     python = [sys.executable, "-u"] if unbuffered == "-u" else [sys.executable]
@@ -1965,6 +1965,8 @@ def without_liteparse(monkeypatch, *paths: Path) -> None:
     monkeypatch.delitem(sys.modules, "liteparse", raising=False)
     monkeypatch.setattr(liteparse_ocr, "LiteParse", None)
     monkeypatch.setattr(liteparse_ocr, "models", None)
+    # the loader turns bytecode writing off for the rest of a run; this test process gets it back
+    monkeypatch.setattr(sys, "dont_write_bytecode", sys.dont_write_bytecode)
 
 
 def test_a_shadowing_checkout_without_metadata_of_its_own_is_refused_before_it_is_imported(
@@ -2704,3 +2706,17 @@ def test_every_parse_report_says_what_zero_ocr_items_cannot_show(
     report = json.loads(capsys.readouterr().out)
     assert [page["ocr_items"] for page in report["pages"]] == [0]
     assert report["ocr_items_note"] == ZERO_OCR_ITEMS
+
+
+# Importing liteparse writes no bytecode: on a first run Python would otherwise write __pycache__
+# files into the environment liteparse is installed in (uv's, for the documented command), outside
+# the run's report, model and temporary folders. Checked at the command line with Python's own
+# default, PYTHONDONTWRITEBYTECODE unset.
+
+
+def test_importing_liteparse_writes_no_bytecode_into_its_environment(tmp_path) -> None:
+    argv = ("parse", "--pdf", a_pdf(tmp_path), "--ocr-backend", "none")
+    done, raw = command_line(tmp_path, "Text", "utf-8", *argv, default_bytecode=True)
+    assert done.returncode == 0, done.stderr
+    assert json.loads(raw)["pages"]
+    assert list((tmp_path / "site").rglob("__pycache__")) == []
