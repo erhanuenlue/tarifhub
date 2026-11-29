@@ -97,6 +97,27 @@ every cell's cost, and one run per cell establishes no repeatable cost differenc
 On E1, C alone covered both required claims. One run per cell, six cases, one reviewer: an
 observation on this set, not an accuracy figure.
 
+**Phase 4, live repetition 1 and blinded review (run and ratings 2026-11-29):** one authorised
+invocation of `run_comparison.py run --design phase4` on the 19 frozen cases with the code of
+`main` at `09821ec`, 600 s per cell (public record
+[`results/2026-11-29-phase4-r1-comparison.json`](results/2026-11-29-phase4-r1-comparison.json),
+books [`results/phase4-ledger.jsonl`](results/phase4-ledger.jsonl)). 19 of 19 cases and 57 of 57
+cells answered; 76 calls (B 19, C 30, D 27), each settled from usage within its reservation;
+USD 11.77676 calculated of the USD 40 limit, nothing outstanding. Codex pre-rated the blinded
+packet (neutral IDs, verbatim answers, the frozen parts and the cited passages; no key, no results
+by condition), Erhan checked and confirmed every line, and the ratings were fixed by SHA-256 before
+the key was opened. B, C and D each solved 18 of 19 cases; T3 is the only
+assessable decision threshold that distinguished C from D. T1, T2, T3 and T5 are met, T4 and R1
+are not assessable in this run, R2 is met: the primary outcome is not established, reported as
+exploratory, and the frozen reference outcome keeps the fixed top 10 as the default for a
+single-call answer. That is the study's recommendation, not a code change: the Phase 2 pipeline
+(`run_generation.py`, Generation above) still sends the top 5, as ADR-025 specifies. Erhan closed
+Phase 4 for this case set on
+2026-11-29: ADR-027 stays proposed, and no further runs or budget go to D. Aggregates only; the
+rating tallies, the search-measure counts and the case-level results stay local. Details under
+"Phase 4" below and in
+[arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation).
+
 ## Files
 
 - `corpus.py`: manifest, hash-verified bytes, `pdftotext` on stdin, page-bounded passages. Each
@@ -168,13 +189,13 @@ observation on this set, not an accuracy figure.
   `record` (IDs, ranks, scores, hashes, counts, outcome) and a `local` part with the raw
   arguments and error text; the tool result carries passage text and stays local too. Only the
   agent loop below calls it: in the tests against a mocked provider, and live for the one search
-  of the D1 run (2026-11-20) and the one search of each of the comparison's six agent cells
-  (2026-11-21).
+  of the D1 run (2026-11-20), the one search of each of the comparison's six agent cells
+  (2026-11-21) and at most one search per C and D cell of Phase 4 repetition 1 (2026-11-29).
 - `test_evidence_search.py`: offline tests of the search on a synthetic two-edition corpus with
   hand-worked rankings, the real retriever and a stand-in e5 embedder.
 - `evidence_agent.py`: the evidence-seeking agent's loop for one question, tested offline and run
-  live in two invocations (**live provider contract verified only in part**, by the D1 run and
-  the comparison above; its callers are `run_question.py` and `run_comparison.py`). `run_case(task, *, client, retriever,
+  live in three invocations (**live provider contract verified only in part**, by the D1 run, the
+  Phase 3 comparison and Phase 4 repetition 1 above; its callers are `run_question.py` and `run_comparison.py`). `run_case(task, *, client, retriever,
   passages, clock, budget_s, spending, condition="agent")` runs one question under one condition
   of `CONDITIONS` (fixed in code, chosen by name): `fixed5` and `fixed10` send the Phase 2
   request itself with at most 5 or 10 passages, once, without any tool, admitted at one call's
@@ -312,6 +333,12 @@ observation on this set, not an accuracy figure.
   the public summary of the blinded review by case and condition (method, unblinding checks,
   limitations, every rating count, retrieval figures, what the agent's searches added, paired
   verdicts, costs and the books; no neutral ID, note, question, answer or passage text).
+- [`results/phase4-ledger.jsonl`](results/phase4-ledger.jsonl) (Phase 4's books: the pin with its
+  limit and time budget, then repetition 1's 76 reservations and 76 usage settlements) and
+  [`results/2026-11-29-phase4-r1-comparison.json`](results/2026-11-29-phase4-r1-comparison.json)
+  (repetition 1's public record: provenance, questions by SHA-256, per cell its statuses, calls,
+  usage, costs and search and coverage codes and counts; no question, passage ID, answer, query or
+  provider text), each as the runner wrote it on 2026-11-29.
 - `local/` (git-ignored): contexts with passage text (`2026-11-14-contexts.json`), raw requests
   and responses and the run result (`2026-11-15-generation/`), the human-review sheet as generated
   (`2026-11-15-review-sheet.md`, ratings empty, kept unchanged), Erhan's approved review
@@ -717,7 +744,7 @@ keeps the outputs of the cells before it; estimates count only cells whose every
 from usage. They do not show real model behaviour, real token counts or costs, or which condition
 answers better.
 
-## Phase 4: the coverage decision (condition D), frozen and offline
+## Phase 4: the coverage decision (condition D), frozen, then run live once
 
 Variant 1 of Phase 4 extends the agent ([ADR-027](../../docs/adr/027-coverage-decision.md),
 proposed; [evidence](../../docs/evidence/2026-11-25-phase4-coverage-decision-offline.md)). D (`coverage`) is C with an explicit coverage decision: in the
@@ -883,6 +910,36 @@ while a Phase 3 invocation loaded, a Phase 4 invocation under its tag was refuse
 invocation, interrupted before its first cell, gave its claim back); a replay failure in C of one
 case and in D of another each stopped the run with the cell recorded as run, its search kept, and
 two restarts completed the repetition with no call sent twice ([evidence](../../docs/evidence/2026-11-26-phase4-repetition-books-offline.md#8-the-fixes-of-2026-11-27)).
+
+**Live repetition 1 (2026-11-29), on Erhan's authorisation (cap USD 40):** before it ran, the code
+was `main` at `09821ec` with a clean tree, every file and source-document hash of the freeze record
+held (among them the runner input, the private cases, both rubrics, the condition contract and both
+commentary PDFs; its code hashes describe the code at the freeze, `8aacf99`, not the run's
+`09821ec`), the Phase 2 and 3 books matched the freeze, no
+Phase 4 ledger or run folder existed, and the offline `plan` showed 57 cells and USD 40 of
+headroom. From the repository root, with the key from the root `.env` through uv and the workspace
+header off as in the earlier live runs (the machine was kept awake with `caffeinate`):
+
+```bash
+HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  env ANTHROPIC_WORKSPACE_ID= uv run --project services/ingestion --frozen --offline \
+  --extra ai --extra dev --env-file .env \
+  python tools/commentary_rag/run_comparison.py run --design phase4 \
+  --cases tools/commentary_rag/local/2026-11-25-phase4-freeze/runner/cases.json \
+  --time-budget-s 600 --tag 2026-11-29-phase4-r1
+```
+
+One invocation ran all 57 cells in the frozen order, exit 0, in 65 min 18 s (the comparison
+runner's recorded interval, `started_at` 12:25:46 to `finished_at` 13:31:04 UTC in the public record): every case admitted in
+turn, 76 calls each counted, reserved, sent and settled from usage within its reservation, every
+one returned by `claude-opus-5-5`; USD 11.77676 committed, nothing retained, released or open; no
+cell aborted; every C and D cell made at most two calls and one search, and all 27 of D's coverage
+checks passed. The scorer found the repetition complete with no trace anomaly. Both outputs are
+committed (`676c7d3`), so the ledger in Git is the source to restore a lost working copy from. The
+blinded review and its outcome are summarised at the top of this README and in
+[arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation);
+the review packet, the blinding key, the ratings and the case-level scoring stay local. No further
+Phase 4 run is authorised.
 
 ## Tracing one synthetic run in a local Phoenix
 
