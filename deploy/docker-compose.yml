@@ -17,14 +17,29 @@
 # Local only: every published port binds to 127.0.0.1 (http://127.0.0.1:<port> or
 # localhost), never to the host's other interfaces. The console and the services answer
 # without a login by design (ADR-013), so the stack is not published on the network.
+#
+# Local credentials, configured once (names only; the values live in the shell, in the .env
+# of the Compose project directory, which is deploy/ when this is the first -f file, or in
+# an explicit --env-file; never in this file):
+#   TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD, TARIFHUB_PG_DB         (Postgres)
+#   TARIFHUB_MINIO_ROOT_USER, TARIFHUB_MINIO_ROOT_PASSWORD          (MinIO, objects profile)
+# The two passwords are required: Compose interpolates every service, inactive profiles
+# included, so any command on this file stops with a message while one is unset. The user
+# and database names default to tarifhub. The db service, its healthcheck and every
+# container's TARIFHUB_DB_URL use these variables (the URL is built once from the parts,
+# below), so choose a URL-safe password, for example `openssl rand -hex 16`. Postgres
+# applies the password only when it initialises an empty data volume; MinIO needs a
+# password of at least 8 characters.
+x-tarifhub-db-url: &tarifhub-db-url postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}@db:5432/${TARIFHUB_PG_DB:-tarifhub}
+
 services:
   db:
     image: pgvector/pgvector:pg16
     container_name: tarifhub-db
     environment:
-      POSTGRES_USER: tarifhub
-      POSTGRES_PASSWORD: tarifhub
-      POSTGRES_DB: tarifhub
+      POSTGRES_USER: ${TARIFHUB_PG_USER:-tarifhub}
+      POSTGRES_PASSWORD: ${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}
+      POSTGRES_DB: ${TARIFHUB_PG_DB:-tarifhub}
     ports: ["127.0.0.1:5432:5432"]
     volumes:
       - tarifhub-pgdata:/var/lib/postgresql/data
@@ -33,7 +48,9 @@ services:
       - ../db/schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
       - ../db/migrations/001_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tarifhub"]
+      # The container's own POSTGRES_USER and POSTGRES_DB, set from the variables above
+      # ($$ defers the expansion to the container's shell).
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -52,7 +69,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      TARIFHUB_DB_URL: postgresql://tarifhub:tarifhub@db:5432/tarifhub
+      TARIFHUB_DB_URL: *tarifhub-db-url
       TARIFHUB_REVIEW_THRESHOLD: "0.85"
       TARIFHUB_EMBEDDINGS: stub
     ports: ["127.0.0.1:8000:8000"]
@@ -81,6 +98,9 @@ services:
       # Override INGEST_BATCH_DB_URL to target the shared Postgres, which requires the e5
       # (1024-dim) embedder (TARIFHUB_EMBEDDINGS=e5, ai extra): its vector(1024) column rejects
       # the 16-dim stub. This is the same offline/online split as the rest of the stack.
+      # The default carries no credential; a Postgres override is a whole URL that you compose
+      # from the same TARIFHUB_PG_* values (example in deploy/docker-compose.e5.yml), and the
+      # verification overlay builds its Postgres batch URL from the parts itself.
       TARIFHUB_DB_URL: ${INGEST_BATCH_DB_URL:-sqlite:////data/tarifhub.db}
       TARIFHUB_REVIEW_THRESHOLD: "0.85"
       TARIFHUB_EMBEDDINGS: ${INGEST_BATCH_EMBEDDINGS:-stub}
@@ -97,7 +117,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      TARIFHUB_DB_URL: postgresql://tarifhub:tarifhub@db:5432/tarifhub
+      TARIFHUB_DB_URL: *tarifhub-db-url
     ports: ["127.0.0.1:8001:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
@@ -135,8 +155,8 @@ services:
     profiles: [objects]
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: tarifhub
-      MINIO_ROOT_PASSWORD: tarifhub-dev
+      MINIO_ROOT_USER: ${TARIFHUB_MINIO_ROOT_USER:-tarifhub}
+      MINIO_ROOT_PASSWORD: ${TARIFHUB_MINIO_ROOT_PASSWORD:?set it in the shell or an env file, at least 8 characters (see the header of deploy/docker-compose.yml)}
     ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
     volumes:
       - tarifhub-minio:/data
