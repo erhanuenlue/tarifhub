@@ -20,6 +20,7 @@ import platform
 import subprocess
 import sys
 import unicodedata
+from collections.abc import MutableMapping
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -603,17 +604,52 @@ def test_pull_is_the_one_command_that_downloads_and_it_pins_the_model_version(
     assert (model["name"], model["version"]) == (NANO, "1.0.0")
 
 
-def test_pull_sends_no_hugging_face_token_and_leaves_the_environment_as_it_was(
+class WatchedEnvironment(MutableMapping):
+    """os.environ as the tool sees it, counting each read of HF_TOKEN's value: ``in`` reads it too,
+    as on os.environ, and a key that is gone reads nothing."""
+
+    def __init__(self, real: MutableMapping) -> None:
+        self.real = real
+        self.token_reads = 0
+
+    def __getitem__(self, key: str) -> str:
+        value = self.real[key]
+        if key == "HF_TOKEN":
+            self.token_reads += 1
+        return value
+
+    def __setitem__(self, key: str, value: str) -> None:
+        self.real[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.real[key]
+
+    def __iter__(self) -> object:
+        return iter(self.real)
+
+    def __len__(self) -> int:
+        return len(self.real)
+
+
+# pull removes HF_TOKEN without reading its value and does not put it back (the variable is this
+# process's own copy, which ends with it); HF_HOME names an empty directory during the pull and is
+# put back afterwards.
+
+
+def test_pull_drops_hf_token_without_reading_it_and_puts_back_only_hf_home(
     lib, tmp_path, monkeypatch
 ) -> None:
     monkeypatch.setenv("HF_TOKEN", "synthetic-token")
     monkeypatch.setenv("HF_HOME", str(tmp_path / "hf-home-with-a-stored-token"))
+    watched = WatchedEnvironment(os.environ)
+    monkeypatch.setattr(liteparse_ocr.os, "environ", watched)
     lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
     assert run("pull") == 0
+    assert watched.token_reads == 0  # its value was never read
     # during the pull: no token variable, and HF_HOME names an empty directory
     assert lib.models.credentials == [(None, True, [])]
-    assert os.environ["HF_TOKEN"] == "synthetic-token"
-    assert os.environ["HF_HOME"] == str(tmp_path / "hf-home-with-a-stored-token")
+    assert "HF_TOKEN" not in watched.real  # not put back
+    assert watched.real["HF_HOME"] == str(tmp_path / "hf-home-with-a-stored-token")
 
 
 def test_a_parse_error_is_refused_with_the_librarys_message(

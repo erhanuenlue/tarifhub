@@ -269,8 +269,9 @@ ingestion PostgreSQL legs need network.
   file system follows each link in it as a later parse with that name does; a name it cannot
   follow, such as a regular file where a folder must be, is refused before anything is
   downloaded) and then resolves to that folder, so that the staging folder is made, used and removed in one folder, the
-  one the report names, without `HF_TOKEN` and with `HF_HOME` naming an empty
-  directory, checks the sixteen pins there and only then moves the package into place, so a download
+  one the report names, without `HF_TOKEN` (removed from the tool's own environment without its
+  value being read, and not put back) and with `HF_HOME` naming an empty directory (put back
+  afterwards), checks the sixteen pins there and only then moves the package into place, so a download
   the pins refuse (that fallback runtime, say) never reaches the model directory. While downloading, liteparse checks the model files and the
   ONNX Runtime against pins built into its release. The offline tests replace liteparse's pull with
   a stand-in that records the call and writes fixture files, so the transfer, what it sends and liteparse's own checks

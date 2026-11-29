@@ -75,7 +75,8 @@ captured during the parse) refuses the run, and so do pages the request did not 
 get; the parser is always handed ``max_pages``. ``--ocr-backend none`` needs no model. ``pull``
 refuses the platform, variable and directory cases before it calls liteparse's
 pull, calls it for ``ocria-nano@1.0.0`` with a staging folder inside the model directory set as
-liteparse's, no ``HF_TOKEN`` and ``HF_HOME`` naming an empty directory, and moves the package into
+liteparse's, ``HF_TOKEN`` removed unread (and not put back) and ``HF_HOME`` naming an empty
+directory, and moves the package into
 place only after its pins pass there (a refused download leaves no staging or package folder
 behind); an occupied
 package folder is checked instead and left in place, without that call. A PDF or manifest that is
@@ -124,7 +125,7 @@ import stat
 import sys
 import tempfile
 import unicodedata
-from contextlib import nullcontext
+from contextlib import nullcontext, suppress
 from importlib import metadata
 from pathlib import Path
 
@@ -1027,7 +1028,9 @@ def pull() -> dict:
     check the installed files against the pins.
 
     The model repository is public. liteparse would send HF_TOKEN, or the token stored under
-    HF_HOME, so the pull runs without the first and with the second naming an empty directory.
+    HF_HOME, so the pull runs without the first (removed from this process's environment without
+    its value being read, and not put back: the process ends with it) and with the second naming an
+    empty directory (put back afterwards).
     What could not be verified afterwards (a variable, the platform, the model directory) is
     refused before anything is downloaded. An installed package is checked and left in place:
     liteparse's pull removes it before it moves the new one in, and a fallback runtime it may
@@ -1068,7 +1071,9 @@ def pull() -> dict:
         stage = Path(tempfile.mkdtemp(prefix=".liteparse_ocr-pull-", dir=folder))
     except OSError as exc:
         raise Refused(f"{folder}: {exc.strerror}; nothing was downloaded") from exc
-    saved = {key: os.environ.pop(key, None) for key in ("HF_TOKEN", "HF_HOME")}
+    with suppress(KeyError):  # removed unread, and not put back
+        del os.environ["HF_TOKEN"]
+    home = os.environ.pop("HF_HOME", None)
     try:
         with tempfile.TemporaryDirectory(dir=_temporary_folder()) as empty:
             os.environ["HF_HOME"] = empty
@@ -1083,9 +1088,8 @@ def pull() -> dict:
     finally:
         os.environ["LITEPARSE_MODEL_DIR"] = str(folder)
         os.environ.pop("HF_HOME", None)
-        os.environ.update(
-            {key: value for key, value in saved.items() if value is not None}
-        )
+        if home is not None:
+            os.environ["HF_HOME"] = home
         _remove(stage)
     _say(f"installed {MODEL}@{MODEL_VERSION} into {package}")
     return {
