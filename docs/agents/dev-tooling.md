@@ -219,7 +219,12 @@ ingestion PostgreSQL legs need network.
   system), the tool removes what it can and names the folder on stderr, since it can hold up to
   about 72 MB. The run keeps its exit status: a parse or `pull` that succeeded still exits 0 with
   its report, which is complete (what stays only takes disk space in the user's own folders), and a
-  refused one still exits 1. Importing liteparse writes no bytecode (`sys.dont_write_bytecode` is
+  refused one still exits 1. Each of these folders is named on stderr when it is made, so that a
+  run stopped before its cleanup (by SIGKILL, say) leaves a folder the user knows. A SIGTERM (a
+  timeout, say) stops `parse` or `pull` through its cleanup, and the run exits 143 with nothing on
+  stdout; Python runs that handler only once the main thread is back in Python code, so during
+  liteparse's native parse a SIGTERM takes effect when the parse returns, and a SIGKILL sent before
+  then leaves the named folder behind. Importing liteparse writes no bytecode (`sys.dont_write_bytecode` is
   set before the import), so a first run leaves no `__pycache__` in the environment `uv run --with`
   made for it. Temporary files of liteparse's own native code
   are not checked here.

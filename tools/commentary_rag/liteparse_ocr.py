@@ -26,7 +26,11 @@ removes it when the parse ends.
 the model files into a staging folder inside the model directory, resolved first to the folder the
 file system means (``.liteparse_ocr-pull-*``), removed when ``pull`` finishes or is refused.
 A folder of these that cannot be removed (a permission, a read-only file system) is named on
-stderr, and the run keeps its exit status. Importing liteparse writes no bytecode
+stderr, and the run keeps its exit status. Each of these folders is named on stderr when it is
+made, so that a run stopped before its cleanup (by SIGKILL, say) leaves a folder the user knows.
+A SIGTERM stops a command through its cleanup and exits 143, but only once Python runs again:
+during liteparse's native parse it takes effect when the parse returns. Importing liteparse writes
+no bytecode
 (``sys.dont_write_bytecode`` is set first), so no ``__pycache__`` lands in the environment it is
 installed in.
 
@@ -108,7 +112,8 @@ the pins matched.
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
 
-Exit codes: 0 done, 1 refused, 2 without liteparse 2.21.4 or on a usage error.
+Exit codes: 0 done, 1 refused, 2 without liteparse 2.21.4 or on a usage error, 143 stopped by
+SIGTERM (after the command's cleanup).
 """
 
 from __future__ import annotations
@@ -121,6 +126,7 @@ import json
 import os
 import platform
 import shutil
+import signal
 import stat
 import sys
 import tempfile
@@ -257,6 +263,16 @@ REPORTED = {
 
 class Refused(RuntimeError):
     """The run cannot go ahead: bad input or output, the model, or a parser that disagrees."""
+
+
+class Terminated(BaseException):
+    """SIGTERM during a command (a timeout, say), raised in the main thread so that the command's
+    finally blocks remove what it made; main() then exits 143 (128 + SIGTERM). A BaseException,
+    so that no except clause meant for errors stops it."""
+
+
+def _on_sigterm(signum: int, frame: object) -> None:
+    raise Terminated
 
 
 def page_list(text: str) -> list[int]:
@@ -973,6 +989,10 @@ def parse(args: argparse.Namespace) -> dict:
     except OSError as exc:
         raise Refused(f"no private folder for the model copy in {scratch}: {exc.strerror}") from exc
     try:
+        _say(
+            f"liteparse_ocr: the model copy of this parse is in {private}, removed when the parse"
+            " ends (by hand if the run is killed)"
+        )
         return _parse(args, source, content, installed_model(folder, copy_to=private))
     finally:
         os.environ["LITEPARSE_MODEL_DIR"] = str(folder)
@@ -1075,6 +1095,10 @@ def pull() -> dict:
         del os.environ["HF_TOKEN"]
     home = os.environ.pop("HF_HOME", None)
     try:
+        _say(
+            f"liteparse_ocr: pull stages the download in {stage}, removed when pull ends (by hand"
+            " if the run is killed)"
+        )
         with tempfile.TemporaryDirectory(dir=_temporary_folder()) as empty:
             os.environ["HF_HOME"] = empty
             os.environ["LITEPARSE_MODEL_DIR"] = str(stage)
@@ -1229,7 +1253,7 @@ def _standard_streams() -> bool:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run one command: 0 done, 1 refused, 2 without liteparse 2.21.4."""
+    """Run one command: 0 done, 1 refused, 2 without liteparse 2.21.4, 143 stopped by SIGTERM."""
 
     if not _standard_streams():
         _say("liteparse_ocr refused: no stdout to write the report to; nothing was run")
@@ -1252,11 +1276,18 @@ def main(argv: list[str] | None = None) -> int:
     if installed != PIN:
         _say(_wrong_release(installed))
         return 2
+    # SIGTERM stops the command through its finally blocks, which remove what it made
+    previous = signal.signal(signal.SIGTERM, _on_sigterm)
     try:
         report = pull() if args.command == "pull" else parse(args)
     except Refused as exc:
         _say(f"liteparse_ocr refused: {exc}")
         return 1
+    except Terminated:
+        _say("liteparse_ocr: stopped by SIGTERM; nothing was written to stdout")
+        return 128 + signal.SIGTERM
+    finally:
+        signal.signal(signal.SIGTERM, signal.SIG_DFL if previous is None else previous)
     # the report, on stdout as bytes: ASCII-only JSON (any other character as a \u escape),
     # written past the text layer, so it reads as UTF-8 whatever encoding stdout is set to
     try:

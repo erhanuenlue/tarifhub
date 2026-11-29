@@ -17,6 +17,7 @@ import io
 import json
 import os
 import platform
+import signal
 import subprocess
 import sys
 import unicodedata
@@ -2842,3 +2843,60 @@ def test_without_tmpdir_temp_or_tmp_the_folder_python_chooses_is_used(
     lib.models.installed = [package(tmp_path)]
     assert nano(a_pdf(tmp_path), "--pages", "3") == 0, capsys.readouterr().err
     assert Path(lib.parse_dirs[0]).parent == tmp_path / "chosen"
+
+
+# SIGTERM (a timeout, say) during a command stops it through its finally blocks, so its private
+# model copy or staging folder is removed, and the run exits 143 (128 + SIGTERM) with nothing on
+# stdout. The folder was named on stderr before the command could be stopped, for a stop that no
+# handler sees (SIGKILL, or a SIGTERM while liteparse's native code runs, which Python handles only
+# once that returns). The test installs a recording handler of its own first, so that a run without
+# a handler of its own cannot stop pytest, and checks that main() puts it back.
+
+
+@pytest.mark.parametrize("command", ["parse", "pull"])
+def test_sigterm_during_a_command_removes_its_temporary_folder_and_exits_143(
+    lib, tmp_path, capsys, monkeypatch, command
+) -> None:
+    received = []
+
+    def record(signum: int, frame: object) -> None:
+        received.append(signum)
+
+    folders = []
+
+    def sigterm() -> None:
+        folders.append(Path(os.environ["LITEPARSE_MODEL_DIR"]))  # the copy, or the staging folder
+        os.kill(os.getpid(), signal.SIGTERM)
+
+    outer = signal.signal(signal.SIGTERM, record)
+    try:
+        if command == "parse":
+            lib.models.installed = [package(tmp_path)]
+            parse = lib.parser.parse
+
+            def parse_after_sigterm(self, data: bytes) -> SimpleNamespace:
+                sigterm()
+                return parse(self, data)
+
+            monkeypatch.setattr(lib.parser, "parse", parse_after_sigterm)
+            code = nano(a_pdf(tmp_path), "--pages", "3")
+        else:
+            lib.models.on_pull = [lambda base: package(tmp_path, base=base)]
+            pull = lib.models.pull
+
+            def pull_after_sigterm(spec: str, **options) -> str:
+                sigterm()
+                return pull(spec, **options)
+
+            monkeypatch.setattr(lib.models, "pull", pull_after_sigterm)
+            code = run("pull")
+        handler = signal.getsignal(signal.SIGTERM)
+    finally:
+        signal.signal(signal.SIGTERM, signal.SIG_DFL if outer is None else outer)
+    out, err = capsys.readouterr()
+    assert code == 143, err
+    assert out == ""
+    assert "stopped by SIGTERM" in err
+    assert str(folders[0]) in err  # named before the command could be stopped
+    assert not folders[0].exists()  # removed on the way out
+    assert handler is record  # main() put back the handler it found

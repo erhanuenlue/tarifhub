@@ -194,7 +194,9 @@ rating tallies, the search-measure counts and the case-level results stay local.
   `uv run --with` fetches liteparse when uv's cache lacks it, and `--offline` stops only uv's own
   fetches; a parse without network was observed under the network-denying sandbox
   (`sandbox-exec -p "(version 1)(allow default)(deny network*)" uv run --offline ...`), which no
-  test covers. Without liteparse 2.21.4 it exits 2, on a refusal 1. It supports one workflow: one
+  test covers. Without liteparse 2.21.4 it exits 2, on a refusal 1, and stopped by SIGTERM 143,
+  after removing its temporary folders (each is named on stderr when it is made, for a run killed
+  before its cleanup). It supports one workflow: one
   user, on their own account, with their own private `TMPDIR` and model directory;
   `docs/agents/dev-tooling.md` names the two cases outside it, documented limits the tool does not
   handle. The weights have their own licence; see `docs/agents/dev-tooling.md`.
