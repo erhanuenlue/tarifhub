@@ -127,6 +127,7 @@ class Library:
         self.native_stderr = b""  # what the native parse writes to file descriptor 2
         self.parse_dirs: list[str | None] = []  # LITEPARSE_MODEL_DIR when parse() ran
         self.parse_files: list = []  # the files in that folder when parse() ran
+        self.parse_contents: list = []  # and their bytes, as parse() read them
         library = self
 
         class Parser:
@@ -167,6 +168,15 @@ class Library:
                         for p in Path(here).rglob("*")
                         if p.is_file()
                     )
+                    if here and Path(here).is_dir()
+                    else None
+                )
+                library.parse_contents.append(
+                    {
+                        p.relative_to(here).as_posix(): p.read_bytes()
+                        for p in sorted(Path(here).rglob("*"))
+                        if p.is_file()
+                    }
                     if here and Path(here).is_dir()
                     else None
                 )
@@ -1948,8 +1958,9 @@ def test_a_package_entry_that_is_not_a_regular_file_is_refused_before_listing(
     assert lib.built == []
 
 
-# liteparse lists and loads a private copy of the model package, made from the
-# bytes that passed the pins and removed after the parse, so OCR uses what was checked.
+# liteparse lists a private copy of the model package, made from the bytes that passed the pins
+# and removed after the parse, and loads the model from there when it recognises a page, so OCR uses
+# what was checked: the parser finds those very bytes in the copy, not only their names.
 
 
 def test_the_ocr_parse_uses_a_private_copy_of_the_checked_package(lib, tmp_path, capsys) -> None:
@@ -1959,6 +1970,9 @@ def test_the_ocr_parse_uses_a_private_copy_of_the_checked_package(lib, tmp_path,
     assert private != tmp_path / "models"
     assert lib.models.seen_dirs == [str(private)]  # liteparse listed the copy
     assert lib.parse_files == [[f"{NANO}/det.onnx", f"{NANO}/runtime/libonnxruntime.dylib"]]
+    assert lib.parse_contents == [  # the bytes that passed the pins, as the parser read them
+        {f"{NANO}/det.onnx": b"detector", f"{NANO}/runtime/libonnxruntime.dylib": b"runtime"}
+    ]
     assert not private.exists()  # removed after the parse
     model = json.loads(capsys.readouterr().out)["model"]
     assert model["directory"] == str(tmp_path / "models")
