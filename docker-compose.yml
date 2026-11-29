@@ -8,6 +8,11 @@
 # The ingestion / intelligence test suites do NOT need this stack (they run offline).
 # Bring it up when you want to run against Postgres or the FastAPI serving service.
 #
+# Every command on this file, even `up -d db` or `logs`, needs TARIFHUB_PG_PASSWORD and
+# TARIFHUB_MINIO_ROOT_PASSWORD set (in the shell or the repository-root .env, which this file
+# reads): Compose interpolates every service and stops with a message while one is unset.
+# Details: the credentials block below.
+#
 #   docker compose up                              # default: db + minio only
 #   docker compose --profile services up           # also serving (FastAPI) + TarifIQ
 #   docker compose --profile apps up               # also TarifGuard + MCP + KassenFlow + MeldePilot

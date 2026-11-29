@@ -1,5 +1,11 @@
 # Local development stack. Default: just the database.
 # Deliberate two-file split (docs/arc42/07-deployment-view.md): this file is the wired review-loop (app) + batch deployment; the lighter read-side development stack is the root docker-compose.yml.
+#
+# Every command on this file, even `up -d db` or `logs`, needs TARIFHUB_PG_PASSWORD and
+# TARIFHUB_MINIO_ROOT_PASSWORD set: Compose interpolates every service and stops with a
+# message while one is unset. This file reads deploy/.env, NOT the repository-root .env:
+# from the repository root pass --env-file .env, or export both. Details: credentials below.
+#
 #   docker compose -f deploy/docker-compose.yml up -d db
 # Profiles:
 #   --profile app      the wired ingestion review API + serving + console stack (the review loop)
@@ -12,7 +18,8 @@
 #                      exits when done; it is NOT a long-running service. Profile: batch.
 # The review write-back loop end to end (console -> ingestion POST /review -> freeze):
 #   docker compose -f deploy/docker-compose.yml --profile app up -d
-# Run the batch pipeline once against the db (run-to-completion, then exits):
+# Run the batch pipeline once (run-to-completion, then exits; it writes its own offline SQLite
+# mirror here, and the Compose db only under deploy/docker-compose.e5.yml):
 #   docker compose -f deploy/docker-compose.yml --profile batch run --rm ingestion-batch
 # Local only: every published port binds to 127.0.0.1 (http://127.0.0.1:<port> or
 # localhost), never to the host's other interfaces. The console and the services answer
@@ -25,9 +32,10 @@
 #   TARIFHUB_MINIO_ROOT_USER, TARIFHUB_MINIO_ROOT_PASSWORD          (MinIO, objects profile)
 # The two passwords are required: Compose interpolates every service, inactive profiles
 # included, so any command on this file stops with a message while one is unset. The user
-# and database names default to tarifhub. The db service, its healthcheck and every
-# container's TARIFHUB_DB_URL use these variables (the URL is built once from the parts,
-# below), so choose a URL-safe password, for example `openssl rand -hex 16`. Postgres
+# and database names default to tarifhub. The db service, its healthcheck and every Postgres
+# TARIFHUB_DB_URL of a container use these variables (ingestion and serving share the URL
+# built once from the parts, below; the batch gets its own in deploy/docker-compose.e5.yml),
+# so choose a URL-safe password, for example `openssl rand -hex 16`. Postgres
 # applies the password only when it initialises an empty data volume; MinIO needs a
 # password of at least 8 characters.
 x-tarifhub-db-url: &tarifhub-db-url postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}@db:5432/${TARIFHUB_PG_DB:-tarifhub}
@@ -83,8 +91,8 @@ services:
   # L0 ingestion (batch): the run-to-completion pipeline, distinct from the review API above.
   # Same image, but it overrides the CMD to run the ingestion CLI (load, harmonise, freeze)
   # over a bundled sample, then exits, so restart is "no" and it has no healthcheck (a one-shot
-  # is never "healthy"). It defaults to the offline SQLite mirror so it runs to completion with
-  # the bundled stub embedder, exactly as the offline test suite does.
+  # is never "healthy"). In this file it writes the offline SQLite mirror so it runs to
+  # completion with the bundled stub embedder, exactly as the offline test suite does.
   #   docker compose -f deploy/docker-compose.yml --profile batch run --rm ingestion-batch
   ingestion-batch:
     build:
@@ -94,14 +102,13 @@ services:
     profiles: [batch]
     restart: "no"
     environment:
-      # Offline run-to-completion: the bundled stub embedder (16-dim) writes the SQLite mirror.
-      # Override INGEST_BATCH_DB_URL to target the shared Postgres, which requires the e5
-      # (1024-dim) embedder (TARIFHUB_EMBEDDINGS=e5, ai extra): its vector(1024) column rejects
-      # the 16-dim stub. This is the same offline/online split as the rest of the stack.
-      # The default carries no credential; a Postgres override is a whole URL that you compose
-      # from the same TARIFHUB_PG_* values (example in deploy/docker-compose.e5.yml), and the
-      # verification overlay builds its Postgres batch URL from the parts itself.
-      TARIFHUB_DB_URL: ${INGEST_BATCH_DB_URL:-sqlite:////data/tarifhub.db}
+      # Offline run-to-completion: the bundled stub embedder (16-dim) writes the container's
+      # SQLite mirror, a fixed credential-free URL (nothing is taken from the host). The shared
+      # Postgres needs the e5 (1024-dim) embedder, because its vector(1024) column rejects the
+      # 16-dim stub, so only deploy/docker-compose.e5.yml points the batch at the db, with a
+      # URL built from the TARIFHUB_PG_* parts. The same offline/online split as the rest of
+      # the stack.
+      TARIFHUB_DB_URL: sqlite:////data/tarifhub.db
       TARIFHUB_REVIEW_THRESHOLD: "0.85"
       TARIFHUB_EMBEDDINGS: ${INGEST_BATCH_EMBEDDINGS:-stub}
     command: ["python", "-m", "tarifhub_ingest.cli", "--path", "/app/sample-data/input/bag_epl_sample.ndjson", "--system", "SL"]

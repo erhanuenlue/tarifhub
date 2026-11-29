@@ -27,9 +27,10 @@
 #                                                  # serving is in a profile; plain down keeps it
 #
 # The batch needs the e5 overlay: the Postgres vector(1024) column rejects the 16-dim
-# offline stub. Only the manifest and the AL source files are mounted, read-only, at their
-# repository-relative paths under /repo, so the manifest finds its documents, plus the
-# Hugging Face model store (hub/), as in the e5 overlay.
+# offline stub, and the e5 overlay is also what points the batch at this db, with a URL
+# built from the TARIFHUB_PG_* parts. Only the manifest and the AL source files are
+# mounted, read-only, at their repository-relative paths under /repo, so the manifest finds
+# its documents, plus the Hugging Face model store (hub/), as in the e5 overlay.
 name: tarifhub-verify
 
 services:
@@ -55,9 +56,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    environment:
-      # Built from the same credential parts as the base file's containers.
-      TARIFHUB_DB_URL: postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD:?set it in the shell, URL-safe (see the header of this overlay)}@db:5432/${TARIFHUB_PG_DB:-tarifhub}
+    # TARIFHUB_DB_URL comes from the e5 overlay (built from the TARIFHUB_PG_* parts).
     volumes: !override
       - ${HOME}/.cache/huggingface/hub:/home/tarifhub/.cache/huggingface/hub:ro
       - ../data/manifests:/repo/data/manifests:ro
