@@ -1,7 +1,8 @@
 """Check the Matt Pocock skills in .claude/skills against one commit of mattpocock/skills.
 
 Every skill directory under skills/ (but skills/deprecated/) must be installed with the same files,
-bytes and executable bits, and recorded in skills-lock.json at that commit. Installed folders that
+bytes and executable bits, and recorded in skills-lock.json as the skills CLI writes it at that
+commit: source, ref, commit, path, copy mode and the recomputed content hash. Installed folders that
 are not upstream are listed as project skills, so a change to them shows. Exit 0 when everything matches, 1 otherwise.
 
     python3 tools/skills/verify_matt_skills.py [commit]
@@ -9,6 +10,7 @@ are not upstream are listed as project skills, so a change to them shows. Exit 0
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -49,6 +51,27 @@ def upstream(checkout: Path) -> dict[str, tuple[str, dict[str, tuple[str, str]]]
     return {name: entry for name, entry in skills.items() if "SKILL.md" in entry[1]}
 
 
+EXCLUDED_FILES = {"metadata.json"}
+EXCLUDED_DIRS = {".git", "__pycache__", "__pypackages__"}
+
+
+def folder_hash(folder: Path) -> str:
+    """The content hash skills@1.9.1 records: files in byte order of their relative path."""
+    files = sorted(
+        (p.relative_to(folder).as_posix().encode(), p.read_bytes())
+        for p in folder.rglob("*")
+        if p.is_file()
+        and p.name not in EXCLUDED_FILES
+        and not EXCLUDED_DIRS & set(p.relative_to(folder).parts[:-1])
+    )
+    digest = hashlib.sha256()
+    for path, content in files:
+        if b"\0" not in content and b"\r\n" in content:
+            content = content.replace(b"\r\n", b"\n")
+        digest.update(path + b"\0" + str(len(content)).encode() + b"\0" + content)
+    return digest.hexdigest()
+
+
 def check(root: Path, checkout: Path, commit: str) -> list[str]:
     problems = []
     source = upstream(checkout)
@@ -75,11 +98,15 @@ def check(root: Path, checkout: Path, commit: str) -> list[str]:
                 problems.append(f"{name}/{rel}: executable bit differs from {mode}")
         entry = lock.get(name, {})
         wanted = {
+            "source": "mattpocock/skills",
+            "ref": commit,
             "commit": commit,
+            "sourceType": "github",
             "skillPath": f"skills/{category}/{name}/SKILL.md",
+            "computedHash": folder_hash(folder),
             "installMode": "copy",
         }
-        if any(entry.get(k) != v for k, v in wanted.items()) or "skillName" in entry:
+        if entry != wanted:
             problems.append(f"{name}: lock entry {entry}")
     extra_lock = set(lock) - set(source)
     if extra_lock:
