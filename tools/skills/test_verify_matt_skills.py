@@ -17,6 +17,7 @@ Standard library only:
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -135,7 +136,9 @@ class LockEntryTest(unittest.TestCase):
         # check() runs git itself: in isolated_env() too, so it reads the fixture's repository.
         isolated = mock.patch.dict(os.environ, isolated_env(), clear=True)
         with isolated, contextlib.redirect_stdout(io.StringIO()):
-            return verify.check(self.root, self.checkout, self.commit)
+            skills, refused = verify.inventory(self.checkout, self.commit)
+            self.assertEqual(refused, [])
+            return verify.check(self.root, skills, self.commit, self.checkout)
 
     def test_the_entry_the_cli_writes_matches(self) -> None:
         self.assertEqual(self.problems(self.entry), [])
@@ -169,66 +172,64 @@ class DeniedNameTest(unittest.TestCase):
         cls.listed = build(cls.work / "listed", listed=".env.example")
         cls.clean = build(cls.work / "clean")
 
-    def check(self, fixture: tuple[Path, Path, str]) -> tuple[list[str], list[str]]:
-        """What check() reports for fixture, and each skill file it read (name or blob id)."""
+    def check(self, fixture: tuple[Path, Path, str]) -> tuple[list[str], list[list[str]]]:
+        """What inventory() then check() report for fixture, and the skill files each of them read
+        (a name or a blob id): every file is read through read_regular() or git cat-file."""
         checkout, root, commit = fixture
         lock = {"version": 2, "skills": {"demo": lock_entry(commit)}}
         (root / "skills-lock.json").write_text(json.dumps(lock), encoding="utf-8")
-        reads: list[str] = []
-        read_bytes, git = Path.read_bytes, verify.git
+        by_inventory: list[str] = []
+        by_check: list[str] = []
+        reads = [by_inventory]  # where the next read is recorded
+        read_regular, git = verify.read_regular, verify.git
 
         def reading(path: Path) -> bytes:
-            reads.append(path.name)
-            return b"" if path.name.startswith(".env") else read_bytes(path)
+            reads[0].append(path.name)
+            return b"" if path.name.startswith(".env") else read_regular(path)
 
         def blobs(*args: str, cwd: Path) -> bytes:
             if args[0] == "cat-file":
-                reads.append(f"blob {args[-1]}")
+                reads[0].append(f"blob {args[-1]}")
             return git(*args, cwd=cwd)
 
         isolated = mock.patch.dict(os.environ, isolated_env(), clear=True)
-        files = mock.patch.object(Path, "read_bytes", reading)
+        files = mock.patch.object(verify, "read_regular", reading)
         blob_ids = mock.patch.object(verify, "git", blobs)
         quiet = contextlib.redirect_stdout(io.StringIO())
         with isolated, files, blob_ids, quiet:
-            return verify.check(root, checkout, commit), reads
+            skills, found = verify.inventory(checkout, commit)
+            reads[0] = by_check
+            if not found:
+                found = verify.check(root, skills, commit, checkout)
+        return found, [by_inventory, by_check]
 
     def test_an_upstream_env_name_stops_check_before_any_read(self) -> None:
-        found, reads = self.check(self.listed)
-        self.assertEqual(found, ["demo/.env.example: a .env* name; no file read or hashed"])
-        self.assertEqual(reads, [], "check() read skill files after a .env* name")
+        found, (by_inventory, by_check) = self.check(self.listed)
+        problem = f"{DEMO}/.env.example: a .env* name in the upstream tree; nothing read"
+        self.assertEqual(found, [problem])
+        self.assertEqual(by_inventory + by_check, [], "a file was read after a .env* name")
 
     def test_an_installed_env_name_stops_check_before_any_read(self) -> None:
         # The walk of the installed skill lists .env.local, a file that is never written.
         folder = self.clean[1] / ".claude" / "skills" / "demo"
-        env_file = folder / ".env.local"
-        rglob, is_file = Path.rglob, Path.is_file
+        entries = verify.entries
 
-        def listing(path: Path, *args, **kwargs):
-            yield from rglob(path, *args, **kwargs)
+        def listing(path: Path) -> dict[str, os.stat_result]:
+            found = entries(path)
             if path == folder:
-                yield env_file
+                found[".env.local"] = os.lstat(folder / "SKILL.md")  # a regular file's lstat
+            return found
 
-        def file(path: Path, *args, **kwargs) -> bool:
-            return path == env_file or is_file(path, *args, **kwargs)
-
-        listed = mock.patch.object(Path, "rglob", listing)
-        with listed, mock.patch.object(Path, "is_file", file):
-            found, reads = self.check(self.clean)
+        with mock.patch.object(verify, "entries", listing):
+            found, (_, by_check) = self.check(self.clean)
         self.assertEqual(found, ["demo/.env.local: a .env* name; no file read or hashed"])
-        self.assertEqual(reads, [], "check() read skill files after a .env* name")
+        self.assertEqual(by_check, [], "check() read a skill file after a .env* name")
 
 
-def decoy_repository(folder: Path, origin: Path | None = None) -> Path:
-    """A repository with a commit of its own and work in progress, as a hook's GIT_DIR names it.
-
-    With origin it starts as a clone of origin, so it holds origin's commits as well.
-    """
-    if origin:
-        fixture_git("clone", "--quiet", str(origin), str(folder), cwd=folder.parent)
-    else:
-        folder.mkdir()
-        fixture_git("init", "--quiet", cwd=folder)
+def decoy_repository(folder: Path) -> Path:
+    """A repository with a commit of its own and work in progress, as a hook's GIT_DIR names it."""
+    folder.mkdir()
+    fixture_git("init", "--quiet", cwd=folder)
     (folder / "committed.txt").write_text("committed\n", encoding="utf-8")
     fixture_git("add", "committed.txt", cwd=folder)
     fixture_git(*IDENTITY, "commit", "--quiet", "-m", "decoy", cwd=folder)
@@ -283,7 +284,8 @@ class InheritedGitPathsTest(unittest.TestCase):
         lock = {"version": 2, "skills": {"demo": lock_entry(commit)}}
         (root / "skills-lock.json").write_text(json.dumps(lock), encoding="utf-8")
         fixture_git("init", "--quiet", cwd=root)  # main() finds the root with rev-parse
-        decoy = decoy_repository(work / "decoy", origin=checkout)  # it holds that commit too
+        # Without the fixture's commit: main() fails unless it reads its own clone.
+        decoy = decoy_repository(work / "decoy")
         before = repository_state(decoy)
         git = verify.git
 
@@ -309,6 +311,229 @@ class InheritedGitPathsTest(unittest.TestCase):
         after = repository_state(decoy)
         self.assertEqual(after, before, "main() wrote into the inherited repository")
         self.assertEqual(code, 0, out.getvalue())
+
+
+DEMO = "skills/engineering/demo"
+DEMO_FILES = {f"{DEMO}/{rel}": data for rel, data in FILES.items()}
+
+
+def upstream_repo(
+    folder: Path,
+    files: dict[str, bytes],
+    executable: tuple[str, ...] = (),
+    tree_only: tuple[str, ...] = (),
+) -> str:
+    """A Git repository holding files (path: bytes), the executable ones marked, and the paths in
+    tree_only as tree entries only (an empty blob staged by its id): those names are never
+    written. Returns its commit."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for rel, data in files.items():
+        (folder / rel).parent.mkdir(parents=True, exist_ok=True)
+        (folder / rel).write_bytes(data)
+    for rel in executable:
+        (folder / rel).chmod(0o755)
+    fixture_git("init", "--quiet", cwd=folder)
+    fixture_git("add", "--all", cwd=folder)
+    for rel in tree_only:
+        blob = fixture_git("hash-object", "-w", "--stdin", cwd=folder)
+        fixture_git("update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}", cwd=folder)
+    fixture_git(*IDENTITY, "commit", "--quiet", "-m", "upstream", cwd=folder)
+    return fixture_git("rev-parse", "HEAD", cwd=folder)
+
+
+def cli_hash(files: dict[str, bytes]) -> str:
+    """The content hash skills@1.9.1 records for a skill folder holding files (path: bytes)."""
+    digest = hashlib.sha256()
+    for path, content in sorted((rel.encode(), data) for rel, data in files.items()):
+        if b"\0" not in content and b"\r\n" in content:
+            content = content.replace(b"\r\n", b"\n")
+        digest.update(path + b"\0" + str(len(content)).encode() + b"\0" + content)
+    return digest.hexdigest()
+
+
+class MainTest(unittest.TestCase):
+    """main() offline, as a hook or a person runs it, against a fixture built for each case: its
+    clone of GitHub comes from the fixture upstream, and every git call it makes is recorded."""
+
+    def setUp(self) -> None:
+        self.work = Path(tempfile.mkdtemp(prefix="verify-main-")).resolve()
+        self.addCleanup(shutil.rmtree, self.work)
+
+    def fixture(
+        self,
+        upstream: dict[str, bytes] | None = None,
+        executable: tuple[str, ...] = (),
+        tree_only: tuple[str, ...] = (),
+        version: object = 2,
+    ) -> tuple[Path, Path, str]:
+        """The upstream repository (by default the one demo skill) and a git-initialised root that
+        installs demo as upstream has it, beside the project skills, recorded in a lock of that
+        version. Returns upstream, root, commit."""
+        case = Path(tempfile.mkdtemp(dir=self.work))
+        files = DEMO_FILES if upstream is None else upstream
+        commit = upstream_repo(case / "upstream", files, executable, tree_only)
+        root = case / "root"
+        demo = {rel[len(DEMO) + 1 :]: data for rel, data in files.items() if rel.startswith(f"{DEMO}/")}
+        folder = root / ".claude" / "skills" / "demo"
+        for rel, data in demo.items():
+            (folder / rel).parent.mkdir(parents=True, exist_ok=True)
+            (folder / rel).write_bytes(data)
+            if f"{DEMO}/{rel}" in executable:
+                (folder / rel).chmod(0o755)
+        for name in verify.PROJECT:
+            (root / ".claude" / "skills" / name).mkdir(parents=True)
+            (root / ".claude" / "skills" / name / "SKILL.md").write_bytes(b"a project skill\n")
+        entry = {
+            "source": "mattpocock/skills",
+            "ref": commit,
+            "commit": commit,
+            "sourceType": "github",
+            "skillPath": f"{DEMO}/SKILL.md",
+            "computedHash": cli_hash(demo),
+            "installMode": "copy",
+        }
+        lock: dict[str, object] = {} if version is None else {"version": version}
+        lock["skills"] = {"demo": entry}
+        (root / "skills-lock.json").write_text(json.dumps(lock), encoding="utf-8")
+        fixture_git("init", "--quiet", cwd=root)
+        return case / "upstream", root, commit
+
+    def main(self, root: Path, upstream: Path, *argv: str) -> tuple[int, str, list[tuple[str, ...]]]:
+        """main() from root with argv: its exit code, its output and the git calls it made."""
+        calls: list[tuple[str, ...]] = []
+        git = verify.git
+
+        def offline(*args: str, cwd: Path) -> bytes:
+            calls.append(args)
+            if args[0] == "clone":  # the fixture upstream stands in for GitHub
+                self.assertIn(URL, args)
+                args = tuple(str(upstream) if arg == URL else arg for arg in args)
+            return git(*args, cwd=cwd)
+
+        out = io.StringIO()
+        environment = mock.patch.dict(os.environ, isolated_env(), clear=True)
+        command = mock.patch.object(sys, "argv", ["verify_matt_skills.py", *argv])
+        recorded = mock.patch.object(verify, "git", offline)
+        here = os.getcwd()
+        os.chdir(root)
+        try:
+            with environment, command, recorded, contextlib.redirect_stdout(out):
+                code = verify.main()
+        finally:
+            os.chdir(here)
+        return code, out.getvalue(), calls
+
+    def test_the_recorded_hash_is_the_cli_hash(self) -> None:
+        self.assertEqual(cli_hash(FILES), HASH)
+
+    def test_upstream_is_read_from_git_objects_only(self) -> None:
+        upstream, root, commit = self.fixture()
+        code, out, calls = self.main(root, upstream, commit)
+        self.assertEqual(code, 0, out)
+        clones = [call for call in calls if call[0] == "clone"]
+        self.assertEqual(len(clones), 1, calls)
+        self.assertIn("--no-checkout", clones[0])
+        self.assertEqual([call for call in calls if call[0] == "checkout"], [])
+
+    def test_an_env_name_anywhere_upstream_stops_before_any_read(self) -> None:
+        # A tree entry only: neither the fixture nor main() writes a file of that name.
+        upstream, root, commit = self.fixture(tree_only=(".env",))
+        code, out, calls = self.main(root, upstream, commit)
+        self.assertEqual(code, 1, out)
+        self.assertIn(".env: a .env* name in the upstream tree; nothing read", out)
+        self.assertEqual([call for call in calls if call[0] == "cat-file"], [])
+
+    def test_a_skill_under_a_non_ascii_folder_is_inventoried(self) -> None:
+        extra = {"skills/\u00ebngineering/extra/SKILL.md": b"---\nname: extra\n---\n"}
+        upstream, root, commit = self.fixture({**DEMO_FILES, **extra})
+        code, out, _ = self.main(root, upstream, commit)
+        self.assertEqual(code, 1, out)
+        self.assertIn("extra: not installed", out)
+
+    def test_a_skill_without_a_category_folder_is_inventoried(self) -> None:
+        solo = {"skills/solo/SKILL.md": b"---\nname: solo\n---\n"}
+        upstream, root, commit = self.fixture({**DEMO_FILES, **solo})
+        code, out, _ = self.main(root, upstream, commit)
+        self.assertEqual(code, 1, out)
+        self.assertIn("solo: not installed", out)
+
+    def test_two_skills_with_one_name_are_refused(self) -> None:
+        twin = {"skills/misc/demo/SKILL.md": b"---\nname: demo\n---\n"}
+        upstream, root, commit = self.fixture({**DEMO_FILES, **twin})
+        code, out, _ = self.main(root, upstream, commit)
+        self.assertEqual(code, 1, out)
+        self.assertIn("demo: several skills install as demo", out)
+
+    def test_the_commit_must_be_a_full_sha(self) -> None:
+        # Recorded as ref and commit in the lock, the short form would otherwise match itself.
+        for label in ("abbreviated SHA", "branch name"):
+            with self.subTest(commit=label):
+                upstream, root, commit = self.fixture()
+                if label == "branch name":
+                    short = fixture_git("rev-parse", "--abbrev-ref", "HEAD", cwd=upstream)
+                else:
+                    short = commit[:7]
+                lock = json.loads((root / "skills-lock.json").read_text(encoding="utf-8"))
+                lock["skills"]["demo"].update(ref=short, commit=short)
+                (root / "skills-lock.json").write_text(json.dumps(lock), encoding="utf-8")
+                code, out, _ = self.main(root, upstream, short)
+                self.assertEqual(code, 1, out)
+                self.assertIn("pass the full 40-character commit SHA", out)
+
+    def test_the_lock_must_be_version_2(self) -> None:
+        for version in (1, None):
+            with self.subTest(version=version):
+                upstream, root, commit = self.fixture(version=version)
+                code, out, _ = self.main(root, upstream, commit)
+                self.assertEqual(code, 1, out)
+                self.assertIn(f"skills-lock.json: version {version!r}, expected 2", out)
+
+    def test_links_are_mismatches_and_never_followed(self) -> None:
+        def file_link(case: Path, root: Path) -> None:
+            notes = root / ".claude" / "skills" / "demo" / "references" / "notes.md"
+            (case / "elsewhere.md").write_bytes(notes.read_bytes())
+            notes.unlink()
+            notes.symlink_to(case / "elsewhere.md")
+
+        def folder_link(case: Path, root: Path) -> None:
+            (case / "elsewhere").mkdir()
+            (case / "elsewhere" / "unverified.md").write_bytes(b"not upstream\n")
+            (root / ".claude" / "skills" / "demo" / "alias").symlink_to(case / "elsewhere")
+
+        def dangling_link(case: Path, root: Path) -> None:
+            (root / ".claude" / "skills" / "demo" / "gone").symlink_to(case / "missing")
+
+        def lock_link(case: Path, root: Path) -> None:
+            (root / "skills-lock.json").rename(case / "lock.json")
+            (root / "skills-lock.json").symlink_to(case / "lock.json")
+
+        def skill_link(case: Path, root: Path) -> None:
+            (root / ".claude" / "skills" / "demo").rename(case / "demo")
+            (root / ".claude" / "skills" / "demo").symlink_to(case / "demo")
+
+        cases = (
+            (file_link, "demo: links or special files, not followed: ['references/notes.md']"),
+            (folder_link, "demo: links or special files, not followed: ['alias']"),
+            (dangling_link, "demo: links or special files, not followed: ['gone']"),
+            (lock_link, "skills-lock.json: not a regular file; not read"),
+            (skill_link, "demo: not a folder (a link or a file); not read"),
+        )
+        for change, problem in cases:
+            with self.subTest(link=change.__name__):
+                upstream, root, commit = self.fixture()
+                change(root.parent, root)
+                code, out, _ = self.main(root, upstream, commit)
+                self.assertEqual(code, 1, out)
+                self.assertIn(problem, out)
+
+    def test_the_executable_bit_is_the_owner_bit_git_records(self) -> None:
+        # Run by a user other than the owner, os.access says no execute; Git's bit is set.
+        script = f"{DEMO}/run.sh"
+        files = {**DEMO_FILES, script: b"#!/bin/sh\n"}
+        upstream, root, commit = self.fixture(files, executable=(script,))
+        with mock.patch.object(os, "access", return_value=False):
+            code, out, _ = self.main(root, upstream, commit)
+        self.assertEqual(code, 0, out)
 
 
 if __name__ == "__main__":
