@@ -5,6 +5,10 @@
 # the same chain and is NOT applied by this script.
 # Start the DB first, with the credential variables set as in the docker-compose.yml header:
 #   docker compose up -d db
+# This script reads TARIFHUB_PG_* (or libpq's PG* names) from the shell, and Compose never
+# exports what it reads from .env to the shell: export them in this shell first (or load the
+# repository-root .env with `set -a; . ./.env; set +a`, which exports every variable in it).
+# Nothing here prints them; without a password the script stops before calling psql.
 #
 set -euo pipefail
 

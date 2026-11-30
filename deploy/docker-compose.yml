@@ -23,7 +23,11 @@
 #   docker compose -f deploy/docker-compose.yml --profile batch run --rm ingestion-batch
 # Local only: every published port binds to 127.0.0.1 (http://127.0.0.1:<port> or
 # localhost), never to the host's other interfaces. The console and the services answer
-# without a login by design (ADR-013), so the stack is not published on the network.
+# without a login by design (ADR-013), so the stack is not published on the network. That
+# isolation needs Docker Engine 28.0.0 or later: on older engines, hosts on the same network
+# segment can reach ports published to 127.0.0.1
+# (https://docs.docker.com/engine/network/port-publishing/#publishing-ports). Check with
+# docker version --format '{{.Server.Version}}'.
 #
 # Local credentials, configured once (names only; the values live in the shell, in the .env
 # of the Compose project directory, which is deploy/ when this is the first -f file, or in
