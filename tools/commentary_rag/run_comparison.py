@@ -7,8 +7,8 @@ top 10, each answered once without any tool; C ``agent``, the evidence-seeking a
 through ``evidence_agent.run_case``: the same books, ceiling, admission, reservations,
 settlements, persistence, lock and answer checks, under the accounting identity (case,
 condition) with the call IDs ``<case>-<condition>-call<n>``. A cell already in the books is
-refused there, whatever the tag or the entry point (the one-question runner books the agent
-under the same identity), and so is a case booked before with another question or editions.
+refused there, whatever the tag or the entry point (the one-question runner books B or C under
+the same identity), and so is a case booked before with another question or editions.
 ``run`` pairs new cells only with booked cells that recorded the same question and editions:
 it refuses a case whose booked cells were asked something else or recorded no question (the D1
 run of 2026-11-20 recorded none), before the model loads.

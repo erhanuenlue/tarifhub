@@ -65,7 +65,7 @@ new capability and its measured result.
   booked; ledger and public record in #77, `676c7d3`) and was rated blinded: B, C and D each solved
   18 of 19 cases, and the primary outcome is not established, reported as exploratory
   ([§10](../arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation)). Erhan closed
-  Phase 4 for this case set as exploratory on 2026-11-29: the fixed top 10 is retained as the single-call default of the reference outcome (no code changed; the Phase 2 pipeline still sends the top 5),
+  Phase 4 for this case set as exploratory on 2026-11-29: the fixed top 10 is retained as the single-call default of the reference outcome (the one-question runner now defaults to `fixed10`; the Phase 2 pipeline still sends the top 5),
   ADR-027 stays Proposed, and no further runs or budget go to D.
 - Books: USD 7.060552 committed of the USD 100 aggregate limit for Phases 2 and 3; Phase 4's own
   books (USD 40, ADR-028) hold USD 11.77676 from repetition 1, every call settled from usage, nothing
