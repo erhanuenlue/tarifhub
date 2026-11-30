@@ -1,13 +1,16 @@
-"""Run the merge guard of /ship-it, as its SKILL.md documents it, against a stubbed gh.
+"""Run the merge guard and the ready step of /ship-it, as its SKILL.md documents them, against a
+stubbed gh, and its verdict-reuse block on small repositories built with the real Git.
 
 The guard is the one fenced bash block of .claude/skills/ship-it/SKILL.md that calls
-gh pr merge. It is read from that file and run unchanged under bash, zsh and sh, with a stub gh
-first on PATH that records every call and answers from environment variables, so nothing reaches
-GitHub. A case passes when the guard makes exactly the merge calls it expects: one, bound to the
-candidate with --match-head-commit after the check runs of that SHA were read, when every
-applicable gate holds; none, with a non-zero exit, otherwise. Mutated copies of the block (in
-memory only) show that the cases notice a guard that lost a check. Everything the test writes
-stays in a temporary directory, removed afterwards. Standard library only:
+gh pr merge; the ready step is the one that calls gh pr ready. Both are read from that file and
+run unchanged under bash, zsh and sh, with a stub gh first on PATH that records every call and
+answers from environment variables, so nothing reaches GitHub. A case passes when the guard makes
+exactly the merge calls it expects: one, bound to the candidate with --match-head-commit after
+the check runs of the CI run's suite were read and right after the final reads of main, the
+timeline and the PR, when every applicable gate holds; none, with a non-zero exit, otherwise.
+The guard never marks a PR ready. Mutated copies of the blocks (in memory only) show that the
+cases notice a block that lost a check. Everything the test writes stays in temporary
+directories, removed afterwards. Standard library only:
 
     python3 -m unittest discover -s tools/skills -p 'test_*.py' -v
 
@@ -37,8 +40,10 @@ SLUG = "erhanuenlue/tarifhub"
 
 # A stand-in gh: logs its arguments, names the kind of each call, refuses one whose argument
 # vector is not the one derived for that kind (STUB_ARGV_<KIND>), fails it on request
-# (STUB_FAIL_<KIND>) and otherwise prints the answer the case sets (STUB_OUT_<KIND>); a merge is
-# only simulated. Any other call is refused.
+# (STUB_FAIL_<KIND>) and otherwise prints the answer the case sets (STUB_OUT_<KIND>). From the
+# second call of a kind on, STUB_LATER_<KIND> and STUB_LATER_FAIL_<KIND> answer instead when set:
+# the guard reads the PR and its timeline again right before the merge call. A merge is only
+# simulated. Any other call is refused. Builtins only, so it runs with a PATH that lacks tools.
 STUB = r"""#!/bin/sh
 printf '%s\n' "$*" >> "$STUB_LOG"
 sep=$(printf '\037')
@@ -46,6 +51,7 @@ argv=$#
 for arg in "$@"; do argv="$argv$sep$arg"; done
 case "$1 $2" in
   "pr view") kind=VIEW ;;
+  "pr list") kind=LIST ;;
   "pr ready") kind=READY ;;
   "pr merge") kind=MERGE ;;
   api\ */actions/workflows/ci.yml/runs*) kind=RUNS ;;
@@ -55,7 +61,16 @@ case "$1 $2" in
   api\ */check-suites/*/check-runs) kind=SUITE ;;
   *) printf 'stub: unexpected call: gh %s\n' "$*" >&2; exit 99 ;;
 esac
+n=0
+if [ -f "$STUB_LOG.$kind" ]; then read -r n < "$STUB_LOG.$kind"; fi
+n=$((n + 1))
+echo "$n" > "$STUB_LOG.$kind"
 eval "want=\${STUB_ARGV_$kind-} out=\${STUB_OUT_$kind-} broken=\${STUB_FAIL_$kind-}"
+if [ "$n" -gt 1 ]; then
+  eval "later=\${STUB_LATER_$kind-} given=\${STUB_LATER_$kind+yes} failing=\${STUB_LATER_FAIL_$kind-}"
+  if [ -n "$given" ]; then out=$later; fi
+  if [ -n "$failing" ]; then broken=$failing; fi
+fi
 [ "$argv" = "$want" ] || { printf 'stub: unexpected %s call: gh %s\n' "$kind" "$*" >&2; exit 98; }
 if [ -n "$broken" ]; then echo "stub: HTTP 502" >&2; exit 1; fi
 printf '%s' "$out"
@@ -88,27 +103,39 @@ OTHER = "1" * 40
 CI_BASE = "2" * 40  # the base commit the PR's CI run names
 RUN_AT = "2026-11-29T10:00:00Z"  # when that run was created
 SUITE = "5001"  # its check suite
+BRANCH = "feat/release-policy"  # the PR's head branch
 # The guard's lookups, as its block writes them (the stub compares every argument).
+VIEW_JQ = r'"\(.headRefOid) \(.headRefName) \(.baseRefName) \(.isDraft)"'
 RUNS_JQ = (
     '.workflow_runs[] | select(.status == "completed" and .conclusion == "success")'
-    " | .created_at as $at | .check_suite_id as $suite | .pull_requests[]"
-    r' | "\($at) \($suite) \(.number) \(.base.ref) \(.base.sha)"'
+    " | .created_at as $at | .check_suite_id as $suite | .head_branch as $head | .pull_requests[]"
+    r' | "\($at) \($suite) \($head) \(.number) \(.base.ref) \(.base.sha)"'
 )
 COMPARE_JQ = r'"\(.status) \(.behind_by)"'
-TIMELINE_JQ = '.[] | select(.event == "base_ref_changed") | .created_at'
+TIMELINE_JQ = r'.[] | select(.event == "base_ref_changed") | "at \(.created_at)"'
 ROWS_JQ = r'.check_runs[] | "\(.name) \(.status) \(.conclusion)"'
 
 
-def ci_run(at: str = RUN_AT, suite: str = SUITE, number: str = "74", ref: str = "main", base: str = CI_BASE) -> str:
-    """One row of the CI-run lookup: created, check suite, PR number, base branch and base SHA."""
-    return f"{at} {suite} {number} {ref} {base}\n"
+def pr_head(sha: str = CANDIDATE, branch: str = BRANCH, base: str = "main", draft: str = "false") -> str:
+    """The PR lookup's answer: head SHA, head branch, base branch and draft state."""
+    return f"{sha} {branch} {base} {draft}"
+
+
+def ci_run(
+    at: str = RUN_AT, suite: str = SUITE, number: str = "74", ref: str = "main", base: str = CI_BASE,
+    branch: str = BRANCH,
+) -> str:
+    """One row of the CI-run lookup: created, check suite, head branch, PR number, base branch, base SHA."""
+    return f"{at} {suite} {branch} {number} {ref} {base}\n"
 
 # The jobs of ci.yml: GitHub gives the check run of each job the job's id as its name
 CI_JOBS = list(ci_jobs(CI.read_text(encoding="utf-8")))
 GREEN = "".join(f"{job} completed success\n" for job in CI_JOBS)
 NO_SECURITY = "".join(f"{job} completed success\n" for job in CI_JOBS if job != "security")
 UNSET = None  # a variable left out of the environment
-STUB_ONLY = "<the stub folder alone>"  # as PATH: only the stub folder, so grep is missing
+# As PATH: the usual tools, but one of them fails, so a case shows the gate that uses it.
+NO_GREP = "<grep fails>"  # grep: only the check of the run's suite uses it
+NO_HEAD = "<head fails>"  # head: only the timeline check uses it
 BODY_FILE = "<a squash body file>"  # as MERGE_BODY_FILE: a readable file the test writes
 # A squash subject with spaces, a glob character and a PR reference, so that a split or a glob
 # (the guard runs in a folder that holds bin) would show in the argument vector.
@@ -120,18 +147,21 @@ BASE = {
     "INDEPENDENT_REVIEW": "required",
     "VERDICT_SHA": CANDIDATE,
     "VERDICT": "pass",
-    "STUB_HEAD": CANDIDATE + " main false",  # the PR lookup prints head, base and draft state
+    "STUB_HEAD": pr_head(),  # the PR lookup: head, head branch, base and draft state
+    "STUB_PRS": "74\n",  # every PR of that head branch, open or closed
     "STUB_CI_RUNS": ci_run(),  # the successful ci.yml runs of the candidate
     "STUB_BASE": "ahead 0",  # the run's base compared with the candidate
-    "STUB_MOVES": "",  # when the PR's base was changed
+    "STUB_MOVES": "",  # one "at <time>" line per change of the PR's base
     "STUB_MAIN": "ahead 0",  # main compared with the candidate, right before the merge
     "STUB_RUNS": GREEN,  # the check runs of the run's suite
 }
-SKIPPED = {"INDEPENDENT_REVIEW": "skipped", "VERDICT_SHA": "", "VERDICT": ""}
+SKIPPED = {"INDEPENDENT_REVIEW": "skipped", "VERDICT_SHA": "", "VERDICT": "", "SKIP_SHA": CANDIDATE}
 SHORT = CANDIDATE[:7]
 UPPER = "9" * 35 + "ABCDE"  # uppercase, no F: bash 3.2 in a UTF-8 locale takes A to E into a-f
+FAILED_SECURITY = NO_SECURITY + "security completed failure\n"
 
-# (name, changes to BASE, merge calls expected)
+# (name, changes to BASE, merge calls expected). STUB_NO_CALL: refused before any gh call;
+# STUB_REACHES: a gh call that holds this text must have been made (the case got that far).
 CASES = (
     ("required path, every gate on the candidate", {}, 1),
     (
@@ -144,20 +174,27 @@ CASES = (
         {"STUB_CI_RUNS": ci_run(suite="6000", number="75") + ci_run() + ci_run(suite="6001", ref="release")},
         1,
     ),
-    ("a base change before the run", {"STUB_MOVES": "2026-11-29T09:59:59Z\n"}, 1),
+    ("a base change before the run", {"STUB_MOVES": "at 2026-11-29T09:59:59Z\n"}, 1),
+    # A retarget starts no run, but a run created after it (a reopen, a push) tested the new base.
+    (
+        "a retarget, then a new run created after it",
+        {"STUB_CI_RUNS": ci_run("2026-11-29T09:00:00Z", "5000") + ci_run(), "STUB_MOVES": "at 2026-11-29T09:30:00Z\n"},
+        1,
+    ),
     ("the run's base is the candidate's own commit", {"STUB_BASE": "identical 0"}, 1),
     ("the candidate is main's tip", {"STUB_MAIN": "identical 0"}, 1),
     ("main moved on, the candidate is behind", {"STUB_MAIN": "behind 1"}, 0),
     ("main and the candidate diverged", {"STUB_MAIN": "diverged 2"}, 0),
     ("the main compare fails", {"STUB_MAIN_FAIL": "1"}, 0),
-    (
-        "a draft whose main moved on is marked ready, then not merged",
-        {"STUB_HEAD": CANDIDATE + " main true", "STUB_MAIN": "behind 1", "STUB_AFTER_READY": "1"},
-        0,
-    ),
     ("no successful CI run of the candidate", {"STUB_CI_RUNS": ""}, 0),
     ("a CI run for another PR only", {"STUB_CI_RUNS": ci_run(number="75")}, 0),
     ("a CI run against another base only", {"STUB_CI_RUNS": ci_run(ref="release")}, 0),
+    # A run of another branch at the same SHA can list this PR: only a run of its branch counts.
+    ("a CI run of another branch only", {"STUB_CI_RUNS": ci_run(branch="other/branch")}, 0),
+    # Another PR of the same branch, open or closed, could have triggered the run.
+    ("a second PR from the same branch", {"STUB_PRS": "74\n75\n"}, 0),
+    ("the branch's only PR is another one", {"STUB_PRS": "75\n"}, 0),
+    ("the branch's PR list fails", {"STUB_PRS_FAIL": "1"}, 0),
     ("a CI run whose base is not an ancestor", {"STUB_BASE": "diverged 2"}, 0),
     ("a CI run whose base is ahead of the candidate", {"STUB_BASE": "behind 3"}, 0),
     ("the base compare fails", {"STUB_BASE_FAIL": "1"}, 0),
@@ -165,52 +202,75 @@ CASES = (
     ("a CI run without a valid creation time", {"STUB_CI_RUNS": ci_run(at="yesterday")}, 0),
     ("a CI run that names no check suite", {"STUB_CI_RUNS": ci_run(suite="none")}, 0),
     ("a CI run that names no base commit", {"STUB_CI_RUNS": ci_run(base="main")}, 0),
-    ("the base changed after the run", {"STUB_MOVES": "2026-11-29T10:00:01Z\n"}, 0),
-    ("the base changed in the run's second", {"STUB_MOVES": RUN_AT + "\n"}, 0),
-    ("a base change at a time that is no timestamp", {"STUB_MOVES": "soon\n"}, 0),
-    ("a base change at a time cut short, which sorts first", {"STUB_MOVES": "2026-11-29\n"}, 0),
+    ("the base changed after the run", {"STUB_MOVES": "at 2026-11-29T10:00:01Z\n"}, 0),
+    ("the base changed in the run's second", {"STUB_MOVES": f"at {RUN_AT}\n"}, 0),
+    ("a base change at a time that is no timestamp", {"STUB_MOVES": "at soon\n"}, 0),
+    ("a base change at a time cut short, which sorts first", {"STUB_MOVES": "at 2026-11-29\n"}, 0),
+    # A record without a time (an empty or null created_at) is no proof that the change is older.
+    ("a base change without a time", {"STUB_MOVES": "at \n"}, 0),
+    ("a base change with a null time", {"STUB_MOVES": "at null\n"}, 0),
     (
-        "an old and a newer base change",
-        {"STUB_MOVES": "2026-11-28T08:00:00Z\n2026-11-30T08:00:00Z\n"},
+        "a base change without a time between two older ones",
+        {"STUB_MOVES": "at 2026-11-28T08:00:00Z\nat \nat 2026-11-28T09:00:00Z\n"},
         0,
     ),
-    ("a newer base change while the tools are missing", {"PATH": STUB_ONLY, "STUB_MOVES": "2026-11-30T08:00:00Z\n"}, 0),
+    (
+        "an old and a newer base change",
+        {"STUB_MOVES": "at 2026-11-28T08:00:00Z\nat 2026-11-30T08:00:00Z\n"},
+        0,
+    ),
+    # head fails only at the timeline: a change that is older still refuses, after that lookup.
+    (
+        "an older base change while head fails",
+        {"PATH": NO_HEAD, "STUB_MOVES": "at 2026-11-28T08:00:00Z\n", "STUB_REACHES": "/timeline"},
+        0,
+    ),
     ("the timeline lookup fails", {"STUB_MOVES_FAIL": "1"}, 0),
     (
         "a failed job in the checked run while an older run is green",
-        {
-            "STUB_CI_RUNS": ci_run("2026-11-29T09:00:00Z", "5000") + ci_run(),
-            "STUB_RUNS": NO_SECURITY + "security completed failure\n",
-        },
+        {"STUB_CI_RUNS": ci_run("2026-11-29T09:00:00Z", "5000") + ci_run(), "STUB_RUNS": FAILED_SECURITY},
         0,
     ),
-    ("review recorded as skipped, no verdict", SKIPPED, 1),
+    ("review recorded as skipped for the candidate", SKIPPED, 1),
     (
         "review recorded as skipped, verdict variables unset",
-        {"INDEPENDENT_REVIEW": "skipped", "VERDICT_SHA": UNSET, "VERDICT": UNSET},
+        {**SKIPPED, "VERDICT_SHA": UNSET, "VERDICT": UNSET},
         1,
     ),
+    # A skip binds to the candidate as a verdict does: one kept from an earlier candidate is none.
+    ("a skip recorded for another SHA", {**SKIPPED, "SKIP_SHA": OTHER}, 0),
+    ("a skip without its SHA", {**SKIPPED, "SKIP_SHA": UNSET}, 0),
     ("optional review that ran, passing verdict on the candidate", {"INDEPENDENT_REVIEW": "ran"}, 1),
     (
         "an extra green check beside the CI jobs",
         {"STUB_RUNS": GREEN + "lint completed success\n"},
         1,
     ),
-    ("a draft PR is marked ready, then merged", {"STUB_HEAD": CANDIDATE + " main true"}, 1),
-    ("moved head", {"STUB_HEAD": OTHER + " main false"}, 0),
-    ("a draft with a moved head is never marked ready", {"STUB_HEAD": OTHER + " main true"}, 0),
+    # The guard never marks a PR ready (the ready step does, before it) and refuses a draft.
+    ("a draft PR", {"STUB_HEAD": pr_head(draft="true")}, 0),
+    ("moved head", {"STUB_HEAD": pr_head(sha=OTHER)}, 0),
+    ("draft state neither true nor false", {"STUB_HEAD": pr_head(draft="maybe")}, 0),
+    ("base branch not main", {"STUB_HEAD": pr_head(base="release")}, 0),
+    ("a head branch with a space", {"STUB_HEAD": f"{CANDIDATE} two words main false"}, 0),
     (
-        "a draft with a failed CI job is never marked ready",
-        {"STUB_HEAD": CANDIDATE + " main true", "STUB_RUNS": NO_SECURITY + "security completed failure\n"},
+        "a head branch with an unexpected character",
+        {"STUB_HEAD": pr_head(branch="feat/x;y"), "STUB_CI_RUNS": ci_run(branch="feat/x;y")},
         0,
     ),
-    ("marking the draft ready fails", {"STUB_HEAD": CANDIDATE + " main true", "STUB_READY_FAIL": "1"}, 0),
-    ("draft state neither true nor false", {"STUB_HEAD": CANDIDATE + " main maybe"}, 0),
-    ("base branch not main", {"STUB_HEAD": CANDIDATE + " release false"}, 0),
+    ("no head branch", {"STUB_HEAD": f"{CANDIDATE}  main false"}, 0),
+    ("head lookup prints a single word", {"STUB_HEAD": "word"}, 0),
+    # Read again right before the merge call: a change since the first lookup stops it.
+    ("the PR is retargeted during the guard", {"STUB_LATER_VIEW": pr_head(base="release")}, 0),
+    ("the PR turns draft during the guard (a hold)", {"STUB_LATER_VIEW": pr_head(draft="true")}, 0),
+    ("the head moves during the guard", {"STUB_LATER_VIEW": pr_head(sha=OTHER)}, 0),
+    ("the final PR lookup fails", {"STUB_LATER_FAIL_VIEW": "1"}, 0),
+    ("the final PR lookup prints nothing", {"STUB_LATER_VIEW": ""}, 0),
+    ("a base change during the guard", {"STUB_LATER_TIMELINE": "at 2026-11-29T10:30:00Z\n"}, 0),
+    ("the final timeline lookup fails", {"STUB_LATER_FAIL_TIMELINE": "1"}, 0),
     ("missing SHA (unset)", {"CANDIDATE_SHA": UNSET}, 0),
     (
         "missing SHA (empty), head also empty",
-        {"CANDIDATE_SHA": "", "SELF_REVIEWED_SHA": "", "VERDICT_SHA": "", "STUB_HEAD": " main false"},
+        {"CANDIDATE_SHA": "", "SELF_REVIEWED_SHA": "", "VERDICT_SHA": "", "STUB_HEAD": pr_head(sha="")},
         0,
     ),
     (
@@ -219,7 +279,7 @@ CASES = (
             "CANDIDATE_SHA": SHORT,
             "SELF_REVIEWED_SHA": SHORT,
             "VERDICT_SHA": SHORT,
-            "STUB_HEAD": SHORT + " main false",
+            "STUB_HEAD": pr_head(sha=SHORT),
         },
         0,
     ),
@@ -230,7 +290,7 @@ CASES = (
             "CANDIDATE_SHA": UPPER,
             "SELF_REVIEWED_SHA": UPPER,
             "VERDICT_SHA": UPPER,
-            "STUB_HEAD": UPPER + " main false",
+            "STUB_HEAD": pr_head(sha=UPPER),
             "LC_ALL": "en_US.UTF-8",
         },
         0,
@@ -247,7 +307,7 @@ CASES = (
     # A missing verdict is no skip: only a review recorded as skipped goes without one.
     ("the old optional state without a verdict", {**SKIPPED, "INDEPENDENT_REVIEW": "optional"}, 0),
     ("a review that ran without a recorded verdict", {**SKIPPED, "INDEPENDENT_REVIEW": "ran"}, 0),
-    ("a review recorded as skipped that has a verdict", {"INDEPENDENT_REVIEW": "skipped"}, 0),
+    ("a review recorded as skipped that has a verdict", {"INDEPENDENT_REVIEW": "skipped", "SKIP_SHA": CANDIDATE}, 0),
     ("PR number missing", {"PR_NUMBER": ""}, 0),
     ("no check run on the candidate", {"STUB_RUNS": ""}, 0),
     ("one green row only", {"STUB_RUNS": "python completed success\n"}, 0),
@@ -257,18 +317,19 @@ CASES = (
         {"STUB_RUNS": NO_SECURITY + "codeql-security completed success\n"},
         0,
     ),
-    ("a failed check run", {"STUB_RUNS": NO_SECURITY + "security completed failure\n"}, 0),
+    ("a failed check run", {"STUB_RUNS": FAILED_SECURITY}, 0),
     ("a pending check run", {"STUB_RUNS": NO_SECURITY + "security in_progress null\n"}, 0),
     ("a skipped check run", {"STUB_RUNS": NO_SECURITY + "security completed skipped\n"}, 0),
     ("a failed check that is not a CI job", {"STUB_RUNS": GREEN + "lint completed failure\n"}, 0),
+    # grep fails only at the suite check: the case reaches the suite lookup, then refuses.
     (
-        "a failed check run while grep is missing",
-        {"PATH": STUB_ONLY, "STUB_RUNS": NO_SECURITY + "security completed failure\n"},
+        "a failed check run while grep fails",
+        {"PATH": NO_GREP, "STUB_RUNS": FAILED_SECURITY, "STUB_REACHES": "/check-runs"},
         0,
     ),
-    ("every check green while grep is missing", {"PATH": STUB_ONLY}, 0),
+    ("every check green while grep fails", {"PATH": NO_GREP, "STUB_REACHES": "/check-runs"}, 0),
     ("check-run lookup fails", {"STUB_API_FAIL": "1"}, 0),
-    ("review skipped, moved head", {**SKIPPED, "STUB_HEAD": OTHER + " main false"}, 0),
+    ("review skipped, moved head", {**SKIPPED, "STUB_HEAD": pr_head(sha=OTHER)}, 0),
     ("review skipped, failed lookup", {**SKIPPED, "STUB_VIEW_FAIL": "1"}, 0),
     ("review that ran, verdict for another SHA", {"INDEPENDENT_REVIEW": "ran", "VERDICT_SHA": OTHER}, 0),
     ("review that ran, verdict not passing", {"INDEPENDENT_REVIEW": "ran", "VERDICT": "findings"}, 0),
@@ -280,11 +341,6 @@ CASES = (
     ("a squash subject alone", {"MERGE_SUBJECT": SUBJECT}, 1),
     ("a squash body file alone", {"MERGE_BODY_FILE": BODY_FILE}, 1),
     ("a squash subject and body file left empty", {"MERGE_SUBJECT": "", "MERGE_BODY_FILE": ""}, 1),
-    (
-        "a draft with a squash subject and body file",
-        {"MERGE_SUBJECT": SUBJECT, "MERGE_BODY_FILE": BODY_FILE, "STUB_HEAD": CANDIDATE + " main true"},
-        1,
-    ),
     ("a body file that does not exist", {"MERGE_BODY_FILE": "/nonexistent/squash-body.txt", "STUB_NO_CALL": "1"}, 0),
     ("a body file that is a folder", {"MERGE_BODY_FILE": "/", "STUB_NO_CALL": "1"}, 0),
     ("a body file named -, standard input to gh", {"MERGE_BODY_FILE": "-", "STUB_NO_CALL": "1"}, 0),
@@ -293,25 +349,34 @@ CASES = (
 
 # (text a broken guard would lack, what replaces it, the case that must then fail)
 MUTATIONS = (
-    ('"$sha main true"|"$sha main false") ;;', "*) ;;", "moved head"),
-    ('"$sha main true"|"$sha main false") ;;', "*) ;;", "base branch not main"),
+    ('[ "$pr" = "$sha $branch main false" ] ||', "true ||", "head lookup prints a single word"),
+    (
+        "''|*[!ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._/-]*) fail",
+        "'') fail",
+        "a head branch with an unexpected character",
+    ),
+    ('[ "$prs" = "$PR_NUMBER" ] ||', "true ||", "a second PR from the same branch"),
+    ('[ "$head" = "$branch" ] && ', "", "a CI run of another branch only"),
     (' --match-head-commit "$sha"', "", "required path, every gate on the candidate"),
     (' --match-head-commit "$sha"', ' --match-head-commit "$sha" --admin', "required path, every gate on the candidate"),
     ("case $current in", 'case "ahead 0" in', "main moved on, the candidate is behind"),
-    # Marking ready before the checks, or a PR that is no draft: both show in the ready calls.
+    ('[ "$again" = "$moves" ] ||', "true ||", "a base change during the guard"),
+    ('[ "$final" = "$pr" ] ||', "true ||", "the PR is retargeted during the guard"),
+    ('[ "$final" = "$pr" ] ||', "true ||", "the PR turns draft during the guard (a hold)"),
+    # A ready call anywhere in the guard shows in the calls.
     (
         'fail "PR $PR_NUMBER could not be read"',
         'fail "PR $PR_NUMBER could not be read"; gh pr ready "$PR_NUMBER" --repo "$repo"',
-        "a draft with a moved head is never marked ready",
+        "required path, every gate on the candidate",
     ),
-    ('if [ "$pr" = "$sha main true" ]; then', "if true; then", "required path, every gate on the candidate"),
     ('[ "${VERDICT_SHA:-}" = "$sha" ] && ', "", "required verdict for another SHA"),
     ('[ "${VERDICT_SHA:-}" = "$sha" ] && ', "", "review that ran, verdict for another SHA"),
     (
-        'skipped) [ -z "${VERDICT_SHA:-}${VERDICT:-}" ] ||',
-        "skipped) true ||",
+        '[ -z "${VERDICT_SHA:-}${VERDICT:-}" ] || fail',
+        "true || fail",
         "a review recorded as skipped that has a verdict",
     ),
+    ('[ "${SKIP_SHA:-}" = "$sha" ] || fail', "true || fail", "a skip recorded for another SHA"),
     ('[ "${SELF_REVIEWED_SHA:-}" = "$sha" ] || fail', "true || fail", "self-review of another SHA"),
     ('[ "$number" = "$PR_NUMBER" ] && ', "", "a CI run for another PR only"),
     (' && [ "$ref" = main ]', "", "a CI run against another base only"),
@@ -319,6 +384,8 @@ MUTATIONS = (
     ("case $based in", 'case "ahead 0" in', "a CI run whose base is not an ancestor"),
     ("case $order in", 'case "" in', "the base changed after the run"),
     (' && [ "$when" != "$at" ]', "", "the base changed in the run's second"),
+    ("(*) echo newer; continue ;;", "(*) continue ;;", "a base change without a time"),
+    ('[ -n "$tag$when" ] || continue', "true", "required path, every gate on the candidate"),
     ('[ "$other" = 0 ] || fail', "true || fail", "a failed check that is not a CI job"),
     ('grep -qx "$job completed success" ||', "true ||", "security job missing"),
     (".check_runs[]", ".check_runs[0]", "required path, every gate on the candidate"),
@@ -332,10 +399,37 @@ MUTATIONS = (
     ),
     # One argument split in two keeps "$*" as it was: only the argument vector shows it.
     (
-        """--jq '"\\(.headRefOid) \\(.baseRefName) \\(.isDraft)"'""",
-        """--jq '"\\(.headRefOid)' '\\(.baseRefName) \\(.isDraft)"'""",
+        """--jq '"\\(.headRefOid) \\(.headRefName) \\(.baseRefName) \\(.isDraft)"'""",
+        """--jq '"\\(.headRefOid)' '\\(.headRefName) \\(.baseRefName) \\(.isDraft)"'""",
         "required path, every gate on the candidate",
     ),
+)
+
+# The ready step: (name, changes to BASE, ready calls expected, exit 0 expected)
+READY_CASES = (
+    ("a draft of the candidate against main is marked ready", {"STUB_HEAD": pr_head(draft="true")}, 1, True),
+    ("a PR already ready is left as it is", {}, 0, True),
+    ("a draft with a moved head is never marked ready", {"STUB_HEAD": pr_head(sha=OTHER, draft="true")}, 0, False),
+    (
+        "a draft against another base is never marked ready",
+        {"STUB_HEAD": pr_head(base="release", draft="true")},
+        0,
+        False,
+    ),
+    ("a PR whose lookup fails is never marked ready", {"STUB_VIEW_FAIL": "1"}, 0, False),
+    ("a PR whose lookup prints nothing is never marked ready", {"STUB_HEAD": ""}, 0, False),
+    ("marking ready fails", {"STUB_HEAD": pr_head(draft="true"), "STUB_READY_FAIL": "1"}, 1, False),
+    (
+        "an abbreviated SHA marks nothing ready",
+        {"CANDIDATE_SHA": SHORT, "STUB_HEAD": pr_head(sha=SHORT, draft="true")},
+        0,
+        False,
+    ),
+    ("a missing PR number marks nothing ready", {"PR_NUMBER": ""}, 0, False),
+)
+READY_MUTATIONS = (
+    ('"$sha "*" main true")', '*" true")', "a draft with a moved head is never marked ready"),
+    ('"$sha "*" main true")', '"$sha "*" true")', "a draft against another base is never marked ready"),
 )
 
 
@@ -369,15 +463,23 @@ def stub_env(case: dict) -> dict[str, str]:
     make, and the answers and failures the case sets."""
     pr, sha = case["PR_NUMBER"], case["CANDIDATE_SHA"]
     head = case.get("STUB_HEAD") or ""
-    return {
+    fields = head.split(" ")
+    branch = fields[1] if len(fields) == 4 else ""
+    env = {
         "STUB_ARGV_VIEW": argv(
-            "pr", "view", pr, "--repo", SLUG, "--json", "headRefOid,baseRefName,isDraft",
-            "--jq", r'"\(.headRefOid) \(.baseRefName) \(.isDraft)"',
+            "pr", "view", pr, "--repo", SLUG, "--json", "headRefOid,headRefName,baseRefName,isDraft",
+            "--jq", VIEW_JQ,
         ),
-        "STUB_ARGV_READY": argv("pr", "ready", pr, "--repo", SLUG),
-        "STUB_FAIL_READY": case.get("STUB_READY_FAIL") or "",
         "STUB_OUT_VIEW": head + "\n" if head else "",
         "STUB_FAIL_VIEW": case.get("STUB_VIEW_FAIL") or "",
+        "STUB_ARGV_LIST": argv(
+            "pr", "list", "--repo", SLUG, "--head", branch, "--state", "all", "--json", "number",
+            "--jq", ".[].number",
+        ),
+        "STUB_OUT_LIST": case.get("STUB_PRS") or "",
+        "STUB_FAIL_LIST": case.get("STUB_PRS_FAIL") or "",
+        "STUB_ARGV_READY": argv("pr", "ready", pr, "--repo", SLUG),
+        "STUB_FAIL_READY": case.get("STUB_READY_FAIL") or "",
         "STUB_ARGV_RUNS": argv(
             "api", f"repos/{SLUG}/actions/workflows/ci.yml/runs?head_sha={sha}&event=pull_request",
             "--paginate", "--jq", RUNS_JQ,
@@ -406,10 +508,20 @@ def stub_env(case: dict) -> dict[str, str]:
         ),
         "STUB_OUT_MERGE": "stub: merged (simulated)\n",
     }
+    # The answers from the second lookup of a kind on (the guard's final reads).
+    if "STUB_LATER_VIEW" in case:
+        later = case["STUB_LATER_VIEW"] or ""
+        env["STUB_LATER_VIEW"] = later + "\n" if later else ""
+    if "STUB_LATER_TIMELINE" in case:
+        env["STUB_LATER_TIMELINE"] = case["STUB_LATER_TIMELINE"] or ""
+    for kind in ("VIEW", "TIMELINE"):
+        if case.get(f"STUB_LATER_FAIL_{kind}"):
+            env[f"STUB_LATER_FAIL_{kind}"] = case[f"STUB_LATER_FAIL_{kind}"]
+    return env
 
 
 class MergeGuardTest(unittest.TestCase):
-    """The documented guard, unchanged, against the stub under every shell."""
+    """The documented guard and ready step, unchanged, against the stub under every shell."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -417,7 +529,9 @@ class MergeGuardTest(unittest.TestCase):
         if missing:  # a refusal, not a skip: the guard must hold in each of them
             raise RuntimeError(f"the guard test needs bash, zsh and sh; missing: {missing}")
         cls.shells = {shell: shutil.which(shell) for shell in SHELLS}
-        cls.block = guard_block(SKILL.read_text(encoding="utf-8"))
+        text = SKILL.read_text(encoding="utf-8")
+        cls.block = guard_block(text)
+        cls.ready_block = guard_block(text, "gh pr ready")
         cls.work = Path(tempfile.mkdtemp(prefix="ship-it-guard-"))
         cls.addClassCleanup(shutil.rmtree, cls.work)
         stub = cls.work / "bin"
@@ -426,11 +540,19 @@ class MergeGuardTest(unittest.TestCase):
         (stub / "gh").chmod(0o755)
         cls.path = f"{stub}:/usr/bin:/bin"
         cls.runs = 0
-        # The squash body file of the cases that name BODY_FILE, outside the folder the guard runs in.
+        # Outside the folder the guard runs in: the squash body file of the cases that name
+        # BODY_FILE, and a failing grep and head for the cases that name NO_GREP and NO_HEAD.
         cls.texts = Path(tempfile.mkdtemp(prefix="ship-it-squash-"))
         cls.addClassCleanup(shutil.rmtree, cls.texts)
         cls.body = cls.texts / "squash-body.txt"
         cls.body.write_text("One body line.\n", encoding="utf-8")
+        cls.failing = {}
+        for sentinel, tool in ((NO_GREP, "grep"), (NO_HEAD, "head")):
+            folder = cls.texts / f"failing-{tool}"
+            folder.mkdir()
+            (folder / tool).write_text("#!/bin/sh\nexit 127\n", encoding="utf-8")
+            (folder / tool).chmod(0o755)
+            cls.failing[sentinel] = f"{stub}:{folder}:/usr/bin:/bin"
 
     def resolve(self, changes: dict) -> dict:
         """BASE with a case's changes, BODY_FILE replaced by the path of the file the test wrote."""
@@ -452,8 +574,7 @@ class MergeGuardTest(unittest.TestCase):
             if value is not UNSET and not name.startswith("STUB_"):
                 env[name] = value
         env.update(stub_env({key: "" if value is UNSET else value for key, value in case.items()}))
-        if env["PATH"] == STUB_ONLY:
-            env["PATH"] = str(self.work / "bin")
+        env["PATH"] = self.failing.get(env["PATH"], env["PATH"])
         done = subprocess.run(
             [self.shells[shell], flags, block],
             env=env,
@@ -464,7 +585,8 @@ class MergeGuardTest(unittest.TestCase):
             check=False,
         )
         calls = log.read_text(encoding="utf-8").splitlines()
-        log.unlink()
+        for path in [log, *self.work.glob(log.name + ".*")]:  # the stub's call counters too
+            path.unlink()
         return done.returncode, calls, done.stderr
 
     def problems(
@@ -481,22 +603,20 @@ class MergeGuardTest(unittest.TestCase):
         case = self.resolve(changes)
         if case.get("STUB_NO_CALL") and calls:  # refused before any lookup
             found.append(f"calls before the refusal: {calls}")
-        # A draft is marked ready once, after the CI checks and right before the merge; a PR that
-        # is no draft, or one a check refuses, never is.
-        draft = str(case.get("STUB_HEAD") or "").endswith(" main true")
-        readies = [n for n, call in enumerate(calls) if call.startswith("pr ready ")]
-        attempt = bool(case.get("STUB_READY_FAIL") or case.get("STUB_AFTER_READY"))
-        if len(readies) != (1 if draft and (expected or attempt) else 0):
-            found.append(f"ready calls {[calls[n] for n in readies]} for a case with draft={draft}")
-        elif readies:
-            reads = [n for n, call in enumerate(calls) if "/check-runs" in call]
-            if not reads or readies[0] < reads[-1]:
-                found.append(f"the draft was marked ready before the CI checks: {calls}")
-        # The last call before the merge compares main with the candidate.
-        if merges and calls.index(merges[0]) > 0:
-            before = calls[calls.index(merges[0]) - 1]
-            if not before.startswith(f"api repos/{SLUG}/compare/main..."):
-                found.append(f"the merge did not follow a compare with main: {calls}")
+        reach = case.get("STUB_REACHES")
+        if reach and not any(reach in call for call in calls):  # refused before the gate it tests
+            found.append(f"no call holds {reach!r}: {calls}")
+        # The guard never marks a PR ready: the ready step does, before it.
+        readies = [call for call in calls if call.startswith("pr ready ")]
+        if readies:
+            found.append(f"the guard marked the PR ready: {readies}")
+        # Right before the merge call: main compared, then the timeline and the PR read again.
+        if merges:
+            at = calls.index(merges[0])
+            final = [f"api repos/{SLUG}/compare/main...", f"api repos/{SLUG}/issues/74/timeline ", "pr view 74 "]
+            before = calls[max(0, at - 3) : at]
+            if len(before) != 3 or not all(call.startswith(want) for call, want in zip(before, final)):
+                found.append(f"the merge call did not follow the final reads of main, timeline and PR: {calls}")
         if expected:
             sha = case["CANDIDATE_SHA"]
             want = " ".join(
@@ -513,10 +633,12 @@ class MergeGuardTest(unittest.TestCase):
             found.append("exit 0 without a merge")
         return found
 
-    def test_the_block_holds_no_placeholder_the_skill_loader_replaces(self) -> None:
-        for placeholder in re.findall(r"\$\d|\$ARGUMENTS|\$\{CLAUDE_[A-Z_]+\}", self.block):
-            self.fail(f"the guard block holds {placeholder}, which the skill loader substitutes")
+    def test_the_blocks_hold_no_placeholder_the_skill_loader_replaces(self) -> None:
+        for name, block in (("guard", self.block), ("ready step", self.ready_block)):
+            for placeholder in re.findall(r"\$\d|\$ARGUMENTS|\$\{CLAUDE_[A-Z_]+\}", block):
+                self.fail(f"the {name} block holds {placeholder}, which the skill loader substitutes")
         self.assertIn('--match-head-commit "$sha"', self.block)
+        self.assertNotIn("gh pr ready", self.block)
 
     def test_each_case_makes_the_expected_merge_calls_in_every_shell(self) -> None:
         for shell in SHELLS:
@@ -555,6 +677,25 @@ class MergeGuardTest(unittest.TestCase):
                     code, calls, err = self.run_case(shell, self.block, {"MERGE_BODY_FILE": name})
                     self.assertEqual((code != 0, calls), (True, []), err)
                     self.assertIn("MERGE_BODY_FILE starts with -", err)
+
+    def test_the_ready_step_marks_only_a_draft_of_the_candidate_ready(self) -> None:
+        for shell in SHELLS:
+            for name, changes, readies, success in READY_CASES:
+                with self.subTest(shell=shell, case=name):
+                    code, calls, err = self.run_case(shell, self.ready_block, changes)
+                    self.assertNotIn("stub: unexpected", err)
+                    self.assertEqual(sum(call.startswith("pr ready ") for call in calls), readies, calls)
+                    self.assertEqual(code == 0, success, err)
+                    self.assertFalse([call for call in calls if call.startswith("pr merge ")])
+
+    def test_a_ready_step_that_lost_its_check_fails_its_case(self) -> None:
+        cases = {name: (changes, readies) for name, changes, readies, _ in READY_CASES}
+        for removed, replacement, name in READY_MUTATIONS:
+            with self.subTest(removed=removed, case=name):
+                self.assertIn(removed, self.ready_block, "the mutation names text the block lacks")
+                changes, readies = cases[name]
+                _, calls, _ = self.run_case("bash", self.ready_block.replace(removed, replacement), changes)
+                self.assertNotEqual(sum(call.startswith("pr ready ") for call in calls), readies)
 
     def test_a_run_leaves_nothing_behind_in_the_test_folder(self) -> None:
         self.run_case("sh", self.block, {})
