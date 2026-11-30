@@ -4,9 +4,11 @@ This folder ranks passages of the two BAG commentaries on the changes to the Ana
 (editions 2026-01-01 and 2026-07-01) with BM25, the repository's multilingual-e5 embedder and
 their reciprocal rank fusion, evaluates the rankings on eight dev cases, and sends each case's
 top 5 passages (hybrid, edition filter) to `claude-opus-5-5` for a cited German answer
-(ADR-025, `docs/adr/025-commentary-retrieval.md`, accepted 2026-11-14). Nothing here reads or
-writes the tariff database or frozen records; generated text never computes, updates or replaces
-a tariff record or billing result, though it may quote tariff numbers the BAG passages state.
+(ADR-025, `docs/adr/025-commentary-retrieval.md`, accepted 2026-11-14). Nothing here writes the
+tariff database or frozen records, and only the change brief (`change_brief.py`, ADR-029, accepted)
+reads them, read-only and without any model call; generated text never computes, updates or
+replaces a tariff record or billing result, though it may quote tariff numbers the BAG passages
+state.
 
 **Status after the run (2026-11-15, 00:33 CET):** retrieval is measured (below); its
 pre-generation rerun reproduced the saved run exactly. The first generation run
@@ -132,6 +134,8 @@ rating tallies, the search-measure counts and the case-level results stay local.
   `compare_records`.
 - `run_eval.py`: the recorded run with the cached e5 model; `--recompute` for a record,
   `--compare` for two records.
+- `change_brief.py`: the UC1 change brief (ADR-029, accepted), the only module here that opens
+  the tariff database (read-only); see [Change brief](#change-brief-uc1-one-brief-for-selected-positions-and-two-editions).
 - `cases.json`: the eight dev cases. **AI-drafted; reviewed by Erhan on 2026-11-15** (question
   and reference expectation judged appropriate for all eight; the file is unchanged). None is held
   out; D1 is the Zwischenbericht 1 demo case.
@@ -671,6 +675,112 @@ answer, not a correct one: its claims need human review against the cited passag
 | 2 | invalid input, nothing counted or sent: the arguments are checked before anything loads; an edition the corpus lacks and a question over the model's input are found once the corpus and the model are loaded |
 | 1 | an unexpected error |
 
+## Change brief (UC1): one brief for selected positions and two editions
+
+`change_brief.py` ([ADR-029](../../docs/adr/029-change-brief.md), accepted) answers the Zwischenbericht 1
+use case UC1 in one brief: a tariff catalogue user names positions, in the BAG's notation
+(`4700.00`) or as the frozen records store them (`4700`), and two editions of the manifest. It
+calls no generative model or provider (the e5 model ranks locally), builds no model client and
+writes nothing to the repository (no bytecode cache either), the database or the books. It reads the database named by `TARIFHUB_DB_URL` read-only (in the documented use a SQLite
+file; a Postgres URL connects to that server) and needs the cached e5 model, as `run_question.py
+prepare` does; the model loader uses the temporary folder.
+
+```bash
+# Once: import the dated editions into a scratch SQLite database (offline: no key, stub embedder).
+# The key is unset so that the import's AI step cannot run.
+export TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-al.db"
+env -u ANTHROPIC_API_KEY UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
+  python -m tarifhub_ingest.cli --manifest data/manifests/bag-al.json
+
+# The brief: Markdown on stdout (--format json for the machine-readable form).
+HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
+  python tools/commentary_rag/change_brief.py \
+  --position 4700.00 --position 1368.00 --from 2026-01-01 --to 2026-07-01
+```
+
+`uv run` may bring the environment in `UV_PROJECT_ENVIRONMENT` up to the lockfile; `--offline`
+keeps it to the local cache.
+
+Per position the brief shows the following. Each value, document check, quote, ranking and recorded
+answer carries the label of its kind; the commentary title's dates, the open points and the
+coverage table summarise them without a label of their own:
+
+- **[Berechnet]**: the values of `compare_editions` (ADR-023) read from the frozen records, the
+  published text changes of ADR-024, and the date from which the later edition applies.
+- **[Amtlich geprüft]**: the position's sheet in each official amendment of the editions after
+  `--from` up to `--to` and in the full-list PDF of every edition from `--from` to `--to` (one in
+  between included), found by page, its tax points compared with the frozen values of the step
+  that document describes (an amendment of an edition between the two: from the edition before
+  it). The sheet is read in either printed order (`Pos. Nr. 4700.00 TP 21.6` or
+  `Pos. Nr. TP 4700.00 21.6`), with tax points of up to two decimals; more than two numbers after
+  `TP` are reported as unreadable, never as a confirmation, also for a position without a change;
+  a list PDF that prints a sheet for a position its edition does not hold is a conflict. A sheet is
+  expected in each list whose edition holds the position and in the amendment of each edition into
+  which its TP changed (also to or from a TP that is not a number) or that added it; where the
+  manifest lists no such document, the brief names it as missing. Every edition in the span is
+  compared with its own verified full list, so an edition the database lacks is refused; an
+  edition outside the span needs no commentary.
+- **[Originaltext]**: every heading and sentence of the commentaries of the editions after
+  `--from` up to `--to` that names the position by number (`NNNN.NN`, never an amount: a
+  number followed by TP or inside a "von X auf Y" range, with or without units) or by its German
+  designation (at least six characters), verbatim, each checked to stand on its page of the
+  hash-verified PDF (line breaks ignored, signs not); a sentence is read from its section's whole
+  text on that page, so one that the corpus divided between passages is quoted and checked whole,
+  and a sentence that runs over a page break is marked; the in-force sentences of those sections
+  and of every section of the position's own; time limits and evaluations. A mention is not a
+  reason: quotes from a section of the position's own (its heading names the number) that stand on
+  their checked page are reported as "gefunden" (found; whether they explain the change is the
+  reader's judgement), and its in-force sentence counts as supported when it stands on its page
+  and states the edition's date, in each edition of the span into which the position changed (in
+  a compared field, its published text or its listing, by the comparison of each consecutive pair
+  of editions); a section is the position's own when its title names the number, also when the
+  heading ends the page before. From a section that only mentions the position, or for an edition
+  without its own section, both are left to check. A long sentence is cut to a marked excerpt that
+  keeps the match and every TP pair the sentence states.
+- the commentary's own "von X TP auf Y TP" (every pair of the whole sentence, also beyond a
+  shown excerpt), only from a sentence (never a heading) that names the position by number and
+  stands on its checked page, against the step into that commentary's edition (also where the
+  frozen value did not change, so a stated change of an unchanged value is a conflict): in a whole
+  sentence on one page that names no other position, by number or by designation, every pair is the
+  position's, and one that differs is a conflict whatever other sentences say; a sentence naming
+  other positions too (anywhere in it, also outside a shown excerpt), or one that runs over a page
+  break, cannot attribute its pairs, so every pair it states is shown and left to check, the one
+  closest to the step first.
+- the dates by role: the official lists' effective date; the commentary's decision, publication
+  (AS) and effective dates, parsed from its title and checked against the edition; where no
+  section states from when a change applies, the effective date of each edition into which the
+  position changed is named as the only basis, with that commentary title's date beside it only
+  where the two agree.
+- a coverage table (belegt, Widerspruch, zu prüfen, offen, nicht anwendbar) and the unresolved
+  parts in words, with the editions they concern. A disagreement between sources is shown as a
+  conflict, never resolved, and every other unresolved part is named beside it.
+
+Once per brief: a source table (role, edition, file and SHA-256, dates, BAG link), a fresh
+**[Offline-Suche]** of the question built from the selection (the Zwischenbericht 1 form; for
+4700.00 and 1368.00 from January to July 2026 it is D1's question verbatim), ranked as `prepare`
+ranks it under `fixed10` with no answer generated (where the editions hold fewer than ten
+passages, none included, the brief shows those and says that `prepare` would refuse), and **[Aufgezeichnet]**: an
+earlier `run_question.py` run of exactly that question and those editions, its public record's
+metadata, a warning when it was recorded against another manifest, and its claims and missing
+evidence only from the local `answer.json` whose SHA-256 the record names (computed over the answer
+serialised as JSON with sorted keys). Text from documents and
+from recorded answers is shown on one line, with Markdown's link, HTML, code and table characters
+escaped; output is UTF-8, and a character UTF-8 cannot encode is written as its escape.
+
+A position is found in either notation: the stored code written as requested, else the one stored
+code with the same number. Every link is the manifest's BAG download URL, with `#page=N` where a
+page is known. Exit codes: 0 the brief; 2 invalid input (a malformed position, a position named
+twice, an edition not in the manifest or not in date order, a position in neither edition), checked
+before the model loads; 3 refused (the database cannot be opened read-only or lacks its tables or
+the editions, the manifest or a PDF does not match its SHA-256, e5 or `pdftotext` unavailable; the edition comparison verifies every document the manifest
+pins for the two compared editions, the earlier edition's commentary included, although the brief
+quotes only the later ones). On
+the real January and July 2026 editions a brief takes about 45 seconds (the e5 model and the text
+of three large PDFs); a recorded demonstration is in
+[the evidence page](../../docs/evidence/2026-11-30-change-brief.md).
+
 ## Comparing the three conditions (Phase 3)
 
 `run_comparison.py` runs a set of questions under three conditions, each cell (one case under one
@@ -1101,6 +1211,10 @@ the pilot tests never import the file. The UI is http://127.0.0.1:6016 (project
   Both commentaries are tagged PDFs; a fix would be a new corpus version, not an edit of the frozen
   one.
 - Sentences are split by a German heuristic with an abbreviation list.
+- The change brief links a commentary sentence to a position only by its literal number or German
+  designation: a sentence that names neither is missed, and a designation can stand in a sentence
+  about a related position (each quote says how it was linked). Its value checks read only "von X
+  TP auf Y TP" pairs and the TP of a position sheet; a percentage in a table is shown, not checked.
 - The term check for a required claim works at answer level: its terms may stand in one claim and
   the covering citation in another. Claim-level support is the human review's judgement.
 - `pdftotext` artefacts stay in the text: inline footnote numbers, hyphens dropped at line breaks
