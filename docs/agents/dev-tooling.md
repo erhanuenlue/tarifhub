@@ -23,10 +23,16 @@ decisions and the .env rule are not altered by any of them.
   below changes none of its steps: there is one release procedure, with the same checks,
   protection tests and merge conditions. Its merge guard has a test:
   `python3 -m unittest discover -s tools/skills -p 'test_*.py'` (standard library only, also in the
-  CI job `structure-floor`) runs the block from the file unchanged under bash, zsh and sh against a
-  stubbed `gh` that accepts only the exact lookups the block must make, and checks that the nine
-  CI jobs the block requires are the job ids of `.github/workflows/ci.yml`. The same command runs
-  the offline tests of the verifier below.
+  CI job `structure-floor`) runs the block from the file unchanged under bash, zsh and sh, also
+  under errexit, against a stubbed `gh` that compares each call's argument vector with the exact
+  lookups the block must make: the PR, the `ci.yml` run that tested the candidate for this PR
+  against `main`, the ancestry of that run's base, the PR timeline, the run's check suite and, last,
+  `main` compared with the candidate. It allows one merge call bound to the candidate or none,
+  checks the review states (`required`, `ran`, `skipped`) and that a draft is marked ready only
+  after the checks, catches mutations of the block, and checks that the nine CI jobs the block
+  requires are the job ids of `.github/workflows/ci.yml`. It also runs the procedure's
+  verdict-reuse block on small repositories built with the real Git. The same command runs the
+  offline tests of the verifier below.
 
 ## Matt Pocock skills (all 39, pinned)
 
