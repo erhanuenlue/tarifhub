@@ -12,16 +12,98 @@ decisions and the .env rule are not altered by any of them.
 - Superpowers is a user-level Claude Code plugin. Its `systematic-debugging` (a failing test or
   unexpected behaviour) and `verification-before-completion` (before calling work done) fit this
   repository's way of working; they never override AGENTS.md or CLAUDE.md. Matt Pocock's skills in
-  `.claude/skills/` (locked in `skills-lock.json`) stay the repository's TDD, design, domain and
-  grilling skills; for test-first work use `tdd`.
+  `.claude/skills/` (all 39, see below) are the repository's skills for diagnosis, TDD, design,
+  domain language, review and planning; for test-first work use `tdd`.
 - `/ship-it` is `.claude/skills/ship-it/SKILL.md`, the repository's one release procedure (renamed
-  from `ship` to `tarifhub-ship` on 2026-11-24, since a user-global gstack skill is named `/ship`,
+  from `ship` to `tarifhub-ship` on 2026-11-24, since a user-global gstack skill was named `/ship`,
   and to `ship-it` on 2026-11-27). Before acting on release authority the loaded skill is checked
   against that file under the current Git root (`/ship-it source-only` reports the loaded path);
   when the loader cannot establish the source, the file is read directly and the direct-file
   fallback is named. No global, bundled or plugin shipping procedure stands in for it. The tooling
   below changes none of its steps: there is one release procedure, with the same checks,
   protection tests and merge conditions.
+
+## Matt Pocock skills (all 39, pinned)
+
+- **Install:** every skill under `skills/` of `mattpocock/skills` at commit
+  `bbadaa631c37af594e5a05c9cefacd9956136b18` (20 engineering, 7 productivity, 4 misc, 8 in-progress;
+  `skills/deprecated/` is left out), installed by the `skills` CLI 1.9.1 in copy mode for Claude
+  Code, with its telemetry off. `skills-lock.json` (version 2) records each skill's commit and
+  content hash. The CLI's `install` (restore) command is not used: it adds a `.agents/skills/` copy
+  that other agents would also read.
+- **No install script:** the repository keeps no sync script. One was written for this
+  installation and retired on 2026-11-30, before it landed, under the batch's review closing rule.
+  Each of four counted independent reviews found behaviour of the CLI or the wrapper that could
+  reach beyond the checkout: 3 P2, then 2 P2, then 4 P1 and 4 P2, then, after a redesign that ran
+  the CLI only in a scratch project, 2 P1 and 2 P2; the two P1 findings left after the last review
+  retired it. Its design and the findings are in the history of PR #81. The verifier below is the
+  check; how a later pin is installed is a decision still to be made.
+- **Inherited Git variables:** a Git hook or a wrapper can pass on `GIT_DIR`, `GIT_WORK_TREE`,
+  `GIT_INDEX_FILE` and the other repository-local variables, which would turn git calls to the
+  repository they name. The verifier clears the ones `git rev-parse --local-env-vars` lists before
+  its own git calls.
+- **Verifier:** `tools/skills/verify_matt_skills.py [commit]` takes only a full commit SHA, which
+  must resolve to itself. It reads upstream from Git objects only (a clone without a checkout, the
+  tree NUL-delimited, each file through `git cat-file`) and refuses a path named `.env*` (exact
+  case: a variant such as `.ENV` is not caught, which matters on a case-insensitive file system) or a submodule
+  anywhere in that tree, a link under `skills/` or one that leaves the tree, and skills it cannot
+  name plainly and once: every `SKILL.md` under `skills/` marks a skill named after its folder, a
+  name of lowercase letters, digits, `.`, `_` and `-` that its frontmatter `name:` must repeat. It
+  then checks every installed file, byte and executable bit (the owner bit, which Git records) and
+  every field of each lock entry (source, ref, commit, path, mode and the recomputed content hash),
+  requires lock version 2, and lists the project's own skills; a
+  regular file beside the skill folders (such as `.DS_Store`) is ignored. A `.env*` name (exact
+  case) in an installed skill stops it before it reads or hashes any file (AGENTS.md, Environment).
+- **Links:** the verifier takes entries with `lstat` and never opens a link. A link inside a
+  vendored skill, a linked vendored skill folder or a linked `skills-lock.json` is a mismatch. The
+  project skills are listed by name and not checked: a project skill replaced by a link is not
+  detected.
+- **Linked install folders:** when `.claude` or `.claude/skills` is itself a link, the verifier
+  does not refuse it, by Erhan's decision to leave linked skill destinations as is (a finding of the
+  earlier review of #76).
+- **Project skills:** `cas-audit`, `cas-status`, `new-source`, `ship-it` and `tarifhub-evals`
+  (`verify_matt_skills.PROJECT`), whatever `skills-lock.json` says. `tarifhub-evals` is a
+  project-owned local plugin (assess whether an evaluation design can support its decision; a
+  read-only design reader), installed by nothing and granting no authority.
+- **Tests:** `python3 -m unittest discover -s tools/skills -p 'test_*.py'` (standard library only,
+  offline, also in the CI job `structure-floor`). `test_verify_matt_skills.py` builds its
+  upstream repositories with the real Git in a temporary folder, with every inherited `GIT_*`
+  variable removed, and runs the verifier's `main()` with its clone pointed at them, once under a
+  `GIT_DIR` and a `GIT_INDEX_FILE` that name a decoy repository. No test writes a `.env*` file:
+  those cases exist only as Git tree entries or in a patched folder listing.
+- **Invocation:** each skill keeps its upstream frontmatter. 24 set `disable-model-invocation`, so
+  they run only when typed (`/wayfinder`, `/triage`, `/to-tickets`, `/handoff`, `/retro`, ...); the
+  eight in-progress skills are upstream experiments and are all of this kind. The CLAUDE.md authority
+  rules apply to every skill (delegation, tracker writes, hooks, secrets, spending, release).
+  `wizard` can start on its own and its discovery step says to read `.env`, `.env.example` and
+  `.env.*`: here it never reads a `.env*` file with any tool and takes variable names from the
+  workflows, compose files, README and each service's `config.py` instead (AGENTS.md, Environment;
+  Erhan's decision of 2026-11-29). Its vendored files stay unchanged. `/triage` never runs a
+  reporter's commands or code in the authenticated checkout (`docs/agents/issue-tracker.md`).
+- **Name collisions** (checked 2026-11-28 with `/skill-doctor` in a fresh session, which lists each
+  skill's source; `/skills` is interactive only): `code-review` is Matt's here, because a project
+  skill overrides Claude Code's bundled skill of the same name (the plugin's `code-review:code-review`
+  is namespaced and unaffected). `retro` resolves to Matt's since Erhan had gstack removed from this
+  Mac on 2026-11-28: a personal skill outranks a project skill, and gstack's personal `retro` would
+  have shadowed it (gstack's skills and the five hooks it had added to `~/.claude/settings.json` are
+  kept in `~/.claude/removed-gstack-2026-11-28/`). A new personal skill with one of these names
+  would shadow it again.
+- **Update** (one batch, then `/ship-it`):
+  1. In a clone of `mattpocock/skills`, read `git log --oneline <pinned>..<new>` and `CHANGELOG.md`:
+     skills added, removed, moved or renamed, and changed `disable-model-invocation` fields.
+  2. Read the Claude Code release notes since the last update for changes to skill discovery,
+     precedence, frontmatter or the skill listing.
+  3. Decide the install method for the new pin first (the sync script was retired, above), and
+     refuse a pin whose tree holds any case variant of a `.env` name
+     (`git ls-tree -r --name-only <commit> | grep -i -E '(^|/)\.env'` prints nothing). After
+     installing, `python3 tools/skills/verify_matt_skills.py <commit>` must report all match. For a
+     skill removed upstream, the verifier names the folder that stays: after checking that it is
+     that vendored skill and not a project skill, delete only that folder, `.claude/skills/<name>`,
+     and its lock entry. Never use the CLI's `remove`: it can also delete a same-named copy under
+     `.agents/skills/`.
+  4. For a new skill, check its name in a fresh session with `/skill-doctor` (personal, plugin and
+     bundled skills) and its authority against CLAUDE.md, then update the pinned commit in the
+     verifier, the counts in CLAUDE.md and this section.
 
 ## OpenRig (trial, pinned 0.7.21)
 
