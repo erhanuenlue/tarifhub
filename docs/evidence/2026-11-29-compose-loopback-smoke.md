@@ -23,6 +23,35 @@ one raw log per step; the blocks below are taken from those logs, with command l
 their interactive form, Compose progress lines left out, JSON responses condensed to the fields
 shown and long scratch paths shortened.
 
+**Which Compose files each result used.** The Compose files went through three versions while
+this page was written, so each result is evidence only for the version it ran with. The versions are named by content;
+their commits are in the history of PR #82 (branch commits do not stay on `main` after a squash
+merge, so this page cites none).
+
+| Version | Compose files | Sections that ran with it |
+|---|---|---|
+| A, first | Every port on `127.0.0.1`, credentials from the five variables; the db healthcheck unquoted and over the Unix socket; the batch still accepting a whole `INGEST_BATCH_DB_URL` from the host; the root apps defaulting to `http://host.docker.internal:8000` | 1 to 9 (2026-11-29, 22:36 to 22:55) |
+| B | A, with the batch's database fixed per mode: SQLite in the base file, Postgres built from the parts under the e5 overlay | 10 (23:13 to 23:17) |
+| C, final | B, with the review fixes: the quoted TCP healthcheck, the name check before Postgres starts, the in-project serving and TarifIQ URLs of the root apps, and the e5 batch's own dependency on a healthy db | 11 (2026-11-29 23:58 to 2026-11-30 00:10) |
+
+Version C is the one this page ships with. Read the earlier sections accordingly:
+
+- Sections 1 to 9 do not show the quoted TCP healthcheck, the name check, the in-project serving
+  URLs or the e5 batch's dependency: version A had none of them. Section 7 ran while the root apps
+  used `host.docker.internal` by default; in version C that path is only the documented override
+  for a host-run serving, and the in-project default was checked live in section 11.
+- Section 10's live e5 batch ran with version B on the verification stack, whose overlay supplied
+  the batch's db dependency; the TCP healthcheck was not yet in place.
+- The static checks of section 1 were repeated on version C (2026-11-30, 00:09 to 00:10): the
+  unset passwords stop all six cases with the message, all 41 published port entries render with
+  `host_ip` `127.0.0.1`, and no old literal or password default remains (not reprinted).
+- The live port probes were repeated on version C for the root file (every port but 3000), the
+  deploy file's MinIO and the verification overlay (section 11). The deploy `app` stack (ingestion
+  on 8000, serving on 8001, the console) and its review round trip through the console (sections 2
+  to 4) ran with version A only and were not repeated with version C.
+- In section 11, each live check ran with the service definition it tests already in its final
+  form; later commits changed only other services or header comments.
+
 ## 1. Configuration checks before any container ran
 
 An unset password stops `config` and `up` with the message, for each file:
