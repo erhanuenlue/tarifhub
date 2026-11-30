@@ -36,15 +36,8 @@ decisions and the .env rule are not altered by any of them.
   draft between the first and the final read, and the ready step alone (only a draft of the
   candidate against `main` is marked ready). A tool that fails (grep, head) fails at the gate that
   uses it, and the test asserts that the case got there. It catches mutations of both blocks and
-  checks that the nine CI jobs the guard requires are the job ids of `.github/workflows/ci.yml`. It
-  also runs the procedure's verdict-reuse block on small repositories built with the real Git.
-  That block compares, from the root of the checkout and with Git's own diff (no external driver,
-  no text conversion), the diff the reviewer saw (two dots from the recorded `main`) with the new
-  one: `git patch-id --verbatim` of the `-U0` diffs and of the diffs with whole functions as
-  context (`-W`). `--verbatim` keeps whitespace because indentation changes behaviour in Python and
-  YAML, so a merge that only re-indents a line needs a new review, as does an edit moved to another
-  function; a Git that rejects the option (before 2.39) makes the block refuse. The same command
-  runs the offline tests of the verifier below.
+  checks that the nine CI jobs the guard requires are the job ids of `.github/workflows/ci.yml`. The
+  same command runs the offline tests of the verifier below.
 
 ## Matt Pocock skills (all 39, pinned)
 
