@@ -20,7 +20,10 @@ Exit status 0; 1 when verify-mandate does not verify; 2 for a refusal ({"error":
       <ledger>.lock beside the ledger's resolved path, so concurrent writers, through a
       symlinked alias too, record a key once; readers hold it shared. A complete last line
       without its final newline gets one before the append.
-  handoff.py next --pr N --head SHA [--thread read_thread.json]
+  handoff.py next [--mandate KEY] --pr N --head SHA [--thread read_thread.json]
+      Works on the handoff's mandate: the one --mandate names, or the ledger's only one;
+      with several mandates and no --mandate it refuses and lists them (key, PR, closed),
+      and a mandate serves only its own PR.
       Prints the one next step for that PR head: run_review, wait_review, resolve_findings,
       send_card, wait, act, ask, done, closed or stop. --thread is the Inbox's own record of
       the card's thread, read fresh by the Lead with read_thread and format: full and saved
@@ -29,15 +32,16 @@ Exit status 0; 1 when verify-mandate does not verify; 2 for a refusal ({"error":
       makes a step: one the thread does not show is ignored, one the thread contradicts
       gives ask. A question the Inbox marks superseded, closed or orphaned, and a sent answer
       that is not one choice of the card (Other, several choices), give ask too.
-  handoff.py verify-mandate [--transcripts DIR]
-      An integrity check of the latest mandate's stored copy against the typed turn it names
-      in this checkout's session transcript (see verify_mandate). It detects drift; it does
-      not authenticate anyone.
+  handoff.py verify-mandate [--mandate KEY] [--transcripts DIR]
+      An integrity check of the handoff mandate's stored copy (chosen as for next) against
+      the typed turn it names in this checkout's session transcript (see verify_mandate). It
+      detects drift; it does not authenticate anyone.
 
 Event kinds; every key is derived from the event, so a replay cannot add a second copy, and
 keys are unique per kind, so no event takes a key that an event of another kind needs:
-  mandate         key "mandate:<transcript message id>"; source: session,
-                  transcript_message, sha256 and text_file of the stored copy of a typed turn
+  mandate         key "mandate:<transcript message id>"; pr, the PR of its handoff; source:
+                  session, transcript_message, sha256 and text_file of the stored copy of a
+                  typed turn
   mandate_closed  key "mandate_closed:<mandate key>"; at, reason. Ends that mandate: next
                   answers closed and verify-mandate does not verify
   review_started  key "review_started:<sha>#<attempt>"; claims attempt <attempt> (next gives
@@ -107,9 +111,10 @@ KINDS = (
 class Refused(Exception):
     """Input or a ledger the tool will not act on: printed as {"error": ...}, exit status 2."""
 
-    def __init__(self, message, line=None):
+    def __init__(self, message, line=None, **fields):
         super().__init__(message)
         self.line = line
+        self.fields = fields  # printed with the error, e.g. the mandates to choose from
 
 
 def load(path):
@@ -240,6 +245,9 @@ def event_key(event):
         message = source["transcript_message"]
         if event.get("id", message) != message:
             raise Refused("a mandate's id is its transcript message id")
+        if event.get("pr") is None:
+            raise Refused("a mandate names the PR of its handoff (pr)")
+        check_pr(event["pr"])
         key = "mandate:" + message
     elif kind == "mandate_closed":
         field(event, "at")
@@ -546,12 +554,46 @@ def find(events, kind, **fields):
     )
 
 
-def next_step(events, pr, head, thread=None):
-    pr, head = check_pr(pr), check_sha(head, "--head")
+def select_mandate(events, key=None):
+    """The mandate of the handoff: the one named by key, or the only one; None if none.
+
+    A ledger can hold the mandates of several handoffs. Without a key and with more than one
+    mandate the command is refused and lists them (key, PR, closed), so that the lead asks
+    Erhan which handoff to resume instead of serving the newest by default.
+    """
     mandates = [e for e in events if e["kind"] == "mandate"]
-    if not mandates:
+    if key is not None:
+        chosen = next((m for m in mandates if m["key"] == key), None)
+        if chosen is None:
+            raise Refused(f"no mandate {key} is recorded")
+        return chosen
+    if len(mandates) > 1:
+        listing = [
+            {
+                "key": m["key"],
+                "pr": check_pr(m["pr"]),
+                "closed": find(events, "mandate_closed", mandate=m["key"]) is not None,
+            }
+            for m in mandates
+        ]
+        raise Refused(
+            "the ledger holds several mandates: ask Erhan which handoff to resume and"
+            " name its mandate with --mandate",
+            mandates=listing,
+        )
+    return mandates[0] if mandates else None
+
+
+def next_step(events, pr, head, thread=None, mandate_key=None):
+    pr, head = check_pr(pr), check_sha(head, "--head")
+    chosen = select_mandate(events, mandate_key)
+    if chosen is None:
         return {"next": "stop", "why": "no mandate recorded"}
-    mandate = mandates[-1]["key"]
+    mandate = chosen["key"]
+    if check_pr(chosen["pr"]) != pr:
+        raise Refused(
+            f"mandate {mandate} is for PR {check_pr(chosen['pr'])}, not PR {pr}"
+        )
     closed = find(events, "mandate_closed", mandate=mandate)
     if closed is not None:
         return {
@@ -568,7 +610,7 @@ def next_step(events, pr, head, thread=None):
         if e["kind"] == "card" and str(e["pr"]) == pr and e["mandate"] == mandate
     ]
     stale = [c["key"] for c in cards if c["sha"] != head]
-    step = {"sha": head, "pr": pr}
+    step = {"sha": head, "pr": pr, "mandate": mandate}
     if stale:
         step["stale_cards"] = stale
     review, open_claims, attempt = review_runs(events, head)
@@ -732,10 +774,11 @@ def leading_wrapper(text):
     return None
 
 
-def verify_mandate(events, transcripts):
-    """An integrity check of the latest mandate's stored copy against the typed turn it names.
+def verify_mandate(events, transcripts, mandate_key=None):
+    """An integrity check of the handoff mandate's stored copy against the typed turn it names.
 
-    It detects drift between the copy and the transcript. It does not authenticate anyone:
+    The mandate is the one named by mandate_key, or the ledger's only one (see
+    select_mandate). It detects drift between the copy and the transcript. It does not authenticate anyone:
     the ledger, the copy and the transcripts are all writable by the same OS user, and a
     verified mandate grants nothing. Verified only when the mandate is not closed, its
     session and message ids are UUIDs naming exactly one transcript file under
@@ -747,10 +790,9 @@ def verify_mandate(events, transcripts):
     arrived as a queued command is not such a record and never verifies. A missing file or a
     torn line gives a reason, not a traceback.
     """
-    mandates = [e for e in events if e["kind"] == "mandate"]
-    if not mandates:
+    mandate = select_mandate(events, mandate_key)
+    if mandate is None:
         return {"verified": False, "why": "no mandate recorded"}
-    mandate = mandates[-1]
     closed = find(events, "mandate_closed", mandate=mandate["key"])
     if closed is not None:
         return {
@@ -840,16 +882,18 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("record")
     nxt = sub.add_parser("next")
+    nxt.add_argument("--mandate")
     nxt.add_argument("--pr", required=True)
     nxt.add_argument("--head", required=True)
     nxt.add_argument("--thread")
     ver = sub.add_parser("verify-mandate")
+    ver.add_argument("--mandate")
     ver.add_argument("--transcripts", default=os.path.expanduser("~/.claude/projects"))
     args = parser.parse_args(argv)
     try:
         result = run(args)
     except Refused as refusal:
-        result = {"error": str(refusal)}
+        result = dict(refusal.fields, error=str(refusal))
         if refusal.line is not None:
             result["line"] = refusal.line
         print(json.dumps(result, sort_keys=True))
@@ -876,9 +920,9 @@ def run(args):
             raise Refused(f"stdin is not one JSON event ({error})") from None
         return record(ledger, event)
     if args.command == "verify-mandate":
-        return verify_mandate(read(ledger), args.transcripts)
+        return verify_mandate(read(ledger), args.transcripts, args.mandate)
     thread = read_json(args.thread, "the thread file") if args.thread else None
-    return next_step(read(ledger), str(args.pr), args.head, thread)
+    return next_step(read(ledger), str(args.pr), args.head, thread, args.mandate)
 
 
 if __name__ == "__main__":

@@ -363,11 +363,13 @@ class VerifyMandateTest(unittest.TestCase):
         with open(self.text_file, "w", encoding="utf-8") as f:
             f.write(words)
         message = self.ids.get(name, name)
+        self.mandate_key = "mandate:" + message
         self.ledger.record(
             {
                 "kind": "mandate",
-                "key": "mandate:" + message,
+                "key": self.mandate_key,
                 "id": message,
+                "pr": PR,
                 "source": {
                     "session": session or self.SESSION,
                     "transcript_message": message,
@@ -379,7 +381,14 @@ class VerifyMandateTest(unittest.TestCase):
         return self.again()
 
     def again(self):
-        return self.ledger.call("verify-mandate", "--transcripts", self.transcripts)
+        # Subtests record several mandates in one ledger, so each check names its own.
+        return self.ledger.call(
+            "verify-mandate",
+            "--mandate",
+            self.mandate_key,
+            "--transcripts",
+            self.transcripts,
+        )
 
     def assertVerified(self, result):
         code, out, err = result
@@ -1342,9 +1351,103 @@ class MandateClosureTest(RefusalAsserts, unittest.TestCase):
     def test_a_new_mandate_after_a_closure_is_its_own(self):
         self.ledger.record(closure())
         source = dict(MANDATE["source"], transcript_message="synthetic-message-0002")
-        newer = {"kind": "mandate", "id": "synthetic-message-0002", "source": source}
+        newer = {
+            "kind": "mandate",
+            "id": "synthetic-message-0002",
+            "pr": PR,
+            "source": source,
+        }
         self.assertTrue(self.ledger.record(newer)["recorded"])
-        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "resolve_findings")
+        decision = self.ledger.run(
+            "next",
+            "--mandate",
+            "mandate:synthetic-message-0002",
+            "--pr",
+            PR,
+            "--head",
+            CANDIDATE,
+        )
+        self.assertEqual(decision["next"], "resolve_findings")
+
+
+OTHER_PR = "5151"
+
+
+class MandateBindingTest(RefusalAsserts, unittest.TestCase):
+    """next and verify-mandate work on the handoff's own mandate, and only for its PR."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        # Handoff A: PR 4242, reviewed, carded, then closed. Handoff B: a newer mandate.
+        for event in (MANDATE, started(1), REVIEW, fixture("card.json"), closure()):
+            self.ledger.record(event)
+        source = dict(MANDATE["source"], transcript_message="synthetic-message-0002")
+        self.newer = {
+            "kind": "mandate",
+            "id": "synthetic-message-0002",
+            "pr": OTHER_PR,
+            "source": source,
+        }
+        self.ledger.record(self.newer)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def next_for(self, *mandate, pr=PR, head=CANDIDATE):
+        return self.ledger.call("next", *mandate, "--pr", pr, "--head", head)
+
+    def test_several_mandates_need_the_handoffs_own(self):
+        result = self.next_for()
+        self.assertRefused(result)
+        listing = {m["key"]: (m["pr"], m["closed"]) for m in result[1]["mandates"]}
+        self.assertEqual(
+            listing,
+            {
+                MANDATE["key"]: (PR, True),
+                "mandate:synthetic-message-0002": (OTHER_PR, False),
+            },
+        )
+        self.assertRefused(self.ledger.call("verify-mandate"))
+
+    def test_the_handoff_named_is_the_one_served(self):
+        code, out, err = self.next_for("--mandate", MANDATE["key"])
+        self.assertEqual((code, out["next"]), (0, "closed"), err)
+        code, out, err = self.ledger.call("verify-mandate", "--mandate", MANDATE["key"])
+        self.assertEqual((code, out.get("closed")), (1, True), err)
+
+    def test_a_mandate_serves_only_its_own_pr(self):
+        self.assertRefused(self.next_for("--mandate", "mandate:synthetic-message-0002"))
+        code, out, err = self.next_for(
+            "--mandate", "mandate:synthetic-message-0002", pr=OTHER_PR, head=MOVED
+        )
+        self.assertEqual((code, out["next"]), (0, "run_review"), err)
+
+    def test_an_unknown_mandate_is_refused(self):
+        self.assertRefused(self.next_for("--mandate", "mandate:unknown"))
+
+    def test_a_mandate_names_its_pr(self):
+        source = dict(MANDATE["source"], transcript_message="synthetic-message-0003")
+        bare = {"kind": "mandate", "id": "synthetic-message-0003", "source": source}
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(bare)))
+
+
+class SingleMandateTest(RefusalAsserts, unittest.TestCase):
+    """With one mandate --mandate may be left out, but the mandate still serves only its PR."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(MANDATE)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_another_pr_is_refused(self):
+        self.assertRefused(
+            self.ledger.call("next", "--pr", OTHER_PR, "--head", CANDIDATE)
+        )
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "run_review")
 
 
 # Built with "+" so that neither this file nor a formatter joining literals matches itself.

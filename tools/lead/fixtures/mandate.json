@@ -2,6 +2,7 @@
  "id": "synthetic-message-0001",
  "key": "mandate:synthetic-message-0001",
  "kind": "mandate",
+ "pr": "4242",
  "scope": "synthetic test mandate: one review, then fixes and commits within the test PR",
  "source": {
   "session": "synthetic-session-0001",
