@@ -158,6 +158,53 @@ rating tallies, the search-measure counts and the case-level results stay local.
   with `uv run --no-project --with pdfplumber==0.11.11 python tools/commentary_rag/layout_probe.py
   --edition 2026-07-01 --pages 4,6`; without pdfplumber it exits 2. Evidence:
   [`docs/evidence/2026-11-22-pdfplumber-layout-probe.md`](../../docs/evidence/2026-11-22-pdfplumber-layout-probe.md).
+- `liteparse_ocr.py`: a diagnostic outside the pilot (nothing imports it). It parses one PDF, or
+  one manifest-verified commentary chosen by its edition or, where two share a date, by
+  `--source-id` (a file inside `--root`, reached without a link), with LiteParse and
+  an explicitly chosen backend (`--ocr-backend ocria-nano` for OCRia-nano-1, or `none` for the
+  native text with OCR off), and prints its report to stdout only, as ASCII-only JSON bytes that
+  read as UTF-8 whatever encoding stdout is set to: each text item and block (table cells, code
+  and grid lines included; a merged table marked `"structure_complete": false`, since liteparse's
+  Python binding gives no header rows or cell spans for it) with its source page, the backend the parser resolved and a per-page count of OCR items (above zero, recognition ran on
+  that page; zero shows nothing either way, as the report's `ocr_items_note` says). While it
+  parses, with either backend, it captures liteparse's native stderr in a temporary file and then
+  passes it on to stderr, so a parse needs a writable temporary directory; with OCRia-nano-1 it
+  also works from a private copy of the checked model package (about 72 MB), removed when the parse
+  ends (a copy, or a staging folder of `pull`, that cannot be removed is named on stderr, and the
+  exit status stays as it was). Both backends refuse a
+  variable named `DYLD_*`, `LD_*`, `PDFIUM_*`, `ORT_*` or `LITEPARSE_*` (but `LITEPARSE_MODEL_DIR`),
+  even empty. Only the OCRia-nano backend needs the model and its checks: macOS
+  arm64, one absolute model directory, and a package matching the sixteen
+  pinned files of ocria-nano 1.0.0; on that backend an OCR failure that liteparse reports only on
+  stderr refuses the run. liteparse is in no environment here: run
+  `uv run --no-project --with liteparse==2.21.4 python tools/commentary_rag/liteparse_ocr.py pull`
+  once (the only model download; it leaves an installed package in place). Then write each report into a new folder under the git-ignored
+  `local/` (created when missing), so that a repeat never overwrites an earlier report:
+
+  ```bash
+  mkdir -p tools/commentary_rag/local &&
+    out=$(mktemp -d tools/commentary_rag/local/liteparse-XXXXXX) &&
+    uv run --no-project --with liteparse==2.21.4 python tools/commentary_rag/liteparse_ocr.py \
+      parse --edition 2021-07-01 --pages 3,4 --ocr-backend ocria-nano > "$out/2021-07-01-p3-4.json"
+  ```
+
+  The folder steps are chained with the parse, so a failed `mkdir` or `mktemp` stops before the
+  redirect; a refused run (after a failed `pull`, say) leaves that file empty and exits 1; a report that
+  cannot be written in full (a full disk, a closed pipe), with a buffered or an unbuffered stdout
+  (`python -u`, `PYTHONUNBUFFERED`), also exits 1, says so on stderr and leaves part of it in the
+  file. A SIGTERM during that write ends the run by the signal, with part of the report in the file
+  and nothing said.
+  `uv run --with` fetches liteparse when uv's cache lacks it, and `--offline` stops only uv's own
+  fetches; a parse without network was observed under the network-denying sandbox
+  (`sandbox-exec -p "(version 1)(allow default)(deny network*)" uv run --offline ...`), which no
+  test covers. Without liteparse 2.21.4 it exits 2, on a refusal 1. Stopped by a SIGTERM that
+  arrives while a command runs, it exits 143 after removing its temporary folders; the private
+  copy and the staging folder are named on stderr when made, for a run killed before its cleanup.
+  The timings this does not cover are accepted limits. It supports one workflow: one
+  user, on their own account, with their own private `TMPDIR` and model directory.
+  `docs/agents/dev-tooling.md` names the two cases outside it (documented limits the tool does not
+  handle) and, in its LiteParse section, the accepted limits of the temporary-directory, cleanup
+  and diagnostics guarantees. The weights have their own licence; see `docs/agents/dev-tooling.md`.
 - `generation.py`: the request per case (question, selected editions, passages with provenance as
   escaped, untrusted data; no tools, web search, fallback model or sampling parameters), the
   answer schema (status, claims with passage citations, missing evidence), local validation
