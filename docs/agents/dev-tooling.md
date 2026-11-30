@@ -29,26 +29,18 @@ decisions and the .env rule are not altered by any of them.
   `bbadaa631c37af594e5a05c9cefacd9956136b18` (20 engineering, 7 productivity, 4 misc, 8 in-progress;
   `skills/deprecated/` is left out), installed by the `skills` CLI 1.9.1 in copy mode for Claude
   Code, with its telemetry off. `skills-lock.json` (version 2) records each skill's commit and
-  content hash. `tools/skills/sync_matt_skills.sh` is the one install method. The CLI's `install`
-  (restore) command is not used: it adds a `.agents/skills/` copy that other agents would also read.
-- **Sync:** the CLI never runs in the checkout or with the real home. The script clones the pinned
-  tree without a checkout and checks it from Git objects with the verifier's inventory; the CLI then
-  installs the skills into an empty, git-initialised scratch project with a scratch home and a
-  minimal environment (`env -i`: no `GH_HOST`, no `GITHUB_*`, no Git variables), each name passed as
-  `--skill=<name>`; the verifier checks that result against the pinned objects (every requested
-  skill and nothing else); only then does the script copy the verified folders and
-  `skills-lock.json` into the checkout that holds it (the script file itself, links resolved,
-  wherever it is run from). It replaces only folders that the checkout's `skills-lock.json` records
-  and never a project skill, whatever the lock says. Exits: 2, the argument is not a full
-  40-character commit SHA (an empty argument included; no argument means the pin); 3, the pinned
-  tree or a skill in it is refused, or a skill would land on a project skill or on a folder the lock
-  does not record; 4, that checkout cannot be found; 5, the CLI's result does not match the pinned
-  tree, and nothing is copied. A run with the same commit changes nothing.
+  content hash. The CLI's `install` (restore) command is not used: it adds a `.agents/skills/` copy
+  that other agents would also read.
+- **No install script:** the repository keeps no sync script. One was written for this
+  installation and retired on 2026-11-30, before it landed, under the batch's review closing rule:
+  each independent review of the wrapper found new behaviour of the CLI that could reach beyond
+  the checkout (2, 2 and 5 P1 findings, then 2 more in a redesign that ran the CLI only in a scratch
+  project). Its design and the findings are in the history of PR #81. The verifier below is the
+  check; a later update of the pin needs an install method decided anew.
 - **Inherited Git variables:** a Git hook or a wrapper can pass on `GIT_DIR`, `GIT_WORK_TREE`,
   `GIT_INDEX_FILE` and the other repository-local variables, which would turn git calls to the
-  repository they name. The sync script and the verifier clear the ones
-  `git rev-parse --local-env-vars` lists before their own git calls, so neither they nor the CLI
-  act on that repository.
+  repository they name. The verifier clears the ones `git rev-parse --local-env-vars` lists before
+  its own git calls.
 - **Verifier:** `tools/skills/verify_matt_skills.py [commit]` takes only a full commit SHA, which
   must resolve to itself. It reads upstream from Git objects only (a clone without a checkout, the
   tree NUL-delimited, each file through `git cat-file`) and refuses a `.env*` path or a submodule
@@ -57,24 +49,20 @@ decisions and the .env rule are not altered by any of them.
   name of lowercase letters, digits, `.`, `_` and `-` that its frontmatter `name:` must repeat. It
   then checks every installed file, byte and executable bit (the owner bit, which Git records) and
   every field of each lock entry (source, ref, commit, path, mode and the recomputed content hash),
-  requires lock version 2, and lists the project's own skills, which the sync never touches; a
+  requires lock version 2, and lists the project's own skills; a
   regular file beside the skill folders (such as `.DS_Store`) is ignored. A `.env*` name in an
   installed skill stops it before it reads or hashes any file (AGENTS.md, Environment).
-- **Links:** both tools take entries with `lstat` and never open a link. A link inside an installed
+- **Links:** the verifier takes entries with `lstat` and never opens a link. A link inside an installed
   skill, a linked skill folder or a linked `skills-lock.json` is a mismatch.
-- **Linked install folders:** when `.claude` or `.claude/skills` is itself a link, neither tool
-  refuses it, by Erhan's decision to leave linked skill destinations as is (a finding of the earlier
-  review of #76); the sync's copy then writes through that link. The CLI's own delete-then-copy no
-  longer runs in the checkout.
+- **Linked install folders:** when `.claude` or `.claude/skills` is itself a link, the verifier
+  does not refuse it, by Erhan's decision to leave linked skill destinations as is (a finding of the
+  earlier review of #76).
 - **Project skills:** `cas-audit`, `cas-status`, `new-source`, `ship-it` and `tarifhub-evals`
   (`verify_matt_skills.PROJECT`), whatever `skills-lock.json` says. `tarifhub-evals` is a
   project-owned local plugin (assess whether an evaluation design can support its decision; a
   read-only design reader), installed by nothing and granting no authority.
 - **Tests:** `python3 -m unittest discover -s tools/skills -p 'test_*.py'` (standard library only,
-  offline, also in the CI job `structure-floor`). `test_sync_matt_skills.py` runs a copy of the
-  sync script in fixture checkouts with the real Git, through a logging shim, against a fixture
-  upstream that the run's Git configuration puts in place of GitHub, and a stub CLI that records
-  its full argument list, folder, home and environment. `test_verify_matt_skills.py` builds its
+  offline, also in the CI job `structure-floor`). `test_verify_matt_skills.py` builds its
   upstream repositories with the real Git in a temporary folder, with every inherited `GIT_*`
   variable removed, and runs the verifier's `main()` with its clone pointed at them, once under a
   `GIT_DIR` and a `GIT_INDEX_FILE` that name a decoy repository. No test writes a `.env*` file:
@@ -101,15 +89,15 @@ decisions and the .env rule are not altered by any of them.
      skills added, removed, moved or renamed, and changed `disable-model-invocation` fields.
   2. Read the Claude Code release notes since the last update for changes to skill discovery,
      precedence, frontmatter or the skill listing.
-  3. Pass the new commit: `tools/skills/sync_matt_skills.sh <commit>`, then
-     `python3 tools/skills/verify_matt_skills.py <commit>` (all match), and run the sync again: no
-     diff. A skill removed upstream loses its lock entry with the sync, and the verifier names the
-     folder that stays: after checking that it is that vendored skill and not a project skill,
-     delete only that folder, `.claude/skills/<name>`. Never use the CLI's `remove`: it can also
-     delete a same-named copy under `.agents/skills/`.
+  3. Decide the install method for the new pin first (the sync script was retired, above). After
+     installing, `python3 tools/skills/verify_matt_skills.py <commit>` must report all match. For a
+     skill removed upstream, the verifier names the folder that stays: after checking that it is
+     that vendored skill and not a project skill, delete only that folder, `.claude/skills/<name>`,
+     and its lock entry. Never use the CLI's `remove`: it can also delete a same-named copy under
+     `.agents/skills/`.
   4. For a new skill, check its name in a fresh session with `/skill-doctor` (personal, plugin and
-     bundled skills) and its authority against CLAUDE.md, then update the pinned commit in both
-     scripts, the counts in CLAUDE.md and this section.
+     bundled skills) and its authority against CLAUDE.md, then update the pinned commit in the
+     verifier, the counts in CLAUDE.md and this section.
 
 ## OpenRig (trial, pinned 0.7.21)
 

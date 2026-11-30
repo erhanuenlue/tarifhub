@@ -226,7 +226,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: CAS anchor ratchet (fails only on regressions)
         run: python3 tools/cas_check.py --ci
-      - name: Skills tooling tests (skills sync and verifier)
+      - name: Skills verifier tests
         run: python3 -m unittest discover -s tools/skills -p 'test_*.py' -v
       - name: CAS status artifact
         if: always()
