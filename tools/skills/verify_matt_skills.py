@@ -12,8 +12,8 @@ Installed, each skill must be a folder .claude/skills/<name> with the same files
 executable bits (the owner's execute bit, which Git records) and no links: entries are taken with
 lstat, and a link is reported, never followed or opened. skills-lock.json must be a regular file in
 version 2 and record each skill as the skills CLI writes it at that commit: source, ref, commit,
-path, copy mode and the recomputed content hash. Installed folders that are not upstream must be
-the project's own skills. A .env* name in an installed skill stops the check before any file is
+path, copy mode and the recomputed content hash. Installed folders (and links) that are not upstream
+must be the project's own skills; a regular file beside them is ignored. A .env* name in an installed skill stops the check before any file is
 read or hashed: AGENTS.md denies reading those files.
 
 Run as a script, it first clears the repository-local Git variables a hook may pass on (git
@@ -294,7 +294,9 @@ def check(
     extra_lock = set(lock) - set(skills)
     if extra_lock:
         problems.append(f"lock entries without an upstream skill: {sorted(extra_lock)}")
-    others = set(folders) - set(skills)
+    # A regular file beside the folders (Finder's .DS_Store, say) is no skill and is ignored.
+    others = {name for name, info in folders.items() if not stat.S_ISREG(info.st_mode)}
+    others -= set(skills)
     if others != project:
         problems.append(f"other folders: {sorted(others)}, expected {sorted(project)}")
     counts: dict[str, int] = {}

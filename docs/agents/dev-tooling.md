@@ -57,9 +57,9 @@ decisions and the .env rule are not altered by any of them.
   name of lowercase letters, digits, `.`, `_` and `-` that its frontmatter `name:` must repeat. It
   then checks every installed file, byte and executable bit (the owner bit, which Git records) and
   every field of each lock entry (source, ref, commit, path, mode and the recomputed content hash),
-  requires lock version 2, and lists the project's own skills, which the sync never touches. A
-  `.env*` name in an installed skill stops it before it reads or hashes any file (AGENTS.md,
-  Environment).
+  requires lock version 2, and lists the project's own skills, which the sync never touches; a
+  regular file beside the skill folders (such as `.DS_Store`) is ignored. A `.env*` name in an
+  installed skill stops it before it reads or hashes any file (AGENTS.md, Environment).
 - **Links:** both tools take entries with `lstat` and never open a link. A link inside an installed
   skill, a linked skill folder or a linked `skills-lock.json` is a mismatch.
 - **Linked install folders:** when `.claude` or `.claude/skills` is itself a link, neither tool

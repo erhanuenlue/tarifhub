@@ -8,7 +8,7 @@ any inherited GIT_* variable, so a GIT_DIR that a hook or a wrapper passes on ne
 their writes or reads to another repository. Everything stays in the temporary folder,
 removed afterwards. A .env* name in a skill, which check() must refuse before it reads any
 file, is only ever a Git tree entry or a name in a patched folder listing: the tests write no
-such file. main() runs once, offline: its clone of GitHub is pointed at the fixture upstream.
+such file. main() runs offline: its clone of GitHub is pointed at a fixture upstream.
 Standard library only:
 
     python3 -m unittest discover -s tools/skills -p 'test_*.py' -v
@@ -525,6 +525,13 @@ class MainTest(unittest.TestCase):
                 code, out, _ = self.main(root, upstream, commit)
                 self.assertEqual(code, 1, out)
                 self.assertIn(problem, out)
+
+    def test_a_stray_file_beside_the_skill_folders_is_ignored(self) -> None:
+        # A file is no skill: Finder's .DS_Store beside the folders must not fail the check.
+        upstream, root, commit = self.fixture()
+        (root / ".claude" / "skills" / ".DS_Store").write_bytes(b"\0\0\0\1Bud1")
+        code, out, _ = self.main(root, upstream, commit)
+        self.assertEqual(code, 0, out)
 
     def test_the_project_owned_plugin_is_a_project_skill(self) -> None:
         # tarifhub-evals holds a plugin (manifest, skill, agent), not upstream's layout.
