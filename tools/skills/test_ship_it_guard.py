@@ -12,8 +12,9 @@ stays in a temporary directory, removed afterwards. Standard library only:
     python3 -m unittest discover -s tools/skills -p 'test_*.py' -v
 
 A change to the guard block and a change to this test go together: the mutations name text of
-the block. The stub also refuses a lookup whose arguments are not the ones the test derives for
-the case, so a changed --jq query or a dropped --paginate fails the cases that expect a merge.
+the block. The stub also refuses a call whose argument vector (the count and every argument, so
+one argument split in two shows) is not the one the test derives for the case, so a changed --jq
+query or a dropped --paginate fails the cases that expect a merge.
 The CI jobs the block requires are the job ids of .github/workflows/ci.yml, read from that file:
 a change to those jobs goes with a change to the block, and a test compares the two lists.
 """
@@ -33,27 +34,31 @@ CI = REPO / ".github" / "workflows" / "ci.yml"
 SHELLS = ("bash", "zsh", "sh")
 SLUG = "erhanuenlue/tarifhub"
 
-# A stand-in gh: logs its arguments, refuses a lookup whose whole argument string is not the one
-# derived for the case, prints the head and base and the check runs the case sets, simulates a
-# merge, and refuses any other call.
+# A stand-in gh: logs its arguments, names the kind of each call, refuses one whose argument
+# vector is not the one derived for that kind (STUB_ARGV_<KIND>), fails it on request
+# (STUB_FAIL_<KIND>) and otherwise prints the answer the case sets (STUB_OUT_<KIND>); a merge is
+# only simulated. Any other call is refused.
 STUB = r"""#!/bin/sh
 printf '%s\n' "$*" >> "$STUB_LOG"
-case "$1" in
-  pr)
-    case "$2" in
-      view) [ "$*" = "$STUB_VIEW_ARGS" ] ||
-              { printf 'stub: unexpected lookup: gh %s\n' "$*" >&2; exit 98; }
-            if [ -n "$STUB_VIEW_FAIL" ]; then echo "stub: HTTP 502" >&2; exit 1; fi
-            if [ -n "$STUB_HEAD" ]; then printf '%s\n' "$STUB_HEAD"; fi; exit 0 ;;
-      merge) echo "stub: merged (simulated)"; exit 0 ;;
-    esac ;;
-  api) [ "$*" = "$STUB_API_ARGS" ] ||
-         { printf 'stub: unexpected lookup: gh %s\n' "$*" >&2; exit 98; }
-       if [ -n "$STUB_API_FAIL" ]; then echo "stub: HTTP 500" >&2; exit 1; fi
-       printf '%s' "$STUB_RUNS"; exit 0 ;;
+sep=$(printf '\037')
+argv=$#
+for arg in "$@"; do argv="$argv$sep$arg"; done
+case "$1 $2" in
+  "pr view") kind=VIEW ;;
+  "pr merge") kind=MERGE ;;
+  api\ */commits/*/check-runs) kind=CHECKS ;;
+  *) printf 'stub: unexpected call: gh %s\n' "$*" >&2; exit 99 ;;
 esac
-printf 'stub: unexpected call: gh %s\n' "$*" >&2; exit 99
+eval "want=\${STUB_ARGV_$kind-} out=\${STUB_OUT_$kind-} broken=\${STUB_FAIL_$kind-}"
+[ "$argv" = "$want" ] || { printf 'stub: unexpected %s call: gh %s\n' "$kind" "$*" >&2; exit 98; }
+if [ -n "$broken" ]; then echo "stub: HTTP 502" >&2; exit 1; fi
+printf '%s' "$out"
 """
+
+
+def argv(*args: str) -> str:
+    """An argument vector as the stub writes it: the count, then each argument, \\037 between."""
+    return "\037".join([str(len(args)), *args])
 
 
 def ci_jobs(text: str) -> dict[str, list[str]]:
@@ -204,6 +209,12 @@ MUTATIONS = (
     ('grep -qx "$job completed success" ||', "true ||", "security job missing"),
     (".check_runs[]", ".check_runs[0]", "required path, every gate on the candidate"),
     (" --paginate", "", "required path, every gate on the candidate"),
+    # One argument split in two keeps "$*" as it was: only the argument vector shows it.
+    (
+        """--jq '"\\(.headRefOid) \\(.baseRefName)"'""",
+        """--jq '"\\(.headRefOid)' '\\(.baseRefName)"'""",
+        "required path, every gate on the candidate",
+    ),
 )
 
 
@@ -226,18 +237,29 @@ def guard_block(text: str) -> str:
     return "\n".join(line[indent:] for line in guards[0]) + "\n"
 
 
-def lookups(case: dict) -> dict[str, str]:
-    """The argument string the stub accepts for each of the guard's two lookups in case."""
+def stub_env(case: dict) -> dict[str, str]:
+    """What the stub accepts and answers in case: the argument vector of each call the guard may
+    make, and the answers and failures the case sets."""
     pr, sha = case["PR_NUMBER"], case["CANDIDATE_SHA"]
+    head = case.get("STUB_HEAD") or ""
     return {
-        "STUB_VIEW_ARGS": (
-            f"pr view {pr} --repo {SLUG} --json headRefOid,baseRefName"
-            r' --jq "\(.headRefOid) \(.baseRefName)"'
+        "STUB_ARGV_VIEW": argv(
+            "pr", "view", pr, "--repo", SLUG, "--json", "headRefOid,baseRefName",
+            "--jq", r'"\(.headRefOid) \(.baseRefName)"',
         ),
-        "STUB_API_ARGS": (
-            f"api repos/{SLUG}/commits/{sha}/check-runs --paginate"
-            r' --jq .check_runs[] | "\(.name) \(.status) \(.conclusion)"'
+        "STUB_OUT_VIEW": head + "\n" if head else "",
+        "STUB_FAIL_VIEW": case.get("STUB_VIEW_FAIL") or "",
+        "STUB_ARGV_CHECKS": argv(
+            "api", f"repos/{SLUG}/commits/{sha}/check-runs", "--paginate",
+            "--jq", r'.check_runs[] | "\(.name) \(.status) \(.conclusion)"',
         ),
+        "STUB_OUT_CHECKS": case.get("STUB_RUNS") or "",
+        "STUB_FAIL_CHECKS": case.get("STUB_API_FAIL") or "",
+        "STUB_ARGV_MERGE": argv(
+            "pr", "merge", pr, "--repo", SLUG, "--squash", "--delete-branch",
+            "--match-head-commit", sha,
+        ),
+        "STUB_OUT_MERGE": "stub: merged (simulated)\n",
     }
 
 
@@ -266,10 +288,11 @@ class MergeGuardTest(unittest.TestCase):
         log = self.work / f"calls-{self.runs}.log"
         log.write_text("", encoding="utf-8")
         case = {**BASE, **changes}
-        env = {"PATH": self.path, "HOME": str(self.work), "STUB_LOG": str(log), **lookups(case)}
+        env = {"PATH": self.path, "HOME": str(self.work), "STUB_LOG": str(log)}
         for name, value in case.items():
-            if value is not UNSET:
+            if value is not UNSET and not name.startswith("STUB_"):
                 env[name] = value
+        env.update(stub_env({key: "" if value is UNSET else value for key, value in case.items()}))
         if env["PATH"] == STUB_ONLY:
             env["PATH"] = str(self.work / "bin")
         done = subprocess.run(
