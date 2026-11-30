@@ -32,28 +32,32 @@ decisions and the .env rule are not altered by any of them.
   content hash. The CLI's `install` (restore) command is not used: it adds a `.agents/skills/` copy
   that other agents would also read.
 - **No install script:** the repository keeps no sync script. One was written for this
-  installation and retired on 2026-11-30, before it landed, under the batch's review closing rule:
-  each independent review of the wrapper found new behaviour of the CLI that could reach beyond
-  the checkout (2, 2 and 5 P1 findings, then 2 more in a redesign that ran the CLI only in a scratch
-  project). Its design and the findings are in the history of PR #81. The verifier below is the
-  check; a later update of the pin needs an install method decided anew.
+  installation and retired on 2026-11-30, before it landed, under the batch's review closing rule.
+  Each of four counted independent reviews found behaviour of the CLI or the wrapper that could
+  reach beyond the checkout: 3 P2, then 2 P2, then 4 P1 and 4 P2, then, after a redesign that ran
+  the CLI only in a scratch project, 2 P1 and 2 P2; the two P1 findings left after the last review
+  retired it. Its design and the findings are in the history of PR #81. The verifier below is the
+  check; how a later pin is installed is a decision still to be made.
 - **Inherited Git variables:** a Git hook or a wrapper can pass on `GIT_DIR`, `GIT_WORK_TREE`,
   `GIT_INDEX_FILE` and the other repository-local variables, which would turn git calls to the
   repository they name. The verifier clears the ones `git rev-parse --local-env-vars` lists before
   its own git calls.
 - **Verifier:** `tools/skills/verify_matt_skills.py [commit]` takes only a full commit SHA, which
   must resolve to itself. It reads upstream from Git objects only (a clone without a checkout, the
-  tree NUL-delimited, each file through `git cat-file`) and refuses a `.env*` path or a submodule
+  tree NUL-delimited, each file through `git cat-file`) and refuses a path named `.env*` (exact
+  case: a variant such as `.ENV` is not caught, which matters on a case-insensitive file system) or a submodule
   anywhere in that tree, a link under `skills/` or one that leaves the tree, and skills it cannot
   name plainly and once: every `SKILL.md` under `skills/` marks a skill named after its folder, a
   name of lowercase letters, digits, `.`, `_` and `-` that its frontmatter `name:` must repeat. It
   then checks every installed file, byte and executable bit (the owner bit, which Git records) and
   every field of each lock entry (source, ref, commit, path, mode and the recomputed content hash),
   requires lock version 2, and lists the project's own skills; a
-  regular file beside the skill folders (such as `.DS_Store`) is ignored. A `.env*` name in an
-  installed skill stops it before it reads or hashes any file (AGENTS.md, Environment).
-- **Links:** the verifier takes entries with `lstat` and never opens a link. A link inside an installed
-  skill, a linked skill folder or a linked `skills-lock.json` is a mismatch.
+  regular file beside the skill folders (such as `.DS_Store`) is ignored. A `.env*` name (exact
+  case) in an installed skill stops it before it reads or hashes any file (AGENTS.md, Environment).
+- **Links:** the verifier takes entries with `lstat` and never opens a link. A link inside a
+  vendored skill, a linked vendored skill folder or a linked `skills-lock.json` is a mismatch. The
+  project skills are listed by name and not checked: a project skill replaced by a link is not
+  detected.
 - **Linked install folders:** when `.claude` or `.claude/skills` is itself a link, the verifier
   does not refuse it, by Erhan's decision to leave linked skill destinations as is (a finding of the
   earlier review of #76).
@@ -89,7 +93,9 @@ decisions and the .env rule are not altered by any of them.
      skills added, removed, moved or renamed, and changed `disable-model-invocation` fields.
   2. Read the Claude Code release notes since the last update for changes to skill discovery,
      precedence, frontmatter or the skill listing.
-  3. Decide the install method for the new pin first (the sync script was retired, above). After
+  3. Decide the install method for the new pin first (the sync script was retired, above), and
+     refuse a pin whose tree holds any case variant of a `.env` name
+     (`git ls-tree -r --name-only <commit> | grep -i -E '(^|/)\.env'` prints nothing). After
      installing, `python3 tools/skills/verify_matt_skills.py <commit>` must report all match. For a
      skill removed upstream, the verifier names the folder that stays: after checking that it is
      that vendored skill and not a project skill, delete only that folder, `.claude/skills/<name>`,
