@@ -192,16 +192,19 @@ rating tallies, the search-measure counts and the case-level results stay local.
   redirect; a refused run (after a failed `pull`, say) leaves that file empty and exits 1; a report that
   cannot be written in full (a full disk, a closed pipe), with a buffered or an unbuffered stdout
   (`python -u`, `PYTHONUNBUFFERED`), also exits 1, says so on stderr and leaves part of it in the
-  file.
+  file. A SIGTERM during that write ends the run by the signal, with part of the report in the file
+  and nothing said.
   `uv run --with` fetches liteparse when uv's cache lacks it, and `--offline` stops only uv's own
   fetches; a parse without network was observed under the network-denying sandbox
   (`sandbox-exec -p "(version 1)(allow default)(deny network*)" uv run --offline ...`), which no
-  test covers. Without liteparse 2.21.4 it exits 2, on a refusal 1, and stopped by SIGTERM 143,
-  after removing its temporary folders (each is named on stderr when it is made, for a run killed
-  before its cleanup). It supports one workflow: one
-  user, on their own account, with their own private `TMPDIR` and model directory;
-  `docs/agents/dev-tooling.md` names the two cases outside it, documented limits the tool does not
-  handle. The weights have their own licence; see `docs/agents/dev-tooling.md`.
+  test covers. Without liteparse 2.21.4 it exits 2, on a refusal 1. Stopped by a SIGTERM that
+  arrives while a command runs, it exits 143 after removing its temporary folders; the private
+  copy and the staging folder are named on stderr when made, for a run killed before its cleanup.
+  The timings this does not cover are accepted limits. It supports one workflow: one
+  user, on their own account, with their own private `TMPDIR` and model directory.
+  `docs/agents/dev-tooling.md` names the two cases outside it (documented limits the tool does not
+  handle) and, in its LiteParse section, the accepted limits of the temporary-directory, cleanup
+  and diagnostics guarantees. The weights have their own licence; see `docs/agents/dev-tooling.md`.
 - `generation.py`: the request per case (question, selected editions, passages with provenance as
   escaped, untrusted data; no tools, web search, fallback model or sampling parameters), the
   answer schema (status, claims with passage citations, missing evidence), local validation

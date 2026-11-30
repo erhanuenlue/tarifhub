@@ -173,7 +173,9 @@ ingestion PostgreSQL legs need network.
   full disk, a closed pipe) also exits 1 and says so on stderr, and the file then holds part of
   it; so does one with an unbuffered stdout (`python -u`, `PYTHONUNBUFFERED`), where one write
   can take part of the report without an error: the tool writes the rest until it is taken or
-  refused. The JSON holds every text item and layout
+  refused. A SIGTERM that arrives while the report is being written is not the tool's to handle
+  (its handler covers the command only, see Temporary files): it ends the run by the signal
+  itself, with part of the report in the file and nothing said on stderr. The JSON holds every text item and layout
   block (every field of liteparse's Python `LayoutBlock`: table header and rows with each cell's text,
   box and items, code and grid lines), each with its bounding box and 1-based source page; a
   `merged_table` block also carries `"structure_complete": false`, because liteparse 2.21.4's Python
@@ -185,11 +187,13 @@ ingestion PostgreSQL legs need network.
   Each page also counts its OCR items (text items that carry an OCR confidence), and every parse
   report says in `ocr_items_note` what that count can show: above zero, recognition ran on that
   page; zero shows nothing either way, since it cannot tell skipped recognition from recognition
-  that found no text. liteparse 2.21.4 skips recognition on a page that does not need it, and its
-  engine then never loads the OCR weights (as the independent review of 2026-11-30 read its
-  `ocr_merge.rs` and `ocr/ocria/mod.rs` at `python-v2.21.4`; not run here). So a report with
-  `backend: ocria-nano`, `private_copy: true` and no OCR item does not show that the model was
-  loaded: it is a layout result.
+  that found no text. liteparse 2.21.4 skips recognition on a page that does not need it and loads
+  its recognizer's weights lazily, for the whole document: the first selected page that reaches
+  recognition loads them, so they stay unloaded only if no selected page does (as the independent
+  reviews of 2026-11-30 read its `ocr_merge.rs` and `ocr/ocria/mod.rs` at `python-v2.21.4`; not
+  run here). The package's table model (TableNet) is a separate matter, which the parser loads on
+  its own. So a report with `backend: ocria-nano`, `private_copy: true` and no OCR item does not
+  show that the recognizer was loaded: it is a layout result.
   In liteparse 2.21.4 `get_config()` fails (AttributeError on `keep_clipped_text`), so the tool
   reads the same values from the native configuration object; there `table_model` is only an
   explicit override (with ocria-nano, liteparse uses the package's TableNet and still reports
@@ -201,20 +205,29 @@ ingestion PostgreSQL legs need network.
   `tempfile.TemporaryFile` in the temporary directory while the parser runs (on macOS and
   Linux it keeps no name in the directory, on Windows it does until it is closed) and is then
   passed on to stderr; it is gone when the parse ends. The temporary directory is the one `TMPDIR`
-  (else `TEMP`, else `TMP`) names, resolved as the file system resolves the name, through its
-  links (Python's own lookup collapses a `..` first, which after a link names another folder; a
-  name the file system cannot follow, such as a missing folder before `..`, is refused). The
-  stderr capture, the private model copy and `pull`'s empty `HF_HOME` are made there (`pull`'s
-  staging folder is made in the model directory), with no fallback to another folder.
+  (else `TEMP`, else `TMP`) names, resolved through its links with Python's strict
+  `os.path.realpath` (Python's own lookup collapses a `..` first, which after a link names another
+  folder). A name with a missing folder before `..` is refused. A name with a regular file before
+  `..` is not: the resolution steps past the file to its folder although the file system itself
+  refuses to follow that name, so the run then uses that folder (an accepted limit). The stderr
+  capture, the private model copy and `pull`'s empty `HF_HOME` are made there (`pull`'s staging
+  folder is made in the model directory), with no fallback to another folder.
   Without any of these variables it is the folder Python chooses, where Python may first write and
   remove a small probe file to check that it is writable. So a parse needs a writable temporary
-  directory and is refused without one, as it is when file descriptor 2 cannot be redirected there
-  or put back. Descriptor 2 then still leads into that file, so the tool passes what liteparse
-  wrote there on to the stderr the run started with, and Python's stderr (when it wrote to
-  descriptor 2) writes there from then on: that refusal and every diagnostic after it reach the
-  user. With OCRia-nano-1 a parse also copies the checked model package (about 72 MB) into a
-  private folder from `tempfile.mkdtemp`, which liteparse lists and, when it recognises a page,
-  loads, and removes it when the
+  directory. With `TMPDIR`, `TEMP` or `TMP` set, a run is refused without one. With none of them
+  set and no folder Python can write, Python's own lookup fails, and the run stops with a
+  traceback (exit 1), not a refusal (an accepted limit). A run is also refused when file
+  descriptor 2 cannot be redirected to the capture file or put back. Descriptor 2 then still leads
+  into that file, so the tool passes what liteparse wrote there on to the stderr the run started
+  with, and Python's stderr (when it wrote to descriptor 2) writes there from then on: that refusal
+  and every diagnostic after it reach the user. Two accepted limits: a SIGTERM that arrives while
+  descriptor 2 is being put back stops the run (exit 143) before this, so what the capture holds,
+  and the termination message, are lost; and the captured bytes are passed on as liteparse wrote
+  them (UTF-8), so under a stderr encoding that is not ASCII-compatible, such as UTF-16, they and
+  what follows them may not decode. With OCRia-nano-1 a parse also copies the checked model
+  package (about 72 MB) into a private folder from `tempfile.mkdtemp`, which liteparse lists and
+  loads models from (its recognizer's weights only once a selected page reaches recognition, its
+  table model on its own), and removes it when the
   parse ends; a process of the same account that changes that copy during the parse is not
   detected. `pull` downloads with `HF_HOME` naming an empty temporary directory and lets liteparse
   install the model files into a staging folder inside the model directory (`.liteparse_ocr-pull-*`),
@@ -223,12 +236,17 @@ ingestion PostgreSQL legs need network.
   system), the tool removes what it can and names the folder on stderr, since it can hold up to
   about 72 MB. The run keeps its exit status: a parse or `pull` that succeeded still exits 0 with
   its report, which is complete (what stays only takes disk space in the user's own folders), and a
-  refused one still exits 1. Each of these folders is named on stderr when it is made, so that a
-  run stopped before its cleanup (by SIGKILL, say) leaves a folder the user knows. A SIGTERM (a
-  timeout, say) stops `parse` or `pull` through its cleanup, and the run exits 143 with nothing on
-  stdout; Python runs that handler only once the main thread is back in Python code, so during
-  liteparse's native parse a SIGTERM takes effect when the parse returns, and a SIGKILL sent before
-  then leaves the named folder behind. Importing liteparse writes no bytecode (`sys.dont_write_bytecode` is
+  refused one still exits 1. The private copy and the staging folder are each named on stderr
+  right after they are made, so that a run stopped before its cleanup (by SIGKILL, say) leaves a
+  folder the user knows. `pull`'s temporary empty `HF_HOME`, in the temporary directory, is not
+  named (an accepted limit). A SIGTERM (a timeout, say) that arrives while `parse` or `pull` runs
+  stops it through its cleanup, and the run exits 143 with nothing on stdout; Python runs that
+  handler only once the main thread is back in Python code, so during liteparse's native parse a
+  SIGTERM takes effect when the parse returns, and a SIGKILL sent before then leaves the named
+  folder behind. Accepted limits on these timings: a SIGTERM in the instant between making a
+  folder and naming it, or while a folder is being removed, can leave that folder behind (in the
+  user's own temporary or model directory; unnamed in the first case), and one during the
+  report's write ends the run by the signal (see Output). Importing liteparse writes no bytecode (`sys.dont_write_bytecode` is
   set before the import), so a first run leaves no `__pycache__` in the environment `uv run --with`
   made for it. Temporary files of liteparse's own native code
   are not checked here.
