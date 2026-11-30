@@ -554,6 +554,7 @@ class VerdictReuseTest(unittest.TestCase):
         merge: dict[str, str] | None = None,
         verdict_sha: str = "",
         block: str = "",
+        block_env: dict[str, str] | None = None,
     ) -> tuple[int, str]:
         """The block's exit code and stderr (the same under bash, zsh and sh) for a PR (pr: files
         it changes) reviewed against the first main, main then moved on (main: files it changes),
@@ -598,6 +599,7 @@ class VerdictReuseTest(unittest.TestCase):
             "VERDICT_SHA": verdict_sha or reviewed,
             "MAIN_SHA": moved,
             "CANDIDATE_SHA": candidate,
+            **(block_env or {}),  # configuration seen by the block's git only
         }
         results = {
             shell: subprocess.run(
@@ -609,6 +611,10 @@ class VerdictReuseTest(unittest.TestCase):
         codes = {shell: done.returncode for shell, done in results.items()}
         self.assertEqual(len(set(codes.values())), 1, f"the shells disagree: {codes}")
         return results["sh"].returncode, results["sh"].stderr
+
+    def test_the_block_holds_no_placeholder_the_skill_loader_replaces(self) -> None:
+        for placeholder in re.findall(r"\$\d|\$ARGUMENTS|\$\{CLAUDE_[A-Z_]+\}", self.block):
+            self.fail(f"the verdict-reuse block holds {placeholder}, which the skill loader substitutes")
 
     def test_a_docs_or_unrelated_change_on_main_carries_the_verdict(self) -> None:
         pr = {"app.py": edit(APP, 8, "line 8, changed"), "docs/guide.md": "a better guide\n", "AGENTS.md": "more rules\n"}
@@ -668,6 +674,19 @@ class VerdictReuseTest(unittest.TestCase):
         pr = {"app.py": edit(APP, 8, "line 8, changed")}
         code, err = self.decide(pr, {"docs/news.md": "n\n"}, {"app.py": edit(APP, 8, "    line 8, changed")})
         self.assertEqual(code, 0, err)
+
+    def test_a_diff_the_patch_id_cannot_read_needs_a_new_review(self) -> None:
+        # The lead's Git may force colour: such a diff gives no patch ID, and two missing IDs must
+        # not compare equal, for a changed patch nor, failing closed, for an unchanged one.
+        colour = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "color.ui", "GIT_CONFIG_VALUE_0": "always"}
+        pr = {"app.py": edit(APP, 8, "line 8, changed")}
+        for label, merge in (
+            ("the merge changes code of its own", {"app.py": edit(edit(APP, 8, "line 8, changed"), 5, "line 5, merge")}),
+            ("the patch is unchanged", None),
+        ):
+            with self.subTest(case=label):
+                code, err = self.decide(pr, {"docs/news.md": "n\n"}, merge, block_env=colour)
+                self.assertEqual(code, 1, err)
 
     def test_a_sha_that_is_no_commit_needs_a_new_review(self) -> None:
         code, err = self.decide({"app.py": edit(APP, 8, "x")}, {"docs/n.md": "n\n"}, verdict_sha="1" * 40)
