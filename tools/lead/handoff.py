@@ -489,9 +489,11 @@ def turn_text(record):
 
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 CHECKOUT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
-# Claude Code wraps pasted text in these tags. Any other tag that opens a turn marks injected
-# input (<hc ...>, <local-command-stdout>, <command-...>, <system-reminder>,
-# <agent-message ...>, <task-notification> and the like), never typed words.
+# Claude Code wraps pasted text in these tags, as <pasted_content id="..."> ... and a closing
+# </pasted_content id="..."> that carries the same id. Any other tag that opens a raw turn
+# marks injected input (<hc ...>, <local-command-stdout>, <command-...>, <system-reminder>,
+# <agent-message ...>, <task-notification> and the like), never typed words. Inside a paste
+# wrapper any tag is the person's own pasted text.
 PASTE_TAGS = ("pasted_content",)
 PASTE_TAG = re.compile(r"</?pasted_content\b[^>]*>")
 LEADING_TAG = re.compile(r"\s*<\s*/?\s*([A-Za-z][\w:.-]*)")
@@ -613,8 +615,9 @@ def turn_check(record, session, words, transcript):
     if problem:
         return {"why": problem}
     turn = turn_text(record)
-    # The raw turn first: a paste wrapper may only hide another wrapper, never excuse it.
-    tag = leading_wrapper(turn) or leading_wrapper(PASTE_TAG.sub("", turn))
+    # Only the raw turn: a paste wrapper marks text the person pasted, and pasted text may
+    # open with tags of its own (a real pasted mandate is sectioned with XML-style tags).
+    tag = leading_wrapper(turn)
     if tag:
         return {
             "why": f"the turn opens with <{tag}>, an injected or unknown wrapper,"

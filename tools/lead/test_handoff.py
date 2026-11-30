@@ -195,6 +195,14 @@ class VerifyMandateTest(unittest.TestCase):
     )
     SHORT = "Synthetic short turn: commit the fix."
     RESTRICTION = " Synthetic restriction: never push to any other branch."
+    # The shape of a real pasted mandate (LIVE check, structure only): two newlines, an
+    # opening tag with a four-character id, the person's pasted text, itself sectioned with
+    # XML-style tags, then a closing tag that carries the same id. The names are invented.
+    SECTIONS = (
+        "<goal>\nSynthetic goal section, no real words: fix and commit in the test PR.\n"
+        "</goal>\n<limits>\nSynthetic limits section: never push to any other branch.\n"
+        "</limits>"
+    )
     INJECTED = (
         '<hc from="child-terminal">',
         "<local-command-stdout>",
@@ -289,6 +297,14 @@ class VerifyMandateTest(unittest.TestCase):
         for n, wrapper in enumerate(self.INJECTED):
             tag = wrapper[1:].split(" ")[0].rstrip(">")
             self.add(f"injected-{n}", self.typed(wrapper + words + f"</{tag}>"))
+        self.add(
+            "pasted-sections",
+            self.typed(
+                '\n\n<pasted_content id="0a1b">\n'
+                + self.SECTIONS
+                + '\n</pasted_content id="0a1b">\n'
+            ),
+        )
         self.add(
             "pasted-injected",
             self.typed(
@@ -387,6 +403,15 @@ class VerifyMandateTest(unittest.TestCase):
     def test_a_paste_wrapper_with_attributes_and_newlines_verifies(self):
         self.assertVerified(self.verify("attributes"))
 
+    def test_a_paste_whose_own_text_opens_with_a_tag_verifies(self):
+        self.assertVerified(self.verify("pasted-sections", words=self.SECTIONS))
+
+    def test_whatever_a_paste_holds_is_the_persons_own_paste(self):
+        # Only the raw turn is checked for an injected wrapper: a paste wrapper marks text
+        # the person pasted, so the tags inside it, an hc wrapper too, are part of the turn.
+        pasted = '<hc from="child-terminal">' + self.WORDS + "</hc>"
+        self.assertVerified(self.verify("pasted-injected", words=pasted))
+
     def test_a_short_typed_turn_stored_whole_verifies(self):
         self.assertVerified(self.verify("short", words=self.SHORT))
 
@@ -433,12 +458,9 @@ class VerifyMandateTest(unittest.TestCase):
         self.assertNotVerified(self.verify("suggestion"), why="not a typed human turn")
 
     def test_a_turn_that_starts_with_an_injected_wrapper_does_not_verify(self):
-        names = [f"injected-{n}" for n in range(len(self.INJECTED))] + [
-            "pasted-injected"
-        ]
-        for name in names:
-            with self.subTest(record=name):
-                self.assertNotVerified(self.verify(name), why="wrapper")
+        for n in range(len(self.INJECTED)):
+            with self.subTest(record=f"injected-{n}"):
+                self.assertNotVerified(self.verify(f"injected-{n}"), why="wrapper")
 
     def test_a_copy_that_leaves_out_part_of_the_turn_does_not_verify(self):
         self.assertNotVerified(self.verify("restricted"), why="whole")
