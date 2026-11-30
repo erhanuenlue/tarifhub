@@ -8,7 +8,7 @@ The plugin lives in `.claude/skills/tarifhub-evals/` and is discovered from the 
 claude --agent lead-engineer --effort xhigh
 ```
 
-Use `/tarifhub-evals:assess-design` followed by the study question, rubric and permitted design facts. Use `tarifhub-evals:design-reader` for an independent opinion instead. A temporary load has no installation step. The reader has only the Read tool. If some files must be technically inaccessible, give it the approved extracts in a separate clean workspace. A tool allowlist alone does not restrict read paths.
+Use `/tarifhub-evals:assess-design` followed by the study question, rubric and permitted design facts. Use `tarifhub-evals:design-reader` for an independent opinion instead. The reader has only the Read tool. If some files must be technically inaccessible, give it the approved extracts in a separate clean workspace. A tool allowlist alone does not restrict read paths.
 
 Example request:
 
@@ -22,4 +22,6 @@ Example request:
 
 ## Verification of 0.1.0
 
-Claude Code 2.1.332 discovered both components. A local simulated provider exercised actual subagent delegation: the child received the preloaded skill and only `Read`, with `Bash`, `Edit` and `Write` available to the parent. No external provider was contacted for this test. Two independent Codex readers applied the instructions to six requests covering shared budgets, mutually exclusive strata, a pre-freeze embargo, conditional baseline failure, a code-review near miss and the closed Phase 4 example. This checks the wiring and examples. Production quality or time savings have yet to be measured.
+Version 0.1.0 was first checked with a temporary `--plugin-dir` load, in which Claude Code 2.1.332 discovered both components. A local simulated provider exercised actual subagent delegation: the child received the preloaded skill and only `Read`, with `Bash`, `Edit` and `Write` available to the parent. No external provider was contacted for this test. Two independent Codex readers applied the instructions to six requests covering shared budgets, mutually exclusive strata, a pre-freeze embargo, conditional baseline failure, a code-review near miss and the closed Phase 4 example. This checks the wiring and examples. Production quality or time savings have yet to be measured.
+
+On 2026-11-30, from the repository root and without flags, `claude plugin list` (Claude Code 2.1.332) listed `tarifhub-evals@skills-dir` (version 0.1.0, project scope) as loaded.
