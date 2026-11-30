@@ -46,8 +46,10 @@ Every gate below names one **candidate**: a commit, never a working tree, given 
      runs=$(gh api "repos/$repo/commits/$sha/check-runs" --paginate \
        --jq '.check_runs[] | "\(.name) \(.status) \(.conclusion)"') || fail "the check runs of $sha could not be read"
      [ -n "$runs" ] || fail "no check run on $sha"
-     other=$(printf '%s\n' "$runs" | grep -cv ' completed success$')
-     [ "$other" = 0 ] || fail "a check run on $sha is not a completed success, or the rows could not be checked"
+     # grep -c exits 1 when it counts no row, which is no error here; 2 or more is one.
+     other=$(printf '%s\n' "$runs" | grep -cv ' completed success$') || [ $? -eq 1 ] ||
+       fail "the check runs of $sha could not be checked"
+     [ "$other" = 0 ] || fail "a check run on $sha is not a completed success"
      for job in python python-parity commentary-rag console cockpit security docs structure-floor images; do
        printf '%s\n' "$runs" | grep -qx "$job completed success" ||
          fail "CI job $job has no completed success on $sha"

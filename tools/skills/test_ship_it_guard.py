@@ -282,8 +282,10 @@ class MergeGuardTest(unittest.TestCase):
         cls.path = f"{stub}:/usr/bin:/bin"
         cls.runs = 0
 
-    def run_case(self, shell: str, block: str, changes: dict) -> tuple[int, list[str], str]:
-        """One run of block under shell: its exit code, the gh calls it made, its stderr."""
+    def run_case(
+        self, shell: str, block: str, changes: dict, flags: str = "-c"
+    ) -> tuple[int, list[str], str]:
+        """One run of block under shell (with flags): its exit code, gh calls and stderr."""
         type(self).runs += 1
         log = self.work / f"calls-{self.runs}.log"
         log.write_text("", encoding="utf-8")
@@ -296,7 +298,7 @@ class MergeGuardTest(unittest.TestCase):
         if env["PATH"] == STUB_ONLY:
             env["PATH"] = str(self.work / "bin")
         done = subprocess.run(
-            [self.shells[shell], "-c", block],
+            [self.shells[shell], flags, block],
             env=env,
             cwd=self.work,
             capture_output=True,
@@ -308,9 +310,11 @@ class MergeGuardTest(unittest.TestCase):
         log.unlink()
         return done.returncode, calls, done.stderr
 
-    def problems(self, shell: str, block: str, changes: dict, expected: int) -> list[str]:
+    def problems(
+        self, shell: str, block: str, changes: dict, expected: int, flags: str = "-c"
+    ) -> list[str]:
         """What is wrong with one run, measured against the merge calls it should make."""
-        code, calls, err = self.run_case(shell, block, changes)
+        code, calls, err = self.run_case(shell, block, changes, flags)
         merges = [call for call in calls if call.startswith("pr merge ")]
         found = []
         if len(merges) != expected:
@@ -340,6 +344,12 @@ class MergeGuardTest(unittest.TestCase):
             for name, changes, expected in CASES:
                 with self.subTest(shell=shell, case=name):
                     self.assertEqual(self.problems(shell, self.block, changes, expected), [])
+
+    def test_an_all_green_candidate_merges_under_errexit(self) -> None:
+        # A caller's shell may run with set -e: a lookup that counts no bad row is no error.
+        for shell in SHELLS:
+            with self.subTest(shell=shell):
+                self.assertEqual(self.problems(shell, self.block, {}, 1, flags="-ec"), [])
 
     def test_the_block_requires_each_ci_job_by_the_name_of_its_check_run(self) -> None:
         jobs = ci_jobs(CI.read_text(encoding="utf-8"))
