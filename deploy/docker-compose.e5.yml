@@ -24,18 +24,19 @@
 #
 # Batch-ingest a full LOCAL corpus into Postgres in-container (data/ is git-ignored but
 # present locally; mounted read-only at /data-host). EAL uses the xlsx with --system EAL,
-# SL uses the ndjson with --system SL. Bring the db up first, then run the one-shot with a
-# command override (the trailing argv replaces the image CMD). Point the batch at Postgres
-# by setting the HOST env var INGEST_BATCH_DB_URL (it is interpolated into TARIFHUB_DB_URL):
+# SL uses the ndjson with --system SL. Under this overlay the batch writes to the Compose db:
+# its TARIFHUB_DB_URL is built from the TARIFHUB_PG_* parts (below), the only mode in which a
+# Postgres batch works, since the 1024-dim e5 vectors fit vector(1024) and the 16-dim stub
+# does not; without this overlay the batch writes its own offline SQLite mirror. Every command
+# here needs the two passwords of the deploy/docker-compose.yml header set. Bring the db up
+# first, then run the one-shot with a command override (the trailing argv replaces the CMD):
 #   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.e5.yml up -d --build db
-#   INGEST_BATCH_DB_URL=postgresql://tarifhub:tarifhub@db:5432/tarifhub \
-#     docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.e5.yml \
-#       --profile batch run --rm ingestion-batch \
-#       python -m tarifhub_ingest.cli --path /data-host/raw/eal/analysenliste_2026-01-01.xlsx --system EAL
-#   INGEST_BATCH_DB_URL=postgresql://tarifhub:tarifhub@db:5432/tarifhub \
-#     docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.e5.yml \
-#       --profile batch run --rm ingestion-batch \
-#       python -m tarifhub_ingest.cli --path /data-host/raw/epl/foph-sl-export-20260601.ndjson --system SL
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.e5.yml \
+#     --profile batch run --rm ingestion-batch \
+#     python -m tarifhub_ingest.cli --path /data-host/raw/eal/analysenliste_2026-01-01.xlsx --system EAL
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.e5.yml \
+#     --profile batch run --rm ingestion-batch \
+#     python -m tarifhub_ingest.cli --path /data-host/raw/epl/foph-sl-export-20260601.ndjson --system SL
 #
 # HF cache mount targets differ by service: ingestion runs as user `tarifhub`
 # (/home/tarifhub) and serving as `appuser`/uid 1001 (/home/appuser); both resolve the
@@ -65,9 +66,17 @@ services:
     build:
       args:
         WITH_E5: "1"
+    # The e5 batch writes to the db (below) and its CLI connects once at start, so it waits for
+    # a healthy db (the TCP healthcheck of the base file).
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       TARIFHUB_EMBEDDINGS: e5
       HF_HUB_OFFLINE: "1"
+      # The e5 batch writes to the Compose db, with the URL built from the same credential
+      # parts as the base file's containers (the base file's batch keeps its SQLite mirror).
+      TARIFHUB_DB_URL: postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}@db:5432/${TARIFHUB_PG_DB:-tarifhub}
     volumes:
       - ${HOME}/.cache/huggingface/hub:/home/tarifhub/.cache/huggingface/hub:ro
       # Full local corpora (data/raw/eal/*.xlsx, data/raw/epl/*.ndjson) for in-container

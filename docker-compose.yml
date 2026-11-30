@@ -8,32 +8,92 @@
 # The ingestion / intelligence test suites do NOT need this stack (they run offline).
 # Bring it up when you want to run against Postgres or the FastAPI serving service.
 #
+# Every command on this file, even `up -d db` or `logs`, needs TARIFHUB_PG_PASSWORD and
+# TARIFHUB_MINIO_ROOT_PASSWORD set (in the shell or the repository-root .env, which this file
+# reads): Compose interpolates every service and stops with a message while one is unset.
+# Details: the credentials block below.
+#
 #   docker compose up                              # default: db + minio only
 #   docker compose --profile services up           # also serving (FastAPI) + TarifIQ
-#   docker compose --profile apps up               # also TarifGuard + MCP + KassenFlow + MeldePilot
-#   docker compose --profile services --profile apps up   # everything
+#   TARIFHUB_COMPOSE_SERVING_URL=http://host.docker.internal:8000 docker compose --profile apps up
+#                                                  # TarifGuard + MCP + KassenFlow + MeldePilot alone,
+#                                                  # against a host-run serving (scripts/run_serving.sh);
+#                                                  # for a host-run TarifIQ (only the two stubs use it)
+#                                                  # add TARIFHUB_COMPOSE_TARIFIQ_URL=http://host.docker.internal:8070
+#   docker compose --profile services --profile apps up   # everything; the apps use the in-project serving
 #
-# The app/intelligence sub-systems target the L1 serving service (FastAPI, :8000).
-# In the "services" profile it runs in-cluster as the `serving` container; on the host
-# it runs via scripts/run_serving.sh, reachable at host.docker.internal:8000.
+# Local only: every published port binds to 127.0.0.1 (http://127.0.0.1:<port> or
+# localhost), never to the host's other interfaces. The console and the services answer
+# without a login by design (ADR-013), so the stack is not published on the network. That
+# isolation needs Docker Engine 28.0.0 or later: on older engines, hosts on the same network
+# segment can reach ports published to 127.0.0.1
+# (https://docs.docker.com/engine/network/port-publishing/#publishing-ports). Check with
+# docker version --format '{{.Server.Version}}'.
+#
+# Local credentials, configured once (names only; the values live in the shell or in the
+# .env next to this file, never in this file):
+#   TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD, TARIFHUB_PG_DB         (Postgres)
+#   TARIFHUB_MINIO_ROOT_USER, TARIFHUB_MINIO_ROOT_PASSWORD          (MinIO)
+# The two passwords are required: Compose interpolates every service, inactive profiles
+# included, so any command on this file stops with a message while one is unset. The user
+# and database names default to tarifhub. The db service, its healthcheck and the serving
+# container's TARIFHUB_DB_URL all use these variables (the URL is built from the parts, the
+# host's own TARIFHUB_DB_URL is never passed in), so TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD and
+# TARIFHUB_PG_DB may contain only A-Z, a-z, 0-9 and _ (the db container refuses anything else);
+# `openssl rand -hex 16` gives a valid password. Postgres applies the password only when it
+# initialises an empty data volume. MinIO needs a root user of at least 3 characters and a
+# password of at least 8.
+#
+# The app and intelligence sub-systems reach the L1 serving service (FastAPI, :8000) and
+# TarifIQ (:8070) inside this project by default, as http://serving:8000 and
+# http://intelligence:8070 (both started by the "services" profile), which works on every
+# platform. Only to run the "apps" profile alone against a serving started on the host by
+# scripts/run_serving.sh, set TARIFHUB_COMPOSE_SERVING_URL=http://host.docker.internal:8000
+# (TARIFHUB_COMPOSE_TARIFIQ_URL likewise for a host-run TarifIQ). These Compose-only names
+# keep a host SERVING_BASE_URL (often http://localhost:8000 for local tools) out of the
+# containers. On Linux, host.docker.internal is the bridge address, so the host-run serving
+# must listen there too (run_serving.sh listens on all interfaces).
+x-serving-url: &serving-url ${TARIFHUB_COMPOSE_SERVING_URL:-http://serving:8000}
+x-tarifiq-url: &tarifiq-url ${TARIFHUB_COMPOSE_TARIFIQ_URL:-http://intelligence:8070}
 
 services:
   db:
     image: pgvector/pgvector:pg16
     container_name: tarifhub-db
+    # The user, password and database go unescaped into connection URLs, so the container
+    # refuses anything outside [A-Za-z0-9_] before Postgres starts (exit 64, message in the
+    # log), then hands over to the image's own entrypoint and command unchanged.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        for v in "$$POSTGRES_USER" "$$POSTGRES_PASSWORD" "$$POSTGRES_DB"; do
+          case "$$v" in
+            "" | *[!A-Za-z0-9_]*)
+              echo "TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD and TARIFHUB_PG_DB may contain only A-Z, a-z, 0-9 and _ (they go unescaped into connection URLs)" >&2
+              exit 64 ;;
+          esac
+        done
+        exec docker-entrypoint.sh "$$@"
+      - db-entrypoint
+    command: ["postgres"]
     environment:
-      POSTGRES_USER: tarifhub
-      POSTGRES_PASSWORD: tarifhub
-      POSTGRES_DB: tarifhub
+      POSTGRES_USER: ${TARIFHUB_PG_USER:-tarifhub}
+      POSTGRES_PASSWORD: ${TARIFHUB_PG_PASSWORD:?set it in the shell or .env, URL-safe (see the header of docker-compose.yml)}
+      POSTGRES_DB: ${TARIFHUB_PG_DB:-tarifhub}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - tarifhub-db-data:/var/lib/postgresql/data
       # Schema migrations (DDL only, no seed data) applied on first start (alphabetical order).
       - ./db/schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
       - ./db/migrations/001_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tarifhub -d tarifhub"]
+      # Over TCP on the container's loopback, so the db counts as healthy only once the final
+      # server accepts TCP connections (the image's init-time server listens on its Unix socket
+      # only). The container's own POSTGRES_USER and POSTGRES_DB, set from the variables above,
+      # quoted ($$ defers the expansion to the container's shell).
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -49,9 +109,10 @@ services:
     container_name: tarifhub-serving
     profiles: ["services"]
     environment:
-      TARIFHUB_DB_URL: ${TARIFHUB_DB_URL:-postgresql://tarifhub:tarifhub@db:5432/tarifhub}
+      # Built from the credential parts (see the header); never the host's TARIFHUB_DB_URL.
+      TARIFHUB_DB_URL: postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD:?set it in the shell or .env, URL-safe (see the header of docker-compose.yml)}@db:5432/${TARIFHUB_PG_DB:-tarifhub}
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -61,11 +122,11 @@ services:
     container_name: tarifhub-minio
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-tarifhub}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-tarifhub-dev-secret}
+      MINIO_ROOT_USER: ${TARIFHUB_MINIO_ROOT_USER:-tarifhub}
+      MINIO_ROOT_PASSWORD: ${TARIFHUB_MINIO_ROOT_PASSWORD:?set it in the shell or .env, at least 8 characters (see the header of docker-compose.yml)}
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     volumes:
       - tarifhub-minio-data:/data
     healthcheck:
@@ -81,10 +142,10 @@ services:
     container_name: tarifhub-tarifguard
     profiles: ["apps"]
     environment:
-      # Server-side only; never exposed to the browser. Points at host serving (scripts/run_serving.sh).
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
+      # Server-side only; never exposed to the browser. In-project serving by default (header).
+      SERVING_BASE_URL: *serving-url
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -93,12 +154,12 @@ services:
     container_name: tarifhub-mcp
     profiles: ["apps"]
     environment:
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
+      SERVING_BASE_URL: *serving-url
       MCP_TRANSPORT: streamable-http
       MCP_HOST: "0.0.0.0"
       MCP_PORT: "8090"
     ports:
-      - "8090:8090"
+      - "127.0.0.1:8090:8090"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -109,11 +170,12 @@ services:
     container_name: tarifhub-intelligence
     profiles: ["services"]
     environment:
-      # Read LIVE frozen records from host serving (scripts/run_serving.sh); flip to "1" for offline tables.
+      # Read LIVE frozen records from serving (in-project by default, see the header); flip to
+      # "1" for the offline tables.
       TARIFIQ_OFFLINE: ${TARIFIQ_OFFLINE:-0}
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
+      SERVING_BASE_URL: *serving-url
     ports:
-      - "8070:8070"
+      - "127.0.0.1:8070:8070"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -125,10 +187,10 @@ services:
     profiles: ["apps"]
     environment:
       # Server-side only; never exposed to the browser.
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
-      TARIFIQ_BASE_URL: ${TARIFIQ_BASE_URL:-http://host.docker.internal:8070}
+      SERVING_BASE_URL: *serving-url
+      TARIFIQ_BASE_URL: *tarifiq-url
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -137,10 +199,10 @@ services:
     container_name: tarifhub-meldepilot
     profiles: ["apps"]
     environment:
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
-      TARIFIQ_BASE_URL: ${TARIFIQ_BASE_URL:-http://host.docker.internal:8070}
+      SERVING_BASE_URL: *serving-url
+      TARIFIQ_BASE_URL: *tarifiq-url
     ports:
-      - "3002:3002"
+      - "127.0.0.1:3002:3002"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
