@@ -31,8 +31,11 @@ decisions and the .env rule are not altered by any of them.
   checks the review states (`required`, `ran`, `skipped`) and that a draft is marked ready only
   after the checks, catches mutations of the block, and checks that the nine CI jobs the block
   requires are the job ids of `.github/workflows/ci.yml`. It also runs the procedure's
-  verdict-reuse block on small repositories built with the real Git. The same command runs the
-  offline tests of the verifier below.
+  verdict-reuse block on small repositories built with the real Git. That block compares
+  `git patch-id --verbatim`, which keeps whitespace because indentation changes behaviour in
+  Python and YAML: a merge that only re-indents a line needs a new review, and a Git that rejects
+  the option (before 2.39) makes the block refuse. The same command runs the offline tests of the
+  verifier below.
 
 ## Matt Pocock skills (all 39, pinned)
 

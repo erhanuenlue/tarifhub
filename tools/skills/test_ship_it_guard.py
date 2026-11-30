@@ -523,9 +523,24 @@ class VerdictReuseTest(unittest.TestCase):
         if missing:  # a refusal, not a skip, as for the guard
             raise RuntimeError(f"the verdict-reuse test needs bash, zsh and sh; missing: {missing}")
         cls.shells = {shell: shutil.which(shell) for shell in SHELLS}
-        cls.block = guard_block(SKILL.read_text(encoding="utf-8"), "git patch-id --stable")
+        cls.block = guard_block(SKILL.read_text(encoding="utf-8"), "git patch-id")
         cls.work = Path(tempfile.mkdtemp(prefix="ship-it-reuse-")).resolve()
         cls.addClassCleanup(shutil.rmtree, cls.work)
+        # A Git before 2.39, whose patch-id knows no --verbatim: it rejects the option as Git does.
+        real_git = shutil.which("git")
+        if real_git is None:
+            raise RuntimeError("the verdict-reuse test needs git")
+        cls.old_git = cls.work / "old-git"
+        cls.old_git.mkdir()
+        (cls.old_git / "git").write_text(
+            "#!/bin/sh\n"
+            'for arg in "$@"; do\n'
+            '  if [ "$arg" = --verbatim ]; then echo "error: unknown option" >&2; exit 129; fi\n'
+            "done\n"
+            f'exec "{real_git}" "$@"\n',
+            encoding="utf-8",
+        )
+        (cls.old_git / "git").chmod(0o755)
         cls.cases = 0
         # The repositories' git reads no inherited GIT_* variable and no user configuration.
         cls.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -667,13 +682,25 @@ class VerdictReuseTest(unittest.TestCase):
         code, err = self.decide(pr, {"docs/news.md": "n\n"}, {"data.bin": "\x00merge\n"})
         self.assertEqual(code, 1, err)
 
-    def test_a_merge_that_only_reindents_a_line_keeps_the_verdict_a_known_limit(self) -> None:
-        # Pinned, not wanted: git patch-id --stable strips whitespace, so a merge that only
-        # re-indents a line of the PR keeps the ID (SKILL.md, step 6, says so; --verbatim would
-        # not, and choosing it is a decision).
+    def test_a_merge_that_only_reindents_a_line_needs_a_new_review(self) -> None:
+        # Indentation changes behaviour in Python and YAML: --verbatim keeps the whitespace that
+        # --stable would strip, so a merge that only re-indents a line of the PR changes the ID.
         pr = {"app.py": edit(APP, 8, "line 8, changed")}
         code, err = self.decide(pr, {"docs/news.md": "n\n"}, {"app.py": edit(APP, 8, "    line 8, changed")})
-        self.assertEqual(code, 0, err)
+        self.assertEqual(code, 1, err)
+
+    def test_a_git_that_rejects_verbatim_makes_the_block_refuse(self) -> None:
+        # Never two missing IDs compared: an unchanged code patch and a docs-only PR (two empty
+        # diffs), both of which would otherwise carry the verdict, are refused.
+        old_git = {"PATH": f"{self.old_git}{os.pathsep}{self.env['PATH']}"}
+        for label, pr in (
+            ("an unchanged code patch", {"app.py": edit(APP, 8, "line 8, changed")}),
+            ("a docs-only PR", {"docs/guide.md": "a better guide\n"}),
+        ):
+            with self.subTest(case=label):
+                code, err = self.decide(pr, {"docs/news.md": "n\n"}, block_env=old_git)
+                self.assertEqual(code, 1, err)
+                self.assertIn("has no ID", err)
 
     def test_a_diff_the_patch_id_cannot_read_needs_a_new_review(self) -> None:
         # The lead's Git may force colour: such a diff gives no patch ID, and two missing IDs must
