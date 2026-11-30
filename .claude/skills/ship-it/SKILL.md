@@ -45,16 +45,53 @@ Every gate below names one **candidate**: a commit, never a working tree, given 
        "$sha main true"|"$sha main false") ;;
        *) fail "PR $PR_NUMBER has head, base and draft state '${pr:-unknown}', not '$sha main'" ;;
      esac
-     runs=$(gh api "repos/$repo/commits/$sha/check-runs" --paginate \
-       --jq '.check_runs[] | "\(.name) \(.status) \(.conclusion)"') || fail "the check runs of $sha could not be read"
-     [ -n "$runs" ] || fail "no check run on $sha"
+     # CI is the newest successful ci.yml run of this head for this PR against main.
+     runs=$(gh api "repos/$repo/actions/workflows/ci.yml/runs?head_sha=$sha&event=pull_request" --paginate \
+       --jq '.workflow_runs[] | select(.status == "completed" and .conclusion == "success") | .created_at as $at | .check_suite_id as $suite | .pull_requests[] | "\($at) \($suite) \(.number) \(.base.ref) \(.base.sha)"') ||
+       fail "the CI runs of $sha could not be read"
+     run=$(printf '%s\n' "$runs" | while read -r at suite number ref base; do
+             if [ "$number" = "$PR_NUMBER" ] && [ "$ref" = main ]; then echo "$at $suite $base"; fi
+           done | sort | tail -n 1)
+     at=${run%% *} rest=${run#* }
+     suite=${rest%% *} base=${rest#* }
+     case $at in
+       [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z) ;;
+       *) fail "no successful ci.yml run of $sha for PR $PR_NUMBER against main" ;;
+     esac
+     case $suite in ''|*[!0-9]*) fail "the CI run of $sha names no check suite" ;; esac
+     case $base in ''|*[!0123456789abcdef]*) fail "the CI run of $sha names no base commit" ;; esac
+     [ ${#base} -eq 40 ] || fail "the CI run of $sha names no base commit"
+     based=$(gh api "repos/$repo/compare/$base...$sha" --jq '"\(.status) \(.behind_by)"') ||
+       fail "the CI run's base $base and $sha could not be compared"
+     case $based in
+       "ahead 0"|"identical 0") ;;
+       *) fail "the CI run's base $base is not an ancestor of $sha ('${based:-unknown}')" ;;
+     esac
+     # A retarget starts no CI run: every base change must be provably older than the run.
+     moves=$(gh api "repos/$repo/issues/$PR_NUMBER/timeline" --paginate \
+       --jq '.[] | select(.event == "base_ref_changed") | .created_at') ||
+       fail "the timeline of PR $PR_NUMBER could not be read"
+     order=$(printf '%s\n' "$moves" | while read -r when; do
+               [ -n "$when" ] || continue
+               case $when in  # (pattern) form: bash 3.2 misreads a bare one inside $(...)
+                 ([0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z) ;;
+                 (*) echo newer; continue ;;
+               esac
+               first=$(printf '%s\n%s\n' "$at" "$when" | sort | head -n 1)
+               if [ "$first" = "$when" ] && [ "$when" != "$at" ]; then echo older; else echo newer; fi
+             done)
+     case $order in *newer*) fail "the base of PR $PR_NUMBER changed after the CI run of $sha" ;; esac
+     rows=$(gh api "repos/$repo/check-suites/$suite/check-runs" --paginate \
+       --jq '.check_runs[] | "\(.name) \(.status) \(.conclusion)"') ||
+       fail "the check runs of suite $suite could not be read"
+     [ -n "$rows" ] || fail "no check run in suite $suite of $sha"
      # grep -c exits 1 when it counts no row, which is no error here; 2 or more is one.
-     other=$(printf '%s\n' "$runs" | grep -cv ' completed success$') || [ $? -eq 1 ] ||
-       fail "the check runs of $sha could not be checked"
-     [ "$other" = 0 ] || fail "a check run on $sha is not a completed success"
+     other=$(printf '%s\n' "$rows" | grep -cv ' completed success$') || [ $? -eq 1 ] ||
+       fail "the check runs of suite $suite could not be checked"
+     [ "$other" = 0 ] || fail "a check run in suite $suite is not a completed success"
      for job in python python-parity commentary-rag console cockpit security docs structure-floor images; do
-       printf '%s\n' "$runs" | grep -qx "$job completed success" ||
-         fail "CI job $job has no completed success on $sha"
+       printf '%s\n' "$rows" | grep -qx "$job completed success" ||
+         fail "CI job $job has no completed success in suite $suite"
      done
      if [ "$pr" = "$sha main true" ]; then
        gh pr ready "$PR_NUMBER" --repo "$repo" || fail "PR $PR_NUMBER could not be marked ready"

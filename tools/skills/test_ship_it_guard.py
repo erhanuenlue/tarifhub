@@ -47,7 +47,10 @@ case "$1 $2" in
   "pr view") kind=VIEW ;;
   "pr ready") kind=READY ;;
   "pr merge") kind=MERGE ;;
-  api\ */commits/*/check-runs) kind=CHECKS ;;
+  api\ */actions/workflows/ci.yml/runs*) kind=RUNS ;;
+  api\ */compare/*) kind=BASE ;;
+  api\ */issues/*/timeline) kind=TIMELINE ;;
+  api\ */check-suites/*/check-runs) kind=SUITE ;;
   *) printf 'stub: unexpected call: gh %s\n' "$*" >&2; exit 99 ;;
 esac
 eval "want=\${STUB_ARGV_$kind-} out=\${STUB_OUT_$kind-} broken=\${STUB_FAIL_$kind-}"
@@ -80,6 +83,24 @@ def ci_jobs(text: str) -> dict[str, list[str]]:
 
 CANDIDATE = "9" * 39 + "a"
 OTHER = "1" * 40
+CI_BASE = "2" * 40  # the base commit the PR's CI run names
+RUN_AT = "2026-11-29T10:00:00Z"  # when that run was created
+SUITE = "5001"  # its check suite
+# The guard's lookups, as its block writes them (the stub compares every argument).
+RUNS_JQ = (
+    '.workflow_runs[] | select(.status == "completed" and .conclusion == "success")'
+    " | .created_at as $at | .check_suite_id as $suite | .pull_requests[]"
+    r' | "\($at) \($suite) \(.number) \(.base.ref) \(.base.sha)"'
+)
+COMPARE_JQ = r'"\(.status) \(.behind_by)"'
+TIMELINE_JQ = '.[] | select(.event == "base_ref_changed") | .created_at'
+ROWS_JQ = r'.check_runs[] | "\(.name) \(.status) \(.conclusion)"'
+
+
+def ci_run(at: str = RUN_AT, suite: str = SUITE, number: str = "74", ref: str = "main", base: str = CI_BASE) -> str:
+    """One row of the CI-run lookup: created, check suite, PR number, base branch and base SHA."""
+    return f"{at} {suite} {number} {ref} {base}\n"
+
 # The jobs of ci.yml: GitHub gives the check run of each job the job's id as its name
 CI_JOBS = list(ci_jobs(CI.read_text(encoding="utf-8")))
 GREEN = "".join(f"{job} completed success\n" for job in CI_JOBS)
@@ -94,7 +115,10 @@ BASE = {
     "VERDICT_SHA": CANDIDATE,
     "VERDICT": "pass",
     "STUB_HEAD": CANDIDATE + " main false",  # the PR lookup prints head, base and draft state
-    "STUB_RUNS": GREEN,
+    "STUB_CI_RUNS": ci_run(),  # the successful ci.yml runs of the candidate
+    "STUB_BASE": "ahead 0",  # the run's base compared with the candidate
+    "STUB_MOVES": "",  # when the PR's base was changed
+    "STUB_RUNS": GREEN,  # the check runs of the run's suite
 }
 SKIPPED = {"INDEPENDENT_REVIEW": "skipped", "VERDICT_SHA": "", "VERDICT": ""}
 SHORT = CANDIDATE[:7]
@@ -103,6 +127,47 @@ UPPER = "9" * 35 + "ABCDE"  # uppercase, no F: bash 3.2 in a UTF-8 locale takes 
 # (name, changes to BASE, merge calls expected)
 CASES = (
     ("required path, every gate on the candidate", {}, 1),
+    (
+        "the newest of two matching runs is the one checked",
+        {"STUB_CI_RUNS": ci_run("2026-11-29T09:00:00Z", "5000") + ci_run()},
+        1,
+    ),
+    (
+        "a matching run beside runs for another PR and another base",
+        {"STUB_CI_RUNS": ci_run(suite="6000", number="75") + ci_run() + ci_run(suite="6001", ref="release")},
+        1,
+    ),
+    ("a base change before the run", {"STUB_MOVES": "2026-11-29T09:59:59Z\n"}, 1),
+    ("the run's base is the candidate's own commit", {"STUB_BASE": "identical 0"}, 1),
+    ("no successful CI run of the candidate", {"STUB_CI_RUNS": ""}, 0),
+    ("a CI run for another PR only", {"STUB_CI_RUNS": ci_run(number="75")}, 0),
+    ("a CI run against another base only", {"STUB_CI_RUNS": ci_run(ref="release")}, 0),
+    ("a CI run whose base is not an ancestor", {"STUB_BASE": "diverged 2"}, 0),
+    ("a CI run whose base is ahead of the candidate", {"STUB_BASE": "behind 3"}, 0),
+    ("the base compare fails", {"STUB_BASE_FAIL": "1"}, 0),
+    ("the CI-run lookup fails", {"STUB_CI_RUNS_FAIL": "1"}, 0),
+    ("a CI run without a valid creation time", {"STUB_CI_RUNS": ci_run(at="yesterday")}, 0),
+    ("a CI run that names no check suite", {"STUB_CI_RUNS": ci_run(suite="none")}, 0),
+    ("a CI run that names no base commit", {"STUB_CI_RUNS": ci_run(base="main")}, 0),
+    ("the base changed after the run", {"STUB_MOVES": "2026-11-29T10:00:01Z\n"}, 0),
+    ("the base changed in the run's second", {"STUB_MOVES": RUN_AT + "\n"}, 0),
+    ("a base change at a time that is no timestamp", {"STUB_MOVES": "soon\n"}, 0),
+    ("a base change at a time cut short, which sorts first", {"STUB_MOVES": "2026-11-29\n"}, 0),
+    (
+        "an old and a newer base change",
+        {"STUB_MOVES": "2026-11-28T08:00:00Z\n2026-11-30T08:00:00Z\n"},
+        0,
+    ),
+    ("a newer base change while the tools are missing", {"PATH": STUB_ONLY, "STUB_MOVES": "2026-11-30T08:00:00Z\n"}, 0),
+    ("the timeline lookup fails", {"STUB_MOVES_FAIL": "1"}, 0),
+    (
+        "a failed job in the checked run while an older run is green",
+        {
+            "STUB_CI_RUNS": ci_run("2026-11-29T09:00:00Z", "5000") + ci_run(),
+            "STUB_RUNS": NO_SECURITY + "security completed failure\n",
+        },
+        0,
+    ),
     ("review recorded as skipped, no verdict", SKIPPED, 1),
     (
         "review recorded as skipped, verdict variables unset",
@@ -214,6 +279,12 @@ MUTATIONS = (
         "a review recorded as skipped that has a verdict",
     ),
     ('[ "${SELF_REVIEWED_SHA:-}" = "$sha" ] || fail', "true || fail", "self-review of another SHA"),
+    ('[ "$number" = "$PR_NUMBER" ] && ', "", "a CI run for another PR only"),
+    (' && [ "$ref" = main ]', "", "a CI run against another base only"),
+    ("| sort | tail -n 1)", "| sort | head -n 1)", "the newest of two matching runs is the one checked"),
+    ("case $based in", 'case "ahead 0" in', "a CI run whose base is not an ancestor"),
+    ("case $order in", 'case "" in', "the base changed after the run"),
+    (' && [ "$when" != "$at" ]', "", "the base changed in the run's second"),
     ('[ "$other" = 0 ] || fail', "true || fail", "a failed check that is not a CI job"),
     ('grep -qx "$job completed success" ||', "true ||", "security job missing"),
     (".check_runs[]", ".check_runs[0]", "required path, every gate on the candidate"),
@@ -260,12 +331,25 @@ def stub_env(case: dict) -> dict[str, str]:
         "STUB_FAIL_READY": case.get("STUB_READY_FAIL") or "",
         "STUB_OUT_VIEW": head + "\n" if head else "",
         "STUB_FAIL_VIEW": case.get("STUB_VIEW_FAIL") or "",
-        "STUB_ARGV_CHECKS": argv(
-            "api", f"repos/{SLUG}/commits/{sha}/check-runs", "--paginate",
-            "--jq", r'.check_runs[] | "\(.name) \(.status) \(.conclusion)"',
+        "STUB_ARGV_RUNS": argv(
+            "api", f"repos/{SLUG}/actions/workflows/ci.yml/runs?head_sha={sha}&event=pull_request",
+            "--paginate", "--jq", RUNS_JQ,
         ),
-        "STUB_OUT_CHECKS": case.get("STUB_RUNS") or "",
-        "STUB_FAIL_CHECKS": case.get("STUB_API_FAIL") or "",
+        "STUB_OUT_RUNS": case.get("STUB_CI_RUNS") or "",
+        "STUB_FAIL_RUNS": case.get("STUB_CI_RUNS_FAIL") or "",
+        "STUB_ARGV_BASE": argv("api", f"repos/{SLUG}/compare/{CI_BASE}...{sha}", "--jq", COMPARE_JQ),
+        "STUB_OUT_BASE": (case.get("STUB_BASE") or "") + "\n" if case.get("STUB_BASE") else "",
+        "STUB_FAIL_BASE": case.get("STUB_BASE_FAIL") or "",
+        "STUB_ARGV_TIMELINE": argv(
+            "api", f"repos/{SLUG}/issues/{pr}/timeline", "--paginate", "--jq", TIMELINE_JQ
+        ),
+        "STUB_OUT_TIMELINE": case.get("STUB_MOVES") or "",
+        "STUB_FAIL_TIMELINE": case.get("STUB_MOVES_FAIL") or "",
+        "STUB_ARGV_SUITE": argv(
+            "api", f"repos/{SLUG}/check-suites/{SUITE}/check-runs", "--paginate", "--jq", ROWS_JQ
+        ),
+        "STUB_OUT_SUITE": case.get("STUB_RUNS") or "",
+        "STUB_FAIL_SUITE": case.get("STUB_API_FAIL") or "",
         "STUB_ARGV_MERGE": argv(
             "pr", "merge", pr, "--repo", SLUG, "--squash", "--delete-branch",
             "--match-head-commit", sha,
@@ -349,8 +433,8 @@ class MergeGuardTest(unittest.TestCase):
             want = f"pr merge 74 --repo {SLUG} --squash --delete-branch --match-head-commit {sha}"
             if merges != [want]:
                 found.append(f"merge calls {merges}, expected [{want!r}]")
-            if not any(f"commits/{sha}/check-runs" in call for call in calls):
-                found.append("the check runs of the candidate were not read")
+            if not any(f"check-suites/{SUITE}/check-runs" in call for call in calls):
+                found.append("the check runs of the CI run's suite were not read")
             if code != 0:
                 found.append(f"exit {code}: {err.strip()}")
         elif code == 0:
