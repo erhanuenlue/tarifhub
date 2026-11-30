@@ -519,6 +519,10 @@ class VerdictReuseTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
+        missing = [shell for shell in SHELLS if shutil.which(shell) is None]
+        if missing:  # a refusal, not a skip, as for the guard
+            raise RuntimeError(f"the verdict-reuse test needs bash, zsh and sh; missing: {missing}")
+        cls.shells = {shell: shutil.which(shell) for shell in SHELLS}
         cls.block = guard_block(SKILL.read_text(encoding="utf-8"), "git patch-id --stable")
         cls.work = Path(tempfile.mkdtemp(prefix="ship-it-reuse-")).resolve()
         cls.addClassCleanup(shutil.rmtree, cls.work)
@@ -551,16 +555,23 @@ class VerdictReuseTest(unittest.TestCase):
         verdict_sha: str = "",
         block: str = "",
     ) -> tuple[int, str]:
-        """The block's exit code and stderr for a PR (pr: files it changes) reviewed against the
-        first main, main then moved on (main: files it changes), main merged into the PR (a
-        conflict resolved in the PR's favour, then merge: files the merge commit also changes)."""
+        """The block's exit code and stderr (the same under bash, zsh and sh) for a PR (pr: files
+        it changes) reviewed against the first main, main then moved on (main: files it changes),
+        main merged into the PR (a conflict resolved in the PR's favour, then merge: files the
+        merge commit also changes)."""
         type(self).cases += 1
         repo = self.work / f"case-{self.cases}"
         repo.mkdir()
         self.git(repo, "init", "--quiet", "-b", "main")
         base = self.commit(
             repo,
-            {"app.py": APP, "docs/guide.md": "a guide\n", "README.md": "readme\n", "AGENTS.md": "rules\n"},
+            {
+                "app.py": APP,
+                "data.bin": "\x00base\n",
+                "docs/guide.md": "a guide\n",
+                "README.md": "readme\n",
+                "AGENTS.md": "rules\n",
+            },
             "base",
         )
         self.git(repo, "checkout", "--quiet", "-b", "pr")
@@ -588,11 +599,16 @@ class VerdictReuseTest(unittest.TestCase):
             "MAIN_SHA": moved,
             "CANDIDATE_SHA": candidate,
         }
-        done = subprocess.run(
-            ["sh", "-c", block or self.block],
-            cwd=repo, env=env, capture_output=True, text=True, check=False,
-        )
-        return done.returncode, done.stderr
+        results = {
+            shell: subprocess.run(
+                [path, "-c", block or self.block],
+                cwd=repo, env=env, capture_output=True, text=True, check=False,
+            )
+            for shell, path in self.shells.items()
+        }
+        codes = {shell: done.returncode for shell, done in results.items()}
+        self.assertEqual(len(set(codes.values())), 1, f"the shells disagree: {codes}")
+        return results["sh"].returncode, results["sh"].stderr
 
     def test_a_docs_or_unrelated_change_on_main_carries_the_verdict(self) -> None:
         pr = {"app.py": edit(APP, 8, "line 8, changed"), "docs/guide.md": "a better guide\n", "AGENTS.md": "more rules\n"}
@@ -639,6 +655,19 @@ class VerdictReuseTest(unittest.TestCase):
                 broken = self.block.replace(removed, replacement)
                 self.assertEqual(self.decide(pr, main, merge)[0], 0)
                 self.assertEqual(self.decide(pr, main, merge, block=broken)[0], 1)
+
+    def test_a_merge_that_changes_binary_content_needs_a_new_review(self) -> None:
+        pr = {"app.py": edit(APP, 8, "line 8, changed"), "data.bin": "\x00pr\n"}
+        code, err = self.decide(pr, {"docs/news.md": "n\n"}, {"data.bin": "\x00merge\n"})
+        self.assertEqual(code, 1, err)
+
+    def test_a_merge_that_only_reindents_a_line_keeps_the_verdict_a_known_limit(self) -> None:
+        # Pinned, not wanted: git patch-id --stable strips whitespace, so a merge that only
+        # re-indents a line of the PR keeps the ID (SKILL.md, step 6, says so; --verbatim would
+        # not, and choosing it is a decision).
+        pr = {"app.py": edit(APP, 8, "line 8, changed")}
+        code, err = self.decide(pr, {"docs/news.md": "n\n"}, {"app.py": edit(APP, 8, "    line 8, changed")})
+        self.assertEqual(code, 0, err)
 
     def test_a_sha_that_is_no_commit_needs_a_new_review(self) -> None:
         code, err = self.decide({"app.py": edit(APP, 8, "x")}, {"docs/n.md": "n\n"}, verdict_sha="1" * 40)
