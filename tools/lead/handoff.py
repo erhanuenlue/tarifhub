@@ -205,6 +205,23 @@ def field(event, name):
     return value
 
 
+def path_problem(path, resolve=True):
+    """Why the tool will not open this path, or None.
+
+    A path must be a non-empty string without a NUL character, and it must not name a .env*
+    file, as given or (with resolve) after symlinks are followed: no AI reads or writes such
+    a file (AGENTS.md), so it is refused before anything is opened.
+    """
+    if not (isinstance(path, str) and path.strip() and "\x00" not in path):
+        return "it is not a usable file path (empty, or with a NUL character)"
+    names = [os.path.basename(path)]
+    if resolve:
+        names.append(os.path.basename(os.path.realpath(os.path.expanduser(path))))
+    if any(name.startswith(".env") for name in names):
+        return "it names a protected .env file, which is never read"
+    return None
+
+
 def check_questions(questions):
     if not (
         isinstance(questions, dict)
@@ -242,6 +259,11 @@ def event_key(event):
                 raise Refused(f"a mandate's source needs a non-empty string {name}")
         if not HEX64.fullmatch(str(source.get("sha256"))):
             raise Refused("a mandate's source sha256 is 64 lowercase hex characters")
+        # As given only: whether a path resolves to a protected file is checked when it is
+        # opened, so that a ledger line's validity never depends on the file system.
+        problem = path_problem(source["text_file"], resolve=False)
+        if problem:
+            raise Refused(f"a mandate's text_file is refused: {problem}")
         message = source["transcript_message"]
         if event.get("id", message) != message:
             raise Refused("a mandate's id is its transcript message id")
@@ -447,6 +469,9 @@ def ledger_path(path):
     The ledger holds mandate references and Inbox ids, which do not belong in the public
     repository, so a relative or absolute path into the checkout is refused.
     """
+    problem = path_problem(path)
+    if problem:
+        raise Refused(f"the ledger path is refused: {problem}")
     resolved = os.path.realpath(os.path.expanduser(path))
     if resolved == CHECKOUT or resolved.startswith(CHECKOUT + os.sep):
         raise Refused(
@@ -718,26 +743,37 @@ def next_step(events, pr, head, thread=None, mandate_key=None):
 
 
 def turn_text(record):
+    """(text, why): the turn's text, or why its content cannot be compared.
+
+    The content is a string or a list of blocks, and every text block must carry its text as
+    a string: a damaged block is a refusal, never silently dropped.
+    """
     message = record.get("message")
     content = message.get("content") if isinstance(message, dict) else None
     if isinstance(content, str):
-        return content
-    return "".join(
-        part.get("text", "")
-        for part in content or []
-        if isinstance(part, dict) and part.get("type") == "text"
-    )
+        return content, None
+    if not isinstance(content, list):
+        return None, "the named message has no text content"
+    texts = []
+    for block in content:
+        if not isinstance(block, dict):
+            return None, "the named message has a damaged content block"
+        if block.get("type") == "text":
+            if not isinstance(block.get("text"), str):
+                return None, "the named message has a damaged text block"
+            texts.append(block["text"])
+    return "".join(texts), None
 
 
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 CHECKOUT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
-# Claude Code wraps pasted text in these tags, as <pasted_content id="..."> ... and a closing
-# </pasted_content id="..."> that carries the same id. Any other tag that opens a raw turn
-# marks injected input (<hc ...>, <local-command-stdout>, <command-...>, <system-reminder>,
-# <agent-message ...>, <task-notification> and the like), never typed words. Inside a paste
-# wrapper any tag is the person's own pasted text.
-PASTE_TAGS = ("pasted_content",)
-PASTE_TAG = re.compile(r"</?pasted_content\b[^>]*>")
+# Claude Code wraps a paste as <pasted_content id="..."> ... </pasted_content id="...">: the
+# closing tag carries the opening tag's id (an id-less pair is accepted too). Any other tag
+# that opens a raw turn, or another form of the paste tag, marks injected or unknown input
+# (<hc ...>, <local-command-stdout>, <command-...>, <system-reminder>, <agent-message ...>,
+# <task-notification> and the like), never typed words. Inside a paste every character,
+# tags included, is the person's own pasted text and stays as it is.
+PASTE_OPEN = re.compile(r'<pasted_content(?: id="([^"<>]*)")?>')
 LEADING_TAG = re.compile(r"\s*<\s*/?\s*([A-Za-z][\w:.-]*)")
 
 
@@ -753,6 +789,9 @@ def typed_turn_problem(record, session):
         and not record.get("isSidechain")
         and not record.get("isMeta")
         and not record.get("isCompactSummary")
+        and not record.get(
+            "textNotTyped"
+        )  # app-composed input, whatever else it claims
     ):
         return (
             "the named message is not a typed human turn"
@@ -761,34 +800,66 @@ def typed_turn_problem(record, session):
     if record.get("sessionId") != session:
         return "the named message belongs to another session"
     cwd = record.get("cwd")
-    if not (isinstance(cwd, str) and os.path.realpath(cwd) == CHECKOUT):
+    # An empty or relative cwd would resolve against the verifier's own working directory.
+    if not (isinstance(cwd, str) and "\x00" not in cwd and os.path.isabs(cwd)):
+        return "the named message records no absolute working directory (cwd)"
+    if os.path.realpath(cwd) != CHECKOUT:
         return "the named message was typed in another checkout, not this repository"
     return None
 
 
-def leading_wrapper(text):
-    """The tag a text opens with, unless it is a paste wrapper; else None."""
-    match = LEADING_TAG.match(text)
-    if match and match.group(1) not in PASTE_TAGS:
-        return match.group(1)
-    return None
+def typed_words(turn):
+    """(words, why): the turn with each paste's wrapper taken out and its text left whole.
+
+    A raw turn opens only with typed text or a paste's opening tag, and a paste's closing
+    tag carries its opening tag's id; anything else is refused.
+    """
+    lead = LEADING_TAG.match(turn)
+    if lead and not PASTE_OPEN.match(turn.lstrip()):
+        return None, (
+            f"the turn opens with <{lead.group(1)}>, an injected or unknown wrapper,"
+            " not typed words"
+        )
+    parts, position = [], 0
+    while True:
+        opening = PASTE_OPEN.search(turn, position)
+        if opening is None:
+            parts.append(turn[position:])
+            return "".join(parts), None
+        ident = opening.group(1)
+        closing = (
+            "</pasted_content>" if ident is None else f'</pasted_content id="{ident}">'
+        )
+        end = turn.find(closing, opening.end())
+        if end < 0:
+            return None, "a paste in the turn has no closing delimiter with its id"
+        parts.append(turn[position : opening.start()])
+        parts.append(turn[opening.end() : end])
+        position = end + len(closing)
 
 
 def verify_mandate(events, transcripts, mandate_key=None):
     """An integrity check of the handoff mandate's stored copy against the typed turn it names.
 
     The mandate is the one named by mandate_key, or the ledger's only one (see
-    select_mandate). It detects drift between the copy and the transcript. It does not authenticate anyone:
-    the ledger, the copy and the transcripts are all writable by the same OS user, and a
-    verified mandate grants nothing. Verified only when the mandate is not closed, its
-    session and message ids are UUIDs naming exactly one transcript file under
-    `transcripts`, the copy matches its recorded SHA-256, and the named record is a typed
-    human turn (type user, turnOrigin human, origin.kind human, promptSource typed; not a
-    sidechain, meta record or compaction summary) of that session, typed in this checkout
-    (its cwd), opening with no injected wrapper, whose whole text with the paste wrapper
-    tags taken out equals the copy (both stripped of surrounding whitespace). A message that
-    arrived as a queued command is not such a record and never verifies. A missing file or a
-    torn line gives a reason, not a traceback.
+    select_mandate). It detects drift between the copy and the transcript. It does not
+    authenticate anyone: the ledger, the copy and the transcripts are all writable by the
+    same OS user, and a verified mandate grants nothing. Verified only when:
+    - the mandate is not closed;
+    - its session and message ids are UUIDs naming exactly one transcript file under
+      `transcripts`;
+    - the copy's path is usable and names no .env* file, as given or resolved, before it
+      is opened, and the copy matches its recorded SHA-256;
+    - the transcript, read whole (an unterminated last line of a session still writing
+      aside), holds the named message once, or only identical repeats of it;
+    - that record is a typed human turn (type user, turnOrigin human, origin.kind human,
+      promptSource typed; not textNotTyped, a sidechain, a meta record or a compaction
+      summary) of that session, with an absolute recorded cwd that is this checkout;
+    - its text blocks are intact, it opens with typed text or a paste wrapper, every paste
+      wrapper closes with its own id, and the whole turn with the wrappers taken out (the
+      pasted text left as it is) equals the copy, both stripped of surrounding whitespace.
+    A message that arrived as a queued command is not such a record and never verifies. A
+    missing file, a damaged block or a torn line gives a reason, not a traceback.
     """
     mandate = select_mandate(events, mandate_key)
     if mandate is None:
@@ -811,11 +882,16 @@ def verify_mandate(events, transcripts, mandate_key=None):
     )
     if not (UUID.fullmatch(session) and UUID.fullmatch(message)):
         return dict(result, why="the session or message id is not a UUID")
+    problem = path_problem(
+        src["text_file"]
+    )  # checked on the resolved path, before opening
+    if problem:
+        return dict(result, why=f"the stored copy is not read: {problem}")
     try:
         with open(os.path.expanduser(src["text_file"]), "rb") as f:
             stored = f.read()
         words = stored.decode("utf-8")
-    except (OSError, UnicodeDecodeError) as error:
+    except (OSError, ValueError) as error:  # ValueError: UnicodeDecodeError, a NUL
         return dict(
             result, why=f"the stored copy cannot be read ({type(error).__name__})"
         )
@@ -831,6 +907,9 @@ def verify_mandate(events, transcripts, mandate_key=None):
         return dict(
             result, why=f"{len(paths)} transcripts for the session, not exactly one"
         )
+    # The whole transcript is read, so that two different records under the named id are
+    # seen. Only an unterminated last line, a session still writing, is passed over.
+    matches = []
     try:
         with open(paths[0], "rb") as f:
             for number, line in enumerate(f, 1):
@@ -839,33 +918,43 @@ def verify_mandate(events, transcripts, mandate_key=None):
                 try:
                     record = json.loads(line.decode("utf-8"))
                 except ValueError:
+                    if not line.endswith(b"\n"):
+                        break
                     return dict(
                         result,
                         why=f"transcript line {number} is not a complete JSON record",
                     )
                 if isinstance(record, dict) and record.get("uuid") == message:
-                    return dict(result, **turn_check(record, session, words, paths[0]))
+                    matches.append(record)
     except OSError as error:
         return dict(
             result, why=f"the transcript cannot be read ({type(error).__name__})"
         )
-    return dict(result, why="the named message is not in the session's transcript")
+    if not matches:
+        return dict(result, why="the named message is not in the session's transcript")
+    if any(match != matches[0] for match in matches[1:]):
+        return dict(
+            result,
+            why=f"the transcript holds {len(matches)} different records"
+            " for the named message",
+        )
+    return dict(result, **turn_check(matches[0], session, words, paths[0]))
 
 
 def turn_check(record, session, words, transcript):
     problem = typed_turn_problem(record, session)
     if problem:
         return {"why": problem}
-    turn = turn_text(record)
-    # Only the raw turn: a paste wrapper marks text the person pasted, and pasted text may
-    # open with tags of its own (a real pasted mandate is sectioned with XML-style tags).
-    tag = leading_wrapper(turn)
-    if tag:
-        return {
-            "why": f"the turn opens with <{tag}>, an injected or unknown wrapper,"
-            " not typed words"
-        }
-    whole = PASTE_TAG.sub("", turn).strip()
+    turn, problem = turn_text(record)
+    if problem:
+        return {"why": problem}
+    # Only the raw turn is checked for an injected wrapper: a paste wrapper marks text the
+    # person pasted, and pasted text may open with tags of its own (a real pasted mandate
+    # is sectioned with XML-style tags).
+    whole, problem = typed_words(turn)
+    if problem:
+        return {"why": problem}
+    whole = whole.strip()
     if not whole or words.strip() != whole:
         return {
             "why": "the stored copy is not the whole typed turn"
@@ -904,6 +993,9 @@ def main(argv=None):
 
 
 def read_json(path, what):
+    problem = path_problem(path)
+    if problem:
+        raise Refused(f"{what} is refused: {problem}")
     try:
         with open(path, encoding="utf-8") as f:
             return json.load(f)

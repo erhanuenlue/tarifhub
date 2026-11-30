@@ -47,13 +47,14 @@ class Ledger:
         self.folder = folder
         self.path = os.path.join(folder, "ledger.jsonl")
 
-    def call(self, *args, stdin=None):
+    def call(self, *args, stdin=None, cwd=None):
         """Runs handoff.py once; returns (exit status, parsed stdout or None, stderr)."""
         proc = subprocess.run(
             [sys.executable, "-I", SCRIPT, "--ledger", self.path, *args],
             input=stdin,
             capture_output=True,
             text=True,
+            cwd=cwd,
             check=False,
         )
         try:
@@ -194,6 +195,10 @@ class VerifyMandateTest(unittest.TestCase):
         * 20
     )
     SHORT = "Synthetic short turn: commit the fix."
+    LITERAL = (
+        "Synthetic pasted text that quotes a wrapper:"
+        " <pasted_content>an example</pasted_content> stays as pasted."
+    )
     RESTRICTION = " Synthetic restriction: never push to any other branch."
     # The shape of a real pasted mandate (LIVE check, structure only): two newlines, an
     # opening tag with a four-character id, the person's pasted text, itself sectioned with
@@ -226,9 +231,54 @@ class VerifyMandateTest(unittest.TestCase):
         self.add(
             "attributes",
             self.typed(
+                '<pasted_content id="1f2e">\n'
+                + words
+                + '\n</pasted_content id="1f2e">\n'
+            ),
+        )
+        self.add(
+            "unknown-form",
+            self.typed(
                 '<pasted_content lines="12">\n' + words + "\n</pasted_content>\n"
             ),
         )
+        self.add(
+            "literal-tags",
+            self.typed(
+                '<pasted_content id="2b3c">\n'
+                + self.LITERAL
+                + '\n</pasted_content id="2b3c">\n'
+            ),
+        )
+        self.add("unclosed", self.typed('<pasted_content id="3c4d">\n' + words))
+        self.add(
+            "mismatched",
+            self.typed(
+                '<pasted_content id="4d5e">\n'
+                + words
+                + '\n</pasted_content id="5e6f">\n'
+            ),
+        )
+        self.add("not-typed", self.typed(words, textNotTyped=True))
+        blocks = [{"type": "text", "text": words}, {"type": "text"}]
+        self.add(
+            "missing-text",
+            dict(self.typed(words), message={"role": "user", "content": blocks}),
+        )
+        self.add(
+            "numeric-text",
+            dict(
+                self.typed(words),
+                message={"role": "user", "content": [{"type": "text", "text": 5}]},
+            ),
+        )
+        self.add("no-cwd", self.typed(words, cwd=""))
+        self.add("dot-cwd", self.typed(words, cwd="."))
+        self.add("conflicted", self.typed(words))
+        changed = {"role": "user", "content": words + " Synthetic change."}
+        self.records.append(dict(self.records[-1], message=changed))
+        self.add("duplicated", self.typed(words))
+        self.records.append(dict(self.records[-1]))
         self.add("short", self.typed(self.SHORT))
         self.add("restricted", self.typed(words + self.RESTRICTION))
         self.add(
@@ -358,7 +408,7 @@ class VerifyMandateTest(unittest.TestCase):
         self.ids[name] = synthetic_uuid(len(self.records) + 1)
         self.records.append(dict(record, uuid=self.ids[name]))
 
-    def verify(self, name="typed", words=None, session=None):
+    def verify(self, name="typed", words=None, session=None, cwd=None):
         words = self.WORDS if words is None else words
         with open(self.text_file, "w", encoding="utf-8") as f:
             f.write(words)
@@ -378,9 +428,9 @@ class VerifyMandateTest(unittest.TestCase):
                 },
             }
         )
-        return self.again()
+        return self.again(cwd=cwd)
 
-    def again(self):
+    def again(self, cwd=None):
         # Subtests record several mandates in one ledger, so each check names its own.
         return self.ledger.call(
             "verify-mandate",
@@ -388,6 +438,7 @@ class VerifyMandateTest(unittest.TestCase):
             self.mandate_key,
             "--transcripts",
             self.transcripts,
+            cwd=cwd,
         )
 
     def assertVerified(self, result):
@@ -409,8 +460,51 @@ class VerifyMandateTest(unittest.TestCase):
     def test_a_typed_turn_without_a_paste_wrapper_verifies(self):
         self.assertVerified(self.verify("plain"))
 
-    def test_a_paste_wrapper_with_attributes_and_newlines_verifies(self):
+    def test_a_paste_wrapper_with_its_id_and_newlines_verifies(self):
         self.assertVerified(self.verify("attributes"))
+
+    def test_an_unknown_paste_wrapper_form_does_not_verify(self):
+        self.assertNotVerified(self.verify("unknown-form"), why="wrapper")
+
+    def test_a_paste_keeps_its_own_text_whole(self):
+        self.assertVerified(self.verify("literal-tags", words=self.LITERAL))
+
+    def test_a_copy_without_the_pastes_own_tags_does_not_verify(self):
+        stripped = self.LITERAL.replace("<pasted_content>", "").replace(
+            "</pasted_content>", ""
+        )
+        self.assertNotVerified(self.verify("literal-tags", words=stripped), why="whole")
+
+    def test_a_paste_without_its_closing_delimiter_does_not_verify(self):
+        for name in ("unclosed", "mismatched"):
+            with self.subTest(record=name):
+                self.assertNotVerified(self.verify(name), why="closing")
+
+    def test_a_record_marked_not_typed_does_not_verify(self):
+        self.assertNotVerified(self.verify("not-typed"), why="not a typed human turn")
+
+    def test_damaged_text_blocks_do_not_verify(self):
+        for name in ("missing-text", "numeric-text"):
+            with self.subTest(record=name):
+                self.assertNotVerified(self.verify(name), why="text block")
+
+    def test_a_record_without_an_absolute_working_directory_does_not_verify(self):
+        for name in ("no-cwd", "dot-cwd"):
+            with self.subTest(record=name):
+                self.assertNotVerified(
+                    self.verify(name, cwd=REPO), why="working directory"
+                )
+
+    def test_conflicting_records_for_the_named_message_do_not_verify(self):
+        self.assertNotVerified(self.verify("conflicted"), why="records")
+
+    def test_an_identical_repeat_of_the_named_record_verifies(self):
+        self.assertVerified(self.verify("duplicated"))
+
+    def test_an_unterminated_last_line_of_a_live_session_is_skipped(self):
+        with open(self.transcript, "a", encoding="utf-8") as f:
+            f.write('{"type": "user", "uuid": "partial')
+        self.assertVerified(self.verify())
 
     def test_a_paste_whose_own_text_opens_with_a_tag_verifies(self):
         self.assertVerified(self.verify("pasted-sections", words=self.SECTIONS))
@@ -1119,6 +1213,66 @@ class LedgerLocationTest(RefusalAsserts, unittest.TestCase):
         env = dict(os.environ, TARIFHUB_LEAD_LEDGER=self.NAME)
         self.assertRefused(self.in_checkout("record", stdin=mandate, env=env))
         self.assertFalse(os.path.exists(self.inside))
+
+
+class ProtectedPathTest(RefusalAsserts, unittest.TestCase):
+    """No path the tool opens may name a .env* file. None is ever created here: the files
+    named do not exist, and a symlink to one is left dangling."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.protected = os.path.join(self.tmp.name, ".env.synthetic")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def mandate(self, text_file):
+        message = synthetic_uuid(0xA1)
+        return {
+            "kind": "mandate",
+            "id": message,
+            "pr": PR,
+            "source": {
+                "session": synthetic_uuid(0x5E55),
+                "transcript_message": message,
+                "sha256": hashlib.sha256(b"synthetic").hexdigest(),
+                "text_file": text_file,
+            },
+        }
+
+    def test_a_stored_copy_named_like_a_protected_file_is_refused(self):
+        event = json.dumps(self.mandate(self.protected))
+        self.assertRefused(self.ledger.call("record", stdin=event))
+
+    def test_a_stored_copy_resolving_to_a_protected_file_is_not_read(self):
+        link = os.path.join(self.tmp.name, "copy.txt")
+        self.assertTrue(self.ledger.record(self.mandate(link))["recorded"])
+        os.symlink(self.protected, link)  # dangling: the target is never created
+        code, out, err = self.ledger.call(
+            "verify-mandate", "--transcripts", self.tmp.name
+        )
+        self.assertEqual((code, out["verified"]), (1, False), err)
+        self.assertIn("protected", out["why"])
+        self.assertFalse(os.path.exists(self.protected))
+
+    def test_an_inbox_read_or_ledger_named_like_a_protected_file_is_refused(self):
+        self.ledger.record(self.mandate(os.path.join(self.tmp.name, "copy.txt")))
+        result = self.ledger.call(
+            "next", "--pr", PR, "--head", CANDIDATE, "--thread", self.protected
+        )
+        self.assertRefused(result)
+        self.assertIn("protected", result[1]["error"])
+        other = Ledger(self.tmp.name)
+        other.path = os.path.join(self.tmp.name, ".env.ledger")  # next only reads it
+        result = other.call("next", "--pr", PR, "--head", CANDIDATE)
+        self.assertRefused(result)
+        self.assertIn("protected", result[1]["error"])
+        self.assertFalse(os.path.exists(other.path))
+
+    def test_a_path_with_a_nul_character_is_refused(self):
+        event = json.dumps(self.mandate("copy\u0000.txt"))
+        self.assertRefused(self.ledger.call("record", stdin=event))
 
 
 class AnswerSourceTest(unittest.TestCase):
