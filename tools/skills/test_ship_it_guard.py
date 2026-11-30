@@ -95,20 +95,20 @@ BASE = {
     "STUB_HEAD": CANDIDATE + " main",  # the PR lookup prints head and base
     "STUB_RUNS": GREEN,
 }
-NO_VERDICT = {"INDEPENDENT_REVIEW": "optional", "VERDICT_SHA": "", "VERDICT": ""}
+SKIPPED = {"INDEPENDENT_REVIEW": "skipped", "VERDICT_SHA": "", "VERDICT": ""}
 SHORT = CANDIDATE[:7]
 UPPER = "9" * 35 + "ABCDE"  # uppercase, no F: bash 3.2 in a UTF-8 locale takes A to E into a-f
 
 # (name, changes to BASE, merge calls expected)
 CASES = (
     ("required path, every gate on the candidate", {}, 1),
-    ("optional path, no verdict", NO_VERDICT, 1),
+    ("review recorded as skipped, no verdict", SKIPPED, 1),
     (
-        "optional path, verdict variables unset",
-        {"INDEPENDENT_REVIEW": "optional", "VERDICT_SHA": UNSET, "VERDICT": UNSET},
+        "review recorded as skipped, verdict variables unset",
+        {"INDEPENDENT_REVIEW": "skipped", "VERDICT_SHA": UNSET, "VERDICT": UNSET},
         1,
     ),
-    ("optional path, passing verdict on the candidate", {"INDEPENDENT_REVIEW": "optional"}, 1),
+    ("optional review that ran, passing verdict on the candidate", {"INDEPENDENT_REVIEW": "ran"}, 1),
     (
         "an extra green check beside the CI jobs",
         {"STUB_RUNS": GREEN + "lint completed success\n"},
@@ -151,8 +151,12 @@ CASES = (
     ("required verdict not passing", {"VERDICT": "findings"}, 0),
     ("self-review of another SHA", {"SELF_REVIEWED_SHA": OTHER}, 0),
     ("no self-review", {"SELF_REVIEWED_SHA": UNSET}, 0),
-    ("review path missing", {"INDEPENDENT_REVIEW": UNSET}, 0),
-    ("review path invalid", {"INDEPENDENT_REVIEW": "yes"}, 0),
+    ("review state missing", {"INDEPENDENT_REVIEW": UNSET}, 0),
+    ("review state invalid", {"INDEPENDENT_REVIEW": "yes"}, 0),
+    # A missing verdict is no skip: only a review recorded as skipped goes without one.
+    ("the old optional state without a verdict", {**SKIPPED, "INDEPENDENT_REVIEW": "optional"}, 0),
+    ("a review that ran without a recorded verdict", {**SKIPPED, "INDEPENDENT_REVIEW": "ran"}, 0),
+    ("a review recorded as skipped that has a verdict", {"INDEPENDENT_REVIEW": "skipped"}, 0),
     ("PR number missing", {"PR_NUMBER": ""}, 0),
     ("no check run on the candidate", {"STUB_RUNS": ""}, 0),
     ("one green row only", {"STUB_RUNS": "python completed success\n"}, 0),
@@ -173,23 +177,11 @@ CASES = (
     ),
     ("every check green while grep is missing", {"PATH": STUB_ONLY}, 0),
     ("check-run lookup fails", {"STUB_API_FAIL": "1"}, 0),
-    ("optional path, moved head", {**NO_VERDICT, "STUB_HEAD": OTHER + " main"}, 0),
-    ("optional path, failed lookup", {**NO_VERDICT, "STUB_VIEW_FAIL": "1"}, 0),
-    (
-        "optional path, verdict for another SHA",
-        {"INDEPENDENT_REVIEW": "optional", "VERDICT_SHA": OTHER},
-        0,
-    ),
-    (
-        "optional path, verdict not passing",
-        {"INDEPENDENT_REVIEW": "optional", "VERDICT": "findings"},
-        0,
-    ),
-    (
-        "optional path, verdict without a SHA",
-        {"INDEPENDENT_REVIEW": "optional", "VERDICT_SHA": ""},
-        0,
-    ),
+    ("review skipped, moved head", {**SKIPPED, "STUB_HEAD": OTHER + " main"}, 0),
+    ("review skipped, failed lookup", {**SKIPPED, "STUB_VIEW_FAIL": "1"}, 0),
+    ("review that ran, verdict for another SHA", {"INDEPENDENT_REVIEW": "ran", "VERDICT_SHA": OTHER}, 0),
+    ("review that ran, verdict not passing", {"INDEPENDENT_REVIEW": "ran", "VERDICT": "findings"}, 0),
+    ("review that ran, verdict without a SHA", {"INDEPENDENT_REVIEW": "ran", "VERDICT_SHA": ""}, 0),
 )
 
 # (text a broken guard would lack, what replaces it, the case that must then fail)
@@ -198,11 +190,11 @@ MUTATIONS = (
     ('[ "$pr" = "$sha main" ] || fail', "true || fail", "base branch not main"),
     (' --match-head-commit "$sha"', "", "required path, every gate on the candidate"),
     ('[ "${VERDICT_SHA:-}" = "$sha" ] && ', "", "required verdict for another SHA"),
-    ('[ "${VERDICT_SHA:-}" = "$sha" ] && ', "", "optional path, verdict for another SHA"),
+    ('[ "${VERDICT_SHA:-}" = "$sha" ] && ', "", "review that ran, verdict for another SHA"),
     (
-        'optional) [ -z "${VERDICT_SHA:-}${VERDICT:-}" ] ||',
-        "optional) true ||",
-        "optional path, verdict not passing",
+        'skipped) [ -z "${VERDICT_SHA:-}${VERDICT:-}" ] ||',
+        "skipped) true ||",
+        "a review recorded as skipped that has a verdict",
     ),
     ('[ "${SELF_REVIEWED_SHA:-}" = "$sha" ] || fail', "true || fail", "self-review of another SHA"),
     ('[ "$other" = 0 ] || fail', "true || fail", "a failed check that is not a CI job"),
