@@ -143,7 +143,7 @@ All `.env*` files at any depth (including `.env.example`) are read- and edit-den
 
 Run the checks that apply before calling any work finished; report each result honestly (failing test = say so with output; skipped step = say so and why):
 
-1. Per touched service: `cd services/<svc> && uv run --no-sync pytest -q` green (offline). Touched `tools/commentary_rag/`: its suite green (Commands). Touched `tools/skills/`: `python3 -m unittest discover -s tools/skills -p 'test_*.py'` green.
+1. Per touched service: `cd services/<svc> && uv run --no-sync pytest -q` green (offline). Touched `tools/commentary_rag/`: its suite green (Commands). Touched `.claude/skills/ship-it/SKILL.md` or `tools/skills/`: `python3 -m unittest discover -s tools/skills -p 'test_*.py'` green.
 2. `uvx ruff check .` inside each touched service dir, clean (never `ruff format .`, see Commands).
 3. If `docs/` changed: `mkdocs build -f docs/mkdocs.yml --strict` green AND `python3 tools/cas_check.py --ci` green (ratchet). If `apps/tarifguard/` changed: `npm run lint && npm run build && npm test` (all three are CI gates).
 4. `git diff --name-only main...HEAD` and `git status --porcelain` contain no freeze-line path (see The one inviolable rule).
@@ -151,6 +151,6 @@ Run the checks that apply before calling any work finished; report each result h
 6. Architecture and documentation impact: assess every change for its effect on the architecture and its documentation, update the affected arc42 chapters, their diagrams and the relevant ADRs in the same change, and state the documentation impact briefly in the PR description (what was updated, or why nothing needed to be).
 7. Report: changed files, the checks actually run with their results, anything skipped and why.
 8. Commit, push, PR and merge only on Erhan's explicit request; a merged architectural decision gets an ADR (both in Conventions).
-9. A prompt ending in "then /ship-it" means the steps in `.claude/skills/ship-it/SKILL.md` (any harness can follow the file): confirm scope, run checks, review, PR and CI only on explicit request, report.
+9. A prompt ending in "then /ship-it" means the steps in `.claude/skills/ship-it/SKILL.md` (any harness can follow the file): confirm scope, run the checks and a self-review on one candidate commit, then push, PR, CI and any required independent review on that commit and the merge through its guard, each release step only on explicit request, report.
 
 Reusing results: a check result already obtained may stand in for a re-run only while its tested content, the relevant configuration, dependencies and environment, and its coverage all still apply; name each reused result and why it still applies. Re-run the affected checks after a relevant change, a failure or an unresolved concern. Reuse never waives a required check: CI must pass on the latest pushed revision before any merge, and the determinism-boundary check and any required security review must cover the diff as it will land. Postgres legs run only against a disposable database (`TARIFHUB_PG_TEST_URL` under Environment).
