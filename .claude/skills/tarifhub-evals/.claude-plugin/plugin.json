@@ -1,0 +1,6 @@
+{
+  "name": "tarifhub-evals",
+  "version": "0.1.0",
+  "author": { "name": "Codex for TarifHub" },
+  "description": "Check whether a proposed evaluation can answer its decision question from permitted inputs."
+}
