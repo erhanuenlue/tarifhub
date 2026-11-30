@@ -109,6 +109,10 @@ GREEN = "".join(f"{job} completed success\n" for job in CI_JOBS)
 NO_SECURITY = "".join(f"{job} completed success\n" for job in CI_JOBS if job != "security")
 UNSET = None  # a variable left out of the environment
 STUB_ONLY = "<the stub folder alone>"  # as PATH: only the stub folder, so grep is missing
+BODY_FILE = "<a squash body file>"  # as MERGE_BODY_FILE: a readable file the test writes
+# A squash subject with spaces, a glob character and a PR reference, so that a split or a glob
+# (the guard runs in a folder that holds bin) would show in the argument vector.
+SUBJECT = "fix(skills): one subject * with spaces (#76)"
 BASE = {
     "PR_NUMBER": "74",
     "CANDIDATE_SHA": CANDIDATE,
@@ -269,6 +273,22 @@ CASES = (
     ("review that ran, verdict for another SHA", {"INDEPENDENT_REVIEW": "ran", "VERDICT_SHA": OTHER}, 0),
     ("review that ran, verdict not passing", {"INDEPENDENT_REVIEW": "ran", "VERDICT": "findings"}, 0),
     ("review that ran, verdict without a SHA", {"INDEPENDENT_REVIEW": "ran", "VERDICT_SHA": ""}, 0),
+    # The squash text: each of the two adds its option to the one merge call, unset or empty
+    # leaves the call as it was, and a body file that is no readable file, or that gh would read
+    # as an option or as standard input, is refused before any call (STUB_NO_CALL).
+    ("a squash subject and body file", {"MERGE_SUBJECT": SUBJECT, "MERGE_BODY_FILE": BODY_FILE}, 1),
+    ("a squash subject alone", {"MERGE_SUBJECT": SUBJECT}, 1),
+    ("a squash body file alone", {"MERGE_BODY_FILE": BODY_FILE}, 1),
+    ("a squash subject and body file left empty", {"MERGE_SUBJECT": "", "MERGE_BODY_FILE": ""}, 1),
+    (
+        "a draft with a squash subject and body file",
+        {"MERGE_SUBJECT": SUBJECT, "MERGE_BODY_FILE": BODY_FILE, "STUB_HEAD": CANDIDATE + " main true"},
+        1,
+    ),
+    ("a body file that does not exist", {"MERGE_BODY_FILE": "/nonexistent/squash-body.txt", "STUB_NO_CALL": "1"}, 0),
+    ("a body file that is a folder", {"MERGE_BODY_FILE": "/", "STUB_NO_CALL": "1"}, 0),
+    ("a body file named -, standard input to gh", {"MERGE_BODY_FILE": "-", "STUB_NO_CALL": "1"}, 0),
+    ("a body file named like an option", {"MERGE_BODY_FILE": "--admin", "STUB_NO_CALL": "1"}, 0),
 )
 
 # (text a broken guard would lack, what replaces it, the case that must then fail)
@@ -303,6 +323,13 @@ MUTATIONS = (
     ('grep -qx "$job completed success" ||', "true ||", "security job missing"),
     (".check_runs[]", ".check_runs[0]", "required path, every gate on the candidate"),
     (" --paginate", "", "required path, every gate on the candidate"),
+    # An unquoted subject is split at its spaces and globbed in bash: the argument vector shows it.
+    ('${MERGE_SUBJECT:+"$MERGE_SUBJECT"}', "${MERGE_SUBJECT:+$MERGE_SUBJECT}", "a squash subject and body file"),
+    (
+        '{ [ -f "$MERGE_BODY_FILE" ] && [ -r "$MERGE_BODY_FILE" ]; } ||',
+        "true ||",
+        "a body file that does not exist",
+    ),
     # One argument split in two keeps "$*" as it was: only the argument vector shows it.
     (
         """--jq '"\\(.headRefOid) \\(.baseRefName) \\(.isDraft)"'""",
@@ -329,6 +356,12 @@ def guard_block(text: str, marker: str = "gh pr merge") -> str:
         raise AssertionError(f"{SKILL} must hold one bash block with {marker}, it holds {len(guards)}")
     indent = min(len(line) - len(line.lstrip(" ")) for line in guards[0] if line.strip())
     return "\n".join(line[indent:] for line in guards[0]) + "\n"
+
+
+def squash_options(case: dict) -> list[str]:
+    """The options a case's squash subject and body file add to the merge call (none if empty)."""
+    subject, body = case.get("MERGE_SUBJECT") or "", case.get("MERGE_BODY_FILE") or ""
+    return [*(["--subject", subject] if subject else []), *(["--body-file", body] if body else [])]
 
 
 def stub_env(case: dict) -> dict[str, str]:
@@ -369,7 +402,7 @@ def stub_env(case: dict) -> dict[str, str]:
         "STUB_FAIL_SUITE": case.get("STUB_API_FAIL") or "",
         "STUB_ARGV_MERGE": argv(
             "pr", "merge", pr, "--repo", SLUG, "--squash", "--delete-branch",
-            "--match-head-commit", sha,
+            "--match-head-commit", sha, *squash_options(case),
         ),
         "STUB_OUT_MERGE": "stub: merged (simulated)\n",
     }
@@ -393,6 +426,18 @@ class MergeGuardTest(unittest.TestCase):
         (stub / "gh").chmod(0o755)
         cls.path = f"{stub}:/usr/bin:/bin"
         cls.runs = 0
+        # The squash body file of the cases that name BODY_FILE, outside the folder the guard runs in.
+        cls.texts = Path(tempfile.mkdtemp(prefix="ship-it-squash-"))
+        cls.addClassCleanup(shutil.rmtree, cls.texts)
+        cls.body = cls.texts / "squash-body.txt"
+        cls.body.write_text("One body line.\n", encoding="utf-8")
+
+    def resolve(self, changes: dict) -> dict:
+        """BASE with a case's changes, BODY_FILE replaced by the path of the file the test wrote."""
+        case = {**BASE, **changes}
+        if case.get("MERGE_BODY_FILE") == BODY_FILE:
+            case["MERGE_BODY_FILE"] = str(self.body)
+        return case
 
     def run_case(
         self, shell: str, block: str, changes: dict, flags: str = "-c"
@@ -401,7 +446,7 @@ class MergeGuardTest(unittest.TestCase):
         type(self).runs += 1
         log = self.work / f"calls-{self.runs}.log"
         log.write_text("", encoding="utf-8")
-        case = {**BASE, **changes}
+        case = self.resolve(changes)
         env = {"PATH": self.path, "HOME": str(self.work), "STUB_LOG": str(log)}
         for name, value in case.items():
             if value is not UNSET and not name.startswith("STUB_"):
@@ -433,9 +478,11 @@ class MergeGuardTest(unittest.TestCase):
             found.append(f"{len(merges)} merge calls, expected {expected}: {err.strip()}")
         if "stub: unexpected" in err:  # a call the guard should not make, or not in this form
             found.append(f"the stub refused a call: {err.strip()}")
+        case = self.resolve(changes)
+        if case.get("STUB_NO_CALL") and calls:  # refused before any lookup
+            found.append(f"calls before the refusal: {calls}")
         # A draft is marked ready once, after the CI checks and right before the merge; a PR that
         # is no draft, or one a check refuses, never is.
-        case = {**BASE, **changes}
         draft = str(case.get("STUB_HEAD") or "").endswith(" main true")
         readies = [n for n, call in enumerate(calls) if call.startswith("pr ready ")]
         attempt = bool(case.get("STUB_READY_FAIL") or case.get("STUB_AFTER_READY"))
@@ -452,7 +499,10 @@ class MergeGuardTest(unittest.TestCase):
                 found.append(f"the merge did not follow a compare with main: {calls}")
         if expected:
             sha = case["CANDIDATE_SHA"]
-            want = f"pr merge 74 --repo {SLUG} --squash --delete-branch --match-head-commit {sha}"
+            want = " ".join(
+                ["pr", "merge", "74", "--repo", SLUG, "--squash", "--delete-branch", "--match-head-commit", sha]
+                + squash_options(case)
+            )
             if merges != [want]:
                 found.append(f"merge calls {merges}, expected [{want!r}]")
             if not any(f"check-suites/{SUITE}/check-runs" in call for call in calls):
@@ -496,6 +546,15 @@ class MergeGuardTest(unittest.TestCase):
                 broken = self.block.replace(removed, replacement)
                 changes, expected = cases[name]
                 self.assertNotEqual(self.problems("bash", broken, changes, expected), [])
+
+    def test_a_body_file_gh_would_read_as_an_option_or_input_is_refused_by_its_name(self) -> None:
+        # Even when a file of that name exists, gh would take it as an option or standard input.
+        for name in ("-", "--admin"):
+            for shell in SHELLS:
+                with self.subTest(name=name, shell=shell):
+                    code, calls, err = self.run_case(shell, self.block, {"MERGE_BODY_FILE": name})
+                    self.assertEqual((code != 0, calls), (True, []), err)
+                    self.assertIn("MERGE_BODY_FILE starts with -", err)
 
     def test_a_run_leaves_nothing_behind_in_the_test_folder(self) -> None:
         self.run_case("sh", self.block, {})
