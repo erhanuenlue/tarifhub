@@ -35,15 +35,33 @@
 # and database names default to tarifhub. The db service, its healthcheck and every Postgres
 # TARIFHUB_DB_URL of a container use these variables (ingestion and serving share the URL
 # built once from the parts, below; the batch gets its own in deploy/docker-compose.e5.yml),
-# so choose a URL-safe password, for example `openssl rand -hex 16`. Postgres
-# applies the password only when it initialises an empty data volume; MinIO needs a
-# password of at least 8 characters.
+# so TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD and TARIFHUB_PG_DB may contain only A-Z, a-z, 0-9
+# and _ (the db container refuses anything else); `openssl rand -hex 16` gives a valid
+# password. Postgres applies the password only when it initialises an empty data volume.
+# MinIO needs a root user of at least 3 characters and a password of at least 8.
 x-tarifhub-db-url: &tarifhub-db-url postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}@db:5432/${TARIFHUB_PG_DB:-tarifhub}
 
 services:
   db:
     image: pgvector/pgvector:pg16
     container_name: tarifhub-db
+    # The user, password and database go unescaped into connection URLs, so the container
+    # refuses anything outside [A-Za-z0-9_] before Postgres starts (exit 64, message in the
+    # log), then hands over to the image's own entrypoint and command unchanged.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        for v in "$$POSTGRES_USER" "$$POSTGRES_PASSWORD" "$$POSTGRES_DB"; do
+          case "$$v" in
+            "" | *[!A-Za-z0-9_]*)
+              echo "TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD and TARIFHUB_PG_DB may contain only A-Z, a-z, 0-9 and _ (they go unescaped into connection URLs)" >&2
+              exit 64 ;;
+          esac
+        done
+        exec docker-entrypoint.sh "$$@"
+      - db-entrypoint
+    command: ["postgres"]
     environment:
       POSTGRES_USER: ${TARIFHUB_PG_USER:-tarifhub}
       POSTGRES_PASSWORD: ${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}
