@@ -38,7 +38,8 @@ from typing import NamedTuple
 
 COMMIT = "bbadaa631c37af594e5a05c9cefacd9956136b18"
 URL = "https://github.com/mattpocock/skills.git"
-PROJECT = frozenset({"cas-audit", "cas-status", "new-source", "ship-it"})  # the repository's own
+# The repository's own skills; tarifhub-evals is its local plugin, which nothing installs.
+PROJECT = frozenset({"cas-audit", "cas-status", "new-source", "ship-it", "tarifhub-evals"})
 SHA = re.compile(r"[0-9a-f]{40}")
 PLAIN = re.compile(r"[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?")  # what the CLI installs unchanged
 

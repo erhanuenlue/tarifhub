@@ -526,6 +526,17 @@ class MainTest(unittest.TestCase):
                 self.assertEqual(code, 1, out)
                 self.assertIn(problem, out)
 
+    def test_the_project_owned_plugin_is_a_project_skill(self) -> None:
+        # tarifhub-evals holds a plugin (manifest, skill, agent), not upstream's layout.
+        upstream, root, commit = self.fixture()
+        plugin = root / ".claude" / "skills" / "tarifhub-evals"
+        for rel in (".claude-plugin/plugin.json", "skills/assess-design/SKILL.md", "agents/a.md"):
+            (plugin / rel).parent.mkdir(parents=True, exist_ok=True)
+            (plugin / rel).write_bytes(b"the project's own plugin\n")
+        code, out, _ = self.main(root, upstream, commit)
+        self.assertEqual(code, 0, out)
+        self.assertIn("'tarifhub-evals'", out.splitlines()[1])  # the project skills line
+
     def test_the_executable_bit_is_the_owner_bit_git_records(self) -> None:
         # Run by a user other than the owner, os.access says no execute; Git's bit is set.
         script = f"{DEMO}/run.sh"
