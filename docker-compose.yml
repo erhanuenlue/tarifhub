@@ -15,8 +15,12 @@
 #
 #   docker compose up                              # default: db + minio only
 #   docker compose --profile services up           # also serving (FastAPI) + TarifIQ
-#   docker compose --profile apps up               # also TarifGuard + MCP + KassenFlow + MeldePilot
-#   docker compose --profile services --profile apps up   # everything
+#   TARIFHUB_COMPOSE_SERVING_URL=http://host.docker.internal:8000 docker compose --profile apps up
+#                                                  # TarifGuard + MCP + KassenFlow + MeldePilot alone,
+#                                                  # against a host-run serving (scripts/run_serving.sh);
+#                                                  # for a host-run TarifIQ (only the two stubs use it)
+#                                                  # add TARIFHUB_COMPOSE_TARIFIQ_URL=http://host.docker.internal:8070
+#   docker compose --profile services --profile apps up   # everything; the apps use the in-project serving
 #
 # Local only: every published port binds to 127.0.0.1 (http://127.0.0.1:<port> or
 # localhost), never to the host's other interfaces. The console and the services answer

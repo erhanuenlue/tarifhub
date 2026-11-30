@@ -38,9 +38,12 @@ Version C is the one this page ships with. Read the earlier sections accordingly
 
 - Sections 1 to 9 do not show the quoted TCP healthcheck, the name check, the in-project serving
   URLs or the e5 batch's dependency: version A had none of them (section 12 repeats sections 2
-  to 5 with the first two in place). Section 7 ran while the root apps
-  used `host.docker.internal` by default; in version C that path is only the documented override
-  for a host-run serving, and the in-project default was checked live in section 11.
+  to 5 with the first two in place).
+- Section 7 ran while the root apps used `host.docker.internal` by default. In version C that path
+  is only the documented override for a host-run serving (`TARIFHUB_COMPOSE_SERVING_URL`), and on
+  version C the override is shown by `docker compose config` only (section 11); that a container
+  reaches a host-run serving through `host.docker.internal` rests on the version A run of section 7
+  (T2 and T3). The in-project default was checked live in sections 11 and 13.
 - Section 10's live e5 batch ran with version B on the verification stack, whose overlay supplied
   the batch's db dependency; the TCP healthcheck was not yet in place.
 - The static checks of section 1 were repeated on version C (2026-11-30, 00:09 to 00:10): the

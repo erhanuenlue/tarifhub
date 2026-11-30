@@ -66,7 +66,9 @@ needs:
 
 - default: `db` + `minio` only.
 - `--profile services`: adds `serving` (FastAPI) and `intelligence` (TarifIQ).
-- `--profile apps`: adds `tarifguard`, `mcp`, `kassenflow`, `meldepilot`.
+- `--profile apps`: adds `tarifguard`, `mcp`, `kassenflow`, `meldepilot`. They reach serving and
+  TarifIQ inside the project, so combine it with `--profile services`; on its own, against a
+  serving run on the host, it needs `TARIFHUB_COMPOSE_SERVING_URL` (below).
 
 `deploy/docker-compose.yml` is the **canonical app-plus-batch deployment**: the wired
 write-side review loop and the run-to-completion ingestion batch, mirroring the Helm
