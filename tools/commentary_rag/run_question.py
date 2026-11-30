@@ -1,44 +1,61 @@
-"""Run the evidence-seeking agent (ADR-026) on one question: offline preparation or one live run.
+"""Run one question under fixed10 or the agent (ADR-026): offline preparation or one live run.
 
 Two steps, each run from the repository root (commands in the README). Both take exactly one
-question, a stable case ID, an explicit edition selection and a finite time budget, check them
-before anything is loaded, refuse outputs that already exist, build the hash-verified
-commentary corpus with the cached multilingual-e5 model (offline mode forced: a missing model,
-package or the 16-dimensional stub is refused, nothing is downloaded), refuse a question longer
-than the model's input instead of truncating it, and rank the question afresh: hybrid, the
-selected editions only, top 5, the Phase 2 pilot's initial context (ADR-025). The run's input
-is the question, its case ID and its editions only: no dev case, gold evidence, rubric or
-expected answer is read.
+question, a stable case ID, an explicit edition selection, a finite time budget and a condition
+of ``evidence_agent.CONDITIONS`` by name (``--condition``): ``fixed10``, the default, or
+``agent``. They check them before anything is loaded and refuse, before the key or the model
+is touched, outputs that already exist, a frozen Phase 4 case (by its ID or its question: only
+Phase 4's books take it) and a case whose cells in the books recorded no question (Phase 2's
+requests in the historical ledger, and cells booked before conditions existed, as D1's were),
+with which no new cell can be paired. They build the hash-verified commentary corpus with the
+cached multilingual-e5 model (offline mode forced: a missing model, package or the
+16-dimensional stub is refused, nothing is downloaded), refuse a question longer than the
+model's input instead of truncating it, and rank the question afresh:
+hybrid, the selected editions only, cut to the condition's initial context, the top 10 under
+``fixed10`` and the top 5 under ``agent`` (the Phase 2 pilot's, ADR-025). ``fixed10`` needs all
+ten: a selection holding fewer is refused once ranked, before anything is counted or booked.
+The run's input is the
+question, its case ID and its editions only: no dev case, gold evidence, rubric or expected
+answer is read.
 
 ``prepare`` stops there and prints the initial passages by ID and score. It builds no client,
 needs no key, sends nothing and writes nothing (no output, no ledger).
 
 ``run`` (the live step, never run implicitly) builds the pilot's client (``generation.client``:
 fixed base URL, SDK retries off; ``ANTHROPIC_API_KEY`` from the environment, checked before the
-model loads) and calls ``evidence_agent.run_case`` exactly once with the same corpus and
-retriever for the agent's own searches, ``time.monotonic`` as its clock and the books, limit,
-prices and settings fixed in ``evidence_agent`` and ``generation`` (none can be passed here).
-That one call may send up to three generation requests, each counted, reserved and settled in
-``results/phase3-ledger.jsonl``. The case ID under the condition ``agent`` is the case's identity
-in the books (the comparison's C for the same case ID is the same cell): a case already there as
-the agent's is refused whatever the tag, and nothing is retried or renamed.
+model loads) and calls ``evidence_agent.run_case`` exactly once under the condition, with the
+same corpus and retriever, ``time.monotonic`` as its clock and the books, limit, prices and
+settings fixed in ``evidence_agent`` and ``generation`` (none can be passed here). Under
+``fixed10`` that call sends the Phase 2 request with the prepared 10 passages, in their order,
+as one generation request without any tool, so nothing is searched; under ``agent`` it may send
+up to three, the agent's own searches using the same retriever. Each request is counted,
+reserved and settled in ``results/phase3-ledger.jsonl``. The case ID and the condition are the
+cell's identity in the books (the comparison's B and C for the same case ID are the same cells),
+and one case ID names one question over one edition selection: a cell already there is refused
+whatever the tag, a case booked before with another question or editions is refused under
+either condition, and nothing is retried or renamed.
 
-Outputs, only when the agent reserved at least one call or may have (a reservation whose ledger
-write failed); otherwise nothing of the case is in the books and nothing is written, so a
-refused retry publishes nothing:
+Outputs, only when the run reserved at least one call or may have (a reservation whose ledger
+write failed); otherwise the cell has no output and no reservation, so a refused retry publishes
+nothing. ``prepare`` and the runner's own refusals write nothing at all; a ``run`` that reaches
+``run_case`` on a new active ledger has written its baseline pin before the first count, and
+that line, which reserves nothing, stays when the cell is then refused. The agent's outputs
+keep the names they had before conditions;
+``fixed10`` appends ``+fixed10`` to them, and as no tag or case ID may hold a ``+``
+(``evidence_agent.CASE_ID``), no agent cell can name a fixed10 output:
 
-- ``local/<tag>-question-<case>/`` (git-ignored): the agent's ``requests/`` and ``responses/``
-  artifacts, ``answer.json`` (an accepted answer) and ``result.json`` (the question, the answer,
-  ``CaseResult.record`` and ``CaseResult.local``);
-- ``results/<tag>-question-<case>.json``: provenance (question by SHA-256, settings, corpus and
-  tool hashes, books), the initial ranking by ID, named keys of ``CaseResult.record``, answer
-  metadata (status, counts, cited IDs, hash; no claim text) and the separate execution, answer
-  and accounting statuses.
+- ``local/<tag>-question-<case>[+fixed10]/`` (git-ignored): the run's ``requests/`` and
+  ``responses/`` artifacts, ``answer.json`` (an accepted answer) and ``result.json`` (the
+  question, the condition, the answer, ``CaseResult.record`` and ``CaseResult.local``);
+- ``results/<tag>-question-<case>[+fixed10].json``: provenance (the condition, question by
+  SHA-256, settings, corpus and tool hashes, books), the initial ranking by ID, named keys of
+  ``CaseResult.record``, answer metadata (status, counts, cited IDs, hash; no claim text) and
+  the separate execution, answer and accounting statuses.
 
 Each output is written on its own; a failed write leaves the others and the request and response
 artifacts in place and never sends anything again. The exit codes are listed in ``EPILOG``.
-The deadline is cooperative (ADR-026) and starts when the agent starts, after the corpus and the
-model are loaded. The provider contract (request shape, reported usage) is unverified.
+The deadline is cooperative (ADR-026) and starts when ``run_case`` starts, after the corpus and
+the model are loaded. The provider contract (request shape, reported usage) is unverified.
 """
 
 from __future__ import annotations
@@ -75,22 +92,31 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 RESULTS = HERE / "results"
 LOCAL = HERE / "local"
-CLOCK = time.monotonic  # the agent's deadline clock
-# The initial context of the Phase 2 pilot (ADR-025): hybrid ranking over the selected editions,
-# top 5, passages built to a 256-token budget.
-METHOD, MODE, TOP_K, TOKEN_BUDGET = evidence_search.METHOD, "edition_filter", 5, 256
+CLOCK = time.monotonic  # run_case's deadline clock
+# The initial retrieval of the Phase 2 pilot (ADR-025): hybrid ranking over the selected
+# editions, passages built to a 256-token budget, cut to the condition's initial context
+# (``Condition.passages``: the top 10 under fixed10, the top 5 under agent).
+METHOD, MODE, TOKEN_BUDGET = evidence_search.METHOD, "edition_filter", 256
+# The conditions this runner runs, by run_comparison's names (its B and C), and the default.
+CONDITION_NAMES = ("fixed10", "agent")
+DEFAULT_CONDITION = "fixed10"
 TOOL_FILES = ("run_question.py", "evidence_agent.py", "evidence_search.py", "generation.py",
               "retrieval.py", "corpus.py", "run_eval.py", "pricing.json")
 
 EXIT_ANSWER, EXIT_INPUT, EXIT_REFUSED, EXIT_NOT_ANSWERED = 0, 2, 3, 4
 EXIT_SPENDING_STOP, EXIT_ACCOUNTING_UNCERTAIN, EXIT_PERSISTENCE = 5, 6, 7
 EPILOG = """\
+conditions (--condition, evidence_agent.CONDITIONS by name):
+  fixed10  the default: the top 10, sent once as one generation call without any tool
+  agent    the top 5, then the agent's bounded searches: up to three generation calls
 exit codes (when several apply, the higher row wins):
   7  persistence: the agent or the runner could not write the ledger or an output
   5  spending stop: a call cost more than its reservation (an answer is still kept locally)
   6  accounting uncertain: a sent call could not be priced (its reservation stays committed)
      or its settlement is not confirmed in the ledger
-  3  refused: by the runner before any provider work, or by the agent's books
+  3  refused: by the runner before any provider work (existing outputs, a frozen Phase 4
+     case, a case whose booked cells recorded no question, unreadable books, no key, no
+     model, fewer than ten passages for fixed10), or by the agent's books
   4  not answered: invalid answer, cut-off generation, protocol or provider error, deadline
   0  a structurally accepted answer or abstention (answered, partial or
      insufficient_evidence), persisted, every call priced within its reservation
@@ -99,7 +125,7 @@ exit codes (when several apply, the higher row wins):
   1  an unexpected error (traceback)
 an exit 0 says the answer matches the schema and cites only passages it was given; it does
 not establish answer quality. The time budget is cooperative (a request already sent is not
-interrupted) and starts when the agent starts, after the corpus and the model are loaded."""
+interrupted) and starts when run_case starts, after the corpus and the model are loaded."""
 
 # The keys of ``CaseResult.record`` a public record carries: codes, counts, IDs, hashes, usage
 # and amounts (see evidence_agent); question, answer, passage, search and error text stay local.
@@ -146,10 +172,11 @@ class _Prepared:
 
     retriever: retrieval.Retriever
     passages: dict[str, dict]  # every corpus passage as a request takes it
-    ranking: list[retrieval.Hit]  # the initial top 5
+    ranking: list[retrieval.Hit]  # the initial context: the condition's top passages
     built: corpus.Corpus
     query_tokens: int  # the question's e5 tokens, within the model's limit
     embedder: dict  # which model ranked it
+    condition: evidence_agent.Condition  # the condition the run is prepared for
 
 
 def _e5() -> _E5:
@@ -223,11 +250,13 @@ def _invalid(args: argparse.Namespace) -> str | None:
     return None
 
 
-def _paths(tag: str, case_id: str) -> dict[str, Path]:
-    """The run's public record and its local folder (the agent's request and response
-    artifacts, the accepted answer and the full result)."""
+def _paths(tag: str, case_id: str, condition: str) -> dict[str, Path]:
+    """The cell's public record and its local folder (the request and response artifacts, the
+    accepted answer and the full result). The agent's keep the names of the runs before
+    conditions; another condition's name follows a '+', which no tag or case ID may hold
+    (``evidence_agent.CASE_ID``), so no agent cell can name another condition's outputs."""
 
-    name = f"{tag}-question-{case_id}"
+    name = f"{tag}-question-{case_id}" + ("" if condition == "agent" else f"+{condition}")
     return {"public": RESULTS / f"{name}.json", "local": LOCAL / name}
 
 
@@ -239,6 +268,36 @@ def _existing(paths: dict[str, Path]) -> list[str]:
     if local.exists() and (not local.is_dir() or any(p.is_file() for p in local.rglob("*"))):
         found.append(str(local))  # an earlier run's files, or a file where the folder goes
     return found
+
+
+def _bookable(args: argparse.Namespace) -> None:
+    """Refuse a case the Phase 2 and 3 books cannot take as asked, before the key is checked or
+    the model loads: a frozen Phase 4 case, by its ID or its question, which only Phase 4's
+    books take, and a case ID with cells in the books that recorded no question, with which no
+    new cell can be paired: Phase 2's requests in the historical ledger (ADR-025's fixed top 5,
+    D1 to D6, U1 and U2, which the comparison counts as fixed5 cells) and cells booked before
+    conditions existed (D1's agent calls). ``run_comparison`` refuses a case whose active cells
+    recorded no question the same way, as unverifiable. The books are read strictly but without
+    the lock, as a plan reads them; a case booked with another question or editions is left to
+    the books (``case_redefined``)."""
+
+    if evidence_agent.frozen_case(args.case_id, _sha256(args.question),
+                                  args.editions) is not None:
+        raise _Stop(EXIT_REFUSED, f"refused: {args.case_id} names a frozen Phase 4 case (its ID "
+                    "or its question): it runs only under run_comparison.py --design phase4, "
+                    "in Phase 4's own books; nothing was loaded, counted or sent")
+    try:
+        state = evidence_agent.spending_state()
+    except ValueError as refusal:
+        raise _Stop(EXIT_REFUSED, f"refused: the books cannot be used as they are ({refusal})"
+                    ) from None
+    unrecorded = {call["case"] for call in state["historical_calls"]} | {
+        cell["case"] for cell in state["cells"]
+        if cell["question_sha256"] is None or cell["editions"] is None}
+    if args.case_id in unrecorded:
+        raise _Stop(EXIT_REFUSED, "refused: case(s) with cells in the books whose question was "
+                    "not recorded cannot be paired with a new cell: "
+                    f"{args.case_id} (unverifiable); nothing was loaded, counted or sent")
 
 
 @dataclass(frozen=True)
@@ -291,15 +350,23 @@ def _records(loaded: _Loaded) -> dict[str, dict]:
 
 
 def _prepare(args: argparse.Namespace) -> _Prepared:
-    """Build the verified corpus and rank the question afresh in the selected editions."""
+    """Build the verified corpus and rank the question afresh in the selected editions, cut
+    to the condition's initial context."""
 
+    condition = evidence_agent.CONDITIONS[args.condition]
     loaded = _load(args.manifest)
     tokens = _checked(loaded, args.question, args.editions)
     retriever = retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
-    ranking = retriever.rank(args.question, method=METHOD, editions=args.editions)[:TOP_K]
+    ranking = retriever.rank(args.question, method=METHOD,
+                             editions=args.editions)[:condition.passages]
+    if not condition.search and len(ranking) < condition.passages:  # a fixed context is whole
+        raise _Stop(EXIT_REFUSED, f"refused: {condition.name} sends the top {condition.passages} "
+                    f"passages, but the selected editions ({', '.join(args.editions)}) hold "
+                    f"{len(ranking)} passages; select editions with {condition.passages} or more, "
+                    "or run --condition agent; nothing was counted, booked or sent")
     return _Prepared(retriever=retriever, passages=_records(loaded), ranking=ranking,
                      built=loaded.built, query_tokens=tokens,
-                     embedder=dict(loaded.e5.provenance))
+                     embedder=dict(loaded.e5.provenance), condition=condition)
 
 
 def _sha256(text: str) -> str:
@@ -315,14 +382,25 @@ def _rel(path: Path) -> str:
 
 
 def _initial(prepared: _Prepared) -> dict:
-    """The initial retrieval: its settings and the top 5 by ID, score and hash, no text."""
+    """The initial retrieval: its settings and the condition's top passages by ID, score and
+    hash, no text."""
 
-    return {"method": METHOD, "mode": MODE, "k": TOP_K, "token_budget": TOKEN_BUDGET,
-            "query_tokens": prepared.query_tokens, "embedder": prepared.embedder,
+    return {"method": METHOD, "mode": MODE, "k": prepared.condition.passages,
+            "token_budget": TOKEN_BUDGET, "query_tokens": prepared.query_tokens,
+            "embedder": prepared.embedder,
             "passages": [{"rank": n, "passage_id": hit.passage_id, "score": hit.score,
                           **{k: prepared.passages[hit.passage_id][k]
                              for k in ("edition", "page", "section", "text_sha256")}}
                          for n, hit in enumerate(prepared.ranking, start=1)]}
+
+
+def _system_prompt(condition: evidence_agent.Condition) -> str:
+    """The system prompt the condition sends, as ``evidence_agent`` builds it: the Phase 2
+    prompt alone for a fixed condition, with the agent's instruction appended when it searches."""
+
+    if not condition.search:
+        return generation.SYSTEM_PROMPT
+    return f"{generation.SYSTEM_PROMPT}\n\n{evidence_agent.INSTRUCTION}"
 
 
 def _provenance(args: argparse.Namespace, prepared: _Prepared) -> dict:
@@ -330,23 +408,24 @@ def _provenance(args: argparse.Namespace, prepared: _Prepared) -> dict:
     so nothing it needs (git, a file) can fail after an answer has come back."""
 
     config = generation.Config()
+    condition = prepared.condition
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True,
                           text=True, check=False).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain", "--", str(HERE)], cwd=REPO,
                            capture_output=True, text=True, check=False).stdout.strip()
     return {
-        "case": args.case_id, "tag": args.tag, "question_sha256": _sha256(args.question),
+        "case": args.case_id, "condition": condition.name, "tag": args.tag,
+        "question_sha256": _sha256(args.question),
         "editions": list(args.editions), "time_budget_s": args.time_budget_s,
         "configuration": {
             "model": config.model, "effort": config.effort, "thinking": {"type": "adaptive"},
             "max_tokens": config.max_tokens, "timeout_s": config.timeout_s,
             "client_max_retries": 0, "budget_usd": config.budget_usd,
             "input_margin": config.input_margin,
-            "generation_calls": evidence_agent.GENERATION_CALLS,
+            "generation_calls": condition.calls, "search_tool": condition.search,
             "max_input_tokens": evidence_agent.MAX_INPUT_TOKENS,
             "search_limits": dataclasses.asdict(evidence_search.SearchLimits()),
-            "system_prompt_sha256": _sha256(
-                f"{generation.SYSTEM_PROMPT}\n\n{evidence_agent.INSTRUCTION}"),
+            "system_prompt_sha256": _sha256(_system_prompt(condition)),
             "answer_schema_sha256": _sha256(json.dumps(generation.ANSWER_SCHEMA,
                                                        sort_keys=True))},
         "corpus": {
@@ -430,9 +509,11 @@ def _write(path: Path, value) -> None:
 
 
 def _run(args: argparse.Namespace, prepared: _Prepared, client) -> int:
-    """Hand the question to the agent once, then keep and report what came back."""
+    """Hand the question to ``run_case`` once under its condition, then keep and report what
+    came back."""
 
-    paths = _paths(args.tag, args.case_id)
+    condition = prepared.condition.name  # the condition the question was ranked for
+    paths = _paths(args.tag, args.case_id, condition)
     provenance = _provenance(args, prepared)
     task = evidence_agent.AgentTask(
         case_id=args.case_id, question=args.question, editions=tuple(args.editions),
@@ -445,20 +526,23 @@ def _run(args: argparse.Namespace, prepared: _Prepared, client) -> int:
     started = _now()
     result = evidence_agent.run_case(task, client=client, retriever=prepared.retriever,
                                      passages=prepared.passages, clock=CLOCK,
-                                     budget_s=args.time_budget_s, spending=spending)
+                                     budget_s=args.time_budget_s, spending=spending,
+                                     condition=condition)
     finished = _now()
     status = {"execution": result.outcome, "detail": result.detail, "answer": result.status,
               "accounting": _accounting(result)}
     outputs: list[tuple[Path, object]] = []  # (path, builder): built and written one by one
-    # Nothing reserved means nothing of this case is in the books: no output either, so a
+    # Nothing reserved means nothing of this cell is in the books: no output either, so a
     # refused retry publishes nothing and a question stopped before its first reservation
-    # can be run again under the same tag. A reservation the ledger may hold counts as made.
+    # can be run again under the same tag and condition. A reservation the ledger may hold
+    # counts as made.
     # The local answer first, then the local result, then the public record.
     if result.record.get("calls") or result.detail == UNCONFIRMED_RESERVATION:
         if result.answer is not None:
             outputs.append((paths["local"] / "answer.json", lambda: result.answer))
         outputs.append((paths["local"] / "result.json", lambda: {
-            "case": args.case_id, "question": args.question, "editions": list(args.editions),
+            "case": args.case_id, "condition": condition, "question": args.question,
+            "editions": list(args.editions),
             "status": status, "answer": result.answer, "record": result.record,
             "local": result.local}))
         outputs.append((paths["public"], lambda: {
@@ -480,7 +564,8 @@ def _run(args: argparse.Namespace, prepared: _Prepared, client) -> int:
             done.append(str(path))
     code = _exit_code(result, status["accounting"], persisted=not failed)
     print(json.dumps({
-        "case": args.case_id, "execution": {"outcome": result.outcome, "detail": result.detail},
+        "case": args.case_id, "condition": condition,
+        "execution": {"outcome": result.outcome, "detail": result.detail},
         "answer_status": result.status,
         "accounting": {"status": status["accounting"], "calls": [
             {k: c.get(k) for k in ("attempt", "reserved_usd", "cost_usd", "cost_basis",
@@ -494,15 +579,20 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0], epilog=EPILOG,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=("prepare", "run"),
-                        help="prepare: check and rank only, offline; run: the live agent run")
+                        help="prepare: check and rank only, offline; run: the live run")
     parser.add_argument("--case-id", required=True,
-                        help="the case's identity in the books: a case ID is run at most once")
+                        help="with the condition, the cell's identity in the books: a case ID "
+                             "runs at most once per condition, always for one question over "
+                             "one edition selection")
     parser.add_argument("--question", required=True, help="the one question, used as given")
     parser.add_argument("--edition", dest="editions", action="append", required=True,
                         help="an edition the question may use (YYYY-MM-DD); repeat for several")
     parser.add_argument("--time-budget-s", type=float, required=True,
                         help="the case's cooperative time limit in seconds (not money); it "
                              "starts after the model loads")
+    parser.add_argument("--condition", choices=CONDITION_NAMES, default=DEFAULT_CONDITION,
+                        help="fixed10 (the default): the top 10 in one generation call without "
+                             "any tool; agent: the top 5, then the agent's bounded searches")
     parser.add_argument("--tag", default=datetime.now().astimezone().date().isoformat(),
                         help="date prefix of the output files (default: today); not an identity")
     parser.add_argument("--manifest", type=Path, default=REPO / "data/manifests/bag-al.json",
@@ -513,13 +603,14 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(problem)  # exit 2, before anything is loaded, counted or sent
     args.editions = sorted(args.editions)
     args.manifest = args.manifest.resolve()
-    paths = _paths(args.tag, args.case_id)
+    paths = _paths(args.tag, args.case_id, args.condition)
     try:
         existing = _existing(paths)
         if existing:
             raise _Stop(EXIT_REFUSED, f"refused: {', '.join(existing)} already exists; a run "
                         "never overwrites an earlier output, and a new tag does not make a new "
-                        "case (the case ID is the identity in the books)")
+                        "cell (the case ID and the condition are the identity in the books)")
+        _bookable(args)  # a frozen case or cells without a question: before key and model
         # The key is checked before the model loads; the client sends nothing by itself.
         client = _client(generation.Config()) if args.step == "run" else None
         prepared = _prepare(args)
@@ -528,7 +619,8 @@ def main(argv: list[str] | None = None) -> int:
         return stop.code
     if args.step == "run":
         return _run(args, prepared, client)
-    print(json.dumps({"case": args.case_id, "editions": args.editions,
+    print(json.dumps({"case": args.case_id, "condition": args.condition,
+                      "editions": args.editions,
                       "question_sha256": _sha256(args.question),
                       "initial_retrieval": _initial(prepared),
                       "run_would_write": {k: _rel(v) for k, v in paths.items()},

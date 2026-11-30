@@ -55,6 +55,10 @@ RUN useradd --create-home --uid 1001 appuser
 USER 1001
 
 EXPOSE 8000
-ENV TARIFHUB_DB_URL=postgresql://tarifhub:tarifhub@db:5432/tarifhub
+# No database URL, and so no credential, is baked into the image: Compose builds
+# TARIFHUB_DB_URL from the TARIFHUB_PG_* variables and Helm composes it from the db Secret,
+# so every deployment sets it at run time. A bare `docker run` passes
+# -e TARIFHUB_DB_URL=... (services/serving/README.md); without it the app falls back to its
+# offline SQLite default.
 
 ENTRYPOINT ["uvicorn", "tarifhub_serving.main:app", "--host", "0.0.0.0", "--port", "8000"]

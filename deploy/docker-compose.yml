@@ -1,5 +1,11 @@
 # Local development stack. Default: just the database.
 # Deliberate two-file split (docs/arc42/07-deployment-view.md): this file is the wired review-loop (app) + batch deployment; the lighter read-side development stack is the root docker-compose.yml.
+#
+# Every command on this file, even `up -d db` or `logs`, needs TARIFHUB_PG_PASSWORD and
+# TARIFHUB_MINIO_ROOT_PASSWORD set: Compose interpolates every service and stops with a
+# message while one is unset. This file reads deploy/.env, NOT the repository-root .env:
+# from the repository root pass --env-file .env, or export both. Details: credentials below.
+#
 #   docker compose -f deploy/docker-compose.yml up -d db
 # Profiles:
 #   --profile app      the wired ingestion review API + serving + console stack (the review loop)
@@ -12,17 +18,59 @@
 #                      exits when done; it is NOT a long-running service. Profile: batch.
 # The review write-back loop end to end (console -> ingestion POST /review -> freeze):
 #   docker compose -f deploy/docker-compose.yml --profile app up -d
-# Run the batch pipeline once against the db (run-to-completion, then exits):
+# Run the batch pipeline once (run-to-completion, then exits; it writes its own offline SQLite
+# mirror here, and the Compose db only under deploy/docker-compose.e5.yml):
 #   docker compose -f deploy/docker-compose.yml --profile batch run --rm ingestion-batch
+# Local only: every published port binds to 127.0.0.1 (http://127.0.0.1:<port> or
+# localhost), never to the host's other interfaces. The console and the services answer
+# without a login by design (ADR-013), so the stack is not published on the network. That
+# isolation needs Docker Engine 28.0.0 or later: on older engines, hosts on the same network
+# segment can reach ports published to 127.0.0.1
+# (https://docs.docker.com/engine/network/port-publishing/#publishing-ports). Check with
+# docker version --format '{{.Server.Version}}'.
+#
+# Local credentials, configured once (names only; the values live in the shell, in the .env
+# of the Compose project directory, which is deploy/ when this is the first -f file, or in
+# an explicit --env-file; never in this file):
+#   TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD, TARIFHUB_PG_DB         (Postgres)
+#   TARIFHUB_MINIO_ROOT_USER, TARIFHUB_MINIO_ROOT_PASSWORD          (MinIO, objects profile)
+# The two passwords are required: Compose interpolates every service, inactive profiles
+# included, so any command on this file stops with a message while one is unset. The user
+# and database names default to tarifhub. The db service, its healthcheck and every Postgres
+# TARIFHUB_DB_URL of a container use these variables (ingestion and serving share the URL
+# built once from the parts, below; the batch gets its own in deploy/docker-compose.e5.yml),
+# so TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD and TARIFHUB_PG_DB may contain only A-Z, a-z, 0-9
+# and _ (the db container refuses anything else); `openssl rand -hex 16` gives a valid
+# password. Postgres applies the password only when it initialises an empty data volume.
+# MinIO needs a root user of at least 3 characters and a password of at least 8.
+x-tarifhub-db-url: &tarifhub-db-url postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}@db:5432/${TARIFHUB_PG_DB:-tarifhub}
+
 services:
   db:
     image: pgvector/pgvector:pg16
     container_name: tarifhub-db
+    # The user, password and database go unescaped into connection URLs, so the container
+    # refuses anything outside [A-Za-z0-9_] before Postgres starts (exit 64, message in the
+    # log), then hands over to the image's own entrypoint and command unchanged.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        for v in "$$POSTGRES_USER" "$$POSTGRES_PASSWORD" "$$POSTGRES_DB"; do
+          case "$$v" in
+            "" | *[!A-Za-z0-9_]*)
+              echo "TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD and TARIFHUB_PG_DB may contain only A-Z, a-z, 0-9 and _ (they go unescaped into connection URLs)" >&2
+              exit 64 ;;
+          esac
+        done
+        exec docker-entrypoint.sh "$$@"
+      - db-entrypoint
+    command: ["postgres"]
     environment:
-      POSTGRES_USER: tarifhub
-      POSTGRES_PASSWORD: tarifhub
-      POSTGRES_DB: tarifhub
-    ports: ["5432:5432"]
+      POSTGRES_USER: ${TARIFHUB_PG_USER:-tarifhub}
+      POSTGRES_PASSWORD: ${TARIFHUB_PG_PASSWORD:?set it in the shell or an env file, URL-safe (see the header of deploy/docker-compose.yml)}
+      POSTGRES_DB: ${TARIFHUB_PG_DB:-tarifhub}
+    ports: ["127.0.0.1:5432:5432"]
     volumes:
       - tarifhub-pgdata:/var/lib/postgresql/data
       # Apply the canonical schema on first start so the review API and batch start cleanly
@@ -30,7 +78,11 @@ services:
       - ../db/schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
       - ../db/migrations/001_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tarifhub"]
+      # Over TCP on the container's loopback, so the db counts as healthy only once the final
+      # server accepts TCP connections (the image's init-time server listens on its Unix socket
+      # only). The container's own POSTGRES_USER and POSTGRES_DB, set from the variables above,
+      # quoted ($$ defers the expansion to the container's shell).
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
       timeout: 3s
       retries: 10
@@ -49,10 +101,10 @@ services:
       db:
         condition: service_healthy
     environment:
-      TARIFHUB_DB_URL: postgresql://tarifhub:tarifhub@db:5432/tarifhub
+      TARIFHUB_DB_URL: *tarifhub-db-url
       TARIFHUB_REVIEW_THRESHOLD: "0.85"
       TARIFHUB_EMBEDDINGS: stub
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
       interval: 10s
@@ -63,8 +115,8 @@ services:
   # L0 ingestion (batch): the run-to-completion pipeline, distinct from the review API above.
   # Same image, but it overrides the CMD to run the ingestion CLI (load, harmonise, freeze)
   # over a bundled sample, then exits, so restart is "no" and it has no healthcheck (a one-shot
-  # is never "healthy"). It defaults to the offline SQLite mirror so it runs to completion with
-  # the bundled stub embedder, exactly as the offline test suite does.
+  # is never "healthy"). In this file it writes the offline SQLite mirror so it runs to
+  # completion with the bundled stub embedder, exactly as the offline test suite does.
   #   docker compose -f deploy/docker-compose.yml --profile batch run --rm ingestion-batch
   ingestion-batch:
     build:
@@ -74,11 +126,13 @@ services:
     profiles: [batch]
     restart: "no"
     environment:
-      # Offline run-to-completion: the bundled stub embedder (16-dim) writes the SQLite mirror.
-      # Override INGEST_BATCH_DB_URL to target the shared Postgres, which requires the e5
-      # (1024-dim) embedder (TARIFHUB_EMBEDDINGS=e5, ai extra): its vector(1024) column rejects
-      # the 16-dim stub. This is the same offline/online split as the rest of the stack.
-      TARIFHUB_DB_URL: ${INGEST_BATCH_DB_URL:-sqlite:////data/tarifhub.db}
+      # Offline run-to-completion: the bundled stub embedder (16-dim) writes the container's
+      # SQLite mirror, a fixed credential-free URL (nothing is taken from the host). The shared
+      # Postgres needs the e5 (1024-dim) embedder, because its vector(1024) column rejects the
+      # 16-dim stub, so only deploy/docker-compose.e5.yml points the batch at the db, with a
+      # URL built from the TARIFHUB_PG_* parts. The same offline/online split as the rest of
+      # the stack.
+      TARIFHUB_DB_URL: sqlite:////data/tarifhub.db
       TARIFHUB_REVIEW_THRESHOLD: "0.85"
       TARIFHUB_EMBEDDINGS: ${INGEST_BATCH_EMBEDDINGS:-stub}
     command: ["python", "-m", "tarifhub_ingest.cli", "--path", "/app/sample-data/input/bag_epl_sample.ndjson", "--system", "SL"]
@@ -94,8 +148,8 @@ services:
       db:
         condition: service_healthy
     environment:
-      TARIFHUB_DB_URL: postgresql://tarifhub:tarifhub@db:5432/tarifhub
-    ports: ["8001:8000"]
+      TARIFHUB_DB_URL: *tarifhub-db-url
+    ports: ["127.0.0.1:8001:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
       interval: 10s
@@ -118,7 +172,7 @@ services:
     environment:
       SERVING_BASE_URL: http://serving:8000
       INGEST_BASE_URL: http://ingestion:8000
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:3000/ || exit 1"]
       interval: 10s
@@ -132,9 +186,9 @@ services:
     profiles: [objects]
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: tarifhub
-      MINIO_ROOT_PASSWORD: tarifhub-dev
-    ports: ["9000:9000", "9001:9001"]
+      MINIO_ROOT_USER: ${TARIFHUB_MINIO_ROOT_USER:-tarifhub}
+      MINIO_ROOT_PASSWORD: ${TARIFHUB_MINIO_ROOT_PASSWORD:?set it in the shell or an env file, at least 8 characters (see the header of deploy/docker-compose.yml)}
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
     volumes:
       - tarifhub-minio:/data
 
