@@ -48,6 +48,7 @@ case "$1 $2" in
   "pr ready") kind=READY ;;
   "pr merge") kind=MERGE ;;
   api\ */actions/workflows/ci.yml/runs*) kind=RUNS ;;
+  api\ */compare/main...*) kind=MAIN ;;
   api\ */compare/*) kind=BASE ;;
   api\ */issues/*/timeline) kind=TIMELINE ;;
   api\ */check-suites/*/check-runs) kind=SUITE ;;
@@ -118,6 +119,7 @@ BASE = {
     "STUB_CI_RUNS": ci_run(),  # the successful ci.yml runs of the candidate
     "STUB_BASE": "ahead 0",  # the run's base compared with the candidate
     "STUB_MOVES": "",  # when the PR's base was changed
+    "STUB_MAIN": "ahead 0",  # main compared with the candidate, right before the merge
     "STUB_RUNS": GREEN,  # the check runs of the run's suite
 }
 SKIPPED = {"INDEPENDENT_REVIEW": "skipped", "VERDICT_SHA": "", "VERDICT": ""}
@@ -139,6 +141,15 @@ CASES = (
     ),
     ("a base change before the run", {"STUB_MOVES": "2026-11-29T09:59:59Z\n"}, 1),
     ("the run's base is the candidate's own commit", {"STUB_BASE": "identical 0"}, 1),
+    ("the candidate is main's tip", {"STUB_MAIN": "identical 0"}, 1),
+    ("main moved on, the candidate is behind", {"STUB_MAIN": "behind 1"}, 0),
+    ("main and the candidate diverged", {"STUB_MAIN": "diverged 2"}, 0),
+    ("the main compare fails", {"STUB_MAIN_FAIL": "1"}, 0),
+    (
+        "a draft whose main moved on is marked ready, then not merged",
+        {"STUB_HEAD": CANDIDATE + " main true", "STUB_MAIN": "behind 1", "STUB_AFTER_READY": "1"},
+        0,
+    ),
     ("no successful CI run of the candidate", {"STUB_CI_RUNS": ""}, 0),
     ("a CI run for another PR only", {"STUB_CI_RUNS": ci_run(number="75")}, 0),
     ("a CI run against another base only", {"STUB_CI_RUNS": ci_run(ref="release")}, 0),
@@ -264,6 +275,8 @@ MUTATIONS = (
     ('"$sha main true"|"$sha main false") ;;', "*) ;;", "moved head"),
     ('"$sha main true"|"$sha main false") ;;', "*) ;;", "base branch not main"),
     (' --match-head-commit "$sha"', "", "required path, every gate on the candidate"),
+    (' --match-head-commit "$sha"', ' --match-head-commit "$sha" --admin', "required path, every gate on the candidate"),
+    ("case $current in", 'case "ahead 0" in', "main moved on, the candidate is behind"),
     # Marking ready before the checks, or a PR that is no draft: both show in the ready calls.
     (
         'fail "PR $PR_NUMBER could not be read"',
@@ -340,6 +353,9 @@ def stub_env(case: dict) -> dict[str, str]:
         "STUB_ARGV_BASE": argv("api", f"repos/{SLUG}/compare/{CI_BASE}...{sha}", "--jq", COMPARE_JQ),
         "STUB_OUT_BASE": (case.get("STUB_BASE") or "") + "\n" if case.get("STUB_BASE") else "",
         "STUB_FAIL_BASE": case.get("STUB_BASE_FAIL") or "",
+        "STUB_ARGV_MAIN": argv("api", f"repos/{SLUG}/compare/main...{sha}", "--jq", COMPARE_JQ),
+        "STUB_OUT_MAIN": (case.get("STUB_MAIN") or "") + "\n" if case.get("STUB_MAIN") else "",
+        "STUB_FAIL_MAIN": case.get("STUB_MAIN_FAIL") or "",
         "STUB_ARGV_TIMELINE": argv(
             "api", f"repos/{SLUG}/issues/{pr}/timeline", "--paginate", "--jq", TIMELINE_JQ
         ),
@@ -421,13 +437,18 @@ class MergeGuardTest(unittest.TestCase):
         case = {**BASE, **changes}
         draft = str(case.get("STUB_HEAD") or "").endswith(" main true")
         readies = [n for n, call in enumerate(calls) if call.startswith("pr ready ")]
-        attempt = bool(case.get("STUB_READY_FAIL"))
+        attempt = bool(case.get("STUB_READY_FAIL") or case.get("STUB_AFTER_READY"))
         if len(readies) != (1 if draft and (expected or attempt) else 0):
             found.append(f"ready calls {[calls[n] for n in readies]} for a case with draft={draft}")
-        elif readies and expected:
+        elif readies:
             reads = [n for n, call in enumerate(calls) if "/check-runs" in call]
-            if not reads or readies[0] < reads[-1] or calls[readies[0] + 1 :][:1] != merges[:1]:
-                found.append(f"the draft was marked ready out of order: {calls}")
+            if not reads or readies[0] < reads[-1]:
+                found.append(f"the draft was marked ready before the CI checks: {calls}")
+        # The last call before the merge compares main with the candidate.
+        if merges and calls.index(merges[0]) > 0:
+            before = calls[calls.index(merges[0]) - 1]
+            if not before.startswith(f"api repos/{SLUG}/compare/main..."):
+                found.append(f"the merge did not follow a compare with main: {calls}")
         if expected:
             sha = case["CANDIDATE_SHA"]
             want = f"pr merge 74 --repo {SLUG} --squash --delete-branch --match-head-commit {sha}"
