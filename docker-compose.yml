@@ -36,9 +36,17 @@
 # initialises an empty data volume. MinIO needs a root user of at least 3 characters and a
 # password of at least 8.
 #
-# The app/intelligence sub-systems target the L1 serving service (FastAPI, :8000).
-# In the "services" profile it runs in-cluster as the `serving` container; on the host
-# it runs via scripts/run_serving.sh, reachable at host.docker.internal:8000.
+# The app and intelligence sub-systems reach the L1 serving service (FastAPI, :8000) and
+# TarifIQ (:8070) inside this project by default, as http://serving:8000 and
+# http://intelligence:8070 (both started by the "services" profile), which works on every
+# platform. Only to run the "apps" profile alone against a serving started on the host by
+# scripts/run_serving.sh, set TARIFHUB_COMPOSE_SERVING_URL=http://host.docker.internal:8000
+# (TARIFHUB_COMPOSE_TARIFIQ_URL likewise for a host-run TarifIQ). These Compose-only names
+# keep a host SERVING_BASE_URL (often http://localhost:8000 for local tools) out of the
+# containers. On Linux, host.docker.internal is the bridge address, so the host-run serving
+# must listen there too (run_serving.sh listens on all interfaces).
+x-serving-url: &serving-url ${TARIFHUB_COMPOSE_SERVING_URL:-http://serving:8000}
+x-tarifiq-url: &tarifiq-url ${TARIFHUB_COMPOSE_TARIFIQ_URL:-http://intelligence:8070}
 
 services:
   db:
@@ -126,8 +134,8 @@ services:
     container_name: tarifhub-tarifguard
     profiles: ["apps"]
     environment:
-      # Server-side only; never exposed to the browser. Points at host serving (scripts/run_serving.sh).
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
+      # Server-side only; never exposed to the browser. In-project serving by default (header).
+      SERVING_BASE_URL: *serving-url
     ports:
       - "127.0.0.1:3000:3000"
     extra_hosts:
@@ -138,7 +146,7 @@ services:
     container_name: tarifhub-mcp
     profiles: ["apps"]
     environment:
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
+      SERVING_BASE_URL: *serving-url
       MCP_TRANSPORT: streamable-http
       MCP_HOST: "0.0.0.0"
       MCP_PORT: "8090"
@@ -154,9 +162,10 @@ services:
     container_name: tarifhub-intelligence
     profiles: ["services"]
     environment:
-      # Read LIVE frozen records from host serving (scripts/run_serving.sh); flip to "1" for offline tables.
+      # Read LIVE frozen records from serving (in-project by default, see the header); flip to
+      # "1" for the offline tables.
       TARIFIQ_OFFLINE: ${TARIFIQ_OFFLINE:-0}
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
+      SERVING_BASE_URL: *serving-url
     ports:
       - "127.0.0.1:8070:8070"
     extra_hosts:
@@ -170,8 +179,8 @@ services:
     profiles: ["apps"]
     environment:
       # Server-side only; never exposed to the browser.
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
-      TARIFIQ_BASE_URL: ${TARIFIQ_BASE_URL:-http://host.docker.internal:8070}
+      SERVING_BASE_URL: *serving-url
+      TARIFIQ_BASE_URL: *tarifiq-url
     ports:
       - "127.0.0.1:3001:3001"
     extra_hosts:
@@ -182,8 +191,8 @@ services:
     container_name: tarifhub-meldepilot
     profiles: ["apps"]
     environment:
-      SERVING_BASE_URL: ${SERVING_BASE_URL:-http://host.docker.internal:8000}
-      TARIFIQ_BASE_URL: ${TARIFIQ_BASE_URL:-http://host.docker.internal:8070}
+      SERVING_BASE_URL: *serving-url
+      TARIFIQ_BASE_URL: *tarifiq-url
     ports:
       - "127.0.0.1:3002:3002"
     extra_hosts:
