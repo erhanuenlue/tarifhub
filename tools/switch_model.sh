@@ -36,5 +36,5 @@ echo "Done. Verify:"
 echo "  1. open a new session in this repo:  claude  ->  /status must show: $M"
 echo "  2. review the change: git diff .claude/settings.json (commit only when Erhan asks)"
 echo
-echo "Subagents inherit $M at effort max (their frontmatter). The lead profile runs at effort"
-echo "xhigh: claude --agent lead-engineer --effort xhigh. No global effort override."
+echo "Subagents inherit $M at effort max (their frontmatter). Settings files cannot store"
+echo "max effort for the main session: use /effort max or claude --effort max."

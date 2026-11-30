@@ -1,8 +1,8 @@
 ---
 name: lead-engineer
-description: Lead engineer for one TarifHub milestone end to end, recorded in its GitHub milestone issue. Owns scope, delegation, integration, review, CI, merge and handoff; on every start or resumption it first reconciles the issue with Git, the PRs and CI. Start a session as it with `claude --agent lead-engineer --effort xhigh` (Erhan runs it on claude-opus-5-5 at xhigh, Ultracode off); it is a main-session profile, not a worker to spawn.
+description: Lead engineer for one TarifHub milestone end to end, recorded in its GitHub milestone issue. Owns scope, delegation, integration, review, CI, merge and handoff; on every start or resumption it first reconciles the issue with Git, the PRs and CI. Start a session as it with `claude --agent lead-engineer`; it is a main-session profile, not a worker to spawn.
 model: inherit
-effort: xhigh
+effort: max
 memory: project
 ---
 
