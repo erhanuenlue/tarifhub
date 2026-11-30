@@ -256,6 +256,7 @@ From `.github/workflows/ci.yml`, on every push to `main` and every pull request:
 | `console` | When `apps/tarifguard/package.json` exists: `npm ci` → `npm run lint` → `npm run build` → `npm run test --if-present`. |
 | `security` | `gitleaks` (secrets) → `Trivy` (fs scan, fail on HIGH/CRITICAL) → `Syft` SBOM (`spdx-json`, uploaded as an artifact). |
 | `docs` | `mkdocs build -f docs/mkdocs.yml --strict`: a broken link or nav entry fails the build. |
+| `structure-floor` | `python3 tools/cas_check.py --ci`, the CAS ratchet (its status uploaded as an artifact). Then `tools/lead/test_handoff.py` (standard library only, offline, synthetic inputs): the lead's handoff ledger, bookkeeping that grants no authority. A replayed event, a moved head and an answer recovered after a process exit start neither a second review nor a second card; a dead review run is closed and claimed again; concurrent claims record one key; a damaged ledger line is refused by its number; an answer counts only from the Inbox thread read fresh; and `verify-mandate` accepts only a typed turn of this checkout whose whole text equals the stored copy. |
 | `images` | On pull requests and on `main`, after `python` + `security`: checks each service's `uv.lock` against its `pyproject.toml` (`uv lock --check`), then builds every sub-system Docker image as distribution evidence, never pushed. The Python images install exactly what the lockfiles pin. |
 
 Lockfiles are committed and CI never re-resolves (`UV_FROZEN=1`, owner decision).

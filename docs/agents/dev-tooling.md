@@ -90,6 +90,75 @@ decisions and the .env rule are not altered by any of them.
   independent review of `.claude/agents/codex-reviewer.md`. Milestone decisions and acceptance
   evidence stay in GitHub Issues, not in OpenRig's queue.
 
+## Lead handoff ledger (`tools/lead/`)
+
+- **What it is:** `tools/lead/handoff.py` keeps the lead's bookkeeping in an append-only JSONL
+  ledger outside the repository (default `~/.local/state/tarifhub-lead/ledger.jsonl`, or
+  `TARIFHUB_LEAD_LEDGER`, or `--ledger`), so that a lead whose process exited can be resumed: the
+  mandate's reference, which review ran for which commit, which card went to the Inbox and what
+  the lead did. Standard library only. It is bookkeeping and an integrity check, and it grants no
+  authority: neither the ledger, nor a verified mandate, nor `tools/lead/resume-prompt.md` (the
+  prompt for a resumed lead) permits a step. Authority comes from Erhan in the current session
+  (`.claude/agents/lead-engineer.md` rule 3); a resumed lead reports the next step and asks him.
+- **Commands** (each prints one JSON object; exit status 0, 1 when a mandate does not verify, 2
+  for a refusal with its reason):
+  - `python3 tools/lead/handoff.py record < event.json` appends the event unless its key is
+    already recorded, so a replayed event changes nothing. Kinds: `mandate`, `mandate_closed`,
+    `review_started`, `review_ended`, `review`, `card`, `answer`, `action` and `note`.
+  - `python3 tools/lead/handoff.py next --pr N --head SHA [--thread read_thread.json]` prints the
+    one next step for that PR head: `run_review` (with the attempt to claim), `wait_review`,
+    `resolve_findings`, `send_card`, `wait`, `act`, `ask`, `done`, `closed` or `stop`.
+  - `python3 tools/lead/handoff.py verify-mandate [--transcripts DIR]` checks that the stored
+    copy of the latest mandate still equals the typed turn it names in this checkout's session
+    transcript. It detects drift; it does not authenticate anyone.
+  - Tests: `python3 -m unittest discover -s tools/lead -p 'test_*.py' -v` (CI job
+    `structure-floor`).
+- **What the tool enforces:** a review run is claimed per attempt with `review_started` and
+  started only on `"recorded": true`; a run that ends without a counted review (failed, killed,
+  or reporting another model or effort) is closed with `review_ended`, and only `gpt-6.2-sol` at
+  effort `max` counts. An answer counts only from the Inbox thread read fresh; a ledger answer the
+  thread contradicts gives `ask`. `mandate_closed` ends a mandate for `next` and
+  `verify-mandate`. A SHA is 40 lowercase hex characters. The check and the append hold an
+  `fcntl` lock beside the ledger.
+- **Limits that remain** (most found by the 2026-11-29 evaluation of the tool's first version, an
+  unmerged branch; the last two follow from this version's own design):
+  - Not a security boundary: the ledger, the stored copy and the transcripts are writable by the
+    same OS user, so `verify-mandate` catches drift and honest mistakes, nothing more.
+  - A message that arrives as a queued command while the lead is busy is not a turn the check
+    reads: a mandate given that way cannot verify, and a later message that narrows or ends the
+    mandate is not seen. Ending a mandate takes a `mandate_closed` event.
+  - Claude Code records a child's `hc send` delivery as human input; only its leading `<hc ...>`
+    wrapper tells it apart. How a delivery is recorded while the lead is idle was not observed.
+  - A crash between an action and its `action` event repeats the action on resume (actions have
+    no start marker). A crash between sending a card and recording it resends the card, and the
+    Inbox's `idempotency_key` returns the first message.
+  - The tool cannot tell a dead review run from a slow one: the lead looks in the run folder and
+    records `review_ended`.
+  - A second mandate for the same PR head produces a second card; questions the Inbox marks
+    superseded or orphaned are still acted on; any PR number is served, and reviews are looked up
+    by SHA only.
+  - A torn ledger line (a crash during an append) stops every command until it is moved aside by
+    hand.
+  - `verify-mandate` binds to the checkout it runs from: the turn's recorded working directory
+    must be that checkout's root, so a turn typed in another checkout, or while the session sat
+    in a subdirectory, does not verify. It recognizes Claude Code's current paste wrapper
+    (`<pasted_content id="...">`, closed by a tag that carries the same id).
+- **Evidence:**
+  - SIMULATED: in the evaluation's restart trials of the first version, a scripted lead was killed
+    once at a random moment in each of 120 trials. Of the 70 kills that landed mid-flow, 31
+    resumed cleanly, 16 repeated an action and 23 waited for good on a review that had died with
+    the process (the proportions follow the simulation's timing). No trial skipped a gate. The
+    port closes the last case with `review_ended`; the repeated action remains. Disposable replay
+    leads on a recorded ledger and Inbox thread started neither a second review nor a second card.
+  - LIVE (2026-11-30): `verify-mandate` on two real turns of a lead session, one typed and one
+    pasted. The command as shipped, run from a checkout other than the session's, refused both
+    on the checkout binding. A test harness then set the tool's checkout to the session's own
+    working directory, so the binding held by construction. Through it, both verify with the
+    current code: its first run refused the pasted turn, whose own text opens with a section
+    tag, and that was fixed test-first. A stored copy missing the end of the pasted turn does
+    not verify.
+  - No live lead restart was observed: no lead has been resumed after a real process exit.
+
 ## Phoenix (tracing demonstration)
 
 - **Executable:** an installed Phoenix 20.26 (here the one installed with the CAS harness),
