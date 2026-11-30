@@ -21,22 +21,30 @@ decisions and the .env rule are not altered by any of them.
   when the loader cannot establish the source, the file is read directly and the direct-file
   fallback is named. No global, bundled or plugin shipping procedure stands in for it. The tooling
   below changes none of its steps: there is one release procedure, with the same checks,
-  protection tests and merge conditions. Its merge guard has a test:
+  protection tests and merge conditions. Its merge guard and its ready step have a test:
   `python3 -m unittest discover -s tools/skills -p 'test_*.py'` (standard library only, also in the
-  CI job `structure-floor`) runs the block from the file unchanged under bash, zsh and sh, also
-  under errexit, against a stubbed `gh` that compares each call's argument vector with the exact
-  lookups the block must make: the PR, the `ci.yml` run that tested the candidate for this PR
-  against `main`, the ancestry of that run's base, the PR timeline, the run's check suite and, last,
-  `main` compared with the candidate. It allows one merge call bound to the candidate (with the
-  optional squash subject and body file, a body file refused before any call when unusable) or none,
-  checks the review states (`required`, `ran`, `skipped`) and that a draft is marked ready only
-  after the checks, catches mutations of the block, and checks that the nine CI jobs the block
-  requires are the job ids of `.github/workflows/ci.yml`. It also runs the procedure's
-  verdict-reuse block on small repositories built with the real Git. That block compares
-  `git patch-id --verbatim`, which keeps whitespace because indentation changes behaviour in
-  Python and YAML: a merge that only re-indents a line needs a new review, and a Git that rejects
-  the option (before 2.39) makes the block refuse. The same command runs the offline tests of the
-  verifier below.
+  CI job `structure-floor`) runs both blocks from the file unchanged under bash, zsh and sh, the
+  guard also under errexit, against a stubbed `gh` that compares each call's argument vector with
+  the exact lookups the block must make: the PR (head, head branch, base, draft state), every PR of
+  its head branch, the `ci.yml` run of that branch that tested the candidate for this PR against
+  `main`, the ancestry of that run's base, the PR timeline (a base change without a valid time
+  refuses), the run's check suite and, last, `main` compared with the candidate and the timeline
+  and the PR read again. The guard makes one merge call bound to the candidate (with the optional
+  squash subject and body file, a body file refused before any call when unusable) or none; it
+  never marks a PR ready and refuses a draft, so the test checks the review states (`required`,
+  `ran`, `skipped`, each bound to the candidate), a retarget, a new base change and a conversion to
+  draft between the first and the final read, and the ready step alone (only a draft of the
+  candidate against `main` is marked ready). A tool that fails (grep, head) fails at the gate that
+  uses it, and the test asserts that the case got there. It catches mutations of both blocks and
+  checks that the nine CI jobs the guard requires are the job ids of `.github/workflows/ci.yml`. It
+  also runs the procedure's verdict-reuse block on small repositories built with the real Git.
+  That block compares, from the root of the checkout and with Git's own diff (no external driver,
+  no text conversion), the diff the reviewer saw (two dots from the recorded `main`) with the new
+  one: `git patch-id --verbatim` of the `-U0` diffs and of the diffs with whole functions as
+  context (`-W`). `--verbatim` keeps whitespace because indentation changes behaviour in Python and
+  YAML, so a merge that only re-indents a line needs a new review, as does an edit moved to another
+  function; a Git that rejects the option (before 2.39) makes the block refuse. The same command
+  runs the offline tests of the verifier below.
 
 ## Matt Pocock skills (all 39, pinned)
 
