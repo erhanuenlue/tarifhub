@@ -224,9 +224,17 @@ class VerifyMandateTest(unittest.TestCase):
         self.ids, self.records = {}, []
         words, pasted = (
             self.WORDS,
-            "<pasted_content>" + self.WORDS + "</pasted_content>",
+            '<pasted_content id="9a8b">' + self.WORDS + '</pasted_content id="9a8b">',
         )
         self.add("typed", self.typed(pasted))
+        self.add(
+            "id-less",
+            self.typed("<pasted_content>\n" + words + "\n</pasted_content>\n"),
+        )
+        self.add(
+            "id-less-literal",
+            self.typed("<pasted_content>\n" + self.LITERAL + "\n</pasted_content>\n"),
+        )
         self.add("plain", self.typed(words))
         self.add(
             "attributes",
@@ -358,9 +366,9 @@ class VerifyMandateTest(unittest.TestCase):
         self.add(
             "pasted-injected",
             self.typed(
-                '<pasted_content><hc from="child-terminal">'
+                '<pasted_content id="7c6d"><hc from="child-terminal">'
                 + words
-                + "</hc></pasted_content>"
+                + '</hc></pasted_content id="7c6d">'
             ),
         )
         self.transcript = os.path.join(
@@ -465,6 +473,19 @@ class VerifyMandateTest(unittest.TestCase):
 
     def test_an_unknown_paste_wrapper_form_does_not_verify(self):
         self.assertNotVerified(self.verify("unknown-form"), why="wrapper")
+
+    def test_an_id_less_paste_wrapper_is_an_unknown_form(self):
+        # Real pastes carry an id on both tags; without one the closing tag cannot be
+        # told from a literal one in the pasted text.
+        self.assertNotVerified(self.verify("id-less"), why="wrapper")
+
+    def test_an_id_less_paste_cannot_pass_a_mangled_copy(self):
+        mangled = (
+            self.LITERAL.replace("</pasted_content>", "", 1) + "\n</pasted_content>"
+        )
+        self.assertNotVerified(
+            self.verify("id-less-literal", words=mangled), why="wrapper"
+        )
 
     def test_a_paste_keeps_its_own_text_whole(self):
         self.assertVerified(self.verify("literal-tags", words=self.LITERAL))
@@ -1196,6 +1217,16 @@ class LedgerLocationTest(RefusalAsserts, unittest.TestCase):
             out = None
         return proc.returncode, out, proc.stderr
 
+    def test_a_differently_cased_path_into_the_checkout_is_refused(self):
+        swapped = REPO.swapcase()
+        if not (os.path.exists(swapped) and os.path.samefile(swapped, REPO)):
+            self.skipTest("the file system tells letter cases apart")
+        ledger = os.path.join(swapped, self.NAME)
+        self.assertRefused(
+            self.in_checkout("--ledger", ledger, "record", stdin=json.dumps(MANDATE))
+        )
+        self.assertFalse(os.path.exists(self.inside))
+
     def test_a_ledger_path_inside_the_checkout_is_refused(self):
         mandate = json.dumps(MANDATE)
         for label, ledger in (("absolute", self.inside), ("relative", self.NAME)):
@@ -1273,6 +1304,35 @@ class ProtectedPathTest(RefusalAsserts, unittest.TestCase):
     def test_a_path_with_a_nul_character_is_refused(self):
         event = json.dumps(self.mandate("copy\u0000.txt"))
         self.assertRefused(self.ledger.call("record", stdin=event))
+
+    def test_a_protected_name_in_any_letter_case_is_refused(self):
+        upper = os.path.join(self.tmp.name, ".ENV.synthetic")  # never created
+        self.assertRefused(
+            self.ledger.call("record", stdin=json.dumps(self.mandate(upper)))
+        )
+        self.ledger.record(self.mandate(os.path.join(self.tmp.name, "copy.txt")))
+        mixed = os.path.join(self.tmp.name, ".Env.read")  # never created
+        result = self.ledger.call(
+            "next", "--pr", PR, "--head", CANDIDATE, "--thread", mixed
+        )
+        self.assertRefused(result)
+        self.assertIn("protected", result[1]["error"])
+
+    def test_a_transcript_resolving_to_a_protected_file_is_not_read(self):
+        copy = os.path.join(self.tmp.name, "copy.txt")
+        with open(copy, "w", encoding="utf-8") as f:
+            f.write("synthetic")
+        self.ledger.record(self.mandate(copy))
+        project = os.path.join(self.tmp.name, "projects", "-synthetic-project")
+        os.makedirs(project)
+        target = os.path.join(project, ".env.synthetic")  # never created
+        os.symlink(target, os.path.join(project, synthetic_uuid(0x5E55) + ".jsonl"))
+        code, out, err = self.ledger.call(
+            "verify-mandate", "--transcripts", os.path.join(self.tmp.name, "projects")
+        )
+        self.assertEqual((code, out["verified"]), (1, False), err)
+        self.assertIn("protected", out["why"])
+        self.assertFalse(os.path.exists(target))
 
 
 class AnswerSourceTest(unittest.TestCase):

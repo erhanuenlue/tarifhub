@@ -217,7 +217,8 @@ def path_problem(path, resolve=True):
     names = [os.path.basename(path)]
     if resolve:
         names.append(os.path.basename(os.path.realpath(os.path.expanduser(path))))
-    if any(name.startswith(".env") for name in names):
+    # Lower case: a case-insensitive file system (macOS by default) opens .ENV as .env.
+    if any(name.lower().startswith(".env") for name in names):
         return "it names a protected .env file, which is never read"
     return None
 
@@ -472,13 +473,28 @@ def ledger_path(path):
     problem = path_problem(path)
     if problem:
         raise Refused(f"the ledger path is refused: {problem}")
-    resolved = os.path.realpath(os.path.expanduser(path))
-    if resolved == CHECKOUT or resolved.startswith(CHECKOUT + os.sep):
+    if inside_checkout(os.path.realpath(os.path.expanduser(path))):
         raise Refused(
             "the ledger lives outside the checkout: name a path outside the repository"
             " with --ledger or TARIFHUB_LEAD_LEDGER"
         )
     return os.path.expanduser(path)
+
+
+def inside_checkout(resolved):
+    """True when the resolved path is the checkout or lies inside it.
+
+    Each existing ancestor is compared with the checkout by file identity (samefile), so a
+    differently cased spelling on a case-insensitive file system is caught too.
+    """
+    current = resolved
+    while True:
+        if os.path.exists(current) and os.path.samefile(current, CHECKOUT):
+            return True
+        parent = os.path.dirname(current)
+        if parent == current:
+            return False
+        current = parent
 
 
 def read(path):
@@ -768,12 +784,13 @@ def turn_text(record):
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 CHECKOUT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 # Claude Code wraps a paste as <pasted_content id="..."> ... </pasted_content id="...">: the
-# closing tag carries the opening tag's id (an id-less pair is accepted too). Any other tag
-# that opens a raw turn, or another form of the paste tag, marks injected or unknown input
-# (<hc ...>, <local-command-stdout>, <command-...>, <system-reminder>, <agent-message ...>,
+# closing tag carries the opening tag's id, which is what tells it apart from a literal tag
+# in the pasted text. Any other tag that opens a raw turn, or another form of the paste tag
+# (one without an id included), marks injected or unknown input (<hc ...>,
+# <local-command-stdout>, <command-...>, <system-reminder>, <agent-message ...>,
 # <task-notification> and the like), never typed words. Inside a paste every character,
 # tags included, is the person's own pasted text and stays as it is.
-PASTE_OPEN = re.compile(r'<pasted_content(?: id="([^"<>]*)")?>')
+PASTE_OPEN = re.compile(r'<pasted_content id="([^"<>]+)">')
 LEADING_TAG = re.compile(r"\s*<\s*/?\s*([A-Za-z][\w:.-]*)")
 
 
@@ -827,9 +844,7 @@ def typed_words(turn):
             parts.append(turn[position:])
             return "".join(parts), None
         ident = opening.group(1)
-        closing = (
-            "</pasted_content>" if ident is None else f'</pasted_content id="{ident}">'
-        )
+        closing = f'</pasted_content id="{ident}">'
         end = turn.find(closing, opening.end())
         if end < 0:
             return None, "a paste in the turn has no closing delimiter with its id"
@@ -907,6 +922,11 @@ def verify_mandate(events, transcripts, mandate_key=None):
         return dict(
             result, why=f"{len(paths)} transcripts for the session, not exactly one"
         )
+    problem = path_problem(
+        paths[0]
+    )  # a transcript symlinked to a .env file is not read
+    if problem:
+        return dict(result, why=f"the transcript is not read: {problem}")
     # The whole transcript is read, so that two different records under the named id are
     # seen. Only an unterminated last line, a session still writing, is passed over.
     matches = []
