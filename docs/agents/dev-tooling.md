@@ -38,6 +38,14 @@ decisions and the .env rule are not altered by any of them.
   uses it, and the test asserts that the case got there. It catches mutations of both blocks and
   checks that the nine CI jobs the guard requires are the job ids of `.github/workflows/ci.yml`. The
   same command runs the offline tests of the verifier below.
+- Accepted limits of the guard. Its reads are seconds apart, not one atomic read. A second PR
+  opened from the same head branch after the guard listed the branch's PRs, with a run that lists
+  both PRs, is not seen, and neither is a retarget away from `main` and back between its final
+  read of the timeline and its final read of the PR. Both need a second PR, or a retarget by
+  someone with write access, inside those seconds, and GitHub's strict required checks still bind
+  the head SHA. A fork's PR from a branch of the same name makes the guard refuse, because
+  `gh pr list --head` matches the branch name only and `--state all` keeps a closed PR in the list:
+  it fails closed, and that release needs a branch of another name.
 
 ## Matt Pocock skills (all 39, pinned)
 
