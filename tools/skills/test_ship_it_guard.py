@@ -45,6 +45,7 @@ argv=$#
 for arg in "$@"; do argv="$argv$sep$arg"; done
 case "$1 $2" in
   "pr view") kind=VIEW ;;
+  "pr ready") kind=READY ;;
   "pr merge") kind=MERGE ;;
   api\ */commits/*/check-runs) kind=CHECKS ;;
   *) printf 'stub: unexpected call: gh %s\n' "$*" >&2; exit 99 ;;
@@ -92,7 +93,7 @@ BASE = {
     "INDEPENDENT_REVIEW": "required",
     "VERDICT_SHA": CANDIDATE,
     "VERDICT": "pass",
-    "STUB_HEAD": CANDIDATE + " main",  # the PR lookup prints head and base
+    "STUB_HEAD": CANDIDATE + " main false",  # the PR lookup prints head, base and draft state
     "STUB_RUNS": GREEN,
 }
 SKIPPED = {"INDEPENDENT_REVIEW": "skipped", "VERDICT_SHA": "", "VERDICT": ""}
@@ -114,12 +115,21 @@ CASES = (
         {"STUB_RUNS": GREEN + "lint completed success\n"},
         1,
     ),
-    ("moved head", {"STUB_HEAD": OTHER + " main"}, 0),
-    ("base branch not main", {"STUB_HEAD": CANDIDATE + " release"}, 0),
+    ("a draft PR is marked ready, then merged", {"STUB_HEAD": CANDIDATE + " main true"}, 1),
+    ("moved head", {"STUB_HEAD": OTHER + " main false"}, 0),
+    ("a draft with a moved head is never marked ready", {"STUB_HEAD": OTHER + " main true"}, 0),
+    (
+        "a draft with a failed CI job is never marked ready",
+        {"STUB_HEAD": CANDIDATE + " main true", "STUB_RUNS": NO_SECURITY + "security completed failure\n"},
+        0,
+    ),
+    ("marking the draft ready fails", {"STUB_HEAD": CANDIDATE + " main true", "STUB_READY_FAIL": "1"}, 0),
+    ("draft state neither true nor false", {"STUB_HEAD": CANDIDATE + " main maybe"}, 0),
+    ("base branch not main", {"STUB_HEAD": CANDIDATE + " release false"}, 0),
     ("missing SHA (unset)", {"CANDIDATE_SHA": UNSET}, 0),
     (
         "missing SHA (empty), head also empty",
-        {"CANDIDATE_SHA": "", "SELF_REVIEWED_SHA": "", "VERDICT_SHA": "", "STUB_HEAD": " main"},
+        {"CANDIDATE_SHA": "", "SELF_REVIEWED_SHA": "", "VERDICT_SHA": "", "STUB_HEAD": " main false"},
         0,
     ),
     (
@@ -128,7 +138,7 @@ CASES = (
             "CANDIDATE_SHA": SHORT,
             "SELF_REVIEWED_SHA": SHORT,
             "VERDICT_SHA": SHORT,
-            "STUB_HEAD": SHORT + " main",
+            "STUB_HEAD": SHORT + " main false",
         },
         0,
     ),
@@ -139,7 +149,7 @@ CASES = (
             "CANDIDATE_SHA": UPPER,
             "SELF_REVIEWED_SHA": UPPER,
             "VERDICT_SHA": UPPER,
-            "STUB_HEAD": UPPER + " main",
+            "STUB_HEAD": UPPER + " main false",
             "LC_ALL": "en_US.UTF-8",
         },
         0,
@@ -177,7 +187,7 @@ CASES = (
     ),
     ("every check green while grep is missing", {"PATH": STUB_ONLY}, 0),
     ("check-run lookup fails", {"STUB_API_FAIL": "1"}, 0),
-    ("review skipped, moved head", {**SKIPPED, "STUB_HEAD": OTHER + " main"}, 0),
+    ("review skipped, moved head", {**SKIPPED, "STUB_HEAD": OTHER + " main false"}, 0),
     ("review skipped, failed lookup", {**SKIPPED, "STUB_VIEW_FAIL": "1"}, 0),
     ("review that ran, verdict for another SHA", {"INDEPENDENT_REVIEW": "ran", "VERDICT_SHA": OTHER}, 0),
     ("review that ran, verdict not passing", {"INDEPENDENT_REVIEW": "ran", "VERDICT": "findings"}, 0),
@@ -186,9 +196,16 @@ CASES = (
 
 # (text a broken guard would lack, what replaces it, the case that must then fail)
 MUTATIONS = (
-    ('[ "$pr" = "$sha main" ] || fail', "true || fail", "moved head"),
-    ('[ "$pr" = "$sha main" ] || fail', "true || fail", "base branch not main"),
+    ('"$sha main true"|"$sha main false") ;;', "*) ;;", "moved head"),
+    ('"$sha main true"|"$sha main false") ;;', "*) ;;", "base branch not main"),
     (' --match-head-commit "$sha"', "", "required path, every gate on the candidate"),
+    # Marking ready before the checks, or a PR that is no draft: both show in the ready calls.
+    (
+        'fail "PR $PR_NUMBER could not be read"',
+        'fail "PR $PR_NUMBER could not be read"; gh pr ready "$PR_NUMBER" --repo "$repo"',
+        "a draft with a moved head is never marked ready",
+    ),
+    ('if [ "$pr" = "$sha main true" ]; then', "if true; then", "required path, every gate on the candidate"),
     ('[ "${VERDICT_SHA:-}" = "$sha" ] && ', "", "required verdict for another SHA"),
     ('[ "${VERDICT_SHA:-}" = "$sha" ] && ', "", "review that ran, verdict for another SHA"),
     (
@@ -203,8 +220,8 @@ MUTATIONS = (
     (" --paginate", "", "required path, every gate on the candidate"),
     # One argument split in two keeps "$*" as it was: only the argument vector shows it.
     (
-        """--jq '"\\(.headRefOid) \\(.baseRefName)"'""",
-        """--jq '"\\(.headRefOid)' '\\(.baseRefName)"'""",
+        """--jq '"\\(.headRefOid) \\(.baseRefName) \\(.isDraft)"'""",
+        """--jq '"\\(.headRefOid)' '\\(.baseRefName) \\(.isDraft)"'""",
         "required path, every gate on the candidate",
     ),
 )
@@ -236,9 +253,11 @@ def stub_env(case: dict) -> dict[str, str]:
     head = case.get("STUB_HEAD") or ""
     return {
         "STUB_ARGV_VIEW": argv(
-            "pr", "view", pr, "--repo", SLUG, "--json", "headRefOid,baseRefName",
-            "--jq", r'"\(.headRefOid) \(.baseRefName)"',
+            "pr", "view", pr, "--repo", SLUG, "--json", "headRefOid,baseRefName,isDraft",
+            "--jq", r'"\(.headRefOid) \(.baseRefName) \(.isDraft)"',
         ),
+        "STUB_ARGV_READY": argv("pr", "ready", pr, "--repo", SLUG),
+        "STUB_FAIL_READY": case.get("STUB_READY_FAIL") or "",
         "STUB_OUT_VIEW": head + "\n" if head else "",
         "STUB_FAIL_VIEW": case.get("STUB_VIEW_FAIL") or "",
         "STUB_ARGV_CHECKS": argv(
@@ -313,8 +332,20 @@ class MergeGuardTest(unittest.TestCase):
             found.append(f"{len(merges)} merge calls, expected {expected}: {err.strip()}")
         if "stub: unexpected" in err:  # a call the guard should not make, or not in this form
             found.append(f"the stub refused a call: {err.strip()}")
+        # A draft is marked ready once, after the CI checks and right before the merge; a PR that
+        # is no draft, or one a check refuses, never is.
+        case = {**BASE, **changes}
+        draft = str(case.get("STUB_HEAD") or "").endswith(" main true")
+        readies = [n for n, call in enumerate(calls) if call.startswith("pr ready ")]
+        attempt = bool(case.get("STUB_READY_FAIL"))
+        if len(readies) != (1 if draft and (expected or attempt) else 0):
+            found.append(f"ready calls {[calls[n] for n in readies]} for a case with draft={draft}")
+        elif readies and expected:
+            reads = [n for n, call in enumerate(calls) if "/check-runs" in call]
+            if not reads or readies[0] < reads[-1] or calls[readies[0] + 1 :][:1] != merges[:1]:
+                found.append(f"the draft was marked ready out of order: {calls}")
         if expected:
-            sha = {**BASE, **changes}["CANDIDATE_SHA"]
+            sha = case["CANDIDATE_SHA"]
             want = f"pr merge 74 --repo {SLUG} --squash --delete-branch --match-head-commit {sha}"
             if merges != [want]:
                 found.append(f"merge calls {merges}, expected [{want!r}]")

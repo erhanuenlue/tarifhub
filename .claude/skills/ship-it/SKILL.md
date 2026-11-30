@@ -21,7 +21,7 @@ Every gate below names one **candidate**: a commit, never a working tree, given 
 5. **CI on the candidate.** `gh pr checks <number> --watch`; the determinism-boundary step must show in the CI log. CI covers the candidate only when every check run of that commit (`gh api repos/erhanuenlue/tarifhub/commits/$CANDIDATE_SHA/check-runs`) completed with success and each of the nine jobs of `.github/workflows/ci.yml` is among those completed successes: a failed, cancelled, skipped or pending run, a missing job, or none at all, does not.
 6. **Independent review: required, ran or skipped.** Record `INDEPENDENT_REVIEW=required` when Erhan requires the review, or when it applies (a value-path, security-sensitive or wide-reaching change, or a second model family adds value) and he has not explicitly waived it in this session. Otherwise the review is optional: record `INDEPENDENT_REVIEW=ran` when one runs anyway, or `INDEPENDENT_REVIEW=skipped` when none runs. A skip is a record made on purpose, never the absence of one: a review that ran without a recorded verdict is no skip, and the guard refuses it. Use the commands in `.claude/agents/codex-reviewer.md`, one run at a time, on the candidate as pushed: in a new folder with no earlier review output beside it, fetch only `main` and the candidate (`git init`, `git remote add origin https://github.com/erhanuenlue/tarifhub.git`, `git fetch --depth 1 origin <candidate>`, `git checkout --detach <candidate>`, then `git fetch --depth 1 origin main:refs/heads/main`: detach first, because Git refuses to fetch into the branch a new repository has checked out), so that the branch's earlier commit messages stay out, and check that `git rev-parse HEAD` prints the candidate and `git status --porcelain --untracked-files=all` prints nothing. Run the brief form with `-c features.memories=false` added, so that Codex's memory of earlier sessions stays out; the brief names `git diff main HEAD` with both SHAs, gives no earlier verdict, transcript or finding, and lists any read-only material placed beside the clone (a pinned dependency's files, check results the read-only sandbox cannot produce). Record the model and effort the run reports, its session, its final verdict and the reviewed SHA. A run counts only when it reports `gpt-6.2-sol` at `max`, completes its review, and read no earlier session or review material (check the commands in its log). Only a counted run on the candidate whose findings are all resolved or dispositioned by Erhan gives `VERDICT_SHA=$CANDIDATE_SHA` and `VERDICT=pass`; a review that ran although it was optional (`ran`) needs the same passing verdict before a merge.
 7. **Act on findings together.** Before editing, assess every new finding against the outcome from step 1: for each, the supported scenario it affects, the observable consequence and the evidence (a test, a reproduction, the source). Fix the genuine blockers in one batch, test-first where behaviour changes; the fix is a new candidate (step 2). A fix that would widen the supported use case or harden beyond it is a scope decision: name it and get Erhan's decision before implementing it. The disposition of a finding is his. No mandatory gate is dropped to close a finding.
-8. **Merge, only when Erhan asked for it**, and only through the guard below. First mark the PR ready (`gh pr ready <number>`) and re-check, immediately before, the merge conditions of the AGENTS.md Git convention that the guard does not read: a clean tree, the candidate current with `main` (`git fetch origin +refs/heads/main:refs/remotes/origin/main`, then `git merge-base --is-ancestor origin/main $CANDIDATE_SHA`), no freeze-line path, every finding resolved or dispositioned by Erhan. Then run the guard as one Bash command: assign `PR_NUMBER`, `CANDIDATE_SHA`, `SELF_REVIEWED_SHA`, `INDEPENDENT_REVIEW`, `VERDICT_SHA` and `VERDICT` from the records of steps 2 to 6 (an empty value for a record that does not exist), followed by this block unchanged:
+8. **Merge, only when Erhan asked for it**, and only through the guard below, which also marks a draft PR ready, and only after its checks of the PR and the candidate. Do not mark it ready yourself. Re-check, immediately before, the merge conditions of the AGENTS.md Git convention that the guard does not read: a clean tree, the candidate current with `main` (`git fetch origin +refs/heads/main:refs/remotes/origin/main`, then `git merge-base --is-ancestor origin/main $CANDIDATE_SHA`), no freeze-line path, every finding resolved or dispositioned by Erhan. Then run the guard as one Bash command: assign `PR_NUMBER`, `CANDIDATE_SHA`, `SELF_REVIEWED_SHA`, `INDEPENDENT_REVIEW`, `VERDICT_SHA` and `VERDICT` from the records of steps 2 to 6 (an empty value for a record that does not exist), followed by this block unchanged:
 
    ```bash
    (
@@ -39,9 +39,12 @@ Every gate below names one **candidate**: a commit, never a working tree, given 
                   fail "a review recorded as skipped has a verdict" ;;
        *) fail "INDEPENDENT_REVIEW is not required, ran or skipped" ;;
      esac
-     pr=$(gh pr view "$PR_NUMBER" --repo "$repo" --json headRefOid,baseRefName \
-       --jq '"\(.headRefOid) \(.baseRefName)"') || fail "PR $PR_NUMBER could not be read"
-     [ "$pr" = "$sha main" ] || fail "PR $PR_NUMBER has head and base '${pr:-unknown}', not '$sha main'"
+     pr=$(gh pr view "$PR_NUMBER" --repo "$repo" --json headRefOid,baseRefName,isDraft \
+       --jq '"\(.headRefOid) \(.baseRefName) \(.isDraft)"') || fail "PR $PR_NUMBER could not be read"
+     case $pr in
+       "$sha main true"|"$sha main false") ;;
+       *) fail "PR $PR_NUMBER has head, base and draft state '${pr:-unknown}', not '$sha main'" ;;
+     esac
      runs=$(gh api "repos/$repo/commits/$sha/check-runs" --paginate \
        --jq '.check_runs[] | "\(.name) \(.status) \(.conclusion)"') || fail "the check runs of $sha could not be read"
      [ -n "$runs" ] || fail "no check run on $sha"
@@ -53,6 +56,9 @@ Every gate below names one **candidate**: a commit, never a working tree, given 
        printf '%s\n' "$runs" | grep -qx "$job completed success" ||
          fail "CI job $job has no completed success on $sha"
      done
+     if [ "$pr" = "$sha main true" ]; then
+       gh pr ready "$PR_NUMBER" --repo "$repo" || fail "PR $PR_NUMBER could not be marked ready"
+     fi
      gh pr merge "$PR_NUMBER" --repo "$repo" --squash --delete-branch --match-head-commit "$sha"
    )
    ```
