@@ -234,9 +234,11 @@ Container logs: 0 occurrences of either password in `tarifhub-db`, `tarifhub-ing
 
 ## 5. Loopback only, per port
 
-Each published port was probed with a TCP connect (`nc -z -G 3`) on `127.0.0.1` and on `<en0>`.
-First a control, to show that the check tells the two bindings apart: a throwaway HTTP server on
-an empty directory, bound once to `0.0.0.0` and once to `127.0.0.1`.
+Each port that was brought up in this run was probed with a TCP connect (`nc -z -G 3`) on
+`127.0.0.1` and on `<en0>`; the coverage summary at the end of this section says which ports were
+probed live (here or in section 11) and which only statically. First a control, to show that the
+check tells the two bindings apart: a throwaway HTTP server on an empty directory, bound once to
+`0.0.0.0` and once to `127.0.0.1`.
 
 | Port | Listener | `127.0.0.1` | `<en0>` |
 |---|---|---|---|
@@ -258,8 +260,31 @@ Over HTTP the same split: `127.0.0.1` answered 200 on 8000, 8001 and 13000, whil
 (`curl: (7)` on 8000 and 8001); clients that resolve `localhost` fall back to `127.0.0.1`
 (`curl http://localhost:8001/health` and `http://localhost:13000/` answered 200, and psycopg
 reached Postgres through `localhost:5432` at `127.0.0.1`). Ports 3000, 3001, 3002 and 8090 (the
-root `apps` profile and the console's shipped port) were not brought up; their binding is the
-static one in section 1.
+root `apps` profile and the console's shipped port) were not brought up in this run; 3001, 3002
+and 8090 were probed live later (section 11), and 3000 never was.
+
+Coverage summary, per published port (static: `docker compose config` shows `host_ip`
+`127.0.0.1`, section 1; live: `127.0.0.1` connects and `<en0>` refuses):
+
+| File | Service | Host port | Static | Live |
+|---|---|---|---|---|
+| `docker-compose.yml` | `db` | 5432 | yes | yes (sections 5, 11) |
+| `docker-compose.yml` | `minio` | 9000, 9001 | yes | yes (sections 5, 11) |
+| `docker-compose.yml` | `serving` | 8000 | yes | yes (sections 5, 11) |
+| `docker-compose.yml` | `intelligence` | 8070 | yes | yes (sections 5, 11) |
+| `docker-compose.yml` | `mcp` | 8090 | yes | yes (section 11) |
+| `docker-compose.yml` | `kassenflow` | 3001 | yes | yes (section 11) |
+| `docker-compose.yml` | `meldepilot` | 3002 | yes | yes (section 11) |
+| `docker-compose.yml` | `tarifguard` | 3000 | yes | no |
+| `deploy/docker-compose.yml` | `db` | 5432 | yes | yes (section 5) |
+| `deploy/docker-compose.yml` | `ingestion` | 8000 | yes | yes (section 5) |
+| `deploy/docker-compose.yml` | `serving` | 8001 | yes | yes (section 5) |
+| `deploy/docker-compose.yml` | `tarifguard` | 3000 | yes | no; the same container was probed on `127.0.0.1:13000` through a scratch overlay (section 5) |
+| `deploy/docker-compose.yml` | `minio` (`objects`) | 9000, 9001 | yes | yes (section 11) |
+| verification overlay | `db`, `ingestion`, `serving` | 55432, 18000, 18001 | yes | yes (sections 5, 8, 11) |
+
+Host port 3000 was held by an unrelated process during every run, so neither file's console
+port was probed live on 3000; its binding is verified statically only.
 
 ## 6. Root file: default stack and services profile
 
@@ -353,8 +378,21 @@ $ docker compose "${V[@]}" --profile app --profile batch down -v --remove-orphan
   left over: containers=[] volumes=[] networks=[]
 ```
 
-The Postgres storage was tmpfs (no volume). The four skips are a case that needs a Linux file
-system (both engines) and the SQLite legs of two pgvector-only tests; no Postgres leg was skipped.
+The Postgres storage was tmpfs (no volume). Correction (recounted on 2026-11-30 from the same
+JUnit files plus an offline JUnit run of each suite): the `postgres-parameterised cases run` figure
+above counted every test whose name contains `postgres` and that was not skipped, which mixes in
+offline tests and leaves out a skipped Postgres case. Counted as the cases that exist only with
+`TARIFHUB_PG_TEST_URL` set plus those that skip without it:
+
+| Suite | Tests (skipped) | Postgres cases collected | run | skipped |
+|---|---|---|---|---|
+| ingestion | 482 (2) | 142: 139 `[postgres]` legs and the 3 Postgres-only audit round-trip cases | 141 | 1 |
+| serving | 151 (2) | 24 `[postgres]` legs | 24 | 0 |
+
+One Postgres case was skipped: the Postgres leg of
+`test_two_files_whose_names_differ_only_in_normalisation_are_refused`, together with its SQLite
+leg, because it needs a file system that does not fold Unicode normalisation (Linux; macOS folds
+it). Serving's two skips are the SQLite legs of two pgvector-only tests. No case failed.
 
 ## 9. Teardown, findings and limitations
 
@@ -381,6 +419,11 @@ Findings and limitations, stated plainly:
    machine and not from the internet.
 5. Container-to-host access was measured on Docker Desktop for Mac only; Linux Docker Engine was
    not measured.
+6. The loopback-only result was measured on Docker Engine 29.9.3 only. Docker's documentation
+   states that engines before 28.0.0 let hosts on the same network segment reach ports published
+   to localhost
+   ([publishing ports](https://docs.docker.com/engine/network/port-publishing/#publishing-ports)),
+   so the isolation needs Engine 28.0.0 or later; older engines were not tested.
 
 ## 10. Follow-up: the batch's database per mode
 
@@ -427,3 +470,104 @@ $ docker compose "${V[@]}" --profile app --profile batch down -v --remove-orphan
 The batch reached the db through the URL the e5 overlay builds from the parts and wrote 1024-dim
 vectors; the db log held 0 occurrences of either password. Docker created the missing, empty bind
 source `data/raw/bag/al` for the overlay's read-only mount; it was removed afterwards.
+
+## 11. Follow-up: review fixes and the remaining live port probes
+
+An independent review of the change led to these Compose fixes:
+
+- the db healthcheck quotes its names and probes `127.0.0.1` over TCP, because the image's
+  init-time server listens on its Unix socket only;
+- under the e5 overlay the batch depends on a healthy db;
+- the db container refuses a Postgres user, password or database outside `A-Z`, `a-z`, `0-9`,
+  `_` (they go unescaped into the connection URLs), before Postgres starts;
+- the root file's app and intelligence containers reach serving and TarifIQ inside the project
+  (`http://serving:8000`, `http://intelligence:8070`) unless `TARIFHUB_COMPOSE_SERVING_URL` or
+  `TARIFHUB_COMPOSE_TARIFIQ_URL` points them at a host-run service.
+
+They were checked between 2026-11-29 23:58 and 2026-11-30 00:08 UTC with fresh throwaway passwords
+and the same rules as above (own project names, an empty `--env-file`, nothing of other projects
+touched, port 3000 never used). The blocks in this section are condensed from the raw logs further
+than above: repeated lines are merged and `docker compose ps` columns reduced.
+
+Rendered with `docker compose config`:
+
+```text
+## root file and deploy file: db healthcheck
+  db healthcheck: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+## deploy + e5 (with or without the verification overlay), --profile batch
+  ingestion-batch depends_on: {"db": "service_healthy"}
+## deploy only, --profile batch (SQLite batch)
+  ingestion-batch depends_on: {}
+## root file, --profile services --profile apps
+  intelligence, tarifguard, mcp, kassenflow, meldepilot: SERVING_BASE_URL "http://serving:8000"
+  kassenflow, meldepilot: TARIFIQ_BASE_URL "http://intelligence:8070"
+## root file, --profile apps with TARIFHUB_COMPOSE_SERVING_URL=http://host.docker.internal:8000
+  tarifguard, mcp, kassenflow, meldepilot: SERVING_BASE_URL "http://host.docker.internal:8000"
+## root file with a host SERVING_BASE_URL=http://localhost:8000 exported
+  every client: SERVING_BASE_URL "http://serving:8000" (the host value does not reach them)
+```
+
+Name check and TCP healthcheck, live on the verification stack (deploy file) and the root file;
+the invalid values are deliberate probe strings, not credentials:
+
+```text
+## valid values (default names, fresh hex password): verify overlay db
+ Container tarifhub-verify-db Healthy
+  stored healthcheck: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U \"${POSTGRES_USER}\" -d \"${POSTGRES_DB}\""]
+## invalid TARIFHUB_PG_USER (a hyphen), TARIFHUB_PG_PASSWORD (an at sign), TARIFHUB_PG_DB (a question mark): verify overlay db
+  each: up exit=1: container tarifhub-verify-db exited (64)
+  log: TARIFHUB_PG_USER, TARIFHUB_PG_PASSWORD and TARIFHUB_PG_DB may contain only A-Z, a-z, 0-9 and _ (they go unescaped into connection URLs)
+## invalid TARIFHUB_PG_DB (a space) on the root file
+  up exit=1: container tarifhub-db exited (64), same log line
+```
+
+The root file with the `services` and `apps` profiles, every service except `tarifguard`, on the
+throwaway project `tarifhub-smoke75c` (images built for the run and removed by name afterwards). A
+first attempt probed from inside `intelligence` before serving's uvicorn listened (serving has no
+healthcheck in this file, so `up --wait` returns once it runs) and got a refused connection; the
+run was repeated with a wait for `/health` before the in-container checks:
+
+```text
+$ docker compose -p tarifhub-smoke75c --env-file <empty> -f docker-compose.yml --profile services --profile apps up -d --no-build --wait db minio serving intelligence mcp kassenflow meldepilot
+up exit=0 after 7 s
+tarifhub-db             pgvector/pgvector:pg16           "/bin/sh -c 'for v i…"   Up 6 seconds (healthy)   127.0.0.1:5432->5432/tcp
+tarifhub-intelligence   tarifhub-smoke75c-intelligence   "uvicorn tarifiq.mai…"   Up 6 seconds             127.0.0.1:8070->8070/tcp
+tarifhub-kassenflow     tarifhub-smoke75c-kassenflow     "docker-entrypoint.s…"   Up 5 seconds             127.0.0.1:3001->3001/tcp
+tarifhub-mcp            tarifhub-smoke75c-mcp            "tarifhub-mcp"           Up 5 seconds             127.0.0.1:8090->8090/tcp
+tarifhub-meldepilot     tarifhub-smoke75c-meldepilot     "docker-entrypoint.s…"   Up 6 seconds             127.0.0.1:3002->3002/tcp
+tarifhub-minio          minio/minio:latest               "/usr/bin/docker-ent…"   Up 6 seconds (healthy)   127.0.0.1:9000-9001->9000-9001/tcp
+tarifhub-serving        tarifhub-smoke75c-serving        "uvicorn tarifhub_se…"   Up Less than a second    127.0.0.1:8000->8000/tcp
+
+## each client's configured SERVING_BASE_URL (and TARIFIQ_BASE_URL), fetched from inside it
+  tarifhub-intelligence SERVING_BASE_URL=http://serving:8000 -> HTTP 200 {"status":"ok"}
+  tarifhub-mcp SERVING_BASE_URL=http://serving:8000 -> HTTP 200 {"status":"ok"}
+  tarifhub-kassenflow SERVING_BASE_URL=http://serving:8000 -> {"status":"ok"}
+  tarifhub-kassenflow TARIFIQ_BASE_URL=http://intelligence:8070 -> {"status":"ok","service":"tarifiq","version":"0.1.0"}
+  tarifhub-meldepilot SERVING_BASE_URL=http://serving:8000 -> {"status":"ok"}
+  tarifhub-meldepilot TARIFIQ_BASE_URL=http://intelligence:8070 -> {"status":"ok","service":"tarifiq","version":"0.1.0"}
+
+## HTTP over 127.0.0.1
+  :8000/health 200, :8070/health 200, :3001/ 200, :3002/ 200, :9000/minio/health/live 200, :9001/ 200
+  :8090/mcp 406 (MCP streamable HTTP refuses a plain GET without a session; the server answers)
+```
+
+| Port | Listener | `127.0.0.1` | `<en0>` |
+|---|---|---|---|
+| 5432 | root `db` | connects | Connection refused |
+| 9000, 9001 | root `minio` | connects | Connection refused |
+| 8000 | root `serving` | connects | Connection refused |
+| 8070 | root `intelligence` | connects | Connection refused |
+| 8090 | root `mcp` | connects | Connection refused |
+| 3001 | root `kassenflow` | connects | Connection refused |
+| 3002 | root `meldepilot` | connects | Connection refused |
+| 9000, 9001 | deploy `minio` (`objects` profile, project `tarifhub-smoke75d`) | connects | Connection refused |
+| 55432 | verification overlay `db` | connects | Connection refused |
+| 18000 | verification overlay `ingestion` | connects | Connection refused |
+| 18001 | verification overlay `serving` | connects | Connection refused |
+
+The verification overlay's `ingestion` and `serving` ran from the images already present
+(`tarifhub-verify-ingestion` and `tarifhub-verify-serving`, built 2026-10-27, not rebuilt; the
+probe tests the port binding, not the image contents) and answered `/health` with 200 on 18000 and
+18001. Every container log held 0 occurrences of either password. Each project was removed with
+`down -v --remove-orphans`; afterwards no container, volume or network of these projects remained,
+no listener was left on their ports, and the unrelated containers on the machine kept running.
