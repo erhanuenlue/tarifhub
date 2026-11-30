@@ -40,9 +40,12 @@ Event kinds; every key is derived from the event, so a replay cannot add a secon
   review_ended    key "review_ended:<sha>#<attempt>"; exit, the run's exit status. Closes a
                   claim whose run ended without a counted review: failed, killed, or
                   reporting another model or effort
-  review          key "review:<sha>:<model>:<effort>"; verdict "pass" or "findings" (a
-                  failed run is a review_ended, never a review). Only model gpt-6.2-sol at
-                  effort max counts, and another run never blocks it
+  review          key "review:<sha>:<model>:<effort>"; a completed run only: exit 0, its
+                  final result (final) and verdict "pass" or "findings". A failed, killed or
+                  unfinished run is a review_ended, never a review, so it neither passes
+                  the gate nor takes the key. Only model gpt-6.2-sol at effort max counts,
+                  and another run never blocks it. No review once every claim of the commit
+                  has ended, and no review_ended once its counted review is recorded
   card            key = the Inbox idempotency_key "<mandate key>:pr<N>:<sha>"; inbox_thread
                   (the Inbox thread id), message_id and questions
                   {question key: {answer label: action}}
@@ -51,10 +54,11 @@ Event kinds; every key is derived from the event, so a replay cannot add a secon
   note            any key; free bookkeeping that next never reads
 
 A SHA in an event or in --head is exactly 40 lowercase hex characters; anything else is
-refused. Every ledger line must be an event that record would accept: a torn line (a crash
-during an append) is refused by its number, and the tool never rewrites the ledger, so the
-damaged line is moved aside by hand. A moved PR head leaves every card of the old commit
-stale.
+refused. Every ledger line must be an event that record would have appended at its place:
+a torn line (a crash during an append), a duplicate or an impossible transition (a
+review_ended without its claim, a claim out of turn, a closure without its mandate) is
+refused by its number, and the tool never rewrites the ledger, so the damaged line is moved
+aside by hand. A moved PR head leaves every card of the old commit stale.
 """
 
 import argparse
@@ -100,10 +104,17 @@ def load(path):
 
     A write torn by a crash leaves a last line that is not a complete JSON object. Every
     command then refuses with that line's number; the tool never rewrites the ledger, so the
-    damaged line is moved aside by hand.
+    damaged line is moved aside by hand. A line that record would not have appended at its
+    place (see History) is refused the same way.
     """
+    return load_history(path)[0]
+
+
+def load_history(path):
+    """(events, History) of the ledger; see load."""
+    history = History()
     if not os.path.exists(path):
-        return []
+        return [], history
     events = []
     with open(path, "rb") as f:
         for number, raw in enumerate(f, 1):
@@ -134,8 +145,16 @@ def load(path):
                     f"line {number} of the ledger is not a valid event: {error}",
                     line=number,
                 ) from None
+            problem = history.problem(event)
+            if problem is not None:
+                raise Refused(
+                    f"line {number} of the ledger cannot follow the lines before it:"
+                    f" {problem[0]}",
+                    line=number,
+                )
+            history.apply(event)
             events.append(event)
-    return events
+    return events, history
 
 
 def ends_without_newline(path):
@@ -225,6 +244,20 @@ def event_key(event):
                 "a review's verdict is pass or findings;"
                 " a failed or dead run is closed with review_ended"
             )
+        # A review is a completed run: exit status 0 and its final result. A run that failed,
+        # was killed or stopped before its final result is closed with review_ended instead,
+        # so it can neither pass the review gate nor take the review's key.
+        status, final = event.get("exit"), event.get("final")
+        if isinstance(status, bool) or not isinstance(status, int) or status != 0:
+            raise Refused(
+                "a review records a completed run with exit 0;"
+                " a failed or unfinished run is closed with review_ended"
+            )
+        if not (isinstance(final, str) and final.strip()):
+            raise Refused(
+                "a review names its final result (final);"
+                " a run without one is closed with review_ended"
+            )
         key = f"review:{sha}:{model}:{effort}"
     elif kind in ("review_started", "review_ended"):
         attempt = event.get("attempt")
@@ -274,19 +307,80 @@ def review_runs(events, sha):
     return counted, open_claims, 1 + max((c["attempt"] for c in claims), default=0)
 
 
-def refusal_to_claim(events, event):
-    """Why a review_started cannot be recorded now, or None; refuses an attempt out of turn."""
-    counted, open_claims, attempt = review_runs(events, event["sha"])
-    if counted is not None:
-        return "a counted review of this commit is already recorded"
-    if open_claims:
-        return (
-            f"review attempt {open_claims[-1]['attempt']} of this commit is still open:"
-            " wait for it, or close it with review_ended"
-        )
-    if event["attempt"] != attempt:
-        raise Refused(f"the next review attempt for this commit is {attempt}")
-    return None
+def is_counted(event):
+    return all(event.get(name) == value for name, value in COUNTED.items())
+
+
+class History:
+    """A ledger's keys, mandates and review claims, built event by event.
+
+    record and load share it, so every ledger line must be an event that record would have
+    appended at that point: a damaged, hand-edited or partly restored ledger with an
+    impossible transition is refused at the offending line.
+    """
+
+    def __init__(self):
+        self.keys = set()
+        self.mandates = set()
+        self.counted = set()  # commits with a counted review
+        self.claims = {}  # sha -> {attempt: still open}
+
+    def problem(self, event):
+        """(why, hard) when the event cannot follow this history, else None.
+
+        A hard problem is a refusal. A soft one, a key or a claim already taken, makes record
+        answer "recorded": false. load refuses both.
+        """
+        kind, sha = event["kind"], event.get("sha")
+        claims = self.claims.get(sha, {})
+        if event["key"] in self.keys:
+            return "already recorded", False
+        if kind == "mandate_closed" and event["mandate"] not in self.mandates:
+            return "mandate_closed names a mandate key that is not recorded", True
+        if kind == "review_started":
+            if sha in self.counted:
+                return "a counted review of this commit is already recorded", False
+            still_open = [attempt for attempt, open_ in claims.items() if open_]
+            if still_open:
+                why = (
+                    f"review attempt {still_open[-1]} of this commit is still open:"
+                    " wait for it, or close it with review_ended"
+                )
+                return why, False
+            expected = 1 + max(claims, default=0)
+            if event["attempt"] != expected:
+                return f"the next review attempt for this commit is {expected}", True
+        if kind == "review_ended":
+            if event["attempt"] not in claims:
+                why = (
+                    "review_ended closes a recorded review_started of the same attempt"
+                )
+                return why, True
+            if sha in self.counted:
+                why = (
+                    "a counted review of this commit is recorded,"
+                    " so no run of it ended without one"
+                )
+                return why, True
+        if kind == "review" and claims and not any(claims.values()):
+            why = (
+                "every review claim of this commit has ended:"
+                " claim a new attempt before recording a review"
+            )
+            return why, True
+        return None
+
+    def apply(self, event):
+        kind, sha = event["kind"], event.get("sha")
+        self.keys.add(event["key"])
+        if kind == "mandate":
+            self.mandates.add(event["key"])
+        elif kind == "review_started":
+            self.claims.setdefault(sha, {})[event["attempt"]] = True
+        elif kind == "review_ended":
+            self.claims[sha][event["attempt"]] = False
+        elif kind == "review" and is_counted(event):
+            self.counted.add(sha)
 
 
 @contextmanager
@@ -310,23 +404,13 @@ def record(path, event):
     """Appends the event unless its key is recorded; check and append hold the exclusive lock."""
     event = dict(event, key=event_key(event))
     with ledger_lock(path, exclusive=True):
-        events = load(path)
-        if any(e["key"] == event["key"] for e in events):
-            return {"recorded": False, "key": event["key"], "why": "already recorded"}
-        if event["kind"] == "review_started":
-            why = refusal_to_claim(events, event)
-            if why:
-                return {"recorded": False, "key": event["key"], "why": why}
-        if event["kind"] == "review_ended" and not find(
-            events, "review_started", sha=event["sha"], attempt=event["attempt"]
-        ):
-            raise Refused(
-                "review_ended closes a recorded review_started of the same attempt"
-            )
-        if event["kind"] == "mandate_closed" and not any(
-            e["kind"] == "mandate" and e["key"] == event["mandate"] for e in events
-        ):
-            raise Refused("mandate_closed names a mandate key that is not recorded")
+        _, history = load_history(path)
+        problem = history.problem(event)
+        if problem is not None:
+            why, hard = problem
+            if hard:
+                raise Refused(why)
+            return {"recorded": False, "key": event["key"], "why": why}
         data = json.dumps(event, sort_keys=True).encode("utf-8") + b"\n"
         if ends_without_newline(path):  # never glue two events onto one line
             data = b"\n" + data

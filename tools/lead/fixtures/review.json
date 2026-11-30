@@ -2,6 +2,7 @@
  "cli": "synthetic-cli 0.0.0",
  "effort": "max",
  "exit": 0,
+ "final": "reviews/c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00/1/final.md",
  "finished": "2026-01-01T01:00:00Z",
  "kind": "review",
  "log": "reviews/c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00/review.log",

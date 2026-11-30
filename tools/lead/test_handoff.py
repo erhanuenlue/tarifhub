@@ -739,6 +739,138 @@ class ReviewRunTest(RefusalAsserts, unittest.TestCase):
         self.assertEqual(self.step()["next"], "run_review")
 
 
+def keyed(event):
+    """A hand-written ledger line: the event with the key record would derive for it."""
+    kind, sha = event["kind"], event.get("sha")
+    if kind in ("review_started", "review_ended"):
+        key = f"{kind}:{sha}#{event['attempt']}"
+    elif kind == "review":
+        key = f"review:{sha}:{event['model']}:{event['effort']}"
+    elif kind == "mandate_closed":
+        key = "mandate_closed:" + event["mandate"]
+    else:
+        key = event["key"]
+    return dict(event, key=key)
+
+
+def write_lines(path, events):
+    """Appends lines as a damaged, hand-edited or partly restored ledger would hold them."""
+    with open(path, "a", encoding="utf-8") as f:
+        f.writelines(json.dumps(event, sort_keys=True) + "\n" for event in events)
+
+
+def without(event, name):
+    event = dict(event)
+    event.pop(name, None)
+    return event
+
+
+class ReviewGateTest(RefusalAsserts, unittest.TestCase):
+    """A review is a completed run, exit status 0 and its final result, or no review at all."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(MANDATE)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def record_refused(self, event):
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(event)))
+
+    def test_a_run_without_exit_status_zero_is_never_a_review(self):
+        for review in (dict(REVIEW, verdict="pass"), dict(NOT_COUNTED, verdict="pass")):
+            variants = [without(review, "exit")] + [
+                dict(review, exit=value)
+                for value in (None, "0", 0.0, True, False, 137, 1, -9)
+            ]
+            for event in variants:
+                label = repr(event.get("exit", "missing"))
+                with self.subTest(model=review["model"], exit=label):
+                    self.record_refused(event)
+        self.assertEqual(self.ledger.kinds(), ["mandate"])
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "run_review")
+
+    def test_a_run_without_its_final_result_is_never_a_review(self):
+        for review in (dict(REVIEW, verdict="pass"), dict(NOT_COUNTED, verdict="pass")):
+            variants = [without(review, "final")] + [
+                dict(review, final=value) for value in (None, "", "   ", 7)
+            ]
+            for event in variants:
+                label = repr(event.get("final", "missing"))
+                with self.subTest(model=review["model"], final=label):
+                    self.record_refused(event)
+        self.assertEqual(self.ledger.kinds(), ["mandate"])
+
+    def test_a_refused_run_leaves_the_review_key_free(self):
+        self.ledger.call(
+            "record", stdin=json.dumps(dict(REVIEW, verdict="pass", exit=137))
+        )
+        self.assertTrue(self.ledger.record(REVIEW)["recorded"])
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "resolve_findings")
+
+    def test_a_failed_run_written_into_the_ledger_is_refused_by_line(self):
+        write_lines(self.ledger.path, [keyed(dict(REVIEW, verdict="pass", exit=137))])
+        self.assertRefused(
+            self.ledger.call("next", "--pr", PR, "--head", CANDIDATE), line=2
+        )
+
+    def test_no_review_for_a_commit_whose_claims_all_ended(self):
+        self.ledger.record(started(1))
+        self.ledger.record(ended(1, 137))
+        self.record_refused(REVIEW)
+        self.assertEqual(self.ledger.next(CANDIDATE)["attempt"], 2)
+
+    def test_no_review_ended_after_the_counted_review(self):
+        self.ledger.record(started(1))
+        self.ledger.record(REVIEW)
+        self.record_refused(ended(1, 0))
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "resolve_findings")
+
+
+class LedgerHistoryTest(RefusalAsserts, unittest.TestCase):
+    """load applies the rules record applies: an impossible transition is refused by line."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(MANDATE)  # line 1
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def assertRefusedAt(self, events, line):
+        write_lines(self.ledger.path, [keyed(event) for event in events])
+        self.assertRefused(
+            self.ledger.call("next", "--pr", PR, "--head", CANDIDATE), line=line
+        )
+
+    def test_review_ended_without_its_claim(self):
+        self.assertRefusedAt([ended(1, 1)], line=2)
+
+    def test_a_claim_out_of_turn(self):
+        self.assertRefusedAt([started(2)], line=2)
+
+    def test_a_second_claim_while_one_is_open(self):
+        self.assertRefusedAt([started(1), started(2)], line=3)
+
+    def test_a_claim_after_the_counted_review(self):
+        self.assertRefusedAt([REVIEW, started(1)], line=3)
+
+    def test_a_review_after_every_claim_ended(self):
+        self.assertRefusedAt([started(1), ended(1, 1), REVIEW], line=4)
+
+    def test_review_ended_after_the_counted_review(self):
+        self.assertRefusedAt([started(1), REVIEW, ended(1, 0)], line=4)
+
+    def test_a_closure_without_its_mandate(self):
+        self.assertRefusedAt([closure("mandate:unknown")], line=2)
+
+    def test_the_same_event_twice(self):
+        self.assertRefusedAt([started(1), started(1)], line=3)
+
+
 def spawn(ledger_path, *args):
     """Starts handoff.py with its stdin still open: it waits there until release()."""
     return subprocess.Popen(
