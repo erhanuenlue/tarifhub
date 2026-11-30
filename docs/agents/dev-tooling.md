@@ -138,10 +138,11 @@ decisions and the .env rule are not altered by any of them.
     absolute recorded working directory that is this checkout. Its text blocks must be intact.
     A paste wrapper is taken out only with the closing tag that carries its id, and the pasted
     text stays as it is. The transcript must hold the named message once (or only identical
-    repeats). No path the tool opens may name a `.env*` file, as given or resolved.
+    repeats). No path the tool opens (the stored copy, the transcript, an Inbox read file, the
+    ledger) may name a `.env*` file in any letter case, as given or resolved.
 - **Limits that remain** (the first six were found by the 2026-11-29 evaluation of the tool's
-  first version, an unmerged branch, or by the independent review of this version; the rest
-  follow from this version's own design):
+  first version, an unmerged branch, or by the independent review of this version; the last
+  four follow from this version's own design):
   - Not a security boundary: the ledger, the stored copy and the transcripts are writable by the
     same OS user, so `verify-mandate` catches drift and honest mistakes, nothing more.
   - A message that arrives as a queued command while the lead is busy is not a turn the check
@@ -157,21 +158,21 @@ decisions and the .env rule are not altered by any of them.
     It cannot see a head that moved while Erhan considered a step: re-reading the head and the
     thread after his confirmation, and asking again when either changed, is the resume
     procedure's duty, not something the tool enforces.
+  - A new mandate for the same PR gets its own card for a head that already has one under the
+    old mandate, and reviews are looked up by SHA only, whatever the mandate.
   - The shape of a full Inbox read (the card among `thread.messages`, `sent_reply_id` on every
     question) comes from a recorded read. The summary shape, the `other` answer and the
     `superseded` and `closed` states come from the review's description and were not observed
     in a real read.
-  - A new mandate for the same PR gets its own card for a head that already has one under the
-    old mandate.
   - A torn ledger line (a crash during an append) stops every command until it is moved aside by
     hand.
   - The lock follows symlinks, not hard links: two hard-linked names of one ledger take two
     locks.
   - `verify-mandate` binds to the checkout it runs from: the turn's recorded working directory
     must be that checkout's root, so a turn typed in another checkout, or while the session sat
-    in a subdirectory, does not verify. It recognizes Claude Code's current paste wrapper
-    (`<pasted_content id="...">`, closed by a tag that carries the same id; an id-less pair is
-    accepted too).
+    in a subdirectory, does not verify. It recognizes only Claude Code's current paste wrapper
+    (`<pasted_content id="...">`, closed by a tag that carries the same id); any other form,
+    one without an id included, is refused.
 - **Evidence:**
   - SIMULATED: in the evaluation's restart trials of the first version, a scripted lead was killed
     once at a random moment in each of 120 trials. Of the 70 kills that landed mid-flow, 31
