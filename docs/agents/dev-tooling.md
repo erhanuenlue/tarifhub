@@ -208,15 +208,17 @@ ingestion PostgreSQL legs need network.
   (else `TEMP`, else `TMP`) names, resolved through its links with Python's strict
   `os.path.realpath` (Python's own lookup collapses a `..` first, which after a link names another
   folder). A name with a missing folder before `..` is refused. A name with a regular file before
-  `..` is not: the resolution steps past the file to its folder although the file system itself
+  `..` depends on the Python version: 3.13 (3.13.12 here) refuses it too, while 3.12's strict
+  resolution (3.12.13 here) steps past the file to its folder although the file system itself
   refuses to follow that name, so the run then uses that folder (an accepted limit). The stderr
   capture, the private model copy and `pull`'s empty `HF_HOME` are made there (`pull`'s staging
   folder is made in the model directory), with no fallback to another folder.
   Without any of these variables it is the folder Python chooses, where Python may first write and
   remove a small probe file to check that it is writable. So a parse needs a writable temporary
   directory. With `TMPDIR`, `TEMP` or `TMP` set, a run is refused without one. With none of them
-  set and no folder Python can write, Python's own lookup fails, and the run stops with a
-  traceback (exit 1), not a refusal (an accepted limit). A run is also refused when file
+  set and no folder Python can write, Python's own lookup fails: a parse then stops with a
+  traceback (exit 1), not a refusal, and `pull` refuses with a message that names the package
+  folder, not the temporary directory (accepted limits). A run is also refused when file
   descriptor 2 cannot be redirected to the capture file or put back. Descriptor 2 then still leads
   into that file, so the tool passes what liteparse wrote there on to the stderr the run started
   with, and Python's stderr (when it wrote to descriptor 2) writes there from then on: that refusal
