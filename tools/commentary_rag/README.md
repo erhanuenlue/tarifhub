@@ -97,6 +97,29 @@ every cell's cost, and one run per cell establishes no repeatable cost differenc
 On E1, C alone covered both required claims. One run per cell, six cases, one reviewer: an
 observation on this set, not an accuracy figure.
 
+**Phase 4, live repetition 1 and blinded review (run and ratings 2026-11-29):** one authorised
+invocation of `run_comparison.py run --design phase4` on the 19 frozen cases with the code of
+`main` at `09821ec`, 600 s per cell (public record
+[`results/2026-11-29-phase4-r1-comparison.json`](results/2026-11-29-phase4-r1-comparison.json),
+books [`results/phase4-ledger.jsonl`](results/phase4-ledger.jsonl)). 19 of 19 cases and 57 of 57
+cells answered; 76 calls (B 19, C 30, D 27), each settled from usage within its reservation;
+USD 11.77676 calculated of the USD 40 limit, nothing outstanding. Codex pre-rated the blinded
+packet (neutral IDs, verbatim answers, the frozen parts and the cited passages; no key, no results
+by condition), Erhan checked and confirmed every line, and the ratings were fixed by SHA-256 before
+the key was opened. B, C and D each solved 18 of 19 cases; T3 is the only
+assessable decision threshold that distinguished C from D. T1, T2, T3 and T5 are met, T4 and R1
+are not assessable in this run, R2 is met: the primary outcome is not established, reported as
+exploratory, and the frozen reference outcome keeps the fixed top 10 as the default for a
+single-call answer. That is the study's recommendation; the one-question runner
+(`run_question.py`, below) now follows it as its default condition, `fixed10`, while the Phase 2
+pipeline (`run_generation.py`, Generation above) still sends the top 5, as ADR-025 specifies.
+Erhan closed
+Phase 4 for this case set on
+2026-11-29: ADR-027 stays proposed, and no further runs or budget go to D. Aggregates only; the
+rating tallies, the search-measure counts and the case-level results stay local. Details under
+"Phase 4" below and in
+[arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation).
+
 ## Files
 
 - `corpus.py`: manifest, hash-verified bytes, `pdftotext` on stdin, page-bounded passages. Each
@@ -168,13 +191,13 @@ observation on this set, not an accuracy figure.
   `record` (IDs, ranks, scores, hashes, counts, outcome) and a `local` part with the raw
   arguments and error text; the tool result carries passage text and stays local too. Only the
   agent loop below calls it: in the tests against a mocked provider, and live for the one search
-  of the D1 run (2026-11-20) and the one search of each of the comparison's six agent cells
-  (2026-11-21).
+  of the D1 run (2026-11-20), the one search of each of the comparison's six agent cells
+  (2026-11-21) and at most one search per C and D cell of Phase 4 repetition 1 (2026-11-29).
 - `test_evidence_search.py`: offline tests of the search on a synthetic two-edition corpus with
   hand-worked rankings, the real retriever and a stand-in e5 embedder.
 - `evidence_agent.py`: the evidence-seeking agent's loop for one question, tested offline and run
-  live in two invocations (**live provider contract verified only in part**, by the D1 run and
-  the comparison above; its callers are `run_question.py` and `run_comparison.py`). `run_case(task, *, client, retriever,
+  live in three invocations (**live provider contract verified only in part**, by the D1 run, the
+  Phase 3 comparison and Phase 4 repetition 1 above; its callers are `run_question.py` and `run_comparison.py`). `run_case(task, *, client, retriever,
   passages, clock, budget_s, spending, condition="agent")` runs one question under one condition
   of `CONDITIONS` (fixed in code, chosen by name): `fixed5` and `fixed10` send the Phase 2
   request itself with at most 5 or 10 passages, once, without any tool, admitted at one call's
@@ -222,14 +245,16 @@ observation on this set, not an accuracy figure.
   ledgers and artifact folders; two tests read byte copies of the recorded Phase 2 ledger, one
   of them altered, and one reads byte copies of both recorded ledgers, pinning the active ledger
   as the comparison left it (53 lines) and its first five lines as they stood before it.
-- `run_question.py`: the one-question runner of the agent (below, "One question with the
-  evidence-seeking agent"): `prepare` (offline: input checks, verified corpus, fresh top 5) and
-  `run` (the live step: one `run_case` call, local and public outputs, exit codes).
-- `test_run_question.py`: offline tests of the runner's command over a tiny real corpus
-  (generated PDFs through the real corpus builder), the real retriever, the real loop and the
-  real `anthropic` client on a mocked HTTP transport with a fake key; only the e5 model and the
-  provider's HTTP side are stand-ins. Every test checks that the repository's `results/`,
-  `local/` and ledgers stay byte-identical.
+- `run_question.py`: the one-question runner (below, "One question with the evidence-seeking
+  agent"), under `fixed10` by default or the agent with `--condition agent`: `prepare` (offline:
+  input checks, verified corpus, the fresh top 10 or top 5) and `run` (the live step: one
+  `run_case` call, local and public outputs, exit codes).
+- `test_run_question.py`: offline tests of the runner's command over two tiny real corpora
+  (generated PDFs through the real corpus builder; the second has more than ten passages in the
+  editions a question selects and an unselected edition that would otherwise lead), the real
+  retriever, the real loop and the real `anthropic` client on a mocked HTTP transport with a
+  fake key; only the e5 model and the provider's HTTP side are stand-ins. Every test checks that
+  the repository's `results/`, `local/` and ledgers stay byte-identical.
 - `run_comparison.py`: the Phase 3 comparison (below, "Comparing the three conditions"): `plan`
   (offline: matrix, order, bounds, admission headroom and labelled estimates from the books read
   without the lock) and `run` (one ranking per case, then A, B and C through `run_case`).
@@ -312,6 +337,12 @@ observation on this set, not an accuracy figure.
   the public summary of the blinded review by case and condition (method, unblinding checks,
   limitations, every rating count, retrieval figures, what the agent's searches added, paired
   verdicts, costs and the books; no neutral ID, note, question, answer or passage text).
+- [`results/phase4-ledger.jsonl`](results/phase4-ledger.jsonl) (Phase 4's books: the pin with its
+  limit and time budget, then repetition 1's 76 reservations and 76 usage settlements) and
+  [`results/2026-11-29-phase4-r1-comparison.json`](results/2026-11-29-phase4-r1-comparison.json)
+  (repetition 1's public record: provenance, questions by SHA-256, per cell its statuses, calls,
+  usage, costs and search and coverage codes and counts; no question, passage ID, answer, query or
+  provider text), each as the runner wrote it on 2026-11-29.
 - `local/` (git-ignored): contexts with passage text (`2026-11-14-contexts.json`), raw requests
   and responses and the run result (`2026-11-15-generation/`), the human-review sheet as generated
   (`2026-11-15-review-sheet.md`, ratings empty, kept unchanged), Erhan's approved review
@@ -467,21 +498,30 @@ metric of the recorded run, which did not exercise this code (its contexts pass 
 
 ## One question with the evidence-seeking agent
 
-`run_question.py` runs the agent of ADR-026 on exactly one question. Both steps take the
-question, a stable case ID, an explicit edition selection and a finite time budget, and check
-their form before anything is loaded (a case ID and a tag are plain names, editions are distinct
-`YYYY-MM-DD` dates, the time budget is a finite number of seconds above 0); that the corpus has
-each edition is checked once it is built. They refuse outputs an earlier run left under the
-same tag, build the hash-verified corpus with
+`run_question.py` runs exactly one question under one condition of `evidence_agent.CONDITIONS`,
+chosen with `--condition` by the comparison's names: `fixed10`, the default, sends the question's
+top 10 once, as one generation request without any tool (B below); `agent` runs the agent of
+ADR-026 from the top 5 (C). Both steps take the question, a stable case ID, an explicit edition
+selection, a finite time budget and the condition, and check their form before anything is
+loaded (a case ID and a tag are plain names, editions are distinct `YYYY-MM-DD` dates, the time
+budget is a finite number of seconds above 0, the condition is `fixed10` or `agent`); that the
+corpus has each edition is checked once it is built. Before the key or the model is touched,
+they refuse outputs an earlier run left under the same tag and condition, a frozen Phase 4 case
+(by its ID or its question) and a case whose cells in the books recorded no question (both
+below). They build the hash-verified corpus with
 the cached e5 model (the runner forces Hugging Face offline mode: a missing model or package or
 the 16-dimensional stub is refused, nothing is downloaded), refuse a question longer than the
 model's 512-token input instead of truncating it, and rank the question afresh: hybrid, the
-selected editions only, top 5, as in the Phase 2 pilot. Only the question, its case ID, its
-editions and those passages reach the agent; no dev case, gold evidence, rubric or expected
-answer is read. The agent's own searches use the same corpus and retriever.
+selected editions only, the top 10 under `fixed10` or the top 5 under `agent` (the Phase 2
+pilot's initial context). `fixed10` needs all ten: a selection holding fewer passages is refused
+(exit 3) once ranked, before anything is counted or booked, so the cell stays free for a
+selection that holds ten. Only the question, its case ID, its editions and those passages reach
+the run; no dev case, gold evidence, rubric or expected answer is read. The agent's own searches
+use the same corpus and retriever.
 
-Offline preparation (no key, no client, nothing sent, nothing written, no ledger created; it
-prints the initial passages by ID and score and the paths a run would write):
+Offline preparation under the default `fixed10` (no key, no client, nothing sent, nothing
+written, no ledger created; it prints the top 10 by ID and score and the paths a run would
+write):
 
 ```bash
 HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
@@ -502,33 +542,73 @@ HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-ven
   --edition <YYYY-MM-DD> --time-budget-s <seconds> --question "<question>" [--tag <date>]
 ```
 
-`run` calls `evidence_agent.run_case` exactly once; that call may send up to three generation
-requests (each token-counted first), all accounted in `results/phase3-ledger.jsonl` under the
-aggregate USD 100 limit with the books, prices, settings, search bounds and SDK retries (off)
-fixed in code; the runner has no option for any of them. The case ID, under the condition
-`agent`, is the identity in the books (the comparison's C for the same case ID is the same cell):
-a case already in the active ledger as the agent's is refused whatever `--tag` says, and nothing is
-retried or renamed automatically. The time budget starts when the agent starts (after the corpus
-and the model are loaded) and is cooperative: a request already sent is not interrupted.
+The agent instead of `fixed10`: add `--condition agent` to both steps; it prepares and starts
+from the top 5. The live step, again only when a live run is explicitly authorised:
 
-Outputs, written only when the agent reserved at least one call or may have (a reservation whose
-ledger write failed, reported as uncertain accounting); otherwise nothing of the case is in the
-books, nothing is written, and the case can be run again:
+```bash
+HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --env-file .env \
+  python tools/commentary_rag/run_question.py run --condition agent --case-id <ID> \
+  --edition <YYYY-MM-DD> --time-budget-s <seconds> --question "<question>" [--tag <date>]
+```
 
-- `local/<tag>-question-<case>/` (git-ignored): `requests/` and `responses/` (each call's raw
-  request and response, saved by the agent), `answer.json` (an accepted answer) and
-  `result.json` (question, editions, statuses, answer, `CaseResult.record` and
-  `CaseResult.local`: requests, responses, search arguments, errors).
-- `results/<tag>-question-<case>.json`: provenance (question by SHA-256, settings, prompt and
-  schema hashes, corpus and tool-file hashes, the books, git head), the initial ranking by ID,
-  score and hash, named keys of `CaseResult.record` (codes, counts, IDs, hashes, usage, amounts),
-  answer metadata (status, claim and missing-evidence counts, cited IDs, answer hash) and the
-  statuses. No question, answer, passage, search or error text.
+`run` calls `evidence_agent.run_case` exactly once, under the condition. Under `fixed10` that
+call sends one generation request (token-counted first) with the prepared 10 passages, in their
+order, and no tool, so nothing is searched; under `agent` it may send up to three. Every request
+is accounted in `results/phase3-ledger.jsonl` under the aggregate USD 100 limit with the books,
+prices, settings, search bounds and SDK retries (off) fixed in code; the runner has no option for
+any of them. The case ID and the condition are the identity in the books (the comparison's B and
+C for the same case ID are the same cells): a cell already in the active ledger is refused
+whatever `--tag` says, a case ID can run once under each condition, a case booked before with
+another question or editions is refused under either condition (`case_redefined`), and nothing is
+retried or renamed automatically. A case whose cells in the books recorded no question is refused
+as unverifiable under either condition before the key or the model is touched: Phase 2's
+requests in the historical ledger (D1 to D6, U1 and U2, ADR-025's fixed top 5) and the cells
+booked before conditions existed (the D1 run) recorded none, so the books could not tell whether
+a new cell asks the same question (`run_comparison.py` refuses a case whose active cells recorded
+none the same way). A frozen Phase 4 case, by its ID or its question,
+is refused there too: only `run_comparison.py --design phase4` books it, in Phase 4's own books.
+The time budget starts when `run_case` starts (after the corpus and the model are loaded)
+and is cooperative: a request already sent is not interrupted.
+
+Outputs, written only when the run reserved at least one call or may have (a reservation whose
+ledger write failed, reported as uncertain accounting); otherwise the cell has no output and no
+reservation, and it can be run again. That is not the same as nothing written: `prepare` and the
+runner's own refusals write nothing at all, but a `run` that reaches its first provider token
+count on a new active ledger has already written the ledger's first line, the baseline pin, and
+that line stays when the cell is then refused (a count over the input cap, say); it reserves
+nothing. A `run` refused inside `run_case` before that point (another invocation holding the
+books' lock, say) may not have written it.
+
+Known limits, accepted on 2026-11-30 after the independent review: the historical Phase 2 ledger
+is checked against its pinned SHA-256 and then read again for its case IDs, so a file removed
+between those two reads in one invocation lets a Phase 2 case ID through to the books as a new
+cell (one accounted call); a verified edition whose PDF yields no passages ends with a traceback
+instead of exit 3, with nothing sent or written; and a tag and a case ID that both contain
+`-question-` can name the same `fixed10` output as another tag and case, so a second such run
+is refused, while two run at the same time (not supported) could share one output folder.
+The agent's outputs keep the names they
+had before conditions; `fixed10` appends `+fixed10`, and as no tag or case ID may hold a `+`
+(`evidence_agent.CASE_ID`), no agent cell, whatever its case ID, can name a fixed10 output (an
+existing output is still refused, never overwritten):
+
+- `local/<tag>-question-<case>+fixed10/` (`fixed10`) or `local/<tag>-question-<case>/`
+  (`agent`), git-ignored: `requests/` and `responses/` (each call's raw request and response,
+  saved by `run_case`), `answer.json` (an accepted answer) and `result.json` (question,
+  condition, editions, statuses, answer, `CaseResult.record` and `CaseResult.local`: requests,
+  responses, search arguments, errors).
+- `results/<tag>-question-<case>+fixed10.json` (`fixed10`) or
+  `results/<tag>-question-<case>.json` (`agent`): provenance (the condition, question by SHA-256,
+  settings with the condition's calls, search tool and prompt hash, schema hash, corpus and
+  tool-file hashes, the books, git head), the initial ranking by ID, score and hash, named keys
+  of `CaseResult.record` (codes, counts, IDs, hashes, usage, amounts), answer metadata (status,
+  claim and missing-evidence counts, cited IDs, answer hash) and the statuses. No question,
+  answer, passage, search or error text.
 
 Each output is written on its own: a write that fails leaves the others and the request and
 response artifacts in place, and nothing is sent again to repair a report. The command prints
-the execution status (the agent's outcome and detail), the answer status (`answered`,
-`partial`, `insufficient_evidence` or none) and the accounting status (`priced`,
+the condition, the execution status (`run_case`'s outcome and detail), the answer status
+(`answered`, `partial`, `insufficient_evidence` or none) and the accounting status (`priced`,
 `above_reservation`, `uncertain`, `nothing_reserved`, with every call's reservation, cost, basis
 and flag) separately. A schema-valid answer that cites only supplied passages is a checked
 answer, not a correct one: its claims need human review against the cited passages.
@@ -538,7 +618,7 @@ answer, not a correct one: its claims need human review against the cited passag
 | 7 | persistence: the agent or the runner could not write the ledger or an output |
 | 5 | spending stop: a call cost more than its reservation; an answer is still kept locally |
 | 6 | accounting uncertain: a sent call could not be priced (its reservation stays committed, as for every timeout and error response) or its settlement is not confirmed |
-| 3 | refused: by the runner before any provider work (existing outputs, no key, model, package or corpus unavailable) or by the agent's books (lock, case already run, damaged or changed books, admission, input over the cap) |
+| 3 | refused: by the runner before any provider work (existing outputs, a frozen Phase 4 case, a case whose booked cells recorded no question, books that cannot be read, no key, model, package or corpus unavailable, fewer than ten passages for `fixed10`) or by the agent's books (lock, cell already run, case asked another question or editions, damaged or changed books, admission, input over the cap) |
 | 4 | not answered: invalid answer, cut-off generation, protocol or provider error, deadline |
 | 0 | a structurally accepted answer or abstention (`answered`, `partial` or `insufficient_evidence`), persisted, every call priced within its reservation; it does not establish answer quality |
 | 2 | invalid input, nothing counted or sent: the arguments are checked before anything loads; an edition the corpus lacks and a question over the model's input are found once the corpus and the model are loaded |
@@ -717,7 +797,7 @@ keeps the outputs of the cells before it; estimates count only cells whose every
 from usage. They do not show real model behaviour, real token counts or costs, or which condition
 answers better.
 
-## Phase 4: the coverage decision (condition D), frozen and offline
+## Phase 4: the coverage decision (condition D), frozen, then run live once
 
 Variant 1 of Phase 4 extends the agent ([ADR-027](../../docs/adr/027-coverage-decision.md),
 proposed; [evidence](../../docs/evidence/2026-11-25-phase4-coverage-decision-offline.md)). D (`coverage`) is C with an explicit coverage decision: in the
@@ -883,6 +963,36 @@ while a Phase 3 invocation loaded, a Phase 4 invocation under its tag was refuse
 invocation, interrupted before its first cell, gave its claim back); a replay failure in C of one
 case and in D of another each stopped the run with the cell recorded as run, its search kept, and
 two restarts completed the repetition with no call sent twice ([evidence](../../docs/evidence/2026-11-26-phase4-repetition-books-offline.md#8-the-fixes-of-2026-11-27)).
+
+**Live repetition 1 (2026-11-29), on Erhan's authorisation (cap USD 40):** before it ran, the code
+was `main` at `09821ec` with a clean tree, every file and source-document hash of the freeze record
+held (among them the runner input, the private cases, both rubrics, the condition contract and both
+commentary PDFs; its code hashes describe the code at the freeze, `8aacf99`, not the run's
+`09821ec`), the Phase 2 and 3 books matched the freeze, no
+Phase 4 ledger or run folder existed, and the offline `plan` showed 57 cells and USD 40 of
+headroom. From the repository root, with the key from the root `.env` through uv and the workspace
+header off as in the earlier live runs (the machine was kept awake with `caffeinate`):
+
+```bash
+HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  env ANTHROPIC_WORKSPACE_ID= uv run --project services/ingestion --frozen --offline \
+  --extra ai --extra dev --env-file .env \
+  python tools/commentary_rag/run_comparison.py run --design phase4 \
+  --cases tools/commentary_rag/local/2026-11-25-phase4-freeze/runner/cases.json \
+  --time-budget-s 600 --tag 2026-11-29-phase4-r1
+```
+
+One invocation ran all 57 cells in the frozen order, exit 0, in 65 min 18 s (the comparison
+runner's recorded interval, `started_at` 12:25:46 to `finished_at` 13:31:04 UTC in the public record): every case admitted in
+turn, 76 calls each counted, reserved, sent and settled from usage within its reservation, every
+one returned by `claude-opus-5-5`; USD 11.77676 committed, nothing retained, released or open; no
+cell aborted; every C and D cell made at most two calls and one search, and all 27 of D's coverage
+checks passed. The scorer found the repetition complete with no trace anomaly. Both outputs are
+committed (`676c7d3`), so the ledger in Git is the source to restore a lost working copy from. The
+blinded review and its outcome are summarised at the top of this README and in
+[arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation);
+the review packet, the blinding key, the ratings and the case-level scoring stay local. No further
+Phase 4 run is authorised.
 
 ## Tracing one synthetic run in a local Phoenix
 

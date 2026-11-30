@@ -4,14 +4,15 @@ Read by `lead-engineer` and any worker that touches course deliverables. It reco
 course a piece of work belongs to, what counts as this course's contribution, and what the
 remaining delivery requires. The current milestone is issue
 [#62](https://github.com/erhanuenlue/tarifhub/issues/62) (Phase 4: variant 2 assessed through data feasibility, variant 1,
-the agent extension, the working direction since 2026-11-24); the
+the agent extension, the working direction since 2026-11-24, run live once and closed as exploratory
+for its case set on 2026-11-29); the
 earlier milestone [#60](https://github.com/erhanuenlue/tarifhub/issues/60) is closed.
 
 ## Two courses, one repository
 
 | | Earlier: CAS AI-Assisted Software Engineering | Current: CAS AI Engineering (DS-C-AI001, HS 2026/27) |
 |---|---|---|
-| Status | submitted 3 July 2026 | interim reports 1 to 3 written; Phase 4 open |
+| Status | submitted 3 July 2026 | interim reports 1 to 3 written; Phase 4 variant 1 run live once and closed as exploratory for its case set (2026-11-29) |
 | Reference point | baseline commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` | squash commits on `main` after the baseline |
 | Requirement set | historical: `docs/criterion-map.md`, `tools/cas_check.py` | the course's Moodle pages (see Delivery requirements) |
 
@@ -56,12 +57,19 @@ new capability and its measured result.
   limitation unchanged; next decision in issue #62).
 - Phase 4, variant 1: the agent's explicit coverage decision (condition D, ADR-027, proposed),
   its evaluation frozen on 2026-11-25 before the code, built and tested offline and dry-run with a
-  simulated provider, not run live ([evidence](../evidence/2026-11-25-phase4-coverage-decision-offline.md)).
+  simulated provider ([evidence](../evidence/2026-11-25-phase4-coverage-decision-offline.md)).
   On 2026-11-26, before any live result, analysis amendment A1 was recorded and the books of one
   exploratory repetition were decided (ADR-028: USD 40, admission case by case), built offline and
   rehearsed with a simulated provider ([evidence](../evidence/2026-11-26-phase4-repetition-books-offline.md)).
+  That one live repetition ran on 2026-11-29 (19 of 19 cases, 57 cells, 76 calls, USD 11.77676
+  booked; ledger and public record in #77, `676c7d3`) and was rated blinded: B, C and D each solved
+  18 of 19 cases, and the primary outcome is not established, reported as exploratory
+  ([§10](../arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation)). Erhan closed
+  Phase 4 for this case set as exploratory on 2026-11-29: the fixed top 10 is retained as the single-call default of the reference outcome (the one-question runner now defaults to `fixed10`; the Phase 2 pipeline still sends the top 5),
+  ADR-027 stays Proposed, and no further runs or budget go to D.
 - Books: USD 7.060552 committed of the USD 100 aggregate limit for Phases 2 and 3; Phase 4's own
-  books (USD 40, ADR-028) hold nothing yet.
+  books (USD 40, ADR-028) hold USD 11.77676 from repetition 1, every call settled from usage, nothing
+  outstanding.
 
 ## Phase 4 options
 
