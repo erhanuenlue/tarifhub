@@ -32,7 +32,7 @@ are named by content; their commits are in the history of PR #82 (branch commits
 |---|---|---|
 | A, first | Every port on `127.0.0.1`, credentials from the five variables; the db healthcheck unquoted and over the Unix socket; the batch still accepting a whole `INGEST_BATCH_DB_URL` from the host; the root apps defaulting to `http://host.docker.internal:8000` | 1 to 9 (2026-11-29, 22:36 to 22:55) |
 | B | A, with the batch's database fixed per mode: SQLite in the base file, Postgres built from the parts under the e5 overlay | 10 (23:13 to 23:17) |
-| C, final | B, with the review fixes: the quoted TCP healthcheck, the name check before Postgres starts, the in-project serving and TarifIQ URLs of the root apps, and the e5 batch's own dependency on a healthy db | 11 (2026-11-29 23:58 to 2026-11-30 00:10); 12, the repeat of sections 2 to 5 for the deploy `app` stack (2026-11-30, 00:18 to 00:24) |
+| C, final | B, with the review fixes: the quoted TCP healthcheck, the name check before Postgres starts, the in-project serving and TarifIQ URLs of the root apps, and the e5 batch's own dependency on a healthy db | 11 (2026-11-29 23:58 to 2026-11-30 00:10); 12, the repeat of sections 2 to 5 for the deploy `app` stack (2026-11-30, 00:18 to 00:24); 13, both consoles on the shipped port 3000 (00:31 to 00:33) |
 
 Version C is the one this page ships with. Read the earlier sections accordingly:
 
@@ -46,8 +46,10 @@ Version C is the one this page ships with. Read the earlier sections accordingly
 - The static checks of section 1 were repeated on version C (2026-11-30, 00:09 to 00:10): the
   unset passwords stop all six cases with the message, all 41 published port entries render with
   `host_ip` `127.0.0.1`, and no old literal or password default remains (not reprinted).
-- The live port probes were repeated on version C for the root file (every port but 3000), the
-  deploy file's MinIO and the verification overlay (section 11). The deploy `app` stack (ingestion
+- On version C, section 11 repeated the live probes of the root file's 5432, 9000, 9001, 8000 and
+  8070 and of the verification overlay's 55432, and probed live for the first time the root
+  file's 8090, 3001 and 3002, the deploy file's MinIO (9000, 9001) and the verification overlay's
+  18000 and 18001, which no earlier section had brought up. The deploy `app` stack (ingestion
   on 8000, serving on 8001, the console on 13000) was repeated on version C in section 12: its
   health checks, the console page and reads, the review round trip through the console with the
   read-back of the new version from ingestion and serving, and its port probes (sections 2 to 5),
@@ -268,7 +270,7 @@ Container logs: 0 occurrences of either password in `tarifhub-db`, `tarifhub-ing
 
 Each port that was brought up in this run was probed with a TCP connect (`nc -z -G 3`) on
 `127.0.0.1` and on `<en0>`; the coverage summary at the end of this section says which ports were
-probed live (here or in section 11) and which only statically. First a control, to show that the
+probed live (here or in sections 11 to 13) and which only statically. First a control, to show that the
 check tells the two bindings apart: a throwaway HTTP server on an empty directory, bound once to
 `0.0.0.0` and once to `127.0.0.1`.
 
@@ -307,17 +309,18 @@ Coverage summary, per published port (static: `docker compose config` shows `hos
 | `docker-compose.yml` | `mcp` | 8090 | yes | yes (section 11) |
 | `docker-compose.yml` | `kassenflow` | 3001 | yes | yes (section 11) |
 | `docker-compose.yml` | `meldepilot` | 3002 | yes | yes (section 11) |
-| `docker-compose.yml` | `tarifguard` | 3000 | yes | no |
+| `docker-compose.yml` | `tarifguard` | 3000 | yes | yes (section 13) |
 | `deploy/docker-compose.yml` | `db` | 5432 | yes | yes (sections 5, 12) |
 | `deploy/docker-compose.yml` | `ingestion` | 8000 | yes | yes (sections 5, 12) |
 | `deploy/docker-compose.yml` | `serving` | 8001 | yes | yes (sections 5, 12) |
-| `deploy/docker-compose.yml` | `tarifguard` | 3000 | yes | no; the same container was probed on `127.0.0.1:13000` through a scratch overlay (sections 5, 12) |
+| `deploy/docker-compose.yml` | `tarifguard` | 3000 | yes | yes (section 13); before that, the same container was probed on `127.0.0.1:13000` through a scratch overlay (sections 5, 12) |
 | `deploy/docker-compose.yml` | `minio` (`objects`) | 9000, 9001 | yes | yes (section 11) |
 | verification overlay | `db`, `ingestion`, `serving` | 55432, 18000, 18001 | yes | yes (sections 5, 8, 11) |
 
-Host port 3000 was held by an unrelated process during the runs of sections 2 to 11; during the
-repeat in section 12 it was free but left alone, since that process could return at any moment.
-So neither file's console port was probed live on 3000; its binding is verified statically only.
+Host port 3000 was held by an unrelated process during the runs of sections 2 to 11, and during
+the repeat in section 12 it was free but left alone. Section 13 then probed both consoles live on
+their shipped `127.0.0.1:3000` while the port stayed free, so every published port of both files
+has now been probed live.
 
 ## 6. Root file: default stack and services profile
 
@@ -440,7 +443,8 @@ the smoke (project-prefixed tags) were then removed by name.
 Findings and limitations, stated plainly:
 
 1. The console ran on `127.0.0.1:13000`, not 3000, because port 3000 was taken by an unrelated
-   process. The shipped `127.0.0.1:3000:3000` binding is verified statically (section 1), not live.
+   process. In this run the shipped `127.0.0.1:3000:3000` binding was verified statically
+   (section 1) only; section 13 later probed it live.
 2. `POST /ingest/sample` answered 404 in the deploy image: the image copies the sample data to
    `/app/sample-data`, but the app looks under the installed package
    (`/opt/venv/lib/python3.12/sample-data/input`) unless `TARIFHUB_SAMPLE_DIR` is set, which
@@ -581,8 +585,13 @@ tarifhub-serving        tarifhub-smoke75c-serving        "uvicorn tarifhub_se…
 
 ## HTTP over 127.0.0.1
   :8000/health 200, :8070/health 200, :3001/ 200, :3002/ 200, :9000/minio/health/live 200, :9001/ 200
-  :8090/mcp 406 (MCP streamable HTTP refuses a plain GET without a session; the server answers)
+  :8090/mcp 406 (Accept header without text/event-stream; see below)
 ```
+
+The MCP server's 406 comes from the `Accept` header: for a GET, the locked MCP SDK (`mcp` 1.30.0,
+`mcp/server/streamable_http.py`) answers 406 ("Client must accept text/event-stream") when
+`Accept` lacks `text/event-stream`, before it looks at any session header. The response shows that
+the listener on 8090 answered, not that a session was rejected.
 
 | Port | Listener | `127.0.0.1` | `<en0>` |
 |---|---|---|---|
@@ -710,3 +719,54 @@ Over HTTP, `127.0.0.1` answered 200 on 8000, 8001 and 13000, while `<en0>` gave
 HTTP 5xx lines. `down -v --remove-orphans` removed the four containers, the network and the volume;
 afterwards no container, volume or network of the project remained, the three images built for the
 run were removed by name, and the unrelated containers on the machine kept running.
+
+## 13. Both consoles on the shipped port 3000
+
+Host port 3000 stayed free after section 12, so on 2026-11-30 between 00:31 and 00:33 UTC both
+consoles were probed live on their shipped binding `127.0.0.1:3000`. Each stack was started only
+after a last check, immediately before `up`, that nothing listened on 3000 (otherwise the run
+would have been skipped), and torn down straight after its probes. Fresh throwaway passwords, an
+empty `--env-file` and throwaway projects as before; the deploy stack used the e5 overlay and a
+scratch overlay that sets only the ingestion image tag (no port override); the root stack used the
+`services` and `apps` profiles with only `db`, `serving` and `tarifguard` started. While a stack
+ran, the only listener on 3000 was Docker Desktop's port proxy on `127.0.0.1:3000`; after each
+teardown nothing listened there. Blocks are condensed as in section 11.
+
+```text
+## deploy file (project tarifhub-smoke75), port 3000 free at 00:31:30
+$ docker compose -p tarifhub-smoke75 --env-file <empty> -f deploy/docker-compose.yml -f deploy/docker-compose.e5.yml -f <tag-only scratch overlay> --profile app up -d --no-build --wait
+up exit=0 after 17 s
+tarifhub-db Up 17 seconds (healthy) 127.0.0.1:5432->5432/tcp
+tarifhub-ingestion Up 11 seconds (healthy) 127.0.0.1:8000->8000/tcp
+tarifhub-serving Up 11 seconds (healthy) 127.0.0.1:8001->8000/tcp
+tarifhub-tarifguard Up 5 seconds (healthy) 127.0.0.1:3000->3000/tcp
+$ curl -s http://127.0.0.1:3000/
+  HTTP 200, 14961 bytes
+  <title>TarifGuard Console</title>
+$ curl -s 'http://127.0.0.1:3000/api/tariffs?limit=5'   -> HTTP 200
+
+## root file (project tarifhub-smoke75c), port 3000 free at 00:31:59
+$ docker compose -p tarifhub-smoke75c --env-file <empty> -f docker-compose.yml --profile services --profile apps up -d --no-build --wait db serving tarifguard
+up exit=0 after 7 s
+tarifhub-db Up 7 seconds (healthy) 127.0.0.1:5432->5432/tcp
+tarifhub-serving Up 1 second 127.0.0.1:8000->8000/tcp
+tarifhub-tarifguard Up 7 seconds 127.0.0.1:3000->3000/tcp
+  console SERVING_BASE_URL inside the container: http://serving:8000
+$ curl -s http://127.0.0.1:3000/
+  HTTP 200, 14961 bytes
+  <title>TarifGuard Console</title>
+$ curl -s 'http://127.0.0.1:3000/api/tariffs?limit=5'   (proxied to http://serving:8000; schema-empty db)
+[]  -> HTTP 200
+```
+
+| Port | Listener | `127.0.0.1` | `<en0>` |
+|---|---|---|---|
+| 3000 | deploy `tarifguard`, shipped binding | connects | Connection refused |
+| 3000 | root `tarifguard`, shipped binding | connects | Connection refused |
+
+In both runs `<en0>:3000` gave `curl: (7) ... Couldn't connect to server` over HTTP, and `[::1]:3000`
+did the same. The container logs held 0 occurrences of either password. Each project was removed
+with `down -v --remove-orphans`; no container, volume or network of either project remained, the
+five images built for these probes were removed by name, and the unrelated containers on the
+machine kept running. The root console reached serving inside the project, its default; running
+the root `apps` profile alone against a host-run serving needs the override described in arc42 §7.

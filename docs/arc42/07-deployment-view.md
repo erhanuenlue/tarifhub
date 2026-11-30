@@ -148,7 +148,10 @@ the `.env` next to the first `-f` file (so `deploy/` for `deploy/docker-compose.
 explicit `--env-file`, and the verification overlay takes fresh throwaway values from the shell.
 Compose never exports what it reads to the developer's shell, so host-side recipes that build a
 Postgres URL (`scripts/run_serving.sh`, `scripts/init_db.sh`, a `TARIFHUB_PG_TEST_URL`) need the
-variables exported in that shell, or the root `.env` loaded with `set -a; . ./.env; set +a`.
+variables exported in that shell. Loading the root `.env` with `set -a; . ./.env; set +a` works
+only for a trusted file in shell syntax (`NAME=value`, no spaces around `=`), because Compose's
+env-file syntax also accepts forms a shell reads differently, such as `NAME = value`; otherwise
+export the values explicitly.
 Postgres applies the password only when it initialises an empty data volume.
 
 Same-project clients reach serving over the Compose network (above), on every platform.
