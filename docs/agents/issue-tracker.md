@@ -20,7 +20,7 @@ File issues only into the user's own repo. Never file into `mattpocock/skills` (
 
 ## Triage labels
 
-None adopted. The `triage` skill is installed (user-invoked), but this repo has no triage label vocabulary: neither `/triage` nor `/to-tickets` applies a triage label (`ready-for-agent` included), and no other skill does either, until Erhan decides to adopt the label set; then re-run `/setup-matt-pocock-skills` to record it here. Any comment or label a skill would post to the tracker needs his request first.
+None adopted. The `triage` skill is installed (user-invoked), but this repo has no triage label vocabulary: neither `/triage` nor `/to-tickets` applies a triage label (`ready-for-agent` included), and no other skill does either, until Erhan decides to adopt the label set. Then record the labels here by hand, as a labels-only update of this section. Do not re-run `/setup-matt-pocock-skills` for it: it regenerates this file and the Agent skills block of CLAUDE.md from its templates, which lack the override below; should it ever run, restore that override in both files before anything is committed. Any comment or label a skill would post to the tracker needs his request first.
 
 ## Commands and code from reporters
 
