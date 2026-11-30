@@ -8,7 +8,8 @@ call.
 
 An append-only JSONL file outside the repository (default
 ~/.local/state/tarifhub-lead/ledger.jsonl, or TARIFHUB_LEAD_LEDGER, or --ledger) that
-survives a Lead process exit. Standard library only. Every command prints one JSON object.
+survives a Lead process exit; a ledger path inside the checkout is refused before any file
+is created. Standard library only. Every command prints one JSON object.
 Exit status 0; 1 when verify-mandate does not verify; 2 for a refusal ({"error": ...}, with
 "line" for a damaged ledger line): invalid input or a damaged ledger, and nothing is written.
 
@@ -16,8 +17,9 @@ Exit status 0; 1 when verify-mandate does not verify; 2 for a refusal ({"error":
       Appends the event unless an event with the same key is already there (a replayed or
       duplicate event changes nothing). Prints {"recorded": bool, "key": ...}, with "why"
       when nothing was recorded. The check and the append hold an exclusive fcntl lock on
-      <ledger>.lock, so concurrent writers record a key once; readers hold it shared. A
-      complete last line without its final newline gets one before the append.
+      <ledger>.lock beside the ledger's resolved path, so concurrent writers, through a
+      symlinked alias too, record a key once; readers hold it shared. A complete last line
+      without its final newline gets one before the append.
   handoff.py next --pr N --head SHA [--thread read_thread.json]
       Prints the one next step for that PR head: run_review, wait_review, resolve_findings,
       send_card, wait, act, ask, done, closed or stop. --thread is the Inbox's own record of
@@ -29,14 +31,17 @@ Exit status 0; 1 when verify-mandate does not verify; 2 for a refusal ({"error":
       in this checkout's session transcript (see verify_mandate). It detects drift; it does
       not authenticate anyone.
 
-Event kinds; every key is derived from the event, so a replay cannot add a second copy:
+Event kinds; every key is derived from the event, so a replay cannot add a second copy, and
+keys are unique per kind, so no event takes a key that an event of another kind needs:
   mandate         key "mandate:<transcript message id>"; source: session,
                   transcript_message, sha256 and text_file of the stored copy of a typed turn
   mandate_closed  key "mandate_closed:<mandate key>"; at, reason. Ends that mandate: next
                   answers closed and verify-mandate does not verify
   review_started  key "review_started:<sha>#<attempt>"; claims attempt <attempt> (next gives
-                  it with run_review) of a review run, optionally with its run_dir. Start
-                  the run only on "recorded": true; no claim is recorded while one is open
+                  it with run_review) of a review run. run_dir, the absolute or ~/ path of
+                  the run's folder, is required: there a resumed lead finds the run's status
+                  and output. Start the run only on "recorded": true; no claim is recorded
+                  while one is open
   review_ended    key "review_ended:<sha>#<attempt>"; exit, the run's exit status. Closes a
                   claim whose run ended without a counted review: failed, killed, or
                   reporting another model or effort
@@ -51,10 +56,10 @@ Event kinds; every key is derived from the event, so a replay cannot add a secon
                   {question key: {answer label: action}}
   answer          key "answer:<card>#<question>"; bookkeeping of an answer seen in the thread
   action          key "action:<card>#<question>"; what the Lead did and the outcome
-  note            any key; free bookkeeping that next never reads
+  note            key "note:<name>"; free bookkeeping that next never reads
 
-A SHA in an event or in --head is exactly 40 lowercase hex characters; anything else is
-refused. Every ledger line must be an event that record would have appended at its place:
+A SHA in an event or in --head is exactly 40 lowercase hex characters, and a PR number has
+no leading zero; anything else is refused. Every ledger line must be an event that record would have appended at its place:
 a torn line (a crash during an append), a duplicate or an impossible transition (a
 review_ended without its claim, a claim out of turn, a closure without its mandate) is
 refused by its number, and the tool never rewrites the ledger, so the damaged line is moved
@@ -74,7 +79,7 @@ from contextlib import contextmanager
 DEFAULT_LEDGER = os.path.expanduser("~/.local/state/tarifhub-lead/ledger.jsonl")
 COUNTED = {"model": "gpt-6.2-sol", "effort": "max"}
 SHA = re.compile(r"[0-9a-f]{40}")
-PR_NUMBER = re.compile(r"[0-9]+")
+PR_NUMBER = re.compile(r"[1-9][0-9]*")  # one spelling per PR: no leading zero
 CARD_KEY = re.compile(r".+:pr[0-9]+:[0-9a-f]{40}")
 VERDICTS = ("pass", "findings")
 HEX64 = re.compile(r"[0-9a-f]{64}")
@@ -176,7 +181,7 @@ def check_sha(value, what="sha"):
 def check_pr(value):
     value = str(value)
     if not PR_NUMBER.fullmatch(value):
-        raise Refused("a PR is named by its number")
+        raise Refused("a PR is named by its number, without leading zeros")
     return value
 
 
@@ -271,6 +276,16 @@ def event_key(event):
             or not (isinstance(status, int) or (isinstance(status, str) and status))
         ):
             raise Refused("review_ended needs exit, the run's exit status")
+        run_dir = event.get("run_dir")
+        if kind == "review_started" and not (
+            isinstance(run_dir, str)
+            and run_dir.strip()
+            and (os.path.isabs(run_dir) or run_dir.startswith("~/"))
+        ):
+            raise Refused(
+                "review_started needs run_dir, the absolute or ~/ path of the run's"
+                " folder, where a resumed lead finds the run's status and output"
+            )
         key = f"{kind}:{check_sha(event.get('sha'))}#{attempt}"
     elif kind == "card":
         for name in ("mandate", "inbox_thread", "message_id"):
@@ -287,6 +302,8 @@ def event_key(event):
         key = f"{kind}:{card}#{field(event, 'question')}"
     else:  # a note: free bookkeeping under its own key, never read by next
         key = field(event, "key")
+        if not key.startswith("note:") or key == "note:":
+            raise Refused("a note's key starts with note: and names the note")
     if event.get("key", key) != key:
         raise Refused(f"the key {event['key']!r} is not the event's own key {key!r}")
     return key
@@ -333,7 +350,8 @@ class History:
         """
         kind, sha = event["kind"], event.get("sha")
         claims = self.claims.get(sha, {})
-        if event["key"] in self.keys:
+        # Keys are unique per kind, so no event takes a key that another kind needs.
+        if (kind, event["key"]) in self.keys:
             return "already recorded", False
         if kind == "mandate_closed" and event["mandate"] not in self.mandates:
             return "mandate_closed names a mandate key that is not recorded", True
@@ -372,7 +390,7 @@ class History:
 
     def apply(self, event):
         kind, sha = event["kind"], event.get("sha")
-        self.keys.add(event["key"])
+        self.keys.add((kind, event["key"]))
         if kind == "mandate":
             self.mandates.add(event["key"])
         elif kind == "review_started":
@@ -385,11 +403,32 @@ class History:
 
 @contextmanager
 def ledger_lock(path, exclusive):
-    """An fcntl lock on <ledger>.lock beside the ledger: exclusive to record, shared to read."""
-    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    with open(path + ".lock", "a") as lock:  # closing the file releases the lock
+    """An fcntl lock on <ledger>.lock beside the ledger: exclusive to record, shared to read.
+
+    The lock sits beside the ledger's resolved path, so a symlinked alias of the ledger takes
+    the same lock as the ledger itself. A hard link is a second name for the file that no
+    path resolves to; two hard links still take two locks.
+    """
+    real = os.path.realpath(path)
+    os.makedirs(os.path.dirname(real), exist_ok=True)
+    with open(real + ".lock", "a") as lock:  # closing the file releases the lock
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
         yield
+
+
+def ledger_path(path):
+    """The ledger path to use; refuses one inside the checkout, before any file is created.
+
+    The ledger holds mandate references and Inbox ids, which do not belong in the public
+    repository, so a relative or absolute path into the checkout is refused.
+    """
+    resolved = os.path.realpath(os.path.expanduser(path))
+    if resolved == CHECKOUT or resolved.startswith(CHECKOUT + os.sep):
+        raise Refused(
+            "the ledger lives outside the checkout: name a path outside the repository"
+            " with --ledger or TARIFHUB_LEAD_LEDGER"
+        )
+    return os.path.expanduser(path)
 
 
 def read(path):
@@ -752,16 +791,17 @@ def read_json(path, what):
 
 
 def run(args):
+    ledger = ledger_path(args.ledger)
     if args.command == "record":
         try:
             event = json.load(sys.stdin)
         except ValueError as error:
             raise Refused(f"stdin is not one JSON event ({error})") from None
-        return record(args.ledger, event)
+        return record(ledger, event)
     if args.command == "verify-mandate":
-        return verify_mandate(read(args.ledger), args.transcripts)
+        return verify_mandate(read(ledger), args.transcripts)
     thread = read_json(args.thread, "the thread file") if args.thread else None
-    return next_step(read(args.ledger), str(args.pr), args.head, thread)
+    return next_step(read(ledger), str(args.pr), args.head, thread)
 
 
 if __name__ == "__main__":

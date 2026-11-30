@@ -596,6 +596,17 @@ class ShaTest(RefusalAsserts, unittest.TestCase):
             self.ledger.call("next", "--pr", PR + "x", "--head", CANDIDATE)
         )
 
+    def test_a_padded_pr_number_is_refused(self):
+        self.ledger.record(REVIEW)
+        for bad in ("0" + PR, "0", "+" + PR, PR + " "):
+            with self.subTest(pr=bad):
+                self.assertRefused(
+                    self.ledger.call("next", "--pr", bad, "--head", CANDIDATE)
+                )
+        card = dict(fixture("card.json"), pr="0" + PR)
+        card["key"] = f"{card['mandate']}:pr0{PR}:{CANDIDATE}"
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(card)))
+
     def test_a_card_key_carries_the_cards_own_sha(self):
         card = self.card(CANDIDATE)
         card["key"] = card["key"].replace(CANDIDATE, MOVED)
@@ -642,9 +653,13 @@ class CountedReviewTest(RefusalAsserts, unittest.TestCase):
 
 
 def started(attempt, **extra):
-    return dict(
-        {"kind": "review_started", "sha": CANDIDATE, "attempt": attempt}, **extra
-    )
+    claim = {
+        "kind": "review_started",
+        "sha": CANDIDATE,
+        "attempt": attempt,
+        "run_dir": f"~/review-runs/{CANDIDATE}/{attempt}",
+    }
+    return dict(claim, **extra)
 
 
 def ended(attempt, status):
@@ -659,7 +674,7 @@ def ended(attempt, status):
 class ReviewRunTest(RefusalAsserts, unittest.TestCase):
     """A review run is claimed per attempt; a dead or failed run is closed with review_ended."""
 
-    RUN_DIR = "reviews/" + CANDIDATE + "/1"
+    RUN_DIR = "~/review-runs/" + CANDIDATE + "/1"
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -737,6 +752,26 @@ class ReviewRunTest(RefusalAsserts, unittest.TestCase):
         failed = dict(REVIEW, verdict="error")
         self.assertRefused(self.ledger.call("record", stdin=json.dumps(failed)))
         self.assertEqual(self.step()["next"], "run_review")
+
+    def test_every_claim_names_a_run_folder_a_resumed_lead_can_find(self):
+        for bad in ("missing", None, "", "   ", "reviews/relative", 7):
+            claim = (
+                without(started(1), "run_dir")
+                if bad == "missing"
+                else started(1, run_dir=bad)
+            )
+            with self.subTest(run_dir=repr(bad)):
+                self.assertRefused(self.ledger.call("record", stdin=json.dumps(claim)))
+        self.assertEqual(self.ledger.kinds(), ["mandate"])
+        home_relative = "~/review-runs/x/1"
+        self.assertTrue(
+            self.ledger.record(started(1, run_dir=home_relative))["recorded"]
+        )
+        self.assertEqual(self.step()["run_dir"], home_relative)
+        self.ledger.record(ended(1, 1))
+        absolute = os.path.join(self.tmp.name, "runs", "2")
+        self.assertTrue(self.ledger.record(started(2, run_dir=absolute))["recorded"])
+        self.assertEqual(self.step()["run_dir"], absolute)
 
 
 def keyed(event):
@@ -963,6 +998,118 @@ class LedgerLockTest(unittest.TestCase):
                 with open(path, encoding="utf-8") as f:
                     claims = sum('"review_started"' in line for line in f)
                 self.assertEqual((recorded, claims), (1, 1))
+
+
+class LedgerAliasLockTest(unittest.TestCase):
+    """A symlinked alias of the ledger takes the same lock as the ledger itself."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(MANDATE)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_record_through_an_alias_waits_for_the_ledgers_lock(self):
+        alias = os.path.join(self.tmp.name, "alias.jsonl")
+        os.symlink(self.ledger.path, alias)
+        before = self.ledger.kinds()
+        with open(os.path.realpath(self.ledger.path) + ".lock", "a") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            proc = start(alias, "record", stdin=json.dumps(started(1)))
+            try:
+                time.sleep(1.0)
+                still_waiting = proc.poll() is None
+                self.assertEqual(self.ledger.kinds(), before)
+            finally:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+                code, out, err = finish(proc)
+        self.assertTrue(still_waiting, "a record through an alias did not wait")
+        self.assertEqual(code, 0, err)
+        self.assertTrue(json.loads(out)["recorded"])
+
+
+class LedgerKeyTest(RefusalAsserts, unittest.TestCase):
+    """A key belongs to its kind: no event takes a key that an event of another kind needs."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        self.ledger.record(MANDATE)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_note_cannot_take_the_closure_key(self):
+        squatter = {"kind": "note", "key": closure()["key"], "text": "synthetic"}
+        self.assertRefused(self.ledger.call("record", stdin=json.dumps(squatter)))
+        self.assertTrue(self.ledger.record(closure())["recorded"])
+        self.assertEqual(self.ledger.next(CANDIDATE)["next"], "closed")
+        note = {"kind": "note", "key": "note:synthetic", "text": "free bookkeeping"}
+        self.assertTrue(self.ledger.record(note)["recorded"])
+
+    def test_events_of_different_kinds_never_collide(self):
+        card = fixture("card.json")
+        message = card["key"][len("mandate:") :]
+        source = dict(MANDATE["source"], transcript_message=message)
+        crafted = dict(without(MANDATE, "key"), id=message, source=source)
+        self.assertTrue(
+            self.ledger.record(crafted)["recorded"]
+        )  # its key is the card's
+        self.ledger.record(started(1))
+        self.ledger.record(REVIEW)
+        self.assertTrue(self.ledger.record(card)["recorded"])
+
+
+class LedgerLocationTest(RefusalAsserts, unittest.TestCase):
+    """The ledger lives outside the checkout; a path into it is refused before any file exists."""
+
+    NAME = "lead-ledger-test.jsonl"
+
+    def setUp(self):
+        self.inside = os.path.join(REPO, self.NAME)
+        for path in (self.inside, self.inside + ".lock"):
+            self.addCleanup(self.remove, path)
+
+    @staticmethod
+    def remove(path):
+        if os.path.exists(path):
+            os.remove(path)
+
+    def in_checkout(self, *args, stdin="", env=None):
+        proc = subprocess.run(
+            [sys.executable, "-I", SCRIPT, *args],
+            input=stdin,
+            capture_output=True,
+            text=True,
+            cwd=REPO,
+            env=env,
+            check=False,
+        )
+        try:
+            out = json.loads(proc.stdout)
+        except ValueError:
+            out = None
+        return proc.returncode, out, proc.stderr
+
+    def test_a_ledger_path_inside_the_checkout_is_refused(self):
+        mandate = json.dumps(MANDATE)
+        for label, ledger in (("absolute", self.inside), ("relative", self.NAME)):
+            with self.subTest(ledger=label):
+                self.assertRefused(
+                    self.in_checkout("--ledger", ledger, "record", stdin=mandate)
+                )
+                self.assertRefused(
+                    self.in_checkout(
+                        "--ledger", ledger, "next", "--pr", PR, "--head", CANDIDATE
+                    )
+                )
+                self.assertFalse(os.path.exists(self.inside))
+                self.assertFalse(os.path.exists(self.inside + ".lock"))
+        env = dict(os.environ, TARIFHUB_LEAD_LEDGER=self.NAME)
+        self.assertRefused(self.in_checkout("record", stdin=mandate, env=env))
+        self.assertFalse(os.path.exists(self.inside))
 
 
 class AnswerSourceTest(unittest.TestCase):
