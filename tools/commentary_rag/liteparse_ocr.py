@@ -110,6 +110,25 @@ liteparse's own listing of it (``pull``, or a package found missing) can leave l
 of them replace the private copy's folder, so OCR could load unchecked files while the report says
 the pins matched.
 
+Limits, accepted and documented in docs/agents/dev-tooling.md; every other statement of this
+docstring holds subject to them. A ``TMPDIR`` with a regular file before ``..`` depends on the
+Python version: 3.13 refuses it, while 3.12's strict resolution steps past the file to its folder
+although the file system itself refuses to follow that name, so the run then uses that folder. A
+SIGTERM in the instant between making a temporary folder and naming it, or while a folder is being
+removed, can leave that folder behind (in the user's own temporary or model directory; unnamed in
+the first case). A SIGTERM that arrives while descriptor 2 is being put back stops the run (exit
+143), and what the capture holds, and the termination message, are lost. A SIGTERM that arrives
+while the report is being written ends the run by the signal itself, with part of the report on
+stdout and nothing said on stderr. ``pull``'s temporary empty ``HF_HOME`` is not named. The
+captured bytes are passed on as liteparse wrote them (UTF-8), so under a stderr encoding that is
+not ASCII-compatible, such as UTF-16, they and what follows them may not decode. With none of
+``TMPDIR``, ``TEMP`` or ``TMP`` set and no folder Python can write, a parse stops with a traceback
+(exit 1), not a refusal; and a ``pull`` that cannot use its temporary directory can refuse with a
+message that names the package folder instead. liteparse loads its recognizer's weights lazily,
+for the whole document: the first selected page that reaches recognition loads them, so they stay
+unloaded only if no selected page does; the package's table model (TableNet) is a separate matter,
+which the parser loads on its own.
+
 The weights have their own licence (OCRia-nano-1 Model License, a modified OpenRAIL-M): see
 docs/agents/dev-tooling.md, and keep their output out of the corpus.
 
