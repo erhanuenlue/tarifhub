@@ -562,6 +562,8 @@ class MergeGuardTest(unittest.TestCase):
 
 
 APP = "".join(f"line {n}\n" for n in range(1, 11))  # a code file of ten lines
+# Two functions with identical lines: only the function context tells their edits apart.
+FUNCS = "def first():\n    value = 0\n    return value\n\n\ndef second():\n    value = 0\n    return value\n"
 
 
 def edit(text: str, number: int, new: str) -> str:
@@ -600,6 +602,15 @@ class VerdictReuseTest(unittest.TestCase):
             encoding="utf-8",
         )
         (cls.old_git / "git").chmod(0o755)
+        # An external diff driver that prints nothing, and a text conversion that hides the content.
+        cls.quiet_diff = cls.work / "quiet-diff"
+        cls.quiet_diff.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        cls.quiet_diff.chmod(0o755)
+        cls.same_text = cls.work / "same-text"
+        cls.same_text.write_text("#!/bin/sh\necho same\n", encoding="utf-8")
+        cls.same_text.chmod(0o755)
+        cls.attributes = cls.work / "attributes"
+        cls.attributes.write_text("*.py diff=same\n", encoding="utf-8")
         cls.cases = 0
         # The repositories' git reads no inherited GIT_* variable and no user configuration.
         cls.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -629,19 +640,19 @@ class VerdictReuseTest(unittest.TestCase):
         verdict_sha: str = "",
         block: str = "",
         block_env: dict[str, str] | None = None,
+        cwd: str = "",
     ) -> tuple[int, str]:
         """The block's exit code and stderr (the same under bash, zsh and sh) for a PR (pr: files
         it changes) reviewed against the first main, main then moved on (main: files it changes),
         main merged into the PR (a conflict resolved in the PR's favour, then merge: files the
-        merge commit also changes)."""
-        type(self).cases += 1
-        repo = self.work / f"case-{self.cases}"
-        repo.mkdir()
-        self.git(repo, "init", "--quiet", "-b", "main")
+        merge commit also changes); the block runs in the folder cwd of the checkout."""
+        repo = self.new_repo()
         base = self.commit(
             repo,
             {
                 "app.py": APP,
+                "funcs.py": FUNCS,
+                "lib/keep.txt": "kept\n",
                 "data.bin": "\x00base\n",
                 "docs/guide.md": "a guide\n",
                 "README.md": "readme\n",
@@ -675,10 +686,22 @@ class VerdictReuseTest(unittest.TestCase):
             "CANDIDATE_SHA": candidate,
             **(block_env or {}),  # configuration seen by the block's git only
         }
+        return self.run_block(repo, env, block, cwd)
+
+    def new_repo(self) -> Path:
+        """A new, empty repository on main."""
+        type(self).cases += 1
+        repo = self.work / f"case-{self.cases}"
+        repo.mkdir()
+        self.git(repo, "init", "--quiet", "-b", "main")
+        return repo
+
+    def run_block(self, repo: Path, env: dict[str, str], block: str = "", cwd: str = "") -> tuple[int, str]:
+        """The block's exit code and stderr in repo (or its folder cwd), the same in every shell."""
         results = {
             shell: subprocess.run(
                 [path, "-c", block or self.block],
-                cwd=repo, env=env, capture_output=True, text=True, check=False,
+                cwd=repo / cwd, env=env, capture_output=True, text=True, check=False,
             )
             for shell, path in self.shells.items()
         }
@@ -773,6 +796,61 @@ class VerdictReuseTest(unittest.TestCase):
             with self.subTest(case=label):
                 code, err = self.decide(pr, {"docs/news.md": "n\n"}, merge, block_env=colour)
                 self.assertEqual(code, 1, err)
+
+    def test_the_reviewed_patch_is_the_diff_the_reviewer_saw(self) -> None:
+        # The reviewer saw git diff <main at review> <head>. main had the PR's 1 already, so the
+        # edit was not in that diff; main then went back to 0. Diffs from the merge base would
+        # both show 0 to 1 and carry a verdict for an edit the reviewer never saw.
+        repo = self.new_repo()
+        self.commit(repo, {"app.py": "setting = 0\n"}, "base")
+        self.git(repo, "checkout", "--quiet", "-b", "pr")
+        reviewed = self.commit(repo, {"app.py": "setting = 1\n"}, "the PR sets 1")
+        self.git(repo, "checkout", "--quiet", "main")
+        at_review = self.commit(repo, {"app.py": "setting = 1\n"}, "main sets 1 as well")
+        moved = self.commit(repo, {"app.py": "setting = 0\n"}, "main goes back to 0")
+        self.git(repo, "checkout", "--quiet", "pr")
+        self.git(repo, "merge", "--quiet", "--no-edit", "main")
+        env = {
+            **self.env,
+            "VERDICT_BASE": at_review,
+            "VERDICT_SHA": reviewed,
+            "MAIN_SHA": moved,
+            "CANDIDATE_SHA": self.git(repo, "rev-parse", "HEAD"),
+        }
+        code, err = self.run_block(repo, env)
+        self.assertEqual(code, 1, err)
+
+    def test_a_run_from_a_subfolder_compares_the_whole_checkout(self) -> None:
+        pr = {"app.py": edit(APP, 8, "line 8, changed")}
+        merge = {"app.py": edit(edit(APP, 8, "line 8, changed"), 5, "line 5, merge")}
+        code, err = self.decide(pr, {"docs/news.md": "n\n"}, merge, cwd="lib")
+        self.assertEqual(code, 1, err)
+
+    def test_no_diff_driver_or_text_conversion_hides_a_change(self) -> None:
+        pr = {"app.py": edit(APP, 8, "line 8, changed")}
+        merge = {"app.py": edit(edit(APP, 8, "line 8, changed"), 5, "line 5, merge")}
+        for label, config in (
+            ("an external diff that prints nothing", {"diff.external": str(self.quiet_diff)}),
+            (
+                "a text conversion that hides the content",
+                {"core.attributesFile": str(self.attributes), "diff.same.textconv": str(self.same_text)},
+            ),
+        ):
+            with self.subTest(case=label):
+                env = {"GIT_CONFIG_COUNT": str(len(config))}
+                for n, (key, value) in enumerate(config.items()):
+                    env[f"GIT_CONFIG_KEY_{n}"] = key
+                    env[f"GIT_CONFIG_VALUE_{n}"] = value
+                code, err = self.decide(pr, {"docs/news.md": "n\n"}, merge, block_env=env)
+                self.assertEqual(code, 1, err)
+
+    def test_an_edit_moved_to_another_function_needs_a_new_review(self) -> None:
+        # The same assignment edit under another function header: -U0 patch IDs match, the
+        # function context (-W) does not.
+        in_first = FUNCS.replace("    value = 0", "    value = 1", 1)
+        in_second = "".join(FUNCS.rpartition("    value = 0")[:1]) + "    value = 1" + FUNCS.rpartition("    value = 0")[2]
+        code, err = self.decide({"funcs.py": in_first}, {"docs/news.md": "n\n"}, {"funcs.py": in_second})
+        self.assertEqual(code, 1, err)
 
     def test_a_sha_that_is_no_commit_needs_a_new_review(self) -> None:
         code, err = self.decide({"app.py": edit(APP, 8, "x")}, {"docs/n.md": "n\n"}, verdict_sha="1" * 40)
