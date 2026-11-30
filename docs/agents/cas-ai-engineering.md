@@ -2,11 +2,12 @@
 
 Read by `lead-engineer` and any worker that touches course deliverables. It records which
 course a piece of work belongs to, what counts as this course's contribution, and what the
-remaining delivery requires. The current milestone is issue
-[#62](https://github.com/erhanuenlue/tarifhub/issues/62) (Phase 4: variant 2 assessed through data feasibility, variant 1,
+remaining delivery requires. The Phase 4 milestone, issue
+[#62](https://github.com/erhanuenlue/tarifhub/issues/62) (variant 2 assessed through data feasibility, variant 1,
 the agent extension, the working direction since 2026-11-24, run live once and closed as exploratory
-for its case set on 2026-11-29); the
-earlier milestone [#60](https://github.com/erhanuenlue/tarifhub/issues/60) is closed.
+for its case set on 2026-11-29), was completed and closed on 2026-11-30; the
+earlier milestone [#60](https://github.com/erhanuenlue/tarifhub/issues/60) is closed. No milestone of this course
+is open; what remains is the delivery listed below.
 
 ## Two courses, one repository
 
@@ -54,7 +55,7 @@ new capability and its measured result.
   only an exploratory comparison), extended the same day to all fourteen commentaries of 2021 to 2025
   in the [older commentaries inventory](../evidence/2026-11-23-phase4-older-commentaries-inventory.md)
   (44 eligible passages in 22 families, 56 short; two 2021 commentaries unresolved; the evaluation
-  limitation unchanged; next decision in issue #62).
+  limitation unchanged; variant 2 was not taken further, and #62 is closed).
 - Phase 4, variant 1: the agent's explicit coverage decision (condition D, ADR-027, proposed),
   its evaluation frozen on 2026-11-25 before the code, built and tested offline and dry-run with a
   simulated provider ([evidence](../evidence/2026-11-25-phase4-coverage-decision-offline.md)).
@@ -101,8 +102,20 @@ check Moodle before relying on a date or a rule.
 - **Every PDF:** a complete list of sources and of AI tools (tool, purpose, affected parts); the
   declaration of independent work is confirmed in Moodle.
 
-Open gaps (planning, not yet decided): this repository is on GitHub and refers to no FFHS-Git copy,
-README declaration or executed notebook; whether they exist elsewhere was not checked here.
+Delivery state, checked on 2026-11-30 (planning, not yet decided):
+
+- Executed notebook: the Phase 3 evaluation notebook exists as a local file outside this
+  repository, every code cell executed and no error output; it is not in this repository and not
+  on FFHS-Git.
+- Phase 4 presentation (`4_Nachname_Vorname.pdf`): not found locally.
+- PVA 5 demo: no demo runbook in this repository. An offline path exists
+  (`tools/commentary_rag/run_question.py prepare`: no key, nothing sent); a live demo needs a
+  budget decision.
+- FFHS-Git: no copy of the project on `git.ffhs.ch`, and no project directory whose `README.md`
+  opens with the AI-use and third-party-code declaration.
+- Completable locally: the presentation, the README declaration, the notebook in a durable project
+  location and a demo runbook. Needs external access or a submission: the FFHS-Git repository with
+  the lecturer's Reporter access and its Moodle link, the PDF upload and the PVA 5 date.
 
 ## Regression check, not requirement set
 
