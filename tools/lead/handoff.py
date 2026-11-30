@@ -23,9 +23,12 @@ Exit status 0; 1 when verify-mandate does not verify; 2 for a refusal ({"error":
   handoff.py next --pr N --head SHA [--thread read_thread.json]
       Prints the one next step for that PR head: run_review, wait_review, resolve_findings,
       send_card, wait, act, ask, done, closed or stop. --thread is the Inbox's own record of
-      the card's thread (read_thread), read fresh by the Lead: an answer counts only from
-      there. A ledger answer never makes a step: one the thread does not show is ignored,
-      one the thread contradicts gives ask.
+      the card's thread, read fresh by the Lead with read_thread and format: full and saved
+      as the structured result: an answer counts only from there. A summary read (the card
+      or a reply id missing) or a file of another shape is refused. A ledger answer never
+      makes a step: one the thread does not show is ignored, one the thread contradicts
+      gives ask. A question the Inbox marks superseded, closed or orphaned, and a sent answer
+      that is not one choice of the card (Other, several choices), give ask too.
   handoff.py verify-mandate [--transcripts DIR]
       An integrity check of the latest mandate's stored copy against the typed turn it names
       in this checkout's session transcript (see verify_mandate). It detects drift; it does
@@ -55,7 +58,9 @@ keys are unique per kind, so no event takes a key that an event of another kind 
                   (the Inbox thread id), message_id and questions
                   {question key: {answer label: action}}
   answer          key "answer:<card>#<question>"; bookkeeping of an answer seen in the thread
-  action          key "action:<card>#<question>"; what the Lead did and the outcome
+  action          key "action:<card>#<question>#<outcome>"; what the Lead did, outcome done
+                  or failed. Only done clears the question; after a failed attempt next
+                  offers it again (failed_before)
   note            key "note:<name>"; free bookkeeping that next never reads
 
 A SHA in an event or in --head is exactly 40 lowercase hex characters, and a PR number has
@@ -82,6 +87,9 @@ SHA = re.compile(r"[0-9a-f]{40}")
 PR_NUMBER = re.compile(r"[1-9][0-9]*")  # one spelling per PR: no leading zero
 CARD_KEY = re.compile(r".+:pr[0-9]+:[0-9a-f]{40}")
 VERDICTS = ("pass", "findings")
+OUTCOMES = ("done", "failed")
+OBSOLETE_STATES = ("superseded", "closed")
+FULL_READ = "save the structured result of read_thread with format: full"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 KINDS = (
     "mandate",
@@ -300,6 +308,15 @@ def event_key(event):
                 "card must be a card key, ending in its 40 lowercase hex character sha"
             )
         key = f"{kind}:{card}#{field(event, 'question')}"
+        if kind == "action":
+            # The outcome is part of the key: a failed attempt never takes the key that
+            # records the decision carried out, and only that one clears the question.
+            if event.get("outcome") not in OUTCOMES:
+                raise Refused(
+                    "an action names its outcome, done or failed;"
+                    " only done clears its question"
+                )
+            key += "#" + event["outcome"]
     else:  # a note: free bookkeeping under its own key, never read by next
         key = field(event, "key")
         if not key.startswith("note:") or key == "note:":
@@ -458,35 +475,64 @@ def record(path, event):
     return {"recorded": True, "key": event["key"]}
 
 
-def messages(thread):
-    return ((thread or {}).get("thread") or {}).get("messages") or []
+def card_questions(thread, card):
+    """The card's questions as the thread read records them: {question key: entry}.
 
-
-def answer_in_thread(thread, card, question):
-    """(answer, reply id) for one question of the card, as the Inbox records it, or None.
-
-    Only an answer the person has sent counts: a choice picked in an unsent reply draft is not
-    yet their decision.
+    Refuses a snapshot that is not a read_thread object, and one that lacks the card's
+    message, one of its questions or a question's sent_reply_id. Those are the marks of a
+    summary read, which moves older cards out of the messages and leaves the reply ids out;
+    only a full read holds them all.
     """
-    for message in messages(thread):
-        if message.get("id") != card["message_id"]:
-            continue
-        for q in message.get("questions") or []:
-            if (
-                q.get("key") != question
-                or q.get("state") != "sent"
-                or not q.get("answer")
-            ):
-                continue
-            answer = q["answer"]
-            # A single choice is recorded as {"selected": [label], ...}.
-            if isinstance(answer, dict):
-                selected = answer.get("selected") or []
-                answer = selected[0] if len(selected) == 1 else None
-            if answer is None:
-                return None
-            return answer, q.get("sent_reply_id")
-    return None
+    inner = thread.get("thread") if isinstance(thread, dict) else None
+    found = inner.get("messages") if isinstance(inner, dict) else None
+    if not isinstance(found, list) or not all(isinstance(m, dict) for m in found):
+        raise Refused(f"the thread file is not a read_thread result: {FULL_READ}")
+    message = next((m for m in found if m.get("id") == card["message_id"]), None)
+    if message is None:
+        raise Refused(f"the card's message is not in the thread read: {FULL_READ}")
+    entries = message.get("questions")
+    if not isinstance(entries, list) or not all(isinstance(q, dict) for q in entries):
+        raise Refused(f"the card's message holds no list of questions: {FULL_READ}")
+    by_key = {q.get("key"): q for q in entries}
+    for question in card["questions"]:
+        if question not in by_key:
+            raise Refused(f"question {question} is not in the thread read: {FULL_READ}")
+        if "sent_reply_id" not in by_key[question]:
+            raise Refused(
+                f"the thread read is a summary without reply ids: {FULL_READ}"
+            )
+    return by_key
+
+
+def inbox_answer(entry):
+    """(status, answer, reply id) for one question as the Inbox records it.
+
+    status is obsolete (the Inbox marks the question superseded, closed or orphaned, so no
+    answer can come for it; answer then lists the marks), pending (not sent: a choice in an
+    unsent draft is not yet a decision), unmapped (sent, but not as one choice: Other,
+    several choices or nothing) or answered.
+    """
+    marks = [state for state in OBSOLETE_STATES if entry.get("state") == state]
+    if entry.get("superseded_by") is not None:
+        marks.append("superseded_by")
+    if entry.get("orphaned") is True:
+        marks.append("orphaned")
+    if marks:
+        return "obsolete", marks, None
+    if entry.get("state") != "sent":
+        return "pending", None, None
+    answer, label = entry.get("answer"), entry.get("answer")
+    if isinstance(answer, dict):  # one choice: {"selected": [label], ...}
+        selected = answer.get("selected")
+        one = (
+            isinstance(selected, list)
+            and len(selected) == 1
+            and not answer.get("other")
+        )
+        label = selected[0] if one else None
+    if not (isinstance(label, str) and label):
+        return "unmapped", answer, entry.get("sent_reply_id")
+    return "answered", label, entry.get("sent_reply_id")
 
 
 def find(events, kind, **fields):
@@ -549,17 +595,43 @@ def next_step(events, pr, head, thread=None):
             review=review["key"],
         )
     step["card"] = card["key"]
+    entries = card_questions(thread, card) if thread is not None else None
     pending = []
     for question, options in card["questions"].items():
-        if find(events, "action", card=card["key"], question=question):
+        if find(events, "action", card=card["key"], question=question, outcome="done"):
+            continue
+        if entries is None:
+            pending.append(question)
             continue
         # The answer comes only from the thread read fresh. A ledger answer is bookkeeping:
         # one the thread does not show is ignored, one the thread contradicts is refused.
-        found = answer_in_thread(thread, card, question)
-        if found is None:
+        status, answer, reply = inbox_answer(entries[question])
+        if status == "obsolete":
+            return dict(
+                step,
+                next="ask",
+                question=question,
+                inbox=answer,
+                why="the Inbox marks the question " + ", ".join(answer) + ": no answer"
+                " can come for it, so reconcile the stale card with Erhan",
+            )
+        if status == "pending":
             pending.append(question)
             continue
-        answer, reply = found
+        if status == "unmapped":
+            return dict(
+                step,
+                next="ask",
+                question=question,
+                answer=answer,
+                reply_message_id=reply,
+                why="the sent answer is not one choice of the card"
+                " (Other, several choices or none)",
+            )
+        if not (isinstance(reply, str) and reply):
+            raise Refused(
+                f"question {question} is sent but the read shows no reply id: {FULL_READ}"
+            )
         recorded = find(events, "answer", card=card["key"], question=question)
         if recorded is not None and recorded.get("answer") != answer:
             return dict(
@@ -578,7 +650,7 @@ def next_step(events, pr, head, thread=None):
                 answer=answer,
                 why="the answer matches no option of the card",
             )
-        return dict(
+        act = dict(
             step,
             next="act",
             question=question,
@@ -586,6 +658,11 @@ def next_step(events, pr, head, thread=None):
             action=options[answer],
             reply_message_id=reply,
         )
+        if find(
+            events, "action", card=card["key"], question=question, outcome="failed"
+        ):
+            act["failed_before"] = True
+        return act
     if pending:
         waiting = dict(
             step, next="wait", questions=pending, inbox_thread=card["inbox_thread"]

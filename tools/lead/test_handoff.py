@@ -1166,6 +1166,127 @@ class AnswerSourceTest(unittest.TestCase):
         self.assertEqual(decision["reply_message_id"], "inbox-reply-0001")
 
 
+def answered_thread(**changes):
+    """The answered thread fixture with some of the card's questions changed."""
+    thread = copy.deepcopy(fixture("thread-answered.json"))
+    for question in thread["thread"]["messages"][0]["questions"]:
+        question.update(changes.get(question["key"], {}))
+    return thread
+
+
+class InboxReadTest(RefusalAsserts, unittest.TestCase):
+    """The card's thread is read whole; obsolete questions and unmapped answers give ask."""
+
+    CARD = fixture("card.json")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger = Ledger(self.tmp.name)
+        for event in (fixture("mandate.json"), started(1), REVIEW, self.CARD):
+            self.ledger.record(event)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def call_next(self, thread):
+        path = os.path.join(self.tmp.name, "read.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(thread, f)
+        return self.ledger.call(
+            "next", "--pr", PR, "--head", CANDIDATE, "--thread", path
+        )
+
+    def assertStep(self, result, step, question):
+        code, out, err = result
+        self.assertEqual(code, 0, err)
+        self.assertEqual((out["next"], out.get("question")), (step, question), out)
+        return out
+
+    def test_a_summary_read_without_reply_ids_is_refused(self):
+        summary = answered_thread()
+        for question in summary["thread"]["messages"][0]["questions"]:
+            del question["sent_reply_id"]
+        result = self.call_next(summary)
+        self.assertRefused(result)
+        self.assertIn("format: full", result[1]["error"])
+
+    def test_a_read_that_lacks_the_card_is_refused(self):
+        summary = fixture("thread-answered.json")
+        summary["thread"]["earlier"] = summary["thread"]["messages"][:1]
+        summary["thread"]["messages"] = summary["thread"]["messages"][1:]
+        result = self.call_next(summary)
+        self.assertRefused(result)
+        self.assertIn("format: full", result[1]["error"])
+
+    def test_a_snapshot_of_the_wrong_shape_is_refused(self):
+        content_array = [{"type": "text", "text": "Synthetic content block."}]
+        for label, snapshot in (
+            ("content array", content_array),
+            ("thread a list", {"thread": []}),
+            ("messages a string", {"thread": {"messages": "synthetic"}}),
+            ("message a number", {"thread": {"messages": [7]}}),
+        ):
+            with self.subTest(snapshot=label):
+                self.assertRefused(self.call_next(snapshot))
+
+    def test_an_obsolete_question_gives_ask(self):
+        for label, change in (
+            ("superseded", {"state": "superseded"}),
+            ("closed", {"state": "closed"}),
+            ("superseded_by", {"superseded_by": "q-newer"}),
+            ("orphaned", {"orphaned": True}),
+        ):
+            with self.subTest(marker=label):
+                out = self.assertStep(
+                    self.call_next(answered_thread(**{"q-first": change})),
+                    "ask",
+                    "q-first",
+                )
+                self.assertIn("reconcile", out["why"])
+
+    def test_a_sent_answer_without_a_single_choice_gives_ask(self):
+        for label, answer in (
+            ("other", {"selected": [], "other": "Synthetic other answer."}),
+            ("two choices", {"selected": ["Keep", "Change"]}),
+            ("no answer", None),
+        ):
+            with self.subTest(answer=label):
+                thread = answered_thread(**{"q-first": {"answer": answer}})
+                self.assertStep(self.call_next(thread), "ask", "q-first")
+
+    def test_an_unsent_question_waits_without_blocking_the_others(self):
+        unsent = {"state": "open", "answer": None, "sent_reply_id": None}
+        thread = answered_thread(**{"q-first": unsent})
+        self.assertStep(self.call_next(thread), "act", "q-second")
+
+    def action(self, outcome):
+        event = {
+            "kind": "action",
+            "card": self.CARD["key"],
+            "question": "q-first",
+            "action": self.CARD["questions"]["q-first"]["Keep"],
+        }
+        return event if outcome is None else dict(event, outcome=outcome)
+
+    def test_a_failed_action_does_not_clear_its_question(self):
+        self.assertTrue(self.ledger.record(self.action("failed"))["recorded"])
+        out = self.assertStep(
+            self.call_next(fixture("thread-answered.json")), "act", "q-first"
+        )
+        self.assertTrue(out.get("failed_before"))
+        self.assertTrue(self.ledger.record(self.action("done"))["recorded"])
+        self.assertStep(
+            self.call_next(fixture("thread-answered.json")), "act", "q-second"
+        )
+
+    def test_an_action_names_its_outcome(self):
+        for outcome in (None, "", "partial", 1):
+            with self.subTest(outcome=repr(outcome)):
+                self.assertRefused(
+                    self.ledger.call("record", stdin=json.dumps(self.action(outcome)))
+                )
+
+
 MANDATE = fixture("mandate.json")
 
 
