@@ -105,23 +105,43 @@ decisions and the .env rule are not altered by any of them.
   - `python3 tools/lead/handoff.py record < event.json` appends the event unless its key is
     already recorded, so a replayed event changes nothing. Kinds: `mandate`, `mandate_closed`,
     `review_started`, `review_ended`, `review`, `card`, `answer`, `action` and `note`.
-  - `python3 tools/lead/handoff.py next --pr N --head SHA [--thread read_thread.json]` prints the
-    one next step for that PR head: `run_review` (with the attempt to claim), `wait_review`,
-    `resolve_findings`, `send_card`, `wait`, `act`, `ask`, `done`, `closed` or `stop`.
-  - `python3 tools/lead/handoff.py verify-mandate [--transcripts DIR]` checks that the stored
-    copy of the latest mandate still equals the typed turn it names in this checkout's session
-    transcript. It detects drift; it does not authenticate anyone.
+  - `python3 tools/lead/handoff.py next [--mandate KEY] --pr N --head SHA [--thread read.json]`
+    prints the one next step for that PR head under the handoff's mandate: `run_review` (with
+    the attempt to claim), `wait_review`, `resolve_findings`, `send_card`, `wait`, `act`,
+    `ask`, `done`, `closed` or `stop`.
+  - `python3 tools/lead/handoff.py verify-mandate [--mandate KEY] [--transcripts DIR]` checks
+    that the stored copy of the handoff's mandate still equals the typed turn it names in this
+    checkout's session transcript. It detects drift; it does not authenticate anyone.
   - Tests: `python3 -m unittest discover -s tools/lead -p 'test_*.py' -v` (CI job
     `structure-floor`).
-- **What the tool enforces:** a review run is claimed per attempt with `review_started` and
-  started only on `"recorded": true`; a run that ends without a counted review (failed, killed,
-  or reporting another model or effort) is closed with `review_ended`, and only `gpt-6.2-sol` at
-  effort `max` counts. An answer counts only from the Inbox thread read fresh; a ledger answer the
-  thread contradicts gives `ask`. `mandate_closed` ends a mandate for `next` and
-  `verify-mandate`. A SHA is 40 lowercase hex characters. The check and the append hold an
-  `fcntl` lock beside the ledger.
-- **Limits that remain** (most found by the 2026-11-29 evaluation of the tool's first version, an
-  unmerged branch; the last two follow from this version's own design):
+- **What the tool enforces:**
+  - Review gate: a review run is claimed per attempt with `review_started`, which names the
+    run's folder (`run_dir`), and is started only on `"recorded": true`. A `review` records a
+    completed run only, with exit status 0 and its final result. A failed, killed or unfinished
+    run, or one reporting another model or effort, is closed with `review_ended`, so it never
+    passes the gate and never takes the review's key. Only `gpt-6.2-sol` at effort `max` counts.
+  - Ledger integrity: every line is checked as `record` would check it, transitions included
+    (no `review_ended` without its claim, no claim out of turn), and an offending line is
+    refused by its number. Keys are unique per kind, and a note's key starts with `note:`. The
+    check and the append hold an `fcntl` lock beside the ledger's resolved path. A ledger path
+    inside the checkout is refused before any file is created. A SHA is 40 lowercase hex
+    characters, and a PR number has no leading zero.
+  - Handoff binding: a mandate names its PR and serves only that PR. With several mandates in
+    the ledger, `next` and `verify-mandate` need `--mandate` and list the mandates to choose
+    from. `mandate_closed` ends a mandate for both commands.
+  - Answers and actions: an answer counts only from the card's thread read fresh with
+    `read_thread` and `format: full`, saved as the structured result. A summary read or a file
+    of another shape is refused. A question the Inbox marks superseded, closed or orphaned, a
+    sent answer that is not one choice of the card, and a ledger answer the thread contradicts
+    all give `ask`. An action records its outcome, and only `done` clears its question.
+  - `verify-mandate`: only a typed human turn counts (not one marked `textNotTyped`), with an
+    absolute recorded working directory that is this checkout. Its text blocks must be intact.
+    A paste wrapper is taken out only with the closing tag that carries its id, and the pasted
+    text stays as it is. The transcript must hold the named message once (or only identical
+    repeats). No path the tool opens may name a `.env*` file, as given or resolved.
+- **Limits that remain** (the first six were found by the 2026-11-29 evaluation of the tool's
+  first version, an unmerged branch, or by the independent review of this version; the rest
+  follow from this version's own design):
   - Not a security boundary: the ledger, the stored copy and the transcripts are writable by the
     same OS user, so `verify-mandate` catches drift and honest mistakes, nothing more.
   - A message that arrives as a queued command while the lead is busy is not a turn the check
@@ -132,17 +152,26 @@ decisions and the .env rule are not altered by any of them.
   - A crash between an action and its `action` event repeats the action on resume (actions have
     no start marker). A crash between sending a card and recording it resends the card, and the
     Inbox's `idempotency_key` returns the first message.
-  - The tool cannot tell a dead review run from a slow one: the lead looks in the run folder and
-    records `review_ended`.
-  - A second mandate for the same PR head produces a second card; questions the Inbox marks
-    superseded or orphaned are still acted on; any PR number is served, and reviews are looked up
-    by SHA only.
+  - The tool reads neither GitHub nor the Inbox nor the run folders. It cannot tell a dead
+    review run from a slow one (the lead looks in the `run_dir` and records `review_ended`).
+    It cannot see a head that moved while Erhan considered a step: re-reading the head and the
+    thread after his confirmation, and asking again when either changed, is the resume
+    procedure's duty, not something the tool enforces.
+  - The shape of a full Inbox read (the card among `thread.messages`, `sent_reply_id` on every
+    question) comes from a recorded read. The summary shape, the `other` answer and the
+    `superseded` and `closed` states come from the review's description and were not observed
+    in a real read.
+  - A new mandate for the same PR gets its own card for a head that already has one under the
+    old mandate.
   - A torn ledger line (a crash during an append) stops every command until it is moved aside by
     hand.
+  - The lock follows symlinks, not hard links: two hard-linked names of one ledger take two
+    locks.
   - `verify-mandate` binds to the checkout it runs from: the turn's recorded working directory
     must be that checkout's root, so a turn typed in another checkout, or while the session sat
     in a subdirectory, does not verify. It recognizes Claude Code's current paste wrapper
-    (`<pasted_content id="...">`, closed by a tag that carries the same id).
+    (`<pasted_content id="...">`, closed by a tag that carries the same id; an id-less pair is
+    accepted too).
 - **Evidence:**
   - SIMULATED: in the evaluation's restart trials of the first version, a scripted lead was killed
     once at a random moment in each of 120 trials. Of the 70 kills that landed mid-flow, 31
@@ -156,7 +185,7 @@ decisions and the .env rule are not altered by any of them.
     working directory, so the binding held by construction. Through it, both verify with the
     current code: its first run refused the pasted turn, whose own text opens with a section
     tag, and that was fixed test-first. A stored copy missing the end of the pasted turn does
-    not verify.
+    not verify. The same check, run again after the second fix batch, gave the same verdicts.
   - No live lead restart was observed: no lead has been resumed after a real process exit.
 
 ## Phoenix (tracing demonstration)
