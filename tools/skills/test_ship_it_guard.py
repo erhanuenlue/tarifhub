@@ -21,6 +21,7 @@ a change to those jobs goes with a change to the block, and a test compares the 
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -311,8 +312,8 @@ MUTATIONS = (
 )
 
 
-def guard_block(text: str) -> str:
-    """The one fenced bash block of SKILL.md that calls gh pr merge, without its list indent."""
+def guard_block(text: str, marker: str = "gh pr merge") -> str:
+    """The one fenced bash block of SKILL.md that holds marker, without its list indent."""
     blocks: list[list[str]] = []
     current: list[str] | None = None
     for line in text.split("\n"):
@@ -323,9 +324,9 @@ def guard_block(text: str) -> str:
             current = None
         elif current is not None:
             current.append(line)
-    guards = [block for block in blocks if any("gh pr merge" in line for line in block)]
+    guards = [block for block in blocks if any(marker in line for line in block)]
     if len(guards) != 1:
-        raise AssertionError(f"{SKILL} must hold one guard block, it holds {len(guards)}")
+        raise AssertionError(f"{SKILL} must hold one bash block with {marker}, it holds {len(guards)}")
     indent = min(len(line) - len(line.lstrip(" ")) for line in guards[0] if line.strip())
     return "\n".join(line[indent:] for line in guards[0]) + "\n"
 
@@ -499,6 +500,149 @@ class MergeGuardTest(unittest.TestCase):
     def test_a_run_leaves_nothing_behind_in_the_test_folder(self) -> None:
         self.run_case("sh", self.block, {})
         self.assertEqual(sorted(path.name for path in self.work.iterdir()), ["bin"])
+
+
+APP = "".join(f"line {n}\n" for n in range(1, 11))  # a code file of ten lines
+
+
+def edit(text: str, number: int, new: str) -> str:
+    """text with its line number replaced by new."""
+    lines = text.split("\n")
+    lines[number - 1] = new
+    return "\n".join(lines)
+
+
+class VerdictReuseTest(unittest.TestCase):
+    """The verdict-reuse block of SKILL.md, unchanged, on small repositories built with the real
+    Git: a PR is reviewed, main moves on, main is merged into the PR, and the block decides
+    whether the verdict carries over to the new head (exit 0) or not."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.block = guard_block(SKILL.read_text(encoding="utf-8"), "git patch-id --stable")
+        cls.work = Path(tempfile.mkdtemp(prefix="ship-it-reuse-")).resolve()
+        cls.addClassCleanup(shutil.rmtree, cls.work)
+        cls.cases = 0
+        # The repositories' git reads no inherited GIT_* variable and no user configuration.
+        cls.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        cls.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+
+    def git(self, repo: Path, *args: str, check: bool = True) -> str:
+        identity = ["-c", "user.name=reuse-test", "-c", "user.email=reuse-test@example.invalid"]
+        done = subprocess.run(
+            ["git", *identity, *args],
+            cwd=repo, env=self.env, capture_output=True, text=True, check=check,
+        )
+        return done.stdout.strip()
+
+    def commit(self, repo: Path, files: dict[str, str], message: str) -> str:
+        for rel, text in files.items():
+            (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            (repo / rel).write_text(text, encoding="utf-8")
+        self.git(repo, "add", "--all")
+        self.git(repo, "commit", "--quiet", "-m", message)
+        return self.git(repo, "rev-parse", "HEAD")
+
+    def decide(
+        self,
+        pr: dict[str, str],
+        main: dict[str, str],
+        merge: dict[str, str] | None = None,
+        verdict_sha: str = "",
+        block: str = "",
+    ) -> tuple[int, str]:
+        """The block's exit code and stderr for a PR (pr: files it changes) reviewed against the
+        first main, main then moved on (main: files it changes), main merged into the PR (a
+        conflict resolved in the PR's favour, then merge: files the merge commit also changes)."""
+        type(self).cases += 1
+        repo = self.work / f"case-{self.cases}"
+        repo.mkdir()
+        self.git(repo, "init", "--quiet", "-b", "main")
+        base = self.commit(
+            repo,
+            {"app.py": APP, "docs/guide.md": "a guide\n", "README.md": "readme\n", "AGENTS.md": "rules\n"},
+            "base",
+        )
+        self.git(repo, "checkout", "--quiet", "-b", "pr")
+        reviewed = self.commit(repo, pr, "the change under review")
+        self.git(repo, "checkout", "--quiet", "main")
+        moved = self.commit(repo, main, "main moves on")
+        self.git(repo, "checkout", "--quiet", "pr")
+        self.git(repo, "merge", "--quiet", "--no-edit", "main", check=False)
+        conflicted = self.git(repo, "diff", "--name-only", "--diff-filter=U").split()
+        for rel in conflicted:  # resolved in the PR's favour
+            self.git(repo, "checkout", "--ours", "--", rel)
+            self.git(repo, "add", "--", rel)
+        if conflicted:
+            self.git(repo, "commit", "--quiet", "--no-edit")
+        if merge:
+            for rel, text in merge.items():
+                (repo / rel).write_text(text, encoding="utf-8")
+            self.git(repo, "add", "--all")
+            self.git(repo, "commit", "--quiet", "--amend", "--no-edit")
+        candidate = self.git(repo, "rev-parse", "HEAD")
+        env = {
+            **self.env,
+            "VERDICT_BASE": base,
+            "VERDICT_SHA": verdict_sha or reviewed,
+            "MAIN_SHA": moved,
+            "CANDIDATE_SHA": candidate,
+        }
+        done = subprocess.run(
+            ["sh", "-c", block or self.block],
+            cwd=repo, env=env, capture_output=True, text=True, check=False,
+        )
+        return done.returncode, done.stderr
+
+    def test_a_docs_or_unrelated_change_on_main_carries_the_verdict(self) -> None:
+        pr = {"app.py": edit(APP, 8, "line 8, changed"), "docs/guide.md": "a better guide\n", "AGENTS.md": "more rules\n"}
+        for label, main in (
+            ("docs on main", {"docs/news.md": "news\n"}),
+            # Within three lines of the PR's change: only -U0 keeps it out of the PR's patch.
+            ("a neighbouring code line on main", {"app.py": edit(APP, 6, "line 6, changed on main")}),
+            ("a line inserted above the PR's lines", {"app.py": "first\n" + APP}),
+        ):
+            with self.subTest(main=label):
+                code, err = self.decide(pr, main)
+                self.assertEqual(code, 0, err)
+
+    def test_a_docs_only_resolution_carries_the_verdict(self) -> None:
+        pr = {"app.py": edit(APP, 8, "line 8, changed")}
+        code, err = self.decide(pr, {"docs/news.md": "news\n"}, {"docs/guide.md": "resolved\n"})
+        self.assertEqual(code, 0, err)
+
+    def test_a_docs_only_pr_carries_the_verdict(self) -> None:
+        # Two empty non-docs patches are equal: the lead reads the docs resolution in full.
+        code, err = self.decide({"docs/guide.md": "a better guide\n", "README.md": "readme 2\n"}, {"docs/news.md": "n\n"})
+        self.assertEqual(code, 0, err)
+
+    def test_a_changed_non_docs_patch_needs_a_new_review(self) -> None:
+        pr = {"app.py": edit(APP, 8, "line 8, changed")}
+        for label, main, merge in (
+            ("main changed the PR's line", {"app.py": edit(APP, 8, "line 8, main's")}, None),
+            ("the merge changes code of its own", {"docs/news.md": "n\n"}, {"app.py": edit(edit(APP, 8, "line 8, changed"), 5, "line 5, merge")}),
+            ("the merge changes AGENTS.md", {"docs/news.md": "n\n"}, {"AGENTS.md": "other rules\n"}),
+        ):
+            with self.subTest(case=label):
+                code, err = self.decide(pr, main, merge)
+                self.assertEqual(code, 1, err)
+
+    def test_a_block_that_lost_a_rule_decides_otherwise(self) -> None:
+        pr = {"app.py": edit(APP, 8, "line 8, changed")}
+        neighbour = {"app.py": edit(APP, 6, "line 6, changed on main")}
+        for removed, replacement, main, merge in (
+            ("-U0", "-U3", neighbour, None),  # context lines let a neighbour change the ID
+            (" ':!docs'", "", {"docs/news.md": "n\n"}, {"docs/guide.md": "resolved\n"}),
+        ):
+            with self.subTest(removed=removed):
+                self.assertIn(removed, self.block)
+                broken = self.block.replace(removed, replacement)
+                self.assertEqual(self.decide(pr, main, merge)[0], 0)
+                self.assertEqual(self.decide(pr, main, merge, block=broken)[0], 1)
+
+    def test_a_sha_that_is_no_commit_needs_a_new_review(self) -> None:
+        code, err = self.decide({"app.py": edit(APP, 8, "x")}, {"docs/n.md": "n\n"}, verdict_sha="1" * 40)
+        self.assertEqual(code, 1, err)
 
 
 if __name__ == "__main__":
