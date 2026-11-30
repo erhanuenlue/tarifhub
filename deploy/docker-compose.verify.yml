@@ -5,15 +5,19 @@
 # container names, image tags and loopback ports, and Postgres storage on tmpfs (removed
 # with the container; no named volume is created). A distinct project name alone is not
 # enough, because the base file fixes container names. Use it only with db, ingestion-batch
-# and serving; the app and objects profiles keep their fixed names and ports.
+# and serving; the app and objects profiles keep their fixed names and (loopback) ports.
 #
 # Always pass -p (a COMPOSE_PROJECT_NAME in the shell would beat the name below) and an
-# empty --env-file (nothing is interpolated from a .env file). From the repository root,
-# in bash or zsh (an array, since zsh does not word-split a plain variable):
+# empty --env-file (nothing is interpolated from a .env file), so the credentials come from
+# the shell: export fresh throwaway values first (the base file requires both passwords;
+# the user and database names default to tarifhub, see its header). From the repository
+# root, in bash or zsh (an array, since zsh does not word-split a plain variable):
+#   export TARIFHUB_PG_PASSWORD="$(openssl rand -hex 16)" \
+#          TARIFHUB_MINIO_ROOT_PASSWORD="$(openssl rand -hex 16)"
 #   V=(-p tarifhub-verify --env-file /dev/null -f deploy/docker-compose.yml
 #      -f deploy/docker-compose.e5.yml -f deploy/docker-compose.verify.yml)
 #   docker compose "${V[@]}" up -d db             # Postgres 16 + pgvector on 127.0.0.1:55432
-#   (cd services/ingestion && TARIFHUB_PG_TEST_URL=postgresql://tarifhub:tarifhub@localhost:55432/tarifhub \
+#   (cd services/ingestion && TARIFHUB_PG_TEST_URL="postgresql://${TARIFHUB_PG_USER:-tarifhub}:${TARIFHUB_PG_PASSWORD}@localhost:55432/${TARIFHUB_PG_DB:-tarifhub}" \
 #      uv run --no-sync pytest -q)                 # the engine-parameterised Postgres legs
 #   docker compose "${V[@]}" build ingestion-batch serving
 #   docker compose "${V[@]}" run --rm ingestion-batch \
@@ -23,9 +27,10 @@
 #                                                  # serving is in a profile; plain down keeps it
 #
 # The batch needs the e5 overlay: the Postgres vector(1024) column rejects the 16-dim
-# offline stub. Only the manifest and the AL source files are mounted, read-only, at their
-# repository-relative paths under /repo, so the manifest finds its documents, plus the
-# Hugging Face model store (hub/), as in the e5 overlay.
+# offline stub, and the e5 overlay is also what points the batch at this db, with a URL
+# built from the TARIFHUB_PG_* parts. Only the manifest and the AL source files are
+# mounted, read-only, at their repository-relative paths under /repo, so the manifest finds
+# its documents, plus the Hugging Face model store (hub/), as in the e5 overlay.
 name: tarifhub-verify
 
 services:
@@ -51,8 +56,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    environment:
-      TARIFHUB_DB_URL: postgresql://tarifhub:tarifhub@db:5432/tarifhub
+    # TARIFHUB_DB_URL comes from the e5 overlay (built from the TARIFHUB_PG_* parts).
     volumes: !override
       - ${HOME}/.cache/huggingface/hub:/home/tarifhub/.cache/huggingface/hub:ro
       - ../data/manifests:/repo/data/manifests:ro

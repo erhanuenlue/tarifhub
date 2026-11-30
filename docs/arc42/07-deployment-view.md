@@ -66,7 +66,9 @@ needs:
 
 - default: `db` + `minio` only.
 - `--profile services`: adds `serving` (FastAPI) and `intelligence` (TarifIQ).
-- `--profile apps`: adds `tarifguard`, `mcp`, `kassenflow`, `meldepilot`.
+- `--profile apps`: adds `tarifguard`, `mcp`, `kassenflow`, `meldepilot`. They reach serving and
+  TarifIQ inside the project, so combine it with `--profile services`; on its own, against a
+  serving run on the host, it needs `TARIFHUB_COMPOSE_SERVING_URL` (below).
 
 `deploy/docker-compose.yml` is the **canonical app-plus-batch deployment**: the wired
 write-side review loop and the run-to-completion ingestion batch, mirroring the Helm
@@ -80,19 +82,89 @@ MCP, no `intelligence`, no demo stubs), not a second copy of the local-developme
   carries a `/health` healthcheck and reports healthy: it is a long-running service.
 - `--profile batch`: the run-to-completion **batch pipeline** (`ingestion-batch`), the same
   image with its CMD overridden to the ingestion CLI. It loads, harmonises and freezes a
-  bundled source into the database, then exits (`restart: "no"`, no healthcheck): a one-shot,
-  not a service. Run it with `docker compose -f deploy/docker-compose.yml --profile batch run
-  --rm ingestion-batch`.
+  bundled source, then exits (`restart: "no"`, no healthcheck): a one-shot, not a service. Run
+  it with `docker compose -f deploy/docker-compose.yml --profile batch run --rm ingestion-batch`.
+  In this file it writes its own offline SQLite mirror (a fixed, credential-free URL) with the
+  stub embedder; only under the e5 overlay (`deploy/docker-compose.e5.yml`) does it write to the
+  Compose Postgres, with a URL built from the same credential parts as the other containers,
+  because only the 1024-dim e5 vectors fit the `vector(1024)` column.
 - `--profile objects`: `minio` for raw source artifacts.
 
-The two files therefore differ on purpose in both service set and host ports. The root
-local-development file is built around a host-run serving: its app sub-systems default to
-`http://host.docker.internal:8000` (and TarifIQ at `:8070`, started via `scripts/run_serving.sh`),
-so there the published host port 8000 is the wiring. `deploy/docker-compose.yml` instead keeps
-everything on the Compose network, where the ingestion **review API** takes host 8000 and
+The two files therefore differ on purpose in both service set and host ports. In the root
+local-development file the app and intelligence sub-systems reach serving and TarifIQ inside the
+project by default (`http://serving:8000`, `http://intelligence:8070`, both from the `services`
+profile); only to run the `apps` profile alone against a serving started on the host by
+`scripts/run_serving.sh` does a developer set `TARIFHUB_COMPOSE_SERVING_URL=http://host.docker.internal:8000`
+(`TARIFHUB_COMPOSE_TARIFIQ_URL` likewise). These Compose-only names keep a host
+`SERVING_BASE_URL`, which local tools set to `localhost`, out of the containers.
+`deploy/docker-compose.yml` likewise keeps everything on the Compose network, where the ingestion **review API** takes host 8000 and
 `serving` is therefore published on host 8001 (both still listen on container port 8000) while
 the console reaches its backends container-to-container (`http://serving:8000`,
 `http://ingestion:8000`). There the host-port choice is only a developer-convenience detail.
+
+### Loopback binding and local credentials
+
+Both Compose files publish every port on `127.0.0.1` only, in every profile, both MinIO ports
+and the demo stubs included (the verification overlay already did). The console and the
+services answer without a login by design ([ADR-013](../adr/013-demo-scope.md)), so the local
+stacks are reachable from the developer's machine but not from its network. Inside the
+containers the servers still listen on all interfaces, as the container network needs; the
+host-side publish decides the exposure. `http://127.0.0.1:<port>` and `localhost` both work
+(clients fall back from `::1` to `127.0.0.1`). This isolation needs Docker Engine 28.0.0 or
+later: on older engines, hosts on the same network segment can reach ports published to
+localhost ([Docker: publishing ports](https://docs.docker.com/engine/network/port-publishing/#publishing-ports)).
+Check with `docker version --format '{{.Server.Version}}'`; the 2026-11-29 smoke ran on Engine
+29.9.3 (Docker Desktop for Mac).
+
+!!! warning "Every Compose command needs both passwords"
+    Every `docker compose` command on either file, overlays included and even `up -d db`, `ps`
+    or `logs`, needs `TARIFHUB_PG_PASSWORD` and `TARIFHUB_MINIO_ROOT_PASSWORD` set: Compose
+    interpolates every service, inactive profiles included, and stops with a message while one
+    is unset. `docker-compose.yml` reads the repository-root `.env`, but
+    `deploy/docker-compose.yml` reads `deploy/.env`, not the root one: from the repository
+    root pass `--env-file .env`, or export both passwords in the shell.
+
+The local credentials are configured once, as five variables with the same names in both files
+and the overlays. The Compose files hold no credential:
+
+| Variable | Used by | Required | Allowed values |
+|---|---|---|---|
+| `TARIFHUB_PG_USER`, `TARIFHUB_PG_DB` | `db`, its healthcheck, every Postgres `TARIFHUB_DB_URL` of a container | no, default `tarifhub` | `A-Z`, `a-z`, `0-9`, `_` |
+| `TARIFHUB_PG_PASSWORD` | `db`, every Postgres `TARIFHUB_DB_URL` of a container | yes | `A-Z`, `a-z`, `0-9`, `_` |
+| `TARIFHUB_MINIO_ROOT_USER` | `minio` | no, default `tarifhub` | at least 3 characters |
+| `TARIFHUB_MINIO_ROOT_PASSWORD` | `minio` | yes | at least 8 characters |
+
+An unset password stops `docker compose config` and `up` with a message instead of falling back.
+Each Postgres URL of a container, the e5 batch's included, is built from the parts
+(`postgresql://<user>:<password>@db:5432/<db>`) without escaping, and no container URL is taken
+whole from the host: the host's own `TARIFHUB_DB_URL` (the `localhost` form for host-run tools)
+never reaches a container. Because Compose cannot validate a character set, the `db` container
+checks the three Postgres values before Postgres starts and stops with exit 64 and a message if
+one is empty or holds anything outside `A-Z`, `a-z`, `0-9` and `_`; dependent containers then
+never start. `openssl rand -hex 16` gives a valid password. Its healthcheck probes
+`127.0.0.1` over TCP with the quoted names, so dependents (the e5 batch included) start only once
+the final server accepts TCP connections.
+The serving image bakes no database URL: Compose and the Helm chart (which composes the URL from
+its `db` Secret) always set it. The values live in the developer's shell or `.env`; Compose reads
+the `.env` next to the first `-f` file (so `deploy/` for `deploy/docker-compose.yml`) or an
+explicit `--env-file`, and the verification overlay takes fresh throwaway values from the shell.
+Compose never exports what it reads to the developer's shell, so host-side recipes that build a
+Postgres URL (`scripts/run_serving.sh`, `scripts/init_db.sh`, a `TARIFHUB_PG_TEST_URL`) need the
+variables exported in that shell. Loading the root `.env` with `set -a; . ./.env; set +a` works
+only for a trusted file in shell syntax (`NAME=value`, no spaces around `=`), because Compose's
+env-file syntax also accepts forms a shell reads differently, such as `NAME = value`; otherwise
+export the values explicitly.
+Postgres applies the password only when it initialises an empty data volume.
+
+Same-project clients reach serving over the Compose network (above), on every platform.
+`host.docker.internal` is needed only for the host-run serving case; on Docker Desktop for Mac,
+where it was measured, it reaches ports published on `127.0.0.1` and a host-run serving started
+by `scripts/run_serving.sh`. On Linux Docker Engine (not measured here), `host-gateway` resolves
+to the bridge address, on which a port published on `127.0.0.1` does not listen, so a host-run
+serving must listen there too (`scripts/run_serving.sh` listens on all interfaces). The captures
+quoted below (Evidence 2 and the 2026-06-19 run) predate this change and still show `0.0.0.0`; the
+[compose loopback smoke (2026-11-29)](../evidence/2026-11-29-compose-loopback-smoke.md) records
+the new binding per port, the credential wiring and a review round trip through the console.
 
 ## Evidence 1: every sub-system image builds in CI
 
@@ -154,8 +226,9 @@ minio          minio/minio:latest       Up (healthy)    0.0.0.0:9000-9001->9000-
 boundaries from the building-block view are visible as eight running containers with
 distinct ports. Data serving is proved separately, against a serving instance backed by a
 Postgres populated with the 11 653 full-corpus frozen rows: a DB seeded through the
-`deploy/docker-compose.yml` batch write-back loop (`--profile batch`, with `INGEST_BATCH_DB_URL`
-pointed at Postgres and the e5 1024-dim embedder) run over the full corpus, or a host-run full
+`deploy/docker-compose.yml` batch write-back loop (`--profile batch` with the e5 1024-dim
+embedder writing to Postgres; at the time through an `INGEST_BATCH_DB_URL` override, which the e5
+overlay's own Postgres URL has since replaced) run over the full corpus, or a host-run full
 ingestion. There `serving` returns a real frozen record verbatim (`EAL/1000`, `tax_points "76.5"`,
 trilingual designation) at p95 = 15.8 ms over 200 warm point reads, inside the NFR-4 target of
 200 ms. Semantic search returns HTTP 501 whenever the serving container's embedder dimension does

@@ -57,7 +57,7 @@ npm run dev                                        # http://localhost:3000
 mkdocs serve -f docs/mkdocs.yml                    # http://localhost:8000
 ```
 
-`uv` is the package manager. To run against real Postgres instead of the SQLite mirror: `docker compose -f deploy/docker-compose.yml up -d db` and set `TARIFHUB_DB_URL`. Config is environment‑only: `cp .env.example .env`. No real secret is committed anywhere (`.env*` is git‑ignored; only `.env.example` is tracked).
+`uv` is the package manager. To run against real Postgres instead of the SQLite mirror: export `TARIFHUB_PG_PASSWORD` and `TARIFHUB_MINIO_ROOT_PASSWORD` (the Compose files require both and hold no credential; see their headers), run `docker compose -f deploy/docker-compose.yml up -d db` (published on `127.0.0.1:5432` only) and set `TARIFHUB_DB_URL` to `postgresql://<user>:<password>@localhost:5432/<db>` with the same values. Config is environment‑only: `cp .env.example .env`. No real secret is committed anywhere (`.env*` is git‑ignored; only `.env.example` is tracked).
 
 ## Stack
 
