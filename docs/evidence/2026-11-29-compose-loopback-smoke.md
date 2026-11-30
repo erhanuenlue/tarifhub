@@ -24,20 +24,21 @@ their interactive form, Compose progress lines left out, JSON responses condense
 shown and long scratch paths shortened.
 
 **Which Compose files each result used.** The Compose files went through three versions while
-this page was written, so each result is evidence only for the version it ran with. The versions are named by content;
-their commits are in the history of PR #82 (branch commits do not stay on `main` after a squash
-merge, so this page cites none).
+this page was written, so each result is evidence only for the version it ran with. The versions
+are named by content; their commits are in the history of PR #82 (branch commits do not stay on
+`main` after a squash merge, so this page cites none).
 
 | Version | Compose files | Sections that ran with it |
 |---|---|---|
 | A, first | Every port on `127.0.0.1`, credentials from the five variables; the db healthcheck unquoted and over the Unix socket; the batch still accepting a whole `INGEST_BATCH_DB_URL` from the host; the root apps defaulting to `http://host.docker.internal:8000` | 1 to 9 (2026-11-29, 22:36 to 22:55) |
 | B | A, with the batch's database fixed per mode: SQLite in the base file, Postgres built from the parts under the e5 overlay | 10 (23:13 to 23:17) |
-| C, final | B, with the review fixes: the quoted TCP healthcheck, the name check before Postgres starts, the in-project serving and TarifIQ URLs of the root apps, and the e5 batch's own dependency on a healthy db | 11 (2026-11-29 23:58 to 2026-11-30 00:10) |
+| C, final | B, with the review fixes: the quoted TCP healthcheck, the name check before Postgres starts, the in-project serving and TarifIQ URLs of the root apps, and the e5 batch's own dependency on a healthy db | 11 (2026-11-29 23:58 to 2026-11-30 00:10); 12, the repeat of sections 2 to 5 for the deploy `app` stack (2026-11-30, 00:18 to 00:24) |
 
 Version C is the one this page ships with. Read the earlier sections accordingly:
 
 - Sections 1 to 9 do not show the quoted TCP healthcheck, the name check, the in-project serving
-  URLs or the e5 batch's dependency: version A had none of them. Section 7 ran while the root apps
+  URLs or the e5 batch's dependency: version A had none of them (section 12 repeats sections 2
+  to 5 with the first two in place). Section 7 ran while the root apps
   used `host.docker.internal` by default; in version C that path is only the documented override
   for a host-run serving, and the in-project default was checked live in section 11.
 - Section 10's live e5 batch ran with version B on the verification stack, whose overlay supplied
@@ -47,8 +48,10 @@ Version C is the one this page ships with. Read the earlier sections accordingly
   `host_ip` `127.0.0.1`, and no old literal or password default remains (not reprinted).
 - The live port probes were repeated on version C for the root file (every port but 3000), the
   deploy file's MinIO and the verification overlay (section 11). The deploy `app` stack (ingestion
-  on 8000, serving on 8001, the console) and its review round trip through the console (sections 2
-  to 4) ran with version A only and were not repeated with version C.
+  on 8000, serving on 8001, the console on 13000) was repeated on version C in section 12: its
+  health checks, the console page and reads, the review round trip through the console with the
+  read-back of the new version from ingestion and serving, and its port probes (sections 2 to 5),
+  with the same results.
 - In section 11, each live check ran with the service definition it tests already in its final
   form; later commits changed only other services or header comments.
 
@@ -305,15 +308,16 @@ Coverage summary, per published port (static: `docker compose config` shows `hos
 | `docker-compose.yml` | `kassenflow` | 3001 | yes | yes (section 11) |
 | `docker-compose.yml` | `meldepilot` | 3002 | yes | yes (section 11) |
 | `docker-compose.yml` | `tarifguard` | 3000 | yes | no |
-| `deploy/docker-compose.yml` | `db` | 5432 | yes | yes (section 5) |
-| `deploy/docker-compose.yml` | `ingestion` | 8000 | yes | yes (section 5) |
-| `deploy/docker-compose.yml` | `serving` | 8001 | yes | yes (section 5) |
-| `deploy/docker-compose.yml` | `tarifguard` | 3000 | yes | no; the same container was probed on `127.0.0.1:13000` through a scratch overlay (section 5) |
+| `deploy/docker-compose.yml` | `db` | 5432 | yes | yes (sections 5, 12) |
+| `deploy/docker-compose.yml` | `ingestion` | 8000 | yes | yes (sections 5, 12) |
+| `deploy/docker-compose.yml` | `serving` | 8001 | yes | yes (sections 5, 12) |
+| `deploy/docker-compose.yml` | `tarifguard` | 3000 | yes | no; the same container was probed on `127.0.0.1:13000` through a scratch overlay (sections 5, 12) |
 | `deploy/docker-compose.yml` | `minio` (`objects`) | 9000, 9001 | yes | yes (section 11) |
 | verification overlay | `db`, `ingestion`, `serving` | 55432, 18000, 18001 | yes | yes (sections 5, 8, 11) |
 
-Host port 3000 was held by an unrelated process during every run, so neither file's console
-port was probed live on 3000; its binding is verified statically only.
+Host port 3000 was held by an unrelated process during the runs of sections 2 to 11; during the
+repeat in section 12 it was free but left alone, since that process could return at any moment.
+So neither file's console port was probed live on 3000; its binding is verified statically only.
 
 ## 6. Root file: default stack and services profile
 
@@ -600,3 +604,109 @@ probe tests the port binding, not the image contents) and answered `/health` wit
 18001. Every container log held 0 occurrences of either password. Each project was removed with
 `down -v --remove-orphans`; afterwards no container, volume or network of these projects remained,
 no listener was left on their ports, and the unrelated containers on the machine kept running.
+
+## 12. Sections 2 to 5 repeated on the final Compose files
+
+Sections 2 to 4 ran with version A, before the name check and the TCP healthcheck changed how the
+db starts and when its dependents may start. They were repeated with version C on 2026-11-30
+between 00:18 and 00:24 UTC, with the setup of section 2: fresh throwaway passwords, the
+non-default names `smoke75`, an empty `--env-file`, the e5 overlay, the throwaway project volume
+`tarifhub-smoke75_tarifhub-pgdata`, and the same uncommitted scratch overlay (its own ingestion
+image tag; the console published on `127.0.0.1:13000`). Host port 3000 was free during this run
+(checked at 00:18, 00:19 and 00:23) but left alone, since the unrelated process that had held it
+could return. The ingestion and console images came from the build cache of the first run; the
+serving image was rebuilt, because its Dockerfile copies `services/serving/README.md`, which had
+changed. Blocks are condensed as in section 11.
+
+```text
+$ docker compose "${S[@]}" config --volumes
+tarifhub-pgdata
+  top-level volume tarifhub-pgdata: name=tarifhub-smoke75_tarifhub-pgdata external=False
+$ docker compose "${S[@]}" build ingestion serving tarifguard          # 00:19:09Z to 00:22:11Z
+$ docker compose "${S[@]}" up -d --no-build --wait
+ Container tarifhub-db Healthy
+ Container tarifhub-ingestion Starting
+ Container tarifhub-serving Starting
+ Container tarifhub-ingestion Healthy
+ Container tarifhub-serving Healthy
+ Container tarifhub-tarifguard Starting
+ Container tarifhub-tarifguard Healthy
+up exit=0 after 19 s
+$ docker compose "${S[@]}" ps
+NAME                  IMAGE                         COMMAND                  STATUS                    PORTS
+tarifhub-db           pgvector/pgvector:pg16        "/bin/sh -c 'for v i…"   Up 17 seconds (healthy)   127.0.0.1:5432->5432/tcp
+tarifhub-ingestion    tarifhub-smoke75-ingestion    "uvicorn tarifhub_in…"   Up 11 seconds (healthy)   127.0.0.1:8000->8000/tcp
+tarifhub-serving      tarifhub-smoke75-serving      "uvicorn tarifhub_se…"   Up 11 seconds (healthy)   127.0.0.1:8001->8000/tcp
+tarifhub-tarifguard   tarifhub-smoke75-tarifguard   "docker-entrypoint.s…"   Up 5 seconds (healthy)    127.0.0.1:13000->3000/tcp
+# db healthcheck as stored on the container, and its last probe:
+["CMD-SHELL","pg_isready -h 127.0.0.1 -U \"${POSTGRES_USER}\" -d \"${POSTGRES_DB}\""]
+0 127.0.0.1:5432 - accepting connections
+```
+
+The db started through the name check (its command is the `sh` wrapper) and became healthy through
+the TCP probe, which now reports `127.0.0.1:5432` where the first run's socket probe reported
+`/var/run/postgresql:5432`; ingestion and serving started only after that, the console after
+them.
+
+```text
+$ curl -s http://127.0.0.1:8000/health
+{"status":"ok","service":"tarifhub-ingest","version":"0.1.0"}  -> HTTP 200
+$ curl -s http://127.0.0.1:8001/health
+{"status":"ok"}  -> HTTP 200
+$ curl -s http://127.0.0.1:13000/
+HTTP 200, 14961 bytes
+<title>TarifGuard Console</title>
+```
+
+The flagged fixture was seeded exactly as in section 3: the same `EAL/0010.00` record, frozen by
+the package's `freeze()` and stored through `TariffRepository.add`, from the host over
+`127.0.0.1:5432` with the URL composed from the same variables. `POST /ingest/sample` still
+answered 404 (finding 2 in section 9), and `ANTHROPIC_API_KEY` was unset in the ingestion
+container.
+
+```text
+{"stored": true, "tariff_system": "EAL", "tariff_code": "0010.00", "version": 1, "requires_review": true, "harmonization_confidence": 0.71, "record_hash": "230a78f5b917582f97d32434d9d7cb496d91149c2ffa96867df838a7d9544929"}
+$ curl -s 'http://127.0.0.1:13000/api/tariffs?limit=50'
+HTTP 200
+1 records: EAL/0010.00 v1
+$ curl -s http://127.0.0.1:13000/api/review          # the queue, proxied to ingestion GET /review/queue
+HTTP 200
+1 queue item(s)
+  {"tariff_system": "EAL", "tariff_code": "0010.00", "version": 1, "record_hash": "230a78f5b917582f97d32434d9d7cb496d91149c2ffa96867df838a7d9544929", "confidence": 0.71, "flagged_reason": "harmonization_confidence 0.71 < 0.85"}
+$ curl -s -X POST http://127.0.0.1:13000/api/review -H 'content-type: application/json' -d '<the approve body of section 4>'
+HTTP 200
+{"ok": true, "tariff_system": "EAL", "tariff_code": "0010.00", "action": "approve", "frozen": true, "version": 2, "record_hash": "39eb2d61956b764e7b6fd05c2775886bdd6e9dfb48e272ba773649ed32bad702", "message": "Approved the proposal verbatim and froze v2."}
+$ curl -s http://127.0.0.1:8000/tariffs/0010.00                     # ingestion, AFTER
+{"tariff_system": "EAL", "tariff_code": "0010.00", "version": 2, "requires_review": false, "harmonization_confidence": 1.0, "record_hash": "39eb2d61956b764e7b6fd05c2775886bdd6e9dfb48e272ba773649ed32bad702"}
+$ curl -s http://127.0.0.1:13000/api/review                       # console queue, AFTER
+0 queue item(s)
+$ curl -s http://127.0.0.1:8001/api/v1/tariffs/EAL/0010.00          # serving, AFTER
+{"tariff_system": "EAL", "tariff_code": "0010.00", "version": 2, "requires_review": false, "harmonization_confidence": 1.0, "record_hash": "39eb2d61956b764e7b6fd05c2775886bdd6e9dfb48e272ba773649ed32bad702"}
+# every version of the key, from ingestion GET /tariffs:
+  EAL 0010.00 v1 requires_review=True 230a78f5b917582f97d32434d9d7cb496d91149c2ffa96867df838a7d9544929
+  EAL 0010.00 v2 requires_review=False 39eb2d61956b764e7b6fd05c2775886bdd6e9dfb48e272ba773649ed32bad702
+```
+
+| Read | Version | `requires_review` | `record_hash` |
+|---|---|---|---|
+| ingestion `GET /tariffs/0010.00`, before | 1 | true | `230a78f5…44929` |
+| console `POST /api/review` (approve) result | 2 | | `39eb2d61…ad702` |
+| ingestion `GET /tariffs/0010.00`, after | 2 | false | `39eb2d61…ad702` |
+| serving `GET /api/v1/tariffs/EAL/0010.00`, after | 2 | false | `39eb2d61…ad702` |
+
+The hashes equal those of section 4: the same fixture and the same decision freeze to the same
+content. Version 1 stayed stored unchanged.
+
+| Port | Listener | `127.0.0.1` | `<en0>` |
+|---|---|---|---|
+| 5432 | deploy `db` | connects | Connection refused |
+| 8000 | deploy `ingestion` review API | connects | Connection refused |
+| 8001 | deploy `serving` | connects | Connection refused |
+| 13000 | deploy `tarifguard` (3000 in the shipped file) | connects | Connection refused |
+
+Over HTTP, `127.0.0.1` answered 200 on 8000, 8001 and 13000, while `<en0>` gave
+`curl: (7) ... Couldn't connect to server`; `[::1]` is not published (`curl: (7)` on 8000 and
+8001). The four container logs held 0 occurrences of either password and ingestion and serving 0
+HTTP 5xx lines. `down -v --remove-orphans` removed the four containers, the network and the volume;
+afterwards no container, volume or network of the project remained, the three images built for the
+run were removed by name, and the unrelated containers on the machine kept running.
