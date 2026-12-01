@@ -57,7 +57,6 @@ REPO = HERE.parents[1]
 EXIT_OK, EXIT_INPUT, EXIT_REFUSED = 0, 2, 3
 
 _NOTATION = re.compile(r"(\d{4})(?:\.(\d{1,2}))?")
-_ANY_CODE = re.compile(r"(?<![\d.])(\d{4}\.\d{2})(?!\d)")
 _MIN_DESIGNATION = 6  # shorter designations are too generic to match as words
 _LONG_SENTENCE = 600  # longer sentences are cut to a window around the match
 _WINDOW = 240
@@ -86,11 +85,10 @@ _AMOUNT_AFTER = re.compile(r"\s*(?:TP|Taxpunkt)")  # a number followed by TP is 
 _RANGE = re.compile(
     rf"\bvon ({_NUMBER}) (?:TP |Taxpunkten? )?auf ({_NUMBER})\b"
 )  # with or without units
-_ENDS = re.compile(r"[.!?:][»«\"')\]]*$")  # a sentence that ends on its page
 # a position sheet: "Pos. Nr. 4700.00 TP 21.6 ..." or, as some pages extract, "Pos. Nr. TP 4700.00 21.6"
 _SHEET = re.compile(r"Pos\. ?Nr\. (?:(\d{4}\.\d{2}) TP|TP (\d{4}\.\d{2})) ")
 _SHEET_MARK = "Limitationen"  # every position sheet has the field; the overview tables do not
-_NUMERIC = re.compile(r"\d[\d.,']*")
+_NUMERIC = re.compile(r"[-+−]?\d[\d.,']*")  # a signed number counts too, and is no TP
 _TP_VALUE = re.compile(r"\d+(?:\.\d{1,2})?")  # 16.6, 1620.0 and 2610.00 are all printed
 _ROLES = {
     "full_list_xlsx": "official_list",
@@ -207,9 +205,7 @@ class Evidence:
     url: str | None
     own_section: bool  # the section's heading names the position by number
     shortened: bool = False  # a window of a long sentence, not the whole sentence
-    codes: tuple[str, ...] = ()  # every position the whole sentence names, by number or designation
     pairs: tuple[tuple[str, str], ...] = ()  # every "von X TP auf Y TP" of the whole sentence
-    continues: bool = False  # part of a sentence that runs over a page break
 
 
 @dataclass(frozen=True)
@@ -483,9 +479,6 @@ class _Commentaries:
     editions: list[str]  # the commentaries of the editions after FROM up to TO
     pages: dict[str, list[str]]
     urls: dict[str, str | None]
-    designations: tuple[
-        tuple[str, str], ...
-    ] = ()  # (BAG code, German designation) of every position
 
     def evidence(  # noqa: PLR0913 - one quote, its place and its section
         self,
@@ -495,7 +488,6 @@ class _Commentaries:
         whole: str,
         hit: re.Match[str],
         own: bool,
-        continues: bool = False,
     ) -> Evidence:
         url = self.urls[passage.edition]
         text, shortened = _window(whole, [hit.span(), *_amounts(whole)])
@@ -513,46 +505,17 @@ class _Commentaries:
             url=f"{url}#page={passage.page}" if url else None,
             own_section=own,
             shortened=shortened,
-            codes=tuple(
-                dict.fromkeys(
-                    [
-                        *(match[1] for match in _code_matches(_ANY_CODE, whole)),
-                        *(code for code, name in self.designations if _word(name).search(whole)),
-                    ]
-                )
-            ),
             pairs=tuple((match[1], match[2]) for match in _PAIR.finditer(whole)),
-            continues=continues,
         )
 
     def passages(self) -> list[corpus.Passage]:
         return [p for p in self.built.passages if p.edition in self.editions]
 
-    def units(self) -> list[tuple[str, str, corpus.Passage, bool]]:
-        """Every heading and sentence of the selected commentaries with the passage that holds
-        its start, and whether it is part of a sentence that runs over a page break: the last
-        sentence of a section on a page that ends without a closing mark while the section goes
-        on on the next page, and the first sentence there."""
+    def units(self) -> list[tuple[str, str, corpus.Passage]]:
+        """Every heading and sentence of the selected commentaries, each from its section's
+        whole text on its page, with the passage that holds its start."""
 
-        rows: list[tuple[str, str, corpus.Passage, bool]] = []
-        groups = _groups(self.passages())
-        carried = False
-        for n, group in enumerate(groups):
-            units = _units(group)
-            head, after = group[0], groups[n + 1][0] if n + 1 < len(groups) else None
-            runs_on = (
-                after is not None
-                and (after.edition, after.section, after.page)
-                == (head.edition, head.section, head.page + 1)
-                and bool(units)
-                and units[-1][0] == "sentence"
-                and not _ENDS.search(units[-1][1].strip())
-            )
-            for k, (part, text, passage) in enumerate(units):
-                first = k == 0 and carried and part == "sentence"
-                rows.append((part, text, passage, first or (runs_on and k == len(units) - 1)))
-            carried = runs_on
-        return rows
+        return [unit for group in _groups(self.passages()) for unit in _units(group)]
 
     def own_sections(self, bag: str) -> set[tuple[str, str | None]]:
         """The sections whose numbered heading names the position by number, from the title
@@ -576,7 +539,7 @@ class _Commentaries:
         )
         own = self.own_sections(bag)
         found = []
-        for part, text, passage, continues in self.units():
+        for part, text, passage in self.units():
             hit, how = next(iter(_code_matches(number, text)), None), "number"
             if hit is None and named is not None:
                 hit, how = named.search(text), "designation"
@@ -590,7 +553,6 @@ class _Commentaries:
                         whole,
                         next(iter(_code_matches(number, whole)), None) or named.search(whole),
                         (passage.edition, passage.section) in own,
-                        continues,
                     )
                 )
         return found
@@ -601,7 +563,7 @@ class _Commentaries:
         """The sentences of the given sections that say from when a change applies."""
 
         found, seen = [], set()
-        for part, text, passage, continues in self.units():
+        for part, text, passage in self.units():
             key = (passage.edition, passage.section)
             if key not in sections:
                 continue
@@ -617,7 +579,6 @@ class _Commentaries:
                         whole,
                         _IN_FORCE.search(whole),
                         key in own,
-                        continues,
                     )
                 )
         return found
@@ -703,61 +664,48 @@ def _sheet_check(
 
 
 def _commentary_checks(evidence: list[Evidence], steps: dict[str, tuple], bag: str) -> list[Check]:
-    """The commentary's own statement of each TP step: "von X TP auf Y TP" in a sentence that
-    names the position by number and stands on its checked page, against the step into that
-    commentary's edition (one check per step at most).
-
-    Only a whole sentence on one page that names no other position (by number or designation)
-    attributes its pairs to the position: a pair equal to the step confirms it, any other pair
-    contradicts it, whatever other sentences say. A sentence that names other positions too, or
-    one that runs over a page break, cannot attribute a pair: every pair it states is left to the
-    reader (ambiguous), the one closest to the step shown first, never counted either way. A
-    heading attributes nothing."""
+    """The commentary's own "von X TP auf Y TP" for each step of the span, quoted beside the
+    frozen step and always left to the reader (one check per step): every pair of every sentence,
+    never a heading, that names the position by number and stands on its checked page, the pair
+    closest to the step shown first and every pair named. Which position a pair in prose belongs
+    to is the reader's judgement, so a commentary figure never confirms or contradicts a value;
+    only the official amendment and lists do (ADR-029). The frozen step is shown whether it
+    changed, stayed or holds no numeric tax points."""
 
     checks = []
     for edition, step in steps.items():
         values = (_value(step[0]), _value(step[1]))
-        findings = []  # (status, item, a, b)
-        for item in evidence:
-            if (
-                item.edition != edition
-                or item.match != "number"
-                or item.part != "sentence"
-                or not item.page_verified
-            ):
-                continue
-            pairs = item.pairs  # from the whole sentence, also beyond a shown excerpt
-            if set(item.codes) - {bag} or item.continues:  # the whole sentence, not its excerpt
-                findings += [("ambiguous", item, a, b) for a, b in pairs]
-            else:
-                findings += [
-                    ("confirmed" if (_value(a), _value(b)) == values else "conflict", item, a, b)
-                    for a, b in pairs
-                ]
-        for status in ("conflict", "ambiguous", "confirmed"):
-            chosen = sorted(
-                (f for f in findings if f[0] == status),
-                key=lambda f: (
-                    (_value(f[2]), _value(f[3])) != values,
-                    _value(f[2]) != values[0] and _value(f[3]) != values[1],
-                ),
+        found = [
+            (item, a, b)
+            for item in evidence
+            if item.edition == edition
+            and item.match == "number"
+            and item.part == "sentence"
+            and item.page_verified
+            for a, b in item.pairs
+        ]
+        if not found:
+            continue
+        found.sort(
+            key=lambda f: (
+                (_value(f[1]), _value(f[2])) != values,
+                _value(f[1]) != values[0] and _value(f[2]) != values[1],
             )
-            if chosen:
-                _, item, a, b = chosen[0]
-                checks.append(
-                    Check(
-                        "commentary",
-                        edition,
-                        status,
-                        f"{a} -> {b}",
-                        _shown(list(step)),
-                        item.page,
-                        item.url,
-                        item.text,
-                        "; ".join(f"«von {x} auf {y}» S. {i.page}" for _, i, x, y in chosen),
-                    )
-                )
-                break
+        )
+        item, a, b = found[0]
+        checks.append(
+            Check(
+                "commentary",
+                edition,
+                "to_check",
+                f"{a} -> {b}",
+                _shown(list(step)),
+                item.page,
+                item.url,
+                item.text,
+                "; ".join(f"«von {x} auf {y}» S. {i.page}" for i, x, y in found),
+            )
+        )
     return checks
 
 
@@ -858,41 +806,31 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
         return f" Betrifft die Fassung{'en' if len(days) > 1 else ''} {', '.join(days)}."
 
     commentary = {c.edition: c for c in item.checks if c.source == "commentary"}
-    conflicts = [c for c in commentary.values() if c.status == "conflict"]
-    unclear = [c for c in commentary.values() if c.status == "ambiguous"]
     missing = [e for e in tp_steps if e not in commentary]
     problems = [
         *(
-            f"Widerspruch: Der Kommentar zur Fassung {c.edition} nennt für {bag} «von "
-            f"{c.stated.replace(' -> ', ' TP auf ')} TP» (S. {c.page}), die amtliche Liste "
-            f"{c.expected.replace(' -> ', ' → ')} TP."
-            for c in conflicts
-        ),
-        *(
-            f"Zuordnung zu prüfen: Ein Satz des Kommentars zur Fassung {c.edition} nennt {bag} und "
-            f"weitere Positionen mit dem Paar {c.detail}."
-            for c in unclear
+            f"Zahl aus dem Kommentar zur Fassung {c.edition}, nicht gewertet: {c.detail}; der "
+            f"eingefrorene Schritt von {bag} ist {c.expected.replace(' -> ', ' → ')} TP. Ob der "
+            "Satz diese Position meint, prüft der Leser."
+            for c in commentary.values()
         ),
         *(
             [
-                f"Der Kommentar {editions_label} nennt die Taxpunkte von {bag} für die Fassung "
-                f"{', '.join(missing)} nicht in einem Satz, der nur diese Nummer nennt; sie stammen "
-                "allein aus der amtlichen Liste."
+                f"Der Kommentar {editions_label} nennt für {bag} in der Fassung "
+                f"{', '.join(missing)} keine Taxpunkte «von … auf …»; sie stammen allein aus den "
+                "amtlichen Dokumenten."
             ]
             if missing
             else []
         ),
     ]
-    if conflicts or unclear or missing:
-        status = "conflict" if conflicts else "to_check" if unclear else "open"
-        add("commentary_values", status, " ".join(problems))
-    elif tp_steps:
-        add("commentary_values", "supported", "Kommentar nennt dieselben Taxpunkte")
+    if commentary or missing:
+        add("commentary_values", "to_check" if commentary else "open", " ".join(problems))
     else:
         add(
             "commentary_values",
             "not_applicable",
-            "keine Taxpunkt-Änderung in den Fassungen mit Kommentar",
+            "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar",
         )
     for part, sources in (
         ("official_amendment", ("official_amendment",)),
@@ -1326,22 +1264,11 @@ def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief
     }
     urls = {(s.kind, s.edition): s.url for s in sources}
     editions = [e for e in built.editions if start < date.fromisoformat(e) <= end]
-    designations = tuple(  # a sentence naming another position by designation names it too
-        sorted(
-            {
-                (bag_code(code), corpus.normalize(record.designation.de))
-                for code, by_day in stored.members.items()
-                for record in by_day.values()
-                if len(corpus.normalize(record.designation.de or "")) >= _MIN_DESIGNATION
-            }
-        )
-    )
     commentaries = _Commentaries(
         built,
         editions,
         {e: pages[("commentary_pdf", e)] for e in editions},
         {e: urls[("commentary_pdf", e)] for e in editions},
-        designations,
     )
     label = (
         "zur Fassung " + ", ".join(long_date(date.fromisoformat(e)) for e in editions)
@@ -1387,8 +1314,9 @@ def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief
         steps = {e: (tp.get(previous[e]), tp.get(date.fromisoformat(e))) for e in previous}
         moved_tp = {e: pair for e, pair in steps.items() if None not in pair and pair[0] != pair[1]}
         tp_steps = [e for e in moved_tp if e in editions]
-        known_steps = {e: pair for e, pair in steps.items() if None not in pair and e in editions}
-        item.checks += _commentary_checks(item.commentary, known_steps, bag)
+        item.checks += _commentary_checks(
+            item.commentary, {e: pair for e, pair in steps.items() if e in editions}, bag
+        )
         change_editions = sorted(
             set(tp_steps)
             | {e for e in editions if _moved(code, stored.steps[date.fromisoformat(e)])}
@@ -1541,7 +1469,7 @@ _CHECK_LABELS = {
 _VERDICTS = {
     "confirmed": "bestätigt",
     "conflict": "WIDERSPRUCH zu den eingefrorenen Werten",
-    "ambiguous": "Zuordnung zu prüfen (Satz nennt mehrere Positionen)",
+    "to_check": "zu prüfen: Zahl aus dem Kommentar, nicht gewertet",
     "unreadable": "nicht lesbar",
     "not_checked": "nicht geprüft",
 }
@@ -1675,6 +1603,8 @@ def _render_position(item: PositionBrief, brief: Brief) -> list[str]:
             verdict = _VERDICTS[c.status]
             if c.status == "conflict":
                 verdict += f" ({c.expected.replace('->', '→')})"
+            elif c.status == "to_check":
+                verdict += f" (eingefrorener Schritt {c.expected.replace('->', '→')} TP)"
             stated = c.stated.replace("->", "→")
             note = f"; {md(c.detail)}" if c.detail and c.status != "confirmed" else ""
             out.append(

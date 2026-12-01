@@ -398,8 +398,8 @@ def test_each_value_is_checked_against_the_commentary_the_amendment_and_the_list
     auftragstaxe, screening = brief(env, capsys, "4700.00", "1368.00")["positions"]
 
     assert [(c["source"], c["status"], c["stated"], c["page"]) for c in auftragstaxe["checks"]] == [
-        # the sentence names 1368.00 too: its pair is shown, never attributed
-        ("commentary", "ambiguous", "21.6 -> 16.6", 2),
+        # a commentary figure is quoted beside the frozen step, never a verdict
+        ("commentary", "to_check", "21.6 -> 16.6", 2),
         ("official_amendment", "confirmed", "21.6 -> 16.6", 4),
         ("list_pdf_from", "confirmed", "21.6", 5),
         ("list_pdf_to", "confirmed", "16.6", 6),
@@ -454,12 +454,13 @@ def test_a_contradicting_commentary_value_and_missing_evidence_are_named_not_smo
     } == {
         "source": "commentary",
         "edition": JUL,
-        "status": "conflict",
-        "stated": "21.6 -> 15.0",
+        "status": "to_check",
+        "stated": "21.6 -> 16.6",  # the pair closest to the step first
         "expected": "21.6 -> 16.6",
         "page": 2,
     }
-    assert coverage(auftragstaxe)["commentary_values"] == "conflict"
+    assert "«von 21.6 auf 15.0»" in auftragstaxe["checks"][0]["detail"]  # the differing one too
+    assert coverage(auftragstaxe)["commentary_values"] == "to_check"
     assert any("15.0" in p and "16.6" in p for p in auftragstaxe["open_points"])
     assert new["status"] == "added"
     assert [(c["source"], c["status"], c["stated"]) for c in new["checks"]] == [
@@ -761,51 +762,6 @@ def july_with(*lines: str) -> list[list[str]]:
     at = july[1].index("2.5 Position 1368.00 Neugeborenen-Screening")
     july[1][at:at] = list(lines)
     return july
-
-
-@pytest.mark.parametrize(
-    ("lines", "status", "stated"),
-    [
-        # a sentence naming only 4700.00 contradicts it at both ends; the confirming pair of the
-        # sentence naming 1368.00 too does not hide that
-        (
-            ("Die Position 4700.00 sinkt von 22.0 TP auf 15.0 TP.",),
-            "conflict",
-            "22.0 -> 15.0",
-        ),
-        # one sentence naming two positions holds the frozen pair and a pair sharing an end
-        (
-            (
-                "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP, die Position 1000.00",
-                "von 21.6 TP auf 15.0 TP.",
-            ),
-            "ambiguous",
-            "21.6 -> 16.6",
-        ),
-        # a pair the sentence gives to another position is never 4700.00's confirmation
-        (
-            (
-                "Die Position 4700.00 bleibt in Prüfung; die Position 1368.00 sinkt von 21.6 TP",
-                "auf 16.6 TP.",
-            ),
-            "ambiguous",
-            "21.6 -> 16.6",
-        ),
-    ],
-)
-def test_a_commentary_figure_is_never_confirmed_past_a_contradiction(  # noqa: PLR0913
-    tmp_path, env, capsys, monkeypatch, lines, status, stated
-):
-    env["manifest"] = build_repo(tmp_path / "variant", july_commentary=july_with(*lines))
-    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'variant' / 'al.db'}")
-
-    (auftragstaxe,) = brief(env, capsys, "4700.00")["positions"]
-
-    commentary = next(c for c in auftragstaxe["checks"] if c["source"] == "commentary")
-    assert (commentary["status"], commentary["stated"]) == (status, stated)
-    assert coverage(auftragstaxe)["commentary_values"] == (
-        "conflict" if status == "conflict" else "to_check"
-    )
 
 
 def test_a_text_not_found_on_its_page_confirms_and_supports_nothing(env, capsys, monkeypatch):
@@ -1129,7 +1085,7 @@ def test_each_document_between_the_editions_is_checked_against_its_own_step(
         ("list_pdf_to", JUL, "confirmed", "16.6", "16.6"),
     ]
     assert next(c for c in auftragstaxe["checks"] if c["source"] == "commentary")["status"] == (
-        "confirmed"
+        "to_check"
     )
     assert out["commentary_editions"] == [APR, JUL]
     assert {
@@ -1253,45 +1209,6 @@ def test_a_long_sentence_is_quoted_as_a_marked_excerpt(tmp_path, env, capsys, mo
     assert "Ausschnitt eines langen Satzes): «…" in capsys.readouterr().out
 
 
-def test_another_position_far_along_the_sentence_still_makes_its_pair_unattributed(
-    tmp_path, env, capsys, monkeypatch
-):
-    filler = ["und weitere Worte über die Analysenliste und ihre Tarife ohne eine Nummer"] * 9
-    env["manifest"] = build_repo(
-        tmp_path / "far",
-        july_commentary=july_with(
-            "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP",
-            *filler,
-            "wie bei der Position 1368.00 beschlossen.",
-        ),
-    )
-    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'far' / 'al.db'}")
-
-    (auftragstaxe,) = brief(env, capsys, "4700.00")["positions"]
-
-    (excerpt,) = [e for e in auftragstaxe["commentary"] if e["shortened"]]
-    assert "1368.00" not in excerpt["text"] and "1368.00" in excerpt["codes"]
-    commentary = next(c for c in auftragstaxe["checks"] if c["source"] == "commentary")
-    assert commentary["status"] == "ambiguous"
-
-
-def test_a_commentary_figure_for_an_unchanged_value_is_a_contradiction(
-    tmp_path, env, capsys, monkeypatch
-):
-    env["manifest"] = build_repo(
-        tmp_path / "still",
-        july_commentary=july_with("Die Position 1000.00 sinkt von 76.5 TP auf 70.0 TP."),
-    )
-    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'still' / 'al.db'}")
-
-    (unchanged,) = brief(env, capsys, "1000.00")["positions"]
-
-    assert unchanged["status"] == "unchanged"
-    commentary = next(c for c in unchanged["checks"] if c["source"] == "commentary")
-    assert (commentary["status"], commentary["stated"]) == ("conflict", "76.5 -> 70.0")
-    assert coverage(unchanged)["commentary_values"] == "conflict"
-
-
 def test_a_list_printing_a_position_its_edition_lacks_and_an_amendment_without_it(
     tmp_path, env, capsys, monkeypatch
 ):
@@ -1386,8 +1303,9 @@ def test_a_sentence_the_corpus_cut_at_words_is_attributed_as_a_whole(
     (auftragstaxe,) = brief(env, capsys, "4700.00")["positions"]
 
     commentary = next(c for c in auftragstaxe["checks"] if c["source"] == "commentary")
-    assert commentary["status"] == "ambiguous"
-    assert any("1368.00" in e["codes"] for e in auftragstaxe["commentary"] if e["shortened"])
+    assert commentary["status"] == "to_check"
+    (excerpt,) = [e for e in auftragstaxe["commentary"] if e["shortened"]]  # quoted once, whole
+    assert "4700.00" in excerpt["text"] and excerpt["page_verified"] is True
 
 
 def test_a_pair_beyond_the_shown_excerpt_is_still_checked(tmp_path, env, capsys, monkeypatch):
@@ -1404,8 +1322,9 @@ def test_a_pair_beyond_the_shown_excerpt_is_still_checked(tmp_path, env, capsys,
     (auftragstaxe,) = brief(env, capsys, "4700.00")["positions"]
 
     commentary = next(c for c in auftragstaxe["checks"] if c["source"] == "commentary")
-    assert (commentary["status"], commentary["stated"]) == ("conflict", "22.0 -> 15.0")
-    assert "von 22.0 TP auf 15.0 TP" in commentary["text"]
+    assert commentary["status"] == "to_check"
+    assert "«von 22.0 auf 15.0»" in commentary["detail"]
+    assert any("von 22.0 TP auf 15.0 TP" in e["text"] for e in auftragstaxe["commentary"])
 
 
 def test_tax_point_amounts_are_not_read_as_position_numbers(tmp_path, env, capsys, monkeypatch):
@@ -1421,7 +1340,7 @@ def test_tax_point_amounts_are_not_read_as_position_numbers(tmp_path, env, capsy
     (unchanged,) = brief(env, capsys, "1000.00")["positions"]
 
     commentary = next(c for c in unchanged["checks"] if c["source"] == "commentary")
-    assert (commentary["status"], commentary["stated"]) == ("conflict", "1076.50 -> 1070.00")
+    assert (commentary["status"], commentary["stated"]) == ("to_check", "1076.50 -> 1070.00")
     assert not any("1001.00" in e["text"] for e in unchanged["commentary"])
 
 
@@ -1668,30 +1587,14 @@ def test_a_sentence_running_over_a_page_break_or_a_heading_confirms_no_pair(
     )
     broken = with_lines(broken, 2, 0, "während für die Position 1368.00 eine andere Regel gilt.")
     (auftragstaxe,) = brief_of(tmp_path, env, capsys, monkeypatch, "break", broken, "4700.00")
-    assert commentary_check(auftragstaxe)["status"] == "ambiguous"
+    assert commentary_check(auftragstaxe)["status"] == "to_check"
 
     headed = with_lines(
         base, 2, 2, "2.7 Position 4700.00 von 21.6 TP auf 16.6 TP", "Ohne weitere Angaben."
     )
     (auftragstaxe,) = brief_of(tmp_path, env, capsys, monkeypatch, "heading", headed, "4700.00")
     check = commentary_check(auftragstaxe)  # only section 2.5's shared sentence, never the heading
-    assert check["status"] == "ambiguous" and "2.7" not in (check["text"] or "")
-
-
-def test_every_pair_of_a_sentence_naming_several_positions_is_left_to_check(
-    tmp_path, env, capsys, monkeypatch
-):
-    july = with_lines(
-        july_without_the_auftragstaxe_pair(),
-        1,
-        6,
-        "Die Positionen 4700.00 und 1000.00 sinken von 22.0 TP auf 15.0 TP.",
-    )
-    (auftragstaxe,) = brief_of(tmp_path, env, capsys, monkeypatch, "shared", july, "4700.00")
-
-    check = commentary_check(auftragstaxe)
-    assert (check["status"], check["stated"]) == ("ambiguous", "22.0 -> 15.0")
-    assert coverage(auftragstaxe)["commentary_values"] == "to_check"
+    assert check["status"] == "to_check" and "2.7" not in (check["text"] or "")
 
 
 def test_a_range_without_units_is_an_amount_not_a_position(tmp_path, env, capsys, monkeypatch):
@@ -1706,23 +1609,8 @@ def test_a_range_without_units_is_an_amount_not_a_position(tmp_path, env, capsys
     (auftragstaxe,) = brief_of(tmp_path, env, capsys, monkeypatch, "range", july, "4700.00")
 
     (sentence,) = [e for e in auftragstaxe["commentary"] if "Obergrenze" in e["text"]]
-    assert sentence["codes"] == ["4700.00"]
+    assert sentence["match"] == "number"
     assert not any("5000.00" in e["text"] for e in auftragstaxe["commentary"])
-
-
-def test_a_second_position_named_by_its_designation_makes_the_pair_unattributed(
-    tmp_path, env, capsys, monkeypatch
-):
-    july = with_lines(
-        july_without_the_auftragstaxe_pair(),
-        1,
-        6,
-        "Die Kürzung der Position 4700.00 wird separat behandelt, 1,25-Dihydroxy-Vitamin D sinkt",
-        "von 22.0 TP auf 15.0 TP.",
-    )
-    (auftragstaxe,) = brief_of(tmp_path, env, capsys, monkeypatch, "named", july, "4700.00")
-
-    assert commentary_check(auftragstaxe)["status"] == "ambiguous"
 
 
 def three_editions(
@@ -1867,3 +1755,90 @@ def test_an_unreadable_amendment_sheet_of_an_unchanged_position_stays_open(
 
     amendment = next(c for c in unchanged["coverage"] if c["part"] == "official_amendment")
     assert amendment["status"] == "open"
+
+
+COMMENTARY_SHAPES = [
+    # a sentence naming only 4700.00 whose pair equals the frozen step
+    (("Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",), "21.6 -> 16.6"),
+    # a sentence naming only 4700.00 whose pair differs from the frozen step
+    (("Die Position 4700.00 sinkt von 22.0 TP auf 15.0 TP.",), "22.0 -> 15.0"),
+    # a sentence naming two positions
+    (("Die Positionen 4700.00 und 1000.00 sinken von 22.0 TP auf 15.0 TP.",), "22.0 -> 15.0"),
+]
+
+
+@pytest.mark.parametrize(("lines", "stated"), COMMENTARY_SHAPES)
+def test_a_commentary_figure_is_quoted_to_check_and_never_decides(  # noqa: PLR0913
+    tmp_path, env, capsys, monkeypatch, lines, stated
+):
+    july = with_lines(july_without_the_auftragstaxe_pair(), 1, 6, *lines)
+    (auftragstaxe,) = brief_of(tmp_path, env, capsys, monkeypatch, "shape", july, "4700.00")
+
+    check = commentary_check(auftragstaxe)
+    assert (check["status"], check["stated"], check["expected"]) == (
+        "to_check",
+        stated,
+        "21.6 -> 16.6",
+    )
+    assert coverage(auftragstaxe)["commentary_values"] == "to_check"
+    official = [c["status"] for c in auftragstaxe["checks"] if c["source"] != "commentary"]
+    assert official == ["confirmed", "confirmed", "confirmed"]
+
+
+def test_a_commentary_figure_for_an_unchanged_value_is_shown_beside_the_step(
+    tmp_path, env, capsys, monkeypatch
+):
+    july = with_lines(JULY_COMMENTARY, 1, 6, "Die Position 1000.00 sinkt von 76.5 TP auf 70.0 TP.")
+    (unchanged,) = brief_of(tmp_path, env, capsys, monkeypatch, "still2", july, "1000.00")
+
+    check = commentary_check(unchanged)
+    assert (check["status"], check["stated"], check["expected"]) == (
+        "to_check",
+        "76.5 -> 70.0",
+        "76.5 -> 76.5",
+    )
+    assert coverage(unchanged)["commentary_values"] == "to_check"
+
+
+def test_a_commentary_figure_for_a_position_without_numeric_tax_points_is_shown(
+    tmp_path, env, capsys, monkeypatch
+):
+    july = with_lines(
+        JULY_COMMENTARY, 1, 6, "Die neue Position 1780.00 geht von 10.0 TP auf 12.0 TP."
+    )
+    root = tmp_path / "cost2"
+    env["manifest"] = build_plan(
+        root,
+        {
+            JAN: [
+                ("full_list_xlsx", "Liste.xlsx", (FIXTURES / WORKBOOKS[JAN]).read_bytes()),
+                ("full_list_pdf", "Liste.pdf", make_pdf(LISTS[JAN])),
+                ("commentary_pdf", "Kommentar.pdf", make_pdf(JANUARY_COMMENTARY)),
+            ],
+            JUL: [
+                ("full_list_xlsx", "Liste.xlsx", july_with_a_new_position_without_tax_points()),
+                ("full_list_pdf", "Liste.pdf", make_pdf(LISTS[JUL])),
+                ("commentary_pdf", "Kommentar.pdf", make_pdf(july)),
+            ],
+        },
+    )
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{root / 'al.db'}")
+
+    (new,) = brief(env, capsys, "1780.00")["positions"]
+
+    check = commentary_check(new)
+    assert (check["status"], check["stated"]) == ("to_check", "10.0 -> 12.0")
+
+
+def test_a_signed_number_in_a_sheet_s_tax_point_field_makes_it_unreadable(
+    tmp_path, env, capsys, monkeypatch
+):
+    signed = [AMENDMENT[0], *AMENDMENT[1:-1], sheet("4700.00", "21.6", "16.6", "-0.1")]
+    monkeypatch.setattr(sys.modules[__name__], "AMENDMENT", signed)
+    (auftragstaxe,) = brief_of(
+        tmp_path, env, capsys, monkeypatch, "signed", JULY_COMMENTARY, "4700.00"
+    )
+
+    amendment = next(c for c in auftragstaxe["checks"] if c["source"] == "official_amendment")
+    assert amendment["status"] == "unreadable"
+    assert coverage(auftragstaxe)["official_amendment"] == "open"

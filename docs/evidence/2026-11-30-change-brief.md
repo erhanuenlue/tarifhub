@@ -36,7 +36,7 @@ manifest (`data/manifests/bag-al.json`, SHA-256 `3a3c98567a51...`) pins every do
 | Values (computed from the frozen records) | 21.6 to 16.6 TP | 59.4 to 64.4 TP |
 | Official amendment (sheet found, TP compared) | p. 25: 21.6, 16.6, confirmed | p. 11: 59.4, 64.4, confirmed |
 | Full-list PDFs, January / July | p. 1377: 21.6 / p. 1384: 16.6, confirmed | p. 320: 59.4 / p. 320: 64.4, confirmed |
-| Commentary's own figures | p. 6: "von 21.6 TP auf 16.6 TP", shown and left to check: the sentence also names 1368.00 | p. 6: "von 59.4 TP auf 64.4 TP", shown and left to check: the sentence also names 4700.00 |
+| Commentary's own figures | p. 6: "von 21.6 TP auf 16.6 TP" (and "von 59.4 TP auf 64.4 TP" from the same sentence), quoted beside the frozen step and left to check | p. 6: "von 59.4 TP auf 64.4 TP" (and "von 21.6 TP auf 16.6 TP"), quoted beside the frozen step and left to check |
 | Commentary quotes, all found on their page | 11 (2 by number, 9 by the designation "Auftragstaxe"), pages 4 to 6, sections 2.4 and 2.5, neither of them the position's own | 6 by number (the heading of its own section 2.5 and 5 sentences), pages 6 and 7 |
 | In force, per the commentary | section 2.4, p. 5, and section 2.5, p. 7: "per 1. Juli 2026", both from sections that only mention 4700.00 | its own section 2.5, p. 7: "Diese Änderung tritt per 1. Juli 2026 in Kraft." |
 | Reason and in-force date | to check: no section is the position's own | reason found in its own section (page-checked quotes); in-force date supported |
@@ -73,35 +73,36 @@ Requested as `1006`, `4707.10` and `6107.35` (stored as `1006`, `4707.1` and `61
 - **4707.10:** no change in the compared fields; its published `Kumulierbarkeit` text changes from
   "bis maximal 18 Taxpunkte pro Tag" to "13". The commentary sentence naming 4707.10 (p. 4) and the
   in-force sentence of its section (p. 5) are quoted and left to check (the section is not its
-  own); that sentence's "von 18 auf 13 Taxpunkte" (the daily cap) is shown as a pair left to
+  own); that sentence's "von 18 auf 13 Taxpunkte" (the daily cap) is quoted as a pair left to
   check, since the sentence names 4707.20 too; TP 1.8 is confirmed on the amendment (p. 26) and
   both lists.
 - **6107.35:** a `Limitationen` text change that no commentary sentence names: the brief marks the
   reason and the in-force statement as open and says so in words. This is the real missing-evidence
-  case; a contradicting figure is exercised by the offline tests.
+  case; a contradicting official sheet is exercised by the offline tests.
 
 ## Links, repeatability and side effects
 
 - On 2026-11-30 each of the six BAG URLs the briefs cite answered HTTP 200 with bytes whose SHA-256
-  equals the manifest. The 41 page links of the two briefs that carry a quote, an in-force sentence
-  or an official sheet were checked on those downloaded bytes: 41 found on the linked page. The 20
+  equals the manifest. The 42 page links of the two briefs that carry a quote, an in-force sentence
+  or an official sheet were checked on those downloaded bytes: 42 found on the linked page. The 20
   links of the ranked passages carry no text of their own; they were verified on the local bytes
   as part of the independent review.
-- The D1 brief, run twice, was byte-identical (SHA-256 `3c24e204a508...`).
+- The D1 brief, run twice, was byte-identical (SHA-256 `6fa7dfeb68d4...`).
 - `git status --porcelain --ignored` of the repository was the same before and after the runs.
 - A malformed position (`47x0`) exits 2 before the model loads.
 
 ## Tests
 
-`tools/commentary_rag/test_change_brief.py`: 62 offline tests through `change_brief.main`, on the
+`tools/commentary_rag/test_change_brief.py`: 61 offline tests through `change_brief.main`, on the
 committed ingestion fixture workbooks (real BAG rows for 1000, 1368, 4700 and 1779, and the text
 fixtures with 4707.1) imported by the real manifest import, generated PDFs read by the real
 `pdftotext` and a stand-in e5. They cover the values, the verified quotes and links, the roles and
-dates, the value checks with a contradicting figure and missing evidence, the text changes, the
+dates, the value checks with a contradicting official sheet and missing evidence, commentary figures
+always left to check, the text changes, the
 ranking and D1's question, recorded answers with a matching and a tampered text, the Markdown and
 its escaping, the refusals, no model client and no write; and one test per finding of the
 independent reviews, each shown to fail on the revision that was reviewed before its fix. Pilot
-suite: 1138 passed, 0 skipped.
+suite: 1137 passed, 0 skipped.
 
 ## Independent review
 

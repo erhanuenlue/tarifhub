@@ -715,7 +715,8 @@ coverage table summarise them without a label of their own:
   that document describes (an amendment of an edition between the two: from the edition before
   it). The sheet is read in either printed order (`Pos. Nr. 4700.00 TP 21.6` or
   `Pos. Nr. TP 4700.00 21.6`), with tax points of up to two decimals; more than two numbers after
-  `TP` are reported as unreadable, never as a confirmation, also for a position without a change;
+  `TP` (a signed number counts) are reported as unreadable, never as a confirmation, also for a
+  position without a change;
   a list PDF that prints a sheet for a position its edition does not hold is a conflict. A sheet is
   expected in each list whose edition holds the position and in the amendment of each edition into
   which its TP changed (also to or from a TP that is not a number) or that added it; where the
@@ -727,8 +728,8 @@ coverage table summarise them without a label of their own:
   number followed by TP or inside a "von X auf Y" range, with or without units) or by its German
   designation (at least six characters), verbatim, each checked to stand on its page of the
   hash-verified PDF (line breaks ignored, signs not); a sentence is read from its section's whole
-  text on that page, so one that the corpus divided between passages is quoted and checked whole,
-  and a sentence that runs over a page break is marked; the in-force sentences of those sections
+  text on that page, so one that the corpus divided between passages is quoted and checked whole;
+  the in-force sentences of those sections
   and of every section of the position's own; time limits and evaluations. A mention is not a
   reason: quotes from a section of the position's own (its heading names the number) that stand on
   their checked page are reported as "gefunden" (found; whether they explain the change is the
@@ -739,23 +740,21 @@ coverage table summarise them without a label of their own:
   heading ends the page before. From a section that only mentions the position, or for an edition
   without its own section, both are left to check. A long sentence is cut to a marked excerpt that
   keeps the match and every TP pair the sentence states.
-- the commentary's own "von X TP auf Y TP" (every pair of the whole sentence, also beyond a
-  shown excerpt), only from a sentence (never a heading) that names the position by number and
-  stands on its checked page, against the step into that commentary's edition (also where the
-  frozen value did not change, so a stated change of an unchanged value is a conflict): in a whole
-  sentence on one page that names no other position, by number or by designation, every pair is the
-  position's, and one that differs is a conflict whatever other sentences say; a sentence naming
-  other positions too (anywhere in it, also outside a shown excerpt), or one that runs over a page
-  break, cannot attribute its pairs, so every pair it states is shown and left to check, the one
-  closest to the step first.
+- the commentary's own "von X TP auf Y TP": every pair of every sentence (never a heading) that
+  names the position by number and stands on its checked page, quoted beside the frozen step into
+  that commentary's edition (also where the value did not change or holds no numeric tax points)
+  and always left to check, the pair closest to the step first. Which position a pair in prose
+  belongs to is the reader's judgement, so a commentary figure never confirms or contradicts a
+  value; only the official amendment and lists do.
 - the dates by role: the official lists' effective date; the commentary's decision, publication
   (AS) and effective dates, parsed from its title and checked against the edition; where no
   section states from when a change applies, the effective date of each edition into which the
   position changed is named as the only basis, with that commentary title's date beside it only
   where the two agree.
 - a coverage table (belegt, Widerspruch, zu prüfen, offen, nicht anwendbar) and the unresolved
-  parts in words, with the editions they concern. A disagreement between sources is shown as a
-  conflict, never resolved, and every other unresolved part is named beside it.
+  parts in words, with the editions they concern. A disagreement between an official document and
+  the frozen values is shown as a conflict, never resolved, and every other unresolved part is
+  named beside it.
 
 Once per brief: a source table (role, edition, file and SHA-256, dates, BAG link), a fresh
 **[Offline-Suche]** of the question built from the selection (the Zwischenbericht 1 form; for
@@ -1213,8 +1212,9 @@ the pilot tests never import the file. The UI is http://127.0.0.1:6016 (project
 - Sentences are split by a German heuristic with an abbreviation list.
 - The change brief links a commentary sentence to a position only by its literal number or German
   designation: a sentence that names neither is missed, and a designation can stand in a sentence
-  about a related position (each quote says how it was linked). Its value checks read only "von X
-  TP auf Y TP" pairs and the TP of a position sheet; a percentage in a table is shown, not checked.
+  about a related position (each quote says how it was linked). Its value checks read only the TP of
+  the official sheets; the commentary's "von X TP auf Y TP" pairs are quoted beside the frozen step
+  and left to check, and a percentage in a table is shown, not checked.
 - The term check for a required claim works at answer level: its terms may stand in one claim and
   the covering citation in another. Claim-level support is the human review's judgement.
 - `pdftotext` artefacts stay in the text: inline footnote numbers, hyphens dropped at line breaks
