@@ -106,11 +106,37 @@ describe("analyst BFF import and comparison paths (ADR-035)", () => {
 
   it("validates an import request before it leaves the console", async () => {
     const post = (body: unknown) =>
-      POST(new NextRequest("http://localhost/api/analyst/imports", { method: "POST", body: JSON.stringify(body) }), {
-        params: Promise.resolve({ path: ["imports"] }),
-      });
+      POST(
+        new NextRequest("http://localhost/api/analyst/imports", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        }),
+        { params: Promise.resolve({ path: ["imports"] }) },
+      );
     expect((await post({ edition: "Juli" })).status).toBe(400);
     expect((await post({})).status).toBe(400);
+  });
+
+  it("refuses a state-changing request from another site or without a JSON body (CSRF)", async () => {
+    const post = (headers: Record<string, string>) =>
+      POST(
+        new NextRequest("http://localhost/api/analyst/imports", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ edition: "2026-07-01" }),
+        }),
+        { params: Promise.resolve({ path: ["imports"] }) },
+      );
+    for (const headers of [
+      { "content-type": "text/plain" },
+      { "content-type": "application/json", "sec-fetch-site": "cross-site" },
+      { "content-type": "application/json", origin: "https://example.org", host: "localhost" },
+    ]) {
+      const res = await post(headers);
+      expect(res.status).toBe(403);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 
@@ -133,6 +159,7 @@ describe("analyst BFF agent route", () => {
       POST(
         new NextRequest("http://localhost/api/analyst/agent-runs", {
           method: "POST",
+          headers: { "content-type": "application/json" },
           body: JSON.stringify({ positions, from: "2026-01-01", to: "2026-07-01" }),
         }),
         { params: Promise.resolve({ path: ["agent-runs"] }) },

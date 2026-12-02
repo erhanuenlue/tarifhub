@@ -157,11 +157,36 @@ function postJson(url: string, body: string, timeoutMs: number): Promise<{ statu
   });
 }
 
+/**
+ * A state-changing request must come from this console's own page: a JSON body (a cross-site form
+ * cannot send one without a CORS preflight, which this route never answers) and, where the browser
+ * says where it comes from, the same origin. Without this check any page the user visits could
+ * start an import or an agent run on the local installation (CSRF).
+ */
+function fromThisConsole(req: NextRequest): boolean {
+  const type = (req.headers.get("content-type") ?? "").toLowerCase();
+  if (!type.startsWith("application/json")) return false;
+  const site = req.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin" && site !== "none") return false;
+  const origin = req.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== req.headers.get("host")) return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 export async function POST(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const instance = req.nextUrl.pathname;
   const { path } = await context.params;
   if (path.length !== 1 || !["agent-runs", "imports"].includes(path[0])) {
     return problem({ status: 404, detail: "no such Change Analyst path", instance });
+  }
+  if (!fromThisConsole(req)) {
+    return problem({ status: 403, title: "Anfrage abgelehnt", detail: "only this console's own page may start an import or an agent run", instance });
   }
   let raw: unknown;
   try {
