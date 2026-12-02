@@ -141,7 +141,7 @@ jobs:
           suite = suite if suite.tag == "testsuite" else suite.find("testsuite")
           tests, skipped = int(suite.get("tests")), int(suite.get("skipped"))
           per_file = collections.Counter(c.get("classname").rsplit(".", 1)[-1] for c in suite.iter("testcase"))
-          files = sorted(p.stem for p in pathlib.Path(sys.argv[2]).glob("test_*.py"))
+          files = sorted(p.stem for p in pathlib.Path(sys.argv[2]).rglob("test_*.py"))  # split/, z4/, ocr_compare/ too
           print(f"{tests} pilot tests ran, {skipped} skipped: {dict(sorted(per_file.items()))}")
           missing = [f for f in files if not per_file[f]]
           if skipped or missing or not tests:

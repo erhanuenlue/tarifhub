@@ -1293,3 +1293,18 @@ the pilot tests never import the file. The UI is http://127.0.0.1:6016 (project
 - The tool reuses two private helpers of the ingestion manifest module (`_load`, `_verify`), the
   embedder's private prefix helper (`_e5_input`) and its model handle (`_model`, for the
   tokenizer). A change there breaks these tests or the run, never the services.
+
+## Goals Z1 to Z5: building blocks of 2026-12-02 (proposed, not wired into the product)
+
+Built by workers in isolated worktrees on Erhan's delegation of 2026-12-02 and integrated by the
+lead; each has its offline tests in this suite.
+
+- `split/`: the frozen split by family and year (`python3 split/freeze_split.py verify`); read its
+  README before any training or test run.
+- `passage_index.py`, `run_index_eval.py`: the Z1 passage index (ADR-031) and its measurement;
+  PostgreSQL legs run only with `TARIFHUB_PG_TEST_URL` on a disposable server.
+- `ocr_compare/`: the Z1 parser comparison (ADR-032), with its own README and scratch environments.
+- `change_extractor.py`, `extractor_*.py`, `templates/`: the Z3 change extractor (ADR-033, ADR-034);
+  training and export need scratch environments (MLX, llama.cpp), listed in the evidence page.
+- `z4/`: the Z4/Z5 evaluation preparation; its README, the rater instructions
+  (`BEWERTUNGSANLEITUNG.md`) and the curator rules for the sealed 2027 material.
