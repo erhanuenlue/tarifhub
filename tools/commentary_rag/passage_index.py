@@ -1,0 +1,2211 @@
+"""Z1: an incremental, revision-aware passage index over the BAG Analysenliste documents.
+
+The index lives in PostgreSQL with pgvector, in its own schema (``passage_index`` by default)
+that this module creates; it touches neither db/schema.sql nor the tariff tables. The same code
+runs on one SQLite file, so the pilot's offline tests exercise every rule without a server.
+
+* A **document** is one set of verified bytes, keyed by SHA-256, with its BAG URL, role
+  (:data:`ROLES`), edition, effective dates, publication date (when known) and the time the
+  index first recorded it. New bytes at a URL already indexed are a correction: URL revision
+  N + 1, superseding the bytes before. Byte-identical bytes are a duplicate and change nothing.
+* A **passage** is one page-bounded piece of a document, cut by the commentary parser of
+  corpus.py. Its key is a content address (document hash prefix, page, section, piece number and
+  a hash prefix of the indexed text), so a row is written once and never updated. The exact
+  position codes it names (``NNNN.NN``) are stored as their own field.
+* An **embedding** is keyed by (hash of the embedded text, model): unchanged text is never
+  embedded twice, across documents and revisions.
+* A **revision** is a snapshot, the set of documents and passages a search sees. An ingest
+  publishes a new one only when the snapshot changes, in one short transaction under a lock
+  (an advisory lock on PostgreSQL, a write lock on SQLite), and only when every passage has its
+  embedding; a failure leaves the published revisions untouched. Citations name
+  (revision, passage_key) and stay resolvable: an old one returns its old text with the note
+  «ersetzt in Revision N».
+
+Locked evaluation sources: :meth:`PassageIndex.ingest` skips, without reading, every source an
+:class:`ExclusionList` marks as test or sealed (by document hash, by section, or by effective
+date from ``sealed_from``), and withdraws a source that became locked. Only
+:meth:`PassageIndex.ingest_locked`, given a frozen settings file equal to the development
+snapshot's settings, indexes locked sources, into a separate evaluation revision that records the
+file's hash; the development pointer never moves there.
+
+Ranking happens in the application, over the candidates the database selects by revision,
+edition, role and validity: BM25 and e5 dense cosine through :class:`retrieval.Retriever` (the
+in-memory pilot's own code), fused by RRF, ties broken by the passage locator, optionally
+re-scored by a cross-encoder on the top N. Vectors are stored as float32, pgvector's precision.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import sqlite3
+from array import array
+from collections import Counter
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Annotated, Any, Literal, Protocol
+
+import psycopg
+from psycopg.rows import dict_row
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    StringConstraints,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
+
+import corpus
+import retrieval
+from tarifhub_ingest.ingestion import manifest as manifest_io
+
+DEFAULT_SCHEMA = "passage_index"
+ROLES = (
+    "kommentar",
+    "änderung",
+    "gesamtliste_pdf",
+    "gesamtliste_xlsx",
+    "handbuch",
+    "faktenblatt",
+    "rundschreiben",
+    "vorpublikation",
+)
+_KIND_ROLES = {
+    "commentary_pdf": "kommentar",
+    "amendment_pdf": "änderung",
+    "full_list_pdf": "gesamtliste_pdf",
+    "full_list_xlsx": "gesamtliste_xlsx",
+    "handbook_pdf": "handbuch",
+}
+_PARSED_ROLES = frozenset(
+    {"kommentar"}
+)  # roles with a parser here: the commentary parser
+NOT_MACHINE_READABLE = "nicht maschinell lesbar"
+LOCKED_PAGE = "locked by the exclusion list"
+KINDS = ("development", "evaluation")
+
+_CODE = re.compile(r"(?<![\d.])\d{4}\.\d{2}(?!\.?\d)")
+_SCHEMA_NAME = re.compile(r"^[a-z_][a-z0-9_]{0,62}$")
+_MAX_JSON_BYTES = 1024 * 1024
+_STRICT = ConfigDict(extra="forbid", frozen=True, strict=True)
+_Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+_IsoDate = Annotated[str, StringConstraints(pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")]
+
+
+class PassageIndexError(ValueError):
+    """The index refuses: every problem is listed, and nothing was published."""
+
+    def __init__(self, problems: Sequence[str]) -> None:
+        self.problems = tuple(problems)
+        super().__init__(
+            "passage index refused:\n" + "\n".join(f"- {p}" for p in problems)
+        )
+
+
+class QueryTooLong(PassageIndexError):
+    """A query over the embedding model's input limit: refused, never truncated."""
+
+
+def position_codes(text: str) -> tuple[str, ...]:
+    """The exact AL position codes (``NNNN.NN``) named in ``text``, sorted, each once."""
+
+    return tuple(sorted(set(_CODE.findall(text))))
+
+
+def _digest(value: object) -> str:
+    canonical = json.dumps(
+        value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+# --- inputs -----------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Source:
+    """One document to index: its manifest entry (path and pinned hash) and what it is.
+
+    ``edition`` is the edition date, or a commentary source ID such as ``2023-01-01-urgent``;
+    validity starts at the first of ``effective_dates``. ``title`` is the title a commentary
+    source manifest declares (checked against page 1); ``publication_date`` stays None unless
+    a source states it.
+    """
+
+    root: Path
+    document: manifest_io.ManifestDocument
+    role: str
+    edition: str
+    effective_dates: tuple[str, ...]
+    title: str | None = None
+    publication_date: str | None = None
+
+    @property
+    def sha256(self) -> str:
+        """The pinned SHA-256 of the document's bytes."""
+
+        return self.document.sha256
+
+    @property
+    def source_url(self) -> str | None:
+        """The BAG download URL: the identity a correction shares with the bytes it replaces."""
+
+        return self.document.source_url
+
+    @property
+    def valid_from(self) -> str:
+        """The first effective date."""
+
+        return self.effective_dates[0]
+
+
+def sources_from_manifest(
+    manifest_path: Path, *, kinds: Sequence[str] = ("commentary_pdf",)
+) -> list[Source]:
+    """The documents of ``kinds`` in an AL manifest or a commentary-source manifest, by date.
+
+    Parses the manifest with the existing strict loaders (ingestion's manifest schema, or
+    corpus.py's commentary-source schema) and reads no document: bytes are read and verified
+    only when a source is ingested, so a locked source listed here is never opened.
+    """
+
+    path = Path(manifest_path)
+    if _manifest_kind(path) == corpus.SOURCES_KIND:
+        try:
+            listed, root = corpus._load_sources(path)
+        except corpus.CorpusError as exc:
+            raise PassageIndexError(list(exc.problems)) from None
+        found = [
+            Source(
+                root,
+                s.document,
+                "kommentar",
+                s.source_id,
+                tuple(s.effective_dates),
+                s.title,
+            )
+            for s in listed
+            if corpus.COMMENTARY_KIND in kinds
+        ]
+    else:
+        try:
+            manifest, root = manifest_io._load(path)
+        except manifest_io.ManifestError as exc:
+            raise PassageIndexError(list(exc.problems)) from None
+        found = [
+            Source(
+                root,
+                d,
+                _KIND_ROLES[d.kind],
+                e.effective_date.isoformat(),
+                (e.effective_date.isoformat(),),
+            )
+            for e in manifest.editions
+            for d in e.documents
+            if d.kind in kinds
+        ]
+    return sorted(
+        found, key=lambda s: (s.valid_from, s.edition, s.role, s.document.path)
+    )
+
+
+def _manifest_kind(path: Path) -> object:
+    try:
+        with open(path, "rb") as handle:
+            data = json.loads(handle.read(_MAX_JSON_BYTES + 1))
+    except (OSError, ValueError, RecursionError) as exc:
+        raise PassageIndexError([f"{path}: {type(exc).__name__}"]) from None
+    return data.get("kind") if isinstance(data, dict) else None
+
+
+class Exclusion(BaseModel):
+    """One locked source: a whole document, or only the listed sections and pages of it.
+
+    A section covers its subsections (``4`` covers ``4.1``). Pages lock every passage on them
+    whatever its section, which guards against a section assigned differently upstream.
+    """
+
+    model_config = _STRICT
+
+    document_sha256: _Sha256
+    reason: Literal["test", "sealed"]
+    sections: tuple[str, ...] | None = None
+    pages: tuple[int, ...] | None = None
+    note: str | None = None
+
+    @property
+    def whole(self) -> bool:
+        """Whether the exclusion locks the whole document."""
+
+        return self.sections is None and self.pages is None
+
+
+class ExclusionList(BaseModel):
+    """The locked evaluation sources a development snapshot must not contain.
+
+    The family split marks sources as test or sealed; ``sealed_from`` seals, in addition, every
+    source with an effective date on or after it. ``status`` says whether the list is the frozen
+    split or a provisional stand-in for it.
+    """
+
+    model_config = _STRICT
+
+    version: Literal[1]
+    status: Literal["provisional", "frozen"]
+    sealed_from: _IsoDate | None = None
+    excluded: tuple[Exclusion, ...] = ()
+    split_sha256: _Sha256 | None = None
+    note: str | None = None
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def _integer_version(cls, value: object) -> object:
+        if type(value) is not int:
+            raise ValueError("must be the integer 1")
+        return value
+
+    def sha256(self) -> str:
+        """A hash of the list's content (canonical JSON), recorded with every revision."""
+
+        return _digest(self.model_dump(mode="json"))
+
+    def lock(self, sha256: str, effective_dates: Sequence[str]) -> Exclusion | None:
+        """The exclusion that locks a whole document, or None (section locks are separate)."""
+
+        if self.sealed_from is not None and max(effective_dates) >= self.sealed_from:
+            return Exclusion(
+                document_sha256=sha256, reason="sealed", note="sealed_from"
+            )
+        return next(
+            (e for e in self.excluded if e.document_sha256 == sha256 and e.whole), None
+        )
+
+    def parts_of(self, sha256: str) -> dict[str, list]:
+        """The sections and pages locked within a document (sorted), for a partial lock."""
+
+        entries = [
+            e for e in self.excluded if e.document_sha256 == sha256 and not e.whole
+        ]
+        return {
+            "sections": sorted({s for e in entries for s in e.sections or ()}),
+            "pages": sorted({p for e in entries for p in e.pages or ()}),
+        }
+
+    def reason_for(self, sha256: str) -> str | None:
+        """The reason of the first entry naming a document, whole or partial."""
+
+        return next(
+            (e.reason for e in self.excluded if e.document_sha256 == sha256), None
+        )
+
+
+def load_exclusions(path: Path) -> ExclusionList:
+    """Read an exclusion list strictly; a missing or malformed file refuses (fails closed)."""
+
+    return _load_json_model(Path(path), ExclusionList, "exclusion list")[0]
+
+
+def exclusions_from_split(split_path: Path, sources: Sequence[Source]) -> ExclusionList:
+    """The exclusion list a frozen family split (split.json, version 1) implies for ``sources``.
+
+    Every family the split marks ``test`` locks its sections (``edition|2.5 Heading``) and its
+    pages (``edition p.N``) in the commentary source of that edition; the reserved sealed-2027
+    slot becomes ``sealed_from`` 2027-01-01. A test section without a number, or an edition
+    without a commentary among ``sources``, refuses: the list never silently locks less than
+    the split. The list records the split's SHA-256.
+    """
+
+    path = Path(split_path)
+    try:
+        data = path.read_bytes()
+        split = json.loads(data)
+    except (OSError, ValueError) as exc:
+        raise PassageIndexError([f"split {path}: {type(exc).__name__}"]) from None
+    if split.get("split") != "tarifhub-shared-split" or split.get("version") != 1:
+        raise PassageIndexError(
+            [f"split {path}: not a tarifhub-shared-split of version 1"]
+        )
+    commentaries = {s.edition: s for s in sources if s.role == "kommentar"}
+    problems: list[str] = []
+    entries: list[Exclusion] = []
+    for family in split["families"]:
+        if family["role"] != "test":
+            continue
+        sections: dict[str, set[str]] = {}
+        pages: dict[str, set[int]] = {}
+        for key in family["sections"]:
+            edition, _, heading = key.partition("|")
+            number = re.match(r"(\d+(?:\.\d+)*)\.?(?:\s|$)", heading)
+            if number is None:
+                problems.append(
+                    f"{family['family_id']}: a test section without a number"
+                )
+                continue
+            sections.setdefault(edition, set()).add(number[1])
+        for key in family["pages"]:
+            found = re.fullmatch(r"(\S+) p\.(\d+)", key)
+            if found is None:
+                problems.append(f"{family['family_id']}: a page key in an unknown form")
+                continue
+            pages.setdefault(found[1], set()).add(int(found[2]))
+        for edition in sorted(set(sections) | set(pages)):
+            if edition not in commentaries:
+                problems.append(
+                    f"{family['family_id']}: no commentary source for {edition}"
+                )
+                continue
+            entries.append(
+                Exclusion(
+                    document_sha256=commentaries[edition].sha256,
+                    reason="test",
+                    sections=tuple(sorted(sections.get(edition, ()))) or None,
+                    pages=tuple(sorted(pages.get(edition, ()))) or None,
+                    note=family["family_id"],
+                )
+            )
+    if problems:
+        raise PassageIndexError(problems)
+    sealed = any(
+        slot.get("slot") == "sealed-2027" for slot in split.get("reserved", ())
+    )
+    return ExclusionList(
+        version=1,
+        status="frozen",
+        sealed_from="2027-01-01" if sealed else None,
+        excluded=tuple(entries),
+        split_sha256=hashlib.sha256(data).hexdigest(),
+        note=f"derived from {path.name}: the sections and pages of every test family",
+    )
+
+
+class IndexSettings(BaseModel):
+    """What determines a revision's passages, vectors and ranking; its hash goes with each one.
+
+    Ranking runs through retrieval.py, so the BM25 and RRF constants must be retrieval.py's.
+    """
+
+    model_config = _STRICT
+
+    parser: str
+    chunker: str
+    token_budget: int
+    embedding_model: str
+    model_limit: int
+    bm25_k1: float = retrieval.BM25_K1
+    bm25_b: float = retrieval.BM25_B
+    rrf_k: int = retrieval.RRF_K
+    reranker: str | None = None
+    rerank_top_n: int = 20
+
+    @model_validator(mode="after")
+    def _consistent(self) -> IndexSettings:
+        problems = []
+        if not 0 < self.token_budget <= self.model_limit:
+            problems.append(
+                f"token_budget {self.token_budget} must be in 1..{self.model_limit}"
+            )
+        if (self.bm25_k1, self.bm25_b, self.rrf_k) != (
+            retrieval.BM25_K1,
+            retrieval.BM25_B,
+            retrieval.RRF_K,
+        ):
+            problems.append(
+                "bm25_k1, bm25_b and rrf_k must be retrieval.py's constants"
+            )
+        if self.rerank_top_n < 1:
+            problems.append("rerank_top_n must be positive")
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
+
+    def sha256(self) -> str:
+        """A hash of the settings (canonical JSON)."""
+
+        return _digest(self.model_dump(mode="json"))
+
+
+class FrozenSettings(BaseModel):
+    """A settings file for the locked path: the development settings, marked frozen."""
+
+    model_config = _STRICT
+
+    version: Literal[1]
+    frozen: bool
+    settings: IndexSettings
+    frozen_at: str | None = None
+    note: str | None = None
+
+
+def load_frozen_settings(path: Path) -> tuple[IndexSettings, str]:
+    """The settings of a frozen settings file and the SHA-256 of its bytes."""
+
+    model, digest = _load_json_model(Path(path), FrozenSettings, "frozen settings file")
+    if not model.frozen:
+        raise PassageIndexError([f"{path}: the settings file is not frozen"])
+    return model.settings, digest
+
+
+def _load_json_model(path: Path, model: type[BaseModel], label: str) -> tuple[Any, str]:
+    try:
+        with open(path, "rb") as handle:
+            data = handle.read(_MAX_JSON_BYTES + 1)
+    except FileNotFoundError:
+        raise PassageIndexError([f"{label} not found: {path}"]) from None
+    except OSError as exc:
+        raise PassageIndexError([f"{label} {path}: {type(exc).__name__}"]) from None
+    if len(data) > _MAX_JSON_BYTES:
+        raise PassageIndexError(
+            [f"{label} {path}: larger than {_MAX_JSON_BYTES} bytes"]
+        )
+    try:
+        json.loads(data, object_pairs_hook=corpus._unique_keys)
+        parsed = model.model_validate_json(data)
+    except ValidationError as exc:
+        raise PassageIndexError(
+            [
+                f"{label} {path}: {'.'.join(str(p) for p in err['loc']) or 'file'}: {err['msg']}"
+                for err in exc.errors()
+            ]
+        ) from None
+    except (ValueError, RecursionError) as exc:
+        raise PassageIndexError([f"{label} {path}: {str(exc)[:200]}"]) from None
+    return parsed, hashlib.sha256(data).hexdigest()
+
+
+class Embedder(Protocol):
+    """The embedding port (the ingestion service's e5 embedder, or an offline stub)."""
+
+    def embed(self, text: str) -> list[float]:
+        """The passage-side vector of ``text``."""
+        ...
+
+    def embed_query(self, text: str) -> list[float]:
+        """The query-side vector of ``text``."""
+        ...
+
+
+class Reranker(Protocol):
+    """A cross-encoder port: one relevance score per (query, text) pair."""
+
+    model_id: str
+
+    def score(self, query: str, texts: list[str]) -> list[float]:
+        """Scores for ``texts`` against ``query``, in their order."""
+        ...
+
+
+# --- outputs ----------------------------------------------------------------------------------
+
+
+class Scores(BaseModel):
+    """The component scores of a hit: BM25, dense cosine, RRF and, when used, the reranker."""
+
+    model_config = ConfigDict(frozen=True)
+
+    bm25: float
+    dense: float
+    rrf: float
+    rerank: float | None = None
+
+
+class Hit(BaseModel):
+    """One ranked passage of one revision, with where it stands and when it applies."""
+
+    model_config = ConfigDict(frozen=True)
+
+    rank: int
+    passage_key: str
+    locator: str
+    revision: int
+    document_sha256: str
+    document_revision: int
+    source_url: str
+    role: str
+    edition: str
+    publication_date: str | None
+    recorded_at: str
+    valid_from: str
+    valid_to: str | None
+    page: int
+    page_label: str | None
+    section: str | None
+    section_title: str | None
+    codes: tuple[str, ...]
+    text: str
+    context: str | None
+    scores: Scores
+
+
+NoticeKind = Literal[
+    "no_index",
+    "no_documents",
+    "edition_not_indexed",
+    "edition_not_in_force",
+    "edition_without_passages",
+    "page_not_machine_readable",
+]
+
+
+class Notice(BaseModel):
+    """What a search could not cover, said instead of returning a silent empty list."""
+
+    model_config = ConfigDict(frozen=True)
+
+    kind: NoticeKind
+    text: str
+    edition: str | None = None
+    document_sha256: str | None = None
+    page: int | None = None
+    role: str | None = None
+
+
+class SearchResult(BaseModel):
+    """The hits of one search, best first, and its notices."""
+
+    model_config = ConfigDict(frozen=True)
+
+    revision: int | None
+    hits: list[Hit]
+    notices: list[Notice]
+
+
+class Citation(BaseModel):
+    """A resolved (revision, passage_key): the cited text unchanged, and what became of it."""
+
+    model_config = ConfigDict(frozen=True)
+
+    revision: int
+    passage_key: str
+    locator: str
+    text: str
+    context: str | None
+    page: int
+    page_label: str | None
+    section: str | None
+    document_sha256: str
+    document_revision: int
+    source_url: str
+    edition: str
+    role: str
+    current_revision: int | None
+    replaced_in: int | None
+    note: str | None
+    successor_key: str | None = None
+    successor_text_unchanged: bool | None = None
+
+
+Action = Literal[
+    "added",
+    "corrected",
+    "duplicate",
+    "skipped_locked",
+    "withdrawn_locked",
+    "added_locked",
+]
+
+
+class DocumentOutcome(BaseModel):
+    """What one ingest did with one source."""
+
+    model_config = ConfigDict(frozen=True)
+
+    action: Action
+    source_url: str | None
+    document_sha256: str
+    edition: str
+    role: str
+    reason: str | None = None
+    url_revision: int | None = None
+    supersedes: str | None = None
+    passages: int = 0
+    excluded_sections: tuple[str, ...] = ()
+    excluded_pages: tuple[int, ...] = ()
+
+
+class IngestReport(BaseModel):
+    """One ingest: per source what happened, and the revision in force afterwards."""
+
+    model_config = ConfigDict(frozen=True)
+
+    kind: Literal["development", "evaluation"]
+    published: bool
+    revision: int | None
+    previous_revision: int | None
+    documents: list[DocumentOutcome]
+    embedded: int
+    settings_sha256: str
+    exclusions_sha256: str
+    frozen_settings_sha256: str | None = None
+
+
+class RevisionInfo(BaseModel):
+    """One published revision and the hashes it was built under."""
+
+    model_config = ConfigDict(frozen=True)
+
+    revision: int
+    kind: Literal["development", "evaluation"]
+    parent: int | None
+    created_at: str
+    settings_sha256: str
+    exclusions_sha256: str | None
+    frozen_settings_sha256: str | None
+    note: str | None
+    documents: int
+    passages: int
+
+
+class DocumentCoverage(BaseModel):
+    """One document of a revision: its passages, and its pages that yield none and why."""
+
+    model_config = ConfigDict(frozen=True)
+
+    document_sha256: str
+    source_url: str
+    url_revision: int
+    role: str
+    edition: str
+    valid_from: str
+    valid_to: str | None
+    page_count: int
+    passages: int
+    pages_with_passages: list[int]
+    pages_not_machine_readable: list[int]
+    pages_without_passages: dict[str, list[int]]
+    excluded_sections: list[str]
+    excluded_pages: list[int]
+
+
+class Coverage(BaseModel):
+    """What one revision covers, per document and per edition."""
+
+    model_config = ConfigDict(frozen=True)
+
+    revision: int | None
+    kind: str | None
+    documents: list[DocumentCoverage]
+    passages_by_edition: dict[str, int]
+
+
+# --- storage ----------------------------------------------------------------------------------
+
+_DDL = """
+CREATE TABLE IF NOT EXISTS {p}document (
+    document_sha256 TEXT PRIMARY KEY,
+    source_url TEXT NOT NULL,
+    url_revision INTEGER NOT NULL,
+    supersedes TEXT REFERENCES {p}document (document_sha256),
+    role TEXT NOT NULL,
+    edition TEXT NOT NULL,
+    effective_dates TEXT NOT NULL,
+    publication_date TEXT,
+    recorded_at TEXT NOT NULL,
+    title TEXT,
+    path TEXT NOT NULL,
+    page_count INTEGER NOT NULL,
+    locked_reason TEXT,
+    UNIQUE (source_url, url_revision)
+);
+CREATE TABLE IF NOT EXISTS {p}page (
+    document_sha256 TEXT NOT NULL REFERENCES {p}document (document_sha256),
+    settings_sha256 TEXT NOT NULL,
+    page INTEGER NOT NULL,
+    page_label TEXT,
+    status TEXT NOT NULL,
+    PRIMARY KEY (document_sha256, settings_sha256, page)
+);
+CREATE TABLE IF NOT EXISTS {p}passage (
+    passage_key TEXT PRIMARY KEY,
+    document_sha256 TEXT NOT NULL REFERENCES {p}document (document_sha256),
+    locator TEXT NOT NULL,
+    page INTEGER NOT NULL,
+    page_label TEXT,
+    section TEXT,
+    section_title TEXT,
+    text TEXT NOT NULL,
+    context TEXT,
+    indexed_sha256 TEXT NOT NULL,
+    codes TEXT NOT NULL,
+    tokens INTEGER NOT NULL,
+    split TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS {p}embedding (
+    indexed_sha256 TEXT NOT NULL,
+    model TEXT NOT NULL,
+    vector {vector} NOT NULL,
+    PRIMARY KEY (indexed_sha256, model)
+);
+CREATE TABLE IF NOT EXISTS {p}revision (
+    revision_id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL CHECK (kind IN ('development', 'evaluation')),
+    parent INTEGER REFERENCES {p}revision (revision_id),
+    created_at TEXT NOT NULL,
+    settings TEXT NOT NULL,
+    settings_sha256 TEXT NOT NULL,
+    exclusions_sha256 TEXT,
+    frozen_settings_sha256 TEXT,
+    note TEXT
+);
+CREATE TABLE IF NOT EXISTS {p}revision_document (
+    revision_id INTEGER NOT NULL REFERENCES {p}revision (revision_id),
+    document_sha256 TEXT NOT NULL REFERENCES {p}document (document_sha256),
+    excluded_parts TEXT NOT NULL,
+    PRIMARY KEY (revision_id, document_sha256)
+);
+CREATE TABLE IF NOT EXISTS {p}revision_passage (
+    revision_id INTEGER NOT NULL REFERENCES {p}revision (revision_id),
+    passage_key TEXT NOT NULL REFERENCES {p}passage (passage_key),
+    PRIMARY KEY (revision_id, passage_key)
+);
+CREATE TABLE IF NOT EXISTS {p}pointer (
+    kind TEXT PRIMARY KEY CHECK (kind IN ('development', 'evaluation')),
+    revision_id INTEGER NOT NULL REFERENCES {p}revision (revision_id)
+);
+CREATE INDEX IF NOT EXISTS passage_document ON {p}passage (document_sha256)
+"""
+
+
+class _Db:
+    """One connection and the few SQLite/PostgreSQL differences the index needs.
+
+    Statements use ``{p}`` for the schema prefix and ``%s`` placeholders; parameters are always
+    bound, never formatted into SQL. PostgreSQL runs in autocommit with explicit transactions
+    that first take an advisory lock; SQLite opens them with BEGIN IMMEDIATE (its write lock).
+    """
+
+    def __init__(self, url: str, schema: str) -> None:
+        if not _SCHEMA_NAME.match(schema):
+            raise PassageIndexError(
+                [f"schema name {schema!r} must match {_SCHEMA_NAME.pattern}"]
+            )
+        if url.startswith("sqlite:///"):
+            self.kind = "sqlite"
+            self.conn = sqlite3.connect(
+                url.removeprefix("sqlite:///"), timeout=60, isolation_level=None
+            )
+            self.conn.row_factory = sqlite3.Row
+            self.conn.execute("PRAGMA foreign_keys = ON")
+            self.prefix = ""
+        elif url.startswith(("postgresql://", "postgres://")):
+            self.kind = "postgres"
+            self.conn = psycopg.connect(url, autocommit=True, row_factory=dict_row)
+            self.prefix = f'"{schema}".'
+        else:
+            raise PassageIndexError(
+                ["the database URL must start with sqlite:/// or postgresql://"]
+            )
+        self._lock_key = int.from_bytes(
+            hashlib.sha256(schema.encode()).digest()[:8], "big", signed=True
+        )
+        self._schema = schema
+
+    def _sql(self, statement: str) -> str:
+        sql = statement.replace("{p}", self.prefix)
+        return sql.replace("%s", "?") if self.kind == "sqlite" else sql
+
+    def execute(self, statement: str, params: Sequence[object] = ()) -> None:
+        """Run one statement."""
+
+        self.conn.execute(self._sql(statement), tuple(params))
+
+    def executemany(self, statement: str, rows: Sequence[Sequence[object]]) -> None:
+        """Run one statement for each row of parameters."""
+
+        if not rows:
+            return
+        if self.kind == "sqlite":
+            self.conn.executemany(self._sql(statement), [tuple(r) for r in rows])
+        else:
+            with self.conn.cursor() as cursor:
+                cursor.executemany(self._sql(statement), [tuple(r) for r in rows])
+
+    def rows(
+        self, statement: str, params: Sequence[object] = ()
+    ) -> list[dict[str, Any]]:
+        """All result rows as dictionaries."""
+
+        return [
+            dict(r)
+            for r in self.conn.execute(self._sql(statement), tuple(params)).fetchall()
+        ]
+
+    def any_of(self, column: str, values: Sequence[object]) -> tuple[str, list[object]]:
+        """A condition ``column`` is one of ``values``, with its parameters (false when empty)."""
+
+        if not values:
+            return "1 = 0", []
+        if self.kind == "postgres":
+            return f"{column} = ANY(%s)", [list(values)]
+        return f"{column} IN ({', '.join(['%s'] * len(values))})", list(values)
+
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        """One transaction that holds the index's write lock until it ends."""
+
+        if self.kind == "sqlite":
+            self.conn.execute("BEGIN IMMEDIATE")
+            try:
+                yield
+            except BaseException:
+                self.conn.execute("ROLLBACK")
+                raise
+            self.conn.execute("COMMIT")
+            return
+        with self.conn.transaction():
+            self.conn.execute("SELECT pg_advisory_xact_lock(%s)", (self._lock_key,))
+            yield
+
+    def create(self) -> None:
+        """Create the schema and tables if they do not exist yet (idempotent)."""
+
+        vector = "BLOB" if self.kind == "sqlite" else "vector"
+        with self.transaction():
+            if self.kind == "postgres":
+                self.conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+                self.conn.execute(f'CREATE SCHEMA IF NOT EXISTS "{self._schema}"')
+            for statement in _DDL.split(";\n"):
+                self.conn.execute(self._sql(statement.replace("{vector}", vector)))
+
+    def vector_param(self, vector: Sequence[float]) -> object:
+        """A vector as a bound parameter: float32 bytes (SQLite) or a pgvector literal."""
+
+        values = array("f", vector)
+        if self.kind == "sqlite":
+            return values.tobytes()
+        return "[" + ",".join(repr(x) for x in values.tolist()) + "]"
+
+    def vector_value(self, raw: object) -> list[float]:
+        """A stored vector back as the float32 values that were written."""
+
+        if self.kind == "sqlite":
+            values = array("f")
+            values.frombytes(raw)
+            return values.tolist()
+        return array("f", (float(x) for x in str(raw).strip("[]").split(","))).tolist()
+
+    @property
+    def vector_select(self) -> str:
+        """The vector column as the dialect returns it to :meth:`vector_value`."""
+
+        return "e.vector" if self.kind == "sqlite" else "e.vector::text AS vector"
+
+    @property
+    def vector_cast(self) -> str:
+        """The cast a vector parameter needs in an INSERT."""
+
+        return "" if self.kind == "sqlite" else "::vector"
+
+    def close(self) -> None:
+        """Close the connection."""
+
+        self.conn.close()
+
+
+# --- the index --------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class _Piece:
+    """A passage to store, as the commentary parser cut it."""
+
+    document_sha256: str
+    passage_key: str
+    locator: str
+    page: int
+    page_label: str | None
+    section: str | None
+    section_title: str | None
+    text: str
+    context: str | None
+    indexed_text: str
+    indexed_sha256: str
+    codes: tuple[str, ...]
+    tokens: int
+    split: str
+
+
+@dataclass
+class _Parsed:
+    """One verified and parsed source."""
+
+    source: Source
+    page_count: int
+    pieces: list[_Piece]
+    pages: list[tuple[int, str | None, str]]  # (page, label, status)
+    excluded: dict[str, list] = field(
+        default_factory=lambda: {"sections": [], "pages": []}
+    )
+    kept: list[_Piece] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class _Candidate:
+    """What retrieval.Retriever ranks: the locator as its ID, edition and indexed text."""
+
+    passage_id: str
+    edition: str
+    indexed_text: str
+
+
+class _StoredVectors:
+    """An embedder for retrieval.Retriever that serves stored passage vectors."""
+
+    def __init__(self, vectors: dict[str, list[float]], query: list[float]) -> None:
+        self._vectors = vectors
+        self._query = query
+
+    def embed(self, text: str) -> list[float]:
+        """The stored vector of an indexed text."""
+
+        return self._vectors[text]
+
+    def embed_query(self, text: str) -> list[float]:
+        """The query vector computed once per search."""
+
+        return self._query
+
+
+class PassageIndex:
+    """The passage index on one database; see the module docstring for the model."""
+
+    def __init__(  # noqa: PLR0913 - the database, the model ports and the settings
+        self,
+        db: _Db,
+        *,
+        embedder: Embedder,
+        count_passage_tokens: Callable[[str], int],
+        count_query_tokens: Callable[[str], int],
+        settings: IndexSettings,
+        clock: Callable[[], datetime] | None = None,
+        pdftotext: str = "pdftotext",
+    ) -> None:
+        self._db = db
+        self._embedder = embedder
+        self._count_passage = count_passage_tokens
+        self._count_query = count_query_tokens
+        self.settings = settings
+        self._clock = clock or (lambda: datetime.now(UTC))
+        self._pdftotext = pdftotext
+
+    @classmethod
+    def open(  # noqa: PLR0913 - keyword-only ports and settings
+        cls,
+        url: str,
+        *,
+        embedder: Embedder,
+        count_passage_tokens: Callable[[str], int],
+        count_query_tokens: Callable[[str], int],
+        settings: IndexSettings,
+        clock: Callable[[], datetime] | None = None,
+        schema: str = DEFAULT_SCHEMA,
+        pdftotext: str = "pdftotext",
+    ) -> PassageIndex:
+        """Connect to ``url`` (``sqlite:///path`` or ``postgresql://...``) and create the schema."""
+
+        db = _Db(url, schema)
+        try:
+            db.create()
+        except BaseException:
+            db.close()
+            raise
+        return cls(
+            db,
+            embedder=embedder,
+            count_passage_tokens=count_passage_tokens,
+            count_query_tokens=count_query_tokens,
+            settings=settings,
+            clock=clock,
+            pdftotext=pdftotext,
+        )
+
+    def close(self) -> None:
+        """Close the database connection."""
+
+        self._db.close()
+
+    # --- revisions ------------------------------------------------------------------------
+
+    def current_revision(self, kind: str = "development") -> int | None:
+        """The revision a search of ``kind`` sees by default, or None before the first one."""
+
+        rows = self._db.rows(
+            "SELECT revision_id FROM {p}pointer WHERE kind = %s", (kind,)
+        )
+        return rows[0]["revision_id"] if rows else None
+
+    def revisions(self) -> list[RevisionInfo]:
+        """Every published revision, oldest first."""
+
+        rows = self._db.rows(
+            "SELECT r.revision_id, r.kind, r.parent, r.created_at, r.settings_sha256, "
+            "r.exclusions_sha256, r.frozen_settings_sha256, r.note, "
+            "(SELECT COUNT(*) FROM {p}revision_document d WHERE d.revision_id = r.revision_id) "
+            "AS documents, "
+            "(SELECT COUNT(*) FROM {p}revision_passage m WHERE m.revision_id = r.revision_id) "
+            "AS passages FROM {p}revision r ORDER BY r.revision_id"
+        )
+        return [RevisionInfo(revision=r.pop("revision_id"), **r) for r in rows]
+
+    def _revision(self, revision: int) -> dict[str, Any]:
+        rows = self._db.rows(
+            "SELECT * FROM {p}revision WHERE revision_id = %s", (revision,)
+        )
+        if not rows:
+            raise PassageIndexError([f"unknown revision {revision}"])
+        return rows[0]
+
+    # --- ingest ---------------------------------------------------------------------------
+
+    def ingest(
+        self,
+        sources: Sequence[Source],
+        *,
+        exclusions: ExclusionList,
+        note: str | None = None,
+    ) -> IngestReport:
+        """Add, correct or confirm ``sources`` in a new development revision, if anything changed.
+
+        Locked sources are skipped unread; a source locked since the last revision is withdrawn;
+        sections the list locks are left out. Refuses (nothing published) when a source fails
+        its hash, cannot be parsed, or the development revision was built with other settings.
+        """
+
+        if not isinstance(exclusions, ExclusionList):
+            raise PassageIndexError(["an ExclusionList is required (fail closed)"])
+        sources = list(sources)
+        self._check_sources(sources)
+        current = self.current_revision("development")
+        if current is not None:
+            built = self._revision(current)["settings_sha256"]
+            if built != self.settings.sha256():
+                raise PassageIndexError(
+                    [
+                        f"development revision {current} was built with other settings "
+                        f"({built[:12]}); a rebuild under new settings needs a new schema"
+                    ]
+                )
+        locks = [exclusions.lock(s.sha256, s.effective_dates) for s in sources]
+        parsed = self._parse_all(
+            [s for s, lock in zip(sources, locks, strict=True) if lock is None]
+        )
+        for item in parsed.values():
+            item.excluded = exclusions.parts_of(item.source.sha256)
+            item.kept = [
+                p
+                for p in item.pieces
+                if not _locked_part(p.section, p.page, item.excluded)
+            ]
+        embedded = self._embed_missing(
+            [p for item in parsed.values() for p in item.kept]
+        )
+        with self._db.transaction():
+            return self._publish_development(
+                sources, locks, parsed, exclusions, note, embedded
+            )
+
+    def ingest_locked(
+        self,
+        sources: Sequence[Source],
+        *,
+        exclusions: ExclusionList,
+        frozen_settings: Path,
+        note: str | None = None,
+    ) -> IngestReport:
+        """Index locked sources into an evaluation revision, under the frozen settings only.
+
+        The frozen settings file must equal this index's settings and those of the development
+        revision it extends; its hash is recorded with the new revision. Every source must be
+        locked by ``exclusions``. The development pointer does not move.
+        """
+
+        settings, frozen_sha = load_frozen_settings(Path(frozen_settings))
+        if settings != self.settings:
+            raise PassageIndexError(
+                ["the frozen settings differ from this index's settings"]
+            )
+        base = self.current_revision("development")
+        if base is None:
+            raise PassageIndexError(["no development revision to extend"])
+        if self._revision(base)["settings_sha256"] != settings.sha256():
+            raise PassageIndexError(
+                [
+                    f"the frozen settings differ from those of development revision {base}"
+                ]
+            )
+        sources = list(sources)
+        self._check_sources(sources)
+        reasons = {}
+        for s in sources:
+            lock = exclusions.lock(s.sha256, s.effective_dates)
+            reason = lock.reason if lock else exclusions.reason_for(s.sha256)
+            if reason is None:
+                raise PassageIndexError([f"not a locked source: {s.document.path}"])
+            reasons[s.sha256] = reason
+        parsed = self._parse_all(sources)
+        for item in parsed.values():
+            item.kept = list(item.pieces)
+        embedded = self._embed_missing(
+            [p for item in parsed.values() for p in item.kept]
+        )
+        with self._db.transaction():
+            return self._publish_evaluation(
+                sources, reasons, parsed, exclusions, frozen_sha, note, embedded
+            )
+
+    def _check_sources(self, sources: Sequence[Source]) -> None:
+        problems = []
+        urls: dict[str | None, str] = {}
+        for s in sources:
+            label = s.document.path
+            if urls.setdefault(s.source_url, s.sha256) != s.sha256:
+                problems.append(
+                    f"{label}: another document of this ingest has the same URL and other bytes"
+                )
+            if s.role not in ROLES:
+                problems.append(f"{label}: unknown role {s.role!r}")
+            elif s.role not in _PARSED_ROLES:
+                problems.append(f"{label}: no parser for role {s.role!r} yet")
+            if not s.source_url:
+                problems.append(
+                    f"{label}: a document without a source URL cannot be indexed"
+                )
+            if not s.effective_dates:
+                problems.append(f"{label}: no effective date")
+            for d in s.effective_dates:
+                try:
+                    date.fromisoformat(d)
+                except ValueError:
+                    problems.append(f"{label}: {d!r} is not an ISO date")
+        if problems:
+            raise PassageIndexError(problems)
+
+    def _parse_all(self, sources: Sequence[Source]) -> dict[str, _Parsed]:
+        executable = shutil.which(self._pdftotext)
+        problems: list[str] = []
+        parsed: dict[str, _Parsed] = {}
+        for source in sources:
+            if source.sha256 in parsed:
+                continue
+            data, found = manifest_io._verify(source.root, source.document, keep=True)
+            if found or data is None:
+                problems += found
+                continue
+            if executable is None:
+                problems.append(f"{self._pdftotext} not found: install poppler")
+                break
+            pages, problem = corpus._extract_pages(executable, data)
+            if problem:
+                problems.append(f"{source.document.path}: {problem}")
+                continue
+            if source.title is not None:
+                first = (
+                    corpus.normalize(" ".join(pages[0].splitlines())) if pages else ""
+                )
+                if corpus.normalize(source.title) not in first:
+                    problems.append(
+                        f"{source.document.path}: the declared title is not on page 1"
+                    )
+            result = corpus._parse(
+                source.edition,
+                source.document,
+                source.sha256,
+                pages,
+                self._count_passage,
+                self.settings.token_budget,
+            )
+            problems += result.problems
+            parsed[source.sha256] = self._pieces(source, pages, result)
+        if problems:
+            raise PassageIndexError(problems)
+        return parsed
+
+    def _pieces(self, source: Source, pages: list[str], result) -> _Parsed:
+        pieces = []
+        for p in result.passages:
+            indexed_sha = hashlib.sha256(p.indexed_text.encode("utf-8")).hexdigest()
+            number = p.passage_id.rsplit("/", 1)[-1]
+            pieces.append(
+                _Piece(
+                    document_sha256=source.sha256,
+                    passage_key=(
+                        f"{source.sha256[:12]}/p{p.page}/s{p.section or '-'}/{number}/"
+                        f"{indexed_sha[:8]}"
+                    ),
+                    locator=f"{source.role}/{p.passage_id}",
+                    page=p.page,
+                    page_label=p.page_label,
+                    section=p.section,
+                    section_title=p.section_title,
+                    text=p.text,
+                    context=p.context,
+                    indexed_text=p.indexed_text,
+                    indexed_sha256=indexed_sha,
+                    codes=position_codes(p.indexed_text),
+                    tokens=p.tokens,
+                    split=p.split,
+                )
+            )
+        labels = {p.page: p.page_label for p in result.passages}
+        statuses = []
+        for page in range(1, len(pages) + 1):
+            reasons = [e.reason for e in result.excluded if e.page == page]
+            if page in labels:
+                status = "passages"
+            elif corpus.NO_TEXT in reasons:
+                status = NOT_MACHINE_READABLE
+            else:
+                status = "; ".join(reasons) or "no passage"
+            statuses.append((page, labels.get(page), status))
+        return _Parsed(
+            source=source, page_count=len(pages), pieces=pieces, pages=statuses
+        )
+
+    def _embed_missing(self, pieces: Sequence[_Piece]) -> int:
+        """Embed every indexed text without a stored vector; each is stored as soon as it exists.
+
+        Runs before (outside) the publishing transaction and is idempotent, so a failed ingest
+        keeps the vectors it computed and a retry does not compute them again.
+        """
+
+        wanted = {p.indexed_sha256: p.indexed_text for p in pieces}
+        condition, params = self._db.any_of("indexed_sha256", sorted(wanted))
+        have = {
+            r["indexed_sha256"]
+            for r in self._db.rows(
+                "SELECT indexed_sha256 FROM {p}embedding WHERE model = %s AND "
+                + condition,
+                [self.settings.embedding_model, *params],
+            )
+        }
+        todo = [(h, wanted[h]) for h in sorted(wanted) if h not in have]
+        for digest, text in todo:
+            vector = self._embedder.embed(text)
+            self._db.execute(
+                "INSERT INTO {p}embedding (indexed_sha256, model, vector) VALUES (%s, %s, %s"
+                + self._db.vector_cast
+                + ") ON CONFLICT DO NOTHING",
+                (digest, self.settings.embedding_model, self._db.vector_param(vector)),
+            )
+        return len(todo)
+
+    def _snapshot(self, revision: int | None) -> tuple[dict[str, dict], dict[str, str]]:
+        """The documents of a revision (by hash, with their excluded sections) and its passages
+        (passage key to document hash)."""
+
+        if revision is None:
+            return {}, {}
+        documents = {
+            r["document_sha256"]: r
+            for r in self._db.rows(
+                "SELECT d.*, m.excluded_parts FROM {p}revision_document m JOIN {p}document d "
+                "ON d.document_sha256 = m.document_sha256 WHERE m.revision_id = %s",
+                (revision,),
+            )
+        }
+        passages = {
+            r["passage_key"]: r["document_sha256"]
+            for r in self._db.rows(
+                "SELECT p.passage_key, p.document_sha256 FROM {p}revision_passage m JOIN {p}passage p "
+                "ON p.passage_key = m.passage_key WHERE m.revision_id = %s",
+                (revision,),
+            )
+        }
+        return documents, passages
+
+    def _publish_development(  # noqa: PLR0913 - the plan of one ingest
+        self,
+        sources: list[Source],
+        locks: list[Exclusion | None],
+        parsed: dict[str, _Parsed],
+        exclusions: ExclusionList,
+        note: str | None,
+        embedded: int,
+    ) -> IngestReport:
+        current = self.current_revision("development")
+        members, member_passages = self._snapshot(current)
+        outcomes: list[DocumentOutcome] = []
+        new_documents: dict[str, dict] = {}
+        removed: set[str] = set()
+        for source, lock in zip(sources, locks, strict=True):
+            sha = source.sha256
+            if lock is not None:
+                outcomes.append(_outcome(source, "skipped_locked", reason=lock.reason))
+                continue
+            stored = self._document(sha)
+            if sha in members or sha in new_documents:
+                first = (members.get(sha) or new_documents[sha])["source_url"]
+                reason = (
+                    None if first == source.source_url else f"same bytes as {first}"
+                )
+                outcomes.append(
+                    _outcome(
+                        source,
+                        "duplicate",
+                        reason=reason,
+                        url_revision=(stored or new_documents[sha])["url_revision"],
+                    )
+                )
+                continue
+            latest = self._latest_at_url(source.source_url)
+            if stored is not None:
+                if latest is not None and latest["document_sha256"] != sha:
+                    raise PassageIndexError(
+                        [
+                            f"{source.document.path}: these bytes are an earlier revision of "
+                            f"{source.source_url}; restoring them needs a decision, not an ingest"
+                        ]
+                    )
+                row, action = stored, "added"
+            else:
+                url_revision = latest["url_revision"] + 1 if latest else 1
+                supersedes = latest["document_sha256"] if latest else None
+                action = "corrected" if supersedes in members else "added"
+                if supersedes in members:
+                    removed.add(supersedes)
+                row = self._document_row(
+                    source, parsed[sha], url_revision, supersedes, None
+                )
+                new_documents[sha] = row
+            outcomes.append(
+                _outcome(
+                    source,
+                    action,
+                    url_revision=row["url_revision"],
+                    supersedes=row["supersedes"],
+                )
+            )
+            if action == "added" and stored is not None:
+                new_documents[sha] = stored
+        for sha, document in sorted(members.items()):
+            lock = exclusions.lock(sha, json.loads(document["effective_dates"]))
+            if lock is not None and sha not in removed:
+                removed.add(sha)
+                outcomes = [o for o in outcomes if o.document_sha256 != sha]
+                outcomes.append(
+                    DocumentOutcome(
+                        action="withdrawn_locked",
+                        source_url=document["source_url"],
+                        document_sha256=sha,
+                        edition=document["edition"],
+                        role=document["role"],
+                        reason=lock.reason,
+                        url_revision=document["url_revision"],
+                    )
+                )
+        target: dict[str, dict[str, list]] = {}
+        pieces: dict[str, _Piece | None] = {}
+        for sha in (set(members) - removed) | set(new_documents):
+            parts = exclusions.parts_of(sha)
+            target[sha] = parts
+            if sha in parsed:
+                for p in parsed[sha].kept:
+                    pieces[p.passage_key] = p
+            else:
+                kept = self._db.rows(
+                    "SELECT passage_key, section, page FROM {p}passage WHERE document_sha256 = %s",
+                    (sha,),
+                )
+                for r in kept:
+                    if r["passage_key"] in member_passages and not _locked_part(
+                        r["section"], r["page"], parts
+                    ):
+                        pieces[r["passage_key"]] = None
+        per_document = Counter(
+            p.document_sha256 if p is not None else member_passages[key]
+            for key, p in pieces.items()
+        )
+        outcomes = [
+            o.model_copy(
+                update={
+                    "passages": per_document[o.document_sha256],
+                    "excluded_sections": tuple(
+                        target.get(o.document_sha256, {}).get("sections", ())
+                    ),
+                    "excluded_pages": tuple(
+                        target.get(o.document_sha256, {}).get("pages", ())
+                    ),
+                }
+            )
+            if o.action in ("added", "corrected", "duplicate")
+            else o
+            for o in outcomes
+        ]
+        unchanged = (
+            set(target) == set(members)
+            and set(pieces) == set(member_passages)
+            and all(
+                json.loads(members[s]["excluded_parts"]) == v for s, v in target.items()
+            )
+        )
+        if unchanged:
+            return self._report(
+                "development",
+                False,
+                current,
+                current,
+                outcomes,
+                embedded,
+                exclusions,
+                None,
+            )
+        revision = self._write_revision(
+            "development",
+            current,
+            target,
+            pieces,
+            new_documents,
+            parsed,
+            exclusions,
+            None,
+            note,
+        )
+        return self._report(
+            "development", True, revision, current, outcomes, embedded, exclusions, None
+        )
+
+    def _publish_evaluation(  # noqa: PLR0913 - the plan of one locked ingest
+        self,
+        sources: list[Source],
+        reasons: dict[str, str],
+        parsed: dict[str, _Parsed],
+        exclusions: ExclusionList,
+        frozen_sha: str,
+        note: str | None,
+        embedded: int,
+    ) -> IngestReport:
+        base = self.current_revision("development")
+        previous = self.current_revision("evaluation")
+        members, member_passages = self._snapshot(base)
+        target = {sha: json.loads(d["excluded_parts"]) for sha, d in members.items()}
+        pieces: dict[str, _Piece | None] = dict.fromkeys(member_passages)
+        new_documents: dict[str, dict] = {}
+        outcomes = []
+        for source in sources:
+            sha = source.sha256
+            stored = self._document(sha)
+            if stored is None and sha not in new_documents:
+                latest = self._latest_at_url(source.source_url)
+                new_documents[sha] = self._document_row(
+                    source,
+                    parsed[sha],
+                    latest["url_revision"] + 1 if latest else 1,
+                    latest["document_sha256"] if latest else None,
+                    reasons[sha],
+                )
+            target[sha] = {"sections": [], "pages": []}
+            for p in parsed[sha].kept:
+                pieces[p.passage_key] = p
+            row = stored or new_documents[sha]
+            outcomes.append(
+                _outcome(
+                    source,
+                    "added_locked",
+                    reason=reasons[sha],
+                    url_revision=row["url_revision"],
+                    passages=len(parsed[sha].kept),
+                )
+            )
+        revision = self._write_revision(
+            "evaluation",
+            base,
+            target,
+            pieces,
+            new_documents,
+            parsed,
+            exclusions,
+            frozen_sha,
+            note,
+        )
+        return self._report(
+            "evaluation",
+            True,
+            revision,
+            previous if previous else base,
+            outcomes,
+            embedded,
+            exclusions,
+            frozen_sha,
+        )
+
+    def _write_revision(  # noqa: PLR0913 - one snapshot and what it was built under
+        self,
+        kind: str,
+        parent: int | None,
+        target: dict[str, dict[str, list]],
+        pieces: dict[str, _Piece | None],
+        new_documents: dict[str, dict],
+        parsed: dict[str, _Parsed],
+        exclusions: ExclusionList,
+        frozen_sha: str | None,
+        note: str | None,
+    ) -> int:
+        """Write one revision inside the caller's transaction and point ``kind`` at it."""
+
+        new_pieces = [p for p in pieces.values() if p is not None]
+        locators = [p.locator for p in new_pieces] + [
+            r["locator"]
+            for r in self._passage_rows([k for k, p in pieces.items() if p is None])
+        ]
+        repeated = sorted(x for x, n in Counter(locators).items() if n > 1)
+        if repeated:
+            raise PassageIndexError(
+                [f"two passages share the locator {x}" for x in repeated]
+            )
+        for row in new_documents.values():
+            self._db.execute(
+                "INSERT INTO {p}document (document_sha256, source_url, url_revision, supersedes, "
+                "role, edition, effective_dates, publication_date, recorded_at, title, path, "
+                "page_count, locked_reason) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, "
+                "%s, %s) ON CONFLICT DO NOTHING",
+                [
+                    row[c]
+                    for c in (
+                        "document_sha256",
+                        "source_url",
+                        "url_revision",
+                        "supersedes",
+                        "role",
+                        "edition",
+                        "effective_dates",
+                        "publication_date",
+                        "recorded_at",
+                        "title",
+                        "path",
+                        "page_count",
+                        "locked_reason",
+                    )
+                ],
+            )
+        settings_sha = self.settings.sha256()
+        self._db.executemany(
+            "INSERT INTO {p}page (document_sha256, settings_sha256, page, page_label, status) "
+            "VALUES (%s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+            [
+                (sha, settings_sha, page, label, status)
+                for sha, item in parsed.items()
+                for page, label, status in item.pages
+            ],
+        )
+        self._db.executemany(
+            "INSERT INTO {p}passage (passage_key, document_sha256, locator, page, page_label, "
+            "section, section_title, text, context, indexed_sha256, codes, tokens, split) VALUES "
+            "(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+            [
+                (
+                    p.passage_key,
+                    p.document_sha256,
+                    p.locator,
+                    p.page,
+                    p.page_label,
+                    p.section,
+                    p.section_title,
+                    p.text,
+                    p.context,
+                    p.indexed_sha256,
+                    json.dumps(list(p.codes)),
+                    p.tokens,
+                    p.split,
+                )
+                for p in new_pieces
+            ],
+        )
+        missing = self._without_embedding(list(pieces))
+        if missing:
+            raise PassageIndexError(
+                [
+                    f"{missing} passage(s) without an embedding: the revision "
+                    "is incomplete and was not published"
+                ]
+            )
+        revision = self._db.rows(
+            "SELECT COALESCE(MAX(revision_id), 0) + 1 AS next FROM {p}revision"
+        )[0]["next"]
+        self._db.execute(
+            "INSERT INTO {p}revision (revision_id, kind, parent, created_at, settings, "
+            "settings_sha256, exclusions_sha256, frozen_settings_sha256, note) VALUES "
+            "(%s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            (
+                revision,
+                kind,
+                parent,
+                self._clock().isoformat(),
+                json.dumps(self.settings.model_dump(mode="json"), sort_keys=True),
+                settings_sha,
+                exclusions.sha256(),
+                frozen_sha,
+                note,
+            ),
+        )
+        self._db.executemany(
+            "INSERT INTO {p}revision_document (revision_id, document_sha256, excluded_parts) "
+            "VALUES (%s, %s, %s)",
+            [
+                (revision, sha, json.dumps(parts, sort_keys=True))
+                for sha, parts in sorted(target.items())
+            ],
+        )
+        self._db.executemany(
+            "INSERT INTO {p}revision_passage (revision_id, passage_key) VALUES (%s, %s)",
+            [(revision, key) for key in sorted(pieces)],
+        )
+        self._db.execute(
+            "INSERT INTO {p}pointer (kind, revision_id) VALUES (%s, %s) "
+            "ON CONFLICT (kind) DO UPDATE SET revision_id = excluded.revision_id",
+            (kind, revision),
+        )
+        return revision
+
+    def _without_embedding(self, keys: list[str]) -> int:
+        condition, params = self._db.any_of("p.passage_key", keys)
+        rows = self._db.rows(
+            "SELECT COUNT(*) AS n FROM {p}passage p LEFT JOIN {p}embedding e ON "
+            "e.indexed_sha256 = p.indexed_sha256 AND e.model = %s WHERE e.indexed_sha256 IS NULL "
+            "AND " + condition,
+            [self.settings.embedding_model, *params],
+        )
+        unknown = len(keys) - len(self._passage_rows(keys))
+        return rows[0]["n"] + unknown
+
+    def _passage_rows(self, keys: Sequence[str]) -> list[dict[str, Any]]:
+        condition, params = self._db.any_of("passage_key", list(keys))
+        return self._db.rows("SELECT * FROM {p}passage WHERE " + condition, params)
+
+    def _document(self, sha: str) -> dict[str, Any] | None:
+        rows = self._db.rows(
+            "SELECT * FROM {p}document WHERE document_sha256 = %s", (sha,)
+        )
+        return rows[0] if rows else None
+
+    def _latest_at_url(self, url: str | None) -> dict[str, Any] | None:
+        rows = self._db.rows(
+            "SELECT * FROM {p}document WHERE source_url = %s "
+            "ORDER BY url_revision DESC",
+            (url,),
+        )
+        return rows[0] if rows else None
+
+    def _document_row(
+        self,
+        source: Source,
+        item: _Parsed,
+        url_revision: int,
+        supersedes: str | None,
+        locked: str | None,
+    ) -> dict[str, Any]:
+        return {
+            "document_sha256": source.sha256,
+            "source_url": source.source_url,
+            "url_revision": url_revision,
+            "supersedes": supersedes,
+            "role": source.role,
+            "edition": source.edition,
+            "effective_dates": json.dumps(list(source.effective_dates)),
+            "publication_date": source.publication_date,
+            "recorded_at": self._clock().isoformat(),
+            "title": source.title,
+            "path": source.document.path,
+            "page_count": item.page_count,
+            "locked_reason": locked,
+        }
+
+    def _report(  # noqa: PLR0913 - the fields of one report
+        self,
+        kind: str,
+        published: bool,
+        revision: int | None,
+        previous: int | None,
+        outcomes: list[DocumentOutcome],
+        embedded: int,
+        exclusions: ExclusionList,
+        frozen_sha: str | None,
+    ) -> IngestReport:
+        return IngestReport(
+            kind=kind,
+            published=published,
+            revision=revision,
+            previous_revision=previous,
+            documents=outcomes,
+            embedded=embedded,
+            settings_sha256=self.settings.sha256(),
+            exclusions_sha256=exclusions.sha256(),
+            frozen_settings_sha256=frozen_sha,
+        )
+
+    # --- search ---------------------------------------------------------------------------
+
+    def search(  # noqa: PLR0913 - the search contract's filters and options
+        self,
+        query: str,
+        *,
+        editions: Sequence[str] | None = None,
+        roles: Sequence[str] | None = None,
+        as_of: str | None = None,
+        k: int = 5,
+        revision: int | None = None,
+        method: str = "hybrid",
+        reranker: Reranker | None = None,
+    ) -> SearchResult:
+        """The top ``k`` passages for ``query`` among the selected documents of a revision.
+
+        ``editions`` and ``roles`` restrict the documents; ``as_of`` keeps those in force on that
+        date (from the first effective date to the next edition date in the revision). Without
+        ``revision``, the current development revision. A query over the model limit is
+        refused; a selection without passages comes back with notices, never silently empty.
+        """
+
+        problems = []
+        if not corpus.normalize(query):
+            problems.append("the query is empty")
+        if method not in retrieval.METHODS:
+            problems.append(f"unknown method {method!r}")
+        if k < 1:
+            problems.append("k must be positive")
+        problems += [
+            f"unknown role {r!r}; known: {', '.join(ROLES)}"
+            for r in roles or ()
+            if r not in ROLES
+        ]
+        if as_of is not None:
+            try:
+                date.fromisoformat(as_of)
+            except ValueError:
+                problems.append(f"as_of {as_of!r} is not an ISO date")
+        if problems:
+            raise PassageIndexError(problems)
+        revision = (
+            self.current_revision("development") if revision is None else revision
+        )
+        settings = (
+            IndexSettings.model_validate_json(self._revision(revision)["settings"])
+            if revision is not None
+            else self.settings
+        )
+        tokens = self._count_query(query)
+        if tokens > settings.model_limit:
+            raise QueryTooLong(
+                [
+                    f"a query of {tokens} tokens is over the model limit "
+                    f"{settings.model_limit}: refused, not truncated"
+                ]
+            )
+        if revision is None:
+            return SearchResult(
+                revision=None,
+                hits=[],
+                notices=[
+                    Notice(
+                        kind="no_index", text="Der Index enthält noch keine Revision."
+                    )
+                ],
+            )
+        info = self._revision(revision)
+        if info["kind"] == "evaluation" and (
+            reranker.model_id if reranker else None
+        ) != (settings.reranker):
+            raise PassageIndexError(
+                [
+                    f"revision {revision} is an evaluation revision: its "
+                    f"frozen settings fix the reranker to {settings.reranker!r}"
+                ]
+            )
+        selected, notices = self._select(revision, editions, roles, as_of)
+        candidates = self._candidates(revision, selected)
+        if not candidates:
+            return SearchResult(revision=revision, hits=[], notices=notices)
+        ranked = self._rank(query, candidates, method, reranker, settings.rerank_top_n)
+        hits = [
+            self._hit(n, revision, candidates[locator], scores, selected)
+            for n, (locator, scores) in enumerate(ranked[:k], start=1)
+        ]
+        return SearchResult(revision=revision, hits=hits, notices=notices)
+
+    def _documents_with_validity(self, revision: int) -> list[dict[str, Any]]:
+        documents, passages = self._snapshot(revision)
+        counts: dict[str, int] = {}
+        for sha in passages.values():
+            counts[sha] = counts.get(sha, 0) + 1
+        starts = sorted(
+            {json.loads(d["effective_dates"])[0] for d in documents.values()}
+        )
+        settings_sha = self._revision(revision)["settings_sha256"]
+        out = []
+        for sha, d in sorted(
+            documents.items(),
+            key=lambda i: (
+                json.loads(i[1]["effective_dates"])[0],
+                i[1]["edition"],
+                i[0],
+            ),
+        ):
+            dates = json.loads(d["effective_dates"])
+            later = [s for s in starts if s > max(dates)]
+            pages = self._db.rows(
+                "SELECT page, status FROM {p}page WHERE document_sha256 = %s "
+                "AND settings_sha256 = %s ORDER BY page",
+                (sha, settings_sha),
+            )
+            out.append(
+                {
+                    **d,
+                    "valid_from": dates[0],
+                    "valid_to": later[0] if later else None,
+                    "passages": counts.get(sha, 0),
+                    "pages": pages,
+                }
+            )
+        return out
+
+    def _select(self, revision: int, editions, roles, as_of):
+        documents = self._documents_with_validity(revision)
+        notices: list[Notice] = []
+        selected = documents
+        if roles:
+            selected = [d for d in selected if d["role"] in roles]
+            if not selected:
+                notices.append(
+                    Notice(
+                        kind="no_documents",
+                        text=(
+                            f"Keine Dokumente mit der Rolle {', '.join(roles)} in Revision {revision}."
+                        ),
+                    )
+                )
+        if editions:
+            for edition in dict.fromkeys(editions):
+                if not any(d["edition"] == edition for d in documents):
+                    notices.append(
+                        Notice(
+                            kind="edition_not_indexed",
+                            edition=edition,
+                            text=f"Fassung {edition}: nicht im Index.",
+                        )
+                    )
+            selected = [d for d in selected if d["edition"] in editions]
+        if as_of is not None:
+            in_force = [
+                d
+                for d in selected
+                if d["valid_from"] <= as_of
+                and (d["valid_to"] is None or as_of < d["valid_to"])
+            ]
+            for edition in dict.fromkeys(editions or ()):
+                if any(d["edition"] == edition for d in selected) and not any(
+                    d["edition"] == edition for d in in_force
+                ):
+                    notices.append(
+                        Notice(
+                            kind="edition_not_in_force",
+                            edition=edition,
+                            text=(f"Fassung {edition}: gilt am {as_of} nicht."),
+                        )
+                    )
+            selected = in_force
+        for d in selected:
+            if d["passages"] == 0:
+                notices.append(
+                    Notice(
+                        kind="edition_without_passages",
+                        edition=d["edition"],
+                        document_sha256=d["document_sha256"],
+                        role=d["role"],
+                        text=(
+                            f"Fassung {d['edition']} ({d['role']}): keine Passagen im Index, "
+                            "kein Text mit nummerierten Abschnitten erkannt."
+                        ),
+                    )
+                )
+            for page in d["pages"]:
+                if page["status"] == NOT_MACHINE_READABLE:
+                    notices.append(
+                        Notice(
+                            kind="page_not_machine_readable",
+                            edition=d["edition"],
+                            document_sha256=d["document_sha256"],
+                            page=page["page"],
+                            role=d["role"],
+                            text=(
+                                f"Fassung {d['edition']} ({d['role']}), Seite {page['page']}: "
+                                f"{NOT_MACHINE_READABLE}."
+                            ),
+                        )
+                    )
+        return {d["document_sha256"]: d for d in selected}, notices
+
+    def _candidates(self, revision: int, selected: dict[str, dict]) -> dict[str, dict]:
+        condition, params = self._db.any_of("p.document_sha256", sorted(selected))
+        rows = self._db.rows(
+            "SELECT p.*, " + self._db.vector_select + " FROM {p}revision_passage m "
+            "JOIN {p}passage p ON p.passage_key = m.passage_key "
+            "JOIN {p}embedding e ON e.indexed_sha256 = p.indexed_sha256 AND e.model = %s "
+            "WHERE m.revision_id = %s AND " + condition,
+            [
+                json.loads(self._revision(revision)["settings"])["embedding_model"],
+                revision,
+                *params,
+            ],
+        )
+        return {
+            r["locator"]: {
+                **r,
+                "edition": selected[r["document_sha256"]]["edition"],
+                "vector": self._db.vector_value(r["vector"]),
+            }
+            for r in rows
+        }
+
+    def _rank(
+        self,
+        query: str,
+        candidates: dict[str, dict],
+        method: str,
+        reranker: Reranker | None,
+        top_n: int,
+    ) -> list[tuple[str, Scores]]:
+        def indexed(row: dict) -> str:
+            return (
+                row["text"]
+                if row["context"] is None
+                else f"{row['context']} {row['text']}"
+            )
+
+        texts = {locator: indexed(row) for locator, row in candidates.items()}
+        pool = [
+            _Candidate(locator, candidates[locator]["edition"], texts[locator])
+            for locator in sorted(candidates)
+        ]
+        vectors = {texts[loc]: row["vector"] for loc, row in candidates.items()}
+        retriever = retrieval.Retriever(
+            pool, embedder=_StoredVectors(vectors, self._embedder.embed_query(query))
+        )
+        editions = list(retriever.editions)
+        bm25 = retriever.rank(query, method="bm25", editions=editions)
+        dense = retriever.rank(query, method="dense", editions=editions)
+        fused = retrieval.fuse(
+            [[h.passage_id for h in bm25], [h.passage_id for h in dense]]
+        )
+        score = {
+            "bm25": {h.passage_id: h.score for h in bm25},
+            "dense": {h.passage_id: h.score for h in dense},
+            "rrf": {h.passage_id: h.score for h in fused},
+        }
+        order = [
+            h.passage_id
+            for h in {"bm25": bm25, "dense": dense, "hybrid": fused}[method]
+        ]
+        rerank: dict[str, float] = {}
+        if reranker is not None:
+            head = order[:top_n]
+            values = reranker.score(query, [texts[loc] for loc in head])
+            rerank = {loc: float(v) for loc, v in zip(head, values, strict=True)}
+            order = sorted(head, key=lambda loc: (-rerank[loc], loc)) + order[top_n:]
+        return [
+            (
+                loc,
+                Scores(
+                    bm25=score["bm25"][loc],
+                    dense=score["dense"][loc],
+                    rrf=score["rrf"][loc],
+                    rerank=rerank.get(loc),
+                ),
+            )
+            for loc in order
+        ]
+
+    def _hit(
+        self,
+        rank: int,
+        revision: int,
+        row: dict,
+        scores: Scores,
+        selected: dict[str, dict],
+    ) -> Hit:
+        d = selected[row["document_sha256"]]
+        return Hit(
+            rank=rank,
+            passage_key=row["passage_key"],
+            locator=row["locator"],
+            revision=revision,
+            document_sha256=row["document_sha256"],
+            document_revision=d["url_revision"],
+            source_url=d["source_url"],
+            role=d["role"],
+            edition=d["edition"],
+            publication_date=d["publication_date"],
+            recorded_at=d["recorded_at"],
+            valid_from=d["valid_from"],
+            valid_to=d["valid_to"],
+            page=row["page"],
+            page_label=row["page_label"],
+            section=row["section"],
+            section_title=row["section_title"],
+            codes=tuple(json.loads(row["codes"])),
+            text=row["text"],
+            context=row["context"],
+            scores=scores,
+        )
+
+    # --- citations and coverage -----------------------------------------------------------
+
+    def resolve(self, revision: int, passage_key: str) -> Citation:
+        """The passage ``passage_key`` as revision ``revision`` held it, and what became of it.
+
+        A passage no longer in the current revision of its kind carries the note
+        «ersetzt in Revision N» when a corrected document replaced it in revision N, or
+        «entfernt in Revision N» when it was withdrawn (a locked source or section).
+        """
+
+        info = self._revision(revision)
+        members = self._db.rows(
+            "SELECT p.*, d.url_revision, d.source_url, d.edition, d.role FROM "
+            "{p}revision_passage m JOIN {p}passage p ON p.passage_key = m.passage_key JOIN "
+            "{p}document d ON d.document_sha256 = p.document_sha256 "
+            "WHERE m.revision_id = %s AND m.passage_key = %s",
+            (revision, passage_key),
+        )
+        if not members:
+            raise PassageIndexError(
+                [f"passage {passage_key} is not in revision {revision}"]
+            )
+        row = members[0]
+        current = self.current_revision(info["kind"])
+        replaced_in = note = successor_key = None
+        unchanged = None
+        if current is None or not self._member(current, passage_key):
+            later = self._db.rows(
+                "SELECT MIN(r.revision_id) AS n FROM {p}revision r WHERE r.kind = %s AND "
+                "r.revision_id > %s AND NOT EXISTS (SELECT 1 FROM {p}revision_passage m WHERE "
+                "m.revision_id = r.revision_id AND m.passage_key = %s)",
+                (info["kind"], revision, passage_key),
+            )[0]["n"]
+            replaced_in = later
+            successors = self._db.rows(
+                "SELECT d.document_sha256 FROM {p}document d JOIN {p}revision_document m ON "
+                "m.document_sha256 = d.document_sha256 WHERE d.supersedes = %s AND "
+                "m.revision_id = %s",
+                (row["document_sha256"], later),
+            )
+            if successors:
+                note = f"ersetzt in Revision {later}"
+                same = self._db.rows(
+                    "SELECT p.passage_key, p.indexed_sha256 FROM {p}revision_passage m JOIN "
+                    "{p}passage p ON p.passage_key = m.passage_key WHERE m.revision_id = %s AND "
+                    "p.document_sha256 = %s AND p.locator = %s",
+                    (later, successors[0]["document_sha256"], row["locator"]),
+                )
+                if same:
+                    successor_key = same[0]["passage_key"]
+                    unchanged = same[0]["indexed_sha256"] == row["indexed_sha256"]
+            else:
+                note = f"entfernt in Revision {later}"
+        return Citation(
+            revision=revision,
+            passage_key=passage_key,
+            locator=row["locator"],
+            text=row["text"],
+            context=row["context"],
+            page=row["page"],
+            page_label=row["page_label"],
+            section=row["section"],
+            document_sha256=row["document_sha256"],
+            document_revision=row["url_revision"],
+            source_url=row["source_url"],
+            edition=row["edition"],
+            role=row["role"],
+            current_revision=current,
+            replaced_in=replaced_in,
+            note=note,
+            successor_key=successor_key,
+            successor_text_unchanged=unchanged,
+        )
+
+    def _member(self, revision: int, passage_key: str) -> bool:
+        return bool(
+            self._db.rows(
+                "SELECT 1 AS x FROM {p}revision_passage WHERE revision_id = %s "
+                "AND passage_key = %s",
+                (revision, passage_key),
+            )
+        )
+
+    def coverage(self, revision: int | None = None) -> Coverage:
+        """Per document of a revision (default: the current development one) what it covers."""
+
+        revision = (
+            self.current_revision("development") if revision is None else revision
+        )
+        if revision is None:
+            return Coverage(
+                revision=None, kind=None, documents=[], passages_by_edition={}
+            )
+        kind = self._revision(revision)["kind"]
+        _, passages = self._snapshot(revision)
+        on_page: dict[str, set[int]] = {}
+        for row in self._passage_rows(list(passages)):
+            on_page.setdefault(row["document_sha256"], set()).add(row["page"])
+        documents, by_edition = [], {}
+        for d in self._documents_with_validity(revision):
+            pages = on_page.get(d["document_sha256"], set())
+            without: dict[str, list[int]] = {}
+            for page in d["pages"]:
+                if page["page"] not in pages and page["status"] != NOT_MACHINE_READABLE:
+                    # A page whose passages the exclusion list keeps out says so.
+                    reason = (
+                        LOCKED_PAGE if page["status"] == "passages" else page["status"]
+                    )
+                    without.setdefault(reason, []).append(page["page"])
+            documents.append(
+                DocumentCoverage(
+                    document_sha256=d["document_sha256"],
+                    source_url=d["source_url"],
+                    url_revision=d["url_revision"],
+                    role=d["role"],
+                    edition=d["edition"],
+                    valid_from=d["valid_from"],
+                    valid_to=d["valid_to"],
+                    page_count=d["page_count"],
+                    passages=d["passages"],
+                    pages_with_passages=sorted(pages),
+                    pages_not_machine_readable=[
+                        p["page"]
+                        for p in d["pages"]
+                        if p["status"] == NOT_MACHINE_READABLE
+                    ],
+                    pages_without_passages=without,
+                    excluded_sections=json.loads(d["excluded_parts"])["sections"],
+                    excluded_pages=json.loads(d["excluded_parts"])["pages"],
+                )
+            )
+            by_edition[d["edition"]] = by_edition.get(d["edition"], 0) + d["passages"]
+        return Coverage(
+            revision=revision,
+            kind=kind,
+            documents=documents,
+            passages_by_edition=by_edition,
+        )
+
+
+def _locked_part(section: str | None, page: int, parts: dict[str, list]) -> bool:
+    """Whether a passage lies in a locked section (or below one: ``2`` covers ``2.5``) or on a
+    locked page."""
+
+    return page in parts["pages"] or (
+        section is not None
+        and any(section == s or section.startswith(f"{s}.") for s in parts["sections"])
+    )
+
+
+def _outcome(source: Source, action: str, **fields: object) -> DocumentOutcome:
+    return DocumentOutcome(
+        action=action,
+        source_url=source.source_url,
+        document_sha256=source.sha256,
+        edition=source.edition,
+        role=source.role,
+        **fields,
+    )
