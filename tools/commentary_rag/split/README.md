@@ -1,0 +1,117 @@
+# Shared split by change family and year (Z1, Z3, Z4)
+
+One split serves the retrieval evaluation (Z1), the change extractor (Z3) and the answer
+evaluation (Z4). It is frozen with SHA-256 before any further Z3 training and before the first Z1
+or Z4 test run (feasibility specification of 2026-12-02, "Gemeinsame Regeln"). Everything it is
+built from is vendored in this folder: building, freezing and verifying it reads no BAG document,
+no model and no network.
+
+| File | What it is |
+|---|---|
+| `freeze_split.py` | The script, Python standard library only: `vendor`, `build`, `freeze`, `verify`. |
+| `records-meta.json` | Input: a text-free projection of the probe records of 1 December 2026 (`finetune-probe/derived/records.json`, SHA-256 `f7055d01...`: public BAG commentaries 2021 to 2026, labels derived from the workbook diff). One row per sentence and code: edition, section heading, page, sentence ID, code, codes in the sentence, edition pair, labelled or not. No sentence text. |
+| `exposure-ledger.json` | The exposure ledger. `original` is the P01 ledger of 2026-12-01 (`expositionsbuch.json`, SHA-256 `0ca4ffa1...`), untouched; `entries` continue it. Append new exposures here. |
+| `split.json` | The split: the rule, the input hashes, every family with its years, exposure status and role, the reserved 2027 slot, counts per role and a sensitivity check. |
+| `freeze.json` | The freeze record: SHA-256 of `split.json`, of the script and of the projection, the upstream pins and the reproduction check. |
+| `test_split_freeze.py` | Recomputes the hashes, rebuilds the split from the vendored inputs and checks the rule. |
+
+## Rule
+
+Fixed, with the seed `tarifhub-shared-split-v1`, before the first run. The script holds the same
+rule (`RULE`, copied into `split.json`); the freeze record pins the script's SHA-256.
+
+1. **Family, the unit of the split.** As in P01: commentary sections (`edition|section heading`)
+   that name a common position code in a sentence with at most 3 codes form one family
+   (connected components; enumerations do not link). A family keeps all its editions and years
+   together, so no year of a family can land in another role. Family ID: `F-` and the first 12
+   hex characters of the SHA-256 of its sorted section keys joined by newlines.
+2. **Pool.** A family with a section from a 2026 commentary, or with a record that names 4700.00
+   or 1368.00 (the demo positions), is `excluded`. The 2026 commentaries are exposed through the
+   D, E and P4 cases and the demo and are no test source.
+3. **Exposure.** A pool family is exposed when one of its sections holds a sentence that the ledger
+   lists (Z3 smoke test, Z3 spike, model-selection dev set). Otherwise it is "unexposed per ledger".
+4. **Test, the primary holdout.** Every pool family that is unexposed per ledger is `test`,
+   assigned before any other role. No exposed family enters the test, the 18 families of the Z3
+   spike included (Erhan's decision of 2026-12-02). This version has no retrospective test tier.
+5. **Dev and train.** m(f) is the number of distinct labelled positions (edition pair, code) of a
+   family in sentences with at most 3 codes. The dev target T is 20% of the sum of m over the
+   exposed pool families, rounded up. The exposed pool families are ranked by the SHA-256 of
+   `tarifhub-shared-split-v1|<family ID>` (hex, ascending). Walking that ranking, a family with
+   m(f) > 0 joins `dev` if the dev total stays at or below T; the walk ends when dev holds T. A
+   family larger than T therefore stays in train. Every other exposed pool family is `train`.
+6. **Sealed 2027.** The BAG pre-publication for 1 January 2027 appears only as a reserved test
+   slot, "sealed-2027: to be curated by an independent curator under frozen rules after Erhan's
+   decision", without counts or family names. Nothing of it was opened for this split.
+
+The build refuses inputs whose pins differ, any record dated after 2026, and inputs that do not
+reproduce P01's counts (35 families, 11 excluded, 24 in the pool, 19 exposed, 5 unexposed; 18, 5
+and 3 pool families touched by the Z3 spike, the smoke test and the dev set) or the ledger's own.
+
+## Result
+
+Frozen on 2026-12-02 at 15:51:40 UTC. `split.json` SHA-256:
+`01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c` (three builds in separate
+processes with different hash seeds and working directories, byte-identical).
+
+| Role | Families | With labels | Positions | Of them in sentences with at most 3 codes | Labelled sentences | Years |
+|---|---|---|---|---|---|---|
+| `test`, primary holdout | 5 | 5 | 28 | 0 | 6 | 2022, 2023, 2024, 2025 |
+| `dev` | 4 | 4 | 15 | 10 (the target) | 12 | 2022, 2025 |
+| `train` | 15 | 10 | 114 | 39 | 65 | 2021 to 2025 |
+| `excluded` | 11 | 10 | 180 | 19 | 48 | 2021, 2023 to 2026 |
+| `sealed-2027` | reserved slot | | | | | |
+
+What follows from it:
+
+- The five test families hold only enumeration sentences (4 or 6 codes each). Under the stricter
+  family rule (every mention links), 2 of them stay independent and unexposed
+  (`sensitivity` in `split.json`).
+- Z4's target of 30 questions over at least 8 families cannot be met from the test families
+  alone; the rest has to come from the curated 2027 material or from an agreed amendment.
+- The three families of the model-selection dev set (P13) are `train`. Their sentences may now
+  be trained on, so dev checks after this freeze use the `dev` families.
+- The largest family (22 of the 49 positions in sentences with at most 3 codes) is larger than
+  the dev target and is `train`.
+
+## Use of each role
+
+- `test`: the Z3 test and the primary Z4 questions, together with the curated 2027 material once
+  it exists. Never training, dev, prompt or retrieval tuning, model selection, OCR fixtures or a
+  development snapshot of the passage index (Z1 indexes these sections only for the final
+  retrieval under frozen settings). The Z4 questions are written by a person who has not seen the
+  material. Showing a test family's text to a model or a person before the test is an exposure:
+  append it to the ledger and tell Erhan.
+- `dev`: Z3 development (stopping, prompt, template and decoding checks).
+- `train`: the Z3 training records, primarily sentences with at most 3 codes.
+- `excluded`: no role in this split. Already exposed through the 2026 material, never a test
+  source and not Z3 training (outside P01's pool); a release for training needs Erhan's decision
+  and a new split version.
+- Z1 and Z4 development may use any family that is not `test`. A retrospective Z4 question
+  (exposed material, reported separately) carries its family's role.
+
+## Continuing the ledger
+
+Append one entry to `entries` in `exposure-ledger.json` for every run that shows a model or a
+question author pre-2026 commentary text: `at`, `event` ("exposure"), `run`, and the
+`sentence_ids` or `sections` it showed. The test fails when such an entry names a sentence or a
+section of a test family. Only a new split version may change a role.
+
+## Reproduce
+
+```bash
+python3 -I tools/commentary_rag/split/freeze_split.py verify
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion \
+  --frozen --extra ai --extra dev --extra trace python -m pytest tools/commentary_rag/split -q
+```
+
+`vendor` needs the probe records and the P01 ledger from outside the repository and was run once;
+`build`, `freeze` and `verify` read only this folder.
+
+## Limits
+
+- Families come from position mentions with a heuristic section assignment (P01), not from a
+  domain annotation.
+- Exposure is what the ledger records: model runs on pre-2026 commentary sentences. "Unexposed per
+  ledger" is not a proof that nobody has read the text.
+- The repository's Phase 4 training inventory (`results/2026-11-23-training-inventory.json`)
+  groups families by codes or named projects; it is not this split's unit.
