@@ -158,12 +158,30 @@ function postJson(url: string, body: string, timeoutMs: number): Promise<{ statu
 }
 
 /**
- * A state-changing request must come from this console's own page: a JSON body (a cross-site form
- * cannot send one without a CORS preflight, which this route never answers) and, where the browser
- * says where it comes from, the same origin. Without this check any page the user visits could
- * start an import or an agent run on the local installation (CSRF).
+ * A state-changing request must come from this console's own page: an allowed Host (loopback or
+ * CONSOLE_ALLOWED_HOSTS, against DNS rebinding), a JSON body (a cross-site form cannot send one
+ * without a CORS preflight, which this route never answers) and, where the browser says where it
+ * comes from, the same origin. Without this check any page the user visits could start an import or
+ * an agent run on the local installation (CSRF).
  */
+const LOCAL_HOSTS = ["localhost", "127.0.0.1", "[::1]"];
+
+/** The host name of a Host header ("127.0.0.1:3300" -> "127.0.0.1", "[::1]:3300" -> "[::1]"). */
+function hostName(host: string | null): string {
+  if (!host) return "";
+  return host.startsWith("[") ? host.slice(0, host.indexOf("]") + 1) : host.split(":")[0];
+}
+
+/** The hosts this console answers state-changing requests on: loopback, plus CONSOLE_ALLOWED_HOSTS
+ * (comma-separated host names) for a deployment behind another name. A page that reaches the console
+ * through a rebound DNS name (DNS rebinding) sends its own name as Host and is refused. */
+function allowedHost(req: NextRequest): boolean {
+  const extra = (process.env.CONSOLE_ALLOWED_HOSTS ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+  return [...LOCAL_HOSTS, ...extra].includes(hostName(req.headers.get("host") ?? req.nextUrl.host).toLowerCase());
+}
+
 function fromThisConsole(req: NextRequest): boolean {
+  if (!allowedHost(req)) return false;
   const type = (req.headers.get("content-type") ?? "").toLowerCase();
   if (!type.startsWith("application/json")) return false;
   const site = req.headers.get("sec-fetch-site");
@@ -171,7 +189,7 @@ function fromThisConsole(req: NextRequest): boolean {
   const origin = req.headers.get("origin");
   if (origin) {
     try {
-      if (new URL(origin).host !== req.headers.get("host")) return false;
+      if (new URL(origin).host !== (req.headers.get("host") ?? req.nextUrl.host)) return false;
     } catch {
       return false;
     }

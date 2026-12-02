@@ -132,6 +132,7 @@ describe("analyst BFF import and comparison paths (ADR-035)", () => {
       { "content-type": "text/plain" },
       { "content-type": "application/json", "sec-fetch-site": "cross-site" },
       { "content-type": "application/json", origin: "https://example.org", host: "localhost" },
+      { "content-type": "application/json", origin: "http://rebound.example:3300", host: "rebound.example:3300" },
     ]) {
       const res = await post(headers);
       expect(res.status).toBe(403);
