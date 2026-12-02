@@ -115,11 +115,19 @@ remains a known limitation.
   of the section reading (footnotes from a generated PDF read by the real pdftotext, the footnote cut by the
   token budget, grouping, grounding, candidates), of one import end to end and repeated (SQLite store and
   index, stand-in models), and of the API's import, comparison and agent-on-index routes.
-- Console: lint, TypeScript, build, 55 unit tests, the mocked browser journey of the import (fixture captured
-  from this run).
+- Console: lint, TypeScript, build, 56 unit tests, the mocked browser journey of the import (fixture captured
+  from this run). After the first push an automated security review found that the proxy's state-changing
+  POSTs (imports, agent runs) accepted cross-site requests and, later, rebound DNS names; both are refused
+  now (JSON body, same origin, a loopback or configured Host), checked by unit tests and by a cross-site POST
+  against the installation (403).
 - Live browser test `e2e-live/change-analyst-import.live.spec.ts` against this installation: passed in
   22.7 minutes (the click, the import, coverage of 174, the three examples with their originals, the second
   import writing nothing).
+- The earlier live tests (`e2e-live/change-analyst.live.spec.ts`, the ad-hoc brief now in a collapsed section)
+  against the same installation: the brief journey with its anchors passed; D1 with the agent failed once when
+  Ollama's llama-server ended with EOF (HTTP 500) while the VM had about 1.3 GB of its 7.75 GB free, and
+  passed when repeated alone (6.8 minutes). Docker Desktop's default of 8 GB is tight for e5, Qwen3-4B,
+  PostgreSQL and Phoenix together.
 
 ## Limits
 
