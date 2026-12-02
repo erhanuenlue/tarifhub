@@ -196,6 +196,53 @@ test("Z2: a fresh answer of the bounded agent to the brief's question, every cit
   }
 });
 
+test("D1: a fresh answer names both official changes, cites the July relationship and leaves 6107.35's reason open", async ({ page }) => {
+  // Erhan's assertions of 2026-12-02, hand-read literals: 4700.00 21.6 -> 16.6 TP, 1368.00 59.4 -> 64.4 TP,
+  // their relationship in section 2.5 of the July 2026 commentary, no documented reason for 6107.35.
+  test.setTimeout(900_000);
+  await page.goto("/change-analyst");
+  await page.getByLabel("Von Fassung").selectOption("2026-01-01");
+  await page.getByLabel("Bis Fassung").selectOption("2026-07-01");
+  await page.getByLabel("Positionen").fill("4700.00, 1368.00, 6107.35");
+  await page.getByRole("button", { name: "Brief erstellen" }).click();
+  await expect(page.getByTestId("brief")).toBeVisible({ timeout: 240_000 });
+  const responded = page.waitForResponse(
+    (r) => r.url().endsWith("/api/analyst/agent-runs") && r.request().method() === "POST",
+    { timeout: 900_000 },
+  );
+  const started = Date.now();
+  await page.getByTestId("agent-start").click();
+  const run = await (await responded).json();
+  await expect(page.getByTestId("agent-run")).toBeVisible();
+  expect(run.outcome, run.detail ?? "").toBe("answer");
+  const held = new Set((run.verification?.withheld ?? []).map((w: { where: string; index: number }) => w.where + ":" + w.index));
+  const claims: { text: string; citations: string[] }[] = run.answer.claims.filter((_: unknown, i: number) => !held.has("claims:" + i));
+  const has = (text: string, value: string) => new RegExp("(?<![\\d.,])" + value.replace(".", "[.,]") + "(?![\\d])").test(text);
+  const auftragstaxe = (text: string) => text.includes("4700.00") || text.includes("Auftragstaxe");
+  const passages = new Map<string, { edition: string; section: string | null }>(
+    run.passages.map((p: { passage_id: string; edition: string; section: string | null }) => [p.passage_id, p]),
+  );
+  expect(claims.some((c) => auftragstaxe(c.text) && has(c.text, "21.6") && has(c.text, "16.6"))).toBe(true);
+  expect(claims.some((c) => c.text.includes("1368.00") && has(c.text, "59.4") && has(c.text, "64.4"))).toBe(true);
+  expect(
+    claims.some(
+      (c) =>
+        c.text.includes("1368.00") &&
+        auftragstaxe(c.text) &&
+        c.citations.some((id) => passages.get(id)?.edition === "2026-07-01" && passages.get(id)?.section === "2.5"),
+    ),
+  ).toBe(true);
+  const microarray = run.verification.checks.find((c: { position: string }) => c.position === "6107.35");
+  expect(microarray?.reason).toBe("open_kept");
+  await expect(page.getByTestId("agent-verification")).toBeVisible();
+  if (process.env.ANALYST_E2E_REPORT_D1) {
+    fs.writeFileSync(
+      process.env.ANALYST_E2E_REPORT_D1,
+      JSON.stringify({ run_id: run.run_id, provider: run.provider, outcome: run.outcome, verification: run.verification.status, withheld: held.size, agent_seen_ms: Date.now() - started, cost_usd: run.cost_usd }, null, 1),
+    );
+  }
+});
+
 async function expectImageLoaded(page: Page) {
   const image = page.getByTestId("viewer-image").locator("img");
   await expect(image).toBeVisible();

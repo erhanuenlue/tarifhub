@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET } from "@/app/api/analyst/[...path]/route";
-import { bffPath, longDate, parsePositions } from "@/lib/analyst";
+import { bffPath, longDate, parsePositions, shownStatements } from "@/lib/analyst";
 
 /**
  * The Change Analyst BFF (app/api/analyst) forwards a fixed set of read-only paths to
@@ -82,6 +82,29 @@ describe("analyst BFF route", () => {
 });
 
 describe("analyst helpers", () => {
+  it("shows every statement of an answer but those the check against the brief withheld", () => {
+    const answer = {
+      status: "partial",
+      claims: [
+        { text: "4700.00: keine Änderung dokumentiert.", citations: [] },
+        { text: "1368.00 steigt von 59.4 auf 64.4 TP.", citations: ["p"] },
+      ],
+      missing_evidence: ["Es fehlt eine Erwähnung von 4700.00.", "Begründung für 6107.35 offen."],
+    };
+    const verification = {
+      status: "contradicted" as const,
+      withheld: [
+        { where: "claims" as const, index: 0, text: "", positions: ["4700.00"], kind: "change", reason: "" },
+        { where: "missing_evidence" as const, index: 0, text: "", positions: ["4700.00"], kind: "mention", reason: "" },
+      ],
+      checks: [],
+    };
+    expect(shownStatements({ answer, verification })).toEqual({
+      claims: [{ text: "1368.00 steigt von 59.4 auf 64.4 TP.", citations: ["p"] }],
+      missing: ["Begründung für 6107.35 offen."],
+    });
+  });
+
   it("reads positions from a free-text field, in order and without repeats", () => {
     expect(parsePositions(" 4700.00, 1368.00;6107.35\n4700.00 ")).toEqual(["4700.00", "1368.00", "6107.35"]);
   });

@@ -53,6 +53,17 @@ test("change analyst (mocked API): values, page drill-down, cell view, open reas
   const ai = page.getByTestId("agent-run").locator(".ai-content");
   await expect(ai).toBeVisible();
   expect(await ai.evaluate((el) => getComputedStyle(el, "::before").content)).toContain("AI-generated");
+  // The deterministic check against the brief sits outside the AI surface.
+  const verification = page.getByTestId("agent-verification");
+  await expect(verification).toContainText("keine Aussage widerspricht");
+  await expect(verification.getByTestId("agent-check").filter({ hasText: "4700.00" })).toContainText(
+    "amtliche Änderung genannt · Kommentar zitiert",
+  );
+  await expect(verification.getByTestId("agent-check").filter({ hasText: "6107.35" })).toContainText(
+    "Begründung bleibt offen",
+  );
+  expect(await verification.evaluate((el) => el.closest(".ai-content"))).toBeNull();
+  await expect(page.getByTestId("agent-citation").first()).toContainText("vom Brief geprüft");
 
   await page.getByLabel("Positionen").fill("9999.99");
   await page.getByRole("button", { name: "Brief erstellen" }).click();

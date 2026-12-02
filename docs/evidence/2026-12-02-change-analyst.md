@@ -137,6 +137,78 @@ root span carries `tarifhub.run_id`. Read back over Phoenix's REST API (project
 
 No span carries a cost: the product books are the spending record, joined to a trace by the run ID.
 
+## D1 fixed: the agent starts from the brief's evidence (2026-12-02, afternoon)
+
+Erhan's request of 2026-12-02 made the D1 contradiction the first product issue: give the product
+agent the brief's verified evidence, use a bounded follow-up search where coverage is incomplete,
+check a negative claim against the verified evidence before it is shown, keep the research
+baseline unchanged, and test fresh Qwen and Claude answers on the same inputs. Built in
+`product_evidence.py` and the agent route of `analyst_api.py` (ADR-030, "Evidence for the
+answer"); the loop, prompts, bounds, checks and research books of ADR-026 are unchanged. Claude
+ran on Erhan's budget of the same day (USD 30 for development and demo runs, product ledger
+`analyst-claude-ledger.jsonl` with its limit pinned at USD 30).
+
+**The assertions** (hand-read literals, checked on the answer as shown, by `d1check` in the
+session and by the new live test `D1: ...` of `e2e-live/change-analyst.live.spec.ts`), on the
+selection 4700.00, 1368.00 and 6107.35 from January to July 2026: a claim names 4700.00 (or the
+Auftragstaxe) with 21.6 and 16.6; a claim names 1368.00 with 59.4 and 64.4; a claim naming both
+cites a passage of section 2.5 of the July 2026 commentary; the check reports the reason of
+6107.35 as kept open.
+
+| Run | Model | Evidence | Outcome | Assertions | Check against the brief |
+|---|---|---|---|---|---|
+| `ca-20261202T114422Z-d4efb1a9` (before, kept) | Qwen3-4B | fresh top 5, 4700.00 and 1368.00 | partial | values missing, "keine spezifischen Änderungen dokumentiert" | (did not exist) |
+| `ca-20261202T152522Z-12c014db` (before) | Qwen3-4B | fresh top 5 | partial | fail | recomputed: 5 statements withheld (denied changes) |
+| `ca-20261202T152303Z-a44ded43` (before) | Claude | fresh top 5, one search found section 2.5 | partial | pass | recomputed: consistent |
+| `ca-20261202T154318Z-501cc09c` (first after) | Qwen3-4B | the brief's passages | partial | **pass** | recorded: 1 statement withheld by a first rule that was too coarse; consistent under the final rules |
+| `ca-20261202T154419Z-1d997522` | Claude | the brief's passages, one search | partial | **pass** | consistent |
+| `ca-20261202T164503Z-aa555ec4` (final code) | Qwen3-4B | the brief's passages, follow-up for 6107.35 found nothing | partial | **pass** | consistent |
+| `ca-20261202T163618Z-0afa5498` (final code) | Claude | the brief's passages, one search | partial | **pass** | recorded: 1 statement withheld; consistent under the final rules |
+
+The first fresh answer that passed every assertion was Qwen's `ca-20261202T154318Z-501cc09c`
+(15:43 UTC, 59 s, USD 0); Claude's `ca-20261202T154419Z-1d997522` passed a minute later
+(289 s, USD 0.758616) with nothing withheld.
+
+**Follow-up search that supplies missing evidence.** With `"evidence": "search_only"` (the fresh
+top 5 alone, as before the fix) on D1's two positions, no supplied passage names 1368.00; the
+service's follow-up search for "1368.00" adds `2026-07-01/p7/s2.5/1`, `p6/s2.5/5` and
+`p6/s2.5/1`, none of them in the fresh top 5, and the answers cite them for the values and the
+relationship: Qwen `ca-20261202T162252Z-d41d66b1` (with the adapter's example form, below) and
+Claude `ca-20261202T155505Z-e7739eec` (USD 0.654816). Without the follow-up, the same selection
+gave the preserved negative answer above. Two further Claude runs of this case stopped at the
+32,000-token output limit after about 31,500 thinking tokens (`stop_max_tokens`, USD 0.78 and
+0.77) and showed no answer.
+
+**The local model's form.** While the search tool is offered Ollama cannot constrain the answer
+to the schema, so the adapter states the form in one system sentence. Qwen3-4B depends on its
+wording (each line one run, temperature 0):
+
+| Adapter sentence | 4700.00, 1368.00, 6107.35 | 4700.00, 1368.00 | the same, `search_only` |
+|---|---|---|---|
+| the schema (`schema`, default) | 3 of 4 accepted and passing (the fourth, with an extra facts sentence since removed, cited an invented passage ID) | 0 of 1: copied the schema's shape | 0 of 1: the same |
+| an example object (`example`) | 0 of 3: cited an invented passage ID (`p6/s2.5/6`) | 3 of 3 | 4 of 4 |
+
+Every failure was refused by the loop's own checks (`schema_invalid`,
+`citations_outside_supplied`) and shown as "no accepted answer"; none showed a false statement.
+The default stays `schema`, which carries the demo's three positions.
+
+**The check against the brief.** Over the 21 recorded answers of the day, the final rules withhold
+statements only in the negative answer from before the fix. They were sharpened on these same
+answers (a pronoun, an adjective "gültige", a question clause "nennen nicht, welche", a quoted
+wording and a position label each caused one false alarm under an earlier rule), so this is a
+development result, not a measured precision.
+
+**A concurrency fault found on the way.** A brief requested while an answer was being prepared
+failed with HTTP 500 ("RuntimeError: Already borrowed"): the brief and the agent used the e5
+tokenizer from two threads. Every brief build and every ranking of an answer, the building of
+the retriever included, now takes one lock; with it, a brief requested during the final Qwen run
+returned normally.
+
+**Latency of a fresh answer (native, M1 Pro, reported, not judged):** Qwen 41 to 71 s, Claude
+129 to 306 s. Between 15:56 and 16:16 UTC an OCR comparison of another worker held about 12 GiB
+of memory on the same machine. **Spending:** the Claude product ledger holds 16 settled calls,
+USD 5.398392 of the USD 30 limit (all Claude runs of the day, before and after the fix).
+
 ## Found and fixed on the way
 
 - Opening every anchor found one quote (4700.00, commentary page 6) whose region was not fully marked:

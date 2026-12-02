@@ -1,0 +1,536 @@
+"""Offline tests for product_evidence: the brief's verified evidence for the Change Analyst's
+fresh answer (ADR-030), the bounded follow-up search and the check of negative statements.
+
+Expected values are hand-read literals: the July 2026 commentary sentences and the official
+changes of 4700.00 (21.6 -> 16.6 TP), 1368.00 (59.4 -> 64.4 TP) and 6107.35 (Limitationen
+"SR 11.11" -> "SR 811.11", reason open), and the local model's answer of run
+ca-20261202T114422Z-d4efb1a9 verbatim, never values recomputed by the code under test.
+"""
+
+from __future__ import annotations
+
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import evidence_search
+import product_evidence as pe
+
+JUL = "2026-07-01"
+S24_1 = f"{JUL}/p4/s2.4/1"
+S25_1 = f"{JUL}/p6/s2.5/1"
+S25_5 = f"{JUL}/p6/s2.5/5"
+S25_7 = f"{JUL}/p7/s2.5/1"
+S26_1 = f"{JUL}/p7/s2.6/1"
+S41_1 = f"{JUL}/p8/s4.1/1"
+S23_2 = f"{JUL}/p4/s2.3/2"
+S22_1 = f"{JUL}/p4/s2.2/1"
+SENTENCE = (
+    "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP "
+    "für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die "
+    "gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die "
+    "Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP "
+    "auf 16.6 TP reduziert wird."
+)
+EVALUATION = (
+    "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der "
+    "Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet "
+    "werden."
+)
+TEXTS = {
+    S24_1: "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der "
+    "Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    S25_1: "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    S25_5: SENTENCE,
+    S25_7: EVALUATION + " Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    S26_1: "Das Handbuch zur Analysenliste wird revidiert (Version 2.0).",
+    S41_1: "Redaktionelle Anpassungen, zum Beispiel die Bezeichnung der Position 1653.00.",
+    S23_2: "Die Referenzierung in den Positionen der konstitutionellen Genetik wird angepasst.",
+    S22_1: "Die Positionen 1012.00 und 1013.00 werden angepasst.",
+}
+
+
+def record(pid: str) -> dict:
+    page = int(pid.split("/p")[1].split("/", maxsplit=1)[0])
+    section = pid.split("/s")[1].split("/", maxsplit=1)[0]
+    return {
+        "passage_id": pid,
+        "edition": JUL,
+        "page": page,
+        "page_label": f"Seite {page} von 8",
+        "section": section,
+        "section_title": "Titel",
+        "document_title": "Kommentar",
+        "text": TEXTS[pid],
+        "context": None,
+        "text_sha256": "0" * 64,
+    }
+
+
+RECORDS = {pid: record(pid) for pid in TEXTS}
+
+
+def anchor(pid: str, match: str, part: str = "sentence") -> dict:
+    return {
+        "passage_id": pid,
+        "match": match,
+        "part": part,
+        "page": RECORDS[pid]["page"],
+        "section": RECORDS[pid]["section"],
+        "edition": JUL,
+    }
+
+
+AUFTRAGSTAXE = {
+    "requested": "4700.00",
+    "code": "4700",
+    "bag_code": "4700.00",
+    "status": "changed",
+    "designation": "Auftragstaxe",
+    "changes": [{"field": "tax_points", "from_value": "21.6", "to_value": "16.6"}],
+    "text_changes": [],
+    "checks": [
+        {
+            "source": "official_amendment",
+            "edition": JUL,
+            "status": "confirmed",
+            "page": 25,
+        }
+    ],
+    "commentary": [
+        anchor(S24_1, "designation"),
+        anchor(S25_5, "number"),
+        anchor(S25_5, "designation"),
+    ],
+    "coverage": [
+        {"part": "reason", "status": "to_check"},
+        {"part": "in_force", "status": "to_check"},
+    ],
+    "open_points": [],
+    "notes": [],
+}
+SCREENING = {
+    "requested": "1368.00",
+    "code": "1368",
+    "bag_code": "1368.00",
+    "status": "changed",
+    "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel",
+    "changes": [{"field": "tax_points", "from_value": "59.4", "to_value": "64.4"}],
+    "text_changes": [],
+    "checks": [
+        {
+            "source": "official_amendment",
+            "edition": JUL,
+            "status": "confirmed",
+            "page": 11,
+        }
+    ],
+    "commentary": [
+        anchor(S25_1, "number", "heading"),
+        anchor(S25_5, "number"),
+        anchor(S25_7, "number"),
+    ],
+    "coverage": [
+        {"part": "reason", "status": "found"},
+        {"part": "in_force", "status": "supported"},
+    ],
+    "open_points": [],
+    "notes": [EVALUATION],
+}
+MICROARRAY = {
+    "requested": "6107.35",
+    "code": "6107.35",
+    "bag_code": "6107.35",
+    "status": "unchanged",
+    "designation": "Chromosomale Microarray-Analyse, konstitutioneller Karyotyp",
+    "changes": [],
+    "text_changes": [
+        {
+            "column": "Limitationen",
+            "from_text": "MedBG, SR 11.11).",
+            "to_text": "MedBG, SR 811.11).",
+        }
+    ],
+    "checks": [
+        {
+            "source": "official_amendment",
+            "edition": JUL,
+            "status": "confirmed",
+            "page": 28,
+        }
+    ],
+    "commentary": [],
+    "coverage": [
+        {"part": "reason", "status": "open"},
+        {"part": "in_force", "status": "open"},
+    ],
+    "open_points": ["Begründung offen"],
+    "notes": [],
+}
+EXCERPTS = {"6107.35": [("MedBG, SR 11.11).", "MedBG, SR 811.11).")]}
+
+# The local model's answer of run ca-20261202T114422Z-d4efb1a9 (D1, before the fix), verbatim.
+OLD_ANSWER = {
+    "status": "partial",
+    "claims": [
+        {
+            "text": (
+                "Zum 1. Juli 2026 wurden in der Analysenliste (AL) für die Positionen 4700.00 und 1368.00 "
+                "keine spezifischen Änderungen dokumentiert. Die verfügbaren Passagen beziehen sich "
+                "ausschliesslich auf andere Positionen wie 1012.00, 1013.00, 1281.10, 1288.00, 6500.50, "
+                "6500.51, 6500.53, 6500.56, 1653.00 und die allgemeine Aktualisierung des Handbuchs zur "
+                "AL. Es wird nicht erwähnt, dass Positionen 4700.00 oder 1368.00 betroffen sind."
+            ),
+            "citations": [S23_2, S24_1, S26_1, S41_1, S22_1],
+        }
+    ],
+    "missing_evidence": [
+        "Es fehlt eine direkte Erwähnung der Positionen 4700.00 und 1368.00 in den Passagen. Keine "
+        "Passage bezieht sich explizit auf diese Positionen.",
+        "Es fehlt eine Erklärung des dokumentierten Zusammenhangs zwischen den Änderungen und den "
+        "Positionen 4700.00 und 1368.00.",
+        "Es fehlt eine Angabe über die Gültigkeit der Änderungen für die Positionen 4700.00 und "
+        "1368.00, insbesondere bezüglich des Zeitpunkts oder der Art der Änderung.",
+        "Es fehlt eine Information über offene Prüfpunkte, die speziell für die Positionen 4700.00 "
+        "und 1368.00 gelten könnten.",
+    ],
+}
+
+
+@dataclass(frozen=True)
+class Hit:
+    passage_id: str
+    score: float
+
+
+class Ranking:
+    """A retriever stand-in: one fixed ranking per query, as the hybrid ranking would give."""
+
+    def __init__(self, by_query: dict[str, list[str]]) -> None:
+        self.by_query = by_query
+        self.asked: list[str] = []
+
+    def rank(self, query, *, method, editions):
+        """The fixed ranking of ``query``, recorded as asked."""
+        self.asked.append(query)
+        return [
+            Hit(pid, 1.0 / n)
+            for n, pid in enumerate(self.by_query.get(query, []), start=1)
+        ]
+
+
+def test_the_brief_anchors_seed_the_initial_passages_best_first_one_position_at_a_time():
+    assert pe.seed([AUFTRAGSTAXE, SCREENING, MICROARRAY], RECORDS, [JUL]) == [
+        S25_5,  # 4700.00: its number and both its values in one sentence
+        S25_7,  # 1368.00: the sentence the brief notes (evaluation until 30 June 2028)
+        S24_1,  # 4700.00: named by its designation
+        S25_1,  # 1368.00: its section heading
+    ]
+
+
+def test_the_seed_keeps_to_the_agent_s_five_initial_passages():
+    crowded = {**SCREENING, "commentary": [anchor(pid, "number") for pid in TEXTS]}
+    assert len(pe.seed([crowded], RECORDS, [JUL])) == pe.MAX_INITIAL == 5
+
+
+def test_a_position_no_supplied_passage_names_gets_a_follow_up_search_that_adds_what_names_it():
+    ranking = Ranking({"1368.00": [S26_1, S25_5, S41_1, S25_1, S25_7]})
+    supplied = [
+        S23_2,
+        S24_1,
+        S26_1,
+        S41_1,
+        S22_1,
+    ]  # the fresh top 5 of D1 before the fix
+    assert pe.uncovered([AUFTRAGSTAXE, SCREENING], supplied, RECORDS) == [SCREENING]
+    (done,) = pe.follow_up(
+        [SCREENING],
+        supplied,
+        [JUL],
+        retriever=ranking,
+        records=RECORDS,
+        limits=evidence_search.SearchLimits(),
+    )
+    assert ranking.asked == ["1368.00"]
+    assert (done.position, done.outcome) == ("1368.00", "passages")
+    assert done.added == (
+        S25_5,
+        S25_1,
+        S25_7,
+    )  # returned and naming 1368.00, best first
+    final = pe.assemble([], [done], supplied)
+    assert final == [
+        (S25_5, "followup"),
+        (S25_1, "followup"),
+        (S25_7, "followup"),
+        (S23_2, "initial"),
+        (S24_1, "initial"),
+    ]
+
+
+def test_follow_ups_stop_at_the_two_search_rounds_of_the_loop():
+    ranking = Ranking({})
+    done = pe.follow_up(
+        [AUFTRAGSTAXE, SCREENING, MICROARRAY],
+        [],
+        [JUL],
+        retriever=ranking,
+        records=RECORDS,
+        limits=evidence_search.SearchLimits(),
+    )
+    assert [d.position for d in done] == ["4700.00", "1368.00"]
+    assert ranking.asked == ["4700.00 Auftragstaxe", "1368.00"]
+    assert all(d.added == () and d.outcome == "no_new_passages" for d in done)
+
+
+def test_the_facts_state_the_verified_changes_and_what_stays_open():
+    text = pe.facts([AUFTRAGSTAXE, SCREENING, MICROARRAY], EXCERPTS, [])
+    assert (
+        "- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25."
+        in text
+    )
+    assert (
+        "- 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, …): "
+        "Taxpunkte 59.4 → 64.4; Änderungsdokument S. 11."
+    ) in text
+    assert (
+        "- 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp): Taxpunkte "
+        "unverändert; Text der Spalte Limitationen geändert: «MedBG, SR 11.11).» → "
+        "«MedBG, SR 811.11).»; Änderungsdokument S. 28. Keine Kommentarstelle nennt diese "
+        "Position; ihre Begründung ist offen."
+    ) in text
+
+
+def test_the_old_negative_answer_is_withheld_where_the_verified_evidence_contradicts_it():
+    supplied = [S25_5, S25_7, S24_1, S25_1]
+    result = pe.verify(OLD_ANSWER, [AUFTRAGSTAXE, SCREENING], RECORDS, supplied)
+    assert result["status"] == "contradicted"
+    withheld = {(w["where"], w["index"]): w["kind"] for w in result["withheld"]}
+    assert withheld == {
+        ("claims", 0): "change",  # "keine spezifischen Änderungen dokumentiert"
+        ("missing_evidence", 0): "mention",  # the passages name both positions
+        (
+            "missing_evidence",
+            1,
+        ): "relationship",  # one passage names both, with both steps
+    }
+    reasons = " ".join(w["reason"] for w in result["withheld"])
+    assert "4700.00: Taxpunkte 21.6 → 16.6" in reasons and S25_5 in reasons
+
+
+def test_a_correct_answer_keeps_every_statement_and_passes_its_checks():
+    answer = {
+        "status": "partial",
+        "claims": [
+            {
+                "text": "Position 4700.00 (Auftragstaxe): Die Taxpunkte sinken von 21.6 TP auf 16.6 TP.",
+                "citations": [S25_5],
+            },
+            {
+                "text": "Position 1368.00: Der Tarif steigt von 59.4 TP auf 64.4 TP, damit die "
+                "gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, weil die "
+                "Auftragstaxe sinkt.",
+                "citations": [S25_5],
+            },
+            {
+                "text": "Der Tarif von 1368.00 bleibt bis 30. Juni 2028 in Evaluation.",
+                "citations": [S25_7],
+            },
+        ],
+        "missing_evidence": [
+            "Für 6107.35 nennt keine Passage eine Begründung der geänderten Limitation.",
+        ],
+    }
+    result = pe.verify(
+        answer,
+        [AUFTRAGSTAXE, SCREENING, MICROARRAY],
+        RECORDS,
+        [S25_5, S25_7, S24_1, S25_1],
+    )
+    assert (result["status"], result["withheld"]) == ("consistent", [])
+    checks = {c["position"]: c for c in result["checks"]}
+    assert (checks["4700.00"]["official_change"], checks["4700.00"]["commentary"]) == (
+        "reported",
+        "cited",
+    )
+    assert (checks["1368.00"]["official_change"], checks["1368.00"]["commentary"]) == (
+        "reported",
+        "cited",
+    )
+    assert checks["6107.35"]["reason"] == "open_kept"
+
+
+def test_a_tax_point_step_the_brief_does_not_have_is_withheld():
+    answer = {
+        "status": "answered",
+        "claims": [
+            {
+                "text": "Position 4700.00 sinkt von 21.6 TP auf 15.6 TP.",
+                "citations": [S25_5],
+            }
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [AUFTRAGSTAXE], RECORDS, [S25_5])
+    assert [(w["kind"], w["index"]) for w in result["withheld"]] == [("value", 0)]
+    assert result["checks"][0]["official_change"] == "not_reported"
+
+
+def test_a_reason_for_6107_35_from_passages_that_do_not_name_it_is_withheld():
+    answer = {
+        "status": "answered",
+        "claims": [
+            {
+                "text": "Die Limitation von 6107.35 wurde geändert, weil der Runde Tisch Kosten senken will.",
+                "citations": [S24_1],
+            }
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [MICROARRAY], RECORDS, [S24_1])
+    assert [(w["kind"], w["where"]) for w in result["withheld"]] == [
+        ("reason", "claims")
+    ]
+    assert result["checks"][0]["reason"] == "asserted"
+
+
+def test_an_open_point_the_brief_shares_may_stay_negative():
+    answer = {
+        "status": "partial",
+        "claims": [],
+        "missing_evidence": [
+            "Position 6107.35 kommt in keiner der Passagen vor; warum sich ihre Limitation änderte, "
+            "ist nicht belegt."
+        ],
+    }
+    result = pe.verify(answer, [MICROARRAY], RECORDS, [S25_5])
+    assert (result["status"], result["withheld"]) == ("consistent", [])
+    assert result["checks"][0]["reason"] == "open_kept"
+
+
+def test_a_true_negative_about_the_tariff_of_a_position_whose_text_changed_stays():
+    answer = {
+        "status": "partial",
+        "claims": [
+            {
+                "text": (
+                    "Für die Position 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp) "
+                    "wurde keine Änderung des Tarifs dokumentiert. Allerdings wurde der Text in der Spalte "
+                    "'Limitationen' geändert. Diese Änderung wird in der Passage zu Position 1368.00 "
+                    "dokumentiert."
+                ),
+                "citations": [],
+            }
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [SCREENING, MICROARRAY], RECORDS, [S25_5], EXCERPTS)
+    assert (result["status"], result["withheld"]) == ("consistent", [])
+
+
+def test_a_withheld_statement_names_the_change_by_its_excerpt():
+    answer = {
+        "status": "partial",
+        "claims": [
+            {"text": ("Für 6107.35 ist keine Änderung dokumentiert."), "citations": []}
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [MICROARRAY], RECORDS, [S25_5], EXCERPTS)
+    (withheld,) = result["withheld"]
+    assert withheld["reason"] == (
+        "Der Brief belegt: 6107.35: Taxpunkte unverändert; Text der Spalte Limitationen "
+        "geändert: «MedBG, SR 11.11).» → «MedBG, SR 811.11).»; Änderungsdokument S. 28."
+    )
+
+
+def test_open_points_about_in_force_and_evaluation_stay_even_where_passages_name_the_position():
+    # Claude's statements of run ca-20261202T155505Z-e7739eec, verbatim: true open points
+    answer = {
+        "status": "partial",
+        "claims": [],
+        "missing_evidence": [
+            "Die vorliegenden Passagen aus Abschnitt 2.4 nennen kein ausdrückliches Inkrafttreten "
+            "für die Senkung von 4700.00 und für die Anpassung der Zuschläge 4707.10/4707.20. Offen "
+            "bleibt auch, ob der Tarif 4700.00 befristet ist oder in Evaluation steht.",
+            "Die Passagen sagen nicht, was nach Ende der Evaluation am 30. Juni 2028 für 1368.00 "
+            "gilt und wie die Neuberechnung in transAL-2 konkret erfolgt.",
+        ],
+    }
+    result = pe.verify(
+        answer, [AUFTRAGSTAXE, SCREENING], RECORDS, [S25_5, S25_7, S24_1]
+    )
+    assert (result["status"], result["withheld"]) == ("consistent", [])
+
+
+def test_claude_s_true_statements_of_2026_12_02_stay():
+    # run ca-20261202T162345Z-e8c8d6cb, verbatim: a pronoun ("diese Position" is 6107.35), an
+    # adjective ("gültige Tarif") and a question clause ("nennen nicht, welche") deny nothing
+    answer = {
+        "status": "partial",
+        "claims": [
+            {
+                "text": "Keine Kommentarstelle nennt 6107.35, auch eine Nachsuche nach «6107.35» fand "
+                "keine. Für diese Position sind daher weder eine Begründung noch ein Zusammenhang "
+                "mit 4700.00 oder 1368.00 dokumentiert.",
+                "citations": [],
+            },
+            {
+                "text": "Vorgeschichte 1368.00: Das Neugeborenen-Screening Labor am Universitäts-"
+                "Kinderspital in Zürich beantragte am 6. Dezember 2024 eine Tariferhöhung. "
+                "Begründung: Der damals gültige Tarif sei nicht kostendeckend und die "
+                "flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz "
+                "gefährdet.",
+                "citations": [S25_5],
+            },
+        ],
+        "missing_evidence": [
+            "1368.00: Die Passagen nennen nicht, welche weiteren Tariferhöhungen beantragt wurden "
+            "und wie darüber im Einzelnen entschieden wurde.",
+        ],
+    }
+    result = pe.verify(
+        answer,
+        [AUFTRAGSTAXE, SCREENING, MICROARRAY],
+        RECORDS,
+        [S25_5, S25_7, S24_1, S25_1],
+        EXCERPTS,
+    )
+    assert (result["status"], result["withheld"]) == ("consistent", [])
+
+
+def test_a_denied_wording_or_a_sentence_without_a_position_denies_no_mention():
+    # Claude's statements of runs ca-20261202T151850Z-d7cc5518 and ca-20261202T152303Z-a44ded43
+    answer = {
+        "status": "partial",
+        "claims": [],
+        "missing_evidence": [
+            "Die Passagen nennen 4700.00 nicht ausdrücklich «Auftragstaxe». Die Zuordnung ergibt sich "
+            "nur aus dem gleichen Ausgangstarif von 21.6 TP in Abschnitt 2.5.",
+            "Die Kürzung der Auftragstaxe wird einmal in Franken (CHF 5.-) und einmal in Taxpunkten "
+            "(5 TP, von 21.6 TP auf 16.6 TP) angegeben. Der Runde Tisch spricht von CHF 10.-, der "
+            "Antrag des Labors von 10 TP. Einen Taxpunktwert oder eine Umrechnung nennen die Passagen "
+            "nicht.",
+        ],
+    }
+    result = pe.verify(
+        answer, [AUFTRAGSTAXE, SCREENING], RECORDS, [S25_5, S25_7, S24_1, S25_1]
+    )
+    assert (result["status"], result["withheld"]) == ("consistent", [])
+
+
+def test_a_denied_term_near_a_mention_verb_is_no_denied_mention_of_the_position():
+    # run ca-20261202T163618Z-0afa5498, verbatim: the passages name no time limit, not "no 4700.00"
+    answer = {
+        "status": "partial",
+        "claims": [],
+        "missing_evidence": [
+            "4700.00: Die Passagen nennen keine Befristung und keine Evaluationsfrist für die gesenkte "
+            "Auftragstaxe. Sie beschreiben die Senkung nur als gegenüber transAL-2 vorgezogene "
+            "Massnahme, deren Einsparungen überwacht werden.",
+        ],
+    }
+    result = pe.verify(answer, [AUFTRAGSTAXE], RECORDS, [S25_5, S24_1])
+    assert (result["status"], result["withheld"]) == ("consistent", [])

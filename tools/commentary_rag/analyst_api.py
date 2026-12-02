@@ -71,6 +71,7 @@ import evidence_agent
 import evidence_search
 import generation
 import local_provider
+import product_evidence
 import retrieval
 import run_question
 from tarifhub_ingest.adapters import bag_eal
@@ -400,7 +401,24 @@ DOCUMENTS = _Documents()
 _BUILD_LOCK = (
     threading.Lock()
 )  # one brief at a time: the e5 model and pdftotext runs are heavy
+# The e5 model's fast tokenizer must not be used by two threads at once ("RuntimeError: Already
+# borrowed" when a brief was built during an agent run, 2026-12-02): every brief build and every
+# ranking of an agent run takes this lock.
+_E5_LOCK = threading.RLock()
 _STATE = {"briefs": 0}
+
+
+class _Serialized:
+    """A retriever whose rankings take the e5 lock (the agent's searches run inside the loop)."""
+
+    def __init__(self, retriever) -> None:
+        self._retriever = retriever
+
+    def rank(self, *args, **kwargs):
+        """The wrapped retriever's ranking, under the e5 lock."""
+        with _E5_LOCK:
+            return self._retriever.rank(*args, **kwargs)
+
 
 app = FastAPI(
     title="TarifHub Change Analyst API",
@@ -479,7 +497,7 @@ def brief(
     with trace.span(
         "analyst.brief", "CHAIN", **{"tarifhub.run_id": run_id, "input.value": request}
     ) as root:
-        with _BUILD_LOCK:
+        with _BUILD_LOCK, _E5_LOCK:
             cold = _STATE["briefs"] == 0
             built_at = time.perf_counter()
             try:
@@ -1164,6 +1182,9 @@ class AgentRunRequest(BaseModel):
     brief_run_id: str | None = (
         None  # the brief this answer belongs to, for the run record
     )
+    # the brief's verified sources first (the product), or the fresh ranking alone with the
+    # follow-up search (the comparison of goal Z2)
+    evidence: Literal["brief", "search_only"] = "brief"
 
 
 class Passage(BaseModel):
@@ -1176,7 +1197,8 @@ class Passage(BaseModel):
     section_title: str | None
     text: str
     document_sha256: str | None
-    how: str  # initial (the fixed top 5) or search (found by the agent)
+    how: str  # brief (anchored by the brief), followup (a follow-up search), initial (the fresh
+    # ranking) or search (found by the agent)
     rank: int | None = None
 
 
@@ -1200,6 +1222,8 @@ class AgentRunResponse(BaseModel):
         dict
     ]  # per search: the agent's query and what it brought, by passage ID
     calls: list[dict]  # per generation call: tokens, cost, stop reason
+    evidence: dict  # how the initial passages were chosen and the facts stated beside the question
+    verification: dict  # the answer checked against the brief before it is shown
     cost_usd: float
     elapsed_ms: int
     books: dict
@@ -1253,7 +1277,16 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
     num_ctx = int(
         os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))
     )
-    hint = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "1") != "0"
+    # how the answer's form is stated while a tool is offered: "schema" (default), "example" (an
+    # example object instead of the schema; measured on 2026-12-02, see the evidence page) or "0"
+    raw = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "schema")
+    hint = {"1": "schema", "0": "off"}.get(raw, raw)
+    if hint not in ("schema", "example", "off"):
+        raise _Refusal(
+            503,
+            "Provider falsch konfiguriert",
+            "TARIFHUB_ANALYST_SCHEMA_HINT is schema, example or 0",
+        )
     config = generation.Config(model=model)
     free = generation.Pricing(
         input=0,
@@ -1322,6 +1355,9 @@ def agent_run(body: AgentRunRequest) -> AgentRunResponse:
                 "tarifhub.status": response.status,
                 "tarifhub.searches": len(response.searches),
                 "tarifhub.calls": len(response.calls),
+                "tarifhub.follow_ups": len(response.evidence["follow_ups"]),
+                "tarifhub.verification": response.verification["status"],
+                "tarifhub.withheld": len(response.verification["withheld"]),
                 "tarifhub.elapsed_ms": response.elapsed_ms,
             },
         )
@@ -1358,14 +1394,38 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         )
     editions = [d for d in dates if body.start.isoformat() < d <= body.end.isoformat()]
     question = change_brief.brief_question(bags, body.end)
+    try:
+        with (
+            _BUILD_LOCK,
+            _E5_LOCK,
+            trace.span("change_brief.build", "CHAIN", **{"tarifhub.run_id": run_id}),
+        ):
+            built = change_brief.build(
+                manifest, list(body.positions), body.start, body.end
+            )
+    except change_brief.BriefInputError as exc:
+        raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
+    except change_brief.BriefRefused as exc:
+        raise _Refusal(409, "Brief verweigert", str(exc)) from None
+    positions = asdict(built)["positions"]
+    excerpts = {
+        p.bag_code: [
+            change_brief.text_excerpts(t.from_text, t.to_text) for t in p.text_changes
+        ]
+        for p in built.positions
+    }
     provider, client, config, books = _provider()
     with _AGENT_LOCK:
-        loaded = _loaded(manifest)
-        try:
-            run_question._checked(loaded, question, editions)
-        except run_question._Stop as stop:
-            raise _Refusal(422, "Frage nicht möglich", str(stop)) from None
-        retriever = retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
+        with _E5_LOCK:
+            loaded = _loaded(manifest)
+            try:
+                run_question._checked(loaded, question, editions)
+            except run_question._Stop as stop:
+                raise _Refusal(422, "Frage nicht möglich", str(stop)) from None
+            # the retriever embeds every passage when it is built: under the lock as well
+            retriever = _Serialized(
+                retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
+            )
         condition = evidence_agent.CONDITIONS["agent"]
         with trace.span(
             "retrieval.initial",
@@ -1377,11 +1437,41 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             )[: condition.passages]
             trace.annotate(ranked, **{"output.value": [h.passage_id for h in ranking]})
         records = run_question._records(loaded)
+        ranked = [h.passage_id for h in ranking]
+        seeded = (
+            product_evidence.seed(positions, records, editions)
+            if body.evidence == "brief"
+            else []
+        )
+        base = [pid for pid, _ in product_evidence.assemble(seeded, [], ranked)]
+        with (
+            trace.span(
+                "analyst.follow_up", "CHAIN", **{"tarifhub.run_id": run_id}
+            ) as followed,
+            trace.searches(evidence_search),
+        ):
+            follow_ups = product_evidence.follow_up(
+                product_evidence.uncovered(positions, base, records),
+                base,
+                editions,
+                retriever=retriever,
+                records=records,
+                limits=evidence_search.SearchLimits(),
+            )
+            trace.annotate(
+                followed, **{"output.value": [f.position for f in follow_ups]}
+            )
+        initial = product_evidence.assemble(seeded, follow_ups, ranked)
+        facts = product_evidence.facts(positions, excerpts, follow_ups)
         task = evidence_agent.AgentTask(
             case_id=run_id,
-            question=question,
+            question=f"{question}\n\n{facts}",
             editions=tuple(editions),
-            passages=tuple(records[h.passage_id] for h in ranking),
+            passages=tuple(records[pid] for pid, _ in initial),
+        )
+        # the follow-ups used rounds of the loop's own two searches
+        limits = evidence_search.SearchLimits(
+            max_rounds=evidence_search.SearchLimits().max_rounds - len(follow_ups)
         )
         folder = runs_dir() / "agent" / run_id
         books.ledger.parent.mkdir(parents=True, exist_ok=True)
@@ -1400,6 +1490,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                     spending=spending,
                     config=config,
                     condition="agent",
+                    limits=limits,
                     product=books,
                 )
         except ValueError as exc:
@@ -1407,8 +1498,15 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
     commentary = {
         d.edition: d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"
     }
-    initial = [h.passage_id for h in ranking]
-    found = [p for p in result.record.get("supplied", []) if p not in initial]
+    given = dict(initial)
+    found = [p for p in result.record.get("supplied", []) if p not in given]
+    verification = product_evidence.verify(
+        result.answer,
+        positions,
+        records,
+        result.record.get("supplied") or list(given),
+        excerpts,
+    )
 
     def passage(pid: str, how: str, rank: int | None) -> Passage:
         p = records[pid]
@@ -1457,10 +1555,23 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         status=result.status,
         detail=result.detail,
         answer=result.answer,
-        passages=[passage(pid, "initial", n) for n, pid in enumerate(initial, start=1)]
+        passages=[passage(pid, how, n) for n, (pid, how) in enumerate(initial, start=1)]
         + [passage(pid, "search", None) for pid in found],
         searches=searches,
         calls=calls,
+        evidence={
+            "mode": body.evidence,
+            "question": question,
+            "facts": facts,
+            "seeded": seeded,
+            "follow_ups": [asdict(f) for f in follow_ups],
+            "agent_search_rounds": limits.max_rounds,
+            "uncovered": [
+                p["bag_code"]
+                for p in product_evidence.uncovered(positions, list(given), records)
+            ],
+        },
+        verification=verification,
         cost_usd=round(sum(c.get("cost_usd") or 0.0 for c in calls), 6),
         elapsed_ms=round((time.perf_counter() - started) * 1000),
         books={"ledger": books.ledger.name, "limit_usd": books.limit_usd},

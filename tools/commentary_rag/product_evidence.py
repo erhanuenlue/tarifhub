@@ -1,0 +1,719 @@
+"""The Change Analyst's evidence for a fresh answer: the brief's verified sources come first.
+
+Used only by the product path of ``analyst_api`` (ADR-030). The research loop of
+``evidence_agent`` (ADR-026), its prompts, bounds, checks and books stay as they are.
+
+Why: the fixed top 5 of a fresh ranking can miss the commentary passages the brief has already
+verified (D1 misses section 2.5), and a local model may never search. So the product path
+- seeds the initial passages with the commentary passages the brief anchors to each position
+  (``seed``), best first, one position at a time;
+- runs a bounded follow-up search with the agent's own search tool, within its two rounds, for a
+  selected position that no supplied passage names (``uncovered``, ``follow_up``,
+  ``assemble``);
+- states the brief's verified official changes beside the question (``facts``); and
+- checks the answer before it is shown (``verify``): a negative statement that the verified
+  evidence contradicts, a tax-point step the brief does not have, or a reason for a position
+  whose reason the brief leaves open, taken from passages that do not name it, is withheld with
+  its reason and never rewritten; per position it reports whether the official change, the
+  commentary and an open reason come out as the brief has them.
+
+The checks key on position numbers (and short designations) and on a few German cue words near a
+negation; they are a guard against the contradiction seen on D1, not a judgement of correctness.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, replace
+from decimal import Decimal, InvalidOperation
+from itertools import combinations
+
+import evidence_search
+
+MAX_INITIAL = (
+    5  # the agent condition's initial passages (evidence_agent.CONDITIONS["agent"])
+)
+MAX_FOLLOW_UPS = 2  # follow-up searches use the loop's own two search rounds
+PER_POSITION = 3  # passages one follow-up may add, best first, each naming its position
+SHORT_DESIGNATION = (
+    40  # a designation up to this length also names its position in a text
+)
+SHOWN_DESIGNATION = 60  # a designation is shortened to this length in the facts
+
+NEGATIONS = frozenset(
+    {
+        "kein",
+        "keine",
+        "keinen",
+        "keinem",
+        "keiner",
+        "keines",
+        "nicht",
+        "nichts",
+        "fehlt",
+        "fehlen",
+        "fehlende",
+        "fehlenden",
+        "ohne",
+        "weder",
+    }
+)
+# Cue stems by what a negative statement denies, with how many words before (and after) a
+# negation may stand. Checked in this order; the first contradiction found names the statement.
+CUES = (
+    ("change", ("änder", "geändert", "anpassung", "angepasst"), 3, 0),
+    ("relationship", ("zusammenhang", "zusammenhäng", "verknüpf"), 5, 3),
+    ("reason", ("begründ", "grund", "warum", "weshalb", "anlass"), 5, 3),
+    ("validity", ("gültigkeit", "inkraft"), 5, 3),
+    (
+        "mention",
+        (
+            "erwähn",
+            "genannt",
+            "nennt",
+            "nennen",
+            "nennung",
+            "bezieht",
+            "bezug",
+            "kommt",
+            "betroffen",
+            "hinweis",
+        ),
+        5,
+        3,
+    ),
+)
+REASONS = (
+    "weil",
+    "aufgrund",
+    "wegen",
+    "deshalb",
+    "daher",
+    "begründet",
+    "begründung",
+    "grund",
+)
+NUMBER = r"\d+(?:[.,]\d+)?"
+STEPS = (
+    re.compile(rf"von\s+({NUMBER})\s*(?:TP|Taxpunkten?)?\s+auf\s+({NUMBER})"),
+    re.compile(rf"({NUMBER})\s*(?:TP\s*)?(?:→|->)\s*({NUMBER})"),
+)
+CODE = re.compile(r"(?<![\d.])\d{4}\.\d{2}(?![\d])")
+
+
+@dataclass(frozen=True)
+class FollowUp:
+    """One follow-up search for a position no supplied passage named."""
+
+    position: str
+    query: str
+    outcome: str
+    returned: tuple[str, ...]  # what the search tool returned, best first
+    added: tuple[
+        str, ...
+    ]  # of those, the passages that name the position, at most PER_POSITION
+    record: dict  # the search tool's publishable record
+
+
+def short(designation: str | None, most: int = SHOWN_DESIGNATION) -> str:
+    """A designation cut at a word boundary to ``most`` characters, marked when cut."""
+    text = (designation or "").strip()
+    if len(text) <= most:
+        return text
+    return text[: text.rfind(" ", 0, most)].rstrip() + " …"
+
+
+def names(text: str, position: Mapping) -> bool:
+    """The text names the position by its number, or by a short designation."""
+    if re.search(rf"(?<![\d.]){re.escape(position['bag_code'])}(?![\d])", text):
+        return True
+    designation = (position.get("designation") or "").strip()
+    return (
+        6 <= len(designation) <= SHORT_DESIGNATION
+        and designation.casefold() in text.casefold()
+    )
+
+
+def _numbered(text: str, position: Mapping) -> bool:
+    return bool(
+        re.search(rf"(?<![\d.]){re.escape(position['bag_code'])}(?![\d])", text)
+    )
+
+
+def _steps(position: Mapping) -> list[tuple[str, str]]:
+    return [
+        (c["from_value"], c["to_value"])
+        for c in position.get("changes") or []
+        if c.get("field") == "tax_points"
+    ]
+
+
+def _has(text: str, value: str) -> bool:
+    whole, _, part = str(value).partition(".")
+    pattern = re.escape(whole) + (rf"[.,]{re.escape(part)}" if part else "")
+    return bool(re.search(rf"(?<![\d.,]){pattern}(?![\d])", text))
+
+
+def _priority(position: Mapping, anchor: Mapping, text: str) -> int:
+    states = any(_has(text, a) and _has(text, b) for a, b in _steps(position))
+    noted = any(n and n[:60] in text for n in position.get("notes") or [])
+    return (
+        4 * states
+        + 2 * (anchor.get("match") == "number")
+        + (anchor.get("part") == "sentence")
+        + noted
+    )
+
+
+def seed(
+    positions: Sequence[Mapping],
+    records: Mapping[str, Mapping],
+    editions: Sequence[str],
+    limit: int = MAX_INITIAL,
+) -> list[str]:
+    """The commentary passages the brief anchors, best first per position, taken one position
+    at a time until ``limit``: a sentence stating the position's own step first, then one the
+    brief notes, then by number before designation and sentence before heading."""
+    queues = []
+    for position in positions:
+        best: dict[str, tuple] = {}
+        for n, anchor in enumerate(position.get("commentary") or []):
+            pid = anchor.get("passage_id")
+            if pid not in records or records[pid]["edition"] not in editions:
+                continue
+            key = (
+                -_priority(position, anchor, records[pid]["text"]),
+                records[pid]["page"],
+                n,
+            )
+            best[pid] = min(best.get(pid, key), key)
+        queues.append(
+            [pid for pid, _ in sorted(best.items(), key=lambda item: item[1])]
+        )
+    chosen: list[str] = []
+    while len(chosen) < limit and any(queues):
+        for queue in queues:
+            while queue and queue[0] in chosen:
+                queue.pop(0)
+            if queue and len(chosen) < limit:
+                chosen.append(queue.pop(0))
+    return chosen
+
+
+def uncovered(
+    positions: Sequence[Mapping],
+    supplied: Sequence[str],
+    records: Mapping[str, Mapping],
+) -> list[Mapping]:
+    """The selected positions that no supplied passage names."""
+    return [
+        p
+        for p in positions
+        if not any(names(records[pid]["text"], p) for pid in supplied)
+    ]
+
+
+def follow_up(  # noqa: PLR0913 - the search tool takes its bounds by keyword
+    positions: Sequence[Mapping],
+    supplied: Sequence[str],
+    editions: Sequence[str],
+    *,
+    retriever,
+    records: Mapping[str, Mapping],
+    limits: evidence_search.SearchLimits,
+    rounds: int = MAX_FOLLOW_UPS,
+) -> list[FollowUp]:
+    """One search per position, in the order selected, with the agent's search tool and at most
+    ``rounds`` of them; only returned passages that name the position are added."""
+    state = evidence_search.SearchState(
+        permitted=tuple(editions), supplied=tuple(supplied)
+    )
+    done = []
+    for position in positions[: max(0, rounds)]:
+        code = position["bag_code"]
+        designation = (position.get("designation") or "").strip()
+        query = (
+            f"{code} {designation}"
+            if 6 <= len(designation) <= SHORT_DESIGNATION
+            else code
+        )
+        result = evidence_search.search_commentary(
+            {
+                "query": query,
+                "seeking": f"Kommentarstellen, die die Position {code} nennen",
+            },
+            state,
+            retriever=retriever,
+            passages=records,
+            limits=limits,
+        )
+        added = tuple(
+            pid for pid in result.passages if names(records[pid]["text"], position)
+        )[:PER_POSITION]
+        done.append(
+            FollowUp(code, query, result.outcome, result.passages, added, result.record)
+        )
+        # only what is added counts as supplied for the next follow-up
+        state = replace(result.state, supplied=state.supplied + added)
+    return done
+
+
+def assemble(
+    seeded: Sequence[str],
+    follow_ups: Sequence[FollowUp],
+    ranking: Sequence[str],
+    limit: int = MAX_INITIAL,
+) -> list[tuple[str, str]]:
+    """The initial passages with how each came: the follow-ups' finds before the seed's tail,
+    then the fresh ranking, ``limit`` in all."""
+    adds: list[str] = []
+    for done in follow_ups:
+        adds += [pid for pid in done.added if pid not in adds and pid not in seeded]
+    adds = adds[:limit]
+    chosen = [(pid, "brief") for pid in seeded[: max(0, limit - len(adds))]]
+    chosen += [(pid, "followup") for pid in adds]
+    for pid in ranking:
+        if len(chosen) >= limit:
+            break
+        if pid not in {c for c, _ in chosen}:
+            chosen.append((pid, "initial"))
+    return chosen
+
+
+def _amendment_page(position: Mapping) -> int | None:
+    pages = [
+        c.get("page")
+        for c in position.get("checks") or []
+        if c.get("source") == "official_amendment" and c.get("status") == "confirmed"
+    ]
+    return pages[0] if pages else None
+
+
+def _coverage(position: Mapping, part: str) -> str | None:
+    for item in position.get("coverage") or []:
+        if item.get("part") == part:
+            return item.get("status")
+    return None
+
+
+def _summary(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
+    parts = [f"Taxpunkte {a} → {b}" for a, b in _steps(position)]
+    if not parts and position.get("status") == "unchanged":
+        parts.append("Taxpunkte unverändert")
+    for change in position.get("changes") or []:
+        if change.get("field") != "tax_points":
+            parts.append(
+                f"{change['field']} {change['from_value']} → {change['to_value']}"
+            )
+    texts = position.get("text_changes") or []
+    shown = list(excerpts.get(position["bag_code"], [])) or [
+        (t.get("from_text"), t.get("to_text")) for t in texts
+    ]
+    for change, (before, after) in zip(texts, shown, strict=False):
+        parts.append(
+            f"Text der Spalte {change['column']} geändert: «{before}» → «{after}»"
+        )
+    if not parts:
+        parts.append(f"Status {position.get('status')}")
+    page = _amendment_page(position)
+    return "; ".join(parts) + (f"; Änderungsdokument S. {page}" if page else "")
+
+
+def facts(
+    positions: Sequence[Mapping],
+    excerpts: Mapping[str, Sequence],
+    follow_ups: Sequence[FollowUp],
+) -> str:
+    """The brief's verified official changes, stated beside the question (German)."""
+    lines = [
+        "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten "
+        "geprüft; sie sind keine Passagen und werden nicht zitiert):"
+    ]
+    searched = {f.position: f for f in follow_ups}
+    for position in positions:
+        designation = short(position.get("designation"))
+        line = f"- {position['bag_code']}" + (
+            f" ({designation})" if designation else ""
+        )
+        line += f": {_summary(position, excerpts)}."
+        if not position.get("commentary"):
+            line += " Keine Kommentarstelle nennt diese Position"
+            line += (
+                "; ihre Begründung ist offen."
+                if _coverage(position, "reason") == "open"
+                else "."
+            )
+        done = searched.get(position["bag_code"])
+        if done is not None:
+            line += (
+                f" Eine Nachsuche nach «{done.query}» brachte {len(done.added)} Kommentarstelle(n), "
+                "die die Position nennen."
+                if done.added
+                else f" Eine Nachsuche nach «{done.query}» fand keine Kommentarstelle, die sie nennt."
+            )
+        lines.append(line)
+    lines.append(
+        "Widersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und "
+        "Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence."
+    )
+    return "\n".join(lines)
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"\d+(?:\.\d+)*|\w+", text.casefold())
+
+
+MENTION_REACH = 4  # words between a mention verb and the position it denies
+
+
+def _near(
+    words: list[str], stems: tuple[str, ...], position: Mapping, reach: int
+) -> bool:
+    """The position's number (or one-word designation) stands within ``reach`` words of a cue."""
+    own = {
+        position["bag_code"].casefold(),
+        (position.get("designation") or "").casefold(),
+    }
+    cues = [
+        n
+        for n, w in enumerate(words)
+        if any(w.startswith(s) or (len(s) > 5 and s in w) for s in stems)
+    ]
+    spots = [n for n, w in enumerate(words) if w in own]
+    return any(abs(c - s) <= reach for c in cues for s in spots)
+
+
+QUESTIONS = frozenset(
+    {
+        "welche",
+        "welcher",
+        "welches",
+        "welchen",
+        "wie",
+        "ob",
+        "was",
+        "warum",
+        "wann",
+        "wer",
+        "wo",
+        "weshalb",
+        "wieso",
+    }
+)
+
+
+def _negated(words: list[str], stems: tuple[str, ...], before: int, after: int) -> bool:
+    """A cue word with a negation near it; a negation followed by a question word ("nennen nicht,
+    welche ...") names an open question, not a denial."""
+    for n, word in enumerate(words):
+        if any(word.startswith(s) or (len(s) > 5 and s in word) for s in stems):
+            for m in range(max(0, n - before), min(len(words), n + 1 + after)):
+                if m == n or words[m] not in NEGATIONS:
+                    continue
+                if m + 1 < len(words) and words[m + 1] in QUESTIONS:
+                    continue
+                return True
+    return False
+
+
+def _decimal(value: str) -> Decimal | None:
+    try:
+        return Decimal(value.replace(",", ".")).normalize()
+    except InvalidOperation:
+        return None
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ«(])", text) if s.strip()]
+
+
+TARIFF = ("tarif", "taxpunkt")
+
+
+def _contradiction(  # noqa: PLR0913 - the evidence by keyword
+    kind: str,
+    named: list[Mapping],
+    supplied: Sequence[str],
+    records: Mapping[str, Mapping],
+    *,
+    excerpts: Mapping[str, Sequence] | None = None,
+    tariff: bool = False,
+) -> str | None:
+    """Why the verified evidence contradicts a statement denying ``kind`` for ``named``; a
+    denied change of the tariff (``tariff``) is checked against tax-point steps only."""
+    if kind == "change":
+        changed = [
+            p
+            for p in named
+            if _steps(p)
+            or (
+                not tariff
+                and (
+                    p.get("text_changes") or p.get("status") not in (None, "unchanged")
+                )
+            )
+        ]
+        if changed:
+            return (
+                "Der Brief belegt: "
+                + "; ".join(
+                    f"{p['bag_code']}: {_summary(p, excerpts or {})}" for p in changed
+                )
+                + "."
+            )
+    if kind == "relationship" and len(named) >= 2:
+        together = []
+        for p, q in combinations(named, 2):
+            both = [
+                pid
+                for pid in supplied
+                if names(records[pid]["text"], p) and names(records[pid]["text"], q)
+            ]
+            if not both:
+                return None
+            together.append(
+                f"Passage {both[0]} nennt {p['bag_code']} und {q['bag_code']} zusammen"
+            )
+        return "; ".join(together) + "."
+    if (
+        kind == "reason"
+        and named
+        and all(_coverage(p, "reason") == "found" for p in named)
+    ):
+        return (
+            "Der Brief findet die Begründung im eigenen Abschnitt von "
+            + ", ".join(p["bag_code"] for p in named)
+            + "."
+        )
+    if (
+        kind == "validity"
+        and named
+        and all(_coverage(p, "in_force") == "supported" for p in named)
+    ):
+        return (
+            "Der Brief belegt das Inkrafttreten im eigenen Abschnitt von "
+            + ", ".join(p["bag_code"] for p in named)
+            + "."
+        )
+    if kind == "mention" and named:
+        where = {
+            p["bag_code"]: [pid for pid in supplied if names(records[pid]["text"], p)]
+            for p in named
+        }
+        if all(where.values()):
+            return (
+                "Die gelieferten Passagen nennen "
+                + "; ".join(
+                    f"{code} ({', '.join(pids)})" for code, pids in where.items()
+                )
+                + "."
+            )
+    return None
+
+
+def _denied(
+    text: str,
+    named: list[Mapping],
+    supplied: Sequence[str],
+    records: Mapping[str, Mapping],
+    excerpts: Mapping[str, Sequence] | None,
+) -> tuple[str, str] | None:
+    """The first sentence of ``text`` whose denial the verified evidence contradicts, for the
+    positions that sentence names (or the statement's, when it names none). A sentence is judged
+    by the first kind of denial it holds (change before relationship, reason, validity and
+    mention): "nennen kein Inkrafttreten" denies a date, not that the position is named."""
+    for sentence in _sentences(text):
+        words = _words(sentence)
+        for kind, stems, before, after in CUES:
+            if not _negated(words, stems, before, after):
+                continue
+            # a relationship is denied between every position the statement names ("diese
+            # Position ... mit 4700.00 oder 1368.00"); any other denial concerns the positions its
+            # own sentence names, and a denied wording («...») is no denied mention
+            if kind == "relationship":
+                scoped = named
+            elif kind == "mention" and ("«" in sentence or '"' in sentence):
+                break
+            elif kind == "mention":
+                # a denied mention concerns a position named near the verb ("nennen 4700.00
+                # nicht", "Erwähnung der Positionen 4700.00"), not a term the verb takes
+                # ("nennen keine Befristung ... der Auftragstaxe")
+                unlabelled = _words(re.sub(r"^\s*\d{4}\.\d{2}\s*:\s*", "", sentence))
+                scoped = [
+                    p for p in named if _near(unlabelled, stems, p, MENTION_REACH)
+                ]
+            else:
+                scoped = [p for p in named if names(sentence, p)]
+            if not scoped:
+                break
+            tariff = kind == "change" and any(
+                w.startswith(TARIFF) or w == "tp" for w in words
+            )
+            why = _contradiction(
+                kind, scoped, supplied, records, excerpts=excerpts, tariff=tariff
+            )
+            if why:
+                return kind, why
+            break  # the sentence's first denial decides it
+    return None
+
+
+def verify(
+    answer: Mapping | None,
+    positions: Sequence[Mapping],
+    records: Mapping[str, Mapping],
+    supplied: Sequence[str],
+    excerpts: Mapping[str, Sequence] | None = None,
+) -> dict:
+    """Check an answer against the brief before it is shown: which statements to withhold and
+    why, and per position how the official change, the commentary and an open reason came out."""
+    if not answer:
+        return {"status": "not_checked", "withheld": [], "checks": []}
+    selected = {p["bag_code"] for p in positions}
+    statements = [
+        ("claims", n, c.get("text", ""), list(c.get("citations") or []))
+        for n, c in enumerate(answer.get("claims") or [])
+    ]
+    statements += [
+        ("missing_evidence", n, text, [])
+        for n, text in enumerate(answer.get("missing_evidence") or [])
+    ]
+    withheld = []
+    for where, index, text, citations in statements:
+        named = [p for p in positions if names(text, p)]
+        if not named:
+            continue
+        words = _words(text)
+        found = _denied(text, named, supplied, records, excerpts)
+        if (
+            found is None
+            and where == "claims"
+            and any(_numbered(text, p) for p in named)
+        ):
+            others = set(CODE.findall(text)) - selected
+            steps = {
+                (_decimal(a), _decimal(b)) for p in positions for a, b in _steps(p)
+            }
+            stated = [(a, b) for rule in STEPS for a, b in rule.findall(text)]
+            wrong = [
+                f"{a} → {b}"
+                for a, b in stated
+                if (_decimal(a), _decimal(b)) not in steps
+            ]
+            if wrong and not others:
+                found = (
+                    "value",
+                    "Der Brief hat diesen Taxpunkt-Schritt nicht: "
+                    + ", ".join(wrong)
+                    + "; belegt sind "
+                    + "; ".join(
+                        f"{p['bag_code']}: {_summary(p, excerpts or {})}"
+                        for p in positions
+                        if _steps(p)
+                    )
+                    + ".",
+                )
+        if found is None and where == "claims" and citations:
+            for p in named:
+                open_reason = _coverage(p, "reason") == "open"
+                asserts = any(w in REASONS for w in words) and not _negated(
+                    words, ("begründ", "grund", "warum", "weshalb", "anlass"), 5, 3
+                )
+                grounded = any(
+                    pid in records and _numbered(records[pid]["text"], p)
+                    for pid in citations
+                )
+                if open_reason and _numbered(text, p) and asserts and not grounded:
+                    found = (
+                        "reason",
+                        f"Der Brief lässt die Begründung von {p['bag_code']} offen; "
+                        "die zitierten Passagen nennen die Position nicht.",
+                    )
+                    break
+        if found:
+            withheld.append(
+                {
+                    "where": where,
+                    "index": index,
+                    "text": text,
+                    "positions": [p["bag_code"] for p in named],
+                    "kind": found[0],
+                    "reason": found[1],
+                }
+            )
+    return {
+        "status": "contradicted" if withheld else "consistent",
+        "withheld": withheld,
+        "checks": [_checks(p, statements, records, supplied) for p in positions],
+    }
+
+
+def _checks(
+    position: Mapping,
+    statements: list,
+    records: Mapping[str, Mapping],
+    supplied: Sequence[str],
+) -> dict:
+    claims = [
+        (text, citations)
+        for where, _, text, citations in statements
+        if where == "claims" and names(text, position)
+    ]
+    steps = _steps(position)
+    if steps:
+        official = (
+            "reported"
+            if any(all(_has(t, a) and _has(t, b) for a, b in steps) for t, _ in claims)
+            else "not_reported"
+        )
+    elif position.get("text_changes"):
+        columns = [c["column"].casefold()[:10] for c in position["text_changes"]]
+        official = (
+            "reported"
+            if any(any(col in t.casefold() for col in columns) for t, _ in claims)
+            else "not_reported"
+        )
+    else:
+        official = "n/a"
+    anchored = {a.get("passage_id") for a in position.get("commentary") or []}
+    anchored |= {pid for pid in supplied if names(records[pid]["text"], position)}
+    if position.get("commentary"):
+        commentary = (
+            "cited" if any(set(c) & anchored for _, c in claims) else "not_cited"
+        )
+    else:
+        commentary = "n/a"
+    if _coverage(position, "reason") == "open":
+        asserted = any(
+            c
+            and _numbered(t, position)
+            and any(w in REASONS for w in _words(t))
+            and not _negated(
+                _words(t), ("begründ", "grund", "warum", "weshalb", "anlass"), 5, 3
+            )
+            and not any(
+                pid in records and _numbered(records[pid]["text"], position)
+                for pid in c
+            )
+            for t, c in claims
+        )
+        kept = any(
+            names(text, position)
+            for where, _, text, _ in statements
+            if where == "missing_evidence"
+        ) or any(
+            _negated(
+                _words(t), ("begründ", "grund", "warum", "weshalb", "anlass"), 5, 3
+            )
+            for t, _ in claims
+        )
+        reason = "asserted" if asserted else "open_kept" if kept else "not_named"
+    else:
+        reason = "n/a"
+    return {
+        "position": position["bag_code"],
+        "official_change": official,
+        "commentary": commentary,
+        "reason": reason,
+    }

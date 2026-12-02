@@ -3,16 +3,29 @@
 import { useEffect, useState } from "react";
 
 import { AiContent } from "@/components/brand";
-import { type AgentPassage, type AgentRunResponse, type Anchor, type Problem, longDate } from "@/lib/analyst";
+import {
+  type AgentPassage,
+  type AgentRunResponse,
+  type Anchor,
+  type Problem,
+  CHECK_LABEL,
+  HOW_LABEL,
+  longDate,
+  shownStatements,
+} from "@/lib/analyst";
 
 /**
  * A fresh answer of the bounded agent (ADR-026's loop) to the question of the brief on screen.
  *
  * The answer is generated text and sits on the console's labelled AI surface (.ai-content); it
- * is never a value. Beside it the panel shows everything the run did: the provider and model,
- * the fixed initial passages, each search the agent made with what it found, each generation
- * call with its tokens and cost, and the run ID that names the same run in the run record and
- * the trace. A cited passage opens at its page in the original, like any quote of the brief.
+ * is never a value. The agent starts from the brief's own evidence: the verified official changes
+ * stated beside the question and the commentary passages the brief has checked, with a follow-up
+ * search for a position no passage names. Before a statement is shown the service checks it
+ * against the brief (a deterministic check, shown outside the AI surface): a negative statement
+ * the verified evidence contradicts is withheld with its reason, never rewritten. Beside it the
+ * panel shows everything the run did: the provider and model, how each passage came, each search
+ * with what it found, each generation call with its tokens and cost, and the run ID that names
+ * the same run in the run record and the trace. A cited passage opens at its page.
  */
 export function AgentPanel({
   positions,
@@ -89,8 +102,10 @@ export function AgentPanel({
         <span className="text-xs font-normal text-muted">KI-generiert · zitiert nur BAG-Kommentarpassagen · keine Tarifquelle</span>
       </h2>
       <p className="text-sm text-body">
-        Der Agent erhält die Frage dieses Briefs mit den fünf bestplatzierten Kommentarpassagen, darf bis zu
-        zweimal nachsuchen und muss jede Aussage mit einer erhaltenen Passage belegen. Werte entscheidet er nie.
+        Der Agent erhält die Frage dieses Briefs mit den verifizierten amtlichen Angaben und den
+        Kommentarstellen, die der Brief geprüft hat; nennt keine Stelle eine Position, sucht der Dienst nach
+        (höchstens zwei Suchen insgesamt). Jede Aussage muss mit einer erhaltenen Passage belegt sein; Werte
+        entscheidet er nie. Vor der Anzeige prüft der Dienst verneinende Aussagen gegen die Belege des Briefs.
       </p>
       {recorded > 0 ? (
         <p className="text-xs text-muted" data-testid="agent-replay-note">
@@ -136,11 +151,41 @@ export function AgentPanel({
               aufgezeichnet.
             </p>
           ) : null}
+          {run.verification && run.verification.status !== "not_checked" ? (
+            <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs" data-testid="agent-verification">
+              <p className={run.verification.status === "consistent" ? "text-success" : "font-medium text-warning"}>
+                {run.verification.status === "consistent"
+                  ? "Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen."
+                  : `Gegen den Brief geprüft: ${run.verification.withheld.length} Aussage(n) zurückgehalten, weil die verifizierten Belege ihnen widersprechen.`}
+              </p>
+              <ul className="space-y-0.5">
+                {run.verification.checks.map((c) => (
+                  <li key={c.position} data-testid="agent-check">
+                    <span className="font-mono">{c.position}</span>: amtliche Änderung {CHECK_LABEL[c.official_change] ?? c.official_change}
+                    {c.commentary !== "n/a" ? ` · Kommentar ${CHECK_LABEL[c.commentary] ?? c.commentary}` : ""}
+                    {c.reason !== "n/a" ? ` · Begründung ${CHECK_LABEL[c.reason] ?? c.reason}` : ""}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {run.verification?.withheld.length ? (
+            <div className="space-y-1 rounded-md bg-warning/10 px-3 py-2 text-xs text-body" data-testid="agent-withheld">
+              <p className="font-medium text-warning">Zurückgehaltene Aussagen des Modells (nicht als Antwort gezeigt):</p>
+              <ul className="list-disc space-y-1 pl-5">
+                {run.verification.withheld.map((w) => (
+                  <li key={w.where + w.index}>
+                    <span className="line-through">{w.text}</span> <span className="not-italic">Grund: {w.reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {run.answer ? (
             <AiContent className="space-y-2 text-sm">
               <p data-testid="agent-status">Status: {STATUS[run.answer.status] ?? run.answer.status}</p>
               <ul className="list-disc space-y-1 pl-5">
-                {run.answer.claims.map((claim, i) => (
+                {shownStatements(run).claims.map((claim, i) => (
                   <li key={i} data-testid="agent-claim">
                     {claim.text}{" "}
                     {claim.citations.map((id) => {
@@ -154,6 +199,7 @@ export function AgentPanel({
                           data-testid="agent-citation"
                         >
                           S. {passage.page}
+                          <span className="ml-1 text-muted">{HOW_LABEL[passage.how] ?? passage.how}</span>
                         </button>
                       ) : (
                         <span key={id} className="ml-1 text-xs">[{id}]</span>
@@ -162,11 +208,11 @@ export function AgentPanel({
                   </li>
                 ))}
               </ul>
-              {run.answer.missing_evidence.length ? (
+              {shownStatements(run).missing.length ? (
                 <div>
                   <p className="font-medium">Fehlende Evidenz laut Agent:</p>
                   <ul className="list-disc pl-5">
-                    {run.answer.missing_evidence.map((m, i) => (
+                    {shownStatements(run).missing.map((m, i) => (
                       <li key={i}>{m}</li>
                     ))}
                   </ul>
@@ -178,17 +224,40 @@ export function AgentPanel({
             <summary className="cursor-pointer text-sm text-navy">Werkzeugaufrufe und Quellen dieses Laufs</summary>
             <p className="mt-2 font-medium">Frage</p>
             <p>{run.question}</p>
-            <p className="mt-2 font-medium">Ausgangsauswahl (hybride Suche, Top 5, Fassung {run.editions.map(longDate).join(", ")})</p>
-            <ol className="list-decimal pl-5">
-              {run.passages.filter((p) => p.how === "initial").map((p) => (
+            {run.evidence ? (
+              <>
+                <p className="mt-2 font-medium">Neben der Frage gesendet (verifizierte Angaben des Briefs)</p>
+                <p className="whitespace-pre-line font-mono" data-testid="agent-facts">{run.evidence.facts}</p>
+              </>
+            ) : null}
+            <p className="mt-2 font-medium">
+              Ausgangsauswahl (fünf Passagen, Fassung {run.editions.map(longDate).join(", ")})
+            </p>
+            <ol className="list-decimal pl-5" data-testid="agent-initial">
+              {run.passages.filter((p) => p.how !== "search").map((p) => (
                 <li key={p.passage_id}>
                   <button type="button" onClick={() => open(p)} className="text-blue hover:text-navy">
                     {p.passage_id}
                   </button>{" "}
-                  S. {p.page} {p.section_title ?? ""}
+                  S. {p.page} {p.section_title ?? ""} · {HOW_LABEL[p.how] ?? p.how}
                 </li>
               ))}
             </ol>
+            {run.evidence?.follow_ups.length ? (
+              <>
+                <p className="mt-2 font-medium" data-testid="agent-follow-ups">
+                  Nachsuche des Dienstes: {run.evidence.follow_ups.length}
+                </p>
+                <ul className="list-disc pl-5">
+                  {run.evidence.follow_ups.map((f) => (
+                    <li key={f.position}>
+                      {f.position}: «{f.query}» brachte{" "}
+                      {f.added.length ? f.added.join(", ") : "keine Stelle, die die Position nennt"}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             <p className="mt-2 font-medium" data-testid="agent-searches">
               Suchen des Agenten: {run.searches.length}
             </p>

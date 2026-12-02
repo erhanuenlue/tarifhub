@@ -36,6 +36,7 @@ import local_provider
 from test_change_brief import JAN, JUL, _tree
 from test_change_brief import brief as cli_brief
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
+from test_product_evidence import OLD_ANSWER
 
 AMENDMENT = "data/raw/bag/al/2026-07-01/Änderungen.pdf"
 
@@ -349,7 +350,7 @@ def test_a_fresh_local_answer_is_booked_in_the_product_books_and_recorded(
     assert run["question"] == brief["brief"]["retrieval"]["question"]
     cited = run["answer"]["claims"][0]["citations"][0]
     (passage,) = [p for p in run["passages"] if p["passage_id"] == cited]
-    assert passage["how"] == "initial" and passage["document_sha256"] == sha(
+    assert passage["how"] == "brief" and passage["document_sha256"] == sha(
         env_root(tmp_path), "data/raw/bag/al/2026-07-01/Kommentar 2026-07-01.pdf"
     )
     ledger = [
@@ -573,3 +574,116 @@ def generation_client(handler):
         generation.Config(),
         http_client=httpx.Client(transport=httpx.MockTransport(handler)),
     )
+
+
+class ReplayingOllama(CitingOllama):
+    """Ollama, scripted: answers with the local model's D1 answer of run
+    ca-20261202T114422Z-d4efb1a9 (before the fix), verbatim but for its citations, which name
+    the first passage given (the fixture corpus has its own passage IDs)."""
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        """A token count, or the old answer citing the first passage given."""
+        body = json.loads(request.content)
+        self.requests.append(body)
+        if body["options"]["num_predict"] == 0:
+            return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
+        first = re.search(
+            r'<passage id="([^"]+)"', body["messages"][1]["content"]
+        ).group(1)
+        answer = {
+            **OLD_ANSWER,
+            "claims": [{**OLD_ANSWER["claims"][0], "citations": [first]}],
+        }
+        return httpx.Response(
+            200,
+            json={
+                "message": {"role": "assistant", "content": json.dumps(answer)},
+                "prompt_eval_count": 900,
+                "eval_count": 300,
+                "done_reason": "stop",
+            },
+        )
+
+
+def test_the_agent_gets_the_brief_s_evidence_and_a_contradicting_negative_is_withheld(
+    api, tmp_path, monkeypatch
+):
+    ollama = ReplayingOllama()
+    _local(monkeypatch, ollama)
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["4700.00", "1368.00"], "from": JAN, "to": JUL},
+    ).json()
+    assert run["outcome"] == "answer", run["detail"]
+    assert run["evidence"]["mode"] == "brief"
+    given = [p for p in run["passages"] if p["how"] != "search"]
+    assert given[0]["how"] == "brief"
+    assert (
+        "von 59.4 TP auf 64.4 TP" in given[0]["text"]
+    )  # the fixture's section 2.5 sentence
+    sent = ollama.requests[-1]["messages"][1]["content"]
+    assert "Verifizierte Angaben des Briefs" in sent
+    assert "- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6" in sent
+    assert re.search(r"- 1368\.00 \([^)]*\): Taxpunkte 59\.4 → 64\.4", sent)
+    assert (
+        run["question"] == run["evidence"]["question"]
+    )  # the brief's question, as asked
+    verification = run["verification"]
+    assert verification["status"] == "contradicted"
+    withheld = {(w["where"], w["index"]): w["kind"] for w in verification["withheld"]}
+    assert withheld[("claims", 0)] == "change"
+    assert withheld[("missing_evidence", 0)] == "mention"
+    assert (
+        run["answer"]["claims"][0]["text"] == OLD_ANSWER["claims"][0]["text"]
+    )  # kept as sent
+    record = json.loads(
+        (tmp_path / "runs" / f"{run['run_id']}.json").read_text(encoding="utf-8")
+    )
+    assert record["verification"] == verification
+
+
+def test_a_position_no_passage_names_gets_a_follow_up_within_the_loop_s_two_searches(
+    api, tmp_path, monkeypatch
+):
+    _local(monkeypatch, CitingOllama())
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["1368.00", "1000.00"], "from": JAN, "to": JUL},
+    ).json()
+    assert run["outcome"] == "answer", run["detail"]
+    (done,) = run["evidence"]["follow_ups"]
+    assert (done["position"], done["added"]) == ("1000.00", [])
+    assert done["query"].startswith("1000.00")
+    assert run["evidence"]["agent_search_rounds"] == 1  # two rounds in all
+    assert "fand keine Kommentarstelle" in run["evidence"]["facts"]
+
+
+def test_without_the_brief_s_evidence_the_fresh_ranking_alone_is_given(
+    api, monkeypatch
+):
+    _local(monkeypatch, CitingOllama())
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={
+            "positions": ["4700.00", "1368.00"],
+            "from": JAN,
+            "to": JUL,
+            "evidence": "search_only",
+        },
+    ).json()
+    assert run["outcome"] == "answer", run["detail"]
+    assert run["evidence"]["mode"] == "search_only"
+    assert {p["how"] for p in run["passages"]} <= {"initial", "followup", "search"}
+
+
+def test_every_ranking_of_an_agent_run_holds_the_e5_lock():
+    seen = []
+
+    class Probe:
+        def rank(self, *args, **kwargs):
+            """Record whether the e5 lock is held while ranking."""
+            seen.append(analyst_api._E5_LOCK._is_owned())
+            return []
+
+    analyst_api._Serialized(Probe()).rank("q", method="hybrid", editions=[])
+    assert seen == [True]

@@ -17,9 +17,12 @@ The translation, exactly:
   ``tool_calls``) and each ``tool_result`` (as a ``tool`` message) keep their order.
 * **Tools.** Offered as functions while ``tool_choice`` is not ``none``. With ``none`` no tool is sent
   and the request's answer schema (``output_config.format``) becomes Ollama's ``format``, which
-  constrains decoding. While a tool is offered the schema cannot constrain decoding, so it is
-  added to the system prompt as one sentence (the only addition to the agent's prompt; off with
-  ``schema_hint=False``).
+  constrains decoding. While a tool is offered the schema cannot constrain decoding, so the answer's
+  form is added to the system prompt as one sentence (the only addition to the agent's prompt):
+  the schema (``schema_hint="schema"``, the default), an example object of its form with the rule
+  that citations name received passages only (``"example"``), or nothing (``False``). On
+  2026-12-02 Qwen3-4B copied the schema's shape on two-position questions with the first, and
+  invented a passage ID on the three-position question with the second.
 * **Decoding.** Temperature 0 and a fixed seed; ``max_tokens`` becomes ``num_predict``, capped at
   ``max_output``. The agent's ``thinking`` and ``effort`` settings have no Ollama counterpart and are
   not sent.
@@ -60,12 +63,25 @@ def _text(content: Any) -> str:
     return "".join(b.get("text", "") for b in content or [] if isinstance(b, dict))
 
 
+def _example(schema: dict) -> Any:
+    """An example object of a JSON schema's form: the choices of an enum joined by " | ", "…" for
+    any other text; shown instead of the schema, which a small model may copy as its answer."""
+    if "enum" in schema:
+        return " | ".join(str(v) for v in schema["enum"])
+    kind = schema.get("type")
+    if kind == "object":
+        return {k: _example(v) for k, v in (schema.get("properties") or {}).items()}
+    if kind == "array":
+        return [_example(schema.get("items") or {})]
+    return "…"
+
+
 def to_ollama(
     body: dict,
     *,
     num_ctx: int = NUM_CTX,
     max_output: int = MAX_OUTPUT,
-    schema_hint: bool = True,
+    schema_hint: bool | str = "schema",
 ) -> dict:
     """The Ollama /api/chat request for one Anthropic Messages request."""
     choice = (body.get("tool_choice") or {}).get("type")
@@ -74,10 +90,18 @@ def to_ollama(
     system = body.get("system") or ""
     if isinstance(system, list):
         system = _text(system)
-    if offered and schema is not None and schema_hint:
+    style = {True: "schema", False: "off", "0": "off"}.get(schema_hint, schema_hint)
+    if offered and schema is not None and style == "schema":
         system += (
             "\n\nWenn du antwortest statt zu suchen, antworte nur mit einem JSON-Objekt nach diesem "
             "Schema: " + json.dumps(schema, ensure_ascii=False)
+        )
+    elif offered and schema is not None and style == "example":
+        system += (
+            "\n\nWenn du antwortest statt zu suchen, antworte nur mit einem JSON-Objekt dieser "
+            "Form (ein Beispiel, kein Schema): "
+            + json.dumps(_example(schema), ensure_ascii=False)
+            + ". In citations stehen nur ids von Passagen, die du erhalten hast."
         )
     messages: list[dict] = [{"role": "system", "content": system}] if system else []
     for message in body.get("messages", []):
@@ -204,7 +228,7 @@ class OllamaTransport(httpx.BaseTransport):
         max_output: int = MAX_OUTPUT,
         timeout_s: float = 900.0,
         upstream: httpx.BaseTransport | None = None,
-        schema_hint: bool = True,
+        schema_hint: bool | str = "schema",
     ) -> None:
         self._client = httpx.Client(
             base_url=ollama_url.rstrip("/"), timeout=timeout_s, transport=upstream

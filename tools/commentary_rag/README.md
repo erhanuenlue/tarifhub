@@ -823,14 +823,25 @@ Settings (environment, read per request): `TARIFHUB_ANALYST_MANIFEST` (default
 positions 7.3 s, a page view under 0.1 s, a page image 0.2 s.
 
 A fresh answer of the bounded agent to the brief's question: `POST /api/v1/agent-runs` with
-`{"positions": [...], "from": ..., "to": ..., "brief_run_id": ...}`. The loop of `evidence_agent`
-runs unchanged, booked in product books (`TARIFHUB_ANALYST_BOOKS`, default
-`<runs>/books/analyst-ledger.jsonl`; never `results/`). The provider is set on the server:
+`{"positions": [...], "from": ..., "to": ..., "brief_run_id": ..., "evidence": "brief"}`. The loop of
+`evidence_agent` runs unchanged, booked in product books (`TARIFHUB_ANALYST_BOOKS`, default
+`<runs>/books/analyst-<route>-ledger.jsonl`; never `results/`). The product path chooses what the
+agent starts from (`product_evidence.py`, since 2026-12-02): the commentary passages the brief
+anchors to each position, best first, within the loop's five; one follow-up search with the
+agent's own search tool for a position no supplied passage names (at most two, taken from the
+loop's two search rounds); the brief's verified official changes stated beside the question. The
+answer is checked against the brief before it is shown: a negative statement the verified evidence
+contradicts, a tax-point step the brief does not have, or a reason for a position whose reason the
+brief leaves open taken from passages that do not name it, is withheld with its reason (the run
+record keeps the answer as sent), and per position the response says whether the official change
+was named, the commentary cited and an open reason kept open. `"evidence": "search_only"` starts
+from the fresh ranking alone, with the follow-up search (the comparison of goal Z2). The provider is set on the server:
 `TARIFHUB_ANALYST_PROVIDER=local` (default; `local_provider.py` translates the agent's two Anthropic
 calls to Ollama at `TARIFHUB_ANALYST_OLLAMA`, model `TARIFHUB_ANALYST_LOCAL_MODEL`, default
 `qwen3:4b-instruct-2507-q4_K_M`; no cost) or `claude` (only with `ANTHROPIC_API_KEY` and
-`TARIFHUB_ANALYST_LIMIT_USD` above 0). Measured 2026-12-02 natively: D1's question answered in
-18.7 to 34 s (first run includes the corpus and e5), one call, no search, status `partial`.
+`TARIFHUB_ANALYST_LIMIT_USD` above 0). While a tool is offered the local adapter states the
+answer's form in one system sentence, `TARIFHUB_ANALYST_SCHEMA_HINT=schema` (default), `example`
+or `0`; the evidence page of 2026-12-02 records how Qwen3-4B fared with each.
 
 `analyst_provision.py` prepares a standalone volume: the manifest's originals by URL and SHA-256
 (bag.admin.ch only, no redirects), the editions imported into SQLite by the ingestion's manifest

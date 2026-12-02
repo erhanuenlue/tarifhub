@@ -1,0 +1,633 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261202T154419Z-1d997522",
+ "brief_run_id": null,
+ "created_at": "2026-12-02T15:44:19+00:00",
+ "provider": {
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "base": "https://api.anthropic.com"
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00, 1368.00 und 6107.35 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "status": "partial",
+ "detail": null,
+ "answer": {
+  "status": "partial",
+  "claims": [
+   {
+    "text": "Zu 4700.00 (Auftragstaxe) bestätigt der Brief: Die Taxpunkte sinken von 21.6 auf 16.6 (Änderungsdokument S. 25). Der Kommentar in der Ausgabe 2026-07-01 (Abschnitt 2.5) beschreibt dieselbe Senkung der Auftragstaxe «um 5 TP von 21.6 TP auf 16.6 TP».",
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "text": "Zu 1368.00 (Neugeborenen-Screening) bestätigt der Brief: Die Taxpunkte steigen von 59.4 auf 64.4 (Änderungsdokument S. 11). Der Kommentar in der Ausgabe 2026-07-01 (Abschnitt 2.5) beschreibt die Erhöhung «von 59.4 TP auf 64.4 TP».",
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "text": "Zu 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp) bestätigt der Brief: Die Taxpunkte bleiben gleich. Geändert wurde nur der Text in der Spalte Limitationen, von «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» zu «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).» (Änderungsdokument S. 28). Keine Kommentarstelle nennt diese Position, ihre Begründung ist also offen.",
+    "citations": []
+   },
+   {
+    "text": "Vorgeschichte zu 1368.00: Das Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich beantragte am 6. Dezember 2024 einen höheren Tarif. Der damalige Tarif decke die Kosten nicht, und die flächendeckende Durchführung des Screenings sei gefährdet. Der seit 1. Juli 2025 geltende Tarif von 59.4 TP wurde aus den offen ausgewiesenen Gesamtkosten dieses Labors berechnet. Es ist das einzige Labor in der Schweiz, das dieses Screening anbietet, und führt nur diese eine Analyse durch.",
+    "citations": [
+     "2026-07-01/p6/s2.5/2"
+    ]
+   },
+   {
+    "text": "Bisher konnte das Labor pro Auftrag je einmal 1368.00 zu 59.4 TP und 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP abrechnen. Laut Kommentar ergibt das insgesamt CHF 81.- pro Analyse.",
+    "citations": [
+     "2026-07-01/p6/s2.5/2"
+    ]
+   },
+   {
+    "text": "Auslöser (Abschnitt 2.4): Die Mitglieder des Runden Tisches zur Kostendämpfung und der Laborverband FAMH einigten sich, dass Laboratorien ab dem 1. Juli 2026 Ärztinnen und Ärzten keine «fees for service» mehr für Laboranalysen zahlen. So sollen mögliche Fehlanreize wegfallen.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ]
+   },
+   {
+    "text": "Der Runde Tisch empfahl, die Auftragstaxe zu überprüfen und etwa per 1. Juli 2026 um CHF 10.- zu senken. So sollte der Verzicht auf «fees for service» den Laboratorien nicht zu höheren Entschädigungen verhelfen. Gespart werden sollten jährlich rund CHF 85 Millionen (Medienmitteilung vom 27. Oktober 2025).",
+    "citations": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/3"
+    ]
+   },
+   {
+    "text": "Nach Anhörung der Kommission EAMGK-AL entschied das EDI, den Vorschlag gezielter bei den Verursachern umzusetzen: Die Auftragstaxe wird um CHF 5.- gekürzt (Einsparungen rund CHF 42,5 Millionen). Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt (ebenfalls rund CHF 42,5 Millionen).",
+    "citations": [
+     "2026-07-01/p4/s2.4/2"
+    ]
+   },
+   {
+    "text": "Warum CHF 5.-: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- bezahlt. Mit Blick auf das Gebot der Wirtschaftlichkeit und Billigkeit hält der Kommentar eine Kürzung um CHF 5.- für sachgerecht.",
+    "citations": [
+     "2026-07-01/p5/s2.4/2"
+    ]
+   },
+   {
+    "text": "Folgeänderung (keine der drei gefragten Positionen): Wegen der tieferen Auftragstaxe sinkt auch das Tagesmaximum für die kumulierten Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag.",
+    "citations": [
+     "2026-07-01/p4/s2.4/3"
+    ]
+   },
+   {
+    "text": "Mit Bezug auf die Medienmitteilung beantragte das Neugeborenen-Screening Labor eine Erhöhung von 1368.00. Bei einer Senkung der Auftragstaxe um 10 TP könne es den Fehlbetrag nicht decken und müsse das Neugeborenen-Screening für die Schweiz und Liechtenstein aufgeben.",
+    "citations": [
+     "2026-07-01/p6/s2.5/3"
+    ]
+   },
+   {
+    "text": "Das Labor beantragte noch weitere Tariferhöhungen. Laut Kommentar sind nicht alle davon nachvollziehbar und plausibel. Plausibel, aber nicht bezifferbar sei ein höherer Aufwand bei der Auftragstaxe: Neugeborene werden für eine einmalige Analyse erfasst und haben oft noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+    "citations": [
+     "2026-07-01/p6/s2.5/3"
+    ]
+   },
+   {
+    "text": "Der dokumentierte Zusammenhang zwischen 4700.00 und 1368.00: Ausgangspunkt sind der seit 1. Juli 2025 geltende, auf Plausibilität geprüfte Tarif von 59.4 TP für 1368.00 und der ursprüngliche Tarif von 21.6 TP für 4700.00. Die gesamte Vergütung für das Neugeborenen-Screening Schweiz bleibt gleich: 1368.00 steigt von 59.4 TP auf 64.4 TP, weil die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP sinkt.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "text": "Begründung für diesen Ausgleich: Laut Kommentar treffen die Gründe für die tiefere Auftragstaxe beim Neugeborenen-Screening nicht zu. Als einziger Anbieter zahlt das Labor vermutlich keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft greift nicht, weil das Labor seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "text": "Abschnitt 2.4 nennt beide Punkte als Gründe für die Tarifsenkungen: die «fees for service» bei der Auftragstaxe und, bei den umsatzstärksten automatisierten Analysen, die zunehmende Zentralisierung der Laborlandschaft.",
+    "citations": [
+     "2026-07-01/p5/s2.4/2"
+    ]
+   },
+   {
+    "text": "Gültigkeit von 1368.00 (Ausgabe 2026-07-01): Die Tariferhöhung tritt per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "text": "Offener Prüfpunkt zu 1368.00: Der Tarif wird bis 30. Juni 2028 weiter überprüft (Evaluation). In der Tarifrevision der Analysenliste (transAL-2) muss er nach dem neuen Tarifmodell neu berechnet werden.",
+    "citations": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "text": "Gültigkeit von 4700.00: Abschnitt 2.4 verbindet die Kürzung mit dem 1. Juli 2026. Ab diesem Tag verzichten die Laboratorien auf «fees for service», und der Runde Tisch empfahl die Senkung per 1. Juli 2026.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "6107.35: Keine Kommentarstelle nennt die Position, auch nicht nach der Nachsuche nach «6107.35». Nicht belegt sind daher: warum die SR-Nummer in den Limitationen von SR 11.11 auf SR 811.11 geändert wurde, was der Kommentar zum Inkrafttreten sagt und ob ein Zusammenhang mit 4700.00 oder 1368.00 besteht.",
+   "4700.00: Die Stellen aus Abschnitt 2.4 enthalten keinen ausdrücklichen Satz zum Inkrafttreten der tieferen Auftragstaxe und nichts zu einer Befristung oder Evaluation. Die bei der Nachsuche gefundenen Sätze zum Inkrafttreten gehören zu anderen Abschnitten (2.2 Immunhämatologie, 4.2 Artikel 28 Absatz 3 KLV) und gelten nicht für 4700.00.",
+   "Die Stellen nennen keinen Taxpunktwert. Sie erklären auch nicht ausdrücklich, wie die Beträge in CHF (Kürzung um CHF 5.-, Empfehlung von CHF 10.-) zu den in Abschnitt 2.5 genannten 5 TP bzw. 10 TP stehen.",
+   "Welche weiteren Tariferhöhungen das Neugeborenen-Screening Labor beantragte und wie sie einzeln beurteilt wurden, steht nicht in den Stellen.",
+   "Folgeänderung bei 4707.10 und 4707.20 (von 18 auf 13 TP pro Tag): Sie ist nur im Kommentar belegt und gehört nicht zu den verifizierten Angaben des Briefs. Inkrafttreten und Seite im Änderungsdokument nennen die Stellen nicht."
+  ]
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p6/s2.5/5",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: Medienmitteilung Kostendämpfung im Gesundheitswesen: Runder Tisch einigt sich auf Massnahmen > https://www.bag.admin.ch/de/newnsb/RxNnIGfBiQIRMoqCkJP-B 4",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p7/s2.5/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "text": "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet. Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/2",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei. Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt. Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren. Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/3",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025 4). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 5
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p5/s2.4/2",
+   "edition": "2026-07-01",
+   "page": 5,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht. • Von 2019 3 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. • Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/3",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60, 6222.56, 6223.56, 6223.60, 6224.61, 6225.60, 6226.56, 6227.61, 6228.60, 6229.56, 6230.56, 6230.60. 6231.60, 6232.56, 6233.56, 6233.60,",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p8/s4.2/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.2",
+   "section_title": "Artikel 28 Absatz 3 KLV",
+   "text": "4.2 Artikel 28 Absatz 3 KLV Die Änderung des KVG betreffend Massnahmen zur Kostendämpfung – Vorgabe von Kosten- und Qualitätszielen (AS 2025 769) ist seit 1. Januar 2026 in Kraft. In diesem Rahmen wurde Artikel 48 KVG aufgehoben. Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  }
+ ],
+ "searches": [
+  {
+   "record": {
+    "round": 1,
+    "outcome": "passages",
+    "method": "hybrid",
+    "editions": [
+     "2026-07-01"
+    ],
+    "window": 10,
+    "returned": [
+     {
+      "passage_id": "2026-07-01/p4/s2.2/1",
+      "rank": 3,
+      "score": 0.031099324975891997,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.2",
+      "text_sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+     },
+     {
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "rank": 5,
+      "score": 0.031009615384615385,
+      "edition": "2026-07-01",
+      "page": 5,
+      "section": "2.4",
+      "text_sha256": "e4f096c19c880759bfe9475f3c24fde088c6a00f053d7d3cc7171b747e474e5e"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "rank": 6,
+      "score": 0.030017921146953404,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "949eb415d1f8514f2f425380fc93029395215c376d3c2fbad24b121e9ab2d801"
+     },
+     {
+      "passage_id": "2026-07-01/p8/s4.2/1",
+      "rank": 7,
+      "score": 0.029877369007803793,
+      "edition": "2026-07-01",
+      "page": 8,
+      "section": "4.2",
+      "text_sha256": "fc8070ca8d3bd671ebccf5488b3a1973a1a4de0d4d704854ed99b31afe0a2563"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "rank": 9,
+      "score": 0.028577260665441927,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+     }
+    ],
+    "already_supplied": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p7/s2.5/1",
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "rounds_left": 0,
+    "passages_left": 0
+   },
+   "arguments": {
+    "query": "Auftragstaxe 4700.00 Reduktion 5 TP 21.6 16.6 Inkrafttreten 1. Juli 2026 Begründung fees for service",
+    "seeking": "Warum die Auftragstaxe 4700.00 um 5 TP (21.6 auf 16.6) statt um die empfohlenen CHF 10.- gesenkt wird; ausdrückliches Inkrafttreten und Gültigkeit (Befristung, Evaluation) der Änderung bei 4700.00.",
+    "editions": [
+     "2026-07-01"
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 5203,
+   "usage": {
+    "input_tokens": 5203,
+    "output_tokens": 4185,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 3918,
+    "us_inference": false
+   },
+   "cost_usd": 0.104512,
+   "stop_reason": "tool_use"
+  },
+  {
+   "call": 2,
+   "tool_choice": "none",
+   "counted_input_tokens": 11701,
+   "usage": {
+    "input_tokens": 11701,
+    "output_tokens": 30365,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 26558,
+    "us_inference": false
+   },
+   "cost_usd": 0.654104,
+   "stop_reason": "end_turn"
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00, 1368.00 und 6107.35 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25.\n- 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, …): Taxpunkte 59.4 → 64.4; Änderungsdokument S. 11.\n- 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp): Taxpunkte unverändert; Text der Spalte Limitationen geändert: «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» → «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»; Änderungsdokument S. 28. Keine Kommentarstelle nennt diese Position; ihre Begründung ist offen. Eine Nachsuche nach «6107.35» fand keine Kommentarstelle, die sie nennt.\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.",
+  "seeded": [
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p4/s2.4/1"
+  ],
+  "follow_ups": [
+   {
+    "position": "6107.35",
+    "query": "6107.35",
+    "outcome": "passages",
+    "returned": [
+     "2026-07-01/p3/s2.1/2",
+     "2026-07-01/p3/s2.2/1",
+     "2026-07-01/p4/s2.4/4",
+     "2026-07-01/p3/s1/1",
+     "2026-07-01/p3/s2.1/1"
+    ],
+    "added": [],
+    "record": {
+     "round": 1,
+     "outcome": "passages",
+     "method": "hybrid",
+     "editions": [
+      "2026-07-01"
+     ],
+     "window": 10,
+     "returned": [
+      {
+       "passage_id": "2026-07-01/p3/s2.1/2",
+       "rank": 1,
+       "score": 0.03125763125763126,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "2.1",
+       "text_sha256": "d117ae8d98df017f732d7bc4bf5da7c161a50d2f667126aeec5f1ec9cd42c643"
+      },
+      {
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "rank": 2,
+       "score": 0.03125763125763126,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "2.2",
+       "text_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211"
+      },
+      {
+       "passage_id": "2026-07-01/p4/s2.4/4",
+       "rank": 3,
+       "score": 0.03028233151183971,
+       "edition": "2026-07-01",
+       "page": 4,
+       "section": "2.4",
+       "text_sha256": "ae1cbf1fd576ea9b33c8c3d33534c27c8b40e5daf3e74381b245780287cfa0f4"
+      },
+      {
+       "passage_id": "2026-07-01/p3/s1/1",
+       "rank": 4,
+       "score": 0.029906956136464335,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "1",
+       "text_sha256": "d0843066acef521c9b9638e32fb8deb558f9186553c342f8a01d19ea29a2c42f"
+      },
+      {
+       "passage_id": "2026-07-01/p3/s2.1/1",
+       "rank": 5,
+       "score": 0.029827662395050816,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "2.1",
+       "text_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163"
+      }
+     ],
+     "already_supplied": [],
+     "rounds_left": 1,
+     "passages_left": 0
+    }
+   }
+  ],
+  "agent_search_rounds": 1,
+  "uncovered": [
+   "6107.35"
+  ]
+ },
+ "verification": {
+  "status": "consistent",
+  "withheld": [],
+  "checks": [
+   {
+    "position": "4700.00",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a"
+   },
+   {
+    "position": "1368.00",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a"
+   },
+   {
+    "position": "6107.35",
+    "official_change": "reported",
+    "commentary": "n/a",
+    "reason": "open_kept"
+   }
+  ]
+ },
+ "cost_usd": 0.758616,
+ "elapsed_ms": 288803,
+ "books": {
+  "ledger": "analyst-claude-ledger.jsonl",
+  "limit_usd": 30.0
+ },
+ "record": {
+  "case": "ca-20261202T154419Z-1d997522",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 2,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261202T154419Z-1d997522-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "68c201af07438c2ed1bed7de15ae650521fe9e1a800ef55ad29d42a0de038cba",
+    "counted_input_tokens": 5203,
+    "reserved_usd": 0.754372,
+    "response_sha256": "3c8c46809a23f851552792431da1e14b52747be4f38330ee940d140ddb93edc0",
+    "usage": {
+     "input_tokens": 5203,
+     "output_tokens": 4185,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "thinking_tokens": 3918,
+     "us_inference": false
+    },
+    "cost_usd": 0.104512,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "claude-opus-5-5",
+    "stop_reason": "tool_use"
+   },
+   {
+    "call": 2,
+    "attempt": "ca-20261202T154419Z-1d997522-agent-call2",
+    "tool_choice": "none",
+    "request_sha256": "246ed543ccfb3bd0716e1efa3e20ffd7db10fb9191b501eed1c25b2e99384929",
+    "counted_input_tokens": 11701,
+    "reserved_usd": 0.817274,
+    "response_sha256": "3b5f003b1b69e264bccb950f9358f383d6629d6ba894b00d850200bffccb94cf",
+    "usage": {
+     "input_tokens": 11701,
+     "output_tokens": 30365,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "thinking_tokens": 26558,
+     "us_inference": false
+    },
+    "cost_usd": 0.654104,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "claude-opus-5-5",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [
+   {
+    "round": 1,
+    "outcome": "passages",
+    "method": "hybrid",
+    "editions": [
+     "2026-07-01"
+    ],
+    "window": 10,
+    "returned": [
+     {
+      "passage_id": "2026-07-01/p4/s2.2/1",
+      "rank": 3,
+      "score": 0.031099324975891997,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.2",
+      "text_sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+     },
+     {
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "rank": 5,
+      "score": 0.031009615384615385,
+      "edition": "2026-07-01",
+      "page": 5,
+      "section": "2.4",
+      "text_sha256": "e4f096c19c880759bfe9475f3c24fde088c6a00f053d7d3cc7171b747e474e5e"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "rank": 6,
+      "score": 0.030017921146953404,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "949eb415d1f8514f2f425380fc93029395215c376d3c2fbad24b121e9ab2d801"
+     },
+     {
+      "passage_id": "2026-07-01/p8/s4.2/1",
+      "rank": 7,
+      "score": 0.029877369007803793,
+      "edition": "2026-07-01",
+      "page": 8,
+      "section": "4.2",
+      "text_sha256": "fc8070ca8d3bd671ebccf5488b3a1973a1a4de0d4d704854ed99b31afe0a2563"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "rank": 9,
+      "score": 0.028577260665441927,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+     }
+    ],
+    "already_supplied": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p7/s2.5/1",
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "rounds_left": 0,
+    "passages_left": 0
+   }
+  ],
+  "spending": {
+   "books": "analyst-claude-ledger.jsonl",
+   "budget_usd": 30.0,
+   "committed_before_usd": 1.025552,
+   "admission_usd": 4.4352,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p5/s2.4/2",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 269.46680491601,
+  "supplied": [
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p5/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p8/s4.2/1",
+   "2026-07-01/p4/s2.4/2"
+  ]
+ }
+}

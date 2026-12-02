@@ -179,7 +179,18 @@ export interface EditionsResponse {
   editions: { effective_date: string; documents: SourceDocument[] }[];
 }
 
-/** A commentary passage the agent was given (initial) or found (search). */
+/** How a passage reached the agent: anchored by the brief, found by the service's follow-up
+ * search, from the fresh ranking, or found by the agent's own search. */
+export type PassageHow = "brief" | "followup" | "initial" | "search";
+
+export const HOW_LABEL: Record<PassageHow, string> = {
+  brief: "vom Brief geprüft",
+  followup: "Nachsuche",
+  initial: "Ranking",
+  search: "Suche des Agenten",
+};
+
+/** A commentary passage the agent was given or found. */
 export interface AgentPassage {
   passage_id: string;
   edition: string;
@@ -188,8 +199,74 @@ export interface AgentPassage {
   section_title: string | null;
   text: string;
   document_sha256: string | null;
-  how: "initial" | "search";
+  how: PassageHow;
   rank: number | null;
+}
+
+/** One follow-up search the service made for a position no supplied passage named. */
+export interface AgentFollowUp {
+  position: string;
+  query: string;
+  outcome: string;
+  returned: string[];
+  added: string[];
+}
+
+/** How the initial passages were chosen and what was stated beside the question. */
+export interface AgentEvidence {
+  mode: "brief" | "search_only";
+  question: string;
+  facts: string;
+  seeded: string[];
+  follow_ups: AgentFollowUp[];
+  agent_search_rounds: number;
+  uncovered: string[];
+}
+
+/** A statement of the answer that the verified evidence contradicts: withheld, never rewritten. */
+export interface AgentWithheld {
+  where: "claims" | "missing_evidence";
+  index: number;
+  text: string;
+  positions: string[];
+  kind: string;
+  reason: string;
+}
+
+/** Per position, how the answer came out against the brief (a deterministic check). */
+export interface AgentCheck {
+  position: string;
+  official_change: "reported" | "not_reported" | "n/a";
+  commentary: "cited" | "not_cited" | "n/a";
+  reason: "open_kept" | "asserted" | "not_named" | "n/a";
+}
+
+export interface AgentVerification {
+  status: "consistent" | "contradicted" | "not_checked";
+  withheld: AgentWithheld[];
+  checks: AgentCheck[];
+}
+
+export const CHECK_LABEL: Record<string, string> = {
+  reported: "genannt",
+  not_reported: "nicht genannt",
+  cited: "zitiert",
+  not_cited: "nicht zitiert",
+  open_kept: "bleibt offen",
+  asserted: "behauptet ohne Beleg",
+  not_named: "nicht erwähnt",
+};
+
+/** The statements of an answer that may be shown: every one the check did not withhold. */
+export function shownStatements(run: Pick<AgentRunResponse, "answer" | "verification">): {
+  claims: { text: string; citations: string[] }[];
+  missing: string[];
+} {
+  const held = new Set((run.verification?.withheld ?? []).map((w) => w.where + ":" + w.index));
+  return {
+    claims: (run.answer?.claims ?? []).filter((_, i) => !held.has("claims:" + i)),
+    missing: (run.answer?.missing_evidence ?? []).filter((_, i) => !held.has("missing_evidence:" + i)),
+  };
 }
 
 /** One fresh run of the bounded agent (generated text: shown on the labelled AI surface). */
@@ -207,6 +284,8 @@ export interface AgentRunResponse {
   passages: AgentPassage[];
   searches: { record: Record<string, unknown>; arguments: Record<string, unknown> | null }[];
   calls: { call: number; tool_choice: string | null; counted_input_tokens: number; usage: Record<string, number> | null; cost_usd: number; stop_reason: string | null }[];
+  evidence: AgentEvidence;
+  verification: AgentVerification;
   cost_usd: number;
   elapsed_ms: number;
   books: { ledger: string; limit_usd: number };

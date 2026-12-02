@@ -362,3 +362,31 @@ def test_a_response_maps_to_one_anthropic_message_with_the_requested_model():
 
 def test_initial_passages_are_the_condition_s_top_five():
     assert len(INITIAL) == evidence_agent.CONDITIONS["agent"].passages and JUL
+
+
+def test_the_example_style_states_the_answer_s_form_without_the_schema():
+    body = {
+        "model": LOCAL,
+        "max_tokens": 32000,
+        "system": "S",
+        "tools": [{"name": "search_commentary", "input_schema": {"type": "object"}}],
+        "tool_choice": {"type": "auto"},
+        "output_config": {
+            "format": {"type": "json_schema", "schema": generation.ANSWER_SCHEMA}
+        },
+        "messages": [{"role": "user", "content": "Frage"}],
+    }
+    system = local_provider.to_ollama(body, schema_hint="example")["messages"][0][
+        "content"
+    ]
+    # Qwen copied the shape of a schema it was shown (run ca-20261202T155319Z-7e2d6294)
+    assert (
+        '{"status": "answered | partial | insufficient_evidence", "claims": [{"text": "…", '
+        '"citations": ["…"]}], "missing_evidence": ["…"]}' in system
+    )
+    assert '"properties"' not in system
+    assert "In citations stehen nur ids von Passagen, die du erhalten hast." in system
+    assert (
+        local_provider.to_ollama(body, schema_hint=False)["messages"][0]["content"]
+        == "S"
+    )
