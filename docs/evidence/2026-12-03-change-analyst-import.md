@@ -1,0 +1,130 @@
+# Change Analyst edition import (ADR-035): one click from January to the whole July 2026 edition
+
+Record of the second milestone of the product implementation (Erhan's mandate of 2026-12-02, evening): the
+standalone installation starts with the January 2026 edition, one browser action imports the approved July
+2026 edition, and everything after it runs by itself ([ADR-035](../adr/035-edition-import-section-reading.md),
+proposed). Captured on 2026-12-02 between 22:32 and 23:15 MEZ from the working tree of branch
+`feat/change-analyst` on top of `d2dfece` (draft PR #87), before the commit that records it. Every model call
+ran on the local model in the installation (Qwen3-4B in Ollama, CPU only, USD 0); no paid API was called.
+
+**What this shows and what it does not.** The import, the comparison, the passage index, the 174 persisted
+briefs, the automatic checks and the agent's trace are measured on the real BAG originals. Which commentary
+sentence states or justifies which change is the reading of a 4-billion-parameter local model, checked in code
+(grounding) but not reviewed by a person: the reason statuses are not an accuracy measurement.
+
+## Environment
+
+| | |
+|---|---|
+| Machine | MacBook Pro M1 Pro, Docker Desktop (Linux ARM64 VM, 10 CPUs, 8 GB) |
+| Installation | `deploy/docker-compose.analyst.yml`, Compose project `tarifhub-change-analyst`, **fresh volumes** |
+| Model | `qwen3:4b-instruct-2507-q4_K_M` (blob pinned), CPU only, 8192 tokens of context, temperature 0, seed 0 |
+| Embedder | multilingual-e5-large at the pinned revision, in the API container |
+| Store and index | PostgreSQL 16 with pgvector (image pinned by digest), schemas `analyst` and `analyst_index` |
+
+Provisioning downloaded the 8 originals the manifest pins and the 9 e5 files in 41.4 s; the stack was up in
+105 s. It held the January edition only: 1279 positions; July 2026 was listed as approved and not imported.
+
+## The import (job `imp-20261202T213439Z-d1d2fd6e`)
+
+Started by the live browser test with the button «Fassung 1. Juli 2026 importieren»; 1353 s from the click to
+«erledigt».
+
+| Step | Seconds | What it did |
+|---|---|---|
+| Tarife importieren | 2.0 | the normal manifest import in a child process without an API key: 1280 records of July 2026 frozen, 0 flagged, 0 parse failures |
+| Fassungen vergleichen | 1.7 | 174 affected positions: 12 tax-point changes, 1 added (1779.00), 0 removed, 161 text only (174 changed cells; text comparison complete) |
+| Suchindex aktualisieren | 20.6 | revision 1: the commentaries of January (11 passages) and July (29), the 40 baseline passages, 39 embeddings; 6 documents listed as not indexed with the reason (workbooks, list PDFs, amendment, handbook) |
+| Briefs erstellen | 10.0 | the deterministic brief of all 174 positions in one build |
+| Kommentar abschnittsweise lesen | 1308 | 10 of 10 sections, 4 footnotes moved to their marker's section, 24 change groups, 10 model calls, 23,446 tokens |
+| Begründungen zuordnen und speichern | 0.6 | 174 briefs stored with their reason status |
+
+Per section (prompt tokens, output tokens, seconds): 1 (733, 8, 38.6), 2.1 (2160, 118, 110.9), 2.2 (1962, 48,
+82.9), 2.3 (3688, 132, 205.1), 2.4 (2882, 92, 255.4), 2.5 (3558, 113, 360.2), 2.6 (1554, 8, 77.4), 3.1 (2571, 8,
+67.5), 4.1 (2159, 92, 93.3), 4.2 (1552, 8, 15.4).
+
+**Reason statuses:** 172 documented, 2 no reason found (1762.00, whose «Oui» became «Ja», is in no section;
+1474.10, whose two changes section 2.1 explains, is a miss of the model), 0 conflicting, 0 processing errors.
+The grounding in code dropped 175 proposed links or sentences (counted per position), among them the MedBG
+correction's link to section 2.3 and sentences that name only other positions.
+
+## Repeated imports
+
+| Job | Written | Model calls |
+|---|---|---|
+| 2 `imp-20261202T215713Z-c63f20b4` (by the live test, same image) | nothing: 0 records, passages, embeddings, revisions, readings, comparisons, briefs | 0 |
+| 3 `imp-20261202T220724Z-ed512b60` (after the API code changed: the agent's seed passages, the comparison key from versions instead of file hashes) | 1 comparison with 174 briefs under the new key; 0 records, passages, embeddings, readings | 0 |
+| 4 `imp-20261202T220752Z-5dd6ffbb` | nothing | 0 |
+
+## Automatic checks (notebook section 9.4)
+
+| Check | Checked | Passed |
+|---|---|---|
+| Official tax points against the workbook cells of both editions | 26 | 26 |
+| Edition of every brief and of every anchor's document | 174 | 174 |
+| Every document a brief or reason points at, served with the manifest's SHA-256 | 6 | 6 |
+| A repeated import on unchanged files writes nothing | 1 | 1 |
+| Every reason quote found on the page it is said to stand on | 45 | 45 |
+
+## The three examples
+
+- **4700.00 Auftragstaxe**, 21.6 → 16.6 TP (from the comparison, frozen records version and hash shown):
+  documented, the section names the position (2.5, pp. 6 to 7). The reason list is too broad: besides the
+  Round Table's recommendation it lists sentences about the newborn screening; three sentences that name only
+  1368.00 were dropped by the check. Section 2.4, which states the cut of the Auftragstaxe by CHF 5, was not
+  offered for this group because it names the position by designation only.
+- **1368.00 Neugeborenen-Screening**, 59.4 → 64.4 TP: documented, section 2.5 (the application, the costs, the
+  decision of the EDI).
+- **6107.35**, no value changed; Limitationen «SR 11.11» → «SR 811.11»: documented **by content**: section 4.1,
+  p. 8, «In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das
+  Bundesgesetz ... (MedBG; SR 811.11)», a section that names no position. ADR-029's brief, which quotes only
+  sentences naming a position, had left this reason open (D1 of 2026-12-02).
+
+## The agent on the passage index, and its trace
+
+Run `ca-20261202T220815Z-c168bc83` for 6107.35 on the persisted comparison: the agent started from the passage
+holding the section-4.1 reason (`2026-07-01/p8/s4.1/1`, seeded from the persisted brief) and four passages of
+the fresh ranking, all from index revision 1; the service's follow-up search for the number used one of the two
+rounds and added nothing; the agent searched no further (0 of 1 rounds left) and answered in its first call
+(`tool_choice=auto`, `stop_reason=end_turn`), 352 s on the CPU. The answer names the corrected reference and
+cites p. 8; the check against the brief found no contradiction and reports the official change as named.
+The trace in Phoenix (root `analyst.agent_run` with `tarifhub.stop_condition`, `retrieval.initial` with the
+index revision, the follow-up `tool.search_commentary` with rounds used and left, `llm.count_tokens`,
+`llm.generate`) is in the notebook's data and below.
+
+The run before the seed fix (`ca-20261202T215758Z-a8f4735f`, same question) did not receive section 4.1 (the
+follow-up search looks for the number, which the section lacks) and wrote that no change of 6107.35 was
+documented; the check against the brief did not withhold it (a negation far from its verb, and «Tarifpunkte»
+in the sentence restricting the check to tax-point steps). The seed fix removes the cause; the gap in the check
+remains a known limitation.
+
+![Before the import: January only](../img/change-analyst-import/10-vor-import.png)
+![The import running](../img/change-analyst-import/11-import-laeuft.png)
+![The import done](../img/change-analyst-import/12-import-fertig.png)
+![Coverage and positions](../img/change-analyst-import/13-vergleich.png)
+![4700.00: a reason sentence opened in the original](../img/change-analyst-import/14-begruendung-4700.00.png)
+![1368.00: a reason sentence opened in the original](../img/change-analyst-import/14-begruendung-1368.00.png)
+![6107.35: the reason found by content](../img/change-analyst-import/15-6107.png)
+![The second import wrote nothing](../img/change-analyst-import/16-zweiter-import.png)
+![The agent's trace in Phoenix](../img/change-analyst-import/17-spur-agent-6107.png)
+![The trace's stop condition](../img/change-analyst-import/18-spur-abbruch.png)
+
+## Tests
+
+- Pilot suite (`tools/commentary_rag`): 1465 passed, 0 failed (junit: 0 skipped), among them the offline tests
+  of the section reading (footnotes from a generated PDF read by the real pdftotext, the footnote cut by the
+  token budget, grouping, grounding, candidates), of one import end to end and repeated (SQLite store and
+  index, stand-in models), and of the API's import, comparison and agent-on-index routes.
+- Console: lint, TypeScript, build, 55 unit tests, the mocked browser journey of the import (fixture captured
+  from this run).
+- Live browser test `e2e-live/change-analyst-import.live.spec.ts` against this installation: passed in
+  22.7 minutes (the click, the import, coverage of 174, the three examples with their originals, the second
+  import writing nothing).
+
+## Limits
+
+- The reading takes about 22 minutes on the CPU of the Docker VM (15 to 25 prompt tokens and 1.5 to 3 output
+  tokens per second). A demonstration starts the import ahead of the talk or shows a finished one.
+- Precision and recall of the reading are not measured against human judgements; the examples above show one
+  over-inclusive reason list and one miss.
+- One edition pair, one model. The 2027 material stays sealed; nothing of it was read.

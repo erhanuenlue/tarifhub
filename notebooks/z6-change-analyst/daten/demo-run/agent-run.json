@@ -1,0 +1,244 @@
+{
+ "run_id": "ca-20261202T220815Z-c168bc83",
+ "brief_run_id": null,
+ "created_at": "2026-12-02T22:08:15+00:00",
+ "provider": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base": "http://ollama:11434",
+  "num_ctx": 8192,
+  "schema_hint": "schema"
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei der Position 6107.35 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "status": "partial",
+ "detail": null,
+ "answer": {
+  "status": "partial",
+  "claims": [
+   {
+    "text": "Zum 1. Juli 2026 wurde in der Position 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp) der Text der Spalte Limitationen geändert, indem die Referenzierung auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe von SR 11.11 auf SR 811.11 korrigiert wurde. Diese Änderung ist dokumentiert in der Ausgabe 2026-07-01 der BAG-Commentary, Abschnitt 4.1, Seite 8.",
+    "citations": [
+     "2026-07-01/p8/s4.1/1"
+    ]
+   },
+   {
+    "text": "Die Änderung in der Position 6107.35 betrifft ausschließlich die Referenzierung im Text der Limitationen und nicht den Tarifwert oder die Bezahlung. Der Taxpunkt bleibt unverändert, wie in den verifizierten Angaben des Briefs bestätigt.",
+    "citations": []
+   },
+   {
+    "text": "Der dokumentierte Zusammenhang zwischen der Änderung in der Position 6107.35 und anderen Änderungen in der AL liegt in der Redaktionellen Anpassung der AL, die am 1. Juli 2026 in Kraft tritt. Diese Redaktionelle Anpassung umfasst insbesondere die Korrektur von Verweisen auf das Medizinalberufegesetz (MedBG), einschließlich der korrigierten Referenzierung von SR 11.11 auf SR 811.11.",
+    "citations": [
+     "2026-07-01/p8/s4.1/1"
+    ]
+   },
+   {
+    "text": "Die Gültigkeit der Änderung in der Position 6107.35 tritt am 1. Juli 2026 in Kraft, wie in allen relevanten Passagen bestätigt.",
+    "citations": [
+     "2026-07-01/p8/s4.1/1",
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p7/s2.6/1"
+    ]
+   },
+   {
+    "text": "Es gibt keine direkten Belege für eine Änderung des Tarifwerts oder der Bezahlung in der Position 6107.35. Die verifizierten Angaben des Briefs weisen darauf hin, dass der Taxpunkt unverändert bleibt, was jedoch nicht in den Passagen direkt bestätigt wird.",
+    "citations": []
+   }
+  ],
+  "missing_evidence": [
+   "Keine Passage bezieht sich explizit auf die Position 6107.35 in Bezug auf den Tarifwert oder die Bezahlung.",
+   "Keine Passage enthält eine Erläuterung des dokumentierten Zusammenhangs zwischen der Änderung in der Position 6107.35 und den Empfehlungen des Runden Tisches zur Kostendämpfung oder dem Handbuch zur AL.",
+   "Keine Passage bezieht sich auf die Anwendung der Änderung in der Position 6107.35 auf die konkrete Durchführung oder den Umgang mit chromosomalen Mikroarray-Analysen.",
+   "Keine Passage enthält eine Bestätigung, dass die Änderung in der Position 6107.35 im Rahmen der Aktualisierung des Handbuchs zur AL erfolgt ist."
+  ]
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p8/s4.1/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.1",
+   "section_title": "Diverse Änderungen",
+   "text": "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p7/s2.6/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.6",
+   "section_title": "Handbuch zur Analysenliste: Aktualisierung",
+   "text": "2.6 Handbuch zur Analysenliste: Aktualisierung Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p3/s2.1/3",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  }
+ ],
+ "searches": [],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 2578,
+   "usage": {
+    "input_tokens": 2578,
+    "output_tokens": 859,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "us_inference": false
+   },
+   "cost_usd": 0,
+   "stop_reason": "end_turn"
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 6107.35 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp): Taxpunkte unverändert; Text der Spalte Limitationen geändert: «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» → «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»; Änderungsdokument S. 28. Keine Kommentarstelle nennt diese Position. Eine Nachsuche nach «6107.35» fand keine Kommentarstelle, die sie nennt.\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.",
+  "seeded": [
+   "2026-07-01/p8/s4.1/1"
+  ],
+  "follow_ups": [
+   {
+    "position": "6107.35",
+    "query": "6107.35",
+    "outcome": "passages",
+    "returned": [
+     "2026-07-01/p3/s2.1/2",
+     "2026-07-01/p3/s2.2/1",
+     "2026-07-01/p4/s2.4/4",
+     "2026-07-01/p3/s1/1",
+     "2026-07-01/p3/s2.1/1"
+    ],
+    "added": [],
+    "record": {
+     "round": 1,
+     "outcome": "passages",
+     "method": "hybrid",
+     "editions": [
+      "2026-07-01"
+     ],
+     "window": 10,
+     "returned": [
+      {
+       "passage_id": "2026-07-01/p3/s2.1/2",
+       "rank": 1,
+       "score": 0.03125763125763126,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "2.1",
+       "text_sha256": "d117ae8d98df017f732d7bc4bf5da7c161a50d2f667126aeec5f1ec9cd42c643"
+      },
+      {
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "rank": 2,
+       "score": 0.03125763125763126,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "2.2",
+       "text_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211"
+      },
+      {
+       "passage_id": "2026-07-01/p4/s2.4/4",
+       "rank": 3,
+       "score": 0.03028233151183971,
+       "edition": "2026-07-01",
+       "page": 4,
+       "section": "2.4",
+       "text_sha256": "ae1cbf1fd576ea9b33c8c3d33534c27c8b40e5daf3e74381b245780287cfa0f4"
+      },
+      {
+       "passage_id": "2026-07-01/p3/s1/1",
+       "rank": 4,
+       "score": 0.029906956136464335,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "1",
+       "text_sha256": "d0843066acef521c9b9638e32fb8deb558f9186553c342f8a01d19ea29a2c42f"
+      },
+      {
+       "passage_id": "2026-07-01/p3/s2.1/1",
+       "rank": 5,
+       "score": 0.029827662395050816,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "2.1",
+       "text_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163"
+      }
+     ],
+     "already_supplied": [
+      "2026-07-01/p3/s2.1/3"
+     ],
+     "rounds_left": 1,
+     "passages_left": 0
+    }
+   }
+  ],
+  "agent_search_rounds": 1,
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index",
+   "revision": 1
+  },
+  "uncovered": [
+   "6107.35"
+  ]
+ },
+ "verification": {
+  "status": "consistent",
+  "withheld": [],
+  "checks": [
+   {
+    "position": "6107.35",
+    "official_change": "reported",
+    "commentary": "n/a",
+    "reason": "n/a"
+   }
+  ]
+ },
+ "cost_usd": 0,
+ "elapsed_ms": 352084,
+ "books": {
+  "ledger": "analyst-local-ledger.jsonl",
+  "limit_usd": 0
+ }
+}

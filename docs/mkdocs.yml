@@ -102,6 +102,7 @@ nav:
           - "ADR-032 · Intake parser routing, every reading checked against the workbook (proposed)": adr/032-intake-parser-routing.md
           - "ADR-033 · Local models for the Change Analyst: Qwen3-4B, pinned rendering (proposed)": adr/033-local-models.md
           - "ADR-034 · The change extractor, an experiment outside the value path (proposed)": adr/034-change-extractor.md
+          - "ADR-035 · Edition import from the browser, the commentary read by section (proposed)": adr/035-edition-import-section-reading.md
       - 10 · Quality Requirements: arc42/10-quality-requirements.md
       - 11 · Risks & Technical Debt: arc42/11-risks-technical-debt.md
       - 12 · Test Strategy: arc42/13-test-strategy.md

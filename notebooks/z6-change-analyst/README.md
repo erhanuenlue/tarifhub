@@ -11,6 +11,16 @@ with every input it reads in `daten/`. It needs no repository code, no service a
   (Phases 2 to 4), for the cost comparison.
 - `daten/phoenix-spans-*.json`: the spans read back from Phoenix's REST API, one trace per run ID.
 - `daten/live-tests/`: the reports of the live browser tests; `daten/bilder/`: their screenshots.
+- `daten/demo-run/`: a real demo run of the edition import (ADR-035) on a fresh standalone installation:
+  the editions, both import jobs (the first and its repetition on unchanged files), the persisted
+  comparison with every affected position's brief, the automatic checks against the originals (workbook
+  cells, served document hashes, each reason quote on its page), one agent answer on the passage index
+  and the Phoenix spans. Captured with `demo_export.py` (standard library only) through the console's
+  proxy, as the browser reads them:
+
+  ```bash
+  python demo_export.py --console http://127.0.0.1:3300 --phoenix http://127.0.0.1:6006 --agent 6107.35
+  ```
 
 Run records hold only public BAG material (the AL editions of 2026 and their commentaries) and the
 answers generated from it; no credential, no private case and no local path.

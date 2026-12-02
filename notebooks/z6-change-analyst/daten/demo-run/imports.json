@@ -1,0 +1,693 @@
+[
+ {
+  "job_id": "imp-20261202T220752Z-5dd6ffbb",
+  "edition": "2026-07-01",
+  "created_at": "2026-12-02T22:07:52.239577+00:00",
+  "finished_at": "2026-12-02T22:07:56.657938+00:00",
+  "status": "done",
+  "steps": [
+   {
+    "step": "tariffs",
+    "label": "Tarife importieren",
+    "status": "done",
+    "seconds": 1.9,
+    "detail": {
+     "database": [
+      {
+       "effective_date": "2026-01-01",
+       "source_version": "BAG AL 2026-01-01",
+       "path": "data/raw/bag/al/2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx",
+       "action": "already_present",
+       "already_stored": 1279
+      },
+      {
+       "effective_date": "2026-07-01",
+       "source_version": "BAG AL 2026-07-01",
+       "path": "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx",
+       "action": "already_present",
+       "already_stored": 1280
+      }
+     ],
+     "seconds": 1.4
+    },
+    "counts": {
+     "records_added": 0
+    }
+   },
+   {
+    "step": "comparison",
+    "label": "Fassungen vergleichen",
+    "status": "done",
+    "seconds": 1.8,
+    "counts": {
+     "from": "2026-01-01",
+     "to": "2026-07-01",
+     "counts": {
+      "added": 1,
+      "removed": 0,
+      "changed": 12,
+      "unchanged": 1267
+     },
+     "text_counts": {
+      "positions_compared": 1279,
+      "positions_with_text_changes": 161,
+      "positions_in_changed": 0,
+      "cells_changed": 174
+     },
+     "text_coverage": "complete",
+     "affected": 174,
+     "text_only": 161
+    }
+   },
+   {
+    "step": "index",
+    "label": "Suchindex aktualisieren",
+    "status": "done",
+    "seconds": 0.3,
+    "counts": {
+     "published": false,
+     "revision": 1,
+     "embedded": 0,
+     "documents": [
+      {
+       "action": "duplicate",
+       "edition": "2026-01-01",
+       "role": "kommentar",
+       "passages": 11
+      },
+      {
+       "action": "duplicate",
+       "edition": "2026-07-01",
+       "role": "kommentar",
+       "passages": 29
+      }
+     ],
+     "not_indexed": 6
+    }
+   },
+   {
+    "step": "briefs",
+    "label": "Briefs erstellen",
+    "status": "already_present",
+    "counts": {
+     "briefs": 0
+    },
+    "detail": "eb68f14609b2dd2fb4f20e1b38e1f6be2753d97dd348296b6ed9df8a2d6a98d0"
+   },
+   {
+    "step": "reading",
+    "label": "Kommentar abschnittsweise lesen",
+    "status": "done",
+    "seconds": 0.1,
+    "counts": {
+     "sections": 10,
+     "cache_hits": 10,
+     "model_calls": 0,
+     "failed": [],
+     "footnotes": 4,
+     "groups": 24
+    },
+    "detail": []
+   },
+   {
+    "step": "reasons",
+    "label": "Begründungen zuordnen und speichern",
+    "status": "already_present",
+    "counts": {
+     "briefs_written": 0
+    }
+   }
+  ],
+  "report": {
+   "job_id": "imp-20261202T220752Z-5dd6ffbb",
+   "edition": "2026-07-01",
+   "before": {
+    "records": 2559,
+    "index": {
+     "document": 2,
+     "passage": 40,
+     "embedding": 39,
+     "revision": 1
+    },
+    "store": {
+     "import_job": 4,
+     "section_reading": 10,
+     "model_call": 10,
+     "comparison": 2,
+     "position_brief": 348
+    }
+   },
+   "comparison_key": "eb68f14609b2dd2fb4f20e1b38e1f6be2753d97dd348296b6ed9df8a2d6a98d0",
+   "after": {
+    "records": 2559,
+    "index": {
+     "document": 2,
+     "passage": 40,
+     "embedding": 39,
+     "revision": 1
+    },
+    "store": {
+     "import_job": 4,
+     "section_reading": 10,
+     "model_call": 10,
+     "comparison": 2,
+     "position_brief": 348
+    }
+   },
+   "added": {
+    "records": 0,
+    "index_document": 0,
+    "index_passage": 0,
+    "index_embedding": 0,
+    "index_revision": 0,
+    "store_import_job": 0,
+    "store_section_reading": 0,
+    "store_model_call": 0,
+    "store_comparison": 0,
+    "store_position_brief": 0
+   },
+   "model_calls": 0
+  }
+ },
+ {
+  "job_id": "imp-20261202T220724Z-ed512b60",
+  "edition": "2026-07-01",
+  "created_at": "2026-12-02T22:07:24.292843+00:00",
+  "finished_at": "2026-12-02T22:07:46.547567+00:00",
+  "status": "done",
+  "steps": [
+   {
+    "step": "tariffs",
+    "label": "Tarife importieren",
+    "status": "done",
+    "seconds": 2.0,
+    "detail": {
+     "database": [
+      {
+       "effective_date": "2026-01-01",
+       "source_version": "BAG AL 2026-01-01",
+       "path": "data/raw/bag/al/2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx",
+       "action": "already_present",
+       "already_stored": 1279
+      },
+      {
+       "effective_date": "2026-07-01",
+       "source_version": "BAG AL 2026-07-01",
+       "path": "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx",
+       "action": "already_present",
+       "already_stored": 1280
+      }
+     ],
+     "seconds": 1.4
+    },
+    "counts": {
+     "records_added": 0
+    }
+   },
+   {
+    "step": "comparison",
+    "label": "Fassungen vergleichen",
+    "status": "done",
+    "seconds": 1.8,
+    "counts": {
+     "from": "2026-01-01",
+     "to": "2026-07-01",
+     "counts": {
+      "added": 1,
+      "removed": 0,
+      "changed": 12,
+      "unchanged": 1267
+     },
+     "text_counts": {
+      "positions_compared": 1279,
+      "positions_with_text_changes": 161,
+      "positions_in_changed": 0,
+      "cells_changed": 174
+     },
+     "text_coverage": "complete",
+     "affected": 174,
+     "text_only": 161
+    }
+   },
+   {
+    "step": "index",
+    "label": "Suchindex aktualisieren",
+    "status": "done",
+    "seconds": 0.3,
+    "counts": {
+     "published": false,
+     "revision": 1,
+     "embedded": 0,
+     "documents": [
+      {
+       "action": "duplicate",
+       "edition": "2026-01-01",
+       "role": "kommentar",
+       "passages": 11
+      },
+      {
+       "action": "duplicate",
+       "edition": "2026-07-01",
+       "role": "kommentar",
+       "passages": 29
+      }
+     ],
+     "not_indexed": 6
+    }
+   },
+   {
+    "step": "briefs",
+    "label": "Briefs erstellen",
+    "status": "done",
+    "counts": {
+     "positions": 174
+    },
+    "seconds": 9.3
+   },
+   {
+    "step": "reading",
+    "label": "Kommentar abschnittsweise lesen",
+    "status": "done",
+    "seconds": 0.1,
+    "counts": {
+     "sections": 10,
+     "cache_hits": 10,
+     "model_calls": 0,
+     "failed": [],
+     "footnotes": 4,
+     "groups": 24
+    },
+    "detail": []
+   },
+   {
+    "step": "reasons",
+    "label": "Begründungen zuordnen und speichern",
+    "status": "done",
+    "seconds": 0.2,
+    "counts": {
+     "briefs_written": 174,
+     "documented": 172,
+     "not_found": 2
+    }
+   }
+  ],
+  "report": {
+   "job_id": "imp-20261202T220724Z-ed512b60",
+   "edition": "2026-07-01",
+   "before": {
+    "records": 2559,
+    "index": {
+     "document": 2,
+     "passage": 40,
+     "embedding": 39,
+     "revision": 1
+    },
+    "store": {
+     "import_job": 3,
+     "section_reading": 10,
+     "model_call": 10,
+     "comparison": 1,
+     "position_brief": 174
+    }
+   },
+   "comparison_key": "eb68f14609b2dd2fb4f20e1b38e1f6be2753d97dd348296b6ed9df8a2d6a98d0",
+   "after": {
+    "records": 2559,
+    "index": {
+     "document": 2,
+     "passage": 40,
+     "embedding": 39,
+     "revision": 1
+    },
+    "store": {
+     "import_job": 3,
+     "section_reading": 10,
+     "model_call": 10,
+     "comparison": 2,
+     "position_brief": 348
+    }
+   },
+   "added": {
+    "records": 0,
+    "index_document": 0,
+    "index_passage": 0,
+    "index_embedding": 0,
+    "index_revision": 0,
+    "store_import_job": 0,
+    "store_section_reading": 0,
+    "store_model_call": 0,
+    "store_comparison": 1,
+    "store_position_brief": 174
+   },
+   "model_calls": 0
+  }
+ },
+ {
+  "job_id": "imp-20261202T215713Z-c63f20b4",
+  "edition": "2026-07-01",
+  "created_at": "2026-12-02T21:57:13.851465+00:00",
+  "finished_at": "2026-12-02T21:57:22.032316+00:00",
+  "status": "done",
+  "steps": [
+   {
+    "step": "tariffs",
+    "label": "Tarife importieren",
+    "status": "done",
+    "seconds": 2.1,
+    "detail": {
+     "database": [
+      {
+       "effective_date": "2026-01-01",
+       "source_version": "BAG AL 2026-01-01",
+       "path": "data/raw/bag/al/2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx",
+       "action": "already_present",
+       "already_stored": 1279
+      },
+      {
+       "effective_date": "2026-07-01",
+       "source_version": "BAG AL 2026-07-01",
+       "path": "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx",
+       "action": "already_present",
+       "already_stored": 1280
+      }
+     ],
+     "seconds": 1.5
+    },
+    "counts": {
+     "records_added": 0
+    }
+   },
+   {
+    "step": "comparison",
+    "label": "Fassungen vergleichen",
+    "status": "done",
+    "seconds": 5.0,
+    "counts": {
+     "from": "2026-01-01",
+     "to": "2026-07-01",
+     "counts": {
+      "added": 1,
+      "removed": 0,
+      "changed": 12,
+      "unchanged": 1267
+     },
+     "text_counts": {
+      "positions_compared": 1279,
+      "positions_with_text_changes": 161,
+      "positions_in_changed": 0,
+      "cells_changed": 174
+     },
+     "text_coverage": "complete",
+     "affected": 174,
+     "text_only": 161
+    }
+   },
+   {
+    "step": "index",
+    "label": "Suchindex aktualisieren",
+    "status": "done",
+    "seconds": 0.6,
+    "counts": {
+     "published": false,
+     "revision": 1,
+     "embedded": 0,
+     "documents": [
+      {
+       "action": "duplicate",
+       "edition": "2026-01-01",
+       "role": "kommentar",
+       "passages": 11
+      },
+      {
+       "action": "duplicate",
+       "edition": "2026-07-01",
+       "role": "kommentar",
+       "passages": 29
+      }
+     ],
+     "not_indexed": 6
+    }
+   },
+   {
+    "step": "briefs",
+    "label": "Briefs erstellen",
+    "status": "already_present",
+    "counts": {
+     "briefs": 0
+    },
+    "detail": "265aae144dc189fc4c045592018e15910839ce41a1553faeea48dd7eeb50f1fb"
+   },
+   {
+    "step": "reading",
+    "label": "Kommentar abschnittsweise lesen",
+    "status": "done",
+    "seconds": 0.2,
+    "counts": {
+     "sections": 10,
+     "cache_hits": 10,
+     "model_calls": 0,
+     "failed": [],
+     "footnotes": 4,
+     "groups": 24
+    },
+    "detail": []
+   },
+   {
+    "step": "reasons",
+    "label": "Begründungen zuordnen und speichern",
+    "status": "already_present",
+    "counts": {
+     "briefs_written": 0
+    }
+   }
+  ],
+  "report": {
+   "job_id": "imp-20261202T215713Z-c63f20b4",
+   "edition": "2026-07-01",
+   "before": {
+    "records": 2559,
+    "index": {
+     "document": 2,
+     "passage": 40,
+     "embedding": 39,
+     "revision": 1
+    },
+    "store": {
+     "import_job": 2,
+     "section_reading": 10,
+     "model_call": 10,
+     "comparison": 1,
+     "position_brief": 174
+    }
+   },
+   "comparison_key": "265aae144dc189fc4c045592018e15910839ce41a1553faeea48dd7eeb50f1fb",
+   "after": {
+    "records": 2559,
+    "index": {
+     "document": 2,
+     "passage": 40,
+     "embedding": 39,
+     "revision": 1
+    },
+    "store": {
+     "import_job": 2,
+     "section_reading": 10,
+     "model_call": 10,
+     "comparison": 1,
+     "position_brief": 174
+    }
+   },
+   "added": {
+    "records": 0,
+    "index_document": 0,
+    "index_passage": 0,
+    "index_embedding": 0,
+    "index_revision": 0,
+    "store_import_job": 0,
+    "store_section_reading": 0,
+    "store_model_call": 0,
+    "store_comparison": 0,
+    "store_position_brief": 0
+   },
+   "model_calls": 0
+  }
+ },
+ {
+  "job_id": "imp-20261202T213439Z-d1d2fd6e",
+  "edition": "2026-07-01",
+  "created_at": "2026-12-02T21:34:39.223562+00:00",
+  "finished_at": "2026-12-02T21:57:09.675270+00:00",
+  "status": "done",
+  "steps": [
+   {
+    "step": "tariffs",
+    "label": "Tarife importieren",
+    "status": "done",
+    "seconds": 2.0,
+    "detail": {
+     "database": [
+      {
+       "effective_date": "2026-01-01",
+       "source_version": "BAG AL 2026-01-01",
+       "path": "data/raw/bag/al/2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx",
+       "action": "already_present",
+       "already_stored": 1279
+      },
+      {
+       "effective_date": "2026-07-01",
+       "source_version": "BAG AL 2026-07-01",
+       "path": "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx",
+       "action": "imported",
+       "already_stored": 0,
+       "processed": 1280,
+       "frozen": 1280,
+       "skipped_existing": 0,
+       "flagged_for_review": 0,
+       "parse_failures": 0
+      }
+     ],
+     "seconds": 1.5
+    },
+    "counts": {
+     "records_added": 1280
+    }
+   },
+   {
+    "step": "comparison",
+    "label": "Fassungen vergleichen",
+    "status": "done",
+    "seconds": 1.7,
+    "counts": {
+     "from": "2026-01-01",
+     "to": "2026-07-01",
+     "counts": {
+      "added": 1,
+      "removed": 0,
+      "changed": 12,
+      "unchanged": 1267
+     },
+     "text_counts": {
+      "positions_compared": 1279,
+      "positions_with_text_changes": 161,
+      "positions_in_changed": 0,
+      "cells_changed": 174
+     },
+     "text_coverage": "complete",
+     "affected": 174,
+     "text_only": 161
+    }
+   },
+   {
+    "step": "index",
+    "label": "Suchindex aktualisieren",
+    "status": "done",
+    "seconds": 20.6,
+    "counts": {
+     "published": true,
+     "revision": 1,
+     "embedded": 39,
+     "documents": [
+      {
+       "action": "added",
+       "edition": "2026-01-01",
+       "role": "kommentar",
+       "passages": 11
+      },
+      {
+       "action": "added",
+       "edition": "2026-07-01",
+       "role": "kommentar",
+       "passages": 29
+      }
+     ],
+     "not_indexed": 6
+    }
+   },
+   {
+    "step": "briefs",
+    "label": "Briefs erstellen",
+    "status": "done",
+    "counts": {
+     "positions": 174
+    },
+    "seconds": 10.0
+   },
+   {
+    "step": "reading",
+    "label": "Kommentar abschnittsweise lesen",
+    "status": "done",
+    "counts": {
+     "sections": 10,
+     "cache_hits": 0,
+     "model_calls": 10,
+     "failed": [],
+     "footnotes": 4,
+     "groups": 24
+    },
+    "seconds": 1308.0,
+    "detail": []
+   },
+   {
+    "step": "reasons",
+    "label": "Begründungen zuordnen und speichern",
+    "status": "done",
+    "seconds": 0.6,
+    "counts": {
+     "briefs_written": 174,
+     "documented": 172,
+     "not_found": 2
+    }
+   }
+  ],
+  "report": {
+   "job_id": "imp-20261202T213439Z-d1d2fd6e",
+   "edition": "2026-07-01",
+   "before": {
+    "records": 1279,
+    "index": {
+     "document": 0,
+     "passage": 0,
+     "embedding": 0,
+     "revision": 0
+    },
+    "store": {
+     "import_job": 1,
+     "section_reading": 0,
+     "model_call": 0,
+     "comparison": 0,
+     "position_brief": 0
+    }
+   },
+   "comparison_key": "265aae144dc189fc4c045592018e15910839ce41a1553faeea48dd7eeb50f1fb",
+   "after": {
+    "records": 2559,
+    "index": {
+     "document": 2,
+     "passage": 40,
+     "embedding": 39,
+     "revision": 1
+    },
+    "store": {
+     "import_job": 1,
+     "section_reading": 10,
+     "model_call": 10,
+     "comparison": 1,
+     "position_brief": 174
+    }
+   },
+   "added": {
+    "records": 1280,
+    "index_document": 2,
+    "index_passage": 40,
+    "index_embedding": 39,
+    "index_revision": 1,
+    "store_import_job": 0,
+    "store_section_reading": 10,
+    "store_model_call": 10,
+    "store_comparison": 1,
+    "store_position_brief": 174
+   },
+   "model_calls": 10
+  }
+ }
+]
