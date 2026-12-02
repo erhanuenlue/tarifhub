@@ -1651,6 +1651,8 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.110" },
     { name = "httpx", marker = "extra == 'dev'", specifier = ">=0.27" },
     { name = "openpyxl", specifier = ">=3.1" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'trace'", specifier = ">=1.25" },
+    { name = "opentelemetry-sdk", marker = "extra == 'trace'", specifier = ">=1.25" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.1" },
     { name = "pydantic", specifier = ">=2.6" },
     { name = "pydantic-settings", specifier = ">=2.2" },
@@ -1662,7 +1664,7 @@ requires-dist = [
     { name = "tarifhub-ingest", extras = ["e5"], marker = "extra == 'ai'" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.29" },
 ]
-provides-extras = ["ai", "e5", "dev"]
+provides-extras = ["ai", "trace", "e5", "dev"]
 
 [[package]]
 name = "tarifhub-serving"
