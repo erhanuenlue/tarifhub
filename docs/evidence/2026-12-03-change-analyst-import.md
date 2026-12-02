@@ -44,7 +44,9 @@ Per section (prompt tokens, output tokens, seconds): 1 (733, 8, 38.6), 2.1 (2160
 67.5), 4.1 (2159, 92, 93.3), 4.2 (1552, 8, 15.4).
 
 **Reason statuses:** 172 documented, 2 no reason found (1762.00, whose «Oui» became «Ja», is in no section;
-1474.10, whose two changes section 2.1 explains, is a miss of the model), 0 conflicting, 0 processing errors.
+1474.10, whose Kumulierbarkeit change the model did link to section 2.1, S11, but the grounding in code
+dropped: the edit's distinctive words are position numbers only, and the sentence names the new position
+1779.00 as «Sie»; a limit of the check, not of the model), 0 conflicting, 0 processing errors.
 The grounding in code dropped 175 proposed links or sentences (counted per position), among them the MedBG
 correction's link to section 2.3 and sentences that name only other positions.
 
@@ -134,5 +136,10 @@ remains a known limitation.
 - The reading takes about 22 minutes on the CPU of the Docker VM (15 to 25 prompt tokens and 1.5 to 3 output
   tokens per second). A demonstration starts the import ahead of the talk or shows a finished one.
 - Precision and recall of the reading are not measured against human judgements; the examples above show one
-  over-inclusive reason list and one miss.
+  over-inclusive reason list (4700.00) and one correct link the grounding dropped (1474.10). Follow-ups: offer
+  a group to a section that names its designation (4700.00 «Auftragstaxe» in section 2.4), accept a sentence
+  naming the group's own position when the edit's words are numbers (1474.10), and raise `BRIEF_VERSION` so a
+  re-import rebuilds the briefs.
+- After this run the Docker VM was raised from 8 to 16 GB (Erhan's decision of 2026-12-02); the measurements
+  above are on 8 GB.
 - One edition pair, one model. The 2027 material stays sealed; nothing of it was read.

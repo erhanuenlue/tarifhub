@@ -437,7 +437,7 @@ class _Serialized:
 app = FastAPI(
     title="TarifHub Change Analyst API",
     version=API_VERSION,
-    summary="Read-only change briefs over the BAG Analysenliste, with drill-down to the originals.",
+    summary="Change briefs over the BAG Analysenliste with drill-down to the originals, and the edition import.",
 )
 
 
