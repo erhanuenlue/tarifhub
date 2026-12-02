@@ -1,0 +1,286 @@
+"""A local provider for the bounded agent: Ollama behind the Anthropic Messages contract the
+agent loop speaks (ADR-030, proposed; the model choice of the feasibility study, Qwen3-4B).
+
+The agent loop (``evidence_agent.run_case``) talks to an ``anthropic.Anthropic``
+client and reads the raw JSON of two calls: ``/v1/messages/count_tokens`` and ``/v1/messages``.
+``OllamaTransport`` is the HTTP transport of such a client: it answers those two paths from
+Ollama's native ``/api/chat``, so the loop, its bounds, its books and its answer checks run unchanged.
+Ollama's own Anthropic endpoint was probed on 2026-12-02 and is not enough: it has no token
+count (404) and ignores the answer schema.
+
+The translation, exactly:
+
+* **Count.** The request is sent with ``num_predict: 0``; Ollama's ``prompt_eval_count`` is the prompt
+  in the model's own tokens, chat template and tools included. A prompt that does not fit the
+  context window (``num_ctx``) is refused (HTTP 400), never truncated silently.
+* **Messages.** The system prompt, user text, the assistant's text and ``tool_use`` blocks (as
+  ``tool_calls``) and each ``tool_result`` (as a ``tool`` message) keep their order.
+* **Tools.** Offered as functions while ``tool_choice`` is not ``none``. With ``none`` no tool is sent
+  and the request's answer schema (``output_config.format``) becomes Ollama's ``format``, which
+  constrains decoding. While a tool is offered the schema cannot constrain decoding, so it is
+  added to the system prompt as one sentence (the only addition to the agent's prompt; off with
+  ``schema_hint=False``).
+* **Decoding.** Temperature 0 and a fixed seed; ``max_tokens`` becomes ``num_predict``, capped at
+  ``max_output``. The agent's ``thinking`` and ``effort`` settings have no Ollama counterpart and are
+  not sent.
+* **Response.** Ollama's message becomes one Anthropic message with the requested model's name:
+  text, or one ``tool_use`` block per tool call (several are passed on, and the loop refuses
+  them); ``stop_reason`` is ``tool_use``, ``max_tokens`` (Ollama's ``length``) or ``end_turn``;
+  usage is Ollama's prompt and output token counts, priced at zero by the product books.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from typing import Any
+
+import httpx
+
+DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
+NUM_CTX = (
+    16_384  # Qwen3-4B fits far more; 16k keeps the KV cache near 2.4 GB on a laptop
+)
+MAX_OUTPUT = (
+    2_048  # an answer of D1 took 551 tokens; prompt and output must fit num_ctx
+)
+SEED = 0
+
+
+def _error(status: int, kind: str, message: str) -> httpx.Response:
+    """An error in the shape the Anthropic SDK reads."""
+    body = {"type": "error", "error": {"type": kind, "message": message}}
+    return httpx.Response(status, json=body)
+
+
+def _text(content: Any) -> str:
+    """The text of a content field: a string, or the text blocks of a list."""
+    if isinstance(content, str):
+        return content
+    return "".join(b.get("text", "") for b in content or [] if isinstance(b, dict))
+
+
+def to_ollama(
+    body: dict,
+    *,
+    num_ctx: int = NUM_CTX,
+    max_output: int = MAX_OUTPUT,
+    schema_hint: bool = True,
+) -> dict:
+    """The Ollama /api/chat request for one Anthropic Messages request."""
+    choice = (body.get("tool_choice") or {}).get("type")
+    offered = bool(body.get("tools")) and choice != "none"
+    schema = ((body.get("output_config") or {}).get("format") or {}).get("schema")
+    system = body.get("system") or ""
+    if isinstance(system, list):
+        system = _text(system)
+    if offered and schema is not None and schema_hint:
+        system += (
+            "\n\nWenn du antwortest statt zu suchen, antworte nur mit einem JSON-Objekt nach diesem "
+            "Schema: " + json.dumps(schema, ensure_ascii=False)
+        )
+    messages: list[dict] = [{"role": "system", "content": system}] if system else []
+    for message in body.get("messages", []):
+        content = message.get("content")
+        if message.get("role") == "assistant":
+            blocks = (
+                content
+                if isinstance(content, list)
+                else [{"type": "text", "text": content}]
+            )
+            calls = [
+                {"function": {"name": b["name"], "arguments": b.get("input") or {}}}
+                for b in blocks
+                if b.get("type") == "tool_use"
+            ]
+            out = {
+                "role": "assistant",
+                "content": _text([b for b in blocks if b.get("type") == "text"]),
+            }
+            if calls:
+                out["tool_calls"] = calls
+            messages.append(out)
+            continue
+        if isinstance(content, str):
+            messages.append({"role": "user", "content": content})
+            continue
+        text = [b for b in content or [] if b.get("type") == "text"]
+        for block in content or []:
+            if block.get("type") == "tool_result":
+                messages.append(
+                    {"role": "tool", "content": _text(block.get("content"))}
+                )
+        if text:
+            messages.append({"role": "user", "content": _text(text)})
+    request: dict = {
+        "model": body["model"],
+        "messages": messages,
+        "stream": False,
+        "options": {
+            "temperature": 0,
+            "seed": SEED,
+            "num_ctx": num_ctx,
+            "num_predict": min(int(body.get("max_tokens") or max_output), max_output),
+        },
+    }
+    if offered:
+        request["tools"] = [
+            {
+                "type": "function",
+                "function": {
+                    "name": t["name"],
+                    "description": t.get("description", ""),
+                    "parameters": t.get("input_schema", {"type": "object"}),
+                },
+            }
+            for t in body["tools"]
+        ]
+    elif schema is not None:
+        request["format"] = schema
+    return request
+
+
+def from_ollama(model: str, data: dict) -> dict:
+    """The Anthropic message for one Ollama /api/chat response."""
+    message = data.get("message") or {}
+    calls = message.get("tool_calls") or []
+    content: list[dict] = []
+    if message.get("content") and not calls:
+        content.append({"type": "text", "text": message["content"]})
+    for n, call in enumerate(calls):
+        function = call.get("function") or {}
+        arguments = function.get("arguments")
+        if isinstance(arguments, str):
+            try:
+                arguments = json.loads(arguments)
+            except ValueError:
+                arguments = {"_unparsed": arguments}
+        seed = json.dumps(
+            [n, function.get("name"), arguments], sort_keys=True, ensure_ascii=False
+        )
+        content.append(
+            {
+                "type": "tool_use",
+                "id": "toolu_local_" + hashlib.sha256(seed.encode()).hexdigest()[:20],
+                "name": function.get("name"),
+                "input": arguments if isinstance(arguments, dict) else {},
+            }
+        )
+    stop = (
+        "tool_use"
+        if calls
+        else "max_tokens"
+        if data.get("done_reason") == "length"
+        else "end_turn"
+    )
+    digest = hashlib.sha256(
+        json.dumps(content, sort_keys=True, ensure_ascii=False).encode()
+    )
+    return {
+        "id": "msg_local_" + digest.hexdigest()[:24],
+        "type": "message",
+        "role": "assistant",
+        "model": model,
+        "content": content,
+        "stop_reason": stop,
+        "stop_sequence": None,
+        "usage": {
+            "input_tokens": int(data.get("prompt_eval_count") or 0),
+            "output_tokens": int(data.get("eval_count") or 0),
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+        },
+    }
+
+
+class OllamaTransport(httpx.BaseTransport):
+    """The transport of an Anthropic client whose model runs in Ollama at ``ollama_url``."""
+
+    def __init__(  # noqa: PLR0913 - keyword-only settings of one transport
+        self,
+        ollama_url: str,
+        *,
+        num_ctx: int = NUM_CTX,
+        max_output: int = MAX_OUTPUT,
+        timeout_s: float = 900.0,
+        upstream: httpx.BaseTransport | None = None,
+        schema_hint: bool = True,
+    ) -> None:
+        self._client = httpx.Client(
+            base_url=ollama_url.rstrip("/"), timeout=timeout_s, transport=upstream
+        )
+        self._num_ctx, self._max_output, self._hint = num_ctx, max_output, schema_hint
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        """Answer /v1/messages/count_tokens and /v1/messages from Ollama's /api/chat."""
+        try:
+            body = json.loads(request.content or b"{}")
+        except ValueError:
+            return _error(400, "invalid_request_error", "the request is not JSON")
+        path = request.url.path
+        if path.endswith("/v1/messages/count_tokens"):
+            return self._count(body)
+        if path.endswith("/v1/messages"):
+            return self._create(body)
+        return _error(404, "not_found_error", f"the local provider has no {path}")
+
+    def _chat(self, payload: dict) -> httpx.Response:
+        return self._client.post("/api/chat", json=payload)
+
+    def _count(self, body: dict) -> httpx.Response:
+        payload = to_ollama({**body, "max_tokens": 1}, num_ctx=self._num_ctx)
+        payload["options"]["num_predict"] = 0
+        answer = self._chat(payload)
+        if answer.status_code != 200:
+            return _error(answer.status_code, "api_error", answer.text[:300])
+        counted = int(answer.json().get("prompt_eval_count") or 0)
+        if counted + 1 >= self._num_ctx:
+            return _error(
+                400,
+                "invalid_request_error",
+                f"the prompt does not fit num_ctx {self._num_ctx}",
+            )
+        return httpx.Response(200, json={"input_tokens": counted})
+
+    def _create(self, body: dict) -> httpx.Response:
+        payload = to_ollama(
+            body,
+            num_ctx=self._num_ctx,
+            max_output=self._max_output,
+            schema_hint=self._hint,
+        )
+        answer = self._chat(payload)
+        if answer.status_code != 200:
+            return _error(answer.status_code, "api_error", answer.text[:300])
+        data = answer.json()
+        if (
+            int(data.get("prompt_eval_count") or 0) + payload["options"]["num_predict"]
+            > self._num_ctx
+        ):
+            return _error(
+                400,
+                "invalid_request_error",
+                f"the prompt and output exceed num_ctx {self._num_ctx}",
+            )
+        return httpx.Response(200, json=from_ollama(body["model"], data))
+
+    def close(self) -> None:
+        """Close the connection pool to Ollama."""
+        self._client.close()
+
+
+def client(ollama_url: str, *, timeout_s: float = 900.0, wrap=None, **options):
+    """An Anthropic client whose calls the local model in Ollama answers (no key, no cost).
+    ``wrap`` may wrap the transport (the API's tracing does)."""
+    import anthropic  # noqa: PLC0415 - the ai extra
+
+    transport = OllamaTransport(ollama_url, timeout_s=timeout_s, **options)
+    if wrap is not None:
+        transport = wrap(transport)
+    return anthropic.Anthropic(
+        api_key="local-no-key",
+        base_url="http://local-provider",
+        max_retries=0,
+        timeout=timeout_s,
+        http_client=httpx.Client(transport=transport, timeout=timeout_s),
+    )

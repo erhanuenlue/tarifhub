@@ -1,0 +1,174 @@
+"""Traces of the Change Analyst API (ADR-030, proposed): one span tree per run, named by its run ID.
+
+A brief and an agent answer each get a root span carrying ``tarifhub.run_id``, the same ID the
+console shows and the run record and the notebook use; under it the phases of the run (the brief's
+build, anchors and frozen records; the agent's initial ranking, every token count, generation call
+and search). Spans follow the OpenInference kinds Phoenix displays (CHAIN, AGENT, RETRIEVER, LLM,
+TOOL). Token counts are recorded as ``tarifhub.tokens.*``, never as a cost: the books are the
+spending record, joined to a trace by the run ID.
+
+Tracing is off unless ``OTEL_EXPORTER_OTLP_ENDPOINT`` is set and the ingestion ``trace`` extra is
+installed; then spans go over OTLP/HTTP to that endpoint (a local Phoenix in this project). Off, every
+helper here is a no-op and nothing is imported.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import json
+import os
+import time
+from collections.abc import Callable, Iterator
+from typing import Any
+
+import httpx
+
+PROJECT = "tarifhub-change-analyst"
+_TRACER: Any = None
+_READY = False
+
+
+def tracer():
+    """The tracer, built once from the environment; None when tracing is off."""
+    global _TRACER, _READY
+    if _READY:
+        return _TRACER
+    _READY = True
+    endpoint = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT")
+    if not endpoint:
+        return None
+    try:
+        from opentelemetry.exporter.otlp.proto.http.trace_exporter import (  # noqa: PLC0415
+            OTLPSpanExporter,
+        )
+        from opentelemetry.sdk.resources import Resource  # noqa: PLC0415
+        from opentelemetry.sdk.trace import TracerProvider  # noqa: PLC0415
+        from opentelemetry.sdk.trace.export import BatchSpanProcessor  # noqa: PLC0415
+    except ImportError:
+        return None
+    provider = TracerProvider(
+        resource=Resource.create(
+            {
+                "service.name": "tarifhub-change-analyst",
+                "openinference.project.name": PROJECT,
+            }
+        )
+    )
+    provider.add_span_processor(
+        BatchSpanProcessor(
+            OTLPSpanExporter(endpoint=endpoint.rstrip("/") + "/v1/traces")
+        )
+    )
+    _TRACER = provider.get_tracer("tarifhub.analyst")
+    return _TRACER
+
+
+def _value(value: Any) -> Any:
+    if isinstance(value, str | bool | int | float):
+        return value
+    return json.dumps(value, ensure_ascii=False, default=str)
+
+
+@contextlib.contextmanager
+def span(name: str, kind: str, **attributes: Any) -> Iterator[Any]:
+    """One span of ``kind`` with ``attributes`` (None values left out); a no-op when off."""
+    active = tracer()
+    if active is None:
+        yield None
+        return
+    with active.start_as_current_span(name) as current:
+        current.set_attribute("openinference.span.kind", kind)
+        for key, value in attributes.items():
+            if value is not None:
+                current.set_attribute(key, _value(value))
+        yield current
+
+
+def annotate(current: Any, **attributes: Any) -> None:
+    """Add attributes to a span the caller holds (nothing when tracing is off)."""
+    if current is None:
+        return
+    for key, value in attributes.items():
+        if value is not None:
+            current.set_attribute(key, _value(value))
+
+
+class TracingTransport(httpx.BaseTransport):
+    """An HTTP transport that puts an LLM span around every provider call of the agent: the token
+    count and each generation call, with the model, token counts and stop reason the response
+    reports (no prompt or answer text: the run record holds those)."""
+
+    def __init__(self, inner: httpx.BaseTransport) -> None:
+        self._inner = inner
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        """Forward the request inside its span; read the response's usage into it."""
+        counting = request.url.path.endswith("/count_tokens")
+        try:
+            sent = json.loads(request.content or b"{}")
+        except ValueError:
+            sent = {}
+        name = "llm.count_tokens" if counting else "llm.generate"
+        with span(
+            name,
+            "LLM",
+            **{
+                "tarifhub.model": sent.get("model"),
+                "tarifhub.tool_choice": (sent.get("tool_choice") or {}).get("type"),
+                "tarifhub.messages": len(sent.get("messages") or []),
+            },
+        ) as current:
+            started = time.perf_counter()
+            response = self._inner.handle_request(request)
+            response.read()
+            annotate(
+                current,
+                **{
+                    "http.status_code": response.status_code,
+                    "tarifhub.elapsed_ms": round(
+                        (time.perf_counter() - started) * 1000
+                    ),
+                },
+            )
+            with contextlib.suppress(ValueError):
+                data = response.json()
+                usage = data.get("usage") or {}
+                annotate(
+                    current,
+                    **{
+                        "tarifhub.tokens.input": data.get("input_tokens")
+                        or usage.get("input_tokens"),
+                        "tarifhub.tokens.output": usage.get("output_tokens"),
+                        "tarifhub.stop_reason": data.get("stop_reason"),
+                    },
+                )
+            return response
+
+
+@contextlib.contextmanager
+def searches(module: Any) -> Iterator[None]:
+    """Put a TOOL span around each call of ``module.search_commentary`` while the block runs."""
+    if tracer() is None:
+        yield
+        return
+    original: Callable = module.search_commentary
+
+    def traced(arguments, state, **options):
+        with span(
+            "tool.search_commentary", "TOOL", **{"input.value": arguments}
+        ) as current:
+            result = original(arguments, state, **options)
+            annotate(
+                current,
+                **{
+                    "tarifhub.search.error": result.is_error,
+                    "tarifhub.search.supplied": len(result.state.supplied),
+                },
+            )
+            return result
+
+    module.search_commentary = traced
+    try:
+        yield
+    finally:
+        module.search_commentary = original

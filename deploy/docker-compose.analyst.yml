@@ -1,0 +1,142 @@
+# Standalone TarifHub Change Analyst (ADR-030, proposed): the browser journey of UC1 without the
+# rest of the platform and without any file from a developer's home directory.
+#
+#   docker compose -f deploy/docker-compose.analyst.yml up --build      # first start: provisions
+#   open http://127.0.0.1:3300/change-analyst
+#   docker compose -f deploy/docker-compose.analyst.yml down -v         # remove, volumes included
+#
+# First start: analyst-provision downloads the public BAG originals the manifest pins (by URL and
+# SHA-256, nothing else), imports the editions into SQLite and fetches the pinned e5 revision,
+# all into the volumes; then the API and the console start. A later start provisions nothing and
+# needs no network (provisioning runs with --offline when ANALYST_OFFLINE=1). The API sits on an
+# internal network with no route out: every page and value it serves comes from the volumes.
+#
+# No credential is needed: no database password (SQLite in a volume), no API key (the agent's
+# answers come from a local model in the ollama service; the Claude route is not configured here). Ports bind to 127.0.0.1 only (Docker Engine 28 or later; see docker-compose.yml).
+name: tarifhub-analyst
+
+x-analyst-image: &analyst-image
+  image: tarifhub-analyst:local
+  build:
+    context: ..
+    dockerfile: deploy/analyst/Dockerfile
+
+x-ollama-image: &ollama-image
+  # The image the feasibility study measured (CPU only inside Docker on macOS), pinned by digest.
+  image: ollama/ollama:0.40.10@sha256:4c5b27871a3239a717048f9b93057680a51b60c8119a7016aebb57f938e25e35
+
+services:
+  analyst-provision:
+    <<: *analyst-image
+    command:
+      - sh
+      - -c
+      - exec python /app/tools/commentary_rag/analyst_provision.py $${ANALYST_OFFLINE:+--offline}
+    environment:
+      ANALYST_OFFLINE: ${ANALYST_OFFLINE:-}
+    volumes:
+      - analyst-data:/data
+      - analyst-originals:/app/data/raw
+    networks: [online]
+    restart: "no"
+
+  # Local inference for the bounded agent (ADR-030): the model chosen in the feasibility study,
+  # pulled once into a volume and checked against its pinned blob, then served without network.
+  ollama-provision:
+    <<: *ollama-image
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        ollama serve >/tmp/serve.log 2>&1 &
+        for i in $$(seq 1 60); do ollama list >/dev/null 2>&1 && break; sleep 1; done
+        if [ -z "$$ANALYST_OFFLINE" ]; then ollama pull "$$MODEL"; fi
+        blob=/root/.ollama/models/blobs/sha256-$$PINNED
+        [ -f "$$blob" ] || { echo "model blob $$PINNED missing" >&2; exit 1; }
+        echo "$$PINNED  $$blob" | sha256sum -c -
+    environment:
+      ANALYST_OFFLINE: ${ANALYST_OFFLINE:-}
+      MODEL: qwen3:4b-instruct-2507-q4_K_M
+      PINNED: 85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9
+    volumes:
+      - analyst-ollama:/root/.ollama
+    networks: [online]
+    restart: "no"
+
+  ollama:
+    <<: *ollama-image
+    volumes:
+      - analyst-ollama:/root/.ollama
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    depends_on:
+      ollama-provision:
+        condition: service_completed_successfully
+
+  # Telemetry (ADR-030): a local Phoenix receives one trace per brief and per answer, named by its
+  # run ID (analyst_trace.py), OTLP/HTTP on the internal network; its UI on 127.0.0.1:6006 only.
+  phoenix:
+    image: arizephoenix/phoenix:version-20.26.0@sha256:095f498723ec1fa3b55592af83d5a1e3bf026ba15a4a44e325f20dfdbb71452a
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      PHOENIX_ENABLE_AUTH: "false"
+      PHOENIX_ALLOW_EXTERNAL_RESOURCES: "false"
+      DO_NOT_TRACK: "1"
+    volumes:
+      - analyst-phoenix:/mnt/data
+    ports:
+      - "127.0.0.1:6006:6006"
+    networks: [internal, edge]
+
+  analyst-api:
+    <<: *analyst-image
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      TARIFHUB_ANALYST_PROVIDER: local
+      TARIFHUB_ANALYST_OLLAMA: http://ollama:11434
+      # 8k tokens of context keep the KV cache near 1.2 GB inside the Docker VM; D1's question
+      # needs about 3.2k. A prompt that does not fit is refused, never truncated.
+      TARIFHUB_ANALYST_NUM_CTX: "8192"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://phoenix:6006
+    volumes:
+      - analyst-data:/data
+      - analyst-originals:/app/data/raw:ro
+    networks: [internal]
+    depends_on:
+      analyst-provision:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+
+  analyst-console:
+    image: tarifhub-console:local
+    build:
+      context: ../apps/tarifguard
+    environment:
+      ANALYST_BASE_URL: http://analyst-api:8090
+      # The console's other screens read the serving API, which this installation does not run;
+      # only the Change Analyst page is part of the standalone journey.
+      SERVING_BASE_URL: http://analyst-api:8090/not-served
+    ports:
+      - "127.0.0.1:3300:3000"
+    networks: [internal, edge]
+    depends_on:
+      analyst-api:
+        condition: service_healthy
+
+volumes:
+  analyst-data:
+  analyst-originals:
+  analyst-ollama:
+  analyst-phoenix:
+
+networks:
+  online: {}            # provisioning only: the BAG and Hugging Face downloads
+  internal:
+    internal: true      # the API: no route out of this network
+  edge: {}              # the console's published port

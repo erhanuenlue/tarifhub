@@ -44,12 +44,13 @@ deploy/                  docker-compose.yml (wired review-loop + batch stack) + 
                          (real-e5 vector recording) + helm/ (k3d, the CAS K8s proof); the root
                          docker-compose.yml is the light read-side dev stack
 docs/                    arc42/ (13 chapters, MkDocs Material → the deliverable site) + adr/ (register
-                         001..029 + legacy/) + method/ (AI-tools chapter) + evidence/ + criterion-map.md
+                         001..030 + legacy/) + method/ (AI-tools chapter) + evidence/ + criterion-map.md
 tools/                   cas_check.py (CI ratchet) + switch_model.sh (main-model pin) + bench/search_latency.py
                          + search_eval/ (latency + quality harnesses: use these for any search
                          performance question before hand-rolling measurement) + commentary_rag/ (BAG
                          commentary retrieval and cited-answer pilot, ADR-025). Historical, not part of
                          the workflow: curate.sh, loop.sh, shipboard/, hooks/ (legacy git hooks: do not install)
+notebooks/               executed course notebooks with the public inputs they read (z6-change-analyst: Z6)
 vault/                   earlier-CAS evidence: daily/ journal, decision-matrix.md, fazit-notes.md (preserved)
 aise-harness/, prompts/, knowledge/, docs/cockpit/, scripts/setup-claude-code.sh
                          earlier-CAS harness tour, session prompts, knowledge vault, cockpit spec and
@@ -60,7 +61,7 @@ aise-harness/, prompts/, knowledge/, docs/cockpit/, scripts/setup-claude-code.sh
 
 Python 3.12 + FastAPI + Pydantic v2 (one canonical `TariffRecord` end-to-end) · PostgreSQL 16 + pgvector (HNSW, cosine; multilingual-e5-large 1024-dim) · Claude schema-constrained structured output (pre-freeze only inside the services; the read-only commentary pilot in `tools/`, ADR-025, calls the Messages API directly) · Next.js App Router (demo) · Docker + Helm/k3d · GitHub Actions (ruff, pytest, gitleaks, Trivy, Syft SBOM, CI image builds, GHCR push decided but not yet wired, ADR-010; docs.yml builds the Pages site on any docs/** push to main and publishes when the DEPLOY_PAGES=true repo variable is set; it also offers workflow_dispatch) · OpenTelemetry instrumented in serving (FastAPI request traces + a custom search span and duration histogram; OTLP export opt-in via `OTEL_EXPORTER_OTLP_ENDPOINT`, a true no-op when unset; ADR-011), with Prometheus/Grafana + Sentry as intended backends, not yet wired.
 
-ADR register: `docs/adr/` 001..029, three-digit numbering (ADR-001 Python-first, ADR-013 demo scope, ADR-020 Codex seat; ADR-018 and ADR-020 record the earlier model-seat setup, the current one is CLAUDE.md plus `.claude/`). `docs/adr/legacy/` preserves the pre-2026-06-11 register under DIFFERENT, colliding numbers: never cite a legacy number in new text; resolve old citations via `docs/adr/legacy/README.md`.
+ADR register: `docs/adr/` 001..030, three-digit numbering (ADR-001 Python-first, ADR-013 demo scope, ADR-020 Codex seat; ADR-018 and ADR-020 record the earlier model-seat setup, the current one is CLAUDE.md plus `.claude/`). `docs/adr/legacy/` preserves the pre-2026-06-11 register under DIFFERENT, colliding numbers: never cite a legacy number in new text; resolve old citations via `docs/adr/legacy/README.md`.
 
 ## Commands
 
@@ -81,10 +82,10 @@ mkdocs build -f docs/mkdocs.yml --strict # the CI docs gate (mkdocs<2 pinned); '
                                          # Missing? uv tool install 'mkdocs<2' --with 'mkdocs-material>=9,<10' \
                                          #   --with 'mkdocs-enumerate-headings-plugin<1'
 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai --extra dev python -m pytest tools/commentary_rag -q
+  --extra ai --extra dev --extra trace python -m pytest tools/commentary_rag -q
                                          # the commentary pilot's offline suite (ADR-025, CI job commentary-rag):
-                                         # needs poppler's pdftotext; the separate venv keeps the ai extra out of
-                                         # the ingestion venv. It refuses to start without anthropic, pytest-socket
+                                         # needs poppler's pdftotext; the separate venv keeps the ai (and trace)
+                                         # extras out of the ingestion venv. It refuses to start without anthropic, pytest-socket
                                          # or pdftotext, and blocks Python sockets (Unix ones excepted) in each test
 python3 tools/cas_check.py               # CAS structural floor; CI runs '--ci' as a ratchet vs
                                          # tools/cas_baseline.json: run it before pushing doc changes

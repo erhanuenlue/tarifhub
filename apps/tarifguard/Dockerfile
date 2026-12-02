@@ -15,7 +15,10 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build
+# The runtime user must be able to read the static files whatever mode the checkout gave them
+# (a host umask of 077 leaves the logos at 600, owned by root in the image, and the browser
+# gets no logo).
+RUN chmod -R a+rX public && npm run build
 
 # --- runtime: minimal, non-root ---
 # Base image pinned by digest 2026-06-11 (node:22-alpine manifest-list digest).

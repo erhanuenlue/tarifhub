@@ -1,0 +1,575 @@
+"""Offline tests for the Change Analyst API (ADR-030, proposed): the HTTP contract over
+``change_brief.build``.
+
+The API runs in-process (FastAPI's TestClient, no socket) against the temporary repository of
+``test_change_brief``: the committed fixture workbooks of January and July 2026 (4700 from 21.6 to
+16.6 TP, 1368 from 59.4 to 64.4 TP), imported by the real manifest import, and generated PDFs read
+by the real poppler tools (pdftotext, pdfinfo, pdftoppm). Only e5 is a stand-in. Expected values are
+the fixture figures and the generated documents, never recomputed by the code under test.
+
+    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
+        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
+        python -m pytest tools/commentary_rag/test_analyst_api.py -q
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import analyst_api
+import analyst_trace
+import generation
+import local_provider
+from test_change_brief import JAN, JUL, _tree
+from test_change_brief import brief as cli_brief
+from test_change_brief import env  # noqa: F401 - the shared repository fixture
+
+AMENDMENT = "data/raw/bag/al/2026-07-01/Änderungen.pdf"
+
+
+@pytest.fixture()
+def api(env, tmp_path, monkeypatch):  # noqa: F811 - the fixture imported above
+    """The API over the fixture repository, with its own cache and runs folders."""
+    monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(env["manifest"]))
+    monkeypatch.setenv("TARIFHUB_ANALYST_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("TARIFHUB_ANALYST_RUNS", str(tmp_path / "runs"))
+    monkeypatch.setattr(analyst_api, "_STATE", {"briefs": 0})
+    monkeypatch.setattr(analyst_api, "DOCUMENTS", analyst_api._Documents())
+    return TestClient(analyst_api.app)
+
+
+def get_brief(api, *positions: str, start: str = JAN, end: str = JUL):
+    return api.get(
+        "/api/v1/brief", params={"position": list(positions), "from": start, "to": end}
+    )
+
+
+def sha(env, relative: str) -> str:  # noqa: F811
+    return hashlib.sha256((env["root"] / relative).read_bytes()).hexdigest()
+
+
+def test_a_brief_carries_the_official_values_its_run_id_and_its_timings(api):
+    response = get_brief(api, "4700.00", "1368.00")
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert re.fullmatch(r"ca-\d{8}T\d{6}Z-[0-9a-f]{8}", body["run_id"])
+    changes = {p["bag_code"]: p["changes"] for p in body["brief"]["positions"]}
+    assert changes == {
+        "4700.00": [{"field": "tax_points", "from_value": "21.6", "to_value": "16.6"}],
+        "1368.00": [{"field": "tax_points", "from_value": "59.4", "to_value": "64.4"}],
+    }
+    assert body["timings"]["cold"] is True
+    assert 0 <= body["timings"]["build_ms"] <= body["timings"]["total_ms"]
+    assert get_brief(api, "4700.00").json()["timings"]["cold"] is False
+
+
+def test_each_official_value_names_its_frozen_records(api):
+    records = get_brief(api, "4700.00").json()["records"]["4700.00"]
+    assert [(r["edition"], r["tax_points"]) for r in records] == [
+        (JAN, "21.6"),
+        (JUL, "16.6"),
+    ]
+    assert all(
+        r["version"] >= 1 and re.fullmatch(r"[0-9a-f]{64}", r["record_hash"])
+        for r in records
+    )
+    assert records[0]["record_hash"] != records[1]["record_hash"]
+
+
+def test_the_api_serves_the_command_line_brief_unchanged(api, env, capsys):  # noqa: F811
+    assert get_brief(api, "4700.00", "1368.00").json()["brief"] == cli_brief(
+        env, capsys, "4700.00", "1368.00"
+    )
+
+
+def test_an_official_value_points_at_the_amendment_page_and_line_that_state_it(
+    api,
+    env,  # noqa: F811 - the fixture imported above
+):
+    body = get_brief(api, "4700.00").json()
+    (anchor,) = [a for a in body["anchors"] if a["claim"] == "official_amendment"]
+    assert anchor["document_sha256"] == sha(env, AMENDMENT)
+    assert (
+        anchor["page"] == 4
+    )  # the generated amendment prints 4700.00 on its fourth page
+    assert anchor["find"] == ["4700.00", "21.6", "16.6"]
+    assert (anchor["role"], anchor["status"], anchor["edition"]) == (
+        "official_amendment",
+        "confirmed",
+        JUL,
+    )
+    assert anchor["bag_url"].endswith("#page=4")
+
+    view = api.get(
+        f"/api/v1/sources/{anchor['document_sha256']}/pages/4",
+        params={"mode": "row", "find": anchor["find"]},
+    ).json()
+    assert view["found"] is True
+    assert len(view["boxes"]) == 3
+    assert all(
+        0 <= b["x0"] < b["x1"] <= 1 and 0 <= b["y0"] < b["y1"] <= 1
+        for b in view["boxes"]
+    )
+    image = api.get(view["image"])
+    assert image.status_code == 200
+    assert image.content.startswith(b"\x89PNG")
+
+
+def test_a_number_on_no_line_of_the_page_is_not_reported_as_found(api, env):  # noqa: F811
+    view = api.get(
+        f"/api/v1/sources/{sha(env, AMENDMENT)}/pages/4",
+        params={"mode": "row", "find": ["4700.00", "99.9"]},
+    ).json()
+    assert view["found"] is False
+
+
+def test_a_commentary_quote_is_marked_on_its_page_across_its_lines(api):
+    body = get_brief(api, "1368.00").json()
+    quote = next(
+        a
+        for a in body["anchors"]
+        if a["claim"] == "commentary"
+        and "von 59.4 TP auf 64.4 TP erhöht" in (a["text"] or "")
+    )
+    assert quote["status"] == "verified_on_page"
+    view = api.get(
+        f"/api/v1/sources/{quote['document_sha256']}/pages/{quote['page']}",
+        params={"mode": "text", "find": quote["find"]},
+    ).json()
+    assert view["found"] is True
+    assert (
+        len({round(b["y0"], 3) for b in view["boxes"]}) == 2
+    )  # the sentence spans two lines
+
+
+def test_a_quote_broken_by_a_line_hyphen_is_still_marked():
+    words = [
+        ("Neugeborenen-", 0.0, 0.0, 10.0, 10.0),
+        ("Screen-", 0.0, 12.0, 10.0, 22.0),
+        ("ing", 0.0, 24.0, 5.0, 34.0),
+        ("bleibt", 6.0, 24.0, 12.0, 34.0),
+    ]
+    found, boxes = analyst_api.mark_text(words, "Neugeborenen-Screening bleibt")
+    assert found is True
+    assert len(boxes) == 4
+
+
+def test_a_quote_continued_in_a_footnote_is_marked_in_both_regions():
+    sentence = "Die Argumente treffen im Falle des Screenings nicht zu".split()
+    footnote = "Medienmitteilung Runder Tisch einigt sich".split()
+    filler = "Weitere Zeilen des Textes stehen dazwischen".split()
+    words = [
+        (w, float(i * 10), 100.0, float(i * 10 + 8), 110.0)
+        for i, w in enumerate(sentence)
+    ]
+    words += [
+        (w, float(i * 10), 200.0, float(i * 10 + 8), 210.0)
+        for i, w in enumerate(filler)
+    ]
+    words += [
+        (w, float(i * 10), 700.0, float(i * 10 + 8), 710.0)
+        for i, w in enumerate(footnote)
+    ]
+    found, boxes = analyst_api.mark_text(words, " ".join(sentence + footnote))
+    assert found is True
+    assert {b[1] for b in boxes} == {
+        100.0,
+        700.0,
+    }  # the sentence and the footnote, not the filler
+    assert len(boxes) == len(sentence) + len(footnote)
+
+
+def test_a_workbook_row_shows_the_stored_text_beside_the_contract_value(api):
+    anchor = next(
+        a
+        for a in get_brief(api, "4700.00").json()["anchors"]
+        if a["claim"] == "workbook" and a["edition"] == JUL
+    )
+    cells = f"/api/v1/sources/{anchor['document_sha256']}/cells"
+    view = api.get(cells, params={"position": "4700.00"}).json()
+    assert (view["sheet"], view["position"], view["edition"]) == (
+        "Deutsch",
+        "4700.00",
+        JUL,
+    )
+    tp = next(c for c in view["cells"] if c["column"] == "TP")
+    assert tp["contract_value"] == "16.6"
+    assert (
+        float(tp["raw"]) == 16.6
+    )  # the digits the file stores, not a re-rendered float
+    assert re.fullmatch(rf"[A-Z]+{view['row']}", tp["cell"])
+    assert api.get(cells, params={"position": "1234.00"}).status_code == 404
+
+
+def test_an_original_is_served_only_while_it_has_its_manifest_hash(api, env):  # noqa: F811
+    digest = sha(env, AMENDMENT)
+    path = env["root"] / AMENDMENT
+    served = api.get(f"/api/v1/sources/{digest}")
+    assert served.status_code == 200
+    assert served.content == path.read_bytes()
+    assert served.headers["x-content-sha256"] == digest
+    assert served.headers["content-type"] == "application/pdf"
+
+    path.write_bytes(
+        path.read_bytes() + b"\n% altered after the manifest was written\n"
+    )
+    refused = api.get(f"/api/v1/sources/{digest}")
+    assert refused.status_code == 409
+    assert refused.headers["content-type"].startswith("application/problem+json")
+    assert refused.json()["title"] == "Quelle weicht ab"
+    assert api.get(f"/api/v1/sources/{digest}/pages/4").status_code == 409
+
+
+def test_a_selection_that_cannot_be_briefed_is_refused_with_a_problem(api, env):  # noqa: F811
+    cases = [
+        (get_brief(api, "47OO.00"), 422),
+        (get_brief(api, "4700.00", start=JUL, end=JAN), 422),
+        (get_brief(api, "4700.00", start="2025-01-01"), 422),
+        (api.get(f"/api/v1/sources/{'0' * 64}"), 404),
+        (api.get(f"/api/v1/sources/{'Z' * 64}"), 422),
+        (api.get(f"/api/v1/sources/{sha(env, AMENDMENT)}/pages/99"), 404),
+    ]
+    for response, status in cases:
+        assert response.status_code == status, response.text
+        assert response.headers["content-type"].startswith("application/problem+json")
+        assert {"title", "status", "detail"} <= set(response.json())
+
+
+def test_each_brief_is_recorded_under_its_run_id(api, tmp_path):
+    body = get_brief(api, "4700.00").json()
+    record = json.loads(
+        (tmp_path / "runs" / f"{body['run_id']}.json").read_text(encoding="utf-8")
+    )
+    assert record["request"] == {"positions": ["4700.00"], "from": JAN, "to": JUL}
+    assert record["timings"] == body["timings"]
+    served = json.dumps(body["brief"], ensure_ascii=False, sort_keys=True)
+    assert record["brief_sha256"] == hashlib.sha256(served.encode("utf-8")).hexdigest()
+
+
+def test_the_api_writes_nothing_beside_its_cache_and_runs(api, env):  # noqa: F811
+    before = _tree(env["root"])
+    body = get_brief(api, "4700.00", "1368.00").json()
+    for anchor in body["anchors"]:
+        digest = anchor["document_sha256"]
+        if anchor["mode"] == "cells":
+            api.get(f"/api/v1/sources/{digest}/cells", params={"position": "4700"})
+        else:
+            api.get(f"/api/v1/sources/{digest}/pages/{anchor['page']}/image")
+    assert _tree(env["root"]) == before
+
+
+def test_health_and_editions_name_the_served_manifest(api, env):  # noqa: F811
+    health = api.get("/api/v1/health").json()
+    assert health["editions"] == [JAN, JUL]
+    assert health["manifest_sha256"] == sha(env, "data/manifests/bag-al.json")
+    listed = api.get("/api/v1/editions").json()["editions"]
+    roles = {
+        (d["edition"], d["kind"]): d["role"] for e in listed for d in e["documents"]
+    }
+    assert roles[(JUL, "amendment_pdf")] == "official_amendment"
+    assert roles[(JUL, "commentary_pdf")] == "commentary"
+    assert roles[(JAN, "full_list_xlsx")] == "official_list"
+
+
+class CitingOllama:
+    """Ollama's /api/chat, scripted: counts, then one answer citing the first passage it was given."""
+
+    def __init__(self) -> None:
+        self.requests: list[dict] = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        """A token count, or an answer that cites the first passage of the user message."""
+        body = json.loads(request.content)
+        self.requests.append(body)
+        if body["options"]["num_predict"] == 0:
+            return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
+        first = re.search(
+            r'<passage id="([^"]+)"', body["messages"][1]["content"]
+        ).group(1)
+        answer = {
+            "status": "partial",
+            "claims": [{"text": "Der Tarif steigt.", "citations": [first]}],
+            "missing_evidence": ["die Begründung"],
+        }
+        return httpx.Response(
+            200,
+            json={
+                "message": {"role": "assistant", "content": json.dumps(answer)},
+                "prompt_eval_count": 900,
+                "eval_count": 40,
+                "done_reason": "stop",
+            },
+        )
+
+
+def test_a_fresh_local_answer_is_booked_in_the_product_books_and_recorded(
+    api, tmp_path, monkeypatch
+):
+    ollama = CitingOllama()
+    monkeypatch.setattr(analyst_api, "_LOADED", {})
+    original = local_provider.client
+    monkeypatch.setattr(
+        analyst_api.local_provider,
+        "client",
+        lambda url, **options: original(
+            url, upstream=httpx.MockTransport(ollama), **options
+        ),
+    )
+    brief = get_brief(api, "4700.00", "1368.00").json()
+    response = api.post(
+        "/api/v1/agent-runs",
+        json={
+            "positions": ["4700.00", "1368.00"],
+            "from": JAN,
+            "to": JUL,
+            "brief_run_id": brief["run_id"],
+        },
+    )
+    assert response.status_code == 200, response.text
+    run = response.json()
+    assert (run["outcome"], run["status"], run["provider"]["route"]) == (
+        "answer",
+        "partial",
+        "local",
+    )
+    assert run["cost_usd"] == 0.0 and run["brief_run_id"] == brief["run_id"]
+    assert run["question"] == brief["brief"]["retrieval"]["question"]
+    cited = run["answer"]["claims"][0]["citations"][0]
+    (passage,) = [p for p in run["passages"] if p["passage_id"] == cited]
+    assert passage["how"] == "initial" and passage["document_sha256"] == sha(
+        env_root(tmp_path), "data/raw/bag/al/2026-07-01/Kommentar 2026-07-01.pdf"
+    )
+    ledger = [
+        json.loads(line)
+        for line in (tmp_path / "runs" / "books" / "analyst-local-ledger.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ]
+    assert ledger[0]["event"] == "books" and ledger[0]["budget_usd"] == 0.0
+    assert {e["event"] for e in ledger[1:]} == {"reserve", "settle"}
+    record = json.loads(
+        (tmp_path / "runs" / f"{run['run_id']}.json").read_text(encoding="utf-8")
+    )
+    assert record["kind"] == "agent" and record["record"]["outcome"] == "answer"
+
+
+def test_the_claude_route_needs_a_key_and_a_limit(api, monkeypatch):
+    monkeypatch.setenv("TARIFHUB_ANALYST_PROVIDER", "claude")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    response = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    )
+    assert response.status_code == 503
+    assert response.json()["title"] == "Claude nicht freigegeben"
+
+
+def env_root(tmp_path: Path) -> dict:
+    return {"root": tmp_path / "repo"}
+
+
+def test_a_brief_and_an_answer_are_each_one_trace_named_by_their_run_id(
+    api, monkeypatch
+):
+
+    exported = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exported))
+    monkeypatch.setattr(analyst_trace, "_TRACER", provider.get_tracer("test"))
+    monkeypatch.setattr(analyst_trace, "_READY", True)
+    run_id = get_brief(api, "4700.00").json()["run_id"]
+    spans = exported.get_finished_spans()
+    assert {s.name for s in spans} == {
+        "analyst.brief",
+        "change_brief.build",
+        "analyst.anchors_and_records",
+    }
+    assert len({s.context.trace_id for s in spans}) == 1  # one trace for the run
+    (root,) = [s for s in spans if s.parent is None]
+    assert root.attributes["tarifhub.run_id"] == run_id
+    assert root.attributes["openinference.span.kind"] == "CHAIN"
+    assert not any(
+        "cost" in key for s in spans for key in s.attributes
+    )  # the books hold costs
+
+
+def test_tracing_is_off_without_an_endpoint(monkeypatch):
+
+    monkeypatch.delenv("OTEL_EXPORTER_OTLP_ENDPOINT", raising=False)
+    monkeypatch.setattr(analyst_trace, "_TRACER", None)
+    monkeypatch.setattr(analyst_trace, "_READY", False)
+    with analyst_trace.span("x", "CHAIN", a=1) as current:
+        assert current is None
+    assert analyst_trace.tracer() is None
+
+
+class SearchingOllama(CitingOllama):
+    """Ollama, scripted: the first generation asks for one search, the second answers citing the
+    last passage the search brought (the last passage of the tool turn)."""
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        """A count, a search request, then an answer citing what the search found."""
+        body = json.loads(request.content)
+        self.requests.append(body)
+        if body["options"]["num_predict"] == 0:
+            return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
+        tools = [m for m in body["messages"] if m["role"] == "tool"]
+        if not tools:
+            call = {
+                "function": {
+                    "name": "search_commentary",
+                    "arguments": {
+                        "query": "Neugeborenen-Screening Tarif",
+                        "seeking": "Begründung",
+                    },
+                }
+            }
+            return httpx.Response(
+                200,
+                json={
+                    "message": {
+                        "role": "assistant",
+                        "content": "",
+                        "tool_calls": [call],
+                    },
+                    "prompt_eval_count": 900,
+                    "eval_count": 30,
+                    "done_reason": "stop",
+                },
+            )
+        found = (
+            re.findall(r'<passage id="([^"]+)"', tools[-1]["content"])
+            or re.findall(r'<passage id="([^"]+)"', body["messages"][1]["content"])
+        )  # nothing new found in the small fixture corpus: cite a passage given at the start
+        answer = {
+            "status": "answered",
+            "claims": [{"text": "Gefunden.", "citations": [found[-1]]}],
+            "missing_evidence": [],
+        }
+        return httpx.Response(
+            200,
+            json={
+                "message": {"role": "assistant", "content": json.dumps(answer)},
+                "prompt_eval_count": 1200,
+                "eval_count": 40,
+                "done_reason": "stop",
+            },
+        )
+
+
+def _local(monkeypatch, ollama) -> None:
+    monkeypatch.setattr(analyst_api, "_LOADED", {})
+    original = local_provider.client
+    monkeypatch.setattr(
+        analyst_api.local_provider,
+        "client",
+        lambda url, **options: original(
+            url, upstream=httpx.MockTransport(ollama), **options
+        ),
+    )
+
+
+def test_a_search_of_the_agent_is_shown_with_what_it_found(api, monkeypatch):
+    _local(monkeypatch, SearchingOllama())
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["1368.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert (run["outcome"], len(run["searches"])) == ("answer", 1), (
+        run["detail"],
+        run["calls"],
+    )
+    assert run["searches"][0]["arguments"]["query"] == "Neugeborenen-Screening Tarif"
+    cited = run["answer"]["claims"][0]["citations"][0]
+    assert cited in {
+        p["passage_id"] for p in run["passages"]
+    }  # given at the start or found
+    assert run["searches"][0]["record"]  # the search's public record: codes and counts
+    assert [c["tool_choice"] for c in run["calls"]] == ["auto", "auto"]
+
+
+def test_the_local_and_the_claude_route_keep_separate_books(api, tmp_path, monkeypatch):
+    _local(monkeypatch, CitingOllama())
+    local = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert local["outcome"] == "answer"
+    monkeypatch.setenv("TARIFHUB_ANALYST_PROVIDER", "claude")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-a-secret")
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "10")
+
+    def claude_api(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        if request.url.path == "/v1/messages/count_tokens":
+            return httpx.Response(200, json={"input_tokens": 1500})
+        first = re.search(
+            r'<passage id="([^"]+)"', body["messages"][0]["content"]
+        ).group(1)
+        text = json.dumps(
+            {
+                "status": "partial",
+                "claims": [{"text": "Ja.", "citations": [first]}],
+                "missing_evidence": [],
+            }
+        )
+        return httpx.Response(
+            200,
+            json={
+                "id": "msg_test",
+                "type": "message",
+                "role": "assistant",
+                "model": generation.MODEL,
+                "stop_reason": "end_turn",
+                "stop_sequence": None,
+                "content": [{"type": "text", "text": text}],
+                "usage": {
+                    "input_tokens": 1500,
+                    "output_tokens": 900,
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 0,
+                },
+            },
+        )
+
+    monkeypatch.setattr(
+        analyst_api.generation,
+        "client",
+        lambda key, config, **_: generation_client(claude_api),
+    )
+    claude = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert claude["outcome"] == "answer", claude
+    assert claude["cost_usd"] > 0 and claude["provider"]["route"] == "claude"
+    books = tmp_path / "runs" / "books"
+    assert sorted(p.name for p in books.iterdir()) == [
+        "analyst-claude-ledger.jsonl",
+        "analyst-local-ledger.jsonl",
+    ]
+    claude_pin = json.loads(
+        (books / "analyst-claude-ledger.jsonl").read_text("utf-8").splitlines()[0]
+    )
+    assert claude_pin["budget_usd"] == 10.0
+
+
+ORIGINAL_CLIENT = generation.client  # kept before any test patches it
+
+
+def generation_client(handler):
+    """The pilot's own Anthropic client with a fake key, answered by ``handler``, no network."""
+    return ORIGINAL_CLIENT(
+        "test-key",
+        generation.Config(),
+        http_client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )

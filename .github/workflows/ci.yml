@@ -129,7 +129,7 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
       - name: Lint + offline tests of the commentary pilot (ingestion lockfile, ai + dev extras)
         run: |
-          (cd services/ingestion && uv sync --quiet --frozen --extra ai --extra dev)
+          (cd services/ingestion && uv sync --quiet --frozen --extra ai --extra dev --extra trace)
           uvx ruff check --config services/ingestion/pyproject.toml tools/commentary_rag
           uv run --project services/ingestion --no-sync python -m pytest tools/commentary_rag -q -rs --junitxml="$RUNNER_TEMP/commentary-rag.xml"
           python3 - "$RUNNER_TEMP/commentary-rag.xml" tools/commentary_rag <<'PY'

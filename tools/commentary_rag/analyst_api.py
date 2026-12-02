@@ -1,0 +1,1483 @@
+"""Change Analyst API (ADR-030, proposed): the change brief of ADR-029 behind a read-only HTTP API.
+
+This is the server half of the browser journey of the CAS AI Engineering project (Zwischenbericht
+1, UC1, goal Z7): a tariff catalogue user selects two editions of the BAG Analysenliste and some
+positions in the TarifGuard console (or in the standalone Compose installation) and reads one brief
+that keeps four kinds of statement apart: the official values (the deterministic edition comparison
+of ADR-023/024 over the frozen records), the official documents that state them (amendment and full
+lists, checked page by page), the BAG commentary's own words, and what stays open.
+
+What this module adds to ``change_brief.build`` (which it calls unchanged, see ADR-029):
+
+* one HTTP contract for both deployments (``GET /api/v1/brief``), with a ``run_id`` and the
+  measured build time in every response, so the UI, a trace and the notebook can name the same run;
+* drill-down anchors: for every claim of the brief the SHA-256 of the document that states it, its
+  page and the words to mark on that page, so the browser can open exactly that place;
+* the hash-checked originals themselves (``/api/v1/sources/{sha256}``), one page as an image with
+  the marked region (``.../pages/{n}`` and ``.../pages/{n}/image``) and a workbook row with the
+  stored cell text beside the value after the decimal contract (``.../cells``), all served from the
+  local copy, so the journey works offline and never depends on the BAG server.
+
+It also asks the bounded agent of ADR-026 for a fresh answer to a brief's question
+(``POST /api/v1/agent-runs``): the loop of ``evidence_agent`` unchanged, booked in the product books
+(never the research books in ``results/``), on the provider the installation configures: a local
+model in Ollama by default (``local_provider``, no cost), Claude only with a key and a limit above
+zero. That answer is generated text; the console shows it on its labelled AI surface.
+
+What it never does: compute, round or alter a tariff value (the values come from ``build``, the
+cell's contract value from the ingestion mapper's own conversion), write to the database or the
+repository. It writes rendered page images to its cache folder, one JSON record per brief or answer
+and the product books to its runs folder (both configurable, both outside the repository by
+default).
+
+Run it from the repository root with the commentary environment (README, "Change Analyst API")::
+
+    TARIFHUB_DB_URL=sqlite:///.../al.db HF_HUB_OFFLINE=1 \
+      uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
+      uvicorn analyst_api:app --app-dir tools/commentary_rag --port 8090
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import uuid
+import xml.etree.ElementTree as ET
+import zipfile
+from dataclasses import asdict
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Annotated, Literal
+
+import httpx
+from fastapi import FastAPI, Query, Request
+from fastapi import Path as PathParam
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, Field
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import analyst_trace as trace
+import change_brief
+import evidence_agent
+import evidence_search
+import generation
+import local_provider
+import retrieval
+import run_question
+from tarifhub_ingest.adapters import bag_eal
+from tarifhub_ingest.config import get_settings
+from tarifhub_ingest.ingestion import manifest as manifest_io
+from tarifhub_ingest.ingestion.edition_comparison import _decimal_text
+from tarifhub_ingest.mappers.tariff_mapper import _to_decimal
+from tarifhub_ingest.storage.db import Database
+from tarifhub_ingest.storage.tariff_repository import TariffRepository
+
+API_VERSION = "1"
+_SHA256 = re.compile(r"[0-9a-f]{64}")
+_CELL_REF = re.compile(r"[A-Z]{1,3}[0-9]{1,7}")
+_NUMBER = re.compile(r"\d+(?:\.\d+)?")  # the numbers of a stated "21.6 -> 16.6"
+_MAX_POSITIONS = (
+    10  # one brief reads every position's sheets and quotes: keep a request small
+)
+_MAX_PAGE = 5000
+_MAX_FIND = 12  # words or phrases one highlight request may name
+_MAX_FIND_CHARS = 1200
+_RENDER_DPI = 110  # readable on screen, about 0.3 MB per A4 page
+_KIND_OF_CHECK = {  # a check's source -> the manifest document kind that states it
+    "official_amendment": "amendment_pdf",
+    "list_pdf_from": "full_list_pdf",
+    "list_pdf_mid": "full_list_pdf",
+    "list_pdf_to": "full_list_pdf",
+    "commentary": "commentary_pdf",
+}
+_MEDIA = {
+    "full_list_xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "full_list_pdf": "application/pdf",
+    "amendment_pdf": "application/pdf",
+    "commentary_pdf": "application/pdf",
+}
+
+
+# --------------------------------------------------------------------------- #
+# Configuration: read from the environment on every call (no cache), so a test or a
+# container sets it before the request, never before the import.
+# --------------------------------------------------------------------------- #
+
+
+def manifest_path() -> Path:
+    """The manifest of the editions the API serves (a file in <root>/data/manifests/)."""
+    default = change_brief.REPO / "data" / "manifests" / "bag-al.json"
+    return Path(os.environ.get("TARIFHUB_ANALYST_MANIFEST", str(default)))
+
+
+def cache_dir() -> Path:
+    """Where rendered page images are kept (never inside the repository by default)."""
+    default = Path(tempfile.gettempdir()) / "tarifhub-analyst-cache"
+    return Path(os.environ.get("TARIFHUB_ANALYST_CACHE", str(default)))
+
+
+def runs_dir() -> Path:
+    """Where one JSON record per brief is written, named by its run_id."""
+    default = Path(tempfile.gettempdir()) / "tarifhub-analyst-runs"
+    return Path(os.environ.get("TARIFHUB_ANALYST_RUNS", str(default)))
+
+
+# --------------------------------------------------------------------------- #
+# The response contract
+# --------------------------------------------------------------------------- #
+
+
+class Problem(BaseModel):
+    """An RFC 7807 problem: every refusal and error of the API has this shape."""
+
+    type: str = "about:blank"
+    title: str
+    status: int
+    detail: str
+    instance: str | None = None
+
+
+class SourceDocument(BaseModel):
+    """One manifest document the API can serve, with its role and its hash."""
+
+    sha256: str
+    kind: str
+    role: str
+    edition: str
+    file_name: str
+    bag_url: str | None
+    media_type: str
+
+
+class Edition(BaseModel):
+    """One edition of the manifest and its documents."""
+
+    effective_date: str
+    documents: list[SourceDocument]
+
+
+class EditionsResponse(BaseModel):
+    """The editions the API serves, with the manifest's SHA-256."""
+
+    manifest_sha256: str
+    editions: list[Edition]
+
+
+class Health(BaseModel):
+    """Readiness: the served manifest and whether a first brief has warmed the process."""
+
+    status: Literal["ok"]
+    api_version: str
+    manifest_sha256: str
+    editions: list[str]
+    warm: bool
+
+
+class Anchor(BaseModel):
+    """Where one claim of the brief can be seen in its original document.
+
+    ``mode`` row: mark the words of ``find`` that stand on the line of the position number (a
+    position sheet of the amendment or of a full list). ``mode`` text: mark the quoted text.
+    ``mode`` cells: the workbook row of the position (no page).
+    """
+
+    position: str  # the BAG notation, e.g. 4700.00
+    claim: (
+        str  # official_amendment, list_pdf_from|mid|to, commentary, commentary_value,
+    )
+    #             in_force or workbook
+    role: str  # official_amendment, official_list or commentary
+    edition: str
+    document_sha256: str
+    kind: str
+    page: int | None
+    mode: Literal["row", "text", "cells"]
+    find: list[str]
+    status: str | None = None  # a check's status (confirmed, conflict, ...)
+    stated: str | None = None  # what the document states, as printed
+    text: str | None = None  # the quoted sentence or heading
+    bag_url: str | None = (
+        None  # the official BAG download, with #page=N where a page is known
+    )
+
+
+class FrozenRef(BaseModel):
+    """The frozen record behind an official value: the edition it belongs to, its version and its
+    record hash, as the console shows beside a frozen value (read-only, never changed here)."""
+
+    edition: str
+    version: int
+    record_hash: str | None
+    tax_points: str | None
+
+
+class Timings(BaseModel):
+    """Measured times of one brief, in milliseconds."""
+
+    build_ms: int
+    total_ms: int
+    cold: bool  # the first brief of this process (the e5 model loaded during it)
+
+
+class BriefResponse(BaseModel):
+    """The brief of ADR-029 unchanged (``brief``), the drill-down anchors and the run's identity."""
+
+    run_id: str
+    created_at: str
+    api_version: str
+    request: dict
+    timings: Timings
+    brief: change_brief.Brief
+    anchors: list[Anchor]
+    records: dict[
+        str, list[FrozenRef]
+    ]  # per position: the frozen record of each edition
+    excerpts: dict[
+        str, list[tuple[str, str]]
+    ]  # per position: each text change around its difference
+
+
+class Box(BaseModel):
+    """A marked rectangle, as fractions of the page width and height (top-left origin)."""
+
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+
+
+class PageView(BaseModel):
+    """One page of a PDF source: its size, the marked boxes and the path of its image."""
+
+    sha256: str
+    page: int
+    pages: int
+    width: float
+    height: float
+    mode: Literal["row", "text", "none"]
+    found: bool  # every word (row) or most of the text (text) was found on the page
+    boxes: list[Box]
+    image: str
+
+
+class Cell(BaseModel):
+    """One workbook cell: its reference, the text the file stores and, for the TP column, the
+    value after the ingestion mapper's decimal contract (ADR-016)."""
+
+    column: str
+    cell: str
+    raw: str | None
+    contract_value: str | None = None
+
+
+class CellsView(BaseModel):
+    """The German sheet's row of one position."""
+
+    sha256: str
+    edition: str
+    sheet: str
+    position: str
+    row: int
+    cells: list[Cell]
+
+
+class _Refusal(Exception):
+    """A refusal the API answers with an RFC 7807 problem."""
+
+    def __init__(self, status: int, title: str, detail: str) -> None:
+        super().__init__(detail)
+        self.status, self.title, self.detail = status, title, detail
+
+
+# --------------------------------------------------------------------------- #
+# The served documents: the manifest's, each checked against its SHA-256 before it is served
+# --------------------------------------------------------------------------- #
+
+
+class _Documents:
+    """The manifest's documents by SHA-256, and a record of which files were verified."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._verified: dict[
+            tuple[str, int, int], str
+        ] = {}  # (path, size, mtime) -> digest
+
+    def load(self) -> tuple[str, list[Edition], dict[str, tuple[Path, SourceDocument]]]:
+        """The manifest's SHA-256, its editions and its documents by SHA-256."""
+        path = manifest_path()
+        try:
+            parsed, root = manifest_io._load(path)
+        except manifest_io.ManifestError as exc:
+            raise _Refusal(
+                503, "Manifest nicht lesbar", "; ".join(exc.problems)
+            ) from None
+        editions: list[Edition] = []
+        by_sha: dict[str, tuple[Path, SourceDocument]] = {}
+        for edition in sorted(parsed.editions, key=lambda e: e.effective_date):
+            documents = []
+            for document in edition.documents:
+                served = SourceDocument(
+                    sha256=document.sha256,
+                    kind=document.kind,
+                    role=change_brief._ROLES.get(document.kind, document.kind),
+                    edition=edition.effective_date.isoformat(),
+                    file_name=Path(document.path).name,
+                    bag_url=document.source_url,
+                    media_type=_MEDIA.get(document.kind, "application/octet-stream"),
+                )
+                documents.append(served)
+                by_sha[document.sha256] = (root / document.path, served)
+            editions.append(
+                Edition(
+                    effective_date=edition.effective_date.isoformat(),
+                    documents=documents,
+                )
+            )
+        manifest_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        return manifest_sha, editions, by_sha
+
+    def verified(self, sha256: str) -> tuple[Path, SourceDocument]:
+        """The local file of the document with this SHA-256, after checking that it still has it.
+
+        A file whose bytes no longer match the manifest is refused (409, "Quelle weicht ab"): the
+        browser then shows no link to it.
+        """
+        if not _SHA256.fullmatch(sha256):
+            raise _Refusal(
+                422, "Ungültige Quelle", "a source is named by its 64-digit SHA-256"
+            )
+        _, _, by_sha = self.load()
+        if sha256 not in by_sha:
+            raise _Refusal(
+                404,
+                "Quelle unbekannt",
+                "the manifest lists no document with this SHA-256",
+            )
+        path, document = by_sha[sha256]
+        try:
+            stat = path.stat()
+        except OSError:
+            raise _Refusal(
+                503,
+                "Quelle nicht verfügbar",
+                f"{document.file_name} is not on this installation",
+            ) from None
+        key = (str(path), stat.st_size, stat.st_mtime_ns)
+        with self._lock:
+            digest = self._verified.get(key)
+        if digest is None:
+            digest = _sha256_file(path)
+            with self._lock:
+                self._verified[key] = digest
+        if digest != sha256:
+            raise _Refusal(
+                409,
+                "Quelle weicht ab",
+                f"{document.file_name}: the local file's SHA-256 is {digest}, the manifest pins {sha256}",
+            )
+        return path, document
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 16), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+DOCUMENTS = _Documents()
+_BUILD_LOCK = (
+    threading.Lock()
+)  # one brief at a time: the e5 model and pdftotext runs are heavy
+_STATE = {"briefs": 0}
+
+app = FastAPI(
+    title="TarifHub Change Analyst API",
+    version=API_VERSION,
+    summary="Read-only change briefs over the BAG Analysenliste, with drill-down to the originals.",
+)
+
+
+@app.exception_handler(_Refusal)
+def _refused(request: Request, exc: _Refusal) -> JSONResponse:
+    body = Problem(
+        title=exc.title, status=exc.status, detail=exc.detail, instance=request.url.path
+    )
+    return JSONResponse(
+        body.model_dump(), status_code=exc.status, media_type="application/problem+json"
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Routes
+# --------------------------------------------------------------------------- #
+
+
+@app.get(
+    "/api/v1/health", response_model=Health, summary="Readiness and the served manifest"
+)
+def health() -> Health:
+    """Readiness: the manifest can be read; warm once a brief has run in this process."""
+    manifest_sha, editions, _ = DOCUMENTS.load()
+    return Health(
+        status="ok",
+        api_version=API_VERSION,
+        manifest_sha256=manifest_sha,
+        editions=[e.effective_date for e in editions],
+        warm=_STATE["briefs"] > 0,
+    )
+
+
+@app.get(
+    "/api/v1/editions",
+    response_model=EditionsResponse,
+    summary="The editions and their documents",
+)
+def editions() -> EditionsResponse:
+    """Every edition of the manifest with its documents, roles, hashes and BAG links."""
+    manifest_sha, listed, _ = DOCUMENTS.load()
+    return EditionsResponse(manifest_sha256=manifest_sha, editions=listed)
+
+
+@app.get(
+    "/api/v1/brief",
+    response_model=BriefResponse,
+    summary="The change brief of the selected positions between two editions (ADR-029)",
+    responses={
+        409: {"model": Problem},
+        422: {"model": Problem},
+        503: {"model": Problem},
+    },
+)
+def brief(
+    position: Annotated[list[str], Query(min_length=1, max_length=_MAX_POSITIONS)],
+    start: Annotated[date, Query(alias="from")],
+    end: Annotated[date, Query(alias="to")],
+) -> BriefResponse:
+    """Build the brief with ``change_brief.build``, add the anchors, record the run; one trace
+    per brief, its root span named by the run ID."""
+    started = time.perf_counter()
+    run_id = new_run_id()
+    created = datetime.now(UTC).isoformat(timespec="seconds")
+    manifest = manifest_path()
+    request = {
+        "positions": list(position),
+        "from": start.isoformat(),
+        "to": end.isoformat(),
+    }
+    with trace.span(
+        "analyst.brief", "CHAIN", **{"tarifhub.run_id": run_id, "input.value": request}
+    ) as root:
+        with _BUILD_LOCK:
+            cold = _STATE["briefs"] == 0
+            built_at = time.perf_counter()
+            try:
+                with trace.span(
+                    "change_brief.build", "CHAIN", **{"tarifhub.run_id": run_id}
+                ):
+                    built = change_brief.build(manifest, list(position), start, end)
+            except change_brief.BriefInputError as exc:
+                trace.annotate(root, **{"tarifhub.refused": str(exc)})
+                raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
+            except change_brief.BriefRefused as exc:
+                trace.annotate(root, **{"tarifhub.refused": str(exc)})
+                raise _Refusal(409, "Brief verweigert", str(exc)) from None
+            build_ms = round((time.perf_counter() - built_at) * 1000)
+            _STATE["briefs"] += 1
+        with trace.span(
+            "analyst.anchors_and_records", "CHAIN", **{"tarifhub.run_id": run_id}
+        ):
+            response = BriefResponse(
+                run_id=run_id,
+                created_at=created,
+                api_version=API_VERSION,
+                request=request,
+                timings=Timings(build_ms=build_ms, total_ms=0, cold=cold),
+                brief=built,
+                anchors=anchors(built),
+                records=frozen_refs(built, start, end),
+                excerpts={
+                    p.bag_code: [
+                        change_brief.text_excerpts(t.from_text, t.to_text)
+                        for t in p.text_changes
+                    ]
+                    for p in built.positions
+                },
+            )
+        response.timings.total_ms = round((time.perf_counter() - started) * 1000)
+        _record(response, manifest)
+        trace.annotate(
+            root,
+            **{
+                "output.value": {p.bag_code: p.status for p in built.positions},
+                "tarifhub.build_ms": build_ms,
+                "tarifhub.total_ms": response.timings.total_ms,
+                "tarifhub.cold": cold,
+                "tarifhub.anchors": len(response.anchors),
+            },
+        )
+    return response
+
+
+@app.get(
+    "/api/v1/sources/{sha256}",
+    summary="The hash-checked original document (PDF or workbook) from the local copy",
+    response_class=FileResponse,
+    responses={404: {"model": Problem}, 409: {"model": Problem}},
+)
+def source(
+    sha256: Annotated[str, PathParam(min_length=64, max_length=64)],
+) -> FileResponse:
+    """The original file, served inline, after its SHA-256 matched the manifest."""
+    path, document = DOCUMENTS.verified(sha256)
+    return FileResponse(
+        path,
+        media_type=document.media_type,
+        filename=document.file_name,
+        content_disposition_type="inline",
+        headers={"X-Content-SHA256": sha256},
+    )
+
+
+@app.get(
+    "/api/v1/sources/{sha256}/pages/{page}",
+    response_model=PageView,
+    summary="One page of a hash-checked PDF with the region of a claim marked",
+    responses={
+        404: {"model": Problem},
+        409: {"model": Problem},
+        422: {"model": Problem},
+    },
+)
+def page_view(
+    sha256: Annotated[str, PathParam(min_length=64, max_length=64)],
+    page: Annotated[int, PathParam(ge=1, le=_MAX_PAGE)],
+    mode: Literal["row", "text", "none"] = "none",
+    find: Annotated[list[str] | None, Query(max_length=_MAX_FIND)] = None,
+) -> PageView:
+    """The page's size and the marked boxes of the claim (row or quoted text)."""
+    path, document = DOCUMENTS.verified(sha256)
+    if document.media_type != "application/pdf":
+        raise _Refusal(422, "Keine PDF-Quelle", "pages exist only for PDF documents")
+    terms = [t for t in (find or []) if t.strip()]
+    if sum(len(t) for t in terms) > _MAX_FIND_CHARS:
+        raise _Refusal(422, "Suchtext zu lang", f"at most {_MAX_FIND_CHARS} characters")
+    pages = _page_count(path)
+    if page > pages:
+        raise _Refusal(404, "Seite fehlt", f"{document.file_name} has {pages} pages")
+    width, height, words = page_words(path, page)
+    if mode == "row" and terms:
+        found, boxes = mark_row(words, terms)
+    elif mode == "text" and terms:
+        found, boxes = mark_text(words, " ".join(terms))
+    else:
+        found, boxes = True, []
+    return PageView(
+        sha256=sha256,
+        page=page,
+        pages=pages,
+        width=width,
+        height=height,
+        mode=mode if terms else "none",
+        found=found,
+        boxes=[
+            Box(x0=x0 / width, y0=y0 / height, x1=x1 / width, y1=y1 / height)
+            for x0, y0, x1, y1 in boxes
+        ],
+        image=f"/api/v1/sources/{sha256}/pages/{page}/image",
+    )
+
+
+@app.get(
+    "/api/v1/sources/{sha256}/pages/{page}/image",
+    summary="One page of a hash-checked PDF, rendered as PNG",
+    response_class=FileResponse,
+    responses={404: {"model": Problem}, 409: {"model": Problem}},
+)
+def page_image(
+    sha256: Annotated[str, PathParam(min_length=64, max_length=64)],
+    page: Annotated[int, PathParam(ge=1, le=_MAX_PAGE)],
+) -> FileResponse:
+    """The page rendered by pdftoppm, cached by the document's SHA-256 and the page number."""
+    path, document = DOCUMENTS.verified(sha256)
+    if document.media_type != "application/pdf":
+        raise _Refusal(422, "Keine PDF-Quelle", "pages exist only for PDF documents")
+    pages = _page_count(path)
+    if page > pages:
+        raise _Refusal(404, "Seite fehlt", f"{document.file_name} has {pages} pages")
+    return FileResponse(render_page(path, sha256, page), media_type="image/png")
+
+
+@app.get(
+    "/api/v1/sources/{sha256}/cells",
+    response_model=CellsView,
+    summary="The workbook row of a position: each cell's stored text and the TP contract value",
+    responses={
+        404: {"model": Problem},
+        409: {"model": Problem},
+        422: {"model": Problem},
+    },
+)
+def cells(
+    sha256: Annotated[str, PathParam(min_length=64, max_length=64)],
+    position: Annotated[str, Query(min_length=4, max_length=12)],
+) -> CellsView:
+    """The German sheet's row of the position in the hash-checked full-list workbook."""
+    path, document = DOCUMENTS.verified(sha256)
+    if document.kind != "full_list_xlsx":
+        raise _Refusal(
+            422, "Keine Arbeitsmappe", "cells exist only for the full-list workbook"
+        )
+    try:
+        change_brief.stored_code(position)
+    except change_brief.BriefInputError as exc:
+        raise _Refusal(422, "Ungültige Position", str(exc)) from None
+    return workbook_row(path, document, position)
+
+
+# --------------------------------------------------------------------------- #
+# Anchors: where each claim of the brief stands
+# --------------------------------------------------------------------------- #
+
+
+def anchors(built: change_brief.Brief) -> list[Anchor]:
+    """One anchor per checked value, quoted text and workbook row of the brief."""
+    by_kind = {(s.kind, s.edition): s for s in built.sources}
+    out: list[Anchor] = []
+
+    def add(item, claim: str, kind: str, edition: str, **fields) -> None:
+        source = by_kind.get((kind, edition))
+        if (
+            source is None
+        ):  # the brief names a document the manifest does not list: no link
+            return
+        page = fields.get("page")
+        out.append(
+            Anchor(
+                position=item.bag_code,
+                claim=claim,
+                role=source.role,
+                edition=edition,
+                document_sha256=source.sha256,
+                kind=kind,
+                bag_url=f"{source.url}#page={page}"
+                if source.url and page
+                else source.url,
+                **fields,
+            )
+        )
+
+    for item in built.positions:
+        for check in item.checks:
+            kind = _KIND_OF_CHECK.get(check.source)
+            if kind is None:
+                continue
+            if check.source == "commentary":
+                add(
+                    item,
+                    "commentary_value",
+                    kind,
+                    check.edition,
+                    page=check.page,
+                    mode="text",
+                    find=[_plain(check.text)] if check.text else [],
+                    status=check.status,
+                    stated=check.stated,
+                    text=check.text,
+                )
+            else:
+                add(
+                    item,
+                    check.source,
+                    kind,
+                    check.edition,
+                    page=check.page,
+                    mode="row",
+                    find=[item.bag_code, *_NUMBER.findall(check.stated)],
+                    status=check.status,
+                    stated=check.stated,
+                )
+        for claim, quoted in (
+            ("commentary", item.commentary),
+            ("in_force", item.in_force),
+        ):
+            for evidence in quoted:
+                add(
+                    item,
+                    claim,
+                    "commentary_pdf",
+                    evidence.edition,
+                    page=evidence.page,
+                    mode="text",
+                    find=[_plain(evidence.text)],
+                    status="verified_on_page"
+                    if evidence.page_verified
+                    else "not_on_page",
+                    text=evidence.text,
+                )
+        for edition in (
+            built.from_edition["effective_date"],
+            built.to_edition["effective_date"],
+        ):
+            add(
+                item,
+                "workbook",
+                "full_list_xlsx",
+                edition,
+                page=None,
+                mode="cells",
+                find=[],
+            )
+    return out
+
+
+def _plain(text: str) -> str:
+    """The quoted text without the excerpt marks change_brief adds to a shortened sentence."""
+    return text.replace("[…]", " ").replace("…", " ").strip()
+
+
+def frozen_refs(
+    built: change_brief.Brief, start: date, end: date
+) -> dict[str, list[FrozenRef]]:
+    """Each position's frozen record of the two compared editions, read on a read-only connection
+    (the version and record hash the console shows beside the official value)."""
+    db = Database.from_url(get_settings().db_url)
+    conn = db.connect(read_only=True)
+    try:
+        history = manifest_io._eal_history(TariffRepository(conn, db))
+    finally:
+        conn.close()
+    out: dict[str, list[FrozenRef]] = {}
+    for item in built.positions:
+        members = change_brief._members(history.get(item.code, []), {start, end})
+        out[item.bag_code] = [
+            FrozenRef(
+                edition=day.isoformat(),
+                version=record.version,
+                record_hash=record.record_hash,
+                tax_points=_decimal_text(record.tax_points),
+            )
+            for day, record in sorted(members.items())
+        ]
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Pages: word boxes from pdftotext, rendering by pdftoppm (both from poppler)
+# --------------------------------------------------------------------------- #
+
+_NS = "{http://www.w3.org/1999/xhtml}"
+Word = tuple[
+    str, float, float, float, float
+]  # text, xMin, yMin, xMax, yMax (PDF points)
+
+
+def _page_count(path: Path) -> int:
+    result = subprocess.run(
+        ["pdfinfo", str(path)], capture_output=True, text=True, check=False, timeout=30
+    )
+    match = re.search(r"^Pages:\s+(\d+)", result.stdout, re.MULTILINE)
+    if result.returncode != 0 or match is None:
+        raise _Refusal(503, "Seite nicht lesbar", "pdfinfo could not read the document")
+    return int(match.group(1))
+
+
+def page_words(path: Path, page: int) -> tuple[float, float, list[Word]]:
+    """The page's size and its words with their boxes, as pdftotext -bbox reads them."""
+    result = subprocess.run(
+        ["pdftotext", "-f", str(page), "-l", str(page), "-bbox", str(path), "-"],
+        capture_output=True,
+        check=False,
+        timeout=60,
+    )
+    if result.returncode != 0:
+        raise _Refusal(503, "Seite nicht lesbar", "pdftotext could not read the page")
+    root = ET.fromstring(result.stdout)
+    node = next(root.iter(f"{_NS}page"), None)
+    if node is None:
+        raise _Refusal(503, "Seite nicht lesbar", "the page has no text layer")
+    words = [
+        (
+            w.text or "",
+            float(w.get("xMin")),
+            float(w.get("yMin")),
+            float(w.get("xMax")),
+            float(w.get("yMax")),
+        )
+        for w in node.iter(f"{_NS}word")
+    ]
+    return float(node.get("width")), float(node.get("height")), words
+
+
+Rect = tuple[float, float, float, float]
+_BELOW = 60.0  # points: about four lines of a position sheet
+
+
+def mark_row(words: list[Word], terms: list[str]) -> tuple[bool, list[Rect]]:
+    """The first term is the position number; mark it and each other term beside or below it.
+
+    A position sheet prints the number and its TP on one line ("4700.00 21.6 16.6"), so a term on
+    the number's line is taken first; a term the layout puts on a line below (within
+    _BELOW points) is taken next. Of several occurrences of the number, the one with fewest
+    missing terms wins; found means none is missing.
+    """
+    code, rest = terms[0], list(dict.fromkeys(terms[1:]))
+    best: tuple[int, list[Word]] | None = None
+    for anchor in words:
+        if anchor[0] != code:
+            continue
+        middle = (anchor[2] + anchor[4]) / 2
+        line = [w for w in words if w[2] - 1 <= middle <= w[4] + 1]
+        marked, missing = [anchor], 0
+        for term in rest:
+            beside = [w for w in line if w[0] == term]
+            below = [
+                w for w in words if w[0] == term and 0 < w[2] - anchor[2] <= _BELOW
+            ]
+            if beside:
+                marked.append(min(beside, key=lambda w: abs(w[1] - anchor[3])))
+            elif below:
+                marked.append(min(below, key=lambda w: w[2] - anchor[2]))
+            else:
+                missing += 1
+        if best is None or missing < best[0]:
+            best = (missing, marked)
+    if best is None:
+        return False, []
+    missing, marked = best
+    return missing == 0, [(w[1], w[2], w[3], w[4]) for w in dict.fromkeys(marked)]
+
+
+_TOKEN = re.compile(r"\w+(?:[.,]\d+)*")
+
+
+def _tokens(text: str) -> list[str]:
+    return [t.casefold() for t in _TOKEN.findall(text)]
+
+
+def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
+    """Mark the page words that spell the quoted text, in order, in one or more regions.
+
+    Line-break hyphens are joined ("Neugebo-" + "renen"), a few words may be skipped on either
+    side, and a quote may continue in another region of the page (a footnote the corpus attached
+    to the sentence stands at the foot of the page): each region is the longest run of the quote's
+    next words. The text counts as found when at least 80 % of its words are marked.
+    """
+    wanted = _tokens(text)
+    if not wanted:
+        return False, []
+    flat: list[
+        tuple[str, Word, bool]
+    ] = []  # token, its word, the word ends with a hyphen
+    for word in words:
+        for token in _tokens(word[0]):
+            flat.append((token, word, word[0].endswith("-")))
+    marked: list[Word] = []
+    matched, j = 0, 0
+    while j < len(wanted):
+        best: tuple[int, int, list[Word]] = (0, j, [])  # tokens matched, next j, words
+        for start, (token, _, _) in enumerate(flat):
+            if token == wanted[j]:
+                run = _run(flat, wanted, start, j)
+                if run[0] > best[0]:
+                    best = run
+        if best[0] == 0:
+            j += 1  # a word of the quote that is not on the page
+            continue
+        matched, j = matched + best[0], best[1]
+        marked += best[2]
+    unique = list(dict.fromkeys(marked))
+    return matched >= 0.8 * len(wanted), [(w[1], w[2], w[3], w[4]) for w in unique]
+
+
+def _run(
+    flat: list[tuple[str, Word, bool]], wanted: list[str], i: int, j: int
+) -> tuple[int, int, list[Word]]:
+    """The quote's words from wanted[j] matched in order from flat[i], allowing three slips:
+    the number of words matched, the index of wanted after the last match, the words marked."""
+    marked: list[Word] = []
+    matched, skips, after = 0, 0, j
+    while i < len(flat) and j < len(wanted) and skips <= 3:
+        token, word, hyphen = flat[i]
+        if token == wanted[j]:
+            marked.append(word)
+            matched, i, j, after = matched + 1, i + 1, j + 1, j + 1
+        elif hyphen and i + 1 < len(flat) and token + flat[i + 1][0] == wanted[j]:
+            marked += [word, flat[i + 1][1]]
+            matched, i, j, after = matched + 1, i + 2, j + 1, j + 1
+        elif i + 1 < len(flat) and flat[i + 1][0] == wanted[j]:
+            i, skips = i + 1, skips + 1
+        else:
+            j, skips = j + 1, skips + 1
+    return matched, after, marked
+
+
+_RENDER_LOCK = threading.Lock()
+
+
+def render_page(path: Path, sha256: str, page: int) -> Path:
+    """The page as PNG, rendered once into the cache folder and reused."""
+    folder = cache_dir()
+    target = folder / f"{sha256}-{page}-{_RENDER_DPI}.png"
+    if target.is_file():
+        return target
+    if shutil.which("pdftoppm") is None:
+        raise _Refusal(
+            503, "Darstellung nicht verfügbar", "pdftoppm (poppler) is not installed"
+        )
+    folder.mkdir(parents=True, exist_ok=True)
+    with _RENDER_LOCK, tempfile.TemporaryDirectory(dir=folder) as work:
+        prefix = Path(work) / "page"
+        result = subprocess.run(
+            [
+                "pdftoppm",
+                "-f",
+                str(page),
+                "-l",
+                str(page),
+                "-r",
+                str(_RENDER_DPI),
+                "-png",
+                "-singlefile",
+                str(path),
+                str(prefix),
+            ],
+            capture_output=True,
+            check=False,
+            timeout=60,
+        )
+        produced = prefix.with_suffix(".png")
+        if result.returncode != 0 or not produced.is_file():
+            raise _Refusal(
+                503, "Darstellung fehlgeschlagen", "pdftoppm could not render the page"
+            )
+        produced.replace(target)
+    return target
+
+
+# --------------------------------------------------------------------------- #
+# Workbook cells: the row of a position on the German sheet
+# --------------------------------------------------------------------------- #
+
+_ROW_COLUMNS = ("Pos.-Nr.", "TP", "Bezeichnung", "Limitationen", "Bemerkungen")
+
+
+def workbook_row(path: Path, document: SourceDocument, position: str) -> CellsView:
+    """The German sheet's row of the position: number, TP, designation and two text columns.
+
+    The stored text of each cell is read from the sheet XML itself (so 16.600000000000001 is shown
+    as the file holds it); the TP's contract value is the ingestion mapper's own conversion of the
+    value the adapter reads, never a conversion made here.
+    """
+    from openpyxl import load_workbook  # noqa: PLC0415 - only this route needs it
+    from openpyxl.utils import get_column_letter  # noqa: PLC0415
+
+    workbook = load_workbook(filename=str(path), read_only=True, data_only=True)
+    try:
+        sheets = {s.title: s for s in workbook.worksheets}
+        sheet = bag_eal._pick_sheet(sheets, ("Deutsch",), bag_eal._POS_HEADER_DE)
+        if sheet is None:
+            raise _Refusal(
+                503, "Arbeitsmappe nicht lesbar", "the workbook has no German sheet"
+            )
+        header: list[str] | None = None
+        rows: dict[str, tuple[int, list]] = {}
+        for number, row in enumerate(sheet.iter_rows(values_only=True), start=1):
+            values = list(row)
+            if header is None:
+                if (
+                    len(values) > 1
+                    and bag_eal._as_str(values[1]) == bag_eal._POS_HEADER_DE
+                ):
+                    header = [
+                        " ".join((bag_eal._as_str(v) or "").split()) for v in values
+                    ]
+                continue
+            code = bag_eal._as_str(
+                bag_eal._cell(values, header.index(bag_eal._H_POS_DE))
+            )
+            if code:
+                rows[code] = (number, values)
+        title = sheet.title
+    finally:
+        workbook.close()
+    if header is None:
+        raise _Refusal(
+            503, "Arbeitsmappe nicht lesbar", "the German sheet has no header row"
+        )
+    try:
+        (code,) = change_brief.resolve([position], set(rows))
+    except change_brief.BriefInputError as exc:
+        raise _Refusal(404, "Position fehlt", str(exc)) from None
+    number, values = rows[code]
+    columns = [(name, header.index(name)) for name in _ROW_COLUMNS if name in header]
+    refs = {name: f"{get_column_letter(i + 1)}{number}" for name, i in columns}
+    stored = stored_texts(path, title, list(refs.values()))
+    out = []
+    for name, i in columns:
+        contract = None
+        if name == bag_eal._H_TP_DE:
+            contract = _decimal_text(
+                _to_decimal(bag_eal._tax_points(bag_eal._cell(values, i)))
+            )
+        out.append(
+            Cell(
+                column=name,
+                cell=refs[name],
+                raw=stored.get(refs[name]),
+                contract_value=contract,
+            )
+        )
+    return CellsView(
+        sha256=document.sha256,
+        edition=document.edition,
+        sheet=title,
+        position=change_brief.bag_code(code),
+        row=number,
+        cells=out,
+    )
+
+
+_MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+_REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+
+
+def stored_texts(
+    path: Path, sheet_title: str, refs: list[str]
+) -> dict[str, str | None]:
+    """Each cell's value as the sheet XML stores it (a number's digits, a shared string's text)."""
+    found: dict[str, str | None] = dict.fromkeys(refs)
+    wanted = {r for r in refs if _CELL_REF.fullmatch(r)}
+    with zipfile.ZipFile(path) as archive:
+        workbook = ET.fromstring(archive.read("xl/workbook.xml"))
+        rid = next(
+            (
+                s.get(f"{_REL}id")
+                for s in workbook.iter(f"{_MAIN}sheet")
+                if s.get("name") == sheet_title
+            ),
+            None,
+        )
+        rels = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+        target = next((r.get("Target") for r in rels if r.get("Id") == rid), None)
+        if target is None:
+            return found
+        member = target.lstrip("/") if target.startswith("/") else f"xl/{target}"
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in archive.namelist():
+            strings = ET.fromstring(archive.read("xl/sharedStrings.xml"))
+            shared = [
+                "".join(t.text or "" for t in si.iter(f"{_MAIN}t"))
+                for si in strings.iter(f"{_MAIN}si")
+            ]
+        with archive.open(member) as handle:
+            for _, element in ET.iterparse(handle):
+                if element.tag == f"{_MAIN}c" and element.get("r") in wanted:
+                    found[element.get("r")] = _cell_text(element, shared)
+                elif element.tag == f"{_MAIN}row":
+                    element.clear()
+    return found
+
+
+def _cell_text(element: ET.Element, shared: list[str]) -> str | None:
+    value = element.find(f"{_MAIN}v")
+    inline = element.find(f"{_MAIN}is")
+    if element.get("t") == "s" and value is not None and value.text is not None:
+        return shared[int(value.text)]
+    if inline is not None:
+        return "".join(t.text or "" for t in inline.iter(f"{_MAIN}t"))
+    return value.text if value is not None else None
+
+
+# --------------------------------------------------------------------------- #
+# Runs: one identity per brief, written for the trace and the notebook
+# --------------------------------------------------------------------------- #
+
+
+def new_run_id() -> str:
+    """A sortable, unique run identity: ca-<UTC time>-<8 hex digits>."""
+    return f"ca-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
+
+
+def _record(response: BriefResponse, manifest: Path) -> None:
+    """Write the run's record (request, timings, SHA-256 of the brief) beside the others."""
+    folder = runs_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    body = json.dumps(
+        asdict(response.brief), ensure_ascii=False, sort_keys=True, default=str
+    )
+    record = {
+        "run_id": response.run_id,
+        "kind": "brief",
+        "created_at": response.created_at,
+        "api_version": API_VERSION,
+        "request": response.request,
+        "timings": response.timings.model_dump(),
+        "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        "brief_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+        "positions": [
+            {
+                "position": p.bag_code,
+                "status": p.status,
+                "coverage": {c.part: c.status for c in p.coverage},
+            }
+            for p in response.brief.positions
+        ],
+        "anchors": len(response.anchors),
+    }
+    (folder / f"{response.run_id}.json").write_text(
+        json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+
+
+# --------------------------------------------------------------------------- #
+# The bounded agent (ADR-026's loop, unchanged) for one brief's question, booked in the product
+# books, on the provider the installation configures: local (Ollama, no cost) by default; Claude
+# only with a key and a limit above zero. The answer is generated text: the console shows it on
+# its labelled AI surface, never as a value.
+# --------------------------------------------------------------------------- #
+
+_AGENT_LOCK = threading.Lock()  # one generation at a time
+_LOADED: dict[tuple[str, int], object] = {}  # the verified corpus and e5, per manifest
+AGENT_BUDGET_S = (
+    600.0  # the agent's deadline for one question (pinned with the product books)
+)
+
+
+class AgentRunRequest(BaseModel):
+    """A fresh answer to the question of one brief's selection."""
+
+    positions: list[str]
+    start: date = Field(alias="from")
+    end: date = Field(alias="to")
+    brief_run_id: str | None = (
+        None  # the brief this answer belongs to, for the run record
+    )
+
+
+class Passage(BaseModel):
+    """A commentary passage the agent was given or found, with where it stands."""
+
+    passage_id: str
+    edition: str
+    page: int
+    section: str | None
+    section_title: str | None
+    text: str
+    document_sha256: str | None
+    how: str  # initial (the fixed top 5) or search (found by the agent)
+    rank: int | None = None
+
+
+class AgentRunResponse(BaseModel):
+    """One fresh run of the bounded agent: its outcome, the answer and every tool call."""
+
+    run_id: str
+    brief_run_id: str | None
+    created_at: str
+    provider: (
+        dict  # route (local or claude), model, base (Ollama URL or the Anthropic API)
+    )
+    question: str
+    editions: list[str]
+    outcome: str
+    status: str | None
+    detail: str | None
+    answer: dict | None
+    passages: list[Passage]
+    searches: list[
+        dict
+    ]  # per search: the agent's query and what it brought, by passage ID
+    calls: list[dict]  # per generation call: tokens, cost, stop reason
+    cost_usd: float
+    elapsed_ms: int
+    books: dict
+
+
+def _provider() -> tuple[dict, object, generation.Config, evidence_agent.ProductBooks]:
+    """The configured provider, its client, settings and the product books of that route.
+
+    Each route keeps its own ledger (``analyst-<route>-ledger.jsonl`` in ``TARIFHUB_ANALYST_BOOKS``):
+    a ledger pins its limit and is priced by one route's prices, so the free local route and a
+    paid route never share one.
+    """
+    folder = Path(os.environ.get("TARIFHUB_ANALYST_BOOKS", str(runs_dir() / "books")))
+    route = os.environ.get("TARIFHUB_ANALYST_PROVIDER", "local")
+    wrap = trace.TracingTransport if trace.tracer() is not None else None
+    if route == "claude":
+        key = os.environ.get("ANTHROPIC_API_KEY")
+        limit = float(os.environ.get("TARIFHUB_ANALYST_LIMIT_USD", "0") or 0)
+        if not key or limit <= 0:
+            raise _Refusal(
+                503,
+                "Claude nicht freigegeben",
+                "the Claude route needs a key and TARIFHUB_ANALYST_LIMIT_USD above 0",
+            )
+        config = generation.Config()
+        books = evidence_agent.ProductBooks(
+            ledger=folder / "analyst-claude-ledger.jsonl",
+            limit_usd=limit,
+            pricing=evidence_agent._prices(config),
+        )
+        transport: httpx.BaseTransport = httpx.HTTPTransport()
+        if wrap is not None:
+            transport = wrap(transport)
+        client = generation.client(
+            key,
+            config,
+            http_client=httpx.Client(transport=transport, timeout=config.timeout_s),
+        )
+        return (
+            {"route": "claude", "model": config.model, "base": generation.BASE_URL},
+            client,
+            config,
+            books,
+        )
+    if route != "local":
+        raise _Refusal(
+            503, "Provider unbekannt", "TARIFHUB_ANALYST_PROVIDER is local or claude"
+        )
+    url = os.environ.get("TARIFHUB_ANALYST_OLLAMA", "http://127.0.0.1:11434")
+    model = os.environ.get("TARIFHUB_ANALYST_LOCAL_MODEL", local_provider.DEFAULT_MODEL)
+    num_ctx = int(
+        os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))
+    )
+    hint = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "1") != "0"
+    config = generation.Config(model=model)
+    free = generation.Pricing(
+        input=0,
+        output=0,
+        cache_write_5m=0,
+        cache_write_1h=0,
+        cache_read=0,
+        source="local inference, no charge",
+        retrieved="2026-12-02",
+    )
+    books = evidence_agent.ProductBooks(
+        ledger=folder / "analyst-local-ledger.jsonl", limit_usd=0.0, pricing=free
+    )
+    client = local_provider.client(url, num_ctx=num_ctx, schema_hint=hint, wrap=wrap)
+    provider = {
+        "route": "local",
+        "model": model,
+        "base": url,
+        "num_ctx": num_ctx,
+        "schema_hint": hint,
+    }
+    return provider, client, config, books
+
+
+def _loaded(manifest: Path):
+    """The verified corpus with the e5 model that ranks a question, built once per manifest."""
+    key = (str(manifest), manifest.stat().st_mtime_ns)
+    if key not in _LOADED:
+        try:
+            _LOADED.clear()
+            _LOADED[key] = run_question._load(manifest)
+        except run_question._Stop as stop:
+            raise _Refusal(503, "Korpus nicht bereit", str(stop)) from None
+    return _LOADED[key]
+
+
+@app.post(
+    "/api/v1/agent-runs",
+    response_model=AgentRunResponse,
+    summary="A fresh answer of the bounded agent to one brief's question (product books)",
+    responses={
+        409: {"model": Problem},
+        422: {"model": Problem},
+        503: {"model": Problem},
+    },
+)
+def agent_run(body: AgentRunRequest) -> AgentRunResponse:
+    """Rank the brief's question afresh (fixed top 5), let the agent search within its bounds and
+    answer, book every call in the product books, record the run under its own run ID; one trace
+    per run, its root span named by the run ID."""
+    run_id = new_run_id()
+    with trace.span(
+        "analyst.agent_run",
+        "AGENT",
+        **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
+    ) as root:
+        response = _agent_run(body, run_id, root)
+        trace.annotate(
+            root,
+            **{
+                "input.value": response.question,
+                "output.value": response.answer,
+                "tarifhub.provider": response.provider.get("route"),
+                "tarifhub.model": response.provider.get("model"),
+                "tarifhub.outcome": response.outcome,
+                "tarifhub.status": response.status,
+                "tarifhub.searches": len(response.searches),
+                "tarifhub.calls": len(response.calls),
+                "tarifhub.elapsed_ms": response.elapsed_ms,
+            },
+        )
+    return response
+
+
+def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
+    started = time.perf_counter()
+    created = datetime.now(UTC).isoformat(timespec="seconds")
+    manifest = manifest_path()
+    if not 1 <= len(body.positions) <= _MAX_POSITIONS:
+        raise _Refusal(
+            422,
+            "Auswahl nicht möglich",
+            f"name between 1 and {_MAX_POSITIONS} positions",
+        )
+    try:
+        bags = [
+            change_brief.bag_code(change_brief.stored_code(p)) for p in body.positions
+        ]
+    except change_brief.BriefInputError as exc:
+        raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
+    _, listed, by_sha = DOCUMENTS.load()
+    dates = [e.effective_date for e in listed]
+    if (
+        body.start.isoformat() not in dates
+        or body.end.isoformat() not in dates
+        or body.start >= body.end
+    ):
+        raise _Refusal(
+            422,
+            "Auswahl nicht möglich",
+            "both editions must be in the manifest, the earlier first",
+        )
+    editions = [d for d in dates if body.start.isoformat() < d <= body.end.isoformat()]
+    question = change_brief.brief_question(bags, body.end)
+    provider, client, config, books = _provider()
+    with _AGENT_LOCK:
+        loaded = _loaded(manifest)
+        try:
+            run_question._checked(loaded, question, editions)
+        except run_question._Stop as stop:
+            raise _Refusal(422, "Frage nicht möglich", str(stop)) from None
+        retriever = retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
+        condition = evidence_agent.CONDITIONS["agent"]
+        with trace.span(
+            "retrieval.initial",
+            "RETRIEVER",
+            **{"tarifhub.run_id": run_id, "input.value": question},
+        ) as ranked:
+            ranking = retriever.rank(
+                question, method=run_question.METHOD, editions=editions
+            )[: condition.passages]
+            trace.annotate(ranked, **{"output.value": [h.passage_id for h in ranking]})
+        records = run_question._records(loaded)
+        task = evidence_agent.AgentTask(
+            case_id=run_id,
+            question=question,
+            editions=tuple(editions),
+            passages=tuple(records[h.passage_id] for h in ranking),
+        )
+        folder = runs_dir() / "agent" / run_id
+        books.ledger.parent.mkdir(parents=True, exist_ok=True)
+        spending = evidence_agent.Spending(
+            ledger=books.ledger, baseline=None, baseline_sha256=None, artifacts=folder
+        )
+        try:
+            with trace.searches(evidence_search):
+                result = evidence_agent.run_case(
+                    task,
+                    client=client,
+                    retriever=retriever,
+                    passages=records,
+                    clock=time.monotonic,
+                    budget_s=AGENT_BUDGET_S,
+                    spending=spending,
+                    config=config,
+                    condition="agent",
+                    product=books,
+                )
+        except ValueError as exc:
+            raise _Refusal(409, "Lauf verweigert", str(exc)) from None
+    commentary = {
+        d.edition: d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"
+    }
+    initial = [h.passage_id for h in ranking]
+    found = [p for p in result.record.get("supplied", []) if p not in initial]
+
+    def passage(pid: str, how: str, rank: int | None) -> Passage:
+        p = records[pid]
+        return Passage(
+            passage_id=pid,
+            edition=p["edition"],
+            page=p["page"],
+            section=p["section"],
+            section_title=p["section_title"],
+            text=p["text"],
+            document_sha256=commentary.get(p["edition"]),
+            how=how,
+            rank=rank,
+        )
+
+    searches = [
+        {
+            "record": public,
+            "arguments": private.get("arguments")
+            if isinstance(private, dict)
+            else None,
+        }
+        for public, private in zip(
+            result.record.get("searches", []),
+            result.local.get("searches", []),
+            strict=False,
+        )
+    ]
+    keys = (
+        "call",
+        "tool_choice",
+        "counted_input_tokens",
+        "usage",
+        "cost_usd",
+        "stop_reason",
+    )
+    calls = [{k: c.get(k) for k in keys} for c in result.record.get("calls", [])]
+    response = AgentRunResponse(
+        run_id=run_id,
+        brief_run_id=body.brief_run_id,
+        created_at=created,
+        provider=provider,
+        question=question,
+        editions=editions,
+        outcome=result.outcome,
+        status=result.status,
+        detail=result.detail,
+        answer=result.answer,
+        passages=[passage(pid, "initial", n) for n, pid in enumerate(initial, start=1)]
+        + [passage(pid, "search", None) for pid in found],
+        searches=searches,
+        calls=calls,
+        cost_usd=round(sum(c.get("cost_usd") or 0.0 for c in calls), 6),
+        elapsed_ms=round((time.perf_counter() - started) * 1000),
+        books={"ledger": books.ledger.name, "limit_usd": books.limit_usd},
+    )
+    folder.mkdir(parents=True, exist_ok=True)
+    (runs_dir() / f"{run_id}.json").write_text(
+        json.dumps(
+            {
+                "kind": "agent",
+                **response.model_dump(mode="json"),
+                "record": result.record,
+            },
+            ensure_ascii=False,
+            indent=1,
+            default=str,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return response

@@ -1,0 +1,97 @@
+import { NextRequest } from "next/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { GET } from "@/app/api/analyst/[...path]/route";
+import { bffPath, longDate, parsePositions } from "@/lib/analyst";
+
+/**
+ * The Change Analyst BFF (app/api/analyst) forwards a fixed set of read-only paths to
+ * ANALYST_BASE_URL and relays the answer; it validates a brief's query before it leaves the
+ * console. The helpers only format (dates, paths, the position field), never a value.
+ */
+
+const BASE = "http://analyst.internal";
+const SHA = "a".repeat(64);
+const fetchMock = vi.fn();
+
+function call(path: string[], search = "") {
+  const req = new NextRequest("http://localhost/api/analyst/" + path.join("/") + search);
+  return GET(req, { params: Promise.resolve({ path }) });
+}
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", fetchMock);
+  fetchMock.mockReset();
+  process.env.ANALYST_BASE_URL = BASE + "/";
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  delete process.env.ANALYST_BASE_URL;
+});
+
+describe("analyst BFF route", () => {
+  it("forwards an allowed path with its query and relays the body and status", async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ run_id: "ca-1" }), { status: 200, headers: { "content-type": "application/json" } }),
+    );
+    const res = await call(["brief"], "?position=4700.00&position=1368.00&from=2026-01-01&to=2026-07-01");
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      BASE + "/api/v1/brief?position=4700.00&position=1368.00&from=2026-01-01&to=2026-07-01",
+    );
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ run_id: "ca-1" });
+  });
+
+  it("relays an upstream problem verbatim (a source whose hash differs stays an error)", async () => {
+    const body = { title: "Quelle weicht ab", status: 409, detail: "differs" };
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify(body), { status: 409, headers: { "content-type": "application/problem+json" } }),
+    );
+    const res = await call(["sources", SHA, "pages", "25"]);
+    expect(res.status).toBe(409);
+    expect(await res.json()).toEqual(body);
+  });
+
+  it("refuses paths outside the allowlist without calling the API", async () => {
+    for (const path of [["admin"], ["sources", "x".repeat(64)], ["sources", SHA, "pages", "0"], ["sources", SHA, "raw"]]) {
+      const res = await call(path);
+      expect(res.status).toBe(404);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("refuses a malformed brief query with a 400 problem", async () => {
+    for (const search of ["?from=2026-01-01&to=2026-07-01", "?position=47OO&from=2026-01-01&to=2026-07-01", "?position=4700.00&from=Juli&to=2026-07-01"]) {
+      const res = await call(["brief"], search);
+      expect(res.status).toBe(400);
+      expect(res.headers.get("content-type")).toBe("application/problem+json");
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("answers 502 when the API is not configured or does not answer", async () => {
+    delete process.env.ANALYST_BASE_URL;
+    expect((await call(["health"])).status).toBe(502);
+    process.env.ANALYST_BASE_URL = BASE;
+    fetchMock.mockRejectedValueOnce(new TypeError("fetch failed"));
+    const res = await call(["health"]);
+    expect(res.status).toBe(502);
+    expect((await res.json()).title).toBe("Analyst-Dienst nicht erreichbar");
+  });
+});
+
+describe("analyst helpers", () => {
+  it("reads positions from a free-text field, in order and without repeats", () => {
+    expect(parsePositions(" 4700.00, 1368.00;6107.35\n4700.00 ")).toEqual(["4700.00", "1368.00", "6107.35"]);
+  });
+
+  it("formats an ISO edition date in German and leaves anything else as it is", () => {
+    expect(longDate("2026-07-01")).toBe("1. Juli 2026");
+    expect(longDate("AS 2026 336")).toBe("AS 2026 336");
+  });
+
+  it("maps an API path to the console's own proxy path", () => {
+    expect(bffPath("/api/v1/sources/" + SHA + "/pages/25/image")).toBe("/api/analyst/sources/" + SHA + "/pages/25/image");
+  });
+});

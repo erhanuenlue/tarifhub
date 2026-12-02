@@ -1,0 +1,73 @@
+/**
+ * Mock of the Change Analyst API (tools/commentary_rag/analyst_api.py) for the offline Playwright
+ * smoke. Dependency-free Node http server. It answers from tests/fixtures/analyst-brief.json, a
+ * brief captured once from the real API (public BAG documents), so the console's journey runs in
+ * CI with no Python, no PDFs and no network. The LIVE test against the real API and originals is
+ * e2e-live/ (playwright.analyst.config.ts). Port: MOCK_ANALYST_PORT or 8798.
+ */
+import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
+
+const PORT = Number(process.env.MOCK_ANALYST_PORT) || 8798;
+const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json", import.meta.url), "utf8"));
+// Sources whose local bytes no longer match the manifest: a made-up hash, and the January list
+// PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
+const TAMPERED = new Set(["f".repeat(64), "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895"]);
+// A 1 x 1 white PNG: the page image stand-in.
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC",
+  "base64",
+);
+
+function send(res, status, body, type = "application/json") {
+  res.writeHead(status, { "content-type": type });
+  res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+
+function problem(res, status, title, detail) {
+  send(res, status, { type: "about:blank", title, status, detail }, "application/problem+json");
+}
+
+createServer((req, res) => {
+  const url = new URL(req.url, "http://mock");
+  if (req.method === "POST" && url.pathname === "/api/v1/agent-runs") {
+    return setTimeout(() => send(res, 200, FIXTURE.agent), 400); // a fresh answer, captured once
+  }
+  const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
+  if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true });
+  if (parts[0] === "editions") return send(res, 200, FIXTURE.editions);
+  if (parts[0] === "brief") {
+    const wanted = url.searchParams.getAll("position");
+    const known = new Set(FIXTURE.brief.brief.positions.map((p) => p.bag_code));
+    const unknown = wanted.filter((p) => !known.has(p));
+    if (unknown.length) {
+      return problem(res, 422, "Auswahl nicht möglich", "position " + unknown.join(", ") + " is in neither edition");
+    }
+    const brief = structuredClone(FIXTURE.brief);
+    brief.brief.positions = brief.brief.positions.filter((p) => wanted.includes(p.bag_code));
+    brief.anchors = brief.anchors.filter((a) => wanted.includes(a.position));
+    return setTimeout(() => send(res, 200, brief), 400); // long enough to show the loading state
+  }
+  if (parts[0] === "sources") {
+    const [, sha, sub, page, last] = parts;
+    if (TAMPERED.has(sha)) return problem(res, 409, "Quelle weicht ab", "the local file's SHA-256 differs");
+    if (!sub) {
+      res.writeHead(200, { "content-type": "application/pdf", "x-content-sha256": sha });
+      return res.end("%PDF-1.4\n% mock original\n");
+    }
+    if (sub === "cells") {
+      const view = FIXTURE.cells[sha + "/" + url.searchParams.get("position")];
+      return view ? send(res, 200, view) : problem(res, 404, "Position fehlt", "not in the fixture");
+    }
+    if (sub === "pages" && last === "image") return send(res, 200, PNG, "image/png");
+    if (sub === "pages") {
+      const view = FIXTURE.pages[sha + "/" + page];
+      if (view) return send(res, 200, view);
+      return send(res, 200, {
+        sha256: sha, page: Number(page), pages: 999, width: 595, height: 842, mode: "none",
+        found: true, boxes: [], image: "/api/v1/sources/" + sha + "/pages/" + page + "/image",
+      });
+    }
+  }
+  return problem(res, 404, "Not found", url.pathname);
+}).listen(PORT, "127.0.0.1", () => console.log("mock analyst on " + PORT));

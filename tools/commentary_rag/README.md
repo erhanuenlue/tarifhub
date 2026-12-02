@@ -434,7 +434,7 @@ own `commentary-rag` job):
 
 ```bash
 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion \
-  --frozen --extra ai --extra dev python -m pytest tools/commentary_rag -q
+  --frozen --extra ai --extra dev --extra trace python -m pytest tools/commentary_rag -q
 ```
 
 Recorded run (the model must already be in the Hugging Face cache; `--offline` and
@@ -779,6 +779,62 @@ quotes only the later ones). On
 the real January and July 2026 editions a brief takes about 45 seconds (the e5 model and the text
 of three large PDFs); a recorded demonstration is in
 [the evidence page](../../docs/evidence/2026-11-30-change-brief.md).
+
+## Change Analyst API (ADR-030): the brief in the browser
+
+`analyst_api.py` serves the change brief over HTTP for the TarifGuard page `/change-analyst` and
+for the standalone installation ([ADR-030](../../docs/adr/030-change-analyst-api.md)). It calls
+`change_brief.build` unchanged and adds, per brief, a run ID (`ca-<UTC time>-<8 hex>`), the
+measured build time and one anchor per claim (the document's SHA-256, its role, edition and page,
+and the words to mark). It serves the hash-checked originals, one page as PNG with the marked
+region, and a workbook row with each cell's stored text beside the TP value after the decimal
+contract. The brief calls no model; a fresh answer of the bounded agent (below) does. It writes a run
+record per brief or answer, the rendered pages and the product books, nothing else.
+
+```bash
+# Native, from the repository root, with the database of the change brief (see above):
+TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-al.db" HF_HUB_OFFLINE=1 \
+  UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --extra trace \
+  uvicorn analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090
+# The console, pointed at it (any SERVING_BASE_URL; only the Change Analyst page uses this API):
+cd apps/tarifguard && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev
+# open http://127.0.0.1:3000/change-analyst
+
+# Standalone: provisions the public originals, the database and e5 into volumes, no home folder:
+docker compose -f deploy/docker-compose.analyst.yml up --build   # http://127.0.0.1:3300/change-analyst
+
+# The live browser test against a running console (real API, real originals):
+cd apps/tarifguard && ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts
+```
+
+| Route | Answer |
+|---|---|
+| `GET /api/v1/health `, `/editions` | readiness, the manifest's editions and documents with role and SHA-256 |
+| `GET /api/v1/brief?position=…&from=…&to=…` | the brief of ADR-029, the anchors, the run ID and timings |
+| `GET /api/v1/sources/{sha256}` | the original, only while its bytes have the manifest's SHA-256 (else 409 "Quelle weicht ab") |
+| `GET /api/v1/sources/{sha256}/pages/{n}?mode=row|text&find=…` | the page size and the marked boxes; `.../image` the page as PNG |
+| `GET /api/v1/sources/{sha256}/cells?position=…` | the German sheet's row: cell, stored text, TP after the decimal contract |
+
+Settings (environment, read per request): `TARIFHUB_ANALYST_MANIFEST` (default
+`data/manifests/bag-al.json`), `TARIFHUB_DB_URL`, `TARIFHUB_ANALYST_CACHE` and
+`TARIFHUB_ANALYST_RUNS` (both default to folders in the temporary directory). Measured on the M1 Pro
+(2026-12-02, native): the first brief of a process 13 to 18 s (e5 loads), a warm brief of two
+positions 7.3 s, a page view under 0.1 s, a page image 0.2 s.
+
+A fresh answer of the bounded agent to the brief's question: `POST /api/v1/agent-runs` with
+`{"positions": [...], "from": ..., "to": ..., "brief_run_id": ...}`. The loop of `evidence_agent`
+runs unchanged, booked in product books (`TARIFHUB_ANALYST_BOOKS`, default
+`<runs>/books/analyst-ledger.jsonl`; never `results/`). The provider is set on the server:
+`TARIFHUB_ANALYST_PROVIDER=local` (default; `local_provider.py` translates the agent's two Anthropic
+calls to Ollama at `TARIFHUB_ANALYST_OLLAMA`, model `TARIFHUB_ANALYST_LOCAL_MODEL`, default
+`qwen3:4b-instruct-2507-q4_K_M`; no cost) or `claude` (only with `ANTHROPIC_API_KEY` and
+`TARIFHUB_ANALYST_LIMIT_USD` above 0). Measured 2026-12-02 natively: D1's question answered in
+18.7 to 34 s (first run includes the corpus and e5), one call, no search, status `partial`.
+
+`analyst_provision.py` prepares a standalone volume: the manifest's originals by URL and SHA-256
+(bag.admin.ch only, no redirects), the editions imported into SQLite by the ingestion's manifest
+import, the pinned e5 revision; `--offline` checks a provisioned volume without opening a connection.
 
 ## Comparing the three conditions (Phase 3)
 

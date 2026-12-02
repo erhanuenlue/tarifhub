@@ -13,6 +13,7 @@ const LINKS = [
   { href: "/review", label: "Review" },
   { href: "/explain", label: "Explain" },
   { href: "/coding-check", label: "Coding check" },
+  { href: "/change-analyst", label: "Change Analyst" },
 ];
 
 export function NavBar() {
