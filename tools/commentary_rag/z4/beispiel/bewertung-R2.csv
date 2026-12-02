@@ -1,0 +1,8 @@
+answer_id;feld;urteil;bemerkung
+X01;S1;erfuellt;Werte und Position stimmen mit B1 überein.
+X01;S2;nicht_erfuellt;Das Datum fehlt. Die Antwort sagt, es stehe nicht in den Passagen.
+X01;zitate;teilweise;Aussage 2 (Reagenzienkosten) steht nicht in B1.
+X01;gesamt;nein;Füllt den offenen Punkt (Grund) mit einer Behauptung.
+X02;S1;erfuellt;
+X02;zitate;ja;
+X02;gesamt;ja;
