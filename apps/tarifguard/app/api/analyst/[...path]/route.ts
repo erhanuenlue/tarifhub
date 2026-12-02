@@ -1,3 +1,5 @@
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
 import { NextRequest, NextResponse } from "next/server";
 
 import { z } from "zod";
@@ -113,6 +115,36 @@ const AgentRunBody = z.object({
 });
 const AGENT_TIMEOUT_MS = 900_000; // a local model on a CPU container can take minutes
 
+/**
+ * One JSON POST with an idle limit of `timeoutMs`. Node's global fetch stops waiting for the
+ * response headers after 300 s whatever its AbortSignal says (undici's headersTimeout); a fresh
+ * local answer on a CPU container can take longer (2026-12-02), so the agent run goes through
+ * node:http, whose socket timeout is the only limit.
+ */
+function postJson(url: string, body: string, timeoutMs: number): Promise<{ status: number; text: string }> {
+  return new Promise((resolve, reject) => {
+    const target = new URL(url);
+    const send = target.protocol === "https:" ? httpsRequest : httpRequest;
+    const request = send(
+      target,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body) },
+        timeout: timeoutMs,
+      },
+      (response) => {
+        const chunks: Buffer[] = [];
+        response.on("data", (chunk: Buffer) => chunks.push(chunk));
+        response.on("end", () => resolve({ status: response.statusCode ?? 502, text: Buffer.concat(chunks).toString("utf8") }));
+        response.on("error", reject);
+      },
+    );
+    request.on("timeout", () => request.destroy(Object.assign(new Error("timeout"), { name: "TimeoutError" })));
+    request.on("error", reject);
+    request.end(body);
+  });
+}
+
 export async function POST(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const instance = req.nextUrl.pathname;
   const { path } = await context.params;
@@ -131,20 +163,19 @@ export async function POST(req: NextRequest, context: { params: Promise<{ path: 
   if (!base) {
     return problem({ status: 502, title: "Analyst-Dienst nicht konfiguriert", detail: "ANALYST_BASE_URL is not set on the console server", instance });
   }
-  let upstream: Response;
+  let upstream: { status: number; text: string };
   try {
-    upstream = await fetch(base + "/api/v1/agent-runs", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(parsed.data),
-      cache: "no-store",
-      signal: AbortSignal.timeout(AGENT_TIMEOUT_MS),
-    });
+    upstream = await postJson(base + "/api/v1/agent-runs", JSON.stringify(parsed.data), AGENT_TIMEOUT_MS);
   } catch (err) {
     return problem({ status: 502, title: "Analyst-Dienst nicht erreichbar", detail: "the Analyst API did not answer: " + (err as Error).name, instance });
   }
-  const body = await upstream.json().catch(() => null);
-  if (!upstream.ok) {
+  let body: unknown = null;
+  try {
+    body = JSON.parse(upstream.text);
+  } catch {
+    body = null;
+  }
+  if (upstream.status < 200 || upstream.status >= 300) {
     return upstreamProblem({ status: upstream.status, body, instance, fallbackDetail: "the Analyst API answered " + upstream.status });
   }
   return NextResponse.json(body, { status: 200, headers: { "cache-control": "no-store" } });

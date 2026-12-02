@@ -1,7 +1,10 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { GET } from "@/app/api/analyst/[...path]/route";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+
+import { GET, POST } from "@/app/api/analyst/[...path]/route";
 import { bffPath, longDate, parsePositions, shownStatements } from "@/lib/analyst";
 
 /**
@@ -78,6 +81,41 @@ describe("analyst BFF route", () => {
     const res = await call(["health"]);
     expect(res.status).toBe(502);
     expect((await res.json()).title).toBe("Analyst-Dienst nicht erreichbar");
+  });
+});
+
+describe("analyst BFF agent route", () => {
+  it("relays a fresh answer from the API over node:http and its problem verbatim", async () => {
+    const seen: string[] = [];
+    const server = createServer((req, res) => {
+      let body = "";
+      req.on("data", (c) => (body += c));
+      req.on("end", () => {
+        seen.push(req.method + " " + req.url + " " + body);
+        const ok = JSON.parse(body).positions[0] === "4700.00";
+        res.writeHead(ok ? 200 : 409, { "content-type": "application/json" });
+        res.end(JSON.stringify(ok ? { run_id: "ca-20261202T164503Z-aa555ec4" } : { title: "Lauf verweigert", status: 409, detail: "locked" }));
+      });
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    process.env.ANALYST_BASE_URL = "http://127.0.0.1:" + (server.address() as AddressInfo).port;
+    const post = (positions: string[]) =>
+      POST(
+        new NextRequest("http://localhost/api/analyst/agent-runs", {
+          method: "POST",
+          body: JSON.stringify({ positions, from: "2026-01-01", to: "2026-07-01" }),
+        }),
+        { params: Promise.resolve({ path: ["agent-runs"] }) },
+      );
+    const answered = await post(["4700.00"]);
+    expect(answered.status).toBe(200);
+    expect(await answered.json()).toEqual({ run_id: "ca-20261202T164503Z-aa555ec4" });
+    const refused = await post(["1368.00"]);
+    expect(refused.status).toBe(409);
+    expect((await refused.json()).detail).toBe("locked");
+    expect(seen[0]).toBe('POST /api/v1/agent-runs {"positions":["4700.00"],"from":"2026-01-01","to":"2026-07-01"}');
+    expect(fetchMock).not.toHaveBeenCalled(); // no global fetch: its 300 s header limit is gone
+    await new Promise((resolve) => server.close(resolve));
   });
 });
 

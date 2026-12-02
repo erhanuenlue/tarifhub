@@ -204,10 +204,18 @@ tokenizer from two threads. Every brief build and every ranking of an answer, th
 the retriever included, now takes one lock; with it, a brief requested during the final Qwen run
 returned normally.
 
+**In the browser.** The new live test passed in both deployments on the final code: standalone,
+on the container's CPU, Qwen `ca-20261202T171140Z-c4e3647d` (answer shown after 314 s, USD 0,
+nothing withheld); natively through the console, Claude `ca-20261202T171806Z-f9db4e4d` (307 s,
+USD 0.819428, nothing withheld). The first standalone attempt failed in the console's proxy, not
+in the API: Node's built-in fetch stops waiting for response headers after 300 s whatever its
+abort signal says, and the longer prompt made the container answer slower than that. The proxy now
+posts the agent run with node:http, whose 900-second idle limit is the only one.
+
 **Latency of a fresh answer (native, M1 Pro, reported, not judged):** Qwen 41 to 71 s, Claude
 129 to 306 s. Between 15:56 and 16:16 UTC an OCR comparison of another worker held about 12 GiB
-of memory on the same machine. **Spending:** the Claude product ledger holds 16 settled calls,
-USD 5.398392 of the USD 30 limit (all Claude runs of the day, before and after the fix).
+of memory on the same machine. **Spending:** the Claude product ledger holds 18 settled calls,
+USD 6.217820 of the USD 30 limit (all Claude runs of the day, before and after the fix).
 
 ## Found and fixed on the way
 
