@@ -5,7 +5,8 @@ with every input it reads in `daten/`. It needs no repository code, no service a
 
 - `daten/native-runs/`, `daten/standalone-runs/`: one record per run as the Change Analyst API writes it
   (`TARIFHUB_ANALYST_RUNS/<run_id>.json`), from TarifHub (native) and from the standalone Compose installation.
-- `daten/books/`: the product books of the agent runs (local model, USD 0).
+- `daten/books/`: the product books of the agent runs (local model at USD 0; Claude since the afternoon of
+  2026-12-02, on Erhan's budget decision).
 - `daten/books-research/`: copies of the research books committed in `tools/commentary_rag/results/`
   (Phases 2 to 4), for the cost comparison.
 - `daten/phoenix-spans-*.json`: the spans read back from Phoenix's REST API, one trace per run ID.

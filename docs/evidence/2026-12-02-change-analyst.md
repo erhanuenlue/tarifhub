@@ -5,13 +5,14 @@ Record of the first milestone of the product implementation (mandate of 2026-12-
 [ADR-030](../adr/030-change-analyst-api.md) (accepted by Erhan on 2026-12-02), shown on the TarifGuard page `/change-analyst`, in
 TarifHub (native, M1 Pro) and in the standalone Compose installation (Linux ARM64 containers on the same
 machine). Captured on 2026-12-02 from the working tree of branch `feat/change-analyst` on top of
-`2961a39` (the change brief, draft PR #86), before any commit. The brief calls no generative model; the fresh answers below ran on a local model
-(Qwen3-4B in Ollama, USD 0, booked in product books outside `results/`); no paid call was made.
+`2961a39` (the change brief, draft PR #86), before any commit. The brief calls no generative model. The fresh answers of the morning ran on a local model
+(Qwen3-4B in Ollama, USD 0, booked in product books outside `results/`); in the afternoon, on Erhan's budget
+decision of the same day, Claude answered as well (product ledger, USD 6.217820 in all; see the D1 section).
 
 **What this shows and what it does not.** A person selects two editions and three positions, reads one
 brief that keeps official values, official documents, the commentary's own words and open points apart,
 and opens every claim at its page or cell of the hash-checked original. The brief is the deterministic
-one of ADR-029: no answer is generated here (the bounded agent's fresh answer is a later step). The values below are the BAG's own figures, read by hand from the originals on
+one of ADR-029: no answer is generated here (the bounded agent's fresh answer is the separate step described below). The values below are the BAG's own figures, read by hand from the originals on
 2026-12-01 (feasibility probe P02), and the browser test asserts them as literals.
 
 ## Environment
@@ -97,8 +98,8 @@ is documented, which the brief on the same page contradicts with the amendment a
 answer is labelled as generated and as partial; it changes no value. Run once more without the
 adapter's one schema sentence (`ca-20261202T122743Z-efa4804d`, 62 s), the model did not search either
 and its free-text answer failed the schema (`invalid_answer`): the missing search is the model's. With Claude, on 2026-11-20, the
-same loop searched once and cited one of the two missing passages; a fresh Claude run needs Erhan's
-budget decision.
+same loop searched once and cited one of the two missing passages; fresh Claude runs followed
+in the afternoon (D1 section below).
 
 ![The fresh local answer on the labelled AI surface](../img/change-analyst/09-agent-lokal.png)
 
@@ -188,6 +189,9 @@ wording (each line one run, temperature 0):
 | the schema (`schema`, default) | 3 of 4 accepted and passing (the fourth, with an extra facts sentence since removed, cited an invented passage ID) | 0 of 1: copied the schema's shape | 0 of 1: the same |
 | an example object (`example`) | 0 of 3: cited an invented passage ID (`p6/s2.5/6`) | 3 of 3 | 4 of 4 |
 
+On the standalone installation (the same model on the container's CPU, `num_ctx` 8192) the two-position
+selection with the default form was accepted and passed the value and section 2.5 assertions
+(`ca-20261202T173007Z-f1c0b868`, 432 s); natively the same selection had been refused at 15:53 UTC.
 Every failure was refused by the loop's own checks (`schema_invalid`,
 `citations_outside_supplied`) and shown as "no accepted answer"; none showed a false statement.
 The default stays `schema`, which carries the demo's three positions.
