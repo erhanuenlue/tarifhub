@@ -1,0 +1,223 @@
+"""Offline test of the edition import (edition_import.py, ADR-035): one job from a database
+holding the first edition to a stored comparison with a brief per affected position, and the
+same job again on unchanged files, which writes nothing.
+
+A temporary repository holds the committed fixture workbooks of 1 January and 1 July 2026 and
+generated PDFs (test_change_brief.build_repo); the database starts with January only, imported by
+the real manifest import. The job runs every real step: the manifest import in a child process,
+the comparison, the passage index and the store on SQLite, the brief, the section reading and the
+reasons. Only the e5 model and the language model are stand-ins: the model answers with fixed
+sentence numbers. Expected values come from the fixture (1368.00 from 59.4 to 64.4 TP, 4700.00
+from 21.6 to 16.6 TP, 1779.00 added) and the commentary text written by the test.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from dataclasses import asdict
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import edition_import
+import product_index
+import run_question
+from analyst_store import Store
+from test_change_brief import JAN, JUL, StandInE5, build_repo
+
+from tarifhub_ingest.ingestion.manifest import import_manifest
+from tarifhub_ingest.storage.db import Database
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+
+
+@pytest.fixture()
+def installation(tmp_path, monkeypatch):
+    """A repository whose database holds January 2026 only, as the standalone starts."""
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("TARIFHUB_EMBEDDINGS", "stub")
+    root = tmp_path / "repo"
+    manifest = build_repo(root)
+    (root / "al.db").unlink()
+    start = root / "data" / "manifests" / "bag-al-start.json"
+    full = json.loads(manifest.read_text(encoding="utf-8"))
+    start.write_text(
+        json.dumps({**full, "editions": full["editions"][:1]}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    url = f"sqlite:///{root / 'al.db'}"
+    db = Database.from_url(url)
+    conn = db.connect()
+    try:
+        db.init_schema(conn)
+        import_manifest(start, conn, db)
+    finally:
+        conn.close()
+    monkeypatch.setenv("TARIFHUB_DB_URL", url)
+    e5 = StandInE5()
+    monkeypatch.setattr(run_question, "_e5", lambda: e5)
+    return {
+        "root": root,
+        "manifest": manifest,
+        "db_url": url,
+        "e5": e5,
+        "tmp": tmp_path,
+    }
+
+
+def reader(prompt: str) -> tuple[str, dict]:
+    """The stand-in model: in section 2.5 the first sentence states and justifies both tax-point
+    changes; elsewhere it links nothing."""
+    gids = dict(
+        (code, gid)
+        for gid, code in re.findall(r"^(G\d+) Position (\d{4}\.\d{2})", prompt, re.M)
+    )
+    groups = []
+    if "ABSCHNITT 2.5" in prompt:
+        groups = [
+            {"gruppen": [gids["1368.00"]], "aenderung": ["S1"], "grund": ["S1"]},
+            {"gruppen": [gids["4700.00"]], "aenderung": ["S1"], "grund": []},
+        ]
+    usage = {"prompt_tokens": len(prompt.split()), "output_tokens": 20, "seconds": 0.1}
+    return json.dumps({"zuordnungen": groups}), usage
+
+
+def payloads(built, start: date, end: date) -> dict[str, dict]:
+    return {
+        p.bag_code: {
+            "item": asdict(p),
+            "anchors": [],
+            "records": [],
+            "excerpts": [],
+            "from": start.isoformat(),
+            "to": end.isoformat(),
+        }
+        for p in built.positions
+    }
+
+
+def run_job(env, store: Store, index) -> dict:
+    job = store.start_job(JUL)
+    return edition_import.run(
+        job,
+        date.fromisoformat(JUL),
+        manifest=env["manifest"],
+        db_url=env["db_url"],
+        store=store,
+        index=index,
+        reader=reader,
+        model="stand-in",
+        payloads=payloads,
+    )
+
+
+def test_one_import_stores_every_affected_position_and_a_second_writes_nothing(
+    installation,
+):
+    env = installation
+    assert edition_import.stored_editions(env["db_url"]).keys() == {JAN}
+    store = Store(f"sqlite:///{env['tmp'] / 'store.db'}")
+    index = product_index.open_index(f"sqlite:///{env['tmp'] / 'index.db'}", env["e5"])
+    try:
+        first = run_job(env, store, index)
+        assert edition_import.stored_editions(env["db_url"]).keys() == {JAN, JUL}
+        added = first["added"]
+        assert added["records"] > 0
+        assert added["index_document"] == 2 and added["index_embedding"] > 0
+        assert added["store_comparison"] == 1
+        assert first["model_calls"] == added["store_model_call"] > 0
+
+        key = first["comparison_key"]
+        rows = {r["code"]: r for r in store.positions(key)}
+        assert {"1368.00", "4700.00", "1779.00"} <= rows.keys()
+        assert added["store_position_brief"] == len(rows)
+        assert rows["1368.00"]["reason_status"] == "documented"
+        assert (
+            rows["4700.00"]["reason_status"] == "not_found"
+        )  # stated, no reason given
+        assert rows["1779.00"]["reason_status"] == "not_found"
+        brief = store.brief(key, "1368.00")
+        assert brief["item"]["changes"] == [
+            {"field": "tax_points", "from_value": "59.4", "to_value": "64.4"}
+        ]
+        change = brief["reason"]["changes"][0]
+        assert (change["status"], change["linked_by"]) == ("documented", "named")
+        assert change["reasons"][0]["text"].startswith(
+            "Der Tarif für die Position 1368.00 wird von 59.4 TP"
+        )
+        assert (change["reasons"][0]["section"], change["reasons"][0]["page"]) == (
+            "2.5",
+            2,
+        )
+        coverage = {c["part"]: c["status"] for c in brief["item"]["coverage"]}
+        assert coverage["reason"] == "found"
+
+        second = run_job(env, store, index)
+        assert second["comparison_key"] == key
+        assert {
+            k: v for k, v in second["added"].items() if k != "store_import_job"
+        } == {k: 0 for k in second["added"] if k != "store_import_job"}
+        assert second["model_calls"] == 0
+        job = store.job(second["job_id"])
+        status = {s["step"]: s["status"] for s in job["steps"]}
+        assert status == {
+            "tariffs": "done",
+            "comparison": "done",
+            "index": "done",
+            "briefs": "already_present",
+            "reading": "done",
+            "reasons": "already_present",
+        }
+        reading = next(s for s in job["steps"] if s["step"] == "reading")
+        assert reading["counts"]["cache_hits"] == reading["counts"]["sections"]
+    finally:
+        index.close()
+        store.close()
+
+
+def test_a_failed_reading_is_not_cached_and_its_positions_are_errors(installation):
+    env = installation
+    store = Store(f"sqlite:///{env['tmp'] / 'store.db'}")
+    index = product_index.open_index(f"sqlite:///{env['tmp'] / 'index.db'}", env["e5"])
+    try:
+        job = store.start_job(JUL)
+        report = edition_import.run(
+            job,
+            date.fromisoformat(JUL),
+            manifest=env["manifest"],
+            db_url=env["db_url"],
+            store=store,
+            index=index,
+            reader=lambda prompt: (
+                "kein JSON",
+                {"prompt_tokens": 1, "output_tokens": 1, "seconds": 0},
+            ),
+            model="stand-in",
+            payloads=payloads,
+        )
+        assert store.job(job)["status"] == "partial"
+        rows = {
+            r["code"]: r["reason_status"]
+            for r in store.positions(report["comparison_key"])
+        }
+        assert set(rows.values()) == {"error"}
+        assert store.counts()["section_reading"] == 0  # a failure is never cached
+    finally:
+        index.close()
+        store.close()
+
+
+def test_the_start_manifest_is_the_first_edition_of_the_manifest():
+    full = json.loads((REPO / "data/manifests/bag-al.json").read_text(encoding="utf-8"))
+    start = json.loads(
+        (REPO / "data/manifests/bag-al-start.json").read_text(encoding="utf-8")
+    )
+    assert start == {**full, "editions": full["editions"][:1]}
+    assert [e["effective_date"] for e in start["editions"]] == ["2026-01-01"]

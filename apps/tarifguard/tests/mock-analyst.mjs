@@ -10,6 +10,11 @@ import { createServer } from "node:http";
 
 const PORT = Number(process.env.MOCK_ANALYST_PORT) || 8798;
 const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json", import.meta.url), "utf8"));
+// The edition import (ADR-035): a job, a comparison and three position briefs captured from a real
+// import of July 2026. The mock starts with January only; POST /imports runs a job that answers
+// "running" once and is done on the next poll.
+const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.json", import.meta.url), "utf8"));
+const state = { imported: false, polls: 0 };
 // Sources whose local bytes no longer match the manifest: a made-up hash, and the January list
 // PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
 const TAMPERED = new Set(["f".repeat(64), "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895"]);
@@ -31,11 +36,34 @@ function problem(res, status, title, detail) {
 createServer((req, res) => {
   const url = new URL(req.url, "http://mock");
   if (req.method === "POST" && url.pathname === "/api/v1/agent-runs") {
-    return setTimeout(() => send(res, 200, FIXTURE.agent), 400); // a fresh answer, captured once
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      const comparison = JSON.parse(body || "{}").comparison;
+      setTimeout(() => send(res, 200, comparison ? IMPORT.agent : FIXTURE.agent), 400); // captured once
+    });
+    return;
+  }
+  if (req.method === "POST" && url.pathname === "/api/v1/imports") {
+    state.imported = true;
+    state.polls = 0;
+    return send(res, 202, IMPORT.job_running);
   }
   const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
   if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true });
-  if (parts[0] === "editions") return send(res, 200, FIXTURE.editions);
+  if (parts[0] === "editions") return send(res, 200, state.imported ? IMPORT.editions_after : IMPORT.editions_before);
+  if (parts[0] === "imports" && parts[1] === "latest") {
+    if (!state.imported) return problem(res, 404, "Kein Import", "no import has been started");
+    state.polls += 1;
+    return send(res, 200, state.polls > 1 ? IMPORT.job_done : IMPORT.job_running);
+  }
+  if (parts[0] === "comparisons") {
+    if (parts.length === 1) return send(res, 200, state.imported ? [IMPORT.view.comparison] : []);
+    if (parts[1] !== IMPORT.view.comparison.comparison_key) return problem(res, 404, "Vergleich unbekannt", parts[1]);
+    if (parts.length === 2) return send(res, 200, IMPORT.view);
+    const found = IMPORT.positions[parts[3]];
+    return found ? send(res, 200, found) : problem(res, 404, "Position unbekannt", parts[3] + " is not in the fixture");
+  }
   if (parts[0] === "brief") {
     const wanted = url.searchParams.getAll("position");
     const known = new Set(FIXTURE.brief.brief.positions.map((p) => p.bag_code));

@@ -7,13 +7,16 @@ import { z } from "zod";
 import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
 
 /**
- * Server-side proxy for the Change Analyst page (ADR-030, proposed): forwards a FIXED set of
- * read-only GET paths to the Analyst API at ANALYST_BASE_URL and relays its answer verbatim
- * (JSON, PDF, workbook or PNG). Nothing is computed here; a value is never parsed or changed.
+ * Server-side proxy for the Change Analyst page (ADR-030 and ADR-035, proposed): forwards a FIXED
+ * set of GET paths and two POSTs to the Analyst API at ANALYST_BASE_URL and relays its answer
+ * verbatim (JSON, PDF, workbook or PNG). Nothing is computed here; a value is never parsed or changed.
  *
- * Allowed paths (everything else is a 404 of the BFF itself):
- *   health · editions · brief
+ * Allowed GET paths (everything else is a 404 of the BFF itself):
+ *   health · editions · brief · imports · imports/latest
+ *   comparisons · comparisons/{key} · comparisons/{key}/positions/{code}
  *   sources/{sha256} · sources/{sha256}/cells · sources/{sha256}/pages/{n}[/image]
+ * Allowed POSTs: agent-runs (a fresh answer of the bounded agent) and imports (start the import
+ * of an approved edition; the API runs it in the background).
  * The brief's query is validated before it leaves the console (positions in the BAG notation,
  * ISO dates), so a malformed request is answered here with a 400 problem.
  */
@@ -23,11 +26,18 @@ const PAGE = /^[1-9][0-9]{0,3}$/;
 const POSITION = /^\d{4}(\.\d{1,2})?$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_POSITIONS = 10;
+const KEY = /^[0-9a-f]{64}$/;
+const BAG_CODE = /^\d{4}\.\d{2}$/;
 const TIMEOUT_MS = 300_000; // a cold brief in a CPU container can take a minute or more
 
 function allowed(path: string[]): boolean {
   const [head, sha, sub, page, last] = path;
-  if (path.length === 1) return ["health", "editions", "brief"].includes(head);
+  if (path.length === 1) return ["health", "editions", "brief", "comparisons", "imports"].includes(head);
+  if (head === "imports") return path.length === 2 && sha === "latest";
+  if (head === "comparisons") {
+    if (!KEY.test(sha ?? "")) return false;
+    return path.length === 2 || (path.length === 4 && sub === "positions" && BAG_CODE.test(page ?? ""));
+  }
   if (head !== "sources" || !SHA.test(sha ?? "")) return false;
   if (path.length === 2) return true;
   if (path.length === 3) return sub === "cells";
@@ -112,7 +122,9 @@ const AgentRunBody = z.object({
   from: z.string().regex(ISO_DATE),
   to: z.string().regex(ISO_DATE),
   brief_run_id: z.string().regex(/^ca-\d{8}T\d{6}Z-[0-9a-f]{8}$/).optional(),
+  comparison: z.string().regex(KEY).optional(),
 });
+const ImportBody = z.object({ edition: z.string().regex(ISO_DATE) });
 const AGENT_TIMEOUT_MS = 900_000; // a local model on a CPU container can take minutes
 
 /**
@@ -148,7 +160,7 @@ function postJson(url: string, body: string, timeoutMs: number): Promise<{ statu
 export async function POST(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const instance = req.nextUrl.pathname;
   const { path } = await context.params;
-  if (path.length !== 1 || path[0] !== "agent-runs") {
+  if (path.length !== 1 || !["agent-runs", "imports"].includes(path[0])) {
     return problem({ status: 404, detail: "no such Change Analyst path", instance });
   }
   let raw: unknown;
@@ -157,7 +169,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ path: 
   } catch {
     return problem({ status: 400, detail: "invalid JSON body", instance });
   }
-  const parsed = AgentRunBody.safeParse(raw);
+  const parsed = (path[0] === "imports" ? ImportBody : AgentRunBody).safeParse(raw);
   if (!parsed.success) return problemFromZod(parsed.error, instance);
   const base = baseUrl();
   if (!base) {
@@ -165,7 +177,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ path: 
   }
   let upstream: { status: number; text: string };
   try {
-    upstream = await postJson(base + "/api/v1/agent-runs", JSON.stringify(parsed.data), AGENT_TIMEOUT_MS);
+    upstream = await postJson(base + "/api/v1/" + path[0], JSON.stringify(parsed.data), AGENT_TIMEOUT_MS);
   } catch (err) {
     return problem({ status: 502, title: "Analyst-Dienst nicht erreichbar", detail: "the Analyst API did not answer: " + (err as Error).name, instance });
   }
@@ -178,5 +190,5 @@ export async function POST(req: NextRequest, context: { params: Promise<{ path: 
   if (upstream.status < 200 || upstream.status >= 300) {
     return upstreamProblem({ status: upstream.status, body, instance, fallbackDetail: "the Analyst API answered " + upstream.status });
   }
-  return NextResponse.json(body, { status: 200, headers: { "cache-control": "no-store" } });
+  return NextResponse.json(body, { status: upstream.status, headers: { "cache-control": "no-store" } });
 }

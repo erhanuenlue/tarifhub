@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
-# TarifHub Change Analyst API (ADR-030, proposed): tools/commentary_rag/analyst_api.py (read-only on
-# tariff data; its agent answers come from the ollama service), with the ingestion package (frozen records, edition comparison, manifest import) and the e5
-# extra. The build context is the repository root, narrowed by Dockerfile.dockerignore beside this
+# TarifHub Change Analyst API (ADR-030 and ADR-035, proposed): tools/commentary_rag/analyst_api.py
+# with the ingestion package (frozen records, edition comparison, manifest import) and the e5 extra.
+# It serves the briefs, runs the edition import the console starts (the manifest import of the
+# records in a child process without an API key) and the agent; generated text comes from the
+# ollama service. The build context is the repository root, narrowed by Dockerfile.dockerignore beside this
 # file to the build inputs and the pilot's tracked modules (never its local/ folder).
 # Data is not baked in: deploy/docker-compose.analyst.yml provisions the public BAG originals,
 # the SQLite database and the e5 model into a volume (analyst_provision.py).
@@ -36,19 +38,22 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-editable --extra ai --extra trace --project /app/services/ingestion
 
-# The pilot's modules and public records (results/), the manifest the installation serves.
+# The pilot's modules and public records (results/, split/split.json), the manifest the installation
+# serves and its start manifest (the first edition only: the later one is imported from the browser).
 COPY tools/commentary_rag /app/tools/commentary_rag
-COPY data/manifests/bag-al.json /app/data/manifests/bag-al.json
+COPY data/manifests/bag-al.json data/manifests/bag-al-start.json /app/data/manifests/
 
 RUN useradd --create-home --uid 1001 appuser \
-    && mkdir -p /data /app/data/raw \
-    && chown -R 1001 /data /app/data/raw
+    && mkdir -p /data /app/data/raw /run/analyst \
+    && chown -R 1001 /data /app/data/raw /run/analyst
 USER 1001
 
-# Everything mutable lives in the volumes: /data (database, e5 cache, page cache, run records)
-# and /app/data/raw (the originals, at the paths the manifest names).
+# Everything mutable lives in the volumes: /data (tariff database, e5 cache, page cache, run
+# records), /app/data/raw (the originals, at the paths the manifest names) and /run/analyst (the
+# generated password of the installation's PostgreSQL, which holds the store and the index).
 ENV TARIFHUB_DB_URL=sqlite:////data/al.db \
     TARIFHUB_ANALYST_MANIFEST=/app/data/manifests/bag-al.json \
+    TARIFHUB_ANALYST_START_MANIFEST=/app/data/manifests/bag-al-start.json \
     TARIFHUB_ANALYST_CACHE=/data/cache \
     TARIFHUB_ANALYST_RUNS=/data/runs \
     TARIFHUB_ANALYST_PROVISION_RECORD=/data/provision.json \

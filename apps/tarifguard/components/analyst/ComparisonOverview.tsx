@@ -1,0 +1,222 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+import {
+  type ComparisonView,
+  CHANGE_KIND_LABELS,
+  longDate,
+  REASON_LABELS,
+  STATUS_LABELS,
+} from "@/lib/analyst";
+
+/** The three positions the presentation walks through; the rest of the edition is one click away. */
+export const EXAMPLES = ["4700.00", "1368.00", "6107.35"];
+
+/**
+ * A persisted edition comparison (ADR-035, proposed): what it covers and every affected position.
+ *
+ * Coverage first: how many positions changed and how, how many commentary sections the local model
+ * read and with which result, which documents are in the search index and which are not (and why).
+ * Then the positions, filterable by the reason status and the kind of change; a row opens the
+ * position's brief.
+ */
+export function ComparisonOverview({
+  view,
+  selected,
+  onSelect,
+}: {
+  view: ComparisonView;
+  selected: string | null;
+  onSelect: (code: string) => void;
+}) {
+  const [reason, setReason] = useState("all");
+  const [kind, setKind] = useState("all");
+  const [text, setText] = useState("");
+  const s = view.comparison.summary;
+  const rows = useMemo(
+    () =>
+      view.positions.filter(
+        (p) =>
+          (reason === "all" || p.reason_status === reason) &&
+          (kind === "all" || p.changes.includes(kind)) &&
+          (!text.trim() ||
+            p.code.includes(text.trim()) ||
+            (p.designation ?? "").toLowerCase().includes(text.trim().toLowerCase())),
+      ),
+    [view.positions, reason, kind, text],
+  );
+  const read = s.reading.readings;
+  const failed = read.filter((r) => r.status !== "read");
+  const calls = read.reduce((sum, r) => sum + r.prompt_tokens + r.output_tokens, 0);
+
+  return (
+    <section className="space-y-4 rounded-lg border border-line bg-card p-5" data-testid="comparison">
+      <h2 className="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy">
+        Vergleich {longDate(view.comparison.from_edition)} → {longDate(view.comparison.to_edition)}
+        <span className="font-mono text-xs font-normal text-muted" title={view.comparison.comparison_key}>
+          {view.comparison.comparison_key.slice(0, 12)}…
+        </span>
+        <span className="text-xs font-normal text-muted">aus Import {view.comparison.job_id}</span>
+      </h2>
+
+      <div className="grid gap-3 sm:grid-cols-3" data-testid="coverage-summary">
+        <Card title="Betroffene Positionen" value={String(s.affected)}>
+          {s.counts.changed} Wert geändert · {s.counts.added} neu · {s.counts.removed} gestrichen · {s.text_only} nur
+          Text (Textvergleich {s.text_coverage === "complete" ? "vollständig" : s.text_coverage})
+        </Card>
+        <Card title="Begründungen" value={String(s.reasons.documented ?? 0) + " belegt"}>
+          {Object.entries(REASON_LABELS)
+            .filter(([k]) => k !== "documented")
+            .map(([k, label]) => (s.reasons[k] ?? 0) + " " + label)
+            .join(" · ")}
+        </Card>
+        <Card title="Kommentar gelesen" value={read.length - failed.length + " von " + s.reading.sections.length + " Abschnitten"}>
+          lokales Modell {s.reading.model.replace("ollama/", "")}, {calls.toLocaleString("de-CH")} Tokens
+          {failed.length ? ", nicht gelesen: " + failed.map((r) => r.section).join(", ") : ""}
+        </Card>
+      </div>
+
+      <details className="text-sm" data-testid="sources-coverage">
+        <summary className="cursor-pointer text-body">
+          Quellen: {s.index.coverage.documents.length} Dokumente im Suchindex (Revision {s.index.revision}),{" "}
+          {s.index.not_indexed.length} nicht im Suchindex
+        </summary>
+        <table className="mt-2 w-full text-left text-xs">
+          <tbody>
+            {s.index.coverage.documents.map((d) => (
+              <tr key={d.document_sha256} className="border-t border-line align-top">
+                <td className="py-1 pr-3 text-body">Kommentar {longDate(d.edition)}</td>
+                <td className="py-1 pr-3 text-success">im Suchindex: {d.passages} Passagen, {d.page_count} Seiten</td>
+                <td className="py-1 text-muted">
+                  {Object.entries(d.pages_without_passages)
+                    .map(([why, pages]) => "S. " + pages.join(", ") + ": " + why)
+                    .join("; ") || "jede Seite mit Text"}
+                  {d.pages_not_machine_readable.length ? "; nicht maschinell lesbar: S. " + d.pages_not_machine_readable.join(", ") : ""}
+                </td>
+              </tr>
+            ))}
+            {s.index.not_indexed.map((d) => (
+              <tr key={d.sha256} className="border-t border-line align-top">
+                <td className="py-1 pr-3 text-body">
+                  {d.label} {d.edition === "supporting" ? "" : longDate(d.edition)}
+                </td>
+                <td className="py-1 pr-3 text-warning">nicht im Suchindex</td>
+                <td className="py-1 text-muted">{d.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {s.reading.problems.length ? (
+          <ul className="mt-2 list-disc pl-5 text-xs text-warning">
+            {s.reading.problems.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        ) : null}
+      </details>
+
+      <div className="flex flex-wrap items-end gap-3 text-sm">
+        <span className="text-xs text-muted">Beispiele:</span>
+        {EXAMPLES.map((code) => (
+          <button
+            key={code}
+            type="button"
+            onClick={() => onSelect(code)}
+            data-testid={"example-" + code}
+            className="rounded border border-line px-2 py-0.5 font-mono text-xs text-blue hover:border-blue hover:text-navy"
+          >
+            {code}
+          </button>
+        ))}
+        <label className="ml-auto space-y-1">
+          <span className="block text-xs text-muted">Begründung</span>
+          <select value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Filter Begründung" className="rounded-md border border-line bg-card px-2 py-1 text-navy">
+            <option value="all">alle</option>
+            {Object.entries(REASON_LABELS).map(([k, label]) => (
+              <option key={k} value={k}>
+                {label} ({view.positions.filter((p) => p.reason_status === k).length})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="space-y-1">
+          <span className="block text-xs text-muted">Änderung</span>
+          <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Filter Änderung" className="rounded-md border border-line bg-card px-2 py-1 text-navy">
+            <option value="all">alle</option>
+            {Object.entries(CHANGE_KIND_LABELS).map(([k, label]) => (
+              <option key={k} value={k}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="space-y-1">
+          <span className="block text-xs text-muted">Suche</span>
+          <input value={text} onChange={(e) => setText(e.target.value)} aria-label="Position suchen" placeholder="Nummer oder Bezeichnung" className="rounded-md border border-line bg-card px-2 py-1 text-navy" />
+        </label>
+      </div>
+
+      <div className="max-h-96 overflow-y-auto">
+        <table className="w-full text-left text-sm" data-testid="positions">
+          <thead className="sticky top-0 bg-card text-xs uppercase text-muted">
+            <tr>
+              <th className="py-1 pr-3">Position</th>
+              <th className="py-1 pr-3">Bezeichnung</th>
+              <th className="py-1 pr-3">Änderung</th>
+              <th className="py-1">Begründung</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((p) => (
+              <tr
+                key={p.code}
+                onClick={() => onSelect(p.code)}
+                data-testid={"row-" + p.code}
+                className={"cursor-pointer border-t border-line align-top hover:bg-bg " + (selected === p.code ? "bg-bg" : "")}
+              >
+                <td className="py-1.5 pr-3 font-mono text-navy">{p.code}</td>
+                <td className="py-1.5 pr-3 text-body">{p.designation}</td>
+                <td className="py-1.5 pr-3 text-xs text-body">
+                  {STATUS_LABELS[p.status] ?? p.status}
+                  {p.changes.length ? " · " + p.changes.map((c) => CHANGE_KIND_LABELS[c] ?? c).join(", ") : ""}
+                </td>
+                <td className="py-1.5">
+                  <ReasonBadge status={p.reason_status} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-1 text-xs text-muted">
+          {rows.length} von {view.positions.length} Positionen
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Card({ title, value, children }: { title: string; value: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-md border border-line bg-bg px-3 py-2">
+      <p className="text-xs text-muted">{title}</p>
+      <p className="text-lg font-semibold text-navy">{value}</p>
+      <p className="text-xs text-body">{children}</p>
+    </div>
+  );
+}
+
+export const REASON_TONES: Record<string, string> = {
+  documented: "bg-success/10 text-success",
+  not_found: "bg-warning/10 text-warning",
+  conflicting: "bg-error/10 text-error",
+  error: "bg-error/10 text-error",
+};
+
+export function ReasonBadge({ status }: { status: string }) {
+  return (
+    <span className={"inline-flex rounded-full px-2 py-0.5 text-xs font-medium " + (REASON_TONES[status] ?? "bg-bg text-muted")} data-testid="reason-badge">
+      {REASON_LABELS[status] ?? status}
+    </span>
+  );
+}

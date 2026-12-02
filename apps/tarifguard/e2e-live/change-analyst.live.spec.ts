@@ -33,6 +33,7 @@ const timings: Record<string, number> = {};
 
 test("UC1: two editions, three positions, every claim opens its original", async ({ page }) => {
   await page.goto("/change-analyst");
+  await page.getByTestId("adhoc").locator("summary").click();
   await expect(page.getByRole("heading", { name: "Change Analyst" })).toBeVisible();
   await expect(page.getByLabel("Von Fassung").locator("option")).toContainText(["1. Januar 2026", "1. Juli 2026"]);
   await page.getByLabel("Von Fassung").selectOption("2026-01-01");
@@ -41,9 +42,9 @@ test("UC1: two editions, three positions, every claim opens its original", async
 
   const started = Date.now();
   await page.getByRole("button", { name: "Brief erstellen" }).click();
-  await expect(page.getByTestId("loading")).toBeVisible();
+  await expect(page.getByTestId("adhoc-loading")).toBeVisible();
   await shot(page, "01-laden.png");
-  await expect(page.getByTestId("brief")).toBeVisible({ timeout: 240_000 });
+  await expect(page.getByTestId("adhoc-brief")).toBeVisible({ timeout: 240_000 });
   timings.brief_seen_ms = Date.now() - started;
   const runId = (await page.getByTestId("run-id").innerText()).replace("Lauf ", "");
   expect(runId).toMatch(/^ca-\d{8}T\d{6}Z-[0-9a-f]{8}$/);
@@ -146,7 +147,7 @@ test("UC1: two editions, three positions, every claim opens its original", async
   // Error state: a position in neither edition is refused with the API's problem.
   await page.getByLabel("Positionen").fill("9999.99");
   await page.getByRole("button", { name: "Brief erstellen" }).click();
-  await expect(page.getByTestId("error")).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByTestId("adhoc-error")).toBeVisible({ timeout: 120_000 });
   await shot(page, "08-fehler.png");
 
   if (process.env.ANALYST_E2E_REPORT_RUN) {
@@ -157,11 +158,12 @@ test("UC1: two editions, three positions, every claim opens its original", async
 test("Z2: a fresh answer of the bounded agent to the brief's question, every citation opens", async ({ page }) => {
   test.setTimeout(900_000); // a cold local model on a container CPU can take several minutes
   await page.goto("/change-analyst");
+  await page.getByTestId("adhoc").locator("summary").click();
   await page.getByLabel("Von Fassung").selectOption("2026-01-01");
   await page.getByLabel("Bis Fassung").selectOption("2026-07-01");
   await page.getByLabel("Positionen").fill("4700.00, 1368.00");
   await page.getByRole("button", { name: "Brief erstellen" }).click();
-  await expect(page.getByTestId("brief")).toBeVisible({ timeout: 240_000 });
+  await expect(page.getByTestId("adhoc-brief")).toBeVisible({ timeout: 240_000 });
   const started = Date.now();
   await page.getByTestId("agent-start").click();
   await expect(page.getByTestId("agent-loading")).toBeVisible();
@@ -201,11 +203,12 @@ test("D1: a fresh answer names both official changes, cites the July relationshi
   // their relationship in section 2.5 of the July 2026 commentary, no documented reason for 6107.35.
   test.setTimeout(900_000);
   await page.goto("/change-analyst");
+  await page.getByTestId("adhoc").locator("summary").click();
   await page.getByLabel("Von Fassung").selectOption("2026-01-01");
   await page.getByLabel("Bis Fassung").selectOption("2026-07-01");
   await page.getByLabel("Positionen").fill("4700.00, 1368.00, 6107.35");
   await page.getByRole("button", { name: "Brief erstellen" }).click();
-  await expect(page.getByTestId("brief")).toBeVisible({ timeout: 240_000 });
+  await expect(page.getByTestId("adhoc-brief")).toBeVisible({ timeout: 240_000 });
   const responded = page.waitForResponse(
     (r) => r.url().endsWith("/api/analyst/agent-runs") && r.request().method() === "POST",
     { timeout: 900_000 },

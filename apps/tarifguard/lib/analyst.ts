@@ -176,7 +176,224 @@ export interface SourceDocument {
 
 export interface EditionsResponse {
   manifest_sha256: string;
-  editions: { effective_date: string; documents: SourceDocument[] }[];
+  /** stored: the edition's records are in the tariff database (imported); positions: how many. */
+  editions: { effective_date: string; documents: SourceDocument[]; stored?: boolean; positions?: number }[];
+}
+
+/* ----------------------------------------------------------------------------------------------
+ * The edition import (ADR-035, proposed): a job the page starts, its steps, and the comparison it
+ * persists with one brief per affected position.
+ * -------------------------------------------------------------------------------------------- */
+
+export interface ImportStep {
+  step: string;
+  label: string;
+  status: string;
+  seconds?: number;
+  counts?: Record<string, unknown>;
+  detail?: unknown;
+}
+
+export interface ImportJob {
+  job_id: string;
+  edition: string;
+  created_at: string;
+  finished_at: string | null;
+  status: "running" | "done" | "partial" | "failed" | "interrupted";
+  steps: ImportStep[];
+  report: Record<string, unknown> | null;
+}
+
+export interface NotIndexed {
+  edition: string;
+  kind: string;
+  label: string;
+  sha256: string;
+  reason: string;
+}
+
+export interface IndexedDocument {
+  document_sha256: string;
+  role: string;
+  edition: string;
+  page_count: number;
+  passages: number;
+  pages_not_machine_readable: number[];
+  pages_without_passages: Record<string, number[]>;
+}
+
+export interface ReadingRecord {
+  section: string;
+  model: string;
+  status: string;
+  links: { gid: string; change: string[]; reason: string[] }[];
+  problems: string[];
+  prompt_tokens: number;
+  output_tokens: number;
+  seconds: number;
+}
+
+export interface ComparisonSummary {
+  from: string;
+  to: string;
+  counts: Record<string, number>;
+  text_counts: Record<string, number> | null;
+  text_coverage: string;
+  affected: number;
+  text_only: number;
+  reasons: Record<string, number>;
+  index: { revision: number | null; coverage: { documents: IndexedDocument[] }; not_indexed: NotIndexed[] };
+  reading: {
+    model: string;
+    prompt_version: string;
+    sections: { key: string; title: string; pages: number[]; sentences: number }[];
+    readings: ReadingRecord[];
+    problems: string[];
+    groups: { gid: string; kind: string; field: string | null; positions: string[] }[];
+  };
+}
+
+export interface ComparisonInfo {
+  comparison_key: string;
+  from_edition: string;
+  to_edition: string;
+  created_at: string;
+  job_id: string;
+  summary: ComparisonSummary;
+}
+
+export interface PositionRow {
+  code: string;
+  status: string;
+  reason_status: string;
+  designation: string | null;
+  changes: string[];
+}
+
+export interface ComparisonView {
+  comparison: ComparisonInfo;
+  positions: PositionRow[];
+}
+
+/** A commentary sentence the section reading linked to a change: verbatim, with its page. */
+export interface ReasonQuote {
+  section: string;
+  section_title: string;
+  sid: string;
+  page: number;
+  text: string;
+  edition: string;
+  document_sha256: string;
+  source_url: string | null;
+  names_position: boolean;
+}
+
+export interface ChangeReason {
+  gid: string;
+  kind: string;
+  label: string;
+  status: string;
+  reasons: ReasonQuote[];
+  statements: ReasonQuote[];
+  linked_by: "named" | "content" | null;
+  detail: string;
+}
+
+export interface PositionView {
+  comparison_key: string;
+  code: string;
+  item: PositionBrief;
+  anchors: Anchor[];
+  records: FrozenRef[];
+  excerpts: [string, string][];
+  reason: { status: string; changes: ChangeReason[] };
+  from_edition: string;
+  to_edition: string;
+}
+
+export const REASON_LABELS: Record<string, string> = {
+  documented: "Begründung belegt",
+  not_found: "keine Begründung gefunden",
+  conflicting: "widersprüchliche Belege",
+  error: "Verarbeitungsfehler",
+};
+
+export const CHANGE_KIND_LABELS: Record<string, string> = {
+  tax_points: "Taxpunkte",
+  field: "Feld",
+  added: "neu",
+  removed: "gestrichen",
+  text: "Text",
+};
+
+export const STEP_STATUS_LABELS: Record<string, string> = {
+  pending: "ausstehend",
+  running: "läuft",
+  done: "erledigt",
+  already_present: "bereits vorhanden",
+  partial: "teilweise",
+  failed: "fehlgeschlagen",
+  interrupted: "unterbrochen",
+};
+
+/** The anchor that opens a reason quote at its page in the commentary original. */
+export function quoteAnchor(quote: ReasonQuote, position: string): Anchor {
+  return {
+    position,
+    claim: "commentary",
+    role: "commentary",
+    edition: quote.edition,
+    document_sha256: quote.document_sha256,
+    kind: "commentary_pdf",
+    page: quote.page,
+    mode: "text",
+    find: [quote.text],
+    status: null,
+    stated: null,
+    text: quote.text,
+    bag_url: quote.source_url ? quote.source_url + "#page=" + quote.page : null,
+  };
+}
+
+/** One line that says what a step of the import did (presentation only; counts verbatim). */
+export function stepSummary(step: ImportStep): string {
+  const c = (step.counts ?? {}) as Record<string, unknown>;
+  const n = (key: string) => Number(c[key] ?? 0);
+  switch (step.step) {
+    case "tariffs":
+      return step.status === "done" ? `${n("records_added")} Datensätze neu gespeichert` : "";
+    case "comparison": {
+      const counts = (c.counts ?? {}) as Record<string, number>;
+      return c.affected === undefined
+        ? ""
+        : `${c.affected} Positionen betroffen: ${counts.changed ?? 0} Wert geändert, ${counts.added ?? 0} neu, ` +
+            `${counts.removed ?? 0} gestrichen, ${c.text_only} nur Text`;
+    }
+    case "index": {
+      if (c.published === undefined) return "";
+      const docs = (c.documents ?? []) as { action: string }[];
+      const added = docs.filter((d) => d.action === "added").length;
+      return c.published
+        ? `Revision ${c.revision} veröffentlicht: ${added} Dokument(e) neu, ${n("embedded")} Passagen eingebettet`
+        : `keine neue Revision (Dateien unverändert, Revision ${c.revision}), ${n("embedded")} eingebettet`;
+    }
+    case "briefs":
+      return step.status === "already_present" ? "Vergleich schon gespeichert: keine neuen Briefs" : c.positions !== undefined ? `${c.positions} Positionen` : "";
+    case "reading":
+      if (step.status === "running") return `Abschnitt ${c.section} von ${c.sections}`;
+      return c.sections === undefined
+        ? ""
+        : `${c.sections} Abschnitte: ${n("model_calls")} Modellaufrufe, ${n("cache_hits")} aus dem Speicher` +
+            ((c.failed as string[] | undefined)?.length ? `, nicht gelesen: ${(c.failed as string[]).join(", ")}` : "");
+    case "reasons":
+      return step.status === "already_present"
+        ? "nichts neu geschrieben"
+        : c.briefs_written === undefined
+          ? ""
+          : `${c.briefs_written} Briefs gespeichert`;
+    default:
+      return "";
+  }
 }
 
 /** How a passage reached the agent: anchored by the brief, found by the service's follow-up
@@ -221,6 +438,8 @@ export interface AgentEvidence {
   follow_ups: AgentFollowUp[];
   agent_search_rounds: number;
   uncovered: string[];
+  /** Where the agent's searches ran: the passage index revision of a persisted comparison. */
+  search?: { source: "passage_index" | "in_memory_corpus"; schema?: string; revision?: number };
 }
 
 /** A statement of the answer that the verified evidence contradicts: withheld, never rewritten. */

@@ -1,0 +1,156 @@
+"""Offline tests of the Analyst API's edition import and persisted comparisons (ADR-035).
+
+The API runs in-process against the temporary repository of test_change_brief (both fixture
+editions imported by the real manifest import); the store and the passage index are one SQLite
+file. A job is started through the route and runs in its thread with every real step; the model
+that reads the commentary and the agent's model are stand-ins (Ollama answers scripted in
+code). Expected values are the fixture figures (1368.00 from 59.4 to 64.4 TP) and the commentary
+text written by the test.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import analyst_api
+import local_provider
+from test_analyst_api import CitingOllama
+from test_change_brief import JAN, JUL
+from test_change_brief import env  # noqa: F401 - the shared repository fixture
+
+
+class Reader:
+    """The stand-in for the local model that reads one section: in section 2.5 the first sentence
+    states and justifies the change of 1368.00; elsewhere it links nothing."""
+
+    model_id = "stand-in"
+
+    def __call__(self, prompt: str) -> tuple[str, dict]:
+        """The answer to one section's prompt and its usage."""
+        gids = dict(
+            (code, gid)
+            for gid, code in re.findall(
+                r"^(G\d+) Position (\d{4}\.\d{2})", prompt, re.M
+            )
+        )
+        groups = []
+        if "ABSCHNITT 2.5" in prompt:
+            groups = [
+                {"gruppen": [gids["1368.00"]], "aenderung": ["S1"], "grund": ["S1"]}
+            ]
+        return json.dumps({"zuordnungen": groups}), {
+            "prompt_tokens": 10,
+            "output_tokens": 5,
+            "seconds": 0.0,
+        }
+
+
+@pytest.fixture()
+def api(env, tmp_path, monkeypatch):  # noqa: F811 - the fixture imported above
+    monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(env["manifest"]))
+    monkeypatch.setenv("TARIFHUB_ANALYST_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("TARIFHUB_ANALYST_RUNS", str(tmp_path / "runs"))
+    monkeypatch.setenv(
+        "TARIFHUB_ANALYST_STORE_URL", f"sqlite:///{tmp_path / 'store.db'}"
+    )
+    monkeypatch.setattr(analyst_api, "DOCUMENTS", analyst_api._Documents())
+    monkeypatch.setattr(analyst_api, "_LOADED", {})
+    monkeypatch.setattr(analyst_api, "_reader", Reader)
+    return TestClient(analyst_api.app)
+
+
+def wait_for_job(api) -> dict:
+    for _ in range(600):
+        job = api.get("/api/v1/imports/latest").json()
+        if job["status"] != "running":
+            return job
+        time.sleep(0.1)
+    raise AssertionError("the import did not end")
+
+
+def test_editions_say_which_are_imported(api):
+    listed = api.get("/api/v1/editions").json()["editions"]
+    assert [(e["effective_date"], e["stored"]) for e in listed] == [
+        (JAN, True),
+        (JUL, True),
+    ]
+    assert all(e["positions"] > 0 for e in listed)
+
+
+def test_only_a_listed_later_edition_can_be_imported(api):
+    for edition in (JAN, "2026-04-01"):
+        refused = api.post("/api/v1/imports", json={"edition": edition})
+        assert refused.status_code == 422
+        assert refused.json()["title"] == "Fassung nicht importierbar"
+    assert api.get("/api/v1/comparisons").json() == []
+
+
+def test_an_import_from_the_browser_persists_briefs_the_agent_then_searches_the_index(
+    api, monkeypatch
+):
+    started = api.post("/api/v1/imports", json={"edition": JUL})
+    assert started.status_code == 202, started.text
+    job = wait_for_job(api)
+    assert job["status"] == "done", job
+    assert [s["status"] for s in job["steps"]] == ["done"] * 6
+    assert job["report"]["added"]["records"] == 0  # both editions were stored already
+
+    (comparison,) = api.get("/api/v1/comparisons").json()
+    key = comparison["comparison_key"]
+    view = api.get(f"/api/v1/comparisons/{key}").json()
+    rows = {r["code"]: r for r in view["positions"]}
+    assert rows["1368.00"]["reason_status"] == "documented"
+    assert rows["1368.00"]["changes"] == ["tax_points"]
+    position = api.get(f"/api/v1/comparisons/{key}/positions/1368.00").json()
+    assert position["item"]["changes"] == [
+        {"field": "tax_points", "from_value": "59.4", "to_value": "64.4"}
+    ]
+    quote = position["reason"]["changes"][0]["reasons"][0]
+    assert (quote["section"], quote["page"]) == ("2.5", 2)
+    assert quote["text"].startswith(
+        "Der Tarif für die Position 1368.00 wird von 59.4 TP"
+    )
+    assert {a["claim"] for a in position["anchors"]} >= {
+        "official_amendment",
+        "workbook",
+    }
+    assert api.get(f"/api/v1/comparisons/{key}/positions/9999.99").status_code == 404
+
+    original = local_provider.client
+    monkeypatch.setattr(
+        analyst_api.local_provider,
+        "client",
+        lambda url, **options: original(
+            url, upstream=httpx.MockTransport(CitingOllama()), **options
+        ),
+    )
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["1368.00"], "from": JAN, "to": JUL, "comparison": key},
+    )
+    assert run.status_code == 200, run.text
+    body = run.json()
+    search = body["evidence"]["search"]
+    assert (search["source"], search["revision"]) == ("passage_index", 1)
+    assert body["outcome"] == "answer"
+    assert {p["how"] for p in body["passages"]} >= {"brief"}
+
+    again = api.post("/api/v1/imports", json={"edition": JUL})
+    assert again.status_code == 202
+    second = wait_for_job(api)
+    assert second["job_id"] != job["job_id"]
+    added = {
+        k: v for k, v in second["report"]["added"].items() if k != "store_import_job"
+    }
+    assert set(added.values()) == {0}
+    assert second["report"]["model_calls"] == 0

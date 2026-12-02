@@ -162,7 +162,12 @@ def searches(module: Any) -> Iterator[None]:
                 current,
                 **{
                     "tarifhub.search.error": result.is_error,
+                    "tarifhub.search.outcome": result.outcome,
+                    "tarifhub.search.rounds_used": result.state.rounds_used,
+                    "tarifhub.search.rounds_left": result.record.get("rounds_left"),
+                    "tarifhub.search.returned": list(result.passages),
                     "tarifhub.search.supplied": len(result.state.supplied),
+                    "output.value": list(result.passages),
                 },
             )
             return result

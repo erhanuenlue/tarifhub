@@ -1,0 +1,241 @@
+"""The Change Analyst's passage index: the edition import fills it, the agent searches it (ADR-035,
+proposed, on the index of ADR-031).
+
+The index (passage_index.py) lives in its own schema, ``analyst_index``, apart from the Z1
+measurement schema. It holds the commentary PDFs of the imported editions, cut by the same parser
+as the brief's corpus (corpus.py), so a passage's locator is the brief's passage ID
+(``kommentar/2026-07-01/p6/s2.5/1`` holds passage ``2026-07-01/p6/s2.5/1``). Only the commentary
+has a parser; the amendment, the list PDFs and the handbook are reported as not indexed (the brief
+reads their pages for its checks, ADR-029).
+
+The frozen family split (split/split.json) is kept: its test families lie in the 2021 to 2025
+commentaries, none of which this index reads, and the sealed 2027 material is locked by date. An
+edition among the split's test editions is refused, never indexed.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import corpus
+import passage_index as pi
+import retrieval
+from tarifhub_ingest.ingestion import manifest as manifest_io
+
+HERE = Path(__file__).resolve().parent
+SCHEMA = "analyst_index"
+SPLIT = HERE / "split" / "split.json"
+TOKEN_BUDGET = (
+    256  # run_question.TOKEN_BUDGET: the brief's corpus is cut with the same budget
+)
+_KIND_LABEL = {
+    "full_list_xlsx": "Arbeitsmappe (Excel)",
+    "full_list_pdf": "Amtliche Liste (PDF)",
+    "amendment_pdf": "Amtliche Änderung (PDF)",
+    "commentary_pdf": "Kommentar (PDF)",
+    "handbook_pdf": "Handbuch (PDF)",
+}
+
+
+def settings(e5) -> pi.IndexSettings:
+    """What determines the product index's passages and vectors (its hash goes with each
+    revision): poppler's version, the parser's code, the token budget and the e5 model."""
+    pdftotext = shutil.which("pdftotext") or "pdftotext"
+    poppler = subprocess.run(
+        [pdftotext, "-v"], capture_output=True, text=True, check=False
+    ).stderr.splitlines()[0]
+    parser = hashlib.sha256((HERE / "corpus.py").read_bytes()).hexdigest()
+    model = e5.provenance
+    return pi.IndexSettings(
+        parser=poppler,
+        chunker=f"corpus._parse, corpus.py sha256 {parser}",
+        token_budget=TOKEN_BUDGET,
+        embedding_model=f"{model['model']}@{model.get('cache_revision')}",
+        model_limit=e5.limit,
+    )
+
+
+def open_index(url: str, e5) -> pi.PassageIndex:
+    """The product index at ``url`` (``postgresql://`` in the installation, ``sqlite:///`` in
+    tests), with the installation's e5 model."""
+    return pi.PassageIndex.open(
+        url,
+        embedder=e5.embedder,
+        count_passage_tokens=lambda text: e5.count(text, "passage"),
+        count_query_tokens=lambda text: e5.count(text, "query"),
+        settings=settings(e5),
+        schema=SCHEMA,
+    )
+
+
+def exclusions(sources: list[pi.Source]) -> pi.ExclusionList:
+    """The lock list: nothing of the split's test families (refused if a source belongs to one of
+    their editions) and everything effective from 2027-01-01 (the sealed slot)."""
+    data = SPLIT.read_bytes()
+    split = json.loads(data)
+    test_editions = {
+        key.partition("|")[0]
+        for family in split["families"]
+        if family["role"] == "test"
+        for key in family["sections"]
+    }
+    clash = sorted({s.edition for s in sources} & test_editions)
+    if clash:
+        raise pi.PassageIndexError(
+            [
+                f"edition {e} holds test families of the frozen split: not indexed"
+                for e in clash
+            ]
+        )
+    sealed = any(
+        slot.get("slot") == "sealed-2027" for slot in split.get("reserved", ())
+    )
+    return pi.ExclusionList(
+        version=1,
+        status="frozen",
+        sealed_from="2027-01-01" if sealed else None,
+        excluded=(),
+        split_sha256=hashlib.sha256(data).hexdigest(),
+        note="product index: the commentaries of the imported editions, none of the split's "
+        "test editions; sealed from 2027-01-01",
+    )
+
+
+def ingest(index: pi.PassageIndex, manifest: Path, editions: list[str]) -> dict:
+    """Index the commentaries of ``editions`` (a new revision only if anything changed) and say
+    what was not indexed and why. Returns the ingest report, the documents not indexed, the
+    coverage of the current revision and the table counts."""
+    sources = [s for s in pi.sources_from_manifest(manifest) if s.edition in editions]
+    report = index.ingest(
+        sources,
+        exclusions=exclusions(sources),
+        note="edition import: " + ", ".join(editions),
+    )
+    parsed, _ = manifest_io._load(manifest)
+    not_indexed = [
+        {
+            "edition": e.effective_date.isoformat(),
+            "kind": d.kind,
+            "label": _KIND_LABEL.get(d.kind, d.kind),
+            "sha256": d.sha256,
+            "reason": "kein Parser für diese Rolle im Suchindex; der Brief liest die Seiten für "
+            "seine Prüfwerte"
+            if d.kind != "full_list_xlsx"
+            else "Quelle der amtlichen Werte (Fassungsvergleich), kein Text für die Suche",
+        }
+        for e in parsed.editions
+        if e.effective_date.isoformat() in editions
+        for d in e.documents
+        if d.kind != corpus.COMMENTARY_KIND
+    ] + [
+        {
+            "edition": "supporting",
+            "kind": d.kind,
+            "label": _KIND_LABEL.get(d.kind, d.kind),
+            "sha256": d.sha256,
+            "reason": "kein Parser für diese Rolle im Suchindex",
+        }
+        for d in getattr(parsed, "supporting_documents", None) or ()
+    ]
+    return {
+        "report": report.model_dump(mode="json"),
+        "not_indexed": not_indexed,
+        "coverage": index.coverage().model_dump(mode="json"),
+        "counts": index.counts(),
+    }
+
+
+def passage_id(locator: str) -> str:
+    """The brief's passage ID of an index locator (the role prefix removed)."""
+    return locator.split("/", 1)[1]
+
+
+class IndexRetriever:
+    """The agent's search tool over the index: the same hybrid ranking (BM25 and e5 fused by
+    RRF, retrieval.py's code) through :meth:`PassageIndex.search`, on one fixed revision, so a
+    whole agent run sees one snapshot."""
+
+    def __init__(self, index: pi.PassageIndex, revision: int) -> None:
+        self.index = index
+        self.revision = revision
+        self.calls: list[dict] = []
+
+    def rank(self, query: str, *, method: str, editions) -> list[retrieval.Hit]:
+        """Every commentary passage of ``editions``, best first (what retrieval.Retriever.rank
+        returns)."""
+        result = self.index.search(
+            query,
+            editions=list(editions),
+            roles=["kommentar"],
+            k=1000,
+            revision=self.revision,
+            method=method,
+        )
+        self.calls.append(
+            {
+                "query": query,
+                "editions": list(editions),
+                "revision": result.revision,
+                "hits": len(result.hits),
+                "notices": [n.kind for n in result.notices],
+            }
+        )
+        return [
+            retrieval.Hit(
+                passage_id(h.locator),
+                h.scores.rrf
+                if method == "hybrid"
+                else (h.scores.bm25 if method == "bm25" else h.scores.dense),
+            )
+            for h in result.hits
+        ]
+
+
+def records(index: pi.PassageIndex, revision: int) -> dict[str, dict]:
+    """Every commentary passage of the revision as the agent takes it (run_question._records'
+    shape), with its index key, revision and document."""
+    out = {}
+    for row in index.passages(revision):
+        if row["role"] != "kommentar":
+            continue
+        pid = passage_id(row["locator"])
+        out[pid] = {
+            "passage_id": pid,
+            "edition": row["edition"],
+            "page": row["page"],
+            "page_label": row["page_label"],
+            "section": row["section"],
+            "section_title": row["section_title"],
+            "document_title": row["title"],
+            "text": row["text"],
+            "context": row["context"],
+            "text_sha256": hashlib.sha256(row["text"].encode("utf-8")).hexdigest(),
+            "passage_key": row["passage_key"],
+            "index_revision": revision,
+            "document_sha256": row["document_sha256"],
+            "source_url": row["source_url"],
+        }
+    return out
+
+
+def quoted_passages(records: dict[str, dict], quotes: list[dict]) -> list[str]:
+    """The passages that hold the reason sentences of a persisted brief (section reading), in the
+    order of the quotes: the agent starts from what the reading found, also where the section
+    names no position (the follow-up search looks for the number and would miss it)."""
+    found: list[str] = []
+    for quote in quotes:
+        wanted = corpus.normalize(quote["text"])[:120]
+        for pid, record in records.items():
+            if (
+                record.get("document_sha256") == quote["document_sha256"]
+                and record["page"] == quote["page"]
+                and wanted in corpus.normalize(record["text"])
+                and pid not in found
+            ):
+                found.append(pid)
+                break
+    return found

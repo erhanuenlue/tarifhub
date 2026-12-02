@@ -15,10 +15,19 @@ idempotent, so a second run on a provisioned volume downloads nothing:
    offline by name.
 4. **Record.** A JSON record of what was provisioned (hashes, revision, counts, seconds).
 
+The database step imports the editions of the start manifest (``--start-manifest``,
+TARIFHUB_ANALYST_START_MANIFEST; the full manifest when unset): the standalone installation starts
+with the first edition only (``data/manifests/bag-al-start.json``) and the later one is imported
+from the browser (edition_import.py, ADR-035), whose job calls ``--import-only`` with the full
+manifest. The originals of every edition are fetched here, so the API never needs the network.
+When TARIFHUB_ANALYST_PG_PASSWORD_FILE is set, a random password for the installation's PostgreSQL
+is written there once (the database and the API read it from that file; it is never printed).
+
 ``--offline`` opens no connection and fails when anything is missing or differs: the check of a later
 run without network.
 
     python tools/commentary_rag/analyst_provision.py [--offline]
+    python tools/commentary_rag/analyst_provision.py --import-only --manifest data/manifests/bag-al.json
 """
 
 from __future__ import annotations
@@ -27,6 +36,7 @@ import argparse
 import hashlib
 import json
 import os
+import secrets
 import sys
 import tempfile
 import time
@@ -207,6 +217,17 @@ def e5_model(*, offline: bool) -> dict:
     }
 
 
+def database_password(path: Path) -> str:
+    """Step 0: the installation's database password, written once (owner-only) and kept."""
+    if path.is_file() and path.read_text(encoding="utf-8").strip():
+        return "present"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(handle, "w", encoding="utf-8") as out:
+        out.write(secrets.token_hex(24) + "\n")
+    return "created"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
@@ -218,6 +239,19 @@ def main(argv: list[str] | None = None) -> int:
                 str(Path(__file__).resolve().parents[2] / "data/manifests/bag-al.json"),
             )
         ),
+    )
+    parser.add_argument(
+        "--start-manifest",
+        type=Path,
+        default=Path(os.environ["TARIFHUB_ANALYST_START_MANIFEST"])
+        if os.environ.get("TARIFHUB_ANALYST_START_MANIFEST")
+        else None,
+        help="the editions imported at provisioning (default: those of --manifest)",
+    )
+    parser.add_argument(
+        "--import-only",
+        action="store_true",
+        help="only import the editions of --manifest into the database and print what was done",
     )
     parser.add_argument(
         "--offline",
@@ -233,10 +267,24 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     started = time.perf_counter()
+    if args.import_only:
+        try:
+            imported = database(args.manifest)
+        except (manifest_io.ManifestError, OSError, ValueError) as exc:
+            print(f"import failed: {exc}", file=sys.stderr)
+            return EXIT_FAILED
+        summary = {
+            "database": imported,
+            "seconds": round(time.perf_counter() - started, 1),
+        }
+        print(json.dumps(summary, ensure_ascii=False, default=str))
+        return EXIT_OK
+    password = os.environ.get("TARIFHUB_ANALYST_PG_PASSWORD_FILE")
     try:
+        secret = database_password(Path(password)) if password else "not configured"
         files = originals(args.manifest, offline=args.offline)
         model = e5_model(offline=args.offline)
-        imported = database(args.manifest)
+        imported = database(args.start_manifest or args.manifest)
     except (ProvisionError, manifest_io.ManifestError, OSError, ValueError) as exc:
         print(f"provisioning failed: {exc}", file=sys.stderr)
         return EXIT_FAILED
@@ -245,6 +293,8 @@ def main(argv: list[str] | None = None) -> int:
         "offline": args.offline,
         "manifest": str(args.manifest),
         "manifest_sha256": _sha256(args.manifest),
+        "start_manifest": str(args.start_manifest or args.manifest),
+        "database_password": secret,
         "originals": files,
         "downloaded": sum(1 for f in files if f["action"] == "downloaded"),
         "e5": model,

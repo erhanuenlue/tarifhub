@@ -1,14 +1,20 @@
 "use client";
 
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useState } from "react";
 
 import { AgentPanel } from "@/components/analyst/AgentPanel";
+import { ComparisonOverview } from "@/components/analyst/ComparisonOverview";
+import { ImportPanel } from "@/components/analyst/ImportPanel";
 import { PositionCard } from "@/components/analyst/PositionCard";
+import { ReasonPanel } from "@/components/analyst/ReasonPanel";
 import { SourceViewer } from "@/components/analyst/SourceViewer";
 import {
   type Anchor,
   type BriefResponse,
+  type ComparisonInfo,
+  type ComparisonView,
   type EditionsResponse,
+  type PositionView,
   type Problem,
   longDate,
   parsePositions,
@@ -16,19 +22,166 @@ import {
 } from "@/lib/analyst";
 
 /**
- * Change Analyst (ADR-030, proposed; UC1 of Zwischenbericht 1, goal Z7): what changed for some
- * positions between two editions of the BAG Analysenliste, and where it stands.
+ * Change Analyst (ADR-030 and ADR-035, proposed; UC1 of Zwischenbericht 1, goal Z7): what changed
+ * between two editions of the BAG Analysenliste, why, and where it stands.
  *
- * The brief comes from the read-only Analyst API (one request, no generative model). The page
- * shows the official values, the documents that state them, the commentary's own words and what
- * stays open, each with a button to the original page or cell. The run ID of the brief is shown
- * so the same run can be found in the trace and in the notebook.
+ * The journey: the installation holds the first edition; one click imports the next approved one,
+ * and the Analyst API processes it by itself (records, comparison, passage index, a brief per
+ * affected position, the commentary read section by section). The page then shows the comparison's
+ * coverage and every affected position; a position opens its brief: the official values from the
+ * deterministic comparison, the official documents, the reason the section reading found (AI
+ * assignment of verbatim sentences, on the labelled AI surface), each with a button to the
+ * original page or cell, and the bounded agent for a follow-up question.
  */
+
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url, { cache: "no-store" });
+  const body = await res.json();
+  if (!res.ok) throw body as Problem;
+  return body as T;
+}
+
+function asProblem(err: unknown): Problem {
+  if (err && typeof err === "object" && "title" in err && "status" in err) return err as Problem;
+  return { title: "Analyst-Dienst nicht erreichbar", status: 0, detail: String((err as Error)?.message ?? err) };
+}
+
+export default function ChangeAnalystPage() {
+  const [editions, setEditions] = useState<EditionsResponse["editions"]>([]);
+  const [comparisons, setComparisons] = useState<ComparisonInfo[]>([]);
+  const [key, setKey] = useState("");
+  const [view, setView] = useState<ComparisonView | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [position, setPosition] = useState<PositionView | null>(null);
+  const [loadingPosition, setLoadingPosition] = useState(false);
+  const [error, setError] = useState<Problem | null>(null);
+  const [open, setOpen] = useState<Anchor | null>(null);
+
+  const reload = useCallback(() => {
+    getJson<EditionsResponse>("/api/analyst/editions")
+      .then((body) => setEditions(body.editions))
+      .catch((err) => setError(asProblem(err)));
+    getJson<ComparisonInfo[]>("/api/analyst/comparisons")
+      .then((found) => {
+        setComparisons(found);
+        setKey((current) => (found.some((c) => c.comparison_key === current) ? current : (found[0]?.comparison_key ?? "")));
+      })
+      .catch(() => setComparisons([]));
+  }, []);
+
+  useEffect(() => reload(), [reload]);
+
+  useEffect(() => {
+    if (!key) return;
+    setView(null);
+    getJson<ComparisonView>("/api/analyst/comparisons/" + key)
+      .then(setView)
+      .catch((err) => setError(asProblem(err)));
+  }, [key]);
+
+  useEffect(() => {
+    if (!key || !selected) return;
+    setLoadingPosition(true);
+    setPosition(null);
+    getJson<PositionView>("/api/analyst/comparisons/" + key + "/positions/" + selected)
+      .then(setPosition)
+      .catch((err) => setError(asProblem(err)))
+      .finally(() => setLoadingPosition(false));
+  }, [key, selected]);
+
+  return (
+    <div className="space-y-6" lang="de">
+      <header className="space-y-1">
+        <h1 className="text-xl font-semibold text-navy">Change Analyst</h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-body">
+          Was hat sich zwischen zwei Fassungen der Analysenliste geändert, warum, und wo steht es? Eine neue,
+          freigegebene Fassung wird hier importiert; danach läuft alles von selbst: Import der Datensätze,
+          deterministischer Fassungsvergleich, Suchindex, ein Brief pro betroffener Position und das abschnittsweise
+          Lesen des BAG-Kommentars durch ein lokales Sprachmodell. Werte stammen immer aus dem Vergleich der
+          eingefrorenen Datensätze; jede Aussage führt zu ihrem Original.
+        </p>
+      </header>
+
+      <ImportPanel editions={editions} onImported={reload} />
+
+      {error ? (
+        <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" data-testid="error" role="alert">
+          <p className="font-semibold">{error.title}</p>
+          <p>{error.detail}</p>
+        </div>
+      ) : null}
+
+      {comparisons.length > 1 ? (
+        <label className="block space-y-1 text-sm">
+          <span className="block text-xs font-medium text-muted">Gespeicherter Vergleich</span>
+          <select
+            value={key}
+            onChange={(e) => {
+              setKey(e.target.value);
+              setSelected(null);
+            }}
+            aria-label="Gespeicherter Vergleich"
+            className="rounded-md border border-line bg-card px-2 py-1.5 text-navy"
+          >
+            {comparisons.map((c) => (
+              <option key={c.comparison_key} value={c.comparison_key}>
+                {longDate(c.from_edition)} → {longDate(c.to_edition)} · {c.created_at} · {c.comparison_key.slice(0, 8)}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+
+      {view ? (
+        <ComparisonOverview view={view} selected={selected} onSelect={setSelected} />
+      ) : comparisons.length === 0 ? (
+        <p className="text-sm text-body" data-testid="no-comparison">
+          Noch kein Vergleich gespeichert. Importieren Sie oben die nächste freigegebene Fassung.
+        </p>
+      ) : null}
+
+      {loadingPosition ? (
+        <p className="text-sm text-body" role="status" data-testid="loading">
+          Brief der Position {selected} wird geladen…
+        </p>
+      ) : null}
+
+      {position ? (
+        <div className="space-y-5" data-testid="brief">
+          <PositionCard
+            item={position.item}
+            anchors={position.anchors}
+            excerpts={position.excerpts}
+            records={position.records}
+            onOpen={setOpen}
+          />
+          <ReasonPanel position={position.code} reason={position.reason} onOpen={setOpen} />
+          <AgentPanel
+            key={position.code}
+            positions={[position.code]}
+            from={position.from_edition}
+            to={position.to_edition}
+            comparison={position.comparison_key}
+            recorded={0}
+            onOpen={setOpen}
+          />
+        </div>
+      ) : null}
+
+      <AdHocBrief editions={editions.filter((e) => e.stored).map((e) => e.effective_date)} onOpen={setOpen} />
+
+      {open ? <SourceViewer anchor={open} onClose={() => setOpen(null)} /> : null}
+    </div>
+  );
+}
 
 const EXAMPLE = "4700.00, 1368.00, 6107.35";
 
-export default function ChangeAnalystPage() {
-  const [editions, setEditions] = useState<string[]>([]);
+/**
+ * A brief for freely chosen positions between two stored editions, built on request (ADR-029, no
+ * model): the path of the first milestone, kept beside the persisted comparison.
+ */
+function AdHocBrief({ editions, onOpen }: { editions: string[]; onOpen: (anchor: Anchor) => void }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [raw, setRaw] = useState(EXAMPLE);
@@ -36,22 +189,11 @@ export default function ChangeAnalystPage() {
   const [error, setError] = useState<Problem | null>(null);
   const [loading, setLoading] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  const [open, setOpen] = useState<Anchor | null>(null);
 
   useEffect(() => {
-    fetch("/api/analyst/editions")
-      .then(async (res) => {
-        const body = await res.json();
-        if (!res.ok) throw body as Problem;
-        const dates = (body as EditionsResponse).editions.map((e) => e.effective_date);
-        setEditions(dates);
-        setFrom(dates.length > 1 ? dates[dates.length - 2] : dates[0] ?? "");
-        setTo(dates[dates.length - 1] ?? "");
-      })
-      .catch((err: Problem | Error) =>
-        setError("title" in err && "status" in err ? (err as Problem) : { title: "Analyst-Dienst nicht erreichbar", status: 0, detail: String((err as Error).message) }),
-      );
-  }, []);
+    setFrom((current) => current || (editions.length > 1 ? editions[editions.length - 2] : (editions[0] ?? "")));
+    setTo((current) => current || (editions[editions.length - 1] ?? ""));
+  }, [editions]);
 
   useEffect(() => {
     if (!loading) return;
@@ -80,28 +222,16 @@ export default function ChangeAnalystPage() {
     }
   }
 
+  if (editions.length < 2) return null;
   return (
-    <div className="space-y-6" lang="de">
-      <header className="space-y-1">
-        <h1 className="text-xl font-semibold text-navy">Change Analyst</h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-body">
-          Was hat sich zwischen zwei Fassungen der Analysenliste für bestimmte Positionen geändert,
-          und wo steht es? Die offiziellen Werte stammen aus dem deterministischen Fassungsvergleich
-          der eingefrorenen Datensätze. Jede Aussage führt zu ihrem Original: amtliche Änderung,
-          Liste, Arbeitsmappe oder Kommentar des BAG. Der Brief entsteht ohne Sprachmodell; eine
-          KI-Antwort des begrenzten Agenten lässt sich darunter zusätzlich erzeugen.
-        </p>
-      </header>
-
-      <form onSubmit={submit} className="grid gap-3 rounded-lg border border-line bg-card p-4 sm:grid-cols-[auto_auto_1fr_auto] sm:items-end">
+    <details className="space-y-4 rounded-lg border border-line bg-card p-4" data-testid="adhoc">
+      <summary className="cursor-pointer text-sm font-semibold text-navy">
+        Brief für frei gewählte Positionen (ohne gespeicherten Vergleich, ohne Sprachmodell)
+      </summary>
+      <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-[auto_auto_1fr_auto] sm:items-end">
         <label className="space-y-1 text-sm">
           <span className="block text-xs font-medium text-muted">Von Fassung</span>
-          <select
-            value={from}
-            onChange={(e) => setFrom(e.target.value)}
-            aria-label="Von Fassung"
-            className="rounded-md border border-line bg-card px-2 py-1.5 text-navy"
-          >
+          <select value={from} onChange={(e) => setFrom(e.target.value)} aria-label="Von Fassung" className="rounded-md border border-line bg-card px-2 py-1.5 text-navy">
             {editions.map((d) => (
               <option key={d} value={d}>
                 {longDate(d)}
@@ -111,12 +241,7 @@ export default function ChangeAnalystPage() {
         </label>
         <label className="space-y-1 text-sm">
           <span className="block text-xs font-medium text-muted">Bis Fassung</span>
-          <select
-            value={to}
-            onChange={(e) => setTo(e.target.value)}
-            aria-label="Bis Fassung"
-            className="rounded-md border border-line bg-card px-2 py-1.5 text-navy"
-          >
+          <select value={to} onChange={(e) => setTo(e.target.value)} aria-label="Bis Fassung" className="rounded-md border border-line bg-card px-2 py-1.5 text-navy">
             {editions.map((d) => (
               <option key={d} value={d}>
                 {longDate(d)}
@@ -126,48 +251,31 @@ export default function ChangeAnalystPage() {
         </label>
         <label className="space-y-1 text-sm">
           <span className="block text-xs font-medium text-muted">Positionen (BAG-Notation)</span>
-          <input
-            value={raw}
-            onChange={(e) => setRaw(e.target.value)}
-            aria-label="Positionen"
-            required
-            className="w-full rounded-md border border-line bg-card px-2 py-1.5 font-mono text-navy outline-none focus:border-sky"
-          />
+          <input value={raw} onChange={(e) => setRaw(e.target.value)} aria-label="Positionen" required className="w-full rounded-md border border-line bg-card px-2 py-1.5 font-mono text-navy outline-none focus:border-sky" />
         </label>
-        <button
-          type="submit"
-          disabled={loading || !from || !to}
-          className="rounded-md bg-blue px-4 py-2 text-sm font-medium text-white transition hover:bg-navy disabled:opacity-50"
-        >
+        <button type="submit" disabled={loading || !from || !to} className="rounded-md bg-blue px-4 py-2 text-sm font-medium text-white transition hover:bg-navy disabled:opacity-50">
           {loading ? "Brief wird erstellt…" : "Brief erstellen"}
         </button>
       </form>
-
       {loading ? (
-        <p className="text-sm text-body" data-testid="loading" role="status">
-          Der Brief wird erstellt ({elapsed} s). Der Dienst vergleicht die Fassungen, liest die amtlichen
-          Seiten und die Kommentarstellen.
+        <p className="text-sm text-body" data-testid="adhoc-loading" role="status">
+          Der Brief wird erstellt ({elapsed} s).
         </p>
       ) : null}
-
       {error ? (
-        <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" data-testid="error" role="alert">
+        <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" data-testid="adhoc-error" role="alert">
           <p className="font-semibold">{error.title}</p>
           <p>{error.detail}</p>
         </div>
       ) : null}
-
       {result ? (
-        <div className="space-y-5" data-testid="brief">
+        <div className="space-y-5" data-testid="adhoc-brief">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="chip-version" data-testid="run-id" title="Lauf-ID: dieselbe im Trace und im Notebook">
+            <span className="chip-version" data-testid="run-id">
               Lauf {result.run_id}
             </span>
             <span className="chip-version" data-testid="timing">
               erstellt in {(result.timings.total_ms / 1000).toFixed(1)} s{result.timings.cold ? " (Kaltstart)" : ""}
-            </span>
-            <span className="text-muted">
-              {longDate(result.brief.from_edition.effective_date)} → {longDate(result.brief.to_edition.effective_date)}
             </span>
           </div>
           {result.brief.positions.map((item) => (
@@ -177,7 +285,7 @@ export default function ChangeAnalystPage() {
               anchors={result.anchors}
               excerpts={result.excerpts[item.bag_code] ?? []}
               records={result.records?.[item.bag_code] ?? []}
-              onOpen={setOpen}
+              onOpen={onOpen}
             />
           ))}
           <AgentPanel
@@ -186,14 +294,12 @@ export default function ChangeAnalystPage() {
             to={result.request.to}
             briefRunId={result.run_id}
             recorded={(result.brief as { recorded_answers?: unknown[] }).recorded_answers?.length ?? 0}
-            onOpen={setOpen}
+            onOpen={onOpen}
           />
           <Sources result={result} />
         </div>
       ) : null}
-
-      {open ? <SourceViewer anchor={open} onClose={() => setOpen(null)} /> : null}
-    </div>
+    </details>
   );
 }
 
@@ -206,8 +312,7 @@ function Sources({ result }: { result: BriefResponse }) {
           <tr>
             <th className="py-1 pr-3">Rolle</th>
             <th className="py-1 pr-3">Fassung</th>
-            <th className="py-1 pr-3">Datei und SHA-256</th>
-            <th className="py-1">Daten laut Dokument</th>
+            <th className="py-1">Datei und SHA-256</th>
           </tr>
         </thead>
         <tbody>
@@ -215,18 +320,13 @@ function Sources({ result }: { result: BriefResponse }) {
             <tr key={s.sha256} className="border-t border-line align-top">
               <td className="py-1.5 pr-3 text-body">{ROLE_LABELS[s.role] ?? s.role}</td>
               <td className="py-1.5 pr-3 text-body">{longDate(s.edition)}</td>
-              <td className="py-1.5 pr-3">
+              <td className="py-1.5">
                 <a href={"/api/analyst/sources/" + s.sha256} className="text-blue underline underline-offset-2 hover:text-navy">
                   {s.path.split("/").pop()}
                 </a>
                 <span className="block font-mono text-muted" title={s.sha256}>
                   {s.sha256.slice(0, 16)}…
                 </span>
-              </td>
-              <td className="py-1.5 text-body">
-                {Object.entries(s.dates)
-                  .map(([k, v]) => (DATE_LABELS[k] ?? k) + " " + longDate(v))
-                  .join(" · ")}
               </td>
             </tr>
           ))}
@@ -235,11 +335,3 @@ function Sources({ result }: { result: BriefResponse }) {
     </section>
   );
 }
-
-const DATE_LABELS: Record<string, string> = {
-  decided: "beschlossen",
-  published: "veröffentlicht",
-  effective: "in Kraft",
-  edition: "Fassung",
-  published_in: "Fundstelle",
-};

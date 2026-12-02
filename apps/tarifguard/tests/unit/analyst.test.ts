@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 
 import { GET, POST } from "@/app/api/analyst/[...path]/route";
-import { bffPath, longDate, parsePositions, shownStatements } from "@/lib/analyst";
+import { bffPath, longDate, parsePositions, quoteAnchor, shownStatements, stepSummary } from "@/lib/analyst";
 
 /**
  * The Change Analyst BFF (app/api/analyst) forwards a fixed set of read-only paths to
@@ -84,6 +84,36 @@ describe("analyst BFF route", () => {
   });
 });
 
+describe("analyst BFF import and comparison paths (ADR-035)", () => {
+  it("forwards the job and comparison paths and refuses malformed keys and codes", async () => {
+    const KEY = "b".repeat(64);
+    for (const path of [["imports", "latest"], ["comparisons"], ["comparisons", KEY], ["comparisons", KEY, "positions", "6107.35"]]) {
+      fetchMock.mockResolvedValueOnce(new Response("{}", { status: 200, headers: { "content-type": "application/json" } }));
+      expect((await call(path)).status).toBe(200);
+    }
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([
+      BASE + "/api/v1/imports/latest",
+      BASE + "/api/v1/comparisons",
+      BASE + "/api/v1/comparisons/" + KEY,
+      BASE + "/api/v1/comparisons/" + KEY + "/positions/6107.35",
+    ]);
+    fetchMock.mockReset();
+    for (const path of [["imports", "other"], ["comparisons", "x"], ["comparisons", KEY, "positions", "6107"], ["comparisons", KEY, "briefs", "6107.35"]]) {
+      expect((await call(path)).status).toBe(404);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("validates an import request before it leaves the console", async () => {
+    const post = (body: unknown) =>
+      POST(new NextRequest("http://localhost/api/analyst/imports", { method: "POST", body: JSON.stringify(body) }), {
+        params: Promise.resolve({ path: ["imports"] }),
+      });
+    expect((await post({ edition: "Juli" })).status).toBe(400);
+    expect((await post({})).status).toBe(400);
+  });
+});
+
 describe("analyst BFF agent route", () => {
   it("relays a fresh answer from the API over node:http and its problem verbatim", async () => {
     const seen: string[] = [];
@@ -120,6 +150,46 @@ describe("analyst BFF agent route", () => {
 });
 
 describe("analyst helpers", () => {
+  it("says in one line what each import step did, from its counts only", () => {
+    expect(stepSummary({ step: "tariffs", label: "", status: "done", counts: { records_added: 1280 } })).toBe(
+      "1280 Datensätze neu gespeichert",
+    );
+    expect(
+      stepSummary({
+        step: "comparison",
+        label: "",
+        status: "done",
+        counts: { affected: 174, text_only: 161, counts: { changed: 12, added: 1, removed: 0 } },
+      }),
+    ).toBe("174 Positionen betroffen: 12 Wert geändert, 1 neu, 0 gestrichen, 161 nur Text");
+    expect(
+      stepSummary({ step: "index", label: "", status: "done", counts: { published: false, revision: 1, embedded: 0, documents: [] } }),
+    ).toBe("keine neue Revision (Dateien unverändert, Revision 1), 0 eingebettet");
+    expect(stepSummary({ step: "reading", label: "", status: "running", counts: { section: 3, sections: 10 } })).toBe(
+      "Abschnitt 3 von 10",
+    );
+    expect(stepSummary({ step: "reasons", label: "", status: "already_present", counts: {} })).toBe("nichts neu geschrieben");
+  });
+
+  it("opens a reason quote at its page in the commentary original", () => {
+    const anchor = quoteAnchor(
+      {
+        section: "4.1",
+        section_title: "Diverse Änderungen",
+        sid: "S2",
+        page: 8,
+        text: "In einigen Positionen fehlte die Ziffer 8.",
+        edition: "2026-07-01",
+        document_sha256: "c".repeat(64),
+        source_url: "https://www.bag.admin.ch/k.pdf",
+        names_position: false,
+      },
+      "6107.35",
+    );
+    expect(anchor).toMatchObject({ mode: "text", page: 8, find: ["In einigen Positionen fehlte die Ziffer 8."], kind: "commentary_pdf" });
+    expect(anchor.bag_url).toBe("https://www.bag.admin.ch/k.pdf#page=8");
+  });
+
   it("shows every statement of an answer but those the check against the brief withheld", () => {
     const answer = {
       status: "partial",

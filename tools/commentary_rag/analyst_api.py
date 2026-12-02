@@ -24,11 +24,19 @@ It also asks the bounded agent of ADR-026 for a fresh answer to a brief's questi
 model in Ollama by default (``local_provider``, no cost), Claude only with a key and a limit above
 zero. That answer is generated text; the console shows it on its labelled AI surface.
 
-What it never does: compute, round or alter a tariff value (the values come from ``build``, the
-cell's contract value from the ingestion mapper's own conversion), write to the database or the
-repository. It writes rendered page images to its cache folder, one JSON record per brief or answer
-and the product books to its runs folder (both configurable, both outside the repository by
-default).
+Since ADR-035 (proposed) it also runs the edition import the console starts
+(``POST /api/v1/imports``, edition_import.py): the manifest import of the tariff records in a child
+process without an API key, the comparison, the passage index, the briefs of every affected
+position and the section readings of the local model, kept in the store (analyst_store.py). The
+persisted comparison and each position's brief are served read-only (``/api/v1/comparisons``), and
+the agent of a persisted comparison searches the passage index (product_index.py).
+
+What it never does: compute, round or alter a tariff value (the values come from ``build`` over
+the deterministic comparison, the cell's contract value from the ingestion mapper's own
+conversion), or write to the repository. Tariff records are written only by the manifest import
+(ADR-021), never by this process itself. It writes rendered page images to its cache folder, one
+JSON record per brief or answer and the product books to its runs folder (both configurable, both
+outside the repository by default).
 
 Run it from the repository root with the commentary environment (README, "Change Analyst API")::
 
@@ -65,15 +73,19 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import analyst_store
 import analyst_trace as trace
 import change_brief
+import edition_import
 import evidence_agent
 import evidence_search
 import generation
 import local_provider
 import product_evidence
+import product_index
 import retrieval
 import run_question
+import section_reader
 from tarifhub_ingest.adapters import bag_eal
 from tarifhub_ingest.config import get_settings
 from tarifhub_ingest.ingestion import manifest as manifest_io
@@ -160,10 +172,12 @@ class SourceDocument(BaseModel):
 
 
 class Edition(BaseModel):
-    """One edition of the manifest and its documents."""
+    """One edition of the manifest and its documents, and whether it is in the tariff database."""
 
     effective_date: str
     documents: list[SourceDocument]
+    stored: bool = False  # imported: its records are in the tariff database
+    positions: int = 0  # records stored for this effective date
 
 
 class EditionsResponse(BaseModel):
@@ -465,7 +479,22 @@ def health() -> Health:
 def editions() -> EditionsResponse:
     """Every edition of the manifest with its documents, roles, hashes and BAG links."""
     manifest_sha, listed, _ = DOCUMENTS.load()
-    return EditionsResponse(manifest_sha256=manifest_sha, editions=listed)
+    try:
+        stored = edition_import.stored_editions(get_settings().db_url)
+    except Exception:  # noqa: BLE001 - no database yet: every edition shows as not imported
+        stored = {}
+    return EditionsResponse(
+        manifest_sha256=manifest_sha,
+        editions=[
+            e.model_copy(
+                update={
+                    "stored": e.effective_date in stored,
+                    "positions": stored.get(e.effective_date, 0),
+                }
+            )
+            for e in listed
+        ],
+    )
 
 
 @app.get(
@@ -1185,6 +1214,9 @@ class AgentRunRequest(BaseModel):
     # the brief's verified sources first (the product), or the fresh ranking alone with the
     # follow-up search (the comparison of goal Z2)
     evidence: Literal["brief", "search_only"] = "brief"
+    # a comparison the edition import persisted: its briefs (with their reason status) instead of
+    # a fresh build, and the search over the passage index revision it was built on
+    comparison: str | None = None
 
 
 class Passage(BaseModel):
@@ -1357,11 +1389,24 @@ def agent_run(body: AgentRunRequest) -> AgentRunResponse:
                 "tarifhub.calls": len(response.calls),
                 "tarifhub.follow_ups": len(response.evidence["follow_ups"]),
                 "tarifhub.verification": response.verification["status"],
+                "tarifhub.stop_condition": _stop_condition(response),
                 "tarifhub.withheld": len(response.verification["withheld"]),
                 "tarifhub.elapsed_ms": response.elapsed_ms,
             },
         )
     return response
+
+
+def _stop_condition(response: AgentRunResponse) -> str:
+    """Why the run ended, in one line for its trace: the outcome, the searches used of those
+    allowed, and how the last generation call was asked and why it stopped."""
+    last = response.calls[-1] if response.calls else {}
+    allowed = response.evidence.get("agent_search_rounds")
+    return (
+        f"{response.outcome}: {len(response.searches)} von {allowed} Suchen des Agenten, "
+        f"letzter Aufruf tool_choice={last.get('tool_choice')}, "
+        f"stop_reason={last.get('stop_reason')}"
+    )
 
 
 def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
@@ -1394,27 +1439,35 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         )
     editions = [d for d in dates if body.start.isoformat() < d <= body.end.isoformat()]
     question = change_brief.brief_question(bags, body.end)
-    try:
-        with (
-            _BUILD_LOCK,
-            _E5_LOCK,
-            trace.span("change_brief.build", "CHAIN", **{"tarifhub.run_id": run_id}),
-        ):
-            built = change_brief.build(
-                manifest, list(body.positions), body.start, body.end
-            )
-    except change_brief.BriefInputError as exc:
-        raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
-    except change_brief.BriefRefused as exc:
-        raise _Refusal(409, "Brief verweigert", str(exc)) from None
-    positions = asdict(built)["positions"]
-    excerpts = {
-        p.bag_code: [
-            change_brief.text_excerpts(t.from_text, t.to_text) for t in p.text_changes
-        ]
-        for p in built.positions
-    }
+    if body.comparison:  # the briefs the import persisted, with their reason status
+        positions, excerpts, revision, quotes = _persisted(body.comparison, bags, body)
+    else:
+        quotes = []
+        try:
+            with (
+                _BUILD_LOCK,
+                _E5_LOCK,
+                trace.span(
+                    "change_brief.build", "CHAIN", **{"tarifhub.run_id": run_id}
+                ),
+            ):
+                built = change_brief.build(
+                    manifest, list(body.positions), body.start, body.end
+                )
+        except change_brief.BriefInputError as exc:
+            raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
+        except change_brief.BriefRefused as exc:
+            raise _Refusal(409, "Brief verweigert", str(exc)) from None
+        positions = asdict(built)["positions"]
+        excerpts = {
+            p.bag_code: [
+                change_brief.text_excerpts(t.from_text, t.to_text)
+                for t in p.text_changes
+            ]
+            for p in built.positions
+        }
     provider, client, config, books = _provider()
+    index = None
     with _AGENT_LOCK:
         with _E5_LOCK:
             loaded = _loaded(manifest)
@@ -1422,10 +1475,24 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 run_question._checked(loaded, question, editions)
             except run_question._Stop as stop:
                 raise _Refusal(422, "Frage nicht möglich", str(stop)) from None
-            # the retriever embeds every passage when it is built: under the lock as well
-            retriever = _Serialized(
-                retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
-            )
+            if (
+                body.comparison
+            ):  # the passage index revision the comparison was built on
+                index = _open_index(loaded)
+                retriever = _Serialized(product_index.IndexRetriever(index, revision))
+                records = product_index.records(index, revision)
+                searched = {
+                    "source": "passage_index",
+                    "schema": product_index.SCHEMA,
+                    "revision": revision,
+                }
+            else:
+                # the retriever embeds every passage when it is built: under the lock as well
+                retriever = _Serialized(
+                    retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
+                )
+                records = run_question._records(loaded)
+                searched = {"source": "in_memory_corpus"}
         condition = evidence_agent.CONDITIONS["agent"]
         with trace.span(
             "retrieval.initial",
@@ -1435,14 +1502,27 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             ranking = retriever.rank(
                 question, method=run_question.METHOD, editions=editions
             )[: condition.passages]
-            trace.annotate(ranked, **{"output.value": [h.passage_id for h in ranking]})
-        records = run_question._records(loaded)
+            trace.annotate(
+                ranked,
+                **{
+                    "output.value": [h.passage_id for h in ranking],
+                    "tarifhub.search_source": searched["source"],
+                    "tarifhub.index_revision": searched.get("revision"),
+                },
+            )
         ranked = [h.passage_id for h in ranking]
         seeded = (
             product_evidence.seed(positions, records, editions)
             if body.evidence == "brief"
             else []
         )
+        if body.comparison and body.evidence == "brief":
+            # the passages of the reason sentences the import's section reading found come
+            # first: a section that names no position is otherwise found by no search
+            quoted = product_index.quoted_passages(records, quotes)
+            seeded = list(dict.fromkeys(quoted + seeded))[
+                : product_evidence.MAX_INITIAL
+            ]
         base = [pid for pid, _ in product_evidence.assemble(seeded, [], ranked)]
         with (
             trace.span(
@@ -1495,6 +1575,9 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 )
         except ValueError as exc:
             raise _Refusal(409, "Lauf verweigert", str(exc)) from None
+        finally:
+            if index is not None:
+                index.close()
     commentary = {
         d.edition: d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"
     }
@@ -1566,6 +1649,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             "seeded": seeded,
             "follow_ups": [asdict(f) for f in follow_ups],
             "agent_search_rounds": limits.max_rounds,
+            "search": searched,
             "uncovered": [
                 p["bag_code"]
                 for p in product_evidence.uncovered(positions, list(given), records)
@@ -1592,3 +1676,345 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         encoding="utf-8",
     )
     return response
+
+
+# --------------------------------------------------------------------------- #
+# The edition import and its persisted comparisons (ADR-035, proposed): a browser action starts
+# a job (edition_import.py) that runs in a thread of this process, one at a time; the console
+# follows its steps and then reads the comparison and each position's brief from the store.
+# --------------------------------------------------------------------------- #
+
+_IMPORT_LOCK = threading.Lock()  # one import at a time in this process
+_STORE_READY = {"interrupted": None}
+
+
+def _store() -> analyst_store.Store:
+    """The store on a fresh connection (closed by the caller); 503 when none is configured."""
+    url = analyst_store.url_from_environment()
+    if url is None:
+        raise _Refusal(
+            503,
+            "Speicher nicht eingerichtet",
+            "set TARIFHUB_ANALYST_STORE_URL or the TARIFHUB_ANALYST_PG_* settings",
+        )
+    store = analyst_store.Store(url)
+    if (
+        _STORE_READY["interrupted"] is None
+    ):  # once per process: jobs a restart cut short
+        _STORE_READY["interrupted"] = store.interrupt_running()
+    return store
+
+
+def _open_index(loaded) -> object:
+    """The product passage index (in the store's database), with the process's e5 model."""
+    url = analyst_store.url_from_environment()
+    if url is None:
+        raise _Refusal(
+            503, "Suchindex nicht eingerichtet", "no store database configured"
+        )
+    return product_index.open_index(url, loaded.e5)
+
+
+def _reader() -> section_reader.OllamaReader:
+    """The local model that reads the commentary sections (the agent's Ollama server)."""
+    return section_reader.OllamaReader(
+        os.environ.get("TARIFHUB_ANALYST_OLLAMA", "http://127.0.0.1:11434"),
+        os.environ.get("TARIFHUB_ANALYST_LOCAL_MODEL", local_provider.DEFAULT_MODEL),
+        num_ctx=int(
+            os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))
+        ),
+    )
+
+
+def _payloads(built: change_brief.Brief, start: date, end: date) -> dict[str, dict]:
+    """One JSON payload per position of a brief: the position, its anchors, its frozen records
+    and its text excerpts (what the console shows for one position)."""
+    marks = anchors(built)
+    refs = frozen_refs(built, start, end)
+    out = {}
+    for item in built.positions:
+        out[item.bag_code] = {
+            "item": asdict(item),
+            "anchors": [a.model_dump() for a in marks if a.position == item.bag_code],
+            "records": [r.model_dump() for r in refs.get(item.bag_code, [])],
+            "excerpts": [
+                list(change_brief.text_excerpts(t.from_text, t.to_text))
+                for t in item.text_changes
+            ],
+            "from": start.isoformat(),
+            "to": end.isoformat(),
+        }
+    return out
+
+
+def _persisted(
+    key: str, bags: list[str], body
+) -> tuple[list[dict], dict, int, list[dict]]:
+    """The persisted briefs of ``bags`` in comparison ``key``, their excerpts and the index
+    revision the comparison was built on; refused when the selection does not match."""
+    with _store() as store:
+        found = store.comparison(key)
+        if found is None:
+            raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
+        if (found["from_edition"], found["to_edition"]) != (
+            body.start.isoformat(),
+            body.end.isoformat(),
+        ):
+            raise _Refusal(
+                422,
+                "Auswahl nicht möglich",
+                "the editions differ from the comparison's",
+            )
+        payloads = {b: store.brief(key, b) for b in bags}
+    missing = [b for b, p in payloads.items() if p is None]
+    if missing:
+        raise _Refusal(
+            422,
+            "Auswahl nicht möglich",
+            f"not among the comparison's changed positions: {', '.join(missing)}",
+        )
+    positions = [payloads[b]["item"] for b in bags]
+    excerpts = {b: [tuple(x) for x in payloads[b]["excerpts"]] for b in bags}
+    # the reason sentences the section reading linked: the agent starts from them (_agent_run)
+    quotes = [
+        q
+        for b in bags
+        for change in payloads[b]["reason"]["changes"]
+        for q in change["reasons"]
+    ]
+    return positions, excerpts, found["summary"]["index"]["revision"], quotes
+
+
+class ImportRequest(BaseModel):
+    """The edition to import (it must be listed in the manifest after a stored one)."""
+
+    edition: date
+
+
+class ImportJob(BaseModel):
+    """One import job: its steps as far as they ran, its status and, at its end, its report."""
+
+    job_id: str
+    edition: str
+    created_at: str
+    finished_at: str | None
+    status: (
+        str  # running, done, partial (a section could not be read), failed, interrupted
+    )
+    steps: list[dict]
+    report: dict | None
+
+
+class ComparisonInfo(BaseModel):
+    """A persisted comparison and its summary (counts, coverage, sources, readings)."""
+
+    comparison_key: str
+    from_edition: str
+    to_edition: str
+    created_at: str
+    job_id: str
+    summary: dict
+
+
+class PositionRow(BaseModel):
+    """One affected position of a comparison, as the overview lists it."""
+
+    code: str
+    status: str  # changed, added, removed or unchanged (values unchanged, text changed)
+    reason_status: str  # documented, not_found, conflicting or error
+    designation: str | None
+    changes: list[
+        str
+    ]  # the kinds of its changes: tax_points, field, added, removed, text
+
+
+class ComparisonView(BaseModel):
+    """A persisted comparison with every affected position."""
+
+    comparison: ComparisonInfo
+    positions: list[PositionRow]
+
+
+class PositionView(BaseModel):
+    """One position's persisted brief: the position, its anchors, frozen records, text
+    excerpts and the reason status from the section readings."""
+
+    comparison_key: str
+    code: str
+    item: dict
+    anchors: list[Anchor]
+    records: list[FrozenRef]
+    excerpts: list[tuple[str, str]]
+    reason: dict
+    from_edition: str
+    to_edition: str
+
+
+def _run_import(job_id: str, edition: date) -> None:
+    """The job's thread: the steps of edition_import.run, one trace per job."""
+    manifest = manifest_path()
+    with (
+        _IMPORT_LOCK,
+        trace.span(
+            "analyst.import",
+            "CHAIN",
+            **{"tarifhub.job_id": job_id, "input.value": edition.isoformat()},
+        ) as root,
+    ):
+        store = index = None
+        try:
+            store = _store()
+            with _E5_LOCK:
+                loaded = _loaded(manifest)
+            index = _open_index(loaded)
+            reader = _reader()
+            report = edition_import.run(
+                job_id,
+                edition,
+                manifest=manifest,
+                db_url=get_settings().db_url,
+                store=store,
+                index=index,
+                reader=reader,
+                model=reader.model_id,
+                payloads=_payloads,
+                e5_lock=_E5_LOCK,
+            )
+            trace.annotate(root, **{"output.value": report.get("added")})
+        except Exception as exc:  # noqa: BLE001 - recorded in the job; the thread ends
+            trace.annotate(root, **{"tarifhub.error": f"{type(exc).__name__}: {exc}"})
+            if (
+                store is not None
+                and (store.job(job_id) or {}).get("status") == "running"
+            ):
+                store.update_job(
+                    job_id,
+                    (store.job(job_id) or {}).get("steps", []),
+                    status="failed",
+                    report={"error": f"{type(exc).__name__}: {str(exc)[:800]}"},
+                )
+        finally:
+            for handle in (index, store):
+                if handle is not None:
+                    handle.close()
+
+
+@app.post(
+    "/api/v1/imports",
+    response_model=ImportJob,
+    status_code=202,
+    summary="Start the import of an approved edition and its automatic processing (ADR-035)",
+    responses={
+        409: {"model": Problem},
+        422: {"model": Problem},
+        503: {"model": Problem},
+    },
+)
+def start_import(body: ImportRequest) -> ImportJob:
+    """Start a job for an edition the manifest lists after the first one; it runs in the
+    background and its steps are read with ``GET /api/v1/imports/latest``."""
+    _, listed, _ = DOCUMENTS.load()
+    dates = [e.effective_date for e in listed]
+    if body.edition.isoformat() not in dates[1:]:
+        raise _Refusal(
+            422,
+            "Fassung nicht importierbar",
+            "the edition must be listed in the manifest after the first one",
+        )
+    with _store() as store:
+        try:
+            job_id = store.start_job(body.edition.isoformat())
+        except analyst_store.Busy as exc:
+            raise _Refusal(409, "Import läuft bereits", str(exc)) from None
+        job = store.job(job_id)
+    threading.Thread(
+        target=_run_import, args=(job_id, body.edition), name=job_id, daemon=True
+    ).start()
+    return ImportJob(**job)
+
+
+@app.get(
+    "/api/v1/imports",
+    response_model=list[ImportJob],
+    summary="Every import job, newest first, with its steps and report",
+    responses={503: {"model": Problem}},
+)
+def imports() -> list[ImportJob]:
+    """The jobs the store holds: the record of every import and of every repeated one."""
+    with _store() as store:
+        return [ImportJob(**job) for job in store.jobs()]
+
+
+@app.get(
+    "/api/v1/imports/latest",
+    response_model=ImportJob,
+    summary="The latest import job with its steps",
+    responses={404: {"model": Problem}, 503: {"model": Problem}},
+)
+def latest_import() -> ImportJob:
+    """The newest job, running or ended."""
+    with _store() as store:
+        job = store.job()
+    if job is None:
+        raise _Refusal(404, "Kein Import", "no import has been started")
+    return ImportJob(**job)
+
+
+@app.get(
+    "/api/v1/comparisons",
+    response_model=list[ComparisonInfo],
+    summary="The comparisons the imports persisted, newest first",
+    responses={503: {"model": Problem}},
+)
+def comparisons() -> list[ComparisonInfo]:
+    """Every persisted comparison with its summary."""
+    with _store() as store:
+        return [ComparisonInfo(**c) for c in store.comparisons()]
+
+
+@app.get(
+    "/api/v1/comparisons/{key}",
+    response_model=ComparisonView,
+    summary="One persisted comparison with every affected position",
+    responses={404: {"model": Problem}, 503: {"model": Problem}},
+)
+def comparison(
+    key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
+) -> ComparisonView:
+    """The comparison's summary and its positions with their reason status."""
+    with _store() as store:
+        found = store.comparison(key)
+        if found is None:
+            raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
+        rows = store.positions(key)
+    return ComparisonView(
+        comparison=ComparisonInfo(**found), positions=[PositionRow(**r) for r in rows]
+    )
+
+
+@app.get(
+    "/api/v1/comparisons/{key}/positions/{code}",
+    response_model=PositionView,
+    summary="One position's persisted brief with its reason status and anchors",
+    responses={404: {"model": Problem}, 503: {"model": Problem}},
+)
+def comparison_position(
+    key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
+    code: Annotated[str, PathParam(pattern=r"^\d{4}\.\d{2}$")],
+) -> PositionView:
+    """The brief the import stored for one position (BAG notation)."""
+    with _store() as store:
+        payload = store.brief(key, code)
+    if payload is None:
+        raise _Refusal(404, "Position unbekannt", f"{code} is not in comparison {key}")
+    return PositionView(
+        comparison_key=key,
+        code=code,
+        item=payload["item"],
+        anchors=payload["anchors"],
+        records=payload["records"],
+        excerpts=[tuple(x) for x in payload["excerpts"]],
+        reason=payload["reason"],
+        from_edition=payload["from"],
+        to_edition=payload["to"],
+    )

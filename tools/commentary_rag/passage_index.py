@@ -1661,6 +1661,33 @@ class PassageIndex:
         )
         return revision
 
+    def passages(self, revision: int | None = None) -> list[dict[str, Any]]:
+        """Every passage of a revision (default: the current development one) with its document's
+        edition, role, title and URL, in locator order: what a caller needs to show or quote it."""
+
+        revision = (
+            self.current_revision("development") if revision is None else revision
+        )
+        if revision is None:
+            return []
+        return self._db.rows(
+            "SELECT p.passage_key, p.locator, p.page, p.page_label, p.section, p.section_title, "
+            "p.text, p.context, p.indexed_sha256, d.document_sha256, d.edition, d.role, d.title, "
+            "d.source_url FROM {p}revision_passage m JOIN {p}passage p ON p.passage_key = "
+            "m.passage_key JOIN {p}document d ON d.document_sha256 = p.document_sha256 "
+            "WHERE m.revision_id = %s ORDER BY p.locator",
+            (revision,),
+        )
+
+    def counts(self) -> dict[str, int]:
+        """Rows per table: documents, passages, embeddings and revisions (a rerun's proof that
+        nothing was written twice)."""
+
+        return {
+            table: self._db.rows(f"SELECT COUNT(*) AS n FROM {{p}}{table}")[0]["n"]
+            for table in ("document", "passage", "embedding", "revision")
+        }
+
     def _without_embedding(self, keys: list[str]) -> int:
         condition, params = self._db.any_of("p.passage_key", keys)
         rows = self._db.rows(

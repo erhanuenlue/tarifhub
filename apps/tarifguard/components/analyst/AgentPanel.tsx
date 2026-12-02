@@ -33,13 +33,16 @@ export function AgentPanel({
   to,
   briefRunId,
   recorded,
+  comparison,
   onOpen,
 }: {
   positions: string[];
   from: string;
   to: string;
-  briefRunId: string;
+  briefRunId?: string;
   recorded: number;
+  /** A persisted comparison (ADR-035): the agent reads its briefs and searches the passage index. */
+  comparison?: string;
   onOpen: (anchor: Anchor) => void;
 }) {
   const [run, setRun] = useState<AgentRunResponse | null>(null);
@@ -63,7 +66,7 @@ export function AgentPanel({
       const res = await fetch("/api/analyst/agent-runs", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ positions, from, to, brief_run_id: briefRunId }),
+        body: JSON.stringify({ positions, from, to, brief_run_id: briefRunId, comparison }),
       });
       const body = await res.json();
       if (res.ok) setRun(body as AgentRunResponse);
@@ -261,6 +264,16 @@ export function AgentPanel({
             <p className="mt-2 font-medium" data-testid="agent-searches">
               Suchen des Agenten: {run.searches.length}
             </p>
+            {run.evidence?.search ? (
+              <p data-testid="agent-search-source">
+                Gesucht in:{" "}
+                {run.evidence.search.source === "passage_index"
+                  ? "Passagen-Index (PostgreSQL/pgvector), Revision " + run.evidence.search.revision
+                  : "Kommentarkorpus im Speicher"}
+                ; höchstens {run.evidence.agent_search_rounds} Suchen; Ende des Laufs: {run.outcome}
+                {run.status ? " (" + run.status + ")" : ""}
+              </p>
+            ) : null}
             {run.searches.map((s, i) => (
               <p key={i} className="font-mono">
                 {JSON.stringify(s.arguments ?? s.record)}

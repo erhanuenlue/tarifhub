@@ -844,8 +844,43 @@ answer's form in one system sentence, `TARIFHUB_ANALYST_SCHEMA_HINT=schema` (def
 or `0`; the evidence page of 2026-12-02 records how Qwen3-4B fared with each.
 
 `analyst_provision.py` prepares a standalone volume: the manifest's originals by URL and SHA-256
-(bag.admin.ch only, no redirects), the editions imported into SQLite by the ingestion's manifest
-import, the pinned e5 revision; `--offline` checks a provisioned volume without opening a connection.
+(bag.admin.ch only, no redirects), the editions of the start manifest (`data/manifests/bag-al-start.json`,
+the first edition only) imported into SQLite by the ingestion's manifest import, the pinned e5
+revision and a generated database password; `--offline` checks a provisioned volume without opening a
+connection; `--import-only --manifest data/manifests/bag-al.json` is the first step of an edition import.
+
+## Edition import (ADR-035): one click from January to the whole July edition
+
+The standalone installation starts with the January 2026 edition. The Change Analyst page offers the
+next approved edition of the manifest; its button calls `POST /api/v1/imports {"edition": "2026-07-01"}`
+and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../docs/adr/035-edition-import-section-reading.md)):
+
+1. the normal manifest import (`analyst_provision.py --import-only`) in a child process without an API
+   key and with the stub embedder;
+2. the edition comparison of the previous and the new edition: every changed, added, removed and
+   text-changed position is affected (July 2026: 174, of which 12 tax-point changes, 1 added, 161 text only);
+3. the commentaries of the stored editions into the passage index, schema `analyst_index`
+   (`product_index.py`; documents without a parser are listed, the frozen split is kept);
+4. the brief of every affected position (`change_brief.build(..., retrieve=False)`);
+5. each section of the new commentary read by the local model (`section_reader.py`): numbered
+   sentences, footnotes moved to their marker's section, positions grouped by identical change, the
+   model answering with sentence numbers only, cached by model, prompt version, section text and groups;
+6. every proposed link grounded in code and one reason status per change (documented, not found,
+   conflicting, processing error), stored with each position's brief in the schema `analyst`
+   (`analyst_store.py`).
+
+| Route | Answer |
+|---|---|
+| `POST /api/v1/imports` | 202 and the new job; 409 while one runs, 422 for an edition that is not a later manifest edition |
+| `GET /api/v1/imports`, `/imports/latest` | every job or the newest, with its steps, counts and report (counts before and after) |
+| `GET /api/v1/comparisons`, `/comparisons/{key}` | the persisted comparisons; one with its summary and every affected position |
+| `GET /api/v1/comparisons/{key}/positions/{code}` | one position's brief, anchors, frozen records, excerpts and reason |
+
+The store and the index live in the installation's PostgreSQL (`analyst-db`, pgvector image); natively,
+`TARIFHUB_ANALYST_STORE_URL=sqlite:///...` is enough. With a persisted comparison, `POST /api/v1/agent-runs`
+takes `"comparison": "<key>"`: the agent reads that comparison's briefs and searches the passage index
+revision the comparison was built on. Run twice on unchanged files, the job writes nothing: its report
+compares the rows of every table before and after.
 
 ## Comparing the three conditions (Phase 3)
 

@@ -1213,8 +1213,15 @@ def _retrieval(
     }
 
 
-def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief:
-    """The brief of the selected positions between the editions start and end."""
+def build(
+    manifest: Path, positions: list[str], start: date, end: date, *, retrieve: bool = True
+) -> Brief:
+    """The brief of the selected positions between the editions start and end.
+
+    ``retrieve=False`` leaves out the ranking of the brief's question and the recorded answers:
+    the edition import builds the brief of every changed position at once, whose question would
+    be too long to rank (the agent ranks its own question when it runs).
+    """
 
     for position in positions:
         stored_code(position)  # the notation is checked before anything is read
@@ -1401,7 +1408,9 @@ def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief
     question = brief_question([item.bag_code for item in items], end)
     text = comparison.workbook_text
     retrieval = (
-        _retrieval(loaded, question, editions, linked, commentaries.urls) if editions else None
+        _retrieval(loaded, question, editions, linked, commentaries.urls)
+        if editions and retrieve
+        else None
     )
     manifest_sha256 = hashlib.sha256(Path(manifest).read_bytes()).hexdigest()
     return Brief(

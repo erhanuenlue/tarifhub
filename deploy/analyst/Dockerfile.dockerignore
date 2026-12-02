@@ -10,7 +10,9 @@
 !tools/commentary_rag/*.json
 !tools/commentary_rag/results
 !tools/commentary_rag/phase4
+!tools/commentary_rag/split/split.json
 !data/manifests/bag-al.json
+!data/manifests/bag-al-start.json
 tools/commentary_rag/test_*.py
 tools/commentary_rag/conftest.py
 tools/commentary_rag/local
