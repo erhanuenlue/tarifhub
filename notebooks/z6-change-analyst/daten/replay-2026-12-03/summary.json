@@ -34,11 +34,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -52,11 +51,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -70,11 +68,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -89,25 +86,17 @@
     "2.5/S8",
     "2.5/S9",
     "2.5/S10",
-    "2.5/S12",
     "2.5/S13",
-    "2.5/S14",
-    "2.5/S15",
     "2.5/S16",
-    "2.5/S2",
     "2.5/S4",
-    "2.5/S5",
-    "2.5/S6",
-    "2.5/S7",
-    "2.5/S19",
-    "2.5/S20",
-    "2.5/S21"
+    "2.5/S20"
    ],
    "statements": [
     "2.5/S17"
    ],
-   "background": 0,
+   "background": 8,
    "validity": [
+    "2.5/S21",
     "2.5/S22"
    ]
   },
@@ -122,11 +111,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -140,11 +128,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -158,11 +145,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -176,11 +162,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -194,11 +179,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -212,11 +196,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -230,11 +213,10 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [],
-   "background": 0,
+   "background": 1,
    "validity": []
   },
   {
@@ -266,16 +248,13 @@
    "linked_by": "named",
    "matched": [],
    "rationale": [
-    "2.1/S1",
-    "2.1/S2",
     "2.1/S3",
-    "2.1/S4",
     "2.1/S5"
    ],
    "statements": [
     "2.1/S6"
    ],
-   "background": 0,
+   "background": 3,
    "validity": []
   },
   {
@@ -295,16 +274,12 @@
     "sgmg"
    ],
    "rationale": [
-    "2.3/S2",
-    "2.3/S3",
-    "2.3/S4",
-    "2.3/S5",
-    "2.3/S7"
+    "2.3/S2"
    ],
    "statements": [
     "2.3/S1"
    ],
-   "background": 1,
+   "background": 5,
    "validity": []
   },
   {
@@ -345,16 +320,12 @@
     "sgmg"
    ],
    "rationale": [
-    "2.3/S2",
-    "2.3/S3",
-    "2.3/S4",
-    "2.3/S5",
-    "2.3/S7"
+    "2.3/S2"
    ],
    "statements": [
     "2.3/S1"
    ],
-   "background": 1,
+   "background": 5,
    "validity": []
   },
   {
@@ -374,16 +345,12 @@
     "sgmg"
    ],
    "rationale": [
-    "2.3/S2",
-    "2.3/S3",
-    "2.3/S4",
-    "2.3/S5",
-    "2.3/S7"
+    "2.3/S2"
    ],
    "statements": [
     "2.3/S1"
    ],
-   "background": 1,
+   "background": 5,
    "validity": []
   },
   {
@@ -410,13 +377,12 @@
    "rationale": [
     "2.4/S3",
     "2.4/S9",
-    "2.4/S11",
     "2.4/S13"
    ],
    "statements": [
     "2.4/S6"
    ],
-   "background": 1,
+   "background": 2,
    "validity": [
     "2.4/S15"
    ]

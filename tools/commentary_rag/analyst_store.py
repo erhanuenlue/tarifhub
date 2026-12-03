@@ -2,10 +2,12 @@
 and the comparisons and position briefs an import persists.
 
 One schema, ``analyst``, in the installation's PostgreSQL (SQLite in tests), through
-passage_index's small dialect layer. Every row is written once: a reading is keyed by its cache key
-(model, prompt version, section text, groups), a comparison by its key (the documents of both
+passage_index's small dialect layer. Every row is written once under its key: a reading by its cache
+key (model, prompt version, section text, groups), a comparison by its key (the documents of both
 editions, the index revision, the model and the code that built it), a position brief by the
-comparison and the position. A rerun therefore finds its rows and writes none.
+comparison and the position. A rerun therefore finds its rows and writes none. The one exception: a
+comparison whose section reading failed is incomplete, and a successful retry replaces it and its
+position briefs in one transaction (save_comparison with replace).
 """
 
 from __future__ import annotations

@@ -154,6 +154,7 @@ export default function ChangeAnalystPage() {
             excerpts={position.excerpts}
             records={position.records}
             onOpen={setOpen}
+            stale={position.current === false}
           />
           <ReasonPanel position={position.code} reason={position.reason} onOpen={setOpen} />
           <AgentPanel

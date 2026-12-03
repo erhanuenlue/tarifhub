@@ -1886,6 +1886,9 @@ class PositionView(BaseModel):
     reason: dict
     from_edition: str
     to_edition: str
+    # False for a brief stored by an earlier derivation: its coverage then carries the model's
+    # reason status (overwritten before 2026-12-03); a re-import builds the current one
+    current: bool = True
 
 
 def _run_import(job_id: str, edition: date) -> None:
@@ -2060,4 +2063,5 @@ def comparison_position(
         reason=payload["reason"],
         from_edition=payload["from"],
         to_edition=payload["to"],
+        current=payload["reason"].get("brief_version") == edition_import.BRIEF_VERSION,
     )

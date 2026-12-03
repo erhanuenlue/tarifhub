@@ -713,3 +713,53 @@ def test_the_true_4_1_reason_stays_and_the_denial_is_withheld_with_the_content_l
         ("claims", 0),
         ("claims", 1),
     }
+
+
+def test_a_true_sentence_denying_the_tariff_but_stating_the_text_change_stays():
+    # review of 2026-12-03 (spec axis): one sentence, two clauses; the denial is the tariff's only
+    answer = {
+        "status": "partial",
+        "claims": [
+            {
+                "text": "Bei 6107.35 wurde der Tarif nicht geändert, aber die Spalte Limitationen "
+                "wurde angepasst.",
+                "citations": [],
+            }
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [MICROARRAY], RECORDS, [S41_1], EXCERPTS)
+    assert (result["status"], result["withheld"]) == ("consistent", [])
+
+
+def test_a_validity_claim_resting_only_on_other_changes_passages_is_withheld():
+    item = {**MICROARRAY_CONTENT, "in_force": [anchor(S41_1, "section")]}
+    answer = {
+        "status": "partial",
+        "claims": [
+            {
+                "text": "Die Änderung der Position 6107.35 tritt am 1. Juli 2026 in Kraft.",
+                "citations": [S24_1, S26_1],
+            }
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [item], RECORDS, [S41_1, S24_1, S26_1], EXCERPTS)
+    assert [(w["where"], w["index"], w["kind"]) for w in result["withheld"]] == [
+        ("claims", 0, "validity_citation")
+    ]
+
+
+def test_the_ad_hoc_brief_s_anchors_keep_evidence_for_every_position_in_any_order():
+    by_code = {
+        "4700.00": AUFTRAGSTAXE,
+        "1368.00": SCREENING,
+        "6107.35": MICROARRAY_CONTENT,
+    }
+    for order in itertools.permutations(by_code):
+        chosen = pe.seed([by_code[c] for c in order], RECORDS, [JUL])
+        assert len(chosen) <= pe.MAX_INITIAL
+        assert S41_1 in chosen, order
+        assert {S24_1, S25_5} & set(chosen) and {S25_1, S25_5, S25_7} & set(chosen), (
+            order
+        )

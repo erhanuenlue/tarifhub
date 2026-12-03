@@ -945,14 +945,10 @@ def _words_of(text: str) -> set[str]:
 
 
 def common_words(found: Sequence[Section]) -> set[str]:
-    """Words in at least half of the sections (such as the year of every "tritt per ... in
-    Kraft"): they cannot tell one section's change from another's."""
-    counts = Counter(
-        word
-        for s in found
-        for word in set().union(*(_words_of(x.text) for x in s.sentences))
+    """Words in at least half of the sections (change_evidence.common)."""
+    return ev.common(
+        set().union(*(_words_of(x.text) for x in s.sentences)) for s in found
     )
-    return {w for w, n in counts.items() if n >= max(2, len(found) / 2)}
 
 
 def _edited_codes(group: ChangeGroup) -> set[str]:
@@ -1135,27 +1131,17 @@ def roles(
             roles_of.append(("validity", "sagt, ab wann die Änderung gilt"))
         if sid in link.change and named:
             roles_of.append(("statements", "beschreibt die Änderung"))
-        if sid in link.reason:
-            if other and not named:
-                pass  # background: another position's section, this change not named
-            elif other and not cue:
-                pass
-            elif cue is None and (sid in link.change or validity):
-                pass  # a restatement or a date alone is no reason
-            else:
-                rule = (
-                    f"nennt einen Grund («{cue}»)"
-                    if cue
-                    else "vom Modell als Grund zugeordnet"
-                )
-                roles_of.append(("reasons", rule))
+        if sid in link.reason and cue is not None and (named or not other):
+            # a reason needs a word that gives one, in every section; in another position's
+            # section it must also name this change; a restatement or a date without one is not
+            roles_of.append(("reasons", f"nennt einen Grund («{cue}»)"))
         if not roles_of:
             roles_of.append(
                 (
                     "background",
                     "Abschnitt einer anderen Position, nennt diese Änderung nicht"
                     if other and not named
-                    else "ohne Begründungswort: Hintergrund",
+                    else "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
                 )
             )
         for role, rule in roles_of:
@@ -1167,7 +1153,7 @@ _LINK_TEXT = {
     "named": "der Abschnitt nennt die Position",
     "designation": "der Abschnitt nennt die Bezeichnung",
     "content": "der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung",
-    "context": "der Satz nennt die Position, die geänderte Nummer steht im Satz davor",
+    "context": "der Satz nennt die Position; die geänderte Nummer steht im Satz davor",
 }
 
 

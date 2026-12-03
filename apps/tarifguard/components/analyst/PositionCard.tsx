@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { HashChip, VersionChip } from "@/components/brand";
+import { AiContent, HashChip, VersionChip } from "@/components/brand";
 
 import {
   type Anchor,
@@ -38,12 +38,16 @@ export function PositionCard({
   excerpts,
   records,
   onOpen,
+  stale = false,
 }: {
   item: PositionBrief;
   anchors: Anchor[];
   excerpts: [string, string][];
   records: FrozenRef[];
   onOpen: (anchor: Anchor) => void;
+  /** A brief stored by an earlier derivation: its reason coverage is the model's status (it was
+   * overwritten before 2026-12-03), shown on the labelled AI surface, never as the brief's own. */
+  stale?: boolean;
 }) {
   const mine = anchors.filter((a) => a.position === item.bag_code);
   const official = mine.filter((a) => a.mode === "row");
@@ -137,8 +141,18 @@ export function PositionCard({
         </ul>
       </Section>
 
-      <Section title="Begründung im BAG-Kommentar" tag="Originaltext · im Code zugeordnet, ohne Modell · keine Tarifquelle">
-        {reason ? (
+      <Section
+        title="Begründung im BAG-Kommentar"
+        tag={stale ? "Originaltext · keine Tarifquelle" : "Originaltext · im Code zugeordnet, ohne Modell · keine Tarifquelle"}
+      >
+        {reason && stale ? (
+          <AiContent className="text-sm">
+            <p data-testid="reason-status">
+              Frühere Auswertung: dieser Status ist die KI-Zuordnung (vor dem 3. Dezember 2026 in den Brief
+              geschrieben). Ein erneuter Import trennt Brief und Lesung wieder.
+            </p>
+          </AiContent>
+        ) : reason ? (
           <p className="text-sm" data-testid="reason-status">
             <StateBadge status={reason.status} /> <span className="text-body">{reason.detail}</span>
           </p>

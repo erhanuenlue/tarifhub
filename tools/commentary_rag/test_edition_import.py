@@ -266,3 +266,29 @@ def test_a_retry_after_a_failed_reading_repairs_the_comparison_and_a_third_run_w
     finally:
         index.close()
         store.close()
+
+
+def test_a_new_derivation_is_built_from_the_cached_readings_without_a_model_call(
+    installation, monkeypatch
+):
+    # Erhan's request of 2026-12-03: version the derived results so users obtain corrected readings;
+    # a re-import after the version changes builds the new comparison, reading nothing again
+    env = installation
+    store = Store(f"sqlite:///{env['tmp'] / 'store.db'}")
+    index = product_index.open_index(f"sqlite:///{env['tmp'] / 'index.db'}", env["e5"])
+    try:
+        first = run_job(env, store, index)
+        assert first["model_calls"] > 0
+        monkeypatch.setattr(
+            edition_import, "BRIEF_VERSION", edition_import.BRIEF_VERSION + 1
+        )
+        second = run_job(env, store, index)
+        assert second["comparison_key"] != first["comparison_key"]
+        assert second["model_calls"] == 0
+        assert second["added"]["store_comparison"] == 1
+        assert second["added"]["store_section_reading"] == 0
+        stored = store.comparison(second["comparison_key"])["summary"]["derivation"]
+        assert stored["brief_version"] == edition_import.BRIEF_VERSION
+    finally:
+        index.close()
+        store.close()

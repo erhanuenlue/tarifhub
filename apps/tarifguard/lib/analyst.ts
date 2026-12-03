@@ -340,7 +340,8 @@ export interface PositionReason {
   status: string;
   counts?: Record<string, number>;
   changes: ChangeReason[];
-  derivation?: number;
+  /** The derivation that built it (edition_import.BRIEF_VERSION); absent before 2026-12-03. */
+  brief_version?: number;
 }
 
 export interface PositionView {
@@ -353,6 +354,8 @@ export interface PositionView {
   reason: PositionReason;
   from_edition: string;
   to_edition: string;
+  /** false: stored by an earlier derivation, whose coverage carries the model's reason status. */
+  current?: boolean;
 }
 
 /* ----------------------------------------------------------------------------------------------

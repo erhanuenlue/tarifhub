@@ -615,8 +615,13 @@ def _denied(
     for at, sentence in enumerate(sentences):
         words = _words(sentence)
         for kind, stems, before, after in CUES:
+            denying = (
+                [c for c in _clauses(sentence) if denies_change(_words(c))]
+                if kind == "change"
+                else []
+            )
             negated = (
-                denies_change(words)
+                bool(denying)
                 if kind == "change"
                 else _negated(words, stems, before, after)
             )
@@ -645,10 +650,12 @@ def _denied(
                     scoped = [p for p in named if names(before_text, p)]
             if not scoped:
                 break
-            tariff = (
-                kind == "change"
-                and any(w.startswith(TARIFF) or w == "tp" for w in words)
-                and not _textual(words, scoped)
+            # a denial about the tariff alone ("der Tarif wurde nicht geändert, aber die Spalte
+            # ... wurde angepasst") is checked against the tax-point steps only, clause by clause
+            tariff = kind == "change" and all(
+                any(w.startswith(TARIFF) or w == "tp" for w in _words(clause))
+                and not _textual(_words(clause), scoped)
+                for clause in denying
             )
             why = _contradiction(
                 kind, scoped, supplied, records, excerpts=excerpts, tariff=tariff
@@ -732,6 +739,21 @@ def verify(
                         "die zitierten Passagen nennen die Position nicht.",
                     )
                     break
+        if (
+            found is None
+            and where == "claims"
+            and citations
+            and VALIDITY_CLAIM.search(text)
+        ):
+            # UC3: a date claim resting only on passages of other changes has no support
+            for p in named:
+                if not set(citations) & _related(p, records, supplied):
+                    found = (
+                        "validity_citation",
+                        f"Die zitierten Passagen gehören zu anderen Änderungen; keine belegt, ab "
+                        f"wann die Änderung von {p['bag_code']} gilt.",
+                    )
+                    break
         if found:
             withheld.append(
                 {
@@ -773,14 +795,39 @@ def _inserted_numbers(position: Mapping) -> set[str]:
     return found
 
 
+CLAUSE = re.compile(r",\s*(?=(?:aber|jedoch|doch|sondern|während)\b)|;\s*")
+
+
+def _clauses(sentence: str) -> list[str]:
+    """A sentence's clauses at a contrast ("..., aber ...") or a semicolon."""
+    return [c for c in CLAUSE.split(sentence) if c.strip()]
+
+
 def _affirming(claims: list[tuple[str, list]]) -> list[str]:
-    """The sentences of the claims that do not deny a change: a denial never reports one."""
+    """The clauses of the claims that do not deny a change: a denial never reports one."""
     return [
-        sentence
+        clause
         for text, _ in claims
         for sentence in _sentences(text)
-        if not denies_change(_words(sentence))
+        for clause in _clauses(sentence)
+        if not denies_change(_words(clause))
     ]
+
+
+def _related(
+    position: Mapping, records: Mapping[str, Mapping], supplied: Sequence[str]
+) -> set[str]:
+    """The passages linked to the position: its anchors, its content and in-force sentences, and
+    every supplied passage naming it."""
+    related = {a.get("passage_id") for a in position.get("commentary") or []}
+    related |= _content_ids(position)
+    related |= {a.get("passage_id") for a in position.get("in_force") or []}
+    related |= {
+        pid
+        for pid in supplied
+        if pid in records and names(records[pid]["text"], position)
+    }
+    return related
 
 
 def _checks(
@@ -866,7 +913,7 @@ def _checks(
     # UC3: a claim about from when the position's change applies may cite only passages linked to
     # the position (its anchors, its content and in-force sentences, or a passage naming it); a
     # passage of another change that carries the same date says nothing about this one
-    related = anchored | {a.get("passage_id") for a in position.get("in_force") or []}
+    related = anchored | _related(position, records, supplied)
     unrelated = sorted(
         {
             pid

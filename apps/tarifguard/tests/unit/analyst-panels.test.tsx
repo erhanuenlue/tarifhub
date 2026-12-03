@@ -6,7 +6,7 @@ import { render, screen, within } from "@testing-library/react";
 import { ComparisonOverview } from "@/components/analyst/ComparisonOverview";
 import { PositionCard } from "@/components/analyst/PositionCard";
 import { ReasonPanel } from "@/components/analyst/ReasonPanel";
-import { type ComparisonView, OUTDATED_NOTICE, type PositionView } from "@/lib/analyst";
+import { type ComparisonView, type PositionView } from "@/lib/analyst";
 
 /**
  * The Change Analyst's panels over the mocked API's fixture (a real import of July 2026, replayed
@@ -55,7 +55,9 @@ describe("ComparisonOverview", () => {
   it("says when the comparison was built by an earlier derivation", () => {
     const view = { ...VIEW, comparison: { ...VIEW.comparison, current: false } };
     render(<ComparisonOverview view={view} selected={null} onSelect={none} />);
-    expect(screen.getByTestId("comparison-outdated").textContent).toBe(OUTDATED_NOTICE);
+    expect(screen.getByTestId("comparison-outdated").textContent).toBe(
+      "Vergleich aus einer früheren Auswertung: ein erneuter Import erstellt ihn mit den aktuellen Regeln (gespeicherte Lesungen werden wiederverwendet).",
+    );
   });
 });
 
@@ -132,3 +134,27 @@ describe("PositionCard", () => {
     expect(screen.queryByTestId("content-evidence")).toBeNull();
   });
 });
+
+describe("PositionCard of a brief stored by an earlier derivation", () => {
+  it("shows the overwritten reason status as the model's, on the labelled AI surface", () => {
+    // review of 2026-12-03 (spec axis): briefs stored before then carry the model's reason status
+    // in the brief's coverage; the card must not present it as the brief's own
+    const p = position("6107.35");
+    const { container } = render(
+      <PositionCard item={p.item} anchors={p.anchors} excerpts={p.excerpts} records={p.records} onOpen={none} stale />,
+    );
+    const status = screen.getByTestId("reason-status");
+    expect(status.closest(".ai-content")).not.toBeNull();
+    expect(status.textContent).toContain("Frühere Auswertung: dieser Status ist die KI-Zuordnung");
+    expect(container.textContent).not.toContain("im Code zugeordnet, ohne Modell");
+  });
+
+  it("keeps the current brief's own reason status off the AI surface", () => {
+    const p = position("6107.35");
+    render(<PositionCard item={p.item} anchors={p.anchors} excerpts={p.excerpts} records={p.records} onOpen={none} />);
+    const status = screen.getByTestId("reason-status");
+    expect(status.closest(".ai-content")).toBeNull();
+    expect(status.textContent).toContain("«811.11»");
+  });
+});
+

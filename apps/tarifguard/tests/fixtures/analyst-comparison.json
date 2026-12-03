@@ -253,10 +253,10 @@
   "report": null
  },
  "job_done": {
-  "job_id": "imp-20261203T184645Z-d47f7bd6",
+  "job_id": "imp-20261203T194928Z-e6c76ca1",
   "edition": "2026-07-01",
-  "created_at": "2026-12-03T18:46:45.631513+00:00",
-  "finished_at": "2026-12-03T18:47:01.424410+00:00",
+  "created_at": "2026-12-03T19:49:28.648069+00:00",
+  "finished_at": "2026-12-03T19:49:44.976082+00:00",
   "status": "done",
   "steps": [
    {
@@ -321,7 +321,7 @@
     "step": "index",
     "label": "Suchindex aktualisieren",
     "status": "done",
-    "seconds": 3.5,
+    "seconds": 3.8,
     "counts": {
      "published": true,
      "revision": 1,
@@ -350,7 +350,7 @@
     "counts": {
      "positions": 174
     },
-    "seconds": 9.2
+    "seconds": 9.4
    },
    {
     "step": "reading",
@@ -382,7 +382,7 @@
    }
   ],
   "report": {
-   "job_id": "imp-20261203T184645Z-d47f7bd6",
+   "job_id": "imp-20261203T194928Z-e6c76ca1",
    "edition": "2026-07-01",
    "before": {
     "records": 1279,
@@ -437,8 +437,8 @@
    "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01",
-   "created_at": "2026-12-03T18:47:01.366496+00:00",
-   "job_id": "imp-20261203T184645Z-d47f7bd6",
+   "created_at": "2026-12-03T19:49:44.915550+00:00",
+   "job_id": "imp-20261203T194928Z-e6c76ca1",
    "summary": {
     "from": "2026-01-01",
     "to": "2026-07-01",
@@ -4718,7 +4718,7 @@
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
         "names_position": false,
-        "rule": "ohne Begründungswort: Hintergrund",
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
         "link": "named"
        },
        {
@@ -4809,7 +4809,7 @@
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
         "names_position": true,
-        "rule": "ohne Begründungswort: Hintergrund",
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
         "link": "named"
        },
        {
@@ -4864,7 +4864,7 @@
       ]
      }
     ],
-    "derivation": 2
+    "brief_version": 2
    },
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01"
@@ -5407,19 +5407,6 @@
        {
         "section": "2.5",
         "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S12",
-        "page": 6,
-        "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false,
-        "rule": "vom Modell als Grund zugeordnet",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
         "sid": "S13",
         "page": 6,
         "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
@@ -5428,32 +5415,6 @@
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
         "names_position": false,
         "rule": "nennt einen Grund («da»)",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S14",
-        "page": 6,
-        "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false,
-        "rule": "vom Modell als Grund zugeordnet",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S15",
-        "page": 6,
-        "text": "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false,
-        "rule": "vom Modell als Grund zugeordnet",
         "link": "named"
        },
        {
@@ -5472,19 +5433,6 @@
        {
         "section": "2.5",
         "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S2",
-        "page": 6,
-        "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false,
-        "rule": "vom Modell als Grund zugeordnet",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
         "sid": "S4",
         "page": 6,
         "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
@@ -5498,58 +5446,6 @@
        {
         "section": "2.5",
         "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S5",
-        "page": 6,
-        "text": "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false,
-        "rule": "vom Modell als Grund zugeordnet",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S6",
-        "page": 6,
-        "text": "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false,
-        "rule": "vom Modell als Grund zugeordnet",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S7",
-        "page": 6,
-        "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true,
-        "rule": "vom Modell als Grund zugeordnet",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S19",
-        "page": 7,
-        "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false,
-        "rule": "vom Modell als Grund zugeordnet",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
         "sid": "S20",
         "page": 7,
         "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
@@ -5558,19 +5454,6 @@
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
         "names_position": false,
         "rule": "nennt einen Grund («da»)",
-        "link": "named"
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S21",
-        "page": 7,
-        "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true,
-        "rule": "vom Modell als Grund zugeordnet",
         "link": "named"
        }
       ],
@@ -5589,8 +5472,126 @@
         "link": "named"
        }
       ],
-      "background": [],
+      "background": [
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S12",
+        "page": 6,
+        "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S14",
+        "page": 6,
+        "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S15",
+        "page": 6,
+        "text": "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S2",
+        "page": 6,
+        "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S5",
+        "page": 6,
+        "text": "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S6",
+        "page": 6,
+        "text": "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S7",
+        "page": 6,
+        "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": true,
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S19",
+        "page": 7,
+        "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "vom Modell zugeordnet, ohne Wort, das einen Grund gibt: Hintergrund",
+        "link": "named"
+       }
+      ],
       "validity": [
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S21",
+        "page": 7,
+        "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": true,
+        "rule": "sagt, ab wann die Änderung gilt",
+        "link": "named"
+       },
        {
         "section": "2.5",
         "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
@@ -5611,7 +5612,7 @@
       "dropped": []
      }
     ],
-    "derivation": 2
+    "brief_version": 2
    },
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01"
@@ -5953,7 +5954,7 @@
       ]
      }
     ],
-    "derivation": 2
+    "brief_version": 2
    },
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01"
@@ -6318,7 +6319,7 @@
       "matched": [
        "1779.00"
       ],
-      "detail": "der Kommentar beschreibt die Änderung, nennt aber keinen Grund; der Satz nennt die Position, die geänderte Nummer steht im Satz davor («1779.00»)",
+      "detail": "der Kommentar beschreibt die Änderung, nennt aber keinen Grund; der Satz nennt die Position; die geänderte Nummer steht im Satz davor («1779.00»)",
       "dropped": []
      },
      {
@@ -6364,7 +6365,7 @@
       "dropped": []
      }
     ],
-    "derivation": 2
+    "brief_version": 2
    },
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01"

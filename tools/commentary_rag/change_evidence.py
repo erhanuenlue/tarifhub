@@ -161,11 +161,28 @@ def content_words(removed: str, inserted: str, common: Iterable[str] = ()) -> se
     }
 
 
+def common(words_by_section: Iterable[set[str]]) -> set[str]:
+    """Words in at least half of the sections (at least two): such as the year of every "tritt per
+    ... in Kraft", they cannot tell one section's change from another's."""
+    sections = list(words_by_section)
+    counts: dict[str, int] = {}
+    for words in sections:
+        for w in words:
+            counts[w] = counts.get(w, 0) + 1
+    return {w for w, n in counts.items() if n >= max(2, len(sections) / 2)}
+
+
+def specific_number(word: str) -> bool:
+    """An inserted word specific enough to link alone: a digit and at least four characters
+    ("811.11", "01.02.2026")."""
+    return len(word) >= 4 and any(ch.isdigit() for ch in word)
+
+
 def _enough(hits: set[str], wanted: set[str], added: set[str]) -> bool:
     """Two content words, and at least three in ten of a long edit's words ("Dank der
     Früherkennung von Schwangeren mit Präeklampsie-Risiko ..." shares two words with a limitation
     of eleven and does not carry it), or one inserted word with a digit and four characters."""
-    if any(any(ch.isdigit() for ch in w) and len(w) >= 4 and w in added for w in hits):
+    if any(specific_number(w) and w in added for w in hits):
         return True
     return len(hits) >= max(2, -(-3 * len(wanted) // 10))
 
@@ -187,9 +204,18 @@ def content_hits(
     return sorted(hits) if hits and _enough(hits, wanted, words_of(inserted)) else []
 
 
+MONTHS = (
+    "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"
+)
+# A time limit is validity too: "bleibt bis 30. Juni 2028 in Evaluation", "befristet".
+TIME_LIMIT = re.compile(
+    rf"\bbefristet\b|\bin Evaluation\b|\bbis (?:am |zum )?\d{{1,2}}\. (?:{MONTHS}) \d{{4}}"
+)
+
+
 def is_validity(text: str) -> bool:
-    """The sentence says from when a change applies."""
-    return VALIDITY.search(text) is not None
+    """The sentence says from when, or until when, a change applies."""
+    return VALIDITY.search(text) is not None or TIME_LIMIT.search(text) is not None
 
 
 QUOTED = re.compile(r"«[^»]*»|„[^“]*“|^[^«]*»")

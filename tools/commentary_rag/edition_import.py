@@ -172,7 +172,7 @@ def _reason_block(items: list[section_reader.ChangeReason]) -> dict:
         "status": summary["status"],
         "counts": summary["counts"],
         "changes": [asdict(item) for item in items],
-        "derivation": BRIEF_VERSION,
+        "brief_version": BRIEF_VERSION,
     }
 
 

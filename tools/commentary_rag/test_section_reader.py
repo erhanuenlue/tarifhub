@@ -782,3 +782,53 @@ def test_two_shared_words_do_not_carry_a_long_edit():
     )
     assert sr.mentions(PLGF, section, "S3") is None
     assert sr.mentions(MEDBG, S4_1, "S2") == ("content", ["811.11"])
+
+
+# Review of 2026-12-03 (spec axis): background is told apart in every section, not only in another
+# position's; a time limit is validity. Real sentences of section 2.5, the own section of 1368.00.
+SCREENING_GROUP = sr.ChangeGroup(
+    "G4",
+    "tax_points",
+    "tax_points",
+    "59.4",
+    "64.4",
+    ("1368.00",),
+    "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel",
+)
+S2_5_OWN = _july(
+    "2.5",
+    "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    [
+        (
+            "S4",
+            6,
+            "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am "
+            "6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» "
+            "erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend sei.",
+        ),
+        (
+            "S14",
+            6,
+            "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund "
+            "86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
+        ),
+        (
+            "S21",
+            7,
+            "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss "
+            "im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen "
+            "Tarifmodell neu berechnet werden.",
+        ),
+        ("S22", 7, "Diese Änderung tritt per 1. Juli 2026 in Kraft."),
+    ],
+)
+
+
+def test_in_the_position_s_own_section_too_a_rationale_needs_a_cue_and_a_time_limit_is_validity():
+    link = sr.Link("G4", (), ("S4", "S14", "S21", "S22"))
+    (item,) = sr.reasons([SCREENING_GROUP], [S2_5_OWN], [_read(S2_5_OWN, link)])[
+        "1368.00"
+    ]
+    assert _sids(item.reasons) == ["S4"]  # "beantragt ..., da ... nicht kostendeckend"
+    assert _sids(item.background) == ["S14"]  # birth numbers: background
+    assert _sids(item.validity) == ["S21", "S22"]  # a time limit and the date in force

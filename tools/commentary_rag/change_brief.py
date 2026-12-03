@@ -576,11 +576,7 @@ class _Commentaries:
             words.setdefault((passage.edition, passage.section), set()).update(
                 change_evidence.words_of(text)
             )
-        counts: dict[str, int] = {}
-        for found_words in words.values():
-            for w in found_words:
-                counts[w] = counts.get(w, 0) + 1
-        common = {w for w, n in counts.items() if n >= max(2, len(words) / 2)}
+        common = change_evidence.common(words.values())
         seen = {(e.passage_id, e.text) for e in named}
         found = []
         for change in text_changes:
