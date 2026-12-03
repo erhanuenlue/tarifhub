@@ -51,17 +51,18 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import httpx
 
+import change_evidence as ev
 import corpus
 
-PROMPT_VERSION = "section-reader-4"
-STATUSES = ("documented", "not_found", "conflicting", "error")
-_CODE = re.compile(r"(?<![\d.])\d{4}\.\d{2}(?!\.?\d)")
+PROMPT_VERSION = "section-reader-4"  # unchanged: the readings of 2 December stay valid
+STATUSES = ("documented", "described", "not_found", "conflicting", "error")
+_CODE = ev.CODE
 _PAIR = re.compile(
     r"\bvon (\d+(?:[.,]\d+)?) (?:TP |Taxpunkten? )?auf (\d+(?:[.,]\d+)?) (?:TP|Taxpunkte)\b"
 )
@@ -116,6 +117,27 @@ class Section:
     def names(self, bag_code: str) -> bool:
         """Whether a sentence (or footnote) of the section names the position by number."""
         return any(bag_code in _CODE.findall(s.text) for s in self.sentences)
+
+    def names_designation(self, designation: str | None) -> bool:
+        """Whether a sentence of the section names a designation word for word (the rule of the
+        deterministic brief: at least six characters, standing on its own)."""
+        pattern = ev.designation(designation)
+        return pattern is not None and any(
+            pattern.search(corpus.normalize(s.text)) for s in self.sentences
+        )
+
+    def owners(self) -> set[str]:
+        """The positions the section's heading names by number: the section is theirs."""
+        return set(_CODE.findall(self.title))
+
+    def before(self, sid: str) -> Sentence | None:
+        """The sentence just before the one numbered sid (its immediate context), or None."""
+        for prev, sentence in zip(
+            (None, *self.sentences), self.sentences, strict=False
+        ):
+            if sentence.sid == sid:
+                return prev
+        return None
 
 
 @dataclass(frozen=True)
@@ -791,9 +813,11 @@ def candidates(
     found: Sequence[Section], groups: Sequence[ChangeGroup]
 ) -> dict[str, list[ChangeGroup]]:
     """Per section key, the groups the model is asked about: those whose positions the section
-    names by number, those a distinctive word of whose edit stands in it, and every group no
-    section names or contains (so no change goes unread). Smaller lists than all groups keep a
-    small model on the changes a section can concern."""
+    names by number or (a single position's group) by designation, those a distinctive word of
+    whose edit stands in it, and every group no section names or contains (so no change goes
+    unread). Asking is generous (one word of the edit is enough); the grounding of each link
+    afterwards is strict (link_basis). Smaller lists than all groups keep a small model on the
+    changes a section can concern."""
     common = common_words(found)
     words = {
         s.key: set().union(*(_words_of(x.text) for x in s.sentences)) for s in found
@@ -802,7 +826,13 @@ def candidates(
     for group in groups:
         wanted = distinctive(group) - common if group.kind == "text" else set()
         for s in found:
-            if any(s.names(p) for p in group.positions) or wanted & words[s.key]:
+            if (
+                any(s.names(p) for p in group.positions)
+                or wanted & words[s.key]
+                or (
+                    len(group.positions) == 1 and s.names_designation(group.designation)
+                )
+            ):
                 matched[s.key].append(group)
     seen = {g.gid for listed in matched.values() for g in listed}
     pool = [g for g in groups if g.gid not in seen]
@@ -878,7 +908,8 @@ def read_section(  # noqa: PLR0913 - the section, its groups, the model and keyw
 
 @dataclass(frozen=True)
 class Quote:
-    """A sentence of the commentary as the brief quotes it: verbatim, with page and document."""
+    """A sentence of the commentary as the brief quotes it: verbatim, with page and document, the
+    rule that gave it its role and how its section is linked to the change."""
 
     section: str
     section_title: str
@@ -889,26 +920,36 @@ class Quote:
     document_sha256: str
     source_url: str | None
     names_position: bool  # the sentence names the position by number
+    rule: str = ""  # why the sentence has its role (German, shown)
+    link: str = ""  # named, designation, content or context: how the section is linked
 
 
 @dataclass
 class ChangeReason:
-    """The reason status of one change group for one position."""
+    """What the commentary says about one change group for one position, by role: the sentences
+    that describe the change (statements), give its direct rationale (reasons), give background
+    and say from when it applies (validity). The links are the local model's, the roles code's
+    (ADR-035); the official change itself comes from the records, never from here."""
 
     gid: str
     kind: str
     label: str
-    status: str
+    status: str  # documented, described, not_found, conflicting or error
     reasons: list[Quote] = field(default_factory=list)
     statements: list[Quote] = field(default_factory=list)
-    linked_by: str | None = None  # named (the section names the position) or content
+    background: list[Quote] = field(default_factory=list)
+    validity: list[Quote] = field(default_factory=list)
+    linked_by: str | None = None  # named, designation, content or context
+    matched: list[str] = field(
+        default_factory=list
+    )  # the words that link it by content
     detail: str = ""
     dropped: list[str] = field(
         default_factory=list
     )  # links the grounding check dropped
 
 
-def _quote(section: Section, sid: str, bag: str) -> Quote:
+def _quote(section: Section, sid: str, bag: str, rule: str, link: str) -> Quote:
     sentence = section.sentence(sid)
     return Quote(
         section=section.number,
@@ -920,31 +961,18 @@ def _quote(section: Section, sid: str, bag: str) -> Quote:
         document_sha256=section.document_sha256,
         source_url=section.source_url,
         names_position=bag in _CODE.findall(sentence.text),
+        rule=rule,
+        link=link,
     )
 
 
-_STOPWORDS = frozenset(
-    "und oder der die das des den dem ein eine einer eines einem einen mit von vom für auf nach "
-    "bei im in zu zum zur nicht sowie gemäss ist sind wird werden als an aus bis".split()
-)
-_TOKEN = re.compile(r"[\w.]+")
-
-
 def distinctive(group: ChangeGroup) -> set[str]:
-    """The words of a text edit that can ground a link: removed or inserted, lowercased, without
-    surrounding punctuation, stop words and words shorter than three characters."""
-    words = set()
-    for raw in _TOKEN.findall(f"{group.removed} {group.inserted}".lower()):
-        word = raw.strip(".")
-        if word in _STOPWORDS or len(word) < 3:
-            continue
-        if word:
-            words.add(word)
-    return words
+    """The words of a text edit that can ground a link (change_evidence.distinctive)."""
+    return ev.distinctive(group.removed, group.inserted)
 
 
 def _words_of(text: str) -> set[str]:
-    return {w.strip(".") for w in _TOKEN.findall(text.lower())}
+    return ev.words_of(text)
 
 
 def common_words(found: Sequence[Section]) -> set[str]:
@@ -958,33 +986,126 @@ def common_words(found: Sequence[Section]) -> set[str]:
     return {w for w, n in counts.items() if n >= max(2, len(found) / 2)}
 
 
-def grounded(
-    group: ChangeGroup, section: Section, link: Link, common: set[str] = frozenset()
-) -> str | None:
-    """None when a link may count; otherwise why it is dropped (see the module docstring)."""
-    if group.kind != "text":
-        if any(section.names(p) for p in group.positions):
-            return None
-        return f"Abschnitt {section.number} nennt die Position nicht"
-    sentences = [section.sentence(s) for s in (*link.change, *link.reason)]
-    words = set()
-    for sentence in sentences:
-        if sentence is not None:
-            words |= _words_of(sentence.text)
-    wanted = distinctive(group) - set(common)
-    if wanted:
-        if wanted & words:
-            return None
-        return (
-            f"Abschnitt {section.number}: kein verknüpfter Satz enthält ein Wort der Änderung "
-            f"({', '.join(sorted(wanted)[:6])})"
-        )
-    codes = {c for s in sentences if s is not None for c in _CODE.findall(s.text)}
-    if codes & set(group.positions):
+def _edited_codes(group: ChangeGroup) -> set[str]:
+    return ev.codes(f"{group.removed} {group.inserted}")
+
+
+def mentions(
+    group: ChangeGroup,
+    section: Section,
+    sid: str,
+    common: Iterable[str] = frozenset(),
+) -> tuple[str, list[str]] | None:
+    """How one sentence names the group's change, or None.
+
+    A text edit with content words is named only by them ("content": "SR 811.11" for the MedBG
+    correction): a position number alone does not tell which of its changes a sentence is about.
+    An edit of position numbers only is named in its immediate context ("context": the sentence
+    names the position and it, or the sentence just before, an edited number: "Sie ist auch
+    nicht mit der Position 1474.10 ... kumulierbar." after a sentence on 1779.00). Any other
+    change is named by a position's number ("named") or a single position's designation
+    ("designation", the deterministic brief's rule).
+    """
+    sentence = section.sentence(sid)
+    if sentence is None:
         return None
+    if group.kind == "text":
+        if ev.linkable(group.removed, group.inserted, common):
+            hits = ev.content_hits(sentence.text, group.removed, group.inserted, common)
+            if hits:
+                return "content", hits
+            # the position's number with one word of its edit ("Die Position 1474.10 kann nicht
+            # mehr für PlGF ... verrechnet werden.")
+            named = set(_CODE.findall(sentence.text)) & set(group.positions)
+            words = ev.words_of(sentence.text) & ev.content_words(
+                group.removed, group.inserted, common
+            )
+            return ("named", sorted(named)) if named and words else None
+        edited = _edited_codes(group)
+        if edited:
+            named = set(_CODE.findall(sentence.text)) & set(group.positions)
+            prev = section.before(sid)
+            around = set(_CODE.findall(sentence.text)) | (
+                set(_CODE.findall(prev.text)) if prev else set()
+            )
+            if named and around & edited:
+                return "context", sorted(around & edited)
+            return None
+    named = set(_CODE.findall(sentence.text)) & set(group.positions)
+    if named:
+        return "named", sorted(named)
+    pattern = ev.designation(group.designation) if len(group.positions) == 1 else None
+    if pattern is not None and pattern.search(corpus.normalize(sentence.text)):
+        return "designation", [group.designation or ""]
+    return None
+
+
+def basis_in_section(
+    group: ChangeGroup, section: Section, common: Iterable[str] = frozenset()
+) -> tuple[str, list[str]] | None:
+    """How a whole section concerns the group: the first sentence that names its change decides
+    (named before designation before content before context)."""
+    found = [mentions(group, section, s.sid, common) for s in section.sentences]
+    for how in ("named", "designation", "content", "context"):
+        for item in found:
+            if item is not None and item[0] == how:
+                return item
+    return None
+
+
+def link_basis(
+    group: ChangeGroup,
+    section: Section,
+    link: Link,
+    common: Iterable[str] = frozenset(),
+) -> tuple[str, list[str]] | str:
+    """How a proposed link holds: (how, words), or why it is dropped (a German sentence).
+
+    A tax-point, field, added or removed change needs a section that names the position by number
+    or designation. A text change needs a linked sentence that names it (by number, designation,
+    the words of its edit or, for an edit of numbers only, in its immediate context); a link
+    whose sentences only share a generic word with the edit (one word, no number) is dropped.
+    """
+    if group.kind != "text":
+        basis = basis_in_section(group, section, common)
+        if basis is not None and basis[0] in ("named", "designation"):
+            return basis
+        return f"Abschnitt {section.number} nennt die Position weder mit Nummer noch Bezeichnung"
+    best = None
+    for sid in (*link.change, *link.reason):
+        item = mentions(group, section, sid, common)
+        if item is not None and (best is None or _RANK[item[0]] < _RANK[best[0]]):
+            best = item
+    if best is not None:
+        return best
+    joined = " ".join(
+        s.text
+        for s in (section.sentence(x) for x in (*link.change, *link.reason))
+        if s is not None
+    )
+    hits = ev.content_hits(joined, group.removed, group.inserted, common)
+    if hits:
+        return "content", hits
+    wanted = sorted(ev.content_words(group.removed, group.inserted, common))
+    if wanted:
+        return (
+            f"Abschnitt {section.number}: kein verknüpfter Satz enthält genug Wörter der Änderung "
+            f"({', '.join(wanted[:6])})"
+        )
     return (
         f"Abschnitt {section.number}: kein verknüpfter Satz nennt eine der Positionen"
     )
+
+
+_RANK = {"named": 0, "designation": 1, "context": 2, "content": 3}
+
+
+def grounded(
+    group: ChangeGroup, section: Section, link: Link, common: set[str] = frozenset()
+) -> str | None:
+    """None when a link may count; otherwise why it is dropped (see link_basis)."""
+    basis = link_basis(group, section, link, common)
+    return None if isinstance(basis, tuple) else basis
 
 
 def foreign(sentence: Sentence | None, group: ChangeGroup) -> str | None:
@@ -1006,6 +1127,81 @@ def _number(text: str) -> str:
     )
 
 
+def roles(
+    group: ChangeGroup,
+    section: Section,
+    link: Link,
+    common: Iterable[str] = frozenset(),
+) -> dict[str, list[tuple[str, str]]]:
+    """The role of every sentence of a held link, each with the rule that gave it (German).
+
+    * validity: the sentence says from when a change applies (never a reason by itself);
+    * statements: a sentence the model gives as describing the change;
+    * reasons (direct rationale): a sentence the model gives as the reason, unless it only
+      restates the change (a statement without a rationale cue) or only gives the date; in a
+      section whose heading names another position (2.5 belongs to 1368.00), it must also name
+      this change (number, designation or the words of its edit) and carry a rationale cue;
+    * background: the rest of what the model linked;
+    * dropped: a sentence that names only other positions.
+    One sentence may hold two roles when its wording supports both (the MedBG sentence of 4.1
+    describes the correction and gives its reason, "fehlte").
+    """
+    other = bool(section.owners()) and not (section.owners() & set(group.positions))
+    out: dict[str, list[tuple[str, str]]] = {
+        k: [] for k in ("statements", "reasons", "background", "validity", "dropped")
+    }
+    for sid in dict.fromkeys((*link.change, *link.reason)):
+        sentence = section.sentence(sid)
+        why = foreign(sentence, group)
+        if why:
+            out["dropped"].append(
+                (sid, f"Satz {section.number}/{sid} verworfen: {why}")
+            )
+            continue
+        named = mentions(group, section, sid, common) is not None
+        cue = ev.rationale_cue(sentence.text)
+        validity = ev.is_validity(sentence.text)
+        roles_of: list[tuple[str, str]] = []
+        if validity:
+            roles_of.append(("validity", "sagt, ab wann die Änderung gilt"))
+        if sid in link.change and named:
+            roles_of.append(("statements", "beschreibt die Änderung"))
+        if sid in link.reason:
+            if other and not named:
+                pass  # background: another position's section, this change not named
+            elif other and not cue:
+                pass
+            elif cue is None and (sid in link.change or validity):
+                pass  # a restatement or a date alone is no reason
+            else:
+                rule = (
+                    f"nennt einen Grund («{cue}»)"
+                    if cue
+                    else "vom Modell als Grund zugeordnet"
+                )
+                roles_of.append(("reasons", rule))
+        if not roles_of:
+            roles_of.append(
+                (
+                    "background",
+                    "Abschnitt einer anderen Position, nennt diese Änderung nicht"
+                    if other and not named
+                    else "ohne Begründungswort: Hintergrund",
+                )
+            )
+        for role, rule in roles_of:
+            out[role].append((sid, rule))
+    return out
+
+
+_LINK_TEXT = {
+    "named": "der Abschnitt nennt die Position",
+    "designation": "der Abschnitt nennt die Bezeichnung",
+    "content": "der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung",
+    "context": "der Satz nennt die Position, die geänderte Nummer steht im Satz davor",
+}
+
+
 def reasons(
     groups: Sequence[ChangeGroup], found: Sequence[Section], readings: Sequence[Reading]
 ) -> dict[str, list[ChangeReason]]:
@@ -1022,40 +1218,36 @@ def reasons(
             for link in r.links
             if link.gid == group.gid
         ]
-        checked = [
-            (section, link, grounded(group, section, link, common))
-            for section, link in proposed
-        ]
-        links = [(section, link) for section, link, why in checked if why is None]
-        dropped = [why for _, _, why in checked if why is not None]
+        held, dropped = [], []
+        for section, link in proposed:
+            basis = link_basis(group, section, link, common)
+            if isinstance(basis, tuple):
+                held.append((section, link, basis))
+            else:
+                dropped.append(basis)
         for bag in group.positions:
             item = ChangeReason(
                 group.gid, group.kind, group.line().split(": ", 1)[1], "not_found"
             )
             item.dropped = [f"Zuordnung verworfen: {why}" for why in dropped]
-            for section, link in links:
-                for sid in (*link.change, *link.reason):
-                    why = foreign(section.sentence(sid), group)
-                    if why:
-                        item.dropped.append(
-                            f"Satz {section.number}/{sid} verworfen: {why}"
-                        )
-                kept = [
-                    sid
-                    for sid in link.change
-                    if not foreign(section.sentence(sid), group)
-                ]
-                item.statements += [_quote(section, sid, bag) for sid in kept]
-                item.reasons += [
-                    _quote(section, sid, bag)
-                    for sid in link.reason
-                    if not foreign(section.sentence(sid), group)
-                ]
-            sections_used = {(q.edition, q.section) for q in item.reasons}
-            named = any(
-                by_key[f"{edition}/s{number}"].names(bag)
-                for edition, number in sections_used
-            )
+            ways: list[tuple[str, list[str]]] = []
+            for section, link, (how, words) in held:
+                assigned = roles(group, section, link, common)
+                item.dropped += [why for _, why in assigned["dropped"]]
+                kept = False
+                for role in ("statements", "reasons", "background", "validity"):
+                    quotes = [
+                        _quote(section, sid, bag, rule, how)
+                        for sid, rule in assigned[role]
+                    ]
+                    getattr(item, role).extend(quotes)
+                    kept = kept or (bool(quotes) and role in ("statements", "reasons"))
+                if kept:
+                    ways.append((how, words))
+            if ways:
+                how, words = min(ways, key=lambda w: _RANK[w[0]])
+                item.linked_by = how
+                item.matched = list(words) if how in ("content", "context") else []
             conflicts = []
             if group.kind == "tax_points":
                 official = (_number(group.before or ""), _number(group.after or ""))
@@ -1068,38 +1260,51 @@ def reasons(
                             f"S. {quote.page}: der Satz nennt {', '.join(f'{a} → {b}' for a, b in pairs)}, "
                             f"amtlich {official[0]} → {official[1]}"
                         )
+            unread = [k for k in failed if group.gid in failed[k]]
+            link_text = _LINK_TEXT.get(item.linked_by or "", "")
+            if item.linked_by in ("content", "context") and item.matched:
+                link_text += f" («{', '.join(item.matched)}»)"
             if conflicts:
                 item.status, item.detail = "conflicting", "; ".join(conflicts)
             elif item.reasons:
                 item.status = "documented"
-                item.linked_by = "named" if named else "content"
+                item.detail = "der Kommentar nennt einen Grund; " + link_text
+            elif item.statements:
+                item.status = "described"
                 item.detail = (
-                    "der Abschnitt nennt die Position"
-                    if named
-                    else "der Abschnitt nennt die Position nicht; zugeordnet über den Inhalt der Änderung"
+                    "der Kommentar beschreibt die Änderung, nennt aber keinen Grund; "
+                    + link_text
                 )
-            elif [k for k in failed if group.gid in failed[k]]:
+            elif unread:
                 item.status = "error"
-                item.detail = "nicht gelesen: " + ", ".join(
-                    k for k in failed if group.gid in failed[k]
+                item.detail = "nicht gelesen: " + ", ".join(unread)
+            elif dropped or item.dropped:
+                item.detail = (
+                    "ein zugeordneter Abschnitt hielt der Prüfung im Code nicht stand: "
+                    + "; ".join(item.dropped)
                 )
             else:
                 item.detail = (
-                    "der Kommentar beschreibt die Änderung, nennt aber keinen Grund"
-                    if item.statements
-                    else "kein Abschnitt des Kommentars bezieht sich auf diese Änderung"
+                    "kein Abschnitt des Kommentars bezieht sich auf diese Änderung"
                 )
-                if item.dropped:
-                    item.detail += "; " + "; ".join(item.dropped)
+            if item.status in ("documented", "described") and item.dropped:
+                item.detail += "; " + "; ".join(item.dropped)
             out.setdefault(bag, []).append(item)
     return out
 
 
+def position_summary(items: Sequence[ChangeReason]) -> dict:
+    """A position's changes counted by status, and one status for the list: the shared status of
+    every change, "mixed" when they differ, "not_found" for a position without a change."""
+    counts = Counter(item.status for item in items)
+    status = next(iter(counts)) if len(counts) == 1 else "mixed"
+    return {
+        "status": status if counts else "not_found",
+        "changes": len(items),
+        "counts": dict(sorted(counts.items(), key=lambda kv: STATUSES.index(kv[0]))),
+    }
+
+
 def position_status(items: Sequence[ChangeReason]) -> str:
-    """One status for a position from its changes: a conflict first, then an error, then a
-    change without a reason; documented only when every change is."""
-    statuses = {item.status for item in items}
-    for status in ("conflicting", "error", "not_found"):
-        if status in statuses:
-            return status
-    return "documented" if statuses else "not_found"
+    """One status for a position (position_summary)."""
+    return position_summary(items)["status"]

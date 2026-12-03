@@ -61,7 +61,9 @@ STEPS = (
 
 
 # Raised whenever the way a position's brief or its reasons are built changes (the comparison key).
-BRIEF_VERSION = 1
+# 2 (2026-12-03): roles (statement, rationale, background, validity), the designation and the
+# immediate context as links, per-change status with counts, the brief's coverage left as built.
+BRIEF_VERSION = 2
 
 
 class ImportFailed(RuntimeError):
@@ -162,19 +164,22 @@ def _label(start: date, end: date) -> str:
     return f"zwischen {change_brief.long_date(start)} und {change_brief.long_date(end)}"
 
 
-_COVERAGE = {
-    "documented": "found",
-    "not_found": "open",
-    "conflicting": "conflict",
-    "error": "to_check",
-}
-
-
 def _reason_block(items: list[section_reader.ChangeReason]) -> dict:
+    """The reading of one position: per change its roles and status, and the position's
+    status and counts (section_reader.position_summary)."""
+    summary = section_reader.position_summary(items)
     return {
-        "status": section_reader.position_status(items),
+        "status": summary["status"],
+        "counts": summary["counts"],
         "changes": [asdict(item) for item in items],
+        "derivation": BRIEF_VERSION,
     }
+
+
+def complete(summary: dict) -> bool:
+    """A stored comparison whose every section was read (none failed)."""
+    readings = (summary.get("reading") or {}).get("readings") or []
+    return all(r.get("status") == "read" for r in readings)
 
 
 def run(  # noqa: PLR0913 - one job: its inputs and its six steps
@@ -292,7 +297,11 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         )
 
         key = comparison_key(manifest, start, edition, revision, model)
-        exists = store.has_comparison(key)
+        stored = store.comparison(key)
+        # a comparison whose section reading failed is incomplete: a retry builds it again and
+        # replaces it; a complete one is never written twice
+        exists = stored is not None and complete(stored["summary"])
+        repair = stored is not None and not exists
         current = "briefs"
         started = time.perf_counter()
         bags = [change_brief.bag_code(c) for c in codes]
@@ -318,10 +327,15 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         readings: list[section_reader.Reading] = []
         sections: list[section_reader.Section] = []
         problems: list[str] = []
+        # the designations offer a section to a change (candidates); they must not depend on
+        # whether this run built the briefs or found them stored
+        designations = (
+            {p.bag_code: p.designation for p in built.positions}
+            if built
+            else {r["code"]: r["designation"] for r in store.positions(key)}
+        )
         groups = section_reader.change_groups(
-            comparison,
-            {p.bag_code: p.designation for p in built.positions} if built else {},
-            change_brief.bag_code,
+            comparison, designations, change_brief.bag_code
         )
         if found is None:
             step(
@@ -412,25 +426,40 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
                 items = linked.get(item.bag_code, [])
                 block = _reason_block(items)
                 payload = by_code[item.bag_code]
+                # the deterministic brief (payload["item"]) stays as built; the reading, an AI
+                # interpretation checked in code, lives apart in payload["reason"]
                 payload["reason"] = block
-                for part in payload["item"]["coverage"]:
-                    if part["part"] == "reason":
-                        part["status"] = _COVERAGE[block["status"]]
-                        part["detail"] = _reason_detail(items)
                 briefs.append(
                     {
                         "code": item.bag_code,
                         "status": item.status,
                         "reason_status": block["status"],
                         "designation": item.designation,
-                        "changes": sorted({i.kind for i in items}),
+                        "changes": {
+                            "kinds": sorted({i.kind for i in items}),
+                            "counts": block["counts"],
+                        },
                         "payload": payload,
                     }
                 )
             counts = Counter(b["reason_status"] for b in briefs)
+            by_change = Counter(i.status for items in linked.values() for i in items)
+            by_group = Counter(
+                i.status
+                for g in groups
+                for i in linked.get(g.positions[0], [])
+                if i.gid == g.gid
+            )
             summary = {
                 **compared,
                 "reasons": dict(counts),
+                "reasons_by_change": dict(by_change),
+                "reasons_by_group": dict(by_group),
+                "derivation": {
+                    "brief_version": BRIEF_VERSION,
+                    "prompt_version": section_reader.PROMPT_VERSION,
+                    "model": model,
+                },
                 "index": {
                     "revision": revision,
                     "coverage": indexed["coverage"],
@@ -462,6 +491,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
                 job_id=job_id,
                 summary=summary,
                 briefs=briefs,
+                replace=repair,
             )
             step(
                 "reasons",
@@ -505,17 +535,3 @@ def _order(passage_id: str) -> tuple:
     """Page order of a passage ID (edition/pN/sX/k)."""
     _, page, _, piece = passage_id.split("/")
     return int(page[1:]), int(piece)
-
-
-def _reason_detail(items: list[section_reader.ChangeReason]) -> str:
-    parts = []
-    for item in items:
-        where = ", ".join(
-            sorted({f"Abschnitt {q.section}, S. {q.page}" for q in item.reasons})
-        )
-        parts.append(
-            f"{item.label}: {item.status}"
-            + (f" ({where})" if where else "")
-            + (f"; {item.detail}" if item.detail else "")
-        )
-    return " | ".join(parts)

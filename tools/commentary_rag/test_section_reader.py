@@ -367,7 +367,9 @@ def test_a_sentence_naming_only_other_positions_is_no_reason_for_a_group() -> No
         (sr.Link("G3", ("S2",), ("S3",)),),
     )
     medbg = sr.reasons(groups, [section], [read])["6107.35"][0]
-    assert medbg.status == "not_found"
+    # described, not documented: the sentence states the change, the linked reason was dropped
+    # (Erhan's decision of 2026-12-03: a restatement alone establishes no rationale)
+    assert medbg.status == "described"
     assert [q.sid for q in medbg.statements] == ["S2"] and medbg.reasons == []
     assert medbg.dropped == [
         "Satz 4.1/S3 verworfen: nennt nur andere Positionen (4700.00)"
@@ -424,3 +426,340 @@ def test_reasons_tell_named_from_content_links_conflicts_and_unread_sections() -
     assert unread["1779.00"][0].status == "error"
     assert sr.position_status(found["4700.00"]) == "conflicting"
     assert sr.position_status(found["6107.35"]) == "documented"
+
+
+# --------------------------------------------------------------------------- #
+# Roles of the sentences a reading links (Erhan's decisions of 2026-12-03): the official change
+# comes from the records; a sentence of the commentary describes the change, gives its direct
+# rationale, gives background, or says from when it applies. Real sentences of the July 2026
+# commentary, numbered as the import numbers them.
+# --------------------------------------------------------------------------- #
+
+JUL = "2026-07-01"
+DOC = "fe" * 32
+
+
+def _july(number: str, title: str, sentences: list[tuple[str, int, str]]) -> sr.Section:
+    return sr.Section(
+        JUL,
+        DOC,
+        None,
+        number,
+        title,
+        tuple(sr.Sentence(sid, page, text) for sid, page, text in sentences),
+    )
+
+
+S2_1 = _july(
+    "2.1",
+    "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+    [
+        (
+            "S5",
+            3,
+            "Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf "
+            "Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, "
+            "weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist.",
+        ),
+        (
+            "S10",
+            3,
+            "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble "
+            "fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die "
+            "bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester "
+            "Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist.",
+        ),
+        (
+            "S11",
+            3,
+            "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/"
+            "-Rezeptoren/-Inhibitoren» kumulierbar.",
+        ),
+        (
+            "S12",
+            3,
+            "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet "
+            "werden.",
+        ),
+        ("S14", 3, "Diese Änderungen treten per 1. Juli 2026 in Kraft."),
+    ],
+)
+S2_4 = _july(
+    "2.4",
+    "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+    [
+        (
+            "S3",
+            4,
+            "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif "
+            "der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion "
+            "per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for "
+            "service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+        ),
+        (
+            "S5",
+            4,
+            "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat "
+            "das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter "
+            "zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen "
+            "von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 "
+            "umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 "
+            "Millionen führt.",
+        ),
+    ],
+)
+S2_5 = _july(
+    "2.5",
+    "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    [
+        (
+            "S7",
+            6,
+            "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position "
+            "1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP "
+            "verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+        ),
+        (
+            "S8",
+            6,
+            "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die "
+            "Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen "
+            "(Medienmitteilung vom 27. Oktober 2025 4).",
+        ),
+        (
+            "S12",
+            6,
+            "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe "
+            "scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige "
+            "Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen "
+            "Nachnamen, was zu Rückfragen führt.",
+        ),
+        (
+            "S14",
+            6,
+            "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund "
+            "86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
+        ),
+        (
+            "S15",
+            6,
+            "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das "
+            "Neugeborenen-Screening Labor.",
+        ),
+        (
+            "S16",
+            6,
+            "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission "
+            "für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der "
+            "Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. "
+            "20% zu reduzieren.",
+        ),
+        (
+            "S17",
+            6,
+            "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten "
+            "Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP "
+            "für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz "
+            "beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht "
+            "wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+        ),
+        ("S22", 7, "Diese Änderung tritt per 1. Juli 2026 in Kraft."),
+    ],
+)
+S2_6 = _july(
+    "2.6",
+    "Handbuch zur Analysenliste: Aktualisierung",
+    [
+        (
+            "S3",
+            7,
+            "Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden "
+            "gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen.",
+        ),
+        ("S4", 7, "Die Änderungen treten per 1. Juli 2026 in Kraft."),
+    ],
+)
+S4_1 = _july(
+    "4.1",
+    "Diverse Änderungen",
+    [
+        (
+            "S1",
+            8,
+            "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:",
+        ),
+        (
+            "S2",
+            8,
+            "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den "
+            "Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären "
+            "Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+        ),
+        ("S7", 8, "Die Änderungen treten per 1. Juli 2026 in Kraft."),
+    ],
+)
+
+AUFTRAGSTAXE = sr.ChangeGroup(
+    "G12", "tax_points", "tax_points", "21.6", "16.6", ("4700.00",), "Auftragstaxe"
+)
+KUMULIERBARKEIT = sr.ChangeGroup(
+    "G21",
+    "text",
+    "Kumulierbarkeit",
+    "Nicht kumulierbar mit 1525.00 und 1526.00",
+    "Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00",
+    ("1474.10",),
+    "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren",
+    "1525.00 und 1526.00",
+    "1525.00 1526.00 und 1779.00",
+)
+PLGF = sr.ChangeGroup(
+    "G24",
+    "text",
+    "Limitationen",
+    "",
+    "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie "
+    "im ersten Trimester bei asymptomatischen Schwangeren.",
+    ("1474.10",),
+    "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren",
+    "",
+    "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie "
+    "im ersten Trimester bei asymptomatischen Schwangeren",
+)
+MEDBG = sr.ChangeGroup(
+    "G22",
+    "text",
+    "Limitationen",
+    "…(Medizinalberufegesetz, MedBG, SR 11.11).",
+    "…(Medizinalberufegesetz, MedBG, SR 811.11).",
+    ("6107.35", "6107.40"),
+    None,
+    "11.11)",
+    "811.11)",
+)
+BONNES_PRATIQUES = sr.ChangeGroup(
+    "G14",
+    "text",
+    "Bemerkungen",
+    "„Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische "
+    "Genetik (SGMG)",
+    "Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische "
+    "Genetik (SGMG) Version 2 vom Januar 2026",
+    ("6203.56", "6203.60"),
+    None,
+    "„Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische "
+    "Genetik (SGMG)",
+    "Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische "
+    "Genetik (SGMG) Version 2 vom Januar 2026",
+)
+OUI = sr.ChangeGroup(
+    "G18",
+    "text",
+    "Gynäkologie und Geburtshilfe",
+    "Oui",
+    "Ja",
+    ("1762.00",),
+    "Zell-/Zellbestandteil- Separation (Percoll-Test)",
+    "Oui",
+    "Ja",
+)
+
+
+def _read(section: sr.Section, *links: sr.Link) -> sr.Reading:
+    return sr.Reading(section.key, "k", "m", sr.PROMPT_VERSION, "read", links)
+
+
+def _sids(quotes) -> list[str]:
+    return [q.sid for q in quotes]
+
+
+def test_a_number_only_edit_is_grounded_in_its_immediate_context_and_states_the_change():
+    # S11 names 1474.10; its "Sie" is the 1779.00 of S10, the number the edit inserted
+    link = sr.Link("G21", ("S11",), ("S11",))
+    assert sr.grounded(KUMULIERBARKEIT, S2_1, link) is None
+    (item,) = sr.reasons([KUMULIERBARKEIT], [S2_1], [_read(S2_1, link)])["1474.10"]
+    assert (item.status, item.linked_by) == ("described", "context")
+    assert _sids(item.statements) == ["S11"] and item.reasons == []
+    assert "nennt aber keinen Grund" in item.detail
+
+
+def test_a_restatement_alone_is_no_rationale():
+    link = sr.Link("G24", ("S12",), ("S12",))
+    (item,) = sr.reasons([PLGF], [S2_1], [_read(S2_1, link)])["1474.10"]
+    assert item.status == "described"
+    assert _sids(item.statements) == ["S12"] and item.reasons == []
+
+
+def test_one_sentence_may_describe_a_correction_and_give_its_reason_by_content():
+    link = sr.Link("G22", ("S2",), ("S2",))
+    found = sr.reasons([MEDBG], [S4_1], [_read(S4_1, link)])
+    item = found["6107.35"][0]
+    assert (item.status, item.linked_by) == ("documented", "content")
+    assert _sids(item.statements) == ["S2"] and _sids(item.reasons) == ["S2"]
+    assert item.matched == ["811.11"]
+    assert found["6107.40"][0].status == "documented"
+
+
+def test_a_section_naming_the_designation_is_asked_about_the_change_and_grounds_it():
+    asked = sr.candidates([S2_4, S2_6], [AUFTRAGSTAXE])
+    assert [g.gid for g in asked[S2_4.key]] == ["G12"]
+    assert asked[S2_6.key] == []
+    link = sr.Link("G12", (), ("S3", "S5"))
+    (item,) = sr.reasons([AUFTRAGSTAXE], [S2_4], [_read(S2_4, link)])["4700.00"]
+    assert (item.status, item.linked_by) == ("documented", "designation")
+    assert _sids(item.reasons) == ["S3", "S5"]
+
+
+def test_in_another_position_s_section_only_a_sentence_naming_the_change_with_a_cue_is_rationale():
+    link = sr.Link("G12", ("S17",), ("S7", "S8", "S12", "S14", "S15", "S16", "S22"))
+    (item,) = sr.reasons([AUFTRAGSTAXE], [S2_5], [_read(S2_5, link)])["4700.00"]
+    assert item.status == "documented"
+    assert _sids(item.statements) == ["S17"]
+    assert _sids(item.reasons) == ["S8", "S16"]
+    assert _sids(item.background) == ["S7", "S12", "S14", "S15"]
+    assert _sids(item.validity) == ["S22"]
+
+
+def test_a_date_only_sentence_is_validity_never_a_reason():
+    link = sr.Link("G22", ("S2",), ("S7",))
+    (item,) = sr.reasons([MEDBG], [S4_1], [_read(S4_1, link)])["6107.35"][:1]
+    assert item.status == "described"
+    assert _sids(item.validity) == ["S7"] and item.reasons == []
+
+
+def test_an_unrelated_sentence_is_dropped_and_said_so():
+    # the model links the handbook's "Version 2.0" to the new version of the Bonnes Pratiques
+    link = sr.Link("G14", ("S3",), ("S3",))
+    found = sr.reasons([BONNES_PRATIQUES], [S2_6, S4_1], [_read(S2_6, link)])
+    item = found["6203.56"][0]
+    assert item.status == "not_found"
+    assert item.statements == [] and item.reasons == [] and item.background == []
+    assert "kein Abschnitt des Kommentars bezieht sich" not in item.detail
+    assert "Abschnitt 2.6" in item.detail
+
+
+def test_a_genuinely_unresolved_change_stays_open():
+    found = sr.reasons([OUI], [S2_1, S4_1], [_read(S2_1), _read(S4_1)])
+    (item,) = found["1762.00"]
+    assert item.status == "not_found"
+    assert (
+        item.detail == "kein Abschnitt des Kommentars bezieht sich auf diese Änderung"
+    )
+
+
+def test_a_position_with_changes_of_different_status_is_summarised_by_counts():
+    found = sr.reasons(
+        [KUMULIERBARKEIT, AUFTRAGSTAXE],
+        [S2_1, S2_5],
+        [
+            _read(S2_1, sr.Link("G21", ("S11",), ("S11",))),
+            _read(S2_5, sr.Link("G12", ("S17",), ("S8",))),
+        ],
+    )
+    both = found["1474.10"] + found["4700.00"]
+    assert sr.position_summary(both) == {
+        "status": "mixed",
+        "changes": 2,
+        "counts": {"documented": 1, "described": 1},
+    }
+    assert sr.position_summary(found["4700.00"])["status"] == "documented"

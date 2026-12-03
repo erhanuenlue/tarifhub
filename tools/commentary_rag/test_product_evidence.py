@@ -9,6 +9,7 @@ ca-20261202T114422Z-d4efb1a9 verbatim, never values recomputed by the code under
 
 from __future__ import annotations
 
+import itertools
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -616,3 +617,31 @@ def test_an_open_point_about_how_the_change_came_about_stays():
     }
     result = pe.verify(answer, [MICROARRAY], RECORDS, [S41_1], EXCERPTS)
     assert result["withheld"] == []
+
+
+def test_three_positions_keep_relevant_evidence_each_within_the_budget_in_any_order():
+    # review S8: the reason passages of a persisted comparison came first in selection order and
+    # were cut at five, so 6107.35's section 4.1 fell off behind 4700.00's many passages
+    quoted = {
+        "4700.00": [
+            S25_5,
+            S25_7,
+            S25_1,
+            S24_1,
+            S26_1,
+            S23_2,
+        ],  # more than the budget alone
+        "1368.00": [S25_5, S25_7],
+        "6107.35": [S41_1],
+    }
+    by_code = {"4700.00": AUFTRAGSTAXE, "1368.00": SCREENING, "6107.35": MICROARRAY}
+    for order in itertools.permutations(by_code):
+        chosen = pe.seed(
+            [by_code[c] for c in order],
+            RECORDS,
+            [JUL],
+            first=[quoted[c] for c in order],
+        )
+        assert len(chosen) == pe.MAX_INITIAL
+        assert S41_1 in chosen, order
+        assert {S25_5, S25_7} & set(chosen), order

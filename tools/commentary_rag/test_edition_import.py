@@ -139,9 +139,9 @@ def test_one_import_stores_every_affected_position_and_a_second_writes_nothing(
         assert {"1368.00", "4700.00", "1779.00"} <= rows.keys()
         assert added["store_position_brief"] == len(rows)
         assert rows["1368.00"]["reason_status"] == "documented"
-        assert (
-            rows["4700.00"]["reason_status"] == "not_found"
-        )  # stated, no reason given
+        # stated, no reason given: described (Erhan's decision of 2026-12-03)
+        assert rows["4700.00"]["reason_status"] == "described"
+        assert rows["4700.00"]["reason_counts"] == {"described": 1}
         assert rows["1779.00"]["reason_status"] == "not_found"
         brief = store.brief(key, "1368.00")
         assert brief["item"]["changes"] == [
@@ -221,3 +221,48 @@ def test_the_start_manifest_is_the_first_edition_of_the_manifest():
     )
     assert start == {**full, "editions": full["editions"][:1]}
     assert [e["effective_date"] for e in start["editions"]] == ["2026-01-01"]
+
+
+def test_a_retry_after_a_failed_reading_repairs_the_comparison_and_a_third_run_writes_nothing(
+    installation,
+):
+    # review S11: a first job whose model gives no usable answer stores every position as an
+    # error; a retry with a working model must replace that comparison, not report it present
+    env = installation
+    store = Store(f"sqlite:///{env['tmp'] / 'store.db'}")
+    index = product_index.open_index(f"sqlite:///{env['tmp'] / 'index.db'}", env["e5"])
+    try:
+
+        def broken(prompt: str) -> tuple[str, dict]:
+            return "kein JSON", {"prompt_tokens": 1, "output_tokens": 1, "seconds": 0}
+
+        job = store.start_job(JUL)
+        first = edition_import.run(
+            job,
+            date.fromisoformat(JUL),
+            manifest=env["manifest"],
+            db_url=env["db_url"],
+            store=store,
+            index=index,
+            reader=broken,
+            model="stand-in",
+            payloads=payloads,
+        )
+        key = first["comparison_key"]
+        assert store.job(job)["status"] == "partial"
+        assert {r["reason_status"] for r in store.positions(key)} == {"error"}
+
+        second = run_job(env, store, index)
+        assert second["comparison_key"] == key
+        assert store.job(second["job_id"])["status"] == "done"
+        rows = {r["code"]: r["reason_status"] for r in store.positions(key)}
+        assert rows["1368.00"] == "documented" and "error" not in rows.values()
+
+        third = run_job(env, store, index)
+        assert third["model_calls"] == 0
+        assert {k: v for k, v in third["added"].items() if k != "store_import_job"} == {
+            k: 0 for k in third["added"] if k != "store_import_job"
+        }
+    finally:
+        index.close()
+        store.close()

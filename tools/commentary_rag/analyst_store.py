@@ -287,12 +287,21 @@ class Store:
         job_id: str,
         summary: dict,
         briefs: list[dict],
+        replace: bool = False,
     ) -> bool:
         """Store a comparison with its position briefs in one transaction; False when it was
-        stored already (nothing written)."""
+        stored already (nothing written). With replace, an incomplete stored comparison (a
+        section could not be read) is replaced in the same transaction."""
         with self._db.transaction():
             if self.has_comparison(key):
-                return False
+                if not replace:
+                    return False
+                self._db.execute(
+                    "DELETE FROM {p}position_brief WHERE comparison_key = %s", (key,)
+                )
+                self._db.execute(
+                    "DELETE FROM {p}comparison WHERE comparison_key = %s", (key,)
+                )
             self._db.execute(
                 "INSERT INTO {p}comparison (comparison_key, from_edition, to_edition, created_at, "
                 "job_id, summary) VALUES (%s, %s, %s, %s, %s, %s)",
@@ -343,14 +352,23 @@ class Store:
         return rows[0]
 
     def positions(self, key: str) -> list[dict]:
-        """The positions of a comparison: code, status, reason status, designation, changes."""
+        """The positions of a comparison: code, status, reason status, designation, the kinds of
+        its changes and their count per reason status (empty for a comparison stored before
+        the counts, BRIEF_VERSION 1)."""
         rows = self._db.rows(
             "SELECT code, status, reason_status, designation, changes FROM {p}position_brief "
             "WHERE comparison_key = %s ORDER BY code",
             (key,),
         )
         for row in rows:
-            row["changes"] = json.loads(row["changes"])
+            changes = json.loads(row["changes"])
+            if isinstance(changes, dict):
+                row["changes"], row["reason_counts"] = (
+                    changes["kinds"],
+                    changes["counts"],
+                )
+            else:
+                row["changes"], row["reason_counts"] = changes, {}
         return rows
 
     def brief(self, key: str, code: str) -> dict | None:

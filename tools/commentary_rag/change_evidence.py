@@ -1,0 +1,171 @@
+"""What one commentary sentence says about one official change (ADR-035): the words of the
+change it carries, and the role it can play. One module, shared by the deterministic brief
+(change_brief.py), the section reading (section_reader.py) and the check of a fresh answer
+(product_evidence.py), so the three agree on what links a sentence to a change.
+
+* **Content.** A text change's content words are its removed and inserted words without stop
+  words, words shorter than three characters, position numbers and the words common to most
+  sections. A sentence carries the change by content when it holds two of them, or one inserted
+  word with a digit and at least four characters: "SR 811.11" carries the MedBG correction of
+  6107.35, the one word "Version" does not carry a new version of the "Bonnes Pratiques".
+* **Validity.** A sentence that says from when a change applies ("Diese Änderungen treten per
+  1. Juli 2026 in Kraft.").
+* **Rationale cue.** A word or construction that gives why: a cause ("weil", "da", "aufgrund"), a
+  purpose ("um ... zu", "damit", "sollen"), a decision, a recommendation or an application
+  ("entschieden", "empfohlen", "beantragt"), a need ("notwendig") or a defect being corrected
+  ("fehlte", "Fehler"). A sentence without one states or describes; it gives no reason by itself.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+
+CODE = re.compile(r"(?<![\d.])\d{4}\.\d{2}(?!\.?\d)")
+STOPWORDS = frozenset(
+    "und oder der die das des den dem ein eine einer eines einem einen mit von vom für auf nach "
+    "bei im in zu zum zur nicht sowie gemäss ist sind wird werden als an aus bis".split()
+)
+TOKEN = re.compile(r"[\w.]+")
+VALIDITY = re.compile(
+    r"\b(?:tritt|treten)\b.*?\b(?:per|am|ab)\b.*?\d{4}.*?\bin Kraft\b", re.IGNORECASE
+)
+# Cue words, matched whole (CUE_WORDS) or at the start of a lowercased word (CUE_STEMS), listed
+# by what they give: cause, purpose or effect sought, decision or application, need, a defect.
+CUE_WORDS = frozenset(
+    "weil denn deshalb daher darum deswegen weshalb wegen infolge angesichts grund gründe "
+    "gründen damit zwecks ziel ziele zweck antrag anträge empfehlung".split()
+)
+CUE_STEMS = (
+    "aufgrund",
+    "begründ",
+    "soll",
+    "einspar",
+    "eingespart",
+    "einzuspar",
+    "sicherzustellen",
+    "entschieden",
+    "beschlossen",
+    "entscheid",
+    "empfiehlt",
+    "empfohlen",
+    "empfahl",
+    "beantrag",
+    "notwendig",
+    "erforderlich",
+    "sachgerecht",
+    "berücksichtigung",
+    "fehlte",
+    "fehler",
+    "irrtümlich",
+    "weicht",
+    "abweich",
+)
+# "da" and "um ... zu" are cues only as conjunctions: "Da dieses Screening ...", ", da der Tarif",
+# ", um sicherzustellen" or "um ... zu werden"; "dank" only as a preposition at the start.
+CONSTRUCTIONS = (
+    re.compile(r"(?:^|[,;:]\s*)da\b", re.IGNORECASE),
+    re.compile(r"(?:^|[,;:]\s*)um\b[^.;:]{1,160}?\bzu\b", re.IGNORECASE),
+    re.compile(r"^dank\b", re.IGNORECASE),
+    re.compile(r"\bmit blick auf\b", re.IGNORECASE),
+)
+
+
+MIN_DESIGNATION = (
+    6  # shorter designations are too generic to match as words (change_brief.py)
+)
+
+
+def word(term: str) -> re.Pattern[str]:
+    """A term standing on its own: no letter, digit or decimal point joined to either end (the
+    rule the deterministic brief names a position by)."""
+    return re.compile(r"(?<![\w.])" + re.escape(term) + r"(?![\w]|\.\d)")
+
+
+def designation(text: str | None) -> re.Pattern[str] | None:
+    """The pattern a sentence names a designation by, or None for a missing or too short one;
+    compared in the commentary parser's normal form (corpus.normalize)."""
+    import corpus  # noqa: PLC0415 - the parser only where a designation is matched
+
+    if not text or len(text.strip()) < MIN_DESIGNATION:
+        return None
+    return word(corpus.normalize(text.strip()))
+
+
+def words_of(text: str) -> set[str]:
+    """The words of a text, lowercased, without surrounding points."""
+    return {w.strip(".") for w in TOKEN.findall(text.lower())} - {""}
+
+
+def codes(text: str) -> set[str]:
+    """The position numbers a text names (BAG notation)."""
+    return set(CODE.findall(text))
+
+
+def distinctive(removed: str, inserted: str) -> set[str]:
+    """The words of a text edit that can ground a link: removed or inserted, lowercased, without
+    surrounding punctuation, stop words and words shorter than three characters."""
+    words = set()
+    for raw in TOKEN.findall(f"{removed} {inserted}".lower()):
+        word = raw.strip(".")
+        if word and word not in STOPWORDS and len(word) >= 3:
+            words.add(word)
+    return words
+
+
+def content_words(removed: str, inserted: str, common: Iterable[str] = ()) -> set[str]:
+    """The words that carry a text edit by content: distinctive, not common, not a number of a
+    position (a position number links by number, never by content)."""
+    return {
+        w for w in distinctive(removed, inserted) - set(common) if not CODE.fullmatch(w)
+    }
+
+
+def linkable(removed: str, inserted: str, common: Iterable[str] = ()) -> bool:
+    """Whether the edit's content words can link a sentence at all (two of them, or one inserted
+    with a digit and at least four characters); an edit that only inserts "kumulierbar" next to a
+    position number cannot, its number links it instead."""
+    wanted = content_words(removed, inserted, common)
+    added = words_of(inserted)
+    return len(wanted) >= 2 or any(
+        any(ch.isdigit() for ch in w) and len(w) >= 4 and w in added for w in wanted
+    )
+
+
+def content_hits(
+    text: str, removed: str, inserted: str, common: Iterable[str] = ()
+) -> list[str]:
+    """The content words of the edit a text carries, sorted, or an empty list when they are too
+    few to link it: two words, or one inserted word with a digit and at least four characters."""
+    wanted = content_words(removed, inserted, common)
+    hits = wanted & words_of(text)
+    added = words_of(inserted)
+    if len(hits) >= 2 or any(
+        any(ch.isdigit() for ch in w) and len(w) >= 4 and w in added for w in hits
+    ):
+        return sorted(hits)
+    return []
+
+
+def is_validity(text: str) -> bool:
+    """The sentence says from when a change applies."""
+    return VALIDITY.search(text) is not None
+
+
+QUOTED = re.compile(r"«[^»]*»|„[^“]*“|^[^«]*»")
+
+
+def rationale_cue(text: str) -> str | None:
+    """The first word or construction in the text that gives a reason, or None. A quoted title
+    is not the commentary's own reasoning («... Empfehlungen der SVMT ...»), also where the
+    sentence starts inside it."""
+    text = QUOTED.sub(" ", text)
+    for raw in TOKEN.findall(text.lower()):
+        word = raw.strip(".")
+        if word in CUE_WORDS or word.startswith(CUE_STEMS):
+            return word
+    for pattern in CONSTRUCTIONS:
+        match = pattern.search(text.strip())
+        if match:
+            return match.group(0).strip(" ,;:")
+    return None

@@ -1511,18 +1511,19 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 },
             )
         ranked = [h.passage_id for h in ranking]
+        # per position, the passages of the sentences the import's section reading linked come
+        # first (a section that names no position is otherwise found by no search), then the
+        # brief's anchors; one position at a time, so each keeps evidence within the budget
+        first = (
+            [product_index.quoted_passages(records, q) for q in quotes]
+            if body.comparison
+            else None
+        )
         seeded = (
-            product_evidence.seed(positions, records, editions)
+            product_evidence.seed(positions, records, editions, first=first)
             if body.evidence == "brief"
             else []
         )
-        if body.comparison and body.evidence == "brief":
-            # the passages of the reason sentences the import's section reading found come
-            # first: a section that names no position is otherwise found by no search
-            quoted = product_index.quoted_passages(records, quotes)
-            seeded = list(dict.fromkeys(quoted + seeded))[
-                : product_evidence.MAX_INITIAL
-            ]
         base = [pid for pid, _ in product_evidence.assemble(seeded, [], ranked)]
         with (
             trace.span(
@@ -1775,12 +1776,15 @@ def _persisted(
         )
     positions = [payloads[b]["item"] for b in bags]
     excerpts = {b: [tuple(x) for x in payloads[b]["excerpts"]] for b in bags}
-    # the reason sentences the section reading linked: the agent starts from them (_agent_run)
+    # per position, the sentences the section reading linked as the reason or the description of
+    # a change: the agent starts from their passages, one position at a time (_agent_run)
     quotes = [
-        q
+        [
+            q
+            for change in payloads[b]["reason"]["changes"]
+            for q in (*change.get("reasons", ()), *change.get("statements", ()))
+        ]
         for b in bags
-        for change in payloads[b]["reason"]["changes"]
-        for q in change["reasons"]
     ]
     return positions, excerpts, found["summary"]["index"]["revision"], quotes
 
@@ -1814,6 +1818,9 @@ class ComparisonInfo(BaseModel):
     created_at: str
     job_id: str
     summary: dict
+    # False for a comparison built by an earlier derivation (BRIEF_VERSION): a re-import of the
+    # same edition builds the current one from the cached readings
+    current: bool = True
 
 
 class PositionRow(BaseModel):
@@ -1821,11 +1828,14 @@ class PositionRow(BaseModel):
 
     code: str
     status: str  # changed, added, removed or unchanged (values unchanged, text changed)
-    reason_status: str  # documented, not_found, conflicting or error
+    reason_status: str  # documented, described, mixed, not_found, conflicting or error
     designation: str | None
     changes: list[
         str
     ]  # the kinds of its changes: tax_points, field, added, removed, text
+    reason_counts: dict[
+        str, int
+    ] = {}  # its changes per reason status (empty before v2)
 
 
 class ComparisonView(BaseModel):
@@ -1960,6 +1970,11 @@ def latest_import() -> ImportJob:
     return ImportJob(**job)
 
 
+def _info(stored: dict) -> ComparisonInfo:
+    derivation = (stored["summary"].get("derivation") or {}).get("brief_version")
+    return ComparisonInfo(**stored, current=derivation == edition_import.BRIEF_VERSION)
+
+
 @app.get(
     "/api/v1/comparisons",
     response_model=list[ComparisonInfo],
@@ -1969,7 +1984,7 @@ def latest_import() -> ImportJob:
 def comparisons() -> list[ComparisonInfo]:
     """Every persisted comparison with its summary."""
     with _store() as store:
-        return [ComparisonInfo(**c) for c in store.comparisons()]
+        return [_info(c) for c in store.comparisons()]
 
 
 @app.get(
@@ -1988,7 +2003,7 @@ def comparison(
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
         rows = store.positions(key)
     return ComparisonView(
-        comparison=ComparisonInfo(**found), positions=[PositionRow(**r) for r in rows]
+        comparison=_info(found), positions=[PositionRow(**r) for r in rows]
     )
 
 

@@ -171,26 +171,31 @@ def seed(
     records: Mapping[str, Mapping],
     editions: Sequence[str],
     limit: int = MAX_INITIAL,
+    first: Sequence[Sequence[str]] | None = None,
 ) -> list[str]:
-    """The commentary passages the brief anchors, best first per position, taken one position
-    at a time until ``limit``: a sentence stating the position's own step first, then one the
-    brief notes, then by number before designation and sentence before heading."""
+    """The commentary passages to start from, taken one position at a time until `limit`, so
+    every selected position keeps its own evidence within the budget whatever the order.
+
+    Per position: first the passages in `first` (a persisted comparison's reason and statement
+    sentences, from the section reading), then the brief's anchors, best first: a sentence stating
+    the position's own step, then one the brief notes, then by number before designation and
+    sentence before heading."""
     queues = []
-    for position in positions:
+    for n, position in enumerate(positions):
         best: dict[str, tuple] = {}
-        for n, anchor in enumerate(position.get("commentary") or []):
+        for k, anchor in enumerate(position.get("commentary") or []):
             pid = anchor.get("passage_id")
             if pid not in records or records[pid]["edition"] not in editions:
                 continue
             key = (
                 -_priority(position, anchor, records[pid]["text"]),
                 records[pid]["page"],
-                n,
+                k,
             )
             best[pid] = min(best.get(pid, key), key)
-        queues.append(
-            [pid for pid, _ in sorted(best.items(), key=lambda item: item[1])]
-        )
+        anchored = [pid for pid, _ in sorted(best.items(), key=lambda item: item[1])]
+        given = [pid for pid in (first[n] if first else ()) if pid in records]
+        queues.append(list(dict.fromkeys([*given, *anchored])))
     chosen: list[str] = []
     while len(chosen) < limit and any(queues):
         for queue in queues:
