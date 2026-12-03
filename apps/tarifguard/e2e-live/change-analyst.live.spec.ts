@@ -4,6 +4,8 @@ import path from "node:path";
 
 import { expect, type Page, test } from "@playwright/test";
 
+import { deniesChange } from "./denials";
+
 /**
  * Acceptance journey of the Change Analyst against the REAL API and the REAL BAG originals
  * (Zwischenbericht 1 UC1, goal Z7; spec Z7 in the feasibility folder, ADR-030). Expected values
@@ -11,7 +13,9 @@ import { expect, type Page, test } from "@playwright/test";
  * taken from the code under test:
  *   4700.00  21.6 -> 16.6 TP, amendment of 1 July 2026 p. 25, workbook Deutsch!C1007 16.600000000000001
  *   1368.00  59.4 -> 64.4 TP, amendment p. 11, commentary section 2.5 pp. 6-7
- *   6107.35  TP unchanged (1620), Limitationen "SR 11.11" -> "SR 811.11", no reason documented
+ *   6107.35  TP unchanged (1620), Limitationen "SR 11.11" -> "SR 811.11"; no commentary sentence
+ *            names the position, section 4.1 carries the change by its content («811.11»), so the
+ *            brief leaves the reason to check (Erhan's decision of 2026-12-03)
  * and the SHA-256 the manifest pins for the amendment (data/manifests/bag-al.json).
  */
 
@@ -103,15 +107,25 @@ test("UC1: two editions, three positions, every claim opens its original", async
   await shot(page, "06-arbeitsmappe-4700-C1007.png");
   await viewer.getByRole("button", { name: "Schliessen" }).click();
 
-  // 6107.35: the changed legal reference, its reason left open.
-  await expect(p6107.getByTestId("reason-status")).toContainText("offen");
-  await expect(p6107.getByTestId("no-commentary")).toBeVisible();
+  // 6107.35: the changed legal reference. No sentence names the position; section 4.1 carries the
+  // change by its content, and the brief leaves the reason to check (Erhan's decision of 2026-12-03).
+  await expect(p6107.getByTestId("reason-status")).toContainText("zu prüfen");
+  await expect(p6107.getByTestId("reason-status")).toContainText("«811.11»");
+  await expect(p6107.getByTestId("no-commentary")).toContainText("über ihren Inhalt");
+  const content = p6107
+    .getByTestId("content-evidence")
+    .getByRole("listitem")
+    .filter({ hasText: "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8" });
+  await expect(content).toHaveCount(1);
+  await expect(content.getByTestId("evidence-match")).toHaveText(
+    "beschreibt die Änderung über ihren Inhalt («811.11»), nennt die Position nicht",
+  );
   const change = p6107.getByTestId("text-change");
   await expect(change).toContainText("Limitationen");
   await expect(change).toContainText("SR 11.11");
   await expect(change).toContainText("SR 811.11");
   await p6107.scrollIntoViewIfNeeded();
-  await shot(page, "07-6107-offen.png");
+  await shot(page, "07-6107-inhalt.png");
 
   // Every anchor of the brief opens: each page at the number its button names with its region
   // found, each workbook row with the TP the original stores.
@@ -198,9 +212,13 @@ test("Z2: a fresh answer of the bounded agent to the brief's question, every cit
   }
 });
 
-test("D1: a fresh answer names both official changes, cites the July relationship and leaves 6107.35's reason open", async ({ page }) => {
+test("D1: a fresh answer names both official changes, cites the July relationship and denies no change of 6107.35", async ({ page }) => {
   // Erhan's assertions of 2026-12-02, hand-read literals: 4700.00 21.6 -> 16.6 TP, 1368.00 59.4 -> 64.4 TP,
-  // their relationship in section 2.5 of the July 2026 commentary, no documented reason for 6107.35.
+  // their relationship in section 2.5 of the July 2026 commentary. The assertion that the answer
+  // keeps 6107.35's reason open (check "open_kept") is superseded by Erhan's decision of 2026-12-03:
+  // section 4.1 carries the change by its content. Asserted now: no shown claim denies 6107.35's
+  // change, every denial is withheld (e2e-live/denials.ts mirrors the service's rule; calibrated in
+  // tests/unit/live-denials.test.ts).
   test.setTimeout(900_000);
   await page.goto("/change-analyst");
   await page.getByTestId("adhoc").locator("summary").click();
@@ -235,8 +253,11 @@ test("D1: a fresh answer names both official changes, cites the July relationshi
         c.citations.some((id) => passages.get(id)?.edition === "2026-07-01" && passages.get(id)?.section === "2.5"),
     ),
   ).toBe(true);
-  const microarray = run.verification.checks.find((c: { position: string }) => c.position === "6107.35");
-  expect(microarray?.reason).toBe("open_kept");
+  const denials = claims.filter((c) => deniesChange(c.text, "6107.35"));
+  expect(denials.map((c) => c.text)).toEqual([]);
+  const shown = await page.getByTestId("agent-claim").allInnerTexts();
+  expect(shown).toHaveLength(claims.length);
+  expect(shown.filter((text) => deniesChange(text, "6107.35"))).toEqual([]);
   await expect(page.getByTestId("agent-verification")).toBeVisible();
   if (process.env.ANALYST_E2E_REPORT_D1) {
     fs.writeFileSync(

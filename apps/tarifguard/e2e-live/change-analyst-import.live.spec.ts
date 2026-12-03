@@ -12,8 +12,14 @@ import { expect, type Page, test } from "@playwright/test";
  *   4700.00  21.6 -> 16.6 TP, commentary section 2.5 (and 2.4)
  *   1368.00  59.4 -> 64.4 TP, commentary section 2.5
  *   6107.35  TP unchanged, Limitationen "SR 11.11" -> "SR 811.11" (section 4.1 states the missing
- *            digit without naming a position; whether the local model links it is reported)
- * The import takes about 20 minutes on the CPU of a Docker VM; a second import must write nothing.
+ *            digit without naming a position)
+ *   1474.10  TP unchanged, two text changes (Kumulierbarkeit, Limitationen), section 2.1
+ * and the outcomes Erhan decided on 2026-12-03, asserted instead of recorded: 6107.35's reason is
+ * named and linked by the content of the change («811.11»), the deterministic brief shows the
+ * content sentence; 1474.10's two changes are described without a reason; 4700.00's brief shows
+ * the designation sentence of section 2.4 and its reading keeps the direct reason apart from the
+ * background. The import takes about 20 minutes on the CPU of a Docker VM; a second import must
+ * write nothing.
  *
  *   ANALYST_E2E_URL=http://127.0.0.1:3300 npx playwright test -c playwright.analyst.config.ts \
  *     e2e-live/change-analyst-import.live.spec.ts
@@ -68,7 +74,23 @@ test("ADR-035: one click imports July 2026, every affected position opens its br
     const reason = page.getByTestId("reason-panel");
     await expect(reason).toBeVisible();
     await expect(reason.locator(".ai-content")).toBeVisible();
-    found[code] = await reason.getByTestId("reason-badge").first().innerText();
+    await expect(reason.getByTestId("reason-header").getByTestId("reason-badge")).toBeVisible();
+    found[code] = await reason.getByTestId("reason-header").innerText();
+    if (code === "4700.00") {
+      // Erhan's decision of 2026-12-03: the brief names the designation sentence of section 2.4,
+      // and the reading keeps the direct reason apart from the background.
+      const designation = card
+        .getByRole("listitem")
+        .filter({ hasText: "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung" });
+      await expect(designation.getByTestId("evidence-match")).toHaveText("nennt die Bezeichnung");
+      const taxPoints = reason.getByTestId("reason-change").filter({ hasText: "Taxpunkte 21.6 → 16.6" });
+      const direct = taxPoints.getByTestId("role-reasons");
+      await expect(direct).toContainText("Grund (direkt)");
+      await expect(direct).toContainText("Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen");
+      await expect(taxPoints.getByTestId("role-background")).toContainText("Hintergrund");
+      await expect(taxPoints.getByTestId("role-background")).toContainText("Mit sinkenden Geburtenzahlen steigen die Kosten");
+      await expect(direct).not.toContainText("Mit sinkenden Geburtenzahlen");
+    }
     const quote = reason.getByRole("button", { name: "Stelle zeigen" }).first();
     if (await quote.isVisible()) {
       await quote.click();
@@ -84,12 +106,35 @@ test("ADR-035: one click imports July 2026, every affected position opens its br
   const p6107 = page.getByTestId("position-6107.35");
   await expect(p6107.getByTestId("text-change")).toContainText("SR 811.11");
   await expect(p6107.getByTestId("official-values")).toHaveCount(0);
+  // Erhan's decision of 2026-12-03: section 4.1 carries the change by its content. The brief shows
+  // the sentence; the reading names it as the reason, linked by «811.11».
+  const content = p6107
+    .getByTestId("content-evidence")
+    .getByRole("listitem")
+    .filter({ hasText: "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8" });
+  await expect(content.getByTestId("evidence-match")).toHaveText(
+    "beschreibt die Änderung über ihren Inhalt («811.11»), nennt die Position nicht",
+  );
   const reason6107 = page.getByTestId("reason-panel");
-  found["6107.35"] = await reason6107.getByTestId("reason-badge").first().innerText();
-  if ((await reason6107.getByTestId("linked-by").count()) > 0) {
-    await expect(reason6107.getByTestId("linked-by").first()).toContainText("nennt die Position nicht");
-  }
+  await expect(reason6107.getByTestId("reason-header").getByTestId("reason-badge")).toHaveText("Grund genannt");
+  const limitation = reason6107.getByTestId("reason-change").filter({ hasText: "Spalte Limitationen" });
+  await expect(limitation.getByTestId("linked-by")).toHaveText(
+    "der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung («811.11»)",
+  );
+  await expect(limitation.getByTestId("role-reasons")).toContainText("In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8");
+  found["6107.35"] = await reason6107.getByTestId("reason-header").innerText();
   await shot(page, "15-6107.png");
+
+  // 1474.10 (Erhan's decision of 2026-12-03): two text changes, each described without a reason.
+  await comparison.getByLabel("Position suchen").fill("1474.10");
+  const row1474 = comparison.getByTestId("row-1474.10");
+  await expect(row1474.getByTestId("reason-badge")).toHaveText("beschrieben, Grund nicht genannt");
+  await row1474.click();
+  const reason1474 = page.getByTestId("reason-panel");
+  await expect(reason1474.getByTestId("reason-counts")).toHaveText("2 Änderungen: 2 beschrieben, Grund nicht genannt");
+  await expect(reason1474.getByTestId("reason-change")).toHaveCount(2);
+  found["1474.10"] = await reason1474.getByTestId("reason-header").innerText();
+  await comparison.getByLabel("Position suchen").fill("");
 
   // A second import on unchanged files writes nothing.
   await page.getByTestId("import-again").click();

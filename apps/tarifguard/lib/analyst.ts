@@ -51,6 +51,8 @@ export interface Evidence {
   page_label: string | null;
   section: string | null;
   section_title: string | null;
+  /** number or designation: how the text names the position; content: it carries a text change
+   * of the position without naming it; section: an in-force sentence of the section. */
   match: string;
   part: string;
   text: string;
@@ -58,6 +60,8 @@ export interface Evidence {
   url: string | null;
   own_section: boolean;
   shortened: boolean;
+  /** content: the words of the text change the sentence carries (absent before 2026-12-03). */
+  matched?: string[];
 }
 
 export interface Coverage {
@@ -89,6 +93,9 @@ export interface PositionBrief {
   text_changes: TextChangeView[];
   checks: Check[];
   commentary: Evidence[];
+  /** Sentences that carry a text change by its content without naming the position (absent in a
+   * brief stored before 2026-12-03). */
+  content?: Evidence[];
   in_force: Evidence[];
   notes: string[];
   coverage: Coverage[];
@@ -241,7 +248,12 @@ export interface ComparisonSummary {
   text_coverage: string;
   affected: number;
   text_only: number;
+  /** Positions per reason status (KI-Zuordnung). */
   reasons: Record<string, number>;
+  /** Changes per reason status; absent in a summary stored before the changes were counted. */
+  reasons_by_change?: Record<string, number>;
+  reasons_by_group?: Record<string, number>;
+  derivation?: { brief_version: number; prompt_version: string; model: string };
   index: { revision: number | null; coverage: { documents: IndexedDocument[] }; not_indexed: NotIndexed[] };
   reading: {
     model: string;
@@ -260,14 +272,19 @@ export interface ComparisonInfo {
   created_at: string;
   job_id: string;
   summary: ComparisonSummary;
+  /** false: built by an earlier derivation; a re-import rebuilds it from the cached readings. */
+  current?: boolean;
 }
 
 export interface PositionRow {
   code: string;
   status: string;
+  /** documented, described, not_found, conflicting, error, or mixed (changes of different status). */
   reason_status: string;
   designation: string | null;
   changes: string[];
+  /** Its changes per reason status (absent before 2026-12-03). */
+  reason_counts?: Record<string, number>;
 }
 
 export interface ComparisonView {
@@ -286,17 +303,44 @@ export interface ReasonQuote {
   document_sha256: string;
   source_url: string | null;
   names_position: boolean;
+  /** Why the sentence has its role (German, set by code); absent before 2026-12-03. */
+  rule?: string;
+  /** How its section is linked to the change: named, designation, content or context. */
+  link?: string;
 }
 
+/** How the section reading's link of a change holds (section_reader.ChangeReason.linked_by). */
+export type LinkedBy = "named" | "designation" | "content" | "context";
+
+/**
+ * What the commentary says about one change, by role: the local model links sections to changes,
+ * code gives each sentence its role (ADR-035). Lists added on 2026-12-03 are absent in older
+ * payloads; read them with roleQuotes.
+ */
 export interface ChangeReason {
   gid: string;
   kind: string;
   label: string;
+  /** documented, described, not_found, conflicting or error */
   status: string;
   reasons: ReasonQuote[];
   statements: ReasonQuote[];
-  linked_by: "named" | "content" | null;
+  background?: ReasonQuote[];
+  validity?: ReasonQuote[];
+  linked_by: LinkedBy | null;
+  /** The words that link it by content or context. */
+  matched?: string[];
   detail: string;
+  /** Links the check in code dropped. */
+  dropped?: string[];
+}
+
+/** A position's reading: one status (mixed when its changes differ), its changes per status. */
+export interface PositionReason {
+  status: string;
+  counts?: Record<string, number>;
+  changes: ChangeReason[];
+  derivation?: number;
 }
 
 export interface PositionView {
@@ -306,17 +350,157 @@ export interface PositionView {
   anchors: Anchor[];
   records: FrozenRef[];
   excerpts: [string, string][];
-  reason: { status: string; changes: ChangeReason[] };
+  reason: PositionReason;
   from_edition: string;
   to_edition: string;
 }
 
+/* ----------------------------------------------------------------------------------------------
+ * The section reading's labels (Erhan's decision of 2026-12-03). The statuses and links are the
+ * local model's assignments checked in code: AI output, shown only on the labelled AI surface.
+ * -------------------------------------------------------------------------------------------- */
+
+/** The reason statuses in the API's order (section_reader.STATUSES), then mixed. */
+export const REASON_ORDER = ["documented", "described", "not_found", "conflicting", "error", "mixed"] as const;
+
 export const REASON_LABELS: Record<string, string> = {
-  documented: "Begründung belegt",
-  not_found: "keine Begründung gefunden",
-  conflicting: "widersprüchliche Belege",
-  error: "Verarbeitungsfehler",
+  documented: "Grund genannt",
+  described: "beschrieben, Grund nicht genannt",
+  not_found: "nicht im Kommentar gefunden",
+  conflicting: "widersprüchlich",
+  error: "nicht gelesen",
+  mixed: "gemischt",
 };
+
+/** Shorter labels for the counts of a mixed position ("gemischt: 1 Grund genannt · 1 beschrieben"). */
+const REASON_SHORT: Record<string, string> = {
+  documented: "Grund genannt",
+  described: "beschrieben",
+  not_found: "nicht gefunden",
+  conflicting: "widersprüchlich",
+  error: "nicht gelesen",
+};
+
+/** The German label of a reason status; never the raw value. */
+export function reasonLabel(status: string): string {
+  return REASON_LABELS[status] ?? "Status unbekannt";
+}
+
+/** "1 Änderung", "2 Änderungen". */
+export function changeCount(n: number): string {
+  return n === 1 ? "1 Änderung" : n + " Änderungen";
+}
+
+function rank(status: string): number {
+  const at = (REASON_ORDER as readonly string[]).indexOf(status);
+  return at < 0 ? REASON_ORDER.length : at;
+}
+
+function ordered(counts: Record<string, number>): [string, number][] {
+  return Object.entries(counts)
+    .filter(([, n]) => n > 0)
+    .sort(([a], [b]) => rank(a) - rank(b));
+}
+
+/** A position's changes per status; a reading stored before the counts existed is counted from
+ * its changes' own statuses. */
+export function reasonCounts(reason: { counts?: Record<string, number>; changes?: { status: string }[] }): Record<string, number> {
+  if (reason.counts) return reason.counts;
+  const counts: Record<string, number> = {};
+  for (const change of reason.changes ?? []) counts[change.status] = (counts[change.status] ?? 0) + 1;
+  return counts;
+}
+
+/** The reason panel's header line: "2 Änderungen: 2 beschrieben, Grund nicht genannt". */
+export function countsText(counts: Record<string, number>): string {
+  const entries = ordered(counts);
+  const total = entries.reduce((sum, [, n]) => sum + n, 0);
+  if (!total) return "keine Änderung gruppiert";
+  return changeCount(total) + ": " + entries.map(([status, n]) => n + " " + reasonLabel(status)).join(" · ");
+}
+
+/** A status badge's text: a mixed position by its counts ("gemischt: 1 Grund genannt · 1 beschrieben"). */
+export function reasonBadgeText(status: string, counts?: Record<string, number>): string {
+  const entries = counts ? ordered(counts) : [];
+  if (status !== "mixed" || !entries.length) return reasonLabel(status);
+  return reasonLabel(status) + ": " + entries.map(([s, n]) => n + " " + (REASON_SHORT[s] ?? reasonLabel(s))).join(" · ");
+}
+
+/** The totals of the overview: per status, its positions and its changes (null where none are
+ * counted: a mixed position has no change of its own status, an older summary counts no changes). */
+export function reasonTotals(summary: Pick<ComparisonSummary, "reasons" | "reasons_by_change">): {
+  status: string;
+  positions: number;
+  changes: number | null;
+}[] {
+  const byChange = summary.reasons_by_change;
+  return REASON_ORDER.map((status) => ({
+    status,
+    positions: summary.reasons?.[status] ?? 0,
+    changes: status === "mixed" || !byChange ? null : (byChange[status] ?? 0),
+  }));
+}
+
+/** How the reading links a change to the commentary (the words of a content or context link). */
+export function linkLabel(linkedBy: string | null | undefined, matched: string[] = []): string {
+  const words = matched.length ? "«" + matched.join(", ") + "»" : "";
+  switch (linkedBy) {
+    case "named":
+      return "der Abschnitt nennt die Position";
+    case "designation":
+      return "der Abschnitt nennt die Bezeichnung";
+    case "content":
+      return "der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung" + (words ? " (" + words + ")" : "");
+    case "context":
+      return (
+        "der Satz nennt die Position; " +
+        (matched.length > 1 ? "die geänderten Nummern " + words + " stehen" : "die geänderte Nummer " + (words ? words + " " : "") + "steht") +
+        " im Satz davor"
+      );
+    default:
+      return "";
+  }
+}
+
+/** The roles of a change's sentences, in the order the panel shows them. */
+export const REASON_ROLES = ["reasons", "statements", "background", "validity"] as const;
+export type ReasonRole = (typeof REASON_ROLES)[number];
+
+export const ROLE_TITLES: Record<ReasonRole, string> = {
+  reasons: "Grund (direkt)",
+  statements: "Beschreibt die Änderung",
+  background: "Hintergrund",
+  validity: "Gültigkeit",
+};
+
+/** A change's sentences of one role; a list absent in an older payload is empty. */
+export function roleQuotes(change: ChangeReason, role: ReasonRole): ReasonQuote[] {
+  return change[role] ?? [];
+}
+
+/** How a sentence of the deterministic brief reaches the position (ADR-029, no model). */
+export function evidenceMatchLabel(evidence: { match: string; matched?: string[] }): string {
+  const words = evidence.matched?.length ? " («" + evidence.matched.join(", ") + "»)" : "";
+  switch (evidence.match) {
+    case "number":
+      return "nennt die Position";
+    case "designation":
+      return "nennt die Bezeichnung";
+    case "content":
+      return "beschreibt die Änderung über ihren Inhalt" + words + ", nennt die Position nicht";
+    default:
+      return "";
+  }
+}
+
+export const OUTDATED_NOTICE =
+  "Vergleich aus einer früheren Auswertung: ein erneuter Import erstellt ihn mit den aktuellen Regeln " +
+  "(gespeicherte Lesungen werden wiederverwendet).";
+
+/** A comparison built by an earlier derivation; one without the flag counts as current. */
+export function isOutdated(info: { current?: boolean }): boolean {
+  return info.current === false;
+}
 
 export const CHANGE_KIND_LABELS: Record<string, string> = {
   tax_points: "Taxpunkte",
@@ -402,9 +586,9 @@ export type PassageHow = "brief" | "followup" | "initial" | "search";
 
 export const HOW_LABEL: Record<PassageHow, string> = {
   brief: "vom Brief geprüft",
-  followup: "Nachsuche",
+  followup: "Nachsuche des Dienstes",
   initial: "Ranking",
-  search: "Suche des Agenten",
+  search: "Suche des Modells",
 };
 
 /** A commentary passage the agent was given or found. */
@@ -440,6 +624,9 @@ export interface AgentEvidence {
   uncovered: string[];
   /** Where the agent's searches ran: the passage index revision of a persisted comparison. */
   search?: { source: "passage_index" | "in_memory_corpus"; schema?: string; revision?: number };
+  /** Who searched: the model's own searches and the service's follow-ups share one budget
+   * (absent in a run recorded before 2026-12-03). */
+  searches?: { budget: number; service: number; model: number; left: number };
 }
 
 /** A statement of the answer that the verified evidence contradicts: withheld, never rewritten. */
@@ -458,6 +645,9 @@ export interface AgentCheck {
   official_change: "reported" | "not_reported" | "n/a";
   commentary: "cited" | "not_cited" | "n/a";
   reason: "open_kept" | "asserted" | "not_named" | "n/a";
+  /** Passages cited in a claim about from when the change applies that belong to other changes
+   * (absent in a run checked before the list existed: none). */
+  unrelated_citations?: string[];
 }
 
 export interface AgentVerification {
@@ -475,6 +665,24 @@ export const CHECK_LABEL: Record<string, string> = {
   asserted: "behauptet ohne Beleg",
   not_named: "nicht erwähnt",
 };
+
+/** Who searched in a run: "Suchen: Modell 0, Dienst 1 von 2". A run recorded before the count
+ * names the model's searches and the service's follow-ups, with no budget made up. */
+export function searchesText(run: {
+  searches: unknown[];
+  evidence?: { searches?: { budget: number; service: number; model: number }; follow_ups?: unknown[] } | null;
+}): string {
+  const counted = run.evidence?.searches;
+  if (counted) return `Suchen: Modell ${counted.model}, Dienst ${counted.service} von ${counted.budget}`;
+  const service = run.evidence?.follow_ups;
+  return `Suchen: Modell ${run.searches.length}` + (service ? `, Dienst ${service.length}` : "");
+}
+
+/** A check's citations that belong to other changes, as one line; "" when there are none. */
+export function unrelatedCitationsText(check: { unrelated_citations?: string[] }): string {
+  const ids = check.unrelated_citations ?? [];
+  return ids.length ? "Zitate ohne Bezug zur Position: " + ids.join(", ") : "";
+}
 
 /** The statements of an answer that may be shown: every one the check did not withhold. */
 export function shownStatements(run: Pick<AgentRunResponse, "answer" | "verification">): {
@@ -594,6 +802,7 @@ export const CLAIM_LABELS: Record<string, string> = {
   list_pdf_mid: "Amtliche Liste, Zwischenfassung",
   list_pdf_to: "Amtliche Liste, spätere Fassung",
   commentary: "BAG-Kommentar",
+  commentary_content: "BAG-Kommentar, Satz über den Inhalt der Änderung",
   commentary_value: "Zahl im BAG-Kommentar",
   in_force: "Inkrafttreten laut Kommentar",
   workbook: "Arbeitsmappe (Excel, Quelle der Werte)",

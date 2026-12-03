@@ -10,6 +10,7 @@ import {
   type FrozenRef,
   type PositionBrief,
   CLAIM_LABELS,
+  evidenceMatchLabel,
   FIELD_LABELS,
   longDate,
   PART_LABELS,
@@ -26,7 +27,9 @@ import {
  *  2. the official documents that state it (amendment, full lists, workbook), each with the
  *     button that opens the original at the right page or cell;
  *  3. the BAG commentary's own words, verbatim with their page (an explanation, never a tariff
- *     source), and its in-force sentences;
+ *     source): the sentences that name the position (number or designation) and those that carry
+ *     a text change by its content without naming it, each saying which, and its in-force
+ *     sentences. Matched in code, no model: the model's reading is the ReasonPanel's;
  *  4. what the brief could and could not support (coverage) and what stays open.
  */
 export function PositionCard({
@@ -48,6 +51,7 @@ export function PositionCard({
   const quoteAnchor = (claim: string, evidence: Evidence) =>
     mine.find((a) => a.claim === claim && a.page === evidence.page && a.text === evidence.text);
   const reason = item.coverage.find((c) => c.part === "reason");
+  const content = item.content ?? []; // absent in a brief stored before 2026-12-03
 
   return (
     <article
@@ -133,7 +137,7 @@ export function PositionCard({
         </ul>
       </Section>
 
-      <Section title="Begründung im BAG-Kommentar" tag="Originaltext · keine Tarifquelle">
+      <Section title="Begründung im BAG-Kommentar" tag="Originaltext · im Code zugeordnet, ohne Modell · keine Tarifquelle">
         {reason ? (
           <p className="text-sm" data-testid="reason-status">
             <StateBadge status={reason.status} /> <span className="text-body">{reason.detail}</span>
@@ -148,8 +152,23 @@ export function PositionCard({
         ) : (
           <p className="mt-1 text-sm text-body" data-testid="no-commentary">
             Kein Satz des Kommentars nennt diese Position mit Nummer oder Bezeichnung.
+            {content.length
+              ? " Die Änderung trägt der Kommentar aber über ihren Inhalt, ohne die Position zu nennen (unten)."
+              : null}
           </p>
         )}
+        {content.length ? (
+          <ul className="mt-2 space-y-2" data-testid="content-evidence">
+            {content.map((evidence, i) => (
+              <Quote
+                key={evidence.passage_id + i}
+                evidence={evidence}
+                anchor={quoteAnchor("commentary_content", evidence)}
+                onOpen={onOpen}
+              />
+            ))}
+          </ul>
+        ) : null}
       </Section>
 
       {item.in_force.length ? (
@@ -222,6 +241,7 @@ function Quote({
           Kommentar zur Fassung {longDate(evidence.edition)}, S. {evidence.page}
           {evidence.section ? ", Abschnitt " + evidence.section : ""}
         </span>
+        {evidenceMatchLabel(evidence) ? <span data-testid="evidence-match">{evidenceMatchLabel(evidence)}</span> : null}
         <span>{evidence.page_verified ? "auf der Seite geprüft" : "auf der Seite nicht gefunden"}</span>
         {evidence.shortened ? <span>Auszug eines langen Satzes</span> : null}
         {anchor ? <OpenButton anchor={anchor} onOpen={onOpen} label="Stelle zeigen" /> : null}

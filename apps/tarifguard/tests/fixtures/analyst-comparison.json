@@ -1,4 +1,5 @@
 {
+ "_provenance": "Built on 2026-12-03 by build_console_fixture.py from the offline replay of the July 2026 import through the current code with the local model's saved readings of 2 December 2026 (no model call; section 2.4 not re-read for 4700.00) and the recorded answer of run ca-20261202T215758Z-a8f4735f with its verification recomputed; editions and the running job are the capture of 2 December 2026.",
  "editions_before": {
   "manifest_sha256": "3a3c98567a51dacaae6eef2abe976d789179f297fc3a612a82c6a51622e986b9",
   "editions": [
@@ -252,17 +253,17 @@
   "report": null
  },
  "job_done": {
-  "job_id": "imp-20261202T213439Z-d1d2fd6e",
+  "job_id": "imp-20261203T184645Z-d47f7bd6",
   "edition": "2026-07-01",
-  "created_at": "2026-12-02T21:34:39.223562+00:00",
-  "finished_at": "2026-12-02T21:57:09.675270+00:00",
+  "created_at": "2026-12-03T18:46:45.631513+00:00",
+  "finished_at": "2026-12-03T18:47:01.424410+00:00",
   "status": "done",
   "steps": [
    {
     "step": "tariffs",
     "label": "Tarife importieren",
     "status": "done",
-    "seconds": 2,
+    "seconds": 1.4,
     "detail": {
      "database": [
       {
@@ -285,7 +286,7 @@
        "parse_failures": 0
       }
      ],
-     "seconds": 1.5
+     "seconds": 1.1
     },
     "counts": {
      "records_added": 1280
@@ -295,7 +296,7 @@
     "step": "comparison",
     "label": "Fassungen vergleichen",
     "status": "done",
-    "seconds": 1.7,
+    "seconds": 1.2,
     "counts": {
      "from": "2026-01-01",
      "to": "2026-07-01",
@@ -320,7 +321,7 @@
     "step": "index",
     "label": "Suchindex aktualisieren",
     "status": "done",
-    "seconds": 20.6,
+    "seconds": 3.5,
     "counts": {
      "published": true,
      "revision": 1,
@@ -349,7 +350,7 @@
     "counts": {
      "positions": 174
     },
-    "seconds": 10
+    "seconds": 9.2
    },
    {
     "step": "reading",
@@ -363,23 +364,25 @@
      "footnotes": 4,
      "groups": 24
     },
-    "seconds": 1308,
+    "seconds": 0.2,
     "detail": []
    },
    {
     "step": "reasons",
     "label": "Begründungen zuordnen und speichern",
     "status": "done",
-    "seconds": 0.6,
+    "seconds": 0.2,
     "counts": {
      "briefs_written": 174,
-     "documented": 172,
-     "not_found": 2
+     "documented": 160,
+     "described": 12,
+     "not_found": 1,
+     "mixed": 1
     }
    }
   ],
   "report": {
-   "job_id": "imp-20261202T213439Z-d1d2fd6e",
+   "job_id": "imp-20261203T184645Z-d47f7bd6",
    "edition": "2026-07-01",
    "before": {
     "records": 1279,
@@ -397,7 +400,7 @@
      "position_brief": 0
     }
    },
-   "comparison_key": "265aae144dc189fc4c045592018e15910839ce41a1553faeea48dd7eeb50f1fb",
+   "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
    "after": {
     "records": 2559,
     "index": {
@@ -431,11 +434,11 @@
  },
  "view": {
   "comparison": {
-   "comparison_key": "265aae144dc189fc4c045592018e15910839ce41a1553faeea48dd7eeb50f1fb",
+   "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01",
-   "created_at": "2026-12-02T21:57:09.489116+00:00",
-   "job_id": "imp-20261202T213439Z-d1d2fd6e",
+   "created_at": "2026-12-03T18:47:01.366496+00:00",
+   "job_id": "imp-20261203T184645Z-d47f7bd6",
    "summary": {
     "from": "2026-01-01",
     "to": "2026-07-01",
@@ -455,8 +458,25 @@
     "affected": 174,
     "text_only": 161,
     "reasons": {
+     "documented": 160,
+     "described": 12,
+     "not_found": 1,
+     "mixed": 1
+    },
+    "reasons_by_change": {
      "documented": 172,
-     "not_found": 2
+     "described": 14,
+     "not_found": 1
+    },
+    "reasons_by_group": {
+     "documented": 18,
+     "described": 5,
+     "not_found": 1
+    },
+    "derivation": {
+     "brief_version": 2,
+     "prompt_version": "section-reader-4",
+     "model": "ollama/qwen3:4b-instruct-2507-q4_K_M"
     },
     "index": {
      "revision": 1,
@@ -670,9 +690,9 @@
        "status": "read",
        "links": [],
        "problems": [],
-       "prompt_tokens": 733,
-       "output_tokens": 8,
-       "seconds": 38.6,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G18"
@@ -729,9 +749,9 @@
         }
        ],
        "problems": [],
-       "prompt_tokens": 2160,
-       "output_tokens": 118,
-       "seconds": 110.9,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G13",
@@ -762,9 +782,9 @@
         }
        ],
        "problems": [],
-       "prompt_tokens": 1962,
-       "output_tokens": 48,
-       "seconds": 82.9,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G14",
@@ -862,9 +882,9 @@
         }
        ],
        "problems": [],
-       "prompt_tokens": 3688,
-       "output_tokens": 132,
-       "seconds": 205.1,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G14",
@@ -877,7 +897,7 @@
       },
       {
        "section": "2026-07-01/s2.4",
-       "cache_key": "7d52732ca46e02d025e651d5cba70974199fe3288f2926a9f2fcfa88a4fff38a",
+       "cache_key": "ed35da59b523b33532ef553b78ce9e89aeda024307ac3ce54ff15cfd8edd0dcb",
        "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
        "prompt_version": "section-reader-4",
        "status": "read",
@@ -1018,9 +1038,9 @@
         }
        ],
        "problems": [],
-       "prompt_tokens": 2882,
-       "output_tokens": 92,
-       "seconds": 255.4,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G1",
@@ -1033,6 +1053,7 @@
         "G9",
         "G10",
         "G11",
+        "G12",
         "G19",
         "G18"
        ]
@@ -1096,9 +1117,9 @@
         }
        ],
        "problems": [],
-       "prompt_tokens": 3558,
-       "output_tokens": 113,
-       "seconds": 360.2,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G4",
@@ -1117,13 +1138,11 @@
        "prompt_version": "section-reader-4",
        "status": "read",
        "links": [],
-       "problems": [
-        "Versuch 1: HTTPStatusError: Server error '500 Internal Server Error' for url 'http://ollama:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
-       ],
-       "prompt_tokens": 1554,
-       "output_tokens": 8,
-       "seconds": 77.4,
-       "attempts": 2,
+       "problems": [],
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
+       "attempts": 1,
        "offered": [
         "G14",
         "G16",
@@ -1139,9 +1158,9 @@
        "status": "read",
        "links": [],
        "problems": [],
-       "prompt_tokens": 2571,
-       "output_tokens": 8,
-       "seconds": 67.5,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G14",
@@ -1197,9 +1216,9 @@
         }
        ],
        "problems": [],
-       "prompt_tokens": 2159,
-       "output_tokens": 92,
-       "seconds": 93.3,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G14",
@@ -1218,9 +1237,9 @@
        "status": "read",
        "links": [],
        "problems": [],
-       "prompt_tokens": 1552,
-       "output_tokens": 8,
-       "seconds": 15.4,
+       "prompt_tokens": 0,
+       "output_tokens": 0,
+       "seconds": 0.0,
        "attempts": 1,
        "offered": [
         "G14",
@@ -1832,7 +1851,8 @@
       "effective_matches_edition": true
      }
     ]
-   }
+   },
+   "current": true
   },
   "positions": [
    {
@@ -1842,25 +1862,34 @@
     "designation": "Vitamin D",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1012.00",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "ABO/RH1 (D)-Antigen, Kontrolle",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "1013.00",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "ABO-Blutgruppen und RH1 (D) - Antigen Bestimmung inkl. Ausschluss schwaches RH1 (D) - Antigen wenn RH1 (D) negativ",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "1245.00",
@@ -1869,25 +1898,34 @@
     "designation": "C-reaktives Protein (CRP)",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1281.10",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "Erythrozyten, direkter Anti-Humanglobulintest",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "1288.00",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "Erythrozyten-Alloantikörper, Suchtest",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "1314.00",
@@ -1896,7 +1934,10 @@
     "designation": "Ferritin",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1368.00",
@@ -1905,7 +1946,10 @@
     "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1374.00",
@@ -1914,7 +1958,10 @@
     "designation": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1446.10",
@@ -1923,25 +1970,34 @@
     "designation": "Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1474.10",
     "status": "unchanged",
-    "reason_status": "not_found",
+    "reason_status": "described",
     "designation": "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 2
+    }
    },
    {
     "code": "1653.00",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 (c), RH5 (e) und KEL1 (K) Antigene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "1718.10",
@@ -1950,7 +2006,10 @@
     "designation": "Thyreotropin (TSH)",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1727.10",
@@ -1959,25 +2018,34 @@
     "designation": "Holotranscobalamin (Holo TC)",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1744.00",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "Verträglichkeitsprobe mittels Kreuzprobe",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "1745.00",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "Verträglichkeitsprobe nach Type and Screen, ABO/ \nRH1 (D)-Antigenkontrolle des Erythozytenkonzentrats",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "1749.00",
@@ -1986,7 +2054,10 @@
     "designation": "Vitamin B12 bzw. Cobalamin",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "1762.00",
@@ -1995,16 +2066,22 @@
     "designation": "Zell-/Zellbestandteil- Separation (Percoll-Test)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "not_found": 1
+    }
    },
    {
     "code": "1777.00",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "1779.00",
@@ -2013,7 +2090,10 @@
     "designation": "Placental Growth Factor (PlGF)",
     "changes": [
      "added"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "3333.00",
@@ -2022,7 +2102,10 @@
     "designation": "Urin, nativ oder konserviert inkl. Keimzählung",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "3396.00",
@@ -2031,7 +2114,10 @@
     "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "4700.00",
@@ -2040,7 +2126,10 @@
     "designation": "Auftragstaxe",
     "changes": [
      "tax_points"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "4707.10",
@@ -2049,7 +2138,10 @@
     "designation": "Zuschlag für jede Analyse, die das Suffix C aufweist",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "4707.20",
@@ -2058,7 +2150,10 @@
     "designation": "Zuschlag für jede Analyse, die kein Suffix C aufweist",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6107.35",
@@ -2067,7 +2162,10 @@
     "designation": "Chromosomale Microarray-Analyse, konstitutioneller Karyotyp",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6203.56",
@@ -2076,7 +2174,10 @@
     "designation": "Hämoglobinopathien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6203.60",
@@ -2085,7 +2186,10 @@
     "designation": "Hämoglobinopathien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6204.56",
@@ -2094,7 +2198,10 @@
     "designation": "Hämophilien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6204.60",
@@ -2103,7 +2210,10 @@
     "designation": "Hämophilien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6205.56",
@@ -2112,7 +2222,10 @@
     "designation": "SCID",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6205.61",
@@ -2121,7 +2234,10 @@
     "designation": "SCID",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6206.55",
@@ -2130,7 +2246,10 @@
     "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6206.56",
@@ -2139,7 +2258,10 @@
     "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6206.60",
@@ -2148,7 +2270,10 @@
     "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6207.61",
@@ -2157,7 +2282,10 @@
     "designation": "Mendelsche Krankheit von Blut, Gerinnung oder Immunsystem bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6207.62",
@@ -2166,7 +2294,10 @@
     "designation": "Mendelsche Krankheit von Blut, Gerinnung oder Immunsystem bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6210.61",
@@ -2175,7 +2306,10 @@
     "designation": "Marfan-Syndrom und andere Thorakale Aortenkrankheiten",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6211.56",
@@ -2184,7 +2318,10 @@
     "designation": "Marfan-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6212.56",
@@ -2193,7 +2330,10 @@
     "designation": "Ehlers Danlos",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6212.61",
@@ -2202,7 +2342,10 @@
     "designation": "Ehlers Danlos",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6213.56",
@@ -2211,7 +2354,10 @@
     "designation": "Osteogenesis imperfecta",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6213.61",
@@ -2220,7 +2366,10 @@
     "designation": "Osteogenesis imperfecta",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6214.56",
@@ -2229,7 +2378,10 @@
     "designation": "Neurofibromatose",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6214.60",
@@ -2238,7 +2390,10 @@
     "designation": "Neurofibromatose",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6215.56",
@@ -2247,7 +2402,10 @@
     "designation": "FGFR-assoziierte Skelett-Dysplasien: Achondroplasie, Hypochondroplasie, thanatophorer Zwergwuchs, Pfeiffer-Syndrom, Jackson-Weiss-Syndrom, Apert-Syndrom, Crouzon-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6215.60",
@@ -2256,7 +2414,10 @@
     "designation": "FGFR-assoziierte Skelett-Dysplasien: Achondroplasie, Hypochondroplasie, thanatophorer Zwergwuchs, Pfeiffer-Syndrom, Jackson-Weiss-Syndrom, Apert-Syndrom, Crouzon-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6216.56",
@@ -2265,7 +2426,10 @@
     "designation": "Ichthyosis",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6216.61",
@@ -2274,7 +2438,10 @@
     "designation": "Ichthyosis",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6217.55",
@@ -2283,7 +2450,10 @@
     "designation": "Seltene Krankheit Haut, Bindegewebe oder Knochen \nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6217.56",
@@ -2292,7 +2462,10 @@
     "designation": "Seltene Krankheit Haut, Bindegewebe oder Knochen \nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6217.60",
@@ -2301,7 +2474,10 @@
     "designation": "Seltene Krankheit Haut, Bindegewebe oder Knochen \nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6218.61",
@@ -2310,7 +2486,10 @@
     "designation": "Mendelsche Krankheit von Haut, Bindegewebe oder Knochen bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6218.62",
@@ -2319,7 +2498,10 @@
     "designation": "Mendelsche Krankheit von Haut, Bindegewebe oder Knochen bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6221.56",
@@ -2328,7 +2510,10 @@
     "designation": "Cystische Fibrose (CF)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6221.60",
@@ -2337,7 +2522,10 @@
     "designation": "Cystische Fibrose (CF)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6222.56",
@@ -2346,7 +2534,10 @@
     "designation": "Alpha-1-Antitrypsin-Mangel",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6223.56",
@@ -2355,7 +2546,10 @@
     "designation": "Morbus Wilson",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6223.60",
@@ -2364,7 +2558,10 @@
     "designation": "Morbus Wilson",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6224.61",
@@ -2373,7 +2570,10 @@
     "designation": "Mucopolysaccharidosen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6225.60",
@@ -2382,7 +2582,10 @@
     "designation": "Alpha-Galaktosidase-Mangel (M. Fabry), Beta-Glucosidase-Mangel (M. Gaucher)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6226.56",
@@ -2391,7 +2594,10 @@
     "designation": "Alpha-Galaktosidase-Mangel (M. Fabry), Beta-Glucosidase-Mangel (M. Gaucher), Mucopolysaccharidosen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6227.61",
@@ -2400,7 +2606,10 @@
     "designation": "Glykogenosen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6228.60",
@@ -2409,7 +2618,10 @@
     "designation": "Galaktosämie, Fructoseintoleranz",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6229.56",
@@ -2418,7 +2630,10 @@
     "designation": "Galactosämie, Fructoseintoleranz, Glykogenosen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6230.56",
@@ -2427,7 +2642,10 @@
     "designation": "Porphyrien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6230.60",
@@ -2436,7 +2654,10 @@
     "designation": "Porphyrien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6231.60",
@@ -2445,7 +2666,10 @@
     "designation": "Acyl-CoA Dehydrogenase-Mangel, Harnstoffzyklusstörungen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6232.56",
@@ -2454,7 +2678,10 @@
     "designation": "Acyl-CoA Dehydrogenase-Mangel, Harnstoffzyklusstörungen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6233.56",
@@ -2463,7 +2690,10 @@
     "designation": "Diabetes insipidus",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6233.60",
@@ -2472,7 +2702,10 @@
     "designation": "Diabetes insipidus",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6234.56",
@@ -2481,7 +2714,10 @@
     "designation": "Adrenogenitales Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6234.60",
@@ -2490,7 +2726,10 @@
     "designation": "Adrenogenitales Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6235.56",
@@ -2499,7 +2738,10 @@
     "designation": "Kallmann-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6235.61",
@@ -2508,7 +2750,10 @@
     "designation": "Kallmann-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6236.56",
@@ -2517,7 +2762,10 @@
     "designation": "Störungen der Geschlechtsdifferenzierung",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6236.60",
@@ -2526,7 +2774,10 @@
     "designation": "Störungen der Geschlechtsdifferenzierung",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6237.55",
@@ -2535,7 +2786,10 @@
     "designation": "Seltene metabolische und endokrine Krankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6237.56",
@@ -2544,7 +2798,10 @@
     "designation": "Seltene metabolische und endokrine Krankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6237.60",
@@ -2553,7 +2810,10 @@
     "designation": "Seltene metabolische und endokrine Krankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6238.61",
@@ -2562,7 +2822,10 @@
     "designation": "Mendelsche metabolische und endokrine Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6238.62",
@@ -2571,7 +2834,10 @@
     "designation": "Mendelsche metabolische und endokrine Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6241.56",
@@ -2580,7 +2846,10 @@
     "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6241.60",
@@ -2589,7 +2858,10 @@
     "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6242.56",
@@ -2598,7 +2870,10 @@
     "designation": "Lynch-Syndrom, Gene MLH1, MSH2, MSH6, PMS2",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6242.60",
@@ -2607,7 +2882,10 @@
     "designation": "Lynch-Syndrom, Gene MLH1, MSH2, MSH6, PMS2",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6243.56",
@@ -2616,7 +2894,10 @@
     "designation": "Li-Fraumeni-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6243.60",
@@ -2625,7 +2906,10 @@
     "designation": "Li-Fraumeni-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6244.56",
@@ -2634,7 +2918,10 @@
     "designation": "Multiple endokrine Neoplasien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6244.60",
@@ -2643,7 +2930,10 @@
     "designation": "Multiple endokrine Neoplasien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6245.56",
@@ -2652,7 +2942,10 @@
     "designation": "Polyposis coli oder attenuierte Form der Polyposis coli, Gen APC",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6245.60",
@@ -2661,7 +2954,10 @@
     "designation": "Polyposis coli oder attenuierte Form der Polyposis coli, Gen APC",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6246.56",
@@ -2670,7 +2966,10 @@
     "designation": "Retinoblastom, Gen RB1",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6246.60",
@@ -2679,7 +2978,10 @@
     "designation": "Retinoblastom, Gen RB1",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6247.55",
@@ -2688,7 +2990,10 @@
     "designation": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6247.56",
@@ -2697,7 +3002,10 @@
     "designation": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV.\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6247.60",
@@ -2706,7 +3014,10 @@
     "designation": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener \nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) \nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit \nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben \ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) \nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6248.61",
@@ -2715,7 +3026,10 @@
     "designation": "Mendelsche erbliche Tumorkrankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6248.62",
@@ -2724,7 +3038,10 @@
     "designation": "Mendelsche erbliche Tumorkrankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6252.56",
@@ -2733,7 +3050,10 @@
     "designation": "Dystrophinopathien Duchenne und Becker, sowie Muskeldystrophien aufgrund von Dystrophin-assoziierten Proteinstörungen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6252.60",
@@ -2742,7 +3062,10 @@
     "designation": "Dystrophinopathien Duchenne und Becker, sowie Muskeldystrophien aufgrund von Dystrophin-assoziierten Proteinstörungen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6253.56",
@@ -2751,7 +3074,10 @@
     "designation": "Hereditäre sensomotorische Neuropathien: Charcot-Marie-Tooth-Syndrome, hereditäre Neuropathie mit Neigung zu Druckparesen (HNPP), amyloidotische Polyneuropathie",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6253.61",
@@ -2760,7 +3086,10 @@
     "designation": "Hereditäre sensomotorische Neuropathien: Charcot-Marie-Tooth-Syndrome, hereditäre Neuropathie mit Neigung zu Druckparesen (HNPP), amyloidotische Polyneuropathie",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6255.56",
@@ -2769,7 +3098,10 @@
     "designation": "Friedreich-Ataxie",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6255.60",
@@ -2778,7 +3110,10 @@
     "designation": "Friedreich-Ataxie",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6256.56",
@@ -2787,7 +3122,10 @@
     "designation": "Ataxia telangiectasia",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6256.60",
@@ -2796,7 +3134,10 @@
     "designation": "Ataxia telangiectasia",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6258.56",
@@ -2805,7 +3146,10 @@
     "designation": "Myotubuläre Myopathien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6258.60",
@@ -2814,7 +3158,10 @@
     "designation": "Myotubuläre Myopathien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6259.56",
@@ -2823,7 +3170,10 @@
     "designation": "Spinale Muskelatrophien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6259.60",
@@ -2832,7 +3182,10 @@
     "designation": "Spinale Muskelatrophien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6260.56",
@@ -2841,7 +3194,10 @@
     "designation": "Mitochondriale Zytopathien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6260.61",
@@ -2850,7 +3206,10 @@
     "designation": "Mitochondriale Zytopathien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6261.62",
@@ -2859,7 +3218,10 @@
     "designation": "Mendelsche mitochondriale Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6262.56",
@@ -2868,7 +3230,10 @@
     "designation": "Fragile X-Syndrome (FRAXA, FRAXE)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6262.60",
@@ -2877,7 +3242,10 @@
     "designation": "Fragile X-Syndrome (FRAXA, FRAXE)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6263.56",
@@ -2886,7 +3254,10 @@
     "designation": "Angelman-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6263.60",
@@ -2895,7 +3266,10 @@
     "designation": "Angelman-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6264.55",
@@ -2904,7 +3278,10 @@
     "designation": "Seltene neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen \nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6264.56",
@@ -2913,7 +3290,10 @@
     "designation": "Seltene neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen \nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6264.60",
@@ -2922,7 +3302,10 @@
     "designation": "Seltene neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen \nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6265.61",
@@ -2931,7 +3314,10 @@
     "designation": "Mendelsche neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6265.62",
@@ -2940,7 +3326,10 @@
     "designation": "Mendelsche neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6268.56",
@@ -2949,7 +3338,10 @@
     "designation": "Prader-Willi-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6268.60",
@@ -2958,7 +3350,10 @@
     "designation": "Prader-Willi-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6269.56",
@@ -2967,7 +3362,10 @@
     "designation": "22q11 Syndrom: DiGeorge-, velocardiofaciales Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6269.60",
@@ -2976,7 +3374,10 @@
     "designation": "22q11 Syndrom: DiGeorge-, velocardiofaciales Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6270.56",
@@ -2985,7 +3386,10 @@
     "designation": "Williams-Beuren-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6270.60",
@@ -2994,7 +3398,10 @@
     "designation": "Williams-Beuren-Syndrom",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6271.56",
@@ -3003,7 +3410,10 @@
     "designation": "Syndrome mit Störung des Wachstums: Sotos-, Beckwith-Wiedemann-, Silver-Russel-Syndrom u.a",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6271.60",
@@ -3012,7 +3422,10 @@
     "designation": "Syndrome mit Störung des Wachstums: Sotos-, Beckwith-Wiedemann-, Silver-Russel-Syndrom u.a",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6272.50",
@@ -3021,7 +3434,10 @@
     "designation": "Seltene Syndrome\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6272.55",
@@ -3030,7 +3446,10 @@
     "designation": "Seltene Syndrome\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6272.56",
@@ -3039,7 +3458,10 @@
     "designation": "Seltene Syndrome\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6272.60",
@@ -3048,7 +3470,10 @@
     "designation": "Seltene Syndrome\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6273.61",
@@ -3057,7 +3482,10 @@
     "designation": "Mendelsche Syndrome mit Störung des Wachstums bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6273.62",
@@ -3066,7 +3494,10 @@
     "designation": "Mendelsche Syndrome mit Störung des Wachstums bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6277.56",
@@ -3075,7 +3506,10 @@
     "designation": "Congenitale Aplasie des Vas Deferens (CAVD)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6277.60",
@@ -3084,7 +3518,10 @@
     "designation": "Congenitale Aplasie des Vas Deferens (CAVD)",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6278.56",
@@ -3093,7 +3530,10 @@
     "designation": "Polyzystische Nierenkrankheiten",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6278.60",
@@ -3102,7 +3542,10 @@
     "designation": "Polyzystische Nierenkrankheiten",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6279.55",
@@ -3111,7 +3554,10 @@
     "designation": "Seltene Krankheiten Urogenitalsystem, Fertilitätsstörungen, Sterilität\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6279.56",
@@ -3120,7 +3566,10 @@
     "designation": "Seltene Krankheiten Urogenitalsystem, Fertilitätsstörungen, Sterilität\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6279.60",
@@ -3129,7 +3578,10 @@
     "designation": "Seltene Krankheiten Urogenitalsystem, Fertilitätsstörungen, Sterilität\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6280.61",
@@ -3138,7 +3590,10 @@
     "designation": "Mendelsche Krankheiten betreffend Urogenitalsystem, Fertilität / Sterilität bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6280.62",
@@ -3147,7 +3602,10 @@
     "designation": "Mendelsche Krankheiten betreffend Urogenitalsystem, Fertilität / Sterilität bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6283.56",
@@ -3156,7 +3614,10 @@
     "designation": "Retinadystrophien: Retinitis pigmentosa, Makuladegenerationen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6283.61",
@@ -3165,7 +3626,10 @@
     "designation": "Retinadystrophien: Retinitis pigmentosa, Makuladegenerationen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6283.62",
@@ -3174,7 +3638,10 @@
     "designation": "Retinadystrophien: Retinitis pigmentosa, Makuladegenerationen",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6284.56",
@@ -3183,7 +3650,10 @@
     "designation": "Corneadystrophien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6284.60",
@@ -3192,7 +3662,10 @@
     "designation": "Corneadystrophien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6285.56",
@@ -3201,7 +3674,10 @@
     "designation": "Leber'sche Optikusatrophie",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6285.60",
@@ -3210,7 +3686,10 @@
     "designation": "Leber'sche Optikusatrophie",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6286.56",
@@ -3219,7 +3698,10 @@
     "designation": "Vitreoretinopathien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6286.60",
@@ -3228,7 +3710,10 @@
     "designation": "Vitreoretinopathien",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6287.55",
@@ -3237,7 +3722,10 @@
     "designation": "Seltene Krankheiten der Sinnesorgane\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6287.56",
@@ -3246,7 +3734,10 @@
     "designation": "Seltene Krankheiten der Sinnesorgane\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6287.60",
@@ -3255,7 +3746,10 @@
     "designation": "Seltene Krankheiten der Sinnesorgane\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6288.61",
@@ -3264,7 +3758,10 @@
     "designation": "Mendelsche ophthalmologische Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6288.62",
@@ -3273,7 +3770,10 @@
     "designation": "Mendelsche ophthalmologische Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6299.51",
@@ -3282,7 +3782,10 @@
     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6299.54",
@@ -3291,7 +3794,10 @@
     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6299.55",
@@ -3300,7 +3806,10 @@
     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6299.56",
@@ -3309,7 +3818,10 @@
     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6299.59",
@@ -3318,7 +3830,10 @@
     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6299.60",
@@ -3327,7 +3842,10 @@
     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6299.61",
@@ -3336,7 +3854,10 @@
     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6299.62",
@@ -3345,43 +3866,59 @@
     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 2
+    }
    },
    {
     "code": "6500.50",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "Pharmakogenetische Analyse",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "6500.51",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "Pharmakogenetische Analyse",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "6500.53",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "described",
     "designation": "Pharmakogenetische Analyse",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "described": 1
+    }
    },
    {
     "code": "6500.56",
     "status": "unchanged",
-    "reason_status": "documented",
+    "reason_status": "mixed",
     "designation": "Pharmakogenetische Analyse",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1,
+     "described": 1
+    }
    },
    {
     "code": "6501.56",
@@ -3390,7 +3927,10 @@
     "designation": "Hyperthermie, familiäre maligne",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    },
    {
     "code": "6501.60",
@@ -3399,13 +3939,16 @@
     "designation": "Hyperthermie, familiäre maligne",
     "changes": [
      "text"
-    ]
+    ],
+    "reason_counts": {
+     "documented": 1
+    }
    }
   ]
  },
  "positions": {
   "4700.00": {
-   "comparison_key": "265aae144dc189fc4c045592018e15910839ce41a1553faeea48dd7eeb50f1fb",
+   "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
    "code": "4700.00",
    "item": {
     "requested": "4700.00",
@@ -3483,7 +4026,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3499,7 +4043,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3520,7 +4065,8 @@
         "18",
         "13"
        ]
-      ]
+      ],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3536,7 +4082,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3552,7 +4099,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3568,7 +4116,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3584,7 +4133,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3600,7 +4150,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3616,7 +4167,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3641,7 +4193,8 @@
         "21.6",
         "16.6"
        ]
-      ]
+      ],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3657,9 +4210,11 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      }
     ],
+    "content": [],
     "in_force": [
      {
       "edition": "2026-07-01",
@@ -3675,7 +4230,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -3691,7 +4247,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
       "own_section": false,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      }
     ],
     "notes": [],
@@ -3718,8 +4275,8 @@
      },
      {
       "part": "reason",
-      "status": "found",
-      "detail": "Taxpunkte 21.6 → 16.6: documented (Abschnitt 2.5, S. 6, Abschnitt 2.5, S. 7); der Abschnitt nennt die Position"
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Sätze in Abschnitten 2.4, 2.5 nennen 4700.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
      },
      {
       "part": "effective_date",
@@ -4085,6 +4642,9 @@
    "excerpts": [],
    "reason": {
     "status": "documented",
+    "counts": {
+     "documented": 1
+    },
     "changes": [
      {
       "gid": "G12",
@@ -4101,62 +4661,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S10",
-        "page": 6,
-        "text": "Zusätzlich wurden weitere Tariferhöhungen beantragt.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S12",
-        "page": 6,
-        "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S13",
-        "page": 6,
-        "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S14",
-        "page": 6,
-        "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S15",
-        "page": 6,
-        "text": "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "nennt einen Grund («empfohlen»)",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4167,84 +4674,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S2",
-        "page": 6,
-        "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S5",
-        "page": 6,
-        "text": "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S6",
-        "page": 6,
-        "text": "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S7",
-        "page": 6,
-        "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S19",
-        "page": 7,
-        "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S20",
-        "page": 7,
-        "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S22",
-        "page": 7,
-        "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "nennt einen Grund («entschieden»)",
+        "link": "named"
        }
       ],
       "statements": [
@@ -4257,24 +4689,188 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true
+        "names_position": true,
+        "rule": "beschreibt die Änderung",
+        "link": "named"
+       }
+      ],
+      "background": [
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S10",
+        "page": 6,
+        "text": "Zusätzlich wurden weitere Tariferhöhungen beantragt.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S12",
+        "page": 6,
+        "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "ohne Begründungswort: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S13",
+        "page": 6,
+        "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S14",
+        "page": 6,
+        "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S15",
+        "page": 6,
+        "text": "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S2",
+        "page": 6,
+        "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S5",
+        "page": 6,
+        "text": "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S6",
+        "page": 6,
+        "text": "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S7",
+        "page": 6,
+        "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": true,
+        "rule": "ohne Begründungswort: Hintergrund",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S19",
+        "page": 7,
+        "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       },
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S20",
+        "page": 7,
+        "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       }
+      ],
+      "validity": [
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S22",
+        "page": 7,
+        "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "sagt, ab wann die Änderung gilt",
+        "link": "named"
        }
       ],
       "linked_by": "named",
-      "detail": "der Abschnitt nennt die Position",
+      "matched": [],
+      "detail": "der Kommentar nennt einen Grund; der Abschnitt nennt die Position; Satz 2.5/S9 verworfen: nennt nur andere Positionen (1368.00); Satz 2.5/S4 verworfen: nennt nur andere Positionen (1368.00); Satz 2.5/S21 verworfen: nennt nur andere Positionen (1368.00)",
       "dropped": [
        "Satz 2.5/S9 verworfen: nennt nur andere Positionen (1368.00)",
        "Satz 2.5/S4 verworfen: nennt nur andere Positionen (1368.00)",
        "Satz 2.5/S21 verworfen: nennt nur andere Positionen (1368.00)"
       ]
      }
-    ]
+    ],
+    "derivation": 2
    },
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01"
   },
   "1368.00": {
-   "comparison_key": "265aae144dc189fc4c045592018e15910839ce41a1553faeea48dd7eeb50f1fb",
+   "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
    "code": "1368.00",
    "item": {
     "requested": "1368.00",
@@ -4352,7 +4948,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": true,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -4368,7 +4965,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": true,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -4384,7 +4982,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": true,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -4400,7 +4999,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
       "own_section": true,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -4425,7 +5025,8 @@
         "21.6",
         "16.6"
        ]
-      ]
+      ],
+      "matched": []
      },
      {
       "edition": "2026-07-01",
@@ -4441,9 +5042,11 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
       "own_section": true,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      }
     ],
+    "content": [],
     "in_force": [
      {
       "edition": "2026-07-01",
@@ -4459,7 +5062,8 @@
       "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
       "own_section": true,
       "shortened": false,
-      "pairs": []
+      "pairs": [],
+      "matched": []
      }
     ],
     "notes": [
@@ -4489,7 +5093,7 @@
      {
       "part": "reason",
       "status": "found",
-      "detail": "Taxpunkte 59.4 → 64.4: documented (Abschnitt 2.5, S. 6, Abschnitt 2.5, S. 7); der Abschnitt nennt die Position"
+      "detail": "wörtlich aus dem eigenen Abschnitt der Position in 2026-07-01 (der Titel nennt die Nummer); ob die Sätze die Änderung begründen, beurteilt der Leser"
      },
      {
       "part": "effective_date",
@@ -4751,6 +5355,9 @@
    "excerpts": [],
    "reason": {
     "status": "documented",
+    "counts": {
+     "documented": 1
+    },
     "changes": [
      {
       "gid": "G4",
@@ -4767,7 +5374,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "nennt einen Grund («empfohlen»)",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4778,7 +5387,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true
+        "names_position": true,
+        "rule": "nennt einen Grund («beantragte»)",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4789,7 +5400,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "nennt einen Grund («beantragt»)",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4800,7 +5413,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4811,7 +5426,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "nennt einen Grund («da»)",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4822,7 +5439,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4833,7 +5452,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4844,7 +5465,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "nennt einen Grund («entschieden»)",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4855,7 +5478,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4866,7 +5491,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true
+        "names_position": true,
+        "rule": "nennt einen Grund («beantragt»)",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4877,7 +5504,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4888,7 +5517,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4899,7 +5530,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true
+        "names_position": true,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4910,7 +5543,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4921,7 +5556,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "nennt einen Grund («da»)",
+        "link": "named"
        },
        {
         "section": "2.5",
@@ -4932,18 +5569,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true
-       },
-       {
-        "section": "2.5",
-        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
-        "sid": "S22",
-        "page": 7,
-        "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
-        "edition": "2026-07-01",
-        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": true,
+        "rule": "vom Modell als Grund zugeordnet",
+        "link": "named"
        }
       ],
       "statements": [
@@ -4956,20 +5584,40 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": true
+        "names_position": true,
+        "rule": "beschreibt die Änderung",
+        "link": "named"
+       }
+      ],
+      "background": [],
+      "validity": [
+       {
+        "section": "2.5",
+        "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+        "sid": "S22",
+        "page": 7,
+        "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "sagt, ab wann die Änderung gilt",
+        "link": "named"
        }
       ],
       "linked_by": "named",
-      "detail": "der Abschnitt nennt die Position",
+      "matched": [],
+      "detail": "der Kommentar nennt einen Grund; der Abschnitt nennt die Position",
       "dropped": []
      }
-    ]
+    ],
+    "derivation": 2
    },
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01"
   },
   "6107.35": {
-   "comparison_key": "265aae144dc189fc4c045592018e15910839ce41a1553faeea48dd7eeb50f1fb",
+   "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
    "code": "6107.35",
    "item": {
     "requested": "6107.35",
@@ -5024,7 +5672,46 @@
      }
     ],
     "commentary": [],
-    "in_force": [],
+    "content": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p8/s4.1/1",
+      "page": 8,
+      "page_label": "Seite 8 von 8",
+      "section": "4.1",
+      "section_title": "Diverse Änderungen",
+      "match": "content",
+      "part": "sentence",
+      "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": [
+       "811.11"
+      ]
+     }
+    ],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p8/s4.1/1",
+      "page": 8,
+      "page_label": "Seite 8 von 8",
+      "section": "4.1",
+      "section_title": "Diverse Änderungen",
+      "match": "section",
+      "part": "sentence",
+      "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
     "notes": [],
     "coverage": [
      {
@@ -5049,8 +5736,8 @@
      },
      {
       "part": "reason",
-      "status": "found",
-      "detail": "Spalte Limitationen: entfernt «11.11)», eingefügt «811.11)» (vorher «…die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» nachher «…die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»): documented (Abschnitt 4.1, S. 8); der Abschnitt nennt die Position nicht; zugeordnet über den Inhalt der Änderung"
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Abschnitt 4.1 beschreibt die Änderung über ihren Inhalt («811.11»), ohne 6107.35 zu nennen; ob der Satz die Änderung begründet, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
      },
      {
       "part": "effective_date",
@@ -5059,18 +5746,18 @@
      },
      {
       "part": "in_force",
-      "status": "open",
-      "detail": "Inkrafttreten im Kommentar offen: Kein zugeordneter Abschnitt sagt, ab wann die Änderung von 6107.35 gilt; gültig ab 1. Juli 2026 nur laut Stichtag der Fassung und Titel des Dokuments. Betrifft die Fassung 2026-07-01."
+      "status": "to_check",
+      "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 4.1, der 6107.35 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
      },
      {
       "part": "pages",
-      "status": "not_applicable",
-      "detail": "kein Kommentartext zugeordnet"
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
      }
     ],
     "open_points": [
-     "Begründung offen: Kein Satz des Kommentars zur Fassung 1. Juli 2026 nennt 6107.35 mit Nummer oder Bezeichnung. Betrifft die Fassung 2026-07-01.",
-     "Inkrafttreten im Kommentar offen: Kein zugeordneter Abschnitt sagt, ab wann die Änderung von 6107.35 gilt; gültig ab 1. Juli 2026 nur laut Stichtag der Fassung und Titel des Dokuments. Betrifft die Fassung 2026-07-01."
+     "Begründung zu prüfen: Abschnitt 4.1 beschreibt die Änderung über ihren Inhalt («811.11»), ohne 6107.35 zu nennen; ob der Satz die Änderung begründet, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+     "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 4.1, der 6107.35 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
     ]
    },
    "anchors": [
@@ -5130,6 +5817,40 @@
     },
     {
      "position": "6107.35",
+     "claim": "commentary_content",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 8,
+     "mode": "text",
+     "find": [
+      "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+    },
+    {
+     "position": "6107.35",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 8,
+     "mode": "text",
+     "find": [
+      "Die Änderungen treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+    },
+    {
+     "position": "6107.35",
      "claim": "workbook",
      "role": "official_list",
      "edition": "2026-01-01",
@@ -5181,6 +5902,9 @@
    ],
    "reason": {
     "status": "documented",
+    "counts": {
+     "documented": 1
+    },
     "changes": [
      {
       "gid": "G22",
@@ -5197,7 +5921,9 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "nennt einen Grund («fehlte»)",
+        "link": "content"
        }
       ],
       "statements": [
@@ -5210,16 +5936,435 @@
         "edition": "2026-07-01",
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-        "names_position": false
+        "names_position": false,
+        "rule": "beschreibt die Änderung",
+        "link": "content"
        }
       ],
+      "background": [],
+      "validity": [],
       "linked_by": "content",
-      "detail": "der Abschnitt nennt die Position nicht; zugeordnet über den Inhalt der Änderung",
+      "matched": [
+       "811.11"
+      ],
+      "detail": "der Kommentar nennt einen Grund; der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung («811.11»); Zuordnung verworfen: Abschnitt 2.3: kein verknüpfter Satz enthält genug Wörter der Änderung (11.11, 811.11)",
       "dropped": [
-       "Zuordnung verworfen: Abschnitt 2.3: kein verknüpfter Satz enthält ein Wort der Änderung (11.11, 811.11)"
+       "Zuordnung verworfen: Abschnitt 2.3: kein verknüpfter Satz enthält genug Wörter der Änderung (11.11, 811.11)"
       ]
      }
+    ],
+    "derivation": 2
+   },
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01"
+  },
+  "1474.10": {
+   "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
+   "code": "1474.10",
+   "item": {
+    "requested": "1474.10",
+    "code": "1474.1",
+    "bag_code": "1474.10",
+    "status": "unchanged",
+    "designation": "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren",
+    "valid_from": "2026-07-01",
+    "changes": [],
+    "text_changes": [
+     {
+      "column": "Limitationen",
+      "from_cell": "I313",
+      "to_cell": "I313",
+      "from_text": null,
+      "to_text": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren."
+     },
+     {
+      "column": "Kumulierbarkeit",
+      "from_cell": "K313",
+      "to_cell": "K313",
+      "from_text": "Nicht kumulierbar mit 1525.00 und 1526.00",
+      "to_text": "Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00"
+     }
+    ],
+    "checks": [
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "78.3",
+      "expected": "78.3",
+      "page": 14,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=14",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "78.3",
+      "expected": "78.3",
+      "page": 380,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=380",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "78.3",
+      "expected": "78.3",
+      "page": 380,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=380",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "page": 3,
+      "page_label": "Seite 3 von 8",
+      "section": "2.1",
+      "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+      "match": "number",
+      "part": "sentence",
+      "text": "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p3/s2.1/3",
+      "page": 3,
+      "page_label": "Seite 3 von 8",
+      "section": "2.1",
+      "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+      "match": "number",
+      "part": "sentence",
+      "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p3/s2.1/3",
+      "page": 3,
+      "page_label": "Seite 3 von 8",
+      "section": "2.1",
+      "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Limitationen, Kumulierbarkeit"
+     },
+     {
+      "part": "commentary_values",
+      "status": "not_applicable",
+      "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.1 nennen 1474.10 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "to_check",
+      "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.1, der 1474.10 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": [
+     "Begründung zu prüfen: Sätze in Abschnitt 2.1 nennen 1474.10 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+     "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.1, der 1474.10 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
     ]
+   },
+   "anchors": [
+    {
+     "position": "1474.10",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 14,
+     "mode": "row",
+     "find": [
+      "1474.10",
+      "78.3"
+     ],
+     "status": "confirmed",
+     "stated": "78.3",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=14"
+    },
+    {
+     "position": "1474.10",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 380,
+     "mode": "row",
+     "find": [
+      "1474.10",
+      "78.3"
+     ],
+     "status": "confirmed",
+     "stated": "78.3",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=380"
+    },
+    {
+     "position": "1474.10",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 380,
+     "mode": "row",
+     "find": [
+      "1474.10",
+      "78.3"
+     ],
+     "status": "confirmed",
+     "stated": "78.3",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=380"
+    },
+    {
+     "position": "1474.10",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 3,
+     "mode": "text",
+     "find": [
+      "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+    },
+    {
+     "position": "1474.10",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 3,
+     "mode": "text",
+     "find": [
+      "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+    },
+    {
+     "position": "1474.10",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 3,
+     "mode": "text",
+     "find": [
+      "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+    },
+    {
+     "position": "1474.10",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+    },
+    {
+     "position": "1474.10",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+    }
+   ],
+   "records": [
+    {
+     "edition": "2026-01-01",
+     "version": 1,
+     "record_hash": "153d40190f84ba50e787517c9ee42c286719ecfb884e09b8d4b9207386af3ea9",
+     "tax_points": "78.3"
+    },
+    {
+     "edition": "2026-07-01",
+     "version": 2,
+     "record_hash": "26936e381bd82cc2ae47d56e69147243c7588da091008f827aea75fbe0127333",
+     "tax_points": "78.3"
+    }
+   ],
+   "excerpts": [
+    [
+     "",
+     "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren."
+    ],
+    [
+     "Nicht kumulierbar mit 1525.00 und 1526.00",
+     "Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00"
+    ]
+   ],
+   "reason": {
+    "status": "described",
+    "counts": {
+     "described": 2
+    },
+    "changes": [
+     {
+      "gid": "G21",
+      "kind": "text",
+      "label": "Spalte Kumulierbarkeit: entfernt «1525.00 und 1526.00», eingefügt «1525.00 1526.00 und 1779.00» (vorher «Nicht kumulierbar mit 1525.00 und 1526.00» nachher «Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00»)",
+      "status": "described",
+      "reasons": [],
+      "statements": [
+       {
+        "section": "2.1",
+        "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+        "sid": "S11",
+        "page": 3,
+        "text": "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": true,
+        "rule": "beschreibt die Änderung",
+        "link": "context"
+       }
+      ],
+      "background": [],
+      "validity": [],
+      "linked_by": "context",
+      "matched": [
+       "1779.00"
+      ],
+      "detail": "der Kommentar beschreibt die Änderung, nennt aber keinen Grund; der Satz nennt die Position, die geänderte Nummer steht im Satz davor («1779.00»)",
+      "dropped": []
+     },
+     {
+      "gid": "G24",
+      "kind": "text",
+      "label": "Spalte Limitationen: entfernt «», eingefügt «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren» (vorher «» nachher «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.»)",
+      "status": "described",
+      "reasons": [],
+      "statements": [
+       {
+        "section": "2.1",
+        "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+        "sid": "S12",
+        "page": 3,
+        "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": true,
+        "rule": "beschreibt die Änderung",
+        "link": "named"
+       }
+      ],
+      "background": [
+       {
+        "section": "2.1",
+        "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+        "sid": "S13",
+        "page": 3,
+        "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "Abschnitt einer anderen Position, nennt diese Änderung nicht",
+        "link": "named"
+       }
+      ],
+      "validity": [],
+      "linked_by": "named",
+      "matched": [],
+      "detail": "der Kommentar beschreibt die Änderung, nennt aber keinen Grund; der Abschnitt nennt die Position",
+      "dropped": []
+     }
+    ],
+    "derivation": 2
    },
    "from_edition": "2026-01-01",
    "to_edition": "2026-07-01"
@@ -5435,17 +6580,45 @@
    },
    "uncovered": [
     "6107.35"
-   ]
+   ],
+   "searches": {
+    "budget": 2,
+    "service": 1,
+    "model": 0,
+    "left": 1
+   }
   },
   "verification": {
-   "status": "consistent",
-   "withheld": [],
+   "status": "contradicted",
+   "withheld": [
+    {
+     "where": "claims",
+     "index": 0,
+     "text": "Es gibt keine Belege dafür, dass sich bei der Position 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp) etwas geändert hat. Die Passagen belegen keine Änderung dieser Position.",
+     "positions": [
+      "6107.35"
+     ],
+     "kind": "change",
+     "reason": "Der Brief belegt: 6107.35: Taxpunkte unverändert; Text der Spalte Limitationen geändert: «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» → «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»; Änderungsdokument S. 28."
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "text": "Die Passagen erwähnen keine Änderung der Texte oder Tarifpunkte für die Position 6107.35. Insbesondere wird keine Änderung der Spalte 'Limitationen' für diese Position dokumentiert.",
+     "positions": [
+      "6107.35"
+     ],
+     "kind": "change",
+     "reason": "Der Brief belegt: 6107.35: Taxpunkte unverändert; Text der Spalte Limitationen geändert: «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» → «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»; Änderungsdokument S. 28."
+    }
+   ],
    "checks": [
     {
      "position": "6107.35",
-     "official_change": "reported",
-     "commentary": "n/a",
-     "reason": "n/a"
+     "official_change": "not_reported",
+     "commentary": "not_cited",
+     "reason": "n/a",
+     "unrelated_citations": []
     }
    ]
   },

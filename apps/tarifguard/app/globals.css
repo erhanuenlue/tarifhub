@@ -61,6 +61,19 @@ body {
   margin-bottom: 8px;
 }
 
+/* Console layout variant of the same labelled AI surface, compact enough for one model assignment
+   in a list row (the Change Analyst's reason status). Layout only: the label text, its colours and
+   fonts stay the brand's own. */
+.ai-content.ai-content-compact {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.ai-content.ai-content-compact::before {
+  font-size: 9px;
+  margin-bottom: 2px;
+}
+
 /* Blocked / error surface (validation, review queue). */
 .blocked {
   background: #fef2f2;

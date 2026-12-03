@@ -11,7 +11,9 @@ import {
   CHECK_LABEL,
   HOW_LABEL,
   longDate,
+  searchesText,
   shownStatements,
+  unrelatedCitationsText,
 } from "@/lib/analyst";
 
 /**
@@ -22,10 +24,12 @@ import {
  * stated beside the question and the commentary passages the brief has checked, with a follow-up
  * search for a position no passage names. Before a statement is shown the service checks it
  * against the brief (a deterministic check, shown outside the AI surface): a negative statement
- * the verified evidence contradicts is withheld with its reason, never rewritten. Beside it the
- * panel shows everything the run did: the provider and model, how each passage came, each search
- * with what it found, each generation call with its tokens and cost, and the run ID that names
- * the same run in the run record and the trace. A cited passage opens at its page.
+ * the verified evidence contradicts is withheld with its reason, never rewritten, and stays visible
+ * as withheld. Beside it the panel shows everything the run did: the provider and model, who
+ * searched (the model's own searches and the service's follow-ups share one budget), how each
+ * passage came, each search with what it found, each generation call with its tokens and cost, and
+ * the run ID that names the same run in the run record and the trace. A cited passage opens at its
+ * page.
  */
 export function AgentPanel({
   positions,
@@ -146,6 +150,9 @@ export function AgentPanel({
             </span>
             <span className="chip-version" data-testid="agent-cost">USD {run.cost_usd.toFixed(6)}</span>
             <span className="chip-version">{(run.elapsed_ms / 1000).toFixed(1)} s</span>
+            <span className="chip-version" data-testid="agent-searches">
+              {searchesText(run)}
+            </span>
           </p>
           {run.outcome !== "answer" ? (
             <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-warning" data-testid="agent-outcome">
@@ -167,6 +174,11 @@ export function AgentPanel({
                     <span className="font-mono">{c.position}</span>: amtliche Änderung {CHECK_LABEL[c.official_change] ?? c.official_change}
                     {c.commentary !== "n/a" ? ` · Kommentar ${CHECK_LABEL[c.commentary] ?? c.commentary}` : ""}
                     {c.reason !== "n/a" ? ` · Begründung ${CHECK_LABEL[c.reason] ?? c.reason}` : ""}
+                    {unrelatedCitationsText(c) ? (
+                      <span className="block text-warning" data-testid="agent-unrelated-citations">
+                        {unrelatedCitationsText(c)}
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -261,9 +273,7 @@ export function AgentPanel({
                 </ul>
               </>
             ) : null}
-            <p className="mt-2 font-medium" data-testid="agent-searches">
-              Suchen des Agenten: {run.searches.length}
-            </p>
+            <p className="mt-2 font-medium">Suchen des Modells: {run.searches.length}</p>
             {run.evidence?.search ? (
               <p data-testid="agent-search-source">
                 Gesucht in:{" "}

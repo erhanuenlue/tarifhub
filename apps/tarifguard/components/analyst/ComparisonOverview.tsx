@@ -2,11 +2,18 @@
 
 import { useMemo, useState } from "react";
 
+import { AiContent } from "@/components/brand";
 import {
   type ComparisonView,
   CHANGE_KIND_LABELS,
+  changeCount,
+  isOutdated,
   longDate,
-  REASON_LABELS,
+  OUTDATED_NOTICE,
+  REASON_ORDER,
+  reasonBadgeText,
+  reasonLabel,
+  reasonTotals,
   STATUS_LABELS,
 } from "@/lib/analyst";
 
@@ -20,6 +27,10 @@ export const EXAMPLES = ["4700.00", "1368.00", "6107.35"];
  * read and with which result, which documents are in the search index and which are not (and why).
  * Then the positions, filterable by the reason status and the kind of change; a row opens the
  * position's brief.
+ *
+ * The reason statuses are the local model's assignments, checked in code: every place that shows
+ * one (each row, the totals, the filter) sits on the labelled AI surface, apart from the
+ * deterministic values (Erhan's decision of 2026-12-03).
  */
 export function ComparisonOverview({
   view,
@@ -60,17 +71,33 @@ export function ComparisonOverview({
         <span className="text-xs font-normal text-muted">aus Import {view.comparison.job_id}</span>
       </h2>
 
+      {isOutdated(view.comparison) ? (
+        <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-warning" role="status" data-testid="comparison-outdated">
+          {OUTDATED_NOTICE}
+        </p>
+      ) : null}
+
       <div className="grid gap-3 sm:grid-cols-3" data-testid="coverage-summary">
         <Card title="Betroffene Positionen" value={String(s.affected)}>
           {s.counts.changed} Wert geändert · {s.counts.added} neu · {s.counts.removed} gestrichen · {s.text_only} nur
           Text (Textvergleich {s.text_coverage === "complete" ? "vollständig" : s.text_coverage})
         </Card>
-        <Card title="Begründungen" value={String(s.reasons.documented ?? 0) + " belegt"}>
-          {Object.entries(REASON_LABELS)
-            .filter(([k]) => k !== "documented")
-            .map(([k, label]) => (s.reasons[k] ?? 0) + " " + label)
-            .join(" · ")}
-        </Card>
+        <div data-testid="reason-totals">
+          <AiContent className="h-full space-y-2 text-xs">
+            <p>Begründungen · KI-Zuordnung (lokales Modell), je Status</p>
+            <ul className="space-y-1">
+              {reasonTotals(s).map((t) => (
+                <li key={t.status} className="flex flex-col items-start gap-0.5" data-testid={"reason-total-" + t.status}>
+                  <ReasonBadge status={t.status} />
+                  <span>
+                    {t.positions === 1 ? "1 Position" : t.positions + " Positionen"}
+                    {t.changes === null ? "" : " · " + changeCount(t.changes)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </AiContent>
+        </div>
         <Card title="Kommentar gelesen" value={read.length - failed.length + " von " + s.reading.sections.length + " Abschnitten"}>
           lokales Modell {s.reading.model.replace("ollama/", "")}, {calls.toLocaleString("de-CH")} Tokens
           {failed.length ? ", nicht gelesen: " + failed.map((r) => r.section).join(", ") : ""}
@@ -129,17 +156,19 @@ export function ComparisonOverview({
             {code}
           </button>
         ))}
-        <label className="ml-auto space-y-1">
-          <span className="block text-xs text-muted">Begründung</span>
-          <select value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Filter Begründung" className="rounded-md border border-line bg-card px-2 py-1 text-navy">
-            <option value="all">alle</option>
-            {Object.entries(REASON_LABELS).map(([k, label]) => (
-              <option key={k} value={k}>
-                {label} ({view.positions.filter((p) => p.reason_status === k).length})
-              </option>
-            ))}
-          </select>
-        </label>
+        <AiContent className="ai-content-compact ml-auto">
+          <label className="block space-y-1">
+            <span className="block text-xs">Begründung (KI-Zuordnung)</span>
+            <select value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Filter Begründung" className="rounded-md border border-line bg-card px-2 py-1 text-body">
+              <option value="all">alle</option>
+              {REASON_ORDER.map((k) => (
+                <option key={k} value={k}>
+                  {reasonLabel(k)} ({view.positions.filter((p) => p.reason_status === k).length})
+                </option>
+              ))}
+            </select>
+          </label>
+        </AiContent>
         <label className="space-y-1">
           <span className="block text-xs text-muted">Änderung</span>
           <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Filter Änderung" className="rounded-md border border-line bg-card px-2 py-1 text-navy">
@@ -164,7 +193,7 @@ export function ComparisonOverview({
               <th className="py-1 pr-3">Position</th>
               <th className="py-1 pr-3">Bezeichnung</th>
               <th className="py-1 pr-3">Änderung</th>
-              <th className="py-1">Begründung</th>
+              <th className="w-60 py-1">Begründung (KI-Zuordnung)</th>
             </tr>
           </thead>
           <tbody>
@@ -182,7 +211,10 @@ export function ComparisonOverview({
                   {p.changes.length ? " · " + p.changes.map((c) => CHANGE_KIND_LABELS[c] ?? c).join(", ") : ""}
                 </td>
                 <td className="py-1.5">
-                  <ReasonBadge status={p.reason_status} />
+                  <AiContent className="ai-content-compact">
+                    <ReasonBadge status={p.reason_status} counts={p.reason_counts} />
+                    {changes(p.reason_counts) > 1 ? <span className="ml-1 text-xs">{changeCount(changes(p.reason_counts))}</span> : null}
+                  </AiContent>
                 </td>
               </tr>
             ))}
@@ -206,17 +238,28 @@ function Card({ title, value, children }: { title: string; value: string; childr
   );
 }
 
+/** A position's number of changes from its counts per status (none before 2026-12-03). */
+function changes(counts: Record<string, number> | undefined): number {
+  return Object.values(counts ?? {}).reduce((sum, n) => sum + n, 0);
+}
+
 export const REASON_TONES: Record<string, string> = {
   documented: "bg-success/10 text-success",
+  described: "bg-card text-body ring-1 ring-line",
   not_found: "bg-warning/10 text-warning",
   conflicting: "bg-error/10 text-error",
   error: "bg-error/10 text-error",
+  mixed: "bg-card text-body ring-1 ring-line",
 };
 
-export function ReasonBadge({ status }: { status: string }) {
+/**
+ * A reason status: the local model's assignment, checked in code (AI output). Render it only on
+ * the labelled AI surface (AiContent); a mixed position shows its counts.
+ */
+export function ReasonBadge({ status, counts }: { status: string; counts?: Record<string, number> }) {
   return (
     <span className={"inline-flex rounded-full px-2 py-0.5 text-xs font-medium " + (REASON_TONES[status] ?? "bg-bg text-muted")} data-testid="reason-badge">
-      {REASON_LABELS[status] ?? status}
+      {reasonBadgeText(status, counts)}
     </span>
   );
 }

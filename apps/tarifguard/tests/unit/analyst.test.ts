@@ -5,7 +5,31 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 
 import { GET, POST } from "@/app/api/analyst/[...path]/route";
-import { bffPath, longDate, parsePositions, quoteAnchor, shownStatements, stepSummary } from "@/lib/analyst";
+import {
+  type AgentEvidence,
+  bffPath,
+  changeCount,
+  CLAIM_LABELS,
+  countsText,
+  evidenceMatchLabel,
+  HOW_LABEL,
+  isOutdated,
+  linkLabel,
+  longDate,
+  OUTDATED_NOTICE,
+  parsePositions,
+  quoteAnchor,
+  REASON_ORDER,
+  reasonBadgeText,
+  reasonCounts,
+  reasonLabel,
+  reasonTotals,
+  roleQuotes,
+  searchesText,
+  shownStatements,
+  stepSummary,
+  unrelatedCitationsText,
+} from "@/lib/analyst";
 
 /**
  * The Change Analyst BFF (app/api/analyst) forwards a fixed set of read-only paths to
@@ -252,5 +276,130 @@ describe("analyst helpers", () => {
 
   it("maps an API path to the console's own proxy path", () => {
     expect(bffPath("/api/v1/sources/" + SHA + "/pages/25/image")).toBe("/api/analyst/sources/" + SHA + "/pages/25/image");
+  });
+});
+
+describe("the section reading's labels (Erhan's decision of 2026-12-03)", () => {
+  it("names every reason status in German, never as its raw value", () => {
+    expect(REASON_ORDER.map(reasonLabel)).toEqual([
+      "Grund genannt",
+      "beschrieben, Grund nicht genannt",
+      "nicht im Kommentar gefunden",
+      "widersprüchlich",
+      "nicht gelesen",
+      "gemischt",
+    ]);
+    expect(reasonLabel("a_status_added_later")).toBe("Status unbekannt");
+  });
+
+  it("says how a change is linked to the commentary, with the words of a content or context link", () => {
+    expect(linkLabel("named")).toBe("der Abschnitt nennt die Position");
+    expect(linkLabel("designation")).toBe("der Abschnitt nennt die Bezeichnung");
+    expect(linkLabel("content", ["811.11"])).toBe(
+      "der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung («811.11»)",
+    );
+    expect(linkLabel("context", ["1779.00"])).toBe(
+      "der Satz nennt die Position; die geänderte Nummer «1779.00» steht im Satz davor",
+    );
+    expect(linkLabel("content", [])).toBe("der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung");
+    expect(linkLabel("content")).toBe("der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung");
+    expect(linkLabel(null)).toBe("");
+    expect(linkLabel(undefined)).toBe("");
+  });
+
+  it("counts a position's changes per status for the panel header", () => {
+    expect(countsText({ described: 2 })).toBe("2 Änderungen: 2 beschrieben, Grund nicht genannt");
+    expect(countsText({ documented: 1 })).toBe("1 Änderung: 1 Grund genannt");
+    expect(countsText({ described: 1, documented: 1 })).toBe(
+      "2 Änderungen: 1 Grund genannt · 1 beschrieben, Grund nicht genannt",
+    );
+    expect(countsText({})).toBe("keine Änderung gruppiert");
+    expect(changeCount(1)).toBe("1 Änderung");
+    expect(changeCount(14)).toBe("14 Änderungen");
+  });
+
+  it("shows a mixed position by its counts", () => {
+    expect(reasonBadgeText("mixed", { documented: 1, described: 1 })).toBe("gemischt: 1 Grund genannt · 1 beschrieben");
+    expect(reasonBadgeText("mixed", undefined)).toBe("gemischt");
+    expect(reasonBadgeText("described", { described: 2 })).toBe("beschrieben, Grund nicht genannt");
+    expect(reasonBadgeText("not_found", {})).toBe("nicht im Kommentar gefunden");
+  });
+
+  it("reads a reading stored before the counts and the background and validity lists", () => {
+    const named = { gid: "G1", kind: "text", label: "Spalte X", status: "documented", reasons: [], statements: [], linked_by: "named" as const, detail: "" };
+    const open = { gid: "G2", kind: "text", label: "Spalte Y", status: "not_found", reasons: [], statements: [], linked_by: null, detail: "" };
+    expect(reasonCounts({ status: "mixed", changes: [named, open, open] })).toEqual({ documented: 1, not_found: 2 });
+    expect(reasonCounts({ status: "documented", counts: { documented: 2 }, changes: [named] })).toEqual({ documented: 2 });
+    expect(roleQuotes(named, "background")).toEqual([]);
+    expect(roleQuotes(named, "validity")).toEqual([]);
+    expect(roleQuotes(named, "reasons")).toEqual([]);
+  });
+
+  it("says how a sentence of the deterministic brief reaches the position", () => {
+    expect(evidenceMatchLabel({ match: "number" })).toBe("nennt die Position");
+    expect(evidenceMatchLabel({ match: "designation" })).toBe("nennt die Bezeichnung");
+    expect(evidenceMatchLabel({ match: "content", matched: ["811.11"] })).toBe(
+      "beschreibt die Änderung über ihren Inhalt («811.11»), nennt die Position nicht",
+    );
+    expect(evidenceMatchLabel({ match: "content" })).toBe("beschreibt die Änderung über ihren Inhalt, nennt die Position nicht");
+    expect(evidenceMatchLabel({ match: "section" })).toBe("");
+    expect(CLAIM_LABELS.commentary_content).toBe("BAG-Kommentar, Satz über den Inhalt der Änderung");
+  });
+
+  it("totals the positions and the changes per status for the overview", () => {
+    expect(
+      reasonTotals({
+        reasons: { documented: 160, described: 12, not_found: 1, mixed: 1 },
+        reasons_by_change: { documented: 172, described: 14, not_found: 1 },
+      }),
+    ).toEqual([
+      { status: "documented", positions: 160, changes: 172 },
+      { status: "described", positions: 12, changes: 14 },
+      { status: "not_found", positions: 1, changes: 1 },
+      { status: "conflicting", positions: 0, changes: 0 },
+      { status: "error", positions: 0, changes: 0 },
+      { status: "mixed", positions: 1, changes: null },
+    ]);
+    // a summary stored before the changes were counted: no number is made up
+    expect(reasonTotals({ reasons: { documented: 3 } }).map((t) => t.changes)).toEqual([null, null, null, null, null, null]);
+  });
+
+  it("marks a comparison built by an earlier derivation, and only that one", () => {
+    expect(isOutdated({ current: false })).toBe(true);
+    expect(isOutdated({ current: true })).toBe(false);
+    expect(isOutdated({})).toBe(false);
+    expect(OUTDATED_NOTICE).toBe(
+      "Vergleich aus einer früheren Auswertung: ein erneuter Import erstellt ihn mit den aktuellen Regeln " +
+        "(gespeicherte Lesungen werden wiederverwendet).",
+    );
+  });
+});
+
+describe("the agent run's labels", () => {
+  const evidence: AgentEvidence = {
+    mode: "brief",
+    question: "Was hat sich geändert?",
+    facts: "",
+    seeded: [],
+    follow_ups: [{ position: "6107.35", query: "6107.35", outcome: "passages", returned: [], added: [] }],
+    agent_search_rounds: 1,
+    uncovered: ["6107.35"],
+  };
+
+  it("says who searched: the model and the service share one budget", () => {
+    expect(searchesText({ searches: [], evidence: { ...evidence, searches: { budget: 2, service: 1, model: 0, left: 1 } } })).toBe(
+      "Suchen: Modell 0, Dienst 1 von 2",
+    );
+    // a run recorded before the count: the model's searches and the follow-ups, no budget made up
+    expect(searchesText({ searches: [], evidence })).toBe("Suchen: Modell 0, Dienst 1");
+    expect(HOW_LABEL.followup).toBe("Nachsuche des Dienstes");
+  });
+
+  it("names the citations of a claim about the validity that belong to other changes", () => {
+    expect(unrelatedCitationsText({ unrelated_citations: ["2026-07-01/p3/s2.1/2", "2026-07-01/p4/s2.4/4"] })).toBe(
+      "Zitate ohne Bezug zur Position: 2026-07-01/p3/s2.1/2, 2026-07-01/p4/s2.4/4",
+    );
+    expect(unrelatedCitationsText({ unrelated_citations: [] })).toBe("");
+    expect(unrelatedCitationsText({})).toBe(""); // a run checked before the list existed
   });
 });

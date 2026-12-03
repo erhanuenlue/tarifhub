@@ -10,8 +10,9 @@ import { createServer } from "node:http";
 
 const PORT = Number(process.env.MOCK_ANALYST_PORT) || 8798;
 const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json", import.meta.url), "utf8"));
-// The edition import (ADR-035): a job, a comparison and three position briefs captured from a real
-// import of July 2026. The mock starts with January only; POST /imports runs a job that answers
+// The edition import (ADR-035): a job, a comparison and four position briefs (4700.00, 1368.00,
+// 6107.35, 1474.10) from a real import of July 2026, replayed through the current code (the
+// fixture's _provenance). The mock starts with January only; POST /imports runs a job that answers
 // "running" once and is done on the next poll.
 const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.json", import.meta.url), "utf8"));
 const state = { imported: false, polls: 0 };
