@@ -534,3 +534,85 @@ def test_a_denied_term_near_a_mention_verb_is_no_denied_mention_of_the_position(
     }
     result = pe.verify(answer, [AUFTRAGSTAXE], RECORDS, [S25_5, S24_1])
     assert (result["status"], result["withheld"]) == ("consistent", [])
+
+
+# Run ca-20261202T215758Z-a8f4735f (local model, 2 December 2026), its answer verbatim: claims 0
+# and 1 deny the official text change of 6107.35, which the January and July records show. The
+# check passed both as consistent and counted the second as reporting the change (review S1).
+A8F4735F = {
+    "status": "insufficient_evidence",
+    "claims": [
+        {
+            "text": "Es gibt keine Belege dafür, dass sich bei der Position 6107.35 (Chromosomale "
+            "Microarray-Analyse, konstitutioneller Karyotyp) etwas geändert hat. Die Passagen "
+            "belegen keine Änderung dieser Position.",
+            "citations": [],
+        },
+        {
+            "text": "Die Passagen erwähnen keine Änderung der Texte oder Tarifpunkte für die "
+            "Position 6107.35. Insbesondere wird keine Änderung der Spalte 'Limitationen' für "
+            "diese Position dokumentiert.",
+            "citations": [],
+        },
+        {
+            "text": "Die Passagen belegen keine Verbindung zwischen der Position 6107.35 und den "
+            "Änderungen des Runden Tisches zur Kostendämpfung oder der Aktualisierung des "
+            "Handbuchs zur AL, die ab dem 1. Juli 2026 in Kraft treten.",
+            "citations": [],
+        },
+        {
+            "text": "Die Passagen erwähnen eine Änderung der Referenzierung in Positionen zur "
+            "konstitutionellen genetischen Analyse, aber nur im Zusammenhang mit "
+            "Hochdurchsatz-Sequenzierung und nicht mit Position 6107.35.",
+            "citations": [],
+        },
+    ],
+    "missing_evidence": [
+        "Eine Passage, die die Position 6107.35 explizit nennt und eine Änderung darin beschreibt.",
+        "Eine Passage, die den Text der Spalte 'Limitationen' für die Position 6107.35 vor und "
+        "nach dem 1. Juli 2026 vergleicht.",
+        "Eine Passage, die den Zusammenhang zwischen der Position 6107.35 und den Empfehlungen des "
+        "Runden Tisches zur Kostendämpfung oder der Aktualisierung des Handbuchs zur AL erklärt.",
+        "Eine Passage, die den Gültigkeitszeitraum der Änderungen für die Position 6107.35 "
+        "bestätigt oder widerspricht.",
+        "Eine Passage, die offene Prüfpunkte für die Position 6107.35 dokumentiert.",
+    ],
+}
+
+
+def test_the_saved_denials_of_6107_35_s_official_text_change_are_withheld():
+    supplied = [S24_1, S26_1, S23_2, S41_1, S25_1]
+    result = pe.verify(A8F4735F, [MICROARRAY], RECORDS, supplied, EXCERPTS)
+    withheld = {(w["where"], w["index"]): w["kind"] for w in result["withheld"]}
+    assert withheld == {("claims", 0): "change", ("claims", 1): "change"}
+    assert result["checks"][0]["official_change"] == "not_reported"
+
+
+def test_a_denial_does_not_count_as_reporting_the_official_change():
+    answer = {
+        "status": "partial",
+        "claims": [
+            {
+                "text": "Für 6107.35 wurde die Spalte Limitationen nicht geändert.",
+                "citations": [],
+            }
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [MICROARRAY], RECORDS, [S41_1], EXCERPTS)
+    assert [w["index"] for w in result["withheld"]] == [0]
+    assert result["checks"][0]["official_change"] == "not_reported"
+
+
+def test_an_open_point_about_how_the_change_came_about_stays():
+    # run ca-20261202T220815Z-c168bc83, verbatim: a true open point, not a denied change
+    answer = {
+        "status": "partial",
+        "claims": [],
+        "missing_evidence": [
+            "Keine Passage enthält eine Bestätigung, dass die Änderung in der Position 6107.35 im "
+            "Rahmen der Aktualisierung des Handbuchs zur AL erfolgt ist."
+        ],
+    }
+    result = pe.verify(answer, [MICROARRAY], RECORDS, [S41_1], EXCERPTS)
+    assert result["withheld"] == []

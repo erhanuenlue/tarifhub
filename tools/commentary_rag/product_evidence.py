@@ -429,6 +429,55 @@ def _sentences(text: str) -> list[str]:
 
 
 TARIFF = ("tarif", "taxpunkt")
+# Words that make a denied change about more than the tariff ("keine Änderung der Texte oder
+# Tarifpunkte"): such a denial is checked against the text changes too.
+TEXTUAL = (
+    "text",
+    "spalte",
+    "wortlaut",
+    "formulierung",
+    "limitation",
+    "bemerkung",
+    "kumulierbar",
+    "verweis",
+)
+# A demonstrative that points back to the position the claim named before ("Die Passagen belegen
+# keine Änderung dieser Position."): a denied change in such a sentence concerns that position.
+ANAPHORA = re.compile(
+    r"\b(?:diese[rsnm]?|derselben|dieselbe)\s+Position\b", re.IGNORECASE
+)
+CHANGE_STEMS = CUES[0][1]
+CHANGE_VERBS = ("geändert", "verändert", "angepasst", "ändert", "änderte")
+
+
+def denies_change(words: list[str]) -> bool:
+    """A sentence denies a change: a negation just before a change word ("keine Änderung",
+    "nicht geändert"), or a negated statement whose "dass" clause holds one ("Es gibt keine Belege
+    dafür, dass sich ... etwas geändert hat")."""
+    if _negated(words, CHANGE_STEMS, 3, 0):
+        return True
+    for n, word in enumerate(words):
+        if word not in NEGATIONS or (n + 1 < len(words) and words[n + 1] in QUESTIONS):
+            continue
+        rest = words[n + 1 :]
+        if "dass" in rest:
+            # only a change verb denies the change itself; a change noun ("dass die Änderung im
+            # Rahmen des Handbuchs erfolgt ist") is a property of the change, an open point
+            clause = rest[rest.index("dass") + 1 :]
+            if any(w.startswith(CHANGE_VERBS) for w in clause):
+                return True
+    return False
+
+
+def _textual(words: list[str], positions: Sequence[Mapping]) -> bool:
+    columns = {
+        c["column"].casefold()[:10]
+        for p in positions
+        for c in p.get("text_changes") or []
+    }
+    return any(
+        w.startswith(TEXTUAL) or any(w.startswith(c) for c in columns) for w in words
+    )
 
 
 def _contradiction(  # noqa: PLR0913 - the evidence by keyword
@@ -523,10 +572,16 @@ def _denied(
     positions that sentence names (or the statement's, when it names none). A sentence is judged
     by the first kind of denial it holds (change before relationship, reason, validity and
     mention): "nennen kein Inkrafttreten" denies a date, not that the position is named."""
-    for sentence in _sentences(text):
+    sentences = _sentences(text)
+    for at, sentence in enumerate(sentences):
         words = _words(sentence)
         for kind, stems, before, after in CUES:
-            if not _negated(words, stems, before, after):
+            negated = (
+                denies_change(words)
+                if kind == "change"
+                else _negated(words, stems, before, after)
+            )
+            if not negated:
                 continue
             # a relationship is denied between every position the statement names ("diese
             # Position ... mit 4700.00 oder 1368.00"); any other denial concerns the positions its
@@ -545,10 +600,16 @@ def _denied(
                 ]
             else:
                 scoped = [p for p in named if names(sentence, p)]
+                if not scoped and kind == "change" and ANAPHORA.search(sentence):
+                    # "dieser Position": the position the claim named before this sentence
+                    before_text = " ".join(sentences[:at])
+                    scoped = [p for p in named if names(before_text, p)]
             if not scoped:
                 break
-            tariff = kind == "change" and any(
-                w.startswith(TARIFF) or w == "tp" for w in words
+            tariff = (
+                kind == "change"
+                and any(w.startswith(TARIFF) or w == "tp" for w in words)
+                and not _textual(words, scoped)
             )
             why = _contradiction(
                 kind, scoped, supplied, records, excerpts=excerpts, tariff=tariff
@@ -645,8 +706,27 @@ def verify(
     return {
         "status": "contradicted" if withheld else "consistent",
         "withheld": withheld,
-        "checks": [_checks(p, statements, records, supplied) for p in positions],
+        "checks": [
+            _checks(
+                p,
+                statements,
+                records,
+                supplied,
+                frozenset((w["where"], w["index"]) for w in withheld),
+            )
+            for p in positions
+        ],
     }
+
+
+def _affirming(claims: list[tuple[str, list]]) -> list[str]:
+    """The sentences of the claims that do not deny a change: a denial never reports one."""
+    return [
+        sentence
+        for text, _ in claims
+        for sentence in _sentences(text)
+        if not denies_change(_words(sentence))
+    ]
 
 
 def _checks(
@@ -654,24 +734,33 @@ def _checks(
     statements: list,
     records: Mapping[str, Mapping],
     supplied: Sequence[str],
+    withheld: frozenset = frozenset(),
 ) -> dict:
     claims = [
         (text, citations)
-        for where, _, text, citations in statements
+        for where, index, text, citations in statements
         if where == "claims" and names(text, position)
     ]
+    shown = [
+        (text, citations)
+        for where, index, text, citations in statements
+        if where == "claims"
+        and names(text, position)
+        and (where, index) not in withheld
+    ]
+    affirming = _affirming(shown)
     steps = _steps(position)
     if steps:
         official = (
             "reported"
-            if any(all(_has(t, a) and _has(t, b) for a, b in steps) for t, _ in claims)
+            if any(all(_has(t, a) and _has(t, b) for a, b in steps) for t in affirming)
             else "not_reported"
         )
     elif position.get("text_changes"):
         columns = [c["column"].casefold()[:10] for c in position["text_changes"]]
         official = (
             "reported"
-            if any(any(col in t.casefold() for col in columns) for t, _ in claims)
+            if any(any(col in t.casefold() for col in columns) for t in affirming)
             else "not_reported"
         )
     else:
