@@ -29,3 +29,5 @@ It writes nothing to the repository (no bytecode cache either), the database or 
 - (-) `corpus.build_corpus` gains an optional `editions` filter (default: every edition, as before), so that the brief reads only the commentaries of its span.
 - (-) A page link depends on the PDF viewer honouring `#page=`. The brief checks the local bytes against the manifest, not the BAG server.
 - (-) A fresh answer under fixed top 10 or the agent still needs a paid `run_question.py run`; the brief only shows a recorded one.
+
+*2026-12-03: by Erhan's decision of that day, a sentence that carries a position's text change by the words of its edit (two words and three in ten of a long edit's, or one inserted word with a digit such as "811.11") is linked although it names no position. Such sentences stand in a list of their own (`content`), never among the sentences naming the position; the reason of such a position is "to check", with the section and the words. July 2026: section 4.1 carries the MedBG correction of 6107.35 and its 24 sister positions. The brief still quotes and does not decide (ADR-035 records the roles the section reading gives).*

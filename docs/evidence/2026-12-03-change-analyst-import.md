@@ -4,7 +4,7 @@ Record of the second milestone of the product implementation (Erhan's mandate of
 standalone installation starts with the January 2026 edition, one browser action imports the approved July
 2026 edition, and everything after it runs by itself ([ADR-035](../adr/035-edition-import-section-reading.md),
 proposed). Captured on 2026-12-02 between 22:32 and 23:15 MEZ from the working tree of branch
-`feat/change-analyst` on top of `d2dfece` (draft PR #87), before the commit that records it. Every model call
+`feat/change-analyst` (draft PR #87), before the commit that records it. (A branch commit cited here until 2026-12-03 was removed: only squash-merge commits are cited.) Every model call
 ran on the local model in the installation (Qwen3-4B in Ollama, CPU only, USD 0); no paid API was called.
 
 **What this shows and what it does not.** The import, the comparison, the passage index, the 174 persisted
@@ -143,3 +143,60 @@ remains a known limitation.
 - After this run the Docker VM was raised from 8 to 16 GB (Erhan's decision of 2026-12-02); the measurements
   above are on 8 GB.
 - One edition pair, one model. The 2027 material stays sealed; nothing of it was read.
+
+## Corrections of 3 December 2026, from the saved records
+
+The review of 2026-12-03 compared this page with the run records it cites. The measurements below stay as
+they were taken; these sentences of the page were wrong or said too little:
+
+- **Section 4.1 and the run before the seed fix.** The run `ca-20261202T215758Z-a8f4735f` *did* receive
+  section 4.1: its record lists `2026-07-01/p8/s4.1/1` as the fourth passage of the fresh top 5. The seed
+  fix moved it to the first place and labelled it as the brief's evidence. One run before and one after,
+  of the same question, do not show that the fix removed the cause. That run's answer denied the official
+  change of 6107.35 twice; the check passed it as consistent and counted it as "amtliche Änderung genannt".
+  Since 2026-12-03 such a denial is withheld and never counts as reporting the change.
+- **Searches.** In both runs the model searched not at all: it used 0 of the 1 search left to it. The one
+  search for "6107.35" was the service's follow-up, one of the two searches of the loop, and found nothing.
+  Since 2026-12-03 the trace and the run record name who searched.
+- **"172 of 174 documented"** is the local model's reading, checked in code, counted per position: 22 of 24
+  change groups from 10 section readings, 149 of the 172 positions hanging on two groups (124 and 25). In
+  38 position-changes the only "reason" was a sentence that also stated the change, and in 9 a validity
+  sentence counted as a reason. It is neither correctness nor citation support.
+- **"45/45"** measured where the 45 distinct quoted sentences stand: each was found on the page it names,
+  through the API's own matching. It did not measure whether a sentence gives the reason, and a quote with
+  1777.00 in place of 1474.10 was found too (rejected since 2026-12-03).
+- **"26/26"** were 25 cell comparisons and one cell that does not exist (1779.00 in January), counted as
+  passed; the notebook now reports them apart.
+- **1474.10.** The dropped link was a sentence that states the change ("Sie ist auch nicht mit der Position
+  1474.10 ... kumulierbar.", the "Sie" of the sentence before being 1779.00), not its reason.
+
+## The repair of 3 December 2026
+
+Erhan decided on 2026-12-03 what a reason is and how 6107.35's section 4.1 counts
+([ADR-035, amendment](../adr/035-edition-import-section-reading.md)). The code now tells the change described,
+its direct rationale, background and validity apart, links by designation, by the words of a text edit and
+by immediate context, keeps the deterministic brief apart from the reading, repairs a failed reading on
+retry, gives every selected position its own start evidence, names who searched and rejects a quote with a
+swapped number.
+
+**Offline replay, not a measurement.** The July 2026 import was replayed offline through the new code: the
+real originals, the passage index with the local e5 model, and for the section reading the links the local
+model gave on 2 December (no model call). Result: 160 positions documented, 12 described (the commentary
+describes the change and gives no reason), 1 mixed (6500.56: one change documented, one described), 1 not
+found (1762.00); per change 172, 14 and 1; per group 18, 5 and 1 of 24. Section 2.4 was not read again for
+4700.00: a re-import of the installation reads it with the local model (one section; the others come from
+the cache) before 4700.00's reason panel can show 2.4. Until then 2.4 appears in the deterministic brief,
+linked by the designation "Auftragstaxe".
+
+| Position | Official change (records) | What the commentary says (replay) |
+|---|---|---|
+| 6107.35 | Limitationen SR 11.11 → SR 811.11 | 4.1 p. 8 carries the correction by content («811.11»): it describes the change and gives its reason ("fehlte ... die Ziffer 8"); the brief shows the same sentence |
+| 1474.10 | Kumulierbarkeit adds 1779.00; Limitationen adds the PlGF restriction | both changes described, no reason given (2.1 S11 in the context of S10, S12) |
+| 4700.00 | 21.6 → 16.6 TP | direct rationale 2.5 S8 (Round Table) and S16 (EDI decision); 11 sentences on the newborn screening as background; S22 validity; 2.4 in the brief by designation |
+
+What checked this: unit tests on real sentences of the July commentary, an API test that the ad-hoc brief
+and a persisted comparison show the same section 4.1 sentence, a retry test with a failing and then a working
+stand-in model, the replay of every saved agent answer through the new answer check (25 answers; only the
+false denial of 6107.35 changes), every one of the 183 distinct quoted texts of the stored briefs and reasons
+found on its real page under the stricter matching, and the mocked browser journey on a fixture built from
+the replay. The live installation was not imported again on that day.

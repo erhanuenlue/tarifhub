@@ -34,3 +34,5 @@ The CAS AI Engineering project (Zwischenbericht 1, goal Z7, use case UC1) promis
 - (-) The marked region is found by words: a sheet line by the position number and the printed values, a quote by its words in order. A page whose text layer differs from the quote is shown with a "not fully found" notice.
 - (-) The standalone image installs the locked `ai` extra; on Linux x86_64 that torch wheel brings CUDA libraries. The installation is measured on Linux ARM64 (Docker on the M1).
 - (-) The console's other screens need the serving API, which the standalone installation does not run.
+
+*2026-12-03: Erhan approved the narrow write action of [ADR-035](035-edition-import-section-reading.md): the API starts the existing deterministic import of an approved, hash-pinned edition (`POST /api/v1/imports`), so it is no longer read-only in that one respect; tariff values still change only through the manifest import and the freeze. Since that day the agent's run record and trace say whether the model or the service searched (`evidence.searches`, span attribute `tarifhub.search.initiator`), and an answer that denies a verified official change is withheld.*

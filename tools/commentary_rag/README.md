@@ -865,9 +865,26 @@ and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../doc
 5. each section of the new commentary read by the local model (`section_reader.py`): numbered
    sentences, footnotes moved to their marker's section, positions grouped by identical change, the
    model answering with sentence numbers only, cached by model, prompt version, section text and groups;
-6. every proposed link grounded in code and one reason status per change (documented, not found,
-   conflicting, processing error), stored with each position's brief in the schema `analyst`
-   (`analyst_store.py`).
+6. every proposed link grounded in code and the roles of its sentences assigned by rule, stored with each
+   position's brief in the schema `analyst` (`analyst_store.py`), apart from the deterministic brief.
+
+Since 2026-12-03 (Erhan's decisions of that day, ADR-035): a change's sentences are told apart as the
+change described (statement), its direct rationale, background and validity date; a restatement alone is
+no rationale, and one sentence may hold two roles when its wording supports both (section 4.1's MedBG
+sentence). Each change has one status (documented: a direct rationale; described: the commentary
+describes it without a reason; not found; conflicting; processing error), each position its counts
+(mixed when its changes differ). Links: a section naming the position's number, its designation (2.4
+names 4700.00 "Auftragstaxe"), the words of a text edit (two words and three in ten of a long edit's, or
+one inserted word with a digit such as "811.11": section 4.1 carries 6107.35's correction without naming
+it), or, for an edit of position numbers, the sentence naming the position with an edited number in it or
+the sentence before (1474.10's "Sie ist auch nicht ... kumulierbar"). In a section whose heading names
+another position (2.5 for 1368.00), only a sentence naming the change with a rationale cue is its
+rationale. The same content rule fills the deterministic brief's `content` list (`change_brief.py`),
+so the ad-hoc brief and a persisted comparison show the same sentence. `edition_import.BRIEF_VERSION`
+2 marks the derivation: a re-import builds the current one, reusing every cached reading whose prompt and
+offered groups are unchanged (for July 2026, only section 2.4 is read again). A retry after a failed
+reading replaces the incomplete comparison; a complete one is never written twice. The agent's run
+record counts the model's and the service's searches apart (`evidence.searches`).
 
 | Route | Answer |
 |---|---|

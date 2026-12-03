@@ -20,4 +20,6 @@ We limit the TarifGuard console demo to three interactions: master-detail (searc
 
 *2026-12-02: [ADR-030](030-change-analyst-api.md) adds one surface to this scope by Erhan's implementation mandate of that day, and Erhan accepted this scoped extension the same day: the read-only Change Analyst page `/change-analyst` over the Change Analyst API, with no write path to tariff data and no login; its brief calls no model, and its one AI output (a fresh answer of the bounded agent, ADR-026) sits on the labelled AI surface.*
 
+*2026-12-03: Erhan approved one write action on that page ([ADR-035](035-edition-import-section-reading.md)): a button starts the existing deterministic manifest import of an approved edition whose originals the manifest pins by SHA-256. It writes tariff data only through that import (new immutable versions, the freeze line untouched); no model touches a value, and the commentary reading it triggers is labelled AI output. The review form stays the only path that changes a record.*
+
 *Lineage: refines the console portion of [legacy ADR-005](legacy/005-tarifguard-merge-and-mcp.md), scopes the L3 layer of [legacy ADR-006](legacy/006-four-layer-product.md).*
