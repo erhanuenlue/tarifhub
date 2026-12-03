@@ -14,6 +14,7 @@ import {
   searchesText,
   shownStatements,
   unrelatedCitationsText,
+  verificationText,
 } from "@/lib/analyst";
 
 /**
@@ -164,9 +165,7 @@ export function AgentPanel({
           {run.verification && run.verification.status !== "not_checked" ? (
             <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs" data-testid="agent-verification">
               <p className={run.verification.status === "consistent" ? "text-success" : "font-medium text-warning"}>
-                {run.verification.status === "consistent"
-                  ? "Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen."
-                  : `Gegen den Brief geprüft: ${run.verification.withheld.length} Aussage(n) zurückgehalten, weil die verifizierten Belege ihnen widersprechen.`}
+                {verificationText(run.verification)}
               </p>
               <ul className="space-y-0.5">
                 {run.verification.checks.map((c) => (

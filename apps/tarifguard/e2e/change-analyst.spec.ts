@@ -244,6 +244,38 @@ test("6107.35: the official text change, the sentence that carries it by content
   await expect(page.getByTestId("agent-search-source")).toContainText("Passagen-Index");
 });
 
+test("4700.00: a claimed effective date is checked against the brief's edition (synthetic answer)", async ({ page }) => {
+  // January to July 2026: the brief applies the change of 4700.00 from the July edition. The answer
+  // is hand-written (tests/fixtures/analyst-dates.json); its check is the service's own.
+  const comparison = await openComparison(page);
+  await comparison.getByLabel("Position suchen").fill("4700.00");
+  await comparison.getByTestId("row-4700.00").click();
+  await page.getByTestId("agent-start").click();
+  await expect(page.getByTestId("agent-run-id")).toHaveText("Lauf synthetisch-4700.00");
+  await expect(page.getByTestId("agent-verification")).toContainText(
+    "Gegen den Brief geprüft: 2 Aussage(n) zurückgehalten, weil die verifizierten Belege ihnen widersprechen.",
+  );
+  const withheld = page.getByTestId("agent-withheld").getByRole("listitem");
+  await expect(withheld).toHaveCount(2);
+  await expect(withheld.nth(0).locator(".line-through")).toHaveText(
+    "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Januar 2026.",
+  );
+  await expect(withheld.nth(0)).toContainText(
+    "Grund: Laut Brief gilt die Änderung von 4700.00 ab 1. Juli 2026 (Stichtag der amtlichen Fassung); die Aussage nennt 1. Januar 2026.",
+  );
+  await expect(withheld.nth(1).locator(".line-through")).toHaveText(
+    "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
+  );
+  await expect(withheld.nth(1)).toContainText(
+    "Grund: Die zitierten Passagen gehören zu anderen Änderungen; keine belegt, ab wann die Änderung von 4700.00 gilt.",
+  );
+  // the supported date stays shown, on the labelled AI surface
+  const claims = page.getByTestId("agent-claim");
+  await expect(claims).toHaveCount(1);
+  await expect(claims.first()).toContainText("Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.");
+  await expectAiLabelled(claims, 1);
+});
+
 test("1474.10: two changes described without a reason, one linked by the sentence before", async ({ page }) => {
   const comparison = await openComparison(page);
   await comparison.getByLabel("Position suchen").fill("1474.10");

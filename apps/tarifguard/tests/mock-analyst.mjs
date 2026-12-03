@@ -15,6 +15,10 @@ const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json",
 // fixture's _provenance). The mock starts with January only; POST /imports runs a job that answers
 // "running" once and is done on the next poll.
 const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.json", import.meta.url), "utf8"));
+// A synthetic answer for 4700.00 in the comparison: hand-written claims with effective dates, no
+// model call, whose verification is the service's own check (tools/commentary_rag/
+// test_answer_check.py builds this file with product_evidence.verify and fails when it differs).
+const DATES = JSON.parse(readFileSync(new URL("./fixtures/analyst-dates.json", import.meta.url), "utf8"));
 const state = { imports: 0, polls: 0 };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
@@ -58,8 +62,13 @@ createServer((req, res) => {
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {
-      const comparison = JSON.parse(body || "{}").comparison;
-      setTimeout(() => send(res, 200, comparison ? IMPORT.agent : FIXTURE.agent), 400); // captured once
+      const request = JSON.parse(body || "{}");
+      const answer = !request.comparison
+        ? FIXTURE.agent // captured once
+        : (request.positions ?? []).includes("4700.00")
+          ? DATES.comparison
+          : IMPORT.agent;
+      setTimeout(() => send(res, 200, answer), 400);
     });
     return;
   }

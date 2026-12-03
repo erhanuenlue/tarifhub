@@ -19,7 +19,10 @@ The database step imports the editions of the start manifest (``--start-manifest
 TARIFHUB_ANALYST_START_MANIFEST; the full manifest when unset): the standalone installation starts
 with the first edition only (``data/manifests/bag-al-start.json``) and the later one is imported
 from the browser (edition_import.py, ADR-035), whose job calls ``--import-only`` with the full
-manifest. The originals of every edition are fetched here, so the API never needs the network.
+manifest and, as ``--edition``, the editions the frozen holdout permits. An ``--import-only`` run
+reads only editions the frozen holdout permits (holdout.py): those named with ``--edition`` (a
+locked one refuses the run), or every permitted edition of the manifest when none is named. The
+originals of every edition are fetched here, so the API never needs the network.
 When TARIFHUB_ANALYST_PG_PASSWORD_FILE is set, a random password for the installation's PostgreSQL
 is written there once (the database and the API read it from that file; it is never printed).
 
@@ -41,12 +44,13 @@ import sys
 import tempfile
 import time
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import holdout
 from tarifhub_ingest.adapters._http import open_no_redirect
 from tarifhub_ingest.cli import _edition_summary
 from tarifhub_ingest.ingestion import manifest as manifest_io
@@ -156,8 +160,27 @@ def originals(manifest: Path, *, offline: bool) -> list[dict]:
     return done
 
 
-def database(manifest: Path) -> list[dict]:
-    """Step 2: the editions in the SQLite database named by TARIFHUB_DB_URL."""
+def _import_editions(manifest: Path, named: list[date] | None) -> list[date]:
+    """The editions an --import-only run reads: those named with --edition (every edition the
+    manifest lists when none is), less those the frozen holdout locks (holdout.py). A named
+    edition the lock covers refuses the run before anything is read."""
+    split_lock = holdout.lock()
+    if named:
+        locked = [why for d in named if (why := split_lock.why(d.isoformat())) is not None]
+        if locked:
+            raise ProvisionError("; ".join(locked))
+        return named
+    parsed, _ = manifest_io._load(manifest)
+    return [
+        e.effective_date
+        for e in parsed.editions
+        if split_lock.reason(e.effective_date.isoformat()) is None
+    ]
+
+
+def database(manifest: Path, editions: list[date] | None = None) -> list[dict]:
+    """Step 2: the editions in the SQLite database named by TARIFHUB_DB_URL (only ``editions``
+    when given: the documents of the others are not read)."""
     os.environ.pop(
         "ANTHROPIC_API_KEY", None
     )  # the deterministic import only, no AI step
@@ -174,7 +197,7 @@ def database(manifest: Path) -> list[dict]:
     conn = db.connect()
     try:
         db.init_schema(conn)
-        report = import_manifest(manifest, conn, db)
+        report = import_manifest(manifest, conn, db, editions=editions)
     finally:
         conn.close()
     return [_edition_summary(outcome) for outcome in report.editions]
@@ -254,6 +277,14 @@ def main(argv: list[str] | None = None) -> int:
         help="only import the editions of --manifest into the database and print what was done",
     )
     parser.add_argument(
+        "--edition",
+        dest="editions",
+        action="append",
+        type=date.fromisoformat,
+        help="with --import-only: import only this edition (repeatable); the documents of the "
+        "others are not read, and an edition the frozen holdout locks is refused",
+    )
+    parser.add_argument(
         "--offline",
         action="store_true",
         help="open no connection; fail on anything missing",
@@ -266,11 +297,19 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     args = parser.parse_args(argv)
+    if args.editions and not args.import_only:
+        parser.error("--edition needs --import-only")
     started = time.perf_counter()
     if args.import_only:
         try:
-            imported = database(args.manifest)
-        except (manifest_io.ManifestError, OSError, ValueError) as exc:
+            imported = database(args.manifest, _import_editions(args.manifest, args.editions))
+        except (
+            ProvisionError,
+            holdout.HoldoutError,
+            manifest_io.ManifestError,
+            OSError,
+            ValueError,
+        ) as exc:
             print(f"import failed: {exc}", file=sys.stderr)
             return EXIT_FAILED
         summary = {

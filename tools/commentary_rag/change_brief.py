@@ -39,6 +39,7 @@ sys.dont_write_bytecode = True  # imports below leave no __pycache__ in the repo
 
 import change_evidence  # noqa: E402 - after the bytecode switch
 import corpus  # noqa: E402 - after the bytecode switch
+import holdout  # noqa: E402 - after the bytecode switch
 import run_question  # noqa: E402 - after the bytecode switch
 from tarifhub_ingest.cli import _missing_table_error  # noqa: E402 - after the bytecode switch
 from tarifhub_ingest.config import get_settings  # noqa: E402 - after the bytecode switch
@@ -105,6 +106,11 @@ class BriefInputError(ValueError):
 
 class BriefRefused(RuntimeError):
     """A source the brief needs cannot be used as it is (exit 3)."""
+
+
+class BriefLocked(BriefRefused):
+    """The selection reaches an edition the frozen holdout locks (holdout.py): refused before any
+    document is read (exit 3)."""
 
 
 def stored_code(position: str) -> str:
@@ -1275,6 +1281,9 @@ def build(
     ``retrieve=False`` leaves out the ranking of the brief's question and the recorded answers:
     the edition import builds the brief of every changed position at once, whose question would
     be too long to rank (the agent ranks its own question when it runs).
+
+    A span that reaches an edition the frozen holdout locks (either end, or an edition listed
+    between them) is refused with BriefLocked before any document is opened.
     """
 
     for position in positions:
@@ -1289,6 +1298,11 @@ def build(
         raise BriefInputError(f"edition {', '.join(missing)} is not listed in the manifest")
     if start >= end:
         raise BriefInputError(f"the earlier edition comes first: {start} is not before {end}")
+    locked = holdout.lock().refusal(
+        [d.isoformat() for d in listed], start.isoformat(), end.isoformat()
+    )
+    if locked is not None:
+        raise BriefLocked(locked)
     span = [d for d in listed if start <= d <= end]
     stored = _stored(manifest, start, end, set(span))
     comparison = stored.comparison
@@ -1868,7 +1882,7 @@ def main(argv: list[str] | None = None) -> int:
     except BriefInputError as exc:
         print(f"invalid input: {exc}", file=sys.stderr)
         return EXIT_INPUT
-    except BriefRefused as exc:
+    except (BriefRefused, holdout.HoldoutError) as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return EXIT_REFUSED
     text = (

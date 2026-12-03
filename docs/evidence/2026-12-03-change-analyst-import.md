@@ -200,3 +200,58 @@ stand-in model, the replay of every saved agent answer through the new answer ch
 false denial of 6107.35 changes), every one of the 183 distinct quoted texts of the stored briefs and reasons
 found on its real page under the stricter matching, and the mocked browser journey on a fixture built from
 the replay. The live installation was not imported again on that day.
+
+## The answer check and the reserved material, 3 December 2026
+
+Three defects of the review of 3 December, repaired in one batch and checked by **offline regressions
+only**: no live import, no model call, no training, no deployment, no paid inference. Every regression was
+run red on the code before the batch (the head of draft PR #87 before it) for its intended reason, then green.
+
+**The reserved evaluation material.** An ad-hoc agent run built the brief and then loaded, verified and
+embedded every commentary of the manifest; only the final ranking was limited to the selected editions.
+The same reach existed in the import (the child imported the whole manifest), the source routes, the
+comparisons and jobs stored earlier, and a manual `--import-only`. Since this batch `holdout.py` is the
+product's one reader of the frozen split: an edition that holds a test family, or that the sealed 2027 slot
+covers, is locked as a whole, decided on the manifest's edition dates before any document is opened, and an
+unreadable split stops the request. A selection reaching a locked edition is refused (409 "Fassung
+gesperrt") before the brief, the corpus, the embedder or a provider is touched; an allowed run loads and
+searches only permitted editions, cold and warm (the warm corpus is keyed on the split's SHA-256). Proof is
+synthetic only (`test_holdout.py`, 32 tests, 31 red before the batch, the one green there a guard): a mixed
+manifest of allowed editions, an edition holding a synthetic test family and a sealed 2027 edition, whose
+documents carry a sentinel word; an audit hook records every open of a protected file in the API process and
+in the import's child, with the July folder watched as its positive control; the stand-in embedder, the
+stand-in model, the run records, the store and the database are searched for the sentinel. The real split
+was read only through `holdout.lock()`, as metadata.
+
+**Tax-point steps.** A run of stated steps now belongs to the group of positions named last before it: in
+order when the group has as many positions as the run has steps ("4700.00 und 1368.00 ... beziehungsweise
+..."), for each of them when one step is stated for several ("beide"), all to one position when it is named
+alone. A number followed by "TP" is an amount, never a position (`1620.00 TP` no longer switched the check
+off); a position the brief does not cover never exempts a selected one; an added or removed position has no
+step to or from an absent value (the check raised an error on 1779.00 before); a true denial of 6107.35's tax
+points beside a true step of 4700.00 stays; a step whose position the wording leaves open is withheld as not
+checkable; across three editions each edition's own step counts (the April and the July step of the
+synthetic three-edition brief). Positive controls that stay shown: the correctly paired two-position sentence,
+its "beziehungsweise" form, and the shapes of correct answers the agent gave on 2 December (a heading naming
+both positions, an unselected pair before the step, one clause per position).
+
+**Effective dates.** A date the claim gives as the date from which the change applies ("gilt ab", "tritt per
+... in Kraft", "seit", "zum") must be the date from which the brief's official edition applies that change
+(the edition of the stated step, else the later edition); decision, publication and edition dates, the end
+of a time limit and dates before the earlier compared edition are not read as its date. In the January to
+July comparison a claim dating 4700.00's change to 1 January is withheld though its citation names the
+position; 1 July 2026 with a passage of that change stays; 1 July 2026 resting only on another change's
+passage is withheld as before. Where the brief names no such date (a removed position) the date is withheld
+as not checkable, and the console's headline counts such statements apart from those the evidence
+contradicts. The browser test runs on a synthetic answer whose verification is the service's own
+(`tests/fixtures/analyst-dates.json`, rebuilt and compared by `test_answer_check.py`).
+
+**Regression on saved answers.** The 25 saved agent answers of 2 and 3 December, replayed offline through
+the check before and after the batch (the position items completed from the console fixture): no
+difference. Intermediate versions of the new rules withheld correct answers (a heading naming both positions;
+"der seit 1. Juli 2025 geltende Tarif"); the final rules keep them.
+
+**Tests (JUnit).** Commentary pilot 1548 passed, 0 failed, 0 skipped; ingestion 346, 0 failed, 4 skipped
+(Postgres legs without a disposable database, one Linux-only test); console Vitest 80 passed, Playwright 9
+passed and 1 skipped (the screenshot capture). The measurements of Z4 and Z5 and every earlier measurement on
+this page are unchanged.

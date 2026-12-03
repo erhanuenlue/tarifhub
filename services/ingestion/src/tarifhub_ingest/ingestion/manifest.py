@@ -20,7 +20,7 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -251,13 +251,14 @@ class _PreparedEdition:
         )
 
 
-def import_manifest(
+def import_manifest(  # noqa: PLR0913 - the manifest and its connection, then keyword-only knobs
     manifest_path: str | Path,
     conn,
     db: Database,
     *,
     settings: Settings | None = None,
     embedder: Embedder | None = None,
+    editions: Collection[date] | None = None,
 ) -> ManifestImportReport:
     """Import the manifest's AL editions oldest first, as one transaction on ``conn``.
 
@@ -268,12 +269,19 @@ def import_manifest(
     failure rolls the whole batch back, tariff rows and audit events alike. Should the
     rollback itself fail, the connection is closed, which discards the batch too. ``conn``
     must hold no uncommitted writes of the caller's: they would share that fate.
+
+    ``editions``, when given, imports only those effective dates: the manifest is narrowed
+    before anything is read, so the documents of the other editions are neither opened nor
+    hashed (the undated supporting documents are still verified). A selected date the
+    manifest does not list, or an empty selection, refuses the batch before any write.
     """
 
     batch = _BatchConnection(conn)
     repo, audit = TariffRepository(batch, db), AuditLogger(batch, db)
     try:
-        report = _import(Path(manifest_path), repo, audit, settings=settings, embedder=embedder)
+        report = _import(
+            Path(manifest_path), repo, audit, settings=settings, embedder=embedder, editions=editions
+        )
         conn.commit()
     except BaseException as exc:
         try:
@@ -305,17 +313,20 @@ class _BatchConnection:
         """Deferred: the batch commits once, after the whole import succeeded."""
 
 
-def _import(
+def _import(  # noqa: PLR0913 - import_manifest's arguments, passed on
     manifest_path: Path,
     repo: TariffRepository,
     audit: AuditLogger,
     *,
     settings: Settings | None,
     embedder: Embedder | None,
+    editions: Collection[date] | None = None,
 ) -> ManifestImportReport:
     """Check, plan and import the batch through ``repo`` and ``audit`` (no commit here)."""
 
     manifest, root = _load(manifest_path)
+    if editions is not None:
+        manifest = _selected(manifest, editions)
     prepared = _prepare_all(manifest, root)
     plans = _plan(prepared, _eal_history(repo))
 
@@ -348,6 +359,22 @@ def _refuse_if(problems: Iterable[str]) -> None:
     found = tuple(problems)
     if found:
         raise ManifestError(found)
+
+
+def _selected(manifest: Manifest, editions: Collection[date]) -> Manifest:
+    """The manifest narrowed to ``editions`` before anything is read; a selected date the
+    manifest does not list, or an empty selection, refuses the batch."""
+
+    wanted = set(editions)
+    if not wanted:
+        _refuse_if(["no edition selected"])
+    listed = {e.effective_date for e in manifest.editions}
+    _refuse_if(
+        f"edition {d.isoformat()} is selected but not listed in the manifest"
+        for d in sorted(wanted - listed)
+    )
+    kept = tuple(e for e in manifest.editions if e.effective_date in wanted)
+    return manifest.model_copy(update={"editions": kept})
 
 
 def _load(manifest_path: Path) -> tuple[Manifest, Path]:

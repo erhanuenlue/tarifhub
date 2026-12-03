@@ -33,7 +33,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from contextlib import nullcontext
 from dataclasses import asdict
 from datetime import date
@@ -41,6 +41,7 @@ from pathlib import Path
 
 import change_brief
 import corpus
+import holdout
 import product_index
 import section_reader
 from analyst_store import Store
@@ -88,11 +89,16 @@ def _records(db_url: str) -> int:
     return sum(stored_editions(db_url).values())
 
 
-def import_tariffs(manifest: Path) -> dict:
+def import_tariffs(manifest: Path, editions: Collection[str] | None = None) -> dict:
     """Step 1 in a child process: the manifest import with no API key and the stub embedder,
-    so no AI step can run on the value path. Returns its summary per edition."""
+    so no AI step can run on the value path. ``editions`` (ISO dates), when given, are the only
+    editions read and imported (run passes those the frozen holdout permits); an empty selection
+    fails instead of falling back to the whole manifest. Returns its summary per edition."""
+    if editions is not None and not editions:
+        raise ImportFailed("Manifest-Import: keine Fassung zugelassen")
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
     env["TARIFHUB_EMBEDDINGS"] = "stub"
+    selected = [arg for day in sorted(editions or ()) for arg in ("--edition", day)]
     done = subprocess.run(
         [
             sys.executable,
@@ -100,6 +106,7 @@ def import_tariffs(manifest: Path) -> dict:
             "--import-only",
             "--manifest",
             str(manifest),
+            *selected,
         ],
         capture_output=True,
         text=True,
@@ -200,6 +207,9 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
     ``index`` is the product passage index, ``reader`` the model call of section_reader,
     ``payloads`` turns a built brief into one JSON payload per position (the API's anchors,
     frozen records and excerpts), and ``e5_lock`` guards the e5 tokenizer shared with the API.
+    The frozen holdout (holdout.py) is read first: a locked edition fails the job, only the
+    permitted editions are read, imported and indexed, and a comparison whose span reaches a
+    locked edition (one stored before the lock) fails before any of its documents is read.
     """
     lock = e5_lock if e5_lock is not None else nullcontext()
     steps = [{"step": k, "label": label, "status": "pending"} for k, label in STEPS]
@@ -218,9 +228,15 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
 
     current = "tariffs"
     try:
+        split_lock = holdout.lock()  # before any document is opened
+        locked = split_lock.why(edition.isoformat())
+        if locked is not None:
+            raise ImportFailed(f"Fassung gesperrt: {locked}")
+        parsed, _ = manifest_io._load(manifest)
+        listed = [e.effective_date.isoformat() for e in parsed.editions]
         started = time.perf_counter()
         step("tariffs", "running")
-        tariffs = import_tariffs(manifest)
+        tariffs = import_tariffs(manifest, editions=split_lock.permitted(listed))
         stored = stored_editions(db_url)
         dates = sorted(date.fromisoformat(d) for d in stored)
         if edition not in dates:
@@ -244,6 +260,9 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         current = "comparison"
         started = time.perf_counter()
         step("comparison", "running")
+        locked = split_lock.refusal(listed, start.isoformat(), edition.isoformat())
+        if locked is not None:  # it would start at, or pass, an edition stored before the lock
+            raise ImportFailed(f"Fassung gesperrt: {locked}")
         db = Database.from_url(db_url)
         conn = db.connect(read_only=True)
         try:
@@ -277,7 +296,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         step("index", "running")
         with lock:
             indexed = product_index.ingest(
-                index, manifest, [d.isoformat() for d in dates]
+                index, manifest, list(split_lock.permitted(d.isoformat() for d in dates))
             )
         revision = indexed["report"]["revision"]
         step(

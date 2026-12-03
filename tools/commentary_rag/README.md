@@ -868,6 +868,11 @@ and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../doc
 6. every proposed link grounded in code and the roles of its sentences assigned by rule, stored with each
    position's brief in the schema `analyst` (`analyst_store.py`), apart from the deterministic brief.
 
+Since 2026-12-03 every step reads only the editions the frozen holdout permits (`holdout.py`): an edition
+that holds a test family of `split/split.json`, or lies in the sealed 2027 slot, is refused before any of its
+documents is opened, the child import gets the permitted editions by name, and the agent's corpus holds only
+permitted editions.
+
 Since 2026-12-03 (Erhan's decisions of that day, ADR-035): a change's sentences are told apart as the
 change described (statement), its direct rationale, background and validity date; a restatement alone is
 no rationale, and one sentence may hold two roles when its wording supports both (section 4.1's MedBG

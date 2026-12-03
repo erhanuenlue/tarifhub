@@ -101,8 +101,18 @@ STEPS = (
     re.compile(rf"({NUMBER})\s*(?:TP\s*)?(?:→|->)\s*({NUMBER})"),
 )
 CODE = ev.CODE  # one position-number pattern for the reader, the brief and this check
-# where one statement of a step ends and the next begins (a decimal comma has no space after it)
-STEP_BOUNDARY = re.compile(r";\s*|,\s+|\s+(?:und|sowie)\s+")
+# where one statement of a step ends and the next begins: after a stated step at a comma (a
+# decimal comma has no space after it), "und" or "sowie"; always at a semicolon or a sentence end
+STEP_BOUNDARY = re.compile(r",\s+|\s+(?:und|sowie)\s+")
+# a sentence end is not the period of a day ("per 1. Juli 2026")
+HARD_BOUNDARY = re.compile(r";\s*|(?<!\b\d\.)(?<!\b\d\d\.)(?<=[.!?])\s+(?=[A-ZÄÖÜ«(])")
+# what may stand between two positions named together ("die Positionen 4700.00 und 1368.00",
+# "4700.00 (Auftragstaxe) bzw. 1368.00")
+JOINED = re.compile(
+    r"(?:[\s,()]|\b(?:und|sowie|oder|bzw|beziehungsweise|der|die|den|des|pos|position|positionen)"
+    r"\b\.?)*",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -138,69 +148,148 @@ def names(text: str, position: Mapping) -> bool:
     )
 
 
-def _mentions(text: str, positions: Sequence[Mapping]) -> list[tuple[int, Mapping]]:
-    """Where the text names each position: by number, or by a short designation (as names())."""
+def _mentions(
+    text: str, positions: Sequence[Mapping]
+) -> list[tuple[int, int, Mapping]]:
+    """Where the text names each position (start, end): by number, or by a short designation
+    (as names()). Offsets point into the text itself, also where casefolding changes its length
+    ("ß")."""
+    folded, origin = "", []
+    for i, ch in enumerate(text):
+        folded += ch.casefold()
+        origin += [i] * len(ch.casefold())
+    origin.append(len(text))
     found = []
     for p in positions:
         number = rf"(?<![\d.]){re.escape(p['bag_code'])}(?![\d])"
-        found += [(m.start(), p) for m in re.finditer(number, text)]
-        designation = (p.get("designation") or "").strip()
+        found += [(m.start(), m.end(), p) for m in re.finditer(number, text)]
+        designation = (p.get("designation") or "").strip().casefold()
         if 6 <= len(designation) <= SHORT_DESIGNATION:
-            start = text.casefold().find(designation.casefold())
+            start = folded.find(designation)
             while start >= 0:
-                found.append((start, p))
-                start = text.casefold().find(designation.casefold(), start + 1)
+                found.append((origin[start], origin[start + len(designation)], p))
+                start = folded.find(designation, start + 1)
     return found
+
+
+# a number followed by its unit is an amount, never a position number ("1620.00 TP")
+AMOUNT = re.compile(rf"{NUMBER}\s*(?:TP|Taxpunkten?)\b")
+# words of a designation that say nothing about which position is meant
+_COMMON = frozenset({"position", "positionen", "taxpunkte", "taxpunkten", "tarif"})
+
+
+def _subjects(text: str, positions: Sequence[Mapping]) -> list[tuple[int, int, Mapping]]:
+    """Every position the text names (start, end, position): a selected one by number or short
+    designation, any other position number as a position of its own (it has no record here). A
+    number inside an amount or a stated step is no position."""
+    amounts = [m.span() for m in AMOUNT.finditer(text)]
+    amounts += [m.span() for rule in STEPS for m in rule.finditer(text)]
+
+    def inside(at: int) -> bool:
+        return any(a <= at < b for a, b in amounts)
+
+    selected = {p["bag_code"] for p in positions}
+    found = [m for m in _mentions(text, positions) if not inside(m[0])]
+    found += [
+        (m.start(), m.end(), {"bag_code": m.group(0)})
+        for m in CODE.finditer(text)
+        if m.group(0) not in selected and not inside(m.start())
+    ]
+    return sorted(found, key=lambda m: m[:2])
+
+
+def _designated(text: str, positions: Sequence[Mapping]) -> list[Mapping]:
+    """The one selected position a word of whose designation the text uses (six letters or more,
+    also inflected: "des Screenings"); none when no or several positions match."""
+
+    def words(s: str) -> set[str]:
+        return set(re.findall(r"[^\W\d_]{6,}", s.casefold())) - _COMMON
+
+    used = words(text)
+    found = [
+        p
+        for p in positions
+        if any(u.startswith(w) for u in used for w in words(p.get("designation") or ""))
+    ]
+    return found if len(found) == 1 else []
 
 
 def _paired_steps(
     text: str, positions: Sequence[Mapping]
-) -> list[tuple[tuple[str, str], list[Mapping]]]:
-    """Each tax-point step the text states, with the positions it is checked against.
+) -> tuple[list[tuple[tuple[str, str], Mapping]], bool]:
+    """Each tax-point step the text states with the one position it is asserted for, and whether
+    the wording leaves the position of a step open (then that step is not checkable).
 
-    The text is cut into statements where a step was stated and a boundary follows (";", ", ",
-    "und", "sowie"); a list of positions before its steps stays one statement ("4700.00 und
-    1368.00 ändern sich von ... beziehungsweise von ..."). In a statement with as many positions
-    as steps they pair in order; otherwise a step belongs to the position named last before it
-    (or first after it). A statement that names no selected position ("das
-    Neugeborenen-Screening") is checked against all of them.
+    Positions named together ("die Positionen 4700.00 und 1368.00") form a group; steps stated one
+    after the other form a run, which a comma, "und" or "sowie" after a step ends. A run belongs to
+    the group named last before it, within its sentence part (a semicolon or a sentence end
+    closes one). As many positions as steps pair in order (also "... beziehungsweise ..."); one
+    step holds for each position of its group ("beide"); one position takes every step. A run
+    whose group already took an earlier run (or that has none before it) takes the one selected
+    position whose designation word its own words use, else that group, else the group named
+    right after it, else the one position the whole text names. Anything else leaves it open.
     """
-    events = sorted(
-        [(at, 0, p) for at, p in _mentions(text, positions)]
-        + [
-            (m.start(), 1, (m.group(1), m.group(2)))
-            for rule in STEPS
-            for m in rule.finditer(text)
-        ]
-        + [(m.start(), 2, None) for m in STEP_BOUNDARY.finditer(text)],
-        key=lambda e: (e[0], e[1]),
-    )
-    statements: list[list[tuple[int, object]]] = [[]]
-    for _, kind, value in events:
-        if kind == 2:
-            if any(k == 1 for k, _ in statements[-1]):
-                statements.append([])
-            continue
-        last = statements[-1]
-        if kind == 0 and last and last[-1][0] == 0 and last[-1][1] is value:
-            continue  # the same position named twice in a row ("4700.00 Auftragstaxe")
-        last.append((kind, value))
-    paired = []
-    for statement in statements:
-        named = [v for k, v in statement if k == 0]
-        steps = [v for k, v in statement if k == 1]
-        if not named:
-            paired += [(step, list(positions)) for step in steps]
-        elif len(named) == len(steps):
-            paired += [(step, [p]) for step, p in zip(steps, named)]
+    hard = [m.end() for m in HARD_BOUNDARY.finditer(text)]
+
+    def part(at: int) -> int:
+        return sum(1 for h in hard if h <= at)
+
+    groups: list[list] = []  # [start, end, positions, part]
+    for start, end, p in _subjects(text, positions):
+        last = groups[-1] if groups else None
+        if last and last[3] == part(start) and JOINED.fullmatch(text[last[1] : max(start, last[1])]):
+            last[1] = max(last[1], end)
+            if all(q["bag_code"] != p["bag_code"] for q in last[2]):
+                last[2].append(p)
         else:
-            for n, (kind, value) in enumerate(statement):
-                if kind != 1:
-                    continue
-                before = [v for k, v in statement[:n] if k == 0]
-                after = [v for k, v in statement[n + 1 :] if k == 0]
-                paired.append((value, [before[-1] if before else after[0]]))
-    return paired
+            groups.append([start, end, [p], part(start)])
+    soft = [m.start() for m in STEP_BOUNDARY.finditer(text)]
+    runs: list[list] = []  # [start, end, steps, part]
+    for m in sorted((m for rule in STEPS for m in rule.finditer(text)), key=lambda m: m.start()):
+        last = runs[-1] if runs else None
+        if (
+            last
+            and last[3] == part(m.start())
+            and not any(last[1] <= g[0] < m.start() for g in groups)
+            and not any(last[1] <= s < m.start() for s in soft)
+        ):
+            last[1] = m.end()
+            last[2].append((m.group(1), m.group(2)))
+        else:
+            runs.append([m.start(), m.end(), [(m.group(1), m.group(2))], part(m.start())])
+    everyone = list({p["bag_code"]: p for g in groups for p in g[2]}.values())
+    paired: list[tuple[tuple[str, str], Mapping]] = []
+    left_open = False
+    for n, (start, _, steps, where) in enumerate(runs):
+        before = [g for g in groups if g[3] == where and g[1] <= start]
+        after = [
+            g
+            for g in groups
+            if g[3] == where
+            and g[0] >= start
+            and all(r[0] > g[0] for r in runs[n + 1 :] if r[3] == where)
+        ]
+        own = before and not any(r[0] >= before[-1][1] for r in runs[:n])
+        if own:
+            named = before[-1][2]
+        else:
+            since = max([r[1] for r in runs[:n] if r[3] == where] + [0])
+            named = (
+                _designated(text[since : runs[n][1]], positions)
+                or (before[-1][2] if before else [])
+                or (after[0][2] if after else [])
+                or (everyone if len(everyone) == 1 else [])
+            )
+        if len(named) == len(steps):
+            paired += list(zip(steps, named, strict=True))
+        elif len(steps) == 1:
+            paired += [(steps[0], p) for p in named]
+        elif len(named) == 1:
+            paired += [(step, named[0]) for step in steps]
+        else:
+            left_open = True
+        left_open = left_open or not named
+    return paired, left_open
 
 
 def _numbered(text: str, position: Mapping) -> bool:
@@ -215,6 +304,46 @@ def _steps(position: Mapping) -> list[tuple[str, str]]:
         for c in position.get("changes") or []
         if c.get("field") == "tax_points"
     ]
+
+
+_EXPECTED_STEP = re.compile(rf"^\s*({NUMBER})\s*->\s*({NUMBER})\s*$")
+
+
+def _edition_steps(position: Mapping) -> list[tuple[str, str, str | None]]:
+    """The position's tax-point steps with the edition that applies each: every edition's own
+    step the brief compares with that edition's amendment (an edition between the two compared
+    ones included), and the whole change between them (from the later edition)."""
+    found = [
+        (m[1], m[2], c.get("edition"))
+        for c in position.get("checks") or []
+        if c.get("source") == "official_amendment"
+        and (m := _EXPECTED_STEP.match(str(c.get("expected") or "")))
+    ]
+    editions = _change_editions(position)
+    last = position.get("valid_from") or (editions[-1] if editions else None)
+    return found + [(a, b, last) for a, b in _steps(position)]
+
+
+def _change_editions(position: Mapping) -> list[str]:
+    """The editions from which the brief applies the position's change: each edition whose
+    amendment the brief checks for it, and the later edition's effective date (none for a removed
+    position the later edition no longer lists)."""
+    found = {
+        c.get("edition")
+        for c in position.get("checks") or []
+        if c.get("source") == "official_amendment" and c.get("edition")
+    }
+    if position.get("valid_from"):
+        found.add(position["valid_from"])
+    return sorted(found)
+
+
+def _has_step(position: Mapping, a: str, b: str) -> bool:
+    """The brief has the step a → b for the position (an absent value matches no number)."""
+    stated = (_decimal(a), _decimal(b))
+    return None not in stated and any(
+        stated == (_decimal(x), _decimal(y)) for x, y, _ in _edition_steps(position)
+    )
 
 
 def _has(text: str, value: str) -> bool:
@@ -394,7 +523,10 @@ def _coverage(position: Mapping, part: str) -> str | None:
 
 
 def _summary(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
-    parts = [f"Taxpunkte {a} → {b}" for a, b in _steps(position)]
+    parts = [
+        f"Taxpunkte {a if a is not None else 'neu'} → {b if b is not None else 'entfällt'}"
+        for a, b in _steps(position)
+    ]
     if not parts and position.get("status") == "unchanged":
         parts.append("Taxpunkte unverändert")
     for change in position.get("changes") or []:
@@ -519,7 +651,9 @@ def _negated(words: list[str], stems: tuple[str, ...], before: int, after: int) 
     return False
 
 
-def _decimal(value: str) -> Decimal | None:
+def _decimal(value: str | None) -> Decimal | None:
+    if value is None:
+        return None
     try:
         return Decimal(value.replace(",", ".")).normalize()
     except InvalidOperation:
@@ -711,6 +845,11 @@ def _denied(
                 ]
             else:
                 scoped = [p for p in named if names(sentence, p)]
+                if kind == "change":
+                    # a denial concerns the positions its own clause names, not those of the next
+                    # clause ("... 6107.35 wurden nicht geändert; Position 4700.00 sinkt ...")
+                    own = [p for p in scoped if any(names(c, p) for c in denying)]
+                    scoped = own or scoped
                 if not scoped and kind == "change" and ANAPHORA.search(sentence):
                     # "dieser Position": the position the claim named before this sentence
                     before_text = " ".join(sentences[:at])
@@ -733,18 +872,21 @@ def _denied(
     return None
 
 
-def verify(
+def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
     answer: Mapping | None,
     positions: Sequence[Mapping],
     records: Mapping[str, Mapping],
     supplied: Sequence[str],
     excerpts: Mapping[str, Sequence] | None = None,
+    *,
+    earlier: str | None = None,
 ) -> dict:
     """Check an answer against the brief before it is shown: which statements to withhold and
-    why, and per position how the official change, the commentary and an open reason came out."""
+    why, and per position how the official change, the commentary and an open reason came out.
+    ``earlier`` is the earlier compared edition (ISO date): a date before it is about the state
+    before the change ("der seit 1. Juli 2025 geltende Tarif") and is not checked as its date."""
     if not answer:
         return {"status": "not_checked", "withheld": [], "checks": []}
-    selected = {p["bag_code"] for p in positions}
     statements = [
         ("claims", n, c.get("text", ""), list(c.get("citations") or []))
         for n, c in enumerate(answer.get("claims") or [])
@@ -760,32 +902,8 @@ def verify(
             continue
         words = _words(text)
         found = _denied(text, named, supplied, records, excerpts)
-        if (
-            found is None
-            and where == "claims"
-            and any(_numbered(text, p) for p in named)
-        ):
-            others = set(CODE.findall(text)) - selected
-            # every stated step is checked against its own position (_paired_steps)
-            wrong = [
-                f"{a} → {b}"
-                for (a, b), own in _paired_steps(text, positions)
-                if (_decimal(a), _decimal(b))
-                not in {(_decimal(x), _decimal(y)) for p in own for x, y in _steps(p)}
-            ]
-            if wrong and not others:
-                found = (
-                    "value",
-                    "Der Brief hat diesen Taxpunkt-Schritt nicht: "
-                    + ", ".join(wrong)
-                    + "; belegt sind "
-                    + "; ".join(
-                        f"{p['bag_code']}: {_summary(p, excerpts or {})}"
-                        for p in positions
-                        if _steps(p)
-                    )
-                    + ".",
-                )
+        if found is None and where == "claims":
+            found = _step_check(text, positions, excerpts)
         if found is None and where == "claims" and citations:
             for p in named:
                 open_reason = _coverage(p, "reason") == "open"
@@ -804,11 +922,13 @@ def verify(
                         "die zitierten Passagen nennen die Position nicht.",
                     )
                     break
+        if found is None and where == "claims":
+            found = _date_check(text, named, positions, earlier)
         if (
             found is None
             and where == "claims"
             and citations
-            and VALIDITY_CLAIM.search(text)
+            and (VALIDITY_CLAIM.search(text) or _effective_dates(text))
         ):
             # UC3: a date claim resting only on passages of other changes has no support
             for p in named:
@@ -844,6 +964,162 @@ def verify(
             for p in positions
         ],
     }
+
+
+def _step_check(
+    text: str, positions: Sequence[Mapping], excerpts: Mapping[str, Sequence] | None
+) -> tuple[str, str] | None:
+    """A stated tax-point step the official record of its own position lacks, or a step whose
+    position the wording leaves open (not checkable). A position the brief does not cover is
+    not checked here, and never exempts a selected one."""
+    selected = {p["bag_code"] for p in positions}
+    paired, left_open = _paired_steps(text, positions)
+    wrong = [
+        f"{a} → {b} ({p['bag_code']})"
+        for (a, b), p in paired
+        if p["bag_code"] in selected and not _has_step(p, a, b)
+    ]
+    if wrong:
+        return (
+            "value",
+            "Der Brief hat diesen Taxpunkt-Schritt nicht: "
+            + ", ".join(wrong)
+            + "; belegt sind "
+            + "; ".join(
+                f"{p['bag_code']}: {_summary(p, excerpts or {})}"
+                for p in positions
+                if _steps(p)
+            )
+            + ".",
+        )
+    if left_open:
+        return (
+            "uncheckable",
+            "Die Aussage lässt offen, zu welcher Position der Taxpunkt-Schritt gehört; er ist "
+            "nicht geprüft.",
+        )
+    return None
+
+
+MONTHS = (
+    "januar",
+    "februar",
+    "märz",
+    "april",
+    "mai",
+    "juni",
+    "juli",
+    "august",
+    "september",
+    "oktober",
+    "november",
+    "dezember",
+)
+_MONTH = "|".join(MONTHS)
+DATE = re.compile(
+    rf"\b(?:(\d{{1,2}})\.\s*({_MONTH})\s+(\d{{4}})|(\d{{1,2}})\.(\d{{1,2}})\.(\d{{4}})"
+    rf"|(\d{{4}})-(\d{{2}})-(\d{{2}})|({_MONTH})\s+(\d{{4}}))\b",
+    re.IGNORECASE,
+)
+# a date the claim gives as the decision, publication or edition date, or as the end of a time
+# limit, is no effective date ("am 3. März 2026 beschlossen", "AS vom 20. März 2026", "Fassung vom
+# 1. Januar 2026", "bis 30. Juni 2028")
+_NOT_EFFECTIVE_BEFORE = re.compile(
+    r"(?:\b(?:beschlossen|beschluss|publiziert|veröffentlicht|erlassen|verabschiedet)\w*"
+    r"|\bfassung|\bvom)\W+(?:\w+\W+){0,2}$|\bbis\W+(?:\w+\W+)?$",
+    re.IGNORECASE,
+)
+_NOT_EFFECTIVE_AFTER = re.compile(
+    r"^\W*(?:beschlossen|publiziert|veröffentlicht|erlassen|verabschiedet)", re.IGNORECASE
+)
+# a date the claim gives as the one from which something applies ("gilt ab", "tritt per ... in
+# Kraft", "seit dem", "Inkrafttreten")
+_EFFECTIVE_BEFORE = re.compile(
+    r"\b(?:per|ab|seit|zum|wirkung|inkrafttreten|gültig|gilt|gelten|galt)\W+(?:\w+\W+){0,2}$",
+    re.IGNORECASE,
+)
+_EFFECTIVE_AFTER = re.compile(r"^\W*(?:\w+\W+)?in\s+kraft", re.IGNORECASE)
+
+
+def _effective_dates(text: str) -> list[tuple[int, int, int | None, str]]:
+    """The dates the text gives as effective dates: (year, month, day or None, as written)."""
+    found = []
+    for m in DATE.finditer(text):
+        before, after = text[: m.start()], text[m.end() :]
+        if _NOT_EFFECTIVE_BEFORE.search(before) or _NOT_EFFECTIVE_AFTER.match(after):
+            continue
+        if not (_EFFECTIVE_BEFORE.search(before) or _EFFECTIVE_AFTER.match(after)):
+            continue
+        if m[1]:
+            day = (int(m[3]), MONTHS.index(m[2].lower()) + 1, int(m[1]))
+        elif m[4]:
+            day = (int(m[6]), int(m[5]), int(m[4]))
+        elif m[7]:
+            day = (int(m[7]), int(m[8]), int(m[9]))
+        else:
+            day = (int(m[11]), MONTHS.index(m[10].lower()) + 1, None)
+        found.append((*day, m[0]))
+    return found
+
+
+def _long_date(iso: str) -> str:
+    year, month, day = (int(x) for x in iso.split("-"))
+    return f"{day}. {MONTHS[month - 1].capitalize()} {year}"
+
+
+def _date_check(
+    text: str,
+    named: Sequence[Mapping],
+    positions: Sequence[Mapping],
+    earlier: str | None,
+) -> tuple[str, str] | None:
+    """A claimed effective date that is not the date from which the brief's official edition
+    applies the change of a named position, or any date where the brief names none (a removed
+    position). The date of a step the claim states is that step's edition; a date before the
+    earlier edition is about the state before the change and stands."""
+    start = tuple(int(x) for x in earlier.split("-")) if earlier else (0, 0, 0)
+    claimed = [c for c in _effective_dates(text) if (c[0], c[1], c[2] or 1) >= start]
+    if not claimed:
+        return None
+    paired, _ = _paired_steps(text, positions)
+    for p in named:
+        own = [(a, b) for (a, b), q in paired if q["bag_code"] == p["bag_code"]]
+        allowed = (
+            sorted(
+                {
+                    e
+                    for a, b in own
+                    for x, y, e in _edition_steps(p)
+                    if e and (_decimal(a), _decimal(b)) == (_decimal(x), _decimal(y))
+                }
+            )
+            if own
+            else _change_editions(p)
+        )
+        if not allowed:
+            return (
+                "validity_open",
+                f"Der Brief nennt kein Datum, ab dem die Änderung von {p['bag_code']} gilt; das "
+                "Datum der Aussage ist nicht geprüft.",
+            )
+        days = [tuple(int(x) for x in e.split("-")) for e in allowed]
+        wrong = [
+            label
+            for year, month, day, label in claimed
+            if not any(
+                (year, month) == d[:2] and day in (None, d[2]) for d in days
+            )
+        ]
+        if wrong:
+            return (
+                "validity_date",
+                f"Laut Brief gilt die Änderung von {p['bag_code']} ab "
+                + " bzw. ".join(_long_date(e) for e in allowed)
+                + " (Stichtag der amtlichen Fassung); die Aussage nennt "
+                + ", ".join(wrong)
+                + ".",
+            )
+    return None
 
 
 def _inserted_numbers(position: Mapping) -> set[str]:

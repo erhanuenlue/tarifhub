@@ -80,6 +80,7 @@ import edition_import
 import evidence_agent
 import evidence_search
 import generation
+import holdout
 import local_provider
 import product_evidence
 import product_index
@@ -313,6 +314,9 @@ class _Refusal(Exception):
         self.status, self.title, self.detail = status, title, detail
 
 
+_LOCKED_TITLE = "Fassung gesperrt"  # every refusal of the frozen holdout (holdout.py), 409
+
+
 # --------------------------------------------------------------------------- #
 # The served documents: the manifest's, each checked against its SHA-256 before it is served
 # --------------------------------------------------------------------------- #
@@ -365,7 +369,8 @@ class _Documents:
         """The local file of the document with this SHA-256, after checking that it still has it.
 
         A file whose bytes no longer match the manifest is refused (409, "Quelle weicht ab"): the
-        browser then shows no link to it.
+        browser then shows no link to it. A document of an edition the frozen holdout locks is
+        refused (409, "Fassung gesperrt") before its file is touched.
         """
         if not _SHA256.fullmatch(sha256):
             raise _Refusal(
@@ -379,6 +384,9 @@ class _Documents:
                 "the manifest lists no document with this SHA-256",
             )
         path, document = by_sha[sha256]
+        locked = holdout.lock().why(document.edition)
+        if locked is not None:
+            raise _Refusal(409, _LOCKED_TITLE, locked)
         try:
             stat = path.stat()
         except OSError:
@@ -449,6 +457,12 @@ def _refused(request: Request, exc: _Refusal) -> JSONResponse:
     return JSONResponse(
         body.model_dump(), status_code=exc.status, media_type="application/problem+json"
     )
+
+
+@app.exception_handler(holdout.HoldoutError)
+def _no_lock(request: Request, exc: holdout.HoldoutError) -> JSONResponse:
+    """Without a readable split no document is read: the request ends here (fails closed)."""
+    return _refused(request, _Refusal(503, "Sperrliste nicht lesbar", str(exc)))
 
 
 # --------------------------------------------------------------------------- #
@@ -537,6 +551,9 @@ def brief(
             except change_brief.BriefInputError as exc:
                 trace.annotate(root, **{"tarifhub.refused": str(exc)})
                 raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
+            except change_brief.BriefLocked as exc:
+                trace.annotate(root, **{"tarifhub.refused": str(exc)})
+                raise _Refusal(409, _LOCKED_TITLE, str(exc)) from None
             except change_brief.BriefRefused as exc:
                 trace.annotate(root, **{"tarifhub.refused": str(exc)})
                 raise _Refusal(409, "Brief verweigert", str(exc)) from None
@@ -1210,7 +1227,7 @@ def _record(response: BriefResponse, manifest: Path) -> None:
 # --------------------------------------------------------------------------- #
 
 _AGENT_LOCK = threading.Lock()  # one generation at a time
-_LOADED: dict[tuple[str, int], object] = {}  # the verified corpus and e5, per manifest
+_LOADED: dict[tuple, object] = {}  # the verified corpus and e5, per manifest and holdout lock
 AGENT_BUDGET_S = (
     600.0  # the agent's deadline for one question (pinned with the product books)
 )
@@ -1357,13 +1374,15 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
     return provider, client, config, books
 
 
-def _loaded(manifest: Path):
-    """The verified corpus with the e5 model that ranks a question, built once per manifest."""
-    key = (str(manifest), manifest.stat().st_mtime_ns)
+def _loaded(manifest: Path, permitted: tuple[str, ...], split_sha256: str):
+    """The verified corpus with the e5 model that ranks a question, built once per manifest and
+    holdout lock: only the commentaries of the ``permitted`` editions (holdout.Lock.permitted)
+    are opened, embedded and ranked, and a corpus built under another split is never reused."""
+    key = (str(manifest), manifest.stat().st_mtime_ns, split_sha256, permitted)
     if key not in _LOADED:
         try:
             _LOADED.clear()
-            _LOADED[key] = run_question._load(manifest)
+            _LOADED[key] = run_question._load(manifest, editions=permitted)
         except run_question._Stop as stop:
             raise _Refusal(503, "Korpus nicht bereit", str(stop)) from None
     return _LOADED[key]
@@ -1455,6 +1474,11 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             "Auswahl nicht möglich",
             "both editions must be in the manifest, the earlier first",
         )
+    # the frozen holdout, before the brief, the persisted comparison or the corpus is read
+    split_lock = holdout.lock()
+    locked = split_lock.refusal(dates, body.start.isoformat(), body.end.isoformat())
+    if locked is not None:
+        raise _Refusal(409, _LOCKED_TITLE, locked)
     editions = [d for d in dates if body.start.isoformat() < d <= body.end.isoformat()]
     question = change_brief.brief_question(bags, body.end)
     if body.comparison:  # the briefs the import persisted, with their reason status
@@ -1474,6 +1498,8 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 )
         except change_brief.BriefInputError as exc:
             raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
+        except change_brief.BriefLocked as exc:
+            raise _Refusal(409, _LOCKED_TITLE, str(exc)) from None
         except change_brief.BriefRefused as exc:
             raise _Refusal(409, "Brief verweigert", str(exc)) from None
         positions = asdict(built)["positions"]
@@ -1488,7 +1514,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
     index = None
     with _AGENT_LOCK:
         with _E5_LOCK:
-            loaded = _loaded(manifest)
+            loaded = _loaded(manifest, split_lock.permitted(dates), split_lock.split_sha256)
             try:
                 run_question._checked(loaded, question, editions)
             except run_question._Stop as stop:
@@ -1608,6 +1634,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         records,
         result.record.get("supplied") or list(given),
         excerpts,
+        earlier=body.start.isoformat(),
     )
 
     def passage(pid: str, how: str, rank: int | None) -> Passage:
@@ -1905,8 +1932,11 @@ def _run_import(job_id: str, edition: date) -> None:
         store = index = None
         try:
             store = _store()
+            split_lock = holdout.lock()
+            _, listed, _ = DOCUMENTS.load()
+            permitted = split_lock.permitted(e.effective_date for e in listed)
             with _E5_LOCK:
-                loaded = _loaded(manifest)
+                loaded = _loaded(manifest, permitted, split_lock.split_sha256)
             index = _open_index(loaded)
             reader = _reader()
             report = edition_import.run(
@@ -1952,8 +1982,9 @@ def _run_import(job_id: str, edition: date) -> None:
     },
 )
 def start_import(body: ImportRequest) -> ImportJob:
-    """Start a job for an edition the manifest lists after the first one; it runs in the
-    background and its steps are read with ``GET /api/v1/imports/latest``."""
+    """Start a job for an edition the manifest lists after the first one and the frozen holdout
+    does not lock (409 otherwise, before anything is read); it runs in the background and its
+    steps are read with ``GET /api/v1/imports/latest``."""
     _, listed, _ = DOCUMENTS.load()
     dates = [e.effective_date for e in listed]
     if body.edition.isoformat() not in dates[1:]:
@@ -1962,6 +1993,9 @@ def start_import(body: ImportRequest) -> ImportJob:
             "Fassung nicht importierbar",
             "the edition must be listed in the manifest after the first one",
         )
+    locked = holdout.lock().why(body.edition.isoformat())
+    if locked is not None:
+        raise _Refusal(409, _LOCKED_TITLE, locked)
     with _store() as store:
         try:
             job_id = store.start_job(body.edition.isoformat())
@@ -1981,9 +2015,10 @@ def start_import(body: ImportRequest) -> ImportJob:
     responses={503: {"model": Problem}},
 )
 def imports() -> list[ImportJob]:
-    """The jobs the store holds: the record of every import and of every repeated one."""
+    """The jobs the store holds: the record of every import and of every repeated one, but none
+    of an edition the frozen holdout locks (_visible_jobs)."""
     with _store() as store:
-        return [ImportJob(**job) for job in store.jobs()]
+        return [ImportJob(**job) for job in _visible_jobs(store.jobs())]
 
 
 @app.get(
@@ -1993,17 +2028,44 @@ def imports() -> list[ImportJob]:
     responses={404: {"model": Problem}, 503: {"model": Problem}},
 )
 def latest_import() -> ImportJob:
-    """The newest job, running or ended."""
+    """The newest job, running or ended, of an edition the frozen holdout does not lock."""
     with _store() as store:
         job = store.job()
+        if job is not None and not _visible_jobs([job]):
+            job = next(iter(_visible_jobs(store.jobs())), None)
     if job is None:
         raise _Refusal(404, "Kein Import", "no import has been started")
     return ImportJob(**job)
 
 
+def _visible_jobs(jobs: list[dict]) -> list[dict]:
+    """The import jobs of editions the frozen holdout does not lock: a job stored before the lock
+    keeps section keys and reading problems of its edition's commentary in its steps."""
+    split_lock = holdout.lock()
+    return [j for j in jobs if split_lock.reason(j["edition"]) is None]
+
+
 def _info(stored: dict) -> ComparisonInfo:
     derivation = (stored["summary"].get("derivation") or {}).get("brief_version")
     return ComparisonInfo(**stored, current=derivation == edition_import.BRIEF_VERSION)
+
+
+def _manifest_dates() -> list[str]:
+    """The effective dates the manifest lists, oldest first."""
+    _, listed, _ = DOCUMENTS.load()
+    return [e.effective_date for e in listed]
+
+
+def _refuse_locked(stored: dict | None) -> None:
+    """Refuse (409) a persisted comparison whose span reaches an edition the frozen holdout locks:
+    it may have been stored before the lock, and its briefs quote that edition's documents."""
+    if stored is None:
+        return
+    locked = holdout.lock().refusal(
+        _manifest_dates(), stored["from_edition"], stored["to_edition"]
+    )
+    if locked is not None:
+        raise _Refusal(409, _LOCKED_TITLE, locked)
 
 
 @app.get(
@@ -2013,16 +2075,22 @@ def _info(stored: dict) -> ComparisonInfo:
     responses={503: {"model": Problem}},
 )
 def comparisons() -> list[ComparisonInfo]:
-    """Every persisted comparison with its summary."""
+    """Every persisted comparison with its summary, but none whose span the frozen holdout locks
+    (_refuse_locked)."""
+    split_lock, dates = holdout.lock(), _manifest_dates()
     with _store() as store:
-        return [_info(c) for c in store.comparisons()]
+        return [
+            _info(c)
+            for c in store.comparisons()
+            if split_lock.refusal(dates, c["from_edition"], c["to_edition"]) is None
+        ]
 
 
 @app.get(
     "/api/v1/comparisons/{key}",
     response_model=ComparisonView,
     summary="One persisted comparison with every affected position",
-    responses={404: {"model": Problem}, 503: {"model": Problem}},
+    responses={404: {"model": Problem}, 409: {"model": Problem}, 503: {"model": Problem}},
 )
 def comparison(
     key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
@@ -2032,6 +2100,7 @@ def comparison(
         found = store.comparison(key)
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
+        _refuse_locked(found)
         rows = store.positions(key)
     return ComparisonView(
         comparison=_info(found), positions=[PositionRow(**r) for r in rows]
@@ -2042,7 +2111,7 @@ def comparison(
     "/api/v1/comparisons/{key}/positions/{code}",
     response_model=PositionView,
     summary="One position's persisted brief with its reason status and anchors",
-    responses={404: {"model": Problem}, 503: {"model": Problem}},
+    responses={404: {"model": Problem}, 409: {"model": Problem}, 503: {"model": Problem}},
 )
 def comparison_position(
     key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
@@ -2050,6 +2119,7 @@ def comparison_position(
 ) -> PositionView:
     """The brief the import stored for one position (BAG notation)."""
     with _store() as store:
+        _refuse_locked(store.comparison(key))
         payload = store.brief(key, code)
     if payload is None:
         raise _Refusal(404, "Position unbekannt", f"{code} is not in comparison {key}")

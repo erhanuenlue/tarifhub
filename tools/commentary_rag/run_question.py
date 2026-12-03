@@ -70,6 +70,7 @@ import platform
 import subprocess
 import sys
 import time
+from collections.abc import Collection
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from importlib import metadata
@@ -308,14 +309,17 @@ class _Loaded:
     built: corpus.Corpus
 
 
-def _load(manifest: Path) -> _Loaded:
-    """Build the hash-verified corpus with the cached e5 model; every passage within its limit."""
+def _load(manifest: Path, editions: Collection[str] | None = None) -> _Loaded:
+    """Build the hash-verified corpus with the cached e5 model; every passage within its limit.
+    ``editions`` (ISO dates), when given, limits the corpus to those editions and leaves the
+    others unopened: the Change Analyst passes the editions the frozen holdout permits."""
 
     e5 = _e5()
     try:
         built = corpus.build_corpus(manifest,
                                     count_passage_tokens=lambda text: e5.count(text, "passage"),
-                                    token_budget=TOKEN_BUDGET, model_limit=e5.limit)
+                                    token_budget=TOKEN_BUDGET, model_limit=e5.limit,
+                                    editions=editions)
     except corpus.CorpusError as exc:
         raise _Stop(EXIT_REFUSED, f"refused: {exc}") from None
     over = [p.passage_id for p in built.passages if p.tokens > e5.limit]

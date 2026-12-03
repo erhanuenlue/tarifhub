@@ -16,19 +16,18 @@ edition among the split's test editions is refused, never indexed.
 from __future__ import annotations
 
 import hashlib
-import json
 import shutil
 import subprocess
 from pathlib import Path
 
 import corpus
+import holdout
 import passage_index as pi
 import retrieval
 from tarifhub_ingest.ingestion import manifest as manifest_io
 
 HERE = Path(__file__).resolve().parent
 SCHEMA = "analyst_index"
-SPLIT = HERE / "split" / "split.json"
 TOKEN_BUDGET = (
     256  # run_question.TOKEN_BUDGET: the brief's corpus is cut with the same budget
 )
@@ -74,16 +73,10 @@ def open_index(url: str, e5) -> pi.PassageIndex:
 
 def exclusions(sources: list[pi.Source]) -> pi.ExclusionList:
     """The lock list: nothing of the split's test families (refused if a source belongs to one of
-    their editions) and everything effective from 2027-01-01 (the sealed slot)."""
-    data = SPLIT.read_bytes()
-    split = json.loads(data)
-    test_editions = {
-        key.partition("|")[0]
-        for family in split["families"]
-        if family["role"] == "test"
-        for key in family["sections"]
-    }
-    clash = sorted({s.edition for s in sources} & test_editions)
+    their editions) and everything effective from 2027-01-01 (the sealed slot). The split is the
+    product's holdout lock (holdout.py): read now, and refused when it cannot be read."""
+    lock = holdout.lock()
+    clash = sorted({s.edition for s in sources if lock.reason(s.edition) == "test"})
     if clash:
         raise pi.PassageIndexError(
             [
@@ -91,15 +84,12 @@ def exclusions(sources: list[pi.Source]) -> pi.ExclusionList:
                 for e in clash
             ]
         )
-    sealed = any(
-        slot.get("slot") == "sealed-2027" for slot in split.get("reserved", ())
-    )
     return pi.ExclusionList(
         version=1,
         status="frozen",
-        sealed_from="2027-01-01" if sealed else None,
+        sealed_from=lock.sealed_from,
         excluded=(),
-        split_sha256=hashlib.sha256(data).hexdigest(),
+        split_sha256=lock.split_sha256,
         note="product index: the commentaries of the imported editions, none of the split's "
         "test editions; sealed from 2027-01-01",
     )

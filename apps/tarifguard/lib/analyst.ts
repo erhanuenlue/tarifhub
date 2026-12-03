@@ -687,6 +687,22 @@ export function unrelatedCitationsText(check: { unrelated_citations?: string[] }
   return ids.length ? "Zitate ohne Bezug zur Position: " + ids.join(", ") : "";
 }
 
+/** Withheld kinds no evidence contradicts: the brief cannot check them (the wording leaves open
+ * which position a tax-point step belongs to, or the brief names no date from which the change
+ * applies). */
+const NOT_CHECKABLE = new Set(["uncheckable", "validity_open"]);
+
+/** The headline of the check against the brief: how many statements were withheld, and why. */
+export function verificationText(v: Pick<AgentVerification, "status" | "withheld">): string {
+  if (v.status === "consistent") return "Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen.";
+  const open = v.withheld.filter((w) => NOT_CHECKABLE.has(w.kind)).length;
+  const contradicted = v.withheld.length - open;
+  const head = `Gegen den Brief geprüft: ${v.withheld.length} Aussage(n) zurückgehalten`;
+  if (!open) return `${head}, weil die verifizierten Belege ihnen widersprechen.`;
+  if (!contradicted) return `${head}, weil der Brief sie nicht prüfen kann.`;
+  return `${head}: ${contradicted} widersprechen den verifizierten Belegen, ${open} kann der Brief nicht prüfen.`;
+}
+
 /** The statements of an answer that may be shown: every one the check did not withhold. */
 export function shownStatements(run: Pick<AgentRunResponse, "answer" | "verification">): {
   claims: { text: string; citations: string[] }[];
