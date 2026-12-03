@@ -757,6 +757,7 @@ def anchors(built: change_brief.Brief) -> list[Anchor]:
                 )
         for claim, quoted in (
             ("commentary", item.commentary),
+            ("commentary_content", item.content),
             ("in_force", item.in_force),
         ):
             for evidence in quoted:

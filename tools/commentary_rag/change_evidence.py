@@ -92,6 +92,46 @@ def designation(text: str | None) -> re.Pattern[str] | None:
     return word(corpus.normalize(text.strip()))
 
 
+CONTEXT_WORDS = 6  # words of context on each side of a text change
+
+
+def edit(before: str | None, after: str | None) -> tuple[str, str, str, str]:
+    """The words two texts differ in (removed, inserted) and both texts around them, compared in
+    the commentary parser's normal form."""
+    import corpus  # noqa: PLC0415 - the parser only where an edit is compared
+
+    def split(text: str | None) -> list[str]:
+        return corpus.normalize(text or "").split(" ") if text and text.strip() else []
+
+    a, b = split(before), split(after)
+    head = 0
+    while head < min(len(a), len(b)) and a[head] == b[head]:
+        head += 1
+    tail = 0
+    while tail < min(len(a), len(b)) - head and a[-1 - tail] == b[-1 - tail]:
+        tail += 1
+    removed, inserted = a[head : len(a) - tail], b[head : len(b) - tail]
+    lo = max(0, head - CONTEXT_WORDS)
+
+    def shown(words: list[str], end: int) -> str:
+        hi = min(len(words), end + CONTEXT_WORDS)
+        return (
+            ("…" if lo else "")
+            + " ".join(words[lo:hi])
+            + ("…" if hi < len(words) else "")
+        )
+
+    def bare(words: list[str]) -> str:
+        return " ".join(w.strip(".,;:") for w in words)
+
+    return (
+        bare(removed),
+        bare(inserted),
+        shown(a, len(a) - tail),
+        shown(b, len(b) - tail),
+    )
+
+
 def words_of(text: str) -> set[str]:
     """The words of a text, lowercased, without surrounding points."""
     return {w.strip(".") for w in TOKEN.findall(text.lower())} - {""}

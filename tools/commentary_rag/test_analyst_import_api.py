@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analyst_api
 import local_provider
 from test_analyst_api import CitingOllama
+import test_change_brief
 from test_change_brief import JAN, JUL
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
 
@@ -154,3 +155,79 @@ def test_an_import_from_the_browser_persists_briefs_the_agent_then_searches_the_
     }
     assert set(added.values()) == {0}
     assert second["report"]["model_calls"] == 0
+
+
+class MedbgReader(Reader):
+    """The stand-in model for the MedBG correction: in section 4.1 its sentence states and
+    justifies the change of 1762.00 whose edit inserts "811.11", a position it does not name."""
+
+    def __call__(self, prompt: str) -> tuple[str, dict]:
+        """The answer to one section's prompt and its usage."""
+        gids = re.findall(r"^(G\d+) Position 1762\.00.*811\.11", prompt, re.M)
+        groups = []
+        if "ABSCHNITT 4.1" in prompt and gids:
+            groups = [{"gruppen": gids, "aenderung": ["S1"], "grund": ["S1"]}]
+        return json.dumps({"zuordnungen": groups}), {
+            "prompt_tokens": 10,
+            "output_tokens": 5,
+            "seconds": 0.0,
+        }
+
+
+@pytest.fixture()
+def medbg_api(env, tmp_path, monkeypatch):  # noqa: F811 - the fixture imported above
+    """The API over a repository whose July edition corrects 1762.00's MedBG reference, and
+    whose July commentary describes it in section 4.1 without naming the position."""
+    workbooks = test_change_brief.medbg_workbooks(tmp_path)
+    monkeypatch.setattr(test_change_brief, "FIXTURES", tmp_path / "books")
+    manifest = test_change_brief.build_repo(
+        tmp_path / "medbg",
+        workbooks=workbooks,
+        july_commentary=test_change_brief.JULY_WITH_CORRECTIONS,
+    )
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'medbg' / 'al.db'}")
+    monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(manifest))
+    monkeypatch.setenv("TARIFHUB_ANALYST_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("TARIFHUB_ANALYST_RUNS", str(tmp_path / "runs"))
+    monkeypatch.setenv(
+        "TARIFHUB_ANALYST_STORE_URL", f"sqlite:///{tmp_path / 'store.db'}"
+    )
+    monkeypatch.setattr(analyst_api, "DOCUMENTS", analyst_api._Documents())
+    monkeypatch.setattr(analyst_api, "_LOADED", {})
+    monkeypatch.setattr(analyst_api, "_reader", MedbgReader)
+    return TestClient(analyst_api.app)
+
+
+def test_the_brief_and_the_persisted_comparison_show_section_4_1_alike(medbg_api):
+    # review S2 and Erhan's decision of 2026-12-03: one explanation of a change carried by
+    # content, whichever path the browser takes
+    api = medbg_api
+    adhoc = api.get(
+        "/api/v1/brief", params={"position": ["1762.00"], "from": JAN, "to": JUL}
+    ).json()["brief"]["positions"][0]
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    assert wait_for_job(api)["status"] == "done"
+    (comparison,) = api.get("/api/v1/comparisons").json()
+    assert comparison["current"] is True
+    key = comparison["comparison_key"]
+    persisted = api.get(f"/api/v1/comparisons/{key}/positions/1762.00").json()
+
+    sentence = (
+        "In einigen Positionen fehlte die Ziffer 8 in den Verweisen auf das Bundesgesetz über die "
+        "universitären Medizinalberufe (MedBG; SR 811.11)."
+    )
+    for item in (adhoc, persisted["item"]):  # the deterministic brief, on both paths
+        assert [(c["text"], c["matched"]) for c in item["content"]] == [
+            (sentence, ["811.11"])
+        ]
+        reason = next(c for c in item["coverage"] if c["part"] == "reason")
+        assert reason["status"] == "to_check"
+    # the model's reading of the Limitationen change, checked in code
+    change = next(c for c in persisted["reason"]["changes"] if "811.11" in c["label"])
+    assert (change["status"], change["linked_by"], change["matched"]) == (
+        "documented",
+        "content",
+        ["811.11"],
+    )
+    assert [q["text"] for q in change["reasons"]] == [sentence]
+    assert {a["claim"] for a in persisted["anchors"]} >= {"commentary_content"}

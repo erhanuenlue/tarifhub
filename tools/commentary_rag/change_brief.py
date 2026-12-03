@@ -29,7 +29,7 @@ import re
 import shutil
 import sys
 import unicodedata
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -37,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True  # imports below leave no __pycache__ in the repository
 
+import change_evidence  # noqa: E402 - after the bytecode switch
 import corpus  # noqa: E402 - after the bytecode switch
 import run_question  # noqa: E402 - after the bytecode switch
 from tarifhub_ingest.cli import _missing_table_error  # noqa: E402 - after the bytecode switch
@@ -206,6 +207,7 @@ class Evidence:
     own_section: bool  # the section's heading names the position by number
     shortened: bool = False  # a window of a long sentence, not the whole sentence
     pairs: tuple[tuple[str, str], ...] = ()  # every "von X TP auf Y TP" of the whole sentence
+    matched: tuple[str, ...] = ()  # content: the words of the text edit the sentence carries
 
 
 @dataclass(frozen=True)
@@ -257,6 +259,7 @@ class PositionBrief:
     text_changes: list[TextChangeView] = field(default_factory=list)
     checks: list[Check] = field(default_factory=list)
     commentary: list[Evidence] = field(default_factory=list)
+    content: list[Evidence] = field(default_factory=list)  # carries a text change, names it not
     in_force: list[Evidence] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     coverage: list[Coverage] = field(default_factory=list)
@@ -555,6 +558,45 @@ class _Commentaries:
                         (passage.edition, passage.section) in own,
                     )
                 )
+        return found
+
+    def carrying(
+        self, text_changes: list[TextChangeView], named: list[Evidence]
+    ) -> list[Evidence]:
+        """Every sentence that carries one of the position's text changes by content without
+        naming the position: the words of the edit (change_evidence.content_hits), two of them or
+        one inserted word with a digit, such as "SR 811.11" for the MedBG correction that section
+        4.1 of July 2026 describes for positions it does not list (Erhan's decision of
+        2026-12-03). Words in at least half of the sections cannot tell one change from another."""
+
+        units = [u for u in self.units() if u[0] == "sentence"]
+        words: dict[tuple[str, str | None], set[str]] = {}
+        for _, text, passage in units:
+            words.setdefault((passage.edition, passage.section), set()).update(
+                change_evidence.words_of(text)
+            )
+        counts: dict[str, int] = {}
+        for found_words in words.values():
+            for w in found_words:
+                counts[w] = counts.get(w, 0) + 1
+        common = {w for w, n in counts.items() if n >= max(2, len(words) / 2)}
+        seen = {(e.passage_id, e.text) for e in named}
+        found = []
+        for change in text_changes:
+            removed, inserted, _, _ = change_evidence.edit(change.from_text, change.to_text)
+            for part, text, passage in units:
+                whole = text.strip()
+                hits = change_evidence.content_hits(whole, removed, inserted, common)
+                if not hits:
+                    continue
+                hit = re.search(re.escape(hits[0]), whole, re.IGNORECASE)
+                quoted = replace(
+                    self.evidence(passage, "content", part, whole, hit, False),
+                    matched=tuple(hits),
+                )
+                if (quoted.passage_id, quoted.text) not in seen:
+                    seen.add((quoted.passage_id, quoted.text))
+                    found.append(quoted)
         return found
 
     def in_force(
@@ -889,6 +931,18 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
             "Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht."
             + concerning(lacking),
         )
+    elif item.content:
+        sections = ", ".join(sorted({str(e.section) for e in item.content}))
+        words = ", ".join(sorted({w for e in item.content for w in e.matched}))
+        plural = "," in sections
+        add(
+            "reason",
+            "to_check",
+            f"Begründung zu prüfen: Abschnitt{'e' if plural else ''} {sections} "
+            f"beschreib{'en' if plural else 't'} die Änderung über ihren Inhalt («{words}»), ohne "
+            f"{bag} zu nennen; ob der Satz die Änderung begründet, prüft der Brief nicht."
+            + concerning(lacking),
+        )
     else:
         add(
             "reason",
@@ -988,7 +1042,7 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
             f"{stated or f'gültig ab {valid} nur laut Stichtag der Fassung'}."
             + concerning(unstated),
         )
-    shown = item.commentary + item.in_force
+    shown = item.commentary + item.content + item.in_force
     unverified = [e for e in shown if not e.page_verified]
     if not shown:
         add("pages", "not_applicable", "kein Kommentartext zugeordnet")
@@ -1306,9 +1360,10 @@ def build(
             ],
         )
         item.commentary = commentaries.naming(bag, item.designation)
+        item.content = commentaries.carrying(item.text_changes, item.commentary)
         own = commentaries.own_sections(bag)
         item.in_force = commentaries.in_force(
-            {(e.edition, e.section) for e in item.commentary} | own, own
+            {(e.edition, e.section) for e in (*item.commentary, *item.content)} | own, own
         )
         item.notes = list(
             dict.fromkeys(
@@ -1404,7 +1459,9 @@ def build(
             },
         )
         items.append(item)
-    linked = {e.passage_id for item in items for e in (*item.commentary, *item.in_force)}
+    linked = {
+        e.passage_id for item in items for e in (*item.commentary, *item.content, *item.in_force)
+    }
     question = brief_question([item.bag_code for item in items], end)
     text = comparison.workbook_text
     retrieval = (
@@ -1526,7 +1583,9 @@ def text_excerpts(before: str | None, after: str | None) -> tuple[str, str]:
 
 def _quote(item: Evidence) -> str:
     seen = "Seite geprüft" if item.page_verified else "Seite NICHT bestätigt"
-    how = {"number": "Nummer", "designation": "Bezeichnung"}.get(item.match, "Abschnitt")
+    how = {"number": "Nummer", "designation": "Bezeichnung", "content": "Inhalt der Änderung"}.get(
+        item.match, "Abschnitt"
+    )
     section = "eigener Abschnitt" if item.own_section else "Abschnitt erwähnt die Position nur"
     text = f"…{md(item.text)}…" if item.shortened else md(item.text)
     cut = ", Ausschnitt eines langen Satzes" if item.shortened else ""
@@ -1632,6 +1691,12 @@ def _render_position(item: PositionBrief, brief: Brief) -> list[str]:
             f"Fassung {_long(edition)}):"
         )
         out += [f"  - {_quote(q)}" for q in quotes]
+    for e in item.content:
+        out.append(
+            f"- Abschnitt {e.section} «{md(e.section_title)}» beschreibt die Änderung über ihren "
+            f"Inhalt («{md(', '.join(e.matched))}»), ohne die Position zu nennen:"
+        )
+        out.append(f"  - {_quote(e)}")
     out += ["", "**Gültigkeit**", ""]
     out.append(
         f"- **[Berechnet]** gültig ab {_long(item.valid_from)} (Stichtag der Fassung)"

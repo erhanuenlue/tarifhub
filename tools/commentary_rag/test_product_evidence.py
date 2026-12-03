@@ -47,7 +47,14 @@ TEXTS = {
     S25_5: SENTENCE,
     S25_7: EVALUATION + " Diese Änderung tritt per 1. Juli 2026 in Kraft.",
     S26_1: "Das Handbuch zur Analysenliste wird revidiert (Version 2.0).",
-    S41_1: "Redaktionelle Anpassungen, zum Beispiel die Bezeichnung der Position 1653.00.",
+    # section 4.1 of July 2026 verbatim (abridged after the second item): the MedBG correction by
+    # content, without the positions it concerns
+    S41_1: "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene "
+    "redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung "
+    "die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären "
+    "Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und "
+    "italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im "
+    "Inhaltsverzeichnis von der Bezeichnung der Position selbst ab.",
     S23_2: "Die Referenzierung in den Positionen der konstitutionellen Genetik wird angepasst.",
     S22_1: "Die Positionen 1012.00 und 1013.00 werden angepasst.",
 }
@@ -645,3 +652,63 @@ def test_three_positions_keep_relevant_evidence_each_within_the_budget_in_any_or
         assert len(chosen) == pe.MAX_INITIAL
         assert S41_1 in chosen, order
         assert {S25_5, S25_7} & set(chosen), order
+
+
+# 6107.35 as the deterministic brief now gives it (Erhan's decision of 2026-12-03): no sentence
+# names it, section 4.1 carries its change by content ("811.11"); the reason is to be checked, not
+# open. The persisted comparison keeps this item unchanged, so both paths read the same.
+MICROARRAY_CONTENT = {
+    **MICROARRAY,
+    "content": [{**anchor(S41_1, "content"), "matched": ["811.11"]}],
+    "coverage": [
+        {"part": "reason", "status": "to_check"},
+        {"part": "in_force", "status": "to_check"},
+    ],
+    "open_points": [],
+    "text_changes": [
+        {
+            "column": "Limitationen",
+            "from_text": "(Medizinalberufegesetz, MedBG, SR 11.11).",
+            "to_text": "(Medizinalberufegesetz, MedBG, SR 811.11).",
+        }
+    ],
+}
+TRUE_REASON = {
+    "text": "Bei 6107.35 wurde der Verweis auf SR 811.11 korrigiert, weil in einigen Positionen "
+    "die Ziffer 8 im Verweis auf das MedBG fehlte.",
+    "citations": [S41_1],
+}
+
+
+def test_section_4_1_starts_the_answer_and_no_service_search_is_spent_on_6107_35():
+    assert pe.seed([MICROARRAY_CONTENT], RECORDS, [JUL]) == [S41_1]
+    assert pe.uncovered([MICROARRAY_CONTENT], [S41_1], RECORDS) == []
+    assert [p["bag_code"] for p in pe.uncovered([MICROARRAY], [S41_1], RECORDS)] == [
+        "6107.35"
+    ]
+
+
+def test_the_facts_say_that_section_4_1_carries_the_change_by_content():
+    text = pe.facts([MICROARRAY_CONTENT], EXCERPTS, [])
+    assert (
+        "Abschnitt 4.1 (S. 8) beschreibt die Änderung über ihren Inhalt («811.11»)"
+        in text
+    )
+    assert "Begründung ist offen" not in text
+
+
+def test_the_true_4_1_reason_stays_and_the_denial_is_withheld_with_the_content_link():
+    answer = {"status": "answered", "claims": [TRUE_REASON], "missing_evidence": []}
+    result = pe.verify(answer, [MICROARRAY_CONTENT], RECORDS, [S41_1], EXCERPTS)
+    assert (result["status"], result["withheld"]) == ("consistent", [])
+    assert result["checks"][0] == {
+        "position": "6107.35",
+        "official_change": "reported",
+        "commentary": "cited",
+        "reason": "n/a",
+    }
+    denied = pe.verify(A8F4735F, [MICROARRAY_CONTENT], RECORDS, [S41_1], EXCERPTS)
+    assert {(w["where"], w["index"]) for w in denied["withheld"]} == {
+        ("claims", 0),
+        ("claims", 1),
+    }

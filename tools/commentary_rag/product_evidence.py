@@ -29,6 +29,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 from itertools import combinations
 
+import change_evidence as ev
 import evidence_search
 
 MAX_INITIAL = (
@@ -183,7 +184,11 @@ def seed(
     queues = []
     for n, position in enumerate(positions):
         best: dict[str, tuple] = {}
-        for k, anchor in enumerate(position.get("commentary") or []):
+        anchors = [
+            *(position.get("commentary") or []),
+            *(position.get("content") or []),
+        ]
+        for k, anchor in enumerate(anchors):
             pid = anchor.get("passage_id")
             if pid not in records or records[pid]["edition"] not in editions:
                 continue
@@ -211,12 +216,31 @@ def uncovered(
     supplied: Sequence[str],
     records: Mapping[str, Mapping],
 ) -> list[Mapping]:
-    """The selected positions that no supplied passage names."""
+    """The selected positions that no supplied passage names or carries by content (the
+    brief's content anchors: section 4.1 for 6107.35)."""
     return [
         p
         for p in positions
-        if not any(names(records[pid]["text"], p) for pid in supplied)
+        if not any(
+            names(records[pid]["text"], p) or pid in _content_ids(p) for pid in supplied
+        )
     ]
+
+
+def _content_ids(position: Mapping) -> set[str]:
+    """The passages the brief links to the position by the content of its text change."""
+    return {a.get("passage_id") for a in position.get("content") or []}
+
+
+def _carried(position: Mapping) -> str:
+    """Where the brief finds the position's text change by content, for the facts."""
+    content = position.get("content") or []
+    sections = list(dict.fromkeys((a["section"], a["page"]) for a in content))
+    words = ", ".join(sorted({w for a in content for w in a.get("matched") or []}))
+    where = ", ".join(f"{s} (S. {p})" for s, p in sections)
+    verb = "beschreiben" if len(sections) > 1 else "beschreibt"
+    plural = "Abschnitte" if len(sections) > 1 else "Abschnitt"
+    return f"{plural} {where} {verb} die Änderung über ihren Inhalt («{words}»)"
 
 
 def follow_up(  # noqa: PLR0913 - the search tool takes its bounds by keyword
@@ -342,7 +366,11 @@ def facts(
             f" ({designation})" if designation else ""
         )
         line += f": {_summary(position, excerpts)}."
-        if not position.get("commentary"):
+        if not position.get("commentary") and position.get("content"):
+            line += (
+                f" Keine Kommentarstelle nennt diese Position; {_carried(position)}."
+            )
+        elif not position.get("commentary"):
             line += " Keine Kommentarstelle nennt diese Position"
             line += (
                 "; ihre Begründung ist offen."
@@ -687,7 +715,8 @@ def verify(
                     words, ("begründ", "grund", "warum", "weshalb", "anlass"), 5, 3
                 )
                 grounded = any(
-                    pid in records and _numbered(records[pid]["text"], p)
+                    pid in records
+                    and (_numbered(records[pid]["text"], p) or pid in _content_ids(p))
                     for pid in citations
                 )
                 if open_reason and _numbered(text, p) and asserts and not grounded:
@@ -722,6 +751,20 @@ def verify(
             for p in positions
         ],
     }
+
+
+def _inserted_numbers(position: Mapping) -> set[str]:
+    """The inserted words with a digit and four or more characters of the position's text changes
+    ("811.11"): a sentence stating one reports the official change."""
+    found: set[str] = set()
+    for change in position.get("text_changes") or []:
+        _, inserted, _, _ = ev.edit(change.get("from_text"), change.get("to_text"))
+        found |= {
+            w
+            for w in ev.words_of(inserted)
+            if len(w) >= 4 and any(c.isdigit() for c in w)
+        }
+    return found
 
 
 def _affirming(claims: list[tuple[str, list]]) -> list[str]:
@@ -763,16 +806,21 @@ def _checks(
         )
     elif position.get("text_changes"):
         columns = [c["column"].casefold()[:10] for c in position["text_changes"]]
+        inserted = _inserted_numbers(position)
         official = (
             "reported"
-            if any(any(col in t.casefold() for col in columns) for t in affirming)
+            if any(
+                any(col in t.casefold() for col in columns) or ev.words_of(t) & inserted
+                for t in affirming
+            )
             else "not_reported"
         )
     else:
         official = "n/a"
     anchored = {a.get("passage_id") for a in position.get("commentary") or []}
+    anchored |= _content_ids(position)
     anchored |= {pid for pid in supplied if names(records[pid]["text"], position)}
-    if position.get("commentary"):
+    if position.get("commentary") or position.get("content"):
         commentary = (
             "cited" if any(set(c) & anchored for _, c in claims) else "not_cited"
         )
@@ -787,7 +835,11 @@ def _checks(
                 _words(t), ("begründ", "grund", "warum", "weshalb", "anlass"), 5, 3
             )
             and not any(
-                pid in records and _numbered(records[pid]["text"], position)
+                pid in records
+                and (
+                    _numbered(records[pid]["text"], position)
+                    or pid in _content_ids(position)
+                )
                 for pid in c
             )
             for t, c in claims

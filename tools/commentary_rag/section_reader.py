@@ -70,7 +70,6 @@ _NS = "{http://www.w3.org/1999/xhtml}"
 _FOOTER = re.compile(r"^Seite \d+ von \d+$")
 _HEADING = re.compile(r"^([1-9](?:\.[1-9][0-9]?)?)\.?$")
 _LISTED = 8  # a group lists at most this many of its positions to the model
-_CONTEXT_WORDS = 6  # words of context on each side of a text change
 
 
 # --------------------------------------------------------------------------- #
@@ -461,39 +460,9 @@ class ChangeGroup:
         return f"{self.gid} {who}: {what}{named}"
 
 
-def _words(text: str | None) -> list[str]:
-    return corpus.normalize(text or "").split(" ") if text and text.strip() else []
-
-
 def _edit(before: str | None, after: str | None) -> tuple[str, str, str, str]:
-    """The words two texts differ in (removed, inserted) and both texts around them."""
-    a, b = _words(before), _words(after)
-    head = 0
-    while head < min(len(a), len(b)) and a[head] == b[head]:
-        head += 1
-    tail = 0
-    while tail < min(len(a), len(b)) - head and a[-1 - tail] == b[-1 - tail]:
-        tail += 1
-    removed, inserted = a[head : len(a) - tail], b[head : len(b) - tail]
-    lo = max(0, head - _CONTEXT_WORDS)
-
-    def shown(words: list[str], end: int) -> str:
-        hi = min(len(words), end + _CONTEXT_WORDS)
-        return (
-            ("…" if lo else "")
-            + " ".join(words[lo:hi])
-            + ("…" if hi < len(words) else "")
-        )
-
-    def bare(words: list[str]) -> str:
-        return " ".join(w.strip(".,;:") for w in words)
-
-    return (
-        bare(removed),
-        bare(inserted),
-        shown(a, len(a) - tail),
-        shown(b, len(b) - tail),
-    )
+    """The words two texts differ in (change_evidence.edit)."""
+    return ev.edit(before, after)
 
 
 def change_groups(

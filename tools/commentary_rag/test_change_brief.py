@@ -1842,3 +1842,62 @@ def test_a_signed_number_in_a_sheet_s_tax_point_field_makes_it_unreadable(
     amendment = next(c for c in auftragstaxe["checks"] if c["source"] == "official_amendment")
     assert amendment["status"] == "unreadable"
     assert coverage(auftragstaxe)["official_amendment"] == "open"
+
+
+
+def medbg_workbooks(tmp_path: Path) -> dict[str, str]:
+    """The text fixture workbooks with one MedBG reference corrected in July, as for 6107.35 on
+    1 July 2026: 1762's Limitationen end "(MedBG, SR 11.11)." in January and "(MedBG, SR
+    811.11)." in July."""
+    out = {}
+    for edition, reference in ((JAN, "SR 11.11)."), (JUL, "SR 811.11).")):
+        book = openpyxl.load_workbook(FIXTURES / TEXT_WORKBOOKS[edition])
+        for row in book["Deutsch"].iter_rows():
+            if str(row[1].value) == "1762":
+                row[8].value = f"{row[8].value} (Medizinalberufegesetz, MedBG, {reference}"
+        (tmp_path / "books").mkdir(exist_ok=True)
+        book.save(tmp_path / "books" / f"{edition}-medbg.xlsx")
+        out[edition] = f"{edition}-medbg.xlsx"
+    return out
+
+
+JULY_WITH_CORRECTIONS = [
+    *JULY_COMMENTARY[:-1],
+    [
+        *JULY_COMMENTARY[-1][:-1],
+        "4.1 Diverse Änderungen",
+        "In einigen Positionen fehlte die Ziffer 8 in den Verweisen auf das Bundesgesetz",
+        "über die universitären Medizinalberufe (MedBG; SR 811.11).",
+        "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+        JULY_COMMENTARY[-1][-1],
+    ],
+]
+
+
+def test_a_sentence_carrying_the_exact_text_change_links_it_by_content_without_naming_it(
+    tmp_path, env, capsys, monkeypatch
+):
+    # Erhan's decision of 2026-12-03: section 4.1 explains the MedBG correction of 6107.35 by
+    # content; a passage without the position number may support this specific match
+    workbooks = medbg_workbooks(tmp_path)
+    monkeypatch.setattr(sys.modules[__name__], "FIXTURES", tmp_path / "books")
+    env["manifest"] = build_repo(
+        tmp_path / "medbg", workbooks=workbooks, july_commentary=JULY_WITH_CORRECTIONS
+    )
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'medbg' / 'al.db'}")
+
+    (percoll,) = brief(env, capsys, "1762.00")["positions"]
+
+    assert percoll["commentary"] == []  # no sentence names 1762.00
+    [carried] = percoll["content"]
+    assert carried["text"] == (
+        "In einigen Positionen fehlte die Ziffer 8 in den Verweisen auf das Bundesgesetz über die "
+        "universitären Medizinalberufe (MedBG; SR 811.11)."
+    )
+    assert (carried["section"], carried["page"], carried["match"]) == ("4.1", 3, "content")
+    assert carried["matched"] == ["811.11"] and carried["page_verified"]
+    reason = next(c for c in percoll["coverage"] if c["part"] == "reason")
+    assert reason["status"] == "to_check"
+    assert "über ihren Inhalt" in reason["detail"] and "811.11" in reason["detail"]
+    in_force = [e["text"] for e in percoll["in_force"]]
+    assert in_force == ["Die Änderungen treten per 1. Juli 2026 in Kraft."]
