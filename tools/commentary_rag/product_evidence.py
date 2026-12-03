@@ -100,7 +100,7 @@ STEPS = (
     re.compile(rf"von\s+({NUMBER})\s*(?:TP|Taxpunkten?)?\s+auf\s+({NUMBER})"),
     re.compile(rf"({NUMBER})\s*(?:TP\s*)?(?:→|->)\s*({NUMBER})"),
 )
-CODE = re.compile(r"(?<![\d.])\d{4}\.\d{2}(?![\d])")
+CODE = ev.CODE  # one position-number pattern for the reader, the brief and this check
 
 
 @dataclass(frozen=True)
