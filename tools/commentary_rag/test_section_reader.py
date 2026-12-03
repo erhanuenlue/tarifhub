@@ -763,3 +763,22 @@ def test_a_position_with_changes_of_different_status_is_summarised_by_counts():
         "counts": {"documented": 1, "described": 1},
     }
     assert sr.position_summary(found["4700.00"])["status"] == "documented"
+
+
+def test_two_shared_words_do_not_carry_a_long_edit():
+    # replay of 2 December: a background sentence of section 2.1 shares two of the eleven words of
+    # 1474.10's new limitation; that is no link (three in ten are needed)
+    section = _july(
+        "2.1",
+        "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+        [
+            (
+                "S3",
+                3,
+                "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der "
+                "Schwangerschaftsverlauf für Mutter und Fötus verbessert werden.",
+            ),
+        ],
+    )
+    assert sr.mentions(PLGF, section, "S3") is None
+    assert sr.mentions(MEDBG, S4_1, "S2") == ("content", ["811.11"])

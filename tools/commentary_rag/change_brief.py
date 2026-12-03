@@ -561,7 +561,7 @@ class _Commentaries:
         return found
 
     def carrying(
-        self, text_changes: list[TextChangeView], named: list[Evidence]
+        self, bag: str, text_changes: list[TextChangeView], named: list[Evidence]
     ) -> list[Evidence]:
         """Every sentence that carries one of the position's text changes by content without
         naming the position: the words of the edit (change_evidence.content_hits), two of them or
@@ -569,6 +569,7 @@ class _Commentaries:
         4.1 of July 2026 describes for positions it does not list (Erhan's decision of
         2026-12-03). Words in at least half of the sections cannot tell one change from another."""
 
+        self_codes = {bag}
         units = [u for u in self.units() if u[0] == "sentence"]
         words: dict[tuple[str, str | None], set[str]] = {}
         for _, text, passage in units:
@@ -585,18 +586,21 @@ class _Commentaries:
         for change in text_changes:
             removed, inserted, _, _ = change_evidence.edit(change.from_text, change.to_text)
             for part, text, passage in units:
-                whole = text.strip()
-                hits = change_evidence.content_hits(whole, removed, inserted, common)
-                if not hits:
-                    continue
-                hit = re.search(re.escape(hits[0]), whole, re.IGNORECASE)
-                quoted = replace(
-                    self.evidence(passage, "content", part, whole, hit, False),
-                    matched=tuple(hits),
-                )
-                if (quoted.passage_id, quoted.text) not in seen:
-                    seen.add((quoted.passage_id, quoted.text))
-                    found.append(quoted)
+                # one item of a bulleted list at a time, as the section reading numbers them
+                for piece in text.split(" • "):
+                    whole = piece.removeprefix("• ").strip()
+                    hits = change_evidence.content_hits(whole, removed, inserted, common)
+                    named = change_evidence.codes(whole)
+                    if not hits or (named and not named & self_codes):
+                        continue  # too few words, or a sentence on other positions only
+                    hit = re.search(re.escape(hits[0]), whole, re.IGNORECASE)
+                    quoted = replace(
+                        self.evidence(passage, "content", part, whole, hit, False),
+                        matched=tuple(hits),
+                    )
+                    if (quoted.passage_id, quoted.text) not in seen:
+                        seen.add((quoted.passage_id, quoted.text))
+                        found.append(quoted)
         return found
 
     def in_force(
@@ -1360,7 +1364,7 @@ def build(
             ],
         )
         item.commentary = commentaries.naming(bag, item.designation)
-        item.content = commentaries.carrying(item.text_changes, item.commentary)
+        item.content = commentaries.carrying(bag, item.text_changes, item.commentary)
         own = commentaries.own_sections(bag)
         item.in_force = commentaries.in_force(
             {(e.edition, e.section) for e in (*item.commentary, *item.content)} | own, own

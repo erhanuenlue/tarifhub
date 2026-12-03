@@ -161,30 +161,30 @@ def content_words(removed: str, inserted: str, common: Iterable[str] = ()) -> se
     }
 
 
+def _enough(hits: set[str], wanted: set[str], added: set[str]) -> bool:
+    """Two content words, and at least three in ten of a long edit's words ("Dank der
+    Früherkennung von Schwangeren mit Präeklampsie-Risiko ..." shares two words with a limitation
+    of eleven and does not carry it), or one inserted word with a digit and four characters."""
+    if any(any(ch.isdigit() for ch in w) and len(w) >= 4 and w in added for w in hits):
+        return True
+    return len(hits) >= max(2, -(-3 * len(wanted) // 10))
+
+
 def linkable(removed: str, inserted: str, common: Iterable[str] = ()) -> bool:
-    """Whether the edit's content words can link a sentence at all (two of them, or one inserted
-    with a digit and at least four characters); an edit that only inserts "kumulierbar" next to a
-    position number cannot, its number links it instead."""
+    """Whether the edit's content words can link a sentence at all; an edit that only inserts
+    "kumulierbar" next to a position number cannot, its number links it instead."""
     wanted = content_words(removed, inserted, common)
-    added = words_of(inserted)
-    return len(wanted) >= 2 or any(
-        any(ch.isdigit() for ch in w) and len(w) >= 4 and w in added for w in wanted
-    )
+    return _enough(wanted, wanted, words_of(inserted))
 
 
 def content_hits(
     text: str, removed: str, inserted: str, common: Iterable[str] = ()
 ) -> list[str]:
     """The content words of the edit a text carries, sorted, or an empty list when they are too
-    few to link it: two words, or one inserted word with a digit and at least four characters."""
+    few to link it (_enough)."""
     wanted = content_words(removed, inserted, common)
     hits = wanted & words_of(text)
-    added = words_of(inserted)
-    if len(hits) >= 2 or any(
-        any(ch.isdigit() for ch in w) and len(w) >= 4 and w in added for w in hits
-    ):
-        return sorted(hits)
-    return []
+    return sorted(hits) if hits and _enough(hits, wanted, words_of(inserted)) else []
 
 
 def is_validity(text: str) -> bool:
