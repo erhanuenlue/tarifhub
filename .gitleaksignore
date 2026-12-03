@@ -6,6 +6,15 @@ tools/commentary_rag/results/2026-11-22-phase3-E-review-lock.json:generic-api-ke
 # False positives: "comparison_key" holds the SHA-256 that identifies a persisted comparison of the Change
 # Analyst (ADR-035), not a secret; gitleaks' generic-api-key rule reads the word "key" beside a hex string.
 # Global fingerprints (file:rule:line) of the captured demo run and the console's test fixture.
+# 2026-12-03: the fixture rebuilt from the offline replay (comparison_key and a reading's cache_key,
+# both SHA-256 identifiers, not secrets) adds these lines; the ones above stay for the earlier commits.
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:403
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:437
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:900
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:3951
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:4873
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:5620
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:5962
 apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1042
 apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1115
 apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1136
