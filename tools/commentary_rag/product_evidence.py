@@ -359,7 +359,6 @@ def facts(
         "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten "
         "geprüft; sie sind keine Passagen und werden nicht zitiert):"
     ]
-    searched = {f.position: f for f in follow_ups}
     for position in positions:
         designation = short(position.get("designation"))
         line = f"- {position['bag_code']}" + (
@@ -377,19 +376,22 @@ def facts(
                 if _coverage(position, "reason") == "open"
                 else "."
             )
-        done = searched.get(position["bag_code"])
-        if done is not None:
-            line += (
-                f" Eine Nachsuche nach «{done.query}» brachte {len(done.added)} Kommentarstelle(n), "
-                "die die Position nennen."
-                if done.added
-                else f" Eine Nachsuche nach «{done.query}» fand keine Kommentarstelle, die sie nennt."
-            )
         lines.append(line)
     lines.append(
         "Widersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und "
         "Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence."
     )
+    # the service's follow-ups are no verified fact and no evidence: said apart (review S6)
+    for done in follow_ups:
+        lines.append(
+            f"Nachsuche des Dienstes (nicht des Modells) nach «{done.query}»: "
+            + (
+                f"{len(done.added)} Kommentarstelle(n), die die Position nennen, wurden ergänzt."
+                if done.added
+                else "fand keine Kommentarstelle, die die Position nennt; das ist keine "
+                "verifizierte Angabe und kein Beleg."
+            )
+        )
     return "\n".join(lines)
 
 

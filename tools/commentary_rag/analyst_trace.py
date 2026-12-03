@@ -146,16 +146,26 @@ class TracingTransport(httpx.BaseTransport):
 
 
 @contextlib.contextmanager
-def searches(module: Any) -> Iterator[None]:
-    """Put a TOOL span around each call of ``module.search_commentary`` while the block runs."""
+def searches(module: Any, initiator: str = "model") -> Iterator[None]:
+    """Put a span around each call of ``module.search_commentary`` while the block runs, named by
+    who searched: the model's own tool call is a TOOL span "tool.search_commentary", the service's
+    follow-up a RETRIEVER span "service.search_commentary"; both carry
+    ``tarifhub.search.initiator`` (review S6: one span name for both hid who searched)."""
     if tracer() is None:
         yield
         return
     original: Callable = module.search_commentary
+    name, kind = (
+        ("service.search_commentary", "RETRIEVER")
+        if initiator == "service"
+        else ("tool.search_commentary", "TOOL")
+    )
 
     def traced(arguments, state, **options):
         with span(
-            "tool.search_commentary", "TOOL", **{"input.value": arguments}
+            name,
+            kind,
+            **{"input.value": arguments, "tarifhub.search.initiator": initiator},
         ) as current:
             result = original(arguments, state, **options)
             annotate(

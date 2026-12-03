@@ -920,7 +920,11 @@ def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
     Line-break hyphens are joined ("Neugebo-" + "renen"), a few words may be skipped on either
     side, and a quote may continue in another region of the page (a footnote the corpus attached
     to the sentence stands at the foot of the page): each region is the longest run of the quote's
-    next words. The text counts as found when at least 80 % of its words are marked.
+    next words. The text counts as found when at least 80 % of its words are marked and every
+    number of the quote (a token starting with a digit: a position, a value, a date) is marked
+    inside a run with its neighbours: a slip may skip a word, never a number, and a number found
+    alone elsewhere on the page does not count (review S7: the sentence on 1474.10 with 1777.00
+    put in its place was found).
     """
     wanted = _tokens(text)
     if not wanted:
@@ -932,9 +936,10 @@ def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
         for token in _tokens(word[0]):
             flat.append((token, word, word[0].endswith("-")))
     marked: list[Word] = []
+    numbers_marked: set[int] = set()
     matched, j = 0, 0
     while j < len(wanted):
-        best: tuple[int, int, list[Word]] = (0, j, [])  # tokens matched, next j, words
+        best: tuple[int, int, list[Word], list[int]] = (0, j, [], [])
         for start, (token, _, _) in enumerate(flat):
             if token == wanted[j]:
                 run = _run(flat, wanted, start, j)
@@ -945,30 +950,38 @@ def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
             continue
         matched, j = matched + best[0], best[1]
         marked += best[2]
+        if best[0] >= 2 or len(wanted) <= 2:
+            numbers_marked |= set(best[3])
+    numbers = {n for n, token in enumerate(wanted) if token[:1].isdigit()}
     unique = list(dict.fromkeys(marked))
-    return matched >= 0.8 * len(wanted), [(w[1], w[2], w[3], w[4]) for w in unique]
+    found = matched >= 0.8 * len(wanted) and numbers <= numbers_marked
+    return found, [(w[1], w[2], w[3], w[4]) for w in unique]
 
 
 def _run(
     flat: list[tuple[str, Word, bool]], wanted: list[str], i: int, j: int
-) -> tuple[int, int, list[Word]]:
+) -> tuple[int, int, list[Word], list[int]]:
     """The quote's words from wanted[j] matched in order from flat[i], allowing three slips:
-    the number of words matched, the index of wanted after the last match, the words marked."""
+    the number of words matched, the index of wanted after the last match, the words marked and
+    the indices of wanted that were matched."""
     marked: list[Word] = []
+    hit: list[int] = []
     matched, skips, after = 0, 0, j
     while i < len(flat) and j < len(wanted) and skips <= 3:
         token, word, hyphen = flat[i]
         if token == wanted[j]:
             marked.append(word)
+            hit.append(j)
             matched, i, j, after = matched + 1, i + 1, j + 1, j + 1
         elif hyphen and i + 1 < len(flat) and token + flat[i + 1][0] == wanted[j]:
             marked += [word, flat[i + 1][1]]
+            hit.append(j)
             matched, i, j, after = matched + 1, i + 2, j + 1, j + 1
         elif i + 1 < len(flat) and flat[i + 1][0] == wanted[j]:
             i, skips = i + 1, skips + 1
         else:
             j, skips = j + 1, skips + 1
-    return matched, after, marked
+    return matched, after, marked, hit
 
 
 _RENDER_LOCK = threading.Lock()
@@ -1387,6 +1400,8 @@ def agent_run(body: AgentRunRequest) -> AgentRunResponse:
                 "tarifhub.outcome": response.outcome,
                 "tarifhub.status": response.status,
                 "tarifhub.searches": len(response.searches),
+                "tarifhub.searches.model": response.evidence["searches"]["model"],
+                "tarifhub.searches.service": response.evidence["searches"]["service"],
                 "tarifhub.calls": len(response.calls),
                 "tarifhub.follow_ups": len(response.evidence["follow_ups"]),
                 "tarifhub.verification": response.verification["status"],
@@ -1403,8 +1418,10 @@ def _stop_condition(response: AgentRunResponse) -> str:
     allowed, and how the last generation call was asked and why it stopped."""
     last = response.calls[-1] if response.calls else {}
     allowed = response.evidence.get("agent_search_rounds")
+    service = response.evidence["searches"]["service"]
     return (
-        f"{response.outcome}: {len(response.searches)} von {allowed} Suchen des Agenten, "
+        f"{response.outcome}: Modell {len(response.searches)} von {allowed} Suchen, "
+        f"Dienst {service} Nachsuche{'' if service == 1 else 'n'}, "
         f"letzter Aufruf tool_choice={last.get('tool_choice')}, "
         f"stop_reason={last.get('stop_reason')}"
     )
@@ -1530,7 +1547,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             trace.span(
                 "analyst.follow_up", "CHAIN", **{"tarifhub.run_id": run_id}
             ) as followed,
-            trace.searches(evidence_search),
+            trace.searches(evidence_search, initiator="service"),
         ):
             follow_ups = product_evidence.follow_up(
                 product_evidence.uncovered(positions, base, records),
@@ -1651,6 +1668,16 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             "seeded": seeded,
             "follow_ups": [asdict(f) for f in follow_ups],
             "agent_search_rounds": limits.max_rounds,
+            # who searched: the service's follow-ups and the model's own search requests share
+            # the loop's budget of evidence_search.SearchLimits().max_rounds
+            "searches": {
+                "budget": evidence_search.SearchLimits().max_rounds,
+                "service": len(follow_ups),
+                "model": len(searches),
+                "left": evidence_search.SearchLimits().max_rounds
+                - len(follow_ups)
+                - len(searches),
+            },
             "search": searched,
             "uncovered": [
                 p["bag_code"]

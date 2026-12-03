@@ -687,3 +687,76 @@ def test_every_ranking_of_an_agent_run_holds_the_e5_lock():
 
     analyst_api._Serialized(Probe()).rank("q", method="hybrid", editions=[])
     assert seen == [True]
+
+
+def test_the_trace_and_the_record_tell_the_model_s_searches_from_the_service_s(
+    api, monkeypatch
+):
+    # review S6: the service's follow-up for 1000.00 (which no passage names) and the model's own
+    # search shared one span name and kind; the record and the trace must say who searched, and
+    # the two together stay within the loop's two searches
+    exported = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exported))
+    monkeypatch.setattr(analyst_trace, "_TRACER", provider.get_tracer("test"))
+    monkeypatch.setattr(analyst_trace, "_READY", True)
+    _local(monkeypatch, SearchingOllama())
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["1368.00", "1000.00"], "from": JAN, "to": JUL},
+    ).json()
+    assert run["outcome"] == "answer", run["detail"]
+    assert run["evidence"]["searches"] == {
+        "budget": 2,
+        "service": 1,
+        "model": 1,
+        "left": 0,
+    }
+    spans = exported.get_finished_spans()
+    by_initiator = {
+        s.attributes.get("tarifhub.search.initiator"): (
+            s.name,
+            s.attributes["openinference.span.kind"],
+        )
+        for s in spans
+        if "tarifhub.search.initiator" in s.attributes
+    }
+    assert by_initiator == {
+        "service": ("service.search_commentary", "RETRIEVER"),
+        "model": ("tool.search_commentary", "TOOL"),
+    }
+    (root,) = [s for s in spans if s.name == "analyst.agent_run"]
+    assert root.attributes["tarifhub.searches.model"] == 1
+    assert root.attributes["tarifhub.searches.service"] == 1
+    assert root.attributes["tarifhub.stop_condition"].startswith(
+        "answer: Modell 1 von 1 Suchen, Dienst 1 Nachsuche"
+    )
+    assert (
+        "Dienst" in run["evidence"]["facts"] and "Nachsuche" in run["evidence"]["facts"]
+    )
+
+
+def _words_of_lines(*lines: str) -> list:
+    """Page words as page_words gives them (text, x0, y0, x1, y1), one line per string."""
+    out = []
+    for row, line in enumerate(lines):
+        for col, text in enumerate(line.split(" ")):
+            out.append(
+                (text, col * 40.0, row * 12.0, col * 40.0 + 35.0, row * 12.0 + 10.0)
+            )
+    return out
+
+
+def test_a_quote_with_a_substituted_position_number_is_not_found_on_its_page():
+    # review S7: page 3 of July 2026 names 1777.00 and 1474.10; the sentence on 1474.10 with
+    # 1777.00 put in its place was "found" because 80 % of its words stand on the page
+    page = _words_of_lines(
+        "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble».",
+        "Sie ist auch nicht mit der Position 1474.10 kumulierbar.",
+        "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+    )
+    real = "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+    assert analyst_api.mark_text(page, real)[0] is True
+    swapped = real.replace("1474.10", "1777.00")
+    assert analyst_api.mark_text(page, swapped)[0] is False
+    assert analyst_api.mark_text(page, real.replace("PlGF", "Präeklampsie"))[0] is True
