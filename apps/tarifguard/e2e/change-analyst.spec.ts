@@ -288,23 +288,42 @@ test("the ad-hoc brief: a payload of before 2026-12-03 still renders, an unknown
   await expect(page.getByTestId("adhoc-error")).toContainText("Auswahl nicht möglich");
 });
 
-test("erneut importieren: the page shows the comparison the import built and loads the open position again", async ({ page }) => {
+test("erneut importieren: the page shows the comparison the import built; a position it lacks is closed", async ({ page }) => {
   // 2026-12-03: after a re-import the page kept showing the earlier comparison
   const comparison = await openComparison(page);
-  await comparison.getByLabel("Position suchen").fill("4700.00");
-  await comparison.getByTestId("row-4700.00").click();
-  await expect(page.getByTestId("position-4700.00")).toBeVisible();
+  await comparison.getByLabel("Position suchen").fill("1474.10");
+  await comparison.getByTestId("row-1474.10").click();
+  await expect(page.getByTestId("position-1474.10")).toBeVisible();
   await page.getByTestId("import-again").click();
   await expect(page.getByTestId("import-status")).toHaveText("läuft");
   await expect(page.getByTestId("import-status")).toHaveText("erledigt", { timeout: 15_000 });
   const picker = page.getByLabel("Gespeicherter Vergleich");
   await expect(picker).toHaveValue(/^00000000/);
   await expect(page.getByTestId("comparison-outdated")).toHaveCount(0);
+  // the new comparison (of the mock) has no 1474.10: closed, never requested
+  await expect(page.getByTestId("position-1474.10")).toHaveCount(0);
+  await expect(page.getByTestId("error")).toHaveCount(0);
+  await expect(page.getByTestId("loading")).toHaveCount(0);
+  await comparison.getByLabel("Position suchen").fill("4700.00");
+  await comparison.getByTestId("row-4700.00").click();
   await expect(page.getByTestId("position-4700.00")).toBeVisible();
   // the earlier derivation stays listed and says so when chosen
   await picker.selectOption({ index: 1 });
   await expect(page.getByTestId("comparison-outdated")).toBeVisible();
   await expect(page.getByTestId("position-4700.00")).toHaveCount(0);
+});
+
+test("a repeat import that changes nothing keeps the open position and its agent's answer", async ({ page }) => {
+  const comparison = await openComparison(page);
+  await comparison.getByLabel("Position suchen").fill("6107.35");
+  await comparison.getByTestId("row-6107.35").click();
+  await page.getByTestId("agent-start").click();
+  await expect(page.getByTestId("agent-run")).toBeVisible();
+  await page.getByTestId("import-again").click();
+  await expect(page.getByTestId("import-status")).toHaveText("läuft");
+  await expect(page.getByTestId("import-status")).toHaveText("erledigt", { timeout: 15_000 });
+  await expect(page.getByTestId("position-6107.35")).toBeVisible();
+  await expect(page.getByTestId("agent-run")).toBeVisible();
 });
 
 test("every position opens from the keyboard", async ({ page }) => {

@@ -784,3 +784,60 @@ def test_a_tax_point_step_of_another_selected_position_is_withheld():
     }
     result = pe.verify(answer, [AUFTRAGSTAXE, SCREENING], RECORDS, [S25_5])
     assert [(w["kind"], w["index"]) for w in result["withheld"]] == [("value", 0)]
+
+
+
+def test_a_true_step_of_a_position_named_by_a_short_name_in_its_own_clause_stays():
+    # 2026-12-03: the per-position check must not withhold a supported step whose position the
+    # clause names by a short name only ("Neugeborenen-Screening" for 1368.00)
+    answer = {
+        "status": "answered",
+        "claims": [
+            {
+                "text": "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP, und das Neugeborenen-Screening steigt von 59.4 TP auf 64.4 TP.",
+                "citations": [S25_5],
+            }
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [AUFTRAGSTAXE, SCREENING], RECORDS, [S25_5])
+    assert result["withheld"] == []
+
+
+
+def _withheld_claims(text):
+    answer = {
+        "status": "answered",
+        "claims": [{"text": text, "citations": [S25_5]}],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [AUFTRAGSTAXE, SCREENING], RECORDS, [S25_5])
+    return [(w["kind"], w["index"]) for w in result["withheld"]]
+
+
+def test_one_sentence_swapping_both_positions_tax_point_pairs_is_withheld():
+    # Erhan's request of 2026-12-03: each pair is checked against its own position; the
+    # correctly paired sentence stays. 4700.00: 21.6 to 16.6 TP; 1368.00: 59.4 to 64.4 TP.
+    swapped = (
+        "Position 4700.00 steigt von 59.4 TP auf 64.4 TP und Position 1368.00 sinkt "
+        "von 21.6 TP auf 16.6 TP."
+    )
+    paired = (
+        "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP und Position 1368.00 steigt "
+        "von 59.4 TP auf 64.4 TP."
+    )
+    assert _withheld_claims(swapped) == [("value", 0)]
+    assert _withheld_claims(paired) == []
+
+
+def test_a_respectively_sentence_pairs_the_positions_with_the_steps_in_order():
+    swapped = (
+        "Die Positionen 4700.00 und 1368.00 ändern sich von 59.4 TP auf 64.4 TP "
+        "beziehungsweise von 21.6 TP auf 16.6 TP."
+    )
+    paired = (
+        "Die Positionen 4700.00 und 1368.00 ändern sich von 21.6 TP auf 16.6 TP "
+        "beziehungsweise von 59.4 TP auf 64.4 TP."
+    )
+    assert _withheld_claims(swapped) == [("value", 0)]
+    assert _withheld_claims(paired) == []

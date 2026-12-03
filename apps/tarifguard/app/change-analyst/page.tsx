@@ -85,13 +85,22 @@ export default function ChangeAnalystPage() {
     [reload],
   );
 
-  // a response that arrives after the comparison or the position changed is dropped
+  // A response that arrives after the comparison or the position changed is dropped. A refresh of
+  // the comparison on screen keeps it (and the open position, with its agent's answer) until the
+  // new answer arrives, and keeps the same objects when nothing changed.
+  const shownKey = useRef("");
   useEffect(() => {
     if (!key) return;
     let active = true;
-    setView(null);
+    if (shownKey.current !== key) setView(null);
     getJson<ComparisonView>("/api/analyst/comparisons/" + key)
-      .then((found) => active && setView(found))
+      .then((found) => {
+        if (!active) return;
+        shownKey.current = key;
+        setView((current) => (current && same(current, found) ? current : found));
+        // a position the comparison does not have is closed, never requested
+        setSelected((code) => (code && found.positions.some((p) => p.code === code) ? code : null));
+      })
       .catch((err) => active && setError(asProblem(err)));
     return () => {
       active = false;
@@ -99,21 +108,23 @@ export default function ChangeAnalystPage() {
   }, [key, version]);
 
   useEffect(() => {
-    if (!key || !selected) {
+    const comparison = view?.comparison.comparison_key;
+    if (!view || !comparison || !selected || !view.positions.some((p) => p.code === selected)) {
       setPosition(null);
+      setLoadingPosition(false);
       return;
     }
     let active = true;
     setLoadingPosition(true);
-    setPosition(null);
-    getJson<PositionView>("/api/analyst/comparisons/" + key + "/positions/" + selected)
-      .then((found) => active && setPosition(found))
+    setPosition((current) => (current && current.comparison_key === comparison && current.code === selected ? current : null));
+    getJson<PositionView>("/api/analyst/comparisons/" + comparison + "/positions/" + selected)
+      .then((found) => active && setPosition((current) => (current && same(current, found) ? current : found)))
       .catch((err) => active && setError(asProblem(err)))
       .finally(() => active && setLoadingPosition(false));
     return () => {
       active = false;
     };
-  }, [key, selected, version]);
+  }, [view, selected]);
 
   return (
     <div className="space-y-6" lang="de">
@@ -204,6 +215,11 @@ export default function ChangeAnalystPage() {
 
 const EXAMPLE = "4700.00, 1368.00, 6107.35";
 
+/** Two API answers with the same content (a refresh that changed nothing). */
+function same(a: unknown, b: unknown): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
 /**
  * A brief for freely chosen positions between two stored editions, built on request (ADR-029, no
  * model): the path of the first milestone, kept beside the persisted comparison.
@@ -234,6 +250,7 @@ function AdHocBrief({ editions, onOpen }: { editions: string[]; onOpen: (anchor:
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    picked.current = true; // the submitted pair stays with its result, also after a later import
     setLoading(true);
     setElapsed(0);
     setError(null);

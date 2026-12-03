@@ -15,17 +15,25 @@ const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json",
 // fixture's _provenance). The mock starts with January only; POST /imports runs a job that answers
 // "running" once and is done on the next poll.
 const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.json", import.meta.url), "utf8"));
-const state = { imported: false, polls: 0, again: false };
-// "Erneut importieren" after the first import: the job builds a new derivation under a new key,
-// and the first comparison is listed as built by an earlier one (current: false).
+const state = { imports: 0, polls: 0 };
+// "Erneut importieren" after the first import: the second job builds a new derivation under a new
+// key (without 1474.10, so a position the new comparison lacks is closed), and the first
+// comparison is listed as built by an earlier one (current: false); every later job changes nothing.
 const KEY = IMPORT.view.comparison.comparison_key;
 const NEW_KEY = "0".repeat(8) + KEY.slice(8);
-const keyed = (key) => ({ ...IMPORT.view, comparison: { ...IMPORT.view.comparison, comparison_key: key } });
-const rebuilt = () => state.again && state.polls > 1; // the second job has finished
-const JOB_AGAIN = {
-  running: { ...IMPORT.job_running, job_id: IMPORT.job_running.job_id + "-again" },
-  done: { ...IMPORT.job_done, job_id: IMPORT.job_done.job_id + "-again", report: { ...IMPORT.job_done.report, comparison_key: NEW_KEY } },
+const NEW_VIEW = {
+  ...IMPORT.view,
+  comparison: { ...IMPORT.view.comparison, comparison_key: NEW_KEY },
+  positions: IMPORT.view.positions.filter((p) => p.code !== "1474.10"),
 };
+const rebuilt = () => state.imports > 2 || (state.imports === 2 && state.polls > 1);
+const job = (kind) => {
+  const base = kind === "done" ? IMPORT.job_done : IMPORT.job_running;
+  if (state.imports < 2) return base;
+  const report = kind === "done" ? { ...base.report, comparison_key: NEW_KEY } : base.report;
+  return { ...base, job_id: base.job_id + "-" + state.imports, report };
+};
+
 // Sources whose local bytes no longer match the manifest: a made-up hash, and the January list
 // PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
 const TAMPERED = new Set(["f".repeat(64), "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895"]);
@@ -56,34 +64,35 @@ createServer((req, res) => {
     return;
   }
   if (req.method === "POST" && url.pathname === "/api/v1/imports") {
-    state.again = state.imported;
-    state.imported = true;
+    state.imports += 1;
     state.polls = 0;
-    return send(res, 202, state.again ? JOB_AGAIN.running : IMPORT.job_running);
+    return send(res, 202, job("running"));
   }
   const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
   if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true });
-  if (parts[0] === "editions") return send(res, 200, state.imported ? IMPORT.editions_after : IMPORT.editions_before);
+  if (parts[0] === "editions") return send(res, 200, state.imports ? IMPORT.editions_after : IMPORT.editions_before);
   if (parts[0] === "imports" && parts[1] === "latest") {
-    if (!state.imported) return problem(res, 404, "Kein Import", "no import has been started");
+    if (!state.imports) return problem(res, 404, "Kein Import", "no import has been started");
     state.polls += 1;
-    if (state.again) return send(res, 200, state.polls > 1 ? JOB_AGAIN.done : JOB_AGAIN.running);
-    return send(res, 200, state.polls > 1 ? IMPORT.job_done : IMPORT.job_running);
+    return send(res, 200, job(state.polls > 1 ? "done" : "running"));
   }
   if (parts[0] === "comparisons") {
     if (parts.length === 1) {
-      if (!state.imported) return send(res, 200, []);
+      if (!state.imports) return send(res, 200, []);
       if (!rebuilt()) return send(res, 200, [IMPORT.view.comparison]);
-      return send(res, 200, [keyed(NEW_KEY).comparison, { ...IMPORT.view.comparison, current: false }]);
+      return send(res, 200, [NEW_VIEW.comparison, { ...IMPORT.view.comparison, current: false }]);
     }
-    if (parts[1] !== KEY && !(rebuilt() && parts[1] === NEW_KEY)) return problem(res, 404, "Vergleich unbekannt", parts[1]);
+    const isNew = rebuilt() && parts[1] === NEW_KEY;
+    if (parts[1] !== KEY && !isNew) return problem(res, 404, "Vergleich unbekannt", parts[1]);
     if (parts.length === 2) {
-      if (parts[1] === NEW_KEY) return send(res, 200, keyed(NEW_KEY));
+      if (isNew) return send(res, 200, NEW_VIEW);
       return send(res, 200, rebuilt() ? { ...IMPORT.view, comparison: { ...IMPORT.view.comparison, current: false } } : IMPORT.view);
     }
     const found = IMPORT.positions[parts[3]];
-    if (!found) return problem(res, 404, "Position unbekannt", parts[3] + " is not in the fixture");
-    return send(res, 200, parts[1] === NEW_KEY ? { ...found, comparison_key: NEW_KEY } : { ...found, current: !rebuilt() });
+    if (!found || (isNew && parts[3] === "1474.10")) {
+      return problem(res, 404, "Position unbekannt", parts[3] + " is not in the comparison");
+    }
+    return send(res, 200, isNew ? { ...found, comparison_key: NEW_KEY } : { ...found, current: !rebuilt() });
   }
   if (parts[0] === "brief") {
     const wanted = url.searchParams.getAll("position");

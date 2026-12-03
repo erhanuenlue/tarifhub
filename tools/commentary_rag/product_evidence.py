@@ -101,6 +101,8 @@ STEPS = (
     re.compile(rf"({NUMBER})\s*(?:TP\s*)?(?:→|->)\s*({NUMBER})"),
 )
 CODE = ev.CODE  # one position-number pattern for the reader, the brief and this check
+# where one statement of a step ends and the next begins (a decimal comma has no space after it)
+STEP_BOUNDARY = re.compile(r";\s*|,\s+|\s+(?:und|sowie)\s+")
 
 
 @dataclass(frozen=True)
@@ -134,6 +136,71 @@ def names(text: str, position: Mapping) -> bool:
         6 <= len(designation) <= SHORT_DESIGNATION
         and designation.casefold() in text.casefold()
     )
+
+
+def _mentions(text: str, positions: Sequence[Mapping]) -> list[tuple[int, Mapping]]:
+    """Where the text names each position: by number, or by a short designation (as names())."""
+    found = []
+    for p in positions:
+        number = rf"(?<![\d.]){re.escape(p['bag_code'])}(?![\d])"
+        found += [(m.start(), p) for m in re.finditer(number, text)]
+        designation = (p.get("designation") or "").strip()
+        if 6 <= len(designation) <= SHORT_DESIGNATION:
+            start = text.casefold().find(designation.casefold())
+            while start >= 0:
+                found.append((start, p))
+                start = text.casefold().find(designation.casefold(), start + 1)
+    return found
+
+
+def _paired_steps(
+    text: str, positions: Sequence[Mapping]
+) -> list[tuple[tuple[str, str], list[Mapping]]]:
+    """Each tax-point step the text states, with the positions it is checked against.
+
+    The text is cut into statements where a step was stated and a boundary follows (";", ", ",
+    "und", "sowie"); a list of positions before its steps stays one statement ("4700.00 und
+    1368.00 ändern sich von ... beziehungsweise von ..."). In a statement with as many positions
+    as steps they pair in order; otherwise a step belongs to the position named last before it
+    (or first after it). A statement that names no selected position ("das
+    Neugeborenen-Screening") is checked against all of them.
+    """
+    events = sorted(
+        [(at, 0, p) for at, p in _mentions(text, positions)]
+        + [
+            (m.start(), 1, (m.group(1), m.group(2)))
+            for rule in STEPS
+            for m in rule.finditer(text)
+        ]
+        + [(m.start(), 2, None) for m in STEP_BOUNDARY.finditer(text)],
+        key=lambda e: (e[0], e[1]),
+    )
+    statements: list[list[tuple[int, object]]] = [[]]
+    for _, kind, value in events:
+        if kind == 2:
+            if any(k == 1 for k, _ in statements[-1]):
+                statements.append([])
+            continue
+        last = statements[-1]
+        if kind == 0 and last and last[-1][0] == 0 and last[-1][1] is value:
+            continue  # the same position named twice in a row ("4700.00 Auftragstaxe")
+        last.append((kind, value))
+    paired = []
+    for statement in statements:
+        named = [v for k, v in statement if k == 0]
+        steps = [v for k, v in statement if k == 1]
+        if not named:
+            paired += [(step, list(positions)) for step in steps]
+        elif len(named) == len(steps):
+            paired += [(step, [p]) for step, p in zip(steps, named)]
+        else:
+            for n, (kind, value) in enumerate(statement):
+                if kind != 1:
+                    continue
+                before = [v for k, v in statement[:n] if k == 0]
+                after = [v for k, v in statement[n + 1 :] if k == 0]
+                paired.append((value, [before[-1] if before else after[0]]))
+    return paired
 
 
 def _numbered(text: str, position: Mapping) -> bool:
@@ -699,13 +766,12 @@ def verify(
             and any(_numbered(text, p) for p in named)
         ):
             others = set(CODE.findall(text)) - selected
-            # a step is checked against the positions the sentence names, never the whole brief
-            steps = {(_decimal(a), _decimal(b)) for p in named for a, b in _steps(p)}
-            stated = [(a, b) for rule in STEPS for a, b in rule.findall(text)]
+            # every stated step is checked against its own position (_paired_steps)
             wrong = [
                 f"{a} → {b}"
-                for a, b in stated
-                if (_decimal(a), _decimal(b)) not in steps
+                for (a, b), own in _paired_steps(text, positions)
+                if (_decimal(a), _decimal(b))
+                not in {(_decimal(x), _decimal(y)) for p in own for x, y in _steps(p)}
             ]
             if wrong and not others:
                 found = (
@@ -715,7 +781,7 @@ def verify(
                     + "; belegt sind "
                     + "; ".join(
                         f"{p['bag_code']}: {_summary(p, excerpts or {})}"
-                        for p in named
+                        for p in positions
                         if _steps(p)
                     )
                     + ".",
