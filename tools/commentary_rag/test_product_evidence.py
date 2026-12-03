@@ -706,6 +706,7 @@ def test_the_true_4_1_reason_stays_and_the_denial_is_withheld_with_the_content_l
         "official_change": "reported",
         "commentary": "cited",
         "reason": "n/a",
+        "unrelated_citations": [],
     }
     denied = pe.verify(A8F4735F, [MICROARRAY_CONTENT], RECORDS, [S41_1], EXCERPTS)
     assert {(w["where"], w["index"]) for w in denied["withheld"]} == {

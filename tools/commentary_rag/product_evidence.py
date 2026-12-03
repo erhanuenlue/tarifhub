@@ -464,6 +464,10 @@ def _sentences(text: str) -> list[str]:
 
 
 TARIFF = ("tarif", "taxpunkt")
+# A claim about from when a change applies (UC3): its citations are checked against the position.
+VALIDITY_CLAIM = re.compile(
+    r"in kraft|inkrafttret|gültig|gilt ab|gelten ab|anwendbar ab", re.IGNORECASE
+)
 # Words that make a denied change about more than the tariff ("keine Änderung der Texte oder
 # Tarifpunkte"): such a denial is checked against the text changes too.
 TEXTUAL = (
@@ -859,9 +863,23 @@ def _checks(
         reason = "asserted" if asserted else "open_kept" if kept else "not_named"
     else:
         reason = "n/a"
+    # UC3: a claim about from when the position's change applies may cite only passages linked to
+    # the position (its anchors, its content and in-force sentences, or a passage naming it); a
+    # passage of another change that carries the same date says nothing about this one
+    related = anchored | {a.get("passage_id") for a in position.get("in_force") or []}
+    unrelated = sorted(
+        {
+            pid
+            for text, cited in claims
+            if VALIDITY_CLAIM.search(text)
+            for pid in cited
+            if pid not in related
+        }
+    )
     return {
         "position": position["bag_code"],
         "official_change": official,
         "commentary": commentary,
         "reason": reason,
+        "unrelated_citations": unrelated,
     }
