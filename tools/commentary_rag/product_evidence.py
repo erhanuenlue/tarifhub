@@ -699,9 +699,8 @@ def verify(
             and any(_numbered(text, p) for p in named)
         ):
             others = set(CODE.findall(text)) - selected
-            steps = {
-                (_decimal(a), _decimal(b)) for p in positions for a, b in _steps(p)
-            }
+            # a step is checked against the positions the sentence names, never the whole brief
+            steps = {(_decimal(a), _decimal(b)) for p in named for a, b in _steps(p)}
             stated = [(a, b) for rule in STEPS for a, b in rule.findall(text)]
             wrong = [
                 f"{a} → {b}"
@@ -716,7 +715,7 @@ def verify(
                     + "; belegt sind "
                     + "; ".join(
                         f"{p['bag_code']}: {_summary(p, excerpts or {})}"
-                        for p in positions
+                        for p in named
                         if _steps(p)
                     )
                     + ".",

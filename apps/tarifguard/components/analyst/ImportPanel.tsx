@@ -27,7 +27,8 @@ export function ImportPanel({
   onImported,
 }: {
   editions: EditionsResponse["editions"];
-  onImported: () => void;
+  /** Called once per finished job, with the job: its report names the comparison it built. */
+  onImported: (job: ImportJob) => void;
 }) {
   const [job, setJob] = useState<ImportJob | null>(null);
   const [error, setError] = useState<Problem | null>(null);
@@ -60,7 +61,7 @@ export function ImportPanel({
           setJob(found);
           if (found.status !== "running" && finished.current !== found.job_id) {
             finished.current = found.job_id;
-            onImported();
+            onImported(found);
           }
         })
         .catch((err: Problem) => setError(err));

@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import { AgentPanel } from "@/components/analyst/AgentPanel";
 import { ComparisonOverview } from "@/components/analyst/ComparisonOverview";
@@ -14,6 +14,7 @@ import {
   type ComparisonInfo,
   type ComparisonView,
   type EditionsResponse,
+  type ImportJob,
   type PositionView,
   type Problem,
   longDate,
@@ -57,37 +58,62 @@ export default function ChangeAnalystPage() {
   const [error, setError] = useState<Problem | null>(null);
   const [open, setOpen] = useState<Anchor | null>(null);
 
-  const reload = useCallback(() => {
+  // bumped on every reload, so a comparison a retry replaced under the same key is fetched again
+  const [version, setVersion] = useState(0);
+
+  /** Reloads editions and comparisons; prefer: the key a finished import built, selected when listed. */
+  const reload = useCallback((prefer?: string) => {
     getJson<EditionsResponse>("/api/analyst/editions")
       .then((body) => setEditions(body.editions))
       .catch((err) => setError(asProblem(err)));
     getJson<ComparisonInfo[]>("/api/analyst/comparisons")
       .then((found) => {
         setComparisons(found);
-        setKey((current) => (found.some((c) => c.comparison_key === current) ? current : (found[0]?.comparison_key ?? "")));
+        setKey((current) => {
+          if (prefer && found.some((c) => c.comparison_key === prefer)) return prefer;
+          return found.some((c) => c.comparison_key === current) ? current : (found[0]?.comparison_key ?? "");
+        });
+        setVersion((v) => v + 1);
       })
       .catch(() => setComparisons([]));
   }, []);
 
   useEffect(() => reload(), [reload]);
 
+  const imported = useCallback(
+    (job: ImportJob) => reload(typeof job.report?.comparison_key === "string" ? job.report.comparison_key : undefined),
+    [reload],
+  );
+
+  // a response that arrives after the comparison or the position changed is dropped
   useEffect(() => {
     if (!key) return;
+    let active = true;
     setView(null);
     getJson<ComparisonView>("/api/analyst/comparisons/" + key)
-      .then(setView)
-      .catch((err) => setError(asProblem(err)));
-  }, [key]);
+      .then((found) => active && setView(found))
+      .catch((err) => active && setError(asProblem(err)));
+    return () => {
+      active = false;
+    };
+  }, [key, version]);
 
   useEffect(() => {
-    if (!key || !selected) return;
+    if (!key || !selected) {
+      setPosition(null);
+      return;
+    }
+    let active = true;
     setLoadingPosition(true);
     setPosition(null);
     getJson<PositionView>("/api/analyst/comparisons/" + key + "/positions/" + selected)
-      .then(setPosition)
-      .catch((err) => setError(asProblem(err)))
-      .finally(() => setLoadingPosition(false));
-  }, [key, selected]);
+      .then((found) => active && setPosition(found))
+      .catch((err) => active && setError(asProblem(err)))
+      .finally(() => active && setLoadingPosition(false));
+    return () => {
+      active = false;
+    };
+  }, [key, selected, version]);
 
   return (
     <div className="space-y-6" lang="de">
@@ -102,7 +128,7 @@ export default function ChangeAnalystPage() {
         </p>
       </header>
 
-      <ImportPanel editions={editions} onImported={reload} />
+      <ImportPanel editions={editions} onImported={imported} />
 
       {error ? (
         <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" data-testid="error" role="alert">
@@ -185,6 +211,7 @@ const EXAMPLE = "4700.00, 1368.00, 6107.35";
 function AdHocBrief({ editions, onOpen }: { editions: string[]; onOpen: (anchor: Anchor) => void }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const picked = useRef(false);
   const [raw, setRaw] = useState(EXAMPLE);
   const [result, setResult] = useState<BriefResponse | null>(null);
   const [error, setError] = useState<Problem | null>(null);
@@ -192,8 +219,10 @@ function AdHocBrief({ editions, onOpen }: { editions: string[]; onOpen: (anchor:
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
-    setFrom((current) => current || (editions.length > 1 ? editions[editions.length - 2] : (editions[0] ?? "")));
-    setTo((current) => current || (editions[editions.length - 1] ?? ""));
+    // until the user picks, the pair follows the editions: after an import the newest two
+    if (picked.current) return;
+    setFrom(editions.length > 1 ? editions[editions.length - 2] : (editions[0] ?? ""));
+    setTo(editions[editions.length - 1] ?? "");
   }, [editions]);
 
   useEffect(() => {
@@ -232,7 +261,10 @@ function AdHocBrief({ editions, onOpen }: { editions: string[]; onOpen: (anchor:
       <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-[auto_auto_1fr_auto] sm:items-end">
         <label className="space-y-1 text-sm">
           <span className="block text-xs font-medium text-muted">Von Fassung</span>
-          <select value={from} onChange={(e) => setFrom(e.target.value)} aria-label="Von Fassung" className="rounded-md border border-line bg-card px-2 py-1.5 text-navy">
+          <select value={from} onChange={(e) => {
+              picked.current = true;
+              setFrom(e.target.value);
+            }} aria-label="Von Fassung" className="rounded-md border border-line bg-card px-2 py-1.5 text-navy">
             {editions.map((d) => (
               <option key={d} value={d}>
                 {longDate(d)}
@@ -242,7 +274,10 @@ function AdHocBrief({ editions, onOpen }: { editions: string[]; onOpen: (anchor:
         </label>
         <label className="space-y-1 text-sm">
           <span className="block text-xs font-medium text-muted">Bis Fassung</span>
-          <select value={to} onChange={(e) => setTo(e.target.value)} aria-label="Bis Fassung" className="rounded-md border border-line bg-card px-2 py-1.5 text-navy">
+          <select value={to} onChange={(e) => {
+              picked.current = true;
+              setTo(e.target.value);
+            }} aria-label="Bis Fassung" className="rounded-md border border-line bg-card px-2 py-1.5 text-navy">
             {editions.map((d) => (
               <option key={d} value={d}>
                 {longDate(d)}

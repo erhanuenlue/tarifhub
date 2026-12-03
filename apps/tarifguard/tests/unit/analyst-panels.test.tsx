@@ -147,6 +147,17 @@ describe("PositionCard of a brief stored by an earlier derivation", () => {
     expect(status.closest(".ai-content")).not.toBeNull();
     expect(status.textContent).toContain("Frühere Auswertung: dieser Status ist die KI-Zuordnung");
     expect(container.textContent).not.toContain("im Code zugeordnet, ohne Modell");
+    // 2026-12-03: nor as a row of the brief's coverage table
+    const rows = Array.from(screen.getByTestId("coverage").querySelectorAll("tr td:first-child")).map((td) => td.textContent);
+    expect(rows).toEqual([
+      "Werte vorher/nachher",
+      "Werte im Kommentar",
+      "Amtliche Änderung",
+      "Amtliche Liste (PDF)",
+      "Gültig ab",
+      "Inkrafttreten laut Kommentar",
+      "Seitenangaben",
+    ]);
   });
 
   it("keeps the current brief's own reason status off the AI surface", () => {
@@ -155,6 +166,31 @@ describe("PositionCard of a brief stored by an earlier derivation", () => {
     const status = screen.getByTestId("reason-status");
     expect(status.closest(".ai-content")).toBeNull();
     expect(status.textContent).toContain("«811.11»");
+  });
+});
+
+describe("PositionCard quote links", () => {
+  it("open the quote of the edition shown, even when another edition has the same text on the same page", () => {
+    // 2026-12-03: an anchor was matched by claim, page and text only
+    const p = position("4700.00");
+    const twins = p.anchors
+      .filter((a) => a.mode === "text")
+      .map((a) => ({ ...a, edition: "2025-07-01", document_sha256: "e".repeat(64) }));
+    const opened: string[] = [];
+    render(
+      <PositionCard
+        item={p.item}
+        anchors={[...twins, ...p.anchors]}
+        excerpts={p.excerpts}
+        records={p.records}
+        onOpen={(a) => opened.push(a.edition)}
+      />,
+    );
+    const buttons = screen.getAllByRole("button", { name: /Stelle zeigen/ });
+    expect(buttons.length).toBeGreaterThan(0);
+    buttons.forEach((b) => b.click());
+    expect(opened).toHaveLength(buttons.length);
+    expect(opened.filter((e) => e === "2025-07-01")).toEqual([]);
   });
 });
 

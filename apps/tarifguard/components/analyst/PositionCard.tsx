@@ -53,7 +53,9 @@ export function PositionCard({
   const official = mine.filter((a) => a.mode === "row");
   const workbook = mine.filter((a) => a.mode === "cells");
   const quoteAnchor = (claim: string, evidence: Evidence) =>
-    mine.find((a) => a.claim === claim && a.page === evidence.page && a.text === evidence.text);
+    mine.find(
+      (a) => a.claim === claim && a.edition === evidence.edition && a.page === evidence.page && a.text === evidence.text,
+    );
   const reason = item.coverage.find((c) => c.part === "reason");
   const content = item.content ?? []; // absent in a brief stored before 2026-12-03
 
@@ -198,7 +200,11 @@ export function PositionCard({
       <Section title="Abdeckung" tag="was der Brief belegen kann">
         <table className="w-full text-left text-sm" data-testid="coverage">
           <tbody>
-            {item.coverage.map((c) => (
+            {/* a stale brief's reason row is the model's status (overwritten before 2026-12-03): shown
+                above on the AI surface, never here as the brief's own */}
+            {item.coverage
+              .filter((c) => !(stale && c.part === "reason"))
+              .map((c) => (
               <tr key={c.part} className="border-t border-line align-top">
                 <td className="w-48 py-1.5 pr-3 text-body">{PART_LABELS[c.part] ?? c.part}</td>
                 <td className="w-28 py-1.5 pr-3">

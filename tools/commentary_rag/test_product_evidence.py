@@ -763,3 +763,24 @@ def test_the_ad_hoc_brief_s_anchors_keep_evidence_for_every_position_in_any_orde
         assert {S24_1, S25_5} & set(chosen) and {S25_1, S25_5, S25_7} & set(chosen), (
             order
         )
+
+
+def test_a_tax_point_step_of_another_selected_position_is_withheld():
+    # 2026-12-03: the steps of every selected position were pooled, so
+    # 1368.00's 59.4 to 64.4 passed as a step of 4700.00
+    answer = {
+        "status": "answered",
+        "claims": [
+            {
+                "text": "Position 4700.00 steigt von 59.4 TP auf 64.4 TP.",
+                "citations": [S25_5],
+            },
+            {
+                "text": "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP, Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+                "citations": [S25_5],
+            },
+        ],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, [AUFTRAGSTAXE, SCREENING], RECORDS, [S25_5])
+    assert [(w["kind"], w["index"]) for w in result["withheld"]] == [("value", 0)]

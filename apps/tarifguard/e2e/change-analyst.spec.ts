@@ -53,6 +53,9 @@ async function expectAiLabelled(badges: Locator, count: number) {
 test("change analyst (mocked API): import, the reasons on the AI surface, 4700.00, its sources and roles", async ({ page }) => {
   const comparison = await openComparison(page);
   await expect(page.getByTestId("step-reading")).toContainText("Modellaufrufe");
+  // 2026-12-03: after the import on this page the ad-hoc pair is the newest two
+  await expect(page.getByLabel("Von Fassung")).toHaveValue("2026-01-01");
+  await expect(page.getByLabel("Bis Fassung")).toHaveValue("2026-07-01");
   const rows = comparison.getByTestId("positions").locator("tbody tr");
   await expect(rows).toHaveCount(174);
   await expect(page.getByTestId("comparison-outdated")).toHaveCount(0); // the fixture's comparison is current
@@ -283,4 +286,32 @@ test("the ad-hoc brief: a payload of before 2026-12-03 still renders, an unknown
   await page.getByLabel("Positionen").fill("9999.99");
   await page.getByRole("button", { name: "Brief erstellen" }).click();
   await expect(page.getByTestId("adhoc-error")).toContainText("Auswahl nicht möglich");
+});
+
+test("erneut importieren: the page shows the comparison the import built and loads the open position again", async ({ page }) => {
+  // 2026-12-03: after a re-import the page kept showing the earlier comparison
+  const comparison = await openComparison(page);
+  await comparison.getByLabel("Position suchen").fill("4700.00");
+  await comparison.getByTestId("row-4700.00").click();
+  await expect(page.getByTestId("position-4700.00")).toBeVisible();
+  await page.getByTestId("import-again").click();
+  await expect(page.getByTestId("import-status")).toHaveText("läuft");
+  await expect(page.getByTestId("import-status")).toHaveText("erledigt", { timeout: 15_000 });
+  const picker = page.getByLabel("Gespeicherter Vergleich");
+  await expect(picker).toHaveValue(/^00000000/);
+  await expect(page.getByTestId("comparison-outdated")).toHaveCount(0);
+  await expect(page.getByTestId("position-4700.00")).toBeVisible();
+  // the earlier derivation stays listed and says so when chosen
+  await picker.selectOption({ index: 1 });
+  await expect(page.getByTestId("comparison-outdated")).toBeVisible();
+  await expect(page.getByTestId("position-4700.00")).toHaveCount(0);
+});
+
+test("every position opens from the keyboard", async ({ page }) => {
+  // 2026-12-03: the rows opened only on a mouse click
+  const comparison = await openComparison(page);
+  await comparison.getByLabel("Position suchen").fill("1368.00");
+  await comparison.getByRole("button", { name: "Position 1368.00 öffnen" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("position-1368.00")).toBeVisible();
 });

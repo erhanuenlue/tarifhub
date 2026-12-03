@@ -204,7 +204,21 @@ export function ComparisonOverview({
                 data-testid={"row-" + p.code}
                 className={"cursor-pointer border-t border-line align-top hover:bg-bg " + (selected === p.code ? "bg-bg" : "")}
               >
-                <td className="py-1.5 pr-3 font-mono text-navy">{p.code}</td>
+                <td className="py-1.5 pr-3 font-mono text-navy">
+                  {/* a native button, so every position opens from the keyboard too */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelect(p.code);
+                    }}
+                    aria-pressed={selected === p.code}
+                    aria-label={"Position " + p.code + " öffnen"}
+                    className="rounded font-mono text-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
+                  >
+                    {p.code}
+                  </button>
+                </td>
                 <td className="py-1.5 pr-3 text-body">{p.designation}</td>
                 <td className="py-1.5 pr-3 text-xs text-body">
                   {STATUS_LABELS[p.status] ?? p.status}
