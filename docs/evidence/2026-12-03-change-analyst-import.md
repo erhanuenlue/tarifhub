@@ -315,11 +315,17 @@ Found later on 4 December, and also outside what the audit watched: the suite's 
 into a SHA-256 before and after each test, to check that the test left the folder unchanged. The audited runs
 ran in the main checkout, where that folder holds derived holdout copies, so those copies were read into
 digests inside the test process, as in every run of those tests there; a failed check could have shown file
-paths and digests, not content. A focused run of 4 December in the main checkout (three tests through
-`env`) did the same before this was found. Pytest's default collection would also have descended into that
-folder (shown with a synthetic folder, not observed in a run). Both are closed in the section of 4 December
-below. This note corrects the statement and is not a new test result; the run records are kept as they were
-written.
+paths and digests, not content. `isolated` came with df5d20d (19 November 2026, #55) and `env` with the
+Change Brief branch (#86), so every local run of those tests in the main checkout did the same. The session
+records of 2 to 4 December show such runs by the lead: 2 December, one focused run and one full suite;
+3 December, 12 focused and 3 full; 4 December, 14 focused and 5 full up to 03:55 UTC (the audited runs among
+them) and one focused run at 09:22 UTC, the last before the guard. Local runs between 19 November and
+2 December are not counted. Pytest's default collection also descended into that folder in the full-suite
+runs from the main checkout: the configuration had no `collect_ignore` and no `norecursedirs` (reproduced with
+a synthetic folder; no audit recorded it). Both are closed in the section of 4 December below. This note
+corrects the statement and is not a new test result; the run records are kept as they were written.
+(Corrected on 4 December 2026 in Round 5: the earlier wording named one focused run and said the collection
+"would" have descended, "not observed in a run".)
 
 **Tests (JUnit).** Commentary pilot 1627 passed, 0 failed, 0 skipped; ingestion 346, 0 failed, 4 skipped
 (Postgres legs without a disposable database, one Linux-only test); console Vitest 81 passed, Playwright 9
@@ -361,9 +367,13 @@ Six findings of the independent review of the third round, closed with synthetic
   number.
 
 Red before green: the 13 regressions of the first pass (21 cases) failed at the head before this round
-except the four controls, and pass now; the answer-check table that followed (55 cases in eight
-test functions, one per statement form) has 31 cases red at that head and 21 red against the first pass, the
-others pins of statements the check already judged right. Two holdout guards were added to the test suite
+except the four controls. Twelve of them pass now; the thirteenth,
+`test_a_net_change_across_editions_carries_no_edition_and_no_date`, was removed in the second pass and its
+claims became rows of the answer-check table that followed (55 cases in eight test functions, one per
+statement form). Four of the table's eight functions are first-pass regressions, so the 21 and the 55 cases
+overlap. The table has 31 cases red at that head and 21 red against the first pass, the others pins of
+statements the check already judged right. (Corrected on 4 December 2026 in Round 5: the earlier wording said
+all 13 "pass now".) Two holdout guards were added to the test suite
 itself: collection skips the git-ignored `local/` folder, and an audit hook in `conftest.py` refuses every
 open, listing and file operation under it (red with a synthetic folder: the shared fixtures `env` and
 `isolated` listed and hashed it, see the correction above). Import jobs record no documents and stay filtered
@@ -383,8 +393,12 @@ those children.
 
 **Limits.** Comma-form dates and a bare net change across three editions are not checkable. "Per 1. Juli 2026
 ... insgesamt von 21.6 TP auf 16.6 TP" counts as contradicted, though "per" can read as "as of" there; open. A
-second effective date a commentary title states is not recorded, so the provenance check sees the first one
-(the SHA-256 lock still covers every protected document). A failed import step records its exception text;
+second effective date a commentary title states is not recorded, so the provenance check sees the first one.
+The SHA-256 lock covers the documents of the test editions; the sealed 2027 slot is locked by date only, so a
+commentary listed under a permitted date whose title also states a 2027 date is covered by neither (issue
+#103, item 4). (Corrected on 4 December 2026 in Round 5: the earlier wording said the SHA-256 lock "still
+covers every protected document". The gap is closed on the draft branch, see "The holdout lock by document
+identity and every effective date" below.) A failed import step records its exception text;
 whether such a text can quote a document is not tested. A comparison stored without a checkable record keeps
 its key, so a re-import of the same editions reports it as present and it stays refused. Not run: the replay of
 recorded answers (it reads run records in `local/`), any live import, model call or evaluation.

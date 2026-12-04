@@ -974,3 +974,56 @@ def test_failed_rollback_still_leaves_nothing_a_later_commit_could_store(tmp_pat
         conn.close()
 
     assert _committed(db) == ([], 0)
+
+
+# A manifest document's optional title (ADR-021, note of 2026-12-04): the title the BAG publishes the
+# document under, as recorded at intake. The import accepts and ignores it, and refuses a title that
+# is not plain NFC text before any write.
+TITLE = (
+    "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 "
+    "(AS 2026 336 vom 24. Juni 2026)"
+)
+
+
+def _titled(tmp_path, title: object) -> dict:
+    editions = [_stage(tmp_path, _JAN), _stage(tmp_path, _JUL)]
+    if title is not None:
+        editions[1]["documents"][0]["title"] = title
+    return {"manifest_version": 1, "tariff_system": "EAL", "editions": editions}
+
+
+def test_a_title_is_accepted_and_the_import_does_not_read_it(tmp_path, store):
+    repo, conn, db = store
+    manifest = _write_text(tmp_path, json.dumps(_titled(tmp_path, TITLE), ensure_ascii=False))
+
+    import_manifest(manifest, conn, db)
+
+    assert _history(repo, "4700") == [
+        (1, _JAN, "BAG AL 2026-01-01", Decimal("21.6")),
+        (2, _JUL, "BAG AL 2026-07-01", Decimal("16.6")),
+    ]
+    assert TITLE not in json.dumps([r.model_dump(mode="json") for r in repo.list_all()])
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        pytest.param("", id="empty"),
+        pytest.param("   ", id="blank"),
+        pytest.param("Kommentar\nper 1. Juli 2026", id="control-character"),
+        pytest.param("Kommentar ‮ per 1. Juli 2026", id="bidi-override"),
+        pytest.param(unicodedata.normalize("NFD", TITLE), id="not-nfc"),
+        pytest.param("x" * 1001, id="too-long"),
+        pytest.param(7, id="not-text"),
+    ],
+)
+def test_a_title_that_is_not_plain_text_is_refused_before_any_write(tmp_path, store, title):
+    repo, conn, db = store
+    manifest = _write_text(tmp_path, json.dumps(_titled(tmp_path, title), ensure_ascii=False))
+    audit_before = _audit_count(conn)
+
+    with pytest.raises(ManifestError, match="title"):
+        import_manifest(manifest, conn, db)
+
+    assert repo.list_all() == []
+    assert _audit_count(conn) == audit_before

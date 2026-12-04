@@ -62,6 +62,7 @@ from pydantic import (
 )
 
 import corpus
+import holdout
 import retrieval
 from tarifhub_ingest.ingestion import manifest as manifest_io
 
@@ -207,7 +208,7 @@ def sources_from_manifest(
                 d,
                 _KIND_ROLES[d.kind],
                 e.effective_date.isoformat(),
-                (e.effective_date.isoformat(),),
+                effective_on(e.effective_date.isoformat(), d),
             )
             for e in manifest.editions
             for d in e.documents
@@ -216,6 +217,15 @@ def sources_from_manifest(
     return sorted(
         found, key=lambda s: (s.valid_from, s.edition, s.role, s.document.path)
     )
+
+
+def effective_on(edition: str, document: manifest_io.ManifestDocument) -> tuple[str, ...]:
+    """The dates an AL manifest entry is effective on: its edition's first, then, for a commentary,
+    every other effective date the title its entry declares states (holdout.effective_dates), so
+    the lock judges a commentary effective in a later edition by each of its dates."""
+    if document.kind != "commentary_pdf":
+        return (edition,)
+    return (edition, *sorted(set(holdout.effective_dates(document.title)) - {edition}))
 
 
 def _manifest_kind(path: Path) -> object:

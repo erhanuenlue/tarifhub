@@ -30,6 +30,7 @@ from urllib.parse import urlsplit
 from pydantic import (
     BaseModel,
     ConfigDict,
+    Field,
     StringConstraints,
     ValidationError,
     field_validator,
@@ -81,7 +82,11 @@ _STRICT = ConfigDict(extra="forbid", frozen=True, strict=True)
 
 
 class ManifestDocument(BaseModel):
-    """One downloaded BAG document, identified by its repository path and SHA-256."""
+    """One downloaded BAG document, identified by its repository path and SHA-256.
+
+    ``title`` is the title the BAG publishes the document under, as recorded at intake (optional;
+    the Change Analyst reads a commentary's effective dates from it before the document is
+    opened, ADR-021). The import never reads it."""
 
     model_config = _STRICT
 
@@ -89,6 +94,10 @@ class ManifestDocument(BaseModel):
     path: str
     sha256: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
     source_url: str | None = None
+    # left out of every dump: no import result or comparison carries it
+    title: Annotated[str, StringConstraints(min_length=1, max_length=1000)] | None = Field(
+        default=None, exclude=True
+    )
 
     @field_validator("path")
     @classmethod
@@ -99,6 +108,19 @@ class ManifestDocument(BaseModel):
             raise ValueError("must be a repository-relative POSIX path without '.' or '..'")
         if not unicodedata.is_normalized("NFC", value) or any(
             unicodedata.category(ch).startswith("C") for ch in value
+        ):
+            raise ValueError("must be NFC-normalised text without control characters")
+        return value
+
+    @field_validator("title")
+    @classmethod
+    def _plain_title(cls, value: str | None) -> str | None:
+        """NFC text without control characters, as the BAG prints it."""
+
+        if value is not None and (
+            not unicodedata.is_normalized("NFC", value)
+            or any(unicodedata.category(ch).startswith("C") for ch in value)
+            or not value.strip()
         ):
             raise ValueError("must be NFC-normalised text without control characters")
         return value

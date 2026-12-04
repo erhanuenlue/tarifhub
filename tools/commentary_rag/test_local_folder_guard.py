@@ -34,3 +34,32 @@ def test_a_folder_of_the_test_is_used_as_before(tmp_path: Path, local_guard: lis
     assert os.listdir(own) == ["run.json"]
     assert (own / "run.json").read_text(encoding="utf-8") == "{}"
     assert local_guard[before:] == []
+
+
+def test_a_path_written_under_the_local_folder_is_refused_before_it_is_resolved(
+    local_guard: list[str], monkeypatch
+) -> None:
+    """The guard compares the path as written first: refusing it stats nothing under local/ (a
+    resolved path would be stat'ed component by component; os.stat and os.lstat have no audit
+    event, so they are wrapped here)."""
+    seen: list[str] = []
+    for name in ("stat", "lstat"):
+        real = getattr(os, name)
+
+        def probe(path, *args, _real=real, _name=name, **kwargs):
+            if isinstance(path, str | bytes | os.PathLike):
+                text = os.path.abspath(os.fsdecode(path))
+                if text == str(LOCAL) or text.startswith(str(LOCAL) + os.sep):
+                    seen.append(f"os.{_name}")
+            return _real(path, *args, **kwargs)
+
+        monkeypatch.setattr(os, name, probe)
+    before = len(local_guard)
+    with pytest.raises(PermissionError):
+        open(LOCAL / "deeper" / "no-such-file", "rb")
+    refused_with = list(seen)
+    assert local_guard[before:] == ["open"]
+    del local_guard[before:]
+    os.path.realpath(LOCAL / "deeper")  # the probe's control: resolving the path stats local/
+    assert seen[len(refused_with) :], "the probe saw no stat under local/: it would be blind"
+    assert refused_with == []

@@ -14,6 +14,15 @@ list the split's documents give them (DOCUMENTS, each pinned below by the SHA-25
 read before any original is opened): every effective date of such a document is a locked edition
 too, and a manifest edition that lists one is locked wherever it lies (Lock.within).
 
+A manifest binds the lock further, from its entries alone (Lock.within): every document it lists
+under a locked edition is locked by its SHA-256 as well, wherever the same or a later manifest
+lists it (a correction that moves a document to a locked edition locks what was built from it),
+and a commentary is locked when the title its entry declares (ManifestDocument.title, recorded at
+intake) states an effective date the lock covers, whichever of its dates the manifest lists it
+under (a commentary effective on 1 July 2026 and on 1 January 2027 belongs to the sealed slot).
+A commentary whose entry declares no title stating an effective date cannot be judged before it
+is opened, so the manifest is refused (HoldoutError).
+
 The lock is read from the split each time it is needed and fails closed: a missing, unreadable or
 foreign split, a split whose bytes differ from the SHA-256 its freeze record pins
 (split/freeze.json, written when the split was frozen), a missing or unreadable freeze record, a
@@ -29,8 +38,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -54,8 +65,40 @@ DOCUMENTS = {
     ),
 }
 _DATED = re.compile(r"\d{4}-\d{2}-\d{2}")  # a key's edition part starts with its ISO date
+_MONTHS = (
+    "Januar", "Februar", "März", "April", "Mai", "Juni",
+    "Juli", "August", "September", "Oktober", "November", "Dezember",
+)  # fmt: skip
+_TITLE_DATE = re.compile(rf"(\d{{1,2}})\.\s*({'|'.join(_MONTHS)}|Maerz)\s+(\d{{4}})")
+_PUBLICATION = re.compile(r"\(\s*AS\s[^()]*\)")  # (AS 2026 336 vom 24. Juni 2026)
+_COMMENTARY = "commentary_pdf"
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 Provenance = Literal["permitted", "locked", "unverifiable"]  # the verdict of Lock.provenance
+
+
+def effective_dates(title: str | None) -> tuple[str, ...]:
+    """Every effective date a commentary title states (ISO, in the title's order): each date it
+    names except the decision (``vom <date> per``) and the official compilation's publication
+    (inside ``(AS ...)``), which are incidental to the dates a commentary applies from. Empty when
+    the title states none, or names a date that is not a calendar date (fail closed: such a title
+    cannot say which dates a commentary covers)."""
+    text = " ".join(unicodedata.normalize("NFC", title or "").split())
+    published = [m.span() for m in _PUBLICATION.finditer(text)]
+    found: list[str] = []
+    for match in _TITLE_DATE.finditer(text):
+        if any(start <= match.start() < end for start, end in published):
+            continue
+        before, after = text[: match.start()].rstrip(), text[match.end() :].lstrip()
+        if before.endswith("vom") and after.startswith("per "):
+            continue
+        month = 3 if match[2] == "Maerz" else _MONTHS.index(match[2]) + 1
+        try:
+            day = date(int(match[3]), month, int(match[1])).isoformat()
+        except ValueError:  # "31. Juni 2026"
+            return ()
+        if day not in found:
+            found.append(day)
+    return tuple(found)
 
 
 class HoldoutError(RuntimeError):
@@ -126,8 +169,8 @@ class Lock:
         """Whether output built from ``documents`` may be served or replayed now. A stored
         comparison or a recorded answer is judged by the documents its own record names (a list
         of mappings, each with the document's ``sha256`` and ``edition`` and, where the record
-        keeps them, the ``dates`` it states, of which ``effective`` counts), not by what a manifest
-        lists under their dates now.
+        keeps them, the ``dates`` it states, of which ``effective`` and every one of
+        ``effective_dates`` count), not by what a manifest lists under their dates now.
 
         ``permitted`` when the record names at least one document and the lock permits each
         (:meth:`permits`); ``locked`` when it does not permit one; ``unverifiable`` when the record
@@ -142,6 +185,10 @@ class Lock:
                 return "unverifiable"
             sha, edition = document.get("sha256"), document.get("edition")
             days = () if stated.get("effective") is None else (stated["effective"],)
+            every = stated.get("effective_dates", [])
+            if not isinstance(every, list):
+                return "unverifiable"
+            days = (*days, *every)
             if not (
                 isinstance(sha, str)
                 and _SHA256.fullmatch(sha)
@@ -153,22 +200,60 @@ class Lock:
 
     def within(self, manifest) -> Lock:
         """This lock as it binds one manifest (as the ingestion's manifest loader parses it),
-        decided from its entries before any of its documents is opened: an edition that lists a
-        protected document is locked as well, since the import, the comparison and the brief read
-        every document of an edition they touch, and a protected undated supporting document,
-        which every import of the manifest verifies, locks every edition."""
-        listed = {
-            e.effective_date.isoformat(): {d.sha256 for d in e.documents} for e in manifest.editions
-        }
-        undated = {d.sha256 for d in getattr(manifest, "supporting_documents", None) or ()}
-        if undated & self.protected:
-            locked = set(listed)
-        else:
-            locked = {day for day, shas in listed.items() if shas & self.protected}
-        if not locked:
-            return self
-        return replace(self, test_editions=self.test_editions | locked)
+        decided from its entries before any of its documents is opened.
 
+        Documents: every document listed under a locked edition is locked by its SHA-256 too
+        (wherever the manifest, or a stored record, names it under another date), and so is a
+        commentary whose declared title (:func:`effective_dates`) states an effective date the
+        lock covers. Editions: one that lists a locked document is locked as a whole, since the
+        import, the comparison and the brief read every document of an edition they touch; a
+        locked undated supporting document, which every import of the manifest verifies, locks
+        every edition. The two grow together until neither changes.
+
+        HoldoutError when a commentary listed under an edition not locked otherwise declares no
+        title stating an effective date: its dates could only be learnt by opening it."""
+        entries = [
+            (e.effective_date.isoformat(), d) for e in manifest.editions for d in e.documents
+        ]
+        undeclared = sum(
+            1
+            for day, d in entries
+            if d.kind == _COMMENTARY
+            and self.reason(day) is None
+            and not effective_dates(getattr(d, "title", None))
+        )
+        if undeclared:
+            raise HoldoutError(
+                f"manifest: {undeclared} commentary entr{'y' if undeclared == 1 else 'ies'} "
+                f"without a title stating {'its' if undeclared == 1 else 'their'} effective "
+                "dates (read before any document is "
+                "opened): the lock cannot be decided"
+            )
+        supporting = {d.sha256 for d in getattr(manifest, "supporting_documents", None) or ()}
+        days = {day for day, _ in entries}
+        protected = set(self.protected)
+        protected |= {d.sha256 for day, d in entries if self.reason(day) is not None}
+        protected |= {
+            d.sha256
+            for _, d in entries
+            if d.kind == _COMMENTARY
+            and any(self.reason(x) is not None for x in effective_dates(d.title))
+        }
+        while True:
+            if supporting & protected:
+                locked = set(days)
+            else:
+                locked = {day for day, d in entries if d.sha256 in protected}
+            grown = protected | {d.sha256 for day, d in entries if day in locked}
+            if grown == protected:
+                break
+            protected = grown
+        added = {day for day in locked if self.reason(day) is None}
+        if not added and protected == self.protected:
+            return self
+        return replace(
+            self, test_editions=self.test_editions | added, protected=frozenset(protected)
+        )
 
 def lock(
     split: Path | None = None,

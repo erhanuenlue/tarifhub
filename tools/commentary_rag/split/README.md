@@ -100,10 +100,26 @@ and Z4 runners, training_inventory) read test material by design and do not use 
 - Editions: every edition that holds a test family is locked, and every edition from 2027-01-01 (the
   reserved slot `sealed-2027`).
 - Documents: the documents of those test editions are locked by SHA-256 together with all their effective
-  dates, as the two committed commentary manifests list them (their bytes are pinned in `holdout.py`). A
-  manifest edition that lists such a document under any date is locked as well, decided from the manifest's
-  entries before any document is opened. The sealed slot is locked by date only: no committed manifest lists
-  its documents.
+  dates, as the two committed commentary manifests list them (their bytes are pinned in `holdout.py`). For
+  each product manifest, before any document is opened, the lock also protects by SHA-256 every document the
+  manifest lists under a locked date (a test edition or the sealed slot) and every commentary whose entry
+  `title` states a locked effective date. An edition that lists a protected document under any date is
+  locked as a whole and its documents are protected in turn, until nothing changes (`Lock.within`). A
+  commentary under a permitted date whose entry states no effective date in its `title` stops the request
+  (503): the lock cannot be decided without opening it. So the sealed slot's documents are covered by hash
+  as far as a manifest relates them to 2027; a document no manifest relates to 2027 is locked by date only.
+- Effective dates: a commentary title's effective dates are every date it names except the decision date
+  ("vom <Datum> per") and the dates inside its publication reference ("(AS ...)"), so an incidental 2027
+  publication date locks nothing. The entry's `title` is trusted intake metadata, recorded from the BAG
+  publication; the brief, the comparison summary, the product index and a run's record carry every
+  effective date (`effective_dates`), so a later read is judged by each. A commentary whose own title, read
+  for a brief or an agent run, states an effective date its entry does not declare is refused (409 "Brief
+  verweigert") before a brief or a model request is made from it (the corpus has read it by then; the
+  product index does not compare the two titles).
+- Identity: a stored comparison, an index revision and a recorded answer are judged by the SHA-256 of the
+  documents they were built from. When a corrected manifest moves a document to a locked edition, an
+  artifact built from it earlier under a permitted date is refused or withheld, while its replacement and
+  unrelated permitted artifacts stay usable.
 - Saved comparisons and recorded answers are served or replayed only when the source documents their own
   record names are permitted by the active lock; a comparison or answer whose record names none, or one that
   cannot be checked, is not served. Import jobs record no documents and are filtered by edition date only;

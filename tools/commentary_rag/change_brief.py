@@ -1093,6 +1093,8 @@ def _sources(parsed, start: date, end: date, built: corpus.Corpus) -> list[Sourc
             for document in (d for d in edition.documents if d.kind == kind):
                 title = titles.get(iso) if kind == "commentary_pdf" else None
                 dates = title_dates(title) if kind == "commentary_pdf" else {"effective": iso}
+                if kind == "commentary_pdf":
+                    dates = _every_effective(document, title, dates)
                 found.append(
                     Source(
                         role=_ROLES[kind],
@@ -1111,6 +1113,25 @@ def _sources(parsed, start: date, end: date, built: corpus.Corpus) -> list[Sourc
                     )
                 )
     return found
+
+
+def _every_effective(document, title: str | None, dates: dict) -> dict:
+    """A commentary's dates with every effective date it covers (``effective_dates``, sorted,
+    when they are more than the one ``effective`` gives): those the title its manifest entry
+    declares, which the holdout lock judged before the document was opened, and those its own
+    title states. BriefRefused when its own title states an effective date its entry does not
+    declare: the lock never judged that date."""
+    declared = set(holdout.effective_dates(document.title))
+    stated = set(holdout.effective_dates(title))
+    if stated - declared:
+        raise BriefRefused(
+            f"{document.path}: its title states an effective date its manifest entry does not "
+            "declare; correct the entry's title"
+        )
+    every = sorted(declared | stated)
+    if every and every != [dates.get("effective")]:
+        return {**dates, "effective_dates": every}
+    return dates
 
 
 def _status(code: str, comparison: EditionComparison) -> tuple[str, list[Change]]:

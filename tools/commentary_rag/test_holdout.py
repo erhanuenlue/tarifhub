@@ -1593,7 +1593,9 @@ def locked_since_its_import(
     commentary under the same dates) and the lock armed with that document pinned. Returns the
     comparison's key and the document's manifest entry."""
     corrected = json.loads(setup.manifest.read_text(encoding="utf-8"))
-    data = make_pdf(bait(mark, "17. Mai 2025"))
+    # its title states July only: an entry declaring the test edition's date would be locked by
+    # the first manifest already (holdout.Lock.within reads every declared effective date)
+    data = make_pdf(bait(mark, "1. Juli 2026"))
     entry = _document(setup.root, UNRELATED, "commentary_pdf", "Kommentar.pdf", data)
     first = json.loads(json.dumps(corrected))
     july = next(e for e in first["editions"] if e["effective_date"] == JUL)
@@ -1906,8 +1908,9 @@ def test_a_commentary_stating_two_effective_dates_is_still_served_and_replayed(f
     (listed,) = answers["list"].json()
     sources = listed["summary"]["sources"]
     (stated,) = [s["dates"] for s in sources if s["sha256"] == entry["sha256"]]
-    # what Lock.provenance reads: title_dates keeps one effective date, the title's first
-    assert stated == {"decided": "2026-06-09", "effective": JUL}
+    # what Lock.provenance reads: the title's first effective date and every one it states
+    stated_dates = {"decided": "2026-06-09", "effective": JUL}
+    assert stated == {**stated_dates, "effective_dates": [JUL, "2026-10-01"]}
     statuses = {name: answers[name].status_code for name in READERS}
     assert statuses == dict.fromkeys(READERS, 200), answers["agent"].text
     claim = "Die Auftragstaxe sinkt von 21.6 TP auf 16.6 TP."

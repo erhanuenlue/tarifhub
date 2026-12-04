@@ -406,6 +406,28 @@ def _rel(path: Path) -> str:
     return str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path)
 
 
+def record_documents(documents: list[corpus.Document]) -> list[dict]:
+    """What a run's record says it read: each commentary's edition, SHA-256, URL and page count,
+    and its dates (``effective``, the edition's, and ``effective_dates`` when its title states
+    more), so that a later replay is judged by every date it covers (holdout.Lock.provenance)."""
+    found = []
+    for d in documents:
+        every = sorted({d.edition, *holdout.effective_dates(d.title)})
+        dates = {"effective": d.edition}
+        if every != [d.edition]:
+            dates["effective_dates"] = every
+        found.append(
+            {
+                "edition": d.edition,
+                "sha256": d.sha256,
+                "source_url": d.source_url,
+                "page_count": d.page_count,
+                "dates": dates,
+            }
+        )
+    return found
+
+
 def _initial(prepared: _Prepared) -> dict:
     """The initial retrieval: its settings and the condition's top passages by ID, score and
     hash, no text."""
@@ -456,8 +478,7 @@ def _provenance(args: argparse.Namespace, prepared: _Prepared) -> dict:
         "corpus": {
             "manifest": {"path": _rel(args.manifest),
                          "sha256": hashlib.sha256(args.manifest.read_bytes()).hexdigest()},
-            "documents": [{"edition": d.edition, "sha256": d.sha256, "source_url": d.source_url,
-                           "page_count": d.page_count} for d in prepared.built.documents],
+            "documents": record_documents(prepared.built.documents),
             "passages": len(prepared.built.passages)},
         "books": {"historical_ledger": evidence_agent.HISTORICAL_LEDGER,
                   "historical_sha256": evidence_agent.HISTORICAL_SHA256,

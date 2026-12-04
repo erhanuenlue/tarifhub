@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import change_brief
 import run_question
-from test_corpus import make_pdf
+from test_corpus import make_pdf, title_of
 
 from tarifhub_ingest.ingestion.manifest import import_manifest
 from tarifhub_ingest.storage.db import Database
@@ -139,15 +139,20 @@ JULY_COMMENTARY = [
 
 
 def _document(root: Path, edition: str, kind: str, name: str, data: bytes) -> dict:
+    """The manifest entry of a document written under the edition's folder; a commentary's entry
+    declares the title its first page states (the title an intake records, from which the holdout
+    lock reads its effective dates before the document is opened)."""
     relative = f"data/raw/bag/al/{edition}/{name}"
     (root / relative).parent.mkdir(parents=True, exist_ok=True)
     (root / relative).write_bytes(data)
-    return {
+    entry = {
         "kind": kind,
         "path": relative,
         "sha256": hashlib.sha256(data).hexdigest(),
         "source_url": f"{BAG}{edition}/{name.replace(' ', '%20')}",
     }
+    title = title_of(data) if kind == "commentary_pdf" else None
+    return entry if title is None else {**entry, "title": title}
 
 
 def build_repo(

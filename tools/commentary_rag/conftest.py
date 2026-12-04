@@ -23,7 +23,8 @@ collect_ignore = ["local"]
 # under it before the system call, and records the event, so that a test whose code caught the
 # refusal still fails.
 LOCAL = Path(__file__).resolve().parent / "local"
-_LOCAL = {str(LOCAL), os.path.realpath(LOCAL)}
+# local/ as written and under its resolved parent: resolving local/ itself would stat it
+_LOCAL = {str(LOCAL), os.path.join(os.path.realpath(LOCAL.parent), LOCAL.name)}
 _REFUSED = frozenset(
     {
         "open",
@@ -49,10 +50,15 @@ def _refuse_local(event: str, args: tuple) -> None:
         return
     for arg in args[:2]:
         if isinstance(arg, str | bytes | os.PathLike):
-            path = os.path.realpath(os.fsdecode(arg))
-            if any(path == root or path.startswith(root + os.sep) for root in _LOCAL):
-                _reached.append(event)
-                raise PermissionError(f"the pilot's tests do not touch {LOCAL.name}/ ({event})")
+            written = os.path.abspath(os.fsdecode(arg))  # no file system access
+            # a path written under local/ is refused before anything resolves (and stats) it
+            for path in (written, None):
+                path = path or os.path.realpath(written)
+                if any(path == root or path.startswith(root + os.sep) for root in _LOCAL):
+                    _reached.append(event)
+                    raise PermissionError(
+                        f"the pilot's tests do not touch {LOCAL.name}/ ({event})"
+                    )
 
 
 sys.addaudithook(_refuse_local)
