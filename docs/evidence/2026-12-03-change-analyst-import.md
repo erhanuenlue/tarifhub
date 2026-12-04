@@ -409,10 +409,10 @@ PostgreSQL 16 with pgvector, 136 passed, 20 of them on PostgreSQL. No service ch
 
 ## The holdout lock by document identity and every effective date, Round 5 of 4 December 2026
 
-Five findings of the independent review of c7cf060 (issue #103, items 1 to 4 and P2 item 5) and the
+Five findings of the independent review of the branch head before this round (the head the review of Round 4 of PR #87 read; issue #103, items 1 to 4 and P2 item 5) and the
 single-edition import (issue #92), closed with synthetic regressions only: every repository, manifest, split,
 PDF and workbook in these tests is written by the test, and no real held-out, sealed or delivery material is
-read. "Red" below means a run of the regression against c7cf060 before the production change; a later replay
+read. "Red" below means a run of the regression against that head before the production change; a later replay
 is named as such.
 
 - **A document moved to a locked edition (#103, item 1).** Under a first manifest a commentary X is July's;
@@ -420,22 +420,30 @@ is named as such.
   under the test edition or the sealed slot and July's own commentary Y under July. The lock now protects by
   SHA-256 every document a manifest lists under a locked date, and judges stored artifacts by the identity of
   their documents (`Lock.within`, repeated until nothing changes), so the comparison is refused, the index
-  revision withholds X and the answer is withheld (6 cases, red at c7cf060 for the intended reasons). Y, an
+  revision withholds X and the answer is withheld (6 cases, red at that head for the intended reasons). Y, an
   unrelated permitted comparison and a recorded answer that read Y stay usable, and a record naming no
   documents stays refused (2 neighbours, passing before and after).
 - **The manifest changes between approval and use (#103, item 2).** Each product operation now approves the
   manifest once (`holdout.approve`: the split, then one read of the bytes with their SHA-256, the lock bound
-  to that parse) and reads everything after its check from it; the child import gets that SHA-256
-  (`--manifest-sha256`) and refuses other bytes before parsing them. A deterministic seam replaces the
-  manifest after the approval (no sleep): the question corpus, the agent run, the brief route, the brief's
-  comparison, the import's child and the steps after the child either finish on the approved bytes or refuse
-  before anything the replacement lists is read. Red at c7cf060 for the corpus, agent, brief, comparison and
-  child cases (each opened a document only the replacement lists); the steps after the child have a later
-  replay against an export of c7cf060 only. One variant was not reproduced at c7cf060: a child under the same
-  lock as its parent refused the protected edition already.
+  to that parse) and reads everything after its check from it, the edition comparison included (it takes
+  the approved parse, `compare_editions(..., loaded=...)`); the child import, the one reader of the manifest
+  by its path, gets that SHA-256 (`--manifest-sha256`) and refuses other bytes before parsing them. A
+  deterministic seam replaces the manifest after the approval (no sleep): the question corpus, the agent run,
+  the brief route and the brief's comparison finish on the approved snapshot; a job whose manifest changes
+  before its child reads it fails before anything is imported; a job whose manifest changes after its child
+  returned finishes on its approval, its stored comparison naming the approved documents. Red at that head
+  for the corpus, agent, brief route, brief comparison, child replacement and child under another split (each
+  opened a document only the replacement lists); the child's new flag and the ingestion loader's digest were
+  red on their missing interface only; the steps after the child have a later replay against an export of
+  that head only. One variant was not reproduced at that head: a child under the same lock as its parent
+  refused the protected edition already. In the first integrated version the comparison read the manifest by
+  its path again with the approved SHA-256, so a job whose manifest changed after its child returned failed
+  at its comparison or briefs after its tariffs and index revision were written; the review of the round found
+  it, and the tests that now require the job and the brief to finish on their approval were red on that
+  version, then green.
 - **Startup with a stale selection (#103, item 3).** The full manifest lists a protected commentary under a
   date the start manifest offers with its workbook alone. Startup now checks the start selection against the
-  full manifest's lock and entries before it fetches, opens or imports anything; red at c7cf060 (the workbook
+  full manifest's lock and entries before it fetches, opens or imports anything; red at that head (the workbook
   was opened), and three variants of a selection the full manifest does not list (document, date, supporting
   document) are refused. A selection that agrees with the full manifest still starts (control, passing before
   and after).
@@ -444,7 +452,9 @@ is named as such.
   document is opened. Every date it names counts except the decision date ("vom ... per") and the dates
   inside its publication reference ("(AS ...)"). A title stating July 2026 and 1 January 2027 locks the
   edition in both orders, with nothing opened, for the brief, the agent, the source route, the import and the
-  index (red at c7cf060 in both orders: the commentary was opened before any refusal, or not refused). Only a
+  index (red at that head in both orders: the commentary was opened before any refusal, or not refused; of the
+  27 cases then, 12 were red for that reason, 9 only because `effective_dates` did not exist, 2 because that
+  head's manifest schema refused the `title` field, and 4 passed). Only a
   stored comparison whose summary names the sealed date first was already refused there; it is kept as a
   neighbour. The dates are carried into the comparison summary, the product index and a run's record
   (`effective_dates`), so a stored comparison or recorded answer naming a sealed date is refused. A permitted
@@ -452,10 +462,10 @@ is named as such.
   (July and October 2026) is imported, indexed with both dates, served and replayed, and seen opened in the
   API process and in the import's child; a title naming 2027 only as its publication is served. A commentary
   whose own title states an effective date its entry does not declare is refused for a brief and an agent run
-  (409); there is no contemporaneous red for this rule, since c7cf060 refuses any entry with a title.
-- **The scorer's placement test and existence checks (#103, P2 item 5).** At c7cf060 the placement test made
+  (409); there is no contemporaneous red for this rule, since that head refuses any entry with a title.
+- **The scorer's placement test and existence checks (#103, P2 item 5).** At that head the placement test made
   21 `os.stat` and `os.lstat` calls on the repository's `local/` folder and on a folder name under it, and
-  importing `conftest.py` made one `os.lstat` of `local/` (wrapped calls, a red at c7cf060). The test now runs
+  importing `conftest.py` made one `os.lstat` of `local/` (wrapped calls, a red at that head). The test now runs
   against a synthetic repository, and the guard refuses a path written under `local/` before it resolves it:
   zero such calls, with the probe's own control seeing its stat calls. Existence checks still have no audit
   event, so the guard cannot refuse them in general.
@@ -465,12 +475,17 @@ is named as such.
   and July then imports alone. With July's commentary missing or unreadable, April still imports, since the
   job loads the e5 model alone and builds no corpus. July requested while April is not stored is refused
   before the child starts, naming April (the manifest import refuses an edition older than a stored one, so
-  April could not follow); an edition already stored is reported as present. Red at c7cf060: the job read
+  April could not follow); an edition already stored is reported as present. Red at that head: the job read
   July's commentary, failed on a missing one and started a child for July.
 
 A refusal now says why an edition is locked: one locked only because it lists a document the lock protects
 (by its identity or an effective date its entry states) is named so (`Lock.cause`), no longer as an edition
 holding test families of the frozen split, as since Round 4 (red, then green, in `test_holdout_dates.py`).
+
+The red runs at that head used that head's code throughout (its ingestion package included) and the test
+files as they stood then, in which a commentary entry carried a title only where a test declared one. The
+committed tests give every commentary entry a title, as the lock now requires; that head's schema refuses
+the field, so replayed there they fail on that refusal (503 "Manifest nicht lesbar") instead.
 
 The two committed product manifests now carry the titles of their two commentaries, as the retrieval records
 of 14 November already quote them (`results/2026-11-14-retrieval.json`); no document was opened to record them.
@@ -484,6 +499,6 @@ child processes are covered by the tests' own child watch, each with a document 
 **Tests (JUnit).** Commentary pilot 1769 passed in 52 files, 0 failed, 0 skipped (the audited export run);
 `test_holdout.py`, `test_holdout_moved.py`, `test_holdout_dates.py`, `test_holdout_snapshot.py`,
 `test_edition_scope.py`, `test_passage_index.py`, `test_run_index_eval.py` and the guard's test with the
-PostgreSQL legs against a disposable PostgreSQL 16 with pgvector, 212 passed, 25 of them on PostgreSQL; ingestion 512 with its PostgreSQL legs, 0 failed, 2 skipped
+PostgreSQL legs against a disposable PostgreSQL 16 with pgvector, 212 passed, 25 of them on PostgreSQL; ingestion 514 with its PostgreSQL legs (158 cases on PostgreSQL), 0 failed, 2 skipped
 (file names that differ only in normalisation, which macOS does not keep apart). Not run: any live import,
 re-import, model call, evaluation or provider token count.

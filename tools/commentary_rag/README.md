@@ -890,9 +890,10 @@ holds, without opening it. Since 2026-12-04 the lock also holds the test edition
 with every effective date they carry, as the two committed commentary manifests list them (`holdout.py`
 pins their bytes; a change to either needs its new pin): such a document listed under any date locks its
 edition, and a product read of a passage-index revision selects only the passages of permitted documents.
-Since Round 5 (2026-12-04) a job approves the manifest once and every step reads that approval: the child,
-the comparison and the briefs read the manifest by its path again only as the approved bytes, so a manifest
-replaced while the job runs fails its next step before anything the replacement lists is read; the job
+Since Round 5 (2026-12-04) a job approves the manifest once and every step reads that approval: the child
+reads the manifest by its path again only as the approved bytes (a manifest replaced before it starts fails
+the job before anything is imported), and the comparison, the index, the briefs and the reading take the
+approved parse, so a manifest replaced while the job runs changes nothing the job reads; the job
 loads the e5 model alone for the index and builds no corpus, so it opens no document of another edition.
 Later that day the rule became: a stored comparison is served, and a recorded answer replayed, only when the
 documents its own record names are permitted (`holdout.Lock.provenance`; a record that names none, or one that
