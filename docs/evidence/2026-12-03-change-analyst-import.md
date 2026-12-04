@@ -468,6 +468,10 @@ is named as such.
   April could not follow); an edition already stored is reported as present. Red at c7cf060: the job read
   July's commentary, failed on a missing one and started a child for July.
 
+A refusal now says why an edition is locked: one locked only because it lists a document the lock protects
+(by its identity or an effective date its entry states) is named so (`Lock.cause`), no longer as an edition
+holding test families of the frozen split, as since Round 4 (red, then green, in `test_holdout_dates.py`).
+
 The two committed product manifests now carry the titles of their two commentaries, as the retrieval records
 of 14 November already quote them (`results/2026-11-14-retrieval.json`); no document was opened to record them.
 
@@ -477,9 +481,9 @@ directory, file operations and child starts under the repository checkout, the d
 downloads folder) and its positive control observed. It recorded nothing under those folders. The import's
 child processes are covered by the tests' own child watch, each with a document seen read as its control.
 
-**Tests (JUnit).** Commentary pilot 1767 passed in 52 files, 0 failed, 0 skipped (the audited export run);
-`test_holdout.py`, `test_holdout_moved.py`, `test_holdout_dates.py`, `test_passage_index.py`,
-`test_run_index_eval.py` and the guard's test with the PostgreSQL legs against a disposable PostgreSQL 16 with
-pgvector, 187 passed, 25 of them on PostgreSQL; ingestion 512 with its PostgreSQL legs, 0 failed, 2 skipped
+**Tests (JUnit).** Commentary pilot 1769 passed in 52 files, 0 failed, 0 skipped (the audited export run);
+`test_holdout.py`, `test_holdout_moved.py`, `test_holdout_dates.py`, `test_holdout_snapshot.py`,
+`test_edition_scope.py`, `test_passage_index.py`, `test_run_index_eval.py` and the guard's test with the
+PostgreSQL legs against a disposable PostgreSQL 16 with pgvector, 212 passed, 25 of them on PostgreSQL; ingestion 512 with its PostgreSQL legs, 0 failed, 2 skipped
 (file names that differ only in normalisation, which macOS does not keep apart). Not run: any live import,
 re-import, model call, evaluation or provider token count.
