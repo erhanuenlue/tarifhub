@@ -365,12 +365,27 @@ class _Documents:
         manifest_sha = hashlib.sha256(path.read_bytes()).hexdigest()
         return manifest_sha, editions, by_sha
 
+    def lock(self) -> holdout.Lock:
+        """The frozen holdout as it binds the served manifest, read now: the split and its pinned
+        document metadata first (HoldoutError, 503, when they cannot be read), then the
+        manifest's entries (holdout.Lock.within: an edition listing a document the lock protects
+        is locked as well). No document is opened."""
+        split_lock = holdout.lock()
+        try:
+            parsed, _ = manifest_io._load(manifest_path())
+        except manifest_io.ManifestError as exc:
+            raise _Refusal(
+                503, "Manifest nicht lesbar", "; ".join(exc.problems)
+            ) from None
+        return split_lock.within(parsed)
+
     def verified(self, sha256: str) -> tuple[Path, SourceDocument]:
         """The local file of the document with this SHA-256, after checking that it still has it.
 
         A file whose bytes no longer match the manifest is refused (409, "Quelle weicht ab"): the
         browser then shows no link to it. A document of an edition the frozen holdout locks is
-        refused (409, "Fassung gesperrt") before its file is touched.
+        refused (409, "Fassung gesperrt") before its file is touched, and so is a document the
+        lock protects by its SHA-256, wherever the manifest lists it.
         """
         if not _SHA256.fullmatch(sha256):
             raise _Refusal(
@@ -384,7 +399,8 @@ class _Documents:
                 "the manifest lists no document with this SHA-256",
             )
         path, document = by_sha[sha256]
-        locked = holdout.lock().why(document.edition)
+        split_lock = self.lock()
+        locked = split_lock.why(document.edition) or split_lock.why_document(sha256)
         if locked is not None:
             raise _Refusal(409, _LOCKED_TITLE, locked)
         try:
@@ -1475,7 +1491,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             "both editions must be in the manifest, the earlier first",
         )
     # the frozen holdout, before the brief, the persisted comparison or the corpus is read
-    split_lock = holdout.lock()
+    split_lock = DOCUMENTS.lock()
     locked = split_lock.refusal(dates, body.start.isoformat(), body.end.isoformat())
     if locked is not None:
         raise _Refusal(409, _LOCKED_TITLE, locked)
@@ -1523,8 +1539,10 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 body.comparison
             ):  # the passage index revision the comparison was built on
                 index = _open_index(loaded)
-                retriever = _Serialized(product_index.IndexRetriever(index, revision))
-                records = product_index.records(index, revision)
+                retriever = _Serialized(
+                    product_index.IndexRetriever(index, revision, lock=split_lock)
+                )
+                records = product_index.records(index, revision, lock=split_lock)
                 searched = {
                     "source": "passage_index",
                     "schema": product_index.SCHEMA,
@@ -1932,7 +1950,7 @@ def _run_import(job_id: str, edition: date) -> None:
         store = index = None
         try:
             store = _store()
-            split_lock = holdout.lock()
+            split_lock = DOCUMENTS.lock()
             _, listed, _ = DOCUMENTS.load()
             permitted = split_lock.permitted(e.effective_date for e in listed)
             with _E5_LOCK:
@@ -1993,7 +2011,7 @@ def start_import(body: ImportRequest) -> ImportJob:
             "Fassung nicht importierbar",
             "the edition must be listed in the manifest after the first one",
         )
-    locked = holdout.lock().why(body.edition.isoformat())
+    locked = DOCUMENTS.lock().why(body.edition.isoformat())
     if locked is not None:
         raise _Refusal(409, _LOCKED_TITLE, locked)
     with _store() as store:
@@ -2041,7 +2059,7 @@ def latest_import() -> ImportJob:
 def _visible_jobs(jobs: list[dict]) -> list[dict]:
     """The import jobs of editions the frozen holdout does not lock: a job stored before the lock
     keeps section keys and reading problems of its edition's commentary in its steps."""
-    split_lock = holdout.lock()
+    split_lock = DOCUMENTS.lock()
     return [j for j in jobs if split_lock.reason(j["edition"]) is None]
 
 
@@ -2061,7 +2079,7 @@ def _refuse_locked(stored: dict | None) -> None:
     it may have been stored before the lock, and its briefs quote that edition's documents."""
     if stored is None:
         return
-    locked = holdout.lock().refusal(
+    locked = DOCUMENTS.lock().refusal(
         _manifest_dates(), stored["from_edition"], stored["to_edition"]
     )
     if locked is not None:
@@ -2077,7 +2095,7 @@ def _refuse_locked(stored: dict | None) -> None:
 def comparisons() -> list[ComparisonInfo]:
     """Every persisted comparison with its summary, but none whose span the frozen holdout locks
     (_refuse_locked)."""
-    split_lock, dates = holdout.lock(), _manifest_dates()
+    split_lock, dates = DOCUMENTS.lock(), _manifest_dates()
     with _store() as store:
         return [
             _info(c)

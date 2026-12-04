@@ -874,7 +874,10 @@ Since 2026-12-03 every step reads only the editions the frozen holdout permits (
 that holds a test family of `split/split.json`, or lies in the sealed 2027 slot, is refused before any of its
 documents is opened, the child import gets the permitted editions by name, the agent's corpus holds only
 permitted editions, and the next ingest withdraws a locked edition's document that the passage index still
-holds, without opening it.
+holds, without opening it. Since 2026-12-04 the lock also holds the test editions' documents by SHA-256,
+with every effective date they carry, as the two committed commentary manifests list them (`holdout.py`
+pins their bytes; a change to either needs its new pin): such a document listed under any date locks its
+edition, and a product read of a passage-index revision selects only the passages of permitted documents.
 
 Since 2026-12-03 (Erhan's decisions of that day, ADR-035): a change's sentences are told apart as the
 change described (statement), its direct rationale, background and validity date; a restatement alone is
@@ -889,7 +892,8 @@ the sentence before (1474.10's "Sie ist auch nicht ... kumulierbar"). In a secti
 another position (2.5 for 1368.00), only a sentence naming the change with a rationale cue is its
 rationale. The same content rule fills the deterministic brief's `content` list (`change_brief.py`),
 so the ad-hoc brief and a persisted comparison show the same sentence. `edition_import.BRIEF_VERSION`
-2 marks the derivation: a re-import builds the current one, reusing every cached reading whose prompt and
+3 marks the derivation (3 since 2026-12-04: each position's brief carries every edition's own tax-point
+step from the frozen records, `tax_point_steps`): a re-import builds the current one, reusing every cached reading whose prompt and
 offered groups are unchanged (for July 2026, only section 2.4 is read again). A retry after a failed
 reading replaces the incomplete comparison; a complete one is never written twice. The agent's run
 record counts the model's and the service's searches apart (`evidence.searches`).

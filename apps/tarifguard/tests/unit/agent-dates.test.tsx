@@ -65,8 +65,12 @@ describe("an effective date in the agent's answer", () => {
     expect(verificationText({ status: "contradicted", withheld: [w("validity_citation")] })).toBe(
       "Gegen den Brief geprüft: 1 Aussage(n) zurückgehalten, weil ihre Zitate sie nicht belegen.",
     );
-    expect(verificationText({ status: "contradicted", withheld: [w("reason")] })).toBe(
+    expect(verificationText({ status: "contradicted", withheld: [w("reason_citation")] })).toBe(
       "Gegen den Brief geprüft: 1 Aussage(n) zurückgehalten, weil ihre Zitate sie nicht belegen.",
+    );
+    // a denied reason the brief finds is contradicted by the evidence, not unsupported
+    expect(verificationText({ status: "contradicted", withheld: [w("reason")] })).toBe(
+      "Gegen den Brief geprüft: 1 Aussage(n) zurückgehalten, weil die verifizierten Belege ihnen widersprechen.",
     );
     expect(
       verificationText({ status: "contradicted", withheld: [w("validity_date"), w("validity_citation"), w("uncheckable")] }),

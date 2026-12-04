@@ -14,6 +14,8 @@
 !tools/commentary_rag/split/freeze.json
 !data/manifests/bag-al.json
 !data/manifests/bag-al-start.json
+!data/manifests/bag-al-commentaries-2021-2023.json
+!data/manifests/bag-al-2024-2025.json
 tools/commentary_rag/test_*.py
 tools/commentary_rag/conftest.py
 tools/commentary_rag/local

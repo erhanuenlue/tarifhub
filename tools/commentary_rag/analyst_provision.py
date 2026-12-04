@@ -129,17 +129,19 @@ def download(url: str, target: Path, sha256: str) -> int:
 def originals(manifest: Path, *, offline: bool) -> list[dict]:
     """Step 1: every manifest document (each permitted edition's and the supporting ones, such as
     the handbook) present with its pinned SHA-256. The frozen holdout (holdout.py) is read before
-    the manifest: a document of an edition it locks is neither fetched nor hashed nor opened, only
-    listed as locked from its manifest entry."""
+    the manifest and bound to its entries (holdout.Lock.within): a document of an edition it locks,
+    and a document it protects by its SHA-256 wherever the manifest lists it, is neither fetched
+    nor hashed nor opened, only listed as locked from its manifest entry."""
     split_lock = holdout.lock()
     parsed, root = manifest_io._load(manifest)
+    split_lock = split_lock.within(parsed)
     listed = [
         (e.effective_date.isoformat(), d, split_lock.reason(e.effective_date.isoformat()))
         for e in parsed.editions
         for d in e.documents
     ]
-    listed += [  # undated: no edition the holdout could lock
-        ("supporting", d, None)
+    listed += [  # undated: locked as a protected document only
+        ("supporting", d, "test" if split_lock.protects(d.sha256) else None)
         for d in getattr(parsed, "supporting_documents", None) or ()
     ]
     done = []
@@ -184,16 +186,17 @@ def originals(manifest: Path, *, offline: bool) -> list[dict]:
 
 def _import_editions(manifest: Path, named: list[date] | None) -> list[date]:
     """The editions a run imports: those named with --edition (every edition the manifest lists
-    when none is), less those the frozen holdout locks (holdout.py). A named edition the lock
-    covers refuses the run before anything is read, and so does a manifest whose every edition
-    is locked: an empty selection never falls back to the whole manifest."""
+    when none is), less those the frozen holdout locks (holdout.py, bound to the manifest's
+    entries: holdout.Lock.within). A named edition the lock covers refuses the run before any
+    document is read, and so does a manifest whose every edition is locked: an empty selection
+    never falls back to the whole manifest."""
     split_lock = holdout.lock()
-    if named:
-        locked = [why for d in named if (why := split_lock.why(d.isoformat())) is not None]
-        if locked:
-            raise ProvisionError("; ".join(locked))
-        return named
+    _refuse_named(split_lock, named or [])  # by its date, before the manifest is parsed
     parsed, _ = manifest_io._load(manifest)
+    split_lock = split_lock.within(parsed)
+    if named:
+        _refuse_named(split_lock, named)  # an edition listing a protected document
+        return named
     permitted = [
         e.effective_date
         for e in parsed.editions
@@ -204,6 +207,12 @@ def _import_editions(manifest: Path, named: list[date] | None) -> list[date]:
             f"{manifest.name}: the frozen holdout locks every edition it lists; nothing is imported"
         )
     return permitted
+
+
+def _refuse_named(split_lock: holdout.Lock, named: list[date]) -> None:
+    locked = [why for d in named if (why := split_lock.why(d.isoformat())) is not None]
+    if locked:
+        raise ProvisionError("; ".join(locked))
 
 
 def database(manifest: Path, editions: list[date] | None = None) -> list[dict]:

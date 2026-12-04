@@ -693,8 +693,9 @@ export function unrelatedCitationsText(check: { unrelated_citations?: string[] }
 const NOT_CHECKABLE = new Set(["uncheckable", "validity_open"]);
 
 /** Withheld kinds that no evidence contradicts but that their citations do not carry: a date or a
- * reason resting only on passages of other changes or not naming the position. */
-const UNSUPPORTED = new Set(["validity_citation", "reason"]);
+ * reason resting only on passages of other changes or not naming the position. A denied reason the
+ * brief finds ("reason") is contradicted, not unsupported. */
+const UNSUPPORTED = new Set(["validity_citation", "reason_citation"]);
 
 /** The headline of the check against the brief: how many statements were withheld, and why. */
 export function verificationText(v: Pick<AgentVerification, "status" | "withheld">): string {

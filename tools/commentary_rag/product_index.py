@@ -12,7 +12,10 @@ The frozen family split (split/split.json) is kept: its test families lie in the
 commentaries, none of which this index reads, and the sealed 2027 material is locked by date. An
 edition among the split's test editions is refused, never indexed, and a document of a locked
 edition that the index already holds (indexed before the lock covered it) is withdrawn by the next
-ingest without being opened.
+ingest without being opened. The same holds for a document of a test edition listed under another
+date (holdout.Lock.within, by its SHA-256): its listing edition is refused, a held copy withdrawn.
+A product read of a revision (records, IndexRetriever) leaves every passage of a document the lock
+covers in the database: the query selects the permitted documents' passages only.
 """
 
 from __future__ import annotations
@@ -75,16 +78,21 @@ def open_index(url: str, e5) -> pi.PassageIndex:
 
 
 def exclusions(
-    sources: list[pi.Source], held: Iterable[pi.DocumentCoverage] = ()
+    sources: list[pi.Source],
+    held: Iterable[pi.DocumentCoverage] = (),
+    lock: holdout.Lock | None = None,
 ) -> pi.ExclusionList:
     """The lock list: nothing of the split's test families (refused if a source belongs to one of
-    their editions) and everything effective from 2027-01-01 (the sealed slot). ``held`` are the
-    documents the index's current revision holds (its coverage, read from the index alone): each
-    one of an edition the lock covers is listed whole, so the next revision withdraws it without
-    opening it. The split is the product's holdout lock (holdout.py): read now, and refused when
-    it cannot be read."""
-    lock = holdout.lock()
-    clash = sorted({s.edition for s in sources if lock.reason(s.edition) == "test"})
+    their editions or is one of their documents) and everything effective from 2027-01-01 (the
+    sealed slot). ``held`` are the documents the index's current revision holds (its coverage,
+    read from the index alone): each one of an edition the lock covers, or protected by its
+    SHA-256, is listed whole, so the next revision withdraws it without opening it. The split is
+    the product's holdout lock (holdout.py): ``lock`` (as it binds the ingested manifest), else
+    read now, and refused when it cannot be read."""
+    lock = holdout.lock() if lock is None else lock
+    clash = sorted(
+        {s.edition for s in sources if lock.reason(s.edition) == "test" or lock.protects(s.sha256)}
+    )
     if clash:
         raise pi.PassageIndexError(
             [
@@ -95,7 +103,7 @@ def exclusions(
     locked = {
         d.document_sha256: (reason, d.edition)
         for d in held
-        if (reason := lock.reason(d.edition)) is not None
+        if (reason := _locked_by(lock, d.document_sha256, d.edition)) is not None
     }
     return pi.ExclusionList(
         version=1,
@@ -115,18 +123,28 @@ def exclusions(
     )
 
 
+def _locked_by(lock: holdout.Lock, sha256: str, edition: str) -> str | None:
+    """Why the lock covers a held document (its edition's reason, or ``test`` for a document it
+    protects by its SHA-256), or None."""
+    return lock.reason(edition) or ("test" if lock.protects(sha256) else None)
+
+
 def ingest(index: pi.PassageIndex, manifest: Path, editions: list[str]) -> dict:
     """Index the commentaries of ``editions`` (a new revision only if anything changed) and say
     what was not indexed and why; a document the index holds of an edition the frozen holdout
-    locks is withdrawn (``withdrawn_locked``). Returns the ingest report, the documents not
-    indexed, the coverage of the current revision and the table counts."""
+    locks, or that it protects by its SHA-256, is withdrawn (``withdrawn_locked``). The lock binds
+    the manifest's entries before any document is read (holdout.Lock.within). Returns the ingest
+    report, the documents not indexed, the coverage of the current revision and the table
+    counts."""
+    split_lock = holdout.lock()
+    parsed, _ = manifest_io._load(manifest)
+    split_lock = split_lock.within(parsed)
     sources = [s for s in pi.sources_from_manifest(manifest) if s.edition in editions]
     report = index.ingest(
         sources,
-        exclusions=exclusions(sources, index.coverage().documents),
+        exclusions=exclusions(sources, index.coverage().documents, split_lock),
         note="edition import: " + ", ".join(editions),
     )
-    parsed, _ = manifest_io._load(manifest)
     not_indexed = [
         {
             "edition": e.effective_date.isoformat(),
@@ -168,11 +186,16 @@ def passage_id(locator: str) -> str:
 class IndexRetriever:
     """The agent's search tool over the index: the same hybrid ranking (BM25 and e5 fused by
     RRF, retrieval.py's code) through :meth:`PassageIndex.search`, on one fixed revision, so a
-    whole agent run sees one snapshot."""
+    whole agent run sees one snapshot. Only documents the frozen holdout permits are searched
+    (``lock``, else read when the retriever is made): the passages of the others stay in the
+    database."""
 
-    def __init__(self, index: pi.PassageIndex, revision: int) -> None:
+    def __init__(
+        self, index: pi.PassageIndex, revision: int, lock: holdout.Lock | None = None
+    ) -> None:
         self.index = index
         self.revision = revision
+        self.lock = holdout.lock() if lock is None else lock
         self.calls: list[dict] = []
 
     def rank(self, query: str, *, method: str, editions) -> list[retrieval.Hit]:
@@ -185,6 +208,7 @@ class IndexRetriever:
             k=1000,
             revision=self.revision,
             method=method,
+            permitted=self.lock.permits,
         )
         self.calls.append(
             {
@@ -206,11 +230,16 @@ class IndexRetriever:
         ]
 
 
-def records(index: pi.PassageIndex, revision: int) -> dict[str, dict]:
+def records(
+    index: pi.PassageIndex, revision: int, lock: holdout.Lock | None = None
+) -> dict[str, dict]:
     """Every commentary passage of the revision as the agent takes it (run_question._records'
-    shape), with its index key, revision and document."""
+    shape), with its index key, revision and document. A pinned revision can be older than the
+    lock: the passages of a document it covers (``lock``, else read now; by edition, effective
+    date or SHA-256) are never selected from the database."""
+    split_lock = holdout.lock() if lock is None else lock
     out = {}
-    for row in index.passages(revision):
+    for row in index.passages(revision, permitted=split_lock.permits):
         if row["role"] != "kommentar":
             continue
         pid = passage_id(row["locator"])

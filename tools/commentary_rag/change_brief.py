@@ -184,6 +184,16 @@ class Change:
 
 
 @dataclass(frozen=True)
+class EditionStep:
+    """A position's tax-point step into one edition of the span, from the frozen records of the
+    edition before it: the edition applies the step, however its amendment prints the values."""
+
+    edition: str
+    from_value: str
+    to_value: str
+
+
+@dataclass(frozen=True)
 class TextChangeView:
     """One published text of the full-list workbook that differs between the editions."""
 
@@ -262,6 +272,8 @@ class PositionBrief:
     designation: str | None = None
     valid_from: str | None = None  # the later edition's effective date, if it lists the position
     changes: list[Change] = field(default_factory=list)
+    # each edition's own tax-point step within the span (an edition in between included)
+    tax_point_steps: list[EditionStep] = field(default_factory=list)
     text_changes: list[TextChangeView] = field(default_factory=list)
     checks: list[Check] = field(default_factory=list)
     commentary: list[Evidence] = field(default_factory=list)
@@ -1283,7 +1295,9 @@ def build(
     be too long to rank (the agent ranks its own question when it runs).
 
     A span that reaches an edition the frozen holdout locks (either end, or an edition listed
-    between them) is refused with BriefLocked before any document is opened.
+    between them) is refused with BriefLocked before any document is opened; the lock binds the
+    manifest's entries (holdout.Lock.within), so an edition that lists a document of a test edition
+    under another date is locked as well.
     """
 
     for position in positions:
@@ -1298,8 +1312,10 @@ def build(
         raise BriefInputError(f"edition {', '.join(missing)} is not listed in the manifest")
     if start >= end:
         raise BriefInputError(f"the earlier edition comes first: {start} is not before {end}")
-    locked = holdout.lock().refusal(
-        [d.isoformat() for d in listed], start.isoformat(), end.isoformat()
+    locked = (
+        holdout.lock()
+        .within(parsed)
+        .refusal([d.isoformat() for d in listed], start.isoformat(), end.isoformat())
     )
     if locked is not None:
         raise BriefLocked(locked)
@@ -1390,6 +1406,7 @@ def build(
         steps = {e: (tp.get(previous[e]), tp.get(date.fromisoformat(e))) for e in previous}
         moved_tp = {e: pair for e, pair in steps.items() if None not in pair and pair[0] != pair[1]}
         tp_steps = [e for e in moved_tp if e in editions]
+        item.tax_point_steps = [EditionStep(e, *moved_tp[e]) for e in tp_steps]
         item.checks += _commentary_checks(
             item.commentary, {e: pair for e, pair in steps.items() if e in editions}, bag
         )

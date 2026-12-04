@@ -346,6 +346,124 @@ def test_a_date_the_brief_leaves_open_is_never_shown_as_checked():
     ]
 
 
+# --- round of 4 December: one subject, dates per clause, step formats, frozen steps ---------------
+
+
+def test_a_step_in_ordinary_german_formats_is_checked():
+    claims = [
+        "Position 4700.00: Von 21.6 TP auf 99.0 TP.",
+        "Position 4700.00: 21.6 Taxpunkte → 99.0 Taxpunkte.",
+        "Position 4700.00: Von 21.6 TP auf 16.6 TP.",
+        "Position 4700.00: 21.6 Taxpunkte → 16.6 Taxpunkte.",
+    ]
+    assert withheld(claims, [AUFTRAGSTAXE]) == [("value", 0), ("value", 1)]
+
+
+def test_the_date_of_a_step_that_names_no_position_belongs_to_the_step_s_position():
+    one = [{**AUFTRAGSTAXE, "valid_from": JUL}]
+    claims = [
+        "Die Taxpunkte sinken von 21.6 TP auf 16.6 TP per 1. Januar 2026.",
+        "Die Taxpunkte sinken von 21.6 TP auf 16.6 TP per 1. Juli 2026.",
+        # names no position and states no step: about the handbook, not the position (the shape of
+        # a correct statement of 2 December)
+        "Das Handbuch zur Analysenliste tritt per 1. Januar 2026 in Kraft.",
+    ]
+    assert withheld(claims, one) == [("validity_date", 0)]
+
+
+def test_a_date_stated_under_missing_evidence_is_checked_too():
+    position = {**AUFTRAGSTAXE, "valid_from": JUL}
+    answer = {
+        "status": "partial",
+        "claims": [],
+        "missing_evidence": [
+            "Es fehlt ein Beleg dafür, dass die Senkung der Position 4700.00 ab 1. Januar 2026 "
+            "gilt.",
+            "Es fehlt ein Beleg dafür, dass die Senkung der Position 4700.00 ab 1. Juli 2026 gilt.",
+        ],
+    }
+    result = pe.verify(answer, [position], RECORDS, [S24_1, S25_5, S25_7], EXCERPTS)
+    assert [(w["where"], w["index"], w["kind"]) for w in result["withheld"]] == [
+        ("missing_evidence", 0, "validity_date")
+    ]
+
+
+@pytest.fixture
+def three_both(tmp_path, env, capsys, monkeypatch):  # noqa: F811 - the fixture imported above
+    """4700.00 (lowered in April and in July) and 1368.00 (raised in July only) from the synthetic
+    three-edition repository."""
+    env["manifest"] = build_three(tmp_path / "three")
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'three' / 'al.db'}")
+    return brief(env, capsys, "4700.00", "1368.00")["positions"]
+
+
+def test_each_clause_dates_the_positions_it_names(three_both):
+    claims = [
+        "Position 4700.00 sinkt per 1. April 2026 von 21.6 TP auf 19.0 TP; Position 1368.00 "
+        "steigt per 1. Juli 2026 von 59.4 TP auf 64.4 TP.",
+        "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 19.0 TP; Position 1368.00 "
+        "steigt per 1. April 2026 von 59.4 TP auf 64.4 TP.",
+    ]
+    assert withheld(claims, three_both, citations=()) == [("validity_date", 1)]
+
+
+def test_a_step_whose_amendment_prints_only_the_new_value_is_dated_by_the_frozen_records(
+    tmp_path,
+    env,  # noqa: F811 - the fixture imported above
+    capsys,
+    monkeypatch,
+):
+    # April lowers 4700.00 from 21.6 to 16.6 TP and its amendment prints only the new value;
+    # July keeps 16.6 TP and its amendment does not list the position
+    env["manifest"] = build_three(
+        tmp_path / "three", april_tp=16.6, april_sheet=("16.6",), july_sheet=None, july_pair=None
+    )
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'three' / 'al.db'}")
+    (position,) = brief(env, capsys, "4700.00")["positions"]
+    claims = [
+        "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. April 2026.",
+        "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Juli 2026.",
+    ]
+    assert withheld(claims, [position], citations=()) == [("validity_date", 1)]
+
+
+def test_a_denied_reason_the_brief_finds_is_told_apart_from_an_unsupported_one():
+    denied = "Der Kommentar nennt keinen Grund für die Erhöhung der Position 1368.00."
+    assert withheld([denied], [SCREENING]) == [("reason", 0)]
+
+
+FORMS = (
+    "von {a} TP auf {b} TP",
+    "Von {a} TP auf {b} TP",
+    "von {a} Taxpunkten auf {b} Taxpunkte",
+    "{a} TP → {b} TP",
+    "{a} Taxpunkte → {b} Taxpunkte",
+    "{a} -> {b} TP",
+)
+
+
+@pytest.mark.parametrize("where", ["claims", "missing_evidence"])
+@pytest.mark.parametrize("subject", ["Position 4700.00 sinkt", "Die Taxpunkte sinken"])
+@pytest.mark.parametrize("form", FORMS)
+def test_every_form_of_a_step_and_its_date_is_checked(form, subject, where):
+    # January to July, 4700.00 alone selected: the right step and date stay, a wrong value or a
+    # wrong date is withheld, whatever the form, the subject or the list the statement stands in
+    position = {**AUFTRAGSTAXE, "valid_from": JUL}
+    texts = [
+        f"{subject} {form.format(a='21.6', b=b)} per {day}."
+        for b, day in (("16.6", "1. Juli 2026"), ("99.0", "1. Juli 2026"), ("16.6", "1. Januar 2026"))
+    ]
+    answer = {
+        "status": "partial",
+        "claims": [{"text": t, "citations": [S25_5]} for t in texts] if where == "claims" else [],
+        "missing_evidence": texts if where == "missing_evidence" else [],
+    }
+    result = pe.verify(answer, [position], RECORDS, [S24_1, S25_5, S25_7], EXCERPTS)
+    assert [(w["index"], w["kind"]) for w in result["withheld"]] == [
+        (1, "value"),
+        (2, "validity_date"),
+    ]
+
 # --- the console's date check ---------------------------------------------------------------------
 
 CONSOLE = Path(__file__).resolve().parents[2] / "apps/tarifguard/tests/fixtures/analyst-dates.json"

@@ -84,6 +84,16 @@ SENTINEL = "SENTINELHOLDOUT"
 HELD_MARK, SEALED_MARK = f"{SENTINEL}HELD", f"{SENTINEL}SEALED"
 WATCHED = {HELD: "protected", SEALED: "protected", JUL: "control"}
 LOCKED = (409, "Fassung gesperrt")
+# A commentary of the test family's edition that the pinned metadata also dates ALIAS, listed in a
+# served manifest under ALIAS or under UNRELATED, a date the lock by edition alone permits (both
+# synthetic, between July 2026 and the sealed slot)
+ALIAS = "2026-09-15"
+UNRELATED = "2026-10-20"
+SHARED_MARK = f"{SENTINEL}SHARED"
+SHARED_AT = [
+    pytest.param(ALIAS, id="at-its-other-effective-date"),
+    pytest.param(UNRELATED, id="at-an-unrelated-date"),
+]
 
 # --------------------------------------------------------------------------- #
 # The detectors
@@ -314,14 +324,46 @@ def pin(split: Path) -> Path:
     return record
 
 
+def placeholder(edition: str) -> str:
+    """A SHA-256 that no synthetic file has: the pinned document of a test edition no test reads."""
+    return hashlib.sha256(f"no document of {edition}".encode()).hexdigest()
+
+
+def pin_documents(monkeypatch, folder: Path, listed: list[tuple[str, tuple[str, ...]]]) -> Path:
+    """Synthetic document metadata in force, as holdout.DOCUMENTS pins the committed commentary
+    manifests: a commentary-source manifest listing each (SHA-256, effective dates) of `listed`,
+    pinned by the SHA-256 of its bytes. Returns its path."""
+    import holdout  # noqa: PLC0415 - the module under test
+
+    path = folder / "pinned-documents.json"
+    sources = [
+        {
+            "source_id": dates[0],
+            "effective_dates": list(dates),
+            "title": "Synthetischer Kommentar",
+            "path": f"data/raw/bag/al/{dates[0]}/Kommentar-{n}.pdf",
+            "sha256": sha,
+            "source_url": f"https://www.bag.admin.ch/synthetisch/{n}.pdf",
+        }
+        for n, (sha, dates) in enumerate(listed)
+    ]
+    body = {"manifest_version": 1, "kind": "commentary_sources", "tariff_system": "EAL"}
+    path.write_text(json.dumps({**body, "sources": sources}), encoding="utf-8")
+    pins = {path: hashlib.sha256(path.read_bytes()).hexdigest()}
+    monkeypatch.setattr(holdout, "DOCUMENTS", pins, raising=False)  # absent before the pins
+    return path
+
+
 def use_split(monkeypatch, folder: Path, *test_editions: str) -> Path:
     """Write the synthetic split with test families in `test_editions`, in a folder of its own
-    with the freeze record that pins it, and put it in force."""
+    with the freeze record that pins it, and put it in force, with pinned document metadata that
+    lists a document (one no test reads) for each of the test editions."""
     path = folder / ("split-" + "-".join(test_editions)) / "split.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(split_json(*test_editions)), encoding="utf-8")
     pin(path)
     point_split(monkeypatch, path)
+    pin_documents(monkeypatch, path.parent, [(placeholder(e), (e,)) for e in test_editions])
     return path
 
 
@@ -565,6 +607,24 @@ def stored(setup: SimpleNamespace, key: str, start: str, end: str) -> None:
         )
 
 
+def share(setup: SimpleNamespace, monkeypatch, where: str) -> dict:
+    """A commentary of the test family's edition, which the pinned metadata lists there and at
+    ALIAS, served under `where`: an edition of its own beside a permitted workbook. The synthetic
+    metadata is put in force and `where`'s folder is watched as protected (in the import's child
+    process too). Returns the commentary's manifest entry."""
+    data = make_pdf(bait(SHARED_MARK, "17. Mai 2025"))
+    entry = _document(setup.root, where, "commentary_pdf", "Kommentar.pdf", data)
+    book = _document(setup.root, where, "full_list_xlsx", "Liste.xlsx", workbook(JUL, 21.0))
+    body = json.loads(setup.manifest.read_text(encoding="utf-8"))
+    body["editions"].append({"effective_date": where, "documents": [book, entry]})
+    setup.manifest.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+    pin_documents(monkeypatch, setup.tmp, [(entry["sha256"], (HELD, ALIAS))])
+    watched = {**WATCHED, where: "protected"}
+    monkeypatch.setenv("HOLDOUT_TEST_WATCH", json.dumps(_prefixes(setup.root, watched)))
+    arm(setup.root, watched)
+    return entry
+
+
 # --------------------------------------------------------------------------- #
 # The lock itself
 # --------------------------------------------------------------------------- #
@@ -613,6 +673,7 @@ def test_a_test_section_of_a_suffixed_source_locks_its_edition_date(tmp_path, mo
     path.write_text(json.dumps(body), encoding="utf-8")
     pin(path)
     monkeypatch.setattr(holdout, "SPLIT", path)
+    pin_documents(monkeypatch, tmp_path, [(placeholder(HELD), (HELD,))])
     assert holdout.lock().reason(HELD) == "test"
 
 
@@ -653,13 +714,14 @@ def test_a_missing_or_unreadable_freeze_record_is_refused(tmp_path, monkeypatch)
             holdout.lock()
 
 
-def test_an_explicit_freeze_record_pins_the_split_wherever_it_lies(tmp_path):
+def test_an_explicit_freeze_record_pins_the_split_wherever_it_lies(tmp_path, monkeypatch):
     import holdout  # noqa: PLC0415 - the module under test
 
     split = tmp_path / "elsewhere" / "split.json"
     split.parent.mkdir()
     split.write_text(json.dumps(split_json(HELD)), encoding="utf-8")
     record = pin(split).rename(tmp_path / "record.json")  # not beside the split
+    pin_documents(monkeypatch, tmp_path, [(placeholder(HELD), (HELD,))])
     assert holdout.lock(split=split, freeze=record).reason(HELD) == "test"
     with pytest.raises(holdout.HoldoutError):
         holdout.lock(split=split)  # no freeze record beside it
@@ -674,6 +736,62 @@ def test_the_frozen_split_matches_its_freeze_record():
     assert len(digest) == 64
 
 
+def test_the_pinned_document_manifests_match_their_pins_and_lock_documents():
+    import holdout  # noqa: PLC0415 - the module under test
+
+    # the repository's split with the committed commentary manifests holdout.py pins, read
+    # through the lock alone; only a count is compared, so a failure shows no document or date
+    protected = getattr(holdout.lock(), "protected", ())
+    assert len(protected) > 0, "no document of a test edition is locked by its SHA-256"
+
+
+def test_every_effective_date_of_a_test_editions_document_is_locked(tmp_path, monkeypatch):
+    import holdout  # noqa: PLC0415 - the module under test
+
+    use_split(monkeypatch, tmp_path, HELD)
+    shared = hashlib.sha256(b"a synthetic commentary of the test edition").hexdigest()
+    pin_documents(monkeypatch, tmp_path, [(shared, (HELD, ALIAS))])
+    lock = holdout.lock()
+    assert lock.reason(UNRELATED) is None  # control: the lock by edition permits this date
+    reasons = [lock.reason(e) for e in (EARLY, HELD, ALIAS, JAN, JUL)]
+    assert reasons == [None, "test", "test", None, None], "the document's other date is open"
+
+
+def test_pinned_document_metadata_that_cannot_be_read_or_differs_from_its_pin_is_refused(
+    tmp_path, monkeypatch
+):
+    import holdout  # noqa: PLC0415 - the module under test
+
+    use_split(monkeypatch, tmp_path, HELD)
+    path = pin_documents(monkeypatch, tmp_path, [(placeholder(HELD), (HELD,))])
+    assert holdout.lock().reason(HELD) == "test"  # as pinned: in force
+    pinned = path.read_bytes()
+    listed = json.loads(pinned)
+    entry = listed["sources"][0]
+
+    def sources(**changed) -> bytes:
+        return json.dumps({**listed, "sources": [{**entry, **changed}]}).encode()
+
+    cases = (
+        ("missing", None, False),
+        ("changed after it was pinned", pinned + b" ", False),
+        ("not JSON", b"{", True),
+        ("a document without a SHA-256", sources(sha256="not-a-hash"), True),
+        ("a document without an ISO date", sources(effective_dates=["17.05.2025"]), True),
+        ("no document of the test edition", sources(effective_dates=[EARLY]), True),
+    )
+    for label, content, repinned in cases:
+        path.unlink(missing_ok=True)
+        if content is not None:
+            path.write_bytes(content)
+        if repinned:  # pinned as it is now: the refusal comes from what it lists
+            digest = hashlib.sha256(content).hexdigest()
+            monkeypatch.setattr(holdout, "DOCUMENTS", {path: digest}, raising=False)
+        with pytest.raises(holdout.HoldoutError):
+            holdout.lock()
+            pytest.fail(f"read as a lock: {label}")
+
+
 @pytest.mark.parametrize("split", ["missing", "unpinned"])
 def test_without_a_readable_split_no_document_is_opened(mixed, monkeypatch, tmp_path, split):
     if split == "missing":
@@ -681,6 +799,27 @@ def test_without_a_readable_split_no_document_is_opened(mixed, monkeypatch, tmp_
     else:  # emptied of its families and its sealed slot, under the pin of the split before
         gutted = {"split": "tarifhub-shared-split", "version": 1, "families": []}
         mixed.split.write_text(json.dumps(gutted), encoding="utf-8")
+    july = mixed.documents[(JUL, "commentary_pdf")]["sha256"]
+    answers = [
+        ask(mixed, "brief", JAN, JUL),
+        ask(mixed, "agent", JAN, JUL),
+        mixed.api.get(f"/api/v1/sources/{july}"),
+    ]
+    assert (opened("protected"), opened("control")) == ([], [])
+    assert (mixed.loads, mixed.providers, mixed.model.requests) == ([], [], [])
+    unready = (503, "Sperrliste nicht lesbar")
+    assert [(a.status_code, a.json()["title"]) for a in answers] == [unready] * 3
+
+
+@pytest.mark.parametrize("metadata", ["missing", "changed"])
+def test_without_readable_pinned_document_metadata_no_document_is_opened(
+    mixed, monkeypatch, metadata
+):
+    path = pin_documents(monkeypatch, mixed.tmp, [(placeholder(HELD), (HELD,))])
+    if metadata == "missing":
+        path.unlink()
+    else:  # its bytes are no longer those pinned
+        path.write_bytes(path.read_bytes() + b" ")
     july = mixed.documents[(JUL, "commentary_pdf")]["sha256"]
     answers = [
         ask(mixed, "brief", JAN, JUL),
@@ -794,6 +933,20 @@ def test_the_command_line_brief_refuses_a_protected_span(mixed, capsys):
     assert opened("protected") == []
     assert SENTINEL not in captured.out + captured.err
     assert code == change_brief.EXIT_REFUSED and HELD in captured.err
+
+
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_the_command_line_brief_refuses_a_span_reaching_a_shared_document(
+    mixed, monkeypatch, capsys, where
+):
+    # the brief builder's own check binds the lock to the manifest's entries, as the API does
+    share(mixed, monkeypatch, where)
+    argv = ["--manifest", str(mixed.manifest), "--from", JUL, "--to", where]
+    code = change_brief.main([*argv, "--position", "4700.00", "--format", "json"])
+    captured = capsys.readouterr()
+    assert opened("protected") == [], "the brief opened the shared commentary"
+    assert SENTINEL not in captured.out + captured.err
+    assert code == change_brief.EXIT_REFUSED and where in captured.err
 
 
 # --------------------------------------------------------------------------- #
@@ -1141,3 +1294,229 @@ def test_an_import_job_of_a_locked_edition_is_not_served(mixed):
     assert SENTINEL not in listed.text + latest.text
     assert [j["edition"] for j in listed.json()] == [JAN]
     assert (latest.status_code, latest.json()["edition"]) == (200, JAN)
+
+
+# --------------------------------------------------------------------------- #
+# A document of a test edition served under another date: locked by its SHA-256
+# --------------------------------------------------------------------------- #
+
+
+def test_the_january_to_july_2026_manifests_stay_permitted():
+    # a guard: the repository's lock against the manifests the installation serves, read from
+    # their entries alone (no document is opened); only their 2026 edition dates are compared
+    folder = Path(analyst_provision.__file__).resolve().parents[2] / "data" / "manifests"
+    for name in ("bag-al.json", "bag-al-start.json"):
+        manifest = folder / name
+        body = json.loads(manifest.read_text(encoding="utf-8"))
+        listed = [e["effective_date"] for e in body["editions"]]
+        permitted = [d.isoformat() for d in analyst_provision._import_editions(manifest, None)]
+        assert permitted == listed, name
+
+
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_an_allowed_agent_run_never_opens_a_shared_document(mixed, monkeypatch, where):
+    share(mixed, monkeypatch, where)
+    response = ask(mixed, "agent", JAN, JUL)
+    assert opened("protected") == [], "the corpus opened the shared commentary"
+    assert opened("control") and opened("hook-error") == []
+    assert response.status_code == 200, response.text
+    assert [tuple(b or ()) for b in mixed.built] == [(EARLY, JAN, JUL)]
+    assert embedded_sentinel(mixed.e5) == []
+    sent = json.dumps(mixed.model.requests, ensure_ascii=False)
+    assert SENTINEL not in sent + response.text
+
+
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_the_products_corpus_loader_refuses_a_shared_documents_edition_unread(
+    mixed, monkeypatch, where
+):
+    share(mixed, monkeypatch, where)
+    with pytest.raises(run_question._Stop) as refused:
+        run_question._load(mixed.manifest, editions=[JAN, JUL, where])
+    assert opened("protected") == [], "the corpus opened the shared commentary"
+    assert mixed.loads == [], "the e5 model was loaded for a refused selection"
+    assert refused.value.code == run_question.EXIT_REFUSED and where in str(refused.value)
+    loaded = run_question._load(mixed.manifest, editions=[JAN, JUL])
+    assert opened("protected") == [] and opened("control")
+    assert sorted(loaded.built.editions) == [JAN, JUL]
+
+
+@pytest.mark.parametrize("form", ["brief", "agent"])
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_a_span_reaching_a_shared_documents_edition_is_refused_before_anything_is_read(
+    mixed, monkeypatch, where, form
+):
+    share(mixed, monkeypatch, where)
+    response = ask(mixed, form, JUL, where)
+    assert opened("protected") == [], "the selection opened the shared commentary"
+    assert SENTINEL not in response.text
+    assert (mixed.loads, mixed.e5.texts, mixed.providers, mixed.model.requests) == ([], [], [], [])
+    assert (response.status_code, response.json()["title"]) == LOCKED, response.text
+    assert where in response.json()["detail"]
+
+
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_a_shared_document_is_refused_without_being_opened(mixed, monkeypatch, where):
+    sha = share(mixed, monkeypatch, where)["sha256"]
+    text = {"mode": "text", "find": ["Tarif"]}
+    answers = [
+        mixed.api.get(f"/api/v1/sources/{sha}"),
+        mixed.api.get(f"/api/v1/sources/{sha}/pages/1", params=text),
+        mixed.api.get(f"/api/v1/sources/{sha}/pages/1/image"),
+    ]
+    assert opened("protected") == [], "a source route opened the shared commentary"
+    assert [(a.status_code, a.json()["title"]) for a in answers] == [LOCKED] * len(answers)
+    july = mixed.documents[(JUL, "commentary_pdf")]["sha256"]
+    assert mixed.api.get(f"/api/v1/sources/{july}").status_code == 200 and opened("control")
+
+
+@pytest.mark.parametrize("offline", [False, True], ids=["online", "offline"])
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_provisioning_never_fetches_or_hashes_a_shared_document(fresh, monkeypatch, where, offline):
+    entry = share(fresh, monkeypatch, where)
+    if not offline:  # absent: an unlocked step would fetch it
+        (fresh.root / entry["path"]).unlink()
+    fetched: list[str] = []
+
+    def download(url: str, target: Path, sha256: str) -> int:
+        fetched.append(url)
+        raise analyst_provision.ProvisionError(f"stand-in: {url} would be fetched")
+
+    monkeypatch.setattr(analyst_provision, "download", download)
+    try:
+        done = analyst_provision.originals(fresh.manifest, offline=offline)
+    except analyst_provision.ProvisionError as exc:
+        done = exc
+    assert opened("protected") == [], "provisioning hashed the shared commentary's edition"
+    assert fetched == [], "the shared commentary was fetched"
+    assert not isinstance(done, Exception), done
+    locked = {(o["edition"], o["kind"]) for o in done if o["action"] == "locked"}
+    assert {(where, "commentary_pdf"), (where, "full_list_xlsx")} <= locked
+    assert {o["action"] for o in done if o["edition"] in (EARLY, JAN, JUL)} == {"present"}
+
+
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_an_import_never_reads_a_shared_document(fresh, monkeypatch, where):
+    share(fresh, monkeypatch, where)
+    refused = fresh.api.post("/api/v1/imports", json={"edition": where})
+    if refused.status_code == 202:  # before the lock by document a job started: let it end
+        wait_for_job(fresh.api)
+    started = fresh.api.post("/api/v1/imports", json={"edition": JUL})
+    assert started.status_code == 202, started.text
+    job = wait_for_job(fresh.api)
+    assert opened("protected") == [], "the API process opened the shared commentary"
+    assert child_lines(fresh.child_log, "protected") == [], "the import's child process did"
+    assert child_lines(fresh.child_log, "installed") and child_lines(fresh.child_log, "control")
+    assert child_lines(fresh.child_log, "hook-error") == [] and opened("hook-error") == []
+    assert (refused.status_code, refused.json()["title"]) == LOCKED, refused.text
+    assert job["status"] == "done", steps_of(job)
+    stored = edition_import.stored_editions(f"sqlite:///{fresh.root / 'al.db'}")
+    assert sorted(stored) == [EARLY, JAN, JUL]
+    assert holding_sentinel(fresh.root / "al.db", fresh.store) == []
+
+
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_a_manual_import_only_run_never_reads_a_shared_document(fresh, monkeypatch, capsys, where):
+    share(fresh, monkeypatch, where)
+    argv = ["--import-only", "--manifest", str(fresh.manifest)]
+    refused = analyst_provision.main([*argv, "--edition", where])
+    code = analyst_provision.main(argv)
+    printed = capsys.readouterr()
+    assert opened("protected") == [], "the import read the shared commentary's edition"
+    expected = (analyst_provision.EXIT_FAILED, analyst_provision.EXIT_OK)
+    assert (refused, code) == expected, printed.err
+    assert where in printed.err and SENTINEL not in printed.out + printed.err
+    stored = edition_import.stored_editions(f"sqlite:///{fresh.root / 'al.db'}")
+    assert sorted(stored) == [EARLY, JAN, JUL]
+
+
+def test_a_shared_document_listed_as_supporting_locks_the_whole_manifest_unread(
+    fresh, monkeypatch, capsys
+):
+    # every import of a manifest verifies its undated documents, whatever editions it selects
+    data = make_pdf(bait(SHARED_MARK, "17. Mai 2025"))
+    entry = _document(fresh.root, UNRELATED, "handbook_pdf", "Handbuch.pdf", data)
+    body = json.loads(fresh.manifest.read_text(encoding="utf-8"))
+    body["supporting_documents"] = [entry]
+    fresh.manifest.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+    pin_documents(monkeypatch, fresh.tmp, [(entry["sha256"], (HELD, ALIAS))])
+    arm(fresh.root, {**WATCHED, UNRELATED: "protected"})
+    done = analyst_provision.originals(fresh.manifest, offline=True)
+    code = analyst_provision.main(["--import-only", "--manifest", str(fresh.manifest)])
+    printed = capsys.readouterr()
+    assert opened("protected") == [], "the supporting copy of the commentary was read"
+    supporting = [(o["kind"], o["action"]) for o in done if o["edition"] == "supporting"]
+    assert supporting == [("handbook_pdf", "locked")]
+    assert code == analyst_provision.EXIT_FAILED and SENTINEL not in printed.err
+    stored = edition_import.stored_editions(f"sqlite:///{fresh.root / 'al.db'}")
+    assert sorted(stored) == [EARLY, JAN]
+
+
+@pytest.mark.parametrize("where", SHARED_AT)
+def test_the_product_index_neither_indexes_nor_keeps_a_shared_document(fresh, monkeypatch, where):
+    entry = share(fresh, monkeypatch, where)
+    disarm()  # the state of an index filled before the lock by document: it holds the copy
+    e5 = RecordingE5()
+    index = product_index.open_index(f"sqlite:///{fresh.tmp / 'index.db'}", e5)
+    try:
+        listed = pi.sources_from_manifest(fresh.manifest)
+        index.ingest(
+            [s for s in listed if s.edition in (EARLY, where)],
+            exclusions=pi.ExclusionList(version=1, status="frozen"),
+            note="filled before the lock",
+        )
+        arm(fresh.root, {**WATCHED, where: "protected"})
+        embedded = len(e5.texts)
+        with pytest.raises(pi.PassageIndexError, match=where):
+            product_index.ingest(index, fresh.manifest, [EARLY, JAN, JUL, where])
+        after = product_index.ingest(index, fresh.manifest, [EARLY, JAN, JUL])
+        assert opened("protected") == [], "the ingest opened the shared commentary"
+        assert opened("control"), "no July document seen opened: the detector would be blind"
+        withdrawn = {
+            d["document_sha256"]: d["reason"]
+            for d in after["report"]["documents"]
+            if d["action"] == "withdrawn_locked"
+        }
+        assert withdrawn == {entry["sha256"]: "test"}, "the shared commentary stayed indexed"
+        assert {d["edition"] for d in after["coverage"]["documents"]} == {EARLY, JAN, JUL}
+        assert [t for _, t in e5.texts[embedded:] if SENTINEL in t] == []
+    finally:
+        index.close()
+
+
+# --------------------------------------------------------------------------- #
+# The agent over a saved comparison: no locked passage leaves the index's database
+# --------------------------------------------------------------------------- #
+
+
+def test_the_agents_index_reads_no_locked_passage_out_of_the_database(fresh, monkeypatch):
+    share(fresh, monkeypatch, UNRELATED)
+    disarm()  # an older revision, filled before the lock: every commentary of the manifest
+    e5 = RecordingE5()
+    index = product_index.open_index(f"sqlite:///{fresh.tmp / 'index.db'}", e5)
+    try:
+        older = index.ingest(
+            pi.sources_from_manifest(fresh.manifest),
+            exclusions=pi.ExclusionList(version=1, status="frozen"),
+            note="filled before the lock",
+        )
+        held = {d.edition for d in index.coverage().documents}
+        assert held == {EARLY, HELD, JAN, JUL, SEALED, UNRELATED}
+        returned: list[str] = []
+        rows = index._db.rows
+
+        def spy(statement: str, params=()) -> list[dict]:
+            found = rows(statement, params)
+            returned.extend(json.dumps(r, ensure_ascii=False, default=str) for r in found)
+            return found
+
+        monkeypatch.setattr(index._db, "rows", spy)
+        records = product_index.records(index, older.revision)
+        ranked = product_index.IndexRetriever(index, older.revision).rank(
+            "Position 4700.00 Auftragstaxe Tarif", method="hybrid", editions=[JAN, JUL, UNRELATED]
+        )
+        assert [r for r in returned if SENTINEL in r] == [], "a locked passage left the database"
+        assert {r["edition"] for r in records.values()} == {EARLY, JAN, JUL}
+        assert {records[h.passage_id]["edition"] for h in ranked} <= {JAN, JUL}
+    finally:
+        index.close()

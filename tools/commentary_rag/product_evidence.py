@@ -96,9 +96,10 @@ REASONS = (
     "grund",
 )
 NUMBER = r"\d+(?:[.,]\d+)?"
-STEPS = (
-    re.compile(rf"von\s+({NUMBER})\s*(?:TP|Taxpunkten?)?\s+auf\s+({NUMBER})"),
-    re.compile(rf"({NUMBER})\s*(?:TP\s*)?(?:→|->)\s*({NUMBER})"),
+UNIT = r"(?:TP|Taxpunkt(?:en?)?)"  # an amount's unit, in either form of a step
+STEPS = (  # "von 21.6 TP auf 16.6 TP", "Von 21.6 Taxpunkten auf 16.6", "21.6 Taxpunkte → 16.6"
+    re.compile(rf"von\s+({NUMBER})\s*{UNIT}?\s+auf\s+({NUMBER})", re.IGNORECASE),
+    re.compile(rf"({NUMBER})\s*(?:{UNIT}\s*)?(?:→|->)\s*({NUMBER})", re.IGNORECASE),
 )
 # what makes a pair of numbers a tax-point step: a TP unit or a word of a rise or fall in its
 # sentence part ("sinkt", "Erhöhung"); a corrected legal reference ("SR 11.11 → 811.11") is none
@@ -331,10 +332,14 @@ _EXPECTED_STEP = re.compile(rf"^\s*({NUMBER})\s*->\s*({NUMBER})\s*$")
 
 def _edition_steps(position: Mapping) -> list[tuple[str, str, str | None]]:
     """The position's tax-point steps with the edition that applies each: every edition's own
-    step the brief compares with that edition's amendment (an edition between the two compared
-    ones included), and the whole change between them (from the later edition, unless an amendment already
-    dates that very step)."""
+    step from the frozen records (the brief's tax_point_steps, an edition between the two compared
+    ones included, however its amendment prints the values; a brief built without them gives the
+    steps its amendment checks print), and the whole change between the compared editions (from
+    the later edition, unless one of those steps is that very step)."""
     found = [
+        (s["from_value"], s["to_value"], s["edition"])
+        for s in position.get("tax_point_steps") or []
+    ] or [
         (m[1], m[2], c.get("edition"))
         for c in position.get("checks") or []
         if c.get("source") == "official_amendment"
@@ -356,7 +361,7 @@ def _change_editions(position: Mapping) -> list[str]:
         c.get("edition")
         for c in position.get("checks") or []
         if c.get("source") == "official_amendment" and c.get("edition")
-    }
+    } | {s["edition"] for s in position.get("tax_point_steps") or []}
     if position.get("valid_from"):
         found.add(position["valid_from"])
     return sorted(found)
@@ -939,12 +944,12 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
                 )
                 if open_reason and _numbered(text, p) and asserts and not grounded:
                     found = (
-                        "reason",
+                        "reason_citation",
                         f"Der Brief lässt die Begründung von {p['bag_code']} offen; "
                         "die zitierten Passagen nennen die Position nicht.",
                     )
                     break
-        if found is None and where == "claims":
+        if found is None:  # a date under missing evidence is shown too, so it is checked
             found = _date_check(text, named, positions, earlier)
         if (
             found is None
@@ -1068,10 +1073,10 @@ _OLD_STATE_AFTER = re.compile(
 )
 
 
-def _effective_dates(text: str) -> list[tuple[int, int, int | None, str, bool]]:
+def _effective_dates(text: str) -> list[tuple[int, int, int | None, str, bool, int]]:
     """The dates the text gives as effective dates: (year, month, day or None, as written, whether
     it may date the state before the change: an attributive "geltende" or "in Kraft getretene", or
-    a sentence part that names no change)."""
+    a sentence part that names no change; where it starts in the text)."""
     hard = [0, *(m.end() for m in HARD_BOUNDARY.finditer(text)), len(text)]
     found = []
     for m in DATE.finditer(text):
@@ -1091,7 +1096,7 @@ def _effective_dates(text: str) -> list[tuple[int, int, int | None, str, bool]]:
         else:
             day = (int(m[11]), MONTHS.index(m[10].lower()) + 1, None)
         old = bool(_OLD_STATE_AFTER.match(after)) or not CHANGE_WORD.search(sentence)
-        found.append((*day, m[0], old))
+        found.append((*day, m[0], old, m.start()))
     return found
 
 
@@ -1120,19 +1125,41 @@ def _date_check(
     earlier: str | None,
 ) -> tuple[str, str] | None:
     """A claimed effective date that is not the date from which the brief's official edition
-    applies the change of a named position, or any date where the brief names none (a removed
-    position). The date of a step the claim states is that step's edition; as many dates as steps
-    pair in order. A date before the earlier edition stands where it may date the state before the
+    applies the change of the position it is stated for, or any date where the brief names none (a
+    removed position). A date is stated for the positions its own part of the statement names, else
+    for those the statement names, else for those its tax-point steps belong to (_paired_steps: a
+    statement that names no position and states no step, "das Handbuch tritt per 1. Juli 2026 in
+    Kraft", dates nothing of theirs). The date of a step the claim states is that step's edition; as
+    many dates as steps pair in order. A date before the earlier edition stands where it may date the state before the
     change ("der seit 1. Juli 2025 geltende Tarif"); where its sentence speaks of the change ("die
     Senkung gilt ab 1. Juli 2025") it is checked."""
     start = tuple(int(x) for x in earlier.split("-")) if earlier else (0, 0, 0)
-    claimed = [
+    dates = [
         c for c in _effective_dates(text) if not (c[4] and (c[0], c[1], c[2] or 1) < start)
     ]
-    if not claimed:
+    if not dates:
         return None
     paired, _ = _paired_steps(text, positions)
-    for p in named:
+    subjects = list(named) or list(
+        {q["bag_code"]: q for _, q in paired}.values()
+    )
+    # each date belongs to the positions its own part names (a part ends at a sentence end, a
+    # semicolon or a contrast, "..., aber"); a part naming none continues the one before it, and
+    # before any part names one the statement's subjects hold
+    cuts = sorted(
+        {0, len(text)}
+        | {m.end() for m in HARD_BOUNDARY.finditer(text)}
+        | {m.end() for m in CLAUSE.finditer(text)}
+    )
+    parts, carried = [], list(subjects)
+    for a, b in zip(cuts, cuts[1:]):
+        carried = [p for p in positions if names(text[a:b], p)] or carried
+        parts.append((a, b, carried))
+    dated: dict[str, tuple[Mapping, list]] = {}
+    for c in dates:
+        for p in next(whose for a, b, whose in parts if a <= c[5] < b):
+            dated.setdefault(p["bag_code"], (p, []))[1].append(c)
+    for p, claimed in dated.values():
         own = [(a, b) for (a, b), q in paired if q["bag_code"] == p["bag_code"]]
         if len(own) > 1 and len(own) == len(claimed):
             for (a, b), date in zip(own, claimed, strict=True):

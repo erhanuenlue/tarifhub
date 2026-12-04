@@ -83,7 +83,9 @@ try:
     import evidence_agent
     import evidence_search
     import generation
+    import holdout
     import retrieval
+    from tarifhub_ingest.ingestion import manifest as manifest_io
 except ModuleNotFoundError as missing:  # the anthropic client or the ingestion package
     print(f"refused: {missing.name} is not installed; run with uv run --project "
           "services/ingestion --extra ai (see the README)", file=sys.stderr)
@@ -312,8 +314,12 @@ class _Loaded:
 def _load(manifest: Path, editions: Collection[str] | None = None) -> _Loaded:
     """Build the hash-verified corpus with the cached e5 model; every passage within its limit.
     ``editions`` (ISO dates), when given, limits the corpus to those editions and leaves the
-    others unopened: the Change Analyst passes the editions the frozen holdout permits."""
+    others unopened: the Change Analyst passes the editions the frozen holdout permits, and a
+    selection that reaches one it locks, as the lock binds the manifest's entries, is refused
+    before the model is loaded or any document opened (_refuse_locked)."""
 
+    if editions is not None:
+        _refuse_locked(manifest, editions)
     e5 = _e5()
     try:
         built = corpus.build_corpus(manifest,
@@ -326,6 +332,21 @@ def _load(manifest: Path, editions: Collection[str] | None = None) -> _Loaded:
     if over:
         raise _Stop(EXIT_REFUSED, f"refused: passages over the e5 limit {e5.limit}: {over}")
     return _Loaded(e5=e5, built=built)
+
+
+def _refuse_locked(manifest: Path, editions: Collection[str]) -> None:
+    """Stop a product corpus whose editions reach one the frozen holdout locks (holdout.py), the
+    lock bound to the manifest's entries (holdout.Lock.within: an edition that lists a document
+    of a test edition is locked as well); decided from the manifest alone."""
+
+    try:
+        parsed, _ = manifest_io._load(manifest)
+    except manifest_io.ManifestError as exc:
+        raise _Stop(EXIT_REFUSED, "refused: the manifest: " + "; ".join(exc.problems)) from None
+    split_lock = holdout.lock().within(parsed)
+    locked = [why for e in sorted(set(editions)) if (why := split_lock.why(e)) is not None]
+    if locked:
+        raise _Stop(EXIT_REFUSED, "refused: " + "; ".join(locked))
 
 
 def _checked(loaded: _Loaded, question: str, editions: list[str]) -> int:

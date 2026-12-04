@@ -66,6 +66,9 @@ import retrieval
 from tarifhub_ingest.ingestion import manifest as manifest_io
 
 DEFAULT_SCHEMA = "passage_index"
+# Which stored documents a read may select (document SHA-256, edition, effective dates), decided
+# from the document table alone: the product passes its holdout lock (holdout.Lock.permits)
+Permitted = Callable[[str, str, Sequence[str]], bool]
 ROLES = (
     "kommentar",
     "änderung",
@@ -1661,22 +1664,51 @@ class PassageIndex:
         )
         return revision
 
-    def passages(self, revision: int | None = None) -> list[dict[str, Any]]:
+    def passages(
+        self, revision: int | None = None, *, permitted: Permitted | None = None
+    ) -> list[dict[str, Any]]:
         """Every passage of a revision (default: the current development one) with its document's
-        edition, role, title and URL, in locator order: what a caller needs to show or quote it."""
+        edition, role, title and URL, in locator order: what a caller needs to show or quote it.
+
+        With ``permitted``, only the passages of the documents it lets through, decided first from
+        their metadata alone (hash, edition, effective dates); the query that selects the text is
+        restricted to those documents, so the others' text never leaves the database."""
 
         revision = (
             self.current_revision("development") if revision is None else revision
         )
         if revision is None:
             return []
-        return self._db.rows(
+        statement = (
             "SELECT p.passage_key, p.locator, p.page, p.page_label, p.section, p.section_title, "
             "p.text, p.context, p.indexed_sha256, d.document_sha256, d.edition, d.role, d.title, "
             "d.source_url FROM {p}revision_passage m JOIN {p}passage p ON p.passage_key = "
             "m.passage_key JOIN {p}document d ON d.document_sha256 = p.document_sha256 "
-            "WHERE m.revision_id = %s ORDER BY p.locator",
+            "WHERE m.revision_id = %s"
+        )
+        params: list[object] = [revision]
+        if permitted is not None:
+            condition, allowed = self._db.any_of(
+                "d.document_sha256", self._permitted_documents(revision, permitted)
+            )
+            statement += " AND " + condition
+            params += allowed
+        return self._db.rows(statement + " ORDER BY p.locator", params)
+
+    def _permitted_documents(self, revision: int, permitted: Permitted) -> list[str]:
+        """The documents of a revision's passages that ``permitted`` lets through, read from the
+        document table alone (no passage text is selected)."""
+
+        rows = self._db.rows(
+            "SELECT DISTINCT d.document_sha256, d.edition, d.effective_dates FROM "
+            "{p}revision_passage m JOIN {p}passage p ON p.passage_key = m.passage_key JOIN "
+            "{p}document d ON d.document_sha256 = p.document_sha256 WHERE m.revision_id = %s",
             (revision,),
+        )
+        return sorted(
+            r["document_sha256"]
+            for r in rows
+            if permitted(r["document_sha256"], r["edition"], json.loads(r["effective_dates"]))
         )
 
     def counts(self) -> dict[str, int]:
@@ -1777,6 +1809,7 @@ class PassageIndex:
         revision: int | None = None,
         method: str = "hybrid",
         reranker: Reranker | None = None,
+        permitted: Permitted | None = None,
     ) -> SearchResult:
         """The top ``k`` passages for ``query`` among the selected documents of a revision.
 
@@ -1784,6 +1817,8 @@ class PassageIndex:
         date (from the first effective date to the next edition date in the revision). Without
         ``revision``, the current development revision. A query over the model limit is
         refused; a selection without passages comes back with notices, never silently empty.
+        ``permitted`` (hash, edition, effective dates) leaves out the documents it refuses before
+        any passage is read: to the search they are not in the index.
         """
 
         problems = []
@@ -1841,7 +1876,7 @@ class PassageIndex:
                     f"frozen settings fix the reranker to {settings.reranker!r}"
                 ]
             )
-        selected, notices = self._select(revision, editions, roles, as_of)
+        selected, notices = self._select(revision, editions, roles, as_of, permitted)
         candidates = self._candidates(revision, selected)
         if not candidates:
             return SearchResult(revision=revision, hits=[], notices=notices)
@@ -1888,8 +1923,14 @@ class PassageIndex:
             )
         return out
 
-    def _select(self, revision: int, editions, roles, as_of):
+    def _select(self, revision: int, editions, roles, as_of, permitted=None):
         documents = self._documents_with_validity(revision)
+        if permitted is not None:  # validity as the whole revision has it; the rest unread
+            documents = [
+                d
+                for d in documents
+                if permitted(d["document_sha256"], d["edition"], json.loads(d["effective_dates"]))
+            ]
         notices: list[Notice] = []
         selected = documents
         if roles:

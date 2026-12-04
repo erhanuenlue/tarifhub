@@ -399,7 +399,7 @@ def test_a_reason_for_6107_35_from_passages_that_do_not_name_it_is_withheld():
     }
     result = pe.verify(answer, [MICROARRAY], RECORDS, [S24_1])
     assert [(w["kind"], w["where"]) for w in result["withheld"]] == [
-        ("reason", "claims")
+        ("reason_citation", "claims")
     ]
     assert result["checks"][0]["reason"] == "asserted"
 

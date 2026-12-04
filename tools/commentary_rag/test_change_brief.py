@@ -950,14 +950,16 @@ def build_three(  # noqa: PLR0913 - keyword-only variants of one repository
     root: Path,
     *,
     july_tp: float | None = None,
+    april_tp: float = 19.0,
     april_sheet: tuple[str, ...] = ("21.6", "19.0"),
-    july_sheet: tuple[str, ...] = ("19.0", "16.6"),
+    july_sheet: tuple[str, ...] | None = ("19.0", "16.6"),
     july_pair: str | None = "von 19.0 TP auf 16.6 TP",
     import_april: bool = True,
 ) -> Path:
     """January, April and July: by default 4700 goes from 21.6 to 19.0 to 16.6 TP, and each
     document states its own step. With import_april False the database holds January and July
-    only, imported from a second manifest without April."""
+    only, imported from a second manifest without April; with july_sheet None July's amendment
+    does not list 4700."""
     title = "Kommentar zu den Änderungen des Anhangs 3 KLV vom"
     april_commentary = [
         [
@@ -967,7 +969,7 @@ def build_three(  # noqa: PLR0913 - keyword-only variants of one repository
         ],
         [
             "2.1 Position 4700.00 Auftragstaxe",
-            "Der Tarif der Position 4700.00 sinkt von 21.6 TP auf 19.0 TP.",
+            f"Der Tarif der Position 4700.00 sinkt von 21.6 TP auf {april_tp} TP.",
             "Diese Änderung tritt per 1. April 2026 in Kraft.",
             "Seite 2 von 2",
         ],
@@ -986,7 +988,7 @@ def build_three(  # noqa: PLR0913 - keyword-only variants of one repository
             ("commentary_pdf", "Kommentar.pdf", make_pdf(JANUARY_COMMENTARY)),
         ],
         APR: [
-            ("full_list_xlsx", "Liste April.xlsx", workbook_with_4700_at(JAN, 19.0)),
+            ("full_list_xlsx", "Liste April.xlsx", workbook_with_4700_at(JAN, april_tp)),
             ("commentary_pdf", "Kommentar.pdf", make_pdf(april_commentary)),
             (
                 "amendment_pdf",
@@ -1006,7 +1008,7 @@ def build_three(  # noqa: PLR0913 - keyword-only variants of one repository
                         AMENDMENT[0],
                         sheet("1368.00", "59.4", "64.4"),
                         sheet("1779.00", "73.3"),
-                        sheet("4700.00", *july_sheet),
+                        *([sheet("4700.00", *july_sheet)] if july_sheet else []),
                     ]
                 ),
             ),

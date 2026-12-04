@@ -64,7 +64,8 @@ STEPS = (
 # Raised whenever the way a position's brief or its reasons are built changes (the comparison key).
 # 2 (2026-12-03): roles (statement, rationale, background, validity), the designation and the
 # immediate context as links, per-change status with counts, the brief's coverage left as built.
-BRIEF_VERSION = 2
+# 3 (2026-12-04): each edition's own tax-point step from the frozen records (tax_point_steps).
+BRIEF_VERSION = 3
 
 
 class ImportFailed(RuntimeError):
@@ -233,6 +234,11 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         if locked is not None:
             raise ImportFailed(f"Fassung gesperrt: {locked}")
         parsed, _ = manifest_io._load(manifest)
+        # bound to the manifest's entries: an edition listing a protected document is locked too
+        split_lock = split_lock.within(parsed)
+        locked = split_lock.why(edition.isoformat())
+        if locked is not None:
+            raise ImportFailed(f"Fassung gesperrt: {locked}")
         listed = [e.effective_date.isoformat() for e in parsed.editions]
         started = time.perf_counter()
         step("tariffs", "running")
@@ -367,7 +373,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
             pdf, document = found
             passages = [
                 {**p, "passage_id": product_index.passage_id(p["locator"])}
-                for p in index.passages(revision)
+                for p in index.passages(revision, permitted=split_lock.permits)
                 if p["document_sha256"] == document.sha256
             ]
             as_corpus = [

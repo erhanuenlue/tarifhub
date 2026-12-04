@@ -271,7 +271,37 @@ reference, a step without a position, a step under missing evidence, one date pe
 earlier amendment, "mit Wirkung vom", a reduction dated before the window), the console's third headline
 category, and the holdout gaps listed with the reserved material above.
 
-**Tests (JUnit).** Commentary pilot 1567 passed, 0 failed, 0 skipped; ingestion 346, 0 failed, 4 skipped
+**Third round, 4 December.** The review of the second candidate found the same kinds of gap in other
+forms; this round closes them by class rather than by example, each class reproduced red on that candidate
+first. One reading of a step: either form ("von ... auf", "... → ...") with either unit ("TP",
+"Taxpunkte"), in any case. One subject for a date: the positions named in its own part of the statement (a
+sentence end, a semicolon or a contrast ends a part), else those named in the statement, else those its
+stated steps belong to; a statement that names no position and states no step ("das Handbuch tritt per
+1. Juli 2026 in Kraft") dates nothing of theirs. Dates under missing evidence are checked as well. A step's
+edition comes from the brief's own steps between consecutive editions of the frozen records
+(`tax_point_steps`, new in the brief, `BRIEF_VERSION` 3), however the amendment prints the values (an
+April amendment printing only the new value no longer dates April's step to July). A reason the citations do
+not support is `reason_citation`, apart from a denied reason the brief finds, which the console counts as
+contradicted. A matrix of six step forms, a named and an unnamed subject, and claims and missing evidence
+(24 cases, 20 red on the second candidate) guards the class. The replay of the 25 saved answers caught a
+first version that took every selected position as the subject of a statement naming none (seven correct
+statements about the handbook and the round table withheld); the final rule gives no difference.
+
+**Third round, the reserved material.** The lock also holds the documents of the test editions
+themselves: by SHA-256, with every effective date they carry, as the two committed commentary manifests list
+them (`holdout.py` pins those manifests' bytes; a changed manifest stops the lock, 503, until its new pin is
+set). Each such date is a locked edition, and an edition that lists such a document under any date is locked
+wherever it lies, decided from the manifest's entries before any document is opened (a commentary can
+officially cover two edition dates); the brief builder's own check binds the lock the same way. A product
+read of a passage-index revision selects only the passages of permitted documents in the query itself, so a
+saved comparison's older revision never hands a locked passage to the process. Proof stays synthetic (a
+protected document with a sentinel listed under an alias date and under an unrelated one, the audit hook and
+a spy on the database rows): 28 further regressions in `test_holdout.py`, 27 red on the second candidate
+and one guard, and the command-line brief's case, red under the builder's date-only check for a document listed under an
+unrelated date.
+No protected document hash appears in `data/manifests/bag-al.json` or `bag-al-start.json`.
+
+**Tests (JUnit).** Commentary pilot 1627 passed, 0 failed, 0 skipped; ingestion 346, 0 failed, 4 skipped
 (Postgres legs without a disposable database, one Linux-only test); console Vitest 81 passed, Playwright 9
 passed and 1 skipped (the screenshot capture). The measurements of Z4 and Z5 and every earlier measurement on
 this page are unchanged.

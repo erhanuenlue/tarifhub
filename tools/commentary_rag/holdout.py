@@ -7,10 +7,19 @@ loads and ranks, the edition import and the documents it serves) reads none of t
 that holds a test family, or that the sealed slot covers, is locked as a whole, and the lock is
 checked before any of its documents is opened, hashed or parsed.
 
+A document of such an edition can officially cover more dates than that edition (a commentary
+with two effective dates), and a manifest can list it under any date. So the lock also holds the
+documents themselves, by SHA-256, with all their effective dates, as the committed manifests that
+list the split's documents give them (DOCUMENTS, each pinned below by the SHA-256 of its bytes,
+read before any original is opened): every effective date of such a document is a locked edition
+too, and a manifest edition that lists one is locked wherever it lies (Lock.within).
+
 The lock is read from the split each time it is needed and fails closed: a missing, unreadable or
 foreign split, a split whose bytes differ from the SHA-256 its freeze record pins
-(split/freeze.json, written when the split was frozen), a missing or unreadable freeze record, or a
-test key without an edition date, raises HoldoutError instead of locking nothing. The evaluation
+(split/freeze.json, written when the split was frozen), a missing or unreadable freeze record, a
+test key without an edition date, a pinned manifest that cannot be read, differs from its pin or
+lists a document without a SHA-256 or an ISO effective date, or a test edition none of them lists
+a document of, raises HoldoutError instead of locking nothing. The evaluation
 tools (run_eval, the Z3 and Z4 runners, training_inventory) read test material by design and do
 not use this module.
 """
@@ -21,15 +30,30 @@ import hashlib
 import json
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
 SPLIT = HERE / "split" / "split.json"
 FREEZE_RECORD = "freeze.json"  # beside the split: it pins the split's SHA-256
 PINNED_AS = "split.json"  # the split's name among the freeze record's files
 SEALED_FROM = "2027-01-01"  # the reserved slot sealed-2027
+# The committed manifests that list the documents of the split's editions (repository-relative),
+# each with the SHA-256 of its bytes: the lock takes every document's SHA-256 and effective dates
+# from them, never from a document. The split's freeze record pins no document hash, so these pins
+# are the lock's own; a change to either manifest needs its new pin here (until then the lock
+# refuses, and the API answers 503).
+DOCUMENTS = {
+    "data/manifests/bag-al-commentaries-2021-2023.json": (
+        "020096101698838cf26eddb0c65bd3d21d28abbb00aa4c5f27c6e9a63d99974f"
+    ),
+    "data/manifests/bag-al-2024-2025.json": (
+        "134bdb61e5f845f067930f98840e64d01ff20c4d5f1ea7aa59606501a56a86ab"
+    ),
+}
 _DATED = re.compile(r"\d{4}-\d{2}-\d{2}")  # a key's edition part starts with its ISO date
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 class HoldoutError(RuntimeError):
@@ -38,12 +62,17 @@ class HoldoutError(RuntimeError):
 
 @dataclass(frozen=True)
 class Lock:
-    """The editions the product must not read (ISO dates): those holding a test family of the
-    split, and every edition from ``sealed_from`` on."""
+    """The editions and documents the product must not read.
+
+    Editions (ISO dates): those holding a test family of the split, every other effective date of
+    a document they hold, and every edition from ``sealed_from`` on. Documents (SHA-256):
+    ``protected``, the documents the pinned manifests list for an edition holding a test family,
+    locked wherever a manifest lists them (:meth:`within`)."""
 
     test_editions: frozenset[str]
     sealed_from: str | None
     split_sha256: str
+    protected: frozenset[str] = frozenset()
 
     def reason(self, edition: str) -> str | None:
         """Why ``edition`` is locked: ``test``, ``sealed`` or None (not locked)."""
@@ -74,8 +103,47 @@ class Lock:
         span = {start, end} | {e for e in editions if start <= e <= end}
         return next((why for e in sorted(span) if (why := self.why(e)) is not None), None)
 
+    def protects(self, sha256: str) -> bool:
+        """Whether the document with this SHA-256 is one an edition holding test families holds."""
+        return sha256 in self.protected
 
-def lock(split: Path | None = None, freeze: Path | None = None) -> Lock:
+    def why_document(self, sha256: str) -> str | None:
+        """The detail refusing a protected document (it names no family or edition), or None."""
+        if self.protects(sha256):
+            return "a document of an edition holding test families of the frozen split: locked"
+        return None
+
+    def permits(self, sha256: str, edition: str, effective_dates: Iterable[str] = ()) -> bool:
+        """Whether a stored document may be read: it is not protected, and neither its edition
+        nor any of its effective dates is locked."""
+        return not self.protects(sha256) and all(
+            self.reason(day) is None for day in (edition, *effective_dates)
+        )
+
+    def within(self, manifest) -> Lock:
+        """This lock as it binds one manifest (as the ingestion's manifest loader parses it),
+        decided from its entries before any of its documents is opened: an edition that lists a
+        protected document is locked as well, since the import, the comparison and the brief read
+        every document of an edition they touch, and a protected undated supporting document,
+        which every import of the manifest verifies, locks every edition."""
+        listed = {
+            e.effective_date.isoformat(): {d.sha256 for d in e.documents} for e in manifest.editions
+        }
+        undated = {d.sha256 for d in getattr(manifest, "supporting_documents", None) or ()}
+        if undated & self.protected:
+            locked = set(listed)
+        else:
+            locked = {day for day, shas in listed.items() if shas & self.protected}
+        if not locked:
+            return self
+        return replace(self, test_editions=self.test_editions | locked)
+
+
+def lock(
+    split: Path | None = None,
+    freeze: Path | None = None,
+    documents: dict[str | Path, str] | None = None,
+) -> Lock:
     """The lock the split at ``split`` (SPLIT unless given) implies, read now.
 
     The split's bytes are checked first against the SHA-256 its freeze record pins (``freeze``,
@@ -83,7 +151,13 @@ def lock(split: Path | None = None, freeze: Path | None = None) -> Lock:
     families or its reserved slot would otherwise lock nothing. HoldoutError when the split or the
     freeze record cannot be read, the record pins no split or other bytes, the split is not a
     tarifhub-shared-split of version 1, or it holds a test section or page key whose edition part
-    does not start with an ISO date."""
+    does not start with an ISO date.
+
+    The documents come from the pinned manifests (``documents``: path to SHA-256, DOCUMENTS
+    unless given; a relative path is the repository's): every document they list for a test
+    edition is protected, and each of its effective dates locked. HoldoutError, too, when one of
+    them cannot be read, differs from its pin or lists a document without a SHA-256 or an ISO
+    effective date, or when a test edition has no document in them."""
     path = Path(SPLIT if split is None else split)
     record = path.with_name(FREEZE_RECORD) if freeze is None else Path(freeze)
     try:
@@ -116,8 +190,57 @@ def lock(split: Path | None = None, freeze: Path | None = None) -> Lock:
     undated = sum(1 for p in parts if not _DATED.match(p))
     if undated:
         raise HoldoutError(f"split {path.name}: {undated} test key(s) without an edition date")
+    days = {p[:10] for p in parts}
+    listed = _listed(DOCUMENTS if documents is None else documents)
+    missing = sum(1 for day in days if not any(day in dates for _, dates in listed))
+    if missing:
+        raise HoldoutError(f"{missing} test edition(s) without a document in the pinned manifests")
+    protected = {sha for sha, dates in listed if days.intersection(dates)}
+    aliases = {day for sha, dates in listed if sha in protected for day in dates}
     return Lock(
-        test_editions=frozenset(parts) | {p[:10] for p in parts},
+        test_editions=frozenset(parts) | days | aliases,
         sealed_from=SEALED_FROM if sealed else None,
         split_sha256=digest,
+        protected=frozenset(protected),
     )
+
+
+def _listed(pins: dict[str | Path, str]) -> list[tuple[str, tuple[str, ...]]]:
+    """Every document the pinned manifests list, as (SHA-256, effective dates): the sources of a
+    commentary-source manifest, the edition documents of an AL manifest (an undated supporting
+    document belongs to no edition). Each manifest's bytes are checked against its pin first."""
+    found: list[tuple[str, tuple[str, ...]]] = []
+    for name, pinned in pins.items():
+        path = REPO / name
+        try:
+            data = path.read_bytes()
+        except OSError as exc:
+            raise HoldoutError(f"pinned manifest {path.name}: {type(exc).__name__}") from None
+        if hashlib.sha256(data).hexdigest() != pinned:
+            raise HoldoutError(f"pinned manifest {path.name}: not the bytes holdout.py pins")
+        try:
+            body = json.loads(data)
+            if body.get("kind") == "commentary_sources":
+                entries = [(s["sha256"], tuple(s["effective_dates"])) for s in body["sources"]]
+            else:
+                entries = [
+                    (d["sha256"], (e["effective_date"],))
+                    for e in body["editions"]
+                    for d in e["documents"]
+                ]
+        except (ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
+            raise HoldoutError(f"pinned manifest {path.name}: {type(exc).__name__}") from None
+        unfit = sum(
+            1
+            for sha, dates in entries
+            if not (isinstance(sha, str) and _SHA256.fullmatch(sha))
+            or not dates
+            or not all(isinstance(d, str) and _DATED.fullmatch(d) for d in dates)
+        )
+        if unfit:
+            raise HoldoutError(
+                f"pinned manifest {path.name}: {unfit} document(s) without a SHA-256 or an ISO "
+                "effective date"
+            )
+        found += entries
+    return found
