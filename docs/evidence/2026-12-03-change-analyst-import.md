@@ -453,8 +453,9 @@ is named as such.
   inside its publication reference ("(AS ...)"). A title stating July 2026 and 1 January 2027 locks the
   edition in both orders, with nothing opened, for the brief, the agent, the source route, the import and the
   index (red at that head in both orders: the commentary was opened before any refusal, or not refused; of the
-  27 cases then, 12 were red for that reason, 9 only because `effective_dates` did not exist, 2 because that
-  head's manifest schema refused the `title` field, and 4 passed). Only a
+  27 cases then, 10 were red for that reason, 2 because the second of two permitted dates was not carried
+  (the positive control), 9 only because `effective_dates` did not exist, 2 because that head's manifest schema
+  refused the `title` field, and 4 passed). Only a
   stored comparison whose summary names the sealed date first was already refused there; it is kept as a
   neighbour. The dates are carried into the comparison summary, the product index and a run's record
   (`effective_dates`), so a stored comparison or recorded answer naming a sealed date is refused. A permitted
