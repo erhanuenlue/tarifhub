@@ -406,3 +406,80 @@ recorded answers (it reads run records in `local/`), any live import, model call
 **Tests (JUnit).** Commentary pilot 1703 passed in 48 files, 0 failed, 0 skipped (the audited export run);
 `test_holdout.py`, `test_passage_index.py` and the guard's test with the PostgreSQL legs against a disposable
 PostgreSQL 16 with pgvector, 136 passed, 20 of them on PostgreSQL. No service changed in this round.
+
+## The holdout lock by document identity and every effective date, Round 5 of 4 December 2026
+
+Five findings of the independent review of c7cf060 (issue #103, items 1 to 4 and P2 item 5) and the
+single-edition import (issue #92), closed with synthetic regressions only: every repository, manifest, split,
+PDF and workbook in these tests is written by the test, and no real held-out, sealed or delivery material is
+read. "Red" below means a run of the regression against c7cf060 before the production change; a later replay
+is named as such.
+
+- **A document moved to a locked edition (#103, item 1).** Under a first manifest a commentary X is July's;
+  the import stores a comparison, the index holds X and a recorded answer read X. A corrected manifest lists X
+  under the test edition or the sealed slot and July's own commentary Y under July. The lock now protects by
+  SHA-256 every document a manifest lists under a locked date, and judges stored artifacts by the identity of
+  their documents (`Lock.within`, repeated until nothing changes), so the comparison is refused, the index
+  revision withholds X and the answer is withheld (6 cases, red at c7cf060 for the intended reasons). Y, an
+  unrelated permitted comparison and a recorded answer that read Y stay usable, and a record naming no
+  documents stays refused (2 neighbours, passing before and after).
+- **The manifest changes between approval and use (#103, item 2).** Each product operation now approves the
+  manifest once (`holdout.approve`: the split, then one read of the bytes with their SHA-256, the lock bound
+  to that parse) and reads everything after its check from it; the child import gets that SHA-256
+  (`--manifest-sha256`) and refuses other bytes before parsing them. A deterministic seam replaces the
+  manifest after the approval (no sleep): the question corpus, the agent run, the brief route, the brief's
+  comparison, the import's child and the steps after the child either finish on the approved bytes or refuse
+  before anything the replacement lists is read. Red at c7cf060 for the corpus, agent, brief, comparison and
+  child cases (each opened a document only the replacement lists); the steps after the child have a later
+  replay against an export of c7cf060 only. One variant was not reproduced at c7cf060: a child under the same
+  lock as its parent refused the protected edition already.
+- **Startup with a stale selection (#103, item 3).** The full manifest lists a protected commentary under a
+  date the start manifest offers with its workbook alone. Startup now checks the start selection against the
+  full manifest's lock and entries before it fetches, opens or imports anything; red at c7cf060 (the workbook
+  was opened), and three variants of a selection the full manifest does not list (document, date, supporting
+  document) are refused. A selection that agrees with the full manifest still starts (control, passing before
+  and after).
+- **A commentary with two effective dates (#103, item 4).** A manifest document may carry the title of its
+  BAG publication (ADR-021, optional); the lock reads a commentary's effective dates from it before the
+  document is opened. Every date it names counts except the decision date ("vom ... per") and the dates
+  inside its publication reference ("(AS ...)"). A title stating July 2026 and 1 January 2027 locks the
+  edition in both orders, with nothing opened, for the brief, the agent, the source route, the import and the
+  index (red at c7cf060 in both orders: the commentary was opened before any refusal, or not refused). Only a
+  stored comparison whose summary names the sealed date first was already refused there; it is kept as a
+  neighbour. The dates are carried into the comparison summary, the product index and a run's record
+  (`effective_dates`), so a stored comparison or recorded answer naming a sealed date is refused. A permitted
+  commentary without a dated title stops the request (503). Controls: a commentary with two permitted dates
+  (July and October 2026) is imported, indexed with both dates, served and replayed, and seen opened in the
+  API process and in the import's child; a title naming 2027 only as its publication is served. A commentary
+  whose own title states an effective date its entry does not declare is refused for a brief and an agent run
+  (409); there is no contemporaneous red for this rule, since c7cf060 refuses any entry with a title.
+- **The scorer's placement test and existence checks (#103, P2 item 5).** At c7cf060 the placement test made
+  21 `os.stat` and `os.lstat` calls on the repository's `local/` folder and on a folder name under it, and
+  importing `conftest.py` made one `os.lstat` of `local/` (wrapped calls, a red at c7cf060). The test now runs
+  against a synthetic repository, and the guard refuses a path written under `local/` before it resolves it:
+  zero such calls, with the probe's own control seeing its stat calls. Existence checks still have no audit
+  event, so the guard cannot refuse them in general.
+- **A browser import touches only its edition (#92).** With January stored and April and July permitted, a
+  job of April imports April alone, compares it with the stored January and opens no document of July, in the
+  API process or in the import's child (each process watched; April seen read in both); a retry adds nothing,
+  and July then imports alone. With July's commentary missing or unreadable, April still imports, since the
+  job loads the e5 model alone and builds no corpus. July requested while April is not stored is refused
+  before the child starts, naming April (the manifest import refuses an edition older than a stored one, so
+  April could not follow); an edition already stored is reported as present. Red at c7cf060: the job read
+  July's commentary, failed on a missing one and started a child for July.
+
+The two committed product manifests now carry the titles of their two commentaries, as the retrieval records
+of 14 November already quote them (`results/2026-11-14-retrieval.json`); no document was opened to record them.
+
+**Audit of this round.** The full suite ran in a git-archive export of the code commit (tracked files only:
+no `local/`, no `data/raw`), with an audit hook in the test process (open, listing, scan, glob, change of
+directory, file operations and child starts under the repository checkout, the delivery folder and the
+downloads folder) and its positive control observed. It recorded nothing under those folders. The import's
+child processes are covered by the tests' own child watch, each with a document seen read as its control.
+
+**Tests (JUnit).** Commentary pilot 1767 passed in 52 files, 0 failed, 0 skipped (the audited export run);
+`test_holdout.py`, `test_holdout_moved.py`, `test_holdout_dates.py`, `test_passage_index.py`,
+`test_run_index_eval.py` and the guard's test with the PostgreSQL legs against a disposable PostgreSQL 16 with
+pgvector, 187 passed, 25 of them on PostgreSQL; ingestion 512 with its PostgreSQL legs, 0 failed, 2 skipped
+(file names that differ only in normalisation, which macOS does not keep apart). Not run: any live import,
+re-import, model call, evaluation or provider token count.

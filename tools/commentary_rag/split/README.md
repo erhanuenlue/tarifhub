@@ -116,6 +116,12 @@ and Z4 runners, training_inventory) read test material by design and do not use 
   for a brief or an agent run, states an effective date its entry does not declare is refused (409 "Brief
   verweigert") before a brief or a model request is made from it (the corpus has read it by then; the
   product index does not compare the two titles).
+- Snapshot: each product operation (a brief, an agent run, a question, an import job and its child,
+  provisioning) approves the manifest once (`holdout.approve`: the split first, then one read of the
+  manifest's bytes, the lock bound to that parse) and reads everything after its check from that approval.
+  A step that reads the manifest by its path again (the edition comparison, the import's child process with
+  `--manifest-sha256`) refuses other bytes than approved before any document is read. Startup checks its
+  start selection against the full manifest's lock and entries before it fetches or opens anything.
 - Identity: a stored comparison, an index revision and a recorded answer are judged by the SHA-256 of the
   documents they were built from. When a corrected manifest moves a document to a locked edition, an
   artifact built from it earlier under a permitted date is refused or withheld, while its replacement and

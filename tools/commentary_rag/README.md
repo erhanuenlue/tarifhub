@@ -851,7 +851,13 @@ the first edition only) imported into SQLite by the ingestion's manifest import,
 revision and a generated database password; since 2026-12-04 the documents of an edition the frozen holdout
 locks (`holdout.py`, which checks `split/split.json` against the SHA-256 `split/freeze.json` pins) are
 neither fetched nor hashed, and only permitted editions are imported; `--offline` checks a provisioned volume without opening a
-connection; `--import-only --manifest data/manifests/bag-al.json` is the first step of an edition import.
+connection; `--import-only --manifest data/manifests/bag-al.json` is the first step of an edition import. Since Round 5
+(2026-12-04) the full and the start manifest are each approved once (`holdout.approve`: the split first, then one read
+of the manifest's bytes, the lock bound to that parse) and every step reads those approvals; the start manifest must be
+a selection the full manifest permits as it is (each edition it imports permitted by the full manifest's lock and
+listed there with the same documents, each supporting document listed there), otherwise the run fails before anything
+is fetched, opened or imported; `--manifest-sha256` (with `--import-only`) refuses other manifest bytes than the caller
+approved before any document is read.
 
 ## Edition import (ADR-035): one click from January to the whole July edition
 
@@ -859,8 +865,11 @@ The standalone installation starts with the January 2026 edition. The Change Ana
 next approved edition of the manifest; its button calls `POST /api/v1/imports {"edition": "2026-07-01"}`
 and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../docs/adr/035-edition-import-section-reading.md)):
 
-1. the normal manifest import (`analyst_provision.py --import-only`) in a child process without an API
-   key and with the stub embedder;
+1. the normal manifest import (`analyst_provision.py --import-only`) of the requested edition alone, in a
+   child process without an API key and with the stub embedder, which reads the manifest the job approved
+   (`--manifest-sha256`) or nothing; a permitted edition listed between the latest stored one and the
+   requested one that is not stored yet fails the job before the child starts ("Fassung ... zuerst
+   importieren"), and an edition already stored is reported as present;
 2. the edition comparison of the previous and the new edition: every changed, added, removed and
    text-changed position is affected (July 2026: 174, of which 12 tax-point changes, 1 added, 161 text only);
 3. the commentaries of the stored editions into the passage index, schema `analyst_index`
@@ -874,12 +883,17 @@ and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../doc
 
 Since 2026-12-03 every step reads only the editions the frozen holdout permits (`holdout.py`): an edition
 that holds a test family of `split/split.json`, or lies in the sealed 2027 slot, is refused before any of its
-documents is opened, the child import gets the permitted editions by name, the agent's corpus holds only
+documents is opened, the child import gets the requested edition by name (since Round 5; before, every
+permitted edition up to it), the agent's corpus holds only
 permitted editions, and the next ingest withdraws a locked edition's document that the passage index still
 holds, without opening it. Since 2026-12-04 the lock also holds the test editions' documents by SHA-256,
 with every effective date they carry, as the two committed commentary manifests list them (`holdout.py`
 pins their bytes; a change to either needs its new pin): such a document listed under any date locks its
 edition, and a product read of a passage-index revision selects only the passages of permitted documents.
+Since Round 5 (2026-12-04) a job approves the manifest once and every step reads that approval: the child,
+the comparison and the briefs read the manifest by its path again only as the approved bytes, so a manifest
+replaced while the job runs fails its next step before anything the replacement lists is read; the job
+loads the e5 model alone for the index and builds no corpus, so it opens no document of another edition.
 Later that day the rule became: a stored comparison is served, and a recorded answer replayed, only when the
 documents its own record names are permitted (`holdout.Lock.provenance`; a record that names none, or one that
 cannot be checked, is not served), and the index decides what to withdraw from passage metadata alone.
