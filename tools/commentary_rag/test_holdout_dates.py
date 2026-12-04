@@ -447,3 +447,20 @@ def test_the_committed_product_manifests_declare_each_commentarys_effective_date
     }
     assert declared and all(dates == (day,) for day, dates in declared.items()), declared
     holdout.lock().within(parsed)  # decided from the entries: no HoldoutError
+
+
+@pytest.mark.parametrize("order", ORDERS)
+def test_a_refusal_names_why_an_edition_is_locked(mixed, order):
+    # July is locked because its commentary is also effective in the sealed slot, not because it
+    # holds a test family; the edition that holds one is still named so
+    as_july(mixed, commentary(BOTH[order], DATES_MARK))
+    dated = ask(mixed, "brief", JAN, JUL)
+    held = ask(mixed, "brief", EARLY, JAN)
+    assert [outcome(a) for a in (dated, held)] == [LOCKED] * 2
+    assert dated.json()["detail"] == (
+        f"edition {JUL} lists a document the frozen holdout locks: locked"
+    )
+    assert held.json()["detail"] == (
+        f"edition {test_holdout.HELD} holds test families of the frozen split: locked"
+    )
+    assert opened("dated") == []

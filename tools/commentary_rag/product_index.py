@@ -95,7 +95,8 @@ def exclusions(
     if clash:
         raise pi.PassageIndexError(
             [
-                f"edition {e} holds test families of the frozen split: not indexed"
+                f"edition {e} "
+                f"{lock.cause(e) or 'lists a document the frozen holdout locks'}: not indexed"
                 for e in clash
             ]
         )

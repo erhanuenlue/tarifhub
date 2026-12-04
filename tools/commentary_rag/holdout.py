@@ -112,12 +112,15 @@ class Lock:
     Editions (ISO dates): those holding a test family of the split, every other effective date of
     a document they hold, and every edition from ``sealed_from`` on. Documents (SHA-256):
     ``protected``, the documents the pinned manifests list for an edition holding a test family,
-    locked wherever a manifest lists them (:meth:`within`)."""
+    locked wherever a manifest lists them (:meth:`within`). ``listing``: the editions among
+    ``test_editions`` locked only because they list such a document (:meth:`within`), so that a
+    refusal says why."""
 
     test_editions: frozenset[str]
     sealed_from: str | None
     split_sha256: str
     protected: frozenset[str] = frozenset()
+    listing: frozenset[str] = frozenset()
 
     def reason(self, edition: str) -> str | None:
         """Why ``edition`` is locked: ``test``, ``sealed`` or None (not locked)."""
@@ -128,14 +131,21 @@ class Lock:
             return "sealed"
         return None
 
-    def why(self, edition: str) -> str | None:
-        """The detail of a refusal for a locked ``edition`` (it names no family), or None."""
+    def cause(self, edition: str) -> str | None:
+        """What locks ``edition``, in words (it names no family or document), or None."""
         reason = self.reason(edition)
         if reason == "test":
-            return f"edition {edition} holds test families of the frozen split: locked"
+            if edition in self.listing or edition[:10] in self.listing:
+                return "lists a document the frozen holdout locks"
+            return "holds test families of the frozen split"
         if reason == "sealed":
-            return f"edition {edition} lies in the sealed slot (from {self.sealed_from}): locked"
+            return f"lies in the sealed slot (from {self.sealed_from})"
         return None
+
+    def why(self, edition: str) -> str | None:
+        """The detail of a refusal for a locked ``edition`` (it names no family), or None."""
+        cause = self.cause(edition)
+        return None if cause is None else f"edition {edition} {cause}: locked"
 
     def permitted(self, editions: Iterable[str]) -> tuple[str, ...]:
         """``editions`` without the locked ones, oldest first."""
@@ -252,7 +262,10 @@ class Lock:
         if not added and protected == self.protected:
             return self
         return replace(
-            self, test_editions=self.test_editions | added, protected=frozenset(protected)
+            self,
+            test_editions=self.test_editions | added,
+            protected=frozenset(protected),
+            listing=self.listing | added,
         )
 
 def lock(
