@@ -1825,11 +1825,14 @@ def _persisted(
     key: str, bags: list[str], body
 ) -> tuple[list[dict], dict, int, list[dict]]:
     """The persisted briefs of ``bags`` in comparison ``key``, their excerpts and the index
-    revision the comparison was built on; refused when the selection does not match."""
+    revision the comparison was built on; refused (409) before any brief of it is read when the
+    frozen holdout does not let the comparison out (_refuse_locked), and when the selection
+    does not match."""
     with _store() as store:
         found = store.comparison(key)
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
+        _refuse_locked(found)
         if (found["from_edition"], found["to_edition"]) != (
             body.start.isoformat(),
             body.end.isoformat(),
@@ -2074,16 +2077,34 @@ def _manifest_dates() -> list[str]:
     return [e.effective_date for e in listed]
 
 
+def _unserved(split_lock: holdout.Lock, dates: list[str], stored: dict) -> str | None:
+    """Why the frozen holdout does not let a persisted comparison out, or None (it may have been
+    stored before the lock). Its span may reach a locked edition (``dates``: the manifest's),
+    whose documents its briefs quote. And each document it was built from, as its summary names
+    them (sources: SHA-256, edition, stated dates), must pass the lock whatever the manifest in
+    force lists under those dates now (holdout.Lock.provenance): a comparison that names none,
+    or one that cannot be checked, is not served either."""
+    locked = split_lock.refusal(dates, stored["from_edition"], stored["to_edition"])
+    if locked is not None:
+        return locked
+    summary = stored.get("summary")
+    provenance = split_lock.provenance(
+        summary.get("sources") if isinstance(summary, dict) else None
+    )
+    if provenance == "locked":
+        return "the comparison was built from a document the frozen holdout locks: locked"
+    if provenance != "permitted":
+        return "the documents the comparison was built from cannot be checked: not served"
+    return None
+
+
 def _refuse_locked(stored: dict | None) -> None:
-    """Refuse (409) a persisted comparison whose span reaches an edition the frozen holdout locks:
-    it may have been stored before the lock, and its briefs quote that edition's documents."""
+    """Refuse (409) a persisted comparison the frozen holdout does not let out (_unserved)."""
     if stored is None:
         return
-    locked = DOCUMENTS.lock().refusal(
-        _manifest_dates(), stored["from_edition"], stored["to_edition"]
-    )
-    if locked is not None:
-        raise _Refusal(409, _LOCKED_TITLE, locked)
+    unserved = _unserved(DOCUMENTS.lock(), _manifest_dates(), stored)
+    if unserved is not None:
+        raise _Refusal(409, _LOCKED_TITLE, unserved)
 
 
 @app.get(
@@ -2093,15 +2114,11 @@ def _refuse_locked(stored: dict | None) -> None:
     responses={503: {"model": Problem}},
 )
 def comparisons() -> list[ComparisonInfo]:
-    """Every persisted comparison with its summary, but none whose span the frozen holdout locks
-    (_refuse_locked)."""
+    """Every persisted comparison with its summary, but none the frozen holdout does not let out
+    (_unserved: a locked span, or sources it locks or cannot check)."""
     split_lock, dates = DOCUMENTS.lock(), _manifest_dates()
     with _store() as store:
-        return [
-            _info(c)
-            for c in store.comparisons()
-            if split_lock.refusal(dates, c["from_edition"], c["to_edition"]) is None
-        ]
+        return [_info(c) for c in store.comparisons() if _unserved(split_lock, dates, c) is None]
 
 
 @app.get(

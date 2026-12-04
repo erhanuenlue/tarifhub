@@ -1131,10 +1131,20 @@ def _status(code: str, comparison: EditionComparison) -> tuple[str, list[Change]
     return "unchanged", []
 
 
-def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -> list[dict]:
+def _recorded(
+    question_sha256: str, editions: list[str], manifest_sha256: str, split_lock: holdout.Lock
+) -> list[dict]:
     """Earlier one-question runs of exactly this question and these editions: what their public
     records say, and an answer's text only from the local answer.json whose SHA-256 the public
-    record names. A recorded answer is shown as recorded, never run again."""
+    record names. A recorded answer is shown as recorded, never run again.
+
+    It is replayed only when every document its run read, as its record names them
+    (run.corpus.documents), passes the frozen holdout as it binds the manifest (``split_lock``),
+    whatever the manifest lists under their dates now (holdout.Lock.provenance, kept as
+    ``provenance``). A run that read a document the lock does not permit (``locked``), or whose
+    record names none it read or one without its SHA-256 or edition (``unverifiable``), keeps
+    its claims, its missing evidence and its cited passages withheld, and its local answer.json
+    is not opened."""
 
     found = []
     folder = run_question.RESULTS
@@ -1152,6 +1162,7 @@ def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -
             continue
         meta = data.get("answer") or {}
         corpus_record = run.get("corpus") or {}
+        provenance = split_lock.provenance(corpus_record.get("documents"))
         item = {
             "record": path.name,
             "tag": run.get("tag"),
@@ -1159,7 +1170,9 @@ def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -
             "execution": (data.get("status") or {}).get("execution"),
             "status": meta.get("status"),
             "claims_count": meta.get("claims"),
-            "cited_passages": meta.get("cited_passages", []),
+            "cited_passages": (
+                meta.get("cited_passages", []) if provenance == "permitted" else []
+            ),
             "missing_evidence_items": meta.get("missing_evidence_items"),
             "answer_sha256": meta.get("answer_sha256"),
             "same_manifest": (
@@ -1170,9 +1183,10 @@ def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -
             "text_verified": False,
             "claims": None,
             "missing_evidence": None,
+            "provenance": provenance,
         }
         local = run_question.LOCAL / path.stem / "answer.json"
-        if meta.get("answer_sha256") and local.is_file():
+        if provenance == "permitted" and meta.get("answer_sha256") and local.is_file():
             try:
                 answer = json.loads(local.read_text(encoding="utf-8"))
             except (OSError, ValueError):
@@ -1508,7 +1522,12 @@ def build(
         sources=sources,
         positions=items,
         retrieval=retrieval,
-        recorded_answers=_recorded(retrieval["question_sha256"], editions, manifest_sha256)
+        recorded_answers=_recorded(
+            retrieval["question_sha256"],
+            editions,
+            manifest_sha256,
+            holdout.lock().within(parsed),
+        )
         if retrieval
         else [],
         scope={
@@ -1760,11 +1779,13 @@ def _render_recorded(answers: list[dict]) -> list[str]:
             "hier nicht erzeugt."
         )
     for a in answers:
+        replayed = a.get("provenance") == "permitted"  # else its cited passages are withheld
+        cited = md(", ".join(a["cited_passages"])) if replayed else "(nicht gezeigt)"
         out.append(
             f"Lauf vom {md(a['tag'])} (Bedingung {a['condition']}), öffentliches Protokoll "
             f"results/{md(a['record'])}: Status {md(a['status'])}, {a['claims_count']} "
             f"Aussagen, {a['missing_evidence_items']} fehlende Belege; zitiert "
-            f"{md(', '.join(a['cited_passages']))}. Aufgezeichnet, kein neuer Lauf; die "
+            f"{cited}. Aufgezeichnet, kein neuer Lauf; die "
             "Aussagen sind Modellausgabe und hier nicht geprüft."
         )
         if a["same_manifest"] is False:
@@ -1780,11 +1801,15 @@ def _render_recorded(answers: list[dict]) -> list[str]:
                 "dieselben Texte bezeichnen, ist offen.",
             ]
         if not a["text_verified"]:
-            out += [
-                "",
-                "Text nicht gezeigt: Keine lokale answer.json mit dem SHA-256 des Protokolls.",
-                "",
-            ]
+            why = {
+                "permitted": "Keine lokale answer.json mit dem SHA-256 des Protokolls.",
+                "locked": "Der Lauf las eine Quelle, die der eingefrorene Holdout sperrt.",
+            }.get(
+                a.get("provenance"),
+                "Welche Quellen der Lauf las, ist im Protokoll nicht prüfbar; der eingefrorene "
+                "Holdout gibt die Antwort nicht frei.",
+            )
+            out += ["", f"Text nicht gezeigt: {why}", ""]
             continue
         out += ["", "Aussagen der aufgezeichneten Antwort:", ""]
         out += [f"- «{md(c['text'])}» ({md(', '.join(c['citations']))})" for c in a["claims"]]

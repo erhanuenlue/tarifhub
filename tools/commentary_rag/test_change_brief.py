@@ -250,8 +250,9 @@ def _tree(folder: Path) -> dict[str, str]:
 @pytest.fixture()
 def env(tmp_path, monkeypatch):
     """A built repository, its database as TARIFHUB_DB_URL, the stand-in e5 and temporary
-    run_question outputs; the repository's own results/ and local/ are checked unchanged."""
-    real = {name: _tree(HERE / name) for name in ("results", "local")}
+    run_question outputs; the repository's own results/ is checked unchanged (local/ is never
+    touched, conftest.py)."""
+    real = _tree(HERE / "results")
     for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("TARIFHUB_EMBEDDINGS", "stub")
@@ -264,7 +265,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(run_question, "RESULTS", tmp_path / "results")
     monkeypatch.setattr(run_question, "LOCAL", tmp_path / "local")
     yield {"tmp": tmp_path, "root": root, "manifest": manifest, "loads": loads}
-    assert {name: _tree(HERE / name) for name in ("results", "local")} == real
+    assert _tree(HERE / "results") == real
 
 
 def select(env, *positions: str, start: str = JAN, end: str = JUL) -> list[str]:
@@ -561,14 +562,26 @@ def recorded_run(  # noqa: PLR0913 - keyword-only variants of one record
     tag: str = "2026-11-20",
     case: str = "D1",
 ) -> str:
-    """A public record and a local answer as an earlier run_question.py run left them."""
+    """A public record and a local answer as an earlier run_question.py run left them; the
+    record names what the run read (the served manifest and July's commentary, which the frozen
+    holdout permits), as run_question.py records it."""
     stem = f"{tag}-question-{case}"
+    listed = json.loads(env["manifest"].read_text(encoding="utf-8"))
+    read = [
+        {"edition": e["effective_date"], "sha256": d["sha256"]}
+        for e in listed["editions"]
+        if e["effective_date"] == JUL
+        for d in e["documents"]
+        if d["kind"] == "commentary_pdf"
+    ]
+    manifest = hashlib.sha256(env["manifest"].read_bytes()).hexdigest()
     record = {
         "run": {
             "case": case,
             "tag": tag,
             "editions": [JUL],
             "question_sha256": hashlib.sha256(question.encode()).hexdigest(),
+            "corpus": {"manifest": {"sha256": manifest}, "documents": read},
         },
         "answer": {
             "status": answer["status"],
@@ -882,7 +895,7 @@ def test_recorded_text_stays_on_its_line_and_a_foreign_manifest_is_named(env, ca
     stem = recorded_run(env, D1_QUESTION, answer=multiline)
     record = env["tmp"] / "results" / f"{stem}.json"
     data = json.loads(record.read_text(encoding="utf-8"))
-    data["run"]["corpus"] = {"manifest": {"sha256": "0" * 64}}
+    data["run"]["corpus"]["manifest"] = {"sha256": "0" * 64}  # what it read stays named
     record.write_text(json.dumps(data), encoding="utf-8")
 
     assert change_brief.main(select(env, "4700.00", "1368.00")) == 0

@@ -32,6 +32,7 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from pathlib import Path
+from typing import Literal
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -54,6 +55,7 @@ DOCUMENTS = {
 }
 _DATED = re.compile(r"\d{4}-\d{2}-\d{2}")  # a key's edition part starts with its ISO date
 _SHA256 = re.compile(r"[0-9a-f]{64}")
+Provenance = Literal["permitted", "locked", "unverifiable"]  # the verdict of Lock.provenance
 
 
 class HoldoutError(RuntimeError):
@@ -119,6 +121,35 @@ class Lock:
         return not self.protects(sha256) and all(
             self.reason(day) is None for day in (edition, *effective_dates)
         )
+
+    def provenance(self, documents: object) -> Provenance:
+        """Whether output built from ``documents`` may be served or replayed now. A stored
+        comparison or a recorded answer is judged by the documents its own record names (a list
+        of mappings, each with the document's ``sha256`` and ``edition`` and, where the record
+        keeps them, the ``dates`` it states, of which ``effective`` counts), not by what a manifest
+        lists under their dates now.
+
+        ``permitted`` when the record names at least one document and the lock permits each
+        (:meth:`permits`); ``locked`` when it does not permit one; ``unverifiable`` when the record
+        names none, or one without a 64-digit SHA-256, an ISO edition or, where it states one, an
+        ISO effective date (fail closed: what cannot be checked is neither served nor replayed)."""
+        if not isinstance(documents, list) or not documents:
+            return "unverifiable"
+        named: list[tuple[str, str, tuple[str, ...]]] = []
+        for document in documents:
+            stated = document.get("dates", {}) if isinstance(document, dict) else None
+            if not isinstance(stated, dict):
+                return "unverifiable"
+            sha, edition = document.get("sha256"), document.get("edition")
+            days = () if stated.get("effective") is None else (stated["effective"],)
+            if not (
+                isinstance(sha, str)
+                and _SHA256.fullmatch(sha)
+                and all(isinstance(d, str) and _DATED.fullmatch(d) for d in (edition, *days))
+            ):
+                return "unverifiable"
+            named.append((sha, edition, days))
+        return "permitted" if all(self.permits(*n) for n in named) else "locked"
 
     def within(self, manifest) -> Lock:
         """This lock as it binds one manifest (as the ingestion's manifest loader parses it),

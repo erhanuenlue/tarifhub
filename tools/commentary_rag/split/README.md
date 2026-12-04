@@ -89,6 +89,27 @@ What follows from it:
 - Z1 and Z4 development may use any family that is not `test`. A retrospective Z4 question
   (exposed material, reported separately) carries its family's role.
 
+## Enforcement in the Change Analyst
+
+The product (the Change Analyst API, its briefs, corpus, edition import, product index and the documents it
+serves) enforces this split through `tools/commentary_rag/holdout.py`. The evaluation tools (run_eval, the Z3
+and Z4 runners, training_inventory) read test material by design and do not use it.
+
+- The lock is read from `split.json` whenever it is needed, after its bytes are checked against the SHA-256
+  that `freeze.json` pins; a missing, unreadable or changed split stops the request.
+- Editions: every edition that holds a test family is locked, and every edition from 2027-01-01 (the
+  reserved slot `sealed-2027`).
+- Documents: the documents of those test editions are locked by SHA-256 together with all their effective
+  dates, as the two committed commentary manifests list them (their bytes are pinned in `holdout.py`). A
+  manifest edition that lists such a document under any date is locked as well, decided from the manifest's
+  entries before any document is opened. The sealed slot is locked by date only: no committed manifest lists
+  its documents.
+- Saved comparisons and recorded answers are served or replayed only when the source documents their own
+  record names are permitted by the active lock; a comparison or answer whose record names none, or one that
+  cannot be checked, is not served. Import jobs record no documents and are filtered by edition date only;
+  they hold counts, section keys and editions, no document text. The product index decides what to withdraw
+  from passage metadata alone, and its reads select only the passages of permitted documents.
+
 ## Continuing the ledger
 
 Append one entry to `entries` in `exposure-ledger.json` for every run that shows a model or a

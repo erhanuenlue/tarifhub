@@ -1732,8 +1732,14 @@ class PassageIndex:
         return rows[0]["n"] + unknown
 
     def _passage_rows(self, keys: Sequence[str]) -> list[dict[str, Any]]:
+        """Where the passages with these keys stand (key, document, page, locator), never their
+        text: a coverage or a new revision needs no passage body, and a document the frozen
+        holdout withdraws must be withdrawn without its text leaving the database."""
         condition, params = self._db.any_of("passage_key", list(keys))
-        return self._db.rows("SELECT * FROM {p}passage WHERE " + condition, params)
+        return self._db.rows(
+            "SELECT passage_key, document_sha256, page, locator FROM {p}passage WHERE " + condition,
+            params,
+        )
 
     def _document(self, sha: str) -> dict[str, Any] | None:
         rows = self._db.rows(

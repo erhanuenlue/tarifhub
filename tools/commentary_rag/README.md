@@ -833,7 +833,9 @@ loop's two search rounds); the brief's verified official changes stated beside t
 answer is checked against the brief before it is shown: a negative statement the verified evidence
 contradicts, a tax-point step the brief does not have, or a reason for a position whose reason the
 brief leaves open taken from passages that do not name it, is withheld with its reason (the run
-record keeps the answer as sent), and per position the response says whether the official change
+record keeps the answer as sent; since 2026-12-04 a net change across editions is verified only where the statement
+marks the span and is contradicted where one effective date dates it, a date is checked against the one step
+of its own clause, and a sign before an amount is part of it), and per position the response says whether the official change
 was named, the commentary cited and an open reason kept open. `"evidence": "search_only"` starts
 from the fresh ranking alone, with the follow-up search (the comparison of goal Z2). The provider is set on the server:
 `TARIFHUB_ANALYST_PROVIDER=local` (default; `local_provider.py` translates the agent's two Anthropic
@@ -878,6 +880,9 @@ holds, without opening it. Since 2026-12-04 the lock also holds the test edition
 with every effective date they carry, as the two committed commentary manifests list them (`holdout.py`
 pins their bytes; a change to either needs its new pin): such a document listed under any date locks its
 edition, and a product read of a passage-index revision selects only the passages of permitted documents.
+Later that day the rule became: a stored comparison is served, and a recorded answer replayed, only when the
+documents its own record names are permitted (`holdout.Lock.provenance`; a record that names none, or one that
+cannot be checked, is not served), and the index decides what to withdraw from passage metadata alone.
 
 Since 2026-12-03 (Erhan's decisions of that day, ADR-035): a change's sentences are told apart as the
 change described (statement), its direct rationale, background and validity date; a restatement alone is

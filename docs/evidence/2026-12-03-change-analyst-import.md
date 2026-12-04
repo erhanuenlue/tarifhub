@@ -301,7 +301,94 @@ and one guard, and the command-line brief's case, red under the builder's date-o
 unrelated date.
 No protected document hash appears in `data/manifests/bag-al.json` or `bag-al-start.json`.
 
+**Correction of 4 December 2026: what the holdout audit covered.** The earlier wording on this page and in
+PR #87 read as an assurance that the batch read no held-out material, among it the sentence above "The real
+split was read only through `holdout.lock()`, as metadata.", which holds only for the code paths the tests
+exercise. What the evidence supports (Erhan's wording): The monitored Python suite observed its permitted
+positive control and zero opens of the monitored protected original paths. Three separate recursive shell
+searches traversed directories containing derived holdout copies. Their returned matches showed no identified
+held-out passage. Those searches were outside the Python audit. No disclosure was demonstrated.
+
+Found later on 4 December, and also outside what the audit watched: the suite's shared fixtures `env`
+(`test_change_brief.py`, also used by `test_answer_check.py`) and `isolated` (`test_run_question.py`,
+`test_run_comparison.py`) listed every file under the git-ignored `tools/commentary_rag/local/` and read it
+into a SHA-256 before and after each test, to check that the test left the folder unchanged. The audited runs
+ran in the main checkout, where that folder holds derived holdout copies, so those copies were read into
+digests inside the test process, as in every run of those tests there; a failed check could have shown file
+paths and digests, not content. A focused run of 4 December in the main checkout (three tests through
+`env`) did the same before this was found. Pytest's default collection would also have descended into that
+folder (shown with a synthetic folder, not observed in a run). Both are closed in the section of 4 December
+below. This note corrects the statement and is not a new test result; the run records are kept as they were
+written.
+
 **Tests (JUnit).** Commentary pilot 1627 passed, 0 failed, 0 skipped; ingestion 346, 0 failed, 4 skipped
 (Postgres legs without a disposable database, one Linux-only test); console Vitest 81 passed, Playwright 9
 passed and 1 skipped (the screenshot capture). The measurements of Z4 and Z5 and every earlier measurement on
 this page are unchanged.
+
+## The provenance and statement checks, 4 December 2026
+
+Six findings of the independent review of the third round, closed with synthetic regressions only.
+
+- **Stored comparisons.** A stored comparison is served only when the documents its own record names
+  (`summary.sources`: SHA-256, edition, stated effective date) are permitted by the lock, whatever the
+  manifest in force lists under those dates (`holdout.Lock.provenance`). Reproduced first: a comparison built
+  under a manifest that listed a protected synthetic commentary as July's, requested under the corrected
+  manifest with the same edition dates, was served with its sentinel by the comparison, list and position
+  routes; it is now refused (409 "Fassung gesperrt") and left out of the list. A record that names no sources,
+  an empty list, a source without a SHA-256, with a short one or without an edition is not served (5 cases).
+  A comparison of permitted documents built under an earlier manifest is still served (control), as is one
+  whose commentary title states two effective dates.
+- **Index withdrawal.** The ingest decides what to withdraw from passage metadata (key, document, page,
+  locator) and never selects passage text. A spy on the index's only database read saw a row with the locked
+  document's text before the fix, on SQLite and on a disposable PostgreSQL 16 with pgvector, and sees none
+  after; the same spy sees a permitted document's text when that is read (control).
+- **Recorded answers.** A recorded answer is replayed only when the documents its run record names are
+  permitted. An answer whose run read a protected document listed under an alias date, and one whose record
+  names no documents or cannot be checked (5 cases), are withheld unread; an answer whose run read only
+  permitted documents is replayed (control).
+- **Net change across editions.** With three editions (21.6, 19.0 and 16.6 TP), a stated step that is no
+  edition's own step is verified only where its clause marks the span ("insgesamt", from the first to the last
+  edition), contradicted where its clause dates it by one full effective date, and otherwise, a bare one
+  included, not checkable. An edition's own step stays verified with or without its date.
+- **Dates per clause.** A date is bound to the step of its own clause only where every clause that states a
+  step states one step and one date; the same position twice with its two dates is verified, the swapped dates
+  are contradicted, and a date behind a comma after its step stays not checkable in either order.
+- **Signs.** A sign written directly before an amount is part of it, so "-21.6 TP → 16.6 TP" is contradicted
+  against 21.6 → 16.6, the minus sign and the hyphen alike; the hyphen of an arrow, an explicit plus and a
+  bullet keep valid statements verified; a dash whose role is open leaves the step not checkable unless it is
+  wrong under every reading; a dash joins two amounts only when both are tax-point amounts, never a position
+  number.
+
+Red before green: the 13 regressions of the first pass (21 cases) failed at the head before this round
+except the four controls, and pass now; the answer-check table that followed (55 cases in eight
+test functions, one per statement form) has 31 cases red at that head and 21 red against the first pass, the
+others pins of statements the check already judged right. Two holdout guards were added to the test suite
+itself: collection skips the git-ignored `local/` folder, and an audit hook in `conftest.py` refuses every
+open, listing and file operation under it (red with a synthetic folder: the shared fixtures `env` and
+`isolated` listed and hashed it, see the correction above). Import jobs record no documents and stay filtered
+by edition date; a sentinel in a section title of a protected document never reaches the job routes (a job
+holds section keys, counts and editions; green before and after, red under a mutation that put the title
+into the key).
+
+**Audit of this round.** The full suite ran in a git-archive export of the candidate tree whose `local/`
+held only the audit's control file, under an audit hook (open, listing, scan, glob, copy, change of directory,
+child process) plus wrapped `os.stat`, `os.lstat` and `os.access`. The control was observed (a listing, a
+stat and an open of the control file); during the suite the only open and listing attempted under `local/` were the guard test's own two probes,
+refused before the system call; there was none under `data/raw` and no reference to the sealed or delivery
+folders, and the only stat calls under `local/` were the scoring tool's placement checks of the folder itself
+and of a folder that does not exist, and the guard's own resolution of the paths it refuses.
+The hook sees the test process and the arguments of the child processes it starts, not file access inside
+those children.
+
+**Limits.** Comma-form dates and a bare net change across three editions are not checkable. "Per 1. Juli 2026
+... insgesamt von 21.6 TP auf 16.6 TP" counts as contradicted, though "per" can read as "as of" there; open. A
+second effective date a commentary title states is not recorded, so the provenance check sees the first one
+(the SHA-256 lock still covers every protected document). A failed import step records its exception text;
+whether such a text can quote a document is not tested. A comparison stored without a checkable record keeps
+its key, so a re-import of the same editions reports it as present and it stays refused. Not run: the replay of
+recorded answers (it reads run records in `local/`), any live import, model call or evaluation.
+
+**Tests (JUnit).** Commentary pilot 1703 passed in 48 files, 0 failed, 0 skipped (the audited export run);
+`test_holdout.py`, `test_passage_index.py` and the guard's test with the PostgreSQL legs against a disposable
+PostgreSQL 16 with pgvector, 136 passed, 20 of them on PostgreSQL. No service changed in this round.

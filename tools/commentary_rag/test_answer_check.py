@@ -464,6 +464,533 @@ def test_every_form_of_a_step_and_its_date_is_checked(form, subject, where):
         (2, "validity_date"),
     ]
 
+# --- net changes across editions, a date per clause, the sign of an amount ------------------------
+
+
+def _reason(claim: str, positions: list, earlier: str | None = None) -> str:
+    """The reason the check gives for withholding the one claim (cited by no passage)."""
+    answer = {
+        "status": "answered",
+        "claims": [{"text": claim, "citations": []}],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, positions, RECORDS, [S24_1, S25_5, S25_7], EXCERPTS, earlier=earlier)
+    (held,) = result["withheld"]
+    return held["reason"]
+
+
+def _status(claim: str, positions: list, earlier: str | None) -> str:
+    """How the console shows the one claim (cited by no passage): verified, contradicted, not
+    checkable, or unsupported (apps/tarifguard/lib/analyst.ts)."""
+    answer = {
+        "status": "answered",
+        "claims": [{"text": claim, "citations": []}],
+        "missing_evidence": [],
+    }
+    result = pe.verify(answer, positions, RECORDS, [S24_1, S25_5, S25_7], EXCERPTS, earlier=earlier)
+    held = [w["kind"] for w in result["withheld"]]
+    if not held:
+        return "verified"
+    (kind,) = held
+    if kind in {"uncheckable", "validity_open"}:
+        return "not checkable"
+    return "unsupported" if kind in {"validity_citation", "reason_citation"} else "contradicted"
+
+
+# 4700.00 in three editions: 21.6 TP (January, the earlier edition), 19.0 TP from 1 April 2026 and
+# 16.6 TP from 1 July 2026. An edition's own step carries its edition's effective date; the net
+# change 21.6 → 16.6 is no edition's step and carries none: it stands only where the statement
+# marks it as the change across the editions (in its own clause or in one that states no step),
+# and a full effective date in its own clause (other than the earlier edition's, where the span
+# may start) contradicts it, a marked one included. A date the check does not read as an
+# effective date ("am", "im", "Fassung vom"), a month without a day, an edition word or another
+# time word leaves it not checkable, and so does any date where the brief names no edition's own
+# step ("unstepped"). With two editions (January and July) the net change is the July edition's
+# own step.
+@pytest.fixture
+def unstepped(three):
+    """4700.00 as in "three", from a brief that names no edition's own step (one of an earlier
+    derivation): no tax_point_steps, and amendment checks that print only the new value."""
+    checks = [
+        {**c, "expected": str(c.get("expected") or "").rpartition(" -> ")[2]}
+        if c.get("source") == "official_amendment"
+        else c
+        for c in three.get("checks") or []
+    ]
+    return {**three, "tax_point_steps": [], "checks": checks}
+
+
+STEP_FORMS = [
+    pytest.param(
+        "three", "Position 4700.00 sinkt von 19.0 TP auf 16.6 TP.", "verified", id="own-undated"
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt per 1. Juli 2026 von 19.0 TP auf 16.6 TP.",
+        "verified",
+        id="own-own-date",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt per 1. April 2026 von 19.0 TP auf 16.6 TP.",
+        "contradicted",
+        id="own-another-edition-s-date",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt per 1. März 2026 von 19.0 TP auf 16.6 TP.",
+        "contradicted",
+        id="own-no-edition-s-date",
+    ),
+    pytest.param(
+        "three",
+        "Mit der Juli-Fassung sinkt Position 4700.00 von 19.0 TP auf 16.6 TP.",
+        "verified",
+        id="own-edition-word-not-read",
+    ),
+    pytest.param(
+        "three",
+        "Ab Juli sinkt Position 4700.00 von 19.0 TP auf 16.6 TP.",
+        "verified",
+        id="own-month-without-year-not-read",
+    ),
+    pytest.param(
+        "three", "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.", "not checkable", id="net-bare"
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt insgesamt von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="net-insgesamt",
+    ),
+    pytest.param(
+        "three",
+        "Über die drei Fassungen sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="net-over-the-editions",
+    ),
+    pytest.param(
+        "three",
+        "Von der ersten bis zur letzten Fassung sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="net-first-to-last-edition",
+    ),
+    pytest.param(
+        "three",
+        "Vom 1. Januar 2026 bis 1. Juli 2026 sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="net-span-of-dates",
+    ),
+    pytest.param(
+        "three",
+        "Von Januar bis Juli 2026 sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="net-span-of-months",
+    ),
+    pytest.param(
+        "three",
+        "Von der Januar-Fassung bis zur Juli-Fassung sinkt Position 4700.00 von 21.6 TP auf "
+        "16.6 TP.",
+        "verified",
+        id="net-span-of-editions",
+    ),
+    pytest.param(
+        "three",
+        "Gegenüber der Fassung vom 1. Januar 2026 sinkt Position 4700.00 insgesamt von 21.6 TP "
+        "auf 16.6 TP.",
+        "verified",
+        id="net-insgesamt-against-the-earlier-edition",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt per 1. April 2026 von 21.6 TP auf 19.0 TP und per 1. Juli 2026 "
+        "von 19.0 TP auf 16.6 TP, insgesamt also von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="net-insgesamt-after-the-dated-steps",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 16.6 TP.",
+        "contradicted",
+        id="net-last-edition-s-date",
+    ),
+    pytest.param(
+        "three",
+        "Mit Wirkung ab 1. Juli 2026 sinkt 4700.00 von 21.6 TP auf 16.6 TP.",
+        "contradicted",
+        id="net-mit-wirkung-ab",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt per 01.07.2026 von 21.6 TP auf 16.6 TP.",
+        "contradicted",
+        id="net-numeric-date",
+    ),
+    pytest.param(
+        "three",
+        "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Juli 2026.",
+        "contradicted",
+        id="net-gilt-ab",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt per 1. April 2026 von 21.6 TP auf 16.6 TP.",
+        "contradicted",
+        id="net-middle-edition-s-date",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt per 1. März 2026 von 21.6 TP auf 16.6 TP.",
+        "contradicted",
+        id="net-no-edition-s-date",
+    ),
+    pytest.param(
+        "three",
+        "Per 1. Juli 2026 sinkt Position 4700.00 insgesamt von 21.6 TP auf 16.6 TP.",
+        "contradicted",
+        id="net-insgesamt-with-a-full-date",
+    ),
+    pytest.param(
+        "three",
+        "Ab Juli 2026 sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-month-and-year",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt im Juli 2026 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-im-month-and-year",
+    ),
+    pytest.param(
+        "three",
+        "Ab Juli sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-month-without-year",
+    ),
+    pytest.param(
+        "three",
+        "Mit der Juli-Fassung sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-edition-word",
+    ),
+    pytest.param(
+        "three",
+        "Mit der Fassung vom 1. Juli 2026 sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-edition-s-publication-date",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt am 1. Juli 2026 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-am-date",
+    ),
+    pytest.param(
+        "three",
+        "Seit Sommer 2026 sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-season",
+    ),
+    pytest.param(
+        "three",
+        "Mit der letzten Anpassung sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-last-adjustment",
+    ),
+    pytest.param(
+        "three",
+        "Ab Juli sinkt Position 4700.00 insgesamt von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-insgesamt-with-a-month",
+    ),
+    pytest.param(
+        "three",
+        "Mit der Juli-Fassung sinkt Position 4700.00 insgesamt von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-insgesamt-with-an-edition-word",
+    ),
+    pytest.param(
+        "three",
+        "Vom 1. April 2026 bis 1. Juli 2026 sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-span-not-from-the-earlier-edition",
+    ),
+    pytest.param(
+        "three",
+        "Gegenüber der Fassung vom 1. Januar 2026 sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-against-the-earlier-edition-only",
+    ),
+    pytest.param(
+        "three",
+        "Seit 1. Januar 2026 sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-earlier-edition-s-date",
+    ),
+    pytest.param(
+        "both",
+        "Position 1368.00 steigt insgesamt von 59.4 TP auf 64.4 TP, Position 4700.00 sinkt von "
+        "21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-insgesamt-of-another-step",
+    ),
+    pytest.param(
+        "both",
+        "Über die drei Fassungen hinweg, vom 1. Januar 2026 bis 1. Juli 2026, sinkt Position "
+        "4700.00 von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="net-mark-in-a-clause-of-its-own",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP, gültig ab 1. Juli 2026.",
+        "not checkable",
+        id="net-date-behind-a-comma",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt insgesamt von 21.6 TP auf 16.6 TP, und zwar per 1. Juli 2026.",
+        "not checkable",
+        id="net-insgesamt-date-behind-a-comma",
+    ),
+    pytest.param(
+        "three",
+        "Position 4700.00 sinkt insgesamt von 21.6 TP auf 16.6 TP; die Senkung gilt ab 1. Juli "
+        "2026.",
+        "not checkable",
+        id="net-insgesamt-dated-in-the-next-part",
+    ),
+    pytest.param(
+        "both",
+        "Per 1. Juli 2026 steigt Position 1368.00 von 59.4 TP auf 64.4 TP und sinkt Position "
+        "4700.00 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="net-date-ahead-of-und",
+    ),
+    pytest.param(
+        "unstepped",
+        "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="unstepped-net-bare",
+    ),
+    pytest.param(
+        "unstepped",
+        "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 16.6 TP.",
+        "not checkable",
+        id="unstepped-net-dated",
+    ),
+    pytest.param(
+        "unstepped",
+        "Position 4700.00 sinkt insgesamt von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="unstepped-net-insgesamt",
+    ),
+    pytest.param(
+        "two", "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.", "verified", id="two-undated"
+    ),
+    pytest.param(
+        "two",
+        "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="two-own-date",
+    ),
+    pytest.param(
+        "two",
+        "Position 4700.00 sinkt per 1. April 2026 von 21.6 TP auf 16.6 TP.",
+        "contradicted",
+        id="two-another-date",
+    ),
+    pytest.param(
+        "two",
+        "Ab Juli sinkt Position 4700.00 von 21.6 TP auf 16.6 TP.",
+        "verified",
+        id="two-month-without-year-not-read",
+    ),
+]
+
+
+@pytest.mark.parametrize(("editions", "claim", "expected"), STEP_FORMS)
+def test_a_step_and_its_date_are_judged_by_the_edition_that_applies_the_step(
+    editions, claim, expected, request
+):
+    if editions == "two":
+        positions = [AUFTRAGSTAXE]
+    elif editions == "both":  # 4700.00 as in "three", and 1368.00 raised in July only
+        positions = request.getfixturevalue("three_both")
+    else:  # "three", or "unstepped": a brief that names no edition's own step
+        positions = [request.getfixturevalue(editions)]
+    assert _status(claim, positions, "2026-01-01") == expected
+
+
+def test_the_reason_names_the_steps_a_net_change_sums_up(three, unstepped):
+    net = (
+        "Laut Brief ist 21.6 → 16.6 von 4700.00 kein Schritt einer Fassung, sondern die "
+        "Gesamtänderung über mehrere Fassungen (die Schritte 21.6 → 19 ab 1. April 2026 und "
+        "19 → 16.6 ab 1. Juli 2026); "
+    )
+    dated = "Mit Wirkung ab 1. Juli 2026 sinkt 4700.00 von 21.6 TP auf 16.6 TP."
+    bare = "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP."
+    tied = "Mit der Juli-Fassung sinkt Position 4700.00 insgesamt von 21.6 TP auf 16.6 TP."
+    assert _reason(dated, [three], "2026-01-01") == (
+        net + "sie gilt ab keinem Stichtag, die Aussage nennt 1. Juli 2026."
+    )
+    assert _reason(bare, [three], "2026-01-01") == (
+        net + "die Aussage weist sie nicht als Gesamtänderung aus (etwa mit «insgesamt»), der "
+        "Taxpunkt-Schritt ist nicht geprüft."
+    )
+    assert _reason(tied, [three], "2026-01-01") == (
+        net + "die Aussage bezieht sie auf «Juli-Fassung», der Taxpunkt-Schritt ist nicht geprüft."
+    )
+    later = (
+        "Position 4700.00 sinkt insgesamt von 21.6 TP auf 16.6 TP; die Senkung gilt ab 1. Juli "
+        "2026."
+    )
+    assert _reason(later, [three], "2026-01-01") == (
+        "Der Brief nennt kein Datum, ab dem die Gesamtänderung 21.6 → 16.6 von 4700.00 gilt: sie "
+        "fasst die Schritte 21.6 → 19 ab 1. April 2026 und 19 → 16.6 ab 1. Juli 2026 zusammen; das "
+        "Datum der Aussage ist nicht geprüft."
+    )
+    # a brief that names no edition's own step: the reason claims none
+    assert _reason(dated, [unstepped], "2026-01-01") == (
+        "Laut Brief ist 21.6 → 16.6 von 4700.00 die Gesamtänderung über mehrere Fassungen, deren "
+        "einzelne Schritte der Brief nicht nennt; die Aussage weist sie nicht als Gesamtänderung "
+        "aus (etwa mit «insgesamt»), der Taxpunkt-Schritt ist nicht geprüft."
+    )
+
+
+def test_a_date_after_its_step_behind_a_comma_stays_unbound(three):
+    # a date set off by commas after a step ("..., gültig ab 1. April 2026, und ...") is not bound
+    # to the step before it: a date shared by both steps reads the same way, so binding it would
+    # let a shared wrong date pass. In either order the dates are not checkable
+    claims = [
+        "Position 4700.00 sinkt von 21.6 TP auf 19.0 TP, gültig ab 1. April 2026, und von 19.0 TP "
+        "auf 16.6 TP, gültig ab 1. Juli 2026.",
+        "Position 4700.00 sinkt von 21.6 TP auf 19.0 TP, gültig ab 1. Juli 2026, und von 19.0 TP "
+        "auf 16.6 TP, gültig ab 1. April 2026.",
+    ]
+    assert withheld(claims, [three], citations=()) == [("validity_open", 0), ("validity_open", 1)]
+
+
+def test_a_date_belongs_to_the_one_step_of_its_own_clause(three):
+    # a date per clause: each step with its own date in its own clause, the position named twice,
+    # stays, and is contradicted with the dates swapped. One date beside two steps of different
+    # editions may belong to either: the evidence cannot establish which, so it is not checkable;
+    # a date that neither step has is contradicted
+    claims = [
+        "Position 4700.00 sinkt per 1. April 2026 von 21.6 TP auf 19.0 TP, und Position 4700.00 "
+        "sinkt per 1. Juli 2026 von 19.0 TP auf 16.6 TP.",
+        "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 19.0 TP, und Position 4700.00 "
+        "sinkt per 1. April 2026 von 19.0 TP auf 16.6 TP.",
+        "Position 4700.00 sinkt von 21.6 TP auf 19.0 TP und per 1. April 2026 von 19.0 TP auf "
+        "16.6 TP.",
+        "Position 4700.00 sinkt per 1. April 2026 von 21.6 TP auf 19.0 TP und von 19.0 TP auf "
+        "16.6 TP.",
+        "Position 4700.00 sinkt von 21.6 TP auf 19.0 TP und per 1. März 2026 von 19.0 TP auf "
+        "16.6 TP.",
+    ]
+    assert withheld(claims, [three], citations=()) == [
+        ("validity_date", 1),
+        ("validity_open", 2),
+        ("validity_open", 3),
+        ("validity_date", 4),
+    ]
+    assert _reason(claims[2], [three]) == (
+        "Die Aussage lässt offen, zu welcher Änderung das Datum 1. April 2026 gehört: laut Brief "
+        "gilt der Schritt 21.6 → 19.0 von 4700.00 ab 1. April 2026, der Schritt 19.0 → 16.6 von "
+        "4700.00 ab 1. Juli 2026; das Datum der Aussage ist nicht geprüft."
+    )
+
+
+def test_two_positions_joined_by_a_comma_and_und_keep_each_its_own_date(three_both):
+    # a date per clause of two positions: 4700.00 is lowered in April (21.6 → 19.0 TP), 1368.00
+    # raised in July (59.4 → 64.4 TP)
+    claims = [
+        "Position 4700.00 sinkt per 1. April 2026 von 21.6 TP auf 19.0 TP, und Position 1368.00 "
+        "steigt per 1. Juli 2026 von 59.4 TP auf 64.4 TP.",
+        "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 19.0 TP, und Position 1368.00 "
+        "steigt per 1. April 2026 von 59.4 TP auf 64.4 TP.",
+    ]
+    assert withheld(claims, three_both, citations=()) == [("validity_date", 1)]
+
+
+def test_a_sign_belongs_to_its_amount_and_a_mark_of_open_role_leaves_the_step_unchecked():
+    # the sign of an amount: 4700.00 goes from 21.6 to 16.6 TP. A sign written directly before an
+    # amount ("-", the minus sign "−", "+") is part of it, before either amount of either form, so
+    # the step is checked with it. A hyphen or dash set apart from the number may be a sign or a dash: a step
+    # the brief lacks under both readings is contradicted, one it has under either is not
+    # checkable. A mark joined to the number before it (a range or a difference), or two amounts
+    # joined by one, leave the step not checkable
+    claims = [
+        "Position 4700.00: -21.6 TP → 16.6 TP.",
+        "Position 4700.00: −21.6 TP → 16.6 TP.",
+        "Position 4700.00: 21.6 TP → -16.6 TP.",
+        "Position 4700.00: 21.6 TP → −16.6 TP.",
+        "Position 4700.00 sinkt von −21.6 TP auf 16.6 TP.",
+        "Position 4700.00 sinkt von 21.6 TP auf -16.6 TP.",
+        "Position 4700.00: 21.6 TP → +99.0 TP.",
+        "Position 4700.00: - 21.6 TP → 99.0 TP.",
+        "Position 4700.00: 21.6 TP → – 99.0 TP.",
+        "Position 4700.00: - 21.6 TP → 16.6 TP.",
+        "Position 4700.00: 21.6 TP → - 16.6 TP.",
+        "Position 4700.00 – 21.6 TP → 16.6 TP.",
+        "Position 4700.00: 19.0-21.6 TP → 16.6 TP.",
+        "Position 4700.00: 21.6-16.6 TP.",
+        "Position 4700.00: 21.6 TP – 16.6 TP.",
+    ]
+    assert withheld(claims, [AUFTRAGSTAXE]) == [("value", n) for n in range(9)] + [
+        ("uncheckable", n) for n in range(9, 15)
+    ]
+    assert _reason(claims[1], [AUFTRAGSTAXE]).startswith(
+        "Der Brief hat diesen Taxpunkt-Schritt nicht: -21.6 → 16.6 (4700.00); belegt sind"
+    )
+    assert _reason(claims[7], [AUFTRAGSTAXE]).startswith(
+        "Der Brief hat diesen Taxpunkt-Schritt nicht: 21.6 → 99.0 (4700.00); belegt sind"
+    )
+    assert _reason(claims[10], [AUFTRAGSTAXE]) == (
+        "Die Aussage lässt offen, ob ein Strich bei den Taxpunkt-Beträgen ein Vorzeichen, einen "
+        "Bereich, eine Differenz oder einen Gedankenstrich bezeichnet; der Taxpunkt-Schritt ist "
+        "nicht geprüft."
+    )
+
+
+def test_a_dash_joins_two_tax_point_amounts_never_a_position_number(three_both):
+    # a dash joins two amounts only where the second is a tax-point amount: before the next
+    # position's number, a count or a date it joins none, and each step on either side of it is
+    # checked like any other
+    claims = [
+        "4700.00 liegt neu bei 16.6 TP – 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+        "4700.00 liegt neu bei 16.6 TP – 1368.00 steigt von 59.4 TP auf 99.0 TP.",
+        "4700.00 sinkt von 19.0 TP auf 16.6 TP – 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+        "4700.00 sinkt von 19.0 TP auf 99.0 TP – 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+        "4700.00 sinkt von 19.0 TP auf 16.6 TP – 1368.00 steigt von 59.4 TP auf 99.0 TP.",
+        "4700.00 sinkt von 19.0 TP auf 16.6 TP – 3 weitere Positionen bleiben gleich.",
+        "4700.00 sinkt von 19.0 TP auf 99.0 TP – 3 weitere Positionen bleiben gleich.",
+        "4700.00 sinkt von 19.0 TP auf 16.6 TP – 1. Juli 2026.",
+    ]
+    assert withheld(claims, three_both, citations=()) == [
+        ("value", 1),
+        ("value", 3),
+        ("value", 4),
+        ("value", 6),
+    ]
+
+
+def test_every_signed_notation_that_was_right_stays():
+    # marks beside the amounts of a right step: the hyphen of the arrow "->", explicit plus signs,
+    # a bullet, a signed difference beside the step and a franc amount ("CHF 5.-") leave it as it is
+    claims = [
+        "Position 4700.00: 21.6 TP → 16.6 TP.",
+        "Position 4700.00 sinkt 21.6 -> 16.6 TP.",
+        "Position 4700.00: +21.6 TP → +16.6 TP.",
+        "- Position 4700.00: 21.6 TP → 16.6 TP.",
+        "Position 4700.00 sinkt um -5 TP von 21.6 TP auf 16.6 TP.",
+        "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP (−5 TP).",
+        "Die Auftragstaxe 4700.00 sinkt um CHF 5.- (von 21.6 TP auf 16.6 TP).",
+    ]
+    assert withheld(claims, [AUFTRAGSTAXE]) == []
+
+
 # --- the console's date check ---------------------------------------------------------------------
 
 CONSOLE = Path(__file__).resolve().parents[2] / "apps/tarifguard/tests/fixtures/analyst-dates.json"

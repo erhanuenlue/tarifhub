@@ -73,6 +73,7 @@ from test_change_brief import (
     sheet,
 )
 from test_corpus import make_pdf
+from test_passage_index import database as index_database  # noqa: F401 - SQLite, PostgreSQL
 
 from tarifhub_ingest.ingestion.manifest import import_manifest
 from tarifhub_ingest.storage.db import Database
@@ -574,9 +575,13 @@ def ask(setup: SimpleNamespace, form: str, start: str, end: str) -> httpx.Respon
     return setup.api.post("/api/v1/agent-runs", json=body)
 
 
-def stored(setup: SimpleNamespace, key: str, start: str, end: str) -> None:
+def stored(
+    setup: SimpleNamespace, key: str, start: str, end: str, sources: object = None
+) -> None:
     """A comparison of `start` to `end` in the store, as an import before the lock would have
-    left it (the briefs of 4700.00 and 1368.00); what it holds carries the sentinel."""
+    left it (the briefs of 4700.00 and 1368.00); what it holds carries the sentinel. Its summary
+    names `sources` as the documents it was built from (nothing when None, as a comparison
+    stored before summaries named them)."""
     briefs = [
         {
             "code": code,
@@ -602,7 +607,8 @@ def stored(setup: SimpleNamespace, key: str, start: str, end: str) -> None:
             from_edition=start,
             to_edition=end,
             job_id="imp-before-the-lock",
-            summary={"note": HELD_MARK, "index": {"revision": 1}},
+            summary={"note": HELD_MARK, "index": {"revision": 1}}
+            | ({} if sources is None else {"sources": sources}),
             briefs=briefs,
         )
 
@@ -1520,3 +1526,393 @@ def test_the_agents_index_reads_no_locked_passage_out_of_the_database(fresh, mon
         assert {records[h.passage_id]["edition"] for h in ranked} <= {JAN, JUL}
     finally:
         index.close()
+
+
+# --------------------------------------------------------------------------- #
+# Stored and recorded output: served or replayed only when the documents it was built from pass
+# the lock (holdout.Lock.provenance), whatever the manifest in force lists under its dates
+# --------------------------------------------------------------------------- #
+
+RECORDED_MARK = f"{SENTINEL}RECORDED"  # the text of a recorded answer that read a locked source
+CITED = f"{JUL}/p9/s9.9/1"  # a passage ID only the recorded run names
+EARLY_TEXT = "von 24.0 TP auf 23.0 TP"  # a sentence of the early (permitted) commentary
+READERS = ("comparison", "position", "agent")
+REFUSED = {"listed": False, "answers": dict.fromkeys(READERS, LOCKED), "sentinel": []}
+
+
+def serve(setup: SimpleNamespace, body: dict) -> None:
+    """Serve `body` as the installation's manifest (the API reads it on every request)."""
+    setup.manifest.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+
+
+def import_july(setup: SimpleNamespace, status: str = "done") -> str:
+    """July imported from the browser, its job ending `status`; returns the key of the
+    comparison the import persisted."""
+    started = setup.api.post("/api/v1/imports", json={"edition": JUL})
+    assert started.status_code == 202, started.text
+    job = wait_for_job(setup.api)
+    assert job["status"] == status, steps_of(job)
+    return job["report"]["comparison_key"]
+
+
+def outcome(response: httpx.Response) -> tuple[int, str | None]:
+    """A response's status and, for a problem, its title."""
+    problem = response.headers.get("content-type", "").startswith("application/problem+json")
+    return response.status_code, response.json()["title"] if problem else None
+
+
+def readers(setup: SimpleNamespace, key: str) -> dict[str, httpx.Response]:
+    """The persisted comparison `key` through each of its readers: the list, the comparison, a
+    position's brief and an agent run over the comparison."""
+    run = {"positions": ["4700.00", "1368.00"], "from": JAN, "to": JUL, "comparison": key}
+    return {
+        "list": setup.api.get("/api/v1/comparisons"),
+        "comparison": setup.api.get(f"/api/v1/comparisons/{key}"),
+        "position": setup.api.get(f"/api/v1/comparisons/{key}/positions/4700.00"),
+        "agent": setup.api.post("/api/v1/agent-runs", json=run),
+    }
+
+
+def served(answers: dict[str, httpx.Response], key: str) -> dict:
+    """What the readers let out: whether the list names the comparison, each other reader's status
+    (with its problem title), and the readers whose answer holds the sentinel."""
+    return {
+        "listed": key in [c["comparison_key"] for c in answers["list"].json()],
+        "answers": {name: outcome(answers[name]) for name in READERS},
+        "sentinel": sorted(name for name, answer in answers.items() if SENTINEL in answer.text),
+    }
+
+
+def locked_since_its_import(
+    setup: SimpleNamespace, monkeypatch, mark: str, status: str = "done"
+) -> tuple[str, dict]:
+    """July imported from the browser under the first manifest, which lists a test family's
+    document as July's commentary (its section title and sentences carry `mark`) before the lock
+    holds that document by its SHA-256: the import reads it section by section and persists its
+    comparison (the job ends `status`). Then the corrected manifest is served (July's own
+    commentary under the same dates) and the lock armed with that document pinned. Returns the
+    comparison's key and the document's manifest entry."""
+    corrected = json.loads(setup.manifest.read_text(encoding="utf-8"))
+    data = make_pdf(bait(mark, "17. Mai 2025"))
+    entry = _document(setup.root, UNRELATED, "commentary_pdf", "Kommentar.pdf", data)
+    first = json.loads(json.dumps(corrected))
+    july = next(e for e in first["editions"] if e["effective_date"] == JUL)
+    july["documents"] = [entry if d["kind"] == "commentary_pdf" else d for d in july["documents"]]
+    disarm()  # the state before the lock: the import under the first manifest reads the document
+    serve(setup, first)
+    key = import_july(setup, status)
+    assert holding_sentinel(setup.store), "the store holds no sentinel: nothing to keep out"
+    serve(setup, corrected)
+    pin_documents(monkeypatch, setup.tmp, [(entry["sha256"], (HELD, ALIAS))])
+    arm(setup.root, {**WATCHED, UNRELATED: "protected"})
+    return key, entry
+
+
+def test_a_comparison_built_from_a_protected_document_stays_locked_when_the_manifest_is_corrected(
+    fresh, monkeypatch
+):
+    key, _ = locked_since_its_import(fresh, monkeypatch, SHARED_MARK)
+    embedded = len(fresh.e5.texts)
+    answers = readers(fresh, key)
+    assert opened("protected") == []
+    assert served(answers, key) == REFUSED
+    assert SENTINEL not in json.dumps(fresh.model.requests, ensure_ascii=False)
+    assert [t for _, t in fresh.e5.texts[embedded:] if SENTINEL in t] == []
+
+
+HEADING_MARK = f"{SENTINEL}HEADING"  # in the title of the protected document's section 2.1
+
+
+class FailingReader(Reader):
+    """The stand-in local model answering no section usably: every reading fails, and the import
+    job names each section it could not read, by its key."""
+
+    def __call__(self, prompt: str) -> tuple[str, dict]:
+        """An answer that is not JSON, with the stand-in's usage."""
+        _, usage = super().__call__(prompt)
+        return "keine Zuordnung", usage
+
+
+@pytest.mark.parametrize(
+    ("reader", "status", "failed"),
+    [
+        pytest.param(Reader, "done", [], id="every-section-read"),
+        pytest.param(FailingReader, "partial", [f"{JUL}/s2.1"], id="a-section-not-read"),
+    ],
+)
+def test_an_import_job_of_a_document_locked_since_shows_none_of_its_headings(
+    fresh, monkeypatch, reader, status, failed
+):
+    # the import of July under the first manifest read the protected document by section, its
+    # section 2.1 titled with the sentinel; the job stays listed, since the lock permits July
+    monkeypatch.setattr(analyst_api, "_reader", reader)
+    _, entry = locked_since_its_import(fresh, monkeypatch, HEADING_MARK, status)
+    jobs = fresh.api.get("/api/v1/imports")
+    latest = fresh.api.get("/api/v1/imports/latest")
+    assert opened("protected") == []
+    assert (jobs.status_code, latest.status_code) == (200, 200), latest.text
+    (job,) = jobs.json()
+    reading = next(s for s in job["steps"] if s["step"] == "reading")
+    named = (job["edition"], latest.json()["job_id"], reading["counts"]["failed"])
+    assert named == (JUL, job["job_id"], failed)  # a section the job names, by its key
+    shown = {"imports": jobs.text, "latest": latest.text}
+    assert [n for n, text in shown.items() if SENTINEL in text or entry["sha256"] in text] == []
+
+
+@pytest.mark.parametrize(
+    "sources",
+    [
+        pytest.param(None, id="stored-before-it-named-its-sources"),
+        pytest.param([], id="an-empty-list"),
+        pytest.param([{"kind": "commentary_pdf", "edition": JUL}], id="without-a-sha256"),
+        pytest.param([{"edition": JUL, "sha256": "0a1b2c"}], id="with-a-short-sha256"),
+        pytest.param([{"kind": "commentary_pdf", "sha256": "f" * 64}], id="without-an-edition"),
+    ],
+)
+def test_a_comparison_whose_sources_cannot_be_checked_is_not_served(mixed, sources):
+    key = "d" * 64
+    stored(mixed, key, JAN, JUL, sources)  # a permitted span: only its sources can refuse it
+    answers = readers(mixed, key)
+    assert opened("protected") == []
+    assert served(answers, key) == REFUSED
+    assert (mixed.loads, mixed.providers, mixed.model.requests) == ([], [], [])
+
+
+def test_a_comparison_of_permitted_documents_from_an_earlier_manifest_is_still_served(fresh):
+    key = import_july(fresh)
+    # the manifest since corrected: July's commentary reissued (other bytes, the same dates); the
+    # comparison names the earlier commentary, which the lock permits as well
+    body = json.loads(fresh.manifest.read_text(encoding="utf-8"))
+    *pages, last = JULY_COMMENTARY
+    reissued = make_pdf([*pages, [*last[:-1], "Redaktionell berichtigt.", last[-1]]])
+    entry = _document(fresh.root, JUL, "commentary_pdf", "Kommentar berichtigt.pdf", reissued)
+    july = next(e for e in body["editions"] if e["effective_date"] == JUL)
+    earlier = next(d["sha256"] for d in july["documents"] if d["kind"] == "commentary_pdf")
+    july["documents"] = [entry if d["kind"] == "commentary_pdf" else d for d in july["documents"]]
+    serve(fresh, body)
+    answers = readers(fresh, key)
+    assert opened("protected") == []
+    (listed,) = answers["list"].json()
+    named = {s["sha256"] for s in listed["summary"]["sources"]}
+    assert (listed["comparison_key"], earlier in named, entry["sha256"] in named) == (key, True, False)
+    statuses = {name: answers[name].status_code for name in READERS}
+    assert statuses == dict.fromkeys(READERS, 200), answers["agent"].text
+    assert SENTINEL not in " ".join(answer.text for answer in answers.values())
+
+
+def returned_rows(monkeypatch) -> list[str]:
+    """Every row the passage index's database returns from now on, as JSON: _Db.rows is the
+    index's one read funnel (its other statements return nothing)."""
+    returned: list[str] = []
+    rows = pi._Db.rows
+
+    def probe(self, statement: str, params=()) -> list[dict]:
+        found = rows(self, statement, params)
+        returned.extend(json.dumps(r, ensure_ascii=False, default=str) for r in found)
+        return found
+
+    monkeypatch.setattr(pi._Db, "rows", probe)
+    return returned
+
+
+def held_before_the_lock(setup: SimpleNamespace, url: str) -> pi.PassageIndex:
+    """The product index at `url` with a revision filled before the lock: the early commentary and
+    the test family's, which carries the sentinel."""
+    disarm()
+    index = product_index.open_index(url, RecordingE5())
+    listed = pi.sources_from_manifest(setup.manifest)
+    index.ingest(
+        [s for s in listed if s.edition in (EARLY, HELD)],
+        exclusions=pi.ExclusionList(version=1, status="frozen"),
+        note="filled before the lock",
+    )
+    arm(setup.root)
+    return index
+
+
+def test_an_ingest_withdraws_a_locked_document_without_its_text_leaving_the_database(
+    fresh, monkeypatch, index_database  # noqa: F811 - the fixture imported above
+):
+    index = held_before_the_lock(fresh, index_database)
+    try:
+        returned = returned_rows(monkeypatch)
+        after = product_index.ingest(index, fresh.manifest, [EARLY, JAN, JUL])
+        assert opened("protected") == [] and opened("control")
+        report = after["report"]["documents"]
+        assert [d["edition"] for d in report if d["action"] == "withdrawn_locked"] == [HELD]
+        assert returned, "the probe saw no row returned: it would be blind"
+        assert [r[:400] for r in returned if SENTINEL in r] == [], "locked text left the database"
+    finally:
+        index.close()
+
+
+def test_the_row_probe_sees_a_permitted_documents_text_when_it_is_read(
+    fresh, monkeypatch, index_database  # noqa: F811 - the fixture imported above
+):
+    import holdout  # noqa: PLC0415 - the module under test (absent before the lock)
+
+    index = held_before_the_lock(fresh, index_database)
+    try:
+        after = product_index.ingest(index, fresh.manifest, [EARLY, JAN, JUL])
+        returned = returned_rows(monkeypatch)
+        index.passages(after["report"]["revision"], permitted=holdout.lock().permits)
+        assert [r for r in returned if EARLY_TEXT in r], "the probe missed a permitted text"
+        assert [r for r in returned if SENTINEL in r] == []
+    finally:
+        index.close()
+
+
+def record_run(setup: SimpleNamespace, corpus: dict | None, claim: str) -> None:
+    """A public record and its local answer, as an earlier one-question run of the brief's question
+    over July left them; `corpus` is the record's account of what the run read (none if None)."""
+    question = change_brief.brief_question(["4700.00", "1368.00"], date.fromisoformat(JUL))
+    answer = {
+        "status": "partial",
+        "claims": [{"text": claim, "citations": [CITED]}],
+        "missing_evidence": [f"Offen: {claim}"],
+    }
+    run = {
+        "case": "D1",
+        "tag": "2026-11-20",
+        "editions": [JUL],
+        "question_sha256": hashlib.sha256(question.encode()).hexdigest(),
+    }
+    digest = hashlib.sha256(json.dumps(answer, sort_keys=True).encode()).hexdigest()
+    record = {
+        "run": run if corpus is None else {**run, "corpus": corpus},
+        "answer": {
+            "status": "partial",
+            "claims": 1,
+            "cited_passages": [CITED],
+            "missing_evidence_items": 1,
+            "answer_sha256": digest,
+        },
+        "status": {"execution": "answer"},
+    }
+    stem = "2026-11-20-question-D1"
+    (setup.tmp / "results").mkdir(exist_ok=True)
+    (setup.tmp / "results" / f"{stem}.json").write_text(json.dumps(record), encoding="utf-8")
+    (setup.tmp / "local" / stem).mkdir(parents=True, exist_ok=True)
+    (setup.tmp / "local" / stem / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
+
+
+def read_by(setup: SimpleNamespace, sha256: str) -> dict:
+    """A run's account of its corpus: the served manifest and one July commentary, by SHA-256."""
+    manifest = hashlib.sha256(setup.manifest.read_bytes()).hexdigest()
+    return {"manifest": {"sha256": manifest}, "documents": [{"edition": JUL, "sha256": sha256}]}
+
+
+def watch_answers(setup: SimpleNamespace) -> None:
+    """Watch the local answers too: an open of a recorded answer's text is seen (``answer``)."""
+    local = setup.tmp / "local"
+    forms = sorted({str(local), os.path.realpath(local)})
+    _WATCH["prefixes"] = (*_WATCH["prefixes"], *((form + os.sep, "answer") for form in forms))
+
+
+def recorded_answer(setup: SimpleNamespace, capsys) -> tuple[dict, str]:
+    """The recorded answer as the API's brief of January to July serves it, and everything the API
+    and the readable brief of the command line show."""
+    response = ask(setup, "brief", JAN, JUL)
+    assert response.status_code == 200, response.text
+    argv = ["--manifest", str(setup.manifest), "--from", JAN, "--to", JUL]
+    assert change_brief.main([*argv, "--position", "4700.00", "--position", "1368.00"]) == 0
+    printed = capsys.readouterr().out
+    (answer,) = response.json()["brief"]["recorded_answers"]  # its question and editions match
+    return answer, response.text + printed
+
+
+WITHHELD = {"text_verified": False, "claims": None, "missing_evidence": None, "cited_passages": []}
+
+
+def withheld(answer: dict, shown: str) -> dict:
+    """What a brief let out of a recorded answer: whether its local text was opened, the fields
+    that carry or withhold its text (with the reason), and whether its text or its cited passage
+    appears anywhere the API or the command line shows."""
+    return {
+        "opened": opened("answer"),
+        "answer": {k: answer.get(k) for k in (*WITHHELD, "provenance")},
+        "shown": {"text": RECORDED_MARK in shown, "cited": CITED in shown},
+    }
+
+
+def expected(provenance: str) -> dict:
+    """A recorded answer withheld unread, for `provenance` (locked or unverifiable)."""
+    return {
+        "opened": [],
+        "answer": {**WITHHELD, "provenance": provenance},
+        "shown": {"text": False, "cited": False},
+    }
+
+
+def test_a_recorded_answer_whose_run_read_a_protected_document_is_withheld_unread(mixed, capsys):
+    # the run's own record lists the test family's pinned document under July, a date the lock
+    # by edition alone permits
+    record_run(mixed, read_by(mixed, placeholder(HELD)), RECORDED_MARK)
+    watch_answers(mixed)
+    answer, shown = recorded_answer(mixed, capsys)
+    assert withheld(answer, shown) == expected("locked")
+    assert "Der Lauf las eine Quelle, die der eingefrorene Holdout sperrt." in shown
+
+
+@pytest.mark.parametrize(
+    "corpus",
+    [
+        pytest.param(None, id="no-corpus"),
+        pytest.param({"passages": 3}, id="no-documents"),
+        pytest.param({"documents": []}, id="an-empty-list"),
+        pytest.param({"documents": [{"edition": JUL, "page_count": 3}]}, id="without-a-sha256"),
+        pytest.param({"documents": [{"edition": JUL, "sha256": "0a1b"}]}, id="a-short-sha256"),
+    ],
+)
+def test_a_recorded_answer_whose_sources_cannot_be_checked_is_withheld_unread(
+    mixed, capsys, corpus
+):
+    record_run(mixed, corpus, RECORDED_MARK)
+    watch_answers(mixed)
+    answer, shown = recorded_answer(mixed, capsys)
+    assert withheld(answer, shown) == expected("unverifiable")
+    assert "ist im Protokoll nicht prüfbar" in shown
+
+
+def test_a_recorded_answer_whose_run_read_only_permitted_documents_is_replayed(mixed, capsys):
+    claim = "Die Auftragstaxe sinkt von 21.6 TP auf 16.6 TP."
+    record_run(mixed, read_by(mixed, mixed.documents[(JUL, "commentary_pdf")]["sha256"]), claim)
+    watch_answers(mixed)
+    answer, shown = recorded_answer(mixed, capsys)
+    assert opened("answer"), "no local answer seen opened: the probe would be blind"
+    replayed = (answer["text_verified"], answer["claims"][0]["text"], answer["cited_passages"])
+    assert replayed == (True, claim, [CITED])
+    assert answer.get("provenance", "permitted") == "permitted"
+    assert claim in shown and CITED in shown
+
+
+TWO_DATES = (  # the third line of a title page: the decision, then two effective dates
+    "9. Juni 2026 per 1. Juli 2026 und per 1. Oktober 2026 (AS 2026 336 vom 24. Juni 2026)"
+)
+
+
+def test_a_commentary_stating_two_effective_dates_is_still_served_and_replayed(fresh, capsys):
+    # July's own commentary, reissued with a title that states a second effective date, one the
+    # lock permits as well
+    body = json.loads(fresh.manifest.read_text(encoding="utf-8"))
+    pages = [[*JULY_COMMENTARY[0][:2], TWO_DATES], *JULY_COMMENTARY[1:]]
+    data = make_pdf(pages)
+    entry = _document(fresh.root, JUL, "commentary_pdf", "Kommentar zwei Daten.pdf", data)
+    july = next(e for e in body["editions"] if e["effective_date"] == JUL)
+    july["documents"] = [entry if d["kind"] == "commentary_pdf" else d for d in july["documents"]]
+    serve(fresh, body)
+    key = import_july(fresh)
+    answers = readers(fresh, key)
+    (listed,) = answers["list"].json()
+    sources = listed["summary"]["sources"]
+    (stated,) = [s["dates"] for s in sources if s["sha256"] == entry["sha256"]]
+    # what Lock.provenance reads: title_dates keeps one effective date, the title's first
+    assert stated == {"decided": "2026-06-09", "effective": JUL}
+    statuses = {name: answers[name].status_code for name in READERS}
+    assert statuses == dict.fromkeys(READERS, 200), answers["agent"].text
+    claim = "Die Auftragstaxe sinkt von 21.6 TP auf 16.6 TP."
+    record_run(fresh, read_by(fresh, entry["sha256"]), claim)  # a run's record states no dates
+    watch_answers(fresh)
+    answer, shown = recorded_answer(fresh, capsys)
+    assert (answer["provenance"], answer["text_verified"]) == ("permitted", True)
+    assert claim in shown

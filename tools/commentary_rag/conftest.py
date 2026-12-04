@@ -7,10 +7,55 @@ reach the network fails instead of connecting."""
 from __future__ import annotations
 
 import importlib.util
+import os
 import shutil
+import sys
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
+
+# The git-ignored local/ folder holds local run artifacts, not tests: collection never descends into it.
+collect_ignore = ["local"]
+
+# Those artifacts include derived copies of held-out material, so no test touches that folder
+# either: an audit hook refuses an open, a listing, a change of directory or a file operation
+# under it before the system call, and records the event, so that a test whose code caught the
+# refusal still fails.
+LOCAL = Path(__file__).resolve().parent / "local"
+_LOCAL = {str(LOCAL), os.path.realpath(LOCAL)}
+_REFUSED = frozenset(
+    {
+        "open",
+        "os.listdir",
+        "os.scandir",
+        "os.chdir",
+        "os.mkdir",
+        "os.remove",
+        "os.rename",
+        "os.rmdir",
+        "glob.glob",
+        "glob.glob/2",
+        "shutil.copytree",
+        "shutil.rmtree",
+    }
+)
+_reached: list[str] = []
+
+
+def _refuse_local(event: str, args: tuple) -> None:
+    """Refuse an operation under local/ (an audit hook: it runs before the system call)."""
+    if event not in _REFUSED:
+        return
+    for arg in args[:2]:
+        if isinstance(arg, str | bytes | os.PathLike):
+            path = os.path.realpath(os.fsdecode(arg))
+            if any(path == root or path.startswith(root + os.sep) for root in _LOCAL):
+                _reached.append(event)
+                raise PermissionError(f"the pilot's tests do not touch {LOCAL.name}/ ({event})")
+
+
+sys.addaudithook(_refuse_local)
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -38,3 +83,19 @@ def _block_network() -> Iterator[None]:
     pytest_socket.disable_socket(allow_unix_socket=True)
     yield
     pytest_socket.enable_socket()
+
+
+@pytest.fixture(autouse=True)
+def _local_untouched() -> Iterator[None]:
+    """Fail a test that reached into local/, also one whose code caught the refusal."""
+    start = len(_reached)
+    yield
+    reached = _reached[start:]
+    del _reached[start:]
+    assert not reached, f"the test reached into tools/commentary_rag/local/: {reached}"
+
+
+@pytest.fixture()
+def local_guard() -> list[str]:
+    """The operations under local/ the guard has refused (its own test reads and clears them)."""
+    return _reached
