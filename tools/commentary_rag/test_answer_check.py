@@ -66,14 +66,16 @@ REMOVED = {
 }
 
 
-def withheld(claims, positions, citations=(S25_5,)):
+def withheld(claims, positions, citations=(S25_5,), earlier=None):
     """(kind, index) of every withheld claim; each claim cites the given passages."""
     answer = {
         "status": "answered",
         "claims": [{"text": text, "citations": list(citations)} for text in claims],
         "missing_evidence": [],
     }
-    result = pe.verify(answer, positions, RECORDS, [S24_1, S25_5, S25_7], EXCERPTS)
+    result = pe.verify(
+        answer, positions, RECORDS, [S24_1, S25_5, S25_7], EXCERPTS, earlier=earlier
+    )
     return [(w["kind"], w["index"]) for w in result["withheld"]]
 
 
@@ -184,6 +186,50 @@ def test_a_designation_found_by_casefolding_keeps_its_place_in_the_text():
     ]
 
 
+def test_a_step_in_a_claim_that_names_no_position_is_still_checked():
+    # one selected position: an unnamed step can only be its own; with two, which one is open
+    claims = [
+        "Die Taxpunkte sinken von 21.6 TP auf 99.0 TP.",
+        "Die Taxpunkte sinken von 21.6 TP auf 16.6 TP.",
+    ]
+    assert withheld(claims, [AUFTRAGSTAXE]) == [("value", 0)]
+    assert withheld(
+        ["Die Taxpunkte steigen von 59.4 TP auf 64.4 TP."], [AUFTRAGSTAXE, SCREENING]
+    ) == [("uncheckable", 0)]
+
+
+def test_a_position_named_in_parentheses_is_not_the_subject_of_the_step():
+    aside = "Position 4700.00 (nicht zu verwechseln mit Position 1368.00) {} von {} TP auf {} TP."
+    claims = [
+        aside.format("steigt", "59.4", "64.4"),
+        aside.format("sinkt", "21.6", "16.6"),
+        "Die Positionen 4700.00 (Auftragstaxe) und 1368.00 ändern sich von 21.6 TP auf 16.6 TP "
+        "beziehungsweise von 59.4 TP auf 64.4 TP.",
+    ]
+    assert withheld(claims, [AUFTRAGSTAXE, SCREENING]) == [("value", 0)]
+
+
+def test_a_number_pair_without_tax_points_is_no_tax_point_step():
+    # the correction of a legal reference (6107.35) states no step; a pair stated as a fall does
+    assert withheld(["Position 6107.35: Berichtigung der SR-Nummer 11.11 → 811.11."], [MICROARRAY]) == []
+    assert withheld(["Position 4700.00 sinkt von 21.6 auf 19.0."], [AUFTRAGSTAXE]) == [("value", 0)]
+
+
+def test_a_step_stated_in_missing_evidence_is_checked_too():
+    answer = {
+        "status": "answered",
+        "claims": [],
+        "missing_evidence": [
+            "Es fehlt ein Beleg dafür, warum Position 4700.00 von 21.6 TP auf 99.0 TP gesunken ist.",
+            "Es fehlt ein Beleg dafür, warum Position 4700.00 von 21.6 TP auf 16.6 TP gesunken ist.",
+        ],
+    }
+    result = pe.verify(answer, [AUFTRAGSTAXE], RECORDS, [S24_1, S25_5, S25_7], EXCERPTS)
+    assert [(w["where"], w["index"], w["kind"]) for w in result["withheld"]] == [
+        ("missing_evidence", 0, "value")
+    ]
+
+
 @pytest.fixture
 def three(tmp_path, env, capsys, monkeypatch):  # noqa: F811 - the fixture imported above
     """4700.00 from the synthetic three-edition repository: 21.6 (January), 19.0 (April) and
@@ -204,6 +250,16 @@ def test_each_step_of_a_three_edition_brief_is_checked_against_its_own_edition(t
         "Die Senkung der Position 4700.00 von 19.0 TP auf 16.6 TP gilt ab 1. April 2026.",
     ]
     assert withheld(claims, [three], citations=()) == [("value", 3), ("validity_date", 5)]
+
+
+def test_each_date_of_a_three_edition_brief_belongs_to_its_own_step(three):
+    claims = [
+        "Position 4700.00 sinkt per 1. April 2026 von 21.6 TP auf 19.0 TP und per 1. Juli 2026 von "
+        "19.0 TP auf 16.6 TP.",
+        "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 19.0 TP und per 1. April 2026 von "
+        "19.0 TP auf 16.6 TP.",
+    ]
+    assert withheld(claims, [three], citations=()) == [("validity_date", 1)]
 
 
 # --- effective dates --------------------------------------------------------------------------
@@ -241,6 +297,46 @@ def test_decision_publication_and_edition_dates_are_not_effective_dates():
         "Die Senkung der Position 4700.00 gilt ab 3. März 2026.",
     ]
     assert withheld(claims, [position]) == [("validity_date", 3)]
+
+
+def test_a_step_an_earlier_edition_dates_is_not_dated_to_the_later_one():
+    # April's amendment lowers 4700.00 from 21.6 to 16.6 TP; July carries 16.6 TP unchanged
+    carried = {
+        **AUFTRAGSTAXE,
+        "valid_from": JUL,
+        "checks": [
+            {
+                "source": "official_amendment",
+                "edition": APR,
+                "status": "confirmed",
+                "expected": "21.6 -> 16.6",
+            }
+        ],
+    }
+    claims = [
+        "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. April 2026.",
+        "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Juli 2026.",
+    ]
+    assert withheld(claims, [carried]) == [("validity_date", 1)]
+
+
+def test_a_date_before_the_comparison_is_checked_unless_it_describes_the_old_state():
+    position = {**AUFTRAGSTAXE, "valid_from": JUL}
+    claims = [
+        "Die Senkung der Position 4700.00 gilt ab 1. Juli 2025.",
+        "Der seit 1. Juli 2025 geltende Tarif der Position 4700.00 sinkt per 1. Juli 2026 auf "
+        "16.6 TP.",
+    ]
+    assert withheld(claims, [position], earlier="2026-01-01") == [("validity_date", 0)]
+
+
+def test_mit_wirkung_vom_gives_an_effective_date():
+    position = {**AUFTRAGSTAXE, "valid_from": JUL}
+    claims = [
+        "Die Senkung der Position 4700.00 gilt mit Wirkung vom 1. März 2026.",
+        "Die Senkung der Position 4700.00 gilt mit Wirkung vom 1. Juli 2026.",
+    ]
+    assert withheld(claims, [position]) == [("validity_date", 0)]
 
 
 def test_a_date_the_brief_leaves_open_is_never_shown_as_checked():

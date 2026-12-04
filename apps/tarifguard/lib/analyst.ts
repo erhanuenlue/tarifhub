@@ -692,15 +692,25 @@ export function unrelatedCitationsText(check: { unrelated_citations?: string[] }
  * applies). */
 const NOT_CHECKABLE = new Set(["uncheckable", "validity_open"]);
 
+/** Withheld kinds that no evidence contradicts but that their citations do not carry: a date or a
+ * reason resting only on passages of other changes or not naming the position. */
+const UNSUPPORTED = new Set(["validity_citation", "reason"]);
+
 /** The headline of the check against the brief: how many statements were withheld, and why. */
 export function verificationText(v: Pick<AgentVerification, "status" | "withheld">): string {
   if (v.status === "consistent") return "Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen.";
   const open = v.withheld.filter((w) => NOT_CHECKABLE.has(w.kind)).length;
-  const contradicted = v.withheld.length - open;
+  const unsupported = v.withheld.filter((w) => UNSUPPORTED.has(w.kind)).length;
+  const contradicted = v.withheld.length - open - unsupported;
   const head = `Gegen den Brief geprüft: ${v.withheld.length} Aussage(n) zurückgehalten`;
-  if (!open) return `${head}, weil die verifizierten Belege ihnen widersprechen.`;
-  if (!contradicted) return `${head}, weil der Brief sie nicht prüfen kann.`;
-  return `${head}: ${contradicted} widersprechen den verifizierten Belegen, ${open} kann der Brief nicht prüfen.`;
+  const all: [number, string, string][] = [
+    [contradicted, "widersprechen den verifizierten Belegen", "weil die verifizierten Belege ihnen widersprechen"],
+    [unsupported, "belegen ihre Zitate nicht", "weil ihre Zitate sie nicht belegen"],
+    [open, "kann der Brief nicht prüfen", "weil der Brief sie nicht prüfen kann"],
+  ];
+  const parts = all.filter(([n]) => n > 0);
+  if (parts.length === 1) return `${head}, ${parts[0][2]}.`;
+  return `${head}: ${parts.map(([n, text]) => `${n} ${text}`).join(", ")}.`;
 }
 
 /** The statements of an answer that may be shown: every one the check did not withhold. */

@@ -11,6 +11,7 @@
 !tools/commentary_rag/results
 !tools/commentary_rag/phase4
 !tools/commentary_rag/split/split.json
+!tools/commentary_rag/split/freeze.json
 !data/manifests/bag-al.json
 !data/manifests/bag-al-start.json
 tools/commentary_rag/test_*.py

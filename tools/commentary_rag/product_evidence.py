@@ -100,6 +100,13 @@ STEPS = (
     re.compile(rf"von\s+({NUMBER})\s*(?:TP|Taxpunkten?)?\s+auf\s+({NUMBER})"),
     re.compile(rf"({NUMBER})\s*(?:TP\s*)?(?:→|->)\s*({NUMBER})"),
 )
+# what makes a pair of numbers a tax-point step: a TP unit or a word of a rise or fall in its
+# sentence part ("sinkt", "Erhöhung"); a corrected legal reference ("SR 11.11 → 811.11") is none
+_RISE_OR_FALL = r"sink|senk|sunken|steig|stieg|erhöh|reduz|reduk"
+TP_CONTEXT = re.compile(rf"\bTP\b|taxpunkt|{_RISE_OR_FALL}", re.IGNORECASE)
+# a word of a change ("Senkung", "geändert", "angepasst"): a sentence part without one that dates
+# something before the compared editions dates the state before the change
+CHANGE_WORD = re.compile(rf"{_RISE_OR_FALL}|änder|anpass|angepasst|berichtig", re.IGNORECASE)
 CODE = ev.CODE  # one position-number pattern for the reader, the brief and this check
 # where one statement of a step ends and the next begins: after a stated step at a comma (a
 # decimal comma has no space after it), "und" or "sowie"; always at a semicolon or a sentence end
@@ -227,14 +234,23 @@ def _paired_steps(
     step holds for each position of its group ("beide"); one position takes every step. A run
     whose group already took an earlier run (or that has none before it) takes the one selected
     position whose designation word its own words use, else that group, else the group named
-    right after it, else the one position the whole text names. Anything else leaves it open.
+    right after it, else the one position the whole text names (the one selected position when
+    the text names none). Anything else leaves it open. A group named inside parentheses ("4700.00
+    (nicht zu verwechseln mit 1368.00)") is an aside: it takes a run only when no other group can.
+    A pair of numbers is a step only where its sentence part speaks of tax points or of a rise or
+    fall (TP_CONTEXT).
     """
     hard = [m.end() for m in HARD_BOUNDARY.finditer(text)]
+    bounds = [0, *hard, len(text)]
+    context = [bool(TP_CONTEXT.search(text[a:b])) for a, b in zip(bounds, bounds[1:])]
 
     def part(at: int) -> int:
         return sum(1 for h in hard if h <= at)
 
-    groups: list[list] = []  # [start, end, positions, part]
+    def aside(at: int) -> bool:
+        return text.count("(", 0, at) > text.count(")", 0, at)
+
+    groups: list[list] = []  # [start, end, positions, part, aside]
     for start, end, p in _subjects(text, positions):
         last = groups[-1] if groups else None
         if last and last[3] == part(start) and JOINED.fullmatch(text[last[1] : max(start, last[1])]):
@@ -242,10 +258,12 @@ def _paired_steps(
             if all(q["bag_code"] != p["bag_code"] for q in last[2]):
                 last[2].append(p)
         else:
-            groups.append([start, end, [p], part(start)])
+            groups.append([start, end, [p], part(start), aside(start)])
     soft = [m.start() for m in STEP_BOUNDARY.finditer(text)]
     runs: list[list] = []  # [start, end, steps, part]
     for m in sorted((m for rule in STEPS for m in rule.finditer(text)), key=lambda m: m.start()):
+        if not context[part(m.start())]:
+            continue
         last = runs[-1] if runs else None
         if (
             last
@@ -257,11 +275,12 @@ def _paired_steps(
             last[2].append((m.group(1), m.group(2)))
         else:
             runs.append([m.start(), m.end(), [(m.group(1), m.group(2))], part(m.start())])
-    everyone = list({p["bag_code"]: p for g in groups for p in g[2]}.values())
+    everyone = list({p["bag_code"]: p for g in groups for p in g[2]}.values()) or list(positions)
     paired: list[tuple[tuple[str, str], Mapping]] = []
     left_open = False
     for n, (start, _, steps, where) in enumerate(runs):
         before = [g for g in groups if g[3] == where and g[1] <= start]
+        before = [g for g in before if not g[4]] or before
         after = [
             g
             for g in groups
@@ -269,6 +288,7 @@ def _paired_steps(
             and g[0] >= start
             and all(r[0] > g[0] for r in runs[n + 1 :] if r[3] == where)
         ]
+        after = [g for g in after if not g[4]] or after
         own = before and not any(r[0] >= before[-1][1] for r in runs[:n])
         if own:
             named = before[-1][2]
@@ -312,7 +332,8 @@ _EXPECTED_STEP = re.compile(rf"^\s*({NUMBER})\s*->\s*({NUMBER})\s*$")
 def _edition_steps(position: Mapping) -> list[tuple[str, str, str | None]]:
     """The position's tax-point steps with the edition that applies each: every edition's own
     step the brief compares with that edition's amendment (an edition between the two compared
-    ones included), and the whole change between them (from the later edition)."""
+    ones included), and the whole change between them (from the later edition, unless an amendment already
+    dates that very step)."""
     found = [
         (m[1], m[2], c.get("edition"))
         for c in position.get("checks") or []
@@ -321,7 +342,10 @@ def _edition_steps(position: Mapping) -> list[tuple[str, str, str | None]]:
     ]
     editions = _change_editions(position)
     last = position.get("valid_from") or (editions[-1] if editions else None)
-    return found + [(a, b, last) for a, b in _steps(position)]
+    dated = {(_decimal(a), _decimal(b)) for a, b, _ in found}
+    return found + [
+        (a, b, last) for a, b in _steps(position) if (_decimal(a), _decimal(b)) not in dated
+    ]
 
 
 def _change_editions(position: Mapping) -> list[str]:
@@ -898,11 +922,9 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
     withheld = []
     for where, index, text, citations in statements:
         named = [p for p in positions if names(text, p)]
-        if not named:
-            continue
         words = _words(text)
-        found = _denied(text, named, supplied, records, excerpts)
-        if found is None and where == "claims":
+        found = _denied(text, named, supplied, records, excerpts) if named else None
+        if found is None:  # a stated step is checked wherever it stands, named or not
             found = _step_check(text, positions, excerpts)
         if found is None and where == "claims" and citations:
             for p in named:
@@ -1023,10 +1045,10 @@ DATE = re.compile(
 )
 # a date the claim gives as the decision, publication or edition date, or as the end of a time
 # limit, is no effective date ("am 3. März 2026 beschlossen", "AS vom 20. März 2026", "Fassung vom
-# 1. Januar 2026", "bis 30. Juni 2028")
+# 1. Januar 2026", "bis 30. Juni 2028"); "mit Wirkung vom" is one
 _NOT_EFFECTIVE_BEFORE = re.compile(
     r"(?:\b(?:beschlossen|beschluss|publiziert|veröffentlicht|erlassen|verabschiedet)\w*"
-    r"|\bfassung|\bvom)\W+(?:\w+\W+){0,2}$|\bbis\W+(?:\w+\W+)?$",
+    r"|\bfassung|(?<!wirkung\s)(?<!inkrafttreten\s)\bvom)\W+(?:\w+\W+){0,2}$|\bbis\W+(?:\w+\W+)?$",
     re.IGNORECASE,
 )
 _NOT_EFFECTIVE_AFTER = re.compile(
@@ -1039,12 +1061,22 @@ _EFFECTIVE_BEFORE = re.compile(
     re.IGNORECASE,
 )
 _EFFECTIVE_AFTER = re.compile(r"^\W*(?:\w+\W+)?in\s+kraft", re.IGNORECASE)
+# a date that dates the state before the change ("der seit 1. Juli 2025 geltende Tarif", "der per
+# 1. Juli 2025 in Kraft getretene Tarif")
+_OLD_STATE_AFTER = re.compile(
+    r"^\W*(?:(?:geltend|gültig)e|(?:\w+\W+)?in\s+kraft\s+getreten)", re.IGNORECASE
+)
 
 
-def _effective_dates(text: str) -> list[tuple[int, int, int | None, str]]:
-    """The dates the text gives as effective dates: (year, month, day or None, as written)."""
+def _effective_dates(text: str) -> list[tuple[int, int, int | None, str, bool]]:
+    """The dates the text gives as effective dates: (year, month, day or None, as written, whether
+    it may date the state before the change: an attributive "geltende" or "in Kraft getretene", or
+    a sentence part that names no change)."""
+    hard = [0, *(m.end() for m in HARD_BOUNDARY.finditer(text)), len(text)]
     found = []
     for m in DATE.finditer(text):
+        at = max(h for h in hard if h <= m.start())
+        sentence = text[at : min(h for h in hard if h > m.start())]
         before, after = text[: m.start()], text[m.end() :]
         if _NOT_EFFECTIVE_BEFORE.search(before) or _NOT_EFFECTIVE_AFTER.match(after):
             continue
@@ -1058,13 +1090,27 @@ def _effective_dates(text: str) -> list[tuple[int, int, int | None, str]]:
             day = (int(m[7]), int(m[8]), int(m[9]))
         else:
             day = (int(m[11]), MONTHS.index(m[10].lower()) + 1, None)
-        found.append((*day, m[0]))
+        old = bool(_OLD_STATE_AFTER.match(after)) or not CHANGE_WORD.search(sentence)
+        found.append((*day, m[0], old))
     return found
 
 
 def _long_date(iso: str) -> str:
     year, month, day = (int(x) for x in iso.split("-"))
     return f"{day}. {MONTHS[month - 1].capitalize()} {year}"
+
+
+def _step_editions(position: Mapping, a: str, b: str) -> list[str]:
+    """The editions from which the brief applies the position's step a → b."""
+    stated = (_decimal(a), _decimal(b))
+    return sorted(
+        {e for x, y, e in _edition_steps(position) if e and stated == (_decimal(x), _decimal(y))}
+    )
+
+
+def _on(claimed: tuple, edition: str) -> bool:
+    year, month, day = (int(x) for x in edition.split("-"))
+    return claimed[:2] == (year, month) and claimed[2] in (None, day)
 
 
 def _date_check(
@@ -1075,24 +1121,32 @@ def _date_check(
 ) -> tuple[str, str] | None:
     """A claimed effective date that is not the date from which the brief's official edition
     applies the change of a named position, or any date where the brief names none (a removed
-    position). The date of a step the claim states is that step's edition; a date before the
-    earlier edition is about the state before the change and stands."""
+    position). The date of a step the claim states is that step's edition; as many dates as steps
+    pair in order. A date before the earlier edition stands where it may date the state before the
+    change ("der seit 1. Juli 2025 geltende Tarif"); where its sentence speaks of the change ("die
+    Senkung gilt ab 1. Juli 2025") it is checked."""
     start = tuple(int(x) for x in earlier.split("-")) if earlier else (0, 0, 0)
-    claimed = [c for c in _effective_dates(text) if (c[0], c[1], c[2] or 1) >= start]
+    claimed = [
+        c for c in _effective_dates(text) if not (c[4] and (c[0], c[1], c[2] or 1) < start)
+    ]
     if not claimed:
         return None
     paired, _ = _paired_steps(text, positions)
     for p in named:
         own = [(a, b) for (a, b), q in paired if q["bag_code"] == p["bag_code"]]
+        if len(own) > 1 and len(own) == len(claimed):
+            for (a, b), date in zip(own, claimed, strict=True):
+                editions = _step_editions(p, a, b)
+                if editions and not any(_on(date, e) for e in editions):
+                    return (
+                        "validity_date",
+                        f"Laut Brief gilt der Schritt {a} → {b} von {p['bag_code']} ab "
+                        + " bzw. ".join(_long_date(e) for e in editions)
+                        + f" (Stichtag der amtlichen Fassung); die Aussage nennt {date[3]}.",
+                    )
+            continue
         allowed = (
-            sorted(
-                {
-                    e
-                    for a, b in own
-                    for x, y, e in _edition_steps(p)
-                    if e and (_decimal(a), _decimal(b)) == (_decimal(x), _decimal(y))
-                }
-            )
+            sorted({e for a, b in own for e in _step_editions(p, a, b)})
             if own
             else _change_editions(p)
         )
@@ -1102,14 +1156,7 @@ def _date_check(
                 f"Der Brief nennt kein Datum, ab dem die Änderung von {p['bag_code']} gilt; das "
                 "Datum der Aussage ist nicht geprüft.",
             )
-        days = [tuple(int(x) for x in e.split("-")) for e in allowed]
-        wrong = [
-            label
-            for year, month, day, label in claimed
-            if not any(
-                (year, month) == d[:2] and day in (None, d[2]) for d in days
-            )
-        ]
+        wrong = [c[3] for c in claimed if not any(_on(c, e) for e in allowed)]
         if wrong:
             return (
                 "validity_date",

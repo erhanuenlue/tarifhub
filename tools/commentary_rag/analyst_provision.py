@@ -8,21 +8,25 @@ idempotent, so a second run on a provisioned volume downloads nothing:
    bag.admin.ch only, redirects refused, at most 64 MB) and kept only when its SHA-256 equals the
    manifest's. Only the manifest's documents are fetched: the BAG page is never crawled, so a file
    the manifest does not pin (the sealed 2027 pre-publication among them) never enters a volume.
-2. **Database.** The editions imported into a SQLite file by the ingestion's own manifest import
-   (the deterministic path: the API key is removed, so no AI step can run).
+   The documents of an edition the frozen holdout locks (holdout.py) are neither fetched nor
+   hashed nor opened; the record lists them as locked.
+2. **Database.** The permitted editions imported into a SQLite file by the ingestion's own
+   manifest import (the deterministic path: the API key is removed, so no AI step can run).
 3. **e5 model.** intfloat/multilingual-e5-large at a pinned revision into HF_HOME, only the files
    sentence-transformers loads; the cache's ``main`` points at that revision, so the API loads it
    offline by name.
 4. **Record.** A JSON record of what was provisioned (hashes, revision, counts, seconds).
 
 The database step imports the editions of the start manifest (``--start-manifest``,
-TARIFHUB_ANALYST_START_MANIFEST; the full manifest when unset): the standalone installation starts
-with the first edition only (``data/manifests/bag-al-start.json``) and the later one is imported
-from the browser (edition_import.py, ADR-035), whose job calls ``--import-only`` with the full
-manifest and, as ``--edition``, the editions the frozen holdout permits. An ``--import-only`` run
-reads only editions the frozen holdout permits (holdout.py): those named with ``--edition`` (a
-locked one refuses the run), or every permitted edition of the manifest when none is named. The
-originals of every edition are fetched here, so the API never needs the network.
+TARIFHUB_ANALYST_START_MANIFEST; the full manifest when unset) that the frozen holdout permits; a
+start manifest whose every edition is locked fails the run before any document is read, instead of
+falling back to the whole manifest. The standalone installation starts with the first edition only
+(``data/manifests/bag-al-start.json``) and the later one is imported from the browser
+(edition_import.py, ADR-035), whose job calls ``--import-only`` with the full manifest and, as
+``--edition``, the editions the frozen holdout permits. An ``--import-only`` run reads only
+editions the frozen holdout permits (holdout.py): those named with ``--edition`` (a locked one
+refuses the run), or every permitted edition of the manifest when none is named. The originals of
+every permitted edition are fetched here, so the API never needs the network.
 When TARIFHUB_ANALYST_PG_PASSWORD_FILE is set, a random password for the installation's PostgreSQL
 is written there once (the database and the API read it from that file; it is never printed).
 
@@ -123,17 +127,35 @@ def download(url: str, target: Path, sha256: str) -> int:
 
 
 def originals(manifest: Path, *, offline: bool) -> list[dict]:
-    """Step 1: every manifest document (each edition's and the supporting ones, such as the
-    handbook) present with its pinned SHA-256."""
+    """Step 1: every manifest document (each permitted edition's and the supporting ones, such as
+    the handbook) present with its pinned SHA-256. The frozen holdout (holdout.py) is read before
+    the manifest: a document of an edition it locks is neither fetched nor hashed nor opened, only
+    listed as locked from its manifest entry."""
+    split_lock = holdout.lock()
     parsed, root = manifest_io._load(manifest)
     listed = [
-        (e.effective_date.isoformat(), d) for e in parsed.editions for d in e.documents
+        (e.effective_date.isoformat(), d, split_lock.reason(e.effective_date.isoformat()))
+        for e in parsed.editions
+        for d in e.documents
     ]
-    listed += [
-        ("supporting", d) for d in getattr(parsed, "supporting_documents", None) or ()
+    listed += [  # undated: no edition the holdout could lock
+        ("supporting", d, None)
+        for d in getattr(parsed, "supporting_documents", None) or ()
     ]
     done = []
-    for edition, document in listed:
+    for edition, document, locked in listed:
+        if locked is not None:
+            done.append(
+                {
+                    "edition": edition,
+                    "kind": document.kind,
+                    "path": document.path,
+                    "sha256": document.sha256,
+                    "bytes": None,
+                    "action": "locked",
+                }
+            )
+            continue
         path = root / document.path
         action = "present"
         if not (path.is_file() and _sha256(path) == document.sha256):
@@ -161,9 +183,10 @@ def originals(manifest: Path, *, offline: bool) -> list[dict]:
 
 
 def _import_editions(manifest: Path, named: list[date] | None) -> list[date]:
-    """The editions an --import-only run reads: those named with --edition (every edition the
-    manifest lists when none is), less those the frozen holdout locks (holdout.py). A named
-    edition the lock covers refuses the run before anything is read."""
+    """The editions a run imports: those named with --edition (every edition the manifest lists
+    when none is), less those the frozen holdout locks (holdout.py). A named edition the lock
+    covers refuses the run before anything is read, and so does a manifest whose every edition
+    is locked: an empty selection never falls back to the whole manifest."""
     split_lock = holdout.lock()
     if named:
         locked = [why for d in named if (why := split_lock.why(d.isoformat())) is not None]
@@ -171,11 +194,16 @@ def _import_editions(manifest: Path, named: list[date] | None) -> list[date]:
             raise ProvisionError("; ".join(locked))
         return named
     parsed, _ = manifest_io._load(manifest)
-    return [
+    permitted = [
         e.effective_date
         for e in parsed.editions
         if split_lock.reason(e.effective_date.isoformat()) is None
     ]
+    if not permitted:
+        raise ProvisionError(
+            f"{manifest.name}: the frozen holdout locks every edition it lists; nothing is imported"
+        )
+    return permitted
 
 
 def database(manifest: Path, editions: list[date] | None = None) -> list[dict]:
@@ -319,12 +347,20 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(summary, ensure_ascii=False, default=str))
         return EXIT_OK
     password = os.environ.get("TARIFHUB_ANALYST_PG_PASSWORD_FILE")
+    start = args.start_manifest or args.manifest
     try:
         secret = database_password(Path(password)) if password else "not configured"
+        editions = _import_editions(start, None)  # the holdout, before any document is read
         files = originals(args.manifest, offline=args.offline)
         model = e5_model(offline=args.offline)
-        imported = database(args.start_manifest or args.manifest)
-    except (ProvisionError, manifest_io.ManifestError, OSError, ValueError) as exc:
+        imported = database(start, editions)
+    except (
+        ProvisionError,
+        holdout.HoldoutError,
+        manifest_io.ManifestError,
+        OSError,
+        ValueError,
+    ) as exc:
         print(f"provisioning failed: {exc}", file=sys.stderr)
         return EXIT_FAILED
     record = {
@@ -332,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
         "offline": args.offline,
         "manifest": str(args.manifest),
         "manifest_sha256": _sha256(args.manifest),
-        "start_manifest": str(args.start_manifest or args.manifest),
+        "start_manifest": str(start),
         "database_password": secret,
         "originals": files,
         "downloaded": sum(1 for f in files if f["action"] == "downloaded"),

@@ -59,4 +59,19 @@ describe("an effective date in the agent's answer", () => {
       "Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen.",
     );
   });
+
+  it("counts statements their citations do not support apart from contradicted ones", () => {
+    const w = (kind: string) => ({ where: "claims" as const, index: 0, text: "", positions: [], kind, reason: "" });
+    expect(verificationText({ status: "contradicted", withheld: [w("validity_citation")] })).toBe(
+      "Gegen den Brief geprüft: 1 Aussage(n) zurückgehalten, weil ihre Zitate sie nicht belegen.",
+    );
+    expect(verificationText({ status: "contradicted", withheld: [w("reason")] })).toBe(
+      "Gegen den Brief geprüft: 1 Aussage(n) zurückgehalten, weil ihre Zitate sie nicht belegen.",
+    );
+    expect(
+      verificationText({ status: "contradicted", withheld: [w("validity_date"), w("validity_citation"), w("uncheckable")] }),
+    ).toBe(
+      "Gegen den Brief geprüft: 3 Aussage(n) zurückgehalten: 1 widersprechen den verifizierten Belegen, 1 belegen ihre Zitate nicht, 1 kann der Brief nicht prüfen.",
+    );
+  });
 });

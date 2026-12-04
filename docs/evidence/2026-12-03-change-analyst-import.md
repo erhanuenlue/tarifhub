@@ -221,7 +221,12 @@ manifest of allowed editions, an edition holding a synthetic test family and a s
 documents carry a sentinel word; an audit hook records every open of a protected file in the API process and
 in the import's child, with the July folder watched as its positive control; the stand-in embedder, the
 stand-in model, the run records, the store and the database are searched for the sentinel. The real split
-was read only through `holdout.lock()`, as metadata.
+was read only through `holdout.lock()`, as metadata. In the second round (below) the lock also checks the
+split's bytes against the SHA-256 that `split/freeze.json` pins (a split emptied of its test families would
+otherwise lock nothing), provisioning neither fetches nor hashes a locked edition's documents and imports only
+permitted editions, and the product index withdraws a locked edition's document it still holds without
+opening it (9 further regressions, red on the first candidate; the analyst image now carries
+`split/freeze.json` beside the split).
 
 **Tax-point steps.** A run of stated steps now belongs to the group of positions named last before it: in
 order when the group has as many positions as the run has steps ("4700.00 und 1368.00 ... beziehungsweise
@@ -231,27 +236,42 @@ off); a position the brief does not cover never exempts a selected one; an added
 step to or from an absent value (the check raised an error on 1779.00 before); a true denial of 6107.35's tax
 points beside a true step of 4700.00 stays; a step whose position the wording leaves open is withheld as not
 checkable; across three editions each edition's own step counts (the April and the July step of the
-synthetic three-edition brief). Positive controls that stay shown: the correctly paired two-position sentence,
+synthetic three-edition brief). A pair of numbers is a step only where its sentence speaks of tax points or of
+a rise or fall (a corrected legal reference "SR 11.11 → 811.11" is none); a position named in parentheses
+does not take the step of the sentence's subject; a step in a statement that names no position is checked
+against the one selected position (with several it is not checkable); steps stated under missing evidence
+are checked as well. Positive controls that stay shown: the correctly paired two-position sentence,
 its "beziehungsweise" form, and the shapes of correct answers the agent gave on 2 December (a heading naming
 both positions, an unselected pair before the step, one clause per position).
 
 **Effective dates.** A date the claim gives as the date from which the change applies ("gilt ab", "tritt per
-... in Kraft", "seit", "zum") must be the date from which the brief's official edition applies that change
-(the edition of the stated step, else the later edition); decision, publication and edition dates, the end
-of a time limit and dates before the earlier compared edition are not read as its date. In the January to
+... in Kraft", "mit Wirkung vom", "seit", "zum") must be the date from which the brief's official edition
+applies that change (the edition of the stated step, else the later edition; as many dates as steps pair in
+order); decision, publication and edition dates and the end of a time limit are not read as its date, and a
+date before the earlier compared edition is checked only where its sentence speaks of the change ("die
+Senkung gilt ab 1. Juli 2025"), not where it dates the state before it ("der seit 1. Juli 2025 geltende
+Tarif"). In the January to
 July comparison a claim dating 4700.00's change to 1 January is withheld though its citation names the
 position; 1 July 2026 with a passage of that change stays; 1 July 2026 resting only on another change's
 passage is withheld as before. Where the brief names no such date (a removed position) the date is withheld
-as not checkable, and the console's headline counts such statements apart from those the evidence
-contradicts. The browser test runs on a synthetic answer whose verification is the service's own
+as not checkable, and the console's headline counts such statements, and those whose citations do not
+support them, apart from those the evidence contradicts. The browser test runs on a synthetic answer whose verification is the service's own
 (`tests/fixtures/analyst-dates.json`, rebuilt and compared by `test_answer_check.py`).
 
 **Regression on saved answers.** The 25 saved agent answers of 2 and 3 December, replayed offline through
 the check before and after the batch (the position items completed from the console fixture): no
 difference. Intermediate versions of the new rules withheld correct answers (a heading naming both positions;
-"der seit 1. Juli 2025 geltende Tarif"); the final rules keep them.
+"der seit 1. Juli 2025 geltende Tarif"; five answers dating the earlier tariff of 1368.00, "der per 1. Juli
+2025 in Kraft getretene Tarif von 59.4 TP"); the final rules keep them.
 
-**Tests (JUnit).** Commentary pilot 1548 passed, 0 failed, 0 skipped; ingestion 346, 0 failed, 4 skipped
-(Postgres legs without a disposable database, one Linux-only test); console Vitest 80 passed, Playwright 9
+**Second round, 4 December.** The independent review of the batch's first candidate found further gaps in
+the same three areas; each was reproduced by a regression that failed on that candidate and then passed:
+the pairing and date cases above that name the review's examples (a parenthetical position, a legal
+reference, a step without a position, a step under missing evidence, one date per step, a step dated by an
+earlier amendment, "mit Wirkung vom", a reduction dated before the window), the console's third headline
+category, and the holdout gaps listed with the reserved material above.
+
+**Tests (JUnit).** Commentary pilot 1567 passed, 0 failed, 0 skipped; ingestion 346, 0 failed, 4 skipped
+(Postgres legs without a disposable database, one Linux-only test); console Vitest 81 passed, Playwright 9
 passed and 1 skipped (the screenshot capture). The measurements of Z4 and Z5 and every earlier measurement on
 this page are unchanged.

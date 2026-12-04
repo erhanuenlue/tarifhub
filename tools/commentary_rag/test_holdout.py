@@ -6,9 +6,10 @@ A synthetic repository serves a mixed manifest: three allowed editions (an earli
 January and July 2026 fixture editions of test_change_brief), one edition that holds the only test
 family of a synthetic split, and one sealed 2027 edition. Every document of the two protected
 editions carries the sentinel word and names the positions and search words the requests use;
-nothing else carries the sentinel. The synthetic split (split.json's schema, synthetic family IDs)
-replaces the frozen one in each test; its protected date is no BAG edition date, so a test that
-missed the replacement fails instead of passing.
+nothing else carries the sentinel. The synthetic split (split.json's schema, synthetic family IDs,
+pinned by a synthetic freeze record as split/freeze.json pins the frozen one) replaces the frozen
+one in each test; its protected date is no BAG edition date, so a test that missed the replacement
+fails instead of passing.
 
 What would count as an exposure is observed, not inferred:
 
@@ -303,10 +304,23 @@ def point_split(monkeypatch, path: Path) -> None:
         monkeypatch.setattr(product_index, "SPLIT", path)
 
 
+def pin(split: Path) -> Path:
+    """A synthetic freeze record beside `split`, as split/freeze.json pins the frozen split: the
+    SHA-256 of the split's bytes under files."split.json". Returns the record's path."""
+    record = split.with_name("freeze.json")
+    digest = hashlib.sha256(split.read_bytes()).hexdigest()
+    body = {"split": "tarifhub-shared-split", "version": 1, "files": {"split.json": digest}}
+    record.write_text(json.dumps(body), encoding="utf-8")
+    return record
+
+
 def use_split(monkeypatch, folder: Path, *test_editions: str) -> Path:
-    """Write the synthetic split with test families in `test_editions` and put it in force."""
-    path = folder / ("split-" + "-".join(test_editions) + ".json")
+    """Write the synthetic split with test families in `test_editions`, in a folder of its own
+    with the freeze record that pins it, and put it in force."""
+    path = folder / ("split-" + "-".join(test_editions)) / "split.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(split_json(*test_editions)), encoding="utf-8")
+    pin(path)
     point_split(monkeypatch, path)
     return path
 
@@ -584,6 +598,7 @@ def test_an_unreadable_foreign_or_undated_split_is_refused_not_read_as_no_lock(
         path = tmp_path / name
         if body is not None:
             path.write_text(json.dumps(body), encoding="utf-8")
+            pin(path)  # pinned: the refusal comes from what the split holds
         monkeypatch.setattr(holdout, "SPLIT", path)
         with pytest.raises(holdout.HoldoutError):
             holdout.lock()
@@ -596,12 +611,76 @@ def test_a_test_section_of_a_suffixed_source_locks_its_edition_date(tmp_path, mo
     body["families"][0]["sections"] = [f"{HELD}-dringlich|2.1 Synthetische Testfamilie"]
     path = tmp_path / "suffixed.json"
     path.write_text(json.dumps(body), encoding="utf-8")
+    pin(path)
     monkeypatch.setattr(holdout, "SPLIT", path)
     assert holdout.lock().reason(HELD) == "test"
 
 
-def test_without_a_readable_split_no_document_is_opened(mixed, monkeypatch, tmp_path):
-    point_split(monkeypatch, tmp_path / "no-split.json")
+def test_a_split_that_differs_from_its_freeze_record_is_refused_not_read_as_no_lock(
+    tmp_path, monkeypatch
+):
+    import holdout  # noqa: PLC0415 - the module under test
+
+    path = use_split(monkeypatch, tmp_path, HELD)
+    assert holdout.lock().reason(HELD) == "test"  # as pinned: in force
+    gutted = {"split": "tarifhub-shared-split", "version": 1, "families": []}
+    unsealed = {k: v for k, v in split_json(HELD).items() if k != "reserved"}
+    for body in (gutted, unsealed):  # each would lock less, under the pin of the split before
+        path.write_text(json.dumps(body), encoding="utf-8")
+        with pytest.raises(holdout.HoldoutError, match="freeze.json"):
+            holdout.lock()
+
+
+def test_a_missing_or_unreadable_freeze_record_is_refused(tmp_path, monkeypatch):
+    import holdout  # noqa: PLC0415 - the module under test
+
+    path = use_split(monkeypatch, tmp_path, HELD)
+    record = path.with_name("freeze.json")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    cases = (
+        None,  # no freeze record beside the split
+        b"{",  # not JSON
+        json.dumps({"split": "tarifhub-shared-split", "version": 1}).encode(),  # no files
+        json.dumps({"files": {"freeze_split.py": digest}}).encode(),  # no pin of the split
+        json.dumps({"files": [digest]}).encode(),  # files in another form
+        b"[" * 100_000,  # nested too deeply to parse
+    )
+    for content in cases:
+        record.unlink(missing_ok=True)
+        if content is not None:
+            record.write_bytes(content)
+        with pytest.raises(holdout.HoldoutError):
+            holdout.lock()
+
+
+def test_an_explicit_freeze_record_pins_the_split_wherever_it_lies(tmp_path):
+    import holdout  # noqa: PLC0415 - the module under test
+
+    split = tmp_path / "elsewhere" / "split.json"
+    split.parent.mkdir()
+    split.write_text(json.dumps(split_json(HELD)), encoding="utf-8")
+    record = pin(split).rename(tmp_path / "record.json")  # not beside the split
+    assert holdout.lock(split=split, freeze=record).reason(HELD) == "test"
+    with pytest.raises(holdout.HoldoutError):
+        holdout.lock(split=split)  # no freeze record beside it
+
+
+def test_the_frozen_split_matches_its_freeze_record():
+    import holdout  # noqa: PLC0415 - the module under test
+
+    # the repository's split and split/freeze.json, read through the lock alone; only the
+    # length of its hash is compared, so a failure shows no family, section or key
+    digest = holdout.lock().split_sha256
+    assert len(digest) == 64
+
+
+@pytest.mark.parametrize("split", ["missing", "unpinned"])
+def test_without_a_readable_split_no_document_is_opened(mixed, monkeypatch, tmp_path, split):
+    if split == "missing":
+        point_split(monkeypatch, tmp_path / "no-split.json")
+    else:  # emptied of its families and its sealed slot, under the pin of the split before
+        gutted = {"split": "tarifhub-shared-split", "version": 1, "families": []}
+        mixed.split.write_text(json.dumps(gutted), encoding="utf-8")
     july = mixed.documents[(JUL, "commentary_pdf")]["sha256"]
     answers = [
         ask(mixed, "brief", JAN, JUL),
@@ -755,6 +834,51 @@ def test_a_comparison_stored_over_a_protected_edition_is_not_served(mixed):
 
 
 # --------------------------------------------------------------------------- #
+# The product index
+# --------------------------------------------------------------------------- #
+
+
+def test_the_product_index_withdraws_a_locked_editions_document_it_held_unread(fresh):
+    # the state of an index filled before the lock: it holds both protected commentaries
+    disarm()
+    e5 = RecordingE5()
+    index = product_index.open_index(f"sqlite:///{fresh.tmp / 'index.db'}", e5)
+    try:
+        listed = pi.sources_from_manifest(fresh.manifest)
+        before = index.ingest(
+            [s for s in listed if s.edition in (EARLY, HELD, SEALED)],
+            exclusions=pi.ExclusionList(version=1, status="frozen"),
+            note="filled before the lock",
+        )
+        assert {d.edition for d in index.coverage().documents} == {EARLY, HELD, SEALED}
+        arm(fresh.root)
+        embedded = len(e5.texts)
+        after = product_index.ingest(index, fresh.manifest, [EARLY, JAN, JUL])
+        assert opened("protected") == [], "the ingest opened a protected document"
+        assert opened("control"), "no July document seen opened: the detector would be blind"
+        report = after["report"]
+        withdrawn = {
+            d["edition"]: d["reason"]
+            for d in report["documents"]
+            if d["action"] == "withdrawn_locked"
+        }
+        assert withdrawn.get(SEALED) == "sealed"  # by its effective date
+        assert withdrawn.get(HELD) == "test", "the test family's commentary stayed in the index"
+        assert (report["published"], report["revision"]) == (True, before.revision + 1)
+        assert {d["edition"] for d in after["coverage"]["documents"]} == {EARLY, JAN, JUL}
+        assert [p["locator"] for p in index.passages() if SENTINEL in p["text"]] == []
+        assert [t for _, t in e5.texts[embedded:] if SENTINEL in t] == []
+        again = product_index.ingest(index, fresh.manifest, [EARLY, JAN, JUL])
+        assert (again["report"]["published"], again["report"]["revision"]) == (
+            False,
+            report["revision"],
+        )
+        assert opened("protected") == []
+    finally:
+        index.close()
+
+
+# --------------------------------------------------------------------------- #
 # The edition import (and the agent over the comparison it persists)
 # --------------------------------------------------------------------------- #
 
@@ -904,6 +1028,101 @@ def test_a_manual_import_only_run_of_a_locked_edition_is_refused(fresh, capsys):
         EARLY,
         JAN,
     ]
+
+
+# --------------------------------------------------------------------------- #
+# Provisioning a standalone installation
+# --------------------------------------------------------------------------- #
+
+
+def stand_in_provisioning(setup: SimpleNamespace, monkeypatch) -> Path:
+    """A standalone provisioning over the mixed manifest into a fresh tariff database, the e5 step
+    stood in (no model cache); returns that database's file, not created yet."""
+    database = setup.tmp / "provisioned.db"
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{database}")
+    for name in ("TARIFHUB_ANALYST_START_MANIFEST", "TARIFHUB_ANALYST_PG_PASSWORD_FILE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(
+        analyst_provision, "e5_model", lambda *, offline: {"model": "stand-in", "downloaded": 0}
+    )
+    return database
+
+
+def test_provisioning_reads_and_imports_only_the_permitted_editions(fresh, monkeypatch, capsys):
+    database = stand_in_provisioning(fresh, monkeypatch)
+    record = fresh.tmp / "provision.json"
+    argv = ["--offline", "--manifest", str(fresh.manifest), "--record", str(record)]
+    code = analyst_provision.main(argv)
+    printed = capsys.readouterr()
+    assert opened("protected") == [], "provisioning hashed a locked edition's document"
+    assert opened("control"), "no July document seen opened: the detector would be blind"
+    assert opened("hook-error") == []
+    assert code == analyst_provision.EXIT_OK, printed.err
+    assert sorted(edition_import.stored_editions(f"sqlite:///{database}")) == [EARLY, JAN, JUL]
+    originals = json.loads(record.read_text(encoding="utf-8"))["originals"]
+    assert {(o["edition"], o["action"]) for o in originals} == {
+        (EARLY, "present"),
+        (HELD, "locked"),
+        (JAN, "present"),
+        (JUL, "present"),
+        (SEALED, "locked"),
+    }
+    assert SENTINEL not in printed.out + printed.err + record.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("offline", [False, True], ids=["online", "offline"])
+def test_provisioning_never_fetches_a_locked_editions_document(fresh, monkeypatch, offline):
+    protected = sorted(key for key in fresh.documents if key[0] in (HELD, SEALED))
+    for key in protected:  # absent: an unlocked step would fetch them, or fail when offline
+        (fresh.root / fresh.documents[key]["path"]).unlink()
+    fetched: list[str] = []
+
+    def download(url: str, target: Path, sha256: str) -> int:
+        fetched.append(url)
+        raise analyst_provision.ProvisionError(f"stand-in: {url} would be fetched")
+
+    monkeypatch.setattr(analyst_provision, "download", download)
+    try:
+        done = analyst_provision.originals(fresh.manifest, offline=offline)
+    except analyst_provision.ProvisionError as exc:
+        done = exc
+    assert opened("protected") == []
+    assert fetched == [], "a locked edition's document was fetched"
+    assert not isinstance(done, Exception), done
+    assert sorted((o["edition"], o["kind"]) for o in done if o["action"] == "locked") == protected
+    assert {o["action"] for o in done if o["edition"] not in (HELD, SEALED)} == {"present"}
+
+
+def test_provisioning_still_checks_an_undated_supporting_document(fresh):
+    # undated: no edition the holdout could lock (as a string, "supporting" sorts above 2027)
+    data = make_pdf([["Handbuch zur Analysenliste", "Synthetische Ausgabe"]])
+    handbook = _document(fresh.root, "supporting", "handbook_pdf", "Handbuch.pdf", data)
+    body = json.loads(fresh.manifest.read_text(encoding="utf-8"))
+    fresh.manifest.write_text(
+        json.dumps({**body, "supporting_documents": [handbook]}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    done = analyst_provision.originals(fresh.manifest, offline=True)
+    supporting = [(o["kind"], o["action"]) for o in done if o["edition"] == "supporting"]
+    assert supporting == [("handbook_pdf", "present")]
+
+
+def test_a_start_manifest_of_locked_editions_only_fails_and_imports_nothing(
+    fresh, monkeypatch, capsys
+):
+    database = stand_in_provisioning(fresh, monkeypatch)
+    body = json.loads(fresh.manifest.read_text(encoding="utf-8"))
+    body["editions"] = [e for e in body["editions"] if e["effective_date"] in (HELD, SEALED)]
+    start = fresh.manifest.with_name("locked-start.json")
+    start.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+    record = fresh.tmp / "provision.json"
+    argv = ["--offline", "--manifest", str(fresh.manifest), "--start-manifest", str(start)]
+    code = analyst_provision.main([*argv, "--record", str(record)])
+    printed = capsys.readouterr()
+    assert opened("protected") == [], "a locked edition's document was read"
+    assert code == analyst_provision.EXIT_FAILED, printed.out
+    assert start.name in printed.err and SENTINEL not in printed.err
+    assert not database.exists() and not record.exists()  # nothing imported, nothing recorded
 
 
 def test_an_import_job_of_a_locked_edition_is_not_served(mixed):

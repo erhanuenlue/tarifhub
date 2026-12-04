@@ -253,7 +253,7 @@ test("4700.00: a claimed effective date is checked against the brief's edition (
   await page.getByTestId("agent-start").click();
   await expect(page.getByTestId("agent-run-id")).toHaveText("Lauf synthetisch-4700.00");
   await expect(page.getByTestId("agent-verification")).toContainText(
-    "Gegen den Brief geprüft: 2 Aussage(n) zurückgehalten, weil die verifizierten Belege ihnen widersprechen.",
+    "Gegen den Brief geprüft: 2 Aussage(n) zurückgehalten: 1 widersprechen den verifizierten Belegen, 1 belegen ihre Zitate nicht.",
   );
   const withheld = page.getByTestId("agent-withheld").getByRole("listitem");
   await expect(withheld).toHaveCount(2);

@@ -8,9 +8,11 @@ that holds a test family, or that the sealed slot covers, is locked as a whole, 
 checked before any of its documents is opened, hashed or parsed.
 
 The lock is read from the split each time it is needed and fails closed: a missing, unreadable or
-foreign split, or a test key without an edition date, raises HoldoutError instead of locking
-nothing. The evaluation tools (run_eval, the Z3 and Z4 runners, training_inventory) read test
-material by design and do not use this module.
+foreign split, a split whose bytes differ from the SHA-256 its freeze record pins
+(split/freeze.json, written when the split was frozen), a missing or unreadable freeze record, or a
+test key without an edition date, raises HoldoutError instead of locking nothing. The evaluation
+tools (run_eval, the Z3 and Z4 runners, training_inventory) read test material by design and do
+not use this module.
 """
 
 from __future__ import annotations
@@ -24,6 +26,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SPLIT = HERE / "split" / "split.json"
+FREEZE_RECORD = "freeze.json"  # beside the split: it pins the split's SHA-256
+PINNED_AS = "split.json"  # the split's name among the freeze record's files
 SEALED_FROM = "2027-01-01"  # the reserved slot sealed-2027
 _DATED = re.compile(r"\d{4}-\d{2}-\d{2}")  # a key's edition part starts with its ISO date
 
@@ -71,15 +75,31 @@ class Lock:
         return next((why for e in sorted(span) if (why := self.why(e)) is not None), None)
 
 
-def lock(split: Path | None = None) -> Lock:
-    """The lock the split at ``split`` (SPLIT unless given) implies, read now. HoldoutError when
-    the file cannot be read, is not a tarifhub-shared-split of version 1, or holds a test section
-    or page key whose edition part does not start with an ISO date."""
+def lock(split: Path | None = None, freeze: Path | None = None) -> Lock:
+    """The lock the split at ``split`` (SPLIT unless given) implies, read now.
+
+    The split's bytes are checked first against the SHA-256 its freeze record pins (``freeze``,
+    by default freeze.json beside the split; key files."split.json"): a split emptied of its
+    families or its reserved slot would otherwise lock nothing. HoldoutError when the split or the
+    freeze record cannot be read, the record pins no split or other bytes, the split is not a
+    tarifhub-shared-split of version 1, or it holds a test section or page key whose edition part
+    does not start with an ISO date."""
     path = Path(SPLIT if split is None else split)
+    record = path.with_name(FREEZE_RECORD) if freeze is None else Path(freeze)
     try:
         data = path.read_bytes()
+    except OSError as exc:
+        raise HoldoutError(f"split {path.name}: {type(exc).__name__}") from None
+    try:
+        pinned = json.loads(record.read_bytes())["files"][PINNED_AS]
+    except (OSError, ValueError, LookupError, TypeError, RecursionError) as exc:
+        raise HoldoutError(f"freeze record {record.name}: {type(exc).__name__}") from None
+    digest = hashlib.sha256(data).hexdigest()
+    if pinned != digest:
+        raise HoldoutError(f"split {path.name}: not the bytes that {record.name} pins")
+    try:
         body = json.loads(data)
-    except (OSError, ValueError) as exc:
+    except ValueError as exc:
         raise HoldoutError(f"split {path.name}: {type(exc).__name__}") from None
     if not isinstance(body, dict) or (body.get("split"), body.get("version")) != (
         "tarifhub-shared-split",
@@ -99,5 +119,5 @@ def lock(split: Path | None = None) -> Lock:
     return Lock(
         test_editions=frozenset(parts) | {p[:10] for p in parts},
         sealed_from=SEALED_FROM if sealed else None,
-        split_sha256=hashlib.sha256(data).hexdigest(),
+        split_sha256=digest,
     )

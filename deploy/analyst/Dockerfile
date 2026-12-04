@@ -38,8 +38,9 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-editable --extra ai --extra trace --project /app/services/ingestion
 
-# The pilot's modules and public records (results/, split/split.json), the manifest the installation
-# serves and its start manifest (the first edition only: the later one is imported from the browser).
+# The pilot's modules and public records (results/, split/split.json and split/freeze.json, whose
+# pin holdout.py checks before it reads the split), the manifest the installation serves and its
+# start manifest (the first edition only: the later one is imported from the browser).
 COPY tools/commentary_rag /app/tools/commentary_rag
 COPY data/manifests/bag-al.json data/manifests/bag-al-start.json /app/data/manifests/
 

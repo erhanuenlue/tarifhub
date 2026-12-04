@@ -846,7 +846,9 @@ or `0`; the evidence page of 2026-12-02 records how Qwen3-4B fared with each.
 `analyst_provision.py` prepares a standalone volume: the manifest's originals by URL and SHA-256
 (bag.admin.ch only, no redirects), the editions of the start manifest (`data/manifests/bag-al-start.json`,
 the first edition only) imported into SQLite by the ingestion's manifest import, the pinned e5
-revision and a generated database password; `--offline` checks a provisioned volume without opening a
+revision and a generated database password; since 2026-12-04 the documents of an edition the frozen holdout
+locks (`holdout.py`, which checks `split/split.json` against the SHA-256 `split/freeze.json` pins) are
+neither fetched nor hashed, and only permitted editions are imported; `--offline` checks a provisioned volume without opening a
 connection; `--import-only --manifest data/manifests/bag-al.json` is the first step of an edition import.
 
 ## Edition import (ADR-035): one click from January to the whole July edition
@@ -870,8 +872,9 @@ and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../doc
 
 Since 2026-12-03 every step reads only the editions the frozen holdout permits (`holdout.py`): an edition
 that holds a test family of `split/split.json`, or lies in the sealed 2027 slot, is refused before any of its
-documents is opened, the child import gets the permitted editions by name, and the agent's corpus holds only
-permitted editions.
+documents is opened, the child import gets the permitted editions by name, the agent's corpus holds only
+permitted editions, and the next ingest withdraws a locked edition's document that the passage index still
+holds, without opening it.
 
 Since 2026-12-03 (Erhan's decisions of that day, ADR-035): a change's sentences are told apart as the
 change described (statement), its direct rationale, background and validity date; a restatement alone is

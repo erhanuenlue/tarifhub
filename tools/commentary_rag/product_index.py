@@ -10,7 +10,9 @@ reads their pages for its checks, ADR-029).
 
 The frozen family split (split/split.json) is kept: its test families lie in the 2021 to 2025
 commentaries, none of which this index reads, and the sealed 2027 material is locked by date. An
-edition among the split's test editions is refused, never indexed.
+edition among the split's test editions is refused, never indexed, and a document of a locked
+edition that the index already holds (indexed before the lock covered it) is withdrawn by the next
+ingest without being opened.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import shutil
 import subprocess
+from collections.abc import Iterable
 from pathlib import Path
 
 import corpus
@@ -71,10 +74,15 @@ def open_index(url: str, e5) -> pi.PassageIndex:
     )
 
 
-def exclusions(sources: list[pi.Source]) -> pi.ExclusionList:
+def exclusions(
+    sources: list[pi.Source], held: Iterable[pi.DocumentCoverage] = ()
+) -> pi.ExclusionList:
     """The lock list: nothing of the split's test families (refused if a source belongs to one of
-    their editions) and everything effective from 2027-01-01 (the sealed slot). The split is the
-    product's holdout lock (holdout.py): read now, and refused when it cannot be read."""
+    their editions) and everything effective from 2027-01-01 (the sealed slot). ``held`` are the
+    documents the index's current revision holds (its coverage, read from the index alone): each
+    one of an edition the lock covers is listed whole, so the next revision withdraws it without
+    opening it. The split is the product's holdout lock (holdout.py): read now, and refused when
+    it cannot be read."""
     lock = holdout.lock()
     clash = sorted({s.edition for s in sources if lock.reason(s.edition) == "test"})
     if clash:
@@ -84,11 +92,23 @@ def exclusions(sources: list[pi.Source]) -> pi.ExclusionList:
                 for e in clash
             ]
         )
+    locked = {
+        d.document_sha256: (reason, d.edition)
+        for d in held
+        if (reason := lock.reason(d.edition)) is not None
+    }
     return pi.ExclusionList(
         version=1,
         status="frozen",
         sealed_from=lock.sealed_from,
-        excluded=(),
+        excluded=tuple(
+            pi.Exclusion(
+                document_sha256=sha,
+                reason=reason,
+                note=f"edition {edition} is locked: withdrawn from the index",
+            )
+            for sha, (reason, edition) in sorted(locked.items())
+        ),
         split_sha256=lock.split_sha256,
         note="product index: the commentaries of the imported editions, none of the split's "
         "test editions; sealed from 2027-01-01",
@@ -97,12 +117,13 @@ def exclusions(sources: list[pi.Source]) -> pi.ExclusionList:
 
 def ingest(index: pi.PassageIndex, manifest: Path, editions: list[str]) -> dict:
     """Index the commentaries of ``editions`` (a new revision only if anything changed) and say
-    what was not indexed and why. Returns the ingest report, the documents not indexed, the
-    coverage of the current revision and the table counts."""
+    what was not indexed and why; a document the index holds of an edition the frozen holdout
+    locks is withdrawn (``withdrawn_locked``). Returns the ingest report, the documents not
+    indexed, the coverage of the current revision and the table counts."""
     sources = [s for s in pi.sources_from_manifest(manifest) if s.edition in editions]
     report = index.ingest(
         sources,
-        exclusions=exclusions(sources),
+        exclusions=exclusions(sources, index.coverage().documents),
         note="edition import: " + ", ".join(editions),
     )
     parsed, _ = manifest_io._load(manifest)
