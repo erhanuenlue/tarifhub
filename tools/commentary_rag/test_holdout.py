@@ -1091,7 +1091,10 @@ def test_an_import_whose_comparison_would_start_at_a_protected_edition_is_refuse
     # the test family's edition was stored before the lock: the import would compare from it
     setup = installation(tmp_path, monkeypatch, (EARLY, HELD))
     log = child_watch(tmp_path, monkeypatch, setup.root)
-    arm(setup.root)
+    # the child imports January alone (issue #92): January's folder is the control here
+    watched = {**WATCHED, JAN: "control"}
+    monkeypatch.setenv("HOLDOUT_TEST_WATCH", json.dumps(_prefixes(setup.root, watched)))
+    arm(setup.root, watched)
     try:
         started = setup.api.post("/api/v1/imports", json={"edition": JAN})
         assert started.status_code == 202, started.text

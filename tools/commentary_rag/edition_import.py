@@ -3,9 +3,12 @@ edition into the installation, and everything after it runs by itself.
 
 A job runs these steps in order and records each in the store, so the console can follow it:
 
-1. **Tarife**: the manifest's editions through the normal manifest import (ADR-021), in a child
+1. **Tarife**: the requested edition through the normal manifest import (ADR-021), in a child
    process without an API key and with the stub embedder, exactly as provisioning imports the
-   first edition. An edition already stored is reported as present and nothing is written.
+   first edition; the child reads the manifest the job approved (by its SHA-256) or nothing. An
+   edition already stored is reported as present and nothing is written. An edition the manifest
+   lists between the latest stored one and the requested one that is not stored yet fails the
+   job before the child starts, named as the edition to import first (issue #92).
 2. **Vergleich**: the deterministic comparison of the previous edition with the new one
    (ADR-023/024): every position whose compared fields changed, every added and removed position
    and every position with a changed workbook text.
@@ -90,13 +93,21 @@ def _records(db_url: str) -> int:
     return sum(stored_editions(db_url).values())
 
 
-def import_tariffs(manifest: Path, editions: Collection[str] | None = None) -> dict:
+def import_tariffs(
+    manifest: Path | holdout.Approved, editions: Collection[str] | None = None
+) -> dict:
     """Step 1 in a child process: the manifest import with no API key and the stub embedder,
     so no AI step can run on the value path. ``editions`` (ISO dates), when given, are the only
-    editions read and imported (run passes those the frozen holdout permits); an empty selection
-    fails instead of falling back to the whole manifest. Returns its summary per edition."""
+    editions read and imported (run passes the requested edition alone); an empty selection
+    fails instead of falling back to the whole manifest. An approved manifest (holdout.Approved)
+    goes to the child with its SHA-256 (--manifest-sha256): the child reads the manifest again
+    and refuses other bytes before it reads any document. Returns its summary per edition."""
     if editions is not None and not editions:
         raise ImportFailed("Manifest-Import: keine Fassung zugelassen")
+    if isinstance(manifest, holdout.Approved):
+        path, pinned = manifest.path, ["--manifest-sha256", manifest.sha256]
+    else:
+        path, pinned = manifest, []
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
     env["TARIFHUB_EMBEDDINGS"] = "stub"
     selected = [arg for day in sorted(editions or ()) for arg in ("--edition", day)]
@@ -106,7 +117,8 @@ def import_tariffs(manifest: Path, editions: Collection[str] | None = None) -> d
             str(HERE / "analyst_provision.py"),
             "--import-only",
             "--manifest",
-            str(manifest),
+            str(path),
+            *pinned,
             *selected,
         ],
         capture_output=True,
@@ -131,13 +143,14 @@ def affected(comparison) -> list[str]:
 
 
 def comparison_key(
-    manifest: Path, start: date, end: date, revision: int | None, model: str
+    manifest: holdout.Approved, start: date, end: date, revision: int | None, model: str
 ) -> str:
     """What a stored comparison depends on: both editions' documents, the index revision, the
     reading model, the prompt version and the brief version. A change to how briefs or reasons
     are built raises BRIEF_VERSION (or section_reader.PROMPT_VERSION); an edit that changes
-    neither, such as a comment, keeps the stored comparison."""
-    parsed, _ = manifest_io._load(manifest)
+    neither, such as a comment, keeps the stored comparison. The documents are those of the
+    job's approved manifest (holdout.Approved): its one parse, never the file read again."""
+    parsed = manifest.manifest
     documents = sorted(
         d.sha256
         for e in parsed.editions
@@ -157,15 +170,36 @@ def comparison_key(
 
 
 def _commentary(
-    manifest: Path, edition: date
+    manifest: holdout.Approved, edition: date
 ) -> tuple[Path, manifest_io.ManifestDocument] | None:
-    parsed, root = manifest_io._load(manifest)
+    parsed, root = manifest.manifest, manifest.root
     for e in parsed.editions:
         if e.effective_date == edition:
             for d in e.documents:
                 if d.kind == corpus.COMMENTARY_KIND:
                     return root / d.path, d
     return None
+
+
+def _refuse_skipped(edition: date, permitted: Collection[str], stored: Collection[str]) -> None:
+    """Fail the job, before its child process starts (so nothing is written), when its edition
+    would skip one: a permitted edition the manifest lists after the latest edition stored
+    before ``edition``, and before ``edition`` itself, that is not stored yet. The oldest such
+    edition is named as the one to import first: imported later, it would come before a stored
+    edition, which the manifest import refuses (issue #92: a job imports its edition alone). An
+    edition already stored is never refused here: its repeated job finds it present, as before."""
+    day = edition.isoformat()
+    if day in stored:
+        return
+    latest = max((d for d in stored if d < day), default=None)
+    skipped = sorted(
+        d for d in permitted if d < day and d not in stored and (latest is None or d > latest)
+    )
+    if skipped:
+        raise ImportFailed(
+            f"Fassung {skipped[0]} zuerst importieren: sie liegt vor {day} und ist nicht "
+            "gespeichert"
+        )
 
 
 def _label(start: date, end: date) -> str:
@@ -194,7 +228,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
     job_id: str,
     edition: date,
     *,
-    manifest: Path,
+    manifest: Path | holdout.Approved,
     db_url: str,
     store: Store,
     index,
@@ -208,9 +242,14 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
     ``index`` is the product passage index, ``reader`` the model call of section_reader,
     ``payloads`` turns a built brief into one JSON payload per position (the API's anchors,
     frozen records and excerpts), and ``e5_lock`` guards the e5 tokenizer shared with the API.
-    The frozen holdout (holdout.py) is read first: a locked edition fails the job, only the
-    permitted editions are read, imported and indexed, and a comparison whose span reaches a
-    locked edition (one stored before the lock) fails before any of its documents is read.
+    The manifest is approved once (holdout.approve: the frozen holdout's split first, then one
+    read of the manifest's bytes; ``manifest`` may be such an approval already), and every step
+    reads that approval: a locked edition fails the job; an edition that would skip a permitted
+    one not stored yet fails it before the child process starts (_refuse_skipped); the child
+    imports the requested edition alone and, like the comparison, reads the manifest again only
+    as the approved bytes; only permitted editions are indexed; and a comparison whose span
+    reaches a locked edition (one stored before the lock) fails before any of its documents is
+    read.
     """
     lock = e5_lock if e5_lock is not None else nullcontext()
     steps = [{"step": k, "label": label, "status": "pending"} for k, label in STEPS]
@@ -229,20 +268,18 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
 
     current = "tariffs"
     try:
-        split_lock = holdout.lock()  # before any document is opened
-        locked = split_lock.why(edition.isoformat())
-        if locked is not None:
-            raise ImportFailed(f"Fassung gesperrt: {locked}")
-        parsed, _ = manifest_io._load(manifest)
+        # the split first, then one read of the manifest, before any document is opened
+        approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
         # bound to the manifest's entries: an edition listing a protected document is locked too
-        split_lock = split_lock.within(parsed)
+        split_lock = approved.lock
         locked = split_lock.why(edition.isoformat())
         if locked is not None:
             raise ImportFailed(f"Fassung gesperrt: {locked}")
-        listed = [e.effective_date.isoformat() for e in parsed.editions]
+        listed = [e.effective_date.isoformat() for e in approved.manifest.editions]
+        _refuse_skipped(edition, split_lock.permitted(listed), stored_editions(db_url))
         started = time.perf_counter()
         step("tariffs", "running")
-        tariffs = import_tariffs(manifest, editions=split_lock.permitted(listed))
+        tariffs = import_tariffs(approved, editions=[edition.isoformat()])
         stored = stored_editions(db_url)
         dates = sorted(date.fromisoformat(d) for d in stored)
         if edition not in dates:
@@ -273,7 +310,12 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         conn = db.connect(read_only=True)
         try:
             comparison = compare_editions(
-                manifest, conn, db, from_date=start, to_date=edition
+                approved.path,
+                conn,
+                db,
+                from_date=start,
+                to_date=edition,
+                manifest_sha256=approved.sha256,
             )
         finally:
             conn.close()
@@ -302,7 +344,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         step("index", "running")
         with lock:
             indexed = product_index.ingest(
-                index, manifest, list(split_lock.permitted(d.isoformat() for d in dates))
+                index, approved, list(split_lock.permitted(d.isoformat() for d in dates))
             )
         revision = indexed["report"]["revision"]
         step(
@@ -321,7 +363,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
             },
         )
 
-        key = comparison_key(manifest, start, edition, revision, model)
+        key = comparison_key(approved, start, edition, revision, model)
         stored = store.comparison(key)
         # a comparison whose section reading failed is incomplete: a retry builds it again and
         # replaces it; a complete one is never written twice
@@ -337,7 +379,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
             step("briefs", "running", counts={"positions": len(bags)})
             with lock:
                 built = change_brief.build(
-                    manifest, bags, start, edition, retrieve=False
+                    approved, bags, start, edition, retrieve=False
                 )
             step(
                 "briefs",
@@ -348,7 +390,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
 
         current = "reading"
         started = time.perf_counter()
-        found = _commentary(manifest, edition)
+        found = _commentary(approved, edition)
         readings: list[section_reader.Reading] = []
         sections: list[section_reader.Section] = []
         problems: list[str] = []

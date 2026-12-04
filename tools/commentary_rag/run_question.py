@@ -311,15 +311,17 @@ class _Loaded:
     built: corpus.Corpus
 
 
-def _load(manifest: Path, editions: Collection[str] | None = None) -> _Loaded:
+def _load(manifest: Path | holdout.Approved, editions: Collection[str] | None = None) -> _Loaded:
     """Build the hash-verified corpus with the cached e5 model; every passage within its limit.
     ``editions`` (ISO dates), when given, limits the corpus to those editions and leaves the
     others unopened: the Change Analyst passes the editions the frozen holdout permits, and a
     selection that reaches one it locks, as the lock binds the manifest's entries, is refused
-    before the model is loaded or any document opened (_refuse_locked)."""
+    before the model is loaded or any document opened (_refuse_locked). The corpus is then built
+    from the manifest that check approved (holdout.Approved: one read of its bytes), never from
+    the file read again; ``manifest`` may be such an approval already."""
 
     if editions is not None:
-        _refuse_locked(manifest, editions)
+        manifest = _refuse_locked(manifest, editions)
     e5 = _e5()
     try:
         built = corpus.build_corpus(manifest,
@@ -334,19 +336,23 @@ def _load(manifest: Path, editions: Collection[str] | None = None) -> _Loaded:
     return _Loaded(e5=e5, built=built)
 
 
-def _refuse_locked(manifest: Path, editions: Collection[str]) -> None:
+def _refuse_locked(
+    manifest: Path | holdout.Approved, editions: Collection[str]
+) -> holdout.Approved:
     """Stop a product corpus whose editions reach one the frozen holdout locks (holdout.py), the
     lock bound to the manifest's entries (holdout.Lock.within: an edition that lists a document
-    of a test edition is locked as well); decided from the manifest alone."""
+    of a test edition is locked as well); decided from the manifest alone. Returns the approved
+    manifest (holdout.approve: the split first, then one read of the manifest's bytes) that the
+    corpus is built from."""
 
     try:
-        parsed, _ = manifest_io._load(manifest)
+        approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
     except manifest_io.ManifestError as exc:
         raise _Stop(EXIT_REFUSED, "refused: the manifest: " + "; ".join(exc.problems)) from None
-    split_lock = holdout.lock().within(parsed)
-    locked = [why for e in sorted(set(editions)) if (why := split_lock.why(e)) is not None]
+    locked = [why for e in sorted(set(editions)) if (why := approved.lock.why(e)) is not None]
     if locked:
         raise _Stop(EXIT_REFUSED, "refused: " + "; ".join(locked))
+    return approved
 
 
 def _checked(loaded: _Loaded, question: str, editions: list[str]) -> int:

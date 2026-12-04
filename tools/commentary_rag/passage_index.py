@@ -202,18 +202,7 @@ def sources_from_manifest(
             manifest, root = manifest_io._load(path)
         except manifest_io.ManifestError as exc:
             raise PassageIndexError(list(exc.problems)) from None
-        found = [
-            Source(
-                root,
-                d,
-                _KIND_ROLES[d.kind],
-                e.effective_date.isoformat(),
-                effective_on(e.effective_date.isoformat(), d),
-            )
-            for e in manifest.editions
-            for d in e.documents
-            if d.kind in kinds
-        ]
+        return sources_from_parsed(manifest, root, kinds=kinds)
     return sorted(
         found, key=lambda s: (s.valid_from, s.edition, s.role, s.document.path)
     )
@@ -226,6 +215,32 @@ def effective_on(edition: str, document: manifest_io.ManifestDocument) -> tuple[
     if document.kind != "commentary_pdf":
         return (edition,)
     return (edition, *sorted(set(holdout.effective_dates(document.title)) - {edition}))
+
+
+def sources_from_parsed(
+    manifest: object, root: Path, *, kinds: Sequence[str] = ("commentary_pdf",)
+) -> list[Source]:
+    """The documents of ``kinds`` in an AL manifest already parsed (``manifest`` as the
+    ingestion's loader returns it, ``root`` its repository root), by date, each with every date
+    it is effective on (:func:`effective_on`): what :func:`sources_from_manifest` lists for an
+    AL manifest, built from a parse a caller approved (holdout.Approved) instead of the file
+    read again. Reads no document."""
+
+    found = [
+        Source(
+            root,
+            d,
+            _KIND_ROLES[d.kind],
+            e.effective_date.isoformat(),
+            effective_on(e.effective_date.isoformat(), d),
+        )
+        for e in manifest.editions
+        for d in e.documents
+        if d.kind in kinds
+    ]
+    return sorted(
+        found, key=lambda s: (s.valid_from, s.edition, s.role, s.document.path)
+    )
 
 
 def _manifest_kind(path: Path) -> object:

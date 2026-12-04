@@ -314,11 +314,12 @@ def _members(history: list[TariffRecord], days: set[date]) -> dict[date, TariffR
     return found
 
 
-def _stored(manifest: Path, start: date, end: date, days: set[date]) -> _Stored:
+def _stored(manifest: holdout.Approved, start: date, end: date, days: set[date]) -> _Stored:
     """The deterministic comparison of the two editions and every position's member record of
     each edition date in the span, from one read-only connection. Each consecutive pair of
     editions in the span is compared too, so every edition whose values the brief uses equals
-    its own verified full list."""
+    its own verified full list. The comparison reads the manifest by its path again, with the
+    SHA-256 the brief approved it by: other bytes refuse the brief before any document is read."""
 
     db = Database.from_url(get_settings().db_url)
     try:
@@ -327,13 +328,18 @@ def _stored(manifest: Path, start: date, end: date, days: set[date]) -> _Stored:
         raise BriefRefused(
             f"the database cannot be opened read-only ({type(exc).__name__})"
         ) from None
+    approved = {"manifest_sha256": manifest.sha256}  # other bytes refuse the comparison
     try:
-        comparison = compare_editions(manifest, conn, db, from_date=start, to_date=end)
+        comparison = compare_editions(
+            manifest.path, conn, db, from_date=start, to_date=end, **approved
+        )
         span = sorted(days)
         steps = {  # an edition in between is checked too, and its changes count
             later: comparison
             if (earlier, later) == (start, end)
-            else compare_editions(manifest, conn, db, from_date=earlier, to_date=later)
+            else compare_editions(
+                manifest.path, conn, db, from_date=earlier, to_date=later, **approved
+            )
             for earlier, later in zip(span, span[1:])
         }
         history = manifest_io._eal_history(TariffRepository(conn, db))
@@ -1226,10 +1232,11 @@ def _recorded(
     return found
 
 
-def _load(manifest: Path, editions: list[str]):
+def _load(manifest: Path | holdout.Approved, editions: list[str]):
     """The hash-verified commentaries of the given editions with the cached e5 model, built as
     the one-question runner builds its corpus (the same tokenizer, budget and limit); an edition
-    outside them needs no commentary."""
+    outside them needs no commentary. An approved manifest (holdout.Approved) is built from its
+    one parse, never from the file read again."""
 
     try:
         e5 = run_question._e5()
@@ -1321,7 +1328,12 @@ def _retrieval(
 
 
 def build(
-    manifest: Path, positions: list[str], start: date, end: date, *, retrieve: bool = True
+    manifest: Path | holdout.Approved,
+    positions: list[str],
+    start: date,
+    end: date,
+    *,
+    retrieve: bool = True,
 ) -> Brief:
     """The brief of the selected positions between the editions start and end.
 
@@ -1333,29 +1345,34 @@ def build(
     between them) is refused with BriefLocked before any document is opened; the lock binds the
     manifest's entries (holdout.Lock.within), so an edition that lists a document of a test edition
     under another date is locked as well.
+
+    The manifest is approved once (holdout.approve: the split first, then one read of its bytes;
+    ``manifest`` may be such an approval already). The check, the comparison, the corpus, the
+    sources, the verified pages, the recorded answers' lock and the manifest's SHA-256 all come
+    from that approval; the comparison, which reads the manifest by its path again, refuses other
+    bytes than approved (BriefRefused).
     """
 
     for position in positions:
         stored_code(position)  # the notation is checked before anything is read
     try:
-        parsed, root = manifest_io._load(manifest)
+        approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
     except manifest_io.ManifestError as exc:
         raise BriefRefused("the manifest refused: " + "; ".join(exc.problems)) from None
+    parsed, root = approved.manifest, approved.root
     listed = sorted(e.effective_date for e in parsed.editions)
     missing = [d.isoformat() for d in dict.fromkeys((start, end)) if d not in listed]
     if missing:
         raise BriefInputError(f"edition {', '.join(missing)} is not listed in the manifest")
     if start >= end:
         raise BriefInputError(f"the earlier edition comes first: {start} is not before {end}")
-    locked = (
-        holdout.lock()
-        .within(parsed)
-        .refusal([d.isoformat() for d in listed], start.isoformat(), end.isoformat())
+    locked = approved.lock.refusal(
+        [d.isoformat() for d in listed], start.isoformat(), end.isoformat()
     )
     if locked is not None:
         raise BriefLocked(locked)
     span = [d for d in listed if start <= d <= end]
-    stored = _stored(manifest, start, end, set(span))
+    stored = _stored(approved, start, end, set(span))
     comparison = stored.comparison
     known = (
         {p.tariff_code for p in comparison.changed}
@@ -1364,7 +1381,7 @@ def build(
         | {p.tariff_code for p in comparison.removed}
     )
     codes = resolve(positions, known)
-    loaded = _load(manifest, [d.isoformat() for d in span if d > start])
+    loaded = _load(approved, [d.isoformat() for d in span if d > start])
     built = loaded.built
     sources = _sources(parsed, start, end, built)
     kinds = [(s.kind, s.edition) for s in sources]
@@ -1535,7 +1552,7 @@ def build(
         if editions and retrieve
         else None
     )
-    manifest_sha256 = hashlib.sha256(Path(manifest).read_bytes()).hexdigest()
+    manifest_sha256 = approved.sha256  # the bytes approved, not the file read again
     return Brief(
         from_edition={"effective_date": comparison.from_edition.effective_date.isoformat()},
         to_edition={"effective_date": comparison.to_edition.effective_date.isoformat()},
@@ -1547,7 +1564,7 @@ def build(
             retrieval["question_sha256"],
             editions,
             manifest_sha256,
-            holdout.lock().within(parsed),
+            approved.lock,
         )
         if retrieval
         else [],

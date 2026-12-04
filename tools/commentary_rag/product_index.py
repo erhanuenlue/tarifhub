@@ -30,7 +30,6 @@ import corpus
 import holdout
 import passage_index as pi
 import retrieval
-from tarifhub_ingest.ingestion import manifest as manifest_io
 
 HERE = Path(__file__).resolve().parent
 SCHEMA = "analyst_index"
@@ -129,17 +128,21 @@ def _locked_by(lock: holdout.Lock, sha256: str, edition: str) -> str | None:
     return lock.reason(edition) or ("test" if lock.protects(sha256) else None)
 
 
-def ingest(index: pi.PassageIndex, manifest: Path, editions: list[str]) -> dict:
+def ingest(
+    index: pi.PassageIndex, manifest: Path | holdout.Approved, editions: list[str]
+) -> dict:
     """Index the commentaries of ``editions`` (a new revision only if anything changed) and say
     what was not indexed and why; a document the index holds of an edition the frozen holdout
     locks, or that it protects by its SHA-256, is withdrawn (``withdrawn_locked``). The lock binds
-    the manifest's entries before any document is read (holdout.Lock.within). Returns the ingest
-    report, the documents not indexed, the coverage of the current revision and the table
-    counts."""
-    split_lock = holdout.lock()
-    parsed, _ = manifest_io._load(manifest)
-    split_lock = split_lock.within(parsed)
-    sources = [s for s in pi.sources_from_manifest(manifest) if s.edition in editions]
+    the manifest's entries before any document is read (holdout.Lock.within). The manifest is
+    approved once (holdout.approve; ``manifest`` may be such an approval already): the lock, the
+    sources and what is not indexed all come from that one read. Returns the ingest report, the
+    documents not indexed, the coverage of the current revision and the table counts."""
+    approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
+    split_lock, parsed = approved.lock, approved.manifest
+    sources = [
+        s for s in pi.sources_from_parsed(parsed, approved.root) if s.edition in editions
+    ]
     report = index.ingest(
         sources,
         exclusions=exclusions(sources, index.coverage().documents, split_lock),

@@ -270,13 +270,14 @@ class EditionComparison(BaseModel):
     workbook_text: WorkbookText
 
 
-def compare_editions(
+def compare_editions(  # noqa: PLR0913 - the manifest and its connection, then keyword-only knobs
     manifest_path: str | Path,
     conn,
     db: Database,
     *,
     from_date: date,
     to_date: date,
+    manifest_sha256: str | None = None,
 ) -> EditionComparison:
     """Compare the manifest editions ``from_date`` and ``to_date`` as stored on ``conn``.
 
@@ -286,10 +287,13 @@ def compare_editions(
     extra), the stored history of their positions is consistent, no position number is
     written two ways, and every member value is the workbook's own (no scale overflow, no
     AI fill).
+
+    ``manifest_sha256``, when given, is the SHA-256 the caller approved the manifest by: other
+    bytes refuse the comparison before they are parsed, so before any document is read.
     """
 
     try:  # the import's own checks; their refusals become this comparison's
-        manifest, root = _load(Path(manifest_path))
+        manifest, root = _load(Path(manifest_path), expected_sha256=manifest_sha256)
         editions = {edition.effective_date: edition for edition in manifest.editions}
         problems = [
             f"edition {day} is not listed in the manifest"
