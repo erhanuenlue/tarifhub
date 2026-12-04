@@ -218,6 +218,32 @@ def sources_from_manifest(
     )
 
 
+def sources_from_parsed(
+    manifest: object, root: Path, *, kinds: Sequence[str] = ("commentary_pdf",)
+) -> list[Source]:
+    """The documents of ``kinds`` in an AL manifest already parsed (``manifest`` as the
+    ingestion's loader returns it, ``root`` its repository root), by date: what
+    :func:`sources_from_manifest` lists for an AL manifest, the same dates included, built from
+    a parse a caller approved (holdout.Approved) instead of the file read again. Reads no
+    document."""
+
+    found = [
+        Source(
+            root,
+            d,
+            _KIND_ROLES[d.kind],
+            e.effective_date.isoformat(),
+            (e.effective_date.isoformat(),),
+        )
+        for e in manifest.editions
+        for d in e.documents
+        if d.kind in kinds
+    ]
+    return sorted(
+        found, key=lambda s: (s.valid_from, s.edition, s.role, s.document.path)
+    )
+
+
 def _manifest_kind(path: Path) -> object:
     try:
         with open(path, "rb") as handle:

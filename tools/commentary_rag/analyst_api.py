@@ -331,15 +331,33 @@ class _Documents:
             tuple[str, int, int], str
         ] = {}  # (path, size, mtime) -> digest
 
-    def load(self) -> tuple[str, list[Edition], dict[str, tuple[Path, SourceDocument]]]:
-        """The manifest's SHA-256, its editions and its documents by SHA-256."""
-        path = manifest_path()
+    def approve(self) -> holdout.Approved:
+        """The served manifest approved for one request (holdout.approve): the split and its
+        pinned document metadata first (HoldoutError, 503, when they cannot be read), then one
+        read of the manifest's bytes (503 when they cannot be read), the lock bound to that
+        parse. What the request reads after its check comes from this approval."""
         try:
-            parsed, root = manifest_io._load(path)
+            return holdout.approve(manifest_path())
         except manifest_io.ManifestError as exc:
             raise _Refusal(
                 503, "Manifest nicht lesbar", "; ".join(exc.problems)
             ) from None
+
+    def load(
+        self, approved: holdout.Approved | None = None
+    ) -> tuple[str, list[Edition], dict[str, tuple[Path, SourceDocument]]]:
+        """The manifest's SHA-256, its editions and its documents by SHA-256: those of
+        ``approved`` (the request's approval), else of one read of the served manifest, whose
+        SHA-256 is that of exactly the bytes parsed (no document is opened)."""
+        if approved is not None:
+            parsed, root, manifest_sha = approved.manifest, approved.root, approved.sha256
+        else:
+            try:
+                parsed, root, manifest_sha = manifest_io._load_with_digest(manifest_path())
+            except manifest_io.ManifestError as exc:
+                raise _Refusal(
+                    503, "Manifest nicht lesbar", "; ".join(exc.problems)
+                ) from None
         editions: list[Edition] = []
         by_sha: dict[str, tuple[Path, SourceDocument]] = {}
         for edition in sorted(parsed.editions, key=lambda e: e.effective_date):
@@ -362,36 +380,32 @@ class _Documents:
                     documents=documents,
                 )
             )
-        manifest_sha = hashlib.sha256(path.read_bytes()).hexdigest()
         return manifest_sha, editions, by_sha
 
-    def lock(self) -> holdout.Lock:
-        """The frozen holdout as it binds the served manifest, read now: the split and its pinned
-        document metadata first (HoldoutError, 503, when they cannot be read), then the
-        manifest's entries (holdout.Lock.within: an edition listing a document the lock protects
-        is locked as well). No document is opened."""
-        split_lock = holdout.lock()
-        try:
-            parsed, _ = manifest_io._load(manifest_path())
-        except manifest_io.ManifestError as exc:
-            raise _Refusal(
-                503, "Manifest nicht lesbar", "; ".join(exc.problems)
-            ) from None
-        return split_lock.within(parsed)
+    def lock(self, approved: holdout.Approved | None = None) -> holdout.Lock:
+        """The frozen holdout as it binds the served manifest: the split and its pinned document
+        metadata first (HoldoutError, 503, when they cannot be read), then the manifest's entries
+        (holdout.Lock.within: an edition listing a document the lock protects is locked as well);
+        ``approved``'s, else one approval's read now (:meth:`approve`). No document is opened."""
+        return (self.approve() if approved is None else approved).lock
 
-    def verified(self, sha256: str) -> tuple[Path, SourceDocument]:
+    def verified(
+        self, sha256: str, approved: holdout.Approved | None = None
+    ) -> tuple[Path, SourceDocument]:
         """The local file of the document with this SHA-256, after checking that it still has it.
 
         A file whose bytes no longer match the manifest is refused (409, "Quelle weicht ab"): the
         browser then shows no link to it. A document of an edition the frozen holdout locks is
         refused (409, "Fassung gesperrt") before its file is touched, and so is a document the
-        lock protects by its SHA-256, wherever the manifest lists it.
+        lock protects by its SHA-256, wherever the manifest lists it. The document and the
+        lock come from one approval of the served manifest (``approved``, else :meth:`approve`).
         """
         if not _SHA256.fullmatch(sha256):
             raise _Refusal(
                 422, "Ungültige Quelle", "a source is named by its 64-digit SHA-256"
             )
-        _, _, by_sha = self.load()
+        approved = self.approve() if approved is None else approved
+        _, _, by_sha = self.load(approved)
         if sha256 not in by_sha:
             raise _Refusal(
                 404,
@@ -399,7 +413,7 @@ class _Documents:
                 "the manifest lists no document with this SHA-256",
             )
         path, document = by_sha[sha256]
-        split_lock = self.lock()
+        split_lock = approved.lock
         locked = split_lock.why(document.edition) or split_lock.why_document(sha256)
         if locked is not None:
             raise _Refusal(409, _LOCKED_TITLE, locked)
@@ -547,7 +561,6 @@ def brief(
     started = time.perf_counter()
     run_id = new_run_id()
     created = datetime.now(UTC).isoformat(timespec="seconds")
-    manifest = manifest_path()
     request = {
         "positions": list(position),
         "from": start.isoformat(),
@@ -563,7 +576,8 @@ def brief(
                 with trace.span(
                     "change_brief.build", "CHAIN", **{"tarifhub.run_id": run_id}
                 ):
-                    built = change_brief.build(manifest, list(position), start, end)
+                    approved = _approved_for_brief(list(position))
+                    built = change_brief.build(approved, list(position), start, end)
             except change_brief.BriefInputError as exc:
                 trace.annotate(root, **{"tarifhub.refused": str(exc)})
                 raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
@@ -596,7 +610,7 @@ def brief(
                 },
             )
         response.timings.total_ms = round((time.perf_counter() - started) * 1000)
-        _record(response, manifest)
+        _record(response, approved.sha256)
         trace.annotate(
             root,
             **{
@@ -1204,8 +1218,23 @@ def new_run_id() -> str:
     return f"ca-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
 
 
-def _record(response: BriefResponse, manifest: Path) -> None:
-    """Write the run's record (request, timings, SHA-256 of the brief) beside the others."""
+def _approved_for_brief(positions: list[str]) -> holdout.Approved:
+    """The served manifest approved for one brief (holdout.approve), refused as
+    change_brief.build refuses: the notation first (BriefInputError), then the split
+    (HoldoutError) and one read of the manifest (BriefRefused when it cannot be read)."""
+    for position in positions:
+        change_brief.stored_code(position)
+    try:
+        return holdout.approve(manifest_path())
+    except manifest_io.ManifestError as exc:
+        raise change_brief.BriefRefused(
+            "the manifest refused: " + "; ".join(exc.problems)
+        ) from None
+
+
+def _record(response: BriefResponse, manifest_sha256: str) -> None:
+    """Write the run's record (request, timings, SHA-256 of the brief) beside the others; the
+    manifest's SHA-256 is that of the bytes the brief approved (not the file read again)."""
     folder = runs_dir()
     folder.mkdir(parents=True, exist_ok=True)
     body = json.dumps(
@@ -1218,7 +1247,7 @@ def _record(response: BriefResponse, manifest: Path) -> None:
         "api_version": API_VERSION,
         "request": response.request,
         "timings": response.timings.model_dump(),
-        "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        "manifest_sha256": manifest_sha256,
         "brief_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
         "positions": [
             {
@@ -1390,15 +1419,17 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
     return provider, client, config, books
 
 
-def _loaded(manifest: Path, permitted: tuple[str, ...], split_sha256: str):
-    """The verified corpus with the e5 model that ranks a question, built once per manifest and
-    holdout lock: only the commentaries of the ``permitted`` editions (holdout.Lock.permitted)
-    are opened, embedded and ranked, and a corpus built under another split is never reused."""
-    key = (str(manifest), manifest.stat().st_mtime_ns, split_sha256, permitted)
+def _loaded(approved: holdout.Approved, permitted: tuple[str, ...]):
+    """The verified corpus with the e5 model that ranks a question, built once per approved
+    manifest and holdout lock: only the commentaries of the ``permitted`` editions
+    (holdout.Lock.permitted) are opened, embedded and ranked, from the request's approved parse
+    (never the file read again), and a corpus built from other manifest bytes or under another
+    lock (another split, other pinned documents) is never reused."""
+    key = (str(approved.root), approved.sha256, approved.lock, permitted)
     if key not in _LOADED:
         try:
             _LOADED.clear()
-            _LOADED[key] = run_question._load(manifest, editions=permitted)
+            _LOADED[key] = run_question._load(approved, editions=permitted)
         except run_question._Stop as stop:
             raise _Refusal(503, "Korpus nicht bereit", str(stop)) from None
     return _LOADED[key]
@@ -1465,7 +1496,6 @@ def _stop_condition(response: AgentRunResponse) -> str:
 def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
     started = time.perf_counter()
     created = datetime.now(UTC).isoformat(timespec="seconds")
-    manifest = manifest_path()
     if not 1 <= len(body.positions) <= _MAX_POSITIONS:
         raise _Refusal(
             422,
@@ -1478,7 +1508,10 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         ]
     except change_brief.BriefInputError as exc:
         raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
-    _, listed, by_sha = DOCUMENTS.load()
+    # one approval of the served manifest (the split first, then one read of its bytes): the
+    # check, the brief, the persisted comparison and the corpus all read it
+    approved = DOCUMENTS.approve()
+    _, listed, by_sha = DOCUMENTS.load(approved)
     dates = [e.effective_date for e in listed]
     if (
         body.start.isoformat() not in dates
@@ -1491,14 +1524,16 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             "both editions must be in the manifest, the earlier first",
         )
     # the frozen holdout, before the brief, the persisted comparison or the corpus is read
-    split_lock = DOCUMENTS.lock()
+    split_lock = approved.lock
     locked = split_lock.refusal(dates, body.start.isoformat(), body.end.isoformat())
     if locked is not None:
         raise _Refusal(409, _LOCKED_TITLE, locked)
     editions = [d for d in dates if body.start.isoformat() < d <= body.end.isoformat()]
     question = change_brief.brief_question(bags, body.end)
     if body.comparison:  # the briefs the import persisted, with their reason status
-        positions, excerpts, revision, quotes = _persisted(body.comparison, bags, body)
+        positions, excerpts, revision, quotes = _persisted(
+            body.comparison, bags, body, approved
+        )
     else:
         quotes = []
         try:
@@ -1510,7 +1545,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 ),
             ):
                 built = change_brief.build(
-                    manifest, list(body.positions), body.start, body.end
+                    approved, list(body.positions), body.start, body.end
                 )
         except change_brief.BriefInputError as exc:
             raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
@@ -1530,7 +1565,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
     index = None
     with _AGENT_LOCK:
         with _E5_LOCK:
-            loaded = _loaded(manifest, split_lock.permitted(dates), split_lock.split_sha256)
+            loaded = _loaded(approved, split_lock.permitted(dates))
             try:
                 run_question._checked(loaded, question, editions)
             except run_question._Stop as stop:
@@ -1538,7 +1573,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             if (
                 body.comparison
             ):  # the passage index revision the comparison was built on
-                index = _open_index(loaded)
+                index = _open_index(loaded.e5)
                 retriever = _Serialized(
                     product_index.IndexRetriever(index, revision, lock=split_lock)
                 )
@@ -1779,14 +1814,23 @@ def _store() -> analyst_store.Store:
     return store
 
 
-def _open_index(loaded) -> object:
+def _open_index(e5) -> object:
     """The product passage index (in the store's database), with the process's e5 model."""
     url = analyst_store.url_from_environment()
     if url is None:
         raise _Refusal(
             503, "Suchindex nicht eingerichtet", "no store database configured"
         )
-    return product_index.open_index(url, loaded.e5)
+    return product_index.open_index(url, e5)
+
+
+def _embedder():
+    """The process's e5 model alone (run_question._e5, loaded once): no corpus is built for it,
+    so no commentary is opened (issue #92: an import reads no edition but its own)."""
+    try:
+        return run_question._e5()
+    except run_question._Stop as stop:
+        raise _Refusal(503, "Suchmodell nicht bereit", str(stop)) from None
 
 
 def _reader() -> section_reader.OllamaReader:
@@ -1822,17 +1866,17 @@ def _payloads(built: change_brief.Brief, start: date, end: date) -> dict[str, di
 
 
 def _persisted(
-    key: str, bags: list[str], body
+    key: str, bags: list[str], body, approved: holdout.Approved
 ) -> tuple[list[dict], dict, int, list[dict]]:
     """The persisted briefs of ``bags`` in comparison ``key``, their excerpts and the index
     revision the comparison was built on; refused (409) before any brief of it is read when the
-    frozen holdout does not let the comparison out (_refuse_locked), and when the selection
-    does not match."""
+    frozen holdout does not let the comparison out (_refuse_locked, under the request's
+    ``approved`` manifest), and when the selection does not match."""
     with _store() as store:
         found = store.comparison(key)
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
-        _refuse_locked(found)
+        _refuse_locked(found, approved)
         if (found["from_edition"], found["to_edition"]) != (
             body.start.isoformat(),
             body.end.isoformat(),
@@ -1940,7 +1984,9 @@ class PositionView(BaseModel):
 
 
 def _run_import(job_id: str, edition: date) -> None:
-    """The job's thread: the steps of edition_import.run, one trace per job."""
+    """The job's thread: the steps of edition_import.run, one trace per job. The job approves
+    the manifest itself; its passage index embeds with the process's e5 model, loaded alone
+    (_embedder): no corpus of any edition is built for it."""
     manifest = manifest_path()
     with (
         _IMPORT_LOCK,
@@ -1953,12 +1999,9 @@ def _run_import(job_id: str, edition: date) -> None:
         store = index = None
         try:
             store = _store()
-            split_lock = DOCUMENTS.lock()
-            _, listed, _ = DOCUMENTS.load()
-            permitted = split_lock.permitted(e.effective_date for e in listed)
             with _E5_LOCK:
-                loaded = _loaded(manifest, permitted, split_lock.split_sha256)
-            index = _open_index(loaded)
+                e5 = _embedder()
+            index = _open_index(e5)
             reader = _reader()
             report = edition_import.run(
                 job_id,
@@ -2006,7 +2049,8 @@ def start_import(body: ImportRequest) -> ImportJob:
     """Start a job for an edition the manifest lists after the first one and the frozen holdout
     does not lock (409 otherwise, before anything is read); it runs in the background and its
     steps are read with ``GET /api/v1/imports/latest``."""
-    _, listed, _ = DOCUMENTS.load()
+    approved = DOCUMENTS.approve()  # one approval for the request (the job approves its own)
+    _, listed, _ = DOCUMENTS.load(approved)
     dates = [e.effective_date for e in listed]
     if body.edition.isoformat() not in dates[1:]:
         raise _Refusal(
@@ -2014,7 +2058,7 @@ def start_import(body: ImportRequest) -> ImportJob:
             "Fassung nicht importierbar",
             "the edition must be listed in the manifest after the first one",
         )
-    locked = DOCUMENTS.lock().why(body.edition.isoformat())
+    locked = approved.lock.why(body.edition.isoformat())
     if locked is not None:
         raise _Refusal(409, _LOCKED_TITLE, locked)
     with _store() as store:
@@ -2052,17 +2096,19 @@ def latest_import() -> ImportJob:
     """The newest job, running or ended, of an edition the frozen holdout does not lock."""
     with _store() as store:
         job = store.job()
-        if job is not None and not _visible_jobs([job]):
-            job = next(iter(_visible_jobs(store.jobs())), None)
+        if job is not None:
+            split_lock = DOCUMENTS.lock()  # one approval for the request
+            if not _visible_jobs([job], split_lock):
+                job = next(iter(_visible_jobs(store.jobs(), split_lock)), None)
     if job is None:
         raise _Refusal(404, "Kein Import", "no import has been started")
     return ImportJob(**job)
 
 
-def _visible_jobs(jobs: list[dict]) -> list[dict]:
+def _visible_jobs(jobs: list[dict], split_lock: holdout.Lock | None = None) -> list[dict]:
     """The import jobs of editions the frozen holdout does not lock: a job stored before the lock
     keeps section keys and reading problems of its edition's commentary in its steps."""
-    split_lock = DOCUMENTS.lock()
+    split_lock = DOCUMENTS.lock() if split_lock is None else split_lock
     return [j for j in jobs if split_lock.reason(j["edition"]) is None]
 
 
@@ -2071,9 +2117,9 @@ def _info(stored: dict) -> ComparisonInfo:
     return ComparisonInfo(**stored, current=derivation == edition_import.BRIEF_VERSION)
 
 
-def _manifest_dates() -> list[str]:
-    """The effective dates the manifest lists, oldest first."""
-    _, listed, _ = DOCUMENTS.load()
+def _manifest_dates(approved: holdout.Approved) -> list[str]:
+    """The effective dates the approved manifest lists, oldest first."""
+    _, listed, _ = DOCUMENTS.load(approved)
     return [e.effective_date for e in listed]
 
 
@@ -2098,11 +2144,13 @@ def _unserved(split_lock: holdout.Lock, dates: list[str], stored: dict) -> str |
     return None
 
 
-def _refuse_locked(stored: dict | None) -> None:
-    """Refuse (409) a persisted comparison the frozen holdout does not let out (_unserved)."""
+def _refuse_locked(stored: dict | None, approved: holdout.Approved | None = None) -> None:
+    """Refuse (409) a persisted comparison the frozen holdout does not let out (_unserved), under
+    one approval of the served manifest (``approved``, the request's, else one read now)."""
     if stored is None:
         return
-    unserved = _unserved(DOCUMENTS.lock(), _manifest_dates(), stored)
+    approved = DOCUMENTS.approve() if approved is None else approved
+    unserved = _unserved(approved.lock, _manifest_dates(approved), stored)
     if unserved is not None:
         raise _Refusal(409, _LOCKED_TITLE, unserved)
 
@@ -2116,7 +2164,8 @@ def _refuse_locked(stored: dict | None) -> None:
 def comparisons() -> list[ComparisonInfo]:
     """Every persisted comparison with its summary, but none the frozen holdout does not let out
     (_unserved: a locked span, or sources it locks or cannot check)."""
-    split_lock, dates = DOCUMENTS.lock(), _manifest_dates()
+    approved = DOCUMENTS.approve()  # one approval for the request
+    split_lock, dates = approved.lock, _manifest_dates(approved)
     with _store() as store:
         return [_info(c) for c in store.comparisons() if _unserved(split_lock, dates, c) is None]
 

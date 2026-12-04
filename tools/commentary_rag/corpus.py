@@ -154,7 +154,7 @@ def normalize(text: str) -> str:
 
 
 def build_corpus(  # noqa: PLR0913 - keyword-only options
-    manifest_path: Path,
+    manifest_path: Path | object,
     *,
     count_passage_tokens: Callable[[str], int],
     token_budget: int,
@@ -163,6 +163,9 @@ def build_corpus(  # noqa: PLR0913 - keyword-only options
     editions: Collection[str] | None = None,
 ) -> Corpus:
     """Read every edition's commentary PDF from the manifest, verified, into passages.
+
+    ``manifest_path`` is the manifest's path, or a manifest a product operation approved once
+    (holdout.Approved): its parse and root are then used, and the file is not read again.
 
     ``editions``, when given, limits the corpus to those edition dates (ISO): the others are
     neither required nor read, so an edition without a commentary outside them is no refusal.
@@ -178,10 +181,13 @@ def build_corpus(  # noqa: PLR0913 - keyword-only options
             [f"token budget {token_budget} exceeds the model limit {model_limit}"
              if token_budget > model_limit else f"token budget {token_budget} must be positive"]
         )
-    try:
-        manifest, root = manifest_io._load(manifest_path)
-    except manifest_io.ManifestError as exc:
-        raise CorpusError(list(exc.problems)) from None
+    if isinstance(manifest_path, Path | str):
+        try:
+            manifest, root = manifest_io._load(Path(manifest_path))
+        except manifest_io.ManifestError as exc:
+            raise CorpusError(list(exc.problems)) from None
+    else:  # an approved snapshot (holdout.Approved): its one parse, never the file again
+        manifest, root = manifest_path.manifest, manifest_path.root
     problems: list[str] = []
     verified: list[tuple[str, manifest_io.ManifestDocument, bytes]] = []
     for edition in sorted(manifest.editions, key=lambda e: e.effective_date):

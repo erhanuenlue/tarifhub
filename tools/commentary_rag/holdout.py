@@ -275,3 +275,35 @@ def _listed(pins: dict[str | Path, str]) -> list[tuple[str, tuple[str, ...]]]:
             )
         found += entries
     return found
+
+
+@dataclass(frozen=True)
+class Approved:
+    """One product operation's manifest, approved once (:func:`approve`): the path it was read
+    from, the SHA-256 of exactly the bytes parsed, the parse (the ingestion loader's
+    ``Manifest``), the repository root its document paths are relative to, and the lock bound to
+    that parse (:meth:`Lock.within`). Whatever the operation reads after its check comes from
+    here; a step that must read the manifest by its path again (the edition comparison, the
+    import's child process) passes ``sha256`` on, and other bytes are refused there."""
+
+    path: Path
+    sha256: str
+    manifest: object
+    root: Path
+    lock: Lock
+
+
+def approve(path: Path | str, *, expected_sha256: str | None = None) -> Approved:
+    """The manifest at ``path`` approved for one operation: the frozen split first (:func:`lock`;
+    HoldoutError when it cannot be read), then the manifest's bytes, read once by the ingestion's
+    loader (ManifestError when they cannot be read or parsed, or, with ``expected_sha256``, when
+    they are not the bytes a caller approved), and the lock bound to that parse. No document is
+    opened."""
+    split_lock = lock()
+    # the ingestion's loader, imported here: this module reads nothing else of the ingestion
+    from tarifhub_ingest.ingestion import manifest as manifest_io  # noqa: PLC0415
+
+    parsed, root, digest = manifest_io._load_with_digest(
+        Path(path), expected_sha256=expected_sha256
+    )
+    return Approved(Path(path), digest, parsed, root, split_lock.within(parsed))

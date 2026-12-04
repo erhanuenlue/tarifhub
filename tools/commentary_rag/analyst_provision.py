@@ -20,10 +20,17 @@ idempotent, so a second run on a provisioned volume downloads nothing:
 The database step imports the editions of the start manifest (``--start-manifest``,
 TARIFHUB_ANALYST_START_MANIFEST; the full manifest when unset) that the frozen holdout permits; a
 start manifest whose every edition is locked fails the run before any document is read, instead of
-falling back to the whole manifest. The standalone installation starts with the first edition only
-(``data/manifests/bag-al-start.json``) and the later one is imported from the browser
-(edition_import.py, ADR-035), whose job calls ``--import-only`` with the full manifest and, as
-``--edition``, the editions the frozen holdout permits. An ``--import-only`` run reads only
+falling back to the whole manifest. Both manifests are approved once before any document is read
+(holdout.approve: the frozen split first, then one read of the manifest's bytes), and every step
+reads those approvals. The start manifest must be a selection the full manifest permits as it is
+(_start_within): each edition it imports permitted by the full manifest's lock and listed there
+with each of its documents (by SHA-256) under the same date, and each of its supporting documents
+listed there; otherwise the run fails before anything is fetched, opened or imported. The
+standalone installation starts with the first edition only (``data/manifests/bag-al-start.json``)
+and a later one is imported from the browser (edition_import.py, ADR-035), whose job calls
+``--import-only`` with the full manifest, the requested edition as ``--edition`` and, as
+``--manifest-sha256``, the SHA-256 of the manifest bytes the job approved: other bytes refuse the
+run before any document is read. An ``--import-only`` run reads only
 editions the frozen holdout permits (holdout.py): those named with ``--edition`` (a locked one
 refuses the run), or every permitted edition of the manifest when none is named. The originals of
 every permitted edition are fetched here, so the API never needs the network.
@@ -43,6 +50,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import secrets
 import sys
 import tempfile
@@ -126,15 +134,16 @@ def download(url: str, target: Path, sha256: str) -> int:
     return size
 
 
-def originals(manifest: Path, *, offline: bool) -> list[dict]:
+def originals(manifest: Path | holdout.Approved, *, offline: bool) -> list[dict]:
     """Step 1: every manifest document (each permitted edition's and the supporting ones, such as
     the handbook) present with its pinned SHA-256. The frozen holdout (holdout.py) is read before
     the manifest and bound to its entries (holdout.Lock.within): a document of an edition it locks,
     and a document it protects by its SHA-256 wherever the manifest lists it, is neither fetched
-    nor hashed nor opened, only listed as locked from its manifest entry."""
-    split_lock = holdout.lock()
-    parsed, root = manifest_io._load(manifest)
-    split_lock = split_lock.within(parsed)
+    nor hashed nor opened, only listed as locked from its manifest entry. The manifest is approved
+    once (holdout.approve; ``manifest`` may be such an approval already) and read from that parse
+    alone."""
+    approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
+    split_lock, parsed, root = approved.lock, approved.manifest, approved.root
     listed = [
         (e.effective_date.isoformat(), d, split_lock.reason(e.effective_date.isoformat()))
         for e in parsed.editions
@@ -184,27 +193,27 @@ def originals(manifest: Path, *, offline: bool) -> list[dict]:
     return done
 
 
-def _import_editions(manifest: Path, named: list[date] | None) -> list[date]:
+def _import_editions(manifest: Path | holdout.Approved, named: list[date] | None) -> list[date]:
     """The editions a run imports: those named with --edition (every edition the manifest lists
     when none is), less those the frozen holdout locks (holdout.py, bound to the manifest's
     entries: holdout.Lock.within). A named edition the lock covers refuses the run before any
     document is read, and so does a manifest whose every edition is locked: an empty selection
-    never falls back to the whole manifest."""
-    split_lock = holdout.lock()
-    _refuse_named(split_lock, named or [])  # by its date, before the manifest is parsed
-    parsed, _ = manifest_io._load(manifest)
-    split_lock = split_lock.within(parsed)
+    never falls back to the whole manifest. The manifest is approved once (holdout.approve;
+    ``manifest`` may be such an approval already)."""
+    approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
+    split_lock = approved.lock
     if named:
-        _refuse_named(split_lock, named)  # an edition listing a protected document
+        _refuse_named(split_lock, named)  # by its date, or an edition listing a protected document
         return named
     permitted = [
         e.effective_date
-        for e in parsed.editions
+        for e in approved.manifest.editions
         if split_lock.reason(e.effective_date.isoformat()) is None
     ]
     if not permitted:
         raise ProvisionError(
-            f"{manifest.name}: the frozen holdout locks every edition it lists; nothing is imported"
+            f"{approved.path.name}: the frozen holdout locks every edition it lists; "
+            "nothing is imported"
         )
     return permitted
 
@@ -215,9 +224,54 @@ def _refuse_named(split_lock: holdout.Lock, named: list[date]) -> None:
         raise ProvisionError("; ".join(locked))
 
 
-def database(manifest: Path, editions: list[date] | None = None) -> list[dict]:
+def _start_within(start: holdout.Approved, full: holdout.Approved, editions: list[date]) -> None:
+    """Refuse a start selection the full manifest does not permit as it is, before any document
+    is fetched, opened or imported. Each edition the start manifest imports (``editions``) must
+    be permitted by the full manifest's lock as it binds the full manifest's entries, and listed
+    there with each of its documents (by SHA-256) under the same date; each supporting document
+    of the start manifest must be one the full manifest lists. On its own entries a start
+    manifest could permit a date the full manifest locks (it leaves out a protected document
+    listed there), or name documents the full manifest no longer lists (a stale selection)."""
+    if start is full:
+        return
+    listed = {e.effective_date: {d.sha256 for d in e.documents} for e in full.manifest.editions}
+    supporting = {d.sha256 for d in full.manifest.supporting_documents}
+    problems: list[str] = []
+    for edition in start.manifest.editions:
+        day = edition.effective_date
+        if day not in editions:
+            continue  # locked by the start manifest's own entries: never read
+        why = full.lock.why(day.isoformat())
+        if why is not None:
+            problems.append(why)
+        elif day not in listed:
+            problems.append(f"edition {day} is not listed in {full.path.name}")
+        else:
+            problems += [
+                f"{d.path} is not listed in {full.path.name} under {day} with its SHA-256"
+                for d in edition.documents
+                if d.sha256 not in listed[day]
+            ]
+    problems += [
+        f"{d.path} is not a supporting document of {full.path.name}"
+        for d in start.manifest.supporting_documents
+        if d.sha256 not in supporting
+    ]
+    if problems:
+        raise ProvisionError(
+            f"{start.path.name} is not a selection {full.path.name} permits: " + "; ".join(problems)
+        )
+
+
+def database(manifest: Path | holdout.Approved, editions: list[date] | None = None) -> list[dict]:
     """Step 2: the editions in the SQLite database named by TARIFHUB_DB_URL (only ``editions``
-    when given: the documents of the others are not read)."""
+    when given: the documents of the others are not read). An approved manifest
+    (holdout.Approved) is imported with its SHA-256: other bytes refuse the import before any
+    document is read."""
+    if isinstance(manifest, holdout.Approved):
+        path, pinned = manifest.path, manifest.sha256
+    else:
+        path, pinned = manifest, None
     os.environ.pop(
         "ANTHROPIC_API_KEY", None
     )  # the deterministic import only, no AI step
@@ -234,7 +288,7 @@ def database(manifest: Path, editions: list[date] | None = None) -> list[dict]:
     conn = db.connect()
     try:
         db.init_schema(conn)
-        report = import_manifest(manifest, conn, db, editions=editions)
+        report = import_manifest(path, conn, db, editions=editions, manifest_sha256=pinned)
     finally:
         conn.close()
     return [_edition_summary(outcome) for outcome in report.editions]
@@ -275,6 +329,13 @@ def e5_model(*, offline: bool) -> dict:
         "downloaded": 0 if offline else len(missing),
         "safetensors_sha256": _sha256(snapshot / "model.safetensors"),
     }
+
+
+def _sha256_argument(value: str) -> str:
+    """A --manifest-sha256 value: 64 lowercase hexadecimal digits."""
+    if not re.fullmatch(r"[0-9a-f]{64}", value):
+        raise argparse.ArgumentTypeError("a SHA-256 of 64 lowercase hexadecimal digits")
+    return value
 
 
 def database_password(path: Path) -> str:
@@ -322,6 +383,12 @@ def main(argv: list[str] | None = None) -> int:
         "others are not read, and an edition the frozen holdout locks is refused",
     )
     parser.add_argument(
+        "--manifest-sha256",
+        type=_sha256_argument,
+        help="with --import-only: the SHA-256 of the manifest bytes the caller approved; other "
+        "bytes refuse the run before any document is read",
+    )
+    parser.add_argument(
         "--offline",
         action="store_true",
         help="open no connection; fail on anything missing",
@@ -336,10 +403,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.editions and not args.import_only:
         parser.error("--edition needs --import-only")
+    if args.manifest_sha256 and not args.import_only:
+        parser.error("--manifest-sha256 needs --import-only")
     started = time.perf_counter()
     if args.import_only:
         try:
-            imported = database(args.manifest, _import_editions(args.manifest, args.editions))
+            # one read of the manifest; with --manifest-sha256 other bytes are refused unread
+            approved = holdout.approve(args.manifest, expected_sha256=args.manifest_sha256)
+            imported = database(approved, _import_editions(approved, args.editions))
         except (
             ProvisionError,
             holdout.HoldoutError,
@@ -356,11 +427,15 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(summary, ensure_ascii=False, default=str))
         return EXIT_OK
     password = os.environ.get("TARIFHUB_ANALYST_PG_PASSWORD_FILE")
-    start = args.start_manifest or args.manifest
     try:
         secret = database_password(Path(password)) if password else "not configured"
-        editions = _import_editions(start, None)  # the holdout, before any document is read
-        files = originals(args.manifest, offline=args.offline)
+        # each manifest approved once (the holdout first, then one read of its bytes) before any
+        # document is read; every step below reads these approvals
+        full = holdout.approve(args.manifest)
+        start = full if args.start_manifest is None else holdout.approve(args.start_manifest)
+        editions = _import_editions(start, None)
+        _start_within(start, full, editions)
+        files = originals(full, offline=args.offline)
         model = e5_model(offline=args.offline)
         imported = database(start, editions)
     except (
@@ -376,8 +451,8 @@ def main(argv: list[str] | None = None) -> int:
         "provisioned_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "offline": args.offline,
         "manifest": str(args.manifest),
-        "manifest_sha256": _sha256(args.manifest),
-        "start_manifest": str(start),
+        "manifest_sha256": full.sha256,  # the bytes approved, not the file read again
+        "start_manifest": str(start.path),
         "database_password": secret,
         "originals": files,
         "downloaded": sum(1 for f in files if f["action"] == "downloaded"),

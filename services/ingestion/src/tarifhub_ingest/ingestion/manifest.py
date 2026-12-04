@@ -259,6 +259,7 @@ def import_manifest(  # noqa: PLR0913 - the manifest and its connection, then ke
     settings: Settings | None = None,
     embedder: Embedder | None = None,
     editions: Collection[date] | None = None,
+    manifest_sha256: str | None = None,
 ) -> ManifestImportReport:
     """Import the manifest's AL editions oldest first, as one transaction on ``conn``.
 
@@ -274,13 +275,23 @@ def import_manifest(  # noqa: PLR0913 - the manifest and its connection, then ke
     before anything is read, so the documents of the other editions are neither opened nor
     hashed (the undated supporting documents are still verified). A selected date the
     manifest does not list, or an empty selection, refuses the batch before any write.
+
+    ``manifest_sha256``, when given, is the SHA-256 the caller approved the manifest by: the
+    manifest is read once, and other bytes refuse the batch before they are parsed, so before
+    any document is read (:func:`_load_with_digest`).
     """
 
     batch = _BatchConnection(conn)
     repo, audit = TariffRepository(batch, db), AuditLogger(batch, db)
     try:
         report = _import(
-            Path(manifest_path), repo, audit, settings=settings, embedder=embedder, editions=editions
+            Path(manifest_path),
+            repo,
+            audit,
+            settings=settings,
+            embedder=embedder,
+            editions=editions,
+            manifest_sha256=manifest_sha256,
         )
         conn.commit()
     except BaseException as exc:
@@ -321,10 +332,11 @@ def _import(  # noqa: PLR0913 - import_manifest's arguments, passed on
     settings: Settings | None,
     embedder: Embedder | None,
     editions: Collection[date] | None = None,
+    manifest_sha256: str | None = None,
 ) -> ManifestImportReport:
     """Check, plan and import the batch through ``repo`` and ``audit`` (no commit here)."""
 
-    manifest, root = _load(manifest_path)
+    manifest, root = _load(manifest_path, expected_sha256=manifest_sha256)
     if editions is not None:
         manifest = _selected(manifest, editions)
     prepared = _prepare_all(manifest, root)
@@ -377,11 +389,26 @@ def _selected(manifest: Manifest, editions: Collection[date]) -> Manifest:
     return manifest.model_copy(update={"editions": kept})
 
 
-def _load(manifest_path: Path) -> tuple[Manifest, Path]:
+def _load(manifest_path: Path, *, expected_sha256: str | None = None) -> tuple[Manifest, Path]:
     """Parse the manifest strictly and return it with its repository root.
 
     Document paths are repository-relative, so the manifest must sit in
     ``<repository>/data/manifests/``; the root is two levels above that folder.
+    ``expected_sha256`` refuses other bytes than a caller approved (:func:`_load_with_digest`).
+    """
+
+    manifest, root, _ = _load_with_digest(manifest_path, expected_sha256=expected_sha256)
+    return manifest, root
+
+
+def _load_with_digest(
+    manifest_path: Path, *, expected_sha256: str | None = None
+) -> tuple[Manifest, Path, str]:
+    """:func:`_load`, also returning the SHA-256 of exactly the bytes it parsed (read once).
+
+    ``expected_sha256``, when given, is the SHA-256 a caller approved the manifest by (the
+    Change Analyst binds its frozen holdout to that parse): other bytes are refused with a
+    :class:`ManifestError` before they are parsed, so before any document is read.
     """
 
     try:
@@ -401,6 +428,14 @@ def _load(manifest_path: Path) -> tuple[Manifest, Path]:
         raise ManifestError([f"{manifest_path}: {type(exc).__name__}"]) from None
     if len(data) > _MAX_MANIFEST_BYTES:
         raise ManifestError([f"{manifest_path}: larger than the {_MAX_MANIFEST_BYTES}-byte limit"])
+    digest = hashlib.sha256(data).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ManifestError(
+            [
+                f"{manifest_path}: changed since it was approved "
+                f"(approved SHA-256 {expected_sha256[:12]}..., read {digest[:12]}...)"
+            ]
+        )
     try:  # the schema keeps the last of two equal keys, so refuse duplicates first
         json.loads(data, object_pairs_hook=_refuse_duplicate_keys)
     except (ValueError, RecursionError) as exc:
@@ -413,7 +448,7 @@ def _load(manifest_path: Path) -> tuple[Manifest, Path]:
             f"{'.'.join(str(p)[:80] for p in err['loc']) or 'manifest'}: {err['msg'][:200]}"
             for err in exc.errors()
         ) from None
-    return manifest, path.parents[2]
+    return manifest, path.parents[2], digest
 
 
 class _DuplicateKey(ValueError):
