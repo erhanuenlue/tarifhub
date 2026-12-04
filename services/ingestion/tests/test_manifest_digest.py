@@ -2,16 +2,17 @@
 
 The loader reads a manifest's bytes once and returns, with its parse, the SHA-256 of exactly the
 bytes it parsed. Given the SHA-256 a caller approved the manifest by, it refuses other bytes
-before it parses them, so before any document is read; ``import_manifest`` and
-``compare_editions`` pass that SHA-256 on to their one load. A manifest replaced after a caller
-approved it (the Change Analyst checks its frozen holdout on that parse,
-tools/commentary_rag/holdout.py) is then neither imported nor compared.
+before it parses them, so before any document is read; ``import_manifest`` passes that SHA-256
+on to its one load (the Change Analyst's import runs it in a child process). ``compare_editions``
+takes the parse a caller already loaded and does not read the manifest again, its documents still
+verified by their SHA-256. A manifest replaced after a caller approved it (the Change Analyst
+checks its frozen holdout on that parse, tools/commentary_rag/holdout.py) is then neither imported
+nor compared.
 """
 
 from __future__ import annotations
 
 import hashlib
-import json
 from pathlib import Path
 
 import pytest
@@ -82,16 +83,29 @@ def test_an_import_with_the_approved_sha256_imports(tmp_path, store):
     assert {r.valid_from for r in repo.list_all()} == {_JAN, _JUL}
 
 
-def test_a_comparison_refuses_a_manifest_changed_since_its_approval(tmp_path, store):
+def test_a_comparison_of_a_manifest_its_caller_loaded_does_not_read_the_file_again(
+    tmp_path, store
+):
     _, conn, db = store
     manifest = _write_manifest(tmp_path, [_stage(tmp_path, _JAN), _stage(tmp_path, _JUL)])
     import_manifest(manifest, conn, db)
-    approved = _digest(manifest)
     span = {"from_date": _JAN, "to_date": _JUL}
-    result = compare_editions(manifest, conn, db, **span, manifest_sha256=approved)
+    parsed, root, _ = manifest_io._load_with_digest(manifest)
+    expected = compare_editions(manifest, conn, db, **span)  # read by its path: the control
+    manifest.write_text("not a manifest", encoding="utf-8")  # the file changes after the load
+    result = compare_editions(manifest, conn, db, **span, loaded=(parsed, root))
     assert [p.tariff_code for p in result.changed] == ["1368", "4700"]
-    body = json.loads(manifest.read_text(encoding="utf-8"))
-    manifest.write_text(json.dumps(body, indent=1), encoding="utf-8")  # same entries, other bytes
-    with pytest.raises(EditionComparisonError, match=CHANGED):
-        compare_editions(manifest, conn, db, **span, manifest_sha256=approved)
-    assert compare_editions(manifest, conn, db, **span).changed == result.changed  # the control
+    assert result.changed == expected.changed
+    with pytest.raises(EditionComparisonError):  # read by its path again, the file is refused
+        compare_editions(manifest, conn, db, **span)
+
+
+def test_a_comparison_of_a_loaded_manifest_still_verifies_its_documents(tmp_path, store):
+    _, conn, db = store
+    manifest = _write_manifest(tmp_path, [_stage(tmp_path, _JAN), _stage(tmp_path, _JUL)])
+    import_manifest(manifest, conn, db)
+    parsed, root, _ = manifest_io._load_with_digest(manifest)
+    (july,) = [e for e in parsed.editions if e.effective_date == _JUL]
+    (root / july.documents[0].path).write_bytes(b"other bytes under the approved path")
+    with pytest.raises(EditionComparisonError, match="sha256 mismatch"):
+        compare_editions(manifest, conn, db, from_date=_JAN, to_date=_JUL, loaded=(parsed, root))

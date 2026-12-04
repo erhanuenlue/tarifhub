@@ -2,9 +2,10 @@
 
 A product operation (an API request, a brief, an import job, a provisioning run) approves the
 manifest once: the frozen split is read first, then the manifest's bytes, once, and the lock is
-bound to that parse. Every reader after it uses the approved parse and entries; a reader that must
-read the manifest again by its path (the edition comparison, the import's child process) reads it
-only with the approved SHA-256 and refuses other bytes before it reads any document. A manifest
+bound to that parse. Every reader after it uses the approved parse and entries, the edition
+comparison included; the one reader that must read the manifest again by its path, the import's
+child process, reads it only with the approved SHA-256 and refuses other bytes before it reads any
+document. A manifest
 replaced between the check and a read can then neither make an approved date name another document
 nor bring replacement content in: each operation finishes on exactly the snapshot it approved, or
 refuses before it reads replacement content or writes results.
@@ -13,7 +14,8 @@ Case A replaces the synthetic manifest through a deterministic seam: a function 
 calls after its check and before the reader it guards consumes the manifest. run_question._e5 runs
 between the check and the corpus read in the question path and in the brief; change_brief._stored
 is the brief's first reader after its check; edition_import.import_tariffs runs after the job's
-check and before its child process reads. Case B gives provisioning a start manifest the full
+check and before its child process reads; edition_import.compare_editions and product_index.ingest
+run after the child has returned. Case B gives provisioning a start manifest the full
 manifest does not permit as it is (a stale selection): startup refuses it before it fetches, opens
 or imports anything, and an eligible selection still starts.
 
@@ -75,7 +77,6 @@ from test_holdout import (
     opened,
     outcome,
     pin_documents,
-    serve,
     share,
     stand_in_provisioning,
     steps_of,
@@ -306,11 +307,11 @@ def test_a_brief_finishes_on_the_manifest_it_approved(mixed, monkeypatch):
     assert record["manifest_sha256"] == approved, "the run names other bytes than it approved"
 
 
-def test_a_brief_refuses_a_manifest_replaced_before_its_comparison_reads_it(
+def test_a_brief_whose_manifest_is_replaced_before_its_comparison_finishes_on_the_approved_one(
     mixed, monkeypatch, capsys
 ):
+    # the comparison takes the brief's approved parse: the manifest is not read again by its path
     entry = protected_commentary(mixed, monkeypatch)
-    original = json.loads(mixed.manifest.read_text(encoding="utf-8"))
     body = replaced(mixed.manifest, JUL, entry)
     seam = after_approval(monkeypatch, change_brief, "_stored", mixed.manifest, body)
     watch(mixed, monkeypatch)
@@ -319,14 +320,20 @@ def test_a_brief_refuses_a_manifest_replaced_before_its_comparison_reads_it(
     code = change_brief.main(argv)
     printed = capsys.readouterr()
     assert seam, "the manifest was not replaced between the brief's check and its comparison"
-    assert opened("protected") == [], "the comparison read a document only the replacement lists"
-    assert opened("control") == [], "a document was read after the manifest changed"
-    assert mixed.loads == [], "the e5 model was loaded for a refused brief"
-    assert code == change_brief.EXIT_REFUSED, printed.out
-    assert CHANGED in printed.err and SENTINEL not in printed.out + printed.err
-    serve(mixed, original)  # the control: the manifest it approved, back in place, is briefed
-    assert change_brief.main(argv) == change_brief.EXIT_OK, capsys.readouterr().err
-    assert opened("control") and opened("protected") == []
+    assert opened("protected") == [], "the brief read a document only the replacement lists"
+    assert opened("control"), "July's approved commentary not seen opened: the detector is blind"
+    assert opened("hook-error") == []
+    assert code == change_brief.EXIT_OK, printed.err
+    assert SENTINEL not in printed.out + printed.err
+    sources = json.loads(printed.out)["sources"]
+    listed = {(s["kind"], s["edition"]): s["sha256"] for s in sources}
+    for kind in ("full_list_xlsx", "commentary_pdf"):
+        assert listed[(kind, JUL)] == mixed.documents[(JUL, kind)]["sha256"], kind
+    # the control: the next brief approves the replacement, whose July lists the protected
+    # document, and is refused before it is opened
+    assert change_brief.main(argv) == change_brief.EXIT_REFUSED
+    assert "locked" in capsys.readouterr().err
+    assert opened("protected") == []
 
 
 def test_an_import_whose_manifest_changes_before_its_child_reads_it_writes_nothing(
@@ -388,19 +395,18 @@ def test_an_import_whose_manifest_lists_a_protected_document_before_its_child_re
 
 
 @pytest.mark.parametrize(
-    "case",  # the seam's module and function, the replaced document's kind, the step refused
+    "case",  # the seam's module and function, the replaced document's kind
     [
-        (edition_import, "compare_editions", "full_list_xlsx", "comparison"),
-        (product_index, "ingest", "commentary_pdf", "briefs"),
+        (edition_import, "compare_editions", "full_list_xlsx"),
+        (product_index, "ingest", "commentary_pdf"),
     ],
     ids=["comparison", "index"],
 )
-def test_an_import_reads_its_approval_after_its_child_returns(fresh, monkeypatch, case):
-    module, name, kind, failed = case
-    # the manifest is replaced after the child imported July: the index, the comparison key and
-    # the reading take the job's approval, and the comparison (the job's, and the briefs' own)
-    # reads the manifest by its path again only as the approved bytes; nothing the replacement
-    # lists is read, in either process
+def test_an_import_finishes_on_its_approval_after_its_child_returns(fresh, monkeypatch, case):
+    module, name, kind = case
+    # the manifest is replaced after the child imported July: every later step (the comparison,
+    # the index, the briefs, the reading) takes the job's approved parse, so the job finishes on
+    # the snapshot it approved and nothing the replacement lists is read, in either process
     data = workbook(JUL, 17.0) if kind == "full_list_xlsx" else make_pdf([["Kommentar", "Ersatz"]])
     body = replaced(fresh.manifest, JUL, replacement(fresh, kind, data))
     seam = after_approval(monkeypatch, module, name, fresh.manifest, body)
@@ -412,9 +418,13 @@ def test_an_import_reads_its_approval_after_its_child_returns(fresh, monkeypatch
     assert child_lines(log, "replacement") == [], "the import's child read the replacement"
     assert opened("hook-error") == [] and child_lines(log, "hook-error") == []
     assert child_lines(log, "control"), "no July document seen read in the child: blind"
-    assert step(job, "tariffs")["status"] == "done", steps_of(job)
-    assert (job["status"], step(job, failed)["status"]) == ("failed", "failed"), steps_of(job)
-    assert CHANGED in step(job, failed)["detail"]
+    assert job["status"] == "done", steps_of(job)
+    assert CHANGED not in json.dumps(job)
+    (listed,) = fresh.api.get("/api/v1/comparisons").json()
+    with analyst_store.Store(f"sqlite:///{fresh.store}") as store:
+        summary = store.comparison(listed["comparison_key"])["summary"]
+    sources = {(s["kind"], s["edition"]): s["sha256"] for s in summary["sources"]}
+    assert sources[(kind, JUL)] == fresh.documents[(JUL, kind)]["sha256"], sources
     # the control: a reader that approves the replaced manifest reads what it lists
     analyst_provision.originals(fresh.manifest, offline=True)
     assert opened("replacement"), "the replacement's document not seen read: the detector is blind"

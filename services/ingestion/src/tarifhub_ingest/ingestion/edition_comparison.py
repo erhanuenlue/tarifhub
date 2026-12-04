@@ -27,6 +27,7 @@ from pydantic import BaseModel, ConfigDict
 
 from tarifhub_ingest.adapters import bag_eal
 from tarifhub_ingest.ingestion.manifest import (
+    Manifest,
     ManifestDocument,
     ManifestError,
     _eal_history,
@@ -277,7 +278,7 @@ def compare_editions(  # noqa: PLR0913 - the manifest and its connection, then k
     *,
     from_date: date,
     to_date: date,
-    manifest_sha256: str | None = None,
+    loaded: tuple[Manifest, Path] | None = None,
 ) -> EditionComparison:
     """Compare the manifest editions ``from_date`` and ``to_date`` as stored on ``conn``.
 
@@ -288,12 +289,14 @@ def compare_editions(  # noqa: PLR0913 - the manifest and its connection, then k
     written two ways, and every member value is the workbook's own (no scale overflow, no
     AI fill).
 
-    ``manifest_sha256``, when given, is the SHA-256 the caller approved the manifest by: other
-    bytes refuse the comparison before they are parsed, so before any document is read.
+    ``loaded``, when given, is the manifest its caller already read (its parse and repository
+    root, as the loader returns them; the Change Analyst checks its frozen holdout on that parse):
+    it is compared as it is and the file is not read again. Its documents are verified by their
+    SHA-256 all the same.
     """
 
     try:  # the import's own checks; their refusals become this comparison's
-        manifest, root = _load(Path(manifest_path), expected_sha256=manifest_sha256)
+        manifest, root = _load(Path(manifest_path)) if loaded is None else loaded
         editions = {edition.effective_date: edition for edition in manifest.editions}
         problems = [
             f"edition {day} is not listed in the manifest"

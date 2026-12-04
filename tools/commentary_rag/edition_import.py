@@ -246,8 +246,9 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
     read of the manifest's bytes; ``manifest`` may be such an approval already), and every step
     reads that approval: a locked edition fails the job; an edition that would skip a permitted
     one not stored yet fails it before the child process starts (_refuse_skipped); the child
-    imports the requested edition alone and, like the comparison, reads the manifest again only
-    as the approved bytes; only permitted editions are indexed; and a comparison whose span
+    imports the requested edition alone and reads the manifest again only as the approved bytes,
+    the comparison and every later step take the approved parse; only permitted editions are
+    indexed; and a comparison whose span
     reaches a locked edition (one stored before the lock) fails before any of its documents is
     read.
     """
@@ -309,13 +310,13 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         db = Database.from_url(db_url)
         conn = db.connect(read_only=True)
         try:
-            comparison = compare_editions(
+            comparison = compare_editions(  # the job's approved parse, not the file again
                 approved.path,
                 conn,
                 db,
                 from_date=start,
                 to_date=edition,
-                manifest_sha256=approved.sha256,
+                loaded=(approved.manifest, approved.root),
             )
         finally:
             conn.close()

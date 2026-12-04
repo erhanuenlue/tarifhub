@@ -318,8 +318,8 @@ def _stored(manifest: holdout.Approved, start: date, end: date, days: set[date])
     """The deterministic comparison of the two editions and every position's member record of
     each edition date in the span, from one read-only connection. Each consecutive pair of
     editions in the span is compared too, so every edition whose values the brief uses equals
-    its own verified full list. The comparison reads the manifest by its path again, with the
-    SHA-256 the brief approved it by: other bytes refuse the brief before any document is read."""
+    its own verified full list. The comparison takes the brief's approved parse (``manifest``):
+    the manifest is not read again, and its documents are verified by their SHA-256."""
 
     db = Database.from_url(get_settings().db_url)
     try:
@@ -328,7 +328,7 @@ def _stored(manifest: holdout.Approved, start: date, end: date, days: set[date])
         raise BriefRefused(
             f"the database cannot be opened read-only ({type(exc).__name__})"
         ) from None
-    approved = {"manifest_sha256": manifest.sha256}  # other bytes refuse the comparison
+    approved = {"loaded": (manifest.manifest, manifest.root)}  # the parse the brief approved
     try:
         comparison = compare_editions(
             manifest.path, conn, db, from_date=start, to_date=end, **approved
@@ -1349,8 +1349,7 @@ def build(
     The manifest is approved once (holdout.approve: the split first, then one read of its bytes;
     ``manifest`` may be such an approval already). The check, the comparison, the corpus, the
     sources, the verified pages, the recorded answers' lock and the manifest's SHA-256 all come
-    from that approval; the comparison, which reads the manifest by its path again, refuses other
-    bytes than approved (BriefRefused).
+    from that approval; the comparison takes its parse, so the manifest is not read again.
     """
 
     for position in positions:

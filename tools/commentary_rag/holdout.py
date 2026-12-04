@@ -15,8 +15,10 @@ read before any original is opened): every effective date of such a document is 
 too, and a manifest edition that lists one is locked wherever it lies (Lock.within).
 
 A manifest binds the lock further, from its entries alone (Lock.within): every document it lists
-under a locked edition is locked by its SHA-256 as well, wherever the same or a later manifest
-lists it (a correction that moves a document to a locked edition locks what was built from it),
+under a locked edition is locked by its SHA-256 as well, wherever that manifest lists it, and so
+is what a stored comparison, index revision or recorded answer was built from it (a correction
+that moves a document to a locked edition locks what was built from it while the manifest in force
+lists it there; the lock keeps no memory of earlier manifests),
 and a commentary is locked when the title its entry declares (ManifestDocument.title, recorded at
 intake) states an effective date the lock covers, whichever of its dates the manifest lists it
 under (a commentary effective on 1 July 2026 and on 1 January 2027 belongs to the sealed slot).
@@ -381,8 +383,9 @@ class Approved:
     from, the SHA-256 of exactly the bytes parsed, the parse (the ingestion loader's
     ``Manifest``), the repository root its document paths are relative to, and the lock bound to
     that parse (:meth:`Lock.within`). Whatever the operation reads after its check comes from
-    here; a step that must read the manifest by its path again (the edition comparison, the
-    import's child process) passes ``sha256`` on, and other bytes are refused there."""
+    here, the edition comparison included (it takes ``manifest`` and ``root``); the one step that
+    must read the manifest by its path again, the import's child process, gets ``sha256`` and
+    refuses other bytes before it reads any document."""
 
     path: Path
     sha256: str

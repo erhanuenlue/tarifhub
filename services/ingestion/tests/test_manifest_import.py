@@ -1011,7 +1011,7 @@ def test_a_title_is_accepted_and_the_import_does_not_read_it(tmp_path, store):
         pytest.param("", id="empty"),
         pytest.param("   ", id="blank"),
         pytest.param("Kommentar\nper 1. Juli 2026", id="control-character"),
-        pytest.param("Kommentar ‮ per 1. Juli 2026", id="bidi-override"),
+        pytest.param("Kommentar \u202e per 1. Juli 2026", id="bidi-override"),
         pytest.param(unicodedata.normalize("NFD", TITLE), id="not-nfc"),
         pytest.param("x" * 1001, id="too-long"),
         pytest.param(7, id="not-text"),
