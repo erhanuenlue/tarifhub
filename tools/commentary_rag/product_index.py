@@ -202,10 +202,11 @@ def title_refusal(
     brief makes (change_brief._every_effective, holdout.Lock.states) on each commentary of those
     editions the lock admits, against its own title as the run's corpus read it from its bytes
     (``titles``, by SHA-256), or, for a commentary the manifest in force no longer lists, the
-    title its entry declared when it was indexed (found on its first page then). A commentary
-    whose title states an effective date its verified intake record does not, or cannot be read,
-    or has neither title, refuses the run. Decided from the revision's document metadata, before
-    any passage is read."""
+    title the index kept when it indexed it (read from its checked bytes, or the one its entry
+    declared and the index found on its first page). A commentary whose title states an
+    effective date its verified intake record does not, or cannot be read, or of which no title
+    is known (an index built before Round 7 kept none for a product commentary), refuses the
+    run. Decided from the revision's document metadata, before any passage is read."""
     for d in index.held(revision):
         if d.role != "kommentar" or d.edition not in editions:
             continue

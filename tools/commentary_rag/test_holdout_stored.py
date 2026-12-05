@@ -35,6 +35,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import analyst_store
 import change_brief
 import corpus
 import holdout
@@ -233,10 +234,11 @@ def test_coverage_shows_a_legacy_rows_code_not_its_words(
 # --------------------------------------------------------------------------- #
 
 UNREAD_LINE = f"9. Juni 2026 per 1. und 15. Juli 2026 {AS_2026}"  # "1." has no month: undecidable
+TWO_LINE = f"9. Juni 2026 per 1. Juli 2026 und per 1. Oktober 2026 {AS_2026}"
 SHA = "e" * 64
 
 
-def read_as(title: str) -> dict:
+def read_as(title: str | None) -> dict:
     """The record a run keeps of one July commentary (SHA) whose own title is ``title``."""
     document = corpus.Document(
         edition=JUL,
@@ -266,10 +268,52 @@ def test_a_run_record_whose_title_was_read_is_still_replayed():
     assert JULY_ONLY.provenance([record]) == "permitted"
 
 
-def test_a_run_record_that_does_not_say_whether_a_title_was_read_is_not_replayed():
-    # as a run recorded it before Round 7: an unreadable title left the edition alone
-    legacy = {"edition": JUL, "sha256": SHA, "dates": {"effective": JUL}}
-    assert JULY_ONLY.provenance([legacy]) == "unverifiable"
+# as a run recorded it before Round 7: an unreadable title left the edition alone, unsaid
+LEGACY = {"edition": JUL, "sha256": SHA, "dates": {"effective": JUL}}
+
+
+@pytest.mark.parametrize(
+    ("titles", "verdict"),
+    [
+        pytest.param(None, "unverifiable", id="no-title-read-now"),
+        pytest.param({}, "unverifiable", id="its-commentary-not-read-now"),
+        pytest.param({SHA: None}, "unverifiable", id="no-title-found-now"),
+        pytest.param({SHA: f"{TITLE_START} {UNREAD_LINE}"}, "unverifiable", id="unreadable-now"),
+        pytest.param({SHA: f"{TITLE_START} {TWO_LINE}"}, "unverifiable", id="a-date-unrecorded"),
+        pytest.param({SHA: f"{TITLE_START} {JULY_LINE}"}, "permitted", id="read-and-recorded"),
+    ],
+)
+def test_a_run_record_that_does_not_say_whether_a_title_was_read_is_judged_by_it_now(
+    titles, verdict
+):
+    assert JULY_ONLY.provenance([LEGACY], titles) == verdict
+
+
+def test_a_run_records_own_word_stands_whatever_the_title_reads_now():
+    agreeing = {SHA: f"{TITLE_START} {JULY_LINE}"}
+    assert JULY_ONLY.provenance([{**LEGACY, "title_dates": "unreadable"}], agreeing) == (
+        "unverifiable"
+    )
+    assert JULY_ONLY.provenance([{**LEGACY, "title_dates": "?"}], agreeing) == "unverifiable"
+
+
+def test_a_recorded_answer_from_before_round_7_is_replayed_when_its_title_reads_now(
+    mixed, capsys
+):
+    july = mixed.documents[(JUL, "commentary_pdf")]  # its title states July, as its record
+    legacy = {
+        "edition": JUL,
+        "sha256": july["sha256"],
+        "source_url": july["source_url"],
+        "page_count": 2,
+        "dates": {"effective": JUL},
+    }
+    manifest = hashlib.sha256(mixed.manifest.read_bytes()).hexdigest()
+    record_run(mixed, {"manifest": {"sha256": manifest}, "documents": [legacy]}, RECORDED_MARK)
+    watch_answers(mixed)
+    answer, shown = recorded_answer(mixed, capsys)
+    assert (answer["provenance"], answer["text_verified"]) == ("permitted", True)
+    assert RECORDED_MARK in shown
 
 
 @pytest.mark.parametrize(
@@ -311,19 +355,22 @@ def test_a_recorded_answer_is_replayed_only_when_its_run_read_each_titles_dates(
 # The persisted agent checks the titles of what it searches, as a fresh brief does
 # --------------------------------------------------------------------------- #
 
-TWO_LINE = f"9. Juni 2026 per 1. Juli 2026 und per 1. Oktober 2026 {AS_2026}"
 TITLED = f"{SENTINEL}TITLE"  # in every section line of the commentary below
 RUN = {"positions": ["4700.00", "1368.00"], "from": JAN, "to": JUL}
 
 
 def stored_before_the_title_check(
-    setup: SimpleNamespace, monkeypatch, recorded: tuple[str, ...]
-) -> str:
-    """July's commentary, whose own title states July and October, its entry declaring no title
-    and its intake record stating ``recorded``, imported as an import did before the brief
-    compared a commentary's own title with its record (Round 6): the comparison and its index
-    revision persisted. Returns the comparison's key."""
-    data = make_pdf(pages(TWO_LINE, TITLED, "zwei-daten"))
+    setup: SimpleNamespace,
+    monkeypatch,
+    recorded: tuple[str, ...],
+    data: bytes | None = None,
+) -> tuple[str, str]:
+    """July's commentary (``data``; by default one whose own title states July and October), its
+    entry declaring no title and its intake record stating ``recorded``, imported as an import
+    did before the brief compared a commentary's own title with its record (Round 6): the
+    comparison and its index revision persisted. Returns the comparison's key and the
+    commentary's SHA-256."""
+    data = data or make_pdf(pages(TWO_LINE, TITLED, "zwei-daten"))
     entry = written(setup, "zwei-daten", "commentary_pdf", data)
     entry.pop("title", None)  # nothing declared: the lock admits it on its record alone
     as_july_commentary(setup, entry)
@@ -332,13 +379,31 @@ def stored_before_the_title_check(
         earlier.setattr(
             change_brief, "_every_effective", lambda document, title, dates, lock: dates
         )
-        return import_july(setup)
+        return import_july(setup), entry["sha256"]
+
+
+def reissued(setup: SimpleNamespace, monkeypatch, stored: tuple[str, tuple[str, ...]]) -> None:
+    """The manifest since corrected: July's commentary reissued (other bytes, a title stating
+    July alone, its record July), so the manifest in force no longer lists the commentary the
+    stored comparison was built from, whose own record (``stored``: SHA-256, dates) is kept."""
+    entry = written(setup, "berichtigt", "commentary_pdf", make_pdf(pages(JULY_LINE, None, "neu")))
+    as_july_commentary(setup, entry)
+    verify(monkeypatch, setup, [stored, (entry["sha256"], (JUL,))])
+
+
+def agent_over(setup: SimpleNamespace, key: str) -> tuple[tuple[int, str | None], str]:
+    """An agent run over the stored comparison ``key``: its outcome, and what reached the model
+    and the answer."""
+    asked = len(setup.model.requests)
+    persisted = setup.api.post("/api/v1/agent-runs", json={**RUN, "comparison": key})
+    sent = json.dumps(setup.model.requests[asked:], ensure_ascii=False)
+    return outcome(persisted), sent + persisted.text
 
 
 def test_the_persisted_agent_refuses_a_commentary_whose_title_states_a_date_its_record_does_not(
     fresh, monkeypatch
 ):
-    key = stored_before_the_title_check(fresh, monkeypatch, (JUL,))
+    key, _ = stored_before_the_title_check(fresh, monkeypatch, (JUL,))
     asked = len(fresh.model.requests)
     anew = fresh.api.post("/api/v1/agent-runs", json=RUN)
     persisted = fresh.api.post("/api/v1/agent-runs", json={**RUN, "comparison": key})
@@ -351,7 +416,74 @@ def test_the_persisted_agent_refuses_a_commentary_whose_title_states_a_date_its_
 def test_the_persisted_agent_still_runs_when_the_record_states_every_date_of_the_title(
     fresh, monkeypatch
 ):
-    key = stored_before_the_title_check(fresh, monkeypatch, (JUL, OCT))
+    key, _ = stored_before_the_title_check(fresh, monkeypatch, (JUL, OCT))
     persisted = fresh.api.post("/api/v1/agent-runs", json={**RUN, "comparison": key})
     assert persisted.status_code == 200, persisted.text
     assert persisted.json()["evidence"]["search"]["source"] == "passage_index"
+
+
+# a commentary the manifest in force no longer lists: the persisted run checks the title the
+# index read from its checked bytes when it indexed it (a declared title only withholds)
+
+
+def test_the_persisted_agent_checks_a_commentary_no_longer_listed_by_the_title_it_indexed(
+    fresh, monkeypatch
+):
+    key, sha = stored_before_the_title_check(fresh, monkeypatch, (JUL,))
+    reissued(fresh, monkeypatch, (sha, (JUL,)))
+    answered, let_out = agent_over(fresh, key)
+    assert answered == (409, "Brief verweigert"), let_out
+    assert TITLED not in let_out
+
+
+def test_a_commentary_no_longer_listed_whose_indexed_title_agrees_is_still_searched(
+    fresh, monkeypatch
+):
+    key, sha = stored_before_the_title_check(fresh, monkeypatch, (JUL, OCT))
+    reissued(fresh, monkeypatch, (sha, (JUL, OCT)))
+    answered, let_out = agent_over(fresh, key)
+    assert answered[0] == 200, let_out
+
+
+def test_a_commentary_no_longer_listed_whose_title_the_index_never_kept_is_refused(
+    fresh, monkeypatch
+):
+    key, sha = stored_before_the_title_check(fresh, monkeypatch, (JUL, OCT))
+    reissued(fresh, monkeypatch, (sha, (JUL, OCT)))
+    index = product_index.open_index(analyst_store.url_from_environment(), RecordingE5())
+    # as an index before Round 7 stored a product commentary: no title at all
+    index._db.execute(
+        "UPDATE {p}document SET title = NULL WHERE document_sha256 = %s", (sha,)
+    )
+    index.close()
+    answered, let_out = agent_over(fresh, key)
+    assert answered == (409, "Brief verweigert"), let_out
+    assert TITLED not in let_out
+
+
+# a commentary whose first page names no title: no title can be checked, on either path
+
+UNTITLED = [
+    ["Bundesamt für Gesundheit BAG", "Ausgabe ohne Titel", "Änderungen der Analysenliste"],
+    pages(JULY_LINE, TITLED, "ohne-titel")[1],
+]
+
+
+def test_a_commentary_whose_title_cannot_be_found_is_refused_fresh_and_persisted(
+    fresh, monkeypatch
+):
+    key, _ = stored_before_the_title_check(fresh, monkeypatch, (JUL,), make_pdf(UNTITLED))
+    asked = len(fresh.model.requests)
+    anew = fresh.api.post("/api/v1/agent-runs", json=RUN)
+    assert outcome(anew) == (409, "Brief verweigert"), anew.text
+    answered, let_out = agent_over(fresh, key)
+    assert answered == (409, "Brief verweigert"), let_out
+    sent = json.dumps(fresh.model.requests[asked:], ensure_ascii=False)
+    assert TITLED not in sent + anew.text + let_out
+
+
+def test_no_title_states_nothing_the_record_holds_and_is_never_read_as_read():
+    assert JULY_ONLY.states(SHA, None) is False
+    record = read_as(None)
+    assert record["title_dates"] == "unreadable"
+    assert JULY_ONLY.provenance([record]) == "unverifiable"

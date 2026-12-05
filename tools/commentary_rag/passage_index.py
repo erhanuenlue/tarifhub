@@ -743,7 +743,7 @@ class HeldDocument(BaseModel):
     role: str
     edition: str
     effective_dates: tuple[str, ...]
-    title: str | None  # the title its manifest entry declared, found on its first page at ingest
+    title: str | None  # as declared (found on page 1) or else read from its bytes, at ingest
 
 
 class Coverage(BaseModel):
@@ -1006,6 +1006,7 @@ class _Parsed:
         default_factory=lambda: {"sections": [], "pages": []}
     )
     kept: list[_Piece] = field(default_factory=list)
+    title: str | None = None  # the title corpus._parse read on its first page (checked bytes)
 
 
 @dataclass(frozen=True)
@@ -1327,7 +1328,11 @@ class PassageIndex:
                 status = page_status("; ".join(reasons))
             statuses.append((page, labels.get(page), status))
         return _Parsed(
-            source=source, page_count=len(pages), pieces=pieces, pages=statuses
+            source=source,
+            page_count=len(pages),
+            pieces=pieces,
+            pages=statuses,
+            title=result.title,
         )
 
     def _embed_missing(self, pieces: Sequence[_Piece]) -> int:
@@ -1834,7 +1839,9 @@ class PassageIndex:
             "effective_dates": json.dumps(list(source.effective_dates)),
             "publication_date": source.publication_date,
             "recorded_at": self._clock().isoformat(),
-            "title": source.title,
+            # the title its entry declared (found on page 1), else the one read from its checked
+            # bytes: what a later run checks a commentary no longer listed against
+            "title": source.title if source.title is not None else item.title,
             "path": source.document.path,
             "page_count": item.page_count,
             "locked_reason": locked,

@@ -1128,11 +1128,12 @@ def _every_effective(document, title: str | None, dates: dict, split_lock: holdo
     when they are more than the one ``effective`` gives): those its verified intake record
     states (holdout.Lock.effective), by which the holdout lock admitted it before it was opened.
     BriefRefused when its own title states an effective date its record does not, or a date that
-    cannot be read: the lock never judged that date."""
+    cannot be read (the lock never judged that date), or when no title was found on its first
+    page (nothing could be checked)."""
     if not split_lock.states(document.sha256, title):
         raise BriefRefused(
             f"{document.path}: its title states an effective date its verified intake record "
-            "does not; the record must be corrected"
+            "does not, or no title of it can be read"
         )
     recorded = set(split_lock.effective(document.sha256) or ())
     every = sorted(recorded | set(holdout.effective_dates(title) or ()))
@@ -1160,7 +1161,11 @@ def _status(code: str, comparison: EditionComparison) -> tuple[str, list[Change]
 
 
 def _recorded(
-    question_sha256: str, editions: list[str], manifest_sha256: str, split_lock: holdout.Lock
+    question_sha256: str,
+    editions: list[str],
+    manifest_sha256: str,
+    split_lock: holdout.Lock,
+    titles: dict[str, str | None] | None = None,
 ) -> list[dict]:
     """Earlier one-question runs of exactly this question and these editions: what their public
     records say, and an answer's text only from the local answer.json whose SHA-256 the public
@@ -1169,10 +1174,11 @@ def _recorded(
     It is replayed only when every document its run read, as its record names them
     (run.corpus.documents), passes the frozen holdout as it binds the manifest (``split_lock``),
     whatever the manifest lists under their dates now (holdout.Lock.provenance, kept as
-    ``provenance``). A run that read a document the lock does not permit (``locked``), or whose
-    record names none it read or one without its SHA-256 or edition (``unverifiable``), keeps
-    its claims, its missing evidence and its cited passages withheld, and its local answer.json
-    is not opened."""
+    ``provenance``; ``titles``, the brief's corpus titles by SHA-256, judge a record written
+    before Round 7 that does not say whether its run read each title's dates). A run that read a
+    document the lock does not permit (``locked``), or whose record names none it read or one
+    without its SHA-256 or edition (``unverifiable``), keeps its claims, its missing evidence
+    and its cited passages withheld, and its local answer.json is not opened."""
 
     found = []
     folder = run_question.RESULTS
@@ -1190,7 +1196,7 @@ def _recorded(
             continue
         meta = data.get("answer") or {}
         corpus_record = run.get("corpus") or {}
-        provenance = split_lock.provenance(corpus_record.get("documents"))
+        provenance = split_lock.provenance(corpus_record.get("documents"), titles)
         item = {
             "record": path.name,
             "tag": run.get("tag"),
@@ -1565,6 +1571,7 @@ def build(
             editions,
             manifest_sha256,
             approved.lock,
+            {d.sha256: d.title for d in built.documents},
         )
         if retrieval
         else [],

@@ -53,7 +53,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -241,7 +241,11 @@ class Lock:
         """Whether a commentary's own title (as read from its bytes) can be read whole and states
         no effective date its verified intake record does not (:func:`effective_dates`,
         :meth:`effective`): what a brief and an agent run check before a commentary they admitted
-        reaches a model, fresh or over a persisted comparison alike."""
+        reaches a model, fresh or over a persisted comparison alike. No title (None: none was
+        found on its first page, or none was kept) states nothing that could be checked, and is
+        refused like one that cannot be read."""
+        if title is None:
+            return False
         stated, recorded = effective_dates(title), self.effective(sha256)
         return stated is not None and recorded is not None and set(stated) <= set(recorded)
 
@@ -261,7 +265,9 @@ class Lock:
             return False
         return self.permits(sha256, edition, recorded)
 
-    def provenance(self, documents: object) -> Provenance:
+    def provenance(
+        self, documents: object, titles: Mapping[str, str | None] | None = None
+    ) -> Provenance:
         """Whether output built from ``documents`` may be served or replayed now. A stored
         comparison or a recorded answer is judged by the documents its own record names (a list
         of mappings, each with the document's ``sha256`` and ``edition`` and, where the record
@@ -272,8 +278,10 @@ class Lock:
         documents are its corpus's commentaries) is judged by its verified intake record as well
         (:meth:`admits`). A run's record (documents of no kind) also says whether the run read the
         dates of each commentary's title (``title_dates``: ``read``, run_question.record_documents):
-        one that says ``unreadable``, or nothing (a record written before Round 7), may cover a date
-        it does not name and is unverifiable.
+        one that says ``unreadable`` may cover a date it does not name and is unverifiable. A record
+        written before Round 7 says nothing: it counts as read only when ``titles`` (by SHA-256: the
+        title a corpus reads now from the same checked bytes) holds the commentary's title and that
+        title states no date its intake record does not (:meth:`states`); otherwise unverifiable.
 
         ``permitted`` when the record names at least one document and the lock permits each
         (:meth:`permits`, :meth:`admits`); ``locked`` when it does not permit one; ``unverifiable``
@@ -303,8 +311,14 @@ class Lock:
                 return "unverifiable"
             named.append((sha, edition, days))
             if document.get("kind", _COMMENTARY) == _COMMENTARY:
-                # a run's record (no kind) says whether it read every date of the title
-                read = "kind" in document or document.get("title_dates") == "read"
+                # a run's record (no kind) says whether it read every date of the title; one
+                # written before Round 7 says nothing: judged by the title its bytes state now
+                if "kind" in document:
+                    read = True
+                elif "title_dates" in document:
+                    read = document["title_dates"] == "read"
+                else:
+                    read = titles is not None and sha in titles and self.states(sha, titles[sha])
                 commentaries.append((sha, edition, days, read))
         if not all(self.permits(*n) for n in named):
             return "locked"

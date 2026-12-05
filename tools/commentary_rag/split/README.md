@@ -158,7 +158,9 @@ and Z4 runners, training_inventory) read test material by design and do not use 
   not compare the two titles). Since Round 7 an agent run over a persisted comparison makes the same check
   (`holdout.Lock.states`) on each commentary it searches in the comparison's index revision, against the
   title the run's corpus read from its bytes or, for a commentary the manifest in force no longer lists,
-  the title its entry declared when it was indexed, before it reads a passage or calls a model.
+  the title the index read from its checked bytes when it indexed it, before it reads a passage or calls
+  a model. A commentary of which no title is known (none on its first page, or none kept) is refused on
+  both paths: nothing could be checked.
 - Snapshot: each product operation (a brief, an agent run, a question, an import job and its child,
   provisioning) approves the manifest once (`holdout.approve`: the split first, then one read of the
   manifest's bytes, the lock bound to that parse) and reads everything after its check from that approval.
@@ -181,8 +183,10 @@ and Z4 runners, training_inventory) read test material by design and do not use 
   cannot be checked, is not served. A commentary among those sources also needs a verified intake record
   that states each date the stored record names; without one the comparison or answer is not served
   ("unverifiable"). Since Round 7 a run's record also says whether the run could read each commentary's
-  title dates (`title_dates`); a recorded answer whose record says it could not, or says nothing (a record
-  written before Round 7), is not replayed ("unverifiable"). Import jobs record no documents and are
+  title dates (`title_dates`); a recorded answer whose record says it could not is not replayed
+  ("unverifiable"). A record written before Round 7 says nothing: it is replayed only when the title the
+  brief's corpus reads now from the same checked bytes states no date the commentary's intake record does
+  not (`holdout.Lock.states`), else it is unverifiable too. Import jobs record no documents and are
   filtered by edition date only;
   they hold counts, section keys and editions, no document text. Since Round 6 a failed job records only a
   code of a fixed catalogue and safe facts, and every route shows a job through one allow-list, also a job
@@ -228,9 +232,10 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   record. A commentary that a manifest lists under another kind (a full list or an amendment PDF, a
   handbook) is admitted on its listed date alone; binding that role to committed metadata waits for the
   owner's decision which metadata records a non-commentary document.
-- The agent run over a persisted comparison checks a commentary the manifest in force no longer lists
-  against the title its entry declared when it was indexed; a declared title has only to stand on the
-  first page, so a shorter one can leave out a date the page names.
+- An index database built before Round 7 kept no title for a product commentary, and a document row is
+  reused by its SHA-256 at every later ingest: there, an agent run over a persisted comparison whose
+  commentary the manifest in force no longer lists is refused (no title to check) until the index is
+  built in a new database.
 - The closure runs from documents to the editions that list them: a commentary that a product manifest
   lists only under a locked edition does not lock the other dates its record states (the documents of the
   two committed commentary manifests do).

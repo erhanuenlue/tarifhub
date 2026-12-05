@@ -416,12 +416,12 @@ def record_documents(documents: list[corpus.Document]) -> list[dict]:
     """What a run's record says it read: each commentary's edition, SHA-256, URL and page count,
     its dates (``effective``, the edition's, and ``effective_dates`` when its title states more)
     and whether its title's dates could be read at all (``title_dates``: ``read`` or
-    ``unreadable``), so that a later replay is judged by every date it covers and by the
-    commentary's verified intake record, and withholds one whose title's dates the run could not
-    read (holdout.Lock.provenance)."""
+    ``unreadable``, as for a commentary whose first page names no title), so that a later replay
+    is judged by every date it covers and by the commentary's verified intake record, and
+    withholds one whose title's dates the run could not read (holdout.Lock.provenance)."""
     found = []
     for d in documents:
-        stated = holdout.effective_dates(d.title)
+        stated = None if d.title is None else holdout.effective_dates(d.title)
         every = sorted({d.edition, *(stated or ())})
         dates = {"effective": d.edition}
         if every != [d.edition]:
