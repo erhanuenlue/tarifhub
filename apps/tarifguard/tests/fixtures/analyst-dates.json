@@ -1,0 +1,241 @@
+{
+ "_provenance": "Synthetic, 2026-12-03: hand-written claims over the synthetic passages and brief items of tools/commentary_rag/test_product_evidence.py (no model call, no BAG document). Each verification is product_evidence.verify's output; test_answer_check.py re-derives this file and fails when it differs.",
+ "comparison": {
+  "run_id": "synthetisch-4700.00",
+  "brief_run_id": null,
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "provider": {
+   "route": "local",
+   "model": "synthetisch, kein Modellaufruf",
+   "base": "none"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "answer",
+  "status": "answered",
+  "detail": null,
+  "answer": {
+   "status": "answered",
+   "claims": [
+    {
+     "text": "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Januar 2026.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ]
+    },
+    {
+     "text": "Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ]
+    },
+    {
+     "text": "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ]
+    }
+   ],
+   "missing_evidence": []
+  },
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 1
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 2
+   },
+   {
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "edition": "2026-07-01",
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 3
+   }
+  ],
+  "searches": [],
+  "calls": [],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [],
+   "agent_search_rounds": 0,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [],
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   }
+  },
+  "verification": {
+   "status": "contradicted",
+   "withheld": [
+    {
+     "where": "claims",
+     "index": 0,
+     "text": "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Januar 2026.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "validity_date",
+     "reason": "Laut Brief gilt die Änderung von 4700.00 ab 1. Juli 2026 (Stichtag der amtlichen Fassung); die Aussage nennt 1. Januar 2026."
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "text": "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "validity_citation",
+     "reason": "Die zitierten Passagen gehören zu anderen Änderungen; keine belegt, ab wann die Änderung von 4700.00 gilt."
+    }
+   ],
+   "checks": [
+    {
+     "position": "4700.00",
+     "official_change": "not_reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  },
+  "cost_usd": 0,
+  "elapsed_ms": 0,
+  "books": {
+   "ledger": "none",
+   "limit_usd": 0
+  }
+ },
+ "open": {
+  "run_id": "synthetisch-8888.00",
+  "brief_run_id": null,
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "provider": {
+   "route": "local",
+   "model": "synthetisch, kein Modellaufruf",
+   "base": "none"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 8888.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "answer",
+  "status": "answered",
+  "detail": null,
+  "answer": {
+   "status": "answered",
+   "claims": [
+    {
+     "text": "Position 8888.00 ist in der späteren Fassung nicht mehr gelistet.",
+     "citations": [
+      "2026-07-01/p4/s2.2/1"
+     ]
+    },
+    {
+     "text": "Position 8888.00 entfällt per 1. Juli 2026.",
+     "citations": [
+      "2026-07-01/p4/s2.2/1"
+     ]
+    }
+   ],
+   "missing_evidence": []
+  },
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.2/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.2",
+    "section_title": "Titel",
+    "text": "Die Positionen 1012.00 und 1013.00 werden angepasst.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 1
+   }
+  ],
+  "searches": [],
+  "calls": [],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 8888.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [],
+   "agent_search_rounds": 0,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [],
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   }
+  },
+  "verification": {
+   "status": "contradicted",
+   "withheld": [
+    {
+     "where": "claims",
+     "index": 1,
+     "text": "Position 8888.00 entfällt per 1. Juli 2026.",
+     "positions": [
+      "8888.00"
+     ],
+     "kind": "validity_open",
+     "reason": "Der Brief nennt kein Datum, ab dem die Änderung von 8888.00 gilt; das Datum der Aussage ist nicht geprüft."
+    }
+   ],
+   "checks": [
+    {
+     "position": "8888.00",
+     "official_change": "not_reported",
+     "commentary": "n/a",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  },
+  "cost_usd": 0,
+  "elapsed_ms": 0,
+  "books": {
+   "ledger": "none",
+   "limit_usd": 0
+  }
+ }
+}

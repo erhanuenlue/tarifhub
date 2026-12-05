@@ -143,8 +143,9 @@ def _pages() -> dict[str, list[list[str]]]:
 
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
-    """Temporary books, outputs and e5; no live credential; the real folders left unchanged."""
-    real = {name: _tree(HERE / name) for name in ("results", "local")}
+    """Temporary books, outputs and e5; no live credential; results/ left unchanged (local/ is
+    never touched, conftest.py)."""
+    real = _tree(HERE / "results")
     for name in (
         "ANTHROPIC_API_KEY",
         "ANTHROPIC_AUTH_TOKEN",
@@ -177,7 +178,7 @@ def isolated(tmp_path, monkeypatch):
         "clock": clock,
         "manifest": manifest,
     }
-    assert {name: _tree(HERE / name) for name in ("results", "local")} == real
+    assert _tree(HERE / "results") == real
 
 
 def cases_file(env, *cases, name: str = "cases.json") -> Path:

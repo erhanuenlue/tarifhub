@@ -26,8 +26,12 @@ JUL = "2026-07-01"
 JAN = "2026-01-01"
 
 
+PAGES: dict[str, list[list[str]]] = {}  # the lines of every PDF made below, by its SHA-256
+
+
 def make_pdf(pages: list[list[str]]) -> bytes:
-    """A minimal valid PDF: one Helvetica text line per entry, top to bottom, per page."""
+    """A minimal valid PDF: one Helvetica text line per entry, top to bottom, per page (its lines
+    are kept in PAGES under the SHA-256 of its bytes)."""
 
     def esc(line: str) -> bytes:
         raw = line.encode("cp1252")
@@ -60,7 +64,18 @@ def make_pdf(pages: list[list[str]]) -> bytes:
     for num in range(1, size):
         out += f"{offsets[num]:010d} 00000 n \n".encode()
     out += f"trailer\n<< /Size {size} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    PAGES[hashlib.sha256(out).hexdigest()] = pages
     return bytes(out)
+
+
+def title_of(data: bytes) -> str | None:
+    """The title a commentary made by make_pdf states on its first page, as corpus.py reads it
+    (its lines from the first one starting with "Kommentar"), or None. The title an intake
+    records for it in the manifest (ManifestDocument.title)."""
+    first = PAGES.get(hashlib.sha256(data).hexdigest(), [[]])[0]
+    lines = [corpus.normalize(line) for line in first]
+    starts = [n for n, line in enumerate(lines) if line.startswith(corpus._TITLE_START)]
+    return " ".join(lines[starts[0] :]) if starts else None
 
 
 def make_repo(

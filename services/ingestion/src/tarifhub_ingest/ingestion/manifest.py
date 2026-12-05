@@ -20,7 +20,7 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -30,6 +30,7 @@ from urllib.parse import urlsplit
 from pydantic import (
     BaseModel,
     ConfigDict,
+    Field,
     StringConstraints,
     ValidationError,
     field_validator,
@@ -81,7 +82,11 @@ _STRICT = ConfigDict(extra="forbid", frozen=True, strict=True)
 
 
 class ManifestDocument(BaseModel):
-    """One downloaded BAG document, identified by its repository path and SHA-256."""
+    """One downloaded BAG document, identified by its repository path and SHA-256.
+
+    ``title`` is the title the BAG publishes the document under, as recorded at intake (optional;
+    the Change Analyst reads a commentary's effective dates from it before the document is
+    opened, ADR-021). The import never reads it."""
 
     model_config = _STRICT
 
@@ -89,6 +94,10 @@ class ManifestDocument(BaseModel):
     path: str
     sha256: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
     source_url: str | None = None
+    # left out of every dump: no import result or comparison carries it
+    title: Annotated[str, StringConstraints(min_length=1, max_length=1000)] | None = Field(
+        default=None, exclude=True
+    )
 
     @field_validator("path")
     @classmethod
@@ -99,6 +108,19 @@ class ManifestDocument(BaseModel):
             raise ValueError("must be a repository-relative POSIX path without '.' or '..'")
         if not unicodedata.is_normalized("NFC", value) or any(
             unicodedata.category(ch).startswith("C") for ch in value
+        ):
+            raise ValueError("must be NFC-normalised text without control characters")
+        return value
+
+    @field_validator("title")
+    @classmethod
+    def _plain_title(cls, value: str | None) -> str | None:
+        """NFC text without control characters, as the BAG prints it."""
+
+        if value is not None and (
+            not unicodedata.is_normalized("NFC", value)
+            or any(unicodedata.category(ch).startswith("C") for ch in value)
+            or not value.strip()
         ):
             raise ValueError("must be NFC-normalised text without control characters")
         return value
@@ -251,13 +273,15 @@ class _PreparedEdition:
         )
 
 
-def import_manifest(
+def import_manifest(  # noqa: PLR0913 - the manifest and its connection, then keyword-only knobs
     manifest_path: str | Path,
     conn,
     db: Database,
     *,
     settings: Settings | None = None,
     embedder: Embedder | None = None,
+    editions: Collection[date] | None = None,
+    manifest_sha256: str | None = None,
 ) -> ManifestImportReport:
     """Import the manifest's AL editions oldest first, as one transaction on ``conn``.
 
@@ -268,12 +292,29 @@ def import_manifest(
     failure rolls the whole batch back, tariff rows and audit events alike. Should the
     rollback itself fail, the connection is closed, which discards the batch too. ``conn``
     must hold no uncommitted writes of the caller's: they would share that fate.
+
+    ``editions``, when given, imports only those effective dates: the manifest is narrowed
+    before anything is read, so the documents of the other editions are neither opened nor
+    hashed (the undated supporting documents are still verified). A selected date the
+    manifest does not list, or an empty selection, refuses the batch before any write.
+
+    ``manifest_sha256``, when given, is the SHA-256 the caller approved the manifest by: the
+    manifest is read once, and other bytes refuse the batch before they are parsed, so before
+    any document is read (:func:`_load_with_digest`).
     """
 
     batch = _BatchConnection(conn)
     repo, audit = TariffRepository(batch, db), AuditLogger(batch, db)
     try:
-        report = _import(Path(manifest_path), repo, audit, settings=settings, embedder=embedder)
+        report = _import(
+            Path(manifest_path),
+            repo,
+            audit,
+            settings=settings,
+            embedder=embedder,
+            editions=editions,
+            manifest_sha256=manifest_sha256,
+        )
         conn.commit()
     except BaseException as exc:
         try:
@@ -305,17 +346,21 @@ class _BatchConnection:
         """Deferred: the batch commits once, after the whole import succeeded."""
 
 
-def _import(
+def _import(  # noqa: PLR0913 - import_manifest's arguments, passed on
     manifest_path: Path,
     repo: TariffRepository,
     audit: AuditLogger,
     *,
     settings: Settings | None,
     embedder: Embedder | None,
+    editions: Collection[date] | None = None,
+    manifest_sha256: str | None = None,
 ) -> ManifestImportReport:
     """Check, plan and import the batch through ``repo`` and ``audit`` (no commit here)."""
 
-    manifest, root = _load(manifest_path)
+    manifest, root = _load(manifest_path, expected_sha256=manifest_sha256)
+    if editions is not None:
+        manifest = _selected(manifest, editions)
     prepared = _prepare_all(manifest, root)
     plans = _plan(prepared, _eal_history(repo))
 
@@ -350,11 +395,42 @@ def _refuse_if(problems: Iterable[str]) -> None:
         raise ManifestError(found)
 
 
-def _load(manifest_path: Path) -> tuple[Manifest, Path]:
+def _selected(manifest: Manifest, editions: Collection[date]) -> Manifest:
+    """The manifest narrowed to ``editions`` before anything is read; a selected date the
+    manifest does not list, or an empty selection, refuses the batch."""
+
+    wanted = set(editions)
+    if not wanted:
+        _refuse_if(["no edition selected"])
+    listed = {e.effective_date for e in manifest.editions}
+    _refuse_if(
+        f"edition {d.isoformat()} is selected but not listed in the manifest"
+        for d in sorted(wanted - listed)
+    )
+    kept = tuple(e for e in manifest.editions if e.effective_date in wanted)
+    return manifest.model_copy(update={"editions": kept})
+
+
+def _load(manifest_path: Path, *, expected_sha256: str | None = None) -> tuple[Manifest, Path]:
     """Parse the manifest strictly and return it with its repository root.
 
     Document paths are repository-relative, so the manifest must sit in
     ``<repository>/data/manifests/``; the root is two levels above that folder.
+    ``expected_sha256`` refuses other bytes than a caller approved (:func:`_load_with_digest`).
+    """
+
+    manifest, root, _ = _load_with_digest(manifest_path, expected_sha256=expected_sha256)
+    return manifest, root
+
+
+def _load_with_digest(
+    manifest_path: Path, *, expected_sha256: str | None = None
+) -> tuple[Manifest, Path, str]:
+    """:func:`_load`, also returning the SHA-256 of exactly the bytes it parsed (read once).
+
+    ``expected_sha256``, when given, is the SHA-256 a caller approved the manifest by (the
+    Change Analyst binds its frozen holdout to that parse): other bytes are refused with a
+    :class:`ManifestError` before they are parsed, so before any document is read.
     """
 
     try:
@@ -374,6 +450,14 @@ def _load(manifest_path: Path) -> tuple[Manifest, Path]:
         raise ManifestError([f"{manifest_path}: {type(exc).__name__}"]) from None
     if len(data) > _MAX_MANIFEST_BYTES:
         raise ManifestError([f"{manifest_path}: larger than the {_MAX_MANIFEST_BYTES}-byte limit"])
+    digest = hashlib.sha256(data).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ManifestError(
+            [
+                f"{manifest_path}: changed since it was approved "
+                f"(approved SHA-256 {expected_sha256[:12]}..., read {digest[:12]}...)"
+            ]
+        )
     try:  # the schema keeps the last of two equal keys, so refuse duplicates first
         json.loads(data, object_pairs_hook=_refuse_duplicate_keys)
     except (ValueError, RecursionError) as exc:
@@ -386,7 +470,7 @@ def _load(manifest_path: Path) -> tuple[Manifest, Path]:
             f"{'.'.join(str(p)[:80] for p in err['loc']) or 'manifest'}: {err['msg'][:200]}"
             for err in exc.errors()
         ) from None
-    return manifest, path.parents[2]
+    return manifest, path.parents[2], digest
 
 
 class _DuplicateKey(ValueError):

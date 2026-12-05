@@ -1,0 +1,29 @@
+# ADR-034: The change extractor is an experiment outside the value path, trained and served locally
+
+*Status: Proposed · Date: 2026-12-02 · Decider: Erhan (+ AI-assisted analysis)*
+
+## Context
+H2 asks whether a LoRA adapter improves structured extraction over the same base model. The extractor turns a commentary sentence into change records (position, kind, validity, stated TP values, evidence and reason as offsets); variant C of Z4 hands them to the generator. The feasibility spike of 1 and 2 December 2026 trained an adapter that was worse than the base on eight development sentences (P13) and had no portable serving route (P12). The data are small: the frozen split (`tools/commentary_rag/split/`, SHA-256 `01c8f767…a1e7c`) leaves 15 train families, 4 dev families and 5 test families before 2026, and the test families hold enumeration sentences only.
+
+## Decision
+We keep the extractor in `tools/commentary_rag/`, never on the value path: it computes no tariff value, writes no database and changes no frozen record, and its records are compared only with the deterministic list diff. Its rules:
+- **One rendering path:** `change_extractor.render` builds prompt, chat template and decoding for training and generation from the pinned template ([ADR-033](033-local-models.md)); a test proves the training string equals the generation prompt plus the target byte for byte.
+- **Labels from the diff, numbers only as stated:** `extractor_dataset.py` derives the gold records from the probe records (spec of 1 December 2026, rules 1 to 8): kinds from the workbook diff, TP values only when the sentence writes the number as a token, the edition date as an input-supplied field, evidence and reason spans by two deterministic rules (E and R), recorded with each field's provenance.
+- **Split and roles:** training reads train families only (sentences with at most 3 codes), development reads whole dev families, and one role guard refuses any other sentence in the dataset, training, inference and test scripts; nothing dated after 2026 is read.
+- **Frozen evaluation:** the metric definitions and decision rule H2 (`extractor_metrics.py`) and the one-time test evaluation (`extractor_test_eval.py`) are pinned by SHA-256 in `extractor_h2_freeze.json`, written before the first model run; the test run refuses a changed definition, a changed split or a missing `--run-frozen-test`.
+- **Matched comparison:** base Qwen3-4B-Instruct-2507 (MLX 4-bit) against three LoRA seeds on identical inputs, prompt, template, greedy decoding and runtime, with a deterministic regex arm; hyperparameters fixed before the first run.
+- **Portable path:** the adapter is fused into the dequantized base and converted to GGUF with llama.cpp's converter; the exported model's answers are compared with the native MLX answers on the dev sentences.
+- **Variant C:** `extractor_context.py` runs the extractor on the code-bearing sentences of retrieved passages and hands the records to the generator as an escaped data block marked as model output, offsets into the passage text; an invalid answer drops that sentence's records and counts one extractor error. The tariff core's values stay authoritative.
+
+## Alternatives weighed
+- **Inside a service:** widens the LLM allowlist of the boundary tests ([ADR-005](005-single-ai-seam.md)).
+- **Regex extraction only:** kept as the third arm; it finds every written code by construction but cannot tell a change from a mention, and it reads TP values only from "von X auf Y" in a one-code sentence.
+- **Teacher-synthesised records:** planned in Zwischenbericht 1; they add no independent evidence beyond the families of the split and need a paid budget.
+- **Copied evidence text instead of offsets:** P13 showed copied evidence dominating the training loss; offsets keep the target short (see Consequences for their cost).
+
+## Consequences
+- (+) H2 can be tested fairly or reported as not decidable; a worse adapter is a valid result.
+- (+) A test-family sentence cannot reach training or development by construction, and the test definitions cannot drift unnoticed.
+- (-) The dev families carry one kind (text) only, so the dev comparison cannot show a majority-kind collapse; under the frozen rule it is not decidable (fewer than 20 gold entries, three kinds without gold).
+- (-) H2 is not decidable on the pre-2026 test families alone (enumerations only); it needs the curated sealed-2027 material under frozen rules.
+- (-) Evidence and reason spans are deterministic silver labels until Erhan checks them by hand (at least 20 percent of the labels and every test gold span, ZB1); character offsets are hard for a small model to produce.

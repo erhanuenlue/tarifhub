@@ -1,0 +1,13 @@
+{
+ "run_id": "ca-20261202T171806Z-f9db4e4d",
+ "provider": {
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "base": "https://api.anthropic.com"
+ },
+ "outcome": "answer",
+ "verification": "consistent",
+ "withheld": 0,
+ "agent_seen_ms": 306864,
+ "cost_usd": 0.819428
+}

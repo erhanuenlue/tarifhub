@@ -32,6 +32,12 @@ ai = [
     "anthropic>=0.39",
     "tarifhub-ingest[e5]",
 ]
+# OpenTelemetry for the Change Analyst API's traces (ADR-030): spans with the run ID, exported over
+# OTLP/HTTP only when OTEL_EXPORTER_OTLP_ENDPOINT is set; the analyst image installs it.
+trace = [
+    "opentelemetry-sdk>=1.25",
+    "opentelemetry-exporter-otlp-proto-http>=1.25",
+]
 # The real multilingual-e5 embedder alone, without the LLM client: the WITH_E5=1 images
 # install exactly this extra from uv.lock.
 e5 = [

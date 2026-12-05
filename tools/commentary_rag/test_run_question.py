@@ -154,8 +154,9 @@ def _tree(folder: Path) -> dict[str, str]:
 
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
-    """Temporary books, outputs and e5; no live credential; the real folders left unchanged."""
-    real = {name: _tree(HERE / name) for name in ("results", "local")}
+    """Temporary books, outputs and e5; no live credential; results/ left unchanged (local/ is
+    never touched, conftest.py)."""
+    real = _tree(HERE / "results")
     for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL",
                  "ANTHROPIC_WORKSPACE_ID"):
         monkeypatch.delenv(name, raising=False)
@@ -176,7 +177,7 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(run_question, "_client", no_client)
     manifest = make_repo(tmp_path / "repo", _pages())
     yield {"tmp": tmp_path, "e5": e5, "loads": loads, "clock": clock, "manifest": manifest}
-    assert {name: _tree(HERE / name) for name in ("results", "local")} == real
+    assert _tree(HERE / "results") == real
 
 
 def argv(env, step: str, *, case: str = "Q1", editions=(JUL,),  # noqa: PLR0913 - keyword-only

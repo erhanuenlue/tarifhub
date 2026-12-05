@@ -1,0 +1,10 @@
+{
+ "run_id": "ca-20261202T115237Z-39a88d6c",
+ "provider": "lokal: qwen3:4b-instruct-2507-q4_K_M",
+ "cost": "USD 0.000000",
+ "accepted": 1,
+ "brief_seen_ms": 24157,
+ "anchors_opened": 35,
+ "agent_seen_ms": 219731,
+ "agent_citations_opened": 5
+}

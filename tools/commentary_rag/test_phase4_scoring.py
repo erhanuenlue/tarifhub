@@ -24,6 +24,7 @@ import hashlib
 import itertools
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -1679,7 +1680,40 @@ def test_main_refuses_results_and_an_existing_out_before_reading_any_input(
     assert "existing folder" in capsys.readouterr().err
 
 
-def test_main_writes_in_the_repository_only_under_local(tmp_path, capsys):
+def metadata_reads(monkeypatch, *folders: Path) -> dict[Path, list[str]]:
+    """Every os.stat and os.lstat of a path in or under each of ``folders`` from now on (no audit
+    event exists for them, so they are wrapped), by folder."""
+    seen: dict[Path, list[str]] = {folder: [] for folder in folders}
+    for name in ("stat", "lstat"):
+        real = getattr(os, name)
+
+        def probe(path, *args, _real=real, _name=name, **kwargs):
+            if isinstance(path, str | bytes | os.PathLike):
+                text = os.path.abspath(os.fsdecode(path))
+                for folder in folders:
+                    if text == str(folder) or text.startswith(str(folder) + os.sep):
+                        seen[folder].append(f"os.{_name} {text}")
+            return _real(path, *args, **kwargs)
+
+        monkeypatch.setattr(os, name, probe)
+    return seen
+
+
+def test_main_writes_in_the_repository_only_under_local(tmp_path, capsys, monkeypatch):
+    # a synthetic repository: the scorer's placement rules, never the real local/ (not even its
+    # metadata, which the checks below would otherwise stat)
+    here = tmp_path / "repo" / "tools" / "commentary_rag"
+    (here / "results").mkdir(parents=True)
+    (here / "local").mkdir()
+    real_local = Path(os.path.abspath(Path(ps.__file__).resolve().parent / "local"))
+    for name, value in (
+        ("HERE", here),
+        ("REPO", here.parents[1]),
+        ("RESULTS", here / "results"),
+        ("LOCAL", here / "local"),
+    ):
+        monkeypatch.setattr(ps, name, value)
+    seen = metadata_reads(monkeypatch, real_local, here / "local")
     absent = tmp_path / "absent.json"
     args = ["--result", str(absent), "--gold", str(absent), "--out"]
     for out in (
@@ -1697,6 +1731,8 @@ def test_main_writes_in_the_repository_only_under_local(tmp_path, capsys):
     err = capsys.readouterr().err
     assert "existing folder" in err
     assert "repository" not in err
+    assert seen[here / "local"], "no metadata read of the synthetic local/: the probe is blind"
+    assert seen[real_local] == []
 
 
 def test_main_refuses_invalid_inputs_without_writing(tmp_path, capsys, monkeypatch):

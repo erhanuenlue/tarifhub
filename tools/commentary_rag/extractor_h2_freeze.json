@@ -1,0 +1,24 @@
+{
+ "freeze": "tarifhub-z3-h2",
+ "version": 1,
+ "frozen_at": "2026-12-02T16:35:46Z",
+ "frozen_before": "the first Z3 model run",
+ "files": {
+  "extractor_metrics.py": "a16f9e8c8c6283616c852f7094a0e28ad73cd3b951e2465b2da1630204c8d8a5",
+  "extractor_test_eval.py": "db1ab2ad218f1bb10ab430e25b1dc94fd74d6a23c1e03fc238ec538820a0513b"
+ },
+ "prompt_sha256": "b502511de9f71f03033a8e5be3a64426eefc61cad8102d3172f2101457c2afd7",
+ "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+ "split_sha256": "01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c",
+ "rule_h2": "gestuetzt: mean(adapter - base) >= 0.05 in macro-F1 and in overall field accuracy, every seed's difference > 0 in both, no seed's contract-valid rate below the base's; widerlegt: mean difference < 0 in both; otherwise unentschieden; nicht entscheidbar: fewer than 20 gold entries or two or more kinds without gold.",
+ "scored_fields": [
+  "art",
+  "gueltig_ab",
+  "tp_alt",
+  "tp_neu"
+ ],
+ "input_fields": [
+  "gueltig_ab"
+ ],
+ "note": "Metric definitions and H2 as in extractor_metrics.py; the test run is extractor_test_eval.py with --run-frozen-test, once, after Erhan agrees and every test gold span is checked by hand."
+}

@@ -1,0 +1,40 @@
+{
+ "split": "tarifhub-shared-split",
+ "version": 1,
+ "frozen_at": "2026-12-02T15:51:40Z",
+ "frozen_before": "any further Z3 training and the first Z1, Z3 or Z4 test run",
+ "files": {
+  "split.json": "01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c",
+  "freeze_split.py": "f5e0f4c5b96a94da09c48fc85b9d0bcf74bb2ca78091d9add4844680bea16342",
+  "records-meta.json": "b4fd79a0c001f88388876b69fe878ce980a3b3833a8d106ac5b6d920da35c9fc"
+ },
+ "upstream": {
+  "records": {
+   "path": "finetune-probe/derived/records.json",
+   "sha256": "f7055d0197e08eb13509485bdc8f35d875baa55cde996da927e4f64dadd794df"
+  },
+  "exposure_ledger_original": {
+   "path": "machbarkeit-z1-z7/probes/p01-familien-split/expositionsbuch.json",
+   "sha256": "0ca4ffa194240ed67a5412dcb28f44b2229302c1c7ed98710ea28d84fcdb70c7"
+  }
+ },
+ "reproduction": {
+  "builds": 3,
+  "separate_processes_pythonhashseed": [
+   "0",
+   "4242"
+  ],
+  "working_directories": "the script's own process, then two fresh temporary directories",
+  "byte_identical": true,
+  "python": "3.12.13"
+ },
+ "roles": {
+  "test": 5,
+  "dev": 4,
+  "train": 15,
+  "excluded": 11
+ },
+ "reserved": [
+  "sealed-2027"
+ ]
+}

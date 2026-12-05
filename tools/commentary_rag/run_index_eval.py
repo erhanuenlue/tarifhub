@@ -1,0 +1,673 @@
+"""Measure the Z1 passage index on the public dev cases (D1 to D6, U1, U2), with e5.
+
+Builds a development snapshot of the BAG commentaries in a passage index (PostgreSQL with
+pgvector in a scratch database on the server ``--database-url-env`` names, or a SQLite file),
+skipping every source the exclusion list locks, then ranks each dev case through
+:meth:`passage_index.PassageIndex.search`: BM25, dense and hybrid, with the edition filter, over
+both 2026 editions, at the case's reference date (``as_of``, any edition) and over every edition
+of the development snapshot (no parity check there); hybrid also re-scored by the
+cross-encoder when ``--reranker`` names one. Every ranking is checked against
+retrieval.Retriever on the same corpus (parity), so a metric difference to the 14 November
+baseline cannot come from the index. Scores, per case and summed: Evidence Recall@5 and @10,
+MRR@5, both-edition coverage@5, wrong-edition passages@5 and the temporal error rate@5 (validity
+on the reference date and admissible role, frozen in temporal_cases.json). The record also
+holds the ingest reports, coverage, skipped sources, timings and the environment. No LLM and no
+network: the models must be in the Hugging Face cache.
+
+    HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT=<venv> uv run --project services/ingestion --frozen \\
+        --extra ai --extra dev python tools/commentary_rag/run_index_eval.py \\
+        --exclusions <list.json> --out <record.json> [--reranker BAAI/bge-reranker-v2-m3]
+
+The database URL is read from the environment variable and never printed or recorded.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+from collections.abc import Callable, Sequence
+from datetime import UTC, date, datetime
+from importlib import metadata
+from pathlib import Path
+from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import corpus
+import evaluation
+import passage_index as pi
+import retrieval
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+TEMPORAL = HERE / "temporal_cases.json"
+MANIFESTS = (
+    "data/manifests/bag-al.json",
+    "data/manifests/bag-al-commentaries-2021-2023.json",
+    "data/manifests/bag-al-2024-2025.json",
+)
+BASELINE_EDITIONS = ("2026-01-01", "2026-07-01")
+MODES = ("edition_filter", "no_filter", "as_of", "all_editions")
+VALUE_ROLES = ("änderung", "gesamtliste_pdf", "gesamtliste_xlsx")
+TOOL_FILES = (
+    "passage_index.py",
+    "run_index_eval.py",
+    "retrieval.py",
+    "corpus.py",
+    "evaluation.py",
+    "cases.json",
+    "temporal_cases.json",
+)
+_MONTHS = (
+    "Januar",
+    "Februar",
+    "März",
+    "April",
+    "Mai",
+    "Juni",
+    "Juli",
+    "August",
+    "September",
+    "Oktober",
+    "November",
+    "Dezember",
+)
+_AS_OF = re.compile(r"\b(?:per|zum) (\d{1,2})\. (" + "|".join(_MONTHS) + r") (\d{4})\b")
+_VALUE_QUESTION = re.compile(r"\bWie hoch ist der Tarif\b")
+
+
+def derive_temporal(cases: dict) -> dict[str, dict[str, str | None]]:
+    """Per case its reference date and statement kind, by the two rules temporal_cases.json states.
+
+    Reference date: the date a question names after "per" or "zum" (day, German month, year);
+    none otherwise. Statement: "value" for a question asking for a tariff amount ("Wie hoch ist
+    der Tarif"), else "explanation".
+    """
+
+    out = {}
+    for case in cases["cases"]:
+        found = _AS_OF.search(case["question"])
+        as_of = (
+            date(int(found[3]), _MONTHS.index(found[2]) + 1, int(found[1])).isoformat()
+            if found
+            else None
+        )
+        statement = (
+            "value" if _VALUE_QUESTION.search(case["question"]) else "explanation"
+        )
+        out[case["id"]] = {"as_of": as_of, "statement": statement}
+    return out
+
+
+def load_temporal(path: Path, cases_path: Path) -> dict:
+    """The frozen temporal file, refused unless it pins this cases.json and follows its rules."""
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    cases_bytes = cases_path.read_bytes()
+    problems = []
+    if data["cases_sha256"] != hashlib.sha256(cases_bytes).hexdigest():
+        problems.append(f"{path.name} pins another cases.json")
+    if data["cases"] != derive_temporal(json.loads(cases_bytes)):
+        problems.append(f"{path.name} does not follow its own rules")
+    if tuple(data["value_roles"]) != VALUE_ROLES:
+        problems.append(f"{path.name} names other value roles")
+    if problems:
+        raise SystemExit("refused: " + "; ".join(problems))
+    return data
+
+
+def temporal_errors(
+    hits: Sequence[pi.Hit], as_of: str, statement: str
+) -> dict[str, int]:
+    """Count the hits not in force on ``as_of`` and those whose role cannot state a value.
+
+    A hit counts once in ``errors`` even when both apply. Only value statements constrain the
+    role: a commentary may explain, but only an official amendment or list states a value.
+    """
+
+    validity = role = errors = 0
+    for hit in hits:
+        stale = not (
+            hit.valid_from <= as_of and (hit.valid_to is None or as_of < hit.valid_to)
+        )
+        wrong_role = statement == "value" and hit.role not in VALUE_ROLES
+        validity += stale
+        role += wrong_role
+        errors += stale or wrong_role
+    return {
+        "hits": len(hits),
+        "validity_errors": validity,
+        "role_errors": role,
+        "errors": errors,
+    }
+
+
+def case_scores(  # noqa: PLR0913 - one ranking and what the case needs to score it
+    *,
+    top: Sequence[str],
+    covers: Sequence[set[str]],
+    item_editions: Sequence[str],
+    target_editions: Sequence[str],
+    corpus_editions: Sequence[str],
+    edition_of: dict[str, str],
+) -> dict:
+    """evaluation.case_metrics at 5, plus Evidence Recall@10 over the same items."""
+
+    at5 = evaluation.case_metrics(
+        top=list(top[:5]),
+        covers=covers,
+        item_editions=item_editions,
+        target_editions=target_editions,
+        corpus_editions=corpus_editions,
+        edition_of=edition_of,
+    )
+    recall10 = (
+        (sum(1 for c in covers if c & set(top[:10])) / len(covers)) if covers else None
+    )
+    return {
+        "recall5": at5.evidence_recall,
+        "recall10": recall10,
+        "mrr5": at5.mrr,
+        "wrong_edition5": at5.wrong_edition,
+        "both_edition_coverage5": at5.both_edition_coverage,
+    }
+
+
+def summarize(rows: Sequence[dict]) -> dict:
+    """Means over the cases where each metric is defined, with their counts."""
+
+    def mean(key: str) -> tuple[float | None, int]:
+        values = [r[key] for r in rows if r[key] is not None]
+        return (sum(values) / len(values) if values else None), len(values)
+
+    out = {}
+    for key in ("recall5", "recall10", "mrr5", "both_edition_coverage5"):
+        out[key], out[f"{key}_cases"] = mean(key)
+    wrong = [r for r in rows if r["wrong_edition5"] is not None]
+    out["wrong_edition5"] = sum(r["wrong_edition5"] for r in wrong)
+    out["wrong_edition5_of"] = sum(len(r["top5"]) for r in wrong)
+    timed = [r["temporal"] for r in rows if r["temporal"] is not None]
+    for key in ("hits", "validity_errors", "role_errors", "errors"):
+        out[f"temporal_{key}"] = sum(t[key] for t in timed)
+    out["temporal_cases"] = len(timed)
+    hits = out["temporal_hits"]
+    out["temporal_error_rate"] = out["temporal_errors"] / hits if hits else None
+    out["temporal_validity_rate"] = (
+        out["temporal_validity_errors"] / hits if hits else None
+    )
+    out["temporal_role_rate"] = out["temporal_role_errors"] / hits if hits else None
+    latencies = [r["latency_ms"] for r in rows]
+    out["latency_ms_mean"] = round(sum(latencies) / len(latencies), 1)
+    out["latency_ms_max"] = round(max(latencies), 1)
+    return out
+
+
+def measure(  # noqa: PLR0913 - the index, the corpus it must match and the frozen case data
+    index: pi.PassageIndex,
+    built: corpus.Corpus,
+    cases: Sequence[evaluation.Case],
+    temporal: dict,
+    retriever: retrieval.Retriever,
+    reranker: pi.Reranker | None = None,
+) -> dict:
+    """Rank and score every case in every mode and method; check each ranking for parity."""
+
+    corpus_editions = list(built.editions)
+    snapshot_editions = sorted({d.edition for d in index.coverage().documents})
+    edition_of = {p.passage_id: p.edition for p in built.passages}
+    variants = [(m, None) for m in retrieval.METHODS]
+    if reranker is not None:
+        variants.append(("hybrid", reranker))
+    rows, mismatches, checked = [], [], 0
+    for case in cases:
+        when = temporal["cases"][case.case_id]
+        covers = [set(evaluation.covering(e, built)) for e in case.evidence]
+        for mode in MODES:
+            if mode == "as_of" and when["as_of"] is None:
+                continue
+            editions = {
+                "edition_filter": list(case.target_editions),
+                "no_filter": list(BASELINE_EDITIONS),
+            }.get(mode)
+            as_of = when["as_of"] if mode == "as_of" else None
+            editions_scored = (
+                corpus_editions
+                if mode in ("edition_filter", "no_filter")
+                else snapshot_editions
+            )
+            for method, ranker in variants:
+                started = time.perf_counter()
+                result = index.search(
+                    case.question,
+                    editions=editions,
+                    as_of=as_of,
+                    k=10,
+                    method=method,
+                    reranker=ranker,
+                )
+                latency = (time.perf_counter() - started) * 1000
+                top = [h.locator.removeprefix("kommentar/") for h in result.hits]
+                seen = {loc: h.edition for loc, h in zip(top, result.hits, strict=True)}
+                if ranker is None and mode != "all_editions":
+                    in_force = sorted(
+                        {
+                            h.edition
+                            for h in index.search(
+                                case.question,
+                                editions=editions,
+                                as_of=as_of,
+                                k=10_000,
+                                method=method,
+                            ).hits
+                        }
+                    )
+                    expected = [
+                        h.passage_id
+                        for h in retriever.rank(
+                            case.question,
+                            method=method,
+                            editions=in_force or list(BASELINE_EDITIONS),
+                        )
+                    ][:10]
+                    checked += 1
+                    if top != expected:
+                        mismatches.append(
+                            {
+                                "case": case.case_id,
+                                "mode": mode,
+                                "method": method,
+                                "index": top,
+                                "retriever": expected,
+                            }
+                        )
+                scores = case_scores(
+                    top=top,
+                    covers=covers,
+                    item_editions=[e.edition for e in case.evidence],
+                    target_editions=list(case.target_editions),
+                    corpus_editions=editions_scored,
+                    edition_of=edition_of | seen,
+                )
+                rows.append(
+                    {
+                        "case": case.case_id,
+                        "mode": mode,
+                        "method": method if ranker is None else "hybrid+rerank",
+                        "editions": editions,
+                        "as_of": as_of,
+                        "top5": top[:5],
+                        "hits": [
+                            {
+                                "locator": h.locator,
+                                "passage_key": h.passage_key,
+                                "edition": h.edition,
+                                "page": h.page,
+                                "section": h.section,
+                                "scores": h.scores.model_dump(),
+                            }
+                            for h in result.hits
+                        ],
+                        "notices": [n.model_dump() for n in result.notices],
+                        **scores,
+                        "temporal": (
+                            temporal_errors(
+                                result.hits[:5], when["as_of"], when["statement"]
+                            )
+                            if when["as_of"]
+                            else None
+                        ),
+                        "latency_ms": round(latency, 2),
+                    }
+                )
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for row in rows:
+        groups.setdefault((row["method"], row["mode"]), []).append(row)
+    summary = [
+        {"method": method, "mode": mode, **summarize(group)}
+        for (method, mode), group in groups.items()
+    ]
+    return {
+        "runs": rows,
+        "summary": summary,
+        "parity": {
+            "rankings_checked": checked,
+            "equal": checked - len(mismatches),
+            "mismatches": mismatches,
+        },
+    }
+
+
+class CrossEncoderReranker:
+    """bge-reranker-v2-m3 (or another cross-encoder) from the Hugging Face cache."""
+
+    def __init__(
+        self, model_id: str, revision: str | None, max_length: int = 512
+    ) -> None:
+        from sentence_transformers import CrossEncoder  # noqa: PLC0415 - only when asked for
+
+        started = time.perf_counter()
+        self._model = CrossEncoder(model_id, max_length=max_length)
+        self.load_seconds = round(time.perf_counter() - started, 2)
+        self.model_id = f"{model_id}@{revision}"
+        self.max_length = max_length
+
+    def score(self, query: str, texts: list[str]) -> list[float]:
+        """One relevance score per (query, text) pair."""
+
+        return [float(s) for s in self._model.predict([(query, t) for t in texts])]
+
+
+def _cache_revision(model_id: str) -> str | None:
+    from huggingface_hub import try_to_load_from_cache  # noqa: PLC0415
+
+    config = try_to_load_from_cache(model_id, "config.json")
+    return Path(config).parent.name if isinstance(config, str) else None
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _timed(label: str, timings: dict, call: Callable):
+    started = time.perf_counter()
+    result = call()
+    timings[label] = round(time.perf_counter() - started, 2)
+    return result
+
+
+def _scratch_postgres(variable: str) -> tuple[str, Callable[[], None], dict]:
+    """A scratch database on the server ``variable`` names, its URL, a dropper and versions."""
+
+    import psycopg  # noqa: PLC0415
+
+    base = os.environ.get(variable)
+    if not base:
+        raise SystemExit(f"refused: {variable} is not set (a disposable server only)")
+    name = f"z1_index_eval_{uuid.uuid4().hex[:10]}"
+    with psycopg.connect(base, autocommit=True) as admin:
+        admin.execute(f'CREATE DATABASE "{name}"')
+        server = admin.execute("SHOW server_version").fetchone()[0]
+    url = urlparse(base)._replace(path=f"/{name}").geturl()
+
+    def drop() -> None:
+        with psycopg.connect(base, autocommit=True) as admin:
+            admin.execute(
+                "SELECT pg_terminate_backend(pid) FROM pg_stat_activity "
+                "WHERE datname = %s AND pid <> pg_backend_pid()",
+                (name,),
+            )
+            admin.execute(f'DROP DATABASE IF EXISTS "{name}"')
+
+    return url, drop, {"server_version": server, "scratch_database": name}
+
+
+def _pgvector_version(url: str) -> str | None:
+    import psycopg  # noqa: PLC0415
+
+    with psycopg.connect(url) as conn:
+        row = conn.execute(
+            "SELECT extversion FROM pg_extension WHERE extname = 'vector'"
+        ).fetchone()
+    return row[0] if row else None
+
+
+def _run(args: argparse.Namespace) -> dict:
+    import run_eval  # noqa: PLC0415 - loads the e5 embedder the baseline used
+
+    timings: dict[str, float] = {}
+    embedder, model = _timed("e5_load_s", timings, run_eval._e5)
+    limit = model.max_seq_length
+    count_passage = run_eval._counter(model, "passage")
+    count_query = run_eval._counter(model, "query")
+    pdftotext = shutil.which("pdftotext")
+    poppler = subprocess.run(
+        [pdftotext, "-v"], capture_output=True, text=True, check=False
+    ).stderr.splitlines()[0]
+    e5_revision = _cache_revision(run_eval.MODEL_ID)
+    settings = pi.IndexSettings(
+        parser=poppler,
+        chunker=f"corpus._parse, corpus.py sha256 {_sha256(HERE / 'corpus.py')}",
+        token_budget=args.token_budget,
+        embedding_model=f"{run_eval.MODEL_ID}@{e5_revision}",
+        model_limit=limit,
+    )
+    exclusions = pi.load_exclusions(args.exclusions)
+    temporal = load_temporal(args.temporal, args.cases)
+    sources = [s for m in MANIFESTS for s in pi.sources_from_manifest(REPO / m)]
+    reranker = (
+        CrossEncoderReranker(args.reranker, _cache_revision(args.reranker))
+        if args.reranker
+        else None
+    )
+    if reranker is not None:
+        timings["reranker_load_s"] = reranker.load_seconds
+
+    database = {"backend": "sqlite" if args.sqlite else "postgres"}
+    drop = None
+    if args.sqlite:
+        url = f"sqlite:///{args.sqlite}"
+    else:
+        url, drop, database_info = _scratch_postgres(args.database_url_env)
+        database.update(database_info)
+    try:
+        index = pi.PassageIndex.open(
+            url,
+            embedder=embedder,
+            count_passage_tokens=count_passage,
+            count_query_tokens=count_query,
+            settings=settings,
+        )
+        if not args.sqlite:
+            database["pgvector"] = _pgvector_version(url)
+        january = [s for s in sources if s.edition == BASELINE_EDITIONS[0]]
+        ingests = [
+            (
+                "first edition (new file)",
+                _timed(
+                    "ingest_january_s",
+                    timings,
+                    lambda: index.ingest(
+                        january,
+                        exclusions=exclusions,
+                        note="Z1 measurement: January 2026",
+                    ),
+                ),
+            ),
+            (
+                "all sources",
+                _timed(
+                    "ingest_all_s",
+                    timings,
+                    lambda: index.ingest(
+                        sources,
+                        exclusions=exclusions,
+                        note="Z1 measurement: all sources",
+                    ),
+                ),
+            ),
+            (
+                "all sources again (duplicates)",
+                _timed(
+                    "ingest_repeat_s",
+                    timings,
+                    lambda: index.ingest(
+                        sources, exclusions=exclusions, note="Z1 measurement: repeat"
+                    ),
+                ),
+            ),
+        ]
+        built = corpus.build_corpus(
+            REPO / MANIFESTS[0],
+            count_passage_tokens=count_passage,
+            token_budget=args.token_budget,
+            model_limit=limit,
+        )
+        cases = evaluation.load_cases(args.cases, built)
+        over = {c.case_id: n for c in cases if (n := count_query(c.question)) > limit}
+        if over:
+            raise SystemExit(f"refused: queries over the model limit {limit}: {over}")
+        retriever = retrieval.Retriever(built.passages, embedder=embedder)
+        coverage = index.coverage()
+        stored = {d.edition: d for d in coverage.documents}
+        same_corpus = all(
+            stored.get(e) is not None
+            and stored[e].passages == sum(1 for p in built.passages if p.edition == e)
+            for e in BASELINE_EDITIONS
+        )
+        measured = _timed(
+            "measure_s",
+            timings,
+            lambda: measure(index, built, cases, temporal, retriever, reranker),
+        )
+        revisions = [r.model_dump() for r in index.revisions()]
+        index.close()
+    finally:
+        if drop is not None and not args.keep_database:
+            drop()
+
+    return {
+        "label": args.label,
+        "recorded_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
+        "source_tree": args.source,
+        "database": database,
+        "settings": settings.model_dump(mode="json"),
+        "settings_sha256": settings.sha256(),
+        "exclusions": {
+            "path": str(args.exclusions),
+            "file_sha256": _sha256(args.exclusions),
+            "content_sha256": exclusions.sha256(),
+            "status": exclusions.status,
+            "sealed_from": exclusions.sealed_from,
+            "documents_listed": len(exclusions.excluded),
+        },
+        "sources": [
+            {
+                "edition": s.edition,
+                "effective_dates": list(s.effective_dates),
+                "role": s.role,
+                "sha256": s.sha256,
+                "source_url": s.source_url,
+                "path": s.document.path,
+            }
+            for s in sources
+        ],
+        "ingests": [{"step": step, **report.model_dump()} for step, report in ingests],
+        "revisions": revisions,
+        "coverage": coverage.model_dump(),
+        "corpus_matches_baseline_builder": same_corpus,
+        "cases_file": {
+            "path": str(args.cases.relative_to(REPO)),
+            "sha256": _sha256(args.cases),
+        },
+        "temporal_file": {
+            "path": str(args.temporal.relative_to(REPO)),
+            "sha256": _sha256(args.temporal),
+            "cases": temporal["cases"],
+        },
+        "k": 5,
+        "modes": list(MODES),
+        "reranker": (
+            None
+            if reranker is None
+            else {
+                "id": reranker.model_id,
+                "max_length": reranker.max_length,
+                "top_n": settings.rerank_top_n,
+            }
+        ),
+        **measured,
+        "timings_s": timings,
+        "environment": {
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "pdftotext": poppler,
+            "packages": {
+                name: metadata.version(name)
+                for name in (
+                    "sentence-transformers",
+                    "transformers",
+                    "tokenizers",
+                    "torch",
+                    "huggingface-hub",
+                    "psycopg",
+                    "pydantic",
+                )
+            },
+            "e5": {
+                "id": run_eval.MODEL_ID,
+                "cache_revision": e5_revision,
+                "device": str(model.device),
+                "max_seq_length": limit,
+            },
+            "tool_files_sha256": {name: _sha256(HERE / name) for name in TOOL_FILES},
+        },
+        "not_measured": (
+            "answer generation and quality, extraction and citation errors (Z3, "
+            "Z4), locked sources (indexed only later, under frozen settings)"
+        ),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--exclusions",
+        type=Path,
+        required=True,
+        help="the split's exclusion list (provisional until frozen)",
+    )
+    parser.add_argument(
+        "--out", type=Path, required=True, help="write the JSON record here"
+    )
+    parser.add_argument("--cases", type=Path, default=HERE / "cases.json")
+    parser.add_argument("--temporal", type=Path, default=TEMPORAL)
+    parser.add_argument("--token-budget", type=int, default=256)
+    parser.add_argument(
+        "--reranker",
+        help="a cross-encoder in the HF cache, e.g. BAAI/bge-reranker-v2-m3",
+    )
+    parser.add_argument(
+        "--database-url-env",
+        default="TARIFHUB_PG_TEST_URL",
+        help="environment variable naming a disposable PostgreSQL server",
+    )
+    parser.add_argument(
+        "--sqlite", type=Path, help="use this SQLite file instead of PostgreSQL"
+    )
+    parser.add_argument("--keep-database", action="store_true")
+    parser.add_argument("--label", default="Z1 passage index on the dev cases")
+    parser.add_argument(
+        "--source", default=None, help="what source tree ran, for the record"
+    )
+    args = parser.parse_args(argv)
+    if args.out.exists():  # recorded runs are evidence, never replaced
+        raise SystemExit(
+            f"refused: {args.out} already exists; write a new record instead"
+        )
+    args.cases, args.temporal = args.cases.resolve(), args.temporal.resolve()
+    record = _run(args)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(
+        json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    for row in record["summary"]:
+        print(json.dumps(row, ensure_ascii=False))
+    print(
+        json.dumps(
+            record["parity"] | {"mismatches": len(record["parity"]["mismatches"])}
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

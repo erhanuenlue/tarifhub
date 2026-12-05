@@ -1,0 +1,585 @@
+{
+ "provenance": "Offline replay on 2026-12-03 of the July 2026 import through the code of this batch: the real originals, the passage index with the local e5 model, and for the section reading the links the local model (Qwen3-4B) gave on 2026-12-02 (daten/demo-run). No model was called; section 2.4 was not read again although 4700.00 is now offered there. A regression check of the rules on saved readings, not a measurement of a model.",
+ "affected": 174,
+ "positions": {
+  "documented": 160,
+  "described": 12,
+  "not_found": 1,
+  "mixed": 1
+ },
+ "changes": {
+  "documented": 172,
+  "described": 14,
+  "not_found": 1
+ },
+ "groups": {
+  "documented": 18,
+  "described": 5,
+  "not_found": 1
+ },
+ "derivation": {
+  "brief_version": 2,
+  "prompt_version": "section-reader-4",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M"
+ },
+ "by_group": [
+  {
+   "gid": "G1",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1006.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G2",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1245.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G3",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1314.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G4",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1368.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.5/S8",
+    "2.5/S9",
+    "2.5/S10",
+    "2.5/S13",
+    "2.5/S16",
+    "2.5/S4",
+    "2.5/S20"
+   ],
+   "statements": [
+    "2.5/S17"
+   ],
+   "background": 8,
+   "validity": [
+    "2.5/S21",
+    "2.5/S22"
+   ]
+  },
+  {
+   "gid": "G5",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1374.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G6",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1446.10",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G7",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1718.10",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G8",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1727.10",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G9",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "1749.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G10",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "3333.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G11",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "3396.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [],
+   "background": 1,
+   "validity": []
+  },
+  {
+   "gid": "G12",
+   "kind": "tax_points",
+   "positions": 1,
+   "example": "4700.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.5/S8",
+    "2.5/S16"
+   ],
+   "statements": [
+    "2.5/S17"
+   ],
+   "background": 11,
+   "validity": [
+    "2.5/S22"
+   ]
+  },
+  {
+   "gid": "G13",
+   "kind": "added",
+   "positions": 1,
+   "example": "1779.00",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.1/S3",
+    "2.1/S5"
+   ],
+   "statements": [
+    "2.1/S6"
+   ],
+   "background": 3,
+   "validity": []
+  },
+  {
+   "gid": "G14",
+   "kind": "text",
+   "positions": 124,
+   "example": "6203.56",
+   "status": "documented",
+   "linked_by": "content",
+   "matched": [
+    "bonnes",
+    "genetik",
+    "gesellschaft",
+    "medizinische",
+    "pratiques",
+    "schweizerischen",
+    "sgmg"
+   ],
+   "rationale": [
+    "2.3/S2"
+   ],
+   "statements": [
+    "2.3/S1"
+   ],
+   "background": 5,
+   "validity": []
+  },
+  {
+   "gid": "G15",
+   "kind": "text",
+   "positions": 7,
+   "example": "1012.00",
+   "status": "described",
+   "linked_by": "content",
+   "matched": [
+    "01.02.2026"
+   ],
+   "rationale": [],
+   "statements": [
+    "2.2/S2"
+   ],
+   "background": 0,
+   "validity": [
+    "2.2/S3"
+   ]
+  },
+  {
+   "gid": "G16",
+   "kind": "text",
+   "positions": 7,
+   "example": "6237.56",
+   "status": "documented",
+   "linked_by": "content",
+   "matched": [
+    "bonnes",
+    "genetik",
+    "gesellschaft",
+    "hochdurchsatz",
+    "medizinische",
+    "pratiques",
+    "schweizerischen",
+    "sequenzierung",
+    "sgmg"
+   ],
+   "rationale": [
+    "2.3/S2"
+   ],
+   "statements": [
+    "2.3/S1"
+   ],
+   "background": 5,
+   "validity": []
+  },
+  {
+   "gid": "G17",
+   "kind": "text",
+   "positions": 1,
+   "example": "6230.56",
+   "status": "documented",
+   "linked_by": "content",
+   "matched": [
+    "bonnes",
+    "genetik",
+    "gesellschaft",
+    "medizinische",
+    "pratiques",
+    "schweizerischen",
+    "sgmg"
+   ],
+   "rationale": [
+    "2.3/S2"
+   ],
+   "statements": [
+    "2.3/S1"
+   ],
+   "background": 5,
+   "validity": []
+  },
+  {
+   "gid": "G18",
+   "kind": "text",
+   "positions": 1,
+   "example": "1762.00",
+   "status": "not_found",
+   "linked_by": null,
+   "matched": [],
+   "rationale": [],
+   "statements": [],
+   "background": 0,
+   "validity": []
+  },
+  {
+   "gid": "G19",
+   "kind": "text",
+   "positions": 2,
+   "example": "4707.10",
+   "status": "documented",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [
+    "2.4/S3",
+    "2.4/S9",
+    "2.4/S13"
+   ],
+   "statements": [
+    "2.4/S6"
+   ],
+   "background": 2,
+   "validity": [
+    "2.4/S15"
+   ]
+  },
+  {
+   "gid": "G20",
+   "kind": "text",
+   "positions": 1,
+   "example": "1777.00",
+   "status": "described",
+   "linked_by": "context",
+   "matched": [
+    "1779.00"
+   ],
+   "rationale": [],
+   "statements": [
+    "2.1/S10"
+   ],
+   "background": 0,
+   "validity": []
+  },
+  {
+   "gid": "G21",
+   "kind": "text",
+   "positions": 1,
+   "example": "1474.10",
+   "status": "described",
+   "linked_by": "context",
+   "matched": [
+    "1779.00"
+   ],
+   "rationale": [],
+   "statements": [
+    "2.1/S11"
+   ],
+   "background": 0,
+   "validity": []
+  },
+  {
+   "gid": "G22",
+   "kind": "text",
+   "positions": 25,
+   "example": "6107.35",
+   "status": "documented",
+   "linked_by": "content",
+   "matched": [
+    "811.11"
+   ],
+   "rationale": [
+    "4.1/S2"
+   ],
+   "statements": [
+    "4.1/S2"
+   ],
+   "background": 0,
+   "validity": []
+  },
+  {
+   "gid": "G23",
+   "kind": "text",
+   "positions": 4,
+   "example": "6500.50",
+   "status": "described",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [],
+   "statements": [
+    "4.1/S5"
+   ],
+   "background": 0,
+   "validity": []
+  },
+  {
+   "gid": "G24",
+   "kind": "text",
+   "positions": 1,
+   "example": "1474.10",
+   "status": "described",
+   "linked_by": "named",
+   "matched": [],
+   "rationale": [],
+   "statements": [
+    "2.1/S12"
+   ],
+   "background": 1,
+   "validity": []
+  }
+ ],
+ "examples": {
+  "6107.35": {
+   "status": "documented",
+   "counts": {
+    "documented": 1
+   },
+   "content": [
+    {
+     "section": "4.1",
+     "page": 8,
+     "matched": [
+      "811.11"
+     ],
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+    }
+   ],
+   "changes": [
+    {
+     "label": "Spalte Limitationen: entfernt «11.11)», eingefügt «811.11)» (vorher «…die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» nachher «…die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»)",
+     "status": "documented",
+     "linked_by": "content",
+     "matched": [
+      "811.11"
+     ],
+     "rationale": [
+      "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+     ],
+     "statements": [
+      "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+     ],
+     "background": [],
+     "validity": []
+    }
+   ]
+  },
+  "1474.10": {
+   "status": "described",
+   "counts": {
+    "described": 2
+   },
+   "content": [],
+   "changes": [
+    {
+     "label": "Spalte Kumulierbarkeit: entfernt «1525.00 und 1526.00», eingefügt «1525.00 1526.00 und 1779.00» (vorher «Nicht kumulierbar mit 1525.00 und 1526.00» nachher «Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00»)",
+     "status": "described",
+     "linked_by": "context",
+     "matched": [
+      "1779.00"
+     ],
+     "rationale": [],
+     "statements": [
+      "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+     ],
+     "background": [],
+     "validity": []
+    },
+    {
+     "label": "Spalte Limitationen: entfernt «», eingefügt «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren» (vorher «» nachher «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.»)",
+     "status": "described",
+     "linked_by": "named",
+     "matched": [],
+     "rationale": [],
+     "statements": [
+      "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+     ],
+     "background": [
+      "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+     ],
+     "validity": []
+    }
+   ]
+  },
+  "4700.00": {
+   "status": "documented",
+   "counts": {
+    "documented": 1
+   },
+   "content": [],
+   "changes": [
+    {
+     "label": "Taxpunkte 21.6 → 16.6",
+     "status": "documented",
+     "linked_by": "named",
+     "matched": [],
+     "rationale": [
+      "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025 4).",
+      "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments)."
+     ],
+     "statements": [
+      "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+     ],
+     "background": [
+      "Zusätzlich wurden weitere Tariferhöhungen beantragt.",
+      "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+      "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
+      "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
+      "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+      "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
+      "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt.",
+      "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.",
+      "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+      "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+      "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet."
+     ],
+     "validity": [
+      "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+     ]
+    }
+   ]
+  }
+ }
+}
