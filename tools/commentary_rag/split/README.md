@@ -194,7 +194,9 @@ and Z4 runners, training_inventory) read test material by design and do not use 
   from passage metadata alone, and its reads select only the passages of permitted documents. Since Round 7
   it decides which documents to read from their SHA-256 and dates alone (`PassageIndex.held`), reads the
   page rows of permitted documents only, and stores a page's status as a fixed code, never a heading's
-  words (a row an earlier index stored with them is read as its code).
+  words (a row an earlier index stored with them is read as its code). A document's title (text of its
+  first page) is selected only for a document a caller has admitted (`PassageIndex.titles`), never with
+  the metadata a revision's documents are judged by.
 
 ## Continuing the ledger
 

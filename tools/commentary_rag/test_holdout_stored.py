@@ -204,6 +204,45 @@ def test_the_next_ingest_withdraws_it_without_reading_its_page_rows(
         index.close()
 
 
+TITLE_MARK = f"{SENTINEL}TITELZEILE"  # in the commentary's title line only
+TITLED_HEADED = [[f"Kommentar zu den Änderungen per 1. Juli 2026 {TITLE_MARK}"], *HEADED[1:]]
+
+
+@pytest.mark.parametrize("declared", [False, True], ids=["read-from-its-bytes", "declared"])
+@pytest.mark.parametrize("path", ["search", "ingest"])
+def test_no_read_after_its_withdrawal_returns_a_commentarys_stored_title(
+    mixed, monkeypatch, index_database, declared, path
+):
+    entry = written(mixed, "titel", "commentary_pdf", make_pdf(TITLED_HEADED))
+    if not declared:
+        entry.pop("title", None)  # the index keeps the title it reads from the checked bytes
+    as_july_commentary(mixed, entry)
+    verify(monkeypatch, mixed, [(entry["sha256"], (JUL,))])
+    index = product_index.open_index(index_database, RecordingE5())
+    try:
+        built = product_index.ingest(index, holdout.approve(mixed.manifest), [EARLY, JAN, JUL])
+        revision = built["report"]["revision"]
+        (kept,) = index._db.rows(
+            "SELECT title FROM {p}document WHERE document_sha256 = %s", (entry["sha256"],)
+        )
+        assert TITLE_MARK in (kept["title"] or ""), "the index kept no title: a blind detector"
+        verify(monkeypatch, mixed, [])  # its record withdrawn: the commentary is locked now
+        rows = returned_rows(monkeypatch)
+        split_lock = holdout.approve(mixed.manifest).lock
+        if path == "search":
+            product_index.IndexRetriever(index, revision, lock=split_lock).rank(
+                "Auftragstaxe", method="bm25", editions=[EARLY, JAN, JUL]
+            )
+            product_index.records(index, revision, lock=split_lock)
+            product_index.title_refusal(index, revision, split_lock, {}, [EARLY, JAN, JUL])
+        else:
+            product_index.ingest(index, holdout.approve(mixed.manifest), [EARLY, JAN])
+        assert rows, "no row returned: the detector would be blind"
+        assert [r for r in rows if TITLE_MARK in r] == [], "a read returned a locked title"
+    finally:
+        index.close()
+
+
 def test_coverage_shows_a_legacy_rows_code_not_its_words(
     mixed, monkeypatch, index_database
 ):

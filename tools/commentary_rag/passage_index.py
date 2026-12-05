@@ -734,6 +734,18 @@ class DocumentCoverage(BaseModel):
     excluded_pages: list[int]
 
 
+# a document row's columns without its title (text of its first page, read or declared): what a
+# revision's documents are selected by before any caller decides which of them it may read
+_METADATA = ", ".join(
+    f"d.{c}"
+    for c in (
+        "document_sha256", "source_url", "url_revision", "supersedes", "role", "edition",
+        "effective_dates", "publication_date", "recorded_at", "path", "page_count",
+        "locked_reason",
+    )
+)  # fmt: skip
+
+
 class HeldDocument(BaseModel):
     """A document a revision holds, as its metadata states it (no page row, no passage read)."""
 
@@ -743,7 +755,6 @@ class HeldDocument(BaseModel):
     role: str
     edition: str
     effective_dates: tuple[str, ...]
-    title: str | None  # as declared (found on page 1) or else read from its bytes, at ingest
 
 
 class Coverage(BaseModel):
@@ -1365,15 +1376,17 @@ class PassageIndex:
 
     def _snapshot(self, revision: int | None) -> tuple[dict[str, dict], dict[str, str]]:
         """The documents of a revision (by hash, with their excluded sections) and its passages
-        (passage key to document hash)."""
+        (passage key to document hash). Metadata only: a document's title, which may be text of
+        its first page, is never selected here, since a caller decides from these rows which
+        documents it may read at all (:meth:`titles` reads it for the admitted ones)."""
 
         if revision is None:
             return {}, {}
         documents = {
             r["document_sha256"]: r
             for r in self._db.rows(
-                "SELECT d.*, m.excluded_parts FROM {p}revision_document m JOIN {p}document d "
-                "ON d.document_sha256 = m.document_sha256 WHERE m.revision_id = %s",
+                f"SELECT {_METADATA}, m.excluded_parts FROM {{p}}revision_document m JOIN "
+                "{p}document d ON d.document_sha256 = m.document_sha256 WHERE m.revision_id = %s",
                 (revision,),
             )
         }
@@ -1814,8 +1827,10 @@ class PassageIndex:
         return rows[0] if rows else None
 
     def _latest_at_url(self, url: str | None) -> dict[str, Any] | None:
+        """The hash and URL revision of the latest document at ``url`` (which may be locked by
+        now: none of its text, its title included, is selected)."""
         rows = self._db.rows(
-            "SELECT * FROM {p}document WHERE source_url = %s "
+            "SELECT document_sha256, url_revision FROM {p}document WHERE source_url = %s "
             "ORDER BY url_revision DESC",
             (url,),
         )
@@ -2281,6 +2296,19 @@ class PassageIndex:
             )
         )
 
+    def titles(self, shas: Sequence[str]) -> dict[str, str | None]:
+        """The title the index kept for each of ``shas`` (as its entry declared it and the index
+        found it on its first page, else as the index read it from the checked bytes at ingest;
+        None when it kept none), selected for those documents alone: call it only with documents
+        the caller has admitted, since a title can be text of the document."""
+        condition, params = self._db.any_of("document_sha256", list(shas))
+        return {
+            r["document_sha256"]: r["title"]
+            for r in self._db.rows(
+                f"SELECT document_sha256, title FROM {{p}}document WHERE {condition}", params
+            )
+        }
+
     def held(self, revision: int | None = None) -> list[HeldDocument]:
         """The documents a revision (default: the current development one) holds, from their
         metadata alone: what a lock needs to decide which to withdraw, without reading a row of
@@ -2295,7 +2323,6 @@ class PassageIndex:
                 role=d["role"],
                 edition=d["edition"],
                 effective_dates=tuple(json.loads(d["effective_dates"])),
-                title=d["title"],
             )
             for sha, d in sorted(documents.items())
         ]

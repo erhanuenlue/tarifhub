@@ -206,13 +206,20 @@ def title_refusal(
     declared and the index found on its first page). A commentary whose title states an
     effective date its verified intake record does not, or cannot be read, or of which no title
     is known (an index built before Round 7 kept none for a product commentary), refuses the
-    run. Decided from the revision's document metadata, before any passage is read."""
-    for d in index.held(revision):
-        if d.role != "kommentar" or d.edition not in editions:
-            continue
-        if not lock.admits(d.document_sha256, d.edition, d.effective_dates):
-            continue  # never read
-        title = titles.get(d.document_sha256, d.title)
+    run. Decided from the revision's document metadata, before any passage is read; the kept
+    title is selected only for an admitted commentary the corpus does not list."""
+    admitted = [
+        d
+        for d in index.held(revision)
+        if d.role == "kommentar"
+        and d.edition in editions
+        and lock.admits(d.document_sha256, d.edition, d.effective_dates)
+    ]  # the others are never read
+    kept = index.titles([d.document_sha256 for d in admitted if d.document_sha256 not in titles])
+    for d in admitted:
+        title = titles[d.document_sha256] if d.document_sha256 in titles else kept.get(
+            d.document_sha256
+        )
         if not lock.states(d.document_sha256, title):
             return (
                 f"edition {d.edition}: a commentary's title states an effective date its "
