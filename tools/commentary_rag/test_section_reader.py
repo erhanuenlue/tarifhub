@@ -117,7 +117,7 @@ def pdf(tmp_path: Path) -> Path:
 
 
 def test_a_footnote_belongs_to_the_section_of_its_marker(pdf: Path) -> None:
-    notes = sr.footnotes(pdf)
+    notes = sr.footnotes(pdf.read_bytes())
     assert [(n.number, n.page, n.section) for n in notes] == [(1, 1, "2.3")]
     assert notes[0].text == "6203.56, 6203.60, 6204.56"
 

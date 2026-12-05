@@ -92,6 +92,15 @@ _PARSED_ROLES = frozenset(
 )  # roles with a parser here: the commentary parser
 NOT_MACHINE_READABLE = "nicht maschinell lesbar"
 LOCKED_PAGE = "locked by the exclusion list"
+NO_PASSAGE = "no passage"
+# the reasons a page yields no passage, each a fixed code: a page row never holds a document's
+# words (the parser's reason for a heading without text names the heading; the row keeps the code)
+_PAGE_CODES = (
+    corpus.FRONT_MATTER,
+    corpus.TABLE_OF_CONTENTS,
+    corpus.NO_TEXT,
+    corpus.HEADING_ONLY,
+)
 KINDS = ("development", "evaluation")
 
 _CODE = re.compile(r"(?<![\d.])\d{4}\.\d{2}(?!\.?\d)")
@@ -725,6 +734,18 @@ class DocumentCoverage(BaseModel):
     excluded_pages: list[int]
 
 
+class HeldDocument(BaseModel):
+    """A document a revision holds, as its metadata states it (no page row, no passage read)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    document_sha256: str
+    role: str
+    edition: str
+    effective_dates: tuple[str, ...]
+    title: str | None  # the title its manifest entry declared, found on its first page at ingest
+
+
 class Coverage(BaseModel):
     """What one revision covers, per document and per edition."""
 
@@ -1303,7 +1324,7 @@ class PassageIndex:
             elif corpus.NO_TEXT in reasons:
                 status = NOT_MACHINE_READABLE
             else:
-                status = "; ".join(reasons) or "no passage"
+                status = page_status("; ".join(reasons))
             statuses.append((page, labels.get(page), status))
         return _Parsed(
             source=source, page_count=len(pages), pieces=pieces, pages=statuses
@@ -1933,7 +1954,13 @@ class PassageIndex:
         ]
         return SearchResult(revision=revision, hits=hits, notices=notices)
 
-    def _documents_with_validity(self, revision: int) -> list[dict[str, Any]]:
+    def _documents_with_validity(
+        self, revision: int, permitted=None
+    ) -> list[dict[str, Any]]:
+        """The documents of a revision with their validity (from the whole revision's dates), each
+        with its page rows. ``permitted`` (sha256, edition, effective dates) -> bool decides from
+        the documents' metadata which ones are read at all: the page rows of the others are never
+        selected from the database."""
         documents, passages = self._snapshot(revision)
         counts: dict[str, int] = {}
         for sha in passages.values():
@@ -1952,12 +1979,17 @@ class PassageIndex:
             ),
         ):
             dates = json.loads(d["effective_dates"])
+            if permitted is not None and not permitted(sha, d["edition"], dates):
+                continue  # decided from its metadata: none of its rows is read
             later = [s for s in starts if s > max(dates)]
-            pages = self._db.rows(
-                "SELECT page, status FROM {p}page WHERE document_sha256 = %s "
-                "AND settings_sha256 = %s ORDER BY page",
-                (sha, settings_sha),
-            )
+            pages = [
+                {**row, "status": page_status(row["status"])}
+                for row in self._db.rows(
+                    "SELECT page, status FROM {p}page WHERE document_sha256 = %s "
+                    "AND settings_sha256 = %s ORDER BY page",
+                    (sha, settings_sha),
+                )
+            ]
             out.append(
                 {
                     **d,
@@ -1970,13 +2002,8 @@ class PassageIndex:
         return out
 
     def _select(self, revision: int, editions, roles, as_of, permitted=None):
-        documents = self._documents_with_validity(revision)
-        if permitted is not None:  # validity as the whole revision has it; the rest unread
-            documents = [
-                d
-                for d in documents
-                if permitted(d["document_sha256"], d["edition"], json.loads(d["effective_dates"]))
-            ]
+        # validity as the whole revision has it; the documents not permitted stay unread
+        documents = self._documents_with_validity(revision, permitted)
         notices: list[Notice] = []
         selected = documents
         if roles:
@@ -2247,8 +2274,29 @@ class PassageIndex:
             )
         )
 
-    def coverage(self, revision: int | None = None) -> Coverage:
-        """Per document of a revision (default: the current development one) what it covers."""
+    def held(self, revision: int | None = None) -> list[HeldDocument]:
+        """The documents a revision (default: the current development one) holds, from their
+        metadata alone: what a lock needs to decide which to withdraw, without reading a row of
+        their pages or passages."""
+        revision = (
+            self.current_revision("development") if revision is None else revision
+        )
+        documents, _ = self._snapshot(revision)
+        return [
+            HeldDocument(
+                document_sha256=sha,
+                role=d["role"],
+                edition=d["edition"],
+                effective_dates=tuple(json.loads(d["effective_dates"])),
+                title=d["title"],
+            )
+            for sha, d in sorted(documents.items())
+        ]
+
+    def coverage(self, revision: int | None = None, permitted=None) -> Coverage:
+        """Per document of a revision (default: the current development one) what it covers.
+        ``permitted`` (sha256, edition, effective dates) -> bool: only those documents, the page
+        rows of the others never read (:meth:`held` lists them all from metadata alone)."""
 
         revision = (
             self.current_revision("development") if revision is None else revision
@@ -2263,7 +2311,7 @@ class PassageIndex:
         for row in self._passage_rows(list(passages)):
             on_page.setdefault(row["document_sha256"], set()).add(row["page"])
         documents, by_edition = [], {}
-        for d in self._documents_with_validity(revision):
+        for d in self._documents_with_validity(revision, permitted):
             pages = on_page.get(d["document_sha256"], set())
             without: dict[str, list[int]] = {}
             for page in d["pages"]:
@@ -2302,6 +2350,16 @@ class PassageIndex:
             documents=documents,
             passages_by_edition=by_edition,
         )
+
+
+def page_status(status: str) -> str:
+    """A page row's status as its fixed codes, in the order it names them: ``passages``,
+    NOT_MACHINE_READABLE, NO_PASSAGE, or the corpus parser's reasons (_PAGE_CODES) joined by "; ".
+    A row an earlier index stored with a heading's words reads as its code alone."""
+    if status in ("passages", NOT_MACHINE_READABLE, NO_PASSAGE):
+        return status
+    found = sorted((status.find(code), code) for code in _PAGE_CODES if code in status)
+    return "; ".join(code for _, code in found) or NO_PASSAGE
 
 
 def _locked_part(section: str | None, page: int, parts: dict[str, list]) -> bool:

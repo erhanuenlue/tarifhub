@@ -78,14 +78,15 @@ def open_index(url: str, e5) -> pi.PassageIndex:
 
 def exclusions(
     sources: list[pi.Source],
-    held: Iterable[pi.DocumentCoverage] = (),
+    held: Iterable[pi.HeldDocument] = (),
     lock: holdout.Lock | None = None,
 ) -> pi.ExclusionList:
     """The lock list: nothing of the split's test families (refused if a source belongs to one of
     their editions or is one of their documents) and everything effective from 2027-01-01 (the
-    sealed slot). ``held`` are the documents the index's current revision holds (its coverage,
-    read from the index alone): each one of an edition the lock covers, or protected by its
-    SHA-256, is listed whole, so the next revision withdraws it without opening it. The split is
+    sealed slot). ``held`` are the documents the index's current revision holds (their metadata,
+    read from the index alone: PassageIndex.held): each one of an edition the lock covers, or
+    protected by its SHA-256, is listed whole, so the next revision withdraws it without a row of
+    its pages or passages read. The split is
     the product's holdout lock (holdout.py): ``lock`` (as it binds the ingested manifest), else
     read now, and refused when it cannot be read."""
     lock = holdout.lock() if lock is None else lock
@@ -149,7 +150,7 @@ def ingest(
     ]
     report = index.ingest(
         sources,
-        exclusions=exclusions(sources, index.coverage().documents, split_lock),
+        exclusions=exclusions(sources, index.held(), split_lock),
         note="edition import: " + ", ".join(editions),
     )
     not_indexed = [
@@ -180,7 +181,7 @@ def ingest(
     return {
         "report": report.model_dump(mode="json"),
         "not_indexed": not_indexed,
-        "coverage": index.coverage().model_dump(mode="json"),
+        "coverage": index.coverage(permitted=split_lock.admits).model_dump(mode="json"),
         "counts": index.counts(),
     }
 
@@ -188,6 +189,35 @@ def ingest(
 def passage_id(locator: str) -> str:
     """The brief's passage ID of an index locator (the role prefix removed)."""
     return locator.split("/", 1)[1]
+
+
+def title_refusal(
+    index: pi.PassageIndex,
+    revision: int,
+    lock: holdout.Lock,
+    titles: dict[str, str | None],
+    editions,
+) -> str | None:
+    """Why an agent run may not search ``editions`` of the revision, or None: the check a fresh
+    brief makes (change_brief._every_effective, holdout.Lock.states) on each commentary of those
+    editions the lock admits, against its own title as the run's corpus read it from its bytes
+    (``titles``, by SHA-256), or, for a commentary the manifest in force no longer lists, the
+    title its entry declared when it was indexed (found on its first page then). A commentary
+    whose title states an effective date its verified intake record does not, or cannot be read,
+    or has neither title, refuses the run. Decided from the revision's document metadata, before
+    any passage is read."""
+    for d in index.held(revision):
+        if d.role != "kommentar" or d.edition not in editions:
+            continue
+        if not lock.admits(d.document_sha256, d.edition, d.effective_dates):
+            continue  # never read
+        title = titles.get(d.document_sha256, d.title)
+        if not lock.states(d.document_sha256, title):
+            return (
+                f"edition {d.edition}: a commentary's title states an effective date its "
+                "verified intake record does not, or its title cannot be read: refused"
+            )
+    return None
 
 
 class IndexRetriever:

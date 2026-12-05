@@ -44,7 +44,7 @@ import holdout
 import passage_index as pi
 import product_index
 from test_analyst_import_api import wait_for_job
-from test_change_brief import BAG, JULY_COMMENTARY
+from test_change_brief import BAG, JULY_COMMENTARY, title_stating
 from test_corpus import make_pdf, title_of
 from test_holdout import (
     EARLY,
@@ -135,27 +135,36 @@ def written(setup: SimpleNamespace, folder: str, kind: str, data: bytes) -> dict
 
 
 def verify(
-    monkeypatch, setup: SimpleNamespace, records: list[tuple[str, tuple[str, ...]]]
+    monkeypatch,
+    setup: SimpleNamespace,
+    records: list[tuple[str, tuple[str, ...]]],
+    titles: dict[str, str | None] | None = None,
 ) -> Path:
     """The verified intake records in force: a commentary-source manifest (the form of the
     lock's pinned commentary metadata) listing each (SHA-256, effective dates) of ``records``,
     pinned by the SHA-256 of its bytes beside the metadata already in force (the synthetic
     split's, and the records of the fixture's own commentaries: conftest._synthetic_intake),
-    here and in the import's child process. A later call replaces the earlier records. Returns
-    the record file."""
+    here and in the import's child process. Each record's title states its dates, unless
+    ``titles`` gives one for its SHA-256 (None: a record without a title). A later call replaces
+    the earlier records. Returns the record file."""
     path = setup.tmp / "intake-records.json"
     listed = list(records)
     sources = [
         {
             "source_id": dates[0],
             "effective_dates": list(dates),
-            "title": "Synthetischer Kommentar (Eingangsprüfung)",
+            "title": (titles or {}).get(
+                sha, title_stating(dates, "Synthetischer Kommentar (Eingangsprüfung)")
+            ),
             "path": f"data/raw/bag/al/{dates[0]}/Kommentar-{n}.pdf",
             "sha256": sha,
             "source_url": f"https://www.bag.admin.ch/synthetisch/{n}.pdf",
         }
         for n, (sha, dates) in enumerate(listed)
     ]
+    for source in sources:
+        if source["title"] is None:
+            del source["title"]
     body = {"manifest_version": 1, "kind": "commentary_sources", "tariff_system": "EAL"}
     path.write_text(json.dumps({**body, "sources": sources}), encoding="utf-8")
     pins = {k: v for k, v in holdout.DOCUMENTS.items() if Path(k) != path}
@@ -743,7 +752,9 @@ def test_a_recorded_answer_over_a_commentary_no_manifest_lists_needs_its_record(
     # the run read a commentary the manifest in force no longer lists; its own record states
     # July only, but no intake record vouches for its dates
     gone = hashlib.sha256(b"a July commentary the manifest no longer lists").hexdigest()
-    documents = [{"edition": JUL, "sha256": gone, "dates": {"effective": JUL}}]
+    documents = [
+        {"edition": JUL, "sha256": gone, "dates": {"effective": JUL}, "title_dates": "read"}
+    ]
     verify(monkeypatch, mixed, [])
     record_run(mixed, {"documents": documents}, RECORDED_MARK)
     watch_answers(mixed)
@@ -804,7 +815,14 @@ def test_a_verified_commentary_is_provisioned_imported_indexed_served_and_replay
         index.close()
     # a recorded answer whose run read it is replayed
     claim = "Die Auftragstaxe sinkt von 21.6 TP auf 16.6 TP."
-    documents = [{"edition": JUL, "sha256": entry["sha256"], "dates": {"effective": JUL}}]
+    documents = [
+        {
+            "edition": JUL,
+            "sha256": entry["sha256"],
+            "dates": {"effective": JUL},
+            "title_dates": "read",
+        }
+    ]
     record_run(fresh, {"documents": documents}, claim)
     answer, shown = recorded_answer(fresh, capsys)
     assert (answer["provenance"], answer["text_verified"]) == ("permitted", True)

@@ -71,6 +71,7 @@ from test_change_brief import (
     StandInE5,
     _document,
     sheet,
+    title_stating,
 )
 from test_corpus import make_pdf
 from test_passage_index import database as index_database  # noqa: F401 - SQLite, PostgreSQL
@@ -346,7 +347,7 @@ def pin_documents(monkeypatch, folder: Path, listed: list[tuple[str, tuple[str, 
         {
             "source_id": dates[0],
             "effective_dates": list(dates),
-            "title": "Synthetischer Kommentar",
+            "title": title_stating(dates),
             "path": f"data/raw/bag/al/{dates[0]}/Kommentar-{n}.pdf",
             "sha256": sha,
             "source_url": f"https://www.bag.admin.ch/synthetisch/{n}.pdf",
@@ -1822,9 +1823,11 @@ def record_run(setup: SimpleNamespace, corpus: dict | None, claim: str) -> None:
 
 
 def read_by(setup: SimpleNamespace, sha256: str) -> dict:
-    """A run's account of its corpus: the served manifest and one July commentary, by SHA-256."""
+    """A run's account of its corpus: the served manifest and one July commentary, by SHA-256,
+    whose title's dates the run read (run_question.record_documents)."""
     manifest = hashlib.sha256(setup.manifest.read_bytes()).hexdigest()
-    return {"manifest": {"sha256": manifest}, "documents": [{"edition": JUL, "sha256": sha256}]}
+    read = {"edition": JUL, "sha256": sha256, "title_dates": "read"}
+    return {"manifest": {"sha256": manifest}, "documents": [read]}
 
 
 def watch_answers(setup: SimpleNamespace) -> None:

@@ -180,10 +180,13 @@ def record_intake(
         dates = (edition,)
     if not folder or not dates:
         return None
+    # the record's own title states the dates it records (the lock reads one against the other);
+    # where they differ from the commentary's title, a title stating the record's dates is used
+    stated = holdout.effective_dates(title) if title else None
     source = {
         "source_id": f"synthetic-{sha256[:12]}",
         "effective_dates": list(dates),
-        "title": title or "Synthetischer Kommentar",
+        "title": title if stated is not None and set(stated) == set(dates) else title_stating(dates),
         "path": f"data/raw/bag/al/{edition}/{sha256[:12]}.pdf",
         "sha256": sha256,
         "source_url": f"{BAG}{edition}/{sha256[:12]}.pdf",
@@ -193,6 +196,25 @@ def record_intake(
     path.write_text(json.dumps({**body, "sources": [source]}, ensure_ascii=False), "utf-8")
     holdout.DOCUMENTS[path] = hashlib.sha256(path.read_bytes()).hexdigest()
     return path
+
+
+_MONTH_NAMES = (
+    "Januar", "Februar", "März", "April", "Mai", "Juni",
+    "Juli", "August", "September", "Oktober", "November", "Dezember",
+)  # fmt: skip
+
+
+def title_stating(dates: tuple[str, ...] | list[str], start: str = "Synthetischer Kommentar") -> str:
+    """A commentary title stating exactly ``dates`` (ISO) as its effective dates, written out:
+    the title a synthetic intake record carries, which the lock reads against the dates the
+    record states (holdout._listed)."""
+    written = [
+        f"{int(d[8:10])}. {_MONTH_NAMES[int(d[5:7]) - 1]} {d[:4]}"
+        if 1 <= int(d[5:7]) <= 12
+        else f"{d[8:10]}.{d[5:7]}.{d[:4]}"  # no month: as written, for metadata the lock refuses
+        for d in dates
+    ]
+    return f"{start} per {' und per '.join(written)}" if written else start
 
 
 def _iso(day: str) -> bool:

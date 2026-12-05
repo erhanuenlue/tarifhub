@@ -53,7 +53,6 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field, replace
-from pathlib import Path
 
 import httpx
 
@@ -152,12 +151,15 @@ class Footnote:
 Word = tuple[str, float, float, float, float]  # text, xMin, yMin, xMax, yMax
 
 
-def _pages_of_words(pdf: Path, pdftotext: str) -> list[list[Word]]:
+def _pages_of_words(data: bytes, pdftotext: str) -> list[list[Word]]:
+    """The words of each page of the PDF bytes ``data`` (pdftotext reads them on its standard
+    input: the bytes parsed are the bytes the caller checked, never a file opened again)."""
     executable = shutil.which(pdftotext)
     if executable is None:
         raise FileNotFoundError(f"{pdftotext} not found")
     out = subprocess.run(
-        [executable, "-bbox", "-enc", "UTF-8", str(pdf), "-"],
+        [executable, "-bbox", "-enc", "UTF-8", "-", "-"],
+        input=data,
         capture_output=True,
         check=True,
         timeout=120,
@@ -204,15 +206,16 @@ def _joined(lines: list[list[Word]]) -> str:
     return corpus.normalize(text)
 
 
-def footnotes(pdf: Path, *, pdftotext: str = "pdftotext") -> list[Footnote]:
-    """The footnotes of a commentary PDF with the section of each marker.
+def footnotes(data: bytes, *, pdftotext: str = "pdftotext") -> list[Footnote]:
+    """The footnotes of a commentary PDF (its bytes, as the caller checked them against the
+    SHA-256 the manifest pins) with the section of each marker.
 
     On every page the body size is the most frequent word height. A footnote starts with a small
     number at the left of a line set in footnote size (60 to 92 % of the body size) and runs to
     the next footnote or the page's foot. A marker is a small number inside the text above. The
     section of a marker is the last numbered heading (set larger than the body) before it.
     """
-    pages = _pages_of_words(pdf, pdftotext)
+    pages = _pages_of_words(data, pdftotext)
     headings: list[tuple[int, float, str]] = []  # (page, top, number)
     markers: dict[
         int, tuple[int, float]

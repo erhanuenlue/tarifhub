@@ -788,7 +788,8 @@ for the standalone installation ([ADR-030](../../docs/adr/030-change-analyst-api
 measured build time and one anchor per claim (the document's SHA-256, its role, edition and page,
 and the words to mark). It serves the hash-checked originals, one page as PNG with the marked
 region, and a workbook row with each cell's stored text beside the TP value after the decimal
-contract. The brief calls no model; a fresh answer of the bounded agent (below) does. It writes a run
+contract, each from the very bytes it checked (since Round 7: read once and hashed, never the file
+opened again by its path). The brief calls no model; a fresh answer of the bounded agent (below) does. It writes a run
 record per brief or answer, the rendered pages and the product books, nothing else.
 
 ```bash

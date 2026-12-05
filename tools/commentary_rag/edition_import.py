@@ -523,6 +523,20 @@ def comparison_key(
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
 
 
+class SourceChanged(RuntimeError):
+    """A document's local file no longer holds the bytes whose SHA-256 the approved manifest pins
+    (the reading step refuses it: reading_failed, with this class)."""
+
+
+def _checked(path: Path, sha256: str) -> bytes:
+    """The bytes of ``path``, read once and checked against ``sha256``: what the reading step
+    parses is exactly these bytes, never the file opened again (SourceChanged otherwise)."""
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != sha256:
+        raise SourceChanged("the commentary's bytes differ from the SHA-256 the manifest pins")
+    return data
+
+
 def _commentary(
     manifest: holdout.Approved, edition: date
 ) -> tuple[Path, manifest_io.ManifestDocument] | None:
@@ -784,7 +798,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
                 )
                 for p in sorted(passages, key=lambda p: _order(p["passage_id"]))
             ]
-            notes = section_reader.footnotes(pdf)
+            notes = section_reader.footnotes(_checked(pdf, document.sha256))
             sections, problems = section_reader.sections(as_corpus, notes)
             offered = section_reader.candidates(sections, groups)
             hits = 0

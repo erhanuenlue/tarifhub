@@ -48,6 +48,7 @@ Run it from the repository root with the commentary environment (README, "Change
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import re
@@ -64,11 +65,12 @@ from dataclasses import asdict
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
+from urllib.parse import quote
 
 import httpx
 from fastapi import FastAPI, Query, Request
 from fastapi import Path as PathParam
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -323,13 +325,7 @@ _LOCKED_TITLE = "Fassung gesperrt"  # every refusal of the frozen holdout (holdo
 
 
 class _Documents:
-    """The manifest's documents by SHA-256, and a record of which files were verified."""
-
-    def __init__(self) -> None:
-        self._lock = threading.Lock()
-        self._verified: dict[
-            tuple[str, int, int], str
-        ] = {}  # (path, size, mtime) -> digest
+    """The manifest's documents by SHA-256, each handed out as the bytes checked against it."""
 
     def approve(self) -> holdout.Approved:
         """The served manifest approved for one request (holdout.approve): the split and its
@@ -391,8 +387,11 @@ class _Documents:
 
     def verified(
         self, sha256: str, approved: holdout.Approved | None = None
-    ) -> tuple[Path, SourceDocument]:
-        """The local file of the document with this SHA-256, after checking that it still has it.
+    ) -> tuple[bytes, SourceDocument]:
+        """The bytes of the document with this SHA-256, read once from its local file and checked
+        against it: whatever a route serves or parses of the document is these bytes, never the
+        file opened again by its path (a file replaced after the check, or by bytes of the same
+        size and time, is never what a route reads).
 
         A file whose bytes no longer match the manifest is refused (409, "Quelle weicht ab"): the
         browser then shows no link to it. A document of an edition the frozen holdout locks is
@@ -418,35 +417,21 @@ class _Documents:
         if locked is not None:
             raise _Refusal(409, _LOCKED_TITLE, locked)
         try:
-            stat = path.stat()
+            data = path.read_bytes()
         except OSError:
             raise _Refusal(
                 503,
                 "Quelle nicht verfügbar",
                 f"{document.file_name} is not on this installation",
             ) from None
-        key = (str(path), stat.st_size, stat.st_mtime_ns)
-        with self._lock:
-            digest = self._verified.get(key)
-        if digest is None:
-            digest = _sha256_file(path)
-            with self._lock:
-                self._verified[key] = digest
+        digest = hashlib.sha256(data).hexdigest()
         if digest != sha256:
             raise _Refusal(
                 409,
                 "Quelle weicht ab",
                 f"{document.file_name}: the local file's SHA-256 is {digest}, the manifest pins {sha256}",
             )
-        return path, document
-
-
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 16), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+        return data, document
 
 
 DOCUMENTS = _Documents()
@@ -627,20 +612,24 @@ def brief(
 @app.get(
     "/api/v1/sources/{sha256}",
     summary="The hash-checked original document (PDF or workbook) from the local copy",
-    response_class=FileResponse,
+    response_class=Response,
     responses={404: {"model": Problem}, 409: {"model": Problem}},
 )
 def source(
     sha256: Annotated[str, PathParam(min_length=64, max_length=64)],
-) -> FileResponse:
-    """The original file, served inline, after its SHA-256 matched the manifest."""
-    path, document = DOCUMENTS.verified(sha256)
-    return FileResponse(
-        path,
+) -> Response:
+    """The original file, served inline: the bytes whose SHA-256 matched the manifest."""
+    data, document = DOCUMENTS.verified(sha256)
+    name = quote(document.file_name)  # as Starlette's FileResponse names a file
+    disposition = (
+        f"inline; filename*=utf-8''{name}"
+        if name != document.file_name
+        else f'inline; filename="{document.file_name}"'
+    )
+    return Response(
+        data,
         media_type=document.media_type,
-        filename=document.file_name,
-        content_disposition_type="inline",
-        headers={"X-Content-SHA256": sha256},
+        headers={"Content-Disposition": disposition, "X-Content-SHA256": sha256},
     )
 
 
@@ -661,16 +650,16 @@ def page_view(
     find: Annotated[list[str] | None, Query(max_length=_MAX_FIND)] = None,
 ) -> PageView:
     """The page's size and the marked boxes of the claim (row or quoted text)."""
-    path, document = DOCUMENTS.verified(sha256)
+    data, document = DOCUMENTS.verified(sha256)
     if document.media_type != "application/pdf":
         raise _Refusal(422, "Keine PDF-Quelle", "pages exist only for PDF documents")
     terms = [t for t in (find or []) if t.strip()]
     if sum(len(t) for t in terms) > _MAX_FIND_CHARS:
         raise _Refusal(422, "Suchtext zu lang", f"at most {_MAX_FIND_CHARS} characters")
-    pages = _page_count(path)
+    pages = _page_count(data)
     if page > pages:
         raise _Refusal(404, "Seite fehlt", f"{document.file_name} has {pages} pages")
-    width, height, words = page_words(path, page)
+    width, height, words = page_words(data, page)
     if mode == "row" and terms:
         found, boxes = mark_row(words, terms)
     elif mode == "text" and terms:
@@ -703,14 +692,15 @@ def page_image(
     sha256: Annotated[str, PathParam(min_length=64, max_length=64)],
     page: Annotated[int, PathParam(ge=1, le=_MAX_PAGE)],
 ) -> FileResponse:
-    """The page rendered by pdftoppm, cached by the document's SHA-256 and the page number."""
-    path, document = DOCUMENTS.verified(sha256)
+    """The page rendered by pdftoppm from the checked bytes, cached by the document's SHA-256 and
+    the page number."""
+    data, document = DOCUMENTS.verified(sha256)
     if document.media_type != "application/pdf":
         raise _Refusal(422, "Keine PDF-Quelle", "pages exist only for PDF documents")
-    pages = _page_count(path)
+    pages = _page_count(data)
     if page > pages:
         raise _Refusal(404, "Seite fehlt", f"{document.file_name} has {pages} pages")
-    return FileResponse(render_page(path, sha256, page), media_type="image/png")
+    return FileResponse(render_page(data, sha256, page), media_type="image/png")
 
 
 @app.get(
@@ -728,7 +718,7 @@ def cells(
     position: Annotated[str, Query(min_length=4, max_length=12)],
 ) -> CellsView:
     """The German sheet's row of the position in the hash-checked full-list workbook."""
-    path, document = DOCUMENTS.verified(sha256)
+    data, document = DOCUMENTS.verified(sha256)
     if document.kind != "full_list_xlsx":
         raise _Refusal(
             422, "Keine Arbeitsmappe", "cells exist only for the full-list workbook"
@@ -737,7 +727,7 @@ def cells(
         change_brief.stored_code(position)
     except change_brief.BriefInputError as exc:
         raise _Refusal(422, "Ungültige Position", str(exc)) from None
-    return workbook_row(path, document, position)
+    return workbook_row(data, document, position)
 
 
 # --------------------------------------------------------------------------- #
@@ -878,20 +868,25 @@ Word = tuple[
 ]  # text, xMin, yMin, xMax, yMax (PDF points)
 
 
-def _page_count(path: Path) -> int:
+def _page_count(data: bytes) -> int:
+    """The page count of the checked PDF bytes (pdfinfo reads them from its standard input)."""
     result = subprocess.run(
-        ["pdfinfo", str(path)], capture_output=True, text=True, check=False, timeout=30
+        ["pdfinfo", "-"], input=data, capture_output=True, check=False, timeout=30
     )
-    match = re.search(r"^Pages:\s+(\d+)", result.stdout, re.MULTILINE)
+    match = re.search(
+        r"^Pages:\s+(\d+)", result.stdout.decode("utf-8", "replace"), re.MULTILINE
+    )
     if result.returncode != 0 or match is None:
         raise _Refusal(503, "Seite nicht lesbar", "pdfinfo could not read the document")
     return int(match.group(1))
 
 
-def page_words(path: Path, page: int) -> tuple[float, float, list[Word]]:
-    """The page's size and its words with their boxes, as pdftotext -bbox reads them."""
+def page_words(data: bytes, page: int) -> tuple[float, float, list[Word]]:
+    """The page's size and its words with their boxes, as pdftotext -bbox reads them from the
+    checked PDF bytes (on its standard input)."""
     result = subprocess.run(
-        ["pdftotext", "-f", str(page), "-l", str(page), "-bbox", str(path), "-"],
+        ["pdftotext", "-f", str(page), "-l", str(page), "-bbox", "-", "-"],
+        input=data,
         capture_output=True,
         check=False,
         timeout=60,
@@ -1034,10 +1029,13 @@ def _run(
 _RENDER_LOCK = threading.Lock()
 
 
-def render_page(path: Path, sha256: str, page: int) -> Path:
-    """The page as PNG, rendered once into the cache folder and reused."""
+def render_page(data: bytes, sha256: str, page: int) -> Path:
+    """The page as PNG, rendered once from the checked PDF bytes (``data``, whose SHA-256 is
+    ``sha256``: pdftoppm reads them on its standard input) into the cache folder and reused. The
+    name says so ("-checked"): an image an earlier version rendered from the file's path, which
+    may hold other bytes than the ones checked, is never served."""
     folder = cache_dir()
-    target = folder / f"{sha256}-{page}-{_RENDER_DPI}.png"
+    target = folder / f"{sha256}-{page}-{_RENDER_DPI}-checked.png"
     if target.is_file():
         return target
     if shutil.which("pdftoppm") is None:
@@ -1058,9 +1056,10 @@ def render_page(path: Path, sha256: str, page: int) -> Path:
                 str(_RENDER_DPI),
                 "-png",
                 "-singlefile",
-                str(path),
+                "-",
                 str(prefix),
             ],
+            input=data,
             capture_output=True,
             check=False,
             timeout=60,
@@ -1081,7 +1080,7 @@ def render_page(path: Path, sha256: str, page: int) -> Path:
 _ROW_COLUMNS = ("Pos.-Nr.", "TP", "Bezeichnung", "Limitationen", "Bemerkungen")
 
 
-def workbook_row(path: Path, document: SourceDocument, position: str) -> CellsView:
+def workbook_row(data: bytes, document: SourceDocument, position: str) -> CellsView:
     """The German sheet's row of the position: number, TP, designation and two text columns.
 
     The stored text of each cell is read from the sheet XML itself (so 16.600000000000001 is shown
@@ -1091,7 +1090,7 @@ def workbook_row(path: Path, document: SourceDocument, position: str) -> CellsVi
     from openpyxl import load_workbook  # noqa: PLC0415 - only this route needs it
     from openpyxl.utils import get_column_letter  # noqa: PLC0415
 
-    workbook = load_workbook(filename=str(path), read_only=True, data_only=True)
+    workbook = load_workbook(filename=io.BytesIO(data), read_only=True, data_only=True)
     try:
         sheets = {s.title: s for s in workbook.worksheets}
         sheet = bag_eal._pick_sheet(sheets, ("Deutsch",), bag_eal._POS_HEADER_DE)
@@ -1131,7 +1130,7 @@ def workbook_row(path: Path, document: SourceDocument, position: str) -> CellsVi
     number, values = rows[code]
     columns = [(name, header.index(name)) for name in _ROW_COLUMNS if name in header]
     refs = {name: f"{get_column_letter(i + 1)}{number}" for name, i in columns}
-    stored = stored_texts(path, title, list(refs.values()))
+    stored = stored_texts(data, title, list(refs.values()))
     out = []
     for name, i in columns:
         contract = None
@@ -1162,12 +1161,13 @@ _REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 
 
 def stored_texts(
-    path: Path, sheet_title: str, refs: list[str]
+    data: bytes, sheet_title: str, refs: list[str]
 ) -> dict[str, str | None]:
-    """Each cell's value as the sheet XML stores it (a number's digits, a shared string's text)."""
+    """Each cell's value as the sheet XML of the checked workbook bytes stores it (a number's
+    digits, a shared string's text)."""
     found: dict[str, str | None] = dict.fromkeys(refs)
     wanted = {r for r in refs if _CELL_REF.fullmatch(r)}
-    with zipfile.ZipFile(path) as archive:
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
         workbook = ET.fromstring(archive.read("xl/workbook.xml"))
         rid = next(
             (
@@ -1574,6 +1574,16 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 body.comparison
             ):  # the passage index revision the comparison was built on
                 index = _open_index(loaded.e5)
+                refused = product_index.title_refusal(
+                    index,
+                    revision,
+                    split_lock,
+                    {d.sha256: d.title for d in loaded.built.documents},
+                    editions,
+                )
+                if refused is not None:  # as a fresh brief refuses it
+                    index.close()
+                    raise _Refusal(409, "Brief verweigert", refused)
                 retriever = _Serialized(
                     product_index.IndexRetriever(index, revision, lock=split_lock)
                 )

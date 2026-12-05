@@ -383,6 +383,7 @@ def test_a_recorded_answer_whose_run_read_a_commentary_with_two_permitted_dates_
             "edition": JUL,
             "sha256": "e" * 64,
             "dates": {"effective": JUL, "effective_dates": [JUL, OCT]},
+            "title_dates": "read",
         }
     ]
     record_intake("e" * 64, JUL, f"{TITLE_START} {PERMITTED_TWO}")  # its intake: July, October

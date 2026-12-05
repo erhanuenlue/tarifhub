@@ -1129,14 +1129,13 @@ def _every_effective(document, title: str | None, dates: dict, split_lock: holdo
     states (holdout.Lock.effective), by which the holdout lock admitted it before it was opened.
     BriefRefused when its own title states an effective date its record does not, or a date that
     cannot be read: the lock never judged that date."""
-    recorded = set(split_lock.effective(document.sha256) or ())
-    stated = holdout.effective_dates(title)
-    if stated is None or set(stated) - recorded:
+    if not split_lock.states(document.sha256, title):
         raise BriefRefused(
             f"{document.path}: its title states an effective date its verified intake record "
             "does not; the record must be corrected"
         )
-    every = sorted(recorded | set(stated))
+    recorded = set(split_lock.effective(document.sha256) or ())
+    every = sorted(recorded | set(holdout.effective_dates(title) or ()))
     if every and every != [dates.get("effective")]:
         return {**dates, "effective_dates": every}
     return dates
