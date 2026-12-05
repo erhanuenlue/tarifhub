@@ -68,7 +68,7 @@ from tarifhub_ingest.ingestion import manifest as manifest_io
 
 DEFAULT_SCHEMA = "passage_index"
 # Which stored documents a read may select (document SHA-256, edition, effective dates), decided
-# from the document table alone: the product passes its holdout lock (holdout.Lock.permits)
+# from the document table alone: the product passes its holdout lock (holdout.Lock.admits)
 Permitted = Callable[[str, str, Sequence[str]], bool]
 ROLES = (
     "kommentar",
@@ -208,23 +208,38 @@ def sources_from_manifest(
     )
 
 
-def effective_on(edition: str, document: manifest_io.ManifestDocument) -> tuple[str, ...]:
+def effective_on(
+    edition: str,
+    document: manifest_io.ManifestDocument,
+    effective: Callable[[str], tuple[str, ...] | None] | None = None,
+) -> tuple[str, ...]:
     """The dates an AL manifest entry is effective on: its edition's first, then, for a commentary,
-    every other effective date the title its entry declares states (holdout.effective_dates), so
-    the lock judges a commentary effective in a later edition by each of its dates."""
+    every other date it is effective on, so the lock judges a commentary effective in a later
+    edition by each of its dates. Those dates are what ``effective`` (the product's lock,
+    holdout.Lock.effective: the verified intake record) states for its SHA-256; without it, what
+    the title its entry declares states (holdout.effective_dates; none when they cannot be read)."""
     if document.kind != "commentary_pdf":
         return (edition,)
-    return (edition, *sorted(set(holdout.effective_dates(document.title)) - {edition}))
+    if effective is not None:
+        stated = effective(document.sha256) or ()
+    else:
+        stated = holdout.effective_dates(document.title) or ()
+    return (edition, *sorted(set(stated) - {edition}))
 
 
 def sources_from_parsed(
-    manifest: object, root: Path, *, kinds: Sequence[str] = ("commentary_pdf",)
+    manifest: object,
+    root: Path,
+    *,
+    kinds: Sequence[str] = ("commentary_pdf",),
+    effective: Callable[[str], tuple[str, ...] | None] | None = None,
 ) -> list[Source]:
     """The documents of ``kinds`` in an AL manifest already parsed (``manifest`` as the
     ingestion's loader returns it, ``root`` its repository root), by date, each with every date
-    it is effective on (:func:`effective_on`): what :func:`sources_from_manifest` lists for an
-    AL manifest, built from a parse a caller approved (holdout.Approved) instead of the file
-    read again. Reads no document."""
+    it is effective on (:func:`effective_on`; ``effective``, the product's lock, gives a
+    commentary's dates from its verified intake record): what :func:`sources_from_manifest` lists
+    for an AL manifest, built from a parse a caller approved (holdout.Approved) instead of the
+    file read again. Reads no document."""
 
     found = [
         Source(
@@ -232,7 +247,7 @@ def sources_from_parsed(
             d,
             _KIND_ROLES[d.kind],
             e.effective_date.isoformat(),
-            effective_on(e.effective_date.isoformat(), d),
+            effective_on(e.effective_date.isoformat(), d, effective),
         )
         for e in manifest.editions
         for d in e.documents

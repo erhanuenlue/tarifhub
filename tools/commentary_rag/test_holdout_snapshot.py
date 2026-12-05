@@ -52,7 +52,7 @@ import passage_index as pi
 import product_index
 import run_question
 from test_analyst_import_api import wait_for_job
-from test_change_brief import _document
+from test_change_brief import _document, record_intake
 from test_corpus import make_pdf
 from test_holdout import (
     EARLY,
@@ -102,6 +102,8 @@ if os.environ.get("HOLDOUT_TEST_SPLIT"):
 
     _holdout.SPLIT = _holdout.Path(os.environ["HOLDOUT_TEST_SPLIT"])
     _holdout.DOCUMENTS = json.loads(os.environ["HOLDOUT_TEST_DOCUMENTS"])
+    if "_intake_pins" in globals():  # the test's synthetic intake records (conftest.py)
+        _holdout.DOCUMENTS.update(_intake_pins())
 '''
 
 
@@ -163,6 +165,9 @@ def replaced(path: Path, edition: str, entry: dict) -> dict:
         day = date.fromisoformat(edition)
         stated = f"{day.day}. {holdout._MONTHS[day.month - 1]} {day.year}"
         entry = {**entry, "title": f"Kommentar zu den Änderungen des Anhangs 3 KLV per {stated}"}
+        if entry["path"].startswith(f"data/raw/bag/al/{REPLACEMENT}/"):
+            # replacement content is permitted: its intake recorded it for this date
+            record_intake(entry["sha256"], edition, entry["title"])
     for listed in body["editions"]:
         if listed["effective_date"] == edition:
             listed["documents"] = [

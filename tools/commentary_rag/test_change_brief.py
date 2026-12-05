@@ -23,6 +23,7 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import openpyxl
@@ -139,9 +140,10 @@ JULY_COMMENTARY = [
 
 
 def _document(root: Path, edition: str, kind: str, name: str, data: bytes) -> dict:
-    """The manifest entry of a document written under the edition's folder; a commentary's entry
-    declares the title its first page states (the title an intake records, from which the holdout
-    lock reads its effective dates before the document is opened)."""
+    """The manifest entry of a document written under the edition's folder. A commentary's entry
+    declares the title its first page states, and the test's synthetic intake records the
+    commentary (record_intake): the holdout admits it on that record, which the entry's title
+    must agree with, before the document is opened."""
     relative = f"data/raw/bag/al/{edition}/{name}"
     (root / relative).parent.mkdir(parents=True, exist_ok=True)
     (root / relative).write_bytes(data)
@@ -151,8 +153,55 @@ def _document(root: Path, edition: str, kind: str, name: str, data: bytes) -> di
         "sha256": hashlib.sha256(data).hexdigest(),
         "source_url": f"{BAG}{edition}/{name.replace(' ', '%20')}",
     }
-    title = title_of(data) if kind == "commentary_pdf" else None
+    if kind != "commentary_pdf":
+        return entry
+    title = title_of(data)
+    record_intake(entry["sha256"], edition, title)
     return entry if title is None else {**entry, "title": title}
+
+
+def record_intake(
+    sha256: str, edition: str, title: str | None, dates: tuple[str, ...] | None = None
+) -> Path | None:
+    """The synthetic intake record of a commentary, as an intake records a BAG commentary: its
+    SHA-256 and every date its title states it is effective on (its edition's date when the
+    title states none and the folder is dated; no record when a date it names cannot be read),
+    or ``dates`` as the intake recorded them when given.
+    One commentary-source manifest per commentary in the test's intake folder
+    (conftest._synthetic_intake), pinned with the lock's metadata in this process and read by the
+    test's child processes. Outside a test (no intake folder) nothing is recorded. Returns the
+    record's path."""
+    import holdout  # noqa: PLC0415 - the module under test
+
+    folder = os.environ.get("HOLDOUT_TEST_INTAKE")
+    if dates is None:
+        dates = holdout.effective_dates(title) if title else ()
+    if dates == () and _iso(edition):
+        dates = (edition,)
+    if not folder or not dates:
+        return None
+    source = {
+        "source_id": f"synthetic-{sha256[:12]}",
+        "effective_dates": list(dates),
+        "title": title or "Synthetischer Kommentar",
+        "path": f"data/raw/bag/al/{edition}/{sha256[:12]}.pdf",
+        "sha256": sha256,
+        "source_url": f"{BAG}{edition}/{sha256[:12]}.pdf",
+    }
+    body = {"manifest_version": 1, "kind": "commentary_sources", "tariff_system": "EAL"}
+    path = Path(folder) / f"{sha256}.json"
+    path.write_text(json.dumps({**body, "sources": [source]}, ensure_ascii=False), "utf-8")
+    holdout.DOCUMENTS[path] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return path
+
+
+def _iso(day: str) -> bool:
+    """Whether a folder name is an ISO date (an edition's date, not a folder such as "ersatz")."""
+    try:
+        date.fromisoformat(day)
+    except ValueError:
+        return False
+    return True
 
 
 def build_repo(
@@ -1556,6 +1605,19 @@ def test_a_title_date_that_disagrees_is_not_cited_as_support(tmp_path, env, caps
     july[0] = [*july[0][:2], "9. Juni 2026 per 1. August 2026 (AS 2026 336 vom 24. Juni 2026)"]
     env["manifest"] = build_repo(tmp_path / "august", july_commentary=july)
     monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'august' / 'al.db'}")
+    # its intake recorded it effective on 1 July and 1 August, and its entry declares no title:
+    # the holdout admits it under July by that record, and its own title names August only
+    body = json.loads(env["manifest"].read_text(encoding="utf-8"))
+    (entry,) = [
+        d
+        for e in body["editions"]
+        if e["effective_date"] == JUL
+        for d in e["documents"]
+        if d["kind"] == "commentary_pdf"
+    ]
+    del entry["title"]
+    env["manifest"].write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+    record_intake(entry["sha256"], JUL, None, dates=(JUL, "2026-08-01"))
 
     (new,) = brief(env, capsys, "1779.00")["positions"]
 

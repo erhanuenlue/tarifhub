@@ -105,3 +105,52 @@ def _local_untouched() -> Iterator[None]:
 def local_guard() -> list[str]:
     """The operations under local/ the guard has refused (its own test reads and clears them)."""
     return _reached
+
+
+# A synthetic intake for each test. The holdout admits a commentary only on a verified intake
+# record bound to its SHA-256 and pinned with the lock's committed metadata (holdout.DOCUMENTS).
+# test_change_brief._document records each synthetic commentary it writes (the dates its title
+# page states) as one pinned file in a folder of the test's own, in force in this process; this
+# module, put first on the PYTHONPATH of every child process a test starts, puts the same records
+# in force there (the edition import's child would otherwise read the repository's metadata only).
+INTAKE_HOOK = """# Written by conftest.py for one test: the test's synthetic intake records in force here.
+import hashlib as _hashlib
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+
+def _intake_pins():
+    folder = _Path(_os.environ["HOLDOUT_TEST_INTAKE"])
+    return {
+        str(path): _hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(folder.glob("*.json"))
+    }
+
+
+if _os.environ.get("HOLDOUT_TEST_INTAKE"):
+    _sys.path.insert(0, _os.environ["HOLDOUT_TEST_TOOLS"])
+    import holdout as _intake_holdout
+
+    _intake_holdout.DOCUMENTS = {**_intake_holdout.DOCUMENTS, **_intake_pins()}
+"""
+
+
+@pytest.fixture(autouse=True)
+def _synthetic_intake(tmp_path_factory, monkeypatch) -> Iterator[None]:
+    """The test's synthetic intake records in force, here and in its child processes."""
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import holdout  # noqa: PLC0415 - the module under test
+
+    folder = tmp_path_factory.mktemp("intake")
+    hook = tmp_path_factory.mktemp("intakehook")
+    (hook / "sitecustomize.py").write_text(INTAKE_HOOK, encoding="utf-8")
+    monkeypatch.setattr(holdout, "DOCUMENTS", dict(holdout.DOCUMENTS))  # records added in place
+    monkeypatch.setenv("HOLDOUT_TEST_INTAKE", str(folder))
+    monkeypatch.setenv("HOLDOUT_TEST_INTAKE_HOOK", str(hook / "sitecustomize.py"))
+    monkeypatch.setenv("HOLDOUT_TEST_TOOLS", here)
+    paths = [str(hook), os.environ.get("PYTHONPATH", "")]
+    monkeypatch.setenv("PYTHONPATH", os.pathsep.join(p for p in paths if p))
+    yield

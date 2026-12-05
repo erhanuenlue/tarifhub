@@ -102,26 +102,57 @@ and Z4 runners, training_inventory) read test material by design and do not use 
 - Documents: the documents of those test editions are locked by SHA-256 together with all their effective
   dates, as the two committed commentary manifests list them (their bytes are pinned in `holdout.py`). For
   each product manifest, before any document is opened, the lock also protects by SHA-256 every document the
-  manifest lists under a locked date (a test edition or the sealed slot) and every commentary whose entry
-  `title` states a locked effective date. An edition that lists a protected document under any date is
-  locked as a whole and its documents are protected in turn, until nothing changes (`Lock.within`). A
-  commentary under a permitted date whose entry states no effective date in its `title` stops the request
-  (503): the lock cannot be decided without opening it. So the sealed slot's documents are covered by hash
-  as far as a manifest relates them to 2027; a document no manifest relates to 2027 is locked by date only.
-- Effective dates: a commentary title's effective dates are every date it names except the decision date
-  ("vom <Datum> per") and the dates inside its publication reference ("(AS ...)"), so an incidental 2027
-  publication date locks nothing. The entry's `title` is trusted intake metadata, recorded from the BAG
-  publication; the brief, the comparison summary, the product index and a run's record carry every
-  effective date (`effective_dates`), so a later read is judged by each. A commentary whose own title, read
-  for a brief or an agent run, states an effective date its entry does not declare is refused (409 "Brief
-  verweigert") before a brief or a model request is made from it (the corpus has read it by then; the
-  product index does not compare the two titles).
+  manifest lists under a locked date (a test edition or the sealed slot), every commentary whose verified
+  intake record states a locked effective date, and every commentary no verified intake record admits
+  (below). An edition that lists a protected document is locked as a whole and its documents are protected
+  in turn; a protected supporting document of the manifest, which every import verifies, locks every
+  edition. The lock repeats this until neither the protected documents nor the locked editions change, in
+  any order of the entries (`Lock.within`). An edition is locked because it lists a locked document, not
+  because a locked commentary's record names its date: a commentary that a product manifest lists under a
+  test edition does not lock the other dates its record states (the documents of the two committed
+  commentary manifests do, as above). So the sealed slot's documents are covered by hash as far as a
+  manifest or an intake record relates them to 2027; a document nothing relates to 2027 is locked by date
+  only.
+- Intake records (since Round 6, 2026-12-05): a commentary, an edition's or a supporting one, is admitted
+  only on a verified intake record, an entry of a `commentary_sources` manifest whose bytes
+  `holdout.DOCUMENTS` pins (today `data/manifests/bag-al-commentaries-2021-2023.json`) naming its SHA-256
+  with every effective date it applies from. It is admitted when such a record names its exact bytes,
+  states the date the manifest lists it under, and, where its entry declares a `title`, states exactly the
+  dates that title states. Any other commentary is withheld: no product operation fetches, hashes or opens
+  it, and every edition that lists it is locked (409 "Fassung gesperrt", naming the missing record). That
+  covers a commentary without a record, a record for other bytes, a record without the listed date, a
+  record that disagrees with the entry's title and an entry title whose dates cannot be read. An AL manifest
+  that lists a commentary is no record of it, and a record file changed without its new pin stops the
+  request (503). The decision is made from the approved snapshot's entries and the pinned records alone and
+  reaches provisioning, the import's child process, the original-file endpoint, the product index, the
+  corpus, the brief and the replay of stored output.
+- Readiness of the real documents: no verified intake record exists yet for the two 2026 commentaries the
+  product manifests list (`bag-al.json`, `bag-al-start.json`). Both their editions are therefore locked,
+  and provisioning stops before it fetches or reads anything ("the frozen holdout locks every edition it
+  lists"), so the standalone installation does not start. To admit a commentary, a curator records its BAG
+  publication (SHA-256, every effective date, title and source URL) in a `commentary_sources` manifest that
+  is committed and pinned in `holdout.DOCUMENTS` by its SHA-256 through a reviewed change. Nothing in the
+  product creates or edits a record, and no record was derived from the real PDFs. The Round 6 tests verify
+  the rule with synthetic documents and records only.
+- Effective dates: a commentary title's effective dates are every date it names, written ("1. Juli 2026")
+  or numeric ("01.07.2026"), except the decision date ("vom <Datum> per") and the dates inside its
+  publication reference ("(AS ...)"), so an incidental 2027 publication date locks nothing. A title whose
+  dates cannot all be read (a date that is not a calendar date, or a year, a month, an abbreviated month, a
+  day whose month or year is left out ("per 1. und 15. Juli 2026") or a date in another form left over) has
+  no date set, and its commentary is withheld. A commentary's dates are those its intake
+  record states: its entry's `title` can withhold it, never add a date or take one away. The brief, the
+  comparison summary, the product index and a run's record carry every effective date (`effective_dates`),
+  so a later read is judged by each. A commentary whose own title, read for a brief or an agent run, states
+  an effective date its record does not, or a date that cannot be read, is refused (409 "Brief verweigert")
+  before a brief or a model request is made from it (the corpus has read it by then; the product index does
+  not compare the two titles).
 - Snapshot: each product operation (a brief, an agent run, a question, an import job and its child,
   provisioning) approves the manifest once (`holdout.approve`: the split first, then one read of the
   manifest's bytes, the lock bound to that parse) and reads everything after its check from that approval.
   The edition comparison takes the approved parse; the one step that reads the manifest by its path again,
   the import's child process (`--manifest-sha256`), refuses other bytes than approved before any document
-  is read. Startup checks its
+  is read; after a failed child the job hashes the file once more, parsing nothing, only to name the
+  failure. Startup checks its
   start selection against the full manifest's lock and entries before it fetches or opens anything.
 - Identity: a stored comparison, an index revision and a recorded answer are judged by the SHA-256 of the
   documents they were built from. When a corrected manifest moves a document to a locked edition, an
@@ -129,8 +160,12 @@ and Z4 runners, training_inventory) read test material by design and do not use 
   unrelated permitted artifacts stay usable.
 - Saved comparisons and recorded answers are served or replayed only when the source documents their own
   record names are permitted by the active lock; a comparison or answer whose record names none, or one that
-  cannot be checked, is not served. Import jobs record no documents and are filtered by edition date only;
-  they hold counts, section keys and editions, no document text. The product index decides what to withdraw
+  cannot be checked, is not served. A commentary among those sources also needs a verified intake record
+  that states each date the stored record names; without one the comparison or answer is not served
+  ("unverifiable"). Import jobs record no documents and are filtered by edition date only;
+  they hold counts, section keys and editions, no document text. Since Round 6 a failed job records only a
+  code of a fixed catalogue and safe facts, and every route shows a job through one allow-list, also a job
+  stored earlier with raw text (its stored row is not rewritten). The product index decides what to withdraw
   from passage metadata alone, and its reads select only the passages of permitted documents.
 
 ## Continuing the ledger
@@ -159,3 +194,12 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   ledger" is not a proof that nobody has read the text.
 - The repository's Phase 4 training inventory (`results/2026-11-23-training-inventory.json`)
   groups families by codes or named projects; it is not this split's unit.
+- An intake record is verified by its pin alone: a reviewed change commits the `commentary_sources`
+  manifest and pins its bytes in `holdout.DOCUMENTS`; the format carries no verifier or evidence field. The
+  one record file pinned today was written for the Phase 4 training measurement (#68). A record that misses
+  an effective date of its publication still admits the commentary to the original-file endpoint and the
+  product index; only a brief or an agent run compares the document's own title with the record, after
+  reading it, and refuses it then.
+- The closure runs from documents to the editions that list them: a commentary that a product manifest
+  lists only under a locked edition does not lock the other dates its record states (the documents of the
+  two committed commentary manifests do).

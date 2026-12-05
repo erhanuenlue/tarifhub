@@ -8,7 +8,9 @@
 # First start: analyst-provision downloads the public BAG originals the manifest pins (by URL and
 # SHA-256, nothing else) for every edition, imports only the first edition (the start manifest,
 # January 2026) into the tariff database (SQLite) and fetches the pinned e5 revision, all into the
-# volumes; then the API and the console start. The later edition (July 2026) is imported from the
+# volumes; then the API and the console start (since Round 6 of PR #87 only once the 2026 commentaries
+# have verified intake records: until then provisioning stops, see tools/commentary_rag/split/README.md).
+# The later edition (July 2026) is imported from the
 # browser: the button on the Change Analyst page starts the import job (normal manifest import,
 # comparison, passage index in PostgreSQL with pgvector, a brief per changed position, the
 # commentary read section by section by the local model), which runs by itself. A later start

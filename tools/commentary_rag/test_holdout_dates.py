@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import edition_import
 import product_index
-from test_change_brief import JULY_COMMENTARY, _document
+from test_change_brief import JULY_COMMENTARY, _document, record_intake
 from test_corpus import make_pdf
 from test_holdout import (
     CITED,
@@ -157,7 +157,8 @@ def texts(*answers) -> str:
         ),
         pytest.param(ONLY_JULY, (JUL,), id="one-effective-date"),
         pytest.param("ohne Datum der Gültigkeit", (), id="no-date"),
-        pytest.param("9. Juni 2026 per 31. Juni 2026", (), id="no-calendar-date"),
+        # Round 6: a date that is no calendar date leaves the set unknown (None), not empty
+        pytest.param("9. Juni 2026 per 31. Juni 2026", None, id="no-calendar-date"),
     ],
 )
 def test_the_effective_dates_of_a_title_are_every_date_but_the_decision_and_the_publication(
@@ -250,9 +251,11 @@ def test_a_manifest_title_stating_the_sealed_slot_locks_its_commentary_whatever_
 def test_a_pdf_stating_an_effective_date_its_manifest_entry_does_not_is_not_briefed(
     mixed,
 ):
-    # the manifest entry declares July only; the document, read for the brief, states 2027 too
+    # its intake record and its manifest entry state July only (the holdout admits it on them);
+    # the document, read for the brief, states 2027 too: refused before anything is shown
     title = f"{TITLE_START} {ONLY_JULY}"
-    as_july(mixed, commentary(BOTH["permitted-first"], DATES_MARK), title=title)
+    entry = as_july(mixed, commentary(BOTH["permitted-first"], DATES_MARK), title=title)
+    record_intake(entry["sha256"], JUL, title)
     answers = [ask(mixed, "brief", JAN, JUL), ask(mixed, "agent", JAN, JUL)]
     assert [(a.status_code, a.json()["title"]) for a in answers] == [(409, "Brief verweigert")] * 2
     assert SENTINEL not in texts(*answers)
@@ -267,7 +270,10 @@ def test_a_commentary_without_a_declared_effective_date_is_not_opened(mixed):
     as_july(mixed, pages)
     answers = [ask(mixed, "brief", JAN, JUL), ask(mixed, "agent", JAN, JUL)]
     assert opened("dated") == []
-    assert [a.status_code for a in answers] == [503, 503], answers[0].text
+    # Round 6: no intake record states its dates, so July is locked before it is opened (409,
+    # the lock's refusal) instead of the request failing on an undated entry (503)
+    assert [outcome(a) for a in answers] == [LOCKED] * 2, answers[0].text
+    assert "intake record" in answers[0].json()["detail"]
     assert SENTINEL not in texts(*answers)
 
 
@@ -379,6 +385,7 @@ def test_a_recorded_answer_whose_run_read_a_commentary_with_two_permitted_dates_
             "dates": {"effective": JUL, "effective_dates": [JUL, OCT]},
         }
     ]
+    record_intake("e" * 64, JUL, f"{TITLE_START} {PERMITTED_TWO}")  # its intake: July, October
     claim = "Die Auftragstaxe sinkt von 21.6 TP auf 16.6 TP."
     record_run(mixed, {"documents": documents}, claim)
     watch_answers(mixed)
@@ -426,9 +433,15 @@ def test_a_runs_record_keeps_every_effective_date_of_what_it_read(line, dates):
     )
     (record,) = run_question.record_documents([read])
     assert record["dates"] == dates
-    split_lock = holdout.Lock(frozenset(), "2027-01-01", "0" * 64)
+    # judged against the commentary's intake record, which states the dates of its title
+    recorded = (("e" * 64, tuple(sorted(dates.get("effective_dates", [JUL])))),)
+    split_lock = holdout.Lock(frozenset(), "2027-01-01", "0" * 64, intake=recorded)
     verdict = "locked" if SEALED in dates.get("effective_dates", []) else "permitted"
     assert split_lock.provenance([record]) == verdict
+    # a record that does not state every date the run kept leaves the replay unverifiable
+    if len(dates.get("effective_dates", [])) > 1 and verdict == "permitted":
+        short = holdout.Lock(frozenset(), "2027-01-01", "0" * 64, intake=(("e" * 64, (JUL,)),))
+        assert short.provenance([record]) == "unverifiable"
 
 
 @pytest.mark.parametrize("name", ["bag-al.json", "bag-al-start.json"])

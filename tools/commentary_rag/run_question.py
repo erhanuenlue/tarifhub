@@ -415,10 +415,12 @@ def _rel(path: Path) -> str:
 def record_documents(documents: list[corpus.Document]) -> list[dict]:
     """What a run's record says it read: each commentary's edition, SHA-256, URL and page count,
     and its dates (``effective``, the edition's, and ``effective_dates`` when its title states
-    more), so that a later replay is judged by every date it covers (holdout.Lock.provenance)."""
+    more; nothing more when the title's dates cannot be read), so that a later replay is judged
+    by every date it covers and by the commentary's verified intake record
+    (holdout.Lock.provenance)."""
     found = []
     for d in documents:
-        every = sorted({d.edition, *holdout.effective_dates(d.title)})
+        every = sorted({d.edition, *(holdout.effective_dates(d.title) or ())})
         dates = {"effective": d.edition}
         if every != [d.edition]:
             dates["effective_dates"] = every

@@ -1916,7 +1916,9 @@ class ImportRequest(BaseModel):
 
 
 class ImportJob(BaseModel):
-    """One import job: its steps as far as they ran, its status and, at its end, its report."""
+    """One import job: its steps as far as they ran, its status and, at its end, its report, as
+    the job allow-list lets them out (edition_import.public_job: counts, ISO dates, section keys
+    and error codes, no text of an exception, of the import child or of a document)."""
 
     job_id: str
     edition: str
@@ -1986,7 +1988,8 @@ class PositionView(BaseModel):
 def _run_import(job_id: str, edition: date) -> None:
     """The job's thread: the steps of edition_import.run, one trace per job. The job approves
     the manifest itself; its passage index embeds with the process's e5 model, loaded alone
-    (_embedder): no corpus of any edition is built for it."""
+    (_embedder): no corpus of any edition is built for it. A failure is kept, in the job and in
+    its trace, as a code of edition_import.ERRORS and the exception's class, never as its text."""
     manifest = manifest_path()
     with (
         _IMPORT_LOCK,
@@ -1997,12 +2000,14 @@ def _run_import(job_id: str, edition: date) -> None:
         ) as root,
     ):
         store = index = None
+        started = False  # whether edition_import.run took the job over (it records its failure)
         try:
             store = _store()
             with _E5_LOCK:
                 e5 = _embedder()
             index = _open_index(e5)
             reader = _reader()
+            started = True
             report = edition_import.run(
                 job_id,
                 edition,
@@ -2017,17 +2022,24 @@ def _run_import(job_id: str, edition: date) -> None:
             )
             trace.annotate(root, **{"output.value": report.get("added")})
         except Exception as exc:  # noqa: BLE001 - recorded in the job; the thread ends
-            trace.annotate(root, **{"tarifhub.error": f"{type(exc).__name__}: {exc}"})
-            if (
-                store is not None
-                and (store.job(job_id) or {}).get("status") == "running"
-            ):
+            # the job and its trace keep a code (edition_import.ERRORS) and the exception's
+            # class, never its text: it can quote a document
+            code = "internal_error" if started else "setup_failed"
+            job = store.job(job_id) if store is not None else None
+            if job is not None and job["status"] == "running":  # it could not record its end
                 store.update_job(
                     job_id,
-                    (store.job(job_id) or {}).get("steps", []),
+                    job["steps"],
                     status="failed",
-                    report={"error": f"{type(exc).__name__}: {str(exc)[:800]}"},
+                    report={"error": {"code": code, "step": None}},
                 )
+            elif job is not None:  # it recorded its own failure: the code it gave
+                recorded = edition_import.public_job(job)["report"] or {}
+                code = recorded.get("error", {}).get("code", code)
+            trace.annotate(
+                root,
+                **{"tarifhub.error": code, "tarifhub.error_class": type(exc).__name__},
+            )
         finally:
             for handle in (index, store):
                 if handle is not None:
@@ -2070,7 +2082,7 @@ def start_import(body: ImportRequest) -> ImportJob:
     threading.Thread(
         target=_run_import, args=(job_id, body.edition), name=job_id, daemon=True
     ).start()
-    return ImportJob(**job)
+    return ImportJob(**edition_import.public_job(job))
 
 
 @app.get(
@@ -2081,9 +2093,12 @@ def start_import(body: ImportRequest) -> ImportJob:
 )
 def imports() -> list[ImportJob]:
     """The jobs the store holds: the record of every import and of every repeated one, but none
-    of an edition the frozen holdout locks (_visible_jobs)."""
+    of an edition the frozen holdout locks (_visible_jobs), each through the job allow-list
+    (edition_import.public_job)."""
     with _store() as store:
-        return [ImportJob(**job) for job in _visible_jobs(store.jobs())]
+        return [
+            ImportJob(**edition_import.public_job(job)) for job in _visible_jobs(store.jobs())
+        ]
 
 
 @app.get(
@@ -2093,7 +2108,8 @@ def imports() -> list[ImportJob]:
     responses={404: {"model": Problem}, 503: {"model": Problem}},
 )
 def latest_import() -> ImportJob:
-    """The newest job, running or ended, of an edition the frozen holdout does not lock."""
+    """The newest job, running or ended, of an edition the frozen holdout does not lock, through
+    the job allow-list (edition_import.public_job)."""
     with _store() as store:
         job = store.job()
         if job is not None:
@@ -2102,7 +2118,7 @@ def latest_import() -> ImportJob:
                 job = next(iter(_visible_jobs(store.jobs(), split_lock)), None)
     if job is None:
         raise _Refusal(404, "Kein Import", "no import has been started")
-    return ImportJob(**job)
+    return ImportJob(**edition_import.public_job(job))
 
 
 def _visible_jobs(jobs: list[dict], split_lock: holdout.Lock | None = None) -> list[dict]:

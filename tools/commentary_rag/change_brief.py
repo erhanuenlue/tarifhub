@@ -1085,7 +1085,9 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
     item.coverage, item.open_points = parts, open_points
 
 
-def _sources(parsed, start: date, end: date, built: corpus.Corpus) -> list[Source]:
+def _sources(
+    parsed, start: date, end: date, built: corpus.Corpus, split_lock: holdout.Lock
+) -> list[Source]:
     titles = {d.edition: d.title for d in built.documents}
     found = []
     for edition in sorted(parsed.editions, key=lambda e: e.effective_date):
@@ -1100,7 +1102,7 @@ def _sources(parsed, start: date, end: date, built: corpus.Corpus) -> list[Sourc
                 title = titles.get(iso) if kind == "commentary_pdf" else None
                 dates = title_dates(title) if kind == "commentary_pdf" else {"effective": iso}
                 if kind == "commentary_pdf":
-                    dates = _every_effective(document, title, dates)
+                    dates = _every_effective(document, title, dates, split_lock)
                 found.append(
                     Source(
                         role=_ROLES[kind],
@@ -1121,20 +1123,20 @@ def _sources(parsed, start: date, end: date, built: corpus.Corpus) -> list[Sourc
     return found
 
 
-def _every_effective(document, title: str | None, dates: dict) -> dict:
+def _every_effective(document, title: str | None, dates: dict, split_lock: holdout.Lock) -> dict:
     """A commentary's dates with every effective date it covers (``effective_dates``, sorted,
-    when they are more than the one ``effective`` gives): those the title its manifest entry
-    declares, which the holdout lock judged before the document was opened, and those its own
-    title states. BriefRefused when its own title states an effective date its entry does not
-    declare: the lock never judged that date."""
-    declared = set(holdout.effective_dates(document.title))
-    stated = set(holdout.effective_dates(title))
-    if stated - declared:
+    when they are more than the one ``effective`` gives): those its verified intake record
+    states (holdout.Lock.effective), by which the holdout lock admitted it before it was opened.
+    BriefRefused when its own title states an effective date its record does not, or a date that
+    cannot be read: the lock never judged that date."""
+    recorded = set(split_lock.effective(document.sha256) or ())
+    stated = holdout.effective_dates(title)
+    if stated is None or set(stated) - recorded:
         raise BriefRefused(
-            f"{document.path}: its title states an effective date its manifest entry does not "
-            "declare; correct the entry's title"
+            f"{document.path}: its title states an effective date its verified intake record "
+            "does not; the record must be corrected"
         )
-    every = sorted(declared | stated)
+    every = sorted(recorded | set(stated))
     if every and every != [dates.get("effective")]:
         return {**dates, "effective_dates": every}
     return dates
@@ -1382,7 +1384,7 @@ def build(
     codes = resolve(positions, known)
     loaded = _load(approved, [d.isoformat() for d in span if d > start])
     built = loaded.built
-    sources = _sources(parsed, start, end, built)
+    sources = _sources(parsed, start, end, built, approved.lock)
     kinds = [(s.kind, s.edition) for s in sources]
     repeated = sorted({key for key in kinds if kinds.count(key) > 1})
     if repeated:

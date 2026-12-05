@@ -125,8 +125,9 @@ def exclusions(
 
 def _locked_by(lock: holdout.Lock, sha256: str, edition: str) -> str | None:
     """Why the lock covers a held document (its edition's reason, or ``test`` for a document it
-    protects by its SHA-256), or None."""
-    return lock.reason(edition) or ("test" if lock.protects(sha256) else None)
+    protects by its SHA-256 or that no verified intake record names), or None."""
+    unrecorded = lock.effective(sha256) is None
+    return lock.reason(edition) or ("test" if lock.protects(sha256) or unrecorded else None)
 
 
 def ingest(
@@ -141,8 +142,10 @@ def ingest(
     documents not indexed, the coverage of the current revision and the table counts."""
     approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
     split_lock, parsed = approved.lock, approved.manifest
-    sources = [
-        s for s in pi.sources_from_parsed(parsed, approved.root) if s.edition in editions
+    sources = [  # each commentary with the dates its verified intake record states
+        s
+        for s in pi.sources_from_parsed(parsed, approved.root, effective=split_lock.effective)
+        if s.edition in editions
     ]
     report = index.ingest(
         sources,
@@ -212,7 +215,7 @@ class IndexRetriever:
             k=1000,
             revision=self.revision,
             method=method,
-            permitted=self.lock.permits,
+            permitted=self.lock.admits,
         )
         self.calls.append(
             {
@@ -243,7 +246,7 @@ def records(
     date or SHA-256) are never selected from the database."""
     split_lock = holdout.lock() if lock is None else lock
     out = {}
-    for row in index.passages(revision, permitted=split_lock.permits):
+    for row in index.passages(revision, permitted=split_lock.admits):
         if row["role"] != "kommentar":
             continue
         pid = passage_id(row["locator"])

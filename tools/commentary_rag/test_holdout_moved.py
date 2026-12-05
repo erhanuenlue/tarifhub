@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyst_api
 import product_index
-from test_change_brief import _document
+from test_change_brief import _document, record_intake
 from test_corpus import make_pdf
 from test_holdout import (
     EARLY,
@@ -193,6 +193,7 @@ def test_after_the_correction_the_replacement_and_an_unrelated_earlier_document_
     # a comparison stored under an earlier manifest from a July commentary that no manifest in
     # force lists any more (Z, unrelated to X): its record can be checked, and the lock permits it
     z = "e" * 64
+    record_intake(z, JUL, None)  # Z's intake record: effective on 1 July 2026
     key = "c" * 64
     sources = [
         {

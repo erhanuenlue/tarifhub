@@ -200,6 +200,11 @@ def _install(watch, log):
 _watch = json.loads(os.environ.get("HOLDOUT_TEST_WATCH") or "[]")
 if _watch and os.environ.get("HOLDOUT_TEST_LOG"):
     _install(_watch, os.environ["HOLDOUT_TEST_LOG"])
+
+# this module comes first on the path: the test's synthetic intake (conftest.py) runs from here
+if os.environ.get("HOLDOUT_TEST_INTAKE_HOOK"):
+    with open(os.environ["HOLDOUT_TEST_INTAKE_HOOK"], encoding="utf-8") as _hook:
+        exec(compile(_hook.read(), _hook.name, "exec"))
 '''
 
 
@@ -350,9 +355,25 @@ def pin_documents(monkeypatch, folder: Path, listed: list[tuple[str, tuple[str, 
     ]
     body = {"manifest_version": 1, "kind": "commentary_sources", "tariff_system": "EAL"}
     path.write_text(json.dumps({**body, "sources": sources}), encoding="utf-8")
-    pins = {path: hashlib.sha256(path.read_bytes()).hexdigest()}
+    # the test's synthetic intake records stay in force, except those of the documents listed
+    # here: this metadata is their record (in the child processes too)
+    named = {sha for sha, _ in listed}
+    pins = {}
+    for pinned, digest in getattr(holdout, "DOCUMENTS", {}).items():
+        if intake_record(pinned) and Path(pinned).stem in named:
+            Path(pinned).unlink(missing_ok=True)
+        elif intake_record(pinned):
+            pins[pinned] = digest
+    pins[path] = hashlib.sha256(path.read_bytes()).hexdigest()
     monkeypatch.setattr(holdout, "DOCUMENTS", pins, raising=False)  # absent before the pins
     return path
+
+
+def intake_record(pinned: str | Path) -> bool:
+    """Whether a pinned file is one of the test's synthetic intake records (test_change_brief
+    record_intake), which stay in force beside the metadata a test pins."""
+    folder = os.environ.get("HOLDOUT_TEST_INTAKE")
+    return bool(folder) and Path(pinned).parent == Path(folder)
 
 
 def use_split(monkeypatch, folder: Path, *test_editions: str) -> Path:
@@ -1310,16 +1331,15 @@ def test_an_import_job_of_a_locked_edition_is_not_served(mixed):
 # --------------------------------------------------------------------------- #
 
 
-def test_the_january_to_july_2026_manifests_stay_permitted():
+def test_the_january_to_july_2026_manifests_wait_for_their_intake_records():
     # a guard: the repository's lock against the manifests the installation serves, read from
-    # their entries alone (no document is opened); only their 2026 edition dates are compared
+    # their entries alone (no document is opened). Round 6: no verified intake record vouches
+    # for their commentaries yet, so provisioning imports none of their editions (split/README.md
+    # says what admits them); flip this guard when the records are committed and pinned
     folder = Path(analyst_provision.__file__).resolve().parents[2] / "data" / "manifests"
     for name in ("bag-al.json", "bag-al-start.json"):
-        manifest = folder / name
-        body = json.loads(manifest.read_text(encoding="utf-8"))
-        listed = [e["effective_date"] for e in body["editions"]]
-        permitted = [d.isoformat() for d in analyst_provision._import_editions(manifest, None)]
-        assert permitted == listed, name
+        with pytest.raises(analyst_provision.ProvisionError, match="locks every edition"):
+            analyst_provision._import_editions(folder / name, None)
 
 
 @pytest.mark.parametrize("where", SHARED_AT)

@@ -801,7 +801,8 @@ TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-al.db" HF_HUB_OFFLINE=1 \
 cd apps/tarifguard && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev
 # open http://127.0.0.1:3000/change-analyst
 
-# Standalone: provisions the public originals, the database and e5 into volumes, no home folder:
+# Standalone: provisions the public originals, the database and e5 into volumes, no home folder
+# (since Round 6 it stops until the 2026 commentaries have verified intake records: split/README.md):
 docker compose -f deploy/docker-compose.analyst.yml up --build   # http://127.0.0.1:3300/change-analyst
 
 # The live browser test against a running console (real API, real originals):
@@ -861,7 +862,8 @@ approved before any document is read.
 
 ## Edition import (ADR-035): one click from January to the whole July edition
 
-The standalone installation starts with the January 2026 edition. The Change Analyst page offers the
+The standalone installation starts with the January 2026 edition (since Round 6 only once its commentary has a
+verified intake record; until one is committed and pinned, provisioning stops: `split/README.md`). The Change Analyst page offers the
 next approved edition of the manifest; its button calls `POST /api/v1/imports {"edition": "2026-07-01"}`
 and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../docs/adr/035-edition-import-section-reading.md)):
 
