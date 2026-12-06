@@ -10,12 +10,15 @@ rule of the context.
 This check reads the two files alone, and no image is built. It reads the Dockerfile's lines as
 Docker's reader does (continued lines, comment and empty lines inside them, the blanks after a
 keyword), and of its last stage what COPY, ADD and WORKDIR write and the folder its CMD imports
-from. What Docker reads by further rules is not guessed at: a Dockerfile with a here-document, an
-escape directive or an ENTRYPOINT, a COPY, ADD or WORKDIR written with quotes, a backslash, a
-variable or as a JSON list, and a rule of the build context with a character class or a backslash
-are refused. Not read at all: what a RUN does to the files, and what the base image brings. The
-image checks itself at build time (the Dockerfile's ``holdout.lock()`` step). Each rule written
-here was observed on Docker itself (BuildKit, images built from scratch on 2026-12-07).
+from. What Docker reads by further rules is not guessed at. Refused are a Dockerfile with a
+here-document, an escape directive, an ENTRYPOINT, a CMD in shell form or an instruction with a
+character outside printable ASCII; a COPY, ADD or WORKDIR written with quotes, a backslash, a
+variable or as a JSON list; and a rule of the build context with a character class, a backslash,
+a character outside printable ASCII or ``**`` inside a name. Not read at all: what a RUN does to
+the files, what the base image brings, and who may read a file (its owner and mode). The image
+checks itself at build time (the Dockerfile's ``holdout.lock()`` step). How lines, the
+destinations of COPY and the rules of the build context are read here was observed on Docker
+itself (BuildKit, images built from scratch and exported, 2026-12-06 and 2026-12-07 UTC).
 """
 
 from __future__ import annotations
@@ -23,7 +26,6 @@ from __future__ import annotations
 import json
 import posixpath
 import re
-import shlex
 import sys
 from pathlib import Path
 
@@ -63,9 +65,10 @@ def _instructions(dockerfile: str) -> list[tuple[str, str]]:
     and the rest of its line. A line that ends in a backslash goes on with the next, blanks after
     the backslash or not, and comment lines and empty lines inside it are left out without ending
     it; the pieces are joined as they are. A line ends at a line feed, with or without a carriage
-    return before it. Refused: an ``escape`` directive, which changes that backslash, and a
-    here-document, whose lines Docker does not read as instructions."""
-    lines = [line[:-1] if line.endswith("\r") else line for line in dockerfile.split("\n")]
+    return before it. Refused: an ``escape`` directive, which changes that backslash, a
+    here-document, whose lines Docker does not read as instructions, and an instruction with a
+    character outside printable ASCII, where what counts as a blank is not the same everywhere."""
+    lines = [line.removesuffix("\r") for line in dockerfile.removeprefix("\ufeff").split("\n")]
     assert not any(re.match(r"\s*#\s*escape\s*=", line, re.IGNORECASE) for line in lines), (
         "the Dockerfile names its own escape character: its lines are not read"
     )
@@ -85,6 +88,9 @@ def _instructions(dockerfile: str) -> list[tuple[str, str]]:
             if following.strip() and not following.lstrip().startswith("#"):
                 more, ended = piece(following)
                 line += more
+        assert all(" " <= sign <= "~" or sign in "\t\v\f\r" for sign in line), (
+            f"{line!r}: a character outside printable ASCII, which this check does not read"
+        )
         if not line.strip():
             continue
         keyword, rest = (_BLANKS.split(line.strip(), maxsplit=1) + [""])[:2]
@@ -109,14 +115,15 @@ def _last_stage(dockerfile: str) -> list[tuple[str, str]]:
 
 
 def _words(keyword: str, rest: str) -> list[str]:
-    """The words of a COPY, an ADD or a WORKDIR, where they are written plainly. Docker also
-    reads quotes, backslashes, variables and a JSON list there, each by rules of its own: this
-    check reads none of them, and refuses the line rather than place its bytes by guess."""
+    """The words of a COPY, an ADD or a WORKDIR, where they are written plainly: what stands
+    between the blanks Docker splits a line at. Docker also reads quotes, backslashes, variables
+    and a JSON list there, each by rules of its own: this check reads none of them, and refuses
+    the line rather than place its bytes by guess."""
     assert not (set(rest) & set("\"'\\$") or rest.startswith("[")), (
         f"{keyword} {rest}: written with quotes, a backslash, a variable or as a JSON list, "
         "which this check does not read"
     )
-    return rest.split()
+    return [word for word in _BLANKS.split(rest) if word]
 
 
 def _workdir(workdir: str, rest: str) -> str:
@@ -132,8 +139,9 @@ def copies(
     build context with the absolute path it is written to, and whether it is a folder (a relative
     destination under the WORKDIR). Docker writes a folder's contents into the destination, with
     or without a slash after it; a file goes under its own name into a destination that ends with
-    a slash or a dot, takes several sources or is a folder of the image, and else becomes the
-    destination itself. A folder of the image is one the stage made before or one an earlier
+    a slash or a dot or is a folder of the image, and else becomes the destination itself. Several
+    sources are written one after the other, so a destination that is no folder holds the last of
+    them and none under its name. A folder of the image is one the stage made before or one an earlier
     folder COPY brought with it, and a folder COPY brings only the folders the build context
     holds: those its rules do not exclude, and those with a member the rules admit again. This
     check does not list the checkout, so where the rules exclude a folder and admit anything
@@ -145,9 +153,7 @@ def copies(
     slash to a place where such bytes may have made a folder or where it is not known whether a
     folder is. RUN is not read."""
     workdir, found, folders = "/", [], {"/"}
-    readmits = any(
-        rule.strip().startswith("!") for rule in dockerignore.splitlines() if rule[:1] != "#"
-    )
+    readmits = any(admits for admits, _ in _rules(dockerignore))
 
     def made(folder: str) -> None:  # the folder and those above it are folders of the image
         while folder not in folders:
@@ -189,11 +195,7 @@ def copies(
                 and all(flag.startswith(_PLAIN_FLAGS) for flag in flags)
                 and not any(sign in source for source in sources for sign in "*?[")
             )
-            into = (
-                destination.endswith("/")
-                or posixpath.basename(destination) in (".", "..")
-                or len(sources) > 1
-            )
+            into = destination.endswith("/") or posixpath.basename(destination) in (".", "..")
             if not named:
                 found.append((None, place, True))
                 made(place if into else posixpath.dirname(place))
@@ -215,10 +217,24 @@ def copies(
     return found
 
 
+def _exec_form(rest: str) -> list[str]:
+    """The words of a CMD written as a JSON list, which Docker runs as they stand. A CMD in any
+    other form is given to a shell when the image starts, and this check does not read as one."""
+    try:
+        words = json.loads(rest) if rest.startswith("[") else None
+    except ValueError:
+        words = None
+    assert isinstance(words, list) and all(isinstance(word, str) for word in words), (
+        f"CMD {rest}: in shell form, which this check does not read"
+    )
+    return words
+
+
 def imported_from(dockerfile: str) -> str | None:
     """The folder the image's command imports its modules from: the ``--app-dir`` of the last
     CMD of the last stage, a relative one under the WORKDIR the command runs in. None when the
-    command names none. Refused: an ENTRYPOINT, with which the CMD is not the command."""
+    command names none. Refused: an ENTRYPOINT, with which the CMD is not the command, and a CMD
+    in shell form."""
     workdir, named = "/", None
     for keyword, rest in _last_stage(dockerfile):
         assert keyword != "ENTRYPOINT", (
@@ -227,7 +243,7 @@ def imported_from(dockerfile: str) -> str | None:
         if keyword == "WORKDIR":
             workdir = _workdir(workdir, rest)
         elif keyword == "CMD":
-            words = json.loads(rest) if rest.startswith("[") else shlex.split(rest)
+            words = _exec_form(rest)
             named = None
             for word, following in zip(words, [*words[1:], None]):
                 if word == "--app-dir":
@@ -302,20 +318,27 @@ def _matches(pattern: str, path: str) -> bool:
 
 def _rules(dockerignore: str) -> list[tuple[bool, str]]:
     """The rules of a dockerignore file as Docker reads them: whether each admits (``!``), and
-    its pattern as a path from the context's root. A line is a comment only where ``#`` is its
-    first character; blanks around a rule do not count, nor a ``./`` or a slash before it or a
-    slash after it. Refused: a pattern with a character class or a backslash, which this check
-    does not read, and one that leaves the context."""
+    its pattern as a path from the context's root. A line ends at a line feed, with or without a
+    carriage return before it, and is a comment only where ``#`` is its first character; blanks
+    around a rule do not count, nor a ``./`` or a slash before it or a slash after it. Refused: a
+    rule with a character outside printable ASCII (Docker fails the build on one it does not trim
+    away), with a character class, a backslash or ``**`` inside a name, none of which this check
+    reads, and a rule that leaves the context."""
     rules = []
-    for line in dockerignore.removeprefix("﻿").splitlines():
-        rule = line.strip()
+    for line in dockerignore.removeprefix("\ufeff").split("\n"):
+        line = line.removesuffix("\r")
+        rule = line.strip(" \t")
         if not rule or line.startswith("#"):
             continue
-        admits = rule.startswith("!")
-        pattern = (rule[1:] if admits else rule).strip()
-        assert not set(pattern) & set("[]\\"), (
-            f"the build context's rule {rule}: a character class or a backslash, "
+        assert all(" " <= sign <= "~" or sign == "\t" for sign in line), (
+            f"the build context's rule {rule!r}: a character outside printable ASCII, "
             "which this check does not read"
+        )
+        admits = rule.startswith("!")
+        pattern = (rule[1:] if admits else rule).strip(" \t")
+        assert not set(pattern) & set("[]\\") and not re.search(r"[^/]\*\*|\*\*[^/]", pattern), (
+            f"the build context's rule {rule}: a character class, a backslash or ** inside a "
+            "name, which this check does not read"
         )
         if pattern:
             pattern = posixpath.normpath(re.sub("/+", "/", pattern))
@@ -526,7 +549,7 @@ def test_an_image_that_does_not_hold_the_lock_where_it_imports_it_is_refused():
 
 def test_the_folder_the_image_imports_from_is_the_one_its_last_command_names():
     assert imported_from(STAND_IN) == "/app/tools/commentary_rag"
-    relative = "FROM base\nWORKDIR /app\nCMD uvicorn analyst_api:app --app-dir=tools/commentary_rag\n"
+    relative = 'FROM base\nWORKDIR /app\nCMD ["uvicorn", "analyst_api:app", "--app-dir=tools/commentary_rag"]\n'
     assert imported_from(relative) == "/app/tools/commentary_rag"
     # the last command decides, and this one names no folder
     assert imported_from(STAND_IN + 'CMD ["python", "-m", "http.server"]\n') is None
@@ -676,6 +699,75 @@ def test_the_rules_of_the_build_context_are_read_as_docker_reads_them():
     assert in_context("data/*\n", "data") and not in_context("data/*\n", "data/manifests")
     # a rule this check does not read is refused, not passed over as matching nothing
     for rule in ("data/manifests/[b].json", "!data/manifests/[ab].json", "data/manifests/b\\.json"):
-        _refused("a character class or a backslash", in_context, "*\n" + rule + "\n", b)
+        _refused("a character class, a backslash or **", in_context, "*\n" + rule + "\n", b)
     for rule in ("..", "../data", "./", "!"):
         _refused("not a path inside the context", in_context, rule + "\n", b)
+
+
+def test_several_sources_are_written_one_after_the_other():
+    # to a folder, each under its own name
+    assert misplaced(STAND_IN, PINNED) == []
+    # to a destination without a slash that is no folder, each becomes that one file: the image
+    # then holds the last of them at the folder's place, and no manifest under its name
+    one_file = STAND_IN.replace(" /app/data/manifests/\n", " /app/data/manifests\n")
+    assert one_file != STAND_IN
+    assert copies(one_file)[-2:] == [
+        ("data/manifests/a.json", "/app/data/manifests", False),
+        ("data/manifests/b.json", "/app/data/manifests", False),
+    ]
+    assert held_at(copies(one_file), "/app/data/manifests") == "data/manifests/b.json"
+    assert misplaced(one_file, PINNED) == PINNED
+    # where the stage made the folder before, both go into it
+    assert misplaced(one_file.replace("WORKDIR /app\n", "WORKDIR /app/data/manifests\nWORKDIR /app\n"), PINNED) == []
+
+
+def test_only_the_blanks_docker_splits_at_part_two_words():
+    by_name = "COPY data/manifests/a.json data/manifests/b.json /app/data/manifests/\n"
+    assert by_name in STAND_IN
+    # a vertical tab, a form feed and a carriage return part two words as a blank does
+    for blank in ("\t", "\v", "\f", "\r", " \t "):
+        assert misplaced(STAND_IN.replace(by_name, by_name.replace(".json data", ".json" + blank + "data")), PINNED) == [], repr(blank)
+    # a no-break space parts nothing for Docker (it looks for one file of that name and fails):
+    # an instruction with a character outside printable ASCII is not read
+    for sign in (" ", " ", "\x1f", "ä"):
+        unread = STAND_IN.replace(by_name, by_name.replace(".json data", ".json" + sign + "data"))
+        _refused("outside printable ASCII", misplaced, unread, PINNED)
+        _refused("outside printable ASCII", misplaced, STAND_IN + "RUN echo " + sign + "\n", PINNED)
+    # in a comment such a character is no instruction's, and a byte order mark begins no keyword
+    assert misplaced("﻿" + STAND_IN + "# ä  \n", PINNED) == []
+
+
+def test_a_command_in_shell_form_is_refused():
+    # a shell reads the line when the image starts: it may change the folder, or put a value
+    # in a variable's place, before the program is started
+    for command in (
+        "CMD uvicorn analyst_api:app --app-dir /app/tools/commentary_rag\n",
+        "CMD cd /srv && uvicorn analyst_api:app --app-dir tools/commentary_rag\n",
+        'CMD ["uvicorn", "analyst_api:app", "--app-dir", /app/tools/commentary_rag]\n',
+        'CMD ["uvicorn", "--app-dir", 7]\n',
+    ):
+        _refused("in shell form", misplaced, STAND_IN.replace(COMMAND, command), PINNED)
+    # the folder is the one the image starts in: its last WORKDIR, wherever the CMD stands
+    moved = 'FROM base\nWORKDIR /app\nCMD ["uvicorn", "x:app", "--app-dir", "tools/commentary_rag"]\nWORKDIR /srv\n'
+    assert imported_from(moved) == "/srv/tools/commentary_rag"
+
+
+def test_the_lines_of_the_build_context_are_docker_s_lines():
+    b = "data/manifests/b.json"
+    # a line ends at a line feed, with a carriage return before it or without
+    assert not in_context("a.json\r\n" + b + "\r\n", b)
+    # a form feed or a lone carriage return ends no line, and Docker fails the build on such a
+    # rule; a no-break space around a rule Docker trims away: none of them is read here
+    for rule in (b + "\x0cjunk", b + "\rjunk", " " + b, "data/manifests/bä.json", b + "\x1f"):
+        _refused("outside printable ASCII", in_context, "*\n!" + rule + "\n", b)
+        _refused("outside printable ASCII", in_context, rule + "\n", b)
+    # in a comment such a character is no rule's, and a byte order mark begins no rule
+    assert not in_context("﻿" + b + "\n# ä\x0c\n", b)
+    # ** inside a name is not read
+    for rule in ("data/**b.json", "data**/b.json", "data/***/b.json", "**b.json"):
+        _refused("** inside a name", in_context, rule + "\n", b)
+    # and whether a rule admits anything again is asked of the rules as they are read
+    skeleton = "FROM base\nCOPY skeleton /app/data\nCOPY data/manifests/b.json /app/data/manifests\n"
+    folders = {"skeleton", "skeleton/manifests"}.__contains__
+    assert copies(skeleton, folders, "skeleton/manifests\n#!x\n")[-1] == (b, "/app/data/manifests", False)
+    assert copies(skeleton, folders, "skeleton/manifests\n \t! x\n")[-1] == (None, "/app/data/manifests", True)
