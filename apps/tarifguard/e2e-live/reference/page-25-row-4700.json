@@ -1,0 +1,38 @@
+{
+  "shows": "the row of 4700.00 «Auftragstaxe» on page 25 of the amendment of 1 July 2026, as the Change Analyst's drawer displays it",
+  "source_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+  "renderer": {
+    "chromium": "149.0.7827.55",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "device_pixel_ratio": 1,
+    "os": "darwin",
+    "arch": "arm64",
+    "fonts": [
+      "Inter",
+      "JetBrains Mono"
+    ]
+  },
+  "page_css": {
+    "width": 726,
+    "height": 1026.765625
+  },
+  "row_css": {
+    "x": 63,
+    "y": 100,
+    "width": 594,
+    "height": 22
+  },
+  "images": {
+    "marks_shown": {
+      "file": "page-25-row-4700-marks-shown.png",
+      "sha256": "ac22e69e9aab2c0874c2d0c1a2814cd48b86eda9044c521c768a6b1e0b92521d"
+    },
+    "marks_hidden": {
+      "file": "page-25-row-4700-marks-hidden.png",
+      "sha256": "17e9644286add6d1bfff896e00865c1f43d25a7b54ce9fd4b4b4ca88e61bc8e1"
+    }
+  }
+}

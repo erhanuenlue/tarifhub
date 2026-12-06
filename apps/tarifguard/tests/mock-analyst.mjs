@@ -31,8 +31,10 @@ const NEW_VIEW = {
   positions: IMPORT.view.positions.filter((p) => p.code !== "1474.10"),
 };
 const rebuilt = () => state.imports > 2 || (state.imports === 2 && state.polls > 1);
+// A job keeps its ID from its start to its end, as on the real API: the fixture's two states are
+// of two recorded jobs, so the running one answers under the finished one's ID.
 const job = (kind) => {
-  const base = kind === "done" ? IMPORT.job_done : IMPORT.job_running;
+  const base = { ...(kind === "done" ? IMPORT.job_done : IMPORT.job_running), job_id: IMPORT.job_done.job_id };
   if (state.imports < 2) return base;
   const report = kind === "done" ? { ...base.report, comparison_key: NEW_KEY } : base.report;
   return { ...base, job_id: base.job_id + "-" + state.imports, report };

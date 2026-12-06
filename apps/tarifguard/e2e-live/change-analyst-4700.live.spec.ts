@@ -4,27 +4,32 @@ import path from "node:path";
 
 import { expect, type Page, test } from "@playwright/test";
 
-import { AMENDMENT_SHA256, expectAuthenticRow, followLocalOriginal, readDisplayedPage } from "./original-page";
-import { expectComparisonOf } from "./reported-comparison";
+import { AMENDMENT_SHA256, expectAuthenticRow, expectSameAfterRepaints, followLocalOriginal, readDisplayedPage, saveCandidates } from "./original-page";
+import { expectComparisonOf, watchImports } from "./reported-comparison";
 
 /**
  * The 4700.00 journey on a REAL installation (the standalone Compose stack: the real API, the real
  * BAG originals, the local model; no mock, no replay): the July 2026 edition is imported with one
  * click, 4700.00 «Auftragstaxe» shows «Taxpunkte: 21.6 → 16.6 TP», its official amendment opens on
- * page 25 of 210, the value 16.6 can be read in the row of 4700.00 on the authentic page, and the
- * drawer's link returns the amendment whose SHA-256 the manifest pins.
+ * page 25 of 210, the row of 4700.00 on that page is displayed pixel for pixel as the curated
+ * reference screenshots show it, with the console's marks and without them, and the drawer's link
+ * returns the amendment whose SHA-256 the manifest pins.
  *
  * Expected values are the BAG's own, never taken from the code under test: 21.6 → 16.6 TP read by
  * hand from the originals on 2026-12-01 (probe P02), page 25 of 210 from the amendment itself, the
- * picture of the page from a crop of the hash-verified file (reference/, original-page.ts) and the
- * SHA-256 from data/manifests/bag-al.json. The import takes about 20 minutes on the CPU of a
- * Docker VM. The visual check's controls and the control of which comparison the page opens run
- * without a live stack (e2e/original-page-control.spec.ts, e2e/reported-comparison-control.spec.ts).
+ * picture of the row from reference screenshots a curator compared with the original (reference/,
+ * original-page.ts) and the SHA-256 from data/manifests/bag-al.json. The import takes about 20
+ * minutes on the CPU of a Docker VM. The visual check's controls and the control of which
+ * comparison the page opens run without a live stack (e2e/original-page-control.spec.ts,
+ * e2e/reported-comparison-control.spec.ts).
  *
  * A second test keeps 6107.35 as a control of the same import (Erhan, 2026-12-06): where the
  * import shows the position, its reason stays «zu prüfen» and the brief shows the sentence of
  * section 4.1 that carries the change by its content (his decision of 2026-12-03); the sentence and
  * the change SR 11.11 → SR 811.11 are the ones change-analyst.live.spec.ts already expects.
+ *
+ * A third test adds a mark to page 25 and removes it again, at 32 places, and asks the row to be
+ * the reference each time: what the console draws on the row is drawn the same after a repaint.
  *
  *   ANALYST_E2E_URL=http://127.0.0.1:<port> npx playwright test -c playwright.analyst.config.ts \
  *     e2e-live/change-analyst-4700.live.spec.ts
@@ -35,11 +40,15 @@ import { expectComparisonOf } from "./reported-comparison";
  *
  * ANALYST_E2E_SHOTS names a folder for the screenshots, ANALYST_E2E_REPORT_4700 a file for the
  * run's record (the import's run ID, the page's reading, the served hash, the control's finding).
+ * ANALYST_E2E_CANDIDATES names a folder the row is written to as it is displayed, as candidates
+ * for the reference screenshots: a curator's step (reference/README.md). Such a run fails after
+ * writing them, by design, and writes over no file.
  */
 
 const MANIFEST = path.join(__dirname, "../../../data/manifests/bag-al.json");
 const SHOTS = process.env.ANALYST_E2E_SHOTS;
 const REPORT = process.env.ANALYST_E2E_REPORT_4700;
+const CANDIDATES = process.env.ANALYST_E2E_CANDIDATES;
 
 /** One part of the run's record; the journey starts the file, the control adds to it. */
 function record(part: Record<string, unknown>, fresh = false): void {
@@ -54,8 +63,8 @@ async function latestImport(page: Page) {
   return response.status() === 404 ? null : await response.json();
 }
 
-/** The SHA-256 the manifest pins for the amendment of 1 July 2026: the file the reference crop
- * must be of and the drawer's link must serve. */
+/** The SHA-256 the manifest pins for the amendment of 1 July 2026: the file the reference
+ * screenshots must be of and the drawer's link must serve. */
 function pinnedAmendment(): string {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
   const edition = manifest.editions.find((e: { effective_date: string }) => e.effective_date === "2026-07-01");
@@ -76,12 +85,13 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
   const health = await (await page.request.get("/api/analyst/health")).json();
   expect(health.manifest_sha256).toBe(createHash("sha256").update(fs.readFileSync(MANIFEST)).digest("hex"));
 
-  // The reference crop is of the file the manifest pins for July 2026, and so must the link's be.
+  // The reference screenshots are of the file the manifest pins for July 2026, and so must the link's be.
   const pinned = pinnedAmendment();
-  expect(AMENDMENT_SHA256, "the reference crop is of another file than the manifest pins").toBe(pinned);
+  expect(AMENDMENT_SHA256, "the reference screenshots are of another file than the manifest pins").toBe(pinned);
 
   // Import the edition of 1 July 2026 (one click; an installation that has it is not imported
   // again, and an import under way, started before this test, is awaited like its own).
+  const seen = watchImports(page);
   const underway = (await latestImport(page))?.status === "running";
   await page.goto("/change-analyst");
   await expect(page.getByTestId("edition-2026-01-01")).toContainText("importiert ·");
@@ -109,8 +119,10 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
   const job = await latestImport(page);
   expect(job.job_id).toMatch(/^imp-\d{8}T\d{6}Z-[0-9a-f]{8}$/);
   expect(job.edition).toBe("2026-07-01");
-  // the page saw the import finish where this test awaited it; else it was opened afterwards
-  const comparisonKey = await expectComparisonOf(page, job, awaited);
+  // the page shows the import's comparison unasked only where it saw the import running itself:
+  // an import under way before the page opened may be over when the page first asks
+  const witnessed = await seen.sawRunning(job.job_id);
+  const comparisonKey = await expectComparisonOf(page, job, witnessed);
   await save(page, "4700-02-import-fertig.png");
 
   // Search 4700.00 and open «Auftragstaxe».
@@ -136,10 +148,14 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
   await expect(viewer.getByTestId("viewer-not-found")).toHaveCount(0);
   await expect(viewer.getByTestId("viewer-mark")).toHaveCount(3);
 
-  // The page as displayed, against the crop of the authentic file: 16.6 in the row of 4700.00.
+  // The row of 4700.00 as displayed, against the reference screenshots: pixel for pixel.
   const reading = await readDisplayedPage(page, viewer);
   await save(page, "4700-04-seite-25.png");
-  await save(page, "4700-05-seite-25-zeile.png", reading.displayed);
+  await save(page, "4700-05-seite-25-zeile.png", reading.marks_shown);
+  await save(page, "4700-05-seite-25-zeile-ohne-marken.png", reading.marks_hidden);
+  if (CANDIDATES) saveCandidates(reading, CANDIDATES);
+  // a run that writes candidates judges nothing: it would compare the row with itself
+  expect(CANDIDATES, "the row was written as candidates for the reference screenshots: this run checked nothing").toBeUndefined();
   const original = await followLocalOriginal(page, viewer);
   record(
     {
@@ -157,7 +173,7 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
         report: job.report,
       },
       comparison_on_screen: comparisonKey,
-      page: { ...reading, displayed: undefined },
+      page: { renderer: reading.renderer, displayed: reading.page },
       original,
     },
     true,
@@ -230,4 +246,26 @@ test("control: 6107.35, where the import shows it, stays «zu prüfen» with the
       match: await sentence.getByTestId("evidence-match").innerText(),
     },
   });
+});
+
+test("4700.00 on a real installation: the row is the reference again after each repaint, a mark added and removed", async ({ page }) => {
+  // the way of the journey above to page 25, on a page opened after the import
+  await page.goto("/change-analyst");
+  await expect(page.getByTestId("edition-2026-07-01")).toContainText("importiert ·");
+  await expectComparisonOf(page, await latestImport(page), false);
+  const comparison = page.getByTestId("comparison");
+  await comparison.getByLabel("Position suchen").fill("4700.00");
+  await comparison.getByTestId("row-4700.00").getByRole("button", { name: "Position 4700.00 öffnen" }).click();
+  const card = page.getByTestId("position-4700.00");
+  await card.scrollIntoViewIfNeeded();
+  const amendment = card.getByRole("listitem").filter({ hasText: "Amtliche Änderung 1. Juli 2026, S. 25" });
+  await amendment.getByRole("button", { name: "Seite 25 zeigen" }).click();
+  const viewer = page.getByTestId("viewer");
+  await expect(viewer.getByTestId("viewer-page")).toHaveText("Seite 25 von 210");
+  await expect(viewer.getByTestId("viewer-mark")).toHaveCount(3);
+
+  // what the console draws on the row is drawn the same every time: else the exact comparison
+  // would refuse the authentic page whenever something repainted it before the row is read
+  const repaints = await expectSameAfterRepaints(page, viewer);
+  record({ repaints: { checked: repaints, differing: 0 } });
 });
