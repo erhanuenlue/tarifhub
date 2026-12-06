@@ -59,16 +59,28 @@ Every page of the file carries the same header, so the header says which edition
 
 The page is compared with the console's marks hidden: they are an overlay, not the original. Two
 further checks cover them. The nearest mark must lie within 2 points of the box pdftotext gives
-for «16.6» (measured: 0.02). And the value is read once more with the marks shown, inside the
-nearest mark's border, where it must reach 0.75 and half the reference's contrast: 0.937 under the
-console's translucent mark (contrast 36 of 47), 0.28 or less and no contrast under an opaque one.
+for «16.6» (measured: 0.02). And the value is read once more as a person sees it, with the marks
+shown, in the whole box of the nearest mark, its frame included, where it must reach 0.85 and
+half the reference's contrast:
+
+| Mark over «16.6» | Match | Contrast (reference 46) | Verdict |
+|---|---|---|---|
+| Translucent, framed around the box (the console since 2026-12-06) | 0.928 | 35 | passes |
+| Translucent, a 2 pixel border inside the box (the console before) | 0.621 | 28 | fails |
+| Opaque white (the control) | 0.202 | 10 | fails (too little contrast) |
+
+The second row is a defect this check found on the real installation on 2026-12-06: the page was
+authentic and readable, but the mark's border lay on the top of the digits and on the leading «1»
+of the very value it points to. A first version of the check read only the inside of the mark
+(0.937) and missed it; the enlarged screenshots showed it.
 The Analyst image's poppler (25.03.0) renders page 25 at 110 dpi to the same bytes as the 26.02.0
 used here (SHA-256 `8db6cc13...`), checked in a container without network.
 
 The controls run without a live stack (`e2e/original-page-control.spec.ts`): the white 1 x 1 page
 image fails the check (everywhere, CI included), it fails while the original's hash passes, the
-page rendered from the pinned PDF passes, and the same page fails once its mark is made opaque.
-The last three need the pinned PDF on the machine and are skipped by name without it.
+page rendered from the pinned PDF passes with the console's marks on it, and the same page fails
+once its mark is made opaque. The last three need the pinned PDF on the machine and are skipped
+by name without it.
 
 ## When to remake it
 

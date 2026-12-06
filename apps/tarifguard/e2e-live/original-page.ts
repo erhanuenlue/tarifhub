@@ -72,7 +72,7 @@ export type PageReading = {
   /** Distance in PDF points of the console's nearest mark from the reference box of «16.6». */
   mark_offset_pt: number | null;
   regions: Record<RegionName, RegionReading>;
-  /** The value «16.6» as a person sees it, inside the console's nearest mark (null: no mark). */
+  /** The value «16.6» as a person sees it, in the whole box of the console's nearest mark, its frame included (null: no mark). */
   marked_value: RegionReading | null;
   /** The band as displayed (PNG, marks hidden): evidence. */
   displayed: Buffer;
@@ -84,7 +84,9 @@ const FRACTIONS = [-0.5, -0.25, 0, 0.25]; // and parts of a pixel: thin strokes 
 // pinned file (reference/README.md): the authentic page reaches 0.85 in the row and 0.95 in each
 // word; another page of the same file, or the page too coarse to read, stays below 0.75.
 const LEAST: Record<RegionName, number> = { row: 0.75, tax_points: 0.85, position: 0.85, designation: 0.85, edition: 0.85 };
-const LEAST_MARKED = 0.75; // of the value inside the console's translucent mark (reference/README.md)
+// The value in the whole box of the console's mark, as a person sees it: 0.93 under a translucent
+// mark framed around the box, 0.62 under one whose frame lies on the digits (reference/README.md).
+const LEAST_MARKED = 0.85;
 const MIN_SCALE = 1; // the page at least at its nominal size: the row's 8-point digits at 8 px or more
 const MARK_TOLERANCE_PT = 2;
 
@@ -112,15 +114,7 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Pa
   const marks = await viewer.getByTestId("viewer-mark").evaluateAll((els) =>
     els.map((el) => {
       const r = el.getBoundingClientRect();
-      const style = getComputedStyle(el);
-      const border = (side: string) => parseFloat(style.getPropertyValue(`border-${side}-width`)) || 0;
-      return {
-        x0: r.left,
-        y0: r.top,
-        x1: r.right,
-        y1: r.bottom,
-        inside: { x0: r.left + border("left"), y0: r.top + border("top"), x1: r.right - border("right"), y1: r.bottom - border("bottom") },
-      };
+      return { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom };
     }),
   );
   const offsets = marks.map((m) =>
@@ -132,14 +126,15 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Pa
     ),
   );
 
-  // what the nearest mark leaves to see of the page: its inside, without its border, in points
+  // where the nearest mark lies, in points: its whole box, the word as the console marks it. A frame
+  // or a fill the console draws over the word is in it, and counts against what a person can read.
   const nearest = marks[offsets.indexOf(Math.min(...offsets))];
-  const inside = nearest
+  const under = nearest
     ? {
-        x0: (nearest.inside.x0 - at.x) / scale,
-        y0: (nearest.inside.y0 - at.y) / scale,
-        x1: (nearest.inside.x1 - at.x) / scale,
-        y1: (nearest.inside.y1 - at.y) / scale,
+        x0: (nearest.x0 - at.x) / scale,
+        y0: (nearest.y0 - at.y) / scale,
+        x1: (nearest.x1 - at.x) / scale,
+        y1: (nearest.y1 - at.y) / scale,
       }
     : null;
 
@@ -208,7 +203,7 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Pa
     uncovered,
     mark_offset_pt: offsets.length ? Math.min(...offsets) : null,
     regions: Object.fromEntries(REGIONS.map((name) => [name, read(regions[name], shot)])) as Record<RegionName, RegionReading>,
-    marked_value: inside && read({ ...inside, reads: "16.6" }, marked),
+    marked_value: under && read({ ...under, reads: "16.6" }, marked),
     displayed,
   };
 }
@@ -217,7 +212,7 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Pa
  * The displayed page is the authentic page 25 and its row of 4700.00 can be read: not blank, the
  * picture of the reference in the row, its number, the value «16.6», its designation and the
  * edition header, at least at the page's nominal size, undistorted, uncovered, marked where the
- * original prints the value, and the value still there under that mark.
+ * original prints the value, and the value not covered by that mark, its frame included.
  */
 export function expectAuthenticRow(reading: PageReading): void {
   const { regions } = reading;

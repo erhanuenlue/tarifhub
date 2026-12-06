@@ -110,6 +110,10 @@ test("positive control: page 25 rendered from the pinned original passes the vis
   // but a person no longer reads the value, so the check fails for that reason alone
   await page.addStyleTag({ content: '[data-testid="viewer-mark"] { background: #fff !important; }' });
   const hidden = await readDisplayedPage(page, viewer);
+  await testInfo.attach("reading-mark-opaque.json", {
+    body: JSON.stringify({ ...hidden, displayed: undefined }, null, 1),
+    contentType: "application/json",
+  });
   expect(hidden.regions.tax_points.match).toBeGreaterThanOrEqual(0.85);
   expect(() => expectAuthenticRow(hidden)).toThrow(/the console's mark hides «16\.6» on the page/);
 });
