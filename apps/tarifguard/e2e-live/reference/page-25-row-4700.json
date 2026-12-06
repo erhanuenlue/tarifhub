@@ -3,13 +3,14 @@
   "source_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
   "renderer": {
     "chromium": "149.0.7827.55",
+    "platform": "macOS",
+    "architecture": "arm",
+    "bitness": "64",
     "viewport": {
       "width": 1280,
       "height": 900
     },
     "device_pixel_ratio": 1,
-    "os": "darwin",
-    "arch": "arm64",
     "fonts": [
       "Inter",
       "JetBrains Mono"

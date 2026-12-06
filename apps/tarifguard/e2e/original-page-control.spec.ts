@@ -16,7 +16,9 @@ import {
   expectAuthenticRow,
   expectSameAfterRepaints,
   followLocalOriginal,
+  loadedFonts,
   type Picture,
+  platformOf,
   readDisplayedPage,
   ROW,
   type RowReading,
@@ -29,18 +31,25 @@ import {
  * them. These controls show the one page it accepts and, one thing changed at a time, pages it
  * refuses, each with the screenshot that differs, how many of its pixels and where:
  *
- *   the comparison itself, without a browser page: one channel of one pixel, another size;
+ *   the comparison itself, without a browser page: one channel of one pixel, another size, a PNG
+ *   that tells beside its pixels how they are to be shown (transparency, colour) or is damaged;
+ *   the record of the references: both screenshots one file, another original, another row;
  *   the page: a white placeholder; another digit in the place of one of the value's («18.6»,
  *   «16.8», «10.6», «16.0»), the decimal point erased (166) or faded to almost the paper's colour,
  *   one pixel that closes the first «6», a faint point between the «1» and the «6» (1.6.6), one
  *   more «6» after the value, lighter than the paper (16.66);
  *   the marks: a mark in the shape of a digit after the value (16.66), a dark bar on the first row
  *   of the «1», a point of another hue as bright as the tinted paper, a mark of one pixel, the
- *   value's own mark not painted while its neighbours are, no mark painted, and a mark that paints
- *   the reference over a page without its decimal point;
+ *   value's own mark not painted while its neighbours are, no mark painted (the row is then the
+ *   reference without marks, pixel for pixel), and a mark that paints the reference over a page
+ *   without its decimal point;
+ *   a page that is not at rest: a cover over the value that an animation fades out or holds
+ *   opaque, and a page that changes once its marks are shown again;
  *   the renderer: the same pixels on another viewport, another device pixel ratio, the page
- *   displayed a quarter of a pixel narrower, and the page rendered at another resolution;
- *   and the authentic page once more after each of 32 repaints, which it has to survive unchanged.
+ *   displayed a quarter of a pixel narrower, the page rendered at another resolution, and the
+ *   console without its fonts;
+ *   and the authentic page once more after each of 32 repaints, which it has to survive unchanged,
+ *   with repaints whose mark is not painted refused.
  *
  * None is the live run, and none is reported as it.
  *
@@ -48,9 +57,10 @@ import {
  * the controls that compare pixels run on that renderer alone and need the authentic amendment PDF
  * of 1 July 2026 (public, pinned by data/manifests/bag-al.json, never committed): at the manifest's
  * path under the repository, or where ANALYST_E2E_AMENDMENT_PDF names it, with poppler's pdftoppm.
- * Elsewhere they are skipped by name. These run everywhere, CI included: the comparison itself, the
- * reference files against their record, the white placeholder, and the browser build, which must
- * be the one the references were made with.
+ * Elsewhere they are skipped by name, also where the console's fonts are not loaded. These run
+ * everywhere, CI included: the comparison itself, the record and the reference files, the white
+ * placeholder, the console without its fonts, what the browser says of its own platform, and the
+ * browser build, which must be the one the references were made with.
  */
 
 test.use({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
@@ -64,22 +74,42 @@ const IMAGE = `**/api/analyst/sources/${AMENDMENT_SHA256}/pages/25/image`;
 const SOURCE = `**/api/analyst/sources/${AMENDMENT_SHA256}`;
 const RENDER_DPI = 110; // the resolution the Analyst API renders a page at (analyst_api._RENDER_DPI)
 // Page 25 as the installation the references were made on serves it (GET .../pages/25/image on
-// tarifhub-4700, 2026-12-06): what this machine's pdftoppm must render for a control to say anything.
-const PAGE_25_SHA256 = "8db6cc1318291c4aa8cb0e79382e0ef561b4a1305e1ef271ea64445f7c34dafe";
+// tarifhub-4700, 2026-12-06): what this machine's pdftoppm must render for a control to say
+// anything. Its size and the SHA-256 of its pixels, decoded (red, green, blue and opacity, row by
+// row), not of its file: the same picture stored in other bytes is the same page.
+const PAGE_25 = { width: 910, height: 1287, pixels_sha256: "260df9bc091cc6645203b2042fbb2b2b615bd8f4ae819087908ec0cb9a13126e" };
+// The two screenshots the curator approved (Erhan Ünlü, 2026-12-06, reference/README.md). A
+// reference that is replaced is replaced here too, by hand.
+const APPROVED = {
+  marks_shown: "ac22e69e9aab2c0874c2d0c1a2814cd48b86eda9044c521c768a6b1e0b92521d",
+  marks_hidden: "17e9644286add6d1bfff896e00865c1f43d25a7b54ce9fd4b4b4ca88e61bc8e1",
+};
+// In how many pixels of the row the two differ: the console's three marks and their frames
+// (counted from the two files on 2026-12-06, with another decoder than the check's).
+const MARKED_PIXELS = 1316;
 const PLACEHOLDER = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC",
   "base64",
 );
 
-/** Skips the test unless it runs where a pixel means something: the references' renderer, with the original. */
-function onTheReferenceRenderer(browser: Browser): void {
+/** Skips the test unless it runs where a pixel means something: the references' browser, on the
+ * system and the processor the browser itself names, with the original. The console's fonts are
+ * asked for once the drawer is open (``openWith``). */
+async function onTheReferenceRenderer(browser: Browser): Promise<void> {
   test.skip(!fs.existsSync(ORIGINAL), "the authentic amendment PDF is not on this machine (ANALYST_E2E_AMENDMENT_PDF)");
-  const here = { chromium: browser.version(), os: os.platform(), arch: os.arch() };
-  const { chromium, os: system, arch } = RECORD.renderer;
+  const here = { chromium: browser.version(), ...(await platformOf(browser)) };
+  const { chromium, platform, architecture, bitness } = RECORD.renderer;
   test.skip(
-    JSON.stringify(here) !== JSON.stringify({ chromium, os: system, arch }),
+    JSON.stringify(here) !== JSON.stringify({ chromium, platform, architecture, bitness }),
     "this is not the renderer of the reference screenshots: pixels are compared on that one alone",
   );
+}
+
+/** Why a control that compares pixels says nothing with these fonts loaded; null with the references'. */
+function withoutTheFonts(fonts: string[]): string | null {
+  const wanted: string[] = RECORD.renderer.fonts;
+  if (JSON.stringify(fonts) === JSON.stringify(wanted)) return null;
+  return `the console's fonts are not loaded here (${fonts.join(", ") || "none"} of ${wanted.join(", ")}): the drawer is laid out with them, and pixels are compared on the references' renderer alone`;
 }
 
 function original(): Buffer {
@@ -98,13 +128,19 @@ function rendered(pdf: Buffer, testInfo: TestInfo, pageNo = 25, size?: { width: 
   return fs.readFileSync(prefix + ".png");
 }
 
+/** ``png`` shows page 25 as the Analyst API serves it, whatever bytes store it. */
+function expectPage25(png: Buffer): void {
+  const picture = decodePng(png);
+  expect(
+    { width: picture.width, height: picture.height, pixels_sha256: createHash("sha256").update(picture.data).digest("hex") },
+    "this machine's pdftoppm does not render page 25 as the installation of the reference screenshots serves it: the controls say nothing here",
+  ).toEqual(PAGE_25);
+}
+
 /** Page 25 as the Analyst API serves it. */
 function page25(pdf: Buffer, testInfo: TestInfo): Buffer {
   const png = rendered(pdf, testInfo);
-  expect(
-    createHash("sha256").update(png).digest("hex"),
-    "this machine's pdftoppm does not render page 25 as the installation of the reference screenshots serves it: the controls say nothing here",
-  ).toBe(PAGE_25_SHA256);
+  expectPage25(png);
   return png;
 }
 
@@ -125,31 +161,38 @@ async function openPage25(page: Page): Promise<Locator> {
   return viewer;
 }
 
-/** The drawer on page 25 with ``image`` as the page image and the pinned original behind its link. */
+/** The drawer on page 25 with ``image`` as the page image and the pinned original behind its link.
+ * Skips the test, by name, where the console's fonts are not the references': a control that
+ * compares pixels says nothing there. */
 async function openWith(page: Page, image: Buffer, pdf: Buffer): Promise<Locator> {
   await page.route(IMAGE, (route) => route.fulfill({ contentType: "image/png", body: image }));
   await page.route(SOURCE, (route) => route.fulfill({ contentType: "application/pdf", body: pdf }));
-  return openPage25(page);
+  const viewer = await openPage25(page);
+  const reason = withoutTheFonts(await loadedFonts(page));
+  test.skip(reason !== null, reason ?? "");
+  return viewer;
 }
 
 // --------------------------------------------------------------------------- //
 // Staging: the page image as numbers, and one more mark
 // --------------------------------------------------------------------------- //
 
+/** One part of a PNG: its length, its name, its content and their checksum. */
+function chunk(type: string, body: Buffer): Buffer {
+  const out = Buffer.alloc(12 + body.length);
+  out.writeUInt32BE(body.length, 0);
+  out.write(type, 4, "latin1");
+  body.copy(out, 8);
+  let crc = -1;
+  for (const byte of out.subarray(4, 8 + body.length)) {
+    crc ^= byte;
+    for (let k = 0; k < 8; k++) crc = crc & 1 ? 0xedb88320 ^ (crc >>> 1) : crc >>> 1;
+  }
+  out.writeUInt32BE((crc ^ -1) >>> 0, 8 + body.length);
+  return out;
+}
+
 function encodePng({ width, height, data }: Picture): Buffer {
-  const chunk = (type: string, body: Buffer) => {
-    const out = Buffer.alloc(12 + body.length);
-    out.writeUInt32BE(body.length, 0);
-    out.write(type, 4, "latin1");
-    body.copy(out, 8);
-    let crc = -1;
-    for (const byte of out.subarray(4, 8 + body.length)) {
-      crc ^= byte;
-      for (let k = 0; k < 8; k++) crc = crc & 1 ? 0xedb88320 ^ (crc >>> 1) : crc >>> 1;
-    }
-    out.writeUInt32BE((crc ^ -1) >>> 0, 8 + body.length);
-    return out;
-  };
   const header = Buffer.alloc(13);
   header.writeUInt32BE(width, 0);
   header.writeUInt32BE(height, 4);
@@ -158,6 +201,14 @@ function encodePng({ width, height, data }: Picture): Buffer {
   for (let y = 0; y < height; y++) data.copy(raw, y * (width * 4 + 1) + 1, y * width * 4, (y + 1) * width * 4);
   return Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), chunk("IHDR", header), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
 }
+
+/** ``png`` with one more part between its header and its pixels. */
+const withPart = (png: Buffer, type: string, body: number[] | Buffer) => Buffer.concat([png.subarray(0, 33), chunk(type, Buffer.from(body)), png.subarray(33)]);
+
+type Shot = "marks_shown" | "marks_hidden";
+const SHOTS: Shot[] = ["marks_shown", "marks_hidden"];
+/** A reference screenshot, as committed. */
+const referenceFile = (shot: Shot): Buffer => fs.readFileSync(path.join(REFERENCE, RECORD.images[shot].file));
 
 type Colour = [number, number, number];
 type Box = { x0: number; y0: number; x1: number; y1: number }; // end exclusive
@@ -244,6 +295,29 @@ async function addMark(viewer: Locator, rect: { x: number; y: number; width: num
   );
 }
 
+/**
+ * A cover over the value «16.6», in the paper's colour: an element of the page, not one of the
+ * console's marks, so it stays when they are hidden. ``style`` says how it is painted. Returns
+ * where it is, in pixels of the row.
+ */
+async function addCover(viewer: Locator, style: string, keyframes = ""): Promise<Box> {
+  const at = (await viewer.getByTestId("viewer-image").locator("img").boundingBox())!;
+  const box = (await (await valueMark(viewer)).boundingBox())!;
+  const rect = { x: box.x - at.x, y: box.y - at.y, width: box.width, height: box.height };
+  await viewer.getByTestId("viewer-image").evaluate(
+    (frame, { rect, style, keyframes, paper }) => {
+      const sheet = document.createElement("style");
+      sheet.textContent = keyframes;
+      document.head.append(sheet);
+      const cover = document.createElement("div");
+      cover.style.cssText = `position: absolute; left: ${rect.x}px; top: ${rect.y}px; width: ${rect.width}px; height: ${rect.height}px; background: rgb(${paper}); ${style}`;
+      frame.append(cover);
+    },
+    { rect, style, keyframes, paper: PAPER.join(", ") },
+  );
+  return cssInTheRow(rect);
+}
+
 /** The mark the console lays on the value: the rightmost of the row's three («4700.00», «21.6», «16.6»). */
 async function valueMark(viewer: Locator): Promise<Locator> {
   const marks = viewer.getByTestId("viewer-mark");
@@ -277,6 +351,18 @@ const cssInTheRow = (rect: { x: number; y: number; width: number; height: number
   y1: Math.ceil(rect.y + rect.height - ROW.y),
 });
 
+/** In how many pixels of ``box`` (of the row) the two reference screenshots differ: what the console's marks paint there. */
+function markedWithin(box: Box): number {
+  const [shown, hidden] = SHOTS.map((shot) => decodePng(referenceFile(shot)));
+  let marked = 0;
+  for (let y = Math.max(0, box.y0); y < Math.min(ROW.height, box.y1); y++) {
+    for (let x = Math.max(0, box.x0); x < Math.min(ROW.width, box.x1); x++) {
+      if (pixel(shown, x, y).join() !== pixel(hidden, x, y).join()) marked += 1;
+    }
+  }
+  return marked;
+}
+
 type Expected = "same" | Box;
 
 /**
@@ -288,6 +374,7 @@ async function expectRefused(page: Page, viewer: Locator, testInfo: TestInfo, ex
   const reading = await readDisplayedPage(page, viewer);
   const differences = differencesFromReference(reading);
   await attach(testInfo, reading, differences);
+  expect(reading.unsettled, "the staged page is at rest: it is refused for its pixels").toEqual([]);
   for (const shot of ["marks_shown", "marks_hidden"] as const) {
     const [found, where] = [differences[shot], expected[shot]];
     if (where === "same") {
@@ -308,7 +395,7 @@ async function attach(testInfo: TestInfo, reading: RowReading, differences: unkn
   const kept: [string, Buffer | string][] = [
     ["row-marks-shown.png", reading.marks_shown],
     ["row-marks-hidden.png", reading.marks_hidden],
-    ["reading.json", JSON.stringify({ renderer: reading.renderer, page: reading.page, differences }, null, 1)],
+    ["reading.json", JSON.stringify({ renderer: reading.renderer, page: reading.page, unsettled: reading.unsettled, differences }, null, 1)],
   ];
   for (const [name, content] of kept) {
     fs.writeFileSync(testInfo.outputPath(name), content);
@@ -350,22 +437,148 @@ test("the comparison takes a picture of another size for different in every pixe
   expect(found).toEqual({ pixels: 30, within: null, first: "6 x 5 pixels against the reference's 6 x 4" });
 });
 
-test("the reference screenshots are the files their record names, and the browser reads the same pixels from them", async ({ page }) => {
-  for (const shot of ["marks_shown", "marks_hidden"] as const) {
-    const png = fs.readFileSync(path.join(REFERENCE, RECORD.images[shot].file));
+test("a PNG is read whole or not at all: one that says how its pixels are to be shown, is damaged, breaks off or goes on is refused", () => {
+  const paper = encodePng(plain(6, 4, PAPER));
+  const refused = (png: Buffer, why: string) => expect(() => difference(png, paper), why).toThrow(`a PNG ${why}: not read`);
+  const [header, pixels] = [paper.subarray(16, 29), paper.subarray(41, 41 + paper.readUInt32BE(33))];
+  const built = (...parts: Buffer[]) => Buffer.concat([paper.subarray(0, 8), ...parts, chunk("IEND", Buffer.alloc(0))]);
+  expect(difference(built(chunk("IHDR", header), chunk("IDAT", pixels)), paper).pixels, "the staging builds the same file").toBe(0);
+
+  // beside the pixels: which colour is transparent, which gamma or colour profile applies, further frames
+  const besides: [string, number[]][] = [
+    ["tRNS", [0, 189, 0, 214, 0, 238]],
+    ["gAMA", [0, 0, 0x7a, 0x12]],
+    ["sRGB", [0]],
+    ["cHRM", Array(32).fill(1)],
+    ["iCCP", [...Buffer.from("x\0\0"), ...zlib.deflateSync(Buffer.alloc(8))]],
+    ["acTL", [0, 0, 0, 2, 0, 0, 0, 0]],
+  ];
+  for (const [type, body] of besides) refused(withPart(paper, type, body), `with a part that is not read (${type}): it may say how the pixels are to be shown`);
+  // the pixel density changes no pixel, and pdftoppm writes it
+  expect(difference(withPart(paper, "pHYs", [0, 0, 0x10, 0xea, 0, 0, 0x10, 0xea, 1]), paper).pixels).toBe(0);
+
+  const damaged = Buffer.from(paper);
+  damaged[45] ^= 1; // one bit of the packed pixels
+  refused(damaged, "with a damaged part (IDAT)");
+  refused(Buffer.concat([paper, Buffer.from([0])]), "with bytes after its end");
+  refused(Buffer.concat([paper, chunk("IDAT", pixels)]), "with bytes after its end");
+  refused(paper.subarray(0, paper.length - 5), "that breaks off");
+  refused(paper.subarray(0, paper.length - 12), "without its end");
+  refused(Buffer.from("GIF89a, and nothing of a PNG"), "that does not begin as one");
+  refused(withPart(paper, "IHDR", header), "that does not begin with its one header");
+  refused(built(chunk("IDAT", pixels)), "that does not begin with its one header");
+
+  // the pixels in two parts are the same pixels, as long as nothing stands between the parts
+  const [first, second] = [pixels.subarray(0, 7), pixels.subarray(7)];
+  expect(difference(built(chunk("IHDR", header), chunk("IDAT", first), chunk("IDAT", second)), paper).pixels).toBe(0);
+  const between = built(chunk("IHDR", header), chunk("IDAT", first), chunk("pHYs", Buffer.alloc(9)), chunk("IDAT", second));
+  refused(between, "whose pixels are in parts that do not follow one another");
+
+  const kind = (change: (header: Buffer) => void) => {
+    const other = Buffer.from(header);
+    change(other);
+    return built(chunk("IHDR", other), chunk("IDAT", pixels));
+  };
+  for (const [index, value] of [[8, 16], [9, 3], [9, 0], [12, 1]]) {
+    refused(kind((other) => void (other[index] = value)), "of another kind than 8-bit RGB or RGBA"); // 16 bits, a palette, grey, interlaced
+  }
+  refused(kind((other) => void other.writeUInt32BE(5, 4)), "whose pixels are not all there"); // one row more than the file holds
+});
+
+/** The pixels the browser's own decoder reads from ``png``: red, green, blue and opacity, row by row. */
+async function browserReads(page: Page, png: Buffer): Promise<Buffer> {
+  const read = await page.evaluate(async (base64) => {
+    const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const context = canvas.getContext("2d")!;
+    context.drawImage(bitmap, 0, 0);
+    return Array.from(context.getImageData(0, 0, bitmap.width, bitmap.height).data);
+  }, png.toString("base64"));
+  return Buffer.from(read);
+}
+
+test("the reference screenshots are the two the curator approved, the files their record names, and the browser reads the same pixels from them", async ({ page }) => {
+  for (const shot of SHOTS) {
+    const png = referenceFile(shot);
+    expect(RECORD.images[shot].sha256, `${shot}: the record names the approved screenshot`).toBe(APPROVED[shot]);
     expect(createHash("sha256").update(png).digest("hex")).toBe(RECORD.images[shot].sha256);
     const ours = decodePng(png);
     expect({ width: ours.width, height: ours.height }).toEqual({ width: ROW.width, height: ROW.height });
     // the browser's own decoder, as a second reading of the file
-    const theirs = await page.evaluate(async (base64) => {
-      const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }), { colorSpaceConversion: "none" });
-      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
-      const context = canvas.getContext("2d")!;
-      context.drawImage(bitmap, 0, 0);
-      return Array.from(context.getImageData(0, 0, bitmap.width, bitmap.height).data);
-    }, png.toString("base64"));
-    expect(Buffer.from(theirs).equals(ours.data), `${shot}: decoded as the browser decodes it`).toBe(true);
+    expect((await browserReads(page, png)).equals(ours.data), `${shot}: decoded as the browser decodes it`).toBe(true);
+  }
+  // what the console's marks paint: the pixels in which the two differ
+  expect(markedWithin({ x0: 0, y0: 0, x1: ROW.width, y1: ROW.height })).toBe(MARKED_PIXELS);
+});
+
+test("a PNG that names a transparent colour beside its pixels is two pictures: the browser shows one, its pixels are the other, and the comparison reads neither", async ({ page }) => {
+  // the reference without marks, and beside its pixels the paper's colour named as transparent
+  const reference = referenceFile("marks_hidden");
+  const crafted = withPart(reference, "tRNS", [0, PAPER[0], 0, PAPER[1], 0, PAPER[2]]);
+  const pixels = decodePng(reference);
+  let ofPaper = 0;
+  for (let i = 0; i < pixels.width * pixels.height; i++) if (pixels.data.subarray(4 * i, 4 * i + 3).equals(Buffer.from(PAPER))) ofPaper += 1;
+  expect(ofPaper).toBeGreaterThan(1000);
+  // a browser shows no paper where the file says the paper's colour is transparent
+  const shown = await browserReads(page, crafted);
+  let transparent = 0;
+  for (let i = 0; i < pixels.width * pixels.height; i++) if (shown[4 * i + 3] === 0) transparent += 1;
+  expect(transparent).toBe(ofPaper);
+  // packed, the pixels are the reference's own: a reading of the pixels alone would call the two files one picture
+  expect(crafted.subarray(33 + 18).equals(reference.subarray(33))).toBe(true);
+  expect(() => difference(crafted, reference)).toThrow("a PNG with a part that is not read (tRNS): it may say how the pixels are to be shown: not read");
+  expect(() => difference(reference, crafted)).toThrow("a PNG with a part that is not read (tRNS)");
+});
+
+/** The reference folder as a control forges it: the committed record and files, changed by ``forge``. */
+function forgedFolder(name: string, forge: (record: typeof RECORD, files: Record<string, Buffer>) => void): string {
+  const record = JSON.parse(JSON.stringify(RECORD));
+  const files: Record<string, Buffer> = {};
+  for (const shot of SHOTS) files[RECORD.images[shot].file] = referenceFile(shot);
+  forge(record, files);
+  const folder = test.info().outputPath(name);
+  fs.mkdirSync(folder, { recursive: true });
+  fs.writeFileSync(path.join(folder, "page-25-row-4700.json"), JSON.stringify(record));
+  for (const [file, content] of Object.entries(files)) fs.writeFileSync(path.join(folder, file), content);
+  return folder;
+}
+
+test("the record of the reference screenshots is read only where it is of this check: a forged one accepts no row, with marks or without", () => {
+  const [shown, hidden] = SHOTS.map(referenceFile);
+  // a reading as the references' renderer gives it of the authentic page, and one of a row on which no mark is painted
+  const authentic: RowReading = { renderer: RECORD.renderer, page: { x: 533, y: 208, ...RECORD.page_css }, marks_shown: shown, marks_hidden: hidden, unsettled: [] };
+  const unmarked: RowReading = { ...authentic, marks_shown: hidden };
+  expectAuthenticRow(authentic);
+  expectAuthenticRow(authentic, forgedFolder("untouched", () => {}));
+  expect(() => expectAuthenticRow(unmarked)).toThrow(`with the console's marks is not the reference screenshot: ${MARKED_PIXELS} of ${ROW.width * ROW.height} pixels differ`);
+  // every pixel the reference's, and the page moved meanwhile
+  const moving = { ...authentic, unsettled: ["an animation is in effect (fade, running) on <div>"] };
+  expect(() => expectAuthenticRow(moving)).toThrow(/the page was not at rest while the row was read/);
+
+  const [shownName, sha256] = [RECORD.images.marks_shown.file, (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex")];
+  const notOfThisCheck = /the record of the reference screenshots \(page-25-row-4700\.json\) is not of this check/;
+  const forgeries: [string, RegExp, Parameters<typeof forgedFolder>[1]][] = [
+    // the record names the screenshot without marks for both
+    ["one-file-twice", notOfThisCheck, (record) => void (record.images.marks_shown = record.images.marks_hidden)],
+    // the screenshot without marks, stored under the other's name too
+    ["one-hash-twice", notOfThisCheck, (record, files) => void ((files[shownName] = hidden), (record.images.marks_shown.sha256 = record.images.marks_hidden.sha256))],
+    ["another-original", notOfThisCheck, (record) => void (record.source_sha256 = "0".repeat(64))],
+    ["another-row", notOfThisCheck, (record) => void (record.row_css = { ...record.row_css, y: record.row_css.y + ROW.height })],
+    ["a-third-screenshot", notOfThisCheck, (record) => void (record.images.marks_blurred = record.images.marks_hidden)],
+    ["another-file-name", notOfThisCheck, (record, files) => void ((files["row.png"] = shown), (record.images.marks_shown.file = "row.png"))],
+    ["no-hash", notOfThisCheck, (record) => void delete record.images.marks_hidden.sha256],
+    // the row without marks under the other's name, in other bytes and with their own hash
+    [
+      "one-row-in-other-bytes",
+      /the two reference screenshots show the same row/,
+      (record, files) => void ((files[shownName] = encodePng(decodePng(hidden))), (record.images.marks_shown.sha256 = sha256(files[shownName]))),
+    ],
+    ["a-file-its-record-does-not-name", /is not the file its record names/, (_record, files) => void (files[shownName] = hidden)],
+  ];
+  for (const [name, why, forge] of forgeries) {
+    const folder = forgedFolder(name, forge);
+    for (const reading of [authentic, unmarked]) expect(() => expectAuthenticRow(reading, folder), name).toThrow(why);
   }
 });
 
@@ -400,7 +613,7 @@ test("negative control: a white 1 x 1 page image fails the visual check", async 
 });
 
 test("negative control: the white 1 x 1 page image fails the visual check although the original's hash passes", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   const viewer = await openWith(page, PLACEHOLDER, pdf);
   const served = await followLocalOriginal(page, viewer);
@@ -412,7 +625,7 @@ test("negative control: the white 1 x 1 page image fails the visual check althou
 });
 
 test("positive control: page 25 rendered from the pinned original is the reference, pixel for pixel, also from a PNG of other bytes", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   const authentic = page25(pdf, testInfo);
   const viewer = await openWith(page, authentic, pdf);
@@ -427,6 +640,7 @@ test("positive control: page 25 rendered from the pinned original is the referen
   const again = repainted(authentic, () => {});
   expect(again.equals(authentic)).toBe(false);
   expect(difference(again, authentic).pixels).toBe(0);
+  expectPage25(again); // and it is page 25 for the controls: a pdftoppm that packs the page otherwise renders the same page
   await page.unroute(IMAGE);
   expectAuthenticRow(await readDisplayedPage(page, await openWith(page, again, pdf)));
 });
@@ -438,7 +652,7 @@ for (const [reads, at, digit] of [
   ["16.0", LAST_SIX_INK, ZERO],
 ] as const) {
   test(`negative control: page 25 with one digit of «16.6» replaced (it reads ${reads}) fails the visual check`, async ({ page, browser }, testInfo) => {
-    onTheReferenceRenderer(browser);
+    await onTheReferenceRenderer(browser);
     const pdf = original();
     const authentic = page25(pdf, testInfo);
     const staged = withDigit(authentic, digit.page === 25 ? authentic : rendered(pdf, testInfo, digit.page), digit.ink, at);
@@ -449,7 +663,7 @@ for (const [reads, at, digit] of [
 }
 
 test("negative control: page 25 with the decimal point of «16.6» erased (it reads 166) fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   const erased = repainted(page25(pdf, testInfo), (picture) => {
     for (let y = POINT.y0 - 1; y < POINT.y1 + 1; y++) {
@@ -462,7 +676,7 @@ test("negative control: page 25 with the decimal point of «16.6» erased (it re
 });
 
 test("finding h: the decimal point of «16.6» faded to almost the paper's colour fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   // each pixel of the point keeps a thirtieth of what tells it from the paper: displayed, the
   // point is one or two grey levels from the paper (208 and 209 of 255 against 210)
@@ -480,7 +694,7 @@ test("finding h: the decimal point of «16.6» faded to almost the paper's colou
 });
 
 test("finding i: one pixel that closes the opening of the first «6» (it reads 18.6) fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   const closed = repainted(page25(pdf, testInfo), (picture) => {
     expect(pixel(picture, OPENING.x, OPENING.y), "the opening is blank on the authentic page").toEqual(PAPER);
@@ -492,7 +706,7 @@ test("finding i: one pixel that closes the opening of the first «6» (it reads 
 });
 
 test("finding m: a faint point between the «1» and the «6» on the page (it reads 1.6.6) fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   const dotted = repainted(page25(pdf, testInfo), (picture) => {
     for (let y = GAP.y0; y < GAP.y1; y++) {
@@ -508,7 +722,7 @@ test("finding m: a faint point between the «1» and the «6» on the page (it r
 });
 
 test("finding m: one more «6» after the value, lighter than the row's paper (it reads 16.66), fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   const lighter = repainted(page25(pdf, testInfo), (picture) => {
     const ink = luminance(pixel(picture, STEM.x, STEM.y));
@@ -539,7 +753,7 @@ async function openAuthentic(page: Page, testInfo: TestInfo): Promise<Locator> {
 }
 
 test("finding j: a mark in the shape of a digit after «16.6» (with the marks shown it reads 16.66) fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const viewer = await openAuthentic(page, testInfo);
   // the last «6» as the page shows it under the console's tint, drawn once more a digit further
   const at = (await viewer.getByTestId("viewer-image").locator("img").boundingBox())!;
@@ -551,7 +765,7 @@ test("finding j: a mark in the shape of a digit after «16.6» (with the marks s
 });
 
 test("finding k: a dark bar of a mark on the first row of the «1», under the frame of the value's mark, fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const viewer = await openAuthentic(page, testInfo);
   const bar = { x: 158, y: 105, width: 6, height: 1 };
   await addMark(viewer, bar, "rgb(12, 74, 110)"); // the brand's navy
@@ -559,7 +773,7 @@ test("finding k: a dark bar of a mark on the first row of the «1», under the f
 });
 
 test("finding l: an amber point of a mark between the «1» and the «6», as bright as the tinted paper, fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const viewer = await openAuthentic(page, testInfo);
   const point = { x: 163, y: 112, width: 1, height: 2 };
   await addMark(viewer, point, "rgb(255, 198, 0)");
@@ -567,13 +781,15 @@ test("finding l: an amber point of a mark between the «1» and the «6», as br
 });
 
 test("negative control: a mark of one pixel in the tint's own colour, a level lighter, fails the visual check in that one pixel", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const viewer = await openAuthentic(page, testInfo);
-  // blank paper under the value's mark, right of the last «6»: the reference's own colour there, one level off
-  const at = { x: 178, y: 110 };
+  // blank paper under one of the console's marks: without the marks the paper's own colour, with them
+  // the tint laid on it, and no ink of a character or of the line through the old value
+  const at = { x: 159, y: 110 };
   const [column, row] = [at.x - ROW.x, at.y - ROW.y];
-  const reference = decodePng(fs.readFileSync(path.join(REFERENCE, RECORD.images.marks_shown.file)));
-  const [red, green, blue] = pixel(reference, column, row);
+  expect(pixel(decodePng(referenceFile("marks_hidden")), column, row), "the paper, blank").toEqual(PAPER);
+  const [red, green, blue] = pixel(decodePng(referenceFile("marks_shown")), column, row);
+  expect([red, green, blue], "under a mark: the mark's tint on the paper").toEqual([154, 204, 237]);
   await addMark(viewer, { ...at, width: 1, height: 1 }, `rgb(${red}, ${green}, ${blue + 1})`);
   const differences = await expectRefused(page, viewer, testInfo, { marks_shown: cssInTheRow({ ...at, width: 1, height: 1 }), marks_hidden: "same" });
   expect(differences.marks_shown).toEqual({
@@ -584,7 +800,7 @@ test("negative control: a mark of one pixel in the tint's own colour, a level li
 });
 
 test("negative control: the mark over the value not painted, its neighbours painted, fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const viewer = await openAuthentic(page, testInfo);
   const own = await valueMark(viewer);
   const at = (await viewer.getByTestId("viewer-image").locator("img").boundingBox())!;
@@ -592,18 +808,35 @@ test("negative control: the mark over the value not painted, its neighbours pain
   await own.evaluate((mark) => mark.style.setProperty("visibility", "hidden", "important"));
   // the mark and its frame of two pixels around it
   const frame = { x: box.x - at.x - 2, y: box.y - at.y - 2, width: box.width + 4, height: box.height + 4 };
-  await expectRefused(page, viewer, testInfo, { marks_shown: cssInTheRow(frame), marks_hidden: "same" });
+  const differences = await expectRefused(page, viewer, testInfo, { marks_shown: cssInTheRow(frame), marks_hidden: "same" });
+  // that mark is gone and nothing is painted in its place: where the row is not the reference with
+  // the marks it is the reference without them, pixel for pixel, and the other two marks are still there
+  const [row, shown, hidden] = [(await readDisplayedPage(page, viewer)).marks_shown, ...SHOTS.map(referenceFile)].map(decodePng);
+  const counted = { as_without_marks: 0, as_neither: 0 };
+  for (let y = 0; y < ROW.height; y++) {
+    for (let x = 0; x < ROW.width; x++) {
+      const here = pixel(row, x, y).join();
+      if (here !== pixel(shown, x, y).join()) counted[here === pixel(hidden, x, y).join() ? "as_without_marks" : "as_neither"] += 1;
+    }
+  }
+  expect(counted).toEqual({ as_without_marks: differences.marks_shown.pixels, as_neither: 0 });
+  expect(differences.marks_shown.pixels).toBeLessThan(markedWithin(cssInTheRow(frame)) + 1);
+  expect(differences.marks_shown.pixels).toBeLessThan(MARKED_PIXELS);
 });
 
-test("negative control: marks that are not painted fail the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+test("negative control: marks that are not painted fail the visual check: the row is then the reference without marks, in every pixel", async ({ page, browser }, testInfo) => {
+  await onTheReferenceRenderer(browser);
   const viewer = await openAuthentic(page, testInfo);
   await page.addStyleTag({ content: '[data-testid="viewer-mark"] { background: transparent !important; outline: 0 !important; }' });
-  await expectRefused(page, viewer, testInfo, { marks_shown: { x0: 0, y0: 0, x1: ROW.width, y1: ROW.height }, marks_hidden: "same" });
+  const differences = await expectRefused(page, viewer, testInfo, { marks_shown: { x0: 0, y0: 0, x1: ROW.width, y1: ROW.height }, marks_hidden: "same" });
+  // none of the three marks is left, not one or two of them: the row with the marks "shown" is the
+  // reference without marks, and differs from the one with marks in every pixel the marks paint
+  expect(differences.marks_shown.pixels).toBe(MARKED_PIXELS);
+  expect(difference((await readDisplayedPage(page, viewer)).marks_shown, referenceFile("marks_hidden")).pixels).toBe(0);
 });
 
 test("negative control: a mark that paints the reference over a page without its decimal point is the reference with the marks, and fails without them", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   const erased = repainted(page25(pdf, testInfo), (picture) => {
     for (let y = POINT.y0 - 1; y < POINT.y1 + 1; y++) {
@@ -618,17 +851,129 @@ test("negative control: a mark that paints the reference over a page without its
 });
 
 // --------------------------------------------------------------------------- //
+// A page that is not at rest
+// --------------------------------------------------------------------------- //
+
+for (const [told, name, keyframes, style] of [
+  ["that an animation fades out over ten minutes", "cover-fades", "@keyframes cover-fades { from { opacity: 1; } to { opacity: 0; } }", "animation: cover-fades 600s linear forwards;"],
+  ["transparent by its own style, that an endless animation holds opaque", "cover-holds", "@keyframes cover-holds { from { opacity: 1; } to { opacity: 1; } }", "opacity: 0; animation: cover-holds 1s linear infinite;"],
+] as const) {
+  test(`negative control: a cover over the value ${told} is read as it is painted, and the page is refused as not at rest`, async ({ page, browser }, testInfo) => {
+    await onTheReferenceRenderer(browser);
+    test.setTimeout(60_000);
+    const viewer = await openAuthentic(page, testInfo);
+    const cover = await addCover(viewer, style, keyframes);
+    const reading = await readDisplayedPage(page, viewer);
+    const differences = differencesFromReference(reading);
+    await attach(testInfo, reading, differences);
+    // a person sees the cover and not the value, and so does the reading: nothing is wound on or set back for it
+    for (const shot of SHOTS) {
+      expect(differences[shot].pixels, `${shot}: the cover is in the screenshot`).toBeGreaterThan(0);
+      expect(inside(differences[shot].within!, cover), `${shot}: and nothing else differs`).toBe(true);
+    }
+    expect(reading.unsettled).toContain(`an animation is in effect (${name}, running) on <div>`);
+    expect(() => expectAuthenticRow(reading)).toThrow(/the page was not at rest while the row was read/);
+  });
+}
+
+test("negative control: a page that covers the value once its marks are shown again is the reference in both screenshots, and is refused for what it did meanwhile", async ({ page, browser }, testInfo) => {
+  await onTheReferenceRenderer(browser);
+  const viewer = await openAuthentic(page, testInfo);
+  const at = (await viewer.getByTestId("viewer-image").locator("img").boundingBox())!;
+  const box = (await (await valueMark(viewer)).boundingBox())!;
+  // the page watches for a stylesheet that is taken out of it, and then covers the value
+  await viewer.getByTestId("viewer-image").evaluate(
+    (frame, { rect, paper }) => {
+      new MutationObserver((records) => {
+        if (!records.some((record) => [...record.removedNodes].some((node) => node.nodeName === "STYLE"))) return;
+        const cover = document.createElement("div");
+        cover.style.cssText = `position: absolute; left: ${rect.x}px; top: ${rect.y}px; width: ${rect.width}px; height: ${rect.height}px; background: rgb(${paper});`;
+        frame.append(cover);
+      }).observe(document.documentElement, { childList: true });
+    },
+    { rect: { x: box.x - at.x, y: box.y - at.y, width: box.width, height: box.height }, paper: PAPER.join(", ") },
+  );
+  const reading = await readDisplayedPage(page, viewer);
+  const differences = differencesFromReference(reading);
+  await attach(testInfo, reading, differences);
+  expect([differences.marks_shown.pixels, differences.marks_hidden.pixels], "the two screenshots are the references").toEqual([0, 0]);
+  expect(reading.unsettled).toEqual([
+    expect.stringMatching(/^the document changed \(childList of <div>\)$/),
+    expect.stringMatching(/^with its marks shown again the row is not what it was before they were hidden: \d+ pixels differ /),
+  ]);
+  expect(() => expectAuthenticRow(reading)).toThrow(/the page was not at rest while the row was read/);
+  // and what a person sees from then on is not the reference
+  const afterwards = differencesFromReference(await readDisplayedPage(page, viewer));
+  expect(afterwards.marks_shown.pixels).toBeGreaterThan(0);
+});
+
+// --------------------------------------------------------------------------- //
 // The renderer
 // --------------------------------------------------------------------------- //
 
+test("the reading names the system and the processor in the browser's own words, whatever this process says of its own", async ({ page, browser }) => {
+  // on this machine the browser runs beside this process: the two agree, each in its own words
+  const host = {
+    platform: ({ darwin: "macOS", linux: "Linux", win32: "Windows" } as Record<string, string>)[os.platform()],
+    architecture: ({ arm64: "arm", x64: "x86" } as Record<string, string>)[os.arch()],
+    bitness: "64",
+  };
+  const itself = os as unknown as { platform: () => string; arch: () => string };
+  const real = { platform: itself.platform, arch: itself.arch };
+  await page.route(IMAGE, (route) => route.fulfill({ contentType: "image/png", body: PLACEHOLDER }));
+  const viewer = await openPage25(page);
+  // a page of the test's own context names the system of the project's device descriptor: no fact about the renderer
+  const descriptor = await page.evaluate(async () => {
+    const hints = (navigator as Navigator & { userAgentData: { getHighEntropyValues(wanted: string[]): Promise<{ platform: string }> } }).userAgentData;
+    return { user_agent: navigator.userAgent, platform: (await hints.getHighEntropyValues(["platform"])).platform };
+  });
+  expect(descriptor.user_agent).toContain("Windows NT");
+  expect(descriptor.platform).toBe("Windows");
+  Object.assign(itself, { platform: () => "plan9", arch: () => "vax" });
+  try {
+    expect(await platformOf(browser)).toEqual(host);
+    const { renderer } = await readDisplayedPage(page, viewer);
+    expect(renderer).toMatchObject(host);
+    expect(Object.keys(renderer).sort(), "and names what the record of the references names").toEqual(Object.keys(RECORD.renderer).sort());
+  } finally {
+    Object.assign(itself, real);
+  }
+});
+
+test("the console without its fonts is another renderer: the reading says so, the check refuses it, and the controls that compare pixels are skipped by name", async ({ page }) => {
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
+  await page.route(IMAGE, (route) => route.fulfill({ contentType: "image/png", body: PLACEHOLDER }));
+  const viewer = await openPage25(page);
+  expect(await loadedFonts(page)).toEqual([]);
+  const reading = await readDisplayedPage(page, viewer);
+  expect(reading.renderer.fonts).toEqual([]);
+  expect(() => expectAuthenticRow(reading)).toThrow(/this renderer is not the one the reference screenshots were made with/);
+  // what the controls are skipped with, and when
+  expect(withoutTheFonts([])).toContain("the console's fonts are not loaded here (none of Inter, JetBrains Mono)");
+  expect(withoutTheFonts(["Inter"])).toContain("the console's fonts are not loaded here (Inter of Inter, JetBrains Mono)");
+  expect(withoutTheFonts(["Inter", "JetBrains Mono"])).toBeNull();
+});
+
 test("control: the authentic page is the reference again after each of 32 repaints, a mark added and removed", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   test.setTimeout(180_000);
   expect(await expectSameAfterRepaints(page, await openAuthentic(page, testInfo))).toBe(32);
 });
 
+test("negative control: a repaint whose mark is not painted, or not where it was put, repaints nothing: the check of the repaints refuses it", async ({ page, browser }, testInfo) => {
+  await onTheReferenceRenderer(browser);
+  const viewer = await openAuthentic(page, testInfo);
+  for (const rule of ["display: none", "visibility: hidden", "opacity: 0", "transform: translate(40px, 0)"]) {
+    const sheet = await page.addStyleTag({ content: `#repaint { ${rule} !important; }` });
+    await expect(expectSameAfterRepaints(page, viewer), rule).rejects.toThrow(/the mark added at \(\d+, \d+\) for a repaint is not painted as it was added, so nothing was repainted/);
+    await sheet.evaluate((element) => (element as Element).remove());
+  }
+  // the page itself is as it was
+  expectAuthenticRow(await readDisplayedPage(page, viewer));
+});
+
 test("negative control: the authentic page displayed a quarter of a pixel narrower is refused for its size, before any pixel is compared", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const viewer = await openAuthentic(page, testInfo);
   // the frame around the page image has a border: the image is as much narrower as the frame is made
   await viewer
@@ -642,7 +987,7 @@ test("negative control: the authentic page displayed a quarter of a pixel narrow
 });
 
 test("negative control: page 25 rendered at another resolution, displayed at the same size, fails the visual check", async ({ page, browser }, testInfo) => {
-  onTheReferenceRenderer(browser);
+  await onTheReferenceRenderer(browser);
   const pdf = original();
   // twice as many pixels each way as the API's page image: displayed at the same size, every
   // character is where it was and reads the same, drawn with other pixels
@@ -663,7 +1008,7 @@ test.describe("on another viewport", () => {
   test.use({ viewport: { width: 1280, height: 901 } });
 
   test("negative control: the same pixels on a viewport one pixel higher are refused: the renderer is not the references'", async ({ page, browser }, testInfo) => {
-    onTheReferenceRenderer(browser);
+    await onTheReferenceRenderer(browser);
     const pdf = original();
     const viewer = await openWith(page, page25(pdf, testInfo), pdf);
     const reading = await readDisplayedPage(page, viewer);
@@ -679,7 +1024,7 @@ test.describe("at another device pixel ratio", () => {
   test.use({ deviceScaleFactor: 2 });
 
   test("negative control: the authentic page at two device pixels a CSS pixel is refused: the renderer is not the references'", async ({ page, browser }, testInfo) => {
-    onTheReferenceRenderer(browser);
+    await onTheReferenceRenderer(browser);
     const pdf = original();
     const viewer = await openWith(page, page25(pdf, testInfo), pdf);
     const reading = await readDisplayedPage(page, viewer);

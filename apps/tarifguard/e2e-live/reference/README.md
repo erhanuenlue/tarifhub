@@ -14,6 +14,26 @@ The live 4700.00 journey (`../change-analyst-4700.live.spec.ts`, helper `../orig
 accepts the displayed row only when both of its screenshots equal these files in every channel of
 every pixel. Nothing is scored and nothing is tolerated.
 
+The check reads the record only where it is of this check: the pinned PDF as its source, the row
+below, these two file names and two different hashes. The two files must also show two different
+rows. Both are read whole or not at all: a PNG that says beside its pixels how they are to be shown
+(a transparent colour, a gamma, a colour profile, further frames), or that is damaged, is refused,
+because a viewer would follow what the comparison would not read. The record and the files are
+protected by the review of this repository, not by the check: it catches a record that is
+inconsistent, not one that is wrong throughout.
+
+## What a screenshot says
+
+A screenshot is of one moment. The row is taken as the browser paints it: no animation is stopped
+or wound on for the picture, and nothing of the page is hidden but the console's marks, for the
+second screenshot. It is read three times, with the marks, without them and with them again, while
+the document is watched. Where an animation is in effect, where the document changes meanwhile,
+or where the third screenshot is not the first, the page was not at rest and nothing is accepted.
+
+What the page shows at another time, no reading says. A picture that changes by itself without
+the document changing (an animated image, a canvas) and a script that acts later are seen only if
+they act while the row is read.
+
 ## Source
 
 | | |
@@ -33,11 +53,16 @@ that says so.
 | | |
 |---|---|
 | Browser | Chromium 149.0.7827.55 (the build Playwright 1.61.1 pins) |
+| System and processor | macOS, arm, 64 bits, in the browser's own words |
 | Viewport | 1280 x 900 CSS pixels, 1 device pixel a CSS pixel |
-| Machine | darwin, arm64 |
 | Fonts loaded by the page | Inter, JetBrains Mono |
 | Page image as displayed | 726 x 1026.765625 CSS pixels, on whole pixels |
 | Row | 594 x 22 pixels, from (63, 100) of the page image |
+
+The system and the processor are what the browser says of itself (its user-agent client hints),
+asked in a context of its own whose user agent is unset: a page of a test's context names the
+system of the project's device descriptor, and the test process may run elsewhere than the browser.
+A control holds the two against each other on the machine it runs on.
 
 The live journey therefore passes on such a machine alone and is refused everywhere else. It is run
 by hand and is not part of CI. The record does not tell a headless browser from a headed one: the
@@ -83,8 +108,10 @@ repaints (`expectSameAfterRepaints`), so a curve on the row fails them.
 ## Controls
 
 `e2e/original-page-control.spec.ts`, on the console with the mocked Analyst API: the one page the
-check accepts (page 25 rendered from the pinned PDF) and, one thing changed at a time, pages, marks
-and renderers it refuses, each with the number of differing pixels and where they lie. The controls
-that compare pixels need the PDF and the references' renderer and are skipped by name elsewhere.
-The comparison itself, the files against their record, the browser build and the white placeholder
-run on every machine.
+check accepts (page 25 rendered from the pinned PDF) and, one thing changed at a time, pages, marks,
+pages that are not at rest and renderers it refuses, each with the number of differing pixels and
+where they lie. The controls that compare pixels need the PDF and the references' renderer, the
+console's fonts included, and are skipped by name elsewhere. The comparison itself, the reading of
+a PNG, forged records, the files against their record and the curator's approved hashes, the
+browser build, the browser's own words for its system, the console without its fonts and the white
+placeholder run on every machine.

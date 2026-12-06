@@ -5,7 +5,7 @@ import path from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { AMENDMENT_SHA256, expectAuthenticRow, expectSameAfterRepaints, followLocalOriginal, readDisplayedPage, saveCandidates } from "./original-page";
-import { expectComparisonOf, watchImports } from "./reported-comparison";
+import { expectComparisonOf, importAtRest, importOnThePage } from "./reported-comparison";
 
 /**
  * The 4700.00 journey on a REAL installation (the standalone Compose stack: the real API, the real
@@ -57,11 +57,8 @@ function record(part: Record<string, unknown>, fresh = false): void {
   fs.writeFileSync(REPORT, JSON.stringify({ ...before, ...part }, null, 1) + "\n");
 }
 
-/** The import job the installation reports last; null where none ran (a fresh installation). */
-async function latestImport(page: Page) {
-  const response = await page.request.get("/api/analyst/imports/latest");
-  return response.status() === 404 ? null : await response.json();
-}
+// how long an import may take: about 20 minutes on the CPU of a Docker VM
+const IMPORT_MS = 3_500_000;
 
 /** The SHA-256 the manifest pins for the amendment of 1 July 2026: the file the reference
  * screenshots must be of and the drawer's link must serve. */
@@ -90,39 +87,23 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
   expect(AMENDMENT_SHA256, "the reference screenshots are of another file than the manifest pins").toBe(pinned);
 
   // Import the edition of 1 July 2026 (one click; an installation that has it is not imported
-  // again, and an import under way, started before this test, is awaited like its own).
-  const seen = watchImports(page);
-  const underway = (await latestImport(page))?.status === "running";
-  await page.goto("/change-analyst");
+  // again, and an import under way, started before this test, is waited for before the page opens).
+  const { job, startedHere, seconds: imported } = await importOnThePage(page, {
+    timeout: IMPORT_MS,
+    beforeStart: async () => {
+      await expect(page.getByTestId("edition-2026-07-01")).toContainText("freigegeben, nicht importiert");
+      await expect(page.getByTestId("import-start")).toHaveText("Fassung 1. Juli 2026 importieren");
+      await save(page, "4700-01-vor-import.png");
+    },
+  });
   await expect(page.getByTestId("edition-2026-01-01")).toContainText("importiert ·");
-  const start = page.getByTestId("import-start");
-  const status = page.getByTestId("import-status");
-  const began = Date.now();
-  let awaited = underway;
-  if (underway) {
-    await expect(status).toBeVisible();
-  } else if (await start.isVisible()) {
-    await expect(page.getByTestId("edition-2026-07-01")).toContainText("freigegeben, nicht importiert");
-    await expect(start).toHaveText("Fassung 1. Juli 2026 importieren");
-    await save(page, "4700-01-vor-import.png");
-    await start.click();
-    await expect(status).toHaveText("läuft");
-    awaited = true;
-  }
-  let imported: number | null = null;
-  if (awaited) {
-    await expect(status).not.toHaveText("läuft", { timeout: 3_500_000 });
-    imported = Math.round((Date.now() - began) / 1000);
-  }
-  await expect(status).toHaveText(/^(erledigt|teilweise)$/);
+  await expect(page.getByTestId("import-status")).toHaveText(/^(erledigt|teilweise)$/);
   await expect(page.getByTestId("edition-2026-07-01")).toContainText("importiert ·");
-  const job = await latestImport(page);
   expect(job.job_id).toMatch(/^imp-\d{8}T\d{6}Z-[0-9a-f]{8}$/);
   expect(job.edition).toBe("2026-07-01");
-  // the page shows the import's comparison unasked only where it saw the import running itself:
-  // an import under way before the page opened may be over when the page first asks
-  const witnessed = await seen.sawRunning(job.job_id);
-  const comparisonKey = await expectComparisonOf(page, job, witnessed);
+  // the page shows the import's comparison unasked where it started the import itself and
+  // followed it to its end; a page that opened when the import was over has it opened for it
+  const comparisonKey = await expectComparisonOf(page, job, startedHere);
   await save(page, "4700-02-import-fertig.png");
 
   // Search 4700.00 and open «Auftragstaxe».
@@ -169,11 +150,12 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
         status: job.status,
         created_at: job.created_at,
         finished_at: job.finished_at,
+        started_by_this_page: startedHere,
         seconds_waited_by_this_test: imported, // null: the edition was already imported
         report: job.report,
       },
       comparison_on_screen: comparisonKey,
-      page: { renderer: reading.renderer, displayed: reading.page },
+      page: { renderer: reading.renderer, displayed: reading.page, unsettled: reading.unsettled },
       original,
     },
     true,
@@ -193,8 +175,9 @@ test("control: 6107.35, where the import shows it, stays «zu prüfen» with the
   // Is the position among those of the import's comparison? Asked of the API, not of the list on
   // the page: a position the comparison holds must have its row, and only one it does not hold
   // leaves this control without a subject (skipped, by name).
-  const job = await latestImport(page);
-  const key = await expectComparisonOf(page, job, false); // a page opened after the import
+  const job = await importAtRest(page, IMPORT_MS);
+  expect(job, "the installation reports no import: run the journey above first").not.toBeNull();
+  const key = await expectComparisonOf(page, job!, false); // a page opened after the import
   const stored = await (await page.request.get("/api/analyst/comparisons/" + key)).json();
   const codes = (stored.positions as { code: string }[]).map((p) => p.code);
   // the list is read as it is meant: it holds the journey's own position (else nothing is skipped)
@@ -252,7 +235,9 @@ test("4700.00 on a real installation: the row is the reference again after each 
   // the way of the journey above to page 25, on a page opened after the import
   await page.goto("/change-analyst");
   await expect(page.getByTestId("edition-2026-07-01")).toContainText("importiert ·");
-  await expectComparisonOf(page, await latestImport(page), false);
+  const job = await importAtRest(page, IMPORT_MS);
+  expect(job, "the installation reports no import: run the journey above first").not.toBeNull();
+  await expectComparisonOf(page, job!, false);
   const comparison = page.getByTestId("comparison");
   await comparison.getByLabel("Position suchen").fill("4700.00");
   await comparison.getByTestId("row-4700.00").getByRole("button", { name: "Position 4700.00 öffnen" }).click();
