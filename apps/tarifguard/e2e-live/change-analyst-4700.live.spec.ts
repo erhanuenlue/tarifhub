@@ -25,8 +25,12 @@ import { AMENDMENT_SHA256, expectAuthenticRow, followLocalOriginal, readDisplaye
  * section 4.1 that carries the change by its content (his decision of 2026-12-03); the sentence and
  * the change SR 11.11 → SR 811.11 are the ones change-analyst.live.spec.ts already expects.
  *
- *   ANALYST_E2E_URL=http://127.0.0.1:3301 npx playwright test -c playwright.analyst.config.ts \
+ *   ANALYST_E2E_URL=http://127.0.0.1:<port> npx playwright test -c playwright.analyst.config.ts \
  *     e2e-live/change-analyst-4700.live.spec.ts
+ *
+ * <port> is the console's: 3300 where deploy/docker-compose.analyst.yml runs with its defaults,
+ * or the port ANALYST_CONSOLE_PORT names (3301 for the run of 2026-12-06). The test imports July
+ * 2026 into the installation it is pointed at, where that edition is not imported yet.
  *
  * ANALYST_E2E_SHOTS names a folder for the screenshots, ANALYST_E2E_REPORT_4700 a file for the
  * run's record (the import's run ID, the page's reading, the served hash, the control's finding).
@@ -43,6 +47,28 @@ function record(part: Record<string, unknown>, fresh = false): void {
   fs.writeFileSync(REPORT, JSON.stringify({ ...before, ...part }, null, 1) + "\n");
 }
 
+/** The import job the installation reports last; null where none ran (a fresh installation). */
+async function latestImport(page: Page) {
+  const response = await page.request.get("/api/analyst/imports/latest");
+  return response.status() === 404 ? null : await response.json();
+}
+
+/** The SHA-256 the manifest pins for the amendment of 1 July 2026: the file the reference crop
+ * must be of and the drawer's link must serve. */
+function pinnedAmendment(): string {
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
+  const edition = manifest.editions.find((e: { effective_date: string }) => e.effective_date === "2026-07-01");
+  return edition.documents.find((d: { kind: string }) => d.kind === "amendment_pdf").sha256;
+}
+
+/** The comparison on screen is the one the import reports: an installation may hold others. */
+async function expectComparisonOf(page: Page, job: { report?: { comparison_key?: unknown } }): Promise<string> {
+  const key = String(job.report?.comparison_key);
+  expect(key, "the import reports no comparison").toMatch(/^[0-9a-f]{64}$/);
+  await expect(page.getByTestId("comparison").locator(`[title="${key}"]`)).toBeVisible();
+  return key;
+}
+
 async function save(page: Page, name: string, body?: Buffer): Promise<void> {
   if (!SHOTS) return;
   fs.mkdirSync(SHOTS, { recursive: true });
@@ -57,26 +83,40 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
   const health = await (await page.request.get("/api/analyst/health")).json();
   expect(health.manifest_sha256).toBe(createHash("sha256").update(fs.readFileSync(MANIFEST)).digest("hex"));
 
-  // Import the edition of 1 July 2026 (one click; an installation that has it is not imported again).
+  // The reference crop is of the file the manifest pins for July 2026, and so must the link's be.
+  const pinned = pinnedAmendment();
+  expect(AMENDMENT_SHA256, "the reference crop is of another file than the manifest pins").toBe(pinned);
+
+  // Import the edition of 1 July 2026 (one click; an installation that has it is not imported
+  // again, and an import under way, started before this test, is awaited like its own).
+  const underway = (await latestImport(page))?.status === "running";
   await page.goto("/change-analyst");
   await expect(page.getByTestId("edition-2026-01-01")).toContainText("importiert ·");
   const start = page.getByTestId("import-start");
-  let imported: number | null = null;
-  if (await start.isVisible()) {
+  const status = page.getByTestId("import-status");
+  const began = Date.now();
+  let awaited = underway;
+  if (underway) {
+    await expect(status).toBeVisible();
+  } else if (await start.isVisible()) {
     await expect(page.getByTestId("edition-2026-07-01")).toContainText("freigegeben, nicht importiert");
     await expect(start).toHaveText("Fassung 1. Juli 2026 importieren");
     await save(page, "4700-01-vor-import.png");
-    const began = Date.now();
     await start.click();
-    await expect(page.getByTestId("import-status")).toHaveText("läuft");
-    await expect(page.getByTestId("import-status")).not.toHaveText("läuft", { timeout: 3_500_000 });
+    await expect(status).toHaveText("läuft");
+    awaited = true;
+  }
+  let imported: number | null = null;
+  if (awaited) {
+    await expect(status).not.toHaveText("läuft", { timeout: 3_500_000 });
     imported = Math.round((Date.now() - began) / 1000);
   }
-  await expect(page.getByTestId("import-status")).toHaveText(/^(erledigt|teilweise)$/);
+  await expect(status).toHaveText(/^(erledigt|teilweise)$/);
   await expect(page.getByTestId("edition-2026-07-01")).toContainText("importiert ·");
-  const job = await (await page.request.get("/api/analyst/imports/latest")).json();
+  const job = await latestImport(page);
   expect(job.job_id).toMatch(/^imp-\d{8}T\d{6}Z-[0-9a-f]{8}$/);
   expect(job.edition).toBe("2026-07-01");
+  const comparisonKey = await expectComparisonOf(page, job);
   await save(page, "4700-02-import-fertig.png");
 
   // Search 4700.00 and open «Auftragstaxe».
@@ -122,6 +162,7 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
         seconds_waited_by_this_test: imported, // null: the edition was already imported
         report: job.report,
       },
+      comparison_on_screen: comparisonKey,
       page: { ...reading, displayed: undefined },
       original,
     },
@@ -129,37 +170,45 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
   );
   expectAuthenticRow(reading);
 
-  // «Original öffnen (lokal, hash-geprüft)»: the bytes served, hashed here, against the manifest.
-  expect(original.href).toMatch(new RegExp("^/api/analyst/sources/" + AMENDMENT_SHA256 + "#page=25$"));
-  expect(original).toMatchObject({ status: 200, content_type: "application/pdf", sha256: AMENDMENT_SHA256 });
+  // «Original öffnen (lokal, hash-geprüft)»: the bytes served, hashed here, against the manifest's
+  // entry of the amendment of July 2026.
+  expect(original.href).toBe("/api/analyst/sources/" + pinned + "#page=25");
+  expect(original).toMatchObject({ status: 200, content_type: "application/pdf", sha256: pinned });
 });
 
 test("control: 6107.35, where the import shows it, stays «zu prüfen» with the sentence of section 4.1", async ({ page }) => {
   await page.goto("/change-analyst");
   await expect(page.getByTestId("edition-2026-07-01")).toContainText("importiert ·");
 
-  // Is the position among those the import shows? The comparison is loaded once 4700.00 is found.
+  // Is the position among those of the import's comparison? Asked of the API, not of the list on
+  // the page: a position the comparison holds must have its row, and only one it does not hold
+  // leaves this control without a subject (skipped, by name).
+  const job = await latestImport(page);
+  const key = await expectComparisonOf(page, job);
+  const stored = await (await page.request.get("/api/analyst/comparisons/" + key)).json();
+  const codes = (stored.positions as { code: string }[]).map((p) => p.code);
+  // the list is read as it is meant: it holds the journey's own position (else nothing is skipped)
+  expect(codes, "the import's comparison does not list 4700.00").toContain("4700.00");
+  const held = codes.includes("6107.35");
+  if (!held) record({ control_6107_35: { shown: false } });
+  test.skip(!held, "6107.35 is not among the positions of this import's comparison");
   const comparison = page.getByTestId("comparison");
-  const search = comparison.getByLabel("Position suchen");
-  await search.fill("4700.00");
-  await expect(comparison.getByTestId("row-4700.00")).toBeVisible();
-  await search.fill("6107.35");
-  await expect(comparison.getByTestId("row-4700.00")).toHaveCount(0);
+  await comparison.getByLabel("Position suchen").fill("6107.35");
   const row = comparison.getByTestId("row-6107.35");
-  if ((await row.count()) === 0) {
-    test.info().annotations.push({ type: "control", description: "6107.35 is not among the positions this import shows" });
-    record({ control_6107_35: { shown: false } });
-    return;
-  }
+  await expect(row).toBeVisible();
   await row.getByRole("button", { name: "Position 6107.35 öffnen" }).click();
   const card = page.getByTestId("position-6107.35");
 
-  // The official change: no value, the legal reference in the column Limitationen.
+  // The official change: no value, the legal reference in the column Limitationen, corrected
+  // from «SR 11.11» to «SR 811.11» and not the other way round.
   await expect(card.getByTestId("official-values")).toHaveCount(0);
   const change = card.getByTestId("text-change");
   await expect(change).toContainText("Limitationen");
-  await expect(change).toContainText("SR 11.11");
-  await expect(change).toContainText("SR 811.11");
+  const before = change.locator("p").filter({ hasText: /^\s*vorher:/ });
+  const after = change.locator("p").filter({ hasText: /^\s*nachher:/ });
+  await expect(before).toContainText("SR 11.11");
+  await expect(after).toContainText("SR 811.11");
+  await expect(after).not.toContainText("SR 11.11");
 
   // The reason stays to check, and the brief shows the sentence that carries the change by content.
   const status = card.getByTestId("reason-status");
@@ -180,6 +229,8 @@ test("control: 6107.35, where the import shows it, stays «zu prüfen» with the
   record({
     control_6107_35: {
       shown: true,
+      before: await before.innerText(),
+      after: await after.innerText(),
       reason_status: await status.innerText(),
       sentence: await sentence.locator("blockquote").innerText(),
       match: await sentence.getByTestId("evidence-match").innerText(),

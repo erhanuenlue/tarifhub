@@ -119,7 +119,8 @@ and Z4 runners, training_inventory) read test material by design and do not use 
   only.
 - Intake records (since Round 6, 2026-12-05): a commentary, an edition's or a supporting one, is admitted
   only on a verified intake record, an entry of a `commentary_sources` manifest whose bytes
-  `holdout.DOCUMENTS` pins (today `data/manifests/bag-al-commentaries-2021-2023.json`) naming its SHA-256
+  `holdout.DOCUMENTS` pins (today `data/manifests/bag-al-commentaries-2021-2023.json` and, since
+  2026-12-06, `data/manifests/bag-al-commentaries-2026.json`) naming its SHA-256
   with every effective date it applies from. Since Round 7 a record counts only when its own `title` states
   exactly its `effective_dates` (read as below): a record whose title states another date, one that cannot
   be read, none, or that has no title, admits nothing (its dates still lock, above), and a pinned date that

@@ -591,6 +591,90 @@ def test_an_edition_whose_bytes_differ_from_the_manifest_is_refused(
     assert lib.built == []
 
 
+def intake_record(tmp_path: Path, path: str, digest: str) -> Path:
+    """A commentary_sources manifest with one record of the edition, as intake writes one."""
+    manifest = tmp_path / "intake.json"
+    record = {
+        "source_id": "commentary-a",
+        "path": path,
+        "sha256": digest,
+        "effective_dates": [EDITION],
+    }
+    manifest.write_text(
+        json.dumps({"kind": "commentary_sources", "sources": [record]}),
+        encoding="utf-8",
+    )
+    return manifest
+
+
+@pytest.mark.parametrize("first", ["intake", "product"])
+def test_one_pdf_that_two_manifests_name_for_an_edition_is_one_commentary(
+    lib, tmp_path, capsys, first
+) -> None:
+    # a product manifest lists an edition's commentary, and the commentary's intake record names
+    # the same file by the same SHA-256 for the same date: one PDF, whichever is read first
+    root, product = edition_tree(tmp_path, "editions", sha(PDF))
+    intake = intake_record(tmp_path, "data/raw/commentary.pdf", sha(PDF))
+    manifests = [intake, product] if first == "intake" else [product, intake]
+    lib.models.installed = [package(tmp_path)]
+    assert (
+        run(
+            "parse",
+            "--edition",
+            EDITION,
+            "--manifest",
+            str(manifests[0]),
+            "--manifest",
+            str(manifests[1]),
+            "--root",
+            str(root),
+            "--pages",
+            "3",
+            "--ocr-backend",
+            NANO,
+        )
+        == 0
+    )
+    assert json.loads(capsys.readouterr().out)["source"] == {
+        "path": "data/raw/commentary.pdf",
+        "sha256": sha(PDF),
+        "edition": EDITION,
+        "source_id": "commentary-a",  # the one ID the manifests give the PDF
+        "total_pages": 4,
+    }
+
+
+@pytest.mark.parametrize(
+    "path, digest",
+    [("data/raw/other.pdf", sha(PDF)), ("data/raw/commentary.pdf", "1" * 64)],
+    ids=["another file", "another SHA-256"],
+)
+def test_two_pdfs_for_one_edition_are_still_refused(
+    lib, tmp_path, capsys, path, digest
+) -> None:
+    root, product = edition_tree(tmp_path, "editions", sha(PDF))
+    intake = intake_record(tmp_path, path, digest)
+    lib.models.installed = [package(tmp_path)]
+    assert (
+        run(
+            "parse",
+            "--edition",
+            EDITION,
+            "--manifest",
+            str(intake),
+            "--manifest",
+            str(product),
+            "--root",
+            str(root),
+            "--ocr-backend",
+            NANO,
+        )
+        == 1
+    )
+    assert "2 commentary PDFs" in capsys.readouterr().err
+    assert lib.built == []
+
+
 def test_the_model_identity_is_hashed_from_the_package_the_library_resolved(
     lib, tmp_path, capsys
 ) -> None:

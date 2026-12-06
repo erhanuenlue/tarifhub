@@ -164,7 +164,9 @@ rating tallies, the search-measure counts and the case-level results stay local.
   [`docs/evidence/2026-11-22-pdfplumber-layout-probe.md`](../../docs/evidence/2026-11-22-pdfplumber-layout-probe.md).
 - `liteparse_ocr.py`: a diagnostic outside the pilot (nothing imports it). It parses one PDF, or
   one manifest-verified commentary chosen by its edition or, where two share a date, by
-  `--source-id` (a file inside `--root`, reached without a link), with LiteParse and
+  `--source-id` (a file inside `--root`, reached without a link; one PDF that several manifests
+  name by the same path and SHA-256, as a product manifest and the commentary's intake record
+  do, is one commentary), with LiteParse and
   an explicitly chosen backend (`--ocr-backend ocria-nano` for OCRia-nano-1, or `none` for the
   native text with OCR off), and prints its report to stdout only, as ASCII-only JSON bytes that
   read as UTF-8 whatever encoding stdout is set to: each text item and block (table cells, code

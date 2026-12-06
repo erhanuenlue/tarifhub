@@ -19,9 +19,12 @@ import { expect, type Locator, type Page } from "@playwright/test";
  *
  * The comparison takes the pixels the browser shows (a screenshot of the band) and correlates each
  * region with the reference scaled to the same size, searching a few pixels for the best fit: a
- * tolerance for another poppler version, the browser's scaling and rounding. The console's own
- * marks are an overlay, not the original, so the page is compared with them hidden; their place is
- * checked separately, and the value is read once more with them shown, as a person sees it.
+ * tolerance for another poppler version, the browser's scaling and rounding. A word's picture
+ * hardly changes when its decimal point goes («166» fits «16.6» at 0.98), so the point is asked
+ * for by itself: its ink in its strip between the digits, where the word was found. The console's
+ * own marks are an overlay, not the original, so the page is compared with them hidden; their
+ * place is checked separately, the words of the row are read once more with them shown, as a
+ * person sees them, and the mark over the value must be painted.
  */
 
 export const AMENDMENT_SHA256 = "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441";
@@ -38,6 +41,8 @@ type Reference = {
   image: { file: string; sha256: string; width: number; height: number };
   regions_pt: Record<RegionName, Box & { reads: string }>;
   words_pt: Record<string, Box>;
+  /** The strip between the digits of «16.6» that holds its decimal point, and the point's ink. */
+  decimal_point_pt: Box & { of: string; ink: Box };
 };
 
 const FOLDER = path.join(__dirname, "reference");
@@ -45,8 +50,16 @@ const REFERENCE: Reference = JSON.parse(
   fs.readFileSync(path.join(FOLDER, "amendment-2026-07-01-p25-band.json"), "utf8"),
 );
 
+/** Where the authentic page prints the decimal point of «16.6» (PDF points, from the reference). */
+export const DECIMAL_POINT = REFERENCE.decimal_point_pt;
+
 /** Luminance 0 to 255, row by row. */
 export type Gray = { width: number; height: number; data: number[] };
+
+/** The words the journey reads in the row of 4700.00, read once more with the console's marks
+ * shown; the value first. The old value «21.6» is not among them: its word alone fits the
+ * reference at 0.88 at the API's resolution, too near the least asked (reference/README.md). */
+const WORDS = ["16.6", "4700.00", "Auftragstaxe"] as const;
 
 /** One region of the page as displayed: how well it fits the reference and how much it shows. */
 export type RegionReading = {
@@ -72,8 +85,15 @@ export type PageReading = {
   /** Distance in PDF points of the console's nearest mark from the reference box of «16.6». */
   mark_offset_pt: number | null;
   regions: Record<RegionName, RegionReading>;
-  /** The value «16.6» as a person sees it, in the whole box of the console's nearest mark, its frame included (null: no mark). */
-  marked_value: RegionReading | null;
+  /** The decimal point of «16.6»: its strip between the digits, where the word was found. */
+  decimal_point: RegionReading;
+  /** Each word of the row as a person sees it, the console's marks shown: its whole box on the
+   * page, so a frame or a fill a mark lays on the word counts against what can be read. */
+  marked: Record<string, RegionReading>;
+  /** How much the console paints at the value: the mean difference in grey levels between the
+   * marks shown and hidden, over the box of «16.6» and the two pixels around it where a frame
+   * lies; 0 when nothing is painted there. */
+  highlight: number;
   /** The band as displayed (PNG, marks hidden): evidence. */
   displayed: Buffer;
 };
@@ -84,9 +104,16 @@ const FRACTIONS = [-0.5, -0.25, 0, 0.25]; // and parts of a pixel: thin strokes 
 // pinned file (reference/README.md): the authentic page reaches 0.85 in the row and 0.95 in each
 // word; another page of the same file, or the page too coarse to read, stays below 0.75.
 const LEAST: Record<RegionName, number> = { row: 0.75, tax_points: 0.85, position: 0.85, designation: 0.85, edition: 0.85 };
-// The value in the whole box of the console's mark, as a person sees it: 0.93 under a translucent
-// mark framed around the box, 0.62 under one whose frame lies on the digits (reference/README.md).
+// A word in its whole box with the marks shown, as a person sees it: 0.93 under a translucent mark
+// framed around the box, 0.62 under one whose frame lies on the digits (reference/README.md).
 const LEAST_MARKED = 0.85;
+// The decimal point in its strip: 0.93 and more on the authentic page from 90 dpi up, 0 with the
+// point erased, 0.39 at most on another page (reference/README.md).
+const LEAST_POINT = 0.8;
+// What a mark paints at the value, in grey levels: 32 for the console's mark, 7 for its tint alone,
+// 25 for its frame alone, 0 for a mark that is not painted (reference/README.md).
+const LEAST_HIGHLIGHT = 2;
+const FRAME = 2; // CSS pixels around a word in which a mark's frame lies
 const MIN_SCALE = 1; // the page at least at its nominal size: the row's 8-point digits at 8 px or more
 const MARK_TOLERANCE_PT = 2;
 
@@ -126,18 +153,6 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Pa
     ),
   );
 
-  // where the nearest mark lies, in points: its whole box, the word as the console marks it. A frame
-  // or a fill the console draws over the word is in it, and counts against what a person can read.
-  const nearest = marks[offsets.indexOf(Math.min(...offsets))];
-  const under = nearest
-    ? {
-        x0: (nearest.x0 - at.x) / scale,
-        y0: (nearest.y0 - at.y) / scale,
-        x1: (nearest.x1 - at.x) / scale,
-        y1: (nearest.y1 - at.y) / scale,
-      }
-    : null;
-
   // the band of the reference crop, where the browser shows it
   const pt = 72 / render.dpi; // points per reference pixel
   const band = {
@@ -166,13 +181,19 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Pa
   const [shot, marked, reference] = await decode(page, [displayed, seen, png]);
   const zoom = shot.width / clip.width; // device pixels per CSS pixel
 
-  const read = (region: Box & { reads: string }, shot: Gray): RegionReading => {
-    const x = Math.round((at.x + region.x0 * scale - clip.x) * zoom);
-    const y = Math.round((at.y + region.y0 * scale - clip.y) * zoom);
+  const step = 1 / (scale * zoom) / pt; // reference pixels per displayed pixel
+  // where a place of the page lies in the screenshot (its pixels, fractions kept), nominally
+  const across = (x: number) => (at.x + x * scale - clip.x) * zoom;
+  const down = (y: number) => (at.y + y * scale - clip.y) * zoom;
+
+  /** A region of ``shot`` against the reference, searched around its nominal place; ``moved`` is
+   * how far from that place the reference was found (pixels of the screenshot). */
+  const read = (region: Box & { reads: string }, shot: Gray): RegionReading & { moved: { x: number; y: number } } => {
+    const x = Math.round(across(region.x0));
+    const y = Math.round(down(region.y0));
     const width = Math.round((region.x1 - region.x0) * scale * zoom);
     const height = Math.round((region.y1 - region.y0) * scale * zoom);
     // the reference region at the displayed size, moved by ``dx``, ``dy`` displayed pixels
-    const step = 1 / (scale * zoom) / pt; // reference pixels per displayed pixel
     const template = (dx: number, dy: number) =>
       sample(
         reference,
@@ -185,16 +206,77 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Pa
         width,
         height,
       );
+    const left = Math.max(0, x - SEARCH);
+    const top = Math.max(0, y - SEARCH);
     const around = crop(shot, x - SEARCH, y - SEARCH, width + 2 * SEARCH, height + 2 * SEARCH);
     let match = 0;
-    for (const dy of FRACTIONS) for (const dx of FRACTIONS) match = Math.max(match, bestMatch(around, template(dx, dy)));
+    let moved = { x: 0, y: 0 };
+    for (const dy of FRACTIONS) {
+      for (const dx of FRACTIONS) {
+        const found = bestPlace(around, template(dx, dy));
+        if (found.match > match) {
+          match = found.match;
+          // the window at ``left + found.x`` shows what the reference has ``dx`` after the region's edge
+          moved = { x: left + found.x - dx - across(region.x0), y: top + found.y - dy - down(region.y0) };
+        }
+      }
+    }
     return {
       reads: region.reads,
       match,
       contrast: deviation(crop(shot, x, y, width, height)),
       reference_contrast: deviation(template(0, 0)),
+      moved,
     };
   };
+
+  /** A region of ``shot`` against the reference without a search: the whole pixels it lies in,
+   * where a region found before says the page is (``moved``), each pixel against exactly the part
+   * of the reference it shows. For a region too small to be searched for by itself. */
+  const readAt = (region: Box & { reads: string }, shot: Gray, moved: { x: number; y: number }): RegionReading => {
+    const x = Math.floor(across(region.x0) + moved.x);
+    const y = Math.floor(down(region.y0) + moved.y);
+    const width = Math.ceil(across(region.x1) + moved.x) - x;
+    const height = Math.ceil(down(region.y1) + moved.y) - y;
+    const from = { x: (x - moved.x) / zoom, y: (y - moved.y) / zoom }; // CSS pixels of the clip
+    const origin = {
+      x: ((clip.x + from.x - at.x) / scale - band.x0) / pt,
+      y: ((clip.y + from.y - at.y) / scale - band.y0) / pt,
+    };
+    const template = sample(
+      reference,
+      { x0: origin.x, y0: origin.y, x1: origin.x + width * step, y1: origin.y + height * step },
+      width,
+      height,
+    );
+    const shown = crop(shot, x, y, width, height);
+    return {
+      reads: region.reads,
+      match: bestPlace(shown, template).match,
+      contrast: deviation(shown),
+      reference_contrast: deviation(template),
+    };
+  };
+
+  const found = Object.fromEntries(REGIONS.map((name) => [name, read(regions[name], shot)])) as Record<
+    RegionName,
+    ReturnType<typeof read>
+  >;
+  const point = REFERENCE.decimal_point_pt;
+  const word = (name: string) => ({ ...words[name], reads: name });
+  // the box of the value with the frame's width around it, in both screenshots: the same pixels
+  const around = (image: Gray) =>
+    crop(
+      image,
+      Math.round(across(value.x0) - FRAME * zoom),
+      Math.round(down(value.y0) - FRAME * zoom),
+      Math.round((value.x1 - value.x0) * scale * zoom + 2 * FRAME * zoom),
+      Math.round((value.y1 - value.y0) * scale * zoom + 2 * FRAME * zoom),
+    );
+  const plain = around(shot).data;
+  const painted = around(marked).data;
+  const highlight = plain.length ? plain.reduce((sum, v, i) => sum + Math.abs(v - painted[i]), 0) / plain.length : 0;
+  const strip = ({ moved: _, ...reading }: ReturnType<typeof read>): RegionReading => reading;
   return {
     scale,
     aspect: at.height / at.width,
@@ -202,17 +284,20 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Pa
     natural,
     uncovered,
     mark_offset_pt: offsets.length ? Math.min(...offsets) : null,
-    regions: Object.fromEntries(REGIONS.map((name) => [name, read(regions[name], shot)])) as Record<RegionName, RegionReading>,
-    marked_value: under && read({ ...under, reads: "16.6" }, marked),
+    regions: Object.fromEntries(REGIONS.map((name) => [name, strip(found[name])])) as Record<RegionName, RegionReading>,
+    decimal_point: readAt({ ...point, reads: "the decimal point of " + point.of }, shot, found.tax_points.moved),
+    marked: Object.fromEntries(WORDS.map((name) => [name, strip(read(word(name), marked))])),
+    highlight,
     displayed,
   };
 }
 
 /**
  * The displayed page is the authentic page 25 and its row of 4700.00 can be read: not blank, the
- * picture of the reference in the row, its number, the value «16.6», its designation and the
- * edition header, at least at the page's nominal size, undistorted, uncovered, marked where the
- * original prints the value, and the value not covered by that mark, its frame included.
+ * picture of the reference in the row, its number, the value «16.6» with its decimal point, its
+ * designation and the edition header, at least at the page's nominal size, undistorted, uncovered,
+ * marked where the original prints the value with a mark that is painted, and no word of the row
+ * covered by a mark, its frame included.
  */
 export function expectAuthenticRow(reading: PageReading): void {
   const { regions } = reading;
@@ -227,6 +312,12 @@ export function expectAuthenticRow(reading: PageReading): void {
       `the displayed page does not show «${region.reads}» as the authentic page 25 prints it`,
     ).toBeGreaterThanOrEqual(LEAST[name]);
   }
+  // the point's strip also holds the edges of the digits beside it, so its contrast says nothing:
+  // the point is there when the strip's picture is the reference's (0 without the point)
+  expect(
+    reading.decimal_point.match,
+    "the displayed page shows no decimal point in «16.6» where the authentic page prints it: the value reads 166",
+  ).toBeGreaterThanOrEqual(LEAST_POINT);
   expect(reading.scale, "the page is shown smaller than its nominal size: the row cannot be read").toBeGreaterThanOrEqual(MIN_SCALE);
   expect(
     Math.abs(reading.aspect / reading.page_aspect - 1),
@@ -238,11 +329,16 @@ export function expectAuthenticRow(reading: PageReading): void {
     reading.mark_offset_pt!,
     "the console marks another place than where the original prints «16.6»",
   ).toBeLessThanOrEqual(MARK_TOLERANCE_PT);
-  const marked = reading.marked_value!;
-  expect(marked.contrast, "the console's mark hides «16.6» on the page (no contrast)").toBeGreaterThan(
-    marked.reference_contrast / 2,
-  );
-  expect(marked.match, "the console's mark hides «16.6» on the page").toBeGreaterThanOrEqual(LEAST_MARKED);
+  for (const [word, seen] of Object.entries(reading.marked)) {
+    expect(seen.contrast, `the console's mark hides «${word}» on the page (no contrast)`).toBeGreaterThan(
+      seen.reference_contrast / 2,
+    );
+    expect(seen.match, `the console's mark hides «${word}» on the page`).toBeGreaterThanOrEqual(LEAST_MARKED);
+  }
+  expect(
+    reading.highlight,
+    "the console does not highlight «16.6» on the page: its mark is not painted",
+  ).toBeGreaterThanOrEqual(LEAST_HIGHLIGHT);
 }
 
 /** What the drawer's «Original öffnen (lokal, hash-geprüft)» link returns, followed from the page. */
@@ -354,13 +450,19 @@ export function deviation(image: Gray): number {
 /** The best Pearson correlation of ``template`` with a window of ``image`` of its size, over every
  * place it fits; 0 when it fits nowhere or a picture is flat (nothing to compare). */
 export function bestMatch(image: Gray, template: Gray): number {
+  return bestPlace(image, template).match;
+}
+
+/** The same, with the place of the best window in ``image`` (its left upper corner). */
+export function bestPlace(image: Gray, template: Gray): { match: number; x: number; y: number } {
   const n = template.data.length;
-  if (!n) return 0;
+  const none = { match: 0, x: 0, y: 0 };
+  if (!n) return none;
   const mean = template.data.reduce((a, b) => a + b, 0) / n;
   const centred = template.data.map((v) => v - mean);
   const norm = Math.sqrt(centred.reduce((a, b) => a + b * b, 0));
-  if (norm === 0) return 0;
-  let best = 0;
+  if (norm === 0) return none;
+  let best = none;
   for (let dy = 0; dy + template.height <= image.height; dy++) {
     for (let dx = 0; dx + template.width <= image.width; dx++) {
       let sum = 0;
@@ -376,7 +478,9 @@ export function bestMatch(image: Gray, template: Gray): number {
       }
       const spread = Math.sqrt(Math.max(0, squares - (sum * sum) / n));
       // a flat window (rounding leaves a spread of a millionth of a grey level) matches nothing
-      if (spread > 1e-3 * Math.sqrt(n)) best = Math.max(best, product / (spread * norm));
+      if (spread > 1e-3 * Math.sqrt(n) && product / (spread * norm) > best.match) {
+        best = { match: product / (spread * norm), x: dx, y: dy };
+      }
     }
   }
   return best;
