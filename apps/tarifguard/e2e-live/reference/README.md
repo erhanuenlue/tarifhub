@@ -119,6 +119,13 @@ PDF on the machine and are skipped by name without it.
 What the comparison does not do: it compares pictures and reads no characters. It is calibrated
 against the alterations in the two tables; another digit in place of one of «16.6» was not tried.
 
+Known gaps, open since the recheck of 2026-12-06 (`docs/evidence/2026-12-06-change-analyst-4700-real.md`,
+findings a to c): the decimal point is read with the marks hidden only, so a mark that covers the point
+alone would pass; the frame of the neighbouring mark over «21.6» reaches into the area in which the
+highlight of «16.6» is measured, so the value's own mark could be missing while the measure stays above
+2; and at a display size other than the test's (1.22 pixels per point) the point's strip can be placed
+wrongly and fail on an authentic page.
+
 ## When to remake it
 
 Only when the manifest pins another amendment file. A change of the console's layout or of the
