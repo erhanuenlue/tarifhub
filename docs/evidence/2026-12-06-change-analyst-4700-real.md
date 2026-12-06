@@ -21,9 +21,18 @@ reads no characters; it is calibrated against the alterations listed below and a
 checks passed pages they should refuse, among them one that reads 166. One fix (`0139103`) addressed its
 fourteen findings, so that each case the review demonstrated is refused, and the journey passes on it. The
 targeted recheck of that fix then found seven more defects in the checks (1 P1, 6 P2), five of the repairs
-being incomplete themselves, and stated no verdict. They are not fixed, because the ticket allows one
-fix: they are listed under [Open](#open) and block a merge. None of them says that the page the real
-installation displayed is wrong; they say what the checks would still let through or wrongly refuse.
+being incomplete themselves, and stated no verdict. They were not fixed in that step, because the ticket
+allowed one fix. None of them says that the page the real installation displayed is wrong; they say what
+the checks would still let through or wrongly refuse.
+
+**The second correction and its recheck (later on 2026-12-06).** On Erhan's decision a second correction
+(`27be2c3`) answered the seven findings: each was first reproduced as a control or a test that fails on
+`0139103` and passes now, and the journey passes on it against the real installation. Its one targeted recheck
+again stated no verdict and reported fifteen further findings (6 P1, 8 P2, 1 P3). All six P1 say that the
+visual check still passes pages on which a reader could not read «16.6», four of them inside limits the
+check's own note states. Nothing was corrected after it, because the decision allows no further round: the
+independent review is outstanding and the findings block a merge. See
+[The second correction](#the-second-correction-findings-a-to-g) and [Open](#open).
 
 ## Revision
 
@@ -34,6 +43,8 @@ installation displayed is wrong; they say what the checks would still let throug
 | Commits on the base | `7150e26` (test: the live journey, the visual check, the reference crop, the controls), `5dbf32f` (build: the image runs the lock at build time), `39b908a` (feat: the admission of the two commentaries), `6603287` (fix: the viewer frames a marked word instead of covering it), `0139103` (fix: the checks refuse what the independent review showed them passing, and the OCR diagnostic counts one commentary PDF once) |
 | Tested revision | `013910372db1c665b30fba358c8e7b45e01ddc66` (`0139103`, the fifth commit) |
 | Tag | `change-analyst-4700-real-2026-12-06` (local, annotated), on the tested revision |
+| Second correction | `27be2c3c3197e77c9cd0e29ccd813c10af094246` (`27be2c3`), one commit on `9097d8c` (this page as first written) |
+| Tag of the second correction | `change-analyst-4700-second-fix-2026-12-06-not-reviewed` (local, annotated), on `27be2c3`: the name and the message say that the revision is not reviewed |
 
 These are local branch commits, named because the ticket asks for the tested revision. Nothing was pushed and
 PR #87 is unchanged. When the work lands on `main`, this page cites the squash commit instead (AGENTS.md).
@@ -484,6 +495,220 @@ the seven says that the page the real installation displayed was wrong: the scre
 hash above stand. They say that the acceptance check «16.6 readable» is still weaker than a reader's eye in
 the two cases a and b.
 
+## The second correction: findings a to g
+
+Erhan's decision of 2026-12-06, after the record above: a second correction, with one more targeted recheck
+and no further round. It starts from `9097d8c` (this page as it stood) and is one commit, `27be2c3`. Nothing
+of the admission, the manifests, the holdout, the split or the product changes in it: it changes the checks
+written on this day (the visual check and its controls, the live test's choice of the comparison, the OCR
+diagnostic's lookup, the static packaging check) and the documents that describe them.
+
+### The seven findings, classified
+
+Each was reproduced before anything was changed: a control or a test that fails on the code of `0139103`
+for the reason the finding names. None is a false alarm.
+
+| Finding | Class | Reason, as reproduced |
+|---|---|---|
+| a (P1), the point under the marks | real defect | a mark over the decimal point alone: the check of `0139103` passed the page (the word with the marks shown 0.860) |
+| b, the neighbour's frame as the highlight | real defect | the value's own mark not painted, the two beside it painted: highlight 2.07 against a least of 2, the check passed |
+| c, the stretched word template | real defect | the authentic page in a real browser at 596, 618 and 676 pixels: the point's strip 0.795, 0.795 and 0.733, refused as «no decimal point» |
+| d, the comparison after a fresh navigation | real defect | the mocked console with a newer stored comparison: a page opened afterwards shows the newer one, and the journey's assertion fails on a healthy installation |
+| e, two records of one manifest | real defect | one manifest with two records for the edition, and for the source ID, naming one PDF: the lookup exited with 0 where it refused before |
+| f, the final occupant of a COPY destination | real defect | a later COPY of another file onto a pinned manifest's path: reported as held; a second copy of a manifest elsewhere: reported as missing |
+| g, a folder copied to a destination with a slash | real defect | `COPY tools/commentary_rag /app/tools/commentary_rag/`: «the pilot's folder is not copied» on an equivalent image |
+
+### Shown failing before, passing after
+
+| Finding | The control or test | Before the change | The change | After |
+|---|---|---|---|---|
+| a | «a mark that covers the decimal point of «16.6» alone» (white), and one in the tint's own colour | the check did not throw; against the reference the point's strip still fitted at 0.87 under a square of the marks' sky at 90 %, above the 0.8 asked of the point, so a threshold on that fit would not have been enough | each character of «16.6» is compared with itself, the marks shown against the marks hidden: the two pictures must correlate at 0.95, keep half the contrast, and no pixel may differ from the best-fitting tint by more than a tenth of the strip's range | the point's strip 0.00 alike under white, 0.84 under opaque sky with one pixel changed by 0.57; both refused as «the console's mark hides the decimal point of «16.6»» |
+| b | «the mark over the value not painted, its neighbours painted» | the check did not throw (2.07) | a third screenshot hides only the mark nearest to the value; the highlight is the difference to the screenshot with every mark | 0.00, refused as «its mark is not painted»; the console's own mark paints 29.6 |
+| c | «at another display size the decimal point of the authentic page is found» | 0.795 at 596 pixels: `Received: 0.7954827373240445` | the reference is sampled unstretched at the displayed size, so the word's best fit is a shift the strips can use | 0.992, 0.969 and 0.996 at 596, 618 and 676 pixels |
+| c, the display | «the check refuses the size, not the page» | at 596 pixels the check did not name the size | the thresholds hold at the one display they were measured at (the page 726 CSS pixels wide, one device pixel each); any other is refused first, by name | refused as «displayed at another size than the check is calibrated for» |
+| d | `e2e/reported-comparison-control.spec.ts` | `element(s) not found`: the fresh page shows the newer comparison | `expectComparisonOf(page, job, witnessed)`: a page that did not see the import finish opens the reported comparison through «Gespeicherter Vergleich» | the control passes: the fresh page opens the newer one, the witnessed form refuses it, the other opens the reported one |
+| e | `test_two_records_of_one_manifest_are_refused_even_for_the_same_pdf` (edition, source ID) | `assert 0 == 1`, twice | `pdf_input` refuses more than one matching record within a manifest before it compares the records of different manifests | exit 1, «2 commentary PDFs in twice.json, expected one»; one PDF that two manifests name is still one |
+| f | `test_a_manifest_another_file_is_copied_over_is_found`, `test_a_manifest_copied_once_more_to_another_place_stays_where_the_lock_reads_it` | the first did not find the overwritten manifest; the second: `assert ['data/manifests/b.json'] == []` | the check follows every COPY of the last stage and asks what occupies each place afterwards (`copies`, `written_to`, `held_at`, `misplaced`) | both pass |
+| g | `test_a_folder_copied_to_a_destination_with_a_slash_lands_as_without_one` | `AssertionError: the pilot's folder is not copied` | a folder source lands as its contents, with or without a trailing slash | passes; the committed Dockerfile passes unchanged |
+
+Finding a was answered with more than the strip of the decimal point: every character of «16.6» is now
+read by itself, on the page and under the marks, and so is the old value «21.6» under its mark. The method
+is in `apps/tarifguard/e2e-live/reference/README.md`, with every measured score.
+
+### Four more gaps, found by reading the corrected check before the recheck
+
+The corrected check was read once more against its acceptance before it went to the reviewer («refuses
+every page on which a person could not read «16.6»»). Four kinds of page still passed. Each was written as
+a control first, failed («Received function did not throw»), and passes now.
+
+| The page | Before | The change | After |
+|---|---|---|---|
+| A dark dot of a mark between the «1» and the «6» (with the marks shown the value reads 1.6.6) | did not throw: the strips of the characters left one displayed column between the «1» and the «6» unread | the strips are contiguous: each is read out to where the next begins, the first from the left edge of the pixels inside the word's box and the last to their right edge | the strip of the «1» correlates at 0.88 with itself and one pixel changes by 0.86 of its range: refused as «the console's mark hides «1», character 1 of «16.6»» |
+| A second point between the «1» and the «6» on the page itself (one pixel of the page image; it reads 1.6.6), and one more digit after the value (it reads 16.66) | did not throw: with the point added the strip of the «1» still fits at 0.970 and the word at 0.975; with the digit added every character fits as before and the word at 0.910 | where the reference prints nothing, in the box of «16.6», before it back to «21.6» and one digit's advance after it, the page may be no darker than a quarter of the range from paper to ink | 0.35 with the second point, 0.99 with the digit, 0.13 on the authentic page: both refused as «the displayed page shows ink in or beside «16.6» where the authentic page prints none» |
+| A mark of one displayed pixel: white inside the first «6», or grey between the «1» and the «6» | did not throw: the strip still correlates with itself at 0.97 and 0.98 | under the marks no pixel of a strip may differ from the tint that fits the strip best by more than a tenth of the strip's range | 0.50 and 0.30, against 0.004 at most under the console's tint: refused as «a pixel changed by more than a tint» |
+| A mark on the top rows of one digit alone: a navy bar on the «1» (with the marks shown it reads 7), or the top of the first «6» in the tinted paper's colour | did not throw: the digits begin at the upper edge of the word's box, the strips a row below it, and the word as a whole still fits at 0.857 and 0.873 | the first row of the value's box is compared with itself under the marks like a character, between the rounded corners of the frame | 0.78 and 0.63 alike, one pixel changed by 0.70 and 0.42, against 1.000 and 0.003 under the console's marks: refused as «the console's mark hides the top of «16.6»» |
+
+Two of these changed a control's method as well. The digit controls compose the cell of the value from the
+original at eight times the API's resolution; they cleared the cell with white, on a row the original prints
+on grey paper, which the rule of the second row read as a difference. They now clear exactly the rectangle
+they paste, and the control that composes the cell without another digit passes at 0.17. And the control of
+a mark «in the tinted paper's colour» used the colour the tint gives white paper; it now uses the one it
+gives the row's grey paper, which is what a reader would not notice.
+
+### The two gaps named in the ticket
+
+- **Another digit in the place of one of «16.6».** Four controls: «18.6», «16.8», «10.6» and «16.0», each
+  composed from the same file's own type. All four passed the check of `0139103` («Received function did
+  not throw»): the word still fits the reference at 0.90 to 0.94. Each is refused now by the strip of the
+  character that changed (0.879, 0.870, 0.775 and 0.747 against a least of 0.92). The calibration tried
+  eight more («15.6», «16.5», «13.6», «14.6», «11.6», «66.6», «86.6», «46.6»): all refused, the nearest at
+  0.745.
+- **«21.6» under its mark.** The old value is compared with itself, the marks shown against the marks
+  hidden, in its word box: an opaque mark over it and a border inside its box both passed before and are
+  refused now («the console's mark hides the old value «21.6»»). Against the reference the word alone fits
+  at 0.92, too near the threshold to be asked there under a mark, so on the page itself «21.6» is read as
+  part of the row and not by its own word. That limit is stated in the reference's README.
+
+### What the corrected check still does not do
+
+Stated in full in the reference's README («What the comparison does not do»), with the measurements. In
+short, and each of these passes the check today:
+
+- A speck added to the page that is fainter than a quarter of the range from paper to ink (a mid grey point
+  of one page-image pixel is displayed at 0.17; the decimal point itself at 0.46).
+- A mark as faint as the tint itself (a light grey point changes its pixel by 0.07 of the strip's range).
+- A mark that paints beside the value and touches none of its characters, the top row of its box, «21.6»
+  or a word box (a navy block one digit's width after «16.6»). On the page itself the same ink is refused.
+- What a mark paints on the first and the last column of the value's box and below the baseline is told only
+  by the word's fit. On the row the frame of the value's own mark lies on (at this display the top row of the
+  digits' ink) nothing is compared with the marks shown: the word's box begins below it. The reference's README
+  says the word's fit tells there, which is wrong (the recheck's finding k).
+- Ink taken away from the top two displayed rows of a digit without reaching the third (clearing them
+  takes three rows of the page image, which is refused).
+- Another typeface, a digit altered in part, and a digit replaced in «4700.00» or a letter in
+  «Auftragstaxe», which are read as whole words.
+- Any display but the calibrated one is refused, not judged: one browser, one size, one device pixel ratio.
+
+These were written down as limits before the recheck. The acceptance asks that every page on which a reader
+could not read «16.6» is refused, and it allows none of them: the recheck rates three as P1 (findings i, j
+and m) and shows the fourth bullet to be wider than the README states (finding k).
+
+### The import that is already running
+
+Exercised on `tarifhub-4700` without a paid call and without touching the installation on 3300. The
+installation's import of July was started once more through the API (`POST /imports`, job
+`imp-20261206T194139Z-2d27cfc8`, 19:41:39 UTC) and the live test was started while that job was running:
+the test found no start button, awaited the running job with the long timeout (6 seconds here, because the
+stored tariff step, the comparison and every section reading are reused) and went on. The job reports
+`model_calls: 0` and added nothing to the store. The installation now holds two import jobs and one
+comparison (`ba88b315d10f…`), which both jobs report.
+
+### Live runs on the corrected check
+
+All against `tarifhub-4700` on 127.0.0.1:3301: the real Analyst API and the real originals. No test started
+an import, and no model was called.
+
+| Run (UTC) | What | Result |
+|---|---|---|
+| 19:29 | the journey on findings a to g as first corrected | 2 passed |
+| 19:41 | the journey started while the repeat import was running | 2 passed in 11.3 s; the running import awaited for 6 s |
+| 19:51 | the same check again, after the import | 2 passed in 4.6 s |
+| 20:35 | the journey with the four further rules | 2 passed in 4.2 s |
+| 20:52 | the journey on the tree committed as `27be2c3` | 2 passed in 4.4 s |
+
+The last run's readings on the real page, the same to the last digit as on the mocked console with the
+page rendered from the pinned PDF: the row 0.836, «16.6» 0.979, its characters 0.989, 0.956, 0.984 and
+0.980, ink added 0.13; with the marks shown «16.6» 0.922, «4700.00» 0.920, «Auftragstaxe» 0.978, each
+character 1.000 alike with 0.80 of its contrast and no pixel changed by more than 0.004, the top row
+1.000 and 0.003, «21.6» 1.000 and 0.003; the value's mark paints 29.6 grey levels and lies 0.02 points
+from where the original prints the value. The comparison on screen is `ba88b315d10f…`, the one the import
+reports, and the bytes behind the drawer's link hash to `ea19b151…8441` (1 836 367 bytes).
+
+### Checks on the corrected revision
+
+| Check | Result | Run on |
+|---|---|---|
+| Pilot suite (`tools/commentary_rag`, offline) | 1907 passed, 0 skipped, 0 failed, 0 errors; 58 of 58 test files collected (JUnit) | the pilot's files as committed in `27be2c3` (run at 20:40 UTC; they were last changed at 19:43 UTC) |
+| Ruff on `tools/commentary_rag` | clean | the same |
+| Console `npm run lint`, `npm run build`, `npm test` | lint clean, build green, 81 unit tests in 10 files and 11 browser tests passed; 22 browser tests skipped by name (the 21 controls that need the pinned PDF, and the screenshot capture for the documentation) | the tree committed as `27be2c3`, without the PDF, as CI runs it |
+| The controls with the pinned PDF | 23 passed in 2.0 minutes: the 22 controls of the visual check and the control of the reported comparison | the same tree |
+| Live test on 127.0.0.1:3301 | 2 passed in 4.4 s | the same tree |
+| `mkdocs build --strict`, `python3 tools/cas_check.py --ci` | both 0 | with this page |
+| Freeze line | no path under `versioning/` or `audit/`, no migration, no boundary test, no path under `services/` among the changed paths | `main` to `27be2c3`, and the uncommitted document paths |
+| Admission, manifests, holdout, split | untouched: no path under `data/manifests/` or `tools/commentary_rag/split/`, and not `holdout.py`, in the diff from `9097d8c` to `27be2c3` | the diff's path list |
+
+No `.env` file was read, the sealed holdout and the split's contents were not opened, no paid model was
+called, nothing was pushed, and the installation on 3300 was not touched.
+
+### The targeted recheck of `27be2c3`
+
+One recheck, as the decision allows, and no correction after it.
+
+| | |
+|---|---|
+| Tool | codex-cli 0.171.0, `codex review` as `.claude/agents/codex-reviewer.md` gives it, sandbox read-only, approval never, memories off |
+| Model and effort, as the run reported them | gpt-6.2-astra, reasoning effort ultra (as requested) |
+| Session | `01a24d22-c9d2-72d0-aae5-4c0e3f9e8c49` |
+| When | 2026-12-06 20:54:14 to 21:03:53 UTC, exit 0 |
+| Scope | the diff from `013910372db1c665b30fba358c8e7b45e01ddc66` to `27be2c3c3197e77c9cd0e29ccd813c10af094246` (this page's commit `9097d8c` lies between them), on two sanitized snapshots in a temporary comparison repository (snapshot commits `e40a76af…` and `c2db397f…`, 187 of 1038 and 189 of 1051 files); 13 changed paths, the 12 of `27be2c3` and the one line of arc42 chapter 7 that `9097d8c` changed. Targeted, not a review of the branch and not a release review. |
+| Left out of the snapshots | every `.env` file, this page and the other evidence pages with their pictures, ADR-030, `services/`, the BAG originals, the split's data files, evaluation cases and results, agents' notes. Of `tools/commentary_rag/` the top-level modules and tests are in, with `split/README.md`, `split/freeze_split.py` and `split/test_split_freeze.py`. |
+| Input boundary | the brief states what the change is meant to do, item by item, and holds no finding text and no verdict of an earlier review; the snapshots hold none either (searched before the run). The reviewer's 29 commands all ran inside the comparison repository: 28 succeeded and 1 exited with 1. None names an `.env` file or reads a path outside the repository, none reaches the network and none writes a file. 14 of them are scripts of its own, run in memory: 12 in Node on `original-page.ts` and the committed reference crop, 2 in Python on synthetic stand-ins for a Dockerfile and for manifests. `HEAD` and an empty status were the same before and after. |
+| Verdict | **none stated.** The output ends with its findings and lacks the verdict line the brief asked for, as the recheck of `0139103` did. With six P1 among them it does not clear the correction, and a review without a final verdict stays outstanding (`.claude/agents/codex-reviewer.md`). It was not run again and nothing was corrected after it: the decision allows one correction and one recheck. |
+
+The reviewer's summary, verbatim: «The published authentic 110-dpi measurements clear the thresholds, but the visual check also accepts a nearly invisible decimal point, an altered digit, and an extra digit painted by a mark. The image checker can miss real overwrites or reject correctly installed manifests, and the live journey can misclassify an import that finishes during navigation.»
+
+Its findings, verbatim (paths shortened; lettered h to v here, to tell them from the fourteen and the seven
+above; a link the reviewer set to a line of AGENTS.md is shown as it wrote it):
+
+- **h. [P1] Require visible ink in each character, not just correlation** (`apps/tarifguard/e2e-live/original-page.ts:517-524`). Pearson correlation preserves the shape of a glyph even when its contrast nearly vanishes. In a 726-pixel fixture sampled from the committed crop, reducing the decimal strip to grey levels 209 and 210 left its match at 0.885, above 0.8. `expectAuthenticRow` passed with the tint shown, although the point differed from the paper by only one grey level. Check the contrast of the glyph's ink against its surrounding paper, independently of the other digits.
+- **i. [P1] Check the opening that distinguishes a 6 from an 8** (`apps/tarifguard/e2e-live/original-page.ts:525-529`). The replacement-digit controls reject the donor font's entire `8`, but closing the upper loop of the existing `6` takes much less ink. In the calibrated crop fixture, darkening just column 5, row 2 of the first `6` strip from 192 to 105 closed the loop. The digit still scored 0.941 against the 0.92 threshold, and `added` stayed at 0.069 because the reference pixel was not blank. The complete check passed. A control that closes the opening without replacing the rest of the digit would exercise this case.
+- **j. [P1] Check for extra characters beside the value with marks shown** (`apps/tarifguard/e2e-live/original-page.ts:451-453`). `added` reads only `shot`, the screenshot with all marks hidden. Copying the last `6` one digit to its right in the marked screenshot made the displayed value read `16.66` while leaving all four strips unchanged. In the calibrated crop fixture the marked word still scored 0.992 and the full check passed. Check the adjacent space in the marked image too, accounting for the expected frame rather than exempting the whole area.
+- **k. [P1] Include the first ink row in the marked-glyph check** (`apps/tarifguard/e2e-live/original-page.ts:439-441`). `value_top` starts at the rounded word-box edge, but the first displayed row of digit ink is one row above it. A six-pixel dark bar across just that row of the `1` changes its top without touching `value_top` or any strip. In the calibrated tint-only fixture, even the marked-word score stayed at 0.992 and the check passed. The two-row bar control reaches the checked row and therefore misses this case. Compare the outer row against the expected painted frame instead of skipping it.
+- **l. [P1] Retain colour when checking what a mark paints** (`apps/tarifguard/e2e-live/original-page.ts:381-384`). `underMarks` compares luminance only. An opaque amber point, `rgb(255,198,0)`, has luminance 195.82; the console's tinted paper, `rgb(171,201,215)`, has luminance 195.63. A two-pixel-wide amber point on the baseline between `1` and `6` is visibly different in colour, but passed all three marked-strip tests in the crop fixture. Compare colour channels as well as luminance so an equal-brightness mark cannot add punctuation invisibly to the check.
+- **m. [P1] Detect added glyphs that do not cross the dark-pixel cutoff** (`apps/tarifguard/e2e-live/original-page.ts:447-453`). On the row's grey paper, a visible character need not contain a pixel darker than `MOST_ADDED`. A 2 × 2 point at grey 175 on paper at 210, between `1` and `6`, scored 0.241 and passed in the calibrated fixture. A light `6` after the value also passed: lighter pixels contribute no positive darkness at all. Check local changes in both directions and distinguish a group of added pixels from the soft edge of an existing glyph.
+- **n. [P2] Derive witnessed status from the page's first import response** (`apps/tarifguard/e2e-live/change-analyst-4700.live.spec.ts:112-113`). If `/imports/latest` says `running` before navigation but the job finishes before `ImportPanel`'s initial poll, the panel records the job as finished without calling `onImported`. The page correctly opens the newest comparison. `awaited` is nevertheless true, so the helper refuses to use the picker and fails whenever that import reported an older comparison. Use the status observed by the page, not the earlier preflight request, to choose the helper's mode.
+- **o. [P2] Recognize subdirectories installed by an earlier folder COPY** (`tools/commentary_rag/test_analyst_image.py:65-69`). After `COPY data /app/data`, `/app/data/manifests` is already a directory, but `made(place)` records only `/app/data` and its ancestors. A subsequent `COPY over/b.json /app/data/manifests` overwrites `/app/data/manifests/b.json` in Docker. In a synthetic reproduction, `copies` instead recorded a file at `/app/data/manifests` and `misplaced` returned `[]`. Resolve slashless destinations against the contents of prior folder copies; this can be tested with \[synthetic manifests\](AGENTS.md#L9).
+- **p. [P2] Invalidate pinned destinations overwritten by COPY --from** (`tools/commentary_rag/test_analyst_image.py:62-64`). A stage copy supplies no evidence that the source is the pinned context file, but it still writes to its destination. After a correct manifest copy, appending `COPY --from=build /tmp/other.json /app/data/manifests/b.json` left `misplaced` returning `[]` in a synthetic check. Record the destination as overwritten even when the source bytes cannot be verified. No held-out input is needed for the \[regression fixture\](AGENTS.md#L9).
+- **q. [P2] Apply dockerignore when resolving folder-copy overwrites** (`tools/commentary_rag/test_analyst_image.py:98-103`). If `over/b.json` exists in the checkout but is excluded by `.dockerignore`, `COPY over /app/data/manifests/` cannot overwrite the previously installed `b.json`. `held_at` nevertheless returns `over/b.json` because `exists` checks the checkout. The separate context check only examines pinned names, so the test reports a correctly installed manifest as missing. Resolve folder members against the filtered context; an ignored replacement and an admitted sibling suffice for a \[synthetic test\](AGENTS.md#L9).
+- **r. [P2] Use the lock module imported by the image as the root** (`tools/commentary_rag/test_analyst_image.py:115-119`). Copying `holdout.py` a second time to `/archive/tools/commentary_rag/holdout.py` makes `misplaced` report every manifest missing under `/archive`, even when `/app` is complete. Both the build-time import and the runtime `--app-dir` in `deploy/analyst/Dockerfile` use `/app/tools/commentary_rag`; neither reads the archive. Check the active module location rather than requiring manifests beside every copy. This false refusal reproduces with \[stand-in paths\](AGENTS.md#L9).
+- **s. [P2] Reject fractional displays outside the measured calibration** (`apps/tarifguard/e2e-live/original-page.ts:499-501`). A page 725.75 CSS pixels wide passes the size guard, and the complete crop check passed at that width. The device-pixel tolerance likewise accepts ratios such as 1.005. These displays are judged by the visual thresholds instead of receiving the promised size refusal. Check the actual CSS width and device pixel ratio with only floating-point error tolerance, not half a CSS pixel and one percent.
+- **t. [P2] Limit digit-control edits to the replacement character** (`apps/tarifguard/e2e/original-page-control.spec.ts:195-199`). `putImageData` writes the entire supersampled cell over the native 110-dpi page, not just the replaced character. The calibration table confirms that recomposition alone changes the unchanged first `6`'s score from 0.956 to 0.978. The positive control establishes that the recomposed cell passes, but the negative controls still do not test replacing one digit while preserving every other original pixel. Composite only the replacement rectangle onto the native page.
+- **u. [P2] Require the single-pixel control to fail on the residual check** (`apps/tarifguard/e2e/original-page-control.spec.ts:660-661`). The refusal regex matches all three `evenlyTinted` assertions. For example, the documented 2 × 2 white patch leaves the word at 0.901 but drops strip correlation to 0.92. If the intended one-pixel patch grows to that size, this control stays green even with `MOST_CHANGED` removed. Assert that `same` and `kept` pass and require the specific pixel-residual failure.
+- **v. [P3] Correct which checks reject the zero substitutions** (`apps/tarifguard/e2e-live/reference/README.md:155-157`). The table gives `added` scores of 0.67 for `10.6` and 0.96 for `16.0`, both above `MOST_ADDED` (0.25). The character strip is the first assertion to fail for those inputs, not the only check that distinguishes them. The distinction matters when using these measurements to decide which guards are necessary.
+
+**Assessment.** None of the fifteen was corrected, and none was reproduced in a browser: the table reads
+each against the code of `27be2c3`. I found no false alarm among them.
+
+| Finding | What kind | Read against the code |
+|---|---|---|
+| h (P1) | the check can pass a page it should refuse | holds by construction: a character's strip is scored by correlation alone, which does not change when the strip's contrast shrinks, and no contrast is asked of a strip (the comment at that place says so). The word's contrast hardly moves when one character fades. Not among the limits the README states. |
+| i (P1) | the check can pass a page it should refuse | holds, as a case of a stated limit («a digit altered in part was not tried»). The reviewer tried one: one pixel in the opening of the first «6», 0.941 against the 0.92 asked. That pixel is not blank in the reference, so the rule on added ink does not see it. |
+| j (P1) | the check can pass a page it should refuse, with the marks shown | holds by construction and is the limit the README states as «beside the value under the marks»: added ink is read in the screenshot without the marks only. The calibration tried a navy block there and I wrote it down as a limit. A mark in the shape of a digit makes the value read 16.66 as shown, which the acceptance does not allow. |
+| k (P1) | the check can pass a page it should refuse, with the marks shown | holds by construction: at this display the first row of the digits' ink (row 69 of the band) lies one row above the value's box, under the frame of the value's own mark. The strips begin at row 71, the top row that is compared is row 70, and the word's box begins at row 70 too: nothing compares row 69 with the marks shown. The README is wrong here: it says the word's fit tells on that row, and the line it gives as the example was painted one row lower. |
+| l (P1) | the check can pass a page it should refuse, with the marks shown | holds by construction: the screenshots are reduced to luminance (0.2126 R + 0.7152 G + 0.0722 B) before anything is compared, so a mark of the tinted paper's luminance in another hue changes nothing the check reads. The reviewer's amber computes to 195.8 against 195.6 for the tinted paper. Not among the stated limits (the README states a faint grey mark, not a coloured one). |
+| m (P1) | the check can pass a page it should refuse | holds by construction, in both parts. The first is a stated limit, wider than the README shows it (a point of one page-image pixel displayed at 0.17; the reviewer's point of 2 x 2 pixels reads 0.241 against the 0.25 asked). The second is not stated: only pixels darker than the paper count as added ink, so ink lighter than the row's grey paper is not seen at all. |
+| n (P2) | false failure in a race | plausible: `awaited` follows the request the test makes before it opens the page, not what the page saw. It needs an import that ends between that request and the page's first poll, on an installation whose newest comparison is not the one the import reports. It rests on `ImportPanel` not reporting a job it first sees finished, which I did not check. It cannot pass a wrong comparison. |
+| o (P2) | the static packaging check can pass an image it should refuse | holds by construction: `copies` records a copied folder and the folders above it, not the folders inside it, so a later file copied to `/app/data/manifests` without a slash is taken for a file of that name. The committed Dockerfile has no such line, and the image's own build step (`holdout.lock()`) still stops such a build. |
+| p (P2) | the static packaging check can pass an image it should refuse | holds by construction: `copies` skips every `COPY --from`, as its docstring says, and with it what such a line writes over. The same two remarks as for o. |
+| q (P2) | false refusal of the static packaging check | holds by construction: `held_at` asks the checkout whether a copied folder holds a file, not the build context that `.dockerignore` leaves. |
+| r (P2) | false refusal of the static packaging check | behaves as described, and was chosen: every place the image holds `holdout.py` at is taken for a root (the docstring says so). The reviewer's point is that only the module under `/app` is imported, so an image that also keeps a second copy of the module is refused although it would work. |
+| s (P2) | the size refusal is wider than what was measured | holds by construction: the guard accepts 726 CSS pixels give or take 0.5 and a device pixel ratio within 0.01 of 1, while the thresholds were measured at exactly 726.0 and 1 (the sweep steps by 2 pixels). The page of the real run is 726.0 wide. |
+| t (P2) | a control changes more than it names | holds, and the README says so: the digit controls write the whole recomposed cell, not the one character (the unchanged first «6» reads 0.978 where the authentic page reads 0.956). Each of the four still fails by the strip of the character that was replaced, and the control that composes the cell without another digit passes. A control that pastes only the character's rectangle would be the cleaner one. |
+| u (P2) | a control can pass for another reason than it names | holds by construction: the three assertions under the marks begin with the same words and the control's pattern matches that beginning, so it would also pass on the correlation or on the contrast. The control does not assert that those two hold. On `27be2c3` they do (0.97 and 0.98 alike, 0.80 of the contrast, calibration table), so today it fails on the third. |
+| v (P3) | a wrong sentence in the README | holds: for «10.6» and «16.0» the added ink reads 0.67 and 0.96, above 0.25, so the rule on added ink refuses them too. «Only the character's own strip tells» is true for «18.6» and «16.8» (0.22 and 0.15). |
+
+What this means for the seven findings of the first recheck. Each is answered as it was reported: the page or
+the input it names failed before `27be2c3` and passes now. The recheck raised nothing against the repairs of b
+(the value's own mark) and e (two records of one manifest; its own synthetic run shows the intended results).
+It found further cases beside the others: h to m beside a, s beside c, n beside d, o to r beside f and g.
+
+What it means for the acceptance. Findings h to m each describe a page on which a reader could not read «16.6»
+and which the check passes: the acceptance «refuses every such page, the marks included» is not met. Three
+rounds of review have each found new pages of this kind (three, then two, now six). My reading, not a
+measurement: a comparison by correlation within tolerances does not converge on that acceptance, because every
+tolerance that lets the authentic page pass also lets some altered page pass. None of the findings says that
+the page the real installation displayed is wrong: its scores, its screenshots and the hash stand.
+
 ## What was live and what was recorded
 
 | Live on 2026-12-06, real installation `tarifhub-4700` | Not live |
@@ -498,7 +723,55 @@ the two cases a and b.
 Nothing of the replay of 6 December is used, and nothing of the local revision 230c3da. The runs after the
 first one read the import stored at 17:27 UTC: they started no import and called no model.
 
+For the second correction one more import of July was started through the API on `tarifhub-4700` (19:41 UTC), to exercise the path of an import that is already running: it reused every stored result and called no model. The live runs of the second correction read the stored import, and its calibration tables are measured on the mocked console, as before.
+
 ## Open
+
+Blockers (open review findings, AGENTS.md: open P1 and P2 findings block a merge):
+
+- **The recheck of `27be2c3` stated no verdict and left fifteen findings, h to v above: six P1, eight P2, one
+  P3.** None is corrected. The independent review of the 4700.00 checks is outstanding for the second time.
+- **The acceptance is not met**: the visual check does not refuse every page on which a reader could not read
+  «16.6», with or without the marks (findings h to m). Four of the six lie inside limits the reference's README
+  itself states (i, j, k, m), which the acceptance does not allow. What comes next is Erhan's decision: one
+  more correction of the same kind, another method (an exact comparison with reference screenshots instead of
+  correlation within tolerances), or a narrower acceptance.
+- The reference's README at `27be2c3` is wrong in two places: on the row the frame of the value's own mark
+  lies on (finding k) and on what refuses «10.6» and «16.0» (finding v). Not corrected, for the same reason.
+- Findings a to g of the first recheck are answered as they were reported. The recheck found further cases
+  beside a, c, d, f and g (above), and those are open.
+- The review of `6603287` is **FAIL** and stays so for that revision.
+
+Not shown by this record:
+
+- None of the fifteen new findings was reproduced in a browser. The assessment reads them against the code.
+- The path «an import is already running when the test starts» was exercised with a repeat import of 6
+  seconds that reused every stored result. An import that runs its full 20 minutes while the test starts was
+  not.
+- Of the failure cases of findings 7 to 11 of the first review, a second comparison is now staged on the
+  mocked console (the control of finding d). A dropped row, a reversed card and a repinned amendment were not
+  staged.
+- The outline of the mark (`6603287`) applies to every mark of the viewer; it was looked at on page 25 only.
+- One position, one page, one browser and one display size (any other is refused). The reason statuses of the
+  local model are not judged here.
+
+State of the work:
+
+- Everything is local on the branch `t4700-real-journey`: seven commits on the base (`27be2c3` the last), this
+  page's update after them, and two tags: `change-analyst-4700-real-2026-12-06` on `0139103` and
+  `change-analyst-4700-second-fix-2026-12-06-not-reviewed` on `27be2c3`. Both say that the revision is not reviewed.
+  Nothing was pushed, PR #87 is unchanged and stays a draft. Landing needs its own release review of the whole
+  stack and CI on the pushed revision.
+- The live test is not part of CI. CI runs the pilot suite and the two controls that need no original (the
+  white page image and the reported comparison); the other 21 controls need the amendment PDF.
+- The analyst image of `tarifhub-4700` was built from `39b908a` and holds `liteparse_ocr.py` as it was
+  before `0139103`. Nothing there runs that module; a rebuild would bring the image in line.
+- `tarifhub-4700` is still running on 127.0.0.1:3301 (Phoenix on 6007) with its own volumes. It now holds two
+  import jobs and one comparison. Removing it is Erhan's call. The installation on 3300 was not touched.
+
+### As this page stood before the second correction
+
+Kept as written with `9097d8c`. The list above supersedes it where the two differ.
 
 Blockers (open review findings, AGENTS.md: open P1 and P2 findings block a merge):
 
