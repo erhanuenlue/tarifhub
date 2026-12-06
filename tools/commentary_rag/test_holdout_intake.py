@@ -878,11 +878,20 @@ def test_every_committed_commentary_title_reads_as_its_recorded_dates_never_as_p
 
 
 @pytest.mark.parametrize("name", ["bag-al.json", "bag-al-start.json"])
-def test_the_committed_2026_commentaries_wait_for_a_verified_intake_record(name):
+def test_the_committed_2026_commentaries_are_admitted_by_a_verified_intake_record(name):
     # committed metadata only: the manifest's entries, the committed split and pinned
-    # metadata; no document is opened. No intake record vouches for the 2026 commentaries yet,
-    # so their editions stay unavailable until one is committed and pinned (split/README.md).
+    # metadata; no document is opened. Each 2026 commentary has a verified intake record
+    # (data/manifests/bag-al-commentaries-2026.json, pinned by the lock) that states the date
+    # the manifest lists it under, so none is withheld and every edition is served
+    # (split/README.md, "Readiness of the real documents").
     approved = holdout.approve(holdout.REPO / "data" / "manifests" / name)
-    days = [e.effective_date.isoformat() for e in approved.manifest.editions]
-    assert days and all(approved.lock.reason(day) is not None for day in days)
-    assert all("intake" in (approved.lock.why(day) or "") for day in days)
+    listed = [
+        (e.effective_date.isoformat(), d.sha256)
+        for e in approved.manifest.editions
+        for d in e.documents
+        if d.kind == "commentary_pdf"
+    ]
+    assert listed and approved.lock.withheld == frozenset()
+    assert [approved.lock.effective(sha) for _, sha in listed] == [(day,) for day, _ in listed]
+    assert [approved.lock.reason(day) for day, _ in listed] == [None] * len(listed)
+    assert [approved.lock.why_document(sha) for _, sha in listed] == [None] * len(listed)
