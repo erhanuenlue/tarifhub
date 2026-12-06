@@ -541,27 +541,36 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
             "source_id": None,
         }, content
     manifests = args.manifest or sorted((REPO / "data" / "manifests").glob("*.json"))
-    found = [
-        doc
-        for manifest in manifests
-        for doc in _manifest_documents(manifest)
-        if (
-            args.edition in doc["editions"]
-            if args.edition is not None
-            else doc["source_id"] == args.source_id
-        )
-    ]
+    chosen = (
+        f"edition {args.edition}"
+        if args.edition is not None
+        else f"source ID {args.source_id}"
+    )
+    found = []
+    for manifest in manifests:
+        matching = [
+            doc
+            for doc in _manifest_documents(manifest)
+            if (
+                args.edition in doc["editions"]
+                if args.edition is not None
+                else doc["source_id"] == args.source_id
+            )
+        ]
+        # Two records of one manifest for the edition, or under the source ID, are that
+        # manifest's own ambiguity, whatever file they name: refused, in the words used before
+        # manifests were read together, before records of different manifests are compared.
+        if len(matching) > 1:
+            raise Refused(
+                f"{chosen}: {len(matching)} commentary PDFs in {manifest.name}, expected one"
+            )
+        found += matching
     # One PDF that several manifests name (a product manifest lists an edition's commentary, and
     # its intake record names the same file for the same date) is one commentary: the same path
     # pinned by the same SHA-256. Another path or another SHA-256 is another PDF.
     pdfs = {(doc["path"], doc["sha256"]) for doc in found}
     if len(pdfs) != 1:
         names = ", ".join(manifest.name for manifest in manifests)
-        chosen = (
-            f"edition {args.edition}"
-            if args.edition is not None
-            else f"source ID {args.source_id}"
-        )
         raise Refused(
             f"{chosen}: {len(pdfs)} commentary PDFs in {names}, expected one"
         )

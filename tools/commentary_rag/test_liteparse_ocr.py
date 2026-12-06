@@ -675,6 +675,49 @@ def test_two_pdfs_for_one_edition_are_still_refused(
     assert lib.built == []
 
 
+@pytest.mark.parametrize("by", ["edition", "source ID"])
+def test_two_records_of_one_manifest_are_refused_even_for_the_same_pdf(
+    lib, tmp_path, capsys, by
+) -> None:
+    # one PDF named twice is one commentary only across manifests (a product manifest and the
+    # intake record); two records of ONE manifest for the same edition, or under the same source
+    # ID, are that manifest's own ambiguity, whatever file they name
+    root, _ = edition_tree(tmp_path, "editions", sha(PDF))
+    names = ("commentary-a", "commentary-b") if by == "edition" else ("commentary-a",) * 2
+    records = [
+        {
+            "source_id": name,
+            "path": "data/raw/commentary.pdf",
+            "sha256": sha(PDF),
+            "effective_dates": [EDITION],
+        }
+        for name in names
+    ]
+    manifest = tmp_path / "twice.json"
+    manifest.write_text(
+        json.dumps({"kind": "commentary_sources", "sources": records}), encoding="utf-8"
+    )
+    lib.models.installed = [package(tmp_path)]
+    chosen = ["--edition", EDITION] if by == "edition" else ["--source-id", "commentary-a"]
+    assert (
+        run(
+            "parse",
+            *chosen,
+            "--manifest",
+            str(manifest),
+            "--root",
+            str(root),
+            "--pages",
+            "3",
+            "--ocr-backend",
+            NANO,
+        )
+        == 1
+    )
+    assert "2 commentary PDFs in twice.json, expected one" in capsys.readouterr().err
+    assert lib.built == []
+
+
 def test_the_model_identity_is_hashed_from_the_package_the_library_resolved(
     lib, tmp_path, capsys
 ) -> None:

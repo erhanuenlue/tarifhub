@@ -5,6 +5,7 @@ import path from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { AMENDMENT_SHA256, expectAuthenticRow, followLocalOriginal, readDisplayedPage } from "./original-page";
+import { expectComparisonOf } from "./reported-comparison";
 
 /**
  * The 4700.00 journey on a REAL installation (the standalone Compose stack: the real API, the real
@@ -17,8 +18,8 @@ import { AMENDMENT_SHA256, expectAuthenticRow, followLocalOriginal, readDisplaye
  * hand from the originals on 2026-12-01 (probe P02), page 25 of 210 from the amendment itself, the
  * picture of the page from a crop of the hash-verified file (reference/, original-page.ts) and the
  * SHA-256 from data/manifests/bag-al.json. The import takes about 20 minutes on the CPU of a
- * Docker VM. The visual check's negative control runs without a live stack
- * (e2e/original-page-control.spec.ts).
+ * Docker VM. The visual check's controls and the control of which comparison the page opens run
+ * without a live stack (e2e/original-page-control.spec.ts, e2e/reported-comparison-control.spec.ts).
  *
  * A second test keeps 6107.35 as a control of the same import (Erhan, 2026-12-06): where the
  * import shows the position, its reason stays «zu prüfen» and the brief shows the sentence of
@@ -59,14 +60,6 @@ function pinnedAmendment(): string {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
   const edition = manifest.editions.find((e: { effective_date: string }) => e.effective_date === "2026-07-01");
   return edition.documents.find((d: { kind: string }) => d.kind === "amendment_pdf").sha256;
-}
-
-/** The comparison on screen is the one the import reports: an installation may hold others. */
-async function expectComparisonOf(page: Page, job: { report?: { comparison_key?: unknown } }): Promise<string> {
-  const key = String(job.report?.comparison_key);
-  expect(key, "the import reports no comparison").toMatch(/^[0-9a-f]{64}$/);
-  await expect(page.getByTestId("comparison").locator(`[title="${key}"]`)).toBeVisible();
-  return key;
 }
 
 async function save(page: Page, name: string, body?: Buffer): Promise<void> {
@@ -116,7 +109,8 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
   const job = await latestImport(page);
   expect(job.job_id).toMatch(/^imp-\d{8}T\d{6}Z-[0-9a-f]{8}$/);
   expect(job.edition).toBe("2026-07-01");
-  const comparisonKey = await expectComparisonOf(page, job);
+  // the page saw the import finish where this test awaited it; else it was opened afterwards
+  const comparisonKey = await expectComparisonOf(page, job, awaited);
   await save(page, "4700-02-import-fertig.png");
 
   // Search 4700.00 and open «Auftragstaxe».
@@ -184,7 +178,7 @@ test("control: 6107.35, where the import shows it, stays «zu prüfen» with the
   // the page: a position the comparison holds must have its row, and only one it does not hold
   // leaves this control without a subject (skipped, by name).
   const job = await latestImport(page);
-  const key = await expectComparisonOf(page, job);
+  const key = await expectComparisonOf(page, job, false); // a page opened after the import
   const stored = await (await page.request.get("/api/analyst/comparisons/" + key)).json();
   const codes = (stored.positions as { code: string }[]).map((p) => p.code);
   // the list is read as it is meant: it holds the journey's own position (else nothing is skipped)

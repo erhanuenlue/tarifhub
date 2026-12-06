@@ -166,7 +166,8 @@ rating tallies, the search-measure counts and the case-level results stay local.
   one manifest-verified commentary chosen by its edition or, where two share a date, by
   `--source-id` (a file inside `--root`, reached without a link; one PDF that several manifests
   name by the same path and SHA-256, as a product manifest and the commentary's intake record
-  do, is one commentary), with LiteParse and
+  do, is one commentary, while two records of one manifest for the edition or under the source
+  ID are refused whatever they name), with LiteParse and
   an explicitly chosen backend (`--ocr-backend ocria-nano` for OCRia-nano-1, or `none` for the
   native text with OCR off), and prints its report to stdout only, as ASCII-only JSON bytes that
   read as UTF-8 whatever encoding stdout is set to: each text item and block (table cells, code
