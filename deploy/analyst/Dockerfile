@@ -48,6 +48,12 @@ COPY data/manifests/bag-al.json data/manifests/bag-al-start.json \
     data/manifests/bag-al-commentaries-2021-2023.json data/manifests/bag-al-2024-2025.json \
     /app/data/manifests/
 
+# The lock reads the split, its freeze record and every manifest holdout.py pins, and fails closed
+# without one. The build stops here when one of them is missing from the image or is not the bytes
+# pinned (the check prints nothing of them); tools/commentary_rag/test_analyst_image.py checks the
+# COPY above and the build context against the pins without building.
+RUN python -c "import sys; sys.path.insert(0, '/app/tools/commentary_rag'); import holdout; holdout.lock()"
+
 RUN useradd --create-home --uid 1001 appuser \
     && mkdir -p /data /app/data/raw /run/analyst \
     && chown -R 1001 /data /app/data/raw /run/analyst
