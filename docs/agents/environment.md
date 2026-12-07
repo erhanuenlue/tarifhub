@@ -30,3 +30,22 @@ Env-only config. Core set below; the full per-service inventory with defaults is
 - `TARIFIQ_OFFLINE`: default true (bundled frozen tables, hermetic tests); truthy values are 1/true/yes/on. Set `0` plus a reachable `SERVING_BASE_URL` to read live frozen records.
 
 All `.env*` files at any depth (including `.env.example`) are read- and edit-denied in `.claude/settings.json`: `Read(...)` and `Edit(...)` rules, and Claude Code applies `Edit` rules to every file-writing tool (a `Write(...)` path rule would never match). The rule binds every harness: no AI reads or writes a `.env*` file. When a `.env*` change is needed, hand Erhan the exact command to run himself; when he asks, AI may stage and commit the result. For live runs load secrets with `uv run --env-file ../../.env ...` from the service dir; assert presence only, never print key material.
+
+## Change Analyst variables
+
+Names only, added with the Change Analyst on 2026-12-07. Default and meaning are where each name is read; the commands
+are in `change-analyst.md`.
+
+- API, store and provisioning (`tools/commentary_rag/analyst_api.py`, `analyst_store.py`, `analyst_provision.py`):
+  `TARIFHUB_ANALYST_MANIFEST`, `TARIFHUB_ANALYST_START_MANIFEST`, `TARIFHUB_ANALYST_CACHE`, `TARIFHUB_ANALYST_RUNS`,
+  `TARIFHUB_ANALYST_BOOKS`, `TARIFHUB_ANALYST_STORE_URL`, `TARIFHUB_ANALYST_PG_HOST`, `TARIFHUB_ANALYST_PG_USER`,
+  `TARIFHUB_ANALYST_PG_DB`, `TARIFHUB_ANALYST_PG_PASSWORD_FILE`, `TARIFHUB_ANALYST_PROVIDER`,
+  `TARIFHUB_ANALYST_LOCAL_MODEL`, `TARIFHUB_ANALYST_OLLAMA`, `TARIFHUB_ANALYST_NUM_CTX`, `TARIFHUB_ANALYST_LIMIT_USD`,
+  `TARIFHUB_ANALYST_SCHEMA_HINT`, `TARIFHUB_ANALYST_PROVISION_RECORD`.
+- Console (`apps/tarifguard/lib/analyst.ts`, `apps/tarifguard/app/api/analyst/[...path]/route.ts`): `ANALYST_BASE_URL`,
+  `CONSOLE_ALLOWED_HOSTS`.
+- Standalone Compose (`deploy/docker-compose.analyst.yml`): `ANALYST_OFFLINE`, `ANALYST_CONSOLE_PORT`,
+  `ANALYST_PHOENIX_PORT`.
+- Tests only: `PLAYWRIGHT_MOCK_ANALYST_PORT` (`apps/tarifguard/playwright.config.ts`), the `ANALYST_E2E_*` names
+  (`apps/tarifguard/playwright.analyst.config.ts` and `apps/tarifguard/e2e-live/`) and the `HOLDOUT_TEST_*` names
+  (`tools/commentary_rag/conftest.py`).

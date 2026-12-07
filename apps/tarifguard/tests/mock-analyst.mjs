@@ -13,13 +13,15 @@ const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json",
 // The edition import (ADR-035): a job, a comparison and four position briefs (4700.00, 1368.00,
 // 6107.35, 1474.10) from a real import of July 2026, replayed through the current code (the
 // fixture's _provenance). The mock starts with January only; POST /imports runs a job that answers
-// "running" once and is done on the next poll.
+// "running" once and is done on the next poll. As on the real API (analyst_store.start_job) one
+// import runs at a time: a POST while one runs is refused (409), and GET /imports lists every job,
+// newest first.
 const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.json", import.meta.url), "utf8"));
 // A synthetic answer for 4700.00 in the comparison: hand-written claims with effective dates, no
 // model call, whose verification is the service's own check (tools/commentary_rag/
 // test_answer_check.py builds this file with product_evidence.verify and fails when it differs).
 const DATES = JSON.parse(readFileSync(new URL("./fixtures/analyst-dates.json", import.meta.url), "utf8"));
-const state = { imports: 0, polls: 0 };
+const state = { imports: 0, polls: 0, made: [], at: 0 };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
 // comparison is listed as built by an earlier one (current: false); every later job changes nothing.
@@ -31,12 +33,41 @@ const NEW_VIEW = {
   positions: IMPORT.view.positions.filter((p) => p.code !== "1474.10"),
 };
 const rebuilt = () => state.imports > 2 || (state.imports === 2 && state.polls > 1);
-const job = (kind) => {
-  const base = kind === "done" ? IMPORT.job_done : IMPORT.job_running;
-  if (state.imports < 2) return base;
-  const report = kind === "done" ? { ...base.report, comparison_key: NEW_KEY } : base.report;
-  return { ...base, job_id: base.job_id + "-" + state.imports, report };
+// The latest import runs until it has been asked for twice: the second answer says "done".
+const running = () => state.imports > 0 && state.polls < 2;
+// A job is one record from its start to its end, as on the real API. Its ID and its creation
+// time are made once, when its POST is accepted (analyst_store.start_job: the ID carries that
+// time), and its report names it (edition_import.public_job). Its end is written once too: here
+// when it is first reported done, since nothing runs in this mock. The fixture's two states are
+// of two recorded jobs: each answer takes its steps and counts from one of them and its ID and
+// times from the job it is of.
+const time = (at) => at.toISOString().replace("Z", "000+00:00"); // as the API writes a time
+// The mock's clock never goes back, although the machine's may. So an import started later is
+// never older than one started before it, and listing the one started last first is the order
+// of the store (created_at DESC, job_id DESC: between equal times the counter in the ID decides).
+const now = () => new Date((state.at = Math.max(state.at, Date.now())));
+function accept() {
+  const at = now();
+  state.imports += 1;
+  state.polls = 0;
+  const job_id = "imp-" + at.toISOString().replace(/[-:]|\.\d+/g, "") + "-" + String(state.imports).padStart(8, "0");
+  state.made.push({ job_id, created_at: time(at), finished_at: null });
+}
+// The n-th job:
+const jobAt = (n, kind) => {
+  const { job_id, created_at, finished_at } = state.made[n - 1];
+  if (kind !== "done") return { ...IMPORT.job_running, job_id, created_at };
+  const report = { ...IMPORT.job_done.report, job_id, ...(n < 2 ? {} : { comparison_key: NEW_KEY }) };
+  return { ...IMPORT.job_done, job_id, created_at, finished_at, report };
 };
+const job = (kind) => jobAt(state.imports, kind);
+// A comparison names the import that stored it, as in the real store (analyst_store.
+// save_comparison, which also writes the time of that moment). Here its time is that import's
+// creation time. The first import builds the first comparison and the second the new one. Every
+// later import finds the new one stored and builds none, so it stays the second import's.
+const built = (comparison, n) => ({ ...comparison, job_id: state.made[n - 1].job_id, created_at: state.made[n - 1].created_at });
+const FIRST = () => built(IMPORT.view.comparison, 1);
+const NEW = () => built(NEW_VIEW.comparison, 2);
 
 // Sources whose local bytes no longer match the manifest: a made-up hash, and the January list
 // PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
@@ -73,29 +104,45 @@ createServer((req, res) => {
     return;
   }
   if (req.method === "POST" && url.pathname === "/api/v1/imports") {
-    state.imports += 1;
-    state.polls = 0;
+    if (running()) return problem(res, 409, "Import läuft bereits", "import " + job("running").job_id + " is still running");
+    accept();
     return send(res, 202, job("running"));
+  }
+  // Not a call of the real API, and one the console does not forward: the mock forgets its
+  // imports, for a control that needs an installation on which none has run.
+  if (req.method === "DELETE" && url.pathname === "/api/v1/imports") {
+    state.imports = 0;
+    state.polls = 0;
+    state.made.length = 0;
+    return send(res, 204, "");
   }
   const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
   if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true });
   if (parts[0] === "editions") return send(res, 200, state.imports ? IMPORT.editions_after : IMPORT.editions_before);
+  if (parts[0] === "imports" && parts.length === 1) {
+    // every job, newest first; listing asks for no job, so it moves none on
+    const jobs = [];
+    for (let n = state.imports; n >= 1; n--) jobs.push(jobAt(n, n === state.imports && running() ? "running" : "done"));
+    return send(res, 200, jobs);
+  }
   if (parts[0] === "imports" && parts[1] === "latest") {
     if (!state.imports) return problem(res, 404, "Kein Import", "no import has been started");
     state.polls += 1;
+    if (state.polls === 2) state.made[state.imports - 1].finished_at = time(now());
     return send(res, 200, job(state.polls > 1 ? "done" : "running"));
   }
   if (parts[0] === "comparisons") {
     if (parts.length === 1) {
       if (!state.imports) return send(res, 200, []);
-      if (!rebuilt()) return send(res, 200, [IMPORT.view.comparison]);
-      return send(res, 200, [NEW_VIEW.comparison, { ...IMPORT.view.comparison, current: false }]);
+      if (!rebuilt()) return send(res, 200, [FIRST()]);
+      return send(res, 200, [NEW(), { ...FIRST(), current: false }]);
     }
     const isNew = rebuilt() && parts[1] === NEW_KEY;
-    if (parts[1] !== KEY && !isNew) return problem(res, 404, "Vergleich unbekannt", parts[1]);
+    // no import, no comparison: what the list does not hold is not known by its key either
+    if (!state.imports || (parts[1] !== KEY && !isNew)) return problem(res, 404, "Vergleich unbekannt", parts[1]);
     if (parts.length === 2) {
-      if (isNew) return send(res, 200, NEW_VIEW);
-      return send(res, 200, rebuilt() ? { ...IMPORT.view, comparison: { ...IMPORT.view.comparison, current: false } } : IMPORT.view);
+      if (isNew) return send(res, 200, { ...NEW_VIEW, comparison: NEW() });
+      return send(res, 200, { ...IMPORT.view, comparison: rebuilt() ? { ...FIRST(), current: false } : FIRST() });
     }
     const found = IMPORT.positions[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {

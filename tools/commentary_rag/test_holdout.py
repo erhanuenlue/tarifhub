@@ -1332,15 +1332,16 @@ def test_an_import_job_of_a_locked_edition_is_not_served(mixed):
 # --------------------------------------------------------------------------- #
 
 
-def test_the_january_to_july_2026_manifests_wait_for_their_intake_records():
+def test_the_january_to_july_2026_manifests_are_admitted_by_their_intake_records():
     # a guard: the repository's lock against the manifests the installation serves, read from
-    # their entries alone (no document is opened). Round 6: no verified intake record vouches
-    # for their commentaries yet, so provisioning imports none of their editions (split/README.md
-    # says what admits them); flip this guard when the records are committed and pinned
+    # their entries alone (no document is opened). Since 2026-12-06 a verified intake record
+    # vouches for each of their commentaries (data/manifests/bag-al-commentaries-2026.json,
+    # pinned by the lock; split/README.md), so provisioning imports every edition they list
     folder = Path(analyst_provision.__file__).resolve().parents[2] / "data" / "manifests"
-    for name in ("bag-al.json", "bag-al-start.json"):
-        with pytest.raises(analyst_provision.ProvisionError, match="locks every edition"):
-            analyst_provision._import_editions(folder / name, None)
+    listed = {"bag-al.json": ["2026-01-01", "2026-07-01"], "bag-al-start.json": ["2026-01-01"]}
+    for name, days in listed.items():
+        editions = analyst_provision._import_editions(folder / name, None)
+        assert [day.isoformat() for day in editions] == days
 
 
 @pytest.mark.parametrize("where", SHARED_AT)

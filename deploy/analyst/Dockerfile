@@ -40,13 +40,21 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
 
 # The pilot's modules and public records (results/, split/split.json and split/freeze.json, whose
 # pin holdout.py checks before it reads the split), the manifest the installation serves and its
-# start manifest (the first edition only: the later one is imported from the browser), and the two
-# commentary manifests whose document hashes and effective dates holdout.py pins for the lock (it
-# fails closed without them).
+# start manifest (the first edition only: the later one is imported from the browser), and the
+# three manifests holdout.py pins for the lock (it fails closed without them): the two whose
+# document hashes and effective dates it locks by, and the verified intake records of the two 2026
+# commentaries, without which it withholds both and provisions nothing.
 COPY tools/commentary_rag /app/tools/commentary_rag
 COPY data/manifests/bag-al.json data/manifests/bag-al-start.json \
     data/manifests/bag-al-commentaries-2021-2023.json data/manifests/bag-al-2024-2025.json \
+    data/manifests/bag-al-commentaries-2026.json \
     /app/data/manifests/
+
+# The lock reads the split, its freeze record and every manifest holdout.py pins, and fails closed
+# without one. The build stops here when one of them is missing from the image or is not the bytes
+# pinned (the check prints nothing of them); tools/commentary_rag/test_analyst_image.py checks the
+# COPY above and the build context against the pins without building.
+RUN python -c "import sys; sys.path.insert(0, '/app/tools/commentary_rag'); import holdout; holdout.lock()"
 
 RUN useradd --create-home --uid 1001 appuser \
     && mkdir -p /data /app/data/raw /run/analyst \

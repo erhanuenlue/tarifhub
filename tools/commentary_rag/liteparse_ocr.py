@@ -541,27 +541,42 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
             "source_id": None,
         }, content
     manifests = args.manifest or sorted((REPO / "data" / "manifests").glob("*.json"))
-    found = [
-        doc
-        for manifest in manifests
-        for doc in _manifest_documents(manifest)
-        if (
-            args.edition in doc["editions"]
-            if args.edition is not None
-            else doc["source_id"] == args.source_id
-        )
-    ]
-    if len(found) != 1:
+    chosen = (
+        f"edition {args.edition}"
+        if args.edition is not None
+        else f"source ID {args.source_id}"
+    )
+    found = []
+    for manifest in manifests:
+        matching = [
+            doc
+            for doc in _manifest_documents(manifest)
+            if (
+                args.edition in doc["editions"]
+                if args.edition is not None
+                else doc["source_id"] == args.source_id
+            )
+        ]
+        # Two records of one manifest for the edition, or under the source ID, are that
+        # manifest's own ambiguity, whatever file they name: refused, in the words used before
+        # manifests were read together, before records of different manifests are compared.
+        if len(matching) > 1:
+            raise Refused(
+                f"{chosen}: {len(matching)} commentary PDFs in {manifest.name}, expected one"
+            )
+        found += matching
+    # One PDF that several manifests name (a product manifest lists an edition's commentary, and
+    # its intake record names the same file for the same date) is one commentary: the same path
+    # pinned by the same SHA-256. Another path or another SHA-256 is another PDF.
+    pdfs = {(doc["path"], doc["sha256"]) for doc in found}
+    if len(pdfs) != 1:
         names = ", ".join(manifest.name for manifest in manifests)
-        chosen = (
-            f"edition {args.edition}"
-            if args.edition is not None
-            else f"source ID {args.source_id}"
-        )
         raise Refused(
-            f"{chosen}: {len(found)} commentary PDFs in {names}, expected one"
+            f"{chosen}: {len(pdfs)} commentary PDFs in {names}, expected one"
         )
-    entry = found[0]
+    # its source ID is the one the manifests give it: none where none does or where they differ
+    ids = {doc["source_id"] for doc in found} - {None}
+    entry = {**found[0], "source_id": ids.pop() if len(ids) == 1 else None}
     _, content = _read_under(args.root, entry["path"])
     digest = _sha256(content)
     if digest != entry["sha256"]:

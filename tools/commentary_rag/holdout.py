@@ -68,14 +68,19 @@ SEALED_FROM = "2027-01-01"  # the reserved slot sealed-2027
 # The committed manifests that list the documents of the split's editions (repository-relative),
 # each with the SHA-256 of its bytes: the lock takes every document's SHA-256 and effective dates
 # from them, never from a document. The split's freeze record pins no document hash, so these pins
-# are the lock's own; a change to either manifest needs its new pin here (until then the lock
-# refuses, and the API answers 503).
+# are the lock's own; a change to a pinned manifest needs its new pin here (until then the lock
+# refuses, and the API answers 503). The third holds the verified intake records of the two 2026
+# commentaries the product manifests list (split/README.md, "Readiness of the real documents"):
+# their families are excluded, not test, so the records admit them and lock nothing.
 DOCUMENTS = {
     "data/manifests/bag-al-commentaries-2021-2023.json": (
         "020096101698838cf26eddb0c65bd3d21d28abbb00aa4c5f27c6e9a63d99974f"
     ),
     "data/manifests/bag-al-2024-2025.json": (
         "134bdb61e5f845f067930f98840e64d01ff20c4d5f1ea7aa59606501a56a86ab"
+    ),
+    "data/manifests/bag-al-commentaries-2026.json": (
+        "5256f148423f9a7761d24bcd1c4d2251daf14c7318b6de920f9dfc60f6ec4342"
     ),
 }
 _DATED = re.compile(r"\d{4}-\d{2}-\d{2}")  # a key's edition part starts with its ISO date

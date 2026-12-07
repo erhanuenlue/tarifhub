@@ -174,11 +174,16 @@ function Page({
             alt={"Seite " + page + " des Originals"}
             className="block w-full"
           />
+          {/* A mark is the box of a word on the page. Its frame is an outline, drawn around the box:
+              a border would lie inside it, on the first and last characters and the top of the digits.
+              The corners are square: a browser smooths a rounded corner differently when it repaints
+              the page than when it first paints it, and the marks have to be drawn the same every time
+              (e2e-live/original-page.ts compares the row with reference screenshots, pixel for pixel). */}
           {view.boxes.map((box, i) => (
             <span
               key={i}
               data-testid="viewer-mark"
-              className="pointer-events-none absolute rounded-sm border-2 border-sky bg-sky/20"
+              className="pointer-events-none absolute bg-sky/20 outline outline-2 outline-sky"
               style={{
                 left: box.x0 * 100 + "%",
                 top: box.y0 * 100 + "%",
