@@ -119,7 +119,8 @@ and Z4 runners, training_inventory) read test material by design and do not use 
   only.
 - Intake records (since Round 6, 2026-12-05): a commentary, an edition's or a supporting one, is admitted
   only on a verified intake record, an entry of a `commentary_sources` manifest whose bytes
-  `holdout.DOCUMENTS` pins (today `data/manifests/bag-al-commentaries-2021-2023.json`) naming its SHA-256
+  `holdout.DOCUMENTS` pins (today `data/manifests/bag-al-commentaries-2021-2023.json` and, since
+  2026-12-06, `data/manifests/bag-al-commentaries-2026.json`) naming its SHA-256
   with every effective date it applies from. Since Round 7 a record counts only when its own `title` states
   exactly its `effective_dates` (read as below): a record whose title states another date, one that cannot
   be read, none, or that has no title, admits nothing (its dates still lock, above), and a pinned date that
@@ -133,14 +134,22 @@ and Z4 runners, training_inventory) read test material by design and do not use 
   request (503). The decision is made from the approved snapshot's entries and the pinned records alone and
   reaches provisioning, the import's child process, the original-file endpoint, the product index, the
   corpus, the brief and the replay of stored output.
-- Readiness of the real documents: no verified intake record exists yet for the two 2026 commentaries the
-  product manifests list (`bag-al.json`, `bag-al-start.json`). Both their editions are therefore locked,
-  and provisioning stops before it fetches or reads anything ("the frozen holdout locks every edition it
-  lists"), so the standalone installation does not start. To admit a commentary, a curator records its BAG
-  publication (SHA-256, every effective date, title and source URL) in a `commentary_sources` manifest that
-  is committed and pinned in `holdout.DOCUMENTS` by its SHA-256 through a reviewed change. Nothing in the
-  product creates or edits a record, and no record was derived from the real PDFs. The Round 6 tests verify
-  the rule with synthetic documents and records only.
+- Readiness of the real documents: since 2026-12-06 the two 2026 commentaries the product manifests list
+  (`bag-al.json`, `bag-al-start.json`) each have a verified intake record, in
+  `data/manifests/bag-al-commentaries-2026.json`, pinned in `holdout.DOCUMENTS` by its SHA-256. A record
+  states the SHA-256 of the BAG's file, its one effective date (1 January 2026, 1 July 2026), its title,
+  which names exactly that date, and its source URL. Erhan approved both as curator on 2026-12-06. The
+  SHA-256 of each downloaded file was recomputed for its record; title, date and URL are those `bag-al.json`
+  has listed since the manifest was made, and no text of either PDF was read to make a record. Both
+  families are `excluded` (rule 2), not `test`, and both dates lie before the sealed slot, so the records
+  admit the two commentaries and lock nothing: both editions are served, provisioning imports the edition
+  of 1 January 2026 and the page imports that of 1 July 2026. Until 2026-12-06 no record existed, both
+  editions were locked and provisioning stopped before it fetched or read anything ("the frozen holdout
+  locks every edition it lists"). To admit another commentary, a curator records its BAG publication
+  (SHA-256, every effective date, title and source URL) in a `commentary_sources` manifest that is
+  committed and pinned in `holdout.DOCUMENTS` by its SHA-256 through a reviewed change. Nothing in the
+  product creates or edits a record. The Round 6 tests verify the rule with synthetic documents and
+  records only; two guards read the committed records' metadata against the product manifests.
 - Effective dates: a commentary title's effective dates are every date it names, written ("1. Juli 2026")
   or numeric ("01.07.2026"), except the decision date ("vom <Datum> per"), the dates inside its
   publication reference in the forms the committed titles write it ("(AS 2026 336 vom 24. Juni 2026)",
