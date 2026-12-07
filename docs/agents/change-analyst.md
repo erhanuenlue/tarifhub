@@ -15,8 +15,8 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 uvx ruff check --config services/ingestion/pyproject.toml tools/commentary_rag
 ```
 
-- The suite needs `--extra trace` on top of the two extras that Commands in AGENTS.md names: `test_analyst_api.py`
-  imports OpenTelemetry, which only that extra installs.
+- The suite needs `--extra trace` beside `--extra ai` and `--extra dev` (Commands in AGENTS.md names all three):
+  `test_analyst_api.py` imports OpenTelemetry, which only that extra installs.
 - The run stops before the first test when the `anthropic` client, `pytest-socket` or poppler's `pdftotext` is missing.
   Each test runs with Python sockets blocked (Unix sockets excepted).
 - CI (job `commentary-rag`) fails on any skipped test and on any `test_*.py` under `tools/commentary_rag` that ran no
