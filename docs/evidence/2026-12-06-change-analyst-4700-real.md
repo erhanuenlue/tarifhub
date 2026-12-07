@@ -1701,7 +1701,7 @@ paths, all test code (`tests/mock-analyst.mjs`, the new `tests/unit/mock-analyst
 | Finding | Red, before the correction | The correction | Green |
 |---|---|---|---|
 | T1 (P1) | The first test of the new unit test file, on the mock as committed in `5879e40` (09:48 UTC): «the comparison 2189a66b names the import imp-20261203T194928Z-e6c76ca1, and the record of imports holds imp-20261207T094838Z-00000001». That is the finding as reported. | A comparison of the mock takes the ID and the creation time of the import that stored it: the first import's for the first comparison, the second import's for the new one, in the list and in its view. In the real store a comparison is saved with the ID of the job that saves it (`analyst_store.save_comparison`). | With this correction alone the first test passed and the second still failed (09:49 UTC). Both pass on the corrected mock (09:52 UTC). |
-| T2 (P2) | The second test of that file, on the same mock (09:48 UTC), with the clock set to 10:00:00, set back to 09:59:50 before the second import starts and to 09:59:40 before it ends: «the list is not in the order the store gives it». | The mock's clock never goes back (`now`), for the start of an import and for its end. Listing the import started last first is then the store's order (created_at DESC, job_id DESC). | Passes (09:49 and 09:52 UTC). |
+| T2 (P2) | The second test of that file, on the same mock (09:48 UTC), with the clock set to 10:00:00, set back to 09:59:50 before the second import starts and to 09:59:40 before it ends: «the list is not in the order the store gives it». | The mock's clock never goes back (`now`), for the start of an import and for its end. Listing the import started last first is then the store's order (created_at DESC, job_id DESC). | Passes on the corrected mock (09:52 UTC). With the correction of T1 alone it still failed (09:49 UTC). |
 | T3 (P2) | A mutation run (09:48 to 09:49 UTC): the helper with the reviewer's mutant (the latest import stands in for the record of imports, and the refusal's words stay the same) and the control as committed in `5879e40`: 1 passed. The control did not show that the record is read. | The control stages two imports of another client, one after the other, and requires the text of the refusal to name the earlier one. The latest import is the later of the two and does not name it. | The same mutant with the corrected control (09:50 UTC): failed, with «the refusal does not name the import that only the record of imports holds». With the helper put back byte for byte (no difference to `5879e40`): passed (09:51 UTC). |
 
 **What I had said before the work, and what I did beyond it.** I had named the three ways above, the new unit
@@ -1728,15 +1728,16 @@ the record does.
 
 - T1: asked directly after one, two and three imports, every comparison the mock lists names an import its
   record holds, is no older than that import and no younger than its end, and its view says the same; the
-  third import reports the stored comparison and changes none. No browser test reads the line «aus Import» of
+  third import reports the stored comparison, and the list then names the same two imports as before it. No browser test reads the line «aus Import» of
   the mocked console: the console prints there what the API answers (`ComparisonOverview.tsx`).
 - T2: one case of a clock that goes back. In it the two imports get the same creation time, and the counter
   in the ID decides, as the store's second sort key does. The order under a clock that runs forward is the
   control of the mock's records in the browser tests, as before.
 - T3: one mutant, the reviewer's. A step that read the record and decided by something else would not be told
   apart by this control.
-- The test file runs the mock inside the test process on a free port. That the mock, started as its own
-  process, answers the same is shown by the browser tests, which all passed on it.
+- The test file runs the mock inside the test process on a free port. The browser tests start the same file
+  as its own process, and all passed on it. None of them asks which import a comparison names, so for T1
+  the mock as its own process is not asked.
 
 ### Checks on `b035b79`
 
@@ -1816,6 +1817,11 @@ What stands between this branch and a merge:
   (09:40 UTC) that no further Codex recheck follows it and that its tests are the proof. The one P1 and the
   two P2 of the recheck of `df3d6ec` are corrected by it; no reviewer has confirmed that.
 - **The tag `change-analyst-4700-exact-2026-12-06` is not set.** It is for a PASS.
+- Of the twelve findings of the recheck of `c4ac7aa`, ten are corrected in `df3d6ec` in code, in a control or
+  in a sentence, and two (S6, S7) are stated limits of the image check. The recheck of `df3d6ec` reported
+  nothing against the code that corrects S1 to S5 and S8, and nothing against the sentence of S7. It reported
+  that a control of S1 (T6) and the fixture of S3 (T8) show less than they say, and further cases beside the
+  others: T1 and T2 beside S9, T3 beside S10, T5 beside S11, T4 beside S12 and T7 beside S6.
 - **Seven stated limits remain**, by Erhan's decisions of 2026-12-07: the five P3 of the recheck of `df3d6ec`
   (T4 to T8) and the two sentences of the image check narrowed in place of code (S6, S7). They are listed
   under [The limits this round leaves stated](#the-limits-this-round-leaves-stated) and in the reference
@@ -1825,6 +1831,7 @@ What stands between this branch and a merge:
   contract before it, as a separate ticket. That ticket is not part of this work, and AGENTS.md is unchanged
   here.
 - CI on the pushed revision. Nothing is pushed.
+- No further round is made without Erhan's word.
 
 Not shown by this record:
 
@@ -1855,7 +1862,7 @@ Not shown by this record:
 State of the work:
 
 - Everything is local on the branch `t4700-real-journey`: after `f1ba05c` the commits `df3d6ec` (the twelve
-  findings), `5879e40` (this page with the recheck of `df3d6ec`), `b035b79` (T1 to T3), and this page's update
+  findings), `5879e40` (this page with the recheck of `df3d6ec`), `b035b79` (T1 to T3), and this page's updates
   after it. The two tags are as before; no tag is set for the exact check. Nothing was pushed, PR #87 is
   unchanged and stays a draft.
 - The live test is not part of CI. CI runs the pilot suite, the console's unit tests (the two of the mocked
