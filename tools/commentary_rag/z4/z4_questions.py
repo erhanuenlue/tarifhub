@@ -22,7 +22,9 @@ family, the family's role and exposure, and who was shown the material (the auth
 reading is recorded here, not in the split's exposure ledger, whose test forbids an entry on a
 test family. ``load_frozen`` refuses a set whose bytes no longer hash to its record
 (``QuestionSetChanged``), so a run never starts on a changed set. ``model_view`` is all a
-generator ever sees of a question: its ID, text and editions.
+generator ever sees of a question: its ID, text and editions. ``locked_parts`` reads from the
+same split the sections and pages of its test families, which the runner keeps out of every run
+that is not primary.
 
 The set itself stays local (git-ignored ``tools/commentary_rag/local/``); its freeze record holds
 hashes, IDs, codes and counts only and may be published. Standard library only.
@@ -63,6 +65,8 @@ SEALED_YEAR = "2027"
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _DEMO = re.compile(r"(?<![\d.])(?:4700\.00|1368\.00)(?!\d)")
+SECTION = re.compile(r"(\d+(?:\.\d+)*)\.?(?:\s|$)")  # the number a section heading starts with
+PAGE = re.compile(r"(\S+) p\.(\d+)")  # a page key of the split: edition and PDF page
 SET_KEYS = {"format", "set_id", "tier", "split_sha256", "author", "questions"}
 OPTIONAL_SET_KEYS = {"curator_rules_sha256", "curated_families", "note"}
 AUTHOR_KEYS = {
@@ -197,6 +201,32 @@ def split_families(split: dict | None = None) -> dict[str, dict]:
         }
         for f in split["families"]
     }
+
+
+def locked_parts(families: Mapping[str, Mapping] | None = None) -> dict[str, dict]:
+    """The sections and pages of every test family, by edition: what a development snapshot
+    never holds.
+
+    A section key of the split is ``edition|2.5 Heading`` and locks by its number, a page key
+    is ``edition p.N``, as ``passage_index.exclusions_from_split`` reads them for the
+    development snapshot of the passage index (ADR-031). ``families`` replaces the split's
+    family table (a synthetic world).
+    """
+
+    rows = families.values() if families is not None else load_split()["families"]
+    parts: dict[str, dict] = {}
+    for family in rows:
+        if family["role"] != "test":
+            continue
+        for key in family["sections"]:
+            edition, _, heading = key.partition("|")
+            part = parts.setdefault(edition, {"sections": set(), "pages": set()})
+            part["sections"].add(SECTION.match(heading)[1])
+        for key in family["pages"]:
+            edition, number = PAGE.fullmatch(key).groups()
+            part = parts.setdefault(edition, {"sections": set(), "pages": set()})
+            part["pages"].add(int(number))
+    return parts
 
 
 def validate(

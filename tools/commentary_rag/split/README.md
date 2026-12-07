@@ -93,7 +93,10 @@ What follows from it:
 
 The product (the Change Analyst API, its briefs, corpus, edition import, product index and the documents it
 serves) enforces this split through `tools/commentary_rag/holdout.py`. The evaluation tools (run_eval, the Z3
-and Z4 runners, training_inventory) read test material by design and do not use it.
+and Z4 runners, training_inventory) read test material by design and do not use it. The Z4 runner has its
+own rule for the runs that are not the test: a `dev` or `retrospective` question set is refused over a
+snapshot that holds a passage of a test family's section or page (`z4_runner.NotDevelopmentSnapshot`,
+`z4/README.md`, "Snapshot rule").
 
 - The lock is read from `split.json` whenever it is needed, after its bytes are checked against the SHA-256
   that `freeze.json` pins; a missing, unreadable or changed split stops the request.
