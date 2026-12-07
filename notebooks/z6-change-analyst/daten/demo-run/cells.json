@@ -1,0 +1,1006 @@
+{
+ "1006.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1006.00",
+   "row": 5,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B5",
+     "raw": "1006",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C5",
+     "raw": "47.7",
+     "contract_value": "47.7"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D5",
+     "raw": "Vitamin D",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I5",
+     "raw": "1. Nur einmal verrechenbar im Falle einer separaten Bestimmung der beiden Formen von 25-Hydroxy-Vitamin-D (25- OH-D3 und 25-OH-D2)\n2. Nur bei Patienten und Patientinnen: \n- mit einer der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen: \n• Osteomalazie, Rachitis\n• Osteopenie\n• Osteoporose\n• nicht traumatische Fraktur\n• nach unklarem Sturzereignis bei Patienten und Patientinnen ≥ 65 Jahre\n• bei anamnestisch erhöhtem Frakturrisiko bei Patienten und Patientinnen ≥ 65 Jahre\n- mit einer der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen: \n• Nierenerkrankungen, inkl. Urolithiasis \n• Störungen des Parathormons, der Kalzämie und/oder der Phosphatämie\n• Gastrointestinale Erkrankungen\n• Malabsorptionssyndrome\n• Lebererkrankungen\n- die Medikamente einnehmen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen\n3. Falls eine Verlaufskontrolle des Vitamin D Spiegels im Rahmen einer der unter Punkt 2 gelisteten Fälle indiziert ist, darf die Analyse maximal einmal pro 3 Monat.",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J5",
+     "raw": "Entspricht der Summe der beiden Formen von 25-Hydroxy-Vitamin-D (25-OH-D3 und 25-OH-D2).",
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1006.00",
+   "row": 5,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B5",
+     "raw": "1006",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C5",
+     "raw": "38.200000000000003",
+     "contract_value": "38.2"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D5",
+     "raw": "Vitamin D",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I5",
+     "raw": "1. Nur einmal verrechenbar im Falle einer separaten Bestimmung der beiden Formen von 25-Hydroxy-Vitamin-D (25- OH-D3 und 25-OH-D2)\n2. Nur bei Patienten und Patientinnen: \n- mit einer der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen: \n• Osteomalazie, Rachitis\n• Osteopenie\n• Osteoporose\n• nicht traumatische Fraktur\n• nach unklarem Sturzereignis bei Patienten und Patientinnen ≥ 65 Jahre\n• bei anamnestisch erhöhtem Frakturrisiko bei Patienten und Patientinnen ≥ 65 Jahre\n- mit einer der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen: \n• Nierenerkrankungen, inkl. Urolithiasis \n• Störungen des Parathormons, der Kalzämie und/oder der Phosphatämie\n• Gastrointestinale Erkrankungen\n• Malabsorptionssyndrome\n• Lebererkrankungen\n- die Medikamente einnehmen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen\n3. Falls eine Verlaufskontrolle des Vitamin D Spiegels im Rahmen einer der unter Punkt 2 gelisteten Fälle indiziert ist, darf die Analyse maximal einmal pro 3 Monat.",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J5",
+     "raw": "Entspricht der Summe der beiden Formen von 25-Hydroxy-Vitamin-D (25-OH-D3 und 25-OH-D2).",
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1245.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1245.00",
+   "row": 173,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B173",
+     "raw": "1245",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C173",
+     "raw": "9",
+     "contract_value": "9"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D173",
+     "raw": "C-reaktives Protein (CRP)",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I173",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J173",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1245.00",
+   "row": 173,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B173",
+     "raw": "1245",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C173",
+     "raw": "8.1",
+     "contract_value": "8.1"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D173",
+     "raw": "C-reaktives Protein (CRP)",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I173",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J173",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1314.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1314.00",
+   "row": 217,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B217",
+     "raw": "1314",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C217",
+     "raw": "7.1",
+     "contract_value": "7.1"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D217",
+     "raw": "Ferritin ",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I217",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J217",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1314.00",
+   "row": 217,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B217",
+     "raw": "1314",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C217",
+     "raw": "6.4",
+     "contract_value": "6.4"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D217",
+     "raw": "Ferritin ",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I217",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J217",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1368.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1368.00",
+   "row": 253,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B253",
+     "raw": "1368",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C253",
+     "raw": "59.4",
+     "contract_value": "59.4"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D253",
+     "raw": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I253",
+     "raw": "Die Kostenübernahme der Analyse ist in Evaluation bis am 30. Juni 2028.",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J253",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1368.00",
+   "row": 253,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B253",
+     "raw": "1368",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C253",
+     "raw": "64.400000000000006",
+     "contract_value": "64.4"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D253",
+     "raw": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I253",
+     "raw": "Die Kostenübernahme der Analyse ist in Evaluation bis am 30. Juni 2028.",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J253",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1374.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1374.00",
+   "row": 258,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B258",
+     "raw": "1374",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C258",
+     "raw": "13.1",
+     "contract_value": "13.1"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D258",
+     "raw": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten ",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I258",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J258",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1374.00",
+   "row": 258,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B258",
+     "raw": "1374",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C258",
+     "raw": "11.8",
+     "contract_value": "11.8"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D258",
+     "raw": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten ",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I258",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J258",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1446.10": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1446.10",
+   "row": 297,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B297",
+     "raw": "1446.1",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C297",
+     "raw": "32.4",
+     "contract_value": "32.4"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D297",
+     "raw": "Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I297",
+     "raw": "1. Für das 1. bis 4. spezifische IgE\n2. Die Analyse gilt nicht für spezifisches IgG gegen Nahrungsmittelallergene. ",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J297",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1446.10",
+   "row": 297,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B297",
+     "raw": "1446.1",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C297",
+     "raw": "29.2",
+     "contract_value": "29.2"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D297",
+     "raw": "Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I297",
+     "raw": "1. Für das 1. bis 4. spezifische IgE\n2. Die Analyse gilt nicht für spezifisches IgG gegen Nahrungsmittelallergene. ",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J297",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1718.10": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1718.10",
+   "row": 501,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B501",
+     "raw": "1718.1",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C501",
+     "raw": "8.1",
+     "contract_value": "8.1"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D501",
+     "raw": "Thyreotropin (TSH)",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I501",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J501",
+     "raw": "Bei TRH-Stimulationstests kann die Position 2-mal verrechnet werden.",
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1718.10",
+   "row": 501,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B501",
+     "raw": "1718.1",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C501",
+     "raw": "7.3",
+     "contract_value": "7.3"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D501",
+     "raw": "Thyreotropin (TSH)",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I501",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J501",
+     "raw": "Bei TRH-Stimulationstests kann die Position 2-mal verrechnet werden.",
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1727.10": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1727.10",
+   "row": 509,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B509",
+     "raw": "1727.1",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C509",
+     "raw": "54.9",
+     "contract_value": "54.9"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D509",
+     "raw": "Holotranscobalamin (Holo TC)",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I509",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J509",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1727.10",
+   "row": 509,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B509",
+     "raw": "1727.1",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C509",
+     "raw": "43.9",
+     "contract_value": "43.9"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D509",
+     "raw": "Holotranscobalamin (Holo TC)",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I509",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J509",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1749.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "1749.00",
+   "row": 530,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B530",
+     "raw": "1749",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C530",
+     "raw": "22.5",
+     "contract_value": "22.5"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D530",
+     "raw": "Vitamin B12 bzw. Cobalamin",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I530",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J530",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1749.00",
+   "row": 530,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B530",
+     "raw": "1749",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C530",
+     "raw": "18",
+     "contract_value": "18"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D530",
+     "raw": "Vitamin B12 bzw. Cobalamin",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I530",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J530",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "1779.00": {
+  "2026-01-01": {
+   "status": 404
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "1779.00",
+   "row": 555,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B555",
+     "raw": "1779",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C555",
+     "raw": "73.3",
+     "contract_value": "73.3"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D555",
+     "raw": "Placental Growth Factor (PlGF)",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I555",
+     "raw": "Nur zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren, nicht bei klinischem Verdacht auf Präeklampsie und nicht zur Überwachung einer nachgewiesenen Präeklampsie.",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J555",
+     "raw": "1. Verordnung und Durchführung der Analyse gemäss Artikel 13 Absatz bquater KLV\n2. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "3333.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "3333.00",
+   "row": 783,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B783",
+     "raw": "3333",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C783",
+     "raw": "99",
+     "contract_value": "99"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D783",
+     "raw": "Urin, nativ oder konserviert inkl. Keimzählung",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I783",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J783",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "3333.00",
+   "row": 784,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B784",
+     "raw": "3333",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C784",
+     "raw": "89.1",
+     "contract_value": "89.1"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D784",
+     "raw": "Urin, nativ oder konserviert inkl. Keimzählung",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I784",
+     "raw": null,
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J784",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "3396.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "3396.00",
+   "row": 844,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B844",
+     "raw": "3396",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C844",
+     "raw": "47.7",
+     "contract_value": "47.7"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D844",
+     "raw": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I844",
+     "raw": "1. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime.\n2. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J844",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "3396.00",
+   "row": 845,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B845",
+     "raw": "3396",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C845",
+     "raw": "42.9",
+     "contract_value": "42.9"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D845",
+     "raw": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I845",
+     "raw": "1. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime.\n2. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J845",
+     "raw": null,
+     "contract_value": null
+    }
+   ]
+  }
+ },
+ "4700.00": {
+  "2026-01-01": {
+   "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "edition": "2026-01-01",
+   "sheet": "Deutsch",
+   "position": "4700.00",
+   "row": 1006,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B1006",
+     "raw": "4700",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C1006",
+     "raw": "21.6",
+     "contract_value": "21.6"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D1006",
+     "raw": "Auftragstaxe ",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I1006",
+     "raw": "1. Einmal pro Auftrag und pro Tag verrechenbar.\n",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J1006",
+     "raw": "1. Ein Auftrag entspricht einer Verordnung von Analysen durch einen Auftraggeber an ein Laboratorium, unabhängig von der Anzahl der Analysen, den Untersuchungsproben, der ausgefüllten Auftragsformulare und der betroffenen Laborfachbereiche (klinische Chemie, Hämatologie, klinische Immunologie, med. Genetik, med. Mikrobiologie).\n2. Die Arbeit eines Auftrags kann sich auf den ganzen Tag (z.B. Glukose-Tagesprofil) oder auf mehrere Tage (z.B. okkultes Blut in drei verschiedenen Stuhlproben) verteilen. Ein Auftrag kann sich auch auf mehrere Patienten bzw. Personen beziehen (z.B. Kopplungsuntersuchung in der Genetik).\n3. Bei Weiterleitung eines Teilauftrags unter Laboratorien kann nur das Erstlaboratorium, das den Auftrag erhalten hat, die Auftragstaxe verrechnen.\n4. Die nochmalige Bestellung bzw. Verordnung von Analysen basierend auf den bereits vorhandenen Untersuchungsproben ist in der Auftragstaxe inbegriffen.",
+     "contract_value": null
+    }
+   ]
+  },
+  "2026-07-01": {
+   "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "edition": "2026-07-01",
+   "sheet": "Deutsch",
+   "position": "4700.00",
+   "row": 1007,
+   "cells": [
+    {
+     "column": "Pos.-Nr.",
+     "cell": "B1007",
+     "raw": "4700",
+     "contract_value": null
+    },
+    {
+     "column": "TP",
+     "cell": "C1007",
+     "raw": "16.600000000000001",
+     "contract_value": "16.6"
+    },
+    {
+     "column": "Bezeichnung",
+     "cell": "D1007",
+     "raw": "Auftragstaxe ",
+     "contract_value": null
+    },
+    {
+     "column": "Limitationen",
+     "cell": "I1007",
+     "raw": "1. Einmal pro Auftrag und pro Tag verrechenbar.\n",
+     "contract_value": null
+    },
+    {
+     "column": "Bemerkungen",
+     "cell": "J1007",
+     "raw": "1. Ein Auftrag entspricht einer Verordnung von Analysen durch einen Auftraggeber an ein Laboratorium, unabhängig von der Anzahl der Analysen, den Untersuchungsproben, der ausgefüllten Auftragsformulare und der betroffenen Laborfachbereiche (klinische Chemie, Hämatologie, klinische Immunologie, med. Genetik, med. Mikrobiologie).\n2. Die Arbeit eines Auftrags kann sich auf den ganzen Tag (z.B. Glukose-Tagesprofil) oder auf mehrere Tage (z.B. okkultes Blut in drei verschiedenen Stuhlproben) verteilen. Ein Auftrag kann sich auch auf mehrere Patienten bzw. Personen beziehen (z.B. Kopplungsuntersuchung in der Genetik).\n3. Bei Weiterleitung eines Teilauftrags unter Laboratorien kann nur das Erstlaboratorium, das den Auftrag erhalten hat, die Auftragstaxe verrechnen.\n4. Die nochmalige Bestellung bzw. Verordnung von Analysen basierend auf den bereits vorhandenen Untersuchungsproben ist in der Auftragstaxe inbegriffen.",
+     "contract_value": null
+    }
+   ]
+  }
+ }
+}

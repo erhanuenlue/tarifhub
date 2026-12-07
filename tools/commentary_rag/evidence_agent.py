@@ -3,7 +3,10 @@
 Every call is accounted. The loop has called the provider in one live run (dev case D1,
 2026-11-20, two calls), which verified the request shape and usage those calls exercised; its
 error, timeout and deadline paths and the fixed conditions are tested offline only. Its callers
-are the one-question runner ``run_question.py`` and the comparison runner ``run_comparison.py``.
+are the one-question runner ``run_question.py``, the comparison runner ``run_comparison.py`` and
+the Change Analyst API (``analyst_api.py``, ADR-030), which books its fresh answers in product books
+of their own (``ProductBooks``, outside ``BOOKS``), on a local model or Claude; the research books
+below are never touched by it.
 
 Conditions (``CONDITIONS``, fixed in code, chosen by name): ``agent`` is the loop below;
 ``fixed5`` and ``fixed10`` send the Phase 2 request itself with at most 5 or 10 passages, once,
@@ -287,6 +290,17 @@ class Spending:
 
 
 @dataclass(frozen=True)
+class ProductBooks:
+    """The Change Analyst's own books (ADR-030, proposed): one ledger outside ``BOOKS``, its own
+    limit, and the prices of the model it accounts (a local model's are zero). A product run never
+    reads or writes the research books, and a frozen Phase 4 case is refused here as well."""
+
+    ledger: Path  # the product ledger, append-only, never inside BOOKS
+    limit_usd: float  # pinned with the ledger's first line
+    pricing: generation.Pricing  # the accounted model's prices
+
+
+@dataclass(frozen=True)
 class CaseResult:
     """How one question ended, its accepted answer if any, and its trace."""
 
@@ -426,10 +440,13 @@ def _saved_cost(usage, pricing: generation.Pricing) -> float | None:
     return pricing.cost(_priced(usage))
 
 
-def _ledger(path: Path, pricing: generation.Pricing, *, phase4: bool = False) -> list[dict]:
+def _ledger(path: Path, pricing: generation.Pricing, *, phase4: bool = False,
+            product: bool = False) -> list[dict]:
     """The active ledger's events, read strictly: any damage refuses the ledger as it is.
     ``phase4`` reads the Phase 4 ledger: its pin is the books line, and every reservation names
-    one of ``PHASE4_CONDITIONS`` and its repetition, one of ``PHASE4_REPETITIONS``."""
+    one of ``PHASE4_CONDITIONS`` and its repetition, one of ``PHASE4_REPETITIONS``.
+    ``product`` reads the Change Analyst's books: their pin is the books line naming the ledger
+    itself, and a reservation names A, B or C and no repetition."""
 
     if not path.exists():  # only a missing ledger is a new one
         return []
@@ -451,23 +468,23 @@ def _ledger(path: Path, pricing: generation.Pricing, *, phase4: bool = False) ->
     # call ID -> (case, condition as written: None before conditions, repetition: Phase 4 only)
     cells: dict[str, tuple] = {}
     settled: set[str] = set()
-    pin = "books" if phase4 else "baseline"
+    pin = "books" if phase4 or product else "baseline"
     for n, e in enumerate(events):
         if not isinstance(e, dict) or (n == 0) != (e.get("event") == pin):
             raise _Refused("ledger_damaged")  # the pin comes first and only once
         kind = e.get("event")
         attempt = e.get("attempt") if isinstance(e.get("attempt"), str) else None
-        if kind == "baseline" and not phase4:
+        if kind == "baseline" and not (phase4 or product):
             ok = (isinstance(e.get("sha256"), str) and _amount(e.get("committed_usd"))
                   and _amount(e.get("budget_usd")))
-        elif kind == "books" and phase4:  # Phase 4's pin: its ledger, limit and time budget
-            ok = (e.get("ledger") == PHASE4_LEDGER and _amount(e.get("budget_usd"))
-                  and _seconds(e.get("time_budget_s")))
+        elif kind == "books" and (phase4 or product):  # the pin: ledger, limit, time budget
+            ok = (e.get("ledger") == (PHASE4_LEDGER if phase4 else path.name)
+                  and _amount(e.get("budget_usd")) and _seconds(e.get("time_budget_s")))
         elif kind == "reserve":  # the call ID names its case, condition and call: one ID, one cell
             call, case, named = e.get("call"), e.get("case"), e.get("condition")
             # A reservation without a condition was written before conditions existed, by the
             # one-question runner (the D1 run): the agent's, under the call ID <case>-call<n>.
-            legacy = "condition" not in e and not phase4
+            legacy = "condition" not in e and not (phase4 or product)
             # Phase 4's books take B, C and D; the Phase 2 and 3 books never take D.
             known = CONDITIONS.get(named) if isinstance(named, str) else None
             chosen = CONDITIONS["agent"] if legacy else (
@@ -540,6 +557,16 @@ def _phase4_books(spending: Spending, pricing: generation.Pricing) -> list[dict]
 
     events = _ledger(spending.ledger, pricing, phase4=True)
     if events and events[0]["budget_usd"] != PHASE4_LIMIT_USD:
+        raise _Refused("budget_changed")
+    return events
+
+
+def _product_books(spending: Spending, pricing: generation.Pricing,
+                   product: ProductBooks) -> list[dict]:
+    """The product ledger's events, refused when it is damaged or its pinned limit changed."""
+
+    events = _ledger(spending.ledger, pricing, product=True)
+    if events and events[0]["budget_usd"] != product.limit_usd:
         raise _Refused("budget_changed")
     return events
 
@@ -950,7 +977,7 @@ def run_case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mappi
              config: generation.Config | None = None,
              limits: evidence_search.SearchLimits | None = None,
              condition: str = "agent", matrix_rest_usd: float = 0.0,
-             repetition: int | None = None) -> CaseResult:
+             repetition: int | None = None, product: ProductBooks | None = None) -> CaseResult:
     """Run one question under one condition (``CONDITIONS``) to an outcome within ``budget_s``
     seconds of ``clock``, every call accounted in ``spending``'s ledger. ``matrix_rest_usd``
     is the worst case of a comparison's cells still to run after this one: the admission, under
@@ -959,7 +986,9 @@ def run_case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mappi
     Phase 2 and 3 books, where condition D is refused. An unexpected error or an interruption
     that ends the cell is raised unchanged, carrying the cell's record as it stood
     (``case_record``: codes, counts and hashes, the same fields the record holds) for a caller
-    that keeps what the books confirm of the cell (the Phase 4 runner); nothing else changes."""
+    that keeps what the books confirm of the cell (the Phase 4 runner); nothing else changes.
+    ``product`` books the question in the Change Analyst's own books instead (no repetition, no
+    research books touched), with the prices it names; the settings may differ only by model."""
 
     config = config or generation.Config()
     limits = limits or evidence_search.SearchLimits()
@@ -978,9 +1007,12 @@ def run_case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mappi
                          "budget and from the editions selected for the question")
     # From here on the books are the canonical paths, not the caller's spelling of them: a link
     # from another folder must not move the folder lock away from the books it guards.
-    spending = (_phase3_spending(spending, chosen, config) if repetition is None
+    if product is not None and repetition is not None:
+        raise ValueError("a question is booked in the product books or in a Phase 4 repetition")
+    spending = (_product_spending(spending, chosen, config, product) if product is not None
+                else _phase3_spending(spending, chosen, config) if repetition is None
                 else _phase4_spending(spending, condition, repetition, config))
-    pricing = _prices(config)
+    pricing = product.pricing if product is not None else _prices(config)
     if not CASE_ID.fullmatch(task.case_id):
         raise ValueError("the case id must be a plain name: it names the case's artifact files")
     # What the case asks, as every reservation records it: one case ID, one question over one
@@ -1001,7 +1033,8 @@ def run_case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mappi
             return _case(task, client=client, retriever=retriever, passages=passages,
                          clock=clock, budget_s=budget_s, spending=spending, pricing=pricing,
                          config=config, limits=limits, held=held, chosen=chosen, asked=asked,
-                         rest=_micro(matrix_rest_usd), repetition=repetition, trace=trace)
+                         rest=_micro(matrix_rest_usd), repetition=repetition, trace=trace,
+                         product=product)
     except BaseException as error:  # the same error goes on; what the cell recorded rides on it
         with contextlib.suppress(AttributeError, TypeError):
             error.case_record = trace.get("record")  # codes, counts and hashes, as recorded
@@ -1055,12 +1088,37 @@ def _phase4_spending(spending: Spending, condition: str, repetition,
     return replace(spending, ledger=BOOKS.resolve() / PHASE4_LEDGER)
 
 
+def _product_spending(spending: Spending, chosen: Condition, config: generation.Config,
+                      product: ProductBooks) -> Spending:
+    """The product books as the caller named them, checked, by their canonical path: outside the
+    research books, no historical ledger, the Phase 2 settings but for the model."""
+
+    if chosen.coverage:  # D is booked in the Phase 4 books only (phase4/amendments.md, O1)
+        raise ValueError("condition D (coverage) is booked only in the Phase 4 books")
+    ledger = product.ledger.resolve()
+    books = BOOKS.resolve()
+    if ledger == books or books in ledger.parents:
+        raise ValueError(f"the product books live outside {BOOKS.name}/: the research books stay "
+                         "as they are")
+    if (spending.baseline is not None or spending.baseline_sha256 is not None
+            or spending.ledger.resolve() != ledger):
+        raise ValueError("the product books are the product ledger alone, with no historical "
+                         "ledger beside it")
+    if (isinstance(product.limit_usd, bool) or not isinstance(product.limit_usd, int | float)
+            or not math.isfinite(product.limit_usd) or product.limit_usd < 0):
+        raise ValueError("the product limit must be a finite amount of USD, 0 or more")
+    if replace(config, model=generation.MODEL) != generation.Config():
+        raise ValueError("the product books take the Phase 2 settings that set each ceiling, but "
+                         "for the model")
+    return replace(spending, ledger=ledger)
+
+
 def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping],  # noqa: PLR0913
           clock: Callable[[], float], budget_s: float, spending: Spending,
           pricing: generation.Pricing, config: generation.Config,
           limits: evidence_search.SearchLimits, held: bool, chosen: Condition,
           asked: tuple[str, list[str]], rest: int, repetition: int | None,
-          trace: dict) -> CaseResult:
+          trace: dict, product: ProductBooks | None = None) -> CaseResult:
     started = clock()
     deadline = started + budget_s
     first = generation.request({"question": task.question, "editions": list(task.editions),
@@ -1071,6 +1129,7 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
     state = evidence_search.SearchState(permitted=tuple(task.editions),
                                         supplied=tuple(p["passage_id"] for p in task.passages))
     phase4 = repetition is not None
+    separate = phase4 or product is not None  # books of their own, pinned by a books line
     ident = {"repetition": repetition} if phase4 else {}  # Phase 4: part of the cell's identity
     record = {"case": task.case_id, "condition": chosen.name, **ident, "budget_s": budget_s,
               "generation_calls": 0, "calls": [], "searches": []}
@@ -1109,6 +1168,8 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
         """The books' events and the historical amount counted beside them (none in Phase 4)."""
         if phase4:
             return _phase4_books(spending, pricing), 0.0
+        if product is not None:
+            return _product_books(spending, pricing, product), 0.0
         return _books(spending, config, pricing)
 
     if not held:  # another invocation holds the books: nothing is counted, sent or written
@@ -1117,7 +1178,7 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
         events, baseline = read()
     except _Refused as refusal:
         return end("refused", refusal.detail)
-    if phase4 and events and events[0]["time_budget_s"] != budget_s:
+    if separate and events and events[0]["time_budget_s"] != budget_s:
         return end("refused", "time_budget_changed")  # one budget per cell, pinned with the books
     if any(e["event"] == "reserve" and e["case"] == task.case_id and "question_sha256" in e
            and (e["question_sha256"], e["editions"]) != asked for e in events):
@@ -1141,13 +1202,15 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
             for e in events)]
         rest = max(rest, sum(CONDITIONS[name].calls for name in others)
                    * _ceiling(pricing, MAX_INPUT_TOKENS, config))
-    limit = _micro(PHASE4_LIMIT_USD if phase4 else config.budget_usd)
+    limit = _micro(PHASE4_LIMIT_USD if phase4 else product.limit_usd if product is not None
+                   else config.budget_usd)
     admission = chosen.calls * _ceiling(pricing, MAX_INPUT_TOKENS, config)
     if _micro(baseline) + _committed(events) + admission + rest > limit:
         return end("refused", "admission_budget")
-    if phase4:  # the books are pinned with their first reservation, after its request is saved
+    if separate:  # the books are pinned with their first reservation, after its request is saved
         record["spending"] = {
-            "books": PHASE4_LEDGER, "budget_usd": PHASE4_LIMIT_USD,
+            "books": PHASE4_LEDGER if phase4 else spending.ledger.name,
+            "budget_usd": PHASE4_LIMIT_USD if phase4 else product.limit_usd,
             "committed_before_usd": _committed(events) / 1_000_000,
             "admission_usd": admission / 1_000_000, "rest_usd": rest / 1_000_000}
     else:
@@ -1211,9 +1274,10 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
             "call": call,
             "request_sha256": _sha256(request), "counted_input_tokens": counted,
             "reserved_usd": reserved, "at": generation._now()}
-        if phase4 and not events:  # Phase 4's books: their pin and first reservation, one event
+        if separate and not events:  # books of their own: their pin and first reservation, one event
             unsaved = _create_books(spending.ledger, ({
-                "event": "books", "ledger": PHASE4_LEDGER, "budget_usd": PHASE4_LIMIT_USD,
+                "event": "books", "ledger": PHASE4_LEDGER if phase4 else spending.ledger.name,
+                "budget_usd": PHASE4_LIMIT_USD if phase4 else product.limit_usd,
                 "time_budget_s": budget_s, "at": reservation["at"]}, reservation), local["errors"])
             if unsaved is not None:  # absent: nothing pinned or reserved; else not known
                 return end("persistence_error", unsaved)  # and nothing was sent

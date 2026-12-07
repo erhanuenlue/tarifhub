@@ -1,0 +1,82 @@
+{
+ "manifest_sha256": "3a3c98567a51dacaae6eef2abe976d789179f297fc3a612a82c6a51622e986b9",
+ "editions": [
+  {
+   "effective_date": "2026-01-01",
+   "documents": [
+    {
+     "sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "file_name": "Analysenliste per 1. Januar 2026_Excel-Format.xlsx",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx",
+     "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+     "sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "file_name": "Analysenliste per 1. Januar 2026.pdf",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf",
+     "media_type": "application/pdf"
+    },
+    {
+     "sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+     "kind": "commentary_pdf",
+     "role": "commentary",
+     "edition": "2026-01-01",
+     "file_name": "Kommentar zu den Änderungen des Anh. 3 KLV per 01.01.26.pdf",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+     "media_type": "application/pdf"
+    }
+   ],
+   "stored": true,
+   "positions": 1279
+  },
+  {
+   "effective_date": "2026-07-01",
+   "documents": [
+    {
+     "sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "file_name": "Analysenliste per 1. Juli 2026_Excel-Format.xlsx",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx",
+     "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+     "sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "file_name": "Analysenliste per 1. Juli 2026.pdf",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf",
+     "media_type": "application/pdf"
+    },
+    {
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "file_name": "Anhang 3 KLV AL Änderungen_01.07.2026.pdf",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf",
+     "media_type": "application/pdf"
+    },
+    {
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "file_name": "Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "media_type": "application/pdf"
+    }
+   ],
+   "stored": true,
+   "positions": 1280
+  }
+ ]
+}

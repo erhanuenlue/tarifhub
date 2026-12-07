@@ -2,3 +2,46 @@
 # key was opened, Phase 3 review lock), not a secret. Global fingerprint (file:rule:line), so it also
 # holds for the squash-merge commit.
 tools/commentary_rag/results/2026-11-22-phase3-E-review-lock.json:generic-api-key:14
+
+# False positives: "comparison_key" holds the SHA-256 that identifies a persisted comparison of the Change
+# Analyst (ADR-035), not a secret; gitleaks' generic-api-key rule reads the word "key" beside a hex string.
+# Global fingerprints (file:rule:line) of the captured demo run and the console's test fixture.
+# 2026-12-03: the fixture rebuilt from the offline replay (comparison_key and a reading's cache_key,
+# both SHA-256 identifiers, not secrets) adds these lines; the ones above stay for the earlier commits.
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:403
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:437
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:900
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:3951
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:4873
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:5620
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:5962
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1042
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1115
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1136
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1155
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1215
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:3408
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:400
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:4277
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:434
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:4972
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:667
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:683
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:747
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:779
+apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:880
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:236
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:252
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:3
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:316
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:348
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:449
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:611
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:684
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:705
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:724
+notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:784
+notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:140
+notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:313
+notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:483
+notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:661

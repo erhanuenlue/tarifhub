@@ -1,0 +1,122 @@
+{
+ "format": "tarifhub-z5-packet/1",
+ "packet_id": "paket-beispiel",
+ "created_at": "2026-12-02T12:00:00Z",
+ "set_id": "beispiel",
+ "tier": "dev",
+ "questions_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "rubric": {
+  "statements": [
+   "erfuellt",
+   "teilweise",
+   "nicht_erfuellt"
+  ],
+  "zitate": [
+   "ja",
+   "teilweise",
+   "nein"
+  ],
+  "gesamt": [
+   "ja",
+   "teilweise",
+   "nein"
+  ]
+ },
+ "items": [
+  {
+   "answer_id": "X01",
+   "question": "Was ändert sich per 1. Juli 2031 an der Position 9999.01 (erfundene Beispielanalyse), und warum?",
+   "editions": [
+    "2031-07-01"
+   ],
+   "required_statements": [
+    {
+     "id": "S1",
+     "text": "Der Tarif der Position 9999.01 sinkt von 30.0 TP auf 25.0 TP."
+    },
+    {
+     "id": "S2",
+     "text": "Die Änderung gilt ab 1. Juli 2031."
+    }
+   ],
+   "allowed_open_points": [
+    "Der Grund der Senkung ist in den Quellen nicht genannt."
+   ],
+   "answer": {
+    "status": "partial",
+    "claims": [
+     {
+      "text": "Der Tarif der Position 9999.01 sinkt von 30.0 TP auf 25.0 TP.",
+      "citations": [
+       "B1"
+      ]
+     },
+     {
+      "text": "Die Senkung erfolgt wegen tieferer Reagenzienkosten.",
+      "citations": [
+       "B1"
+      ]
+     }
+    ],
+    "missing_evidence": [
+     "Ab wann die Änderung gilt, nennen die Passagen nicht."
+    ]
+   },
+   "cited_sources": [
+    {
+     "passage_key": "B1",
+     "edition": "2031-07-01",
+     "page": 4,
+     "section": "2.3",
+     "text": "Der Tarif der Position 9999.01 wird von 30.0 TP auf 25.0 TP gesenkt."
+    }
+   ],
+   "fields": [
+    "S1",
+    "S2",
+    "zitate",
+    "gesamt"
+   ]
+  },
+  {
+   "answer_id": "X02",
+   "question": "Ab wann gilt die neue Bezeichnung der Position 9999.02 (erfundene Beispielanalyse)?",
+   "editions": [
+    "2031-01-01"
+   ],
+   "required_statements": [
+    {
+     "id": "S1",
+     "text": "Die neue Bezeichnung gilt ab 1. Januar 2031."
+    }
+   ],
+   "allowed_open_points": [],
+   "answer": {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Die neue Bezeichnung der Position 9999.02 gilt ab 1. Januar 2031.",
+      "citations": [
+       "B3"
+      ]
+     }
+    ],
+    "missing_evidence": []
+   },
+   "cited_sources": [
+    {
+     "passage_key": "B3",
+     "edition": "2031-01-01",
+     "page": 2,
+     "section": "2.1",
+     "text": "Die Bezeichnung der Position 9999.02 wird per 1. Januar 2031 angepasst."
+    }
+   ],
+   "fields": [
+    "S1",
+    "zitate",
+    "gesamt"
+   ]
+  }
+ ]
+}

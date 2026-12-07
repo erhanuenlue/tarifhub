@@ -1,0 +1,24 @@
+# Build context: the repository root; this file applies to deploy/analyst/Dockerfile only.
+# Only the build inputs and the pilot's tracked modules and public records enter the context:
+# never a host virtualenv, bytecode cache, the pilot's private local/ folder or any original.
+*
+!services/ingestion/pyproject.toml
+!services/ingestion/uv.lock
+!services/ingestion/README.md
+!services/ingestion/src
+!tools/commentary_rag/*.py
+!tools/commentary_rag/*.json
+!tools/commentary_rag/results
+!tools/commentary_rag/phase4
+!tools/commentary_rag/split/split.json
+!tools/commentary_rag/split/freeze.json
+!data/manifests/bag-al.json
+!data/manifests/bag-al-start.json
+!data/manifests/bag-al-commentaries-2021-2023.json
+!data/manifests/bag-al-2024-2025.json
+tools/commentary_rag/test_*.py
+tools/commentary_rag/conftest.py
+tools/commentary_rag/local
+**/__pycache__
+**/*.egg-info
+**/.DS_Store

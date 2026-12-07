@@ -1,0 +1,91 @@
+{
+ "spec_version": 1,
+ "purpose": "Development pages for the Z1 intake parsing comparison (mandate Z1-Z7, OCR acceptance). These are development fixtures only: no page of the sealed test split and nothing of the 1 January 2027 pre-publication is named here, and the harness runs no other page.",
+ "documents": {
+  "al-2026-07-01-amendment": {
+   "role": "aenderung",
+   "edition": "2026-07-01",
+   "path": "data/raw/bag/al/2026-07-01/Anhang 3 KLV AL Änderungen_01.07.2026.pdf",
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf",
+   "provenance": "manifest data/manifests/bag-al.json (git-ignored original in the main checkout)"
+  },
+  "al-2023-11-01-amendment": {
+   "role": "aenderung",
+   "edition": "2023-11-01",
+   "path": "data/raw/bag/al/2023-11-01/aenderungen-al-01112023.pdf",
+   "sha256": "fa672cd874b244779e4219bd80def9826ef542709a3bb09279bc5702b311c972",
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4mTsFUwmbLw6/aenderungen-al-01112023.pdf",
+   "provenance": "p08 links.json, 2027 entries filtered out; fetched from the source URL by the lead on 2026-12-02 (156870 bytes) and copied into the git-ignored data/raw/bag/al/2023-11-01/"
+  },
+  "al-2022-08-01-amendment": {
+   "role": "aenderung",
+   "edition": "2022-08-01",
+   "path": "data/raw/bag/al/2022-08-01/aenderungen_al_per010822_def_pdf.PDF",
+   "sha256": "a4867ffd23e1eb9afdacf26ce486e35860ef7795277b1cff57343dc4837ddc46",
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4KaQOYWrdclj/aenderungen_al_per010822_def_pdf.PDF",
+   "provenance": "p08 links.json, 2027 entries filtered out; fetched from the source URL by the lead on 2026-12-02 (2706960 bytes) and copied into the git-ignored data/raw/bag/al/2022-08-01/; matches the abbreviation P14 recorded"
+  }
+ },
+ "pages": [
+  {
+   "id": "2026-07-p25-4700.00",
+   "document": "al-2026-07-01-amendment",
+   "page": 25,
+   "code": "4700.00",
+   "old": "21.6",
+   "new": "16.6",
+   "kind": "native PDF (PDF24/Ghostscript, untagged); old TP struck through in red, new TP in red",
+   "gold_source": "P14 gold-2wert.json (page 25); checked on 2026-12-02 against the official workbooks: 2026-01-01 TP 21.6, 2026-07-01 TP 16.6"
+  },
+  {
+   "id": "2026-07-p11-1368.00",
+   "document": "al-2026-07-01-amendment",
+   "page": 11,
+   "code": "1368.00",
+   "old": "59.4",
+   "new": "64.4",
+   "kind": "native PDF; old TP struck through in red, new TP in red; designation over seven lines",
+   "gold_source": "P14 gold-2wert.json (page 11); checked on 2026-12-02 against the official workbooks: 2026-01-01 TP 59.4, 2026-07-01 TP 64.4"
+  },
+  {
+   "id": "2023-11-p2-1734.01",
+   "document": "al-2023-11-01-amendment",
+   "page": 2,
+   "code": "1734.01",
+   "old": "43.7",
+   "new": "29.1",
+   "kind": "native PDF (Acrobat PDFMaker for Word, tagged); old TP struck through in red, new TP in red; the page where the P14 geometry rule picked wrong (17/18 elsewhere)",
+   "gold_source": "mandate TarifHub_Produktumsetzung_Z1-Z7.md (43.7 -> 29.1); not checked against a workbook"
+  },
+  {
+   "id": "2022-08-p57-6203.60",
+   "document": "al-2022-08-01-amendment",
+   "page": 57,
+   "code": "6203.60",
+   "old": "2900.0",
+   "new": "2610.0",
+   "kind": "native PDF (Word 2016, tagged); old TP struck through, new TP underlined and wrapped onto a second line inside the TP cell",
+   "gold_source": "values from P14 gold.json, first entry (diff of the full lists 2022-02-01 -> 2022-08-01: 2900 -> 2610); printed form 2900.0 and 2610.0 read from the page image (80 dpi render, checked by eye on 2026-12-02)"
+  }
+ ],
+ "raster_control": {
+  "dpi": 200,
+  "note": "An image-only copy of a native page (pdftoppm at 200 dpi, wrapped into a one-page PDF): a control for OCR, never a genuine scan."
+ },
+ "genuine_scan": {
+  "status": "none in the two fetched documents",
+  "note": "Checked on 2026-12-02 by font, image and character counts only (no text shown): the November 2023 amendment (4 of 4 pages) and the August 2022 amendment (139 of 143 pages; 88, 89, 92 and 93 left out) carry fonts and a text layer on every page checked and no embedded image. Material before 2021 is unchecked."
+ },
+ "excluded_pages": {
+  "al-2022-08-01-amendment": {
+   "pages": [
+    88,
+    89,
+    92,
+    93
+   ],
+   "why": "the frozen family split assigns them to a test family: never run, rendered or counted here"
+  }
+ }
+}

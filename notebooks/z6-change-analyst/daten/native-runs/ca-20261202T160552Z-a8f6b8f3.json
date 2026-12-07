@@ -1,0 +1,292 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261202T160552Z-a8f6b8f3",
+ "brief_run_id": null,
+ "created_at": "2026-12-02T16:05:52+00:00",
+ "provider": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base": "http://127.0.0.1:11434",
+  "num_ctx": 16384,
+  "schema_hint": true
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "status": "answered",
+ "detail": null,
+ "answer": {
+  "status": "answered",
+  "claims": [
+   {
+    "text": "Zum 1. Juli 2026 wurde der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies erfolgt, weil die Auftragstaxe für die Position 4700.00 von 21.6 TP auf 16.6 TP reduziert wird, wobei die Begründung darin besteht, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen. Die Änderung tritt per 1. Juli 2026 in Kraft und wird im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "text": "Die Änderung der Auftragstaxe für Position 4700.00 von 21.6 TP auf 16.6 TP erfolgt, um den Verzicht auf «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen zu unterstützen. Dieser Verzicht wurde auf Initiative von Bundesrätin Elisabeth Baume-Schneider durch den Runden Tisch zur Kostendämpfung im Gesundheitswesen vereinbart und soll potenzielle Fehlanreize beseitigen. Die Änderung wird im Rahmen der Tarifrevision der Analysenliste (transAL-2) neu berechnet.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p4/s2.4/1"
+    ]
+   },
+   {
+    "text": "Der Tarif für die Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Die Änderung tritt per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "text": "Das Neugeborenen-Screening auf verschiedene angeborene Krankheiten ist seit über 50 Jahren in der Schweiz vorhanden und ermöglicht die frühzeitige Diagnose von 11 Krankheiten kurz nach der Geburt, was zu einer deutlich reduzierten Krankheitslast und Sterblichkeit führt.",
+    "citations": [
+     "2026-07-01/p6/s2.5/1"
+    ]
+   }
+  ],
+  "missing_evidence": []
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p7/s2.5/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "text": "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet. Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "followup",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/5",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: Medienmitteilung Kostendämpfung im Gesundheitswesen: Runder Tisch einigt sich auf Massnahmen > https://www.bag.admin.ch/de/newnsb/RxNnIGfBiQIRMoqCkJP-B 4",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "followup",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/1",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten. Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden. Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "followup",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  }
+ ],
+ "searches": [],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 2950,
+   "usage": {
+    "input_tokens": 2950,
+    "output_tokens": 687,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "us_inference": false
+   },
+   "cost_usd": 0.0,
+   "stop_reason": "end_turn"
+  }
+ ],
+ "evidence": {
+  "mode": "search_only",
+  "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25.\n- 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, …): Taxpunkte 59.4 → 64.4; Änderungsdokument S. 11. Eine Nachsuche nach «1368.00» brachte 3 Kommentarstelle(n), die die Position nennen.\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.",
+  "seeded": [],
+  "follow_ups": [
+   {
+    "position": "1368.00",
+    "query": "1368.00",
+    "outcome": "passages",
+    "returned": [
+     "2026-07-01/p7/s2.5/1",
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p6/s2.5/1",
+     "2026-07-01/p3/s2.2/1",
+     "2026-07-01/p6/s2.5/2"
+    ],
+    "added": [
+     "2026-07-01/p7/s2.5/1",
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p6/s2.5/1"
+    ],
+    "record": {
+     "round": 1,
+     "outcome": "passages",
+     "method": "hybrid",
+     "editions": [
+      "2026-07-01"
+     ],
+     "window": 10,
+     "returned": [
+      {
+       "passage_id": "2026-07-01/p7/s2.5/1",
+       "rank": 1,
+       "score": 0.03200204813108039,
+       "edition": "2026-07-01",
+       "page": 7,
+       "section": "2.5",
+       "text_sha256": "dda2b1644192df5f0f6956d2f15d6d679eb2222e60e3474a706b0f3feaf1d60a"
+      },
+      {
+       "passage_id": "2026-07-01/p6/s2.5/5",
+       "rank": 2,
+       "score": 0.031544957774465976,
+       "edition": "2026-07-01",
+       "page": 6,
+       "section": "2.5",
+       "text_sha256": "30f04e754d8e5c3872ef3b3f391563f1c0e4098f622b4ff1ba101369e5f75ab2"
+      },
+      {
+       "passage_id": "2026-07-01/p6/s2.5/1",
+       "rank": 3,
+       "score": 0.031009615384615385,
+       "edition": "2026-07-01",
+       "page": 6,
+       "section": "2.5",
+       "text_sha256": "aedb5abcde6ef3c9370ee51a2b67f72bac54cb978364ba17d9f134b4c4a41097"
+      },
+      {
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "rank": 4,
+       "score": 0.029910714285714284,
+       "edition": "2026-07-01",
+       "page": 3,
+       "section": "2.2",
+       "text_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211"
+      },
+      {
+       "passage_id": "2026-07-01/p6/s2.5/2",
+       "rank": 5,
+       "score": 0.029827662395050816,
+       "edition": "2026-07-01",
+       "page": 6,
+       "section": "2.5",
+       "text_sha256": "ee85fabfdd5b00e34bc60bdf1b8d06ade2ada350177543c2e5265664ee8db20d"
+      }
+     ],
+     "already_supplied": [],
+     "rounds_left": 1,
+     "passages_left": 0
+    }
+   }
+  ],
+  "agent_search_rounds": 1,
+  "uncovered": []
+ },
+ "verification": {
+  "status": "consistent",
+  "withheld": [],
+  "checks": [
+   {
+    "position": "4700.00",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a"
+   },
+   {
+    "position": "1368.00",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a"
+   }
+  ]
+ },
+ "cost_usd": 0.0,
+ "elapsed_ms": 42199,
+ "books": {
+  "ledger": "analyst-local-ledger.jsonl",
+  "limit_usd": 0.0
+ },
+ "record": {
+  "case": "ca-20261202T160552Z-a8f6b8f3",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 1,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261202T160552Z-a8f6b8f3-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "f24c1422e33e26b022754cb9fd83f3006fb88988d8ded2b46a5acf642612c68f",
+    "counted_input_tokens": 2950,
+    "reserved_usd": 0.0,
+    "response_sha256": "d0e4c291e225df05cfaafe708f9af93ea19096cae1ff1926f0064fc762ec6f39",
+    "usage": {
+     "input_tokens": 2950,
+     "output_tokens": 687,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "us_inference": false
+    },
+    "cost_usd": 0.0,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [],
+  "spending": {
+   "books": "analyst-local-ledger.jsonl",
+   "budget_usd": 0.0,
+   "committed_before_usd": 0.0,
+   "admission_usd": 0.0,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 30.159009083989076,
+  "supplied": [
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1"
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "run_id": "ca-20261202T111354Z-792a5cb9",
+ "kind": "brief",
+ "created_at": "2026-12-02T11:13:54+00:00",
+ "api_version": "1",
+ "request": {
+  "positions": [
+   "4700.00",
+   "1368.00",
+   "6107.35"
+  ],
+  "from": "2026-01-01",
+  "to": "2026-07-01"
+ },
+ "timings": {
+  "build_ms": 7390,
+  "total_ms": 7390,
+  "cold": false
+ },
+ "manifest_sha256": "3a3c98567a51dacaae6eef2abe976d789179f297fc3a612a82c6a51622e986b9",
+ "brief_sha256": "92e668157880b8b4bb130177929bd7fdbaddb95a65c691e4e5f8724dc24bcbbf",
+ "positions": [
+  {
+   "position": "4700.00",
+   "status": "changed",
+   "coverage": {
+    "values": "supported",
+    "commentary_values": "to_check",
+    "official_amendment": "supported",
+    "list_pdf": "supported",
+    "reason": "to_check",
+    "effective_date": "supported",
+    "in_force": "to_check",
+    "pages": "supported"
+   }
+  },
+  {
+   "position": "1368.00",
+   "status": "changed",
+   "coverage": {
+    "values": "supported",
+    "commentary_values": "to_check",
+    "official_amendment": "supported",
+    "list_pdf": "supported",
+    "reason": "found",
+    "effective_date": "supported",
+    "in_force": "supported",
+    "pages": "supported"
+   }
+  },
+  {
+   "position": "6107.35",
+   "status": "unchanged",
+   "coverage": {
+    "values": "supported",
+    "commentary_values": "not_applicable",
+    "official_amendment": "supported",
+    "list_pdf": "supported",
+    "reason": "open",
+    "effective_date": "supported",
+    "in_force": "open",
+    "pages": "not_applicable"
+   }
+  }
+ ],
+ "anchors": 37
+}
