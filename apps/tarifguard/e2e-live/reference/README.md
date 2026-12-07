@@ -72,6 +72,55 @@ On the console as committed the reading stands without them: its sources hold no
 `app/`, `components/`, `lib/` and the Tailwind configuration on 2026-12-07). A change to the
 console that adds one is a change to review against this note.
 
+### Limits of the helpers beside the reading
+
+The journey's import step, the mocked API its controls run on and the static check of the analyst
+image stand beside the reading. Their last review (2026-12-07) left eight findings open. Erhan
+Ünlü had decided before it (08:12 UTC that day) that this round of corrections is the last, and
+that whatever is open after its review is stated as a limit and not corrected. Two more limits
+are sentences that the round itself narrowed in place of a change of code. None of the ten is in
+the reading of the row.
+
+1. **The mocked API's first comparison** (`tests/mock-analyst.mjs`). It names the import of the
+   mock's fixture, and the mock's record of imports holds no job of that ID: the mock makes each
+   job's ID when its start is accepted. The mocked console therefore shows «aus Import» with a job
+   the record does not list. No control reads a comparison's job.
+2. **The order of the mocked API's jobs.** It lists them in the order of their starts, the real
+   store by creation time and ID. The two orders differ where the clock goes back between two
+   starts.
+3. **The control of an import beside a page that starts none**
+   (`e2e/reported-comparison-control.spec.ts`). It shows that the step refuses. It does not show
+   that the refusal comes from the record of imports: a step that asked for the latest import once
+   more would refuse with the same words.
+4. **The comment above `openAfterTheImport`** (`reported-comparison.ts`). The comparison of the
+   returned import is among those the page lists only where the page's own request for its list
+   succeeded. That the comparison can be opened is shown by `expectComparisonOf`, not by that
+   step.
+5. **The comment above `openAtRest`.** Another client's import that starts after the step found
+   the installation at rest can be over before the page asks. The page is then told of another
+   import at rest, not of a running one. The step refuses both.
+6. **The control of a failed answer to the page.** It stages a 502 with the proxy's status and
+   title. The other members of the body are not the proxy's.
+7. **The image check's sentence on a stage before the last**
+   (`tools/commentary_rag/test_analyst_image.py`). Its docstring says that nothing of such a stage
+   is in the image, and that what its instructions say is not read. Neither holds as written: a
+   RUN of the last stage can mount an earlier stage, as the committed Dockerfile does, and what a
+   RUN does is not read; and a here-document in an earlier stage is refused. What the check holds
+   to is what the last stage's COPY writes.
+8. **The image check's control of a file from another folder.** The file it copies has the same
+   bytes as the manifest. It shows that a file from another folder does not count, not that other
+   bytes are told apart.
+9. **A COPY with a flag** is refused by the image check in the last stage alone (narrowed, and
+   asserted by a test).
+10. **A link in the checkout** is refused by the image check among the paths it looks up (the
+    sources of the last stage's COPY, the lock's module, the pinned manifests), not among the
+    other files of a copied folder (narrowed, and asserted by a test).
+
+The first three are a P1 and two P2 of that review. Stating them here does not make them
+accepted for a merge: that is Erhan's decision, and the evidence page
+(`docs/evidence/2026-12-06-change-analyst-4700-real.md`, «The limits this round leaves stated»)
+holds the findings as the reviewer wrote them.
+
 ## Source
 
 | | |
