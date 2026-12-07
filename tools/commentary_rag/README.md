@@ -434,7 +434,7 @@ own `commentary-rag` job):
 
 ```bash
 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion \
-  --frozen --extra ai --extra dev python -m pytest tools/commentary_rag -q
+  --frozen --extra ai --extra dev --extra trace python -m pytest tools/commentary_rag -q
 ```
 
 Recorded run (the model must already be in the Hugging Face cache; `--offline` and
@@ -779,6 +779,160 @@ quotes only the later ones). On
 the real January and July 2026 editions a brief takes about 45 seconds (the e5 model and the text
 of three large PDFs); a recorded demonstration is in
 [the evidence page](../../docs/evidence/2026-11-30-change-brief.md).
+
+## Change Analyst API (ADR-030): the brief in the browser
+
+`analyst_api.py` serves the change brief over HTTP for the TarifGuard page `/change-analyst` and
+for the standalone installation ([ADR-030](../../docs/adr/030-change-analyst-api.md)). It calls
+`change_brief.build` unchanged and adds, per brief, a run ID (`ca-<UTC time>-<8 hex>`), the
+measured build time and one anchor per claim (the document's SHA-256, its role, edition and page,
+and the words to mark). It serves the hash-checked originals, one page as PNG with the marked
+region, and a workbook row with each cell's stored text beside the TP value after the decimal
+contract, each from the very bytes it checked (since Round 7: read once and hashed, never the file
+opened again by its path). The brief calls no model; a fresh answer of the bounded agent (below) does. It writes a run
+record per brief or answer, the rendered pages and the product books, nothing else.
+
+```bash
+# Native, from the repository root, with the database of the change brief (see above):
+TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-al.db" HF_HUB_OFFLINE=1 \
+  UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --extra trace \
+  uvicorn analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090
+# The console, pointed at it (any SERVING_BASE_URL; only the Change Analyst page uses this API):
+cd apps/tarifguard && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev
+# open http://127.0.0.1:3000/change-analyst
+
+# Standalone: provisions the public originals, the database and e5 into volumes, no home folder
+# (since Round 6 it stops until the 2026 commentaries have verified intake records: split/README.md):
+docker compose -f deploy/docker-compose.analyst.yml up --build   # http://127.0.0.1:3300/change-analyst
+
+# The live browser test against a running console (real API, real originals):
+cd apps/tarifguard && ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts
+```
+
+| Route | Answer |
+|---|---|
+| `GET /api/v1/health `, `/editions` | readiness, the manifest's editions and documents with role and SHA-256 |
+| `GET /api/v1/brief?position=…&from=…&to=…` | the brief of ADR-029, the anchors, the run ID and timings |
+| `GET /api/v1/sources/{sha256}` | the original, only while its bytes have the manifest's SHA-256 (else 409 "Quelle weicht ab") |
+| `GET /api/v1/sources/{sha256}/pages/{n}?mode=row|text&find=…` | the page size and the marked boxes; `.../image` the page as PNG |
+| `GET /api/v1/sources/{sha256}/cells?position=…` | the German sheet's row: cell, stored text, TP after the decimal contract |
+
+Settings (environment, read per request): `TARIFHUB_ANALYST_MANIFEST` (default
+`data/manifests/bag-al.json`), `TARIFHUB_DB_URL`, `TARIFHUB_ANALYST_CACHE` and
+`TARIFHUB_ANALYST_RUNS` (both default to folders in the temporary directory). Measured on the M1 Pro
+(2026-12-02, native): the first brief of a process 13 to 18 s (e5 loads), a warm brief of two
+positions 7.3 s, a page view under 0.1 s, a page image 0.2 s.
+
+A fresh answer of the bounded agent to the brief's question: `POST /api/v1/agent-runs` with
+`{"positions": [...], "from": ..., "to": ..., "brief_run_id": ..., "evidence": "brief"}`. The loop of
+`evidence_agent` runs unchanged, booked in product books (`TARIFHUB_ANALYST_BOOKS`, default
+`<runs>/books/analyst-<route>-ledger.jsonl`; never `results/`). The product path chooses what the
+agent starts from (`product_evidence.py`, since 2026-12-02): the commentary passages the brief
+anchors to each position, best first, within the loop's five; one follow-up search with the
+agent's own search tool for a position no supplied passage names (at most two, taken from the
+loop's two search rounds); the brief's verified official changes stated beside the question. The
+answer is checked against the brief before it is shown: a negative statement the verified evidence
+contradicts, a tax-point step the brief does not have, or a reason for a position whose reason the
+brief leaves open taken from passages that do not name it, is withheld with its reason (the run
+record keeps the answer as sent; since 2026-12-04 a net change across editions is verified only where the statement
+marks the span and is contradicted where one effective date dates it, a date is checked against the one step
+of its own clause, and a sign before an amount is part of it), and per position the response says whether the official change
+was named, the commentary cited and an open reason kept open. `"evidence": "search_only"` starts
+from the fresh ranking alone, with the follow-up search (the comparison of goal Z2). The provider is set on the server:
+`TARIFHUB_ANALYST_PROVIDER=local` (default; `local_provider.py` translates the agent's two Anthropic
+calls to Ollama at `TARIFHUB_ANALYST_OLLAMA`, model `TARIFHUB_ANALYST_LOCAL_MODEL`, default
+`qwen3:4b-instruct-2507-q4_K_M`; no cost) or `claude` (only with `ANTHROPIC_API_KEY` and
+`TARIFHUB_ANALYST_LIMIT_USD` above 0). While a tool is offered the local adapter states the
+answer's form in one system sentence, `TARIFHUB_ANALYST_SCHEMA_HINT=schema` (default), `example`
+or `0`; the evidence page of 2026-12-02 records how Qwen3-4B fared with each.
+
+`analyst_provision.py` prepares a standalone volume: the manifest's originals by URL and SHA-256
+(bag.admin.ch only, no redirects), the editions of the start manifest (`data/manifests/bag-al-start.json`,
+the first edition only) imported into SQLite by the ingestion's manifest import, the pinned e5
+revision and a generated database password; since 2026-12-04 the documents of an edition the frozen holdout
+locks (`holdout.py`, which checks `split/split.json` against the SHA-256 `split/freeze.json` pins) are
+neither fetched nor hashed, and only permitted editions are imported; `--offline` checks a provisioned volume without opening a
+connection; `--import-only --manifest data/manifests/bag-al.json` is the first step of an edition import. Since Round 5
+(2026-12-04) the full and the start manifest are each approved once (`holdout.approve`: the split first, then one read
+of the manifest's bytes, the lock bound to that parse) and every step reads those approvals; the start manifest must be
+a selection the full manifest permits as it is (each edition it imports permitted by the full manifest's lock and
+listed there with the same documents, each supporting document listed there), otherwise the run fails before anything
+is fetched, opened or imported; `--manifest-sha256` (with `--import-only`) refuses other manifest bytes than the caller
+approved before any document is read.
+
+## Edition import (ADR-035): one click from January to the whole July edition
+
+The standalone installation starts with the January 2026 edition (since Round 6 only once its commentary has a
+verified intake record; until one is committed and pinned, provisioning stops: `split/README.md`). The Change Analyst page offers the
+next approved edition of the manifest; its button calls `POST /api/v1/imports {"edition": "2026-07-01"}`
+and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../docs/adr/035-edition-import-section-reading.md)):
+
+1. the normal manifest import (`analyst_provision.py --import-only`) of the requested edition alone, in a
+   child process without an API key and with the stub embedder, which reads the manifest the job approved
+   (`--manifest-sha256`) or nothing; a permitted edition listed between the latest stored one and the
+   requested one that is not stored yet fails the job before the child starts ("Fassung ... zuerst
+   importieren"), and an edition already stored is reported as present;
+2. the edition comparison of the previous and the new edition: every changed, added, removed and
+   text-changed position is affected (July 2026: 174, of which 12 tax-point changes, 1 added, 161 text only);
+3. the commentaries of the stored editions into the passage index, schema `analyst_index`
+   (`product_index.py`; documents without a parser are listed, the frozen split is kept);
+4. the brief of every affected position (`change_brief.build(..., retrieve=False)`);
+5. each section of the new commentary read by the local model (`section_reader.py`): numbered
+   sentences, footnotes moved to their marker's section, positions grouped by identical change, the
+   model answering with sentence numbers only, cached by model, prompt version, section text and groups;
+6. every proposed link grounded in code and the roles of its sentences assigned by rule, stored with each
+   position's brief in the schema `analyst` (`analyst_store.py`), apart from the deterministic brief.
+
+Since 2026-12-03 every step reads only the editions the frozen holdout permits (`holdout.py`): an edition
+that holds a test family of `split/split.json`, or lies in the sealed 2027 slot, is refused before any of its
+documents is opened, the child import gets the requested edition by name (since Round 5; before, every
+permitted edition up to it), the agent's corpus holds only
+permitted editions, and the next ingest withdraws a locked edition's document that the passage index still
+holds, without opening it. Since 2026-12-04 the lock also holds the test editions' documents by SHA-256,
+with every effective date they carry, as the two committed commentary manifests list them (`holdout.py`
+pins their bytes; a change to either needs its new pin): such a document listed under any date locks its
+edition, and a product read of a passage-index revision selects only the passages of permitted documents.
+Since Round 5 (2026-12-04) a job approves the manifest once and every step reads that approval: the child
+reads the manifest by its path again only as the approved bytes (a manifest replaced before it starts fails
+the job before anything is imported), and the comparison, the index, the briefs and the reading take the
+approved parse, so a manifest replaced while the job runs changes nothing the job reads; the job
+loads the e5 model alone for the index and builds no corpus, so it opens no document of another edition.
+Later that day the rule became: a stored comparison is served, and a recorded answer replayed, only when the
+documents its own record names are permitted (`holdout.Lock.provenance`; a record that names none, or one that
+cannot be checked, is not served), and the index decides what to withdraw from passage metadata alone.
+
+Since 2026-12-03 (Erhan's decisions of that day, ADR-035): a change's sentences are told apart as the
+change described (statement), its direct rationale, background and validity date; a restatement alone is
+no rationale, and one sentence may hold two roles when its wording supports both (section 4.1's MedBG
+sentence). Each change has one status (documented: a direct rationale; described: the commentary
+describes it without a reason; not found; conflicting; processing error), each position its counts
+(mixed when its changes differ). Links: a section naming the position's number, its designation (2.4
+names 4700.00 "Auftragstaxe"), the words of a text edit (two words and three in ten of a long edit's, or
+one inserted word with a digit such as "811.11": section 4.1 carries 6107.35's correction without naming
+it), or, for an edit of position numbers, the sentence naming the position with an edited number in it or
+the sentence before (1474.10's "Sie ist auch nicht ... kumulierbar"). In a section whose heading names
+another position (2.5 for 1368.00), only a sentence naming the change with a rationale cue is its
+rationale. The same content rule fills the deterministic brief's `content` list (`change_brief.py`),
+so the ad-hoc brief and a persisted comparison show the same sentence. `edition_import.BRIEF_VERSION`
+3 marks the derivation (3 since 2026-12-04: each position's brief carries every edition's own tax-point
+step from the frozen records, `tax_point_steps`): a re-import builds the current one, reusing every cached reading whose prompt and
+offered groups are unchanged (for July 2026, only section 2.4 is read again). A retry after a failed
+reading replaces the incomplete comparison; a complete one is never written twice. The agent's run
+record counts the model's and the service's searches apart (`evidence.searches`).
+
+| Route | Answer |
+|---|---|
+| `POST /api/v1/imports` | 202 and the new job; 409 while one runs, 422 for an edition that is not a later manifest edition |
+| `GET /api/v1/imports`, `/imports/latest` | every job or the newest, with its steps, counts and report (counts before and after) |
+| `GET /api/v1/comparisons`, `/comparisons/{key}` | the persisted comparisons; one with its summary and every affected position |
+| `GET /api/v1/comparisons/{key}/positions/{code}` | one position's brief, anchors, frozen records, excerpts and reason |
+
+The store and the index live in the installation's PostgreSQL (`analyst-db`, pgvector image); natively,
+`TARIFHUB_ANALYST_STORE_URL=sqlite:///...` is enough. With a persisted comparison, `POST /api/v1/agent-runs`
+takes `"comparison": "<key>"`: the agent reads that comparison's briefs and searches the passage index
+revision the comparison was built on. Run twice on unchanged files, the job writes nothing: its report
+compares the rows of every table before and after.
 
 ## Comparing the three conditions (Phase 3)
 
@@ -1226,3 +1380,18 @@ the pilot tests never import the file. The UI is http://127.0.0.1:6016 (project
 - The tool reuses two private helpers of the ingestion manifest module (`_load`, `_verify`), the
   embedder's private prefix helper (`_e5_input`) and its model handle (`_model`, for the
   tokenizer). A change there breaks these tests or the run, never the services.
+
+## Goals Z1 to Z5: building blocks of 2026-12-02 (proposed, not wired into the product)
+
+Built by workers in isolated worktrees on Erhan's delegation of 2026-12-02 and integrated by the
+lead; each has its offline tests in this suite.
+
+- `split/`: the frozen split by family and year (`python3 split/freeze_split.py verify`); read its
+  README before any training or test run.
+- `passage_index.py`, `run_index_eval.py`: the Z1 passage index (ADR-031) and its measurement;
+  PostgreSQL legs run only with `TARIFHUB_PG_TEST_URL` on a disposable server.
+- `ocr_compare/`: the Z1 parser comparison (ADR-032), with its own README and scratch environments.
+- `change_extractor.py`, `extractor_*.py`, `templates/`: the Z3 change extractor (ADR-033, ADR-034);
+  training and export need scratch environments (MLX, llama.cpp), listed in the evidence page.
+- `z4/`: the Z4/Z5 evaluation preparation; its README, the rater instructions
+  (`BEWERTUNGSANLEITUNG.md`) and the curator rules for the sealed 2027 material.

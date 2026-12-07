@@ -23,6 +23,7 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import openpyxl
@@ -32,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import change_brief
 import run_question
-from test_corpus import make_pdf
+from test_corpus import make_pdf, title_of
 
 from tarifhub_ingest.ingestion.manifest import import_manifest
 from tarifhub_ingest.storage.db import Database
@@ -139,15 +140,90 @@ JULY_COMMENTARY = [
 
 
 def _document(root: Path, edition: str, kind: str, name: str, data: bytes) -> dict:
+    """The manifest entry of a document written under the edition's folder. A commentary's entry
+    declares the title its first page states, and the test's synthetic intake records the
+    commentary (record_intake): the holdout admits it on that record, which the entry's title
+    must agree with, before the document is opened."""
     relative = f"data/raw/bag/al/{edition}/{name}"
     (root / relative).parent.mkdir(parents=True, exist_ok=True)
     (root / relative).write_bytes(data)
-    return {
+    entry = {
         "kind": kind,
         "path": relative,
         "sha256": hashlib.sha256(data).hexdigest(),
         "source_url": f"{BAG}{edition}/{name.replace(' ', '%20')}",
     }
+    if kind != "commentary_pdf":
+        return entry
+    title = title_of(data)
+    record_intake(entry["sha256"], edition, title)
+    return entry if title is None else {**entry, "title": title}
+
+
+def record_intake(
+    sha256: str, edition: str, title: str | None, dates: tuple[str, ...] | None = None
+) -> Path | None:
+    """The synthetic intake record of a commentary, as an intake records a BAG commentary: its
+    SHA-256 and every date its title states it is effective on (its edition's date when the
+    title states none and the folder is dated; no record when a date it names cannot be read),
+    or ``dates`` as the intake recorded them when given.
+    One commentary-source manifest per commentary in the test's intake folder
+    (conftest._synthetic_intake), pinned with the lock's metadata in this process and read by the
+    test's child processes. Outside a test (no intake folder) nothing is recorded. Returns the
+    record's path."""
+    import holdout  # noqa: PLC0415 - the module under test
+
+    folder = os.environ.get("HOLDOUT_TEST_INTAKE")
+    if dates is None:
+        dates = holdout.effective_dates(title) if title else ()
+    if dates == () and _iso(edition):
+        dates = (edition,)
+    if not folder or not dates:
+        return None
+    # the record's own title states the dates it records (the lock reads one against the other);
+    # where they differ from the commentary's title, a title stating the record's dates is used
+    stated = holdout.effective_dates(title) if title else None
+    source = {
+        "source_id": f"synthetic-{sha256[:12]}",
+        "effective_dates": list(dates),
+        "title": title if stated is not None and set(stated) == set(dates) else title_stating(dates),
+        "path": f"data/raw/bag/al/{edition}/{sha256[:12]}.pdf",
+        "sha256": sha256,
+        "source_url": f"{BAG}{edition}/{sha256[:12]}.pdf",
+    }
+    body = {"manifest_version": 1, "kind": "commentary_sources", "tariff_system": "EAL"}
+    path = Path(folder) / f"{sha256}.json"
+    path.write_text(json.dumps({**body, "sources": [source]}, ensure_ascii=False), "utf-8")
+    holdout.DOCUMENTS[path] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return path
+
+
+_MONTH_NAMES = (
+    "Januar", "Februar", "März", "April", "Mai", "Juni",
+    "Juli", "August", "September", "Oktober", "November", "Dezember",
+)  # fmt: skip
+
+
+def title_stating(dates: tuple[str, ...] | list[str], start: str = "Synthetischer Kommentar") -> str:
+    """A commentary title stating exactly ``dates`` (ISO) as its effective dates, written out:
+    the title a synthetic intake record carries, which the lock reads against the dates the
+    record states (holdout._listed)."""
+    written = [
+        f"{int(d[8:10])}. {_MONTH_NAMES[int(d[5:7]) - 1]} {d[:4]}"
+        if 1 <= int(d[5:7]) <= 12
+        else f"{d[8:10]}.{d[5:7]}.{d[:4]}"  # no month: as written, for metadata the lock refuses
+        for d in dates
+    ]
+    return f"{start} per {' und per '.join(written)}" if written else start
+
+
+def _iso(day: str) -> bool:
+    """Whether a folder name is an ISO date (an edition's date, not a folder such as "ersatz")."""
+    try:
+        date.fromisoformat(day)
+    except ValueError:
+        return False
+    return True
 
 
 def build_repo(
@@ -250,8 +326,9 @@ def _tree(folder: Path) -> dict[str, str]:
 @pytest.fixture()
 def env(tmp_path, monkeypatch):
     """A built repository, its database as TARIFHUB_DB_URL, the stand-in e5 and temporary
-    run_question outputs; the repository's own results/ and local/ are checked unchanged."""
-    real = {name: _tree(HERE / name) for name in ("results", "local")}
+    run_question outputs; the repository's own results/ is checked unchanged (local/ is never
+    touched, conftest.py)."""
+    real = _tree(HERE / "results")
     for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("TARIFHUB_EMBEDDINGS", "stub")
@@ -264,7 +341,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(run_question, "RESULTS", tmp_path / "results")
     monkeypatch.setattr(run_question, "LOCAL", tmp_path / "local")
     yield {"tmp": tmp_path, "root": root, "manifest": manifest, "loads": loads}
-    assert {name: _tree(HERE / name) for name in ("results", "local")} == real
+    assert _tree(HERE / "results") == real
 
 
 def select(env, *positions: str, start: str = JAN, end: str = JUL) -> list[str]:
@@ -561,14 +638,26 @@ def recorded_run(  # noqa: PLR0913 - keyword-only variants of one record
     tag: str = "2026-11-20",
     case: str = "D1",
 ) -> str:
-    """A public record and a local answer as an earlier run_question.py run left them."""
+    """A public record and a local answer as an earlier run_question.py run left them; the
+    record names what the run read (the served manifest and July's commentary, which the frozen
+    holdout permits), as run_question.py records it."""
     stem = f"{tag}-question-{case}"
+    listed = json.loads(env["manifest"].read_text(encoding="utf-8"))
+    read = [
+        {"edition": e["effective_date"], "sha256": d["sha256"]}
+        for e in listed["editions"]
+        if e["effective_date"] == JUL
+        for d in e["documents"]
+        if d["kind"] == "commentary_pdf"
+    ]
+    manifest = hashlib.sha256(env["manifest"].read_bytes()).hexdigest()
     record = {
         "run": {
             "case": case,
             "tag": tag,
             "editions": [JUL],
             "question_sha256": hashlib.sha256(question.encode()).hexdigest(),
+            "corpus": {"manifest": {"sha256": manifest}, "documents": read},
         },
         "answer": {
             "status": answer["status"],
@@ -882,7 +971,7 @@ def test_recorded_text_stays_on_its_line_and_a_foreign_manifest_is_named(env, ca
     stem = recorded_run(env, D1_QUESTION, answer=multiline)
     record = env["tmp"] / "results" / f"{stem}.json"
     data = json.loads(record.read_text(encoding="utf-8"))
-    data["run"]["corpus"] = {"manifest": {"sha256": "0" * 64}}
+    data["run"]["corpus"]["manifest"] = {"sha256": "0" * 64}  # what it read stays named
     record.write_text(json.dumps(data), encoding="utf-8")
 
     assert change_brief.main(select(env, "4700.00", "1368.00")) == 0
@@ -950,14 +1039,16 @@ def build_three(  # noqa: PLR0913 - keyword-only variants of one repository
     root: Path,
     *,
     july_tp: float | None = None,
+    april_tp: float = 19.0,
     april_sheet: tuple[str, ...] = ("21.6", "19.0"),
-    july_sheet: tuple[str, ...] = ("19.0", "16.6"),
+    july_sheet: tuple[str, ...] | None = ("19.0", "16.6"),
     july_pair: str | None = "von 19.0 TP auf 16.6 TP",
     import_april: bool = True,
 ) -> Path:
     """January, April and July: by default 4700 goes from 21.6 to 19.0 to 16.6 TP, and each
     document states its own step. With import_april False the database holds January and July
-    only, imported from a second manifest without April."""
+    only, imported from a second manifest without April; with july_sheet None July's amendment
+    does not list 4700."""
     title = "Kommentar zu den Änderungen des Anhangs 3 KLV vom"
     april_commentary = [
         [
@@ -967,7 +1058,7 @@ def build_three(  # noqa: PLR0913 - keyword-only variants of one repository
         ],
         [
             "2.1 Position 4700.00 Auftragstaxe",
-            "Der Tarif der Position 4700.00 sinkt von 21.6 TP auf 19.0 TP.",
+            f"Der Tarif der Position 4700.00 sinkt von 21.6 TP auf {april_tp} TP.",
             "Diese Änderung tritt per 1. April 2026 in Kraft.",
             "Seite 2 von 2",
         ],
@@ -986,7 +1077,7 @@ def build_three(  # noqa: PLR0913 - keyword-only variants of one repository
             ("commentary_pdf", "Kommentar.pdf", make_pdf(JANUARY_COMMENTARY)),
         ],
         APR: [
-            ("full_list_xlsx", "Liste April.xlsx", workbook_with_4700_at(JAN, 19.0)),
+            ("full_list_xlsx", "Liste April.xlsx", workbook_with_4700_at(JAN, april_tp)),
             ("commentary_pdf", "Kommentar.pdf", make_pdf(april_commentary)),
             (
                 "amendment_pdf",
@@ -1006,7 +1097,7 @@ def build_three(  # noqa: PLR0913 - keyword-only variants of one repository
                         AMENDMENT[0],
                         sheet("1368.00", "59.4", "64.4"),
                         sheet("1779.00", "73.3"),
-                        sheet("4700.00", *july_sheet),
+                        *([sheet("4700.00", *july_sheet)] if july_sheet else []),
                     ]
                 ),
             ),
@@ -1536,6 +1627,19 @@ def test_a_title_date_that_disagrees_is_not_cited_as_support(tmp_path, env, caps
     july[0] = [*july[0][:2], "9. Juni 2026 per 1. August 2026 (AS 2026 336 vom 24. Juni 2026)"]
     env["manifest"] = build_repo(tmp_path / "august", july_commentary=july)
     monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'august' / 'al.db'}")
+    # its intake recorded it effective on 1 July and 1 August, and its entry declares no title:
+    # the holdout admits it under July by that record, and its own title names August only
+    body = json.loads(env["manifest"].read_text(encoding="utf-8"))
+    (entry,) = [
+        d
+        for e in body["editions"]
+        if e["effective_date"] == JUL
+        for d in e["documents"]
+        if d["kind"] == "commentary_pdf"
+    ]
+    del entry["title"]
+    env["manifest"].write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+    record_intake(entry["sha256"], JUL, None, dates=(JUL, "2026-08-01"))
 
     (new,) = brief(env, capsys, "1779.00")["positions"]
 
@@ -1842,3 +1946,62 @@ def test_a_signed_number_in_a_sheet_s_tax_point_field_makes_it_unreadable(
     amendment = next(c for c in auftragstaxe["checks"] if c["source"] == "official_amendment")
     assert amendment["status"] == "unreadable"
     assert coverage(auftragstaxe)["official_amendment"] == "open"
+
+
+
+def medbg_workbooks(tmp_path: Path) -> dict[str, str]:
+    """The text fixture workbooks with one MedBG reference corrected in July, as for 6107.35 on
+    1 July 2026: 1762's Limitationen end "(MedBG, SR 11.11)." in January and "(MedBG, SR
+    811.11)." in July."""
+    out = {}
+    for edition, reference in ((JAN, "SR 11.11)."), (JUL, "SR 811.11).")):
+        book = openpyxl.load_workbook(FIXTURES / TEXT_WORKBOOKS[edition])
+        for row in book["Deutsch"].iter_rows():
+            if str(row[1].value) == "1762":
+                row[8].value = f"{row[8].value} (Medizinalberufegesetz, MedBG, {reference}"
+        (tmp_path / "books").mkdir(exist_ok=True)
+        book.save(tmp_path / "books" / f"{edition}-medbg.xlsx")
+        out[edition] = f"{edition}-medbg.xlsx"
+    return out
+
+
+JULY_WITH_CORRECTIONS = [
+    *JULY_COMMENTARY[:-1],
+    [
+        *JULY_COMMENTARY[-1][:-1],
+        "4.1 Diverse Änderungen",
+        "In einigen Positionen fehlte die Ziffer 8 in den Verweisen auf das Bundesgesetz",
+        "über die universitären Medizinalberufe (MedBG; SR 811.11).",
+        "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+        JULY_COMMENTARY[-1][-1],
+    ],
+]
+
+
+def test_a_sentence_carrying_the_exact_text_change_links_it_by_content_without_naming_it(
+    tmp_path, env, capsys, monkeypatch
+):
+    # Erhan's decision of 2026-12-03: section 4.1 explains the MedBG correction of 6107.35 by
+    # content; a passage without the position number may support this specific match
+    workbooks = medbg_workbooks(tmp_path)
+    monkeypatch.setattr(sys.modules[__name__], "FIXTURES", tmp_path / "books")
+    env["manifest"] = build_repo(
+        tmp_path / "medbg", workbooks=workbooks, july_commentary=JULY_WITH_CORRECTIONS
+    )
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'medbg' / 'al.db'}")
+
+    (percoll,) = brief(env, capsys, "1762.00")["positions"]
+
+    assert percoll["commentary"] == []  # no sentence names 1762.00
+    [carried] = percoll["content"]
+    assert carried["text"] == (
+        "In einigen Positionen fehlte die Ziffer 8 in den Verweisen auf das Bundesgesetz über die "
+        "universitären Medizinalberufe (MedBG; SR 811.11)."
+    )
+    assert (carried["section"], carried["page"], carried["match"]) == ("4.1", 3, "content")
+    assert carried["matched"] == ["811.11"] and carried["page_verified"]
+    reason = next(c for c in percoll["coverage"] if c["part"] == "reason")
+    assert reason["status"] == "to_check"
+    assert "über ihren Inhalt" in reason["detail"] and "811.11" in reason["detail"]
+    in_force = [e["text"] for e in percoll["in_force"]]
+    assert in_force == ["Die Änderungen treten per 1. Juli 2026 in Kraft."]

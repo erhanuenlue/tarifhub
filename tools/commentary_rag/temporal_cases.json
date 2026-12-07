@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "status": "Frozen on 2026-12-02 before the first Z1 passage index measurement. Derived from cases.json by the two rules below, mechanically (run_index_eval.derive_temporal; test_run_index_eval checks this file against it). No case, quote or expectation in cases.json changed.",
+ "cases_sha256": "9d471418546aebee350982c79d14890384f7735cc4ff843c6ae1642dff86441c",
+ "as_of_rule": "A case has a reference date (Stichtag) when its question names one after 'per' or 'zum' as day, German month name and year; that date is its as_of. A case without one enters no temporal error count.",
+ "statement_rule": "A question asking for a tariff amount ('Wie hoch ist der Tarif') asks for a value; every other question asks for an explanation.",
+ "temporal_error": "Per top-5 hit of a case with a reference date: a validity error when the hit's document is not in force on that date (from its first effective date to the next edition date in the revision); a role error when the case asks for a value and the hit's role is not one of value_roles (a commentary may explain a value, only an official amendment or list states it). A hit with both counts once as an error. Rate: errors over all top-5 hits of the cases with a reference date.",
+ "value_roles": [
+  "änderung",
+  "gesamtliste_pdf",
+  "gesamtliste_xlsx"
+ ],
+ "cases": {
+  "D1": {
+   "as_of": "2026-07-01",
+   "statement": "explanation"
+  },
+  "D2": {
+   "as_of": "2026-07-01",
+   "statement": "explanation"
+  },
+  "D3": {
+   "as_of": null,
+   "statement": "explanation"
+  },
+  "D4": {
+   "as_of": "2026-01-01",
+   "statement": "explanation"
+  },
+  "D5": {
+   "as_of": null,
+   "statement": "explanation"
+  },
+  "D6": {
+   "as_of": null,
+   "statement": "explanation"
+  },
+  "U1": {
+   "as_of": "2026-07-01",
+   "statement": "value"
+  },
+  "U2": {
+   "as_of": "2026-07-01",
+   "statement": "explanation"
+  }
+ }
+}

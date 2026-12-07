@@ -29,7 +29,7 @@ import re
 import shutil
 import sys
 import unicodedata
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -37,7 +37,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True  # imports below leave no __pycache__ in the repository
 
+import change_evidence  # noqa: E402 - after the bytecode switch
 import corpus  # noqa: E402 - after the bytecode switch
+import holdout  # noqa: E402 - after the bytecode switch
 import run_question  # noqa: E402 - after the bytecode switch
 from tarifhub_ingest.cli import _missing_table_error  # noqa: E402 - after the bytecode switch
 from tarifhub_ingest.config import get_settings  # noqa: E402 - after the bytecode switch
@@ -104,6 +106,11 @@ class BriefInputError(ValueError):
 
 class BriefRefused(RuntimeError):
     """A source the brief needs cannot be used as it is (exit 3)."""
+
+
+class BriefLocked(BriefRefused):
+    """The selection reaches an edition the frozen holdout locks (holdout.py): refused before any
+    document is read (exit 3)."""
 
 
 def stored_code(position: str) -> str:
@@ -177,6 +184,16 @@ class Change:
 
 
 @dataclass(frozen=True)
+class EditionStep:
+    """A position's tax-point step into one edition of the span, from the frozen records of the
+    edition before it: the edition applies the step, however its amendment prints the values."""
+
+    edition: str
+    from_value: str
+    to_value: str
+
+
+@dataclass(frozen=True)
 class TextChangeView:
     """One published text of the full-list workbook that differs between the editions."""
 
@@ -206,6 +223,7 @@ class Evidence:
     own_section: bool  # the section's heading names the position by number
     shortened: bool = False  # a window of a long sentence, not the whole sentence
     pairs: tuple[tuple[str, str], ...] = ()  # every "von X TP auf Y TP" of the whole sentence
+    matched: tuple[str, ...] = ()  # content: the words of the text edit the sentence carries
 
 
 @dataclass(frozen=True)
@@ -254,9 +272,12 @@ class PositionBrief:
     designation: str | None = None
     valid_from: str | None = None  # the later edition's effective date, if it lists the position
     changes: list[Change] = field(default_factory=list)
+    # each edition's own tax-point step within the span (an edition in between included)
+    tax_point_steps: list[EditionStep] = field(default_factory=list)
     text_changes: list[TextChangeView] = field(default_factory=list)
     checks: list[Check] = field(default_factory=list)
     commentary: list[Evidence] = field(default_factory=list)
+    content: list[Evidence] = field(default_factory=list)  # carries a text change, names it not
     in_force: list[Evidence] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     coverage: list[Coverage] = field(default_factory=list)
@@ -293,11 +314,12 @@ def _members(history: list[TariffRecord], days: set[date]) -> dict[date, TariffR
     return found
 
 
-def _stored(manifest: Path, start: date, end: date, days: set[date]) -> _Stored:
+def _stored(manifest: holdout.Approved, start: date, end: date, days: set[date]) -> _Stored:
     """The deterministic comparison of the two editions and every position's member record of
     each edition date in the span, from one read-only connection. Each consecutive pair of
     editions in the span is compared too, so every edition whose values the brief uses equals
-    its own verified full list."""
+    its own verified full list. The comparison takes the brief's approved parse (``manifest``):
+    the manifest is not read again, and its documents are verified by their SHA-256."""
 
     db = Database.from_url(get_settings().db_url)
     try:
@@ -306,13 +328,18 @@ def _stored(manifest: Path, start: date, end: date, days: set[date]) -> _Stored:
         raise BriefRefused(
             f"the database cannot be opened read-only ({type(exc).__name__})"
         ) from None
+    approved = {"loaded": (manifest.manifest, manifest.root)}  # the parse the brief approved
     try:
-        comparison = compare_editions(manifest, conn, db, from_date=start, to_date=end)
+        comparison = compare_editions(
+            manifest.path, conn, db, from_date=start, to_date=end, **approved
+        )
         span = sorted(days)
         steps = {  # an edition in between is checked too, and its changes count
             later: comparison
             if (earlier, later) == (start, end)
-            else compare_editions(manifest, conn, db, from_date=earlier, to_date=later)
+            else compare_editions(
+                manifest.path, conn, db, from_date=earlier, to_date=later, **approved
+            )
             for earlier, later in zip(span, span[1:])
         }
         history = manifest_io._eal_history(TariffRepository(conn, db))
@@ -555,6 +582,45 @@ class _Commentaries:
                         (passage.edition, passage.section) in own,
                     )
                 )
+        return found
+
+    def carrying(
+        self, bag: str, text_changes: list[TextChangeView], named: list[Evidence]
+    ) -> list[Evidence]:
+        """Every sentence that carries one of the position's text changes by content without
+        naming the position: the words of the edit (change_evidence.content_hits), two of them or
+        one inserted word with a digit, such as "SR 811.11" for the MedBG correction that section
+        4.1 of July 2026 describes for positions it does not list (Erhan's decision of
+        2026-12-03). Words in at least half of the sections cannot tell one change from another."""
+
+        self_codes = {bag}
+        units = [u for u in self.units() if u[0] == "sentence"]
+        words: dict[tuple[str, str | None], set[str]] = {}
+        for _, text, passage in units:
+            words.setdefault((passage.edition, passage.section), set()).update(
+                change_evidence.words_of(text)
+            )
+        common = change_evidence.common(words.values())
+        seen = {(e.passage_id, e.text) for e in named}
+        found = []
+        for change in text_changes:
+            removed, inserted, _, _ = change_evidence.edit(change.from_text, change.to_text)
+            for part, text, passage in units:
+                # one item of a bulleted list at a time, as the section reading numbers them
+                for piece in text.split(" • "):
+                    whole = piece.removeprefix("• ").strip()
+                    hits = change_evidence.content_hits(whole, removed, inserted, common)
+                    named = change_evidence.codes(whole)
+                    if not hits or (named and not named & self_codes):
+                        continue  # too few words, or a sentence on other positions only
+                    hit = re.search(re.escape(hits[0]), whole, re.IGNORECASE)
+                    quoted = replace(
+                        self.evidence(passage, "content", part, whole, hit, False),
+                        matched=tuple(hits),
+                    )
+                    if (quoted.passage_id, quoted.text) not in seen:
+                        seen.add((quoted.passage_id, quoted.text))
+                        found.append(quoted)
         return found
 
     def in_force(
@@ -889,6 +955,18 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
             "Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht."
             + concerning(lacking),
         )
+    elif item.content:
+        sections = ", ".join(sorted({str(e.section) for e in item.content}))
+        words = ", ".join(sorted({w for e in item.content for w in e.matched}))
+        plural = "," in sections
+        add(
+            "reason",
+            "to_check",
+            f"Begründung zu prüfen: Abschnitt{'e' if plural else ''} {sections} "
+            f"beschreib{'en' if plural else 't'} die Änderung über ihren Inhalt («{words}»), ohne "
+            f"{bag} zu nennen; ob der Satz die Änderung begründet, prüft der Brief nicht."
+            + concerning(lacking),
+        )
     else:
         add(
             "reason",
@@ -988,7 +1066,7 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
             f"{stated or f'gültig ab {valid} nur laut Stichtag der Fassung'}."
             + concerning(unstated),
         )
-    shown = item.commentary + item.in_force
+    shown = item.commentary + item.content + item.in_force
     unverified = [e for e in shown if not e.page_verified]
     if not shown:
         add("pages", "not_applicable", "kein Kommentartext zugeordnet")
@@ -1007,7 +1085,9 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
     item.coverage, item.open_points = parts, open_points
 
 
-def _sources(parsed, start: date, end: date, built: corpus.Corpus) -> list[Source]:
+def _sources(
+    parsed, start: date, end: date, built: corpus.Corpus, split_lock: holdout.Lock
+) -> list[Source]:
     titles = {d.edition: d.title for d in built.documents}
     found = []
     for edition in sorted(parsed.editions, key=lambda e: e.effective_date):
@@ -1021,6 +1101,8 @@ def _sources(parsed, start: date, end: date, built: corpus.Corpus) -> list[Sourc
             for document in (d for d in edition.documents if d.kind == kind):
                 title = titles.get(iso) if kind == "commentary_pdf" else None
                 dates = title_dates(title) if kind == "commentary_pdf" else {"effective": iso}
+                if kind == "commentary_pdf":
+                    dates = _every_effective(document, title, dates, split_lock)
                 found.append(
                     Source(
                         role=_ROLES[kind],
@@ -1041,6 +1123,25 @@ def _sources(parsed, start: date, end: date, built: corpus.Corpus) -> list[Sourc
     return found
 
 
+def _every_effective(document, title: str | None, dates: dict, split_lock: holdout.Lock) -> dict:
+    """A commentary's dates with every effective date it covers (``effective_dates``, sorted,
+    when they are more than the one ``effective`` gives): those its verified intake record
+    states (holdout.Lock.effective), by which the holdout lock admitted it before it was opened.
+    BriefRefused when its own title states an effective date its record does not, or a date that
+    cannot be read (the lock never judged that date), or when no title was found on its first
+    page (nothing could be checked)."""
+    if not split_lock.states(document.sha256, title):
+        raise BriefRefused(
+            f"{document.path}: its title states an effective date its verified intake record "
+            "does not, or no title of it can be read"
+        )
+    recorded = set(split_lock.effective(document.sha256) or ())
+    every = sorted(recorded | set(holdout.effective_dates(title) or ()))
+    if every and every != [dates.get("effective")]:
+        return {**dates, "effective_dates": every}
+    return dates
+
+
 def _status(code: str, comparison: EditionComparison) -> tuple[str, list[Change]]:
     """The comparison's class of a position and its compared values: the changed fields, or
     every value of a position listed in one edition only."""
@@ -1059,10 +1160,25 @@ def _status(code: str, comparison: EditionComparison) -> tuple[str, list[Change]
     return "unchanged", []
 
 
-def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -> list[dict]:
+def _recorded(
+    question_sha256: str,
+    editions: list[str],
+    manifest_sha256: str,
+    split_lock: holdout.Lock,
+    titles: dict[str, str | None] | None = None,
+) -> list[dict]:
     """Earlier one-question runs of exactly this question and these editions: what their public
     records say, and an answer's text only from the local answer.json whose SHA-256 the public
-    record names. A recorded answer is shown as recorded, never run again."""
+    record names. A recorded answer is shown as recorded, never run again.
+
+    It is replayed only when every document its run read, as its record names them
+    (run.corpus.documents), passes the frozen holdout as it binds the manifest (``split_lock``),
+    whatever the manifest lists under their dates now (holdout.Lock.provenance, kept as
+    ``provenance``; ``titles``, the brief's corpus titles by SHA-256, judge a record written
+    before Round 7 that does not say whether its run read each title's dates). A run that read a
+    document the lock does not permit (``locked``), or whose record names none it read or one
+    without its SHA-256 or edition (``unverifiable``), keeps its claims, its missing evidence
+    and its cited passages withheld, and its local answer.json is not opened."""
 
     found = []
     folder = run_question.RESULTS
@@ -1080,6 +1196,7 @@ def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -
             continue
         meta = data.get("answer") or {}
         corpus_record = run.get("corpus") or {}
+        provenance = split_lock.provenance(corpus_record.get("documents"), titles)
         item = {
             "record": path.name,
             "tag": run.get("tag"),
@@ -1087,7 +1204,9 @@ def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -
             "execution": (data.get("status") or {}).get("execution"),
             "status": meta.get("status"),
             "claims_count": meta.get("claims"),
-            "cited_passages": meta.get("cited_passages", []),
+            "cited_passages": (
+                meta.get("cited_passages", []) if provenance == "permitted" else []
+            ),
             "missing_evidence_items": meta.get("missing_evidence_items"),
             "answer_sha256": meta.get("answer_sha256"),
             "same_manifest": (
@@ -1098,9 +1217,10 @@ def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -
             "text_verified": False,
             "claims": None,
             "missing_evidence": None,
+            "provenance": provenance,
         }
         local = run_question.LOCAL / path.stem / "answer.json"
-        if meta.get("answer_sha256") and local.is_file():
+        if provenance == "permitted" and meta.get("answer_sha256") and local.is_file():
             try:
                 answer = json.loads(local.read_text(encoding="utf-8"))
             except (OSError, ValueError):
@@ -1119,10 +1239,11 @@ def _recorded(question_sha256: str, editions: list[str], manifest_sha256: str) -
     return found
 
 
-def _load(manifest: Path, editions: list[str]):
+def _load(manifest: Path | holdout.Approved, editions: list[str]):
     """The hash-verified commentaries of the given editions with the cached e5 model, built as
     the one-question runner builds its corpus (the same tokenizer, budget and limit); an edition
-    outside them needs no commentary."""
+    outside them needs no commentary. An approved manifest (holdout.Approved) is built from its
+    one parse, never from the file read again."""
 
     try:
         e5 = run_question._e5()
@@ -1213,23 +1334,51 @@ def _retrieval(
     }
 
 
-def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief:
-    """The brief of the selected positions between the editions start and end."""
+def build(
+    manifest: Path | holdout.Approved,
+    positions: list[str],
+    start: date,
+    end: date,
+    *,
+    retrieve: bool = True,
+) -> Brief:
+    """The brief of the selected positions between the editions start and end.
+
+    ``retrieve=False`` leaves out the ranking of the brief's question and the recorded answers:
+    the edition import builds the brief of every changed position at once, whose question would
+    be too long to rank (the agent ranks its own question when it runs).
+
+    A span that reaches an edition the frozen holdout locks (either end, or an edition listed
+    between them) is refused with BriefLocked before any document is opened; the lock binds the
+    manifest's entries (holdout.Lock.within), so an edition that lists a document of a test edition
+    under another date is locked as well.
+
+    The manifest is approved once (holdout.approve: the split first, then one read of its bytes;
+    ``manifest`` may be such an approval already). The check, the comparison, the corpus, the
+    sources, the verified pages, the recorded answers' lock and the manifest's SHA-256 all come
+    from that approval; the comparison takes its parse, so the manifest is not read again.
+    """
 
     for position in positions:
         stored_code(position)  # the notation is checked before anything is read
     try:
-        parsed, root = manifest_io._load(manifest)
+        approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
     except manifest_io.ManifestError as exc:
         raise BriefRefused("the manifest refused: " + "; ".join(exc.problems)) from None
+    parsed, root = approved.manifest, approved.root
     listed = sorted(e.effective_date for e in parsed.editions)
     missing = [d.isoformat() for d in dict.fromkeys((start, end)) if d not in listed]
     if missing:
         raise BriefInputError(f"edition {', '.join(missing)} is not listed in the manifest")
     if start >= end:
         raise BriefInputError(f"the earlier edition comes first: {start} is not before {end}")
+    locked = approved.lock.refusal(
+        [d.isoformat() for d in listed], start.isoformat(), end.isoformat()
+    )
+    if locked is not None:
+        raise BriefLocked(locked)
     span = [d for d in listed if start <= d <= end]
-    stored = _stored(manifest, start, end, set(span))
+    stored = _stored(approved, start, end, set(span))
     comparison = stored.comparison
     known = (
         {p.tariff_code for p in comparison.changed}
@@ -1238,9 +1387,9 @@ def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief
         | {p.tariff_code for p in comparison.removed}
     )
     codes = resolve(positions, known)
-    loaded = _load(manifest, [d.isoformat() for d in span if d > start])
+    loaded = _load(approved, [d.isoformat() for d in span if d > start])
     built = loaded.built
-    sources = _sources(parsed, start, end, built)
+    sources = _sources(parsed, start, end, built, approved.lock)
     kinds = [(s.kind, s.edition) for s in sources]
     repeated = sorted({key for key in kinds if kinds.count(key) > 1})
     if repeated:
@@ -1299,9 +1448,10 @@ def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief
             ],
         )
         item.commentary = commentaries.naming(bag, item.designation)
+        item.content = commentaries.carrying(bag, item.text_changes, item.commentary)
         own = commentaries.own_sections(bag)
         item.in_force = commentaries.in_force(
-            {(e.edition, e.section) for e in item.commentary} | own, own
+            {(e.edition, e.section) for e in (*item.commentary, *item.content)} | own, own
         )
         item.notes = list(
             dict.fromkeys(
@@ -1314,6 +1464,7 @@ def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief
         steps = {e: (tp.get(previous[e]), tp.get(date.fromisoformat(e))) for e in previous}
         moved_tp = {e: pair for e, pair in steps.items() if None not in pair and pair[0] != pair[1]}
         tp_steps = [e for e in moved_tp if e in editions]
+        item.tax_point_steps = [EditionStep(e, *moved_tp[e]) for e in tp_steps]
         item.checks += _commentary_checks(
             item.commentary, {e: pair for e, pair in steps.items() if e in editions}, bag
         )
@@ -1397,13 +1548,17 @@ def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief
             },
         )
         items.append(item)
-    linked = {e.passage_id for item in items for e in (*item.commentary, *item.in_force)}
+    linked = {
+        e.passage_id for item in items for e in (*item.commentary, *item.content, *item.in_force)
+    }
     question = brief_question([item.bag_code for item in items], end)
     text = comparison.workbook_text
     retrieval = (
-        _retrieval(loaded, question, editions, linked, commentaries.urls) if editions else None
+        _retrieval(loaded, question, editions, linked, commentaries.urls)
+        if editions and retrieve
+        else None
     )
-    manifest_sha256 = hashlib.sha256(Path(manifest).read_bytes()).hexdigest()
+    manifest_sha256 = approved.sha256  # the bytes approved, not the file read again
     return Brief(
         from_edition={"effective_date": comparison.from_edition.effective_date.isoformat()},
         to_edition={"effective_date": comparison.to_edition.effective_date.isoformat()},
@@ -1411,7 +1566,13 @@ def build(manifest: Path, positions: list[str], start: date, end: date) -> Brief
         sources=sources,
         positions=items,
         retrieval=retrieval,
-        recorded_answers=_recorded(retrieval["question_sha256"], editions, manifest_sha256)
+        recorded_answers=_recorded(
+            retrieval["question_sha256"],
+            editions,
+            manifest_sha256,
+            approved.lock,
+            {d.sha256: d.title for d in built.documents},
+        )
         if retrieval
         else [],
         scope={
@@ -1517,7 +1678,9 @@ def text_excerpts(before: str | None, after: str | None) -> tuple[str, str]:
 
 def _quote(item: Evidence) -> str:
     seen = "Seite geprüft" if item.page_verified else "Seite NICHT bestätigt"
-    how = {"number": "Nummer", "designation": "Bezeichnung"}.get(item.match, "Abschnitt")
+    how = {"number": "Nummer", "designation": "Bezeichnung", "content": "Inhalt der Änderung"}.get(
+        item.match, "Abschnitt"
+    )
     section = "eigener Abschnitt" if item.own_section else "Abschnitt erwähnt die Position nur"
     text = f"…{md(item.text)}…" if item.shortened else md(item.text)
     cut = ", Ausschnitt eines langen Satzes" if item.shortened else ""
@@ -1623,6 +1786,12 @@ def _render_position(item: PositionBrief, brief: Brief) -> list[str]:
             f"Fassung {_long(edition)}):"
         )
         out += [f"  - {_quote(q)}" for q in quotes]
+    for e in item.content:
+        out.append(
+            f"- Abschnitt {e.section} «{md(e.section_title)}» beschreibt die Änderung über ihren "
+            f"Inhalt («{md(', '.join(e.matched))}»), ohne die Position zu nennen:"
+        )
+        out.append(f"  - {_quote(e)}")
     out += ["", "**Gültigkeit**", ""]
     out.append(
         f"- **[Berechnet]** gültig ab {_long(item.valid_from)} (Stichtag der Fassung)"
@@ -1655,11 +1824,13 @@ def _render_recorded(answers: list[dict]) -> list[str]:
             "hier nicht erzeugt."
         )
     for a in answers:
+        replayed = a.get("provenance") == "permitted"  # else its cited passages are withheld
+        cited = md(", ".join(a["cited_passages"])) if replayed else "(nicht gezeigt)"
         out.append(
             f"Lauf vom {md(a['tag'])} (Bedingung {a['condition']}), öffentliches Protokoll "
             f"results/{md(a['record'])}: Status {md(a['status'])}, {a['claims_count']} "
             f"Aussagen, {a['missing_evidence_items']} fehlende Belege; zitiert "
-            f"{md(', '.join(a['cited_passages']))}. Aufgezeichnet, kein neuer Lauf; die "
+            f"{cited}. Aufgezeichnet, kein neuer Lauf; die "
             "Aussagen sind Modellausgabe und hier nicht geprüft."
         )
         if a["same_manifest"] is False:
@@ -1675,11 +1846,15 @@ def _render_recorded(answers: list[dict]) -> list[str]:
                 "dieselben Texte bezeichnen, ist offen.",
             ]
         if not a["text_verified"]:
-            out += [
-                "",
-                "Text nicht gezeigt: Keine lokale answer.json mit dem SHA-256 des Protokolls.",
-                "",
-            ]
+            why = {
+                "permitted": "Keine lokale answer.json mit dem SHA-256 des Protokolls.",
+                "locked": "Der Lauf las eine Quelle, die der eingefrorene Holdout sperrt.",
+            }.get(
+                a.get("provenance"),
+                "Welche Quellen der Lauf las, ist im Protokoll nicht prüfbar; der eingefrorene "
+                "Holdout gibt die Antwort nicht frei.",
+            )
+            out += ["", f"Text nicht gezeigt: {why}", ""]
             continue
         out += ["", "Aussagen der aufgezeichneten Antwort:", ""]
         out += [f"- «{md(c['text'])}» ({md(', '.join(c['citations']))})" for c in a["claims"]]
@@ -1794,7 +1969,7 @@ def main(argv: list[str] | None = None) -> int:
     except BriefInputError as exc:
         print(f"invalid input: {exc}", file=sys.stderr)
         return EXIT_INPUT
-    except BriefRefused as exc:
+    except (BriefRefused, holdout.HoldoutError) as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return EXIT_REFUSED
     text = (

@@ -70,6 +70,7 @@ import platform
 import subprocess
 import sys
 import time
+from collections.abc import Collection
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from importlib import metadata
@@ -82,7 +83,9 @@ try:
     import evidence_agent
     import evidence_search
     import generation
+    import holdout
     import retrieval
+    from tarifhub_ingest.ingestion import manifest as manifest_io
 except ModuleNotFoundError as missing:  # the anthropic client or the ingestion package
     print(f"refused: {missing.name} is not installed; run with uv run --project "
           "services/ingestion --extra ai (see the README)", file=sys.stderr)
@@ -308,20 +311,48 @@ class _Loaded:
     built: corpus.Corpus
 
 
-def _load(manifest: Path) -> _Loaded:
-    """Build the hash-verified corpus with the cached e5 model; every passage within its limit."""
+def _load(manifest: Path | holdout.Approved, editions: Collection[str] | None = None) -> _Loaded:
+    """Build the hash-verified corpus with the cached e5 model; every passage within its limit.
+    ``editions`` (ISO dates), when given, limits the corpus to those editions and leaves the
+    others unopened: the Change Analyst passes the editions the frozen holdout permits, and a
+    selection that reaches one it locks, as the lock binds the manifest's entries, is refused
+    before the model is loaded or any document opened (_refuse_locked). The corpus is then built
+    from the manifest that check approved (holdout.Approved: one read of its bytes), never from
+    the file read again; ``manifest`` may be such an approval already."""
 
+    if editions is not None:
+        manifest = _refuse_locked(manifest, editions)
     e5 = _e5()
     try:
         built = corpus.build_corpus(manifest,
                                     count_passage_tokens=lambda text: e5.count(text, "passage"),
-                                    token_budget=TOKEN_BUDGET, model_limit=e5.limit)
+                                    token_budget=TOKEN_BUDGET, model_limit=e5.limit,
+                                    editions=editions)
     except corpus.CorpusError as exc:
         raise _Stop(EXIT_REFUSED, f"refused: {exc}") from None
     over = [p.passage_id for p in built.passages if p.tokens > e5.limit]
     if over:
         raise _Stop(EXIT_REFUSED, f"refused: passages over the e5 limit {e5.limit}: {over}")
     return _Loaded(e5=e5, built=built)
+
+
+def _refuse_locked(
+    manifest: Path | holdout.Approved, editions: Collection[str]
+) -> holdout.Approved:
+    """Stop a product corpus whose editions reach one the frozen holdout locks (holdout.py), the
+    lock bound to the manifest's entries (holdout.Lock.within: an edition that lists a document
+    of a test edition is locked as well); decided from the manifest alone. Returns the approved
+    manifest (holdout.approve: the split first, then one read of the manifest's bytes) that the
+    corpus is built from."""
+
+    try:
+        approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
+    except manifest_io.ManifestError as exc:
+        raise _Stop(EXIT_REFUSED, "refused: the manifest: " + "; ".join(exc.problems)) from None
+    locked = [why for e in sorted(set(editions)) if (why := approved.lock.why(e)) is not None]
+    if locked:
+        raise _Stop(EXIT_REFUSED, "refused: " + "; ".join(locked))
+    return approved
 
 
 def _checked(loaded: _Loaded, question: str, editions: list[str]) -> int:
@@ -381,6 +412,33 @@ def _rel(path: Path) -> str:
     return str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path)
 
 
+def record_documents(documents: list[corpus.Document]) -> list[dict]:
+    """What a run's record says it read: each commentary's edition, SHA-256, URL and page count,
+    its dates (``effective``, the edition's, and ``effective_dates`` when its title states more)
+    and whether its title's dates could be read at all (``title_dates``: ``read`` or
+    ``unreadable``, as for a commentary whose first page names no title), so that a later replay
+    is judged by every date it covers and by the commentary's verified intake record, and
+    withholds one whose title's dates the run could not read (holdout.Lock.provenance)."""
+    found = []
+    for d in documents:
+        stated = None if d.title is None else holdout.effective_dates(d.title)
+        every = sorted({d.edition, *(stated or ())})
+        dates = {"effective": d.edition}
+        if every != [d.edition]:
+            dates["effective_dates"] = every
+        found.append(
+            {
+                "edition": d.edition,
+                "sha256": d.sha256,
+                "source_url": d.source_url,
+                "page_count": d.page_count,
+                "dates": dates,
+                "title_dates": "unreadable" if stated is None else "read",
+            }
+        )
+    return found
+
+
 def _initial(prepared: _Prepared) -> dict:
     """The initial retrieval: its settings and the condition's top passages by ID, score and
     hash, no text."""
@@ -431,8 +489,7 @@ def _provenance(args: argparse.Namespace, prepared: _Prepared) -> dict:
         "corpus": {
             "manifest": {"path": _rel(args.manifest),
                          "sha256": hashlib.sha256(args.manifest.read_bytes()).hexdigest()},
-            "documents": [{"edition": d.edition, "sha256": d.sha256, "source_url": d.source_url,
-                           "page_count": d.page_count} for d in prepared.built.documents],
+            "documents": record_documents(prepared.built.documents),
             "passages": len(prepared.built.passages)},
         "books": {"historical_ledger": evidence_agent.HISTORICAL_LEDGER,
                   "historical_sha256": evidence_agent.HISTORICAL_SHA256,

@@ -1,0 +1,1919 @@
+{
+ "split": "tarifhub-shared-split",
+ "version": 1,
+ "serves": [
+  "Z1",
+  "Z3",
+  "Z4"
+ ],
+ "rule": {
+  "unit": "family: commentary sections (edition|section heading) that name a common position code in a sentence with at most link_max_codes codes, as connected components (P01); a family keeps all its editions and years together",
+  "link_max_codes": 3,
+  "family_id": "F- and the first 12 hex characters of the SHA-256 of the family's sorted section keys joined by newlines",
+  "pool": "a family with a 2026 section or with a record naming 4700.00 or 1368.00 is excluded; the 2026 commentaries are exposed through the D, E and P4 cases and the demo",
+  "exposure": "a pool family is exposed when one of its sections holds a sentence that the exposure ledger lists; otherwise it is unexposed per ledger",
+  "exposure_runs": {
+   "smoke": "Z3 QLoRA smoke test of 2026-12-01: training, validation, held-out sentence (P06)",
+   "z3": "Z3 spike of the feasibility check, adapter discarded: training, validation (P13)",
+   "dev": "model-selection dev set of the feasibility check (P13)"
+  },
+  "test": "every unexposed pool family, assigned first, holdout tier primary; no exposed family; no retrospective tier in this version",
+  "dev": "m(f) = distinct labelled positions (pair, code) of the family in sentences with at most 3 codes; T = dev_share_percent of the sum of m over the exposed pool families, rounded up; the exposed pool families are ranked by SHA-256 of seed|family_id (hex ascending, family_id breaks ties); walking the ranking, a family with m(f) > 0 joins dev while the dev total stays at or below T; the walk ends when dev holds T",
+  "train": "every other exposed pool family",
+  "excluded": "no role in this version; never test; a release for training needs a new version",
+  "sealed_2027": "a reserved test slot without counts or family names; nothing of the material is opened",
+  "seed": "tarifhub-shared-split-v1",
+  "dev_share_percent": 20
+ },
+ "inputs": {
+  "records_meta": "records-meta.json",
+  "records_meta_sha256": "b4fd79a0c001f88388876b69fe878ce980a3b3833a8d106ac5b6d920da35c9fc",
+  "records_upstream": "finetune-probe/derived/records.json",
+  "records_upstream_sha256": "f7055d0197e08eb13509485bdc8f35d875baa55cde996da927e4f64dadd794df",
+  "exposure_ledger": "exposure-ledger.json",
+  "exposure_ledger_original": "machbarkeit-z1-z7/probes/p01-familien-split/expositionsbuch.json",
+  "exposure_ledger_original_sha256": "0ca4ffa194240ed67a5412dcb28f44b2229302c1c7ed98710ea28d84fcdb70c7"
+ },
+ "summary": {
+  "dev_target_positions_max3": 10,
+  "test": {
+   "families": 5,
+   "families_with_labels": 5,
+   "positions": 28,
+   "positions_max3": 0,
+   "gold": 28,
+   "sentences": 6,
+   "years": [
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "families_by_last_year": {
+    "2022": 2,
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   }
+  },
+  "dev": {
+   "families": 4,
+   "families_with_labels": 4,
+   "positions": 15,
+   "positions_max3": 10,
+   "gold": 31,
+   "sentences": 12,
+   "years": [
+    "2022",
+    "2025"
+   ],
+   "families_by_last_year": {
+    "2022": 3,
+    "2025": 1
+   }
+  },
+  "train": {
+   "families": 15,
+   "families_with_labels": 10,
+   "positions": 114,
+   "positions_max3": 39,
+   "gold": 169,
+   "sentences": 65,
+   "years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "families_by_last_year": {
+    "2022": 2,
+    "2023": 5,
+    "2024": 4,
+    "2025": 4
+   }
+  },
+  "excluded": {
+   "families": 11,
+   "families_with_labels": 10,
+   "positions": 180,
+   "positions_max3": 19,
+   "gold": 224,
+   "sentences": 48,
+   "years": [
+    "2021",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "families_by_last_year": {
+    "2023": 1,
+    "2026": 10
+   }
+  }
+ },
+ "sensitivity": {
+  "link_max_codes": 99,
+  "families": 20,
+  "pool": 14,
+  "pool_exposed": 12,
+  "pool_unexposed": 2,
+  "test_families_still_independent_and_unexposed": 2,
+  "note": "every mention links (P01's sensitivity); the split's unit stays link_max_codes 3"
+ },
+ "reserved": [
+  {
+   "slot": "sealed-2027",
+   "role": "test",
+   "holdout_tier": "primary",
+   "status": "sealed-2027: to be curated by an independent curator under frozen rules after Erhan's decision"
+  }
+ ],
+ "families": [
+  {
+   "family_id": "F-107c3a7400b6",
+   "role": "test",
+   "holdout_tier": "primary",
+   "pool": true,
+   "exposure": {
+    "status": "unexposed-per-ledger",
+    "through": [],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2023"
+   ],
+   "counts": {
+    "records": 4,
+    "gold": 4,
+    "positions": 4,
+    "positions_max3": 0,
+    "sentences": 1
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2023-01-01|4.1 Limitation der Positionen 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene"
+   ],
+   "pages": [
+    "2023-01-01 p.5"
+   ],
+   "codes": [
+    "6241.60",
+    "6242.60",
+    "6245.60",
+    "6246.60"
+   ],
+   "sentence_ids": [
+    "2023-01-01/p5/n47"
+   ]
+  },
+  {
+   "family_id": "F-1e86224079a3",
+   "role": "test",
+   "holdout_tier": "primary",
+   "pool": true,
+   "exposure": {
+    "status": "unexposed-per-ledger",
+    "through": [],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2022"
+   ],
+   "counts": {
+    "records": 12,
+    "gold": 12,
+    "positions": 12,
+    "positions_max3": 0,
+    "sentences": 2
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2022-01-01|2.5 Anpassung der immunhämatologischen Positionen an die neue Fassung des"
+   ],
+   "pages": [
+    "2022-01-01 p.4"
+   ],
+   "codes": [
+    "1012.00",
+    "1013.00",
+    "1283.00",
+    "1288.00",
+    "1292.00",
+    "1653.00",
+    "1744.00",
+    "1745.00",
+    "6603.50",
+    "6603.51",
+    "6603.54",
+    "6604.50"
+   ],
+   "sentence_ids": [
+    "2022-01-01/p4/n33",
+    "2022-01-01/p4/n34"
+   ]
+  },
+  {
+   "family_id": "F-96e484aa923f",
+   "role": "test",
+   "holdout_tier": "primary",
+   "pool": true,
+   "exposure": {
+    "status": "unexposed-per-ledger",
+    "through": [],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2022"
+   ],
+   "counts": {
+    "records": 6,
+    "gold": 4,
+    "positions": 4,
+    "positions_max3": 0,
+    "sentences": 1
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2022-01-01|4.1 Redaktionelle Korrekturen der Positionen 1297.00, 1375.00, 1532.00 und 1715.00"
+   ],
+   "pages": [
+    "2022-01-01 p.5"
+   ],
+   "codes": [
+    "1297.00",
+    "1375.00",
+    "1396.00",
+    "1396.01",
+    "1532.00",
+    "1715.00"
+   ],
+   "sentence_ids": [
+    "2022-01-01/p5/n44"
+   ]
+  },
+  {
+   "family_id": "F-c39d11668e78",
+   "role": "test",
+   "holdout_tier": "primary",
+   "pool": true,
+   "exposure": {
+    "status": "unexposed-per-ledger",
+    "through": [],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2025"
+   ],
+   "counts": {
+    "records": 4,
+    "gold": 4,
+    "positions": 4,
+    "positions_max3": 0,
+    "sentences": 1
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2025-01-01|2.1 Positionen 1019.00 «Aktivierte partielle Thromboplastinzeit (APTT)», 1320.00"
+   ],
+   "pages": [
+    "2025-01-01 p.3"
+   ],
+   "codes": [
+    "1019.00",
+    "1320.00",
+    "1699.00",
+    "1700.00"
+   ],
+   "sentence_ids": [
+    "2025-01-01/p3/n9"
+   ]
+  },
+  {
+   "family_id": "F-f55a55111a8b",
+   "role": "test",
+   "holdout_tier": "primary",
+   "pool": true,
+   "exposure": {
+    "status": "unexposed-per-ledger",
+    "through": [],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2024"
+   ],
+   "counts": {
+    "records": 4,
+    "gold": 4,
+    "positions": 4,
+    "positions_max3": 0,
+    "sentences": 1
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2024-01-01|4 Redaktionelle Anpassungen"
+   ],
+   "pages": [
+    "2024-01-01 p.6"
+   ],
+   "codes": [
+    "1900.00",
+    "6206.55",
+    "6603.50",
+    "6702.63"
+   ],
+   "sentence_ids": [
+    "2024-01-01/p6/n54"
+   ]
+  },
+  {
+   "family_id": "F-8504b30e3477",
+   "role": "dev",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 1
+    }
+   },
+   "years": [
+    "2022"
+   ],
+   "counts": {
+    "records": 2,
+    "gold": 2,
+    "positions": 2,
+    "positions_max3": 2,
+    "sentences": 1
+   },
+   "rank_sha256": "2f0cbc865f497f669b368469b8b6bee5a3cd3d0a00921c6a6a664663b59c4ae4",
+   "sections": [
+    "2022-07-01|3.3 Position 3432.00 «Helicobacter pylori» und 3433.00 «Helicobacter pylori, inkl."
+   ],
+   "pages": [
+    "2022-07-01 p.6"
+   ],
+   "codes": [
+    "3432.00",
+    "3433.00"
+   ],
+   "sentence_ids": [
+    "2022-07-01/p6/n56"
+   ]
+  },
+  {
+   "family_id": "F-b30ad653c34f",
+   "role": "dev",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 1
+    }
+   },
+   "years": [
+    "2022"
+   ],
+   "counts": {
+    "records": 1,
+    "gold": 1,
+    "positions": 1,
+    "positions_max3": 1,
+    "sentences": 1
+   },
+   "rank_sha256": "221ea82fe97d3a6a83239f2e85e322a55a87b017f60e9457635397f3ea92020d",
+   "sections": [
+    "2022-07-01|3.2 Position 3422.00 «Diphtherie-Toxin»"
+   ],
+   "pages": [
+    "2022-07-01 p.6"
+   ],
+   "codes": [
+    "3422.00"
+   ],
+   "sentence_ids": [
+    "2022-07-01/p6/n53"
+   ]
+  },
+  {
+   "family_id": "F-ef8e42c180d9",
+   "role": "dev",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 4
+    }
+   },
+   "years": [
+    "2025"
+   ],
+   "counts": {
+    "records": 4,
+    "gold": 3,
+    "positions": 1,
+    "positions_max3": 1,
+    "sentences": 3
+   },
+   "rank_sha256": "383b8daef146b0728912504d72b1554834ca6912870c5b6ab61ab3dc33770851",
+   "sections": [
+    "2025-01-01|2.3 Position 6402.54 «Polymorphismusbestimmung bei Chimärismusüberwachung"
+   ],
+   "pages": [
+    "2025-01-01 p.3",
+    "2025-01-01 p.4"
+   ],
+   "codes": [
+    "2346.06",
+    "6402.54"
+   ],
+   "sentence_ids": [
+    "2025-01-01/p3/n15",
+    "2025-01-01/p4/n18",
+    "2025-01-01/p4/n19",
+    "2025-01-01/p4/n20"
+   ]
+  },
+  {
+   "family_id": "F-f5a014432ede",
+   "role": "dev",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 5
+    }
+   },
+   "years": [
+    "2022"
+   ],
+   "counts": {
+    "records": 25,
+    "gold": 25,
+    "positions": 11,
+    "positions_max3": 6,
+    "sentences": 7
+   },
+   "rank_sha256": "7dcc2b923c39de2103ea691491c3d74c83a19db699b5d77e16f1e33f55e5df82",
+   "sections": [
+    "2022-07-01|2.5 Ergänzung des Laborbereichs Klinische Immunologie zu den Positionen"
+   ],
+   "pages": [
+    "2022-07-01 p.5"
+   ],
+   "codes": [
+    "1326.00",
+    "1369.00",
+    "1422.00",
+    "1530.00",
+    "1531.00",
+    "1636.00",
+    "1637.00",
+    "1901.00",
+    "1901.40",
+    "6700.90",
+    "6701.90"
+   ],
+   "sentence_ids": [
+    "2022-07-01/p5/n34",
+    "2022-07-01/p5/n35",
+    "2022-07-01/p5/n36",
+    "2022-07-01/p5/n37",
+    "2022-07-01/p5/n38",
+    "2022-07-01/p5/n39",
+    "2022-07-01/p5/n40"
+   ]
+  },
+  {
+   "family_id": "F-0a8b8a068359",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "smoke",
+     "z3",
+     "dev"
+    ],
+    "ledger_sentences": {
+     "smoke": 14,
+     "z3": 14,
+     "dev": 5
+    }
+   },
+   "years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "counts": {
+    "records": 73,
+    "gold": 70,
+    "positions": 34,
+    "positions_max3": 22,
+    "sentences": 39
+   },
+   "rank_sha256": "e58e79e5d1a65edfb23a3dfd9729297e1258e6ea723ac3621bd528a9c7b4537d",
+   "sections": [
+    "2021-07-01|0 (vor erstem Abschnitt)",
+    "2022-01-01|2 Positionen werden neu, mit an die Situation nach der Pandemie angepassten Limitationen, au",
+    "2022-01-01|2.1 SARS-CoV-2: Änderungen der Position 3186.00 und Aufnahme der Positionen",
+    "2022-07-01|2.1 Position 3186.10 SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim",
+    "2023-07-01|2.2 Position 6605.64 Molekulare Genotypisierung humaner leukozytärer Antigene",
+    "2023-11-01|2.1 Anpassungen der Position 1734.01 Troponin, T oder I und Einführung einer neuen Position",
+    "2024-01-01|2.1 Positionen 3188.00 SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung und",
+    "2025-01-01|2.2 Position 1734.01 «Troponin, T oder I»: Streichung aus der Analysenliste"
+   ],
+   "pages": [
+    "2021-07-01 p.3",
+    "2021-07-01 p.4",
+    "2022-01-01 p.3",
+    "2022-01-01 p.4",
+    "2022-07-01 p.3",
+    "2023-07-01 p.3",
+    "2023-07-01 p.4",
+    "2023-11-01 p.3",
+    "2023-11-01 p.4",
+    "2024-01-01 p.3",
+    "2025-01-01 p.3"
+   ],
+   "codes": [
+    "1177.10",
+    "1192.00",
+    "1193.00",
+    "1194.00",
+    "1195.00",
+    "1418.00",
+    "1419.00",
+    "1420.00",
+    "1427.00",
+    "1523.00",
+    "1524.00",
+    "1527.00",
+    "1528.00",
+    "1597.00",
+    "1673.00",
+    "1674.00",
+    "1734.00",
+    "1734.01",
+    "1762.00",
+    "1778.01",
+    "3093.00",
+    "3186.00",
+    "3186.10",
+    "3188.00",
+    "3189.00",
+    "6605.64"
+   ],
+   "sentence_ids": [
+    "2021-07-01/p3/n11",
+    "2021-07-01/p3/n3",
+    "2021-07-01/p3/n7",
+    "2021-07-01/p4/n15",
+    "2021-07-01/p4/n16",
+    "2021-07-01/p4/n17",
+    "2021-07-01/p4/n19",
+    "2022-01-01/p3/n11",
+    "2022-01-01/p3/n13",
+    "2022-01-01/p3/n14",
+    "2022-01-01/p3/n16",
+    "2022-01-01/p3/n18",
+    "2022-01-01/p4/n20",
+    "2022-01-01/p4/n21",
+    "2022-01-01/p4/n22",
+    "2022-01-01/p4/n24",
+    "2022-01-01/p4/n25",
+    "2022-01-01/p4/n27",
+    "2022-01-01/p4/n29",
+    "2022-01-01/p4/n30",
+    "2022-07-01/p3/n12",
+    "2022-07-01/p3/n13",
+    "2022-07-01/p3/n9",
+    "2023-07-01/p3/n24",
+    "2023-07-01/p4/n29",
+    "2023-07-01/p4/n31",
+    "2023-07-01/p4/n32",
+    "2023-07-01/p4/n33",
+    "2023-07-01/p4/n34",
+    "2023-07-01/p4/n35",
+    "2023-07-01/p4/n36",
+    "2023-11-01/p3/n12",
+    "2023-11-01/p3/n18",
+    "2023-11-01/p3/n20",
+    "2023-11-01/p4/n31",
+    "2023-11-01/p4/n32",
+    "2024-01-01/p3/n11",
+    "2024-01-01/p3/n12",
+    "2024-01-01/p3/n9",
+    "2025-01-01/p3/n12",
+    "2025-01-01/p3/n13"
+   ]
+  },
+  {
+   "family_id": "F-0cef60dc039f",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 1
+    }
+   },
+   "years": [
+    "2024"
+   ],
+   "counts": {
+    "records": 1,
+    "gold": 0,
+    "positions": 0,
+    "positions_max3": 0,
+    "sentences": 0
+   },
+   "rank_sha256": "ce52c2ba0707ee9029bd843da87fd977ad746b3259f23f3f2b0e54c6d6397104",
+   "sections": [
+    "2024-01-01|2.3 Vereinheitlichung der Regeln für die Kumulierung der genetischen Positionen"
+   ],
+   "pages": [
+    "2024-01-01 p.4"
+   ],
+   "codes": [
+    "6002.04"
+   ],
+   "sentence_ids": [
+    "2024-01-01/p4/n31"
+   ]
+  },
+  {
+   "family_id": "F-12d939152b32",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "smoke",
+     "z3"
+    ],
+    "ledger_sentences": {
+     "smoke": 1,
+     "z3": 1
+    }
+   },
+   "years": [
+    "2023"
+   ],
+   "counts": {
+    "records": 2,
+    "gold": 2,
+    "positions": 2,
+    "positions_max3": 2,
+    "sentences": 1
+   },
+   "rank_sha256": "c12883c16cf004a1a3af1ac7356dac12c8b48ccf84666fd97dafbefa37e5a6a9",
+   "sections": [
+    "2023-07-01|2.1 Neuaufnahme der Positionen 3565.00 und 3566.00 Bakterielle DNA (16S rRNA"
+   ],
+   "pages": [
+    "2023-07-01 p.3"
+   ],
+   "codes": [
+    "3565.00",
+    "3566.00"
+   ],
+   "sentence_ids": [
+    "2023-07-01/p3/n9"
+   ]
+  },
+  {
+   "family_id": "F-15c3a0b926d9",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "dev"
+    ],
+    "ledger_sentences": {
+     "dev": 1
+    }
+   },
+   "years": [
+    "2023"
+   ],
+   "counts": {
+    "records": 1,
+    "gold": 0,
+    "positions": 0,
+    "positions_max3": 0,
+    "sentences": 0
+   },
+   "rank_sha256": "d808dc02f7efaf39864fed1730e4c3aa7ddd6fe32e4abf38c8160ba7aa068cf8",
+   "sections": [
+    "2023-01-01|2.4 Position 1749.00 «Vitamin B12 bzw. Cobalamin»: Evaluation von Einschränkungen zur Kostenüb"
+   ],
+   "pages": [
+    "2023-01-01 p.4"
+   ],
+   "codes": [
+    "1749.00"
+   ],
+   "sentence_ids": [
+    "2023-01-01/p4/n27"
+   ]
+  },
+  {
+   "family_id": "F-1db61bbe017e",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 6
+    }
+   },
+   "years": [
+    "2022"
+   ],
+   "counts": {
+    "records": 6,
+    "gold": 6,
+    "positions": 1,
+    "positions_max3": 1,
+    "sentences": 6
+   },
+   "rank_sha256": "a15f616e1dd413363ebdfbb6f8acaf69cf00b918ad1442d1db905fadada17479",
+   "sections": [
+    "2022-07-01|2.7 Position 1006.00 «Vitamin D»: Einführung von Limitationen"
+   ],
+   "pages": [
+    "2022-07-01 p.5",
+    "2022-07-01 p.6"
+   ],
+   "codes": [
+    "1006.00"
+   ],
+   "sentence_ids": [
+    "2022-07-01/p5/n42",
+    "2022-07-01/p5/n43",
+    "2022-07-01/p5/n45",
+    "2022-07-01/p6/n46",
+    "2022-07-01/p6/n47",
+    "2022-07-01/p6/n48"
+   ]
+  },
+  {
+   "family_id": "F-26ae0e7e5ac6",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 3
+    }
+   },
+   "years": [
+    "2025"
+   ],
+   "counts": {
+    "records": 7,
+    "gold": 0,
+    "positions": 0,
+    "positions_max3": 0,
+    "sentences": 0
+   },
+   "rank_sha256": "fdaed5363006000c2177a4f19a04431c241136a32c5ef761d291f6e1fd371815",
+   "sections": [
+    "2025-01-01|4.1 Positionen 6010.08, 6011.08 und 6012.08 «Nachträgliche bioinformatische"
+   ],
+   "pages": [
+    "2025-01-01 p.4"
+   ],
+   "codes": [
+    "6003.02",
+    "6010.08",
+    "6011.08",
+    "6012.08"
+   ],
+   "sentence_ids": [
+    "2025-01-01/p4/n28",
+    "2025-01-01/p4/n29",
+    "2025-01-01/p4/n31"
+   ]
+  },
+  {
+   "family_id": "F-3ba192793701",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 1
+    }
+   },
+   "years": [
+    "2024"
+   ],
+   "counts": {
+    "records": 16,
+    "gold": 15,
+    "positions": 15,
+    "positions_max3": 0,
+    "sentences": 2
+   },
+   "rank_sha256": "4045b773fda69fc66619785196b8f4bf96b3a2e7f1cf90cfe97f6c96a6bb6cbb",
+   "sections": [
+    "2024-01-01|2.4 Aktualisierung der Analysen, die von Hebammen veranlasst werden können"
+   ],
+   "pages": [
+    "2024-01-01 p.4",
+    "2024-01-01 p.5"
+   ],
+   "codes": [
+    "1034.00",
+    "1207.00",
+    "1314.00",
+    "1359.00",
+    "1425.00",
+    "3054.00",
+    "3057.00",
+    "3094.00",
+    "3102.10",
+    "3330.00",
+    "3332.00",
+    "3333.00",
+    "3334.00",
+    "3335.00",
+    "3478.00",
+    "3482.00"
+   ],
+   "sentence_ids": [
+    "2024-01-01/p4/n36",
+    "2024-01-01/p4/n40",
+    "2024-01-01/p5/n41"
+   ]
+  },
+  {
+   "family_id": "F-51fe6af5bb33",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 1
+    }
+   },
+   "years": [
+    "2025"
+   ],
+   "counts": {
+    "records": 1,
+    "gold": 0,
+    "positions": 0,
+    "positions_max3": 0,
+    "sentences": 0
+   },
+   "rank_sha256": "6069b381a038caddc3bf764a77fb74cd60578fb537f5f5ff14f0594cd5d6bf6e",
+   "sections": [
+    "2025-07-01|4.2 Position 1690.00 « Sulfhämoglobin » : sprachliche Korrektur der Limitation in der"
+   ],
+   "pages": [
+    "2025-07-01 p.5"
+   ],
+   "codes": [
+    "1690.00"
+   ],
+   "sentence_ids": [
+    "2025-07-01/p5/n47"
+   ]
+  },
+  {
+   "family_id": "F-a1a774028491",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 1
+    }
+   },
+   "years": [
+    "2024"
+   ],
+   "counts": {
+    "records": 2,
+    "gold": 2,
+    "positions": 2,
+    "positions_max3": 2,
+    "sentences": 1
+   },
+   "rank_sha256": "db72341b91fcfe2ef6a96b39e1c4c8ba24ba9b996c20cc6d49a75b194b17f3a1",
+   "sections": [
+    "2024-07-01|4.1 Positionen 6700.90 und 6701.90 «Ersttrimester-Test als pränatale"
+   ],
+   "pages": [
+    "2024-07-01 p.6"
+   ],
+   "codes": [
+    "6700.90",
+    "6701.90"
+   ],
+   "sentence_ids": [
+    "2024-07-01/p6/n83"
+   ]
+  },
+  {
+   "family_id": "F-aae6b0c1a74c",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3",
+     "dev"
+    ],
+    "ledger_sentences": {
+     "z3": 2,
+     "dev": 1
+    }
+   },
+   "years": [
+    "2022",
+    "2024"
+   ],
+   "counts": {
+    "records": 28,
+    "gold": 26,
+    "positions": 14,
+    "positions_max3": 6,
+    "sentences": 9
+   },
+   "rank_sha256": "a47b361b8e1315f2385452de21d6bf592a3a21cbe581f3edcd98d030df4dbe4a",
+   "sections": [
+    "2022-07-01|2.2 Änderung der Positionen",
+    "2024-07-01|2.4 Positionen 6241.55, 6241.56, 6241.60 «Hereditärer Brust- und Eierstockkrebs,"
+   ],
+   "pages": [
+    "2022-07-01 p.4",
+    "2024-07-01 p.4"
+   ],
+   "codes": [
+    "1011.00",
+    "1424.00",
+    "1489.00",
+    "1562.00",
+    "1563.00",
+    "1564.00",
+    "1742.00",
+    "6241.55",
+    "6241.56",
+    "6241.60",
+    "6243.55",
+    "6243.56",
+    "6247.55",
+    "6247.56"
+   ],
+   "sentence_ids": [
+    "2022-07-01/p4/n22",
+    "2022-07-01/p4/n23",
+    "2022-07-01/p4/n24",
+    "2022-07-01/p4/n25",
+    "2022-07-01/p4/n26",
+    "2022-07-01/p4/n27",
+    "2022-07-01/p4/n30",
+    "2022-07-01/p4/n31",
+    "2024-07-01/p4/n35",
+    "2024-07-01/p4/n44"
+   ]
+  },
+  {
+   "family_id": "F-bbc0479e500e",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "smoke",
+     "z3"
+    ],
+    "ledger_sentences": {
+     "smoke": 1,
+     "z3": 2
+    }
+   },
+   "years": [
+    "2023"
+   ],
+   "counts": {
+    "records": 10,
+    "gold": 10,
+    "positions": 8,
+    "positions_max3": 2,
+    "sentences": 3
+   },
+   "rank_sha256": "b82bfed7cef8d68238159e30ffb7bd1d6539f8e7c8fec05cdc8ca110260c59bf",
+   "sections": [
+    "2023-01-01|2.3 Neue Positionen in der Hochdurchsatz-Sequenzierung (SHD) für hämatopoeti-"
+   ],
+   "pages": [
+    "2023-01-01 p.3",
+    "2023-01-01 p.4"
+   ],
+   "codes": [
+    "6400.58",
+    "6400.65",
+    "6400.66",
+    "6400.67",
+    "6401.58",
+    "6401.65",
+    "6401.66",
+    "6401.67"
+   ],
+   "sentence_ids": [
+    "2023-01-01/p3/n16",
+    "2023-01-01/p4/n21",
+    "2023-01-01/p4/n23"
+   ]
+  },
+  {
+   "family_id": "F-d396e29eccb1",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 1
+    }
+   },
+   "years": [
+    "2025"
+   ],
+   "counts": {
+    "records": 2,
+    "gold": 0,
+    "positions": 0,
+    "positions_max3": 0,
+    "sentences": 0
+   },
+   "rank_sha256": "c364446f27b80ec8f505a1064276b394d2caa2f152ae555e5ae94c031bbe4caf",
+   "sections": [
+    "2025-07-01|4.1 Positionen 3340.00 und 3341.00 «Nachweis eines bestimmten Bakteriums»:"
+   ],
+   "pages": [
+    "2025-07-01 p.5"
+   ],
+   "codes": [
+    "3340.00",
+    "3341.00"
+   ],
+   "sentence_ids": [
+    "2025-07-01/p5/n44"
+   ]
+  },
+  {
+   "family_id": "F-edf6f27393b5",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "smoke",
+     "z3"
+    ],
+    "ledger_sentences": {
+     "smoke": 1,
+     "z3": 1
+    }
+   },
+   "years": [
+    "2023"
+   ],
+   "counts": {
+    "records": 2,
+    "gold": 2,
+    "positions": 2,
+    "positions_max3": 2,
+    "sentences": 1
+   },
+   "rank_sha256": "9742095ffa125c5f55439263ba8731ec661b312159b7b87d697d09afb7cae9b3",
+   "sections": [
+    "2023-03-01|2.1 Neue Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus)"
+   ],
+   "pages": [
+    "2023-03-01 p.3"
+   ],
+   "codes": [
+    "3191.00",
+    "3191.10"
+   ],
+   "sentence_ids": [
+    "2023-03-01/p3/n12"
+   ]
+  },
+  {
+   "family_id": "F-fe7194bf26da",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "smoke",
+     "z3"
+    ],
+    "ledger_sentences": {
+     "smoke": 1,
+     "z3": 1
+    }
+   },
+   "years": [
+    "2023"
+   ],
+   "counts": {
+    "records": 37,
+    "gold": 35,
+    "positions": 35,
+    "positions_max3": 1,
+    "sentences": 2
+   },
+   "rank_sha256": "902a5995e9a83e3687e449fccdf2657123f443d0327f440210e2684ad98de7d2",
+   "sections": [
+    "2023-01-01|2.1 Position 3344.00 «Quantitative Bakteriologie»: Aufhebung der Nichtkumulierbarkeitsregel"
+   ],
+   "pages": [
+    "2023-01-01 p.3"
+   ],
+   "codes": [
+    "3330.00",
+    "3332.00",
+    "3344.00",
+    "6206.55",
+    "6206.56",
+    "6206.60",
+    "6217.55",
+    "6217.56",
+    "6217.60",
+    "6237.55",
+    "6237.56",
+    "6237.60",
+    "6247.55",
+    "6247.56",
+    "6247.60",
+    "6264.55",
+    "6264.56",
+    "6264.60",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6272.60",
+    "6279.55",
+    "6279.56",
+    "6279.60",
+    "6287.55",
+    "6287.56",
+    "6287.60",
+    "6299.50",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.60",
+    "6299.61",
+    "6299.62"
+   ],
+   "sentence_ids": [
+    "2023-01-01/p3/n10",
+    "2023-01-01/p3/n9"
+   ]
+  },
+  {
+   "family_id": "F-ff69e65cdaa4",
+   "role": "train",
+   "holdout_tier": null,
+   "pool": true,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 1
+    }
+   },
+   "years": [
+    "2022"
+   ],
+   "counts": {
+    "records": 1,
+    "gold": 1,
+    "positions": 1,
+    "positions_max3": 1,
+    "sentences": 1
+   },
+   "rank_sha256": "8c17b87fd5aef8470b52ac1f5f28cfbe3fcc65171526d023bec612b6c44dcd14",
+   "sections": [
+    "2022-07-01|3.1 Position 3147.00 «Poliovirus, Ig»"
+   ],
+   "pages": [
+    "2022-07-01 p.6"
+   ],
+   "codes": [
+    "3147.00"
+   ],
+   "sentence_ids": [
+    "2022-07-01/p6/n51"
+   ]
+  },
+  {
+   "family_id": "F-07d307d022c1",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "demo-positions"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2023"
+   ],
+   "counts": {
+    "records": 12,
+    "gold": 12,
+    "positions": 6,
+    "positions_max3": 0,
+    "sentences": 2
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2023-01-01-urgent|2.1 Anpassung der Limitationen der Positionen 3186.00 SARS-Coronavirus-2"
+   ],
+   "pages": [
+    "2023-01-01-urgent p.3"
+   ],
+   "codes": [
+    "3186.00",
+    "3186.10",
+    "3188.00",
+    "3189.00",
+    "4700.00",
+    "4707.00"
+   ],
+   "sentence_ids": [
+    "2023-01-01-urgent/p3/n12",
+    "2023-01-01-urgent/p3/n17"
+   ]
+  },
+  {
+   "family_id": "F-11c72f2e3c06",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2026"
+   ],
+   "counts": {
+    "records": 14,
+    "gold": 14,
+    "positions": 7,
+    "positions_max3": 0,
+    "sentences": 2
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2026-07-01|2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,"
+   ],
+   "pages": [
+    "2026-07-01 p.3"
+   ],
+   "codes": [
+    "1012.00",
+    "1013.00",
+    "1281.10",
+    "1288.00",
+    "1653.00",
+    "1744.00",
+    "1745.00"
+   ],
+   "sentence_ids": [
+    "2026-07-01/p3/n23",
+    "2026-07-01/p3/n24"
+   ]
+  },
+  {
+   "family_id": "F-11ff11c47bb5",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries",
+     "demo-positions",
+     "smoke",
+     "z3"
+    ],
+    "ledger_sentences": {
+     "smoke": 7,
+     "z3": 1
+    }
+   },
+   "years": [
+    "2021",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "counts": {
+    "records": 27,
+    "gold": 26,
+    "positions": 8,
+    "positions_max3": 8,
+    "sentences": 20
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2021-02-01|0 (vor erstem Abschnitt)",
+    "2024-07-01|2.1 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "2024-07-01|2.2 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "2024-07-01|3.2 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "2025-01-01|3.1 Position 1368.00 «Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "2025-07-01|2.1 Position 1368.00 «Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "2026-07-01|2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+   ],
+   "pages": [
+    "2021-02-01 p.3",
+    "2024-07-01 p.3",
+    "2024-07-01 p.4",
+    "2024-07-01 p.6",
+    "2025-01-01 p.4",
+    "2025-07-01 p.3",
+    "2026-07-01 p.6",
+    "2026-07-01 p.7"
+   ],
+   "codes": [
+    "1368.00",
+    "1648.00",
+    "1649.00",
+    "4700.00",
+    "4707.00"
+   ],
+   "sentence_ids": [
+    "2021-02-01/p3/n3",
+    "2021-02-01/p3/n8",
+    "2021-02-01/p3/n9",
+    "2024-07-01/p3/n17",
+    "2024-07-01/p3/n18",
+    "2024-07-01/p3/n9",
+    "2024-07-01/p4/n26",
+    "2024-07-01/p4/n29",
+    "2024-07-01/p6/n76",
+    "2024-07-01/p6/n80",
+    "2025-01-01/p4/n22",
+    "2025-07-01/p3/n12",
+    "2025-07-01/p3/n18",
+    "2025-07-01/p3/n9",
+    "2026-07-01/p6/n50",
+    "2026-07-01/p6/n53",
+    "2026-07-01/p6/n56",
+    "2026-07-01/p6/n58",
+    "2026-07-01/p6/n66",
+    "2026-07-01/p7/n69"
+   ]
+  },
+  {
+   "family_id": "F-1892a27a7ff1",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries",
+     "z3"
+    ],
+    "ledger_sentences": {
+     "z3": 6
+    }
+   },
+   "years": [
+    "2025",
+    "2026"
+   ],
+   "counts": {
+    "records": 9,
+    "gold": 5,
+    "positions": 2,
+    "positions_max3": 2,
+    "sentences": 5
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2025-07-01|2.2 Position 1619.00 «Procalcitonin»: Anpassung Analysentechnik",
+    "2025-07-01|3.1 Aufnahme von Procalcitonin (PCT) für die Praxislaboratorien der Grundversorgung in die Ana",
+    "2026-01-01|2.2 Position 1619.00 «Procalcitonin»: Tarifrevision"
+   ],
+   "pages": [
+    "2025-07-01 p.3",
+    "2025-07-01 p.4",
+    "2026-01-01 p.3"
+   ],
+   "codes": [
+    "1245.00",
+    "1245.01",
+    "1619.00"
+   ],
+   "sentence_ids": [
+    "2025-07-01/p3/n20",
+    "2025-07-01/p4/n34",
+    "2025-07-01/p4/n35",
+    "2025-07-01/p4/n36",
+    "2025-07-01/p4/n40",
+    "2025-07-01/p4/n41",
+    "2026-01-01/p3/n16",
+    "2026-01-01/p3/n17",
+    "2026-01-01/p3/n18"
+   ]
+  },
+  {
+   "family_id": "F-3a3b547d59dd",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2026"
+   ],
+   "counts": {
+    "records": 144,
+    "gold": 144,
+    "positions": 144,
+    "positions_max3": 0,
+    "sentences": 2
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2026-07-01|2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   ],
+   "pages": [
+    "2026-07-01 p.4",
+    "2026-07-01 p.5"
+   ],
+   "codes": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20",
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "sentence_ids": [
+    "2026-07-01/p4/n41",
+    "2026-07-01/p5/n43"
+   ]
+  },
+  {
+   "family_id": "F-559c0d62392e",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2026"
+   ],
+   "counts": {
+    "records": 2,
+    "gold": 2,
+    "positions": 2,
+    "positions_max3": 2,
+    "sentences": 2
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2026-01-01|3 Redaktionelle Anpassungen"
+   ],
+   "pages": [
+    "2026-01-01 p.4"
+   ],
+   "codes": [
+    "6206.60",
+    "6604.50"
+   ],
+   "sentence_ids": [
+    "2026-01-01/p4/n40",
+    "2026-01-01/p4/n41"
+   ]
+  },
+  {
+   "family_id": "F-722ae284c086",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2026"
+   ],
+   "counts": {
+    "records": 4,
+    "gold": 4,
+    "positions": 4,
+    "positions_max3": 0,
+    "sentences": 1
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2026-07-01|4.1 Diverse Änderungen"
+   ],
+   "pages": [
+    "2026-07-01 p.8"
+   ],
+   "codes": [
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "sentence_ids": [
+    "2026-07-01/p8/n101"
+   ]
+  },
+  {
+   "family_id": "F-887a7368b896",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2026"
+   ],
+   "counts": {
+    "records": 1,
+    "gold": 0,
+    "positions": 0,
+    "positions_max3": 0,
+    "sentences": 0
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2026-07-01|3.1 GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms"
+   ],
+   "pages": [
+    "2026-07-01 p.7"
+   ],
+   "codes": [
+    "1034.00"
+   ],
+   "sentence_ids": [
+    "2026-07-01/p7/n83"
+   ]
+  },
+  {
+   "family_id": "F-95eda88171d0",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2026"
+   ],
+   "counts": {
+    "records": 7,
+    "gold": 6,
+    "positions": 2,
+    "positions_max3": 2,
+    "sentences": 6
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2026-01-01|2.3 Position 3489.00 Dermatophyten"
+   ],
+   "pages": [
+    "2026-01-01 p.3",
+    "2026-01-01 p.4"
+   ],
+   "codes": [
+    "3417.00",
+    "3418.00",
+    "3489.00"
+   ],
+   "sentence_ids": [
+    "2026-01-01/p3/n22",
+    "2026-01-01/p4/n27",
+    "2026-01-01/p4/n28",
+    "2026-01-01/p4/n34",
+    "2026-01-01/p4/n36",
+    "2026-01-01/p4/n37"
+   ]
+  },
+  {
+   "family_id": "F-a20b4133a3b5",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2026"
+   ],
+   "counts": {
+    "records": 7,
+    "gold": 7,
+    "positions": 3,
+    "positions_max3": 3,
+    "sentences": 6
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2026-07-01|2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf"
+   ],
+   "pages": [
+    "2026-07-01 p.3"
+   ],
+   "codes": [
+    "1474.10",
+    "1777.00",
+    "1779.00"
+   ],
+   "sentence_ids": [
+    "2026-07-01/p3/n14",
+    "2026-07-01/p3/n15",
+    "2026-07-01/p3/n18",
+    "2026-07-01/p3/n19",
+    "2026-07-01/p3/n20",
+    "2026-07-01/p3/n9"
+   ]
+  },
+  {
+   "family_id": "F-b9faa4837d79",
+   "role": "excluded",
+   "holdout_tier": null,
+   "pool": false,
+   "exposure": {
+    "status": "exposed",
+    "through": [
+     "2026-commentaries"
+    ],
+    "ledger_sentences": {}
+   },
+   "years": [
+    "2026"
+   ],
+   "counts": {
+    "records": 4,
+    "gold": 4,
+    "positions": 2,
+    "positions_max3": 2,
+    "sentences": 2
+   },
+   "rank_sha256": null,
+   "sections": [
+    "2026-01-01|2.1 Positionen 1583.00 und 1583.01 Okkultes Blut: Änderung der Limitationen nach"
+   ],
+   "pages": [
+    "2026-01-01 p.3"
+   ],
+   "codes": [
+    "1583.00",
+    "1583.01"
+   ],
+   "sentence_ids": [
+    "2026-01-01/p3/n13",
+    "2026-01-01/p3/n9"
+   ]
+  }
+ ]
+}

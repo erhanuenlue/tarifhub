@@ -1,0 +1,15 @@
+{
+ "run_id": "ca-20261202T171140Z-c4e3647d",
+ "provider": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base": "http://ollama:11434",
+  "num_ctx": 8192,
+  "schema_hint": "schema"
+ },
+ "outcome": "answer",
+ "verification": "consistent",
+ "withheld": 0,
+ "agent_seen_ms": 314120,
+ "cost_usd": 0
+}

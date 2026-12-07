@@ -1,0 +1,179 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261202T123217Z-207d2dcb",
+ "brief_run_id": "ca-20261202T123155Z-c5c2174f",
+ "created_at": "2026-12-02T12:32:17+00:00",
+ "provider": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base": "http://ollama:11434",
+  "num_ctx": 8192,
+  "schema_hint": true
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "status": "partial",
+ "detail": null,
+ "answer": {
+  "status": "partial",
+  "claims": [
+   {
+    "text": "Zum 1. Juli 2026 wurden in der Analysenliste (AL) für die Positionen 4700.00 und 1368.00 keine spezifischen Änderungen dokumentiert. Die verfügbaren Passagen beziehen sich ausschliesslich auf andere Positionen wie 1012.00, 1013.00, 1281.10, 1288.00, 6500.50, 6500.51, 6500.53, 6500.56 und 1653.00, wobei keine Erwähnung der Positionen 4700.00 oder 1368.00 erfolgt.",
+    "citations": [
+     "2026-07-01/p4/s2.3/2",
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p7/s2.6/1",
+     "2026-07-01/p8/s4.1/1",
+     "2026-07-01/p4/s2.2/1"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Dokumentierte Änderungen für die Positionen 4700.00 und 1368.00 zum 1. Juli 2026",
+   "Zusammenhang zwischen den Änderungen und den Positionen 4700.00 und 1368.00",
+   "Gültigkeit der Änderungen für die Positionen 4700.00 und 1368.00",
+   "Offene Prüfpunkte bezüglich der Positionen 4700.00 und 1368.00"
+  ]
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p7/s2.6/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.6",
+   "section_title": "Handbuch zur Analysenliste: Aktualisierung",
+   "text": "2.6 Handbuch zur Analysenliste: Aktualisierung Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p8/s4.1/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.1",
+   "section_title": "Diverse Änderungen",
+   "text": "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  }
+ ],
+ "searches": [],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 2552,
+   "usage": {
+    "input_tokens": 2552,
+    "output_tokens": 472,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "us_inference": false
+   },
+   "cost_usd": 0.0,
+   "stop_reason": "end_turn"
+  }
+ ],
+ "cost_usd": 0.0,
+ "elapsed_ms": 503684,
+ "books": {
+  "ledger": "analyst-local-ledger.jsonl",
+  "limit_usd": 0.0
+ },
+ "record": {
+  "case": "ca-20261202T123217Z-207d2dcb",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 1,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261202T123217Z-207d2dcb-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "4c01fdeaa6ffe600262e8b9c5403d9179fb8b0b48775ae9df8ce49dcc8a539a7",
+    "counted_input_tokens": 2552,
+    "reserved_usd": 0.0,
+    "response_sha256": "9a92e7ab264755acb9ff6f6c2020778cb35de68328b95e79a5a6019e1a98b4d5",
+    "usage": {
+     "input_tokens": 2552,
+     "output_tokens": 472,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "us_inference": false
+    },
+    "cost_usd": 0.0,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [],
+  "spending": {
+   "books": "analyst-local-ledger.jsonl",
+   "budget_usd": 0.0,
+   "committed_before_usd": 0.0,
+   "admission_usd": 0.0,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p7/s2.6/1",
+   "2026-07-01/p8/s4.1/1"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 482.96246988499934,
+  "supplied": [
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p7/s2.6/1",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p4/s2.2/1"
+  ]
+ }
+}

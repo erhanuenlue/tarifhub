@@ -1,0 +1,45 @@
+{
+ "split_sha256": "01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c",
+ "target": {
+  "questions": 30,
+  "families": 8
+ },
+ "unexposed_without_sealed": {
+  "families": 5,
+  "family_ids": [
+   "F-107c3a7400b6",
+   "F-1e86224079a3",
+   "F-96e484aa923f",
+   "F-c39d11668e78",
+   "F-f55a55111a8b"
+  ],
+  "years": [
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "labelled_sentences": 6,
+  "positions": 28,
+  "positions_in_sentences_with_at_most_3_codes": 0,
+  "codes_per_labelled_sentence": [
+   4,
+   6
+  ],
+  "families_independent_if_every_mention_links": 2
+ },
+ "question_bounds": {
+  "at_most_one_per_labelled_sentence": 6,
+  "at_most_four_per_family": 20,
+  "note": "bounds from metadata only; every labelled sentence is an enumeration of 4 or 6 codes, so its positions are not independent questions. The number of questions is fixed by the independent author, who reads the material."
+ },
+ "target_reachable_without_sealed": false,
+ "reason": "5 unseen families against the 8 the target needs: the family count decides it before any question count",
+ "retrospective_pool": {
+  "dev": 4,
+  "train": 15
+ },
+ "retrospective_note": "exposed pool families may give retrospective questions, reported apart; train families are the extractor's training material, so variant C has seen them",
+ "sealed_2027": "not opened, not counted; the curator's count under CURATOR-RULES.md decides what it adds",
+ "amendment": "the target needs the lecturer amendment drafted with the split (Erhan decides whether and how to submit it)"
+}

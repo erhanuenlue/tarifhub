@@ -1,0 +1,140 @@
+/**
+ * Mock of the Change Analyst API (tools/commentary_rag/analyst_api.py) for the offline Playwright
+ * smoke. Dependency-free Node http server. It answers from tests/fixtures/analyst-brief.json, a
+ * brief captured once from the real API (public BAG documents), so the console's journey runs in
+ * CI with no Python, no PDFs and no network. The LIVE test against the real API and originals is
+ * e2e-live/ (playwright.analyst.config.ts). Port: MOCK_ANALYST_PORT or 8798.
+ */
+import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
+
+const PORT = Number(process.env.MOCK_ANALYST_PORT) || 8798;
+const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json", import.meta.url), "utf8"));
+// The edition import (ADR-035): a job, a comparison and four position briefs (4700.00, 1368.00,
+// 6107.35, 1474.10) from a real import of July 2026, replayed through the current code (the
+// fixture's _provenance). The mock starts with January only; POST /imports runs a job that answers
+// "running" once and is done on the next poll.
+const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.json", import.meta.url), "utf8"));
+// A synthetic answer for 4700.00 in the comparison: hand-written claims with effective dates, no
+// model call, whose verification is the service's own check (tools/commentary_rag/
+// test_answer_check.py builds this file with product_evidence.verify and fails when it differs).
+const DATES = JSON.parse(readFileSync(new URL("./fixtures/analyst-dates.json", import.meta.url), "utf8"));
+const state = { imports: 0, polls: 0 };
+// "Erneut importieren" after the first import: the second job builds a new derivation under a new
+// key (without 1474.10, so a position the new comparison lacks is closed), and the first
+// comparison is listed as built by an earlier one (current: false); every later job changes nothing.
+const KEY = IMPORT.view.comparison.comparison_key;
+const NEW_KEY = "0".repeat(8) + KEY.slice(8);
+const NEW_VIEW = {
+  ...IMPORT.view,
+  comparison: { ...IMPORT.view.comparison, comparison_key: NEW_KEY },
+  positions: IMPORT.view.positions.filter((p) => p.code !== "1474.10"),
+};
+const rebuilt = () => state.imports > 2 || (state.imports === 2 && state.polls > 1);
+const job = (kind) => {
+  const base = kind === "done" ? IMPORT.job_done : IMPORT.job_running;
+  if (state.imports < 2) return base;
+  const report = kind === "done" ? { ...base.report, comparison_key: NEW_KEY } : base.report;
+  return { ...base, job_id: base.job_id + "-" + state.imports, report };
+};
+
+// Sources whose local bytes no longer match the manifest: a made-up hash, and the January list
+// PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
+const TAMPERED = new Set(["f".repeat(64), "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895"]);
+// A 1 x 1 white PNG: the page image stand-in.
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC",
+  "base64",
+);
+
+function send(res, status, body, type = "application/json") {
+  res.writeHead(status, { "content-type": type });
+  res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+
+function problem(res, status, title, detail) {
+  send(res, status, { type: "about:blank", title, status, detail }, "application/problem+json");
+}
+
+createServer((req, res) => {
+  const url = new URL(req.url, "http://mock");
+  if (req.method === "POST" && url.pathname === "/api/v1/agent-runs") {
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      const request = JSON.parse(body || "{}");
+      const answer = !request.comparison
+        ? FIXTURE.agent // captured once
+        : (request.positions ?? []).includes("4700.00")
+          ? DATES.comparison
+          : IMPORT.agent;
+      setTimeout(() => send(res, 200, answer), 400);
+    });
+    return;
+  }
+  if (req.method === "POST" && url.pathname === "/api/v1/imports") {
+    state.imports += 1;
+    state.polls = 0;
+    return send(res, 202, job("running"));
+  }
+  const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
+  if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true });
+  if (parts[0] === "editions") return send(res, 200, state.imports ? IMPORT.editions_after : IMPORT.editions_before);
+  if (parts[0] === "imports" && parts[1] === "latest") {
+    if (!state.imports) return problem(res, 404, "Kein Import", "no import has been started");
+    state.polls += 1;
+    return send(res, 200, job(state.polls > 1 ? "done" : "running"));
+  }
+  if (parts[0] === "comparisons") {
+    if (parts.length === 1) {
+      if (!state.imports) return send(res, 200, []);
+      if (!rebuilt()) return send(res, 200, [IMPORT.view.comparison]);
+      return send(res, 200, [NEW_VIEW.comparison, { ...IMPORT.view.comparison, current: false }]);
+    }
+    const isNew = rebuilt() && parts[1] === NEW_KEY;
+    if (parts[1] !== KEY && !isNew) return problem(res, 404, "Vergleich unbekannt", parts[1]);
+    if (parts.length === 2) {
+      if (isNew) return send(res, 200, NEW_VIEW);
+      return send(res, 200, rebuilt() ? { ...IMPORT.view, comparison: { ...IMPORT.view.comparison, current: false } } : IMPORT.view);
+    }
+    const found = IMPORT.positions[parts[3]];
+    if (!found || (isNew && parts[3] === "1474.10")) {
+      return problem(res, 404, "Position unbekannt", parts[3] + " is not in the comparison");
+    }
+    return send(res, 200, isNew ? { ...found, comparison_key: NEW_KEY } : { ...found, current: !rebuilt() });
+  }
+  if (parts[0] === "brief") {
+    const wanted = url.searchParams.getAll("position");
+    const known = new Set(FIXTURE.brief.brief.positions.map((p) => p.bag_code));
+    const unknown = wanted.filter((p) => !known.has(p));
+    if (unknown.length) {
+      return problem(res, 422, "Auswahl nicht möglich", "position " + unknown.join(", ") + " is in neither edition");
+    }
+    const brief = structuredClone(FIXTURE.brief);
+    brief.brief.positions = brief.brief.positions.filter((p) => wanted.includes(p.bag_code));
+    brief.anchors = brief.anchors.filter((a) => wanted.includes(a.position));
+    return setTimeout(() => send(res, 200, brief), 400); // long enough to show the loading state
+  }
+  if (parts[0] === "sources") {
+    const [, sha, sub, page, last] = parts;
+    if (TAMPERED.has(sha)) return problem(res, 409, "Quelle weicht ab", "the local file's SHA-256 differs");
+    if (!sub) {
+      res.writeHead(200, { "content-type": "application/pdf", "x-content-sha256": sha });
+      return res.end("%PDF-1.4\n% mock original\n");
+    }
+    if (sub === "cells") {
+      const view = FIXTURE.cells[sha + "/" + url.searchParams.get("position")];
+      return view ? send(res, 200, view) : problem(res, 404, "Position fehlt", "not in the fixture");
+    }
+    if (sub === "pages" && last === "image") return send(res, 200, PNG, "image/png");
+    if (sub === "pages") {
+      const view = FIXTURE.pages[sha + "/" + page];
+      if (view) return send(res, 200, view);
+      return send(res, 200, {
+        sha256: sha, page: Number(page), pages: 999, width: 595, height: 842, mode: "none",
+        found: true, boxes: [], image: "/api/v1/sources/" + sha + "/pages/" + page + "/image",
+      });
+    }
+  }
+  return problem(res, 404, "Not found", url.pathname);
+}).listen(PORT, "127.0.0.1", () => console.log("mock analyst on " + PORT));
