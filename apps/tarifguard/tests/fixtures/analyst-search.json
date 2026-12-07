@@ -1,0 +1,114 @@
+{
+ "_provenance": "Synthetic, 2026-12-07: a hand-written run for the console's offline tests in which the model asks for one search of its own after the service's follow-up (no model call, no BAG document, not an answer of the real API). A search has the shape tools/commentary_rag/analyst_api.py returns: the search tool's public record beside the arguments the model sent. The one passage is a synthetic one of tests/fixtures/analyst-dates.json. Both searches find nothing new, so no ranking score is made up; the run ends without an accepted answer, so nothing is checked (product_evidence.verify answers not_checked for no answer) and no check result is made up either.",
+ "run": {
+  "run_id": "synthetisch-modellsuche",
+  "brief_run_id": null,
+  "created_at": "2026-12-07T00:00:00+00:00",
+  "provider": {
+   "route": "local",
+   "model": "synthetisch, kein Modellaufruf",
+   "base": "none"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 1368.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "invalid_answer",
+  "status": null,
+  "detail": "schema_invalid",
+  "answer": null,
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 1
+   }
+  ],
+  "searches": [
+   {
+    "record": {
+     "round": 2,
+     "outcome": "no_new_passages",
+     "method": "hybrid",
+     "editions": [
+      "2026-07-01"
+     ],
+     "window": 10,
+     "returned": [],
+     "already_supplied": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "rounds_left": 0,
+     "passages_left": 9
+    },
+    "arguments": {
+     "query": "Neugeborenen-Screening Tarif",
+     "seeking": "Begründung der Tarifanpassung"
+    }
+   }
+  ],
+  "calls": [],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 1368.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [
+    {
+     "position": "1368.00",
+     "query": "1368.00",
+     "outcome": "no_new_passages",
+     "returned": [],
+     "added": [],
+     "record": {
+      "round": 1,
+      "outcome": "no_new_passages",
+      "method": "hybrid",
+      "editions": [
+       "2026-07-01"
+      ],
+      "window": 10,
+      "returned": [],
+      "already_supplied": [
+       "2026-07-01/p4/s2.4/1"
+      ],
+      "rounds_left": 1,
+      "passages_left": 9
+     }
+    }
+   ],
+   "agent_search_rounds": 1,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [
+    "1368.00"
+   ],
+   "searches": {
+    "budget": 2,
+    "service": 1,
+    "model": 1,
+    "left": 0
+   }
+  },
+  "verification": {
+   "status": "not_checked",
+   "withheld": [],
+   "checks": []
+  },
+  "cost_usd": 0,
+  "elapsed_ms": 0,
+  "books": {
+   "ledger": "none",
+   "limit_usd": 0
+  }
+ }
+}
