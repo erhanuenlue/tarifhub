@@ -27,7 +27,7 @@ cd services/<svc> && uv sync --frozen --extra dev   # once per service; plain `u
 cd services/<svc> && uv run --no-sync pytest -q     # offline suite: SQLite mirror, stub embedder, no containers
 cd services/<svc> && uvx ruff check .               # the CI lint gate; fix with `--fix <touched paths>`
 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai --extra dev python -m pytest tools/commentary_rag -q   # commentary tool: own venv, needs pdftotext
+  --extra ai --extra dev --extra trace python -m pytest tools/commentary_rag -q   # commentary tool: own venv, needs pdftotext
 cd apps/tarifguard && npm ci && npm run lint && npm run build && npm test   # console: all three are CI gates
 mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # when docs/ changed
 ```
