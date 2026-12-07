@@ -72,6 +72,15 @@ reference note, the tag for the exact check is not set, and the work stops. None
 page the real installation displayed is wrong. See
 [The last correction round](#the-last-correction-round-twelve-findings-corrected) and [Open](#open).
 
+**The correction of T1 to T3 (2026-12-07 UTC).** On Erhan's decision of 09:40 UTC the one P1 and the two P2
+of that recheck were then corrected in one commit (`b035b79`), each shown red before green: the mocked API
+names, for every comparison, the import that stored it (T1) and lists its imports in the store's order when
+the clock goes back (T2), and a control shows that the import step's refusal is read from the record of
+imports (T3). By the same decision no review was run on this correction: its tests are the proof, and no
+independent reviewer has read it. The five P3 (T4 to T8) stay stated limits, with the two narrowed sentences
+of the image check. The journey passes on it against the real installation. No tag is set. See
+[The correction of T1 to T3](#the-correction-of-t1-to-t3) and [Open](#open).
+
 ## Revision
 
 | | |
@@ -87,7 +96,8 @@ page the real installation displayed is wrong. See
 | Correction after its recheck | `4ce7325`, `615266a` and `2670383` on `cc1cbf5`; the rechecked revision is `2670383996ea728d0bccf6993e90da29c780e9b9` |
 | Correction within the stated scope | `c4ac7aa5a540a34e22cd664d8cf8b71912d7970e` (`c4ac7aa`), one commit on `f5e0444` (this page with the recheck of `2670383`); the revision of the recheck before the last |
 | Last correction round | `df3d6ecae00d21cbe70a81e0b4f9011f55b3a008` (`df3d6ec`), one commit on `f1ba05c` (this page with the recheck of `c4ac7aa`); the revision of the last recheck |
-| Tag of the exact check | none. Erhan's decisions of 2026-12-07 name `change-analyst-4700-exact-2026-12-06` for a PASS; the recheck of `c4ac7aa` ended FAIL with four P1 inside the stated scope and the recheck of `df3d6ec` with one, so it was not set |
+| Correction of T1 to T3 | `b035b79912b5012499bc206c8178f2be5ea7f4db` (`b035b79`), one commit on `5879e40` (this page with the recheck of `df3d6ec`); not reviewed, by Erhan's decision |
+| Tag of the exact check | none. Erhan's decisions of 2026-12-07 name `change-analyst-4700-exact-2026-12-06` for a PASS; the recheck of `c4ac7aa` ended FAIL with four P1 inside the stated scope and the recheck of `df3d6ec` with one, so it was not set. The correction of T1 to T3 was not rechecked, so there is no PASS for it either |
 
 These are local branch commits, named because the ticket asks for the tested revision. Nothing was pushed and
 PR #87 is unchanged. When the work lands on `main`, this page cites the squash commit instead (AGENTS.md).
@@ -1653,9 +1663,9 @@ of a change of code (S6, S7); the image check's docstring states them and a test
 
 | | The limit | From |
 |---|---|---|
-| 1 | The first comparison the mocked API shows names the import of its fixture, and the mock's record of imports holds no job of that ID. The mocked console shows «aus Import» with a job its record does not list. No control reads a comparison's job. | T1 (P1) |
-| 2 | The mocked API lists its jobs in the order of their starts, the real store by creation time and ID. The two orders differ where the clock goes back between two starts. | T2 (P2) |
-| 3 | The control of an import that another starts and ends once a page that starts none has its answer shows that the step refuses. It does not show that the refusal comes from the record of imports: a step that asked for the latest import once more would refuse with the same words. | T3 (P2) |
+| 1 | **Corrected afterwards in `b035b79`.** As it stood: the first comparison the mocked API shows names the import of its fixture, and the mock's record of imports holds no job of that ID. The mocked console shows «aus Import» with a job its record does not list. No control reads a comparison's job. | T1 (P1) |
+| 2 | **Corrected afterwards in `b035b79`.** As it stood: the mocked API lists its jobs in the order of their starts, the real store by creation time and ID. The two orders differ where the clock goes back between two starts. | T2 (P2) |
+| 3 | **Corrected afterwards in `b035b79`.** As it stood: the control of an import that another starts and ends once a page that starts none has its answer shows that the step refuses. It does not show that the refusal comes from the record of imports: a step that asked for the latest import once more would refuse with the same words. | T3 (P2) |
 | 4 | The comment above `openAfterTheImport` says the comparison of the returned import is among those the page lists because the page loaded its list when the import was over. The page's list is empty where its own request for it failed. That the comparison can be opened is shown by `expectComparisonOf`, not by that step. | T4 (P3) |
 | 5 | The comment above `openAtRest` says that the page is told of a running import where another client starts one before the page asks. That import can also be over by then, and the page is told of another import at rest. The step refuses both. | T5 (P3) |
 | 6 | The control of a failed answer to the page stages a 502 with the proxy's status and title. The other members of the body are not the proxy's. | T6 (P3) |
@@ -1666,8 +1676,89 @@ of a change of code (S6, S7); the image check's docstring states them and a test
 
 None of the ten is in the reading of the row, and none changes what the journey shows on the real
 installation. The first three are a P1 and two P2 of an independent review: AGENTS.md says that open P1 and P2
-findings block a merge, and stating them here does not lift that. Whether they are accepted for the landing is
-Erhan's decision ([Open](#open)).
+findings block a merge, and stating them here did not lift that. Erhan decided on them the same day (09:40
+UTC): the three were corrected, in [The correction of T1 to T3](#the-correction-of-t1-to-t3), and rows 4 to
+10 stay stated limits. The reference note lists those seven.
+
+## The correction of T1 to T3
+
+**Erhan's decision (2026-12-07, 09:40 UTC)**, on the question what should happen with the eight recorded
+findings. He chose «Correct T1, T2 and T3 only, red before green, then one targeted recheck of that
+correction» and wrote, verbatim:
+
+> Correct T1–T3 only, each red before green, in one local commit. No further Codex recheck; the tests are the
+> proof. T4–T8 stay stated limits. Update the evidence page, then stop and report. Before the release review,
+> AGENTS.md gets the new review contract (separate ticket).
+
+I read the note as the instruction: it asks for no recheck where the label of the choice names one, and I told
+him so before the work (09:45 UTC). **No review was run on this correction.** Its proof is the tests below,
+and no independent reviewer has read it. AGENTS.md was not touched.
+
+The correction is one commit, `b035b79912b5012499bc206c8178f2be5ea7f4db` (`b035b79`), on `5879e40`: three
+paths, all test code (`tests/mock-analyst.mjs`, the new `tests/unit/mock-analyst.test.ts`,
+`e2e/reported-comparison-control.spec.ts`). The import step's helper and the live test are unchanged.
+
+| Finding | Red, before the correction | The correction | Green |
+|---|---|---|---|
+| T1 (P1) | The first test of the new unit test file, on the mock as committed in `5879e40` (09:48 UTC): «the comparison 2189a66b names the import imp-20261203T194928Z-e6c76ca1, and the record of imports holds imp-20261207T094838Z-00000001». That is the finding as reported. | A comparison of the mock takes the ID and the creation time of the import that stored it: the first import's for the first comparison, the second import's for the new one, in the list and in its view. In the real store a comparison is saved with the ID of the job that saves it (`analyst_store.save_comparison`). | With this correction alone the first test passed and the second still failed (09:49 UTC). Both pass on the corrected mock (09:52 UTC). |
+| T2 (P2) | The second test of that file, on the same mock (09:48 UTC), with the clock set to 10:00:00, set back to 09:59:50 before the second import starts and to 09:59:40 before it ends: «the list is not in the order the store gives it». | The mock's clock never goes back (`now`), for the start of an import and for its end. Listing the import started last first is then the store's order (created_at DESC, job_id DESC). | Passes (09:49 and 09:52 UTC). |
+| T3 (P2) | A mutation run (09:48 to 09:49 UTC): the helper with the reviewer's mutant (the latest import stands in for the record of imports, and the refusal's words stay the same) and the control as committed in `5879e40`: 1 passed. The control did not show that the record is read. | The control stages two imports of another client, one after the other, and requires the text of the refusal to name the earlier one. The latest import is the later of the two and does not name it. | The same mutant with the corrected control (09:50 UTC): failed, with «the refusal does not name the import that only the record of imports holds». With the helper put back byte for byte (no difference to `5879e40`): passed (09:51 UTC). |
+
+**What I had said before the work, and what I did beyond it.** I had named the three ways above, the new unit
+test file, and two consequences: the controls' staged «newer comparison» takes its time from the listed one (a
+mocked comparison now has its import's time, and a fixed time of this morning would have made it newer by name
+and older by time), and the notes that listed T1 to T3 as limits change with this page. Three things I had not
+named:
+
+- **A mock that records no import answers «Vergleich unbekannt» (404) for a comparison asked by its key.**
+  Before, it served the fixture's comparison there, though its list was empty. The corrected mock takes a
+  comparison's import from its record, and without this answer that request made the mock fail. Shown: the
+  unit test without the answer timed out, with the mock's `TypeError` (09:52 UTC), and passes with it.
+- **The end of an import is written with the same clock as its start.** Otherwise an import could end before
+  it began when the clock goes back between the two. The second test asserts it.
+- **The unit test file chooses the Node environment** by a comment at its head. Under the suite's default
+  (jsdom) the mock could not read its fixtures: the first run failed there before any test ran.
+
+One sentence of my announcement was wrong: I wrote that the earlier of the two staged imports is held by the
+record of imports alone. On the mock a comparison can name it too, now that comparisons name their imports.
+The control's comment says what holds and what the control asserts: the latest import does not name it, and
+the record does.
+
+**What these tests show, and what they do not.**
+
+- T1: asked directly after one, two and three imports, every comparison the mock lists names an import its
+  record holds, is no older than that import and no younger than its end, and its view says the same; the
+  third import reports the stored comparison and changes none. No browser test reads the line «aus Import» of
+  the mocked console: the console prints there what the API answers (`ComparisonOverview.tsx`).
+- T2: one case of a clock that goes back. In it the two imports get the same creation time, and the counter
+  in the ID decides, as the store's second sort key does. The order under a clock that runs forward is the
+  control of the mock's records in the browser tests, as before.
+- T3: one mutant, the reviewer's. A step that read the record and decided by something else would not be told
+  apart by this control.
+- The test file runs the mock inside the test process on a free port. That the mock, started as its own
+  process, answers the same is shown by the browser tests, which all passed on it.
+
+### Checks on `b035b79`
+
+Run on the working tree before the commit; the four files they depend on had the same hashes when the commit
+was made.
+
+| Check | Result |
+|---|---|
+| Unit tests (Vitest, counted from JUnit) | 83 passed in 11 files, 0 skipped: the 81 of before and the two new ones |
+| Browser tests with the pinned PDF (JUnit) | 60 tests: 59 passed, 1 skipped (the screenshot capture). Among them 38 controls of the visual check and 12 of the import step |
+| Browser tests as CI runs them, without the PDF | 32 passed, 28 skipped by name |
+| Type check of `e2e`, `e2e-live` and the new unit test (a temporary tsconfig) | 0 errors |
+| `npm run lint`, `npm run build` | green |
+| Live journey on `tarifhub-4700` (127.0.0.1:3301), 10:00 UTC | 3 of 3 passed in 8.7 s; 32 of 32 repaints, none differing; the page started no import; the installation's record of imports was the same before (10:00:01) and after (10:00:32) |
+| Pilot suite | not run again: nothing under `tools/` and no fixture changed after `df3d6ec`, so its result there stands (1921 passed) |
+| Freeze line and `.env` | the three paths are neither |
+
+After the commit only documents changed: this page, the note in ADR-030 and the reference note, which now
+lists seven limits. The reference note is under the console's folder, so the console's three gates ran once
+more on the tree that holds it (10:04 to 10:07 UTC): lint clean, build green, 83 unit tests passed, and of the
+browser tests as CI runs them 32 passed and 28 were skipped by name. No test, and neither the lint nor the
+build, reads the note.
 
 ## What was live and what was recorded
 
@@ -1708,36 +1799,40 @@ check ran its functions on synthetic files made for them, and its tests read fil
 mutation run changed the helper in the working tree and put it back; the committed tree is the one the gates
 ran on.
 
+For the correction of T1 to T3 no import was started and no model was called, the Codex reviewer included.
+Live were one run of the journey, against the stored import of 19:41 UTC, and two readings of the
+installation's record of imports. The unit test ran the mock inside its own process; the control and the two
+mutation runs ran on the mocked console. The mutant was put into the helper in the working tree and taken out
+again, and the helper has no difference to `5879e40`.
+
 ## Open
 
-Blockers (open review findings, AGENTS.md: open P1 and P2 findings block a merge):
+What stands between this branch and a merge:
 
-- **The targeted recheck of `df3d6ec` ended FAIL and left eight findings, T1 to T8 above: one P1, two P2,
-  five P3, all inside the stated scope by the reviewer's own labels.** None is corrected: Erhan's decision of
-  2026-12-07 (08:12 UTC) makes this the last correction round. They are recorded as stated limits under
-  [The limits this round leaves stated](#the-limits-this-round-leaves-stated) and in the reference note.
-- **Stating them does not lift the block.** T1, T2 and T3 are a P1 and two P2 of an independent review.
-  Whether they are accepted for the landing, corrected in a round Erhan orders, or left with the branch is his
-  decision. I have not read his decision to record them as a decision to accept them.
+- **No revision of the 4700.00 checks has passed an independent review.** The review of `6603287` and the
+  rechecks of `cc1cbf5`, `2670383`, `c4ac7aa` and `df3d6ec` are **FAIL**, and the rechecks of `0139103` and
+  `27be2c3` stated no verdict.
+- **The correction of T1 to T3 (`b035b79`) has not been reviewed at all.** Erhan decided on 2026-12-07
+  (09:40 UTC) that no further Codex recheck follows it and that its tests are the proof. The one P1 and the
+  two P2 of the recheck of `df3d6ec` are corrected by it; no reviewer has confirmed that.
 - **The tag `change-analyst-4700-exact-2026-12-06` is not set.** It is for a PASS.
-- Of the twelve findings of the recheck of `c4ac7aa`, ten are corrected in `df3d6ec` in code, in a control or
-  in a sentence, and two (S6, S7) are stated limits of the image check. The recheck of `df3d6ec` reported
-  nothing against the code that corrects S1 to S5 and S8, and nothing against the sentence of S7. It reported
-  that a control of S1 (T6) and the fixture of S3 (T8) show less than they say, and further cases beside the
-  others: T1 and T2 beside S9, T3 beside S10, T5 beside S11, T4 beside S12 and T7 beside S6.
-- Three sentences of the reviewed code still say more or less than the code does and are not corrected: the
+- **Seven stated limits remain**, by Erhan's decisions of 2026-12-07: the five P3 of the recheck of `df3d6ec`
+  (T4 to T8) and the two sentences of the image check narrowed in place of code (S6, S7). They are listed
+  under [The limits this round leaves stated](#the-limits-this-round-leaves-stated) and in the reference
+  note. Three of them are sentences of the reviewed code that still say more or less than the code does: the
   two comments of the import step (T4, T5) and the image check's docstring on a stage before the last (T7).
-- No revision of the 4700.00 checks has passed an independent review: the review of `6603287` and the rechecks
-  of `cc1cbf5`, `2670383`, `c4ac7aa` and `df3d6ec` are **FAIL**, and the rechecks of `0139103` and `27be2c3`
-  stated no verdict.
-- No further round is made without Erhan's word.
+- **The release review of the whole stack is outstanding.** Erhan wrote that AGENTS.md gets a new review
+  contract before it, as a separate ticket. That ticket is not part of this work, and AGENTS.md is unchanged
+  here.
+- CI on the pushed revision. Nothing is pushed.
 
 Not shown by this record:
 
-- None of the eight findings was staged by me in a browser. The reviewer reproduced T1 and T2 by running the
-  mock's source in memory; I read all eight against the code and changed nothing.
+- T4 to T8 were not staged by me. I read them against the code and changed nothing for them.
+- For T1 to T3: what the tests show and do not show is listed under
+  [The correction of T1 to T3](#the-correction-of-t1-to-t3).
 - S5 is closed by a refusal in code where a narrower sentence would have needed no code. That departs from
-  what I had said before the work and is Erhan's to keep or to have taken out.
+  what I had said before that round and is Erhan's to keep or to have taken out.
 - The test of S4 can fail for the earlier code only on a file system that does not tell capitals from small
   letters. On CI's Linux runner the lookup was exact before.
 - For the second half of S10 no mutant tells the earlier control from the new one.
@@ -1759,12 +1854,13 @@ Not shown by this record:
 
 State of the work:
 
-- Everything is local on the branch `t4700-real-journey`: after `f1ba05c` the commit `df3d6ec`, and this page's
-  update after it. The two tags are as before; no tag is set for the exact check. Nothing was pushed, PR #87 is
-  unchanged and stays a draft. Landing needs Erhan's decision on the eight recorded findings, the release
-  review of the whole stack and CI on the pushed revision.
-- The live test is not part of CI. CI runs the pilot suite and the controls that need neither the original
-  nor the references' renderer: 11 of the 38 controls of the visual check and the 12 of the import step.
+- Everything is local on the branch `t4700-real-journey`: after `f1ba05c` the commits `df3d6ec` (the twelve
+  findings), `5879e40` (this page with the recheck of `df3d6ec`), `b035b79` (T1 to T3), and this page's update
+  after it. The two tags are as before; no tag is set for the exact check. Nothing was pushed, PR #87 is
+  unchanged and stays a draft.
+- The live test is not part of CI. CI runs the pilot suite, the console's unit tests (the two of the mocked
+  API among them) and the controls that need neither the original nor the references' renderer: 11 of the 38
+  controls of the visual check and the 12 of the import step.
 - The analyst image of `tarifhub-4700` was built from `39b908a` and holds `liteparse_ocr.py` as it was
   before `0139103`. Nothing there runs that module; a rebuild would bring the image in line.
 - `tarifhub-4700` is still running on 127.0.0.1:3301 (Phoenix on 6007) with its own volumes. It holds two
