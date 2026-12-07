@@ -565,8 +565,9 @@ def _refused(reason: str, check, *given) -> None:
         raise AssertionError("passed: " + reason)
 
 
-# What each of the tests below expects was built with Docker on 2026-12-07 (BuildKit, an image
-# from scratch for every case) and read from the image: evidence page, second recheck.
+# What each of the tests below expects was built with Docker first (BuildKit, an image from
+# scratch for every case, exported and listed, 2026-12-06 and 2026-12-07 UTC). The cases and what
+# Docker built are on the evidence page (docs/evidence/2026-12-06-change-analyst-4700-real.md).
 
 
 def test_the_dockerfile_is_read_line_by_line_as_docker_reads_it():
