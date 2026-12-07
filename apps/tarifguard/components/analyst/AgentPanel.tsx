@@ -30,7 +30,9 @@ import {
  * reason outside it. Beside it the panel shows everything the run did: the provider and model, who
  * searched (the model's own searches and the service's follow-ups share one budget), how each
  * passage came, each search with what it found, each generation call with its tokens and cost, and
- * the run ID that names the same run in the run record and the trace. A cited passage opens at its
+ * the run ID that names the same run in the run record and the trace. What the model asked its own
+ * search for is generated text too and sits on an AI surface of its own; the service's follow-up
+ * and the search tool's record are the service's and stay outside. A cited passage opens at its
  * page.
  */
 export function AgentPanel({
@@ -287,11 +289,17 @@ export function AgentPanel({
                 {run.status ? " (" + run.status + ")" : ""}
               </p>
             ) : null}
-            {run.searches.map((s, i) => (
-              <p key={i} className="font-mono">
-                {JSON.stringify(s.arguments ?? s.record)}
-              </p>
-            ))}
+            {run.searches.map((s, i) =>
+              s.arguments != null ? (
+                <div key={i} className="mt-1">
+                  <AiContent className="ai-content-compact font-mono">{JSON.stringify(s.arguments)}</AiContent>
+                </div>
+              ) : (
+                <p key={i} className="font-mono">
+                  {JSON.stringify(s.record)}
+                </p>
+              ),
+            )}
             {run.passages.filter((p) => p.how === "search").length ? (
               <ul className="list-disc pl-5">
                 {run.passages.filter((p) => p.how === "search").map((p) => (

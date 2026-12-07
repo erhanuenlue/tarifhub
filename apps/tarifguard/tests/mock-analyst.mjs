@@ -21,6 +21,10 @@ const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.js
 // model call, whose verification is the service's own check (tools/commentary_rag/
 // test_answer_check.py builds this file with product_evidence.verify and fails when it differs).
 const DATES = JSON.parse(readFileSync(new URL("./fixtures/analyst-dates.json", import.meta.url), "utf8"));
+// A synthetic run for 1368.00 in the comparison: after the service's follow-up the model asks for
+// one search of its own (hand-written, no model call: the fixture's _provenance). The recorded
+// runs hold no search of the model, and the console has to show one.
+const SEARCH = JSON.parse(readFileSync(new URL("./fixtures/analyst-search.json", import.meta.url), "utf8"));
 const state = { imports: 0, polls: 0, made: [], at: 0 };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
@@ -94,11 +98,14 @@ createServer((req, res) => {
     req.on("data", (c) => (body += c));
     req.on("end", () => {
       const request = JSON.parse(body || "{}");
+      const positions = request.positions ?? [];
       const answer = !request.comparison
         ? FIXTURE.agent // captured once
-        : (request.positions ?? []).includes("4700.00")
+        : positions.includes("4700.00")
           ? DATES.comparison
-          : IMPORT.agent;
+          : positions.includes("1368.00")
+            ? SEARCH.run
+            : IMPORT.agent;
       setTimeout(() => send(res, 200, answer), 400);
     });
     return;

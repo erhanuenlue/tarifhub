@@ -384,6 +384,50 @@ test("the ad-hoc brief's answer: nothing withheld, its statements and sources on
   expect(await textOutsideAiSurfaces(run)).not.toContain(second);
 });
 
+test("1368.00: what the model asked its own search for is shown only on a labelled AI surface", async ({ page }) => {
+  // The rule of issue #102, item 1, at another place of the panel. A synthetic run
+  // (tests/fixtures/analyst-search.json, no model call): after the service's follow-up the model
+  // asks for one search of its own. What it searched for and what it said it was seeking are the
+  // model's words, generated text, so they sit on a labelled AI surface. The service's follow-up
+  // of the same run is its own and stays outside.
+  const comparison = await openComparison(page);
+  await comparison.getByLabel("Position suchen").fill("1368.00");
+  await comparison.getByTestId("row-1368.00").click();
+  await page.getByTestId("agent-start").click();
+  const run = page.getByTestId("agent-run");
+  await expect(run.getByTestId("agent-run-id")).toHaveText("Lauf synthetisch-modellsuche");
+  await expect(run.getByTestId("agent-searches")).toHaveText("Suchen: Modell 1, Dienst 1 von 2");
+  const tools = run.getByTestId("agent-tools");
+  await tools.locator("summary").click();
+  const asked = ["Neugeborenen-Screening Tarif", "Begründung der Tarifanpassung"];
+  for (const words of asked) {
+    await expect(tools.getByText(words)).toBeVisible();
+    await expectAiLabelled(tools.getByText(words), 1);
+  }
+  const outside = await textOutsideAiSurfaces(run);
+  for (const words of asked) expect(outside).not.toContain(words);
+  expect(outside).toContain("1368.00: «1368.00» brachte keine Stelle, die die Position nennt");
+});
+
+test("6107.35: the service's own search is shown outside the AI surface, and a run without a search of the model adds none", async ({ page }) => {
+  // Control of the test above. In the recorded run of 6107.35 (ca-20261202T215758Z-a8f4735f) the
+  // service searched once and the model not at all. The service's search is deterministic, not
+  // model output: the run's tool calls render as before, with no AI surface among them.
+  const comparison = await openComparison(page);
+  await comparison.getByTestId("example-6107.35").click();
+  await page.getByTestId("agent-start").click();
+  const run = page.getByTestId("agent-run");
+  await expect(run.getByTestId("agent-searches")).toHaveText("Suchen: Modell 0, Dienst 1 von 2");
+  const tools = run.getByTestId("agent-tools");
+  await tools.locator("summary").click();
+  await expect(tools.getByTestId("agent-follow-ups")).toHaveText("Nachsuche des Dienstes: 1");
+  await expect(
+    tools.getByText("6107.35: «6107.35» brachte keine Stelle, die die Position nennt", { exact: true }),
+  ).toBeVisible();
+  await expect(tools.getByText("Suchen des Modells: 0", { exact: true })).toBeVisible();
+  await expect(tools.locator(".ai-content")).toHaveCount(0);
+});
+
 test("erneut importieren: the page shows the comparison the import built; a position it lacks is closed", async ({ page }) => {
   // 2026-12-03: after a re-import the page kept showing the earlier comparison
   const comparison = await openComparison(page);
