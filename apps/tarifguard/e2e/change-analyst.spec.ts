@@ -50,6 +50,15 @@ async function expectAiLabelled(badges: Locator, count: number) {
   expect(unlabelled).toBe(0);
 }
 
+/** What a visitor reads in one agent run outside every labelled AI surface. */
+async function textOutsideAiSurfaces(run: Locator): Promise<string> {
+  return run.evaluate((el) => {
+    const copy = el.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll(".ai-content").forEach((surface) => surface.remove());
+    return copy.textContent ?? "";
+  });
+}
+
 test("change analyst (mocked API): import, the reasons on the AI surface, 4700.00, its sources and roles", async ({ page }) => {
   const comparison = await openComparison(page);
   await expect(page.getByTestId("step-reading")).toContainText("Modellaufrufe");
@@ -318,6 +327,61 @@ test("the ad-hoc brief: a payload of before 2026-12-03 still renders, an unknown
   await page.getByLabel("Positionen").fill("9999.99");
   await page.getByRole("button", { name: "Brief erstellen" }).click();
   await expect(page.getByTestId("adhoc-error")).toContainText("Auswahl nicht möglich");
+});
+
+test("6107.35: a statement the check withheld is shown only on a labelled AI surface", async ({ page }) => {
+  // Issue #102, item 1. The recorded false denial (run ca-20261202T215758Z-a8f4735f): the check
+  // against the brief withholds two statements of the model. They stay visible as withheld, and
+  // they are generated text, so each sits on a labelled AI surface; the reason beside it is the
+  // service's own and stays outside.
+  const comparison = await openComparison(page);
+  await comparison.getByTestId("example-6107.35").click();
+  await page.getByTestId("agent-start").click();
+  const run = page.getByTestId("agent-run");
+  await expect(run.getByTestId("agent-searches")).toHaveText("Suchen: Modell 0, Dienst 1 von 2");
+  const withheld = run.getByTestId("agent-withheld");
+  const statements = [
+    "Es gibt keine Belege dafür, dass sich bei der Position 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp) etwas geändert hat. Die Passagen belegen keine Änderung dieser Position.",
+    "Die Passagen erwähnen keine Änderung der Texte oder Tarifpunkte für die Position 6107.35. Insbesondere wird keine Änderung der Spalte 'Limitationen' für diese Position dokumentiert.",
+  ];
+  for (const statement of statements) {
+    await expectAiLabelled(withheld.getByText(statement, { exact: true }), 1);
+  }
+  const outside = await textOutsideAiSurfaces(run);
+  for (const statement of statements) expect(outside).not.toContain(statement);
+  expect(outside).toContain("Grund: Der Brief belegt: 6107.35: Taxpunkte unverändert; Text der Spalte Limitationen geändert");
+});
+
+test("the ad-hoc brief's answer: nothing withheld, its statements and sources on one labelled AI surface", async ({ page }) => {
+  // Control of the test above. The answer recorded for the ad-hoc brief (analyst-brief.json) is
+  // consistent with the brief: it renders as before, one AI surface with the status, the three
+  // statements and their four cited passages, and no box of withheld statements.
+  await openComparison(page);
+  await page.getByTestId("adhoc").locator("summary").click();
+  await page.getByLabel("Positionen").fill("6107.35");
+  await page.getByRole("button", { name: "Brief erstellen" }).click();
+  await page.getByTestId("agent-start").click();
+  const run = page.getByTestId("agent-run");
+  await expect(run.getByTestId("agent-verification")).toContainText(
+    "Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen.",
+  );
+  await expect(run.getByTestId("agent-withheld")).toHaveCount(0);
+  await expect(run.locator(".ai-content")).toHaveCount(1);
+  await expectAiLabelled(run.getByTestId("agent-status"), 1);
+  await expect(run.getByTestId("agent-status")).toHaveText("Status: teilweise beantwortet");
+  const claims = run.getByTestId("agent-claim");
+  await expectAiLabelled(claims, 3);
+  const second = "Die Änderung des Tarifs für die Position 4700.00 (Auftragstaxe) von 21.6 TP auf 16.6 TP erfolgt aufgrund";
+  await expect(claims.nth(1)).toContainText(second);
+  const sources = run.getByTestId("agent-citation");
+  await expectAiLabelled(sources, 4);
+  await expect(sources).toHaveText([
+    /^S\. 6\s*vom Brief geprüft$/,
+    /^S\. 6\s*vom Brief geprüft$/,
+    /^S\. 4\s*vom Brief geprüft$/,
+    /^S\. 6\s*vom Brief geprüft$/,
+  ]);
+  expect(await textOutsideAiSurfaces(run)).not.toContain(second);
 });
 
 test("erneut importieren: the page shows the comparison the import built; a position it lacks is closed", async ({ page }) => {

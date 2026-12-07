@@ -26,7 +26,8 @@ import {
  * search for a position no passage names. Before a statement is shown the service checks it
  * against the brief (a deterministic check, shown outside the AI surface): a negative statement
  * the verified evidence contradicts is withheld with its reason, never rewritten, and stays visible
- * as withheld. Beside it the panel shows everything the run did: the provider and model, who
+ * as withheld: the statement on its own AI surface (it is generated text too), the service's
+ * reason outside it. Beside it the panel shows everything the run did: the provider and model, who
  * searched (the model's own searches and the service's follow-ups share one budget), how each
  * passage came, each search with what it found, each generation call with its tokens and cost, and
  * the run ID that names the same run in the run record and the trace. A cited passage opens at its
@@ -189,7 +190,10 @@ export function AgentPanel({
               <ul className="list-disc space-y-1 pl-5">
                 {run.verification.withheld.map((w) => (
                   <li key={w.where + w.index}>
-                    <span className="line-through">{w.text}</span> <span className="not-italic">Grund: {w.reason}</span>
+                    <AiContent className="ai-content-compact align-top">
+                      <span className="line-through">{w.text}</span>
+                    </AiContent>
+                    <span className="block not-italic">Grund: {w.reason}</span>
                   </li>
                 ))}
               </ul>
