@@ -1,5 +1,6 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
+import { stripVTControlCharacters } from "node:util";
 
 import { type APIResponse, expect, type Page, test } from "@playwright/test";
 
@@ -35,7 +36,8 @@ async function withNewerComparison(page: Page, like: string): Promise<void> {
   await page.route("**/api/analyst/comparisons", async (route) => {
     const response = await route.fetch();
     const list = await response.json();
-    await route.fulfill({ response, json: [{ ...list[0], comparison_key: NEWER, created_at: "2026-12-07T00:00:00+00:00" }, ...list] });
+    const later = new Date(Date.parse(list[0].created_at) + 1000).toISOString().replace("Z", "000+00:00"); // a second after the newest listed
+    await route.fulfill({ response, json: [{ ...list[0], comparison_key: NEWER, created_at: later }, ...list] });
   });
   await page.route("**/api/analyst/comparisons/" + NEWER, async (route) => {
     const response = await route.fetch({ url: route.request().url().replace(NEWER, like) });
@@ -286,20 +288,36 @@ test("control: an import that another starts and ends once such a page has its a
   await withTheEditionImported(page);
   const latest = await importAtRest(page, WAIT);
   // The page is answered with the installation's latest import as it was when the page asked.
-  // Before that answer reaches the page, another client's import has run to its end. So the
-  // page shows the import before it, at rest, and only the record of imports names the other.
+  // Before that answer reaches the page, two imports of another client have run to their end,
+  // one after the other. So the page shows the import before them, at rest. The later of the two
+  // is the installation's latest import by then, so the latest import does not name the earlier
+  // one. The record of imports does.
   let asked: Promise<APIResponse> | null = null;
-  let staged: Promise<ImportJob | null> | null = null;
+  let staged: Promise<ImportJob[]> | null = null;
+  const another = async () => {
+    const started = await startedByAnother(page);
+    await importAtRest(page, WAIT);
+    return started;
+  };
   await page.route("**" + IMPORTS + "/latest", async (route) => {
     const response = await (asked ??= route.fetch());
-    await (staged ??= startedByAnother(page).then(() => importAtRest(page, WAIT)));
+    await (staged ??= another().then(async (earlier) => [earlier, await another()]));
     await route.fulfill({ response });
   });
 
-  await expect(openAfterTheImport(page, WAIT)).rejects.toThrow(/since the installation was found at rest it records other imports than none, and this page started none/);
+  const refusal: Error | null = await openAfterTheImport(page, WAIT).then(
+    () => null,
+    (error: Error) => error,
+  );
+  const said = stripVTControlCharacters(refusal?.message ?? "the step did not fail");
+  expect(said).toMatch(/since the installation was found at rest it records other imports than none, and this page started none/);
   expect(staged).not.toBeNull();
-  const other = await staged!;
-  expect(other?.job_id).not.toBe(latest!.job_id);
+  const [earlier, later] = await staged!;
+  expect(new Set([latest!.job_id, earlier.job_id, later.job_id]).size).toBe(3);
+  // What the refusal says of the installation is read from its record of imports: the latest
+  // import is the later of the two, and it does not name the earlier one.
+  expect((await latestImport(page))?.job_id).toBe(later.job_id);
+  expect(said, "the refusal does not name the import that only the record of imports holds").toContain(earlier.job_id);
   await expect(page.getByTestId("import-job").locator(".chip-version")).toHaveText(latest!.job_id);
   await expect(page.getByTestId("import-status")).toHaveText("erledigt");
 });

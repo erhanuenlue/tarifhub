@@ -21,7 +21,7 @@ const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.js
 // model call, whose verification is the service's own check (tools/commentary_rag/
 // test_answer_check.py builds this file with product_evidence.verify and fails when it differs).
 const DATES = JSON.parse(readFileSync(new URL("./fixtures/analyst-dates.json", import.meta.url), "utf8"));
-const state = { imports: 0, polls: 0, made: [] };
+const state = { imports: 0, polls: 0, made: [], at: 0 };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
 // comparison is listed as built by an earlier one (current: false); every later job changes nothing.
@@ -42,8 +42,12 @@ const running = () => state.imports > 0 && state.polls < 2;
 // of two recorded jobs: each answer takes its steps and counts from one of them and its ID and
 // times from the job it is of.
 const time = (at) => at.toISOString().replace("Z", "000+00:00"); // as the API writes a time
+// The mock's clock never goes back, although the machine's may. So an import started later is
+// never older than one started before it, and listing the one started last first is the order
+// of the store (created_at DESC, job_id DESC: between equal times the counter in the ID decides).
+const now = () => new Date((state.at = Math.max(state.at, Date.now())));
 function accept() {
-  const at = new Date();
+  const at = now();
   state.imports += 1;
   state.polls = 0;
   const job_id = "imp-" + at.toISOString().replace(/[-:]|\.\d+/g, "") + "-" + String(state.imports).padStart(8, "0");
@@ -57,6 +61,13 @@ const jobAt = (n, kind) => {
   return { ...IMPORT.job_done, job_id, created_at, finished_at, report };
 };
 const job = (kind) => jobAt(state.imports, kind);
+// A comparison names the import that stored it, as in the real store (analyst_store.
+// save_comparison, which also writes the time of that moment). Here its time is that import's
+// creation time. The first import builds the first comparison and the second the new one. Every
+// later import finds the new one stored and builds none, so it stays the second import's.
+const built = (comparison, n) => ({ ...comparison, job_id: state.made[n - 1].job_id, created_at: state.made[n - 1].created_at });
+const FIRST = () => built(IMPORT.view.comparison, 1);
+const NEW = () => built(NEW_VIEW.comparison, 2);
 
 // Sources whose local bytes no longer match the manifest: a made-up hash, and the January list
 // PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
@@ -117,20 +128,21 @@ createServer((req, res) => {
   if (parts[0] === "imports" && parts[1] === "latest") {
     if (!state.imports) return problem(res, 404, "Kein Import", "no import has been started");
     state.polls += 1;
-    if (state.polls === 2) state.made[state.imports - 1].finished_at = time(new Date());
+    if (state.polls === 2) state.made[state.imports - 1].finished_at = time(now());
     return send(res, 200, job(state.polls > 1 ? "done" : "running"));
   }
   if (parts[0] === "comparisons") {
     if (parts.length === 1) {
       if (!state.imports) return send(res, 200, []);
-      if (!rebuilt()) return send(res, 200, [IMPORT.view.comparison]);
-      return send(res, 200, [NEW_VIEW.comparison, { ...IMPORT.view.comparison, current: false }]);
+      if (!rebuilt()) return send(res, 200, [FIRST()]);
+      return send(res, 200, [NEW(), { ...FIRST(), current: false }]);
     }
     const isNew = rebuilt() && parts[1] === NEW_KEY;
-    if (parts[1] !== KEY && !isNew) return problem(res, 404, "Vergleich unbekannt", parts[1]);
+    // no import, no comparison: what the list does not hold is not known by its key either
+    if (!state.imports || (parts[1] !== KEY && !isNew)) return problem(res, 404, "Vergleich unbekannt", parts[1]);
     if (parts.length === 2) {
-      if (isNew) return send(res, 200, NEW_VIEW);
-      return send(res, 200, rebuilt() ? { ...IMPORT.view, comparison: { ...IMPORT.view.comparison, current: false } } : IMPORT.view);
+      if (isNew) return send(res, 200, { ...NEW_VIEW, comparison: NEW() });
+      return send(res, 200, { ...IMPORT.view, comparison: rebuilt() ? { ...FIRST(), current: false } : FIRST() });
     }
     const found = IMPORT.positions[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {
