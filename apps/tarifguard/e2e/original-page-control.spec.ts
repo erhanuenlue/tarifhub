@@ -512,6 +512,9 @@ test("a PNG is read whole or not at all: one that says how its pixels are to be 
   refused(Buffer.concat([paper.subarray(0, paper.length - 12), chunk("IEND", Buffer.from([0]))]), "whose end holds bytes");
   // the pixel density: nine bytes, in pixels a metre or in no unit, once, before the pixels
   expect(difference(withPart(paper, "pHYs", [...density.slice(0, 8), 0]), paper).pixels, "in no unit, which PNG has too").toBe(0);
+  // Two densities that differ name pixels that are not square: a viewer that follows them shows
+  // the row in other proportions than its samples have, which no comparison of samples sees.
+  for (const unit of [0, 1]) refused(withPart(paper, "pHYs", [...density.slice(0, 4), 0, 0, 0x21, 0xd4, unit]), "whose pixels are not square");
   refused(withPart(paper, "pHYs", [0]), "whose pixel density is not written as PNG writes it");
   refused(withPart(paper, "pHYs", [...density, 0]), "whose pixel density is not written as PNG writes it");
   refused(withPart(paper, "pHYs", [...density.slice(0, 8), 2]), "whose pixel density is not written as PNG writes it");

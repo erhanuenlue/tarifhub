@@ -21,7 +21,9 @@ also show two different rows. Both are read whole or not at all: a PNG that says
 how they are to be shown (a transparent colour, a gamma, a colour profile, further frames), or that
 is damaged, is refused, because a viewer would follow what the comparison would not read. So is one
 that holds a part PNG does not have that way: a picture of no size, a pixel density that is
-misplaced, repeated or miswritten, an end that holds bytes, or bytes after its packed pixels. The
+misplaced, repeated or miswritten, an end that holds bytes, or bytes after its packed pixels. A
+pixel density is accepted only where it is the same in both directions: two that differ name
+pixels that are not square, which a viewer would show in other proportions. The
 record and the files are protected by the review of this repository, not by the check: it catches a
 record that is inconsistent, not one that is wrong throughout.
 

@@ -6,20 +6,34 @@ name, and its build context admits each by name (Dockerfile.dockerignore), so a 
 pinned without both lines is missing from the image, and so is one copied to another folder than
 the lock reads or one excluded again by a later rule of the context.
 
-This check reads the two files alone, and no image is built. It does not read a Dockerfile as
-Docker does: it reads the forms the committed Dockerfile and its ignore file are written in, and
-refuses every other form with a message that names it. Those forms are: printable ASCII and line
-feeds, no line ending in a blank; an instruction that begins its line with one of the keywords
-the committed file uses, in capitals, and goes on over indented lines after a blank and a
-backslash; a stage that begins ``FROM image@sha256:digest AS name``; a COPY without a flag, of
-plain paths of the build context to an absolute destination, either files into a folder written
-with a slash at its end or one folder to a destination without one; no two COPY that write to
-one place or one beneath the other; one CMD, the JSON list ``uvicorn analyst_api:app --app-dir
-folder --host address --port number``; and a rule of the build context that is a plain path,
-with ``*`` in its last name only, or ``**/`` before one name. A Dockerfile or an ignore file
-that needs another form fails this check, on purpose, until the form is added here with a test
-of its own. The same holds for the checkout the build copies from: a path of it that is a link,
-or lies beneath one, is refused, since this check would read what the link points to.
+This check reads the two files and looks up some paths in the checkout (below); no image is
+built. It does not read a Dockerfile as Docker does: it reads the forms the committed Dockerfile
+and its ignore file are written in, and refuses every other form with a message that names it (in
+the last stage alone where a form is of COPY, WORKDIR or CMD: below). Those forms are: printable
+ASCII and line feeds, no line ending in a blank; an instruction that begins its line with one of
+the keywords the committed file uses, in capitals, and goes on over indented lines after a blank
+and a backslash; a stage that begins ``FROM image@sha256:digest AS name``; a COPY without a flag,
+of plain paths of the build context to an absolute destination, either files into a folder
+written with a slash at its end or one folder to a destination without one; no two COPY that
+write to one place or one beneath the other; one CMD, the JSON list ``uvicorn analyst_api:app
+--app-dir folder --host address --port number``; and a rule of the build context that is a plain
+path, with ``*`` in its last name only, or ``**/`` before one name. A Dockerfile or an ignore
+file that needs another form fails this check, on purpose, until the form is added here with a
+test of its own.
+
+The forms of COPY, WORKDIR and CMD are held to in the last stage alone, the one a build without
+a target makes. Of a stage before it nothing is in the image. Such a stage is read for how it
+begins (FROM) and for the form of its lines (their characters, the keyword that begins an
+instruction, how an instruction goes on over lines). What its instructions say is not read, so
+a COPY with a flag there is not refused.
+
+Of the checkout the build copies from, the paths this check needs are looked up and no others:
+the sources of the last stage's COPY, the lock's module and the pinned manifests. Each is looked
+up by the names the checkout's folders list, since a checkout that does not tell capitals from
+small letters opens a file under another spelling than its own. A manifest and the module count
+only where they are files. One of these paths that is a link, or lies beneath one, is refused,
+since this check would read what the link points to. What else a copied folder holds is not
+looked at, a link among it included.
 
 The forms that are read are read as Docker's reference states them: a file copied to a
 destination that ends in a slash lands in that folder under its own name, of a folder the
@@ -37,6 +51,7 @@ image checks itself at build time (the Dockerfile's ``holdout.lock()`` step).
 from __future__ import annotations
 
 import json
+import os
 import posixpath
 import re
 import sys
@@ -70,12 +85,17 @@ def _read(path: Path) -> str:
     return path.read_bytes().decode("latin-1")
 
 
-def _in_checkout(path: str) -> Path:
-    """``path`` in the checkout the build copies from. Refused where it is a link or lies
+def _in_checkout(path: str) -> Path | None:
+    """``path`` in the checkout the build copies from, by the names its folders list; None
+    where a folder lists no such name. Whether the path can be opened is not asked: a checkout
+    that does not tell capitals from small letters opens ``B.json`` for ``b.json``, and a path
+    counts here only under the name its folder lists. Refused where the path is a link or lies
     beneath one: this check would read what the link points to, and what a COPY writes for a
     link is not read here."""
     at = holdout.REPO
     for name in path.split("/"):
+        if not at.is_dir() or name not in os.listdir(at):
+            return None
         at = at / name
         assert not at.is_symlink(), (
             f"{at.relative_to(holdout.REPO).as_posix()} is a link in the checkout, which this "
@@ -85,11 +105,13 @@ def _in_checkout(path: str) -> Path:
 
 
 def _is_folder(source: str) -> bool:
-    return _in_checkout(source).is_dir()
+    at = _in_checkout(source)
+    return at is not None and at.is_dir()
 
 
-def _exists(path: str) -> bool:
-    return _in_checkout(path).exists()
+def _is_file(path: str) -> bool:
+    at = _in_checkout(path)
+    return at is not None and at.is_file()
 
 
 def _beneath(place: str, folder: str) -> str | None:
@@ -177,8 +199,9 @@ def _instructions(dockerfile: str) -> list[tuple[str, str]]:
 def _last_stage(dockerfile: str) -> list[tuple[str, str]]:
     """The instructions of the last stage. A stage begins as the committed file's two do, with
     an image pinned by its digest and a name: ``FROM image@sha256:digest AS name``. So no stage
-    is built on another one, and since a COPY with a flag is refused none copies from another:
-    nothing an earlier stage copies is in the image."""
+    is built on another one, and the last stage copies from none, since a COPY with a flag is
+    refused in it (``copies``): nothing an earlier stage copies is in the image. What an earlier
+    stage's instructions say is not read."""
     stage: list[tuple[str, str]] | None = None
     for keyword, rest in _instructions(dockerfile):
         if keyword == "FROM":
@@ -283,39 +306,46 @@ def imported_from(dockerfile: str) -> str:
 
 
 def held_at(
-    copied: list[tuple[str, str, bool]], place: str, dockerignore: str = "", exists=_exists
+    copied: list[tuple[str, str, bool]], place: str, dockerignore: str = "", is_file=_is_file
 ) -> str | None:
     """The path of the build context whose bytes a COPY writes to ``place``: a file by its
-    destination, a folder by what the build context holds of it at that place (what the checkout
-    holds, ``exists``, and the context's rules admit). No place is written twice (``copies``), so
-    one COPY at most answers. None where none writes, and where the build context excludes what
-    is copied."""
+    destination, a folder by the path beneath it that lands at that place. No place is written
+    twice (``copies``), so one COPY at most answers. None where none writes, where the checkout
+    does not hold that path as a file (``is_file``: a name it lacks is no file, and neither is a
+    folder of that name), and where the build context excludes it."""
     for source, target, folder in copied:
         member = source if place == target and not folder else None
         if folder and (inside := _beneath(place, target)) is not None:
             member = posixpath.join(source, inside)
-            member = member if exists(member) else None
         if member is not None:
-            return member if in_context(dockerignore, member) else None
+            return member if is_file(member) and in_context(dockerignore, member) else None
     return None
 
 
 def misplaced(
-    dockerfile: str, pinned: list[str], dockerignore: str = "", is_folder=_is_folder, exists=_exists
+    dockerfile: str,
+    pinned: list[str],
+    dockerignore: str = "",
+    is_folder=_is_folder,
+    is_file=_is_file,
 ) -> list[str]:
     """The pinned manifests the image does not hold where its lock reads them. The image imports
     the lock from the folder its command names (``--app-dir``), and ``holdout.REPO`` is two
     folders above that module, so that one place names the root: under it every pinned manifest
     must be the manifest of that name. A further copy of a manifest to another place does not
-    count."""
+    count. A folder with only the root above it names no such root, and is refused."""
     copied = copies(dockerfile, is_folder)
     folder = imported_from(dockerfile)
 
     def held(place: str) -> str | None:
-        return held_at(copied, place, dockerignore, exists)
+        return held_at(copied, place, dockerignore, is_file)
 
     module = posixpath.join(folder, posixpath.basename(LOCK))
     assert held(module) == LOCK, f"the image does not hold the lock's module at {module}"
+    assert folder.count("/") > 1, (
+        f"--app-dir {folder}: the lock reads under the folder two above the one it is imported "
+        "from (HERE.parents[1]), and this one has only the root above it"
+    )
     root = posixpath.dirname(posixpath.dirname(folder))
     return [name for name in pinned if held(posixpath.join(root, name)) != name]
 
@@ -382,7 +412,37 @@ def _refused(reason: str, check, *given) -> None:
         check(*given)
 
 
-def test_every_manifest_the_lock_pins_is_in_the_image_where_the_lock_reads_it():
+def _checkout(folder: Path) -> Path:
+    """A checkout of synthetic files and folders that holds what the stand-in images copy: the
+    lock's module, three manifests, a folder ``other`` with a file of the module's name and one
+    of a manifest's, and two folders of another service."""
+    for name in ("tools/commentary_rag", "data/manifests", "other"):
+        (folder / name).mkdir(parents=True)
+    for name in ("services/ingestion/src", "services/ingestion/tests"):
+        (folder / name).mkdir(parents=True)
+    for name in (LOCK, "other/holdout.py"):
+        (folder / name).write_text("")
+    for name in ("data/manifests/a.json", "data/manifests/b.json", "data/manifests/c.json"):
+        (folder / name).write_text("{}")
+    (folder / "other/c.json").write_text("{}")
+    return folder
+
+
+@pytest.fixture(autouse=True)
+def checkout(tmp_path, monkeypatch):
+    """The checkout a test's image copies from: synthetic files made for that test, so that a
+    stand-in manifest is a file that is there. The two tests of the committed files read the
+    repository itself instead (``committed``)."""
+    monkeypatch.setattr(holdout, "REPO", _checkout(tmp_path / "checkout"))
+
+
+@pytest.fixture
+def committed(monkeypatch):
+    """The repository itself as the checkout, for the tests of the committed files."""
+    monkeypatch.setattr(holdout, "REPO", DEPLOY.parents[1])
+
+
+def test_every_manifest_the_lock_pins_is_in_the_image_where_the_lock_reads_it(committed):
     pinned = sorted(str(name) for name in holdout.DOCUMENTS)
     assert pinned, "the lock pins no manifest"
     assert missing_from(DEPLOY, pinned) == [], (
@@ -394,7 +454,7 @@ def test_every_manifest_the_lock_pins_is_in_the_image_where_the_lock_reads_it():
     assert ("tools/commentary_rag", "/app/tools/commentary_rag", True) in copies(dockerfile)
 
 
-def test_a_manifest_taken_out_of_the_committed_files_is_found():
+def test_a_manifest_taken_out_of_the_committed_files_is_found(committed):
     pinned = sorted(str(name) for name in holdout.DOCUMENTS)
     dockerfile = _read(DEPLOY / "Dockerfile")
     context = _read(DEPLOY / "Dockerfile.dockerignore")
@@ -461,6 +521,42 @@ def test_a_pinned_manifest_the_image_lacks_is_found():
     assert misplaced(later, PINNED) == ["data/manifests/b.json"]
 
 
+def test_a_manifest_the_checkout_does_not_hold_as_a_file_is_found():
+    b = "data/manifests/b.json"
+    with_its_folder = STAND_IN.replace(MANIFESTS, "COPY data /app/data")
+    assert misplaced(STAND_IN, PINNED) == [] and misplaced(with_its_folder, PINNED) == []
+    # the checkout has no such file: copied by its name, and with the folder around it
+    (holdout.REPO / b).unlink()
+    assert misplaced(STAND_IN, PINNED) == [b]
+    assert misplaced(with_its_folder, PINNED) == [b]
+    # a folder of the manifest's name is copied with the folder around it, and is no manifest
+    (holdout.REPO / b).mkdir()
+    assert misplaced(with_its_folder, PINNED) == [b]
+    # the same holds for the lock's module
+    (holdout.REPO / LOCK).unlink()
+    (holdout.REPO / LOCK).mkdir()
+    _refused("the image does not hold the lock's module", misplaced, with_its_folder, PINNED)
+
+
+def test_a_path_is_looked_up_under_the_spelling_the_checkout_lists():
+    repo, b = holdout.REPO, "data/manifests/b.json"
+    with_its_folder = STAND_IN.replace(MANIFESTS, "COPY data /app/data")
+    # A checkout that does not tell capitals from small letters opens B.json when it is asked
+    # for b.json. The check goes by the names the checkout lists, and b.json is not among them.
+    (repo / b).rename(repo / "data/manifests/B.json")
+    assert misplaced(with_its_folder, PINNED) == [b]
+    assert misplaced(STAND_IN, PINNED) == [b]
+    (repo / "data/manifests/B.json").rename(repo / b)
+    assert misplaced(with_its_folder, PINNED) == []
+    # the lock's module under another spelling is not the module
+    (repo / LOCK).rename(repo / "tools/commentary_rag/Holdout.py")
+    _refused("the image does not hold the lock's module", misplaced, STAND_IN, PINNED)
+    (repo / "tools/commentary_rag/Holdout.py").rename(repo / LOCK)
+    # nor is a folder above a manifest that folder
+    (repo / "data").rename(repo / "Data")
+    assert misplaced(STAND_IN, PINNED) == PINNED
+
+
 def test_a_manifest_the_build_context_does_not_admit_is_found():
     rules = "*\n!tools/commentary_rag/*.py\n!data/manifests/a.json\n"
     b = "data/manifests/b.json"
@@ -525,6 +621,15 @@ def test_the_root_the_lock_reads_under_is_two_folders_above_the_folder_the_comma
     assert misplaced(moved, PINNED) == []
     # under /app the lock of this image does not read
     assert misplaced(moved.replace("/srv/pilot/data/", "/app/data/"), PINNED) == PINNED
+    # With two folders above the command's folder the root may be the image's own. With one,
+    # holdout.py has no root to read under (HERE.parents[1]) and fails as it is imported.
+    at_the_top = moved.replace("/srv/pilot/tools/commentary_rag", "/srv/pilot")
+    at_the_top = at_the_top.replace("/srv/pilot/data/", "/data/")
+    assert imported_from(at_the_top) == "/srv/pilot"
+    assert misplaced(at_the_top, PINNED) == []
+    shallow = at_the_top.replace("/srv/pilot", "/pilot")
+    assert imported_from(shallow) == "/pilot"
+    _refused("has only the root above it", misplaced, shallow, PINNED)
 
 
 def test_the_command_is_read_in_the_committed_form_alone():
@@ -621,16 +726,6 @@ def test_the_two_files_are_read_as_their_bytes_are(tmp_path):
     _refused(f"the build context's rules: {blank}", missing_from, trailing, PINNED)
 
 
-def _checkout(folder: Path) -> Path:
-    """A checkout of plain files and folders that holds what the stand-in image copies."""
-    (folder / "tools/commentary_rag").mkdir(parents=True)
-    (folder / "tools/commentary_rag/holdout.py").write_text("")
-    (folder / "data/manifests").mkdir(parents=True)
-    for name in ("a.json", "b.json"):
-        (folder / "data/manifests" / name).write_text("{}")
-    return folder
-
-
 def test_a_link_in_the_checkout_is_refused(tmp_path, monkeypatch):
     link = "is a link in the checkout, which this check does not read"
     monkeypatch.setattr(holdout, "REPO", _checkout(tmp_path / "plain"))
@@ -661,6 +756,12 @@ def test_a_link_in_the_checkout_is_refused(tmp_path, monkeypatch):
     (linked / "data").symlink_to(tmp_path / "data", target_is_directory=True)
     monkeypatch.setattr(holdout, "REPO", linked)
     _refused(f"data {link}", misplaced, STAND_IN, PINNED)
+    # Only the paths this check looks up are looked at: a link among the other files of a
+    # copied folder is not, although the build copies it.
+    linked = _checkout(tmp_path / "another file")
+    (linked / "tools/commentary_rag/helper.py").symlink_to(tmp_path / "elsewhere.py")
+    monkeypatch.setattr(holdout, "REPO", linked)
+    assert misplaced(STAND_IN, PINNED) == []
 
 
 def test_a_copy_with_a_flag_is_refused_whatever_the_flag():
@@ -690,6 +791,10 @@ def test_a_copy_with_a_flag_is_refused_whatever_the_flag():
         with_flag = STAND_IN.replace("COPY data", f"COPY {flagged} data")
         assert with_flag != STAND_IN
         _refused(flag, misplaced, with_flag, PINNED)
+    # In the last stage alone: of a stage before it nothing is in the image, and what its
+    # instructions say is not read, a COPY with a flag included.
+    before_it = BASE.replace("AS runtime", "AS build") + "COPY --link anything /tmp/\n"
+    assert misplaced(before_it + STAND_IN, PINNED) == []
     # after the first source, and in the place of the destination
     _refused(flag, misplaced, STAND_IN.replace("a.json data", "a.json --link data"), PINNED)
     _refused(flag, misplaced, image("COPY data/manifests/a.json --link"), PINNED)

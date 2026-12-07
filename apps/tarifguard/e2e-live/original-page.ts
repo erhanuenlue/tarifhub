@@ -515,11 +515,13 @@ function crc32(bytes: Buffer): number {
  * read whole or not at all. A file may say beside its pixels how they are to be shown: which
  * colour is transparent (tRNS), which gamma or colour profile applies (gAMA, iCCP, sRGB). A
  * viewer follows that and this reading would not, so the two would see two pictures in one file.
- * Every part but the header, the pixels, the pixel density (pHYs, which pdftoppm writes and which
- * changes no pixel) and the end is therefore refused, and so is a file that is damaged, breaks
- * off or goes on after its end. A part that is read is read only as PNG has it: a picture of at
- * least one pixel, the pixel density once, of nine bytes, in one of PNG's two units and before
- * the pixels, an end that holds nothing, and packed pixels that end where their parts end.
+ * Every part but the header, the pixels, the pixel density (pHYs, which pdftoppm writes) and the
+ * end is therefore refused, and so is a file that is damaged, breaks off or goes on after its
+ * end. A part that is read is read only as PNG has it: a picture of at least one pixel, the pixel
+ * density once, of nine bytes, in one of PNG's two units and before the pixels, an end that holds
+ * nothing, and packed pixels that end where their parts end. The pixel density is read only where
+ * it is one density for both directions, which changes no pixel and no proportion: two that
+ * differ name pixels that are not square, and a viewer that follows them shows another picture.
  */
 export function decodePng(png: Buffer): Picture {
   const refuse = (why: string): never => {
@@ -553,6 +555,7 @@ export function decodePng(png: Buffer): Picture {
       if (packed.length) refuse("that states its pixel density after its pixels");
       if (parts.includes("pHYs")) refuse("that states its pixel density twice");
       if (length !== 9 || body[8] > 1) refuse("whose pixel density is not written as PNG writes it");
+      if (body.readUInt32BE(0) !== body.readUInt32BE(4)) refuse("whose pixels are not square");
     } else if (type === "IEND") {
       if (length) refuse("whose end holds bytes");
     } else {

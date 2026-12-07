@@ -22,27 +22,35 @@ const IMPORTS = "/api/analyst/imports";
 const LATEST = IMPORTS + "/latest";
 const BESIDE = "another import ran beside this journey, so which comparison the page must show cannot be told";
 
-/** An answer that is an import job, as the API gives one. */
+/** The states an import job has on the API (analyst_api.ImportJob). In every one but «running» the import is at rest. */
+const STATES = /^(running|done|partial|failed|interrupted)$/;
+
+/** An answer that is an import job, as the API gives one: an ID that is not empty, in one of the API's states. */
 function asJob(body: unknown, asked: string): ImportJob {
-  expect(body, `${asked} was not answered with an import job`).toMatchObject({ job_id: expect.any(String), status: expect.any(String) });
+  expect(body, `${asked} was not answered with an import job`).toMatchObject({ job_id: expect.stringMatching(/./), status: expect.stringMatching(STATES) });
   return body as ImportJob;
 }
 
 /**
- * The import job the installation reports last; null where none ran (a fresh installation, which
- * answers 404 «Kein Import»). Every other answer is a request that failed. It says nothing of
- * imports, and is taken neither for an import at rest nor for an installation without one.
+ * What an answer to the question for the latest import says: the job the installation reports
+ * last, or null where none ran (a fresh installation, which answers 404 «Kein Import»). Every
+ * other answer is a request that failed. It says nothing of imports, and is taken neither for an
+ * import at rest nor for an installation without one.
  */
+function latestOf(status: number, body: unknown, asked: string): ImportJob | null {
+  if (status === 404 && (body as { title?: unknown } | null)?.title === "Kein Import") return null;
+  expect(status, `the installation did not say which import is its latest: ${asked} answered ${status}`).toBe(200);
+  return asJob(body, asked);
+}
+
+/** The import job the installation reports last; null where none ran. */
 export async function latestImport(page: Page): Promise<ImportJob | null> {
   const response = await page.request.get(LATEST);
-  const body = await response.json().catch(() => null);
-  if (response.status() === 404 && body?.title === "Kein Import") return null;
-  expect(response.status(), `the installation did not say which import is its latest: GET ${LATEST} answered ${response.status()}`).toBe(200);
-  return asJob(body, `GET ${LATEST}`);
+  return latestOf(response.status(), await response.json().catch(() => null), `GET ${LATEST}`);
 }
 
 /** Every import the installation records, newest first. */
-async function recordedImports(page: Page): Promise<ImportJob[]> {
+export async function recordedImports(page: Page): Promise<ImportJob[]> {
   const response = await page.request.get(IMPORTS);
   expect(response.status(), `the installation did not list its imports: GET ${IMPORTS} answered ${response.status()}`).toBe(200);
   const jobs: unknown = await response.json();
@@ -63,14 +71,18 @@ export async function importAtRest(page: Page, timeout: number): Promise<ImportJ
 }
 
 /**
- * Opens the Change Analyst on an installation at rest. An import under way is waited for first,
- * so the page is never told of a running import it did not start.
+ * Opens the Change Analyst on an installation at rest. An import under way is waited for first.
+ * Another client can still start one after that and before the page asks: the page is then told
+ * of a running import it did not start, and this does not prevent that. It refuses it.
  *
  * The page asks for the latest import when its panel mounts, apart from everything else it
  * loads (ImportPanel). An answer that arrived after the page had started an import of its own
  * could name that import as over, and the page would take it for one it need not follow. So this
- * returns only when every such request the page has made is answered in full and, where an
- * import was at rest before the page opened, the page shows that one, at rest.
+ * returns only when every such request the page has made is answered in full, and each answer
+ * says what the installation said before the page opened: the same import in the same state, or
+ * «Kein Import» where it had none. An answer that failed says neither. The page shows no import
+ * after it, as it does where there is none, so the answer is read and not only the page. Where
+ * an import was at rest before the page opened, the page must also show that one, at rest.
  *
  * Returns the installation's latest import before the page opened; null where it had none.
  */
@@ -89,6 +101,8 @@ async function openAtRest(page: Page, timeout: number): Promise<ImportJob | null
     const response = await asked[n].response();
     expect(response, "the page's request for the latest import was not answered").not.toBeNull();
     expect(await response!.finished(), "the answer to the page's request for the latest import broke off").toBeNull();
+    const told = latestOf(response!.status(), await response!.json().catch(() => null), `the page's GET ${LATEST}`);
+    expect(told && [told.job_id, told.status], `${BESIDE}: as it opened, the page was told of another latest import than the installation had before`).toEqual(before && [before.job_id, before.status]);
   }
   page.off("request", note);
   const panel = page.getByTestId("import-job");
@@ -178,9 +192,11 @@ export async function importOnThePage(
 /**
  * A page for a test that starts no import, opened after the installation's latest import: the
  * installation is at rest before the page opens, the page shows that import at rest, and the
- * installation records none after it. Returns that import. Its comparison is among those the page
- * lists, since the page loaded its list when the import was over (``expectComparisonOf`` with
- * ``startedHere`` false opens it).
+ * installation records none after it. Returns that import, in whatever state it ended. Where it
+ * reports a comparison, that one is among those the page lists, since the page loaded its list
+ * when the import was over (``expectComparisonOf`` with ``startedHere`` false opens it). An
+ * import that failed or was interrupted need not report one, and ``expectComparisonOf`` fails
+ * for it.
  */
 export async function openAfterTheImport(page: Page, timeout: number): Promise<ImportJob> {
   const before = await openAtRest(page, timeout);

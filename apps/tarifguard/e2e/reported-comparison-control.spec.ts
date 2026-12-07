@@ -1,9 +1,9 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 
-import { expect, type Page, test } from "@playwright/test";
+import { type APIResponse, expect, type Page, test } from "@playwright/test";
 
-import { expectComparisonOf, importAtRest, type ImportJob, importOnThePage, latestImport, openAfterTheImport } from "../e2e-live/reported-comparison";
+import { expectComparisonOf, importAtRest, type ImportJob, importOnThePage, latestImport, openAfterTheImport, recordedImports } from "../e2e-live/reported-comparison";
 
 /**
  * Control of the live 4700.00 journey's import step and of how it finds the comparison an import
@@ -26,6 +26,8 @@ const EDITION = { data: { edition: "2026-07-01" } };
 const WAIT = 30_000; // the mocked import is over at the second ask
 const IMPORTS = "/api/analyst/imports";
 const BESIDE = /another import ran beside this journey, so which comparison the page must show cannot be told/;
+// The mocked Analyst API itself (tests/mock-analyst.mjs), for the one call the console does not forward.
+const MOCK = `http://127.0.0.1:${process.env.PLAYWRIGHT_MOCK_ANALYST_PORT ?? 8798}`;
 
 /** The same installation with one more comparison, stored later: listed first, as the store
  * orders them (newest first), with the content of ``like`` under its key. */
@@ -229,7 +231,7 @@ test("control: an import that another starts once the page's own is over, before
   expect(await importAtRest(page, WAIT)).toMatchObject({ job_id: other!.job_id, status: "done" });
 });
 
-test("control: an import that another starts while the page opens fails the journey's import step too, where the page starts none", async ({ page }) => {
+test("control: an import that another starts while the page opens fails the journey's import step too, before the journey starts one on a page that offers it", async ({ page }) => {
   await withTheEditionImported(page);
   // the installation is at rest when the journey asks, and another import starts as the page opens
   let staged: Promise<ImportJob> | null = null;
@@ -237,8 +239,15 @@ test("control: an import that another starts while the page opens fails the jour
     await (staged ??= startedByAnother(page));
     await route.continue();
   });
+  let posted = false;
+  page.on("request", (request) => {
+    if (isPost(request)) posted = true;
+  });
 
-  await expect(importOnThePage(page, { timeout: WAIT })).rejects.toThrow(BESIDE);
+  // the page offers the import once more, and the journey would click that
+  await expect(importOnThePage(page, { timeout: WAIT, button: "import-again" })).rejects.toThrow(BESIDE);
+  await expect(page.getByTestId("import-again")).toBeVisible();
+  expect(posted, "the journey started an import on a page that was told of another one").toBe(false);
   expect(staged).not.toBeNull();
   const other = await staged!;
   await expect(page.getByTestId("import-job").locator(".chip-version")).toHaveText(other.job_id);
@@ -273,6 +282,52 @@ test("control: a test that starts no import opens its page only when the install
   await expect(page.getByTestId("import-status")).toHaveText("erledigt", { timeout: WAIT });
 });
 
+test("control: an import that another starts and ends once such a page has its answer fails the test too: the page shows nothing of it, and the installation's record names it", async ({ page }) => {
+  await withTheEditionImported(page);
+  const latest = await importAtRest(page, WAIT);
+  // The page is answered with the installation's latest import as it was when the page asked.
+  // Before that answer reaches the page, another client's import has run to its end. So the
+  // page shows the import before it, at rest, and only the record of imports names the other.
+  let asked: Promise<APIResponse> | null = null;
+  let staged: Promise<ImportJob | null> | null = null;
+  await page.route("**" + IMPORTS + "/latest", async (route) => {
+    const response = await (asked ??= route.fetch());
+    await (staged ??= startedByAnother(page).then(() => importAtRest(page, WAIT)));
+    await route.fulfill({ response });
+  });
+
+  await expect(openAfterTheImport(page, WAIT)).rejects.toThrow(/since the installation was found at rest it records other imports than none, and this page started none/);
+  expect(staged).not.toBeNull();
+  const other = await staged!;
+  expect(other?.job_id).not.toBe(latest!.job_id);
+  await expect(page.getByTestId("import-job").locator(".chip-version")).toHaveText(latest!.job_id);
+  await expect(page.getByTestId("import-status")).toHaveText("erledigt");
+});
+
+test("control: the mocked installation records an import as the real one does: under one ID and one creation time from its start to its end, with a report of its own, newest first", async ({ page }) => {
+  await withTheEditionImported(page);
+  const before = await recordedImports(page);
+  const started = await startedByAnother(page);
+  const byTime = (jobs: ImportJob[]) => jobs.map((job) => Date.parse(String(job.created_at)));
+  const newestFirst = (jobs: ImportJob[]) => expect.soft(byTime(jobs), "not newest first, as the store orders them (created_at DESC)").toEqual([...byTime(jobs)].sort((a, b) => b - a));
+
+  const during = await recordedImports(page);
+  expect.soft(during[0]).toMatchObject({ job_id: started.job_id, created_at: started.created_at, status: "running", finished_at: null, report: null });
+  newestFirst(during);
+  expect.soft(during.slice(1), "an import changed the records of those before it").toEqual(before);
+
+  const ended = await importAtRest(page, WAIT);
+  const after = await recordedImports(page);
+  expect.soft(after[0], "the latest import and the first of the record are two records").toEqual(ended);
+  expect.soft(after[0], "the import ended under another ID or creation time than it began with").toMatchObject({ job_id: started.job_id, created_at: started.created_at, status: "done" });
+  expect.soft(after[0].report, "the report names another import than its own").toMatchObject({ job_id: started.job_id });
+  expect.soft(Date.parse(String(after[0].finished_at)), "the import ended before it began").toBeGreaterThanOrEqual(Date.parse(String(after[0].created_at)));
+  newestFirst(after);
+  expect.soft(after.slice(1)).toEqual(before);
+  expect.soft(new Set(after.map((job) => job.job_id)).size, "two imports under one ID").toBe(after.length);
+  for (const job of after) expect.soft(job.report, `the report of ${job.job_id} names another import`).toMatchObject({ job_id: job.job_id });
+});
+
 test("control: a status request that fails is neither an import at rest nor a fresh installation", async ({ browser }) => {
   // a console that answers the question for the latest import as this control says
   let answer: { status: number; body: unknown } = { status: 503, body: {} };
@@ -295,14 +350,49 @@ test("control: a status request that fails is neither an import at rest nor a fr
     // a success that names no job
     answer = { status: 200, body: { status: "ok" } };
     await expect(importAtRest(page, WAIT)).rejects.toThrow(/was not answered with an import job/);
-    // the two documented answers are read: no import yet, and a job
+    // nor a job without an ID, or in a state the API does not have: neither is an import at
+    // rest, and the record of imports is read by the same rule
+    const id = "imp-20261207T000000Z-00000000";
+    for (const body of [{ job_id: id, status: "unknown" }, { job_id: id, status: "" }, { job_id: id, status: "Done" }, { job_id: "", status: "done" }, { job_id: 7, status: "done" }]) {
+      answer = { status: 200, body };
+      await expect.soft(importAtRest(page, WAIT), `${JSON.stringify(body)} was taken for an import at rest`).rejects.toThrow(/was not answered with an import job/);
+      answer = { status: 200, body: [body] };
+      await expect.soft(recordedImports(page), `${JSON.stringify(body)} was read as a recorded import`).rejects.toThrow(/was not answered with an import job/);
+    }
+    // the documented answers are read: no import yet, and a job in each state the API has
+    // (analyst_api.ImportJob), of which every one but «running» is an import at rest
     answer = problem(404, "Kein Import");
     expect(await importAtRest(page, WAIT)).toBeNull();
-    answer = { status: 200, body: { job_id: "imp-20261207T000000Z-00000000", status: "done" } };
-    expect(await importAtRest(page, WAIT)).toEqual({ job_id: "imp-20261207T000000Z-00000000", status: "done" });
+    for (const status of ["done", "partial", "failed", "interrupted"]) {
+      answer = { status: 200, body: { job_id: id, status } };
+      expect(await importAtRest(page, WAIT)).toEqual({ job_id: id, status });
+      answer = { status: 200, body: [{ job_id: id, status }] };
+      expect(await recordedImports(page)).toEqual([{ job_id: id, status }]);
+    }
+    answer = { status: 200, body: { job_id: id, status: "running" } };
+    expect(await latestImport(page)).toEqual({ job_id: id, status: "running" });
   } finally {
     await context.close();
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
   }
+});
+
+test("control: a failed answer to what the page asks of imports as it opens is not an installation without an import", async ({ page }) => {
+  // an installation on which no import has run: the mock forgets its own
+  expect((await page.request.delete(MOCK + "/api/v1/imports")).status()).toBe(204);
+  expect(await latestImport(page)).toBeNull();
+  // The journey is told «Kein Import». What the page asks as it opens is answered with 502, as
+  // the console's proxy answers when the API does not, and the page shows no import, as it
+  // does where there is none. The API answers again once the page has started an import.
+  let started = false;
+  page.on("request", (request) => {
+    if (isPost(request)) started = true;
+  });
+  const unreachable = { type: "about:blank", title: "Analyst-Dienst nicht erreichbar", status: 502, detail: "as the console's proxy answers" };
+  await page.route("**" + IMPORTS + "/latest", (route) => (started ? route.continue() : route.fulfill({ status: 502, contentType: "application/problem+json", json: unreachable })));
+
+  await expect(importOnThePage(page, { timeout: WAIT })).rejects.toThrow(/the installation did not say which import is its latest: the page's GET \/api\/analyst\/imports\/latest answered 502/);
+  await expect(page.getByTestId("import-start"), "the page did not offer the import the journey would have started").toBeVisible();
+  expect(started, "the journey started an import on a page that had not been told which import is the latest").toBe(false);
 });
