@@ -23,7 +23,12 @@ and the question's other variants still to run fit the pot, each call is reserve
 before it is sent and settled after it, and a cell already booked is never sent again. A free
 local call is booked at 0, so every answer has its booking IDs.
 
-A run first refuses a question set whose bytes no longer match its freeze record. It writes to
+A run first refuses a question set whose bytes no longer match its freeze record. It then refuses
+a set that is not primary (``dev``, ``retrospective``) over a snapshot that holds a passage in a
+test family's section or on one of its pages (``NotDevelopmentSnapshot``): a question is ranked
+over its editions only, an edition can hold test and development families side by side, and
+showing a test family's text to a model before the test is an exposure (``split/README.md``,
+"Use of each role"). Such a set needs the development snapshot of ADR-031. It writes to
 ``out`` (which must be local, ``z4_questions.require_local``): ``records.jsonl`` (one publishable
 record per cell: run ID, variant, question and set hashes, family, outcome, supplied and cited
 passage keys, search records, extractor counts, calls with their booking IDs, tokens, cost and
@@ -176,7 +181,10 @@ class Extractor(Protocol):
 
 @dataclass(frozen=True)
 class Snapshot:
-    """The corpus snapshot: passage records by ID and a retriever over the same passages."""
+    """The corpus snapshot: passage records by ID and a retriever over the same passages.
+
+    Every text a model receives is a record's ``text``. A record's ``edition``, ``section`` and
+    ``page`` decide whether it belongs to a test family (``NotDevelopmentSnapshot``)."""
 
     passages: Mapping[str, Mapping]
     retriever: object  # rank(query, method=, editions=) as retrieval.Retriever
@@ -190,6 +198,11 @@ class Snapshot:
                 for pid, p in self.passages.items()
             )
         )
+
+
+class NotDevelopmentSnapshot(ValueError):
+    """A set that is not primary over a snapshot that holds a test family's passage: the run
+    is refused before anything is ranked, sent, booked or written."""
 
 
 class _End(Exception):
@@ -236,12 +249,16 @@ def run_matrix(  # noqa: PLR0913
     """Run the frozen questions under the variants, per question in the order A, B, C.
 
     Returns the cell records, the error catalogue and the code that stopped the matrix (None
-    when it ran to its end). ``families`` is for a synthetic world only (tests, dry run).
+    when it ran to its end). ``families`` is for a synthetic world only (tests, dry run). A
+    set that is not primary is refused over a snapshot that holds a test family's passage
+    (``NotDevelopmentSnapshot``).
     """
 
     frozen = zq.load_frozen(
         questions, freeze_record, families
     )  # a changed set: refused here
+    if frozen.tier != "primary":  # only the test itself may read a test family
+        _require_development(snapshot, zq.locked_parts(families), frozen.tier)
     settings = settings or Settings()
     variants = tuple(v for v in VARIANTS if v in variants)
     if not variants or any(r < 1 for r in repetitions):
@@ -403,6 +420,36 @@ def validate_records(raw, text: str) -> tuple[dict | None, str | None]:
         ):
             return None, "offsets"
     return data, None
+
+
+def _require_development(
+    snapshot: Snapshot, parts: Mapping[str, Mapping], tier: str
+) -> None:
+    """Refuse a snapshot that holds a passage of a test family (``split/README.md``, "Use of
+    each role"): every text a model receives comes from the snapshot's passage records."""
+
+    held = [p for p in snapshot.passages.values() if _locked(p, parts)]
+    if held:
+        editions = ", ".join(sorted({p["edition"] for p in held}))
+        raise NotDevelopmentSnapshot(
+            f"the snapshot holds {len(held)} passage(s) of test families (in {editions}): a "
+            f"{tier} set runs only over a development snapshot without them"
+        )
+
+
+def _locked(passage: Mapping, parts: Mapping[str, Mapping]) -> bool:
+    """Whether a passage lies in a test family's section of its edition (or below one: ``2``
+    covers ``2.5``) or on one of its pages, whatever section its record names: the rule of the
+    development snapshot (``passage_index._locked_part``)."""
+
+    part = parts.get(passage["edition"])
+    if part is None:
+        return False
+    section = passage["section"]
+    return passage["page"] in part["pages"] or (
+        section is not None
+        and any(section == s or section.startswith(f"{s}.") for s in part["sections"])
+    )
 
 
 def _calls(variant: str, settings: Settings) -> int:

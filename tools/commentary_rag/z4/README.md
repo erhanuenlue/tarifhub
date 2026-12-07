@@ -99,6 +99,15 @@ books=..., out=...)` runs per question, in the order A, B, C:
 - **Held equal** (tested): one generator object and model, one ranking per question, one corpus
   snapshot (SHA-256 in every record), one decoding, one set of limits (`Settings`, SHA-256 in
   every record).
+- **Snapshot rule** (tested, `test_z4_snapshot.py`, issue #88): a `dev` or `retrospective` set
+  is refused over a snapshot that holds a passage in a test family's section (or below it: `2`
+  covers `2.5`) or on one of its pages (`NotDevelopmentSnapshot`), before anything is ranked,
+  sent, booked or written. A question is ranked over its editions only, and each of the four
+  editions with a test family also holds other families, so the edition filter alone would show
+  a model test-family text. The parts come from the frozen split (`z4_questions.locked_parts`),
+  read as `passage_index.exclusions_from_split` reads them for the development snapshot of
+  ADR-031. A record is judged by its `edition`, `section` and `page`. Only a `primary` set, the
+  test itself, runs over the evaluation snapshot.
 - **Books** (`z4_books`): a cell (set, question, variant, repetition, generator model) is admitted
   only when its worst case (every call at the 80,000-token input cap) plus the question's other
   variants still to run fits the pot; each call is reserved at its ceiling before it is sent and
@@ -127,9 +136,13 @@ books=..., out=...)` runs per question, in the order A, B, C:
   "begruendung"}]}`, `art` one of tarif, neu, gestrichen, text, `beleg` and `begruendung` as
   `[start, end]` character offsets into the passage, positions and values only when they appear
   in the passage (`validate_records`). The seam takes a passage, not a sentence.
-- `Snapshot`: passage records by ID and a retriever over them, for the frozen evaluation index.
-  The product's corpus (the 2026 manifest) is not touched: nothing here lets a product run
-  retrieve a test-family passage.
+- `Snapshot`: passage records by ID and a retriever over them: the frozen evaluation index for
+  a `primary` set, a development snapshot without the test families' sections and pages for a
+  `dev` or `retrospective` set (the snapshot rule above). Every record carries `edition`,
+  `section` and `page`. The rule reads every record as a commentary passage: in a snapshot that
+  mixes document kinds, a passage of another document on a test family's page number of the
+  same edition is refused too (it fails closed). The product's corpus (the 2026 manifest) is
+  not touched: nothing here lets a product run retrieve a test-family passage.
 
 ## Z5: blind rating
 
