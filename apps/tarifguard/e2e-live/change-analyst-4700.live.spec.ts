@@ -5,7 +5,7 @@ import path from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { AMENDMENT_SHA256, expectAuthenticRow, expectSameAfterRepaints, followLocalOriginal, readDisplayedPage, saveCandidates } from "./original-page";
-import { expectComparisonOf, importAtRest, importOnThePage } from "./reported-comparison";
+import { expectComparisonOf, importOnThePage, openAfterTheImport } from "./reported-comparison";
 
 /**
  * The 4700.00 journey on a REAL installation (the standalone Compose stack: the real API, the real
@@ -169,15 +169,14 @@ test("4700.00 on a real installation: July 2026 imported, 21.6 → 16.6 TP, 16.6
 });
 
 test("control: 6107.35, where the import shows it, stays «zu prüfen» with the sentence of section 4.1", async ({ page }) => {
-  await page.goto("/change-analyst");
+  // a page opened after the import, on an installation at rest: an import under way is waited for first
+  const job = await openAfterTheImport(page, IMPORT_MS);
   await expect(page.getByTestId("edition-2026-07-01")).toContainText("importiert ·");
 
   // Is the position among those of the import's comparison? Asked of the API, not of the list on
   // the page: a position the comparison holds must have its row, and only one it does not hold
   // leaves this control without a subject (skipped, by name).
-  const job = await importAtRest(page, IMPORT_MS);
-  expect(job, "the installation reports no import: run the journey above first").not.toBeNull();
-  const key = await expectComparisonOf(page, job!, false); // a page opened after the import
+  const key = await expectComparisonOf(page, job, false);
   const stored = await (await page.request.get("/api/analyst/comparisons/" + key)).json();
   const codes = (stored.positions as { code: string }[]).map((p) => p.code);
   // the list is read as it is meant: it holds the journey's own position (else nothing is skipped)
@@ -232,12 +231,10 @@ test("control: 6107.35, where the import shows it, stays «zu prüfen» with the
 });
 
 test("4700.00 on a real installation: the row is the reference again after each repaint, a mark added and removed", async ({ page }) => {
-  // the way of the journey above to page 25, on a page opened after the import
-  await page.goto("/change-analyst");
+  // the way of the journey above to page 25, on a page opened after the import (at rest first)
+  const job = await openAfterTheImport(page, IMPORT_MS);
   await expect(page.getByTestId("edition-2026-07-01")).toContainText("importiert ·");
-  const job = await importAtRest(page, IMPORT_MS);
-  expect(job, "the installation reports no import: run the journey above first").not.toBeNull();
-  await expectComparisonOf(page, job!, false);
+  await expectComparisonOf(page, job, false);
   const comparison = page.getByTestId("comparison");
   await comparison.getByLabel("Position suchen").fill("4700.00");
   await comparison.getByTestId("row-4700.00").getByRole("button", { name: "Position 4700.00 öffnen" }).click();

@@ -18,14 +18,21 @@ import { type Browser, expect, type Locator, type Page } from "@playwright/test"
  *
  * A screenshot is of one moment. The row is taken as the browser paints it, with nothing stopped
  * or hidden for the picture, and it is read three times: with the marks, without them, with them
- * again. Where an animation is in effect, where the document changes meanwhile or where the third
- * picture is not the first, the page was not at rest, and nothing is accepted. What a page shows
- * at another time, no reading says.
+ * again. Where an animation is in effect before the first screenshot or after the last, where the
+ * document changes in between or where the third picture is not the first, the page was not at
+ * rest, and nothing is accepted. What a page shows at another time, no reading says, and between
+ * two screenshots the reading knows only what the document's changes and the next one tell it.
  *
  * Pixels are only the same on the same renderer, so the references carry the renderer they were
  * made with (browser build, the system and the processor the browser says it runs on, viewport,
  * device pixel ratio, the console's fonts). On any other the check refuses to compare and accepts
  * nothing.
+ *
+ * What the check is for: the console as committed and the installation as provisioned
+ * (tarifhub-4700), not a page written to deceive the test and not events between two screenshots.
+ * What follows from that for the reading (a stylesheet rule keyed on the reading's own, an
+ * animation that begins and ends between two screenshots, a change of the reading's own
+ * stylesheet) is stated as limits, with the reasons, in reference/README.md.
  */
 
 export const AMENDMENT_SHA256 = "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441";
@@ -42,7 +49,15 @@ const RECORD = "page-25-row-4700.json";
 const SHOTS = ["marks_shown", "marks_hidden"] as const;
 type Shot = (typeof SHOTS)[number];
 const TOLD: Record<Shot, string> = { marks_shown: "with the console's marks", marks_hidden: "without the console's marks" };
-const fileOf = (shot: Shot) => `page-25-row-4700-${shot.replace("_", "-")}.png`;
+/**
+ * The two reference screenshots (reference/), by the names this check gives them. A file is
+ * opened under these names alone, here and in the controls: the record must name the same two,
+ * and no name is taken from it.
+ */
+export const REFERENCE_FILES: Record<Shot, string> = {
+  marks_shown: "page-25-row-4700-marks-shown.png",
+  marks_hidden: "page-25-row-4700-marks-hidden.png",
+};
 // what hides the console's marks for the second screenshot, in a stylesheet of the reading's own
 const HIDE = '[data-testid="viewer-mark"] { visibility: hidden !important; }';
 // how long what moves on the page is given to come to rest before the row is read
@@ -177,8 +192,9 @@ const asPainted = (clip: Box) => ({ clip, animations: "allow" as const, caret: "
  *
  * Three screenshots of the row, one after the other: with the console's marks, with the marks
  * hidden, with the marks again. While they are taken the document is watched, and the page is
- * asked what it shows before the first and after the last. The reading says what was not at rest
- * (``unsettled``); whether that is acceptable is not decided here.
+ * asked what it shows, its animations included, before the first and after the last, not in
+ * between. The reading says what was not at rest (``unsettled``); whether that is acceptable is
+ * not decided here.
  */
 export async function readDisplayedPage(page: Page, viewer: Locator): Promise<RowReading> {
   await expect(viewer.getByTestId("viewer-image").locator("img")).toBeVisible();
@@ -212,7 +228,8 @@ export async function readDisplayedPage(page: Page, viewer: Locator): Promise<Ro
     observer.disconnect();
     const counted = new Map<string, number>();
     for (const record of seen) {
-      // the reading's own stylesheet, put in and taken out, is the one change that is its own
+      // A change that adds or removes nothing but the reading's own stylesheet is taken for the
+      // reading's own, wherever it happens and however often (a stated limit: reference/README.md)
       if (record.type === "childList" && [...record.addedNodes, ...record.removedNodes].every((node) => node === hide)) continue;
       const what = `the document changed (${record.type} of <${record.target.nodeName.toLowerCase()}>${record.attributeName ? ", " + record.attributeName : ""})`;
       counted.set(what, (counted.get(what) ?? 0) + 1);
@@ -289,12 +306,12 @@ export function differencesFromReference(reading: RowReading, folder = FOLDER): 
   return { marks_shown: difference(reading.marks_shown, shown), marks_hidden: difference(reading.marks_hidden, hidden) };
 }
 
-/** A reference screenshot, read only where it is the file its record names. */
+/** A reference screenshot, opened under this check's name for it and read only where it is the file its record names. */
 function referencePng(reference: Reference, shot: Shot, folder: string): Buffer {
-  const png = fs.readFileSync(path.join(folder, reference.images[shot].file));
+  const png = fs.readFileSync(path.join(folder, REFERENCE_FILES[shot]));
   expect(
     createHash("sha256").update(png).digest("hex"),
-    `the reference screenshot ${reference.images[shot].file} is not the file its record names`,
+    `the reference screenshot ${REFERENCE_FILES[shot]} is not the file its record names`,
   ).toBe(reference.images[shot].sha256);
   return png;
 }
@@ -392,7 +409,7 @@ function record(folder: string): Reference {
       two_hashes: hashes.every((hash) => /^[0-9a-f]{64}$/.test(hash)) && new Set(hashes).size === SHOTS.length,
     },
     `the record of the reference screenshots (${RECORD}) is not of this check: another original, another row, or other files than the two this check compares. Nothing is accepted on it`,
-  ).toEqual({ source_sha256: AMENDMENT_SHA256, row_css: ROW, screenshots: [...SHOTS].sort(), files: SHOTS.map(fileOf), two_hashes: true });
+  ).toEqual({ source_sha256: AMENDMENT_SHA256, row_css: ROW, screenshots: [...SHOTS].sort(), files: SHOTS.map((shot) => REFERENCE_FILES[shot]), two_hashes: true });
   return read;
 }
 
@@ -409,7 +426,7 @@ export function saveCandidates(reading: RowReading, folder: string): void {
   const write = (name: string, content: Buffer | string) => fs.writeFileSync(path.join(folder, name), content, { flag: "wx" });
   const images = Object.fromEntries(
     SHOTS.map((shot) => {
-      const file = fileOf(shot);
+      const file = REFERENCE_FILES[shot];
       write(file, reading[shot]);
       return [shot, { file, sha256: createHash("sha256").update(reading[shot]).digest("hex") }];
     }),
@@ -500,7 +517,9 @@ function crc32(bytes: Buffer): number {
  * viewer follows that and this reading would not, so the two would see two pictures in one file.
  * Every part but the header, the pixels, the pixel density (pHYs, which pdftoppm writes and which
  * changes no pixel) and the end is therefore refused, and so is a file that is damaged, breaks
- * off or goes on after its end.
+ * off or goes on after its end. A part that is read is read only as PNG has it: a picture of at
+ * least one pixel, the pixel density once, of nine bytes, in one of PNG's two units and before
+ * the pixels, an end that holds nothing, and packed pixels that end where their parts end.
  */
 export function decodePng(png: Buffer): Picture {
   const refuse = (why: string): never => {
@@ -523,20 +542,30 @@ export function decodePng(png: Buffer): Picture {
     if (type === "IHDR") {
       if (length !== 13) refuse("with a header of another length");
       [width, height] = [body.readUInt32BE(0), body.readUInt32BE(4)];
+      if (!width || !height) refuse("of no size");
       const [depth, kind, packing, filtering, interlaced] = [body[8], body[9], body[10], body[11], body[12]];
       if (depth !== 8 || (kind !== 2 && kind !== 6) || packing || filtering || interlaced) refuse("of another kind than 8-bit RGB or RGBA");
       channels = kind === 6 ? 4 : 3;
     } else if (type === "IDAT") {
-      if (packed.length && parts[parts.length - 1] !== "IDAT") refuse("whose pixels are in parts that do not follow one another");
       packed.push(body);
-    } else if (type !== "IEND" && type !== "pHYs") {
+    } else if (type === "pHYs") {
+      // so the parts of the pixels follow one another: nothing else may stand after the first
+      if (packed.length) refuse("that states its pixel density after its pixels");
+      if (parts.includes("pHYs")) refuse("that states its pixel density twice");
+      if (length !== 9 || body[8] > 1) refuse("whose pixel density is not written as PNG writes it");
+    } else if (type === "IEND") {
+      if (length) refuse("whose end holds bytes");
+    } else {
       refuse(`with a part that is not read (${type}): it may say how the pixels are to be shown`);
     }
     parts.push(type);
     at += 12 + length;
   }
   if (parts[parts.length - 1] !== "IEND") refuse("without its end");
-  const raw = zlib.inflateSync(Buffer.concat(packed));
+  // unpacking stops where the packed stream ends, and says how many bytes it took: all of them
+  const stream = Buffer.concat(packed);
+  const { buffer: raw, engine } = zlib.inflateSync(stream, { info: true }) as unknown as { buffer: Buffer; engine: { bytesWritten: number } };
+  if (engine.bytesWritten !== stream.length) refuse("with bytes after its packed pixels");
   const stride = width * channels;
   if (!channels || raw.length !== height * (stride + 1)) refuse("whose pixels are not all there");
   const data = Buffer.alloc(width * height * 4, 255);

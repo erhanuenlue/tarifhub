@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Page, type Request } from "@playwright/test";
 
 /**
  * Which import the 4700.00 journey is of, and which comparison the page has to show for it.
@@ -7,19 +7,47 @@ import { expect, type Page } from "@playwright/test";
  * its start to its end (ImportPanel); a page that opens when the import is over shows the newest
  * comparison the installation stores, which need not be the import's. So the journey has to know
  * whether its page started the import, and it knows by what it did, not by what went over the
- * wire: it opens the page only when no import runs, it starts the import itself or starts none,
- * and at the end the installation's latest import must be the one the page started, or the one
- * that was at rest before the page opened. Any other import that ran beside the journey fails it.
+ * wire: it opens the page only when no import runs, it lets the page have its answer to what it
+ * asks of imports as it opens, and it starts the import itself or starts none. At the end the
+ * installation's record of imports must hold, after the import that was its latest before the
+ * page opened, the one the page started and no other. An import the installation records in
+ * that time beside the page's own fails the step. One that starts after the step has read the
+ * record is not seen by it.
  */
 
 export type ImportJob = { job_id: string; status: string; edition?: string; report?: { comparison_key?: unknown }; [more: string]: unknown };
 
 const POLL_MS = 3_000;
+const IMPORTS = "/api/analyst/imports";
+const LATEST = IMPORTS + "/latest";
+const BESIDE = "another import ran beside this journey, so which comparison the page must show cannot be told";
 
-/** The import job the installation reports last; null where none ran (a fresh installation). */
+/** An answer that is an import job, as the API gives one. */
+function asJob(body: unknown, asked: string): ImportJob {
+  expect(body, `${asked} was not answered with an import job`).toMatchObject({ job_id: expect.any(String), status: expect.any(String) });
+  return body as ImportJob;
+}
+
+/**
+ * The import job the installation reports last; null where none ran (a fresh installation, which
+ * answers 404 «Kein Import»). Every other answer is a request that failed. It says nothing of
+ * imports, and is taken neither for an import at rest nor for an installation without one.
+ */
 export async function latestImport(page: Page): Promise<ImportJob | null> {
-  const response = await page.request.get("/api/analyst/imports/latest");
-  return response.status() === 404 ? null : await response.json();
+  const response = await page.request.get(LATEST);
+  const body = await response.json().catch(() => null);
+  if (response.status() === 404 && body?.title === "Kein Import") return null;
+  expect(response.status(), `the installation did not say which import is its latest: GET ${LATEST} answered ${response.status()}`).toBe(200);
+  return asJob(body, `GET ${LATEST}`);
+}
+
+/** Every import the installation records, newest first. */
+async function recordedImports(page: Page): Promise<ImportJob[]> {
+  const response = await page.request.get(IMPORTS);
+  expect(response.status(), `the installation did not list its imports: GET ${IMPORTS} answered ${response.status()}`).toBe(200);
+  const jobs: unknown = await response.json();
+  expect(Array.isArray(jobs), `GET ${IMPORTS} was not answered with a list`).toBe(true);
+  return (jobs as unknown[]).map((job) => asJob(job, `GET ${IMPORTS}`));
 }
 
 /** The installation's latest import once no import runs: one under way is waited for, up to ``timeout``. */
@@ -31,6 +59,64 @@ export async function importAtRest(page: Page, timeout: number): Promise<ImportJ
     await page.waitForTimeout(POLL_MS);
     job = await latestImport(page);
   }
+  return job;
+}
+
+/**
+ * Opens the Change Analyst on an installation at rest. An import under way is waited for first,
+ * so the page is never told of a running import it did not start.
+ *
+ * The page asks for the latest import when its panel mounts, apart from everything else it
+ * loads (ImportPanel). An answer that arrived after the page had started an import of its own
+ * could name that import as over, and the page would take it for one it need not follow. So this
+ * returns only when every such request the page has made is answered in full and, where an
+ * import was at rest before the page opened, the page shows that one, at rest.
+ *
+ * Returns the installation's latest import before the page opened; null where it had none.
+ */
+async function openAtRest(page: Page, timeout: number): Promise<ImportJob | null> {
+  const before = await importAtRest(page, timeout);
+  const asked: Request[] = [];
+  const note = (request: Request) => {
+    if (new URL(request.url()).pathname === LATEST) asked.push(request);
+  };
+  page.on("request", note);
+  await page.goto("/change-analyst");
+  await expect(page.getByTestId("editions").getByRole("listitem").first()).toBeVisible();
+  await expect.poll(() => asked.length, { message: "the page did not ask for the installation's latest import as it opened" }).toBeGreaterThan(0);
+  // a panel that mounts twice asks twice: every request made by now, and any made meanwhile
+  for (let n = 0; n < asked.length; n++) {
+    const response = await asked[n].response();
+    expect(response, "the page's request for the latest import was not answered").not.toBeNull();
+    expect(await response!.finished(), "the answer to the page's request for the latest import broke off").toBeNull();
+  }
+  page.off("request", note);
+  const panel = page.getByTestId("import-job");
+  if (before) {
+    await expect(panel.locator(".chip-version"), `${BESIDE}: before the page opened the installation's latest import was ${before.job_id}, and the page shows another`).toHaveText(before.job_id);
+    await expect(page.getByTestId("import-status"), `${BESIDE}: the page shows ${before.job_id} running, which was at rest before the page opened`).not.toHaveText("läuft");
+  } else {
+    await expect(panel, `${BESIDE}: the installation had no import before the page opened, and the page shows one`).toHaveCount(0);
+  }
+  return before;
+}
+
+/**
+ * The installation's record of imports since it was found at rest: after ``before`` (its latest
+ * import then; null where it had none) it must hold ``started`` and nothing else, or nothing at
+ * all where the page started none, and its newest import must be over. Returns that newest one.
+ */
+async function expectNoOtherImport(page: Page, before: ImportJob | null, started: string | null): Promise<ImportJob> {
+  const recorded = await recordedImports(page);
+  const known = before ? recorded.findIndex((job) => job.job_id === before.job_id) : recorded.length;
+  expect(known, `the installation no longer records the import ${before?.job_id}, its latest before the page opened`).toBeGreaterThanOrEqual(0);
+  expect(
+    recorded.slice(0, known).map((job) => job.job_id),
+    `${BESIDE}: since the installation was found at rest it records other imports than ${started ? "the one this page started" : "none, and this page started none"}`,
+  ).toEqual(started ? [started] : []);
+  const [job] = recorded;
+  expect(job, "the installation records no import").toBeDefined();
+  expect(job.status, `${BESIDE}: the import ${job.job_id} is running`).not.toBe("running");
   return job;
 }
 
@@ -48,34 +134,30 @@ export type ImportStep = {
  * with one click, where it offers one (``button``; an installation that has the edition is not
  * imported again).
  *
- * An import under way is waited for before the page opens, so the page is never told of an import
- * it did not start. Where the page starts one, the import is the one its own click was answered
- * with: the page has to show that one running, and the same one when it is over. At the end the
- * installation's latest import has to be that one, or, where the page started none, the one that
- * was at rest before the page opened. Otherwise another import ran beside the journey, and which
- * comparison the page must show cannot be told: the step fails.
+ * The page opens on an installation at rest and has its answer to what it asked of imports
+ * before anything is clicked (``openAtRest``). Where the page starts an import, that import is
+ * the one its own click was answered with: the page has to show that one running, and the same
+ * one when it is over. At the end the installation must record, since it was found at rest, that
+ * import and no other, or none where the page started none (``expectNoOtherImport``). Otherwise
+ * another import ran beside the journey, and which comparison the page must show cannot be told:
+ * the step fails.
  */
 export async function importOnThePage(
   page: Page,
   options: { timeout: number; button?: "import-start" | "import-again"; beforeStart?: () => Promise<void> },
 ): Promise<ImportStep> {
   const { timeout, button = "import-start" } = options;
-  const before = await importAtRest(page, timeout);
-  await page.goto("/change-analyst");
-  await expect(page.getByTestId("editions").getByRole("listitem").first()).toBeVisible();
+  const before = await openAtRest(page, timeout);
   const start = page.getByTestId(button);
   const status = page.getByTestId("import-status");
   const shown = page.getByTestId("import-job").locator(".chip-version");
-  const beside = "another import ran beside this journey, so which comparison the page must show cannot be told";
 
   let started: string | null = null;
   let seconds: number | null = null;
   if (await start.isVisible()) {
     await options.beforeStart?.();
     const began = Date.now();
-    const answered = page.waitForResponse(
-      (response) => response.request().method() === "POST" && new URL(response.url()).pathname === "/api/analyst/imports",
-    );
+    const answered = page.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === IMPORTS);
     await start.click();
     const answer = await (await answered).json();
     expect(answer, "the page's start of the import was not answered with a running import").toMatchObject({ job_id: expect.any(String), status: "running" });
@@ -84,20 +166,26 @@ export async function importOnThePage(
     await expect(shown, "the page does not show the import it started").toHaveText(started);
     await expect(status).toHaveText("läuft");
     await expect(status, `the import ${started} is still running`).not.toHaveText("läuft", { timeout });
-    await expect(shown, `${beside}: the page started ${started} and now shows another`).toHaveText(started);
+    await expect(shown, `${BESIDE}: the page started ${started} and now shows another`).toHaveText(started);
     seconds = Math.round((Date.now() - began) / 1000);
   } else {
     expect(before, "the installation reports no import and the page offers none to start: nothing names the comparison this journey is of").not.toBeNull();
-    // the page shows the import that was at rest before it opened, at rest
-    await expect(shown, `${beside}: before the page opened the installation's latest import was ${before!.job_id}, and the page shows another`).toHaveText(before!.job_id);
-    await expect(status, `${beside}: the page shows ${before!.job_id} running, which was at rest before the page opened`).not.toHaveText("läuft");
   }
-  const job = await latestImport(page);
-  expect(
-    { job_id: job?.job_id, running: job?.status === "running" },
-    `${beside}: the installation's latest import is not the one ${started ? "this page started" : "at rest before the page opened"}`,
-  ).toEqual({ job_id: started ?? before!.job_id, running: false });
-  return { job: job!, startedHere: started !== null, seconds };
+  const job = await expectNoOtherImport(page, before, started);
+  return { job, startedHere: started !== null, seconds };
+}
+
+/**
+ * A page for a test that starts no import, opened after the installation's latest import: the
+ * installation is at rest before the page opens, the page shows that import at rest, and the
+ * installation records none after it. Returns that import. Its comparison is among those the page
+ * lists, since the page loaded its list when the import was over (``expectComparisonOf`` with
+ * ``startedHere`` false opens it).
+ */
+export async function openAfterTheImport(page: Page, timeout: number): Promise<ImportJob> {
+  const before = await openAtRest(page, timeout);
+  expect(before, "the installation reports no import: run the journey that imports the edition first").not.toBeNull();
+  return expectNoOtherImport(page, before, null);
 }
 
 /**

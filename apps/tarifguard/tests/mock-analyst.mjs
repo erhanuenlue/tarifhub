@@ -13,7 +13,8 @@ const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json",
 // The edition import (ADR-035): a job, a comparison and four position briefs (4700.00, 1368.00,
 // 6107.35, 1474.10) from a real import of July 2026, replayed through the current code (the
 // fixture's _provenance). The mock starts with January only; POST /imports runs a job that answers
-// "running" once and is done on the next poll.
+// "running" once and is done on the next poll. As on the real API (analyst_store.start_job) one
+// import runs at a time: a POST while one runs is refused (409), and GET /imports lists every job.
 const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.json", import.meta.url), "utf8"));
 // A synthetic answer for 4700.00 in the comparison: hand-written claims with effective dates, no
 // model call, whose verification is the service's own check (tools/commentary_rag/
@@ -31,14 +32,17 @@ const NEW_VIEW = {
   positions: IMPORT.view.positions.filter((p) => p.code !== "1474.10"),
 };
 const rebuilt = () => state.imports > 2 || (state.imports === 2 && state.polls > 1);
+// The latest import runs until it has been asked for twice: the second answer says "done".
+const running = () => state.imports > 0 && state.polls < 2;
 // A job keeps its ID from its start to its end, as on the real API: the fixture's two states are
-// of two recorded jobs, so the running one answers under the finished one's ID.
-const job = (kind) => {
+// of two recorded jobs, so the running one answers under the finished one's ID. The n-th job:
+const jobAt = (n, kind) => {
   const base = { ...(kind === "done" ? IMPORT.job_done : IMPORT.job_running), job_id: IMPORT.job_done.job_id };
-  if (state.imports < 2) return base;
+  if (n < 2) return base;
   const report = kind === "done" ? { ...base.report, comparison_key: NEW_KEY } : base.report;
-  return { ...base, job_id: base.job_id + "-" + state.imports, report };
+  return { ...base, job_id: base.job_id + "-" + n, report };
 };
+const job = (kind) => jobAt(state.imports, kind);
 
 // Sources whose local bytes no longer match the manifest: a made-up hash, and the January list
 // PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
@@ -75,6 +79,7 @@ createServer((req, res) => {
     return;
   }
   if (req.method === "POST" && url.pathname === "/api/v1/imports") {
+    if (running()) return problem(res, 409, "Import läuft bereits", "import " + job("running").job_id + " is still running");
     state.imports += 1;
     state.polls = 0;
     return send(res, 202, job("running"));
@@ -82,6 +87,12 @@ createServer((req, res) => {
   const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
   if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true });
   if (parts[0] === "editions") return send(res, 200, state.imports ? IMPORT.editions_after : IMPORT.editions_before);
+  if (parts[0] === "imports" && parts.length === 1) {
+    // every job, newest first; listing asks for no job, so it moves none on
+    const jobs = [];
+    for (let n = state.imports; n >= 1; n--) jobs.push(jobAt(n, n === state.imports && running() ? "running" : "done"));
+    return send(res, 200, jobs);
+  }
   if (parts[0] === "imports" && parts[1] === "latest") {
     if (!state.imports) return problem(res, 404, "Kein Import", "no import has been started");
     state.polls += 1;

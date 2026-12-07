@@ -4,21 +4,34 @@ The lock fails closed without a manifest ``holdout.DOCUMENTS`` pins: an image bu
 provisions nothing and answers every request with 503. The Dockerfile copies each manifest by
 name, and its build context admits each by name (Dockerfile.dockerignore), so a manifest that is
 pinned without both lines is missing from the image, and so is one copied to another folder than
-the lock reads, one a later instruction writes other bytes over, or one excluded again by a later
-rule of the context.
+the lock reads or one excluded again by a later rule of the context.
 
-This check reads the two files alone, and no image is built. It reads the Dockerfile's lines as
-Docker's reader does (continued lines, comment and empty lines inside them, the blanks after a
-keyword), and of its last stage what COPY, ADD and WORKDIR write and the folder its CMD imports
-from. What Docker reads by further rules is not guessed at. Refused are a Dockerfile with a
-here-document, an escape directive, an ENTRYPOINT, a CMD in shell form or an instruction with a
-character outside printable ASCII; a COPY, ADD or WORKDIR written with quotes, a backslash, a
-variable or as a JSON list; and a rule of the build context with a character class, a backslash,
-a character outside printable ASCII or ``**`` inside a name. Not read at all: what a RUN does to
-the files, what the base image brings, and who may read a file (its owner and mode). The image
-checks itself at build time (the Dockerfile's ``holdout.lock()`` step). How lines, the
-destinations of COPY and the rules of the build context are read here was observed on Docker
-itself (BuildKit, images built from scratch and exported, 2026-12-06 and 2026-12-07 UTC).
+This check reads the two files alone, and no image is built. It does not read a Dockerfile as
+Docker does: it reads the forms the committed Dockerfile and its ignore file are written in, and
+refuses every other form with a message that names it. Those forms are: printable ASCII and line
+feeds, no line ending in a blank; an instruction that begins its line with one of the keywords
+the committed file uses, in capitals, and goes on over indented lines after a blank and a
+backslash; a stage that begins ``FROM image@sha256:digest AS name``; a COPY without a flag, of
+plain paths of the build context to an absolute destination, either files into a folder written
+with a slash at its end or one folder to a destination without one; no two COPY that write to
+one place or one beneath the other; one CMD, the JSON list ``uvicorn analyst_api:app --app-dir
+folder --host address --port number``; and a rule of the build context that is a plain path,
+with ``*`` in its last name only, or ``**/`` before one name. A Dockerfile or an ignore file
+that needs another form fails this check, on purpose, until the form is added here with a test
+of its own. The same holds for the checkout the build copies from: a path of it that is a link,
+or lies beneath one, is refused, since this check would read what the link points to.
+
+The forms that are read are read as Docker's reference states them: a file copied to a
+destination that ends in a slash lands in that folder under its own name, of a folder the
+contents are copied to the destination, and the last rule of the ignore file that matches a
+path decides. That a rule which matches a folder holds for what is in the folder was seen on
+images built with BuildKit (2026-12-06 and 2026-12-07 UTC).
+
+Not read at all: what a RUN does to the files, what an ENV sets, what the base image brings,
+who may read a file (its owner and mode), which stage a build is told to make (the last one is
+read, the one a build without a target makes), and which folder a build is given as its context
+(the repository's root is taken for it, the folder deploy/docker-compose.analyst.yml names). The
+image checks itself at build time (the Dockerfile's ``holdout.lock()`` step).
 """
 
 from __future__ import annotations
@@ -29,6 +42,8 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import holdout
@@ -38,20 +53,43 @@ DEPLOY = holdout.REPO / "deploy" / "analyst"
 
 LOCK = "tools/commentary_rag/holdout.py"  # the module whose place in the image names its root
 
-# What Docker's reader takes for the blanks between a keyword and the rest of its line.
-_BLANKS = re.compile(r"[\t\v\f\r ]+")
-# A line goes on with the next where it ends in one backslash, blanks after it or not.
-_GOES_ON = re.compile(r"([^\\])\\[ \t]*$|^\\[ \t]*$")
-# COPY flags that change neither which bytes are written nor where.
-_PLAIN_FLAGS = ("--chown=", "--chmod=", "--link")
+# The instructions the committed Dockerfile is written with.
+_KEYWORDS = ("FROM", "RUN", "ENV", "WORKDIR", "COPY", "USER", "EXPOSE", "HEALTHCHECK", "CMD")
+# Its one parser directive: another one names another reader or another escape character.
+_SYNTAX = "# syntax=docker/dockerfile:1"
+_NAME = re.compile(r"[A-Za-z0-9._-]+")
+# A stage as the committed file begins its two: an image pinned by digest, and a name.
+_STAGE = re.compile(r"[a-z0-9][a-z0-9./:_-]*@sha256:[0-9a-f]{64} AS [a-z][a-z0-9_-]*")
+# The command of the committed file, word for word but for the folder, the address and the port.
+_COMMAND = ("uvicorn", "analyst_api:app", "--app-dir", None, "--host", None, "--port", None)
+
+
+def _read(path: Path) -> str:
+    """The file as its bytes are, one character a byte: nothing is decoded and no line end is
+    translated, so what is refused below is refused of the bytes Docker is given."""
+    return path.read_bytes().decode("latin-1")
+
+
+def _in_checkout(path: str) -> Path:
+    """``path`` in the checkout the build copies from. Refused where it is a link or lies
+    beneath one: this check would read what the link points to, and what a COPY writes for a
+    link is not read here."""
+    at = holdout.REPO
+    for name in path.split("/"):
+        at = at / name
+        assert not at.is_symlink(), (
+            f"{at.relative_to(holdout.REPO).as_posix()} is a link in the checkout, which this "
+            "check does not read"
+        )
+    return at
 
 
 def _is_folder(source: str) -> bool:
-    return (holdout.REPO / source).is_dir()
+    return _in_checkout(source).is_dir()
 
 
 def _exists(path: str) -> bool:
-    return (holdout.REPO / path).exists()
+    return _in_checkout(path).exists()
 
 
 def _beneath(place: str, folder: str) -> str | None:
@@ -60,220 +98,205 @@ def _beneath(place: str, folder: str) -> str | None:
     return place[len(start) :] if place.startswith(start) else None
 
 
-def _instructions(dockerfile: str) -> list[tuple[str, str]]:
-    """Every instruction of the Dockerfile as Docker's reader takes it: its keyword in capitals
-    and the rest of its line. A line that ends in a backslash goes on with the next, blanks after
-    the backslash or not, and comment lines and empty lines inside it are left out without ending
-    it; the pieces are joined as they are. A line ends at a line feed, with or without a carriage
-    return before it. Refused: an ``escape`` directive, which changes that backslash, a
-    here-document, whose lines Docker does not read as instructions, and an instruction with a
-    character outside printable ASCII, where what counts as a blank is not the same everywhere."""
-    lines = [line.removesuffix("\r") for line in dockerfile.removeprefix("\ufeff").split("\n")]
-    assert not any(re.match(r"\s*#\s*escape\s*=", line, re.IGNORECASE) for line in lines), (
-        "the Dockerfile names its own escape character: its lines are not read"
+def _lines(text: str, what: str) -> list[str]:
+    """The lines of a file this check reads: printable ASCII, parted by line feeds, none ending
+    in a blank. A tab, a carriage return, a byte order mark and every other character are
+    refused before anything is taken from the file."""
+    odd = sorted({sign for sign in text if not (" " <= sign <= "~" or sign == "\n")})
+    assert not odd, (
+        f"{what}: characters other than printable ASCII and line feeds "
+        f"({', '.join(repr(sign) for sign in odd)}), which this check does not read"
     )
+    lines = text.split("\n")
+    assert not any(line.endswith(" ") for line in lines), (
+        f"{what}: a line that ends in a blank, which this check does not read"
+    )
+    return lines
 
-    def piece(line: str) -> tuple[str, bool]:  # the line without its backslash, and whether it ends
-        if going_on := _GOES_ON.search(line):
-            return line[: going_on.start()] + (going_on.group(1) or ""), False
-        return line, True
 
-    found, at = [], 0
+def _is_name(name: str) -> bool:
+    """One name of a path: letters, digits, dots, hyphens and underscores, and not ``.`` or
+    ``..``, which name no file."""
+    return _NAME.fullmatch(name) is not None and name not in (".", "..")
+
+
+def _plain_path(written: str, absolute: bool) -> bool:
+    """Whether ``written`` is a path of names between single slashes, from the root when
+    ``absolute`` and else from where it is read. A word that begins with a hyphen is a flag."""
+    if written.startswith("-") or written.startswith("/") != absolute:
+        return False
+    return all(_is_name(name) for name in written.removeprefix("/").split("/"))
+
+
+def _instructions(dockerfile: str) -> list[tuple[str, str]]:
+    """Every instruction of the Dockerfile: its keyword, and the rest of it with its lines
+    joined by one blank. An instruction begins its line with a keyword the committed file uses,
+    in capitals, one blank after it. It goes on with the next line where its line ends in a blank
+    and a backslash, and that next line is indented and neither empty nor a comment. A comment
+    begins its line with ``#``. Everything else is refused, and so are a here-document and a
+    parser directive other than the committed file's."""
+    lines, found, at = _lines(dockerfile, "the Dockerfile"), [], 0
     while at < len(lines):
-        first = lines[at].lstrip()
-        line, ended = piece("" if first.startswith("#") else first)
-        at += 1
-        while not ended and at < len(lines):
-            following, at = lines[at], at + 1
-            if following.strip() and not following.lstrip().startswith("#"):
-                more, ended = piece(following)
-                line += more
-        assert all(" " <= sign <= "~" or sign in "\t\v\f\r" for sign in line), (
-            f"{line!r}: a character outside printable ASCII, which this check does not read"
-        )
-        if not line.strip():
+        line, at = lines[at], at + 1
+        if not line:
             continue
-        keyword, rest = (_BLANKS.split(line.strip(), maxsplit=1) + [""])[:2]
-        keyword = keyword.upper()
-        assert not (keyword in ("RUN", "COPY", "ADD", "ONBUILD") and "<<" in rest), (
-            f"{keyword} {rest}: a here-document, whose lines this check does not read"
+        if line.startswith("#"):
+            directive = re.match(r"#\s*(syntax|escape|check)\s*=", line, re.IGNORECASE)
+            assert not directive or line == _SYNTAX, (
+                f"{line!r}: a parser directive other than {_SYNTAX!r}, with which the "
+                "Dockerfile may be read by other rules"
+            )
+            continue
+        keyword, _, rest = line.partition(" ")
+        assert keyword in _KEYWORDS and rest and not rest.startswith(" "), (
+            f"{line!r}: not an instruction as the committed Dockerfile writes them (one of "
+            f"{', '.join(_KEYWORDS)} at the start of its line, one blank, its words)"
         )
-        found.append((keyword, rest.strip()))
+        pieces = [rest]
+        while pieces[-1].endswith("\\"):
+            assert pieces[-1].endswith(" \\"), (
+                f"{keyword} {pieces[-1]}: a backslash at the end of a line without a blank "
+                "before it, which this check does not read"
+            )
+            following = lines[at] if at < len(lines) else ""
+            assert following.startswith(" ") and not following.strip(" ").startswith("#"), (
+                f"{keyword} {pieces[-1]} goes on with {following!r}: not an indented line "
+                "of the instruction (an empty line, a comment or a line that is not indented)"
+            )
+            pieces[-1] = pieces[-1][:-2].rstrip(" ")
+            pieces.append(following.strip(" "))
+            at += 1
+        rest = " ".join(pieces)
+        assert "<<" not in rest, (
+            f"{keyword} {rest}: a here-document, which this check does not read"
+        )
+        found.append((keyword, rest))
     return found
 
 
 def _last_stage(dockerfile: str) -> list[tuple[str, str]]:
-    """The instructions of the last stage: nothing of an earlier stage is in the image unless a
-    COPY ``--from`` brings it."""
-    stage: list[tuple[str, str]] = []
+    """The instructions of the last stage. A stage begins as the committed file's two do, with
+    an image pinned by its digest and a name: ``FROM image@sha256:digest AS name``. So no stage
+    is built on another one, and since a COPY with a flag is refused none copies from another:
+    nothing an earlier stage copies is in the image."""
+    stage: list[tuple[str, str]] | None = None
     for keyword, rest in _instructions(dockerfile):
         if keyword == "FROM":
+            assert _STAGE.fullmatch(rest), (
+                f"FROM {rest}: not 'FROM image@sha256:digest AS name', the one form in which "
+                "the committed Dockerfile begins a stage"
+            )
             stage = []
         else:
+            assert stage is not None, f"{keyword} {rest}: before the first FROM"
             stage.append((keyword, rest))
+    assert stage is not None, "the Dockerfile has no FROM"
     return stage
 
 
-def _words(keyword: str, rest: str) -> list[str]:
-    """The words of a COPY, an ADD or a WORKDIR, where they are written plainly: what stands
-    between the blanks Docker splits a line at. Docker also reads quotes, backslashes, variables
-    and a JSON list there, each by rules of its own: this check reads none of them, and refuses
-    the line rather than place its bytes by guess."""
-    assert not (set(rest) & set("\"'\\$") or rest.startswith("[")), (
-        f"{keyword} {rest}: written with quotes, a backslash, a variable or as a JSON list, "
-        "which this check does not read"
-    )
-    return [word for word in _BLANKS.split(rest) if word]
-
-
-def _workdir(workdir: str, rest: str) -> str:
-    words = _words("WORKDIR", rest)
-    assert len(words) == 1, f"WORKDIR {rest}: not one folder"
-    return posixpath.normpath(posixpath.join(workdir, words[0]))
-
-
-def copies(
-    dockerfile: str, is_folder=_is_folder, dockerignore: str = ""
-) -> list[tuple[str | None, str, bool]]:
-    """What the last stage writes into the image, in the Dockerfile's order: each source of the
-    build context with the absolute path it is written to, and whether it is a folder (a relative
-    destination under the WORKDIR). Docker writes a folder's contents into the destination, with
-    or without a slash after it; a file goes under its own name into a destination that ends with
-    a slash or a dot or is a folder of the image, and else becomes the destination itself. Several
-    sources are written one after the other, so a destination that is no folder holds the last of
-    them and none under its name. A folder of the image is one the stage made before or one an earlier
-    folder COPY brought with it, and a folder COPY brings only the folders the build context
-    holds: those its rules do not exclude, and those with a member the rules admit again. This
-    check does not list the checkout, so where the rules exclude a folder and admit anything
-    again, it does not know whether the image has that folder.
-
-    Bytes this check cannot name have the source None and count for their destination and
-    everything beneath it: a COPY ``--from`` another stage or with a flag other than ``--chown``,
-    ``--chmod`` and ``--link``, an ADD, a source with a wildcard, and a file copied without a
-    slash to a place where such bytes may have made a folder or where it is not known whether a
-    folder is. RUN is not read."""
-    workdir, found, folders = "/", [], {"/"}
-    readmits = any(admits for admits, _ in _rules(dockerignore))
-
-    def made(folder: str) -> None:  # the folder and those above it are folders of the image
-        while folder not in folders:
-            folders.add(folder)
-            folder = posixpath.dirname(folder)
-
-    def brought(place: str) -> bool | None:
-        """Whether an earlier folder COPY brought a folder to ``place``; None: not known."""
-        known = True
-        for source, target, folder in found:
-            inside = _beneath(place, target) if source is not None and folder else None
-            member = inside and posixpath.normpath(posixpath.join(source, inside))
-            if member and is_folder(member):
-                if in_context(dockerignore, member):
-                    return True
-                known = known and not readmits  # excluded itself: a member may be admitted again
-        return False if known else None
-
-    def unnamed(place: str) -> bool:  # bytes this check cannot name were written here or above
-        return any(
-            source is None and (place == target or _beneath(place, target) is not None)
-            for source, target, _ in found
-        )
-
+def copies(dockerfile: str, is_folder=_is_folder) -> list[tuple[str, str, bool]]:
+    """What the last stage's COPY instructions write into the image: each source of the build
+    context with the absolute path it is written to, and whether it is a folder. Two forms are
+    read, the two the committed file uses: files into a destination written with a slash at its
+    end, each under its own name, and one folder to a destination without a slash, its contents
+    at that path. Refused: a flag, a path that is not written plainly (quotes, a variable, a
+    wildcard, ``.`` or ``..``, a JSON list), a relative destination, any other pairing of files,
+    folders and slash, and two COPY that write to one place or one beneath the other, so that
+    no place of the image is written twice and nothing has to be known of what Docker does
+    then. RUN is not read."""
+    found: list[tuple[str, str, bool]] = []
     for keyword, rest in _last_stage(dockerfile):
         if keyword == "WORKDIR":
-            workdir = _workdir(workdir, rest)
-            made(workdir)
-        elif keyword in ("COPY", "ADD"):
-            words = _words(keyword, rest)
-            flags = []
-            while words and words[0].startswith("--"):  # flags stand before the first source
-                flags.append(words.pop(0))
-            assert len(words) > 1, f"{keyword} {rest}: no source and destination"
-            *sources, destination = words
-            place = posixpath.normpath(posixpath.join(workdir, destination))
-            named = (
-                keyword == "COPY"
-                and all(flag.startswith(_PLAIN_FLAGS) for flag in flags)
-                and not any(sign in source for source in sources for sign in "*?[")
+            assert _plain_path(rest, absolute=True), (
+                f"WORKDIR {rest}: not one absolute folder written plainly"
             )
-            into = destination.endswith("/") or posixpath.basename(destination) in (".", "..")
-            if not named:
-                found.append((None, place, True))
-                made(place if into else posixpath.dirname(place))
-                continue
-            for written in sources:
-                # a source is a path of the build context, from its root, however it is written
-                source = posixpath.normpath("/" + written).lstrip("/") or "."
-                if is_folder(source):
-                    found.append((source, place, True))
-                    made(place)
-                elif into or place in folders or (there := brought(place)):
-                    found.append((source, posixpath.join(place, posixpath.basename(source)), False))
-                    made(place)
-                elif there is None or unnamed(place):  # a folder or not: not known
-                    found.append((None, place, True))
-                else:
-                    found.append((source, place, False))
-                    made(posixpath.dirname(place))
+        elif keyword == "COPY":
+            *sources, destination = rest.split(" ")
+            assert not any(word.startswith("-") for word in [*sources, destination]), (
+                f"COPY {rest}: a flag, and the committed Dockerfile copies without one"
+            )
+            assert (
+                sources
+                and all(_plain_path(source, absolute=False) for source in sources)
+                and _plain_path(destination.removesuffix("/"), absolute=True)
+            ), (
+                f"COPY {rest}: not plain paths of the build context and an absolute "
+                "destination, each word parted from the next by one blank"
+            )
+            folders = [is_folder(source) for source in sources]
+            if destination.endswith("/"):
+                assert not any(folders), (
+                    f"COPY {rest}: a folder copied to a destination written with a slash, "
+                    "which the committed Dockerfile does not do"
+                )
+                found += [
+                    (source, destination + posixpath.basename(source), False) for source in sources
+                ]
+            else:
+                assert folders == [True], (
+                    f"COPY {rest}: to a destination without a slash at its end the committed "
+                    "Dockerfile copies one folder, and nothing else is read"
+                )
+                found.append((sources[0], destination, True))
+    targets = [target for _, target, _ in found]
+    for n, target in enumerate(targets):
+        for other in targets[:n] + targets[n + 1 :]:
+            assert target != other and _beneath(target, other) is None, (
+                f"two COPY write to one place or one beneath the other ({other} and {target}): "
+                "what the image then holds there is not read"
+            )
     return found
 
 
-def _exec_form(rest: str) -> list[str]:
-    """The words of a CMD written as a JSON list, which Docker runs as they stand. A CMD in any
-    other form is given to a shell when the image starts, and this check does not read as one."""
+def imported_from(dockerfile: str) -> str:
+    """The folder the image's command imports its modules from: the ``--app-dir`` of the one
+    CMD of the last stage. The command is read in the committed file's form alone: a JSON list
+    written as ``json.dumps`` writes it, of the words ``uvicorn analyst_api:app --app-dir folder
+    --host address --port number``, the folder an absolute path. Refused: no CMD or more than
+    one, a CMD in shell form (a shell reads it when the image starts), another program, another
+    module, a word more or less, and a list written with escapes or other blanks. An ENTRYPOINT
+    is no instruction this check reads."""
+    commands = [rest for keyword, rest in _last_stage(dockerfile) if keyword == "CMD"]
+    assert len(commands) == 1, (
+        f"the last stage has {len(commands)} CMD, not the one this check reads"
+    )
     try:
-        words = json.loads(rest) if rest.startswith("[") else None
+        words = json.loads(commands[0])
     except ValueError:
         words = None
-    assert isinstance(words, list) and all(isinstance(word, str) for word in words), (
-        f"CMD {rest}: in shell form, which this check does not read"
+    assert (
+        isinstance(words, list)
+        and all(isinstance(word, str) for word in words)
+        and commands[0] == json.dumps(words)
+    ), f"CMD {commands[0]}: not a JSON list of words written plainly, the one form this check reads"
+    assert (
+        len(words) == len(_COMMAND)
+        and all(fixed in (None, word) for fixed, word in zip(_COMMAND, words))
+        and _plain_path(words[3], absolute=True)
+        and re.fullmatch(r"[0-9.]+", words[5])
+        and re.fullmatch(r"[0-9]+", words[7])
+    ), (
+        f"CMD {commands[0]}: not the committed command (uvicorn analyst_api:app --app-dir "
+        "<absolute folder> --host <address> --port <number>), the one this check reads"
     )
-    return words
-
-
-def imported_from(dockerfile: str) -> str | None:
-    """The folder the image's command imports its modules from: the ``--app-dir`` of the last
-    CMD of the last stage, a relative one under the WORKDIR the command runs in. None when the
-    command names none. Refused: an ENTRYPOINT, with which the CMD is not the command, and a CMD
-    in shell form."""
-    workdir, named = "/", None
-    for keyword, rest in _last_stage(dockerfile):
-        assert keyword != "ENTRYPOINT", (
-            "the image has an ENTRYPOINT: its command is not its CMD alone, and is not read"
-        )
-        if keyword == "WORKDIR":
-            workdir = _workdir(workdir, rest)
-        elif keyword == "CMD":
-            words = _exec_form(rest)
-            named = None
-            for word, following in zip(words, [*words[1:], None]):
-                if word == "--app-dir":
-                    named = following
-                elif word.startswith("--app-dir="):
-                    named = word.partition("=")[2]
-    assert "$" not in (named or ""), f"the image's command names its --app-dir by a variable: {named}"
-    return posixpath.normpath(posixpath.join(workdir, named)) if named else None
+    return words[3]
 
 
 def held_at(
-    copied: list[tuple[str | None, str, bool]], place: str, dockerignore: str = "", exists=_exists
+    copied: list[tuple[str, str, bool]], place: str, dockerignore: str = "", exists=_exists
 ) -> str | None:
-    """The path of the build context whose bytes the image holds at ``place`` once every
-    instruction ran: the last one that writes there decides, a file by its destination, a folder
-    by what the build context holds of it at that place (what the checkout holds, ``exists``,
-    and the context's rules admit). None where nothing writes, where the bytes written last
-    cannot be named, and where a file is copied by name that the build context excludes."""
-    for source, target, folder in reversed(copied):
-        inside = _beneath(place, target)
-        if source is None:
-            if place == target or inside is not None:
-                return None
-        elif not folder:
-            if place == target:
-                return source if in_context(dockerignore, source) else None
-        elif inside is not None:
-            member = posixpath.normpath(posixpath.join(source, inside))
-            if exists(member) and in_context(dockerignore, member):
-                return member
+    """The path of the build context whose bytes a COPY writes to ``place``: a file by its
+    destination, a folder by what the build context holds of it at that place (what the checkout
+    holds, ``exists``, and the context's rules admit). No place is written twice (``copies``), so
+    one COPY at most answers. None where none writes, and where the build context excludes what
+    is copied."""
+    for source, target, folder in copied:
+        member = source if place == target and not folder else None
+        if folder and (inside := _beneath(place, target)) is not None:
+            member = posixpath.join(source, inside)
+            member = member if exists(member) else None
+        if member is not None:
+            return member if in_context(dockerignore, member) else None
     return None
 
 
@@ -283,11 +306,10 @@ def misplaced(
     """The pinned manifests the image does not hold where its lock reads them. The image imports
     the lock from the folder its command names (``--app-dir``), and ``holdout.REPO`` is two
     folders above that module, so that one place names the root: under it every pinned manifest
-    must be the manifest of that name. What a later instruction writes over it counts; a further
-    copy of the manifest, or of the lock's module, to another place does not."""
-    copied = copies(dockerfile, is_folder, dockerignore)
+    must be the manifest of that name. A further copy of a manifest to another place does not
+    count."""
+    copied = copies(dockerfile, is_folder)
     folder = imported_from(dockerfile)
-    assert folder, "the image's command names no --app-dir: where it imports the lock from"
 
     def held(place: str) -> str | None:
         return held_at(copied, place, dockerignore, exists)
@@ -298,56 +320,39 @@ def misplaced(
     return [name for name in pinned if held(posixpath.join(root, name)) != name]
 
 
-def _matches(pattern: str, path: str) -> bool:
-    """A dockerignore pattern against a whole path, as Docker matches it: ``*`` and ``?`` stay
-    inside one name; ``**`` spans folders, any number of them and none, and at the end of a
-    pattern everything (so ``a/**`` is everything beneath ``a``, and not ``a`` itself)."""
-    regex, i = "", 0
-    while i < len(pattern):
-        if pattern.startswith("**", i):
-            i += 3 if pattern.startswith("/", i + 2) else 2
-            regex += ".*" if i >= len(pattern) else "(?:.*/)?"
-        elif pattern[i] == "*":
-            regex, i = regex + "[^/]*", i + 1
-        elif pattern[i] == "?":
-            regex, i = regex + "[^/]", i + 1
-        else:
-            regex, i = regex + re.escape(pattern[i]), i + 1
-    return re.fullmatch(regex, path) is not None
-
-
 def _rules(dockerignore: str) -> list[tuple[bool, str]]:
-    """The rules of a dockerignore file as Docker reads them: whether each admits (``!``), and
-    its pattern as a path from the context's root. A line ends at a line feed, with or without a
-    carriage return before it, and is a comment only where ``#`` is its first character; blanks
-    around a rule do not count, nor a ``./`` or a slash before it or a slash after it. Refused: a
-    rule with a character outside printable ASCII (Docker fails the build on one it does not trim
-    away), with a character class, a backslash or ``**`` inside a name, none of which this check
-    reads, and a rule that leaves the context."""
+    """The rules of the ignore file: whether each admits (``!`` before it) and its pattern. A
+    rule is one of the forms the committed file uses: a path of names from the context's root,
+    with ``*`` in its last name only, or ``**/`` before one name. A comment begins its line with
+    ``#``. Refused: every other form, among them ``?``, a character class, a backslash, ``**``
+    anywhere else, a blank, a slash at the start or the end, and ``.`` or ``..`` as a name. A
+    name that only begins with two dots is a name."""
     rules = []
-    for line in dockerignore.removeprefix("\ufeff").split("\n"):
-        line = line.removesuffix("\r")
-        rule = line.strip(" \t")
-        if not rule or line.startswith("#"):
+    for line in _lines(dockerignore, "the build context's rules"):
+        if not line or line.startswith("#"):
             continue
-        assert all(" " <= sign <= "~" or sign == "\t" for sign in line), (
-            f"the build context's rule {rule!r}: a character outside printable ASCII, "
-            "which this check does not read"
-        )
-        admits = rule.startswith("!")
-        pattern = (rule[1:] if admits else rule).strip(" \t")
-        assert not set(pattern) & set("[]\\") and not re.search(r"[^/]\*\*|\*\*[^/]", pattern), (
-            f"the build context's rule {rule}: a character class, a backslash or ** inside a "
-            "name, which this check does not read"
-        )
-        if pattern:
-            pattern = posixpath.normpath(re.sub("/+", "/", pattern))
-            pattern = pattern[1:] if len(pattern) > 1 and pattern.startswith("/") else pattern
-        assert pattern not in ("", ".", "/") and not pattern.startswith(".."), (
-            f"the build context's rule {rule}: not a path inside the context"
+        admits = line.startswith("!")
+        pattern = line[1:] if admits else line
+        anywhere = pattern.startswith("**/")
+        *folders, last = pattern.removeprefix("**/").split("/")
+        assert (
+            all(_is_name(name) for name in folders)
+            and _is_name(last.replace("*", "x"))
+            and "**" not in last
+            and not (anywhere and folders)
+        ), (
+            f"the build context's rule {line!r}: not of a form the committed ignore file uses "
+            "(a plain path with * in its last name only, or **/ before one name)"
         )
         rules.append((admits, pattern))
     return rules
+
+
+def _matches(pattern: str, path: str) -> bool:
+    """A rule's pattern against a whole path: ``*`` stands for any characters of one name, and
+    ``**/`` before a name for any folders above it, or none."""
+    names = "[^/]*".join(re.escape(piece) for piece in pattern.removeprefix("**/").split("*"))
+    return re.fullmatch(("(?:.*/)?" if pattern.startswith("**/") else "") + names, path) is not None
 
 
 def in_context(dockerignore: str, path: str) -> bool:
@@ -362,60 +367,456 @@ def in_context(dockerignore: str, path: str) -> bool:
             inside = admits
     return inside
 
+
+def missing_from(deploy: Path, pinned: list[str]) -> list[str]:
+    """The pinned manifests the image built from ``deploy``'s Dockerfile and its ignore file
+    does not hold where the lock reads them. Both files are read as their bytes are."""
+    return misplaced(
+        _read(deploy / "Dockerfile"), pinned, _read(deploy / "Dockerfile.dockerignore")
+    )
+
+
+def _refused(reason: str, check, *given) -> None:
+    """``check(*given)`` refuses, and for ``reason``."""
+    with pytest.raises(AssertionError, match=re.escape(reason)):
+        check(*given)
+
+
 def test_every_manifest_the_lock_pins_is_in_the_image_where_the_lock_reads_it():
     pinned = sorted(str(name) for name in holdout.DOCUMENTS)
     assert pinned, "the lock pins no manifest"
-    context = (DEPLOY / "Dockerfile.dockerignore").read_text(encoding="utf-8")
-    assert [name for name in pinned if not in_context(context, name)] == [], (
-        "not in the build context"
+    assert missing_from(DEPLOY, pinned) == [], (
+        "not in the build context, or not copied by the Dockerfile to where the lock reads it"
     )
-    dockerfile = (DEPLOY / "Dockerfile").read_text(encoding="utf-8")
-    assert misplaced(dockerfile, pinned, context) == [], (
-        "not copied by the Dockerfile to where the lock reads it"
-    )
+    # read of the committed command and of the pilot's folder, not of nothing
+    dockerfile = _read(DEPLOY / "Dockerfile")
+    assert imported_from(dockerfile) == "/app/tools/commentary_rag"
+    assert ("tools/commentary_rag", "/app/tools/commentary_rag", True) in copies(dockerfile)
+
+
+def test_a_manifest_taken_out_of_the_committed_files_is_found():
+    pinned = sorted(str(name) for name in holdout.DOCUMENTS)
+    dockerfile = _read(DEPLOY / "Dockerfile")
+    context = _read(DEPLOY / "Dockerfile.dockerignore")
+    for gone in pinned:
+        assert f"!{gone}\n" in context and f"{gone}" in dockerfile
+        # no longer admitted to the build context
+        assert misplaced(dockerfile, pinned, context.replace(f"!{gone}\n", "")) == [gone]
+        # excluded again by a last rule
+        assert misplaced(dockerfile, pinned, context + gone + "\n") == [gone]
+        # another file copied in its stead
+        other = dockerfile.replace(gone, "data/manifests/absent.json")
+        assert misplaced(other, pinned, context) == [gone]
+
+
+# An image like the Analyst's, on stand-in manifests: the pilot's folder and two manifests the
+# lock is taken to pin, copied by name to where it reads them.
+BASE = "FROM base@sha256:" + "0" * 64 + " AS runtime\n"
+WORDS = ["uvicorn", "analyst_api:app", "--app-dir", "/app/tools/commentary_rag"]
+WORDS += ["--host", "0.0.0.0", "--port", "8090"]
+COMMAND = "CMD " + json.dumps(WORDS) + "\n"
+MANIFESTS = "COPY data/manifests/a.json data/manifests/b.json /app/data/manifests/"
+PINNED = ["data/manifests/a.json", "data/manifests/b.json"]
+
+
+def image(*lines: str, command: str = COMMAND) -> str:
+    """A Dockerfile that copies the pilot's folder, then holds ``lines``, then its command."""
+    pilot = "WORKDIR /app\nCOPY tools/commentary_rag /app/tools/commentary_rag\n"
+    return BASE + pilot + "".join(line + "\n" for line in lines) + command
+
+
+STAND_IN = image(MANIFESTS)
+
+
+def test_the_stand_in_is_written_as_the_committed_file_is():
+    # the committed command, word for word: the stand-in's is that one
+    assert COMMAND in _read(DEPLOY / "Dockerfile")
+    assert misplaced(STAND_IN, PINNED) == []
+    assert imported_from(STAND_IN) == "/app/tools/commentary_rag"
+    assert copies(STAND_IN) == [
+        ("tools/commentary_rag", "/app/tools/commentary_rag", True),
+        ("data/manifests/a.json", "/app/data/manifests/a.json", False),
+        ("data/manifests/b.json", "/app/data/manifests/b.json", False),
+    ]
+    # an instruction that goes on over indented lines is one instruction
+    continued = "COPY data/manifests/a.json \\\n    data/manifests/b.json \\\n"
+    continued += "    /app/data/manifests/"
+    assert copies(image(continued)) == copies(STAND_IN)
+    # comments, empty lines and the committed parser directive change nothing
+    commented = "# syntax=docker/dockerfile:1\n\n# the image\n" + STAND_IN
+    assert copies(commented) == copies(STAND_IN)
 
 
 def test_a_pinned_manifest_the_image_lacks_is_found():
-    # the checks themselves, on stand-in files
-    dockerfile = (
-        "FROM base AS build\n"
-        "COPY data/manifests/z.json /app/data/manifests/\n"
-        "FROM base\n"
-        "WORKDIR /app\n"
-        "COPY tools/commentary_rag /app/tools/commentary_rag\n"
-        "COPY data/manifests/a.json \\\n    data/manifests/b.json /app/data/manifests/\n"
-        "COPY data/manifests/c.json /app/unread/\n"
-        "COPY data/manifests/d.json data/manifests/d.json\n"
-        "COPY --from=build /app/data/manifests/z.json /app/data/manifests/z.json\n"
-        'CMD ["uvicorn", "analyst_api:app", "--app-dir", "/app/tools/commentary_rag"]\n'
+    c = "data/manifests/c.json"
+    assert misplaced(STAND_IN, [*PINNED, c]) == [c]  # copied nowhere
+    unread = image(MANIFESTS, f"COPY {c} /app/unread/")
+    assert misplaced(unread, [*PINNED, c]) == [c]  # copied to another folder than the lock reads
+    # a file of that name from another folder at the place the lock reads: other bytes
+    other = image(MANIFESTS, "COPY other/c.json /app/data/manifests/")
+    assert misplaced(other, [*PINNED, c]) == [c]
+    # a manifest only an earlier stage copies is not in the image
+    earlier = BASE.replace("AS runtime", "AS build") + MANIFESTS + "\n"
+    later = earlier + image("COPY data/manifests/a.json /app/data/manifests/")
+    assert misplaced(later, PINNED) == ["data/manifests/b.json"]
+
+
+def test_a_manifest_the_build_context_does_not_admit_is_found():
+    rules = "*\n!tools/commentary_rag/*.py\n!data/manifests/a.json\n"
+    b = "data/manifests/b.json"
+    assert misplaced(STAND_IN, PINNED, rules) == [b]  # never admitted
+    assert misplaced(STAND_IN, PINNED, rules + f"!{b}\n") == []
+    assert misplaced(STAND_IN, PINNED, rules + f"!{b}\n{b}\n") == [b]  # admitted, then excluded
+    assert misplaced(STAND_IN, PINNED, rules + f"!{b}\n**/b.json\n") == [b]  # by a pattern
+    assert misplaced(STAND_IN, PINNED, rules + f"!{b}\ndata\n") == PINNED  # by its folder
+
+
+def test_a_manifest_copied_once_more_to_another_place_stays_where_the_lock_reads_it():
+    twice = image(MANIFESTS, "COPY data/manifests/b.json /app/archive/")
+    assert misplaced(twice, PINNED) == []
+
+
+def test_no_place_of_the_image_is_written_twice():
+    twice = "two COPY write to one place or one beneath the other"
+    for more in (
+        "COPY other/b.json /app/data/manifests/",  # another file onto a manifest
+        "COPY data/manifests/b.json /app/data/manifests/",  # the same file again
+        "COPY data/manifests/c.json /app/tools/commentary_rag/",  # into a folder a COPY wrote
+        "COPY services/ingestion/src /app/tools/commentary_rag/sub",  # a folder into that folder
+        "COPY services/ingestion/src /app/tools",  # a folder around that folder
+        "COPY services/ingestion/src /app/data/manifests/a.json",  # a folder onto a file
+    ):
+        _refused(twice, misplaced, image(MANIFESTS, more), PINNED)
+    # two sources of one name in one COPY
+    _refused(twice, copies, image("COPY data/manifests/a.json other/a.json /app/data/manifests/"))
+
+
+def test_an_image_that_does_not_hold_the_lock_where_it_imports_it_is_refused():
+    lacking = "the image does not hold the lock's module at /app/tools/commentary_rag/holdout.py"
+    # the pilot's folder copied to another place than the command imports from
+    elsewhere = STAND_IN.replace("/app/tools/commentary_rag\n", "/app/pilot\n")
+    assert elsewhere != STAND_IN
+    _refused(lacking, misplaced, elsewhere, PINNED)
+    # a file of the module's name from another folder is not the module
+    other = BASE + "COPY other/holdout.py /app/tools/commentary_rag/\n" + MANIFESTS + "\n" + COMMAND
+    _refused(lacking, misplaced, other, PINNED)
+    # the module not admitted to the build context, or admitted and excluded again
+    admitted = "*\n!data/manifests/a.json\n!data/manifests/b.json\n"
+    _refused(lacking, misplaced, STAND_IN, PINNED, admitted)
+    again = admitted + "!tools/commentary_rag/*.py\ntools/commentary_rag/hold*.py\n"
+    _refused(lacking, misplaced, STAND_IN, PINNED, again)
+    assert misplaced(STAND_IN, PINNED, admitted + "!tools/commentary_rag/*.py\n") == []
+    # a folder of the checkout that does not hold the module
+    empty = STAND_IN.replace("COPY tools/commentary_rag ", "COPY services/ingestion/src ")
+    _refused(lacking, misplaced, empty, PINNED)
+
+
+def test_the_root_the_lock_reads_under_is_two_folders_above_the_folder_the_command_names():
+    words = [*WORDS[:3], "/srv/pilot/tools/commentary_rag", *WORDS[4:]]
+    moved = (
+        BASE
+        + "COPY tools/commentary_rag /srv/pilot/tools/commentary_rag\n"
+        + "COPY data/manifests/a.json data/manifests/b.json /srv/pilot/data/manifests/\n"
+        + "CMD "
+        + json.dumps(words)
+        + "\n"
     )
-    # a stand-in context: the pilot's folder with the lock's module in it, every other path a file
-    folder = "tools/commentary_rag"
-    copied = copies(dockerfile, is_folder=folder.__eq__)
-    assert copied == [
-        (folder, "/app/tools/commentary_rag", True),
-        ("data/manifests/a.json", "/app/data/manifests/a.json", False),
-        ("data/manifests/b.json", "/app/data/manifests/b.json", False),
-        ("data/manifests/c.json", "/app/unread/c.json", False),  # not where the lock reads
-        ("data/manifests/d.json", "/app/data/manifests/d.json", False),  # under the WORKDIR
-        (None, "/app/data/manifests/z.json", True),  # from the other stage: bytes not named
-    ]  # the earlier stage's own COPY of z.json is not in the image
-    assert imported_from(dockerfile) == "/app/tools/commentary_rag"
-    assert held_at(copied, "/app/" + LOCK, exists=LOCK.__eq__) == LOCK
-    assert held_at(copied, "/app/tools/commentary_rag/absent.py", exists=LOCK.__eq__) is None
-    assert held_at(copied, "/app/data/manifests/z.json") is None
-    names = [f"data/manifests/{letter}.json" for letter in "abcdz"]
-    assert misplaced(dockerfile, names, is_folder=folder.__eq__, exists=LOCK.__eq__) == [
-        "data/manifests/c.json",
-        "data/manifests/z.json",
-    ]
-    # a file copied without a slash to a folder the stage made before goes into that folder
-    again = dockerfile + "COPY data/manifests/e.json /app/data/manifests\n"
-    assert copies(again, is_folder=folder.__eq__)[-1] == (
-        "data/manifests/e.json",
-        "/app/data/manifests/e.json",
-        False,
+    assert imported_from(moved) == "/srv/pilot/tools/commentary_rag"
+    assert misplaced(moved, PINNED) == []
+    # under /app the lock of this image does not read
+    assert misplaced(moved.replace("/srv/pilot/data/", "/app/data/"), PINNED) == PINNED
+
+
+def test_the_command_is_read_in_the_committed_form_alone():
+    def commanded(words: list[str]) -> str:
+        return image(MANIFESTS, command="CMD " + json.dumps(words) + "\n")
+
+    assert imported_from(commanded(WORDS)) == "/app/tools/commentary_rag"
+    committed = "not the committed command"
+    for words in (
+        ["python", *WORDS[1:]],  # another program
+        ["uvicorn", "other:app", *WORDS[2:]],  # another module
+        [*WORDS[:3], "tools/commentary_rag", *WORDS[4:]],  # a folder that is not absolute
+        [*WORDS[:3], "/app/tools/../elsewhere", *WORDS[4:]],
+        [*WORDS, "--app-dir", "/elsewhere"],  # the folder named once more
+        [*WORDS[:2], "--app-dir=/elsewhere", *WORDS[2:]],
+        [*WORDS, "--reload"],  # a word more
+        WORDS[:4],  # words fewer
+        ["sh", "-c", "uvicorn analyst_api:app --app-dir /elsewhere", *WORDS[3:]],
+        [*WORDS[:5], "localhost", *WORDS[6:]],
+        [*WORDS[:7], "http"],
+        [],
+    ):
+        _refused(committed, imported_from, commanded(words))
+    plainly = "not a JSON list of words written plainly"
+    for written in (
+        "CMD " + " ".join(WORDS),  # shell form: a shell reads it when the image starts
+        "CMD " + json.dumps(WORDS, separators=(",", ":")),  # written with other blanks
+        "CMD " + json.dumps(WORDS).replace("--app-dir", "--app\\u002ddir"),  # with an escape
+        "CMD " + json.dumps(WORDS).replace("[", "[ "),
+        "CMD " + json.dumps(WORDS[:-1] + [8090]),  # a number among the words
+        "CMD " + json.dumps({"--app-dir": "/app/tools/commentary_rag"}),
+        "CMD " + json.dumps(WORDS).replace('"', "'"),
+    ):
+        _refused(plainly, imported_from, image(MANIFESTS, command=written + "\n"))
+    _refused("the last stage has 0 CMD", imported_from, image(MANIFESTS, command=""))
+    _refused("the last stage has 2 CMD", imported_from, image(MANIFESTS, COMMAND.strip()))
+    # the command of an earlier stage is not the image's
+    earlier = STAND_IN.replace("AS runtime", "AS build") + BASE + "WORKDIR /app\n"
+    _refused("the last stage has 0 CMD", imported_from, earlier)
+    form = "not an instruction as the committed Dockerfile writes them"
+    _refused(form, imported_from, image(MANIFESTS, 'ENTRYPOINT ["sh", "-c"]'))
+
+
+def _files(folder: Path, dockerfile: bytes, context: bytes = b"") -> Path:
+    folder.mkdir()
+    (folder / "Dockerfile").write_bytes(dockerfile)
+    (folder / "Dockerfile.dockerignore").write_bytes(context)
+    return folder
+
+
+def test_the_two_files_are_read_as_their_bytes_are(tmp_path):
+    plain = STAND_IN.encode()
+    rules = b"*\n!tools/commentary_rag/*.py\n!data/manifests/a.json\n!data/manifests/b.json\n"
+    assert missing_from(_files(tmp_path / "plain", plain, rules), PINNED) == []
+    other = "characters other than printable ASCII and line feeds"
+    # A lone carriage return between a RUN and the COPY of the manifests. A reader of text
+    # takes it for the end of a line and finds the COPY; in the file the two are one line.
+    one_line = STAND_IN.replace(MANIFESTS, "RUN echo checking\r" + MANIFESTS).encode()
+    assert one_line != plain
+    odd = {
+        "a lone carriage return": one_line,
+        "lines ended by carriage return and line feed": plain.replace(b"\n", b"\r\n"),
+        "a byte order mark": b"\xef\xbb\xbf" + plain,
+        "a control character before a keyword": plain.replace(b"COPY data", b"\x1fCOPY data"),
+        "a tab after a keyword": plain.replace(b"COPY data", b"COPY\tdata"),
+        "a tab before a keyword": plain.replace(b"COPY data", b"\tCOPY data"),
+        "a no-break space between two names": plain.replace(b"a.json data", b"a.json\xc2\xa0data"),
+        "a vertical tab between two names": plain.replace(b"a.json data", b"a.json\x0bdata"),
+        "a form feed between two names": plain.replace(b"a.json data", b"a.json\x0cdata"),
+        "a zero byte": plain + b"\x00",
+        "a letter that is not ASCII": plain.replace(b"a.json", b"\xc3\xa4.json"),
+    }
+    for told, dockerfile in odd.items():
+        assert dockerfile != plain, told
+        folder = _files(tmp_path / told, dockerfile)
+        _refused(f"the Dockerfile: {other}", missing_from, folder, PINNED)
+    odd_rules = {
+        "rules ended by carriage return and line feed": rules.replace(b"\n", b"\r\n"),
+        "a lone carriage return in a rule": rules.replace(b"b.json\n", b"b.json\rjunk\n"),
+        "a rule after a byte order mark": b"\xef\xbb\xbf" + rules,
+        "a rule after a no-break space": rules.replace(b"!data", b"\xc2\xa0!data"),
+        "a rule after a tab": rules.replace(b"!data", b"\t!data"),
+        "a form feed in a rule": rules.replace(b"b.json\n", b"b.json\x0cjunk\n"),
+    }
+    for told, context in odd_rules.items():
+        assert context != rules, told
+        folder = _files(tmp_path / told, plain, context)
+        _refused(f"the build context's rules: {other}", missing_from, folder, PINNED)
+    # a blank at the end of a line, which a reader may or may not drop
+    blank = "a line that ends in a blank"
+    trailing = _files(tmp_path / "blank", plain.replace(b"WORKDIR /app\n", b"WORKDIR /app \n"))
+    _refused(f"the Dockerfile: {blank}", missing_from, trailing, PINNED)
+    trailing = _files(tmp_path / "blank rule", plain, rules.replace(b"a.json\n", b"a.json \n"))
+    _refused(f"the build context's rules: {blank}", missing_from, trailing, PINNED)
+
+
+def _checkout(folder: Path) -> Path:
+    """A checkout of plain files and folders that holds what the stand-in image copies."""
+    (folder / "tools/commentary_rag").mkdir(parents=True)
+    (folder / "tools/commentary_rag/holdout.py").write_text("")
+    (folder / "data/manifests").mkdir(parents=True)
+    for name in ("a.json", "b.json"):
+        (folder / "data/manifests" / name).write_text("{}")
+    return folder
+
+
+def test_a_link_in_the_checkout_is_refused(tmp_path, monkeypatch):
+    link = "is a link in the checkout, which this check does not read"
+    monkeypatch.setattr(holdout, "REPO", _checkout(tmp_path / "plain"))
+    assert misplaced(STAND_IN, PINNED) == []  # plain files and folders are read
+    # a manifest that is a link to a file elsewhere
+    linked = _checkout(tmp_path / "a manifest")
+    (tmp_path / "elsewhere.json").write_text("{}")
+    (linked / "data/manifests/b.json").unlink()
+    (linked / "data/manifests/b.json").symlink_to(tmp_path / "elsewhere.json")
+    monkeypatch.setattr(holdout, "REPO", linked)
+    _refused(f"data/manifests/b.json {link}", misplaced, STAND_IN, PINNED)
+    # the lock's module a link, in a folder that is none
+    linked = _checkout(tmp_path / "the module")
+    (tmp_path / "elsewhere.py").write_text("")
+    (linked / "tools/commentary_rag/holdout.py").unlink()
+    (linked / "tools/commentary_rag/holdout.py").symlink_to(tmp_path / "elsewhere.py")
+    monkeypatch.setattr(holdout, "REPO", linked)
+    _refused(f"tools/commentary_rag/holdout.py {link}", misplaced, STAND_IN, PINNED)
+    # the pilot's folder a link to a folder elsewhere that holds the module
+    linked = _checkout(tmp_path / "the folder")
+    (linked / "tools/commentary_rag").rename(tmp_path / "pilot")
+    (linked / "tools/commentary_rag").symlink_to(tmp_path / "pilot", target_is_directory=True)
+    monkeypatch.setattr(holdout, "REPO", linked)
+    _refused(f"tools/commentary_rag {link}", misplaced, STAND_IN, PINNED)
+    # a folder above the manifests a link
+    linked = _checkout(tmp_path / "a folder above")
+    (linked / "data").rename(tmp_path / "data")
+    (linked / "data").symlink_to(tmp_path / "data", target_is_directory=True)
+    monkeypatch.setattr(holdout, "REPO", linked)
+    _refused(f"data {link}", misplaced, STAND_IN, PINNED)
+
+
+def test_a_copy_with_a_flag_is_refused_whatever_the_flag():
+    flag = "a flag, and the committed Dockerfile copies without one"
+    # After WORKDIR /app/data/manifests a linked COPY to that path does not write into the
+    # folder as a COPY without the flag does: where a flag puts a file is not read here.
+    linked = (
+        BASE
+        + "WORKDIR /app/data/manifests\n"
+        + "COPY tools/commentary_rag /app/tools/commentary_rag\n"
+        + "COPY data/manifests/a.json /app/data/manifests/\n"
+        + "COPY --link data/manifests/b.json /app/data/manifests\n"
+        + COMMAND
     )
+    _refused(flag, misplaced, linked, PINNED)
+    for flagged in (
+        "--link",
+        "--linkother",  # no flag of Docker's
+        "--link=false",
+        "--from=build",
+        "--chown=1001:1001",
+        "--chmod=644",
+        "--parents",
+        "--exclude=*.json",
+        "-x",
+    ):
+        with_flag = STAND_IN.replace("COPY data", f"COPY {flagged} data")
+        assert with_flag != STAND_IN
+        _refused(flag, misplaced, with_flag, PINNED)
+    # after the first source, and in the place of the destination
+    _refused(flag, misplaced, STAND_IN.replace("a.json data", "a.json --link data"), PINNED)
+    _refused(flag, misplaced, image("COPY data/manifests/a.json --link"), PINNED)
+
+
+def test_a_copy_in_another_form_than_the_committed_two_is_refused():
+    plain = "not plain paths of the build context and an absolute destination"
+    for line in (
+        "COPY data/manifests/a.json data/manifests/",  # a destination that is not absolute
+        "COPY data/manifests/a.json .",
+        "COPY data/manifests/a.json ./",
+        "COPY data/manifests/a.json /app/data/manifests/.",
+        "COPY data/manifests/a.json /app/data/../data/manifests/",
+        "COPY data/manifests/a.json /app/data/manifests//",
+        "COPY data/manifests/a.json /",
+        "COPY data/manifests/a.json $HOME/",  # a variable
+        "COPY data/manifests/a.json /app/${DATA}/manifests/",
+        "COPY $MANIFEST /app/data/manifests/",
+        "COPY data/manifests/*.json /app/data/manifests/",  # a wildcard
+        "COPY data/manifests/?.json /app/data/manifests/",
+        "COPY data/manifests/[ab].json /app/data/manifests/",
+        'COPY "data/manifests/a.json" /app/data/manifests/',  # quotes
+        "COPY 'data/manifests/a.json' /app/data/manifests/",
+        'COPY ["data/manifests/a.json", "/app/data/manifests/"]',  # a JSON list
+        "COPY /data/manifests/a.json /app/data/manifests/",  # a source from a root
+        "COPY ./data/manifests/a.json /app/data/manifests/",
+        "COPY data/../data/manifests/a.json /app/data/manifests/",
+        "COPY data/manifests/ /app/data/manifests/",  # a source written with a slash
+        "COPY data//manifests/a.json /app/data/manifests/",
+        "COPY data\\manifests\\a.json /app/data/manifests/",
+        "COPY data/manifests/a.json  /app/data/manifests/",  # two blanks between two words
+        "COPY /app/data/manifests/",  # no source
+    ):
+        _refused(plain, copies, image(line))
+    # To a destination without a slash a file is written as a file of that name, or into a
+    # folder of that name where the image has one: which of the two is not read here.
+    one_folder = "to a destination without a slash at its end the committed Dockerfile copies one"
+    for line in (
+        "COPY data/manifests/a.json /app/data/manifests",
+        "COPY data/manifests/a.json data/manifests/b.json /app/data/manifests",
+        "COPY services/ingestion/src data/manifests/a.json /app/data/manifests",
+        "COPY services/ingestion/src services/ingestion/tests /app/both",
+    ):
+        _refused(one_folder, copies, image(line))
+    with_slash = "a folder copied to a destination written with a slash"
+    _refused(with_slash, copies, image("COPY services/ingestion/src /app/services/ingestion/src/"))
+    _refused(with_slash, copies, image("COPY data/manifests/a.json services/ingestion/src /app/x/"))
+
+
+def test_an_instruction_in_another_form_than_the_committed_file_s_is_refused():
+    form = "not an instruction as the committed Dockerfile writes them"
+    for line in (
+        "copy data/manifests/c.json /app/data/manifests/",  # small letters
+        "Copy data/manifests/c.json /app/data/manifests/",
+        " COPY data/manifests/c.json /app/data/manifests/",  # not at the start of its line
+        "COPY  data/manifests/c.json /app/data/manifests/",  # two blanks after the keyword
+        "COPY",  # nothing after the keyword
+        "ADD data/manifests/c.json /app/data/manifests/",  # keywords the committed file lacks
+        "ARG ROOT=/app",
+        "ONBUILD COPY data/manifests/c.json /app/data/manifests/",
+        'SHELL ["/bin/sh", "-c"]',
+        "LABEL lock=held",
+        "VOLUME /app/data",
+        "STOPSIGNAL SIGTERM",
+        "data/manifests/c.json /app/data/manifests/",
+    ):
+        _refused(form, misplaced, image(MANIFESTS, line), PINNED)
+    goes_on = "not an indented line of the instruction"
+    a, rest = "COPY data/manifests/a.json \\\n", "data/manifests/b.json /app/data/manifests/"
+    for lines in (
+        a + rest,  # the next line not indented
+        a + "\n    " + rest,  # an empty line inside
+        a + "    # data/manifests/c.json \\\n    " + rest,  # a comment inside
+        a + "# data/manifests/c.json\n    " + rest,
+        MANIFESTS + "\nRUN true \\",  # the last line of an instruction, and the next one follows
+    ):
+        _refused(goes_on, misplaced, image(lines), PINNED)
+    assert misplaced(image(a + "    " + rest), PINNED) == []
+    no_blank = "a backslash at the end of a line without a blank before it"
+    _refused(no_blank, misplaced, image(a.replace(" \\", "\\") + "    " + rest), PINNED)
+    _refused(no_blank, misplaced, image(MANIFESTS, "RUN echo \\\\", "    true"), PINNED)
+    document = "a here-document, which this check does not read"
+    hidden = "RUN cat <<EOF\nCOPY data/manifests/b.json /app/data/manifests/\nEOF"
+    within = image("COPY data/manifests/a.json /app/data/manifests/", hidden)
+    _refused(document, misplaced, within, PINNED)
+    _refused(document, misplaced, image(MANIFESTS, "COPY <<EOF /app/data/manifests/c.json"), PINNED)
+    directive = "a parser directive other than '# syntax=docker/dockerfile:1'"
+    for first in (
+        "# escape=`",
+        "#escape=`",
+        "# ESCAPE = `",
+        "# syntax=example/other:1",
+        "# syntax = docker/dockerfile:1",
+        "# check=skip=all",
+    ):
+        _refused(directive, misplaced, first + "\n" + STAND_IN, PINNED)
+    assert misplaced("# syntax=docker/dockerfile:1\n" + STAND_IN, PINNED) == []
+    folder = "not one absolute folder written plainly"
+    for to in ("app", "/app /srv", "$HOME", '"/app"', "/app/", "/app/../srv", "."):
+        _refused(folder, misplaced, image(MANIFESTS, "WORKDIR " + to), PINNED)
+
+
+def test_a_stage_begins_as_the_committed_file_s_two_do():
+    stage = "not 'FROM image@sha256:digest AS name'"
+    digest = "base@sha256:" + "0" * 64
+    for first in (
+        "FROM base",
+        "FROM base AS runtime",  # an image that is not pinned
+        f"FROM {digest}",  # a stage without a name
+        f"FROM {digest} as runtime",
+        f"FROM --platform=linux/amd64 {digest} AS runtime",
+        "FROM $BASE AS runtime",
+        f"FROM {digest[:-1]} AS runtime",  # a digest one digit short
+        f"FROM {digest}  AS runtime",
+    ):
+        _refused(stage, misplaced, STAND_IN.replace(BASE, first + "\n"), PINNED)
+    # A stage built on an earlier one would hold what that one copies. A stage is named by
+    # its name alone, never by a digest, so the form admits none.
+    build = BASE.replace("AS runtime", "AS build") + MANIFESTS + "\n"
+    on_it = build + STAND_IN.replace(BASE, "FROM build AS runtime\n").replace(MANIFESTS + "\n", "")
+    _refused(stage, misplaced, on_it, PINNED)
+    _refused("before the first FROM", misplaced, "WORKDIR /app\n" + STAND_IN, PINNED)
+    _refused("the Dockerfile has no FROM", misplaced, "# no image\n\n# " + COMMAND, PINNED)
+    _refused("the Dockerfile has no FROM", misplaced, "", PINNED)
+
+
+def test_the_rules_of_the_build_context_are_read_in_the_committed_forms_alone():
     rules = (
         "*\n"
         "!data/manifests/a.json\n"
@@ -434,341 +835,42 @@ def test_a_pinned_manifest_the_image_lacks_is_found():
     assert not in_context(rules, "data/manifests/f.json")  # admitted, then excluded by a pattern
     assert in_context(rules, "tools/commentary_rag/holdout.py")
     assert not in_context(rules, "tools/commentary_rag/test_holdout.py")
+    assert not in_context(rules, "tools/commentary_rag/split/holdout.py")  # * is of one name
     assert in_context("", "data/manifests/a.json")  # no rule: everything is in the context
-
-
-# An image like the Analyst's, on stand-in manifests: the pilot's folder and two manifests the
-# lock is taken to pin, copied by name to where it reads them.
-COMMAND = 'CMD ["uvicorn", "analyst_api:app", "--app-dir", "/app/tools/commentary_rag"]\n'
-STAND_IN = (
-    "FROM base\n"
-    "WORKDIR /app\n"
-    "COPY tools/commentary_rag /app/tools/commentary_rag\n"
-    "COPY data/manifests/a.json data/manifests/b.json /app/data/manifests/\n" + COMMAND
-)
-PINNED = ["data/manifests/a.json", "data/manifests/b.json"]
-
-
-def test_a_manifest_another_file_is_copied_over_is_found():
-    assert misplaced(STAND_IN, PINNED) == []
-    # the path the lock reads holds the bytes of another file: the last COPY onto it decides
-    over = STAND_IN + "COPY data/manifests/other.json /app/data/manifests/b.json\n"
-    assert misplaced(over, PINNED) == ["data/manifests/b.json"]
-
-
-def test_a_manifest_copied_once_more_to_another_place_stays_where_the_lock_reads_it():
-    twice = STAND_IN + "COPY data/manifests/b.json /app/archive/b.json\n"
-    assert misplaced(twice, PINNED) == []
-
-
-def test_a_folder_copied_to_a_destination_with_a_slash_lands_as_without_one():
-    # Docker copies a folder's contents into the destination, with or without the slash
-    slash = STAND_IN.replace("/app/tools/commentary_rag\n", "/app/tools/commentary_rag/\n")
-    assert slash != STAND_IN
-    assert misplaced(slash, PINNED) == []
-
-
-def test_a_file_copied_into_a_folder_that_an_earlier_folder_copy_installed_is_found():
-    # data/ is copied whole, so /app/data/manifests is a folder of the image: a file copied there
-    # later, without a slash, goes into it and writes over the manifest of its name
-    whole = (
-        "FROM base\n"
-        "WORKDIR /app\n"
-        "COPY tools/commentary_rag /app/tools/commentary_rag\n"
-        "COPY data /app/data\n" + COMMAND
-    )
-    folders = {"tools/commentary_rag", "data", "data/manifests", "over"}.__contains__
-    files = {LOCK, *PINNED, "over/b.json"}.__contains__
-    assert misplaced(whole, PINNED, is_folder=folders, exists=files) == []
-    over = whole + "COPY over/b.json /app/data/manifests\n"
-    assert copies(over, is_folder=folders)[-1] == (
-        "over/b.json",
-        "/app/data/manifests/b.json",
-        False,
-    )
-    assert misplaced(over, PINNED, is_folder=folders, exists=files) == ["data/manifests/b.json"]
-
-
-def test_a_manifest_that_a_copy_from_another_stage_writes_over_is_found():
-    # what another stage holds is not known here: where it writes, nothing is taken for pinned
-    build = "FROM base AS build\nRUN touch /tmp/other.json\n"
-    onto = build + STAND_IN + "COPY --from=build /tmp/other.json /app/data/manifests/b.json\n"
-    assert misplaced(onto, PINNED) == ["data/manifests/b.json"]
-    into = build + STAND_IN + "COPY --from=build /tmp/other.json /app/data/manifests/\n"
-    assert misplaced(into, PINNED) == PINNED
-    # elsewhere it writes over nothing, and a manifest copied after it is the manifest again
-    assert misplaced(build + STAND_IN + "COPY --from=build /tmp/other.json /opt/\n", PINNED) == []
-    again = onto + "COPY data/manifests/b.json /app/data/manifests/\n"
-    assert misplaced(again, PINNED) == []
-    # without the slash it is not known whether the other stage left a folder of that name
-    unsure = onto + "COPY data/manifests/b.json /app/data/manifests/b.json\n"
-    assert misplaced(unsure, PINNED) == ["data/manifests/b.json"]
-    # an ADD and a wildcard write bytes this check cannot name either
-    for unnamed in ("ADD over.tar /app/data/manifests/\n", "COPY over/*.json /app/data/manifests/\n"):
-        assert misplaced(STAND_IN + unnamed, PINNED) == PINNED
-
-
-def test_a_folder_member_that_the_build_context_excludes_writes_over_nothing():
-    # over/ is copied onto the manifests' folder: its a.json replaces the pinned one, and its
-    # b.json would, but the context excludes that file, so the image keeps the pinned b.json
-    over = STAND_IN + "COPY over /app/data/manifests/\n"
-    folders = {"tools/commentary_rag", "over"}.__contains__
-    files = {LOCK, *PINNED, "over/a.json", "over/b.json"}.__contains__
-    assert misplaced(over, PINNED, "", is_folder=folders, exists=files) == PINNED
-    assert misplaced(over, PINNED, "over/b.json\n", is_folder=folders, exists=files) == [
-        "data/manifests/a.json"
-    ]
-    # and a manifest copied by name that the context excludes is not in the image
-    assert misplaced(STAND_IN, PINNED, "data/manifests/b.json\n") == ["data/manifests/b.json"]
-
-
-def test_a_second_copy_of_the_lock_module_names_no_second_root():
-    # the image imports the lock from its --app-dir alone: a further copy of the module, kept
-    # elsewhere, is read by nothing and needs no manifests beside it
-    twice = STAND_IN + (
-        "COPY tools/commentary_rag/holdout.py /archive/tools/commentary_rag/holdout.py\n"
-    )
-    assert misplaced(twice, PINNED) == []
-
-
-def test_an_image_that_does_not_hold_the_lock_where_it_imports_it_is_refused():
-    module = "COPY tools/commentary_rag /app/tools/commentary_rag\n"
-    for broken, reason in [
-        (STAND_IN.replace(COMMAND, ""), "names no --app-dir"),
-        (STAND_IN.replace(module, ""), "does not hold the lock's module"),
-        (STAND_IN.replace(module, module.replace("/app/tools", "/srv/tools")), "does not hold"),
-        (STAND_IN + "COPY --from=build /x /app/tools/commentary_rag/\n", "does not hold"),
-    ]:
-        try:
-            misplaced(broken, PINNED)
-        except AssertionError as refused:
-            assert reason in str(refused), str(refused)
-        else:
-            raise AssertionError("passed: " + reason)
-
-
-def test_the_folder_the_image_imports_from_is_the_one_its_last_command_names():
-    assert imported_from(STAND_IN) == "/app/tools/commentary_rag"
-    relative = 'FROM base\nWORKDIR /app\nCMD ["uvicorn", "analyst_api:app", "--app-dir=tools/commentary_rag"]\n'
-    assert imported_from(relative) == "/app/tools/commentary_rag"
-    # the last command decides, and this one names no folder
-    assert imported_from(STAND_IN + 'CMD ["python", "-m", "http.server"]\n') is None
-
-
-def _refused(reason: str, check, *given) -> None:
-    """``check`` refuses what it is given, and says why."""
-    try:
-        check(*given)
-    except AssertionError as refused:
-        assert reason in str(refused), str(refused)
-    else:
-        raise AssertionError("passed: " + reason)
-
-
-# What each of the tests below expects was built with Docker first (BuildKit, an image from
-# scratch for every case, exported and listed, 2026-12-06 and 2026-12-07 UTC). The cases and what
-# Docker built are on the evidence page (docs/evidence/2026-12-06-change-analyst-4700-real.md).
-
-
-def test_the_dockerfile_is_read_line_by_line_as_docker_reads_it():
-    # the blanks after a keyword: a tab or a form feed, and the keyword in small letters
-    other = "data/manifests/other.json /app/data/manifests/b.json\n"
-    for keyword in ("COPY\t", "COPY\f", "copy ", "Copy \t "):
-        assert misplaced(STAND_IN + keyword + other, PINNED) == ["data/manifests/b.json"], keyword
-    # a line that goes on takes the next one with it: the COPY below is then no instruction
-    only_a = STAND_IN.replace(" data/manifests/b.json", "")
-    later = "COPY data/manifests/b.json /app/data/manifests/\n"
-    assert misplaced(only_a, PINNED) == ["data/manifests/b.json"]
-    assert misplaced(only_a + later, PINNED) == []
-    for told, run in {
-        "a backslash": "RUN true \\\n",
-        "a backslash and blanks after it": "RUN true \\ \t\n",
-        "a backslash before a carriage return": "RUN true \\\r\n",
-        "a comment line inside": "RUN true \\\n  # a remark\n",
-        "empty lines inside": "RUN true \\\n\n   \n",
-    }.items():
-        assert misplaced(only_a + run + later, PINNED) == ["data/manifests/b.json"], told
-    # two backslashes are a backslash of the command's own: the line ends there
-    assert misplaced(only_a + "RUN echo \\\\\n" + later, PINNED) == []
-    # a Dockerfile with carriage returns reads as without them
-    assert misplaced(STAND_IN.replace("\n", "\r\n"), PINNED) == []
-    assert _instructions("# a remark\n\n  run true \\\n   && false\nCOPY\ta b\n") == [
-        ("RUN", "true    && false"),
-        ("COPY", "a b"),
-    ]
-
-
-def test_a_dockerfile_in_a_form_this_check_does_not_read_is_refused():
-    over = "data/manifests/other.json /app/data/manifests/b.json\n"
-    for unread, reason in [
-        # Docker reads no instruction inside a here-document, and the name of its end is its own
-        (STAND_IN + "RUN cat > /tmp/notes <<EOF\nCOPY " + over + "EOF\n", "a here-document"),
-        (STAND_IN + "COPY <<EOF /app/notes\nCOPY " + over + "EOF\n", "a here-document"),
-        ("# escape=`\n" + STAND_IN, "its own escape character"),
-        # Docker puts a value in a variable's place, and this check has none
-        (STAND_IN + "ENV NAME=b.json\nCOPY data/x.json /app/data/manifests/${NAME}\n", "a variable"),
-        (STAND_IN + "ARG FROM=data/manifests\nCOPY $FROM/other.json /app/data/\n", "a variable"),
-        (STAND_IN.replace("WORKDIR /app", "ENV ROOT=/srv\nWORKDIR $ROOT"), "a variable"),
-        (STAND_IN + 'COPY "data/manifests/other.json" /app/data/manifests/b.json\n', "quotes"),
-        (STAND_IN + "COPY data/manifests/other.json /app/data/manifests/b\\.json\n", "a backslash"),
-        (STAND_IN + 'COPY ["data/manifests/other.json", "/app/b.json"]\n', "a JSON list"),
-        (STAND_IN + "COPY data/manifests/other.json\n", "no source and destination"),
-        (STAND_IN + "WORKDIR /app /srv\n", "not one folder"),
-        # with an ENTRYPOINT the CMD is what that program is given, not what runs
-        (STAND_IN + 'ENTRYPOINT ["python", "-m", "elsewhere"]\n', "an ENTRYPOINT"),
-    ]:
-        _refused(reason, misplaced, unread, PINNED)
-
-
-def test_a_copy_with_a_flag_this_check_does_not_know_names_no_bytes():
-    by_name = "COPY data/manifests/a.json data/manifests/b.json /app/data/manifests/\n"
-    assert by_name in STAND_IN
-    # who owns the bytes, their mode and how the layer is linked change no byte and no place
-    for flags in ("--chown=1001:1001", "--chmod=644 --link", "--link"):
-        flagged = STAND_IN.replace(by_name, by_name.replace("COPY", "COPY " + flags))
-        assert misplaced(flagged, PINNED) == [], flags
-    # --parents keeps the source's folders under the destination, --exclude leaves files out,
-    # --from takes another stage's files: where such a COPY writes, nothing is named
-    for flags in ("--parents", "--exclude=*.json", "--from=build", "--link --parents"):
-        flagged = STAND_IN.replace(by_name, by_name.replace("COPY", "COPY " + flags))
-        assert misplaced(flagged, PINNED) == PINNED, flags
-
-
-def test_a_destination_that_ends_in_a_dot_is_a_folder_and_a_source_is_a_path_of_the_context():
-    a = "data/manifests/a.json"
-    start = "FROM base\nWORKDIR /app\n"
-    # a file goes into a destination that names a folder by a dot, as into one with a slash
-    for destination in ("data/manifests/.", "/app/data/manifests/.", "data/manifests/"):
-        assert copies(f"{start}COPY {a} {destination}\n")[-1] == (a, "/app/" + a, False)
-    assert copies(f"{start}COPY {a} .\n")[-1] == (a, "/app/a.json", False)
-    # and becomes the destination itself where that names no folder
-    assert copies(f"{start}COPY {a} data/manifests\n")[-1] == (a, "/app/data/manifests", False)
-    # however a source is written, it is the path from the context's root
-    for written in ("/" + a, "./" + a, "data/elsewhere/../manifests/a.json"):
-        assert copies(f"{start}COPY {written} data/manifests/\n")[-1] == (a, "/app/" + a, False)
-
-
-def test_a_folder_the_build_context_excludes_is_no_folder_of_the_image():
-    # skeleton/ is copied onto /app/data and holds a folder manifests/; a manifest is then copied
-    # to /app/data/manifests, without a slash
-    skeleton = (
-        "FROM base\n"
-        "WORKDIR /app\n"
-        "COPY tools/commentary_rag /app/tools/commentary_rag\n"
-        "COPY skeleton /app/data\n"
-        "COPY data/manifests/b.json /app/data/manifests\n" + COMMAND
-    )
-    folders = {"tools/commentary_rag", "skeleton", "skeleton/manifests"}.__contains__
-    files = {LOCK, "data/manifests/b.json", "skeleton/readme", "skeleton/manifests/keep"}
-    b = ["data/manifests/b.json"]
-
-    def lacks(rules: str) -> list[str]:
-        return misplaced(skeleton, b, rules, is_folder=folders, exists=files.__contains__)
-
-    # the context holds the folder, with its members or without them: the image has the folder,
-    # and the manifest goes into it under its own name
-    for rules in ("", "skeleton/manifests/*\n", "skeleton/manifests/**\n"):
-        assert lacks(rules) == [], rules
-    # the context excludes the folder, though the checkout holds it: the image has none there,
-    # and the manifest becomes a file of the folder's name
-    excluded = "skeleton/manifests\n"
-    assert copies(skeleton, folders, excluded)[-1] == (b[0], "/app/data/manifests", False)
-    assert lacks(excluded) == b
-    # excluded, and a rule admits something again: Docker then brings the folder if a member of
-    # it is admitted. This check does not list the checkout and cannot tell: nothing is named
-    for rules in ("skeleton/manifests\n!skeleton/manifests/keep\n", "skeleton\n!skeleton/readme\n"):
-        assert copies(skeleton, folders, rules)[-1] == (None, "/app/data/manifests", True), rules
-        assert lacks(rules) == b, rules
-
-
-def test_the_rules_of_the_build_context_are_read_as_docker_reads_them():
-    b = "data/manifests/b.json"
-    # a ./ or a slash before a rule, a slash after it and blanks around it do not count
-    for rule in ("./data/manifests/b.json", "/data/manifests/b.json/", "  data/manifests/b.json \t"):
-        assert not in_context(rule + "\n", b), rule
-        assert in_context("*\n ! " + rule + "\n", b), rule
-    # a line is a comment only where # is its first character
-    assert in_context("#x\n", "#x")
-    assert not in_context(" #x\n", "#x")
-    # ** spans folders, any number and none; at the end of a rule it is everything beneath
-    assert not in_context("**/b.json\n", b)
-    assert not in_context("**/b.json\n", "b.json")
-    assert not in_context("data/**/b.json\n", b)
-    assert not in_context("data/**/b.json\n", "data/b.json")
-    assert not in_context("data/**\n", b)
-    assert in_context("data/**\n", "data")
-    assert in_context("data/*\n", "data") and not in_context("data/*\n", "data/manifests")
-    # a rule this check does not read is refused, not passed over as matching nothing
-    for rule in ("data/manifests/[b].json", "!data/manifests/[ab].json", "data/manifests/b\\.json"):
-        _refused("a character class, a backslash or **", in_context, "*\n" + rule + "\n", b)
-    for rule in ("..", "../data", "./", "!"):
-        _refused("not a path inside the context", in_context, rule + "\n", b)
-
-
-def test_several_sources_are_written_one_after_the_other():
-    # to a folder, each under its own name
-    assert misplaced(STAND_IN, PINNED) == []
-    # to a destination without a slash that is no folder, each becomes that one file: the image
-    # then holds the last of them at the folder's place, and no manifest under its name
-    one_file = STAND_IN.replace(" /app/data/manifests/\n", " /app/data/manifests\n")
-    assert one_file != STAND_IN
-    assert copies(one_file)[-2:] == [
-        ("data/manifests/a.json", "/app/data/manifests", False),
-        ("data/manifests/b.json", "/app/data/manifests", False),
-    ]
-    assert held_at(copies(one_file), "/app/data/manifests") == "data/manifests/b.json"
-    assert misplaced(one_file, PINNED) == PINNED
-    # where the stage made the folder before, both go into it
-    assert misplaced(one_file.replace("WORKDIR /app\n", "WORKDIR /app/data/manifests\nWORKDIR /app\n"), PINNED) == []
-
-
-def test_only_the_blanks_docker_splits_at_part_two_words():
-    by_name = "COPY data/manifests/a.json data/manifests/b.json /app/data/manifests/\n"
-    assert by_name in STAND_IN
-    # a vertical tab, a form feed and a carriage return part two words as a blank does
-    for blank in ("\t", "\v", "\f", "\r", " \t "):
-        assert misplaced(STAND_IN.replace(by_name, by_name.replace(".json data", ".json" + blank + "data")), PINNED) == [], repr(blank)
-    # a no-break space parts nothing for Docker (it looks for one file of that name and fails):
-    # an instruction with a character outside printable ASCII is not read
-    for sign in (" ", " ", "\x1f", "ä"):
-        unread = STAND_IN.replace(by_name, by_name.replace(".json data", ".json" + sign + "data"))
-        _refused("outside printable ASCII", misplaced, unread, PINNED)
-        _refused("outside printable ASCII", misplaced, STAND_IN + "RUN echo " + sign + "\n", PINNED)
-    # in a comment such a character is no instruction's, and a byte order mark begins no keyword
-    assert misplaced("﻿" + STAND_IN + "# ä  \n", PINNED) == []
-
-
-def test_a_command_in_shell_form_is_refused():
-    # a shell reads the line when the image starts: it may change the folder, or put a value
-    # in a variable's place, before the program is started
-    for command in (
-        "CMD uvicorn analyst_api:app --app-dir /app/tools/commentary_rag\n",
-        "CMD cd /srv && uvicorn analyst_api:app --app-dir tools/commentary_rag\n",
-        'CMD ["uvicorn", "analyst_api:app", "--app-dir", /app/tools/commentary_rag]\n',
-        'CMD ["uvicorn", "--app-dir", 7]\n',
+    # a rule for a folder holds for what is in it, until a later rule matches
+    assert not in_context("tools\n", LOCK)
+    assert in_context("tools\n!tools/commentary_rag\n", LOCK)
+    assert not in_context("tools\n!tools/commentary_rag\n**/holdout.py\n", LOCK)
+    assert not in_context("**/commentary_rag\n", LOCK)
+    assert in_context("commentary_rag\nholdout.py\n", LOCK)  # a path is from the context's root
+    # a name that begins with two dots is a name of the context
+    assert in_context("*\n!data/manifests/a.json\n..cache\n", "data/manifests/a.json")
+    assert not in_context("..cache\n", "..cache")
+    form = "not of a form the committed ignore file uses"
+    for rule in (
+        "..",  # leaves the context
+        "../data",
+        "data/../manifests",
+        "!../data/manifests/a.json",
+        ".",
+        "./data",
+        "/data",
+        "data/",
+        "data//manifests",
+        "?.json",
+        "[ab].json",
+        "data\\manifests",
+        "**",
+        "data/**",
+        "**/data/a.json",
+        "data/**/a.json",
+        "*/a.json",  # * in another name than the last
+        "da*/a.json",
+        "***",
+        " data",
+        "data manifests",
+        "!",
+        "!!data",
+        "! data",
     ):
-        _refused("in shell form", misplaced, STAND_IN.replace(COMMAND, command), PINNED)
-    # the folder is the one the image starts in: its last WORKDIR, wherever the CMD stands
-    moved = 'FROM base\nWORKDIR /app\nCMD ["uvicorn", "x:app", "--app-dir", "tools/commentary_rag"]\nWORKDIR /srv\n'
-    assert imported_from(moved) == "/srv/tools/commentary_rag"
-
-
-def test_the_lines_of_the_build_context_are_docker_s_lines():
-    b = "data/manifests/b.json"
-    # a line ends at a line feed, with a carriage return before it or without
-    assert not in_context("a.json\r\n" + b + "\r\n", b)
-    # a form feed or a lone carriage return ends no line, and Docker fails the build on such a
-    # rule; a no-break space around a rule Docker trims away: none of them is read here
-    for rule in (b + "\x0cjunk", b + "\rjunk", " " + b, "data/manifests/bä.json", b + "\x1f"):
-        _refused("outside printable ASCII", in_context, "*\n!" + rule + "\n", b)
-        _refused("outside printable ASCII", in_context, rule + "\n", b)
-    # in a comment such a character is no rule's, and a byte order mark begins no rule
-    assert not in_context("﻿" + b + "\n# ä\x0c\n", b)
-    # ** inside a name is not read
-    for rule in ("data/**b.json", "data**/b.json", "data/***/b.json", "**b.json"):
-        _refused("** inside a name", in_context, rule + "\n", b)
-    # and whether a rule admits anything again is asked of the rules as they are read
-    skeleton = "FROM base\nCOPY skeleton /app/data\nCOPY data/manifests/b.json /app/data/manifests\n"
-    folders = {"skeleton", "skeleton/manifests"}.__contains__
-    assert copies(skeleton, folders, "skeleton/manifests\n#!x\n")[-1] == (b, "/app/data/manifests", False)
-    assert copies(skeleton, folders, "skeleton/manifests\n \t! x\n")[-1] == (None, "/app/data/manifests", True)
+        _refused(form, in_context, rule + "\n", "data/manifests/a.json")

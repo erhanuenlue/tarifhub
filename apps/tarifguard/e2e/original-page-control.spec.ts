@@ -20,6 +20,7 @@ import {
   type Picture,
   platformOf,
   readDisplayedPage,
+  REFERENCE_FILES,
   ROW,
   type RowReading,
 } from "../e2e-live/original-page";
@@ -32,8 +33,11 @@ import {
  * refuses, each with the screenshot that differs, how many of its pixels and where:
  *
  *   the comparison itself, without a browser page: one channel of one pixel, another size, a PNG
- *   that tells beside its pixels how they are to be shown (transparency, colour) or is damaged;
- *   the record of the references: both screenshots one file, another original, another row;
+ *   that tells beside its pixels how they are to be shown (transparency, colour), is damaged, or
+ *   holds a part that PNG does not have that way (no size, a pixel density misplaced or miswritten,
+ *   an end that holds bytes, bytes after its packed pixels);
+ *   the record of the references: both screenshots one file, another original, another row, and
+ *   a file named elsewhere, which is not opened;
  *   the page: a white placeholder; another digit in the place of one of the value's («18.6»,
  *   «16.8», «10.6», «16.0»), the decimal point erased (166) or faded to almost the paper's colour,
  *   one pixel that closes the first «6», a faint point between the «1» and the «6» (1.6.6), one
@@ -207,8 +211,16 @@ const withPart = (png: Buffer, type: string, body: number[] | Buffer) => Buffer.
 
 type Shot = "marks_shown" | "marks_hidden";
 const SHOTS: Shot[] = ["marks_shown", "marks_hidden"];
-/** A reference screenshot, as committed. */
-const referenceFile = (shot: Shot): Buffer => fs.readFileSync(path.join(REFERENCE, RECORD.images[shot].file));
+/** A reference screenshot, as committed: opened under the check's own name for it, never under one a record gives. */
+const referenceFile = (shot: Shot): Buffer => fs.readFileSync(path.join(REFERENCE, REFERENCE_FILES[shot]));
+/** A reading as the references' renderer gives it of the authentic page, at rest. */
+const authenticReading = (): RowReading => ({
+  renderer: RECORD.renderer,
+  page: { x: 533, y: 208, ...RECORD.page_css },
+  marks_shown: referenceFile("marks_shown"),
+  marks_hidden: referenceFile("marks_hidden"),
+  unsettled: [],
+});
 
 type Colour = [number, number, number];
 type Box = { x0: number; y0: number; x1: number; y1: number }; // end exclusive
@@ -437,7 +449,7 @@ test("the comparison takes a picture of another size for different in every pixe
   expect(found).toEqual({ pixels: 30, within: null, first: "6 x 5 pixels against the reference's 6 x 4" });
 });
 
-test("a PNG is read whole or not at all: one that says how its pixels are to be shown, is damaged, breaks off or goes on is refused", () => {
+test("a PNG is read whole or not at all: one that says how its pixels are to be shown, is damaged, breaks off, goes on or holds a part PNG does not have that way is refused", () => {
   const paper = encodePng(plain(6, 4, PAPER));
   const refused = (png: Buffer, why: string) => expect(() => difference(png, paper), why).toThrow(`a PNG ${why}: not read`);
   const [header, pixels] = [paper.subarray(16, 29), paper.subarray(41, 41 + paper.readUInt32BE(33))];
@@ -471,8 +483,9 @@ test("a PNG is read whole or not at all: one that says how its pixels are to be 
   // the pixels in two parts are the same pixels, as long as nothing stands between the parts
   const [first, second] = [pixels.subarray(0, 7), pixels.subarray(7)];
   expect(difference(built(chunk("IHDR", header), chunk("IDAT", first), chunk("IDAT", second)), paper).pixels).toBe(0);
-  const between = built(chunk("IHDR", header), chunk("IDAT", first), chunk("pHYs", Buffer.alloc(9)), chunk("IDAT", second));
-  refused(between, "whose pixels are in parts that do not follow one another");
+  const density = [0, 0, 0x10, 0xea, 0, 0, 0x10, 0xea, 1]; // 4330 pixels a metre each way
+  const between = built(chunk("IHDR", header), chunk("IDAT", first), chunk("pHYs", Buffer.from(density)), chunk("IDAT", second));
+  refused(between, "that states its pixel density after its pixels");
 
   const kind = (change: (header: Buffer) => void) => {
     const other = Buffer.from(header);
@@ -483,6 +496,34 @@ test("a PNG is read whole or not at all: one that says how its pixels are to be 
     refused(kind((other) => void (other[index] = value)), "of another kind than 8-bit RGB or RGBA"); // 16 bits, a palette, grey, interlaced
   }
   refused(kind((other) => void other.writeUInt32BE(5, 4)), "whose pixels are not all there"); // one row more than the file holds
+
+  // An undamaged part is not yet a part as PNG has it. A picture of no size, with the packed
+  // pixels such a picture would have (a filter byte a row and nothing else):
+  const sized = (width: number, height: number) => {
+    const other = Buffer.from(header);
+    other.writeUInt32BE(width, 0);
+    other.writeUInt32BE(height, 4);
+    return built(chunk("IHDR", other), chunk("IDAT", zlib.deflateSync(Buffer.alloc(height * (width * 4 + 1)))));
+  };
+  expect(decodePng(sized(1, 1)), "the staging builds a picture that is read").toMatchObject({ width: 1, height: 1 });
+  refused(sized(0, 4), "of no size");
+  refused(sized(4, 0), "of no size");
+  // an end that holds a byte
+  refused(Buffer.concat([paper.subarray(0, paper.length - 12), chunk("IEND", Buffer.from([0]))]), "whose end holds bytes");
+  // the pixel density: nine bytes, in pixels a metre or in no unit, once, before the pixels
+  expect(difference(withPart(paper, "pHYs", [...density.slice(0, 8), 0]), paper).pixels, "in no unit, which PNG has too").toBe(0);
+  refused(withPart(paper, "pHYs", [0]), "whose pixel density is not written as PNG writes it");
+  refused(withPart(paper, "pHYs", [...density, 0]), "whose pixel density is not written as PNG writes it");
+  refused(withPart(paper, "pHYs", [...density.slice(0, 8), 2]), "whose pixel density is not written as PNG writes it");
+  refused(withPart(withPart(paper, "pHYs", density), "pHYs", density), "that states its pixel density twice");
+  refused(built(chunk("IHDR", header), chunk("IDAT", pixels), chunk("pHYs", Buffer.from(density))), "that states its pixel density after its pixels");
+  refused(built(chunk("IHDR", header), chunk("IDAT", pixels), chunk("pHYs", Buffer.from([0]))), "that states its pixel density after its pixels");
+  // The packed pixels end where their parts end. Unpacking stops at the end of the packed
+  // stream, so what follows it in the same part, or in a part of its own, would not be read
+  const after = (...more: Buffer[]) => built(chunk("IHDR", header), ...more);
+  refused(after(chunk("IDAT", Buffer.concat([pixels, Buffer.from([1, 2, 3])]))), "with bytes after its packed pixels");
+  refused(after(chunk("IDAT", Buffer.concat([pixels, pixels]))), "with bytes after its packed pixels"); // the pixels once more
+  refused(after(chunk("IDAT", pixels), chunk("IDAT", Buffer.from([1, 2, 3]))), "with bytes after its packed pixels");
 });
 
 /** The pixels the browser's own decoder reads from ``png``: red, green, blue and opacity, row by row. */
@@ -501,6 +542,7 @@ async function browserReads(page: Page, png: Buffer): Promise<Buffer> {
 test("the reference screenshots are the two the curator approved, the files their record names, and the browser reads the same pixels from them", async ({ page }) => {
   for (const shot of SHOTS) {
     const png = referenceFile(shot);
+    expect(RECORD.images[shot].file, `${shot}: the record names the file by the check's name for it`).toBe(REFERENCE_FILES[shot]);
     expect(RECORD.images[shot].sha256, `${shot}: the record names the approved screenshot`).toBe(APPROVED[shot]);
     expect(createHash("sha256").update(png).digest("hex")).toBe(RECORD.images[shot].sha256);
     const ours = decodePng(png);
@@ -535,7 +577,7 @@ test("a PNG that names a transparent colour beside its pixels is two pictures: t
 function forgedFolder(name: string, forge: (record: typeof RECORD, files: Record<string, Buffer>) => void): string {
   const record = JSON.parse(JSON.stringify(RECORD));
   const files: Record<string, Buffer> = {};
-  for (const shot of SHOTS) files[RECORD.images[shot].file] = referenceFile(shot);
+  for (const shot of SHOTS) files[REFERENCE_FILES[shot]] = referenceFile(shot);
   forge(record, files);
   const folder = test.info().outputPath(name);
   fs.mkdirSync(folder, { recursive: true });
@@ -545,9 +587,9 @@ function forgedFolder(name: string, forge: (record: typeof RECORD, files: Record
 }
 
 test("the record of the reference screenshots is read only where it is of this check: a forged one accepts no row, with marks or without", () => {
-  const [shown, hidden] = SHOTS.map(referenceFile);
   // a reading as the references' renderer gives it of the authentic page, and one of a row on which no mark is painted
-  const authentic: RowReading = { renderer: RECORD.renderer, page: { x: 533, y: 208, ...RECORD.page_css }, marks_shown: shown, marks_hidden: hidden, unsettled: [] };
+  const authentic = authenticReading();
+  const [shown, hidden] = [authentic.marks_shown, authentic.marks_hidden];
   const unmarked: RowReading = { ...authentic, marks_shown: hidden };
   expectAuthenticRow(authentic);
   expectAuthenticRow(authentic, forgedFolder("untouched", () => {}));
@@ -556,7 +598,7 @@ test("the record of the reference screenshots is read only where it is of this c
   const moving = { ...authentic, unsettled: ["an animation is in effect (fade, running) on <div>"] };
   expect(() => expectAuthenticRow(moving)).toThrow(/the page was not at rest while the row was read/);
 
-  const [shownName, sha256] = [RECORD.images.marks_shown.file, (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex")];
+  const [shownName, sha256] = [REFERENCE_FILES.marks_shown, (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex")];
   const notOfThisCheck = /the record of the reference screenshots \(page-25-row-4700\.json\) is not of this check/;
   const forgeries: [string, RegExp, Parameters<typeof forgedFolder>[1]][] = [
     // the record names the screenshot without marks for both
@@ -582,6 +624,36 @@ test("the record of the reference screenshots is read only where it is of this c
   }
 });
 
+test("a reference screenshot is opened under the check's own two names alone: a file a forged record names elsewhere is refused and not opened", () => {
+  const authentic = authenticReading();
+  // the record names a file outside its folder for the row with marks. That file is there and is
+  // the authentic screenshot, so its hash is the record's: only its name and its place are wrong
+  const folder = forgedFolder("names-a-file-elsewhere", (record, files) => {
+    delete files[REFERENCE_FILES.marks_shown];
+    record.images.marks_shown.file = "../elsewhere.png";
+  });
+  const elsewhere = path.join(path.dirname(folder), "elsewhere.png");
+  fs.writeFileSync(elsewhere, authentic.marks_shown);
+
+  // every file the check opens while it is asked, by the path it opens it under
+  const itself = fs as unknown as { readFileSync: (...given: unknown[]) => unknown };
+  const real = itself.readFileSync;
+  const opened: string[] = [];
+  itself.readFileSync = (...given: unknown[]) => {
+    opened.push(path.resolve(String(given[0])));
+    return real(...given);
+  };
+  const notOfThisCheck = /the record of the reference screenshots \(page-25-row-4700\.json\) is not of this check/;
+  try {
+    expect(() => expectAuthenticRow(authentic, folder)).toThrow(notOfThisCheck);
+    expect(() => differencesFromReference(authentic, folder)).toThrow(notOfThisCheck);
+  } finally {
+    itself.readFileSync = real;
+  }
+  expect(opened, "the record itself was opened: the list is of what the check opens").toContain(path.join(folder, "page-25-row-4700.json"));
+  expect(opened, "the file the record names elsewhere was not opened").not.toContain(elsewhere);
+});
+
 test("the pinned browser is the build the reference screenshots were made with", async ({ browser }) => {
   expect(
     browser.version(),
@@ -605,7 +677,7 @@ test("negative control: a white 1 x 1 page image fails the visual check", async 
   const blank = decodePng(reading.marks_hidden);
   const white = encodePng(plain(blank.width, blank.height, [255, 255, 255]));
   expect(difference(reading.marks_hidden, white).pixels).toBe(0);
-  const notWhite = difference(fs.readFileSync(path.join(REFERENCE, RECORD.images.marks_hidden.file)), white).pixels;
+  const notWhite = difference(referenceFile("marks_hidden"), white).pixels;
   expect(notWhite).toBeGreaterThan((blank.width * blank.height) / 2);
   expect(differences.marks_hidden.pixels).toBe(notWhite);
   expect(differences.marks_shown.pixels).toBeGreaterThan(0);
@@ -845,7 +917,7 @@ test("negative control: a mark that paints the reference over a page without its
   });
   const viewer = await openWith(page, erased, pdf);
   // what a mark could do at worst: show a person exactly the reference's row, over a page that says 166
-  const reference = fs.readFileSync(path.join(REFERENCE, RECORD.images.marks_shown.file));
+  const reference = referenceFile("marks_shown");
   await addMark(viewer, ROW, `url(data:image/png;base64,${reference.toString("base64")})`);
   await expectRefused(page, viewer, testInfo, { marks_shown: "same", marks_hidden: inTheRow(POINT) });
 });
@@ -911,13 +983,7 @@ test("negative control: a page that covers the value once its marks are shown ag
 // The renderer
 // --------------------------------------------------------------------------- //
 
-test("the reading names the system and the processor in the browser's own words, whatever this process says of its own", async ({ page, browser }) => {
-  // on this machine the browser runs beside this process: the two agree, each in its own words
-  const host = {
-    platform: ({ darwin: "macOS", linux: "Linux", win32: "Windows" } as Record<string, string>)[os.platform()],
-    architecture: ({ arm64: "arm", x64: "x86" } as Record<string, string>)[os.arch()],
-    bitness: "64",
-  };
+test("the check names the system and the processor in the browser's own words, whatever node:os says of this process, also of a browser it is asked of for the first time", async ({ page, browser }) => {
   const itself = os as unknown as { platform: () => string; arch: () => string };
   const real = { platform: itself.platform, arch: itself.arch };
   await page.route(IMAGE, (route) => route.fulfill({ contentType: "image/png", body: PLACEHOLDER }));
@@ -929,18 +995,59 @@ test("the reading names the system and the processor in the browser's own words,
   });
   expect(descriptor.user_agent).toContain("Windows NT");
   expect(descriptor.platform).toBe("Windows");
+
+  // A browser of its own, which the check has not been asked of: what the check says of it is
+  // not an answer it kept from an earlier control. Launched before node:os is made to lie. The
+  // lie changes the module's own functions: a copy of them taken earlier is not reached by it.
+  const fresh = await browser.browserType().launch();
   Object.assign(itself, { platform: () => "plan9", arch: () => "vax" });
   try {
-    expect(await platformOf(browser)).toEqual(host);
+    // What that browser says of itself, read here apart from the check. Its own user agent, asked
+    // of the browser and of no page, so no context's setting is in it:
+    const session = await fresh.newBrowserCDPSession();
+    const own: string = (await session.send("Browser.getVersion")).userAgent;
+    await session.detach();
+    // and its hints, on a page of a context whose user agent is explicitly unset
+    const context = await fresh.newContext({ userAgent: undefined });
+    await context.route("https://asked-by-the-control.invalid/", (route) => route.fulfill({ contentType: "text/html", body: "<!doctype html><title>control</title>" }));
+    const asked = await context.newPage();
+    await asked.goto("https://asked-by-the-control.invalid/");
+    const said = await asked.evaluate(async () => {
+      const hints = (navigator as Navigator & { userAgentData: { getHighEntropyValues(wanted: string[]): Promise<Record<string, string>> } }).userAgentData;
+      const { platform, architecture, bitness } = await hints.getHighEntropyValues(["platform", "architecture", "bitness"]);
+      return { user_agent: navigator.userAgent, hints: { platform, architecture, bitness } };
+    });
+    await context.close();
+    expect(said.user_agent, "the context asked has the browser's own user agent").toBe(own);
+    // the two agree on the system, each in its own words
+    const inUserAgent = ({ macOS: "Macintosh", Linux: "Linux", Windows: "Windows NT" } as Record<string, string>)[said.hints.platform];
+    expect(inUserAgent, `the browser names a system this control knows (${said.hints.platform})`).toBeDefined();
+    expect(own).toContain(inUserAgent);
+    expect(said.hints.architecture).toMatch(/^(arm|x86)$/);
+    expect(said.hints.bitness).toMatch(/^(32|64)$/);
+
+    expect(await platformOf(fresh), "of a browser asked for the first time, while node:os says plan9 on a vax").toEqual(said.hints);
+    // the reading of the page names the same, and what the record of the references names
     const { renderer } = await readDisplayedPage(page, viewer);
-    expect(renderer).toMatchObject(host);
+    expect(renderer).toMatchObject(said.hints);
     expect(Object.keys(renderer).sort(), "and names what the record of the references names").toEqual(Object.keys(RECORD.renderer).sort());
   } finally {
     Object.assign(itself, real);
+    await fresh.close();
   }
 });
 
-test("the console without its fonts is another renderer: the reading says so, the check refuses it, and the controls that compare pixels are skipped by name", async ({ page }) => {
+test("the console without its fonts is another renderer: the reading says so, the check refuses it for the fonts alone, and the controls that compare pixels are skipped by name", async ({ page }) => {
+  // The fonts alone: a reading that is the references' in every pixel and in everything else it
+  // says of its renderer is accepted, and refused once it names other fonts. Staged from the
+  // record and the reference files, so it is the same on every machine.
+  const authentic = authenticReading();
+  expectAuthenticRow(authentic);
+  for (const fonts of [[], ["Inter"], ["Inter", "JetBrains Mono", "Times New Roman"]]) {
+    const reading = { ...authentic, renderer: { ...RECORD.renderer, fonts } };
+    expect(() => expectAuthenticRow(reading), `with the fonts ${fonts.join(", ") || "none"}`).toThrow(/this renderer is not the one the reference screenshots were made with/);
+  }
+
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
   await page.route(IMAGE, (route) => route.fulfill({ contentType: "image/png", body: PLACEHOLDER }));
   const viewer = await openPage25(page);

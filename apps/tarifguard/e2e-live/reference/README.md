@@ -15,24 +15,60 @@ accepts the displayed row only when both of its screenshots equal these files in
 every pixel. Nothing is scored and nothing is tolerated.
 
 The check reads the record only where it is of this check: the pinned PDF as its source, the row
-below, these two file names and two different hashes. The two files must also show two different
-rows. Both are read whole or not at all: a PNG that says beside its pixels how they are to be shown
-(a transparent colour, a gamma, a colour profile, further frames), or that is damaged, is refused,
-because a viewer would follow what the comparison would not read. The record and the files are
-protected by the review of this repository, not by the check: it catches a record that is
-inconsistent, not one that is wrong throughout.
+below, these two file names and two different hashes. The two files are opened under these two
+names alone, by the check and by its controls: no name is taken from the record. The two files must
+also show two different rows. Both are read whole or not at all: a PNG that says beside its pixels
+how they are to be shown (a transparent colour, a gamma, a colour profile, further frames), or that
+is damaged, is refused, because a viewer would follow what the comparison would not read. So is one
+that holds a part PNG does not have that way: a picture of no size, a pixel density that is
+misplaced, repeated or miswritten, an end that holds bytes, or bytes after its packed pixels. The
+record and the files are protected by the review of this repository, not by the check: it catches a
+record that is inconsistent, not one that is wrong throughout.
 
 ## What a screenshot says
 
 A screenshot is of one moment. The row is taken as the browser paints it: no animation is stopped
 or wound on for the picture, and nothing of the page is hidden but the console's marks, for the
-second screenshot. It is read three times, with the marks, without them and with them again, while
-the document is watched. Where an animation is in effect, where the document changes meanwhile,
-or where the third screenshot is not the first, the page was not at rest and nothing is accepted.
+second screenshot. It is read three times, with the marks, without them and with them again. The
+page is asked which animations are in effect before the first screenshot and after the last, and
+the document is watched for changes from before the first to after the last. Where an animation is
+in effect at one of those two moments, where the document changes in between, or where the third
+screenshot is not the first, the page was not at rest and nothing is accepted.
 
-What the page shows at another time, no reading says. A picture that changes by itself without
-the document changing (an animated image, a canvas) and a script that acts later are seen only if
-they act while the row is read.
+What the page shows at another time, no reading says. Between two of the three screenshots the
+reading knows only what the document's changes and the next screenshot tell it.
+
+## What the check is for, and its limits
+
+The check is for the console as committed and the installation as provisioned (tarifhub-4700), not
+a page written to deceive the test and not events between two screenshots. Erhan Ünlü set this
+scope on 2026-12-07 (06:15 UTC), after a review had named three ways around the reading that lie
+outside it. They are limits of the check, stated here and not corrected:
+
+1. **A page whose own stylesheet answers to the reading's.** The marks are hidden for the second
+   screenshot by a stylesheet the reading appends to the document's root element, with one rule,
+   for the marks. A page whose own stylesheet holds a rule keyed on that stylesheet being there
+   (`html:has(> style)`, for instance) can show another row for the second screenshot alone, and
+   the document records no change but the reading's own. The reading does not look for such a
+   rule. The reason: it takes a page written against the test, and such a page would have to pass
+   the review of this repository first.
+2. **What begins and ends between two screenshots.** The animations are asked for before the first
+   screenshot and after the last, not in between. An animation that begins and ends in between,
+   changes no node of the document and is in none of the three screenshots is not seen. The same
+   holds for anything else that changes what is painted without changing the document (an animated
+   image, a canvas), and what a script does after the reading, no reading says. The reason: a
+   screenshot is of one moment, and the check reads three of them. It does not film the page.
+3. **Changes to the reading's own stylesheet.** A change of the document that adds or removes
+   nothing but the reading's stylesheet is taken for the reading's own, wherever in the document
+   it happens and however often. A page script that moves that stylesheet (from the root element
+   into `head`, say) is therefore not reported, and the stylesheet stays in effect. The reason: only
+   a page that handles the test's own node does that, which again is a page written against the
+   test.
+
+On the console as committed the reading stands without them: its sources hold no selector on a
+`style` element and no `:has()` rule, and no script that moves a foreign stylesheet (searched in
+`app/`, `components/`, `lib/` and the Tailwind configuration on 2026-12-07). A change to the
+console that adds one is a change to review against this note.
 
 ## Source
 
@@ -62,7 +98,9 @@ that says so.
 The system and the processor are what the browser says of itself (its user-agent client hints),
 asked in a context of its own whose user agent is unset: a page of a test's context names the
 system of the project's device descriptor, and the test process may run elsewhere than the browser.
-A control holds the two against each other on the machine it runs on.
+A control asks the check about a browser it launches for that, and holds the answer against what
+that browser says to the control itself (its hints, and the user agent the browser reports of
+itself), while Node's `os` module is made to name another system.
 
 The live journey therefore passes on such a machine alone and is refused everywhere else. It is run
 by hand and is not part of CI. The record does not tell a headless browser from a headed one: the
@@ -112,6 +150,7 @@ check accepts (page 25 rendered from the pinned PDF) and, one thing changed at a
 pages that are not at rest and renderers it refuses, each with the number of differing pixels and
 where they lie. The controls that compare pixels need the PDF and the references' renderer, the
 console's fonts included, and are skipped by name elsewhere. The comparison itself, the reading of
-a PNG, forged records, the files against their record and the curator's approved hashes, the
-browser build, the browser's own words for its system, the console without its fonts and the white
-placeholder run on every machine.
+a PNG, forged records (one that names a file elsewhere included), the files against their record
+and the curator's approved hashes, the browser build, the browser's own words for its system, a
+reading refused for its fonts alone, the console without its fonts and the white placeholder run on
+every machine.
