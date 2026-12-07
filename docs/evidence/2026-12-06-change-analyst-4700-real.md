@@ -1724,6 +1724,12 @@ record of imports alone. On the mock a comparison can name it too, now that comp
 The control's comment says what holds and what the control asserts: the latest import does not name it, and
 the record does.
 
+**One line I saw after the commit and left as it is.** The message this control prints when that assertion
+fails still says «the import that only the record of imports holds». Of the two things the control tells
+apart (the latest import and the record of imports) that is so. On the mock a comparison names that import
+as well, so the message says more than holds. It is one line of a test's failure message, the comment above
+it is right, and the decision asks for one commit, so I did not change it. It is Erhan's to have reworded.
+
 **What these tests show, and what they do not.**
 
 - T1: asked directly after one, two and three imports, every comparison the mock lists names an import its
