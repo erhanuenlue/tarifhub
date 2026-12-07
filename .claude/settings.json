@@ -7,36 +7,44 @@
   ],
   "permissions": {
     "allow": [
-      "Bash(uv run pytest*)",
-      "Bash(uv run ruff*)",
-      "Bash(uv sync*)",
-      "Bash(uv add*)",
-      "Bash(npm run*)",
-      "Bash(npm install*)",
-      "Bash(npm test*)",
-      "Bash(npx playwright*)",
-      "Bash(docker compose*)",
-      "Bash(docker build*)",
-      "Bash(k3d*)",
-      "Bash(kubectl get*)",
-      "Bash(kubectl describe*)",
-      "Bash(kubectl logs*)",
-      "Bash(helm*)",
-      "Bash(mkdocs*)",
-      "Bash(git add*)",
-      "Bash(git commit*)",
-      "Bash(git checkout*)",
-      "Bash(git switch*)",
-      "Bash(git push*)",
-      "Bash(git pull*)",
-      "Bash(git merge*)",
-      "Bash(git rebase*)",
-      "Bash(git status*)",
-      "Bash(git diff*)",
-      "Bash(git log*)",
-      "Bash(gh pr*)",
-      "Bash(gh repo view*)",
-      "Bash(gh run*)"
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git rev-parse *)",
+      "Bash(git merge-base *)",
+      "Bash(git ls-files *)",
+      "Bash(git grep *)",
+      "Bash(git blame *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(gh run watch *)",
+      "Bash(gh repo view *)",
+      "Bash(uv sync *)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run --no-sync pytest *)",
+      "Bash(uvx ruff check *)",
+      "Bash(python3 tools/cas_check.py *)",
+      "Bash(mkdocs build *)",
+      "Bash(npm ci *)",
+      "Bash(npm run lint *)",
+      "Bash(npm run build *)",
+      "Bash(npm test *)",
+      "Bash(npm run test *)",
+      "Bash(docker build *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr ready *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr close *)",
+      "Bash(gh pr reopen *)"
     ],
     "deny": [
       "Bash(rm -rf*)",
@@ -45,6 +53,7 @@
       "Bash(git reset --hard*)",
       "Read(.env*)",
       "Read(**/.env*)",
+      "Read(/tools/commentary_rag/local/**)",
       "Bash(kubectl delete*)",
       "Bash(helm uninstall*)",
       "Edit(.env*)",
@@ -54,16 +63,6 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/approval_gate.sh",
-            "timeout": 600
-          }
-        ]
-      },
-      {
         "matcher": "Edit|Write",
         "hooks": [
           {
@@ -72,20 +71,19 @@
           }
         ]
       }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh"
-          }
-        ]
-      }
     ]
   },
   "enabledPlugins": {
-    "agent-skills@addy-agent-skills": false
+    "agent-skills@addy-agent-skills": false,
+    "claude-md-management@claude-plugins-official": false,
+    "code-review@claude-plugins-official": false,
+    "commit-commands@claude-code-plugins": false,
+    "commit-commands@claude-plugins-official": false,
+    "feature-dev@claude-code-plugins": false,
+    "feature-dev@claude-plugins-official": false,
+    "hookify@claude-plugins-official": false,
+    "pr-review-toolkit@claude-plugins-official": false,
+    "ralph-loop@claude-code-plugins": false,
+    "ralph-loop@claude-plugins-official": false
   }
 }

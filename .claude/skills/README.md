@@ -1,0 +1,3 @@
+- Upstream of every folder here except the project skills `new-source` and `tarifhub-evals`: https://github.com/mattpocock/skills
+- Pinned commit: `bbadaa631c37af594e5a05c9cefacd9956136b18`
+- Update by copying the folder from upstream at a new commit.

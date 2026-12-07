@@ -1,6 +1,6 @@
 # CAS AI Engineering: project frame for agents
 
-Read by `lead-engineer` and any worker that touches course deliverables. It records which
+Read by any session that touches course deliverables. It records which
 course a piece of work belongs to, what counts as this course's contribution, and what the
 remaining delivery requires. The Phase 4 milestone, issue
 [#62](https://github.com/erhanuenlue/tarifhub/issues/62) (variant 2 assessed through data feasibility, variant 1,

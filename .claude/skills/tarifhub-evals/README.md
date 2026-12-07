@@ -5,7 +5,7 @@ A local Claude Code plugin for checking whether a proposed evaluation can suppor
 The plugin lives in `.claude/skills/tarifhub-evals/` and is discovered from the TarifHub repository root without flags. Start there:
 
 ```sh
-claude --agent lead-engineer --effort xhigh
+claude
 ```
 
 Use `/tarifhub-evals:assess-design` followed by the study question, rubric and permitted design facts. Use `tarifhub-evals:design-reader` for an independent opinion instead. The reader has only the Read tool. If some files must be technically inaccessible, give it the approved extracts in a separate clean workspace. A tool allowlist alone does not restrict read paths.
