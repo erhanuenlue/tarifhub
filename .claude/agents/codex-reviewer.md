@@ -18,6 +18,9 @@ Steps:
 1. Check `command -v codex`, `codex --version` and `codex login status`. Use the existing login and configuration as they
    are. If a check fails, report "Codex unavailable: review not run" and stop.
 2. Confirm that `git rev-parse HEAD` is the head SHA and `git status --porcelain` is empty, so Codex reads the commit under review.
+   The sandbox blocks writes, not reads, so the checkout must hold no secret and no local material: if
+   `git ls-files --others --ignored --exclude-standard | grep -E '(^|/)\.env|^tools/commentary_rag/local/'` prints a path,
+   stop and ask for a clean worktree of the head commit.
 3. Write the review brief to a new file outside the repository (`mktemp`). It holds, in this order: the request to review
    `git diff <base> <head>` and nothing else; the acceptance criteria; the reporting rules, copied in full; and the read
    limit (nothing outside this repository, no `.env*` file, nothing under `tools/commentary_rag/local/`). It holds no

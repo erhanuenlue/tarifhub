@@ -42,7 +42,7 @@ mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # wh
 - Documentation and report text carries no em-dash: use a comma, a colon, a period or parentheses.
 
 `.claude/settings.json` denies Claude's file tools on `.env*` and `tools/commentary_rag/local/`, and asks Erhan before `git push`,
-`git merge` and `gh pr create`, `ready`, `merge`, `close` or `reopen`. The rules above bind in every tool and every harness.
+`git merge` and `gh pr create`, `ready`, `merge`, `close` or `reopen`. A shell command can still reach those paths: the rules bind in every tool and harness.
 
 ## Workflow
 

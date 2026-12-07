@@ -8,14 +8,9 @@
   "permissions": {
     "allow": [
       "Bash(git status *)",
-      "Bash(git diff *)",
-      "Bash(git log *)",
-      "Bash(git show *)",
       "Bash(git rev-parse *)",
       "Bash(git merge-base *)",
       "Bash(git ls-files *)",
-      "Bash(git grep *)",
-      "Bash(git blame *)",
       "Bash(gh pr view *)",
       "Bash(gh pr list *)",
       "Bash(gh pr checks *)",
