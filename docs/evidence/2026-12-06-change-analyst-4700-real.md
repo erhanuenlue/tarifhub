@@ -43,12 +43,22 @@ screenshots, which Erhan approved as curator, in every channel of every pixel. I
 with fourteen findings (7 P1, 6 P2, 1 P3). One correction (`4ce7325`, `615266a`, `2670383`) reproduced and
 answered them, and the journey passes on it against the real installation. The one targeted recheck of that
 correction ended **FAIL** again, with nineteen further findings (7 P1, 11 P2, 1 P3). Nothing was corrected
-after it, because the ticket allows one correction and one recheck: the findings are open, they block a
-merge, and what comes next is Erhan's decision. None of them says that the page the real installation
-displayed is wrong. See
-[The third correction](#the-third-correction-an-exact-comparison-with-reference-screenshots),
-[The correction after the recheck](#the-correction-after-the-recheck-the-row-as-painted-a-page-at-rest)
-and [Open](#open).
+after it within that ticket, which allowed one correction and one recheck. None of the nineteen says that the
+page the real installation displayed is wrong. See
+[The third correction](#the-third-correction-an-exact-comparison-with-reference-screenshots) and
+[The correction after the recheck](#the-correction-after-the-recheck-the-row-as-painted-a-page-at-rest).
+
+**The correction within a stated scope and its recheck (2026-12-07 UTC).** On Erhan's decision the checks now
+say what they are for: the console as committed and the installation as provisioned (`tarifhub-4700`), not a
+page written to deceive the test and not events between two screenshots. Three of the nineteen findings (R1,
+R2, R8) are stated as limits of the reading, each with its reason, and the other sixteen are corrected in one
+commit (`c4ac7aa`), each shown red first; the journey passes on it against the real installation. The one
+targeted recheck of that scope ended **FAIL**, with twelve further findings (4 P1, 6 P2, 2 P3), all inside the
+scope by the reviewer's own labels. Two of the P1 are in the journey's import step and two in the static check
+of the analyst image; for the first time none is in the visual check. As the decision says for an open P1,
+nothing was corrected after it and the tag for the exact check is not set: the findings are open, they block a
+merge, and what comes next is Erhan's decision. None of the twelve says that the page the real installation
+displayed is wrong. See [The correction within a stated scope](#the-correction-within-a-stated-scope-three-limits-sixteen-findings) and [Open](#open).
 
 ## Revision
 
@@ -63,7 +73,8 @@ and [Open](#open).
 | Tag of the second correction | `change-analyst-4700-second-fix-2026-12-06-not-reviewed` (local, annotated), on `27be2c3`: the name and the message say that the revision is not reviewed |
 | Third correction | `cc1cbf5c3a61410d316e6f2b1eeaca2ea5a496e2` (`cc1cbf5`), one commit on `a7a96c5` (this page with the second correction) |
 | Correction after its recheck | `4ce7325`, `615266a` and `2670383` on `cc1cbf5`; the rechecked revision is `2670383996ea728d0bccf6993e90da29c780e9b9` |
-| Tag of the exact check | none. The ticket names `change-analyst-4700-exact-2026-12-06` for the reviewed commit; with the recheck's verdict FAIL and seven P1 open it was not set and waits for Erhan's decision |
+| Correction within the stated scope | `c4ac7aa5a540a34e22cd664d8cf8b71912d7970e` (`c4ac7aa`), one commit on `f5e0444` (this page with the recheck of `2670383`); the revision of the last recheck |
+| Tag of the exact check | none. Erhan's decision of 2026-12-07 names `change-analyst-4700-exact-2026-12-06` for a PASS; the recheck of `c4ac7aa` ended FAIL with four P1 inside the stated scope, so it was not set |
 
 These are local branch commits, named because the ticket asks for the tested revision. Nothing was pushed and
 PR #87 is unchanged. When the work lands on `main`, this page cites the squash commit instead (AGENTS.md).
@@ -1169,8 +1180,8 @@ the reviewer set to a line of AGENTS.md is shown as it wrote it):
 - **R18. [P2] Validate instruction characters before stripping leading whitespace** (`tools/commentary_rag/test_analyst_image.py:82-85`). Python's unqualified `lstrip()` removes characters beyond Docker's specified blanks before the ASCII assertion can see them. I confirmed that an instruction prefixed with U+001F is returned as an ordinary `COPY`, contrary to the promised refusal. The controls insert unsupported characters inside operands but not at the start of an instruction. Strip only supported leading blanks, then validate the remaining instruction.
 - **R19. [P3] Distinguish parent traversal from a name beginning with two dots** (`tools/commentary_rag/test_analyst_image.py:346-348`). A build-context rule such as `..cache` names a file inside the context, but `pattern.startswith("..")` rejects it as traversal and fails the manifest test even when no pinned input is affected. Test for a `..` path component rather than a two-character prefix.
 
-**Assessment.** Seven P1, eleven P2, one P3. None is corrected: the ticket allows one correction and one
-recheck, and an open P1 after the recheck is Erhan's to decide. The table reads each finding against the code
+**Assessment.** Seven P1, eleven P2, one P3. None was corrected within that ticket, which allowed one correction
+and one recheck; an open P1 after the recheck was Erhan's to decide. The table reads each finding against the code
 of `2670383`. Five were also tried afterwards without changing anything: R5, R6, R17 and R18 by five builds on Docker and
 one call of Python, R16 by reading the store. None was staged in a browser. I found no false alarm among them.
 
@@ -1212,7 +1223,224 @@ as screenshot and not shown for such a page between the screenshots. Five rounds
 further ways past the checks (fourteen, seven, fifteen, fourteen and nineteen findings). My reading, not a
 measurement: with the exact comparison the findings have moved from pages a tolerance lets through to pages
 that act on the test itself, and a check that reads screenshots of a live page cannot close that class by one
-more correction of the same kind. Which way to go is Erhan's decision and is listed under [Open](#open).
+more correction of the same kind. Which way to go was Erhan's decision. He took it on 2026-12-07 (06:15 UTC),
+and what followed is in [The correction within a stated scope](#the-correction-within-a-stated-scope-three-limits-sixteen-findings).
+
+## The correction within a stated scope: three limits, sixteen findings
+
+Erhan's decision of 2026-12-07 (06:15 UTC), in his words: «State what the check is for, correct the rest,
+recheck that scope. Scope: "the console as committed and the installation as provisioned (tarifhub-4700), not a
+page written to deceive the test and not events between two screenshots." Record R1, R2 and R8 as stated limits
+in the reference note and the evidence page, with the reason. Correct the other sixteen findings, red before
+green, in one local commit. For the Docker image check, do not imitate Docker: refuse every Dockerfile form the
+committed file does not use. Fix the three sentences that claim more than the code shows (R2, R3, R6). Then one
+targeted Codex recheck of exactly that scope (gpt-6.2-astra at ultra, read-only) with a verdict line, and update
+the evidence page. If a P1 inside the stated scope is still open afterwards, stop and report. Tag
+change-analyst-4700-exact-2026-12-06 only on a PASS. No push, no change to PR #87, 3300 untouched.»
+
+The correction is one local commit, `c4ac7aa` (8 paths: 7 test files and fixtures of the console and
+`tools/commentary_rag/test_analyst_image.py`). No console source and no service changes.
+
+### The scope and the three stated limits
+
+The scope stands in the folder's note (`apps/tarifguard/e2e-live/reference/README.md`, «What the check is for,
+and its limits») and at the head of `e2e-live/original-page.ts`. Three findings of the recheck of `2670383`
+lie outside it. They are limits of the check, stated and not corrected:
+
+| Finding | The limit | The reason it is a limit and not a defect of the check |
+|---|---|---|
+| R1 (P1) | A page whose own stylesheet answers to the stylesheet the reading appends to hide the marks (a rule such as `html:has(> style)`) can show another row for the second screenshot alone. | The reading can hide the marks only by changing the page, and a page can be written to answer to any such change. That is a page written to deceive the test. The console as committed has no such rule (below). |
+| R2 (P1) | What begins and ends between two screenshots is not seen: the animations are asked for before the first screenshot and after the last. | A screenshot is of one moment, and the reading does not film the page. Events between two screenshots are outside the scope in so many words. |
+| R8 (P2) | A change of the document that adds or removes nothing but the reading's own stylesheet is taken for the reading's own, wherever it happens and however often. | The reading has to leave its own stylesheet out of the changes it reports, and a page that moves that very node is a page written against the reading. By itself the node changes no pixel; the limit belongs with R1. |
+
+On the console as committed the reading stands without them. Searched on 2026-12-07: the sources under
+`app/`, `components/`, `lib/` and the Tailwind configuration hold no selector on a `style` element and no
+`:has()` rule; the stylesheets of the production build (`.next/static/css/*.css`) hold no `:has(`; and the
+sources hold no `createElement(`, `.head`, `appendChild`, `insertBefore`, `adoptedStyleSheets` or
+`styleSheets`, so no script of the console moves a stylesheet. A change to the console that adds one of these
+is a change to review against the note.
+
+### The sixteen findings: shown red first, then corrected
+
+«Red» is one of three things here, and the table says which. A control or a test that fails on the code of
+`2670383` and passes now. A reproduction that runs the code of `2670383` and prints its wrong answer, then
+the same staging on the corrected code. Or, where the finding is that a control proves less than its title
+and no failing run can exist (R13, R14), a mutation run: the correction is taken out of the helper, and the
+control must fail. That last reading of «red» is mine; I stated it in the Inbox thread before the work
+(06:17 UTC). All logs are UTC-stamped, in the session's scratch folder (`fix2/red`, `fix2/green`, `fix2/mut`).
+
+| Finding | Shown red (2026-12-07 UTC) | The correction | Green |
+|---|---|---|---|
+| R3 (P1), an import beside the journey is not noticed | 06:43, the new control on the helper of `2670383`: another client's import that starts and ends before the page's own click, and the step passes | At its end the step reads the installation's record of imports (`GET /api/analyst/imports`): the jobs newer than the one that was its latest before the page opened must be exactly the page's own import, or none where the page started none. Otherwise «another import ran beside this journey» | 06:46, 9 of 9 controls of the import step |
+| R4 (P1), a late answer to the page's opening request | 06:43, the new control on the helper of `2670383`: the answer to what the page asks as it opens is held back, the journey clicks before it arrives, and the page does not show its own import's comparison | The step opens its page on an installation at rest and waits until every request the page has made for the latest import is answered in full before anything is clicked | 06:46, the same run |
+| R11 (P2), a failed status request is taken for rest | 06:43, the new control on the helper of `2670383`: a 502 is read as an answer | `latestImport` returns nothing only for 404 «Kein Import», a job only for 200 with a job, and fails on every other answer (staged: 502, 503, 500, a foreign 404, a 200 without a job) | 06:46, the same run |
+| R12 (P2), the two later tests open the page before they wait | 06:45, a reproduction: the order of `2670383` (open the page, then wait for rest) refuses a healthy installation. The new control itself cannot run on the old helper, which lacks the function it calls | `openAfterTheImport`: wait for rest, then open, then require that no import was recorded beside the page. The two later tests of the live journey use it | 06:46, the same run |
+| R15 (P2), a control that asks for exactly one answer | Not observed: on the mocked console the page asked once. 06:45, staged instead: a page that asks twice and is told «done» both times fails the expectation of `2670383` | The control collects every answer, requires at least one, and requires that all of them say «done» | 06:46, the same run |
+| R16 (P2), a control stages what the real API refuses | 06:40, the control of `2670383` on a mock that refuses a second import while one runs, as the real API does: 1 failed, 4 passed | The mock answers a second start with 409 «Import läuft bereits» and lists every job newest first. The control is restaged on what the real API allows: the second start is refused, the page's import ends, another starts before the page has heard of it | 06:46, the same run |
+| R5 (P1), a lone carriage return | 06:34, the check of `2670383` answers «held» for a file in which Docker reads the COPY as part of the line before it | The files are read from their bytes, and any character other than printable ASCII and a line feed is refused by name | 06:35, refused; 07:07, 17 of 17 tests of the image check |
+| R6 (P1), `COPY --link` to a destination without a slash | 06:34, «held» where Docker writes a file in place of the folder | Every flag of a COPY is refused: the committed Dockerfile copies without one | 06:35, refused; 07:07 |
+| R17 (P2), a flag that is none (`--linkother`) | 06:34, «held» | The same refusal | 06:35, refused; 07:07 |
+| R18 (P2), a control character before a keyword | 06:34, «held» | The same reading from bytes as for R5 | 06:35, refused; 07:07 |
+| R19 (P3), a rule for a name that begins with two dots | 06:34, refused as «not a path inside the context» | A rule is refused where `.` or `..` is a whole name of it; a name that only begins with two dots is a name of the context | 06:35, held; 07:07 |
+| R7 (P1), a control opens the file a record names | 06:50, the loading as written at `2670383`, given a record that names `../../playwright.config.ts`, opened 2313 bytes of that file | The two file names are the check's own (`REFERENCE_FILES`): the check and its controls open a reference under these names alone. A new control forges a record that names a file elsewhere and requires the refusal and that the file was not opened | 06:56, 38 of 38 controls of the visual check, with the pinned PDF |
+| R9 (P2), parts that are no valid PNG | 06:50, the reader of `2670383` read 8 of 8 such files (no width, no height, an end that holds a byte, a pixel density of one byte before and after the pixels, in a unit PNG does not have, stated twice, after the pixels) | Each is refused by name. A pixel density is read once, before the pixels, nine bytes long, in unit 0 or 1 | 06:50, 0 of 8 read; 06:56 |
+| R10 (P2), bytes after the packed pixels | 06:50, the reader of `2670383` read 3 of 3 (bytes in the same part, a second packed stream, bytes in a part of their own) | The unpacking reports how many bytes it took, and that must be the length of all pixel parts together | 06:50, 0 of 3 read; 06:56 |
+| R13 (P2), the renderer control proves less than its title | Mutation, 06:51 and 07:00: with the system taken from the test process, the control of `2670383` passes when another control has asked before it. Its other half (a translated Node) cannot occur on this machine and was simulated: where the process says x64 and the browser arm, the old control fails on a correct helper | The control launches a browser of its own, makes `node:os` name another system, and holds the check's answer against what that browser tells the control itself (its user agent over a browser-level session, its client hints on a page) | 07:00, the new control fails under the mutation alone and after another control, and passes on the corrected helper |
+| R14 (P2), the font control proves less where CI runs it | Mutation, 07:00: with the fonts not compared, the control of `2670383` passes on a renderer that differs otherwise (a viewport one pixel wider, standing in for CI's other system) and fails only on the references' renderer | The control first refuses a reading that is the references' in everything but the fonts it names, staged from the record and the reference files, so it is the same on every machine | 07:00, the new control fails under the mutation |
+
+Counted from the logs: the reproduction of 06:50 read 11 of 11 invalid files on the reader of `2670383` and 0
+of 11 on the corrected one. The new tests of the image check, run at 06:34 on the functions of `2670383`:
+8 failed, 8 passed.
+
+**The mutation runs, and one that was not as expected.** Each correction of the visual check was taken out of
+the corrected helper in turn (the file named by the record, six kinds of PNG part, the bytes after the pixels,
+the platform, the fonts) and the controls were run against each mutant. The first pass (06:58) ended with 15
+runs, 1 not as expected: the new renderer control passed under the platform mutant when another control had
+run before it. I looked for the cause before going on. It was in the mutant, not in the control: the mutant
+read `node:os` through a dynamic import, whose copy of the module is made at first use, before the control
+changes `os`, so that mutant never answered from the changed process. A second pass (07:00) with a mutant
+that reads the module object the control changes ended with 16 runs, 0 not as expected. What the control
+reaches is therefore narrower than its first title said, and its title and comment now say so: it shows that
+the check does not answer from `node:os` as the process has it at the time of the call; a copy of those
+functions taken earlier is not reached by it.
+
+**One addition beyond the nineteen.** Reading the corrected image check again I found a case the review had
+not named: a path of the checkout that is a link, or lies beneath one, was followed, so the check would have
+read what the link points to and not what the build copies. Red at 07:07:26 (the new test on the check before
+the change did not raise), green at 07:07:40. A link in the checkout is now refused by name.
+
+**The three sentences.** The note's sentence on what is seen «while the row is read» (R2) now says that the
+animations are asked for before the first screenshot and after the last, and that between two screenshots the
+reading knows only what the document's changes and the next screenshot tell it. The helper's sentence on
+other imports (R3) now says that an import the installation records beside the page's own fails the step, and
+that one which starts after the step has read the record is not seen by it. The image check's docstring (R6)
+no longer says that its reading of COPY was observed on Docker: it says that the check does not read a
+Dockerfile as Docker does, lists the forms it reads, and names the one thing seen on built images (a rule
+that matches a folder holds for what is in it).
+
+**The image check, as Erhan asked for it.** It no longer imitates Docker. It reads the forms the committed
+`deploy/analyst/Dockerfile` and `Dockerfile.dockerignore` are written in and refuses every other form with a
+message that names it. Among the refused: a COPY with any flag; a destination that is not absolute; a
+variable, a wildcard, quotes or a JSON list in a COPY; a file copied to a destination without a slash at its
+end; a keyword the committed file does not use (ADD among them) or one in small letters; a here-document; a
+parser directive other than the committed one; a character outside printable ASCII; a stage that does not
+begin with an image pinned by digest and a name; two COPY that write to one place; and a link in the
+checkout. A Dockerfile or an ignore file that needs another form fails the check on purpose, until the form
+is added with a test of its own. The committed Dockerfile is unchanged. The check has 17 tests where it had
+21: the cases that imitated Docker are replaced by cases of refusal.
+
+### Checks on `c4ac7aa`
+
+The gates ran on the staged tree `c2d5d1af18160acb77fd44068cf2b54311deb40c`, which is the tree of the commit
+(`git rev-parse c4ac7aa^{tree}`).
+
+| Check | Result |
+|---|---|
+| Pilot suite (`tools/commentary_rag`, offline), ended 07:11 UTC | 1919 passed, 0 skipped, 0 failed, 0 errors; 58 of 58 test files collected (JUnit); 17 of the tests the image check's |
+| Ruff on `tools/commentary_rag` | clean |
+| Console type check of the tests (`e2e/`, `e2e-live/`, the Playwright configurations) | 0 errors |
+| Console `npm run lint`, `npm run build` | lint clean, build green |
+| Console unit tests | 81 passed in 10 files |
+| Console browser tests with the pinned PDF | 57 tests: 56 passed, 1 skipped (the screenshot capture for the documentation), 0 failed (JUnit). Among them the 38 controls of the visual check and the 9 of the import step |
+| Console browser tests without the PDF, as CI runs them | 29 passed, 28 skipped by name (27 controls that need the PDF and the references' renderer, and the screenshot capture). 11 of the 38 controls of the visual check and all 9 of the import step run there |
+| Live test on 127.0.0.1:3301 | 3 passed, twice (below) |
+| `mkdocs build --strict`, `python3 tools/cas_check.py --ci` | both 0, with this page |
+| Freeze line | no path under `versioning/` or `audit/`, no migration, no boundary test among the 8 paths of this correction |
+| Admission, manifests, holdout, split, `services/`, the console's sources | untouched |
+
+### Live runs on `c4ac7aa`
+
+Against `tarifhub-4700` on 127.0.0.1:3301, the real Analyst API and the real originals. No import was started
+and no model was called.
+
+| Run (UTC) | What | Result |
+|---|---|---|
+| 2026-12-07 07:17 | the journey with the repaint test, on the staged tree | 3 passed in 7.3 s |
+| 2026-12-07 07:47 | the same on the committed tree `c4ac7aa`, with its run record | 3 passed in 8.5 s; 32 of 32 repaints, none differing |
+
+The installation's record of imports was read before the first run (07:17:10) and after it (07:42:44): the
+same two jobs, `imp-20261206T194139Z-2d27cfc8` and `imp-20261206T171035Z-f9001054`, both done. The second run's
+record: the page started no import (`started_by_this_page: false`) and shows the import
+`imp-20261206T194139Z-2d27cfc8` at rest; the comparison on screen is `ba88b315d10f…`, the one that import
+reports; the reading names nothing unsettled; the renderer is Chromium 149.0.7827.55 on macOS, arm, 64 bits,
+with Inter and JetBrains Mono loaded; the page image is displayed at 726 x 1026.765625 CSS pixels at (533, 208);
+the bytes behind the drawer's link hash to `ea19b151…8441` (1 836 367 bytes, status 200); 6107.35 stays
+«zu prüfen». No two readings of the row on the same renderer differed in any run of this correction.
+
+### The targeted recheck of `c4ac7aa`
+
+One recheck of exactly the stated scope, as the decision asks, and no correction after it.
+
+| | |
+|---|---|
+| Tool | codex-cli 0.171.0, `codex review` as `.claude/agents/codex-reviewer.md` gives it, sandbox read-only, approval never, memories off |
+| Model and effort, as the run reported them | gpt-6.2-astra, reasoning effort ultra (as requested) |
+| Session | `01a24f77-2d3d-7f22-a434-bc489d893a37` |
+| When | 2026-12-07 07:45:39 to 07:52:27 UTC, exit 0 |
+| Scope | the diff from `2670383996ea728d0bccf6993e90da29c780e9b9` to `c4ac7aa5a540a34e22cd664d8cf8b71912d7970e`, on two sanitized snapshots in a temporary comparison repository (snapshot commits `5fffef5e…` and `e212d00a…`, 190 of 1052 and 190 of 1056 files); 8 changed paths, the 8 of the correction. Targeted, not a review of the branch and not a release review. |
+| Left out of the snapshots | the same as for the recheck of `27be2c3` above, this page and ADR-030 among it |
+| What the brief says | the scope in Erhan's words and the three stated limits; that every finding is to be labelled inside or outside that scope and that the verdict counts the findings inside alone (FAIL where one of them is a P1); and what the change is meant to do, item by item. It holds no finding text and no verdict of an earlier review; the added lines of the diff were searched for such words before the run. |
+| Input boundary | The reviewer's 20 commands all ran inside the comparison repository and all succeeded. None reads an `.env` file (two name the pattern only to leave such files out, one searches a `.gitignore` for the word), none reads a path outside the repository, none reaches the network, runs Docker or writes a file. Two are scripts of its own, run in memory: one in Node, and one in Python that executes the image check's functions with a stand-in for the lock's module. A third, a Node script handed over as a here-document, did not run: the read-only sandbox refused its temporary file. `HEAD` and an empty status were the same before and after, in the comparison repository and in the working tree. |
+| Verdict | **FAIL**, stated as the brief asks: at the head of the summary and as the last line |
+
+The reviewer's summary, verbatim: «The import step can accept a failed panel response or malformed job as evidence of rest, and the static image check can certify an absent manifest. `git diff --check` passed, synthetic read-only probes confirmed the image-check examples, and Node 22 confirmed the intended `engine.bytesWritten` behavior; browser, Docker and full test suites were not run under the review constraints.»
+
+Its findings, verbatim (paths shortened; numbered S1 to S12 here, to tell them from the nineteen above; «INSIDE»
+is the reviewer's own label for a finding inside the stated scope, and it gave that label to all twelve; a link
+the reviewer set to a line of AGENTS.md is shown as it wrote it):
+
+- **S1. [P1] Validate the panel's initial import response, not just its completion** (`apps/tarifguard/e2e-live/reported-comparison.ts:88-92`). INSIDE: the committed proxy can return a transient 502 to the panel after the reviewer's own request received a genuine 404 «Kein Import». A 502 response can finish normally, `ImportPanel` swallows the error, and its initially absent job panel satisfies `toHaveCount(0)`. If the API recovers before the click, the journey can pass despite treating the failed request as confirmation that there was no import. Validate the status and body of each mount response against the baseline before accepting the panel state.
+- **S2. [P1] Reject unknown job statuses before declaring the installation at rest** (`apps/tarifguard/e2e-live/reported-comparison.ts:25-28`). INSIDE: a 200 response of `{"job_id":"x","status":"unknown"}` passes `asJob`, and `importAtRest` immediately returns it because the status is not `running`. The same malformed record passes the final history check. This is the invalid-answer case the new control is meant to distinguish from rest; its malformed fixture only tests a missing ID. Require a nonempty identity and one of the job states documented by `analyst_api.ImportJob`, including the valid terminal states `failed` and `interrupted`.
+- **S3. [P1] Require a regular source file before counting a manifest as held** (`tools/commentary_rag/test_analyst_image.py:294-299`). INSIDE: `held_at` checks no filesystem metadata for a file named directly by COPY, and checks only `exists()` for a folder member. In a read-only probe, `misplaced(STAND_IN, PINNED)` returned `[]` although neither stand-in JSON file existed. With a folder COPY, a directory named `b.json` likewise counts as the manifest: Docker can copy the directory, but the lock cannot read manifest bytes from it. Check regular-file status in both branches and stage the positive control with actual synthetic files, as prescribed by \[AGENTS.md:9\](./AGENTS.md#L9).
+- **S4. [P1] Check the exact spelling of paths copied from a macOS checkout** (`tools/commentary_rag/test_analyst_image.py:77-80`). INSIDE: on a case-insensitive checkout, `_in_checkout` accepts the requested spelling even when the directory entry has another name. With `COPY data /app/data`, an admitted `B.json` satisfies the host lookup for pinned `b.json`; `held_at` returns the requested lowercase name, but the Linux image contains only `B.json`. I confirmed that this checkout resolves a case-altered lookup for `holdout.py`. Compare each component with the actual directory-entry name rather than relying on host path resolution.
+- **S5. [P2] Distinguish pixel density from pixel aspect ratio** (`apps/tarifguard/e2e-live/original-page.ts:551-555`). INSIDE: the new pHYs check accepts unequal X and Y densities, such as 1000 and 2000 with unit 0. That valid chunk specifies non-square pixels. A viewer honoring the aspect ratio can display a differently proportioned row, while `difference` reports zero against the same samples with square pixels. The committed controls use equal densities in both accepted fixtures. Either restrict the accepted densities to the square-pixel form these renderers produce, or narrow the README's claim to sample equality rather than viewer presentation.
+- **S6. [P2] Validate restricted COPY forms before discarding earlier stages** (`tools/commentary_rag/test_analyst_image.py:185-192`). INSIDE: a pinned first stage containing `COPY --link anything /tmp/` followed by a valid final stage passes `misplaced`. `_instructions` recognizes the keyword, but `_last_stage` discards that instruction before `copies` checks the flag. Ignoring the earlier stage's output is correct; accepting its forbidden syntax contradicts the new contract that a flagged COPY anywhere is refused. Validate forms per stage, or explicitly limit that guarantee to the final stage.
+- **S7. [P2] Apply the stated link restriction to copied folder members** (`tools/commentary_rag/test_analyst_image.py:19-22`). INSIDE: with the committed folder COPY and ignore rules, an additional `tools/commentary_rag/helper.py` symlink is an admitted copied path. The check examines the COPY source directory and the particular member `holdout.py`, never `helper.py`, so it accepts that checkout despite promising to refuse copied links. Either check admitted entries using metadata without following links, or state that only COPY operands and paths queried for the lock and manifests are checked.
+- **S8. [P2] Reject an app directory too shallow for the lock's root lookup** (`tools/commentary_rag/test_analyst_image.py:273-276`). INSIDE: an accepted command with `--app-dir /pilot`, the module copied to `/pilot/holdout.py`, and the manifests copied under `/data/manifests/` returns no misplaced manifests. The check's two `dirname` calls saturate at `/`, but the actual `holdout.py` evaluates `HERE.parents[1]`; `/pilot` has only one parent, so the module raises `IndexError` before reading any manifest. Require two actual ancestors when validating the command's folder.
+- **S9. [P2] Give each mocked import a consistent identity and creation time** (`apps/tarifguard/tests/mock-analyst.mjs:39-43`). INSIDE: while the second job is running, the new history endpoint puts it first but gives it the running fixture's December 2 creation time, older than the first completed job's December 3 creation time. When it finishes, its creation time changes and its `report.job_id` still names the first job. The real store orders by `created_at DESC` and preserves creation time; `edition_import.public_job` only exposes a report ID matching its job. Generate the mock metadata once per accepted POST so the history controls exercise a record the real API can return.
+- **S10. [P2] Exercise the final history check on the no-click path** (`apps/tarifguard/e2e/reported-comparison-control.spec.ts:266-272`). INSIDE: this control starts the other job *before* forwarding the panel's mount request. The panel therefore shows a different ID, and `openAtRest` itself throws `BESIDE`; removing the final history check from `openAfterTheImport` would leave the control green. Stage the baseline response first, then let the other client complete an import before the history read while the panel still shows the baseline. The analogous opening-race control for `importOnThePage` also uses an already imported edition with no `import-start` button, so it does not cover the requested click-enabled opening race.
+- **S11. [P3] Qualify the guarantee about what the panel sees on opening** (`apps/tarifguard/e2e-live/reported-comparison.ts:65-67`). INSIDE: another client can start after `importAtRest` returns but before the panel asks for `/imports/latest`. The panel can then be told of a running import it did not start; the new opening-race control deliberately stages exactly that. The guarantee is that the step refuses that race, not that the page never sees it.
+- **S12. [P3] Do not promise a listed comparison for every terminal import** (`apps/tarifguard/e2e-live/reported-comparison.ts:180-183`). INSIDE: the real API can record a `failed` import with only an error report, or an `interrupted` import with no report. `openAfterTheImport` correctly treats either as at rest and can return it, but neither necessarily has a comparison for `expectComparisonOf` to open. Qualify the comment to cover jobs that actually report a comparison key.
+
+**Assessment.** Four P1, six P2, two P3, and the reviewer places all twelve inside the stated scope. None is
+corrected: Erhan's decision says to stop and report where a P1 inside the scope is open after the recheck.
+The table reads each finding against the code of `c4ac7aa`. Two were also tried without changing anything:
+S3 by the committed suite's own assertions and a look at the folder, S4 by one lookup on this checkout. None
+was staged in a browser or built on Docker. I found no false alarm among them.
+
+| Finding | What kind | Read against the code |
+|---|---|---|
+| S1 (P1) | the page's own answer is not read | holds by construction (`reported-comparison.ts:88-92`). The step requires that every request the page has made for the latest import was answered in full, and does not look at what the answer was. The panel takes a failed answer for none and drops the error (`ImportPanel.tsx:38-53`), so on an installation without an import a 502 to the page leaves the same panel as the documented 404. I could not construct a wrong pass from it by reading: an import that the failed answer would have named is either still running, and the page's own start is then refused with 409, or over, and the record of imports read at the end names it. Not staged. Where an import was at rest before the page opened, a failed answer leaves the panel without it, and the step fails with a message that blames another import. |
+| S2 (P1) | a job in a state the API does not have is taken for rest | holds by construction (`asJob`, `importAtRest`): any text is accepted as a status, and everything but «running» counts as at rest. The console's own type names five states (`lib/analyst.ts:209`: running, done, partial, failed, interrupted). The control's malformed answer lacks the ID only. Whether the committed API can answer with another state was not looked into. |
+| S3 (P1) | a manifest that is not in the checkout counts as held | confirmed by the committed suite itself: the stand-in's two manifests (`data/manifests/a.json` and `b.json`) do not exist in the checkout, and two tests assert that the check finds nothing misplaced for them (`test_analyst_image.py:434` and `:637`). For a file that a COPY names, `held_at` asks nothing of the checkout; for a file in a copied folder it asks only whether something of that name exists, a folder included. What Docker makes of a COPY whose file is missing was not built in this round. |
+| S4 (P1) | another spelling of a name is taken for the name | confirmed on this checkout: it answers for `tools/commentary_rag/HOLDOUT.PY` although the folder has no entry of that spelling (macOS, a file system that does not tell capitals from small letters). `_in_checkout` asks the file system and not the folder's entries, so on such a checkout a manifest in a copied folder can count as held under a name the Linux image does not have. On a file system that tells them apart, CI's Linux runner among them, the lookup is exact. The committed Dockerfile copies the manifests by name, where no lookup happens at all (S3). |
+| S5 (P2) | a pixel density that differs between the two directions is accepted | holds by construction (`original-page.ts:551-555`): the part's length and unit are checked, and its two densities are not compared. Such a part says that the pixels are not square. Whether a viewer in use shows such a file otherwise was not tried; the references are pinned by hash and the screenshots are Playwright's. The note's sentence that a file a viewer would show otherwise is refused is not shown for this case. |
+| S6 (P2) | a form refused in the last stage is accepted in an earlier one | holds by construction (`_last_stage`): of an earlier stage the lines and keywords are read, and of its instructions only the FROM. Its files are not in the image, so the answer about the manifests is not wrong by it; the docstring's sentence that a COPY with a flag is refused holds for the last stage alone. |
+| S7 (P2) | the sentence on links claims more than the code reads | holds. The docstring says that a path of the checkout that is a link, or lies beneath one, is refused; the code looks at the sources a COPY names and at the paths it asks for (the lock's module and the manifests), not at every file of a copied folder. The sentence is from the addition I made beyond the nineteen. |
+| S8 (P2) | a command folder directly under the root | holds by construction: `misplaced` takes the root as two folders above the command's folder with `posixpath.dirname` twice, which stays at `/`, while the lock takes `HERE.parents[1]` (`holdout.py:63`), which such a folder does not have. The check would answer «held» for an image whose lock cannot be imported. The committed command names `/app/tools/commentary_rag`. |
+| S9 (P2) | the mock lists jobs the real API cannot return | holds by reading (`tests/mock-analyst.mjs:39-43`): a job's two states come from two recorded fixtures, so a running job carries another creation time than it has when it is over, and its report names the first job's ID. The helper reads the order of the list and the IDs, so the controls' results do not rest on those fields; the list is newest first because the mock builds it so, not by the creation times. |
+| S10 (P2) | two controls prove less than their titles | holds by reading (`reported-comparison-control.spec.ts:232-247` and `:266-273`): in both, the other import starts before the page's opening request is answered, so the page is told of it and `openAtRest` refuses. So no control fails without the reading of the installation's record at the end of `openAfterTheImport`: with that reading taken out the controls would stay green (read, not run as a mutation). The control of the race as the page opens uses an installation that has the edition, where the page offers no first import to start, so the path with a click is not staged for this race. |
+| S11 (P3) | a sentence | holds: «so the page is never told of a running import it did not start» (`reported-comparison.ts:66-67`). Another client can start one between the wait for rest and the page's request. The step then refuses, which is what a control stages; the sentence says more. |
+| S12 (P3) | a sentence | holds: the comment on `openAfterTheImport` says that the import's comparison is among those the page lists. An import that failed or was interrupted is at rest too and need not report a comparison; `expectComparisonOf` then fails with «the import reports no comparison», so nothing wrong passes by it. |
+
+What the recheck did not report. It reported nothing against the statement of the scope and of the three limits,
+against the reading of the row and its controls (the file names of R7, the renderer control of R13, the font
+control of R14), or against the corrections of R5, R6 and R17 to R19 in the last stage of a Dockerfile, and it
+confirmed on Node 22 that the unpacking reports the bytes it took as the correction of R10 takes them. It found
+further cases beside others: S5 beside R9; S1 and S2 beside R11; S10, S11 and S12 beside R4 and R12; S9 beside
+R16; S3, S4, S6 and S8 in the image check; and S7 in the addition on links.
+
+What it means for the acceptance. On the console as committed and on the real installation the row is the
+reference in every pixel, with the marks and without them, in every run, and none of the twelve findings says
+otherwise. For the first time no P1 is in the visual check: the four are in the journey's import step (S1, S2)
+and in the static check of the analyst image (S3, S4), which stand beside it. The outcome the decision asks for
+is still not reached: a P1 inside the stated scope is open, so the work stops here and the tag is not set. Six
+rounds of review have each found further cases (fourteen, seven, fifteen, fourteen, nineteen and twelve
+findings). My reading, not a measurement: stating the scope closed the class of pages built against the
+reading, which the last two rounds had turned on; what is left are bounded cases in two helpers that claim
+more than they need to (an import step that vouches for every other client of the installation, and an image
+check that vouches for every checkout). Whether to correct these twelve and recheck once more, to narrow what
+those two helpers claim, or to stop is Erhan's decision and is listed under [Open](#open).
 
 ## What was live and what was recorded
 
@@ -1240,42 +1468,48 @@ the two runs of the journey listed in its section, against the stored import of 
 on the mocked console. The cases of the Docker check were built on the local Docker (BuildKit) as images
 from scratch that hold stand-in files only; the analyst image was not rebuilt.
 
+For the correction within the stated scope no import was started and no model was called. Live were the two
+runs of the journey listed in its section, against the stored import of 19:41 UTC, and two readings of the
+installation's record of imports. Its controls and reproductions ran on the mocked console and on a local
+HTTP server of the control's own. The mutation runs changed the helper in the working tree and put it back;
+the committed tree is the one the gates ran on. The tests of the image check read files and build nothing.
+
 ## Open
 
 Blockers (open review findings, AGENTS.md: open P1 and P2 findings block a merge):
 
-- **The targeted recheck of `2670383` ended FAIL and left nineteen findings, R1 to R19 above: seven P1, eleven
-  P2, one P3.** None is corrected: the ticket allows one correction and one recheck, and an open P1 after the
-  recheck is Erhan's to decide.
-- **The outcome of the ticket is not reached**: it asks for a recheck that ends without an open P1 or real P2.
-  On the console as committed and on the real installation the row is the reference in every pixel, with the
-  marks and without them, in every run. What the recheck shows is that the reading can be deceived by a page
-  built against it (R1, R8) and sees moments only (R2), that an import beside the journey can go unnoticed
-  (R3, R11), and that the Docker check still reads two forms otherwise than Docker does (R5, R6).
-- Three sentences of the reviewed code are wrong as written and are not corrected, for the same reason: the
-  folder's note on what is seen «while the row is read» (R2), the helper's «Any other import that ran beside
-  the journey fails it» (R3), and the Docker check's sentence that its reading of COPY was observed on Docker,
-  which does not hold for `--link` with a destination that ends in no slash (R6).
-- The fourteen findings of the recheck of `cc1cbf5` are answered as they were reported; the first half of
-  finding 7 was not reproduced. The targeted recheck found further cases beside ten of them (above), and
-  those are open.
+- **The targeted recheck of `c4ac7aa` ended FAIL and left twelve findings, S1 to S12 above: four P1, six P2,
+  two P3, all inside the stated scope by the reviewer's own labels.** None is corrected: Erhan's decision says
+  to stop and report where a P1 inside the scope is open after the recheck.
+- **The tag `change-analyst-4700-exact-2026-12-06` is not set.** It is for a PASS.
+- Of the nineteen findings of the recheck of `2670383`, sixteen are corrected in `c4ac7aa` and three (R1, R2,
+  R8) are stated limits of the reading. The recheck of `c4ac7aa` reported further cases beside the corrections
+  of R4, R9, R11, R12 and R16, in the image check, and in the addition on links.
+- Four sentences of the reviewed code claim more than the code shows and are not corrected, for the same
+  reason: that a COPY with a flag is refused, which holds for the last stage alone (S6); that a link in the
+  checkout is refused, which holds for the paths the check asks for (S7); that the page is never told of a
+  running import it did not start (S11); and that the comparison of every import at rest is listed (S12).
 - No revision of the 4700.00 checks has passed an independent review: the review of `6603287` and the rechecks
-  of `cc1cbf5` and `2670383` are **FAIL**, and the rechecks of `0139103` and `27be2c3` stated no verdict.
-- What comes next is Erhan's decision: one more correction of the same kind with one more recheck; a stated
-  scope (the check is for the console as committed and the installation as provisioned, not for a page written
-  to deceive the test), with R1, R2 and R8 recorded as limits, the other findings corrected and that scope
-  rechecked; or a stop with these blockers recorded.
+  of `cc1cbf5`, `2670383` and `c4ac7aa` are **FAIL**, and the rechecks of `0139103` and `27be2c3` stated no
+  verdict.
+- What comes next is Erhan's decision: correct the twelve, red before green, with one more targeted recheck of
+  the same scope; narrow what the import step and the image check claim to what the 4700.00 journey needs of
+  them, correct what is then still inside, and recheck that; or stop with these blockers recorded.
 
 Not shown by this record:
 
-- None of the nineteen findings was staged in a browser. Five were tried otherwise (R5, R6, R16, R17, R18);
-  the assessment reads the others against the code.
-- The first half of finding 7 of the recheck of `cc1cbf5` was not reproduced. R15 names the same condition
-  (two requests when the import panel mounts); in three page loads on the development console there was one.
+- None of the twelve findings was staged in a browser or built on Docker. S3 and S4 were confirmed without
+  changing anything; the assessment reads the others against the code.
+- The condition R15 names (two requests when the import panel mounts) was not observed, as the first half of
+  finding 7 of the recheck of `cc1cbf5` was not reproduced: in three page loads on the development console
+  and in the run on the mocked console the page asked once. The red of R15 is a staged second request. The
+  first half of R13 (a Node that runs translated) cannot occur on this machine and was simulated.
+- The renderer control reaches code that reads `node:os` at the time of the call. A copy of those functions
+  taken earlier is not reached by it.
 - On `tarifhub-4700` the journey took the path «the page starts no import», because July 2026 is imported
   there. The path with a click ran on the mocked console only.
-- A screenshot is of one moment: the limits listed under
-  [What the corrected checks do not do](#what-the-corrected-checks-do-not-do).
+- A screenshot is of one moment: the three limits stated under
+  [The scope and the three stated limits](#the-scope-and-the-three-stated-limits).
 - An import that runs its full 20 minutes while the test starts was not exercised. A dropped row, a reversed
   card and a repinned amendment were not staged.
 - The frame of the mark applies to every mark of the viewer; it was looked at on page 25 only.
@@ -1284,13 +1518,12 @@ Not shown by this record:
 
 State of the work:
 
-- Everything is local on the branch `t4700-real-journey`: after `a7a96c5` the commits `cc1cbf5`, `4ce7325`,
-  `615266a` and `2670383`, and this page's update after them. The two tags are as before; no tag is set for the
-  exact check. Nothing was pushed, PR #87 is unchanged and stays a draft. Landing needs Erhan's decision on the
-  open findings, an independent review that passes, the release review of the whole stack and CI on the pushed
-  revision.
+- Everything is local on the branch `t4700-real-journey`: after `f5e0444` the commit `c4ac7aa`, and this page's
+  update after it. The two tags are as before; no tag is set for the exact check. Nothing was pushed, PR #87 is
+  unchanged and stays a draft. Landing needs Erhan's decision on the open findings, an independent review that
+  passes, the release review of the whole stack and CI on the pushed revision.
 - The live test is not part of CI. CI runs the pilot suite and the controls that need neither the original
-  nor the references' renderer: 10 of the 37 controls of the visual check and the 5 of the import step.
+  nor the references' renderer: 11 of the 38 controls of the visual check and the 9 of the import step.
 - The analyst image of `tarifhub-4700` was built from `39b908a` and holds `liteparse_ocr.py` as it was
   before `0139103`. Nothing there runs that module; a rebuild would bring the image in line.
 - `tarifhub-4700` is still running on 127.0.0.1:3301 (Phoenix on 6007) with its own volumes. It holds two
