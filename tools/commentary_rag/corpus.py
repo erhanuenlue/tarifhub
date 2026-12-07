@@ -31,7 +31,7 @@ import shutil
 import subprocess
 import unicodedata
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -153,15 +153,19 @@ def normalize(text: str) -> str:
     return " ".join(unicodedata.normalize("NFC", text).split())
 
 
-def build_corpus(
+def build_corpus(  # noqa: PLR0913 - keyword-only options
     manifest_path: Path,
     *,
     count_passage_tokens: Callable[[str], int],
     token_budget: int,
     model_limit: int,
     pdftotext: str = "pdftotext",
+    editions: Collection[str] | None = None,
 ) -> Corpus:
     """Read every edition's commentary PDF from the manifest, verified, into passages.
+
+    ``editions``, when given, limits the corpus to those edition dates (ISO): the others are
+    neither required nor read, so an edition without a commentary outside them is no refusal.
 
     ``count_passage_tokens(text)`` must return the token count of the exact input the dense
     embedder encodes for ``text`` (instruction prefix and special tokens included).
@@ -182,6 +186,8 @@ def build_corpus(
     verified: list[tuple[str, manifest_io.ManifestDocument, bytes]] = []
     for edition in sorted(manifest.editions, key=lambda e: e.effective_date):
         date = edition.effective_date.isoformat()
+        if editions is not None and date not in editions:
+            continue
         listed = [d for d in edition.documents if d.kind == COMMENTARY_KIND]
         if len(listed) != 1:
             problems.append(

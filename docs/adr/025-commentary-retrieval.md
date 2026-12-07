@@ -2,6 +2,8 @@
 
 *Status: Accepted (by Erhan's explicit decision on 2026-11-14; proposed the same day) · Date: 2026-11-14 · Decider: Erhan (+ AI-assisted analysis)*
 
+> **Update 2026-12-01:** [ADR-029](029-change-brief.md) (accepted) makes one exception to the rule below that the pilot has no access to the tariff database: the change brief CLI, `change_brief.py`, reads the frozen tariff comparison through a read-only connection and calls no generative model. Retrieval, generation and the evidence-seeking agent keep this ADR's boundary.
+
 ## Context
 The Change Analyst needs passages from the BAG commentaries, cited by document, edition and page, beside the deterministic edition comparison ([ADR-023](023-al-edition-comparison.md), [ADR-024](024-al-workbook-text.md)), and an explanation of a change that cites them. The manifest pins each edition's commentary PDF by SHA-256, but nothing reads it ([ADR-021](021-al-manifest-import.md)). [ADR-005](005-single-ai-seam.md) allows exactly one live-AI seam, `ai_map`, and `test_value_path_boundary.py` lets only `mappers/tariff_mapper.py` import an LLM client, so a retrieval and answer path inside a service would have to widen that guard.
 
