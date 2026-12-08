@@ -1,0 +1,250 @@
+{
+ "format": "tarifhub-z4-questions-freeze/1",
+ "set_id": "z4-primary-v1",
+ "tier": "primary",
+ "questions_file": "z4-primary-v1.json",
+ "questions_sha256": "d6b0f98ee64a149c73c09ade055328d581e83c26133ff73f080e683a322e6e5b",
+ "split_sha256": "01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c",
+ "families_from": "split.json",
+ "curator_rules_sha256": null,
+ "frozen_at": "2026-12-08T22:34:44+00:00",
+ "questions": 20,
+ "families": 5,
+ "author": {
+  "author_id": "K1",
+  "kind": "person",
+  "saw_material_before": true,
+  "works_on_system": true,
+  "declared_at": "2026-12-08"
+ },
+ "authorship": {
+  "mode": "ai_drafted_author_released",
+  "label": "KI-gestützt entworfen, vom Autor geprüft und freigegeben",
+  "drafted_by": "claude-opus-5-5",
+  "drafted_at": "2026-12-08",
+  "reviewed_by": "K1",
+  "released_at": "2026-12-08"
+ },
+ "exposure": [
+  {
+   "question_id": "Q01",
+   "family_id": "F-1e86224079a3",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC1",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q02",
+   "family_id": "F-1e86224079a3",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC3",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q03",
+   "family_id": "F-1e86224079a3",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC2",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q04",
+   "family_id": "F-1e86224079a3",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC1",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q05",
+   "family_id": "F-96e484aa923f",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC1",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q06",
+   "family_id": "F-96e484aa923f",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC3",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q07",
+   "family_id": "F-96e484aa923f",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC2",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q08",
+   "family_id": "F-96e484aa923f",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC3",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q09",
+   "family_id": "F-107c3a7400b6",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC1",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q10",
+   "family_id": "F-107c3a7400b6",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC2",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q11",
+   "family_id": "F-107c3a7400b6",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC3",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q12",
+   "family_id": "F-107c3a7400b6",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC3",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q13",
+   "family_id": "F-c39d11668e78",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC1",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q14",
+   "family_id": "F-c39d11668e78",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC3",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q15",
+   "family_id": "F-c39d11668e78",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC2",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q16",
+   "family_id": "F-c39d11668e78",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC2",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q17",
+   "family_id": "F-f55a55111a8b",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC2",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q18",
+   "family_id": "F-f55a55111a8b",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC1",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q19",
+   "family_id": "F-f55a55111a8b",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC1",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  },
+  {
+   "question_id": "Q20",
+   "family_id": "F-f55a55111a8b",
+   "family_role": "test",
+   "family_exposure": "unexposed-per-ledger",
+   "use_case": "UC2",
+   "shown_to": [
+    "K1",
+    "claude-opus-5-5"
+   ]
+  }
+ ]
+}
