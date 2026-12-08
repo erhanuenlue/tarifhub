@@ -287,7 +287,7 @@ class ScriptedExtractor:
                 "aenderungen": [
                     {
                         "position": code,
-                        "art": "text",
+                        "art": ["text"],
                         "gueltig_ab": edition,
                         "tp_alt": None,
                         "tp_neu": None,
