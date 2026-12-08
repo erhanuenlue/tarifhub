@@ -9,8 +9,11 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 
 /**
  * `npm run dev:mock`, the start the repository README gives a reader who has no backend: the
- * console with data. It is started here as that reader starts it, on ports of its own, and asked
- * through the console's own routes, so an answer shows that the console reached both mock APIs.
+ * console with data. It is started here as that reader starts it, with the mock APIs on the
+ * script's own default ports and only the console moved to a free one, and asked through the
+ * console's own routes, so an answer shows that the console reached both mock APIs.
+ * Unlike its neighbours this test starts `next dev`: run the suite with no development server
+ * running from this directory, because two of them share `.next` and break each other.
  */
 
 const freePort = () =>
@@ -25,11 +28,10 @@ let started: ChildProcess;
 let base = "";
 
 beforeAll(async () => {
-  const [web, serving, analyst] = [await freePort(), await freePort(), await freePort()];
+  const web = await freePort();
   base = `http://127.0.0.1:${web}`;
   let output = "";
   started = spawn("npm", ["run", "dev:mock", "--", "-p", String(web), "-H", "127.0.0.1"], {
-    env: { ...process.env, MOCK_PORT: String(serving), MOCK_ANALYST_PORT: String(analyst) },
     detached: true, // a process group of its own, so that afterAll stops all of it
     stdio: ["ignore", "pipe", "pipe"],
   });

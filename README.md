@@ -2,7 +2,7 @@
 
 ## AI declaration (KI-Deklaration)
 
-Author: Erhan Ünlü. This repository was written with AI coding agents, and AI models are part of what it builds. No part of the code, the tests or the documentation is exempt from this declaration. The author set the goals and constraints, took the decisions recorded in `docs/adr/` and is responsible for the result. Where AI output was accepted, corrected or rejected is recorded in `LEARNINGS.md` and `docs/method/ai-tools.md`.
+Author: Erhan Ünlü. This repository was written with AI coding agents, and AI models are part of what it builds. No part of the code, the tests or the documentation is exempt from this declaration. The author set the goals and constraints, took the decisions recorded in `docs/adr/` and is responsible for the result. Where AI output was accepted, corrected or rejected is recorded, for the earlier course, in `LEARNINGS.md` and `docs/method/ai-tools.md`, and for this project in the pull requests (`docs/agents/cas-ai-engineering.md` lists them) and the evidence files under `docs/evidence/`.
 
 **AI tools used to build it**
 
@@ -19,13 +19,13 @@ This list is drawn from `docs/method/ai-tools.md` (the earlier course), ADR-020,
 
 - `services/ingestion`, before a record is frozen (`ai_map`): Claude (`claude-opus-4-8` by default) fills non-billing fields through schema-constrained output. Without `ANTHROPIC_API_KEY` a deterministic mapping runs instead, which is what every test and the quick start below use.
 - Search: the multilingual-e5-large embedding model ranks frozen records and commentary passages. Offline runs use a deterministic stub embedder.
-- `tools/commentary_rag` (the Change Analyst): `claude-opus-5-5` writes cited answers from retrieved BAG commentary passages, alone or inside the bounded evidence-seeking agent (ADR-025, ADR-026); a local Qwen3-4B-Instruct-2507 model is the proposed local alternative (ADR-033).
+- `tools/commentary_rag` (the Change Analyst): `claude-opus-5-5` writes cited answers from retrieved BAG commentary passages, alone or inside the bounded evidence-seeking agent (ADR-025, ADR-026). A local Qwen3-4B-Instruct-2507 model reads the BAG commentary section by section during an import, through Ollama by default (ADR-035), and a 4-bit MLX build of it at a pinned revision is the base of the change-extractor experiment (ADR-033, ADR-034); the three ADRs are Proposed. What the model writes is shown as AI-generated and never reaches a tariff value. An OCR model, OCRia-nano-1, is an opt-in diagnostic outside the pipeline (`docs/agents/dev-tooling.md`).
 - No AI computes or mutates a billing value at serve time (the rule below).
 
 **Third-party code**
 
 - Libraries are installed from the lockfiles (`services/*/uv.lock`, `apps/*/package-lock.json`) and are not copied into the repository.
-- Copied into the repository: the agent skills under `.claude/skills/` (from [mattpocock/skills](https://github.com/mattpocock/skills), MIT, commit `bbadaa6`; `new-source` and `tarifhub-evals` are this project's own), and reveal.js with two font files under `docs/presentation/` and `docs/pitch/` (their licences lie beside them).
+- Copied into the repository: the agent skills under `.claude/skills/` (from [mattpocock/skills](https://github.com/mattpocock/skills), MIT, commit `bbadaa6`; `new-source` and `tarifhub-evals` are this project's own), reveal.js with two font files under `docs/presentation/` and `docs/pitch/` (their licences lie beside them), and the chat template of the Qwen3 MLX build named above (`tools/commentary_rag/templates/`, pinned by SHA-256, ADR-033; `tools/commentary_rag/change_extractor.py` records the source model as Apache-2.0, and no licence file lies beside the template).
 - No other third-party source code is known to be copied into the repository.
 
 ## Two courses, one repository
@@ -122,7 +122,7 @@ Everything in this section runs offline once the packages are installed: a SQLit
 |---|---|---|
 | A POSIX shell | macOS or Linux | checked on macOS (arm64); CI runs on Ubuntu |
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | 0.11 or newer | checked with 0.11.4; CI installs the latest (0.13.13 on 2026-12-07) |
-| Python | 3.12 to 3.14, none needed beforehand | the first line below names 3.14, the interpreter CI tests on, and uv downloads it if it is missing. On 3.15 the install fails: `psycopg-binary` 3.3.4 has no wheel for it yet |
+| Python | 3.12 to 3.14, none needed beforehand | the first line below names 3.14, and uv downloads it if it is missing. CI pins no interpreter; its run of 2026-12-07 used 3.14. On 3.15 the install fails: `psycopg-binary` 3.3.4 has no wheel for it yet |
 | [Node.js](https://nodejs.org/) with npm | Node 22, npm 10 | CI uses Node 22; checked with 22.23.2 and npm 10.9.8 |
 
 **Install and test.** Run this from the repository root. Each line returns to the root and the block holds no comment, so it can be pasted as a whole (also into zsh):
@@ -138,7 +138,7 @@ export UV_PYTHON=3.14
 
 `--extra dev` installs the test runner (a plain `uv sync` leaves `pytest` out), and `--frozen` installs exactly what `uv.lock` pins. `npx playwright install chromium` downloads the one browser the console tests drive, once per machine; on Linux use `npx playwright install --with-deps chromium`, as CI does, which also installs the system libraries and asks for root.
 
-What a green run printed on 2026-12-08 (macOS, Python 3.14). Each suite ends with its own summary line:
+What a green run printed on 2026-12-08 (macOS, Python 3.14). Each suite ends with its own summary line, and the pass counts grow as tests are added:
 
 | Line | Suite | Result |
 |---|---|---|
@@ -163,7 +163,7 @@ The skipped tests are expected on a clone:
 (cd apps/tarifguard && npm run dev:mock)
 ```
 
-Open <http://localhost:3000>. The script starts the two mock APIs of the browser tests and the console pointed at both (`apps/tarifguard/tests/dev-mock.mjs`); Ctrl-C stops all three. What you see is fixture data, not tariff data:
+Open <http://localhost:3000>. The script starts the two mock APIs of the browser tests and the console pointed at both (`apps/tarifguard/tests/dev-mock.mjs`); Ctrl-C stops all three. Stop it before you run the tests again or start the console another way: two development servers in one directory break each other. What you see is fixture data, not tariff data:
 
 | Page | Shows |
 |---|---|
@@ -183,7 +183,7 @@ export TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-quickstart.db"
 (cd services/serving && uv run --no-sync uvicorn tarifhub_serving.main:app --host 127.0.0.1 --port 8000)
 ```
 
-In a second terminal, from the repository root, start the console on it:
+In a second terminal, from the repository root, start the console on it (stop the mock start first if it is still running):
 
 ```bash
 (cd apps/tarifguard && SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev)
@@ -197,7 +197,7 @@ In a second terminal, from the repository root, start the console on it:
 
 ## Documentation site
 
-The site is published at <https://erhanuenlue.github.io/tarifhub/>. To serve it locally, with the versions the site is built against and on a port that the serving API does not use:
+The site is published at <https://erhanuenlue.github.io/tarifhub/>. To serve it locally, with the package versions the site is built with (`.github/workflows/docs.yml`) and on a port that the serving API does not use:
 
 ```bash
 uvx --python 3.14 --from "mkdocs<2" --with "mkdocs-material>=9,<10" --with "mkdocs-enumerate-headings-plugin<1" mkdocs serve -f docs/mkdocs.yml -a 127.0.0.1:8008
@@ -207,7 +207,7 @@ Then open <http://127.0.0.1:8008>.
 
 ## Stack
 
-Python 3.12 to 3.14 (the images run 3.12, CI tests on 3.14) · FastAPI · Pydantic v2 (one canonical `TariffRecord` end to end) · PostgreSQL 16 + pgvector · Claude schema‑constrained structured output (pre‑freeze only) · Next.js App Router · Docker + Helm · GitHub Actions (ruff, pytest, gitleaks, Trivy, Syft). The Change Analyst adds hybrid retrieval (BM25 and multilingual-e5, fused by reciprocal rank) and `claude-opus-5-5` for cited answers.
+Python 3.12 to 3.14 (the images run 3.12; CI pins none and ran 3.14 on 2026-12-07) · FastAPI · Pydantic v2 (one canonical `TariffRecord` end to end) · PostgreSQL 16 + pgvector · Claude schema‑constrained structured output (pre‑freeze only) · Next.js App Router · Docker + Helm · GitHub Actions (ruff, pytest, gitleaks, Trivy, Syft). The Change Analyst adds hybrid retrieval (BM25 and multilingual-e5, fused by reciprocal rank) and `claude-opus-5-5` for cited answers.
 
 ## Two repositories in one
 

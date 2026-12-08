@@ -2,9 +2,9 @@
  * The console with data and no backend: `npm run dev:mock`. It runs the two mock APIs of the
  * offline browser tests in this process (mock-serving.mjs: hand-written fixture records, not BAG
  * data; mock-analyst.mjs: a brief recorded from the real Change Analyst API) and starts `next dev`
- * pointed at both. The mocks get ports of their own (MOCK_PORT or 8789, MOCK_ANALYST_PORT or 8788),
- * not the ones `npm test` owns, so both can run at once. Arguments go on to `next dev`
- * (`npm run dev:mock -- -p 3001`).
+ * pointed at both. The mocks listen on MOCK_PORT or 8789 and on MOCK_ANALYST_PORT or 8788.
+ * Arguments go on to `next dev` (`npm run dev:mock -- -p 3001`). Stop it before a test run: two
+ * `next dev` in one directory share `.next` and break each other.
  */
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
