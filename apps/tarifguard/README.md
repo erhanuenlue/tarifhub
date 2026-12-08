@@ -61,29 +61,42 @@ which run server-side via `lib/api.ts`.
 
 ## Run locally
 
-Requires Node 20+ and a running serving API. Bring the backend up offline (SQLite mirror):
+Requires Node 22 (the version CI uses). Without any backend, the console starts with fixture data:
 
 ```bash
-# 1. seed sample frozen records + start serving (:8000); see services/ingestion + services/serving
-# 2. run the console:
 cd apps/tarifguard
-echo "SERVING_BASE_URL=http://localhost:8000" > .env.local
-npm install
-npm run dev                          # http://localhost:3000
+npm ci
+npm run dev:mock
 ```
 
-`npm run lint`, `npm run build` and `npm test` (Vitest component tests + a Playwright smoke
-against a mocked API) are the CI gates; see `.github/workflows/ci.yml`. The smoke is fully
+The console is then at <http://localhost:3000>. `dev:mock` (`tests/dev-mock.mjs`) runs the two mock APIs of the browser tests in one process
+(on `MOCK_PORT` or 8789 and `MOCK_ANALYST_PORT` or 8788) and `next dev` pointed at both; Ctrl-C stops all three. The records
+are hand-written examples, and the Change Analyst page shows recorded answers: no model is called.
+
+With the real serving API (the repository README, section "Real data", seeds and starts it offline on :8000):
+
+```bash
+cd apps/tarifguard
+SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev
+```
+
+`npm run lint`, `npm run build` and `npm test` (Vitest tests, one of which starts `npm run dev:mock`,
++ a Playwright smoke against a mocked API) are the CI gates; see `.github/workflows/ci.yml`. The smoke is fully
 offline (a mock serving server + fixture review queue), so it is deterministic and needs no
-live backend. It also owns isolated ports so a local `npm test` stays hermetic even when a dev
-server is running on `:3000`: the smoke serves the console on `127.0.0.1:3100` and the mock on
+live backend. It owns isolated ports: the smoke serves the console on `127.0.0.1:3100` and the mock on
 `127.0.0.1:8799` by default, and never reuses a pre-existing server. Override with
 `PLAYWRIGHT_WEB_PORT` / `PLAYWRIGHT_MOCK_PORT`, or set `PLAYWRIGHT_REUSE=1` to reuse a server you
 started yourself.
+
+Ports of their own do not make it safe to run the tests next to a development server started from this
+directory (`npm run dev` or `npm run dev:mock`): every `next dev` writes the same `.next`. Checked on
+2026-12-08: next to a console in use on `:3000`, 19 browser tests failed; next to an idle one the tests
+passed and that console then answered 404 on `/`. Stop it first.
 
 ## Environment
 
 | Variable | Purpose |
 |---|---|
-| `SERVING_BASE_URL` | Base URL of the deterministic serving API (default `http://localhost:8000`). Server-side only; never exposed to the browser. |
+| `SERVING_BASE_URL` | Base URL of the deterministic serving API. Required, with no default: while it is unset, search and detail answer 500 (`lib/api.ts`). Server-side only; never exposed to the browser. |
+| `ANALYST_BASE_URL` | Base URL of the Change Analyst API. While it is unset, the `/change-analyst` page reports that the service is not configured. Server-side only. |
 | `INGEST_BASE_URL` | Optional. When set, the review BFF proxies approve/correct to the future ingestion review endpoint; otherwise it serves fixtures and simulates the server-side freeze. |
