@@ -139,6 +139,10 @@ class QuestionSetChanged(ValueError):
     """The set's bytes differ from its freeze record: the run is refused."""
 
 
+class NotAFreezeRecord(ValueError):
+    """A file given as a freeze record that is none, or that names no known tier."""
+
+
 @dataclass(frozen=True)
 class Statement:
     """One required statement and the IDs of the sources that state it."""
@@ -359,6 +363,23 @@ def freeze(
     ) as handle:  # written once, never replaced
         handle.write(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
     return record
+
+
+def recorded_tier(record_path: Path) -> str:
+    """The tier a freeze record names, read from the record alone.
+
+    A command decides by it whether it may open the question file at all: the file of a set
+    it does not run stays unread, so nothing of it can reach a message or a log.
+    """
+
+    record = json.loads(Path(record_path).read_text(encoding="utf-8"))
+    if (
+        not isinstance(record, dict)
+        or record.get("format") != RECORD_FORMAT
+        or record.get("tier") not in TIERS
+    ):
+        raise NotAFreezeRecord("not the freeze record of a question set")
+    return record["tier"]
 
 
 def load_frozen(

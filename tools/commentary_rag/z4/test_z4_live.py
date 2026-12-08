@@ -13,6 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import httpx
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -90,6 +91,105 @@ def test_variant_c_hands_the_adapter_s_records_to_the_generator(tmp_path: Path) 
     assert (record["extractor"]["valid"], record["extractor"]["records"]) == (10, 10)
     assert '<records passage="jul/p01">' in generator.requests[0].messages[0]["content"]
     assert (extractor.sentences, extractor.errors) == (10, 0)
+
+
+class LoadedModel:
+    """The mlx-lm boundary in tests: what was loaded and every prompt asked of it. It answers
+    a sentence as the regex arm does, so the answers are valid Z3 answers."""
+
+    def __init__(self) -> None:
+        self.loaded: list[tuple[str, Path | None]] = []
+        self.asked: list[tuple[str, int]] = []
+
+    def __call__(self, model: str, adapter: Path | None):
+        """Load: note what was asked for and hand back the generating function."""
+        self.loaded.append((model, adapter))
+
+        def generate(prompt: str, max_tokens: int) -> str:
+            self.asked.append((prompt, max_tokens))
+            edition = prompt.split("Fassung: ", 1)[1].split("\n", 1)[0]
+            sentence = prompt.split("Satz: ", 1)[1].split("<|im_end|>", 1)[0]
+            return live.regex_backend(edition, sentence)
+
+        return generate
+
+
+def _adapter(folder: Path, weights: bytes) -> Path:
+    folder.mkdir()
+    (folder / "adapters.safetensors").write_bytes(weights)
+    return folder
+
+
+def test_the_lora_arm_reads_each_sentence_with_the_base_model_and_its_adapter(
+    tmp_path: Path,
+) -> None:
+    adapter = _adapter(tmp_path / "adapter", b"invented weights")
+    mlx = LoadedModel()
+
+    extractor = live.extractor(
+        "lora", model="basis/modell", adapter=adapter, max_tokens=96, load=mlx
+    )
+    data, reason = zr.validate_records(extractor.extract(PASSAGE, JUL), PASSAGE)
+
+    assert reason is None
+    assert [r["position"] for r in data["aenderungen"]] == ["9101.00", "9102.00"]
+    assert mlx.loaded == [("basis/modell", adapter)]
+    assert [allowance for _, allowance in mlx.asked] == [96, 96]
+    first = mlx.asked[0][0]
+    assert f"Fassung: {JUL}" in first
+    assert "Satz: Die Position 9101.00 wird von 12,5 auf 14,0 Taxpunkte angehoben." in first
+    assert extractor.model.startswith("z3-lora:basis/modell+adapter:")
+
+
+def test_the_regex_arm_loads_no_model_and_the_prompted_arm_no_adapter() -> None:
+    mlx = LoadedModel()
+
+    regex = live.extractor("regex", load=mlx)
+    prompted = live.extractor("prompted", model="basis/modell", max_tokens=96, load=mlx)
+
+    assert regex.model == "z3-regex"
+    assert prompted.model == "z3-prompted:basis/modell"
+    assert mlx.loaded == [("basis/modell", None)]
+    data, reason = zr.validate_records(prompted.extract(PASSAGE, JUL), PASSAGE)
+    assert reason is None and len(data["aenderungen"]) == 2 and len(mlx.asked) == 2
+    data, reason = zr.validate_records(regex.extract(PASSAGE, JUL), PASSAGE)
+    assert reason is None and len(data["aenderungen"]) == 2 and len(mlx.asked) == 2
+
+
+def test_a_run_s_record_tells_two_adapters_apart(tmp_path: Path) -> None:
+    def name(folder: str, weights: bytes) -> str:
+        adapter = _adapter(tmp_path / folder, weights)
+        return live.extractor(
+            "lora", model="basis/modell", adapter=adapter, max_tokens=96, load=LoadedModel()
+        ).model
+
+    first, same, other = name("a", b"seed 0"), name("b", b"seed 0"), name("c", b"seed 1")
+
+    assert first == same and first != other
+
+
+def test_an_arm_that_is_not_fully_named_is_refused_before_a_model_is_loaded(
+    tmp_path: Path,
+) -> None:
+    adapter = _adapter(tmp_path / "adapter", b"invented weights")
+    (tmp_path / "empty").mkdir()
+    refused = [
+        ("lora", {"max_tokens": 96}),  # no adapter
+        ("lora", {"max_tokens": 96, "adapter": tmp_path / "missing"}),
+        ("lora", {"max_tokens": 96, "adapter": tmp_path / "empty"}),
+        ("lora", {"adapter": adapter}),  # no allowance
+        ("prompted", {}),  # no allowance
+        ("prompted", {"max_tokens": 96, "adapter": adapter}),  # an adapter makes it lora
+        ("regex", {"adapter": adapter}),
+        ("destilliert", {"max_tokens": 96}),  # not an arm
+    ]
+    mlx = LoadedModel()
+
+    for kind, options in refused:
+        with pytest.raises(live.ExtractorNotConfigured):
+            live.extractor(kind, model="basis/modell", load=mlx, **options)
+
+    assert mlx.loaded == []
 
 
 def test_a_passage_whose_every_sentence_fails_is_an_extractor_failure() -> None:

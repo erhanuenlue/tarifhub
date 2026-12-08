@@ -28,16 +28,23 @@ Tracing: the whole of stage one is one trace, its root span named by the run ID
 (``analyst_trace``, ADR-030); spans hold IDs, models, counts and stop reasons, never text or cost.
 
 The command line wires the live clients over the synthetic corpus (``z4_devset``), for the
-built-in development set or for a frozen ``dev`` set given as files:
+built-in development set or for a frozen ``dev`` set given as files, and over the evaluation
+index (``z4_evaluation``) for the test itself, a frozen ``primary`` set:
 
     python3 tools/commentary_rag/z4/z4_run.py run --devset --out <empty folder outside the
         repository> --pot-usd 1.15 --judge-pot-usd 0.80 --effort medium
     python3 tools/commentary_rag/z4/z4_run.py run --questions <set.json> --freeze-record
         <set.freeze.json> --out ... (the same options)
+    python3 tools/commentary_rag/z4/z4_run.py run --protected <frozen questions.json> --index
+        <evaluation index> --out <empty folder> --judge-pot-usd <pot> --effort <effort>
     python3 tools/commentary_rag/z4/z4_run.py report --out <that folder>
 
-A protected run needs the evaluation snapshot as its ``snapshot``; this command does not build
-or read it, and it refuses a set that is not ``dev``.
+A set given as files is admitted by the tier its freeze record names, before its question file
+is opened, and no refusal names a question, a family, an edition or a word of the set (issue
+#114). A protected run prints counts, model names, cost and paths only: an error is printed by
+its kind, and what it says is written to ``error.txt`` in the local run folder. Its defaults are
+the generator's pot of USD 25, the judges of ``judges-protected.json`` and a seed drawn afresh;
+the judges' pot and the generator's effort have none.
 """
 
 from __future__ import annotations
@@ -48,6 +55,7 @@ import json
 import os
 import secrets
 import sys
+import traceback
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from decimal import Decimal
@@ -60,6 +68,7 @@ import analyst_trace
 import generation
 import z4_books as zb
 import z4_devset as dev
+import z4_evaluation as ze
 import z4_live as zl
 import z4_questions as zq
 import z4_runner as zr
@@ -73,6 +82,8 @@ FORMAT = "tarifhub-z4-run/2"
 REPORT_FORMAT = "tarifhub-z4-report/2"
 JUDGES_FORMAT = "tarifhub-z5-judges/1"
 JUDGES = Path(__file__).with_name("judges.json")
+PROTECTED_JUDGES = Path(__file__).with_name("judges-protected.json")
+PROTECTED_POT_USD = "25"  # the generator's pot of a protected run, unless another is given
 GENERATOR_KEY = "ANTHROPIC_API_KEY"
 LITELLM = "litellm==1.112.2"
 ROUTES = {"decisions": zt.DecisionsJudge, "systemone": zt.SystemOneJudge}
@@ -662,10 +673,15 @@ def _live(args: argparse.Namespace, config: Mapping) -> tuple[zr.Generator, dict
 
 
 def _run_command(args: argparse.Namespace) -> int:
-    config = load_judges()
-    needed = {GENERATOR_KEY} | {
-        j["key"] for group in ("typed", "reasoning") for j in config[group]
-    }
+    protected = args.protected is not None
+    try:
+        config = load_judges(args.judges or (PROTECTED_JUDGES if protected else JUDGES))
+        needed = {GENERATOR_KEY} | {
+            j["key"] for group in ("typed", "reasoning") for j in config[group]
+        }
+    except (OSError, ValueError, LookupError, TypeError):
+        print("refused, nothing sent: --judges is not a judges file in USD")
+        return 2
     missing = sorted(name for name in needed if not os.environ.get(name))
     if missing:
         print(f"refused, nothing sent: not set: {', '.join(missing)}")
@@ -674,12 +690,104 @@ def _run_command(args: argparse.Namespace) -> int:
     if out.exists() and any(out.iterdir()):
         print(f"refused, nothing sent: {out} is not empty")
         return 2
+    if not protected:
+        return _synthetic_command(args, config, out)
+    try:
+        return _protected_command(args, config, out)
+    except Exception as error:  # noqa: BLE001 - its message may quote a question or a passage
+        return _stopped_unseen(error, out)
+
+
+def _stopped_unseen(error: Exception, out: Path) -> int:
+    """An error of a protected run: its kind on the terminal, what it says only in the local
+    run folder. A message or a traceback can hold a question, a family or commentary text."""
+
+    out.mkdir(parents=True, exist_ok=True)
+    detail = out / "error.txt"
+    detail.write_text("".join(traceback.format_exception(error)), encoding="utf-8")
+    print(f"stopped: {type(error).__name__}; its message and traceback are in {detail}, not printed")
+    return 1
+
+
+def _synthetic_command(args: argparse.Namespace, config: Mapping, out: Path) -> int:
+    """The built-in development set, or a frozen ``dev`` set, over the synthetic corpus."""
+
     world = dev.world()
     if not args.devset:
-        refused = _refused_set(args, world)
+        refused = _refused_set(
+            args.questions, args.freeze_record, tier="dev", families=world.families
+        )
         if refused:
             print(f"refused, nothing sent: {refused}")
             return 2
+    models = _models(args, config)
+    if models is None:
+        return 2
+    now = zr._now()
+    if args.devset:
+        questions, record, world = prepare_devset(out, now=now)
+    else:
+        questions, record = args.questions, args.freeze_record
+    return _answer_and_judge(
+        args,
+        out,
+        models,
+        questions=questions,
+        record=record,
+        snapshot=world.snapshot,
+        families=world.families,
+        min_answers=zp.REFERENCE_MIN,
+        now=now,
+    )
+
+
+def _protected_command(args: argparse.Namespace, config: Mapping, out: Path) -> int:
+    """The test itself: a frozen ``primary`` set over the evaluation snapshot."""
+
+    record = args.freeze_record or args.protected.with_name(
+        f"{args.protected.stem}.freeze.json"
+    )
+    refused = _refused_set(args.protected, record, tier="primary", families=None)
+    if refused is None and (args.index is None or not Path(args.index).is_file()):
+        refused = (
+            "--protected reads the evaluation index: give --index, the file "
+            "z4_evaluation.py build wrote"
+        )
+    if refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    try:
+        index = ze.open_index(args.index, ze.e5())
+    except (ze.NoEmbedder, zq.NotLocal) as closed:  # about the model or the path, no content
+        print(f"refused, nothing sent: {closed}")
+        return 2
+    try:
+        try:
+            snapshot = ze.evaluation_snapshot(index)
+        except ze.NoEvaluationRevision as none:
+            print(f"refused, nothing sent: {none}")
+            return 2
+        models = _models(args, config)
+        if models is None:
+            return 2
+        return _answer_and_judge(
+            args,
+            out,
+            models,
+            questions=args.protected,
+            record=record,
+            snapshot=snapshot,
+            families=None,  # the frozen split decides every family's role
+            min_answers=zp.MIN_ANSWERS,
+            now=zr._now(),
+        )
+    finally:
+        index.close()
+
+
+def _models(args: argparse.Namespace, config: Mapping) -> tuple | None:
+    """The live generator, the judges and variant C's extractor; None after saying why not."""
+
     try:
         generator, judges = _live(args, config)
     except ImportError as error:
@@ -687,20 +795,47 @@ def _run_command(args: argparse.Namespace) -> int:
             f"refused, nothing sent: {error.name} is not installed; run with the ingestion "
             f"extras ai and trace and --with '{LITELLM}'"
         )
-        return 2
-    now = zr._now()
-    if args.devset:
-        questions, record, world = prepare_devset(out, now=now)
-    else:
-        questions, record = args.questions, args.freeze_record
+        return None
+    try:
+        extractor = zl.extractor(
+            args.extractor,
+            adapter=args.extractor_adapter,
+            max_tokens=args.extractor_max_tokens,
+            **({"model": args.extractor_model} if args.extractor_model else {}),
+        )
+    except zl.ExtractorNotConfigured as unnamed:
+        print(f"refused, nothing sent: {unnamed}")
+        return None
+    except ImportError as error:
+        print(
+            f"refused, nothing sent: {error.name} is not installed; the {args.extractor} "
+            "extractor runs a local MLX model (mlx-lm, Apple silicon)"
+        )
+        return None
+    return generator, judges, extractor
+
+
+def _answer_and_judge(  # noqa: PLR0913 - one run's set, snapshot and models
+    args: argparse.Namespace,
+    out: Path,
+    models: tuple,
+    *,
+    questions: Path,
+    record: Path,
+    snapshot: zr.Snapshot,
+    families: Mapping[str, Mapping] | None,
+    min_answers: int,
+    now: str,
+) -> int:
+    generator, judges, extractor = models
     folder = args.books or out / "books"
     summary = run(
         questions,
         record,
-        snapshot=world.snapshot,
-        families=world.families,
+        snapshot=snapshot,
+        families=families,
         generator=generator,
-        extractor=zl.PassageExtractor(zl.regex_backend, model="z3-regex"),
+        extractor=extractor,
         books=zb.Books(zb.LEDGER, limit_usd=Decimal(args.pot_usd), folder=folder),
         judge_books=zb.Books(
             zb.JUDGE_LEDGER, limit_usd=Decimal(args.judge_pot_usd), folder=folder
@@ -718,7 +853,7 @@ def _run_command(args: argparse.Namespace) -> int:
                 pinned=(("effort", args.effort), ("thinking", "adaptive")),
             ),
         ),
-        min_answers=zp.REFERENCE_MIN,
+        min_answers=min_answers,
         stability=args.stability,
         judge_input_tokens=args.judge_input_tokens,
         **judges,
@@ -727,24 +862,48 @@ def _run_command(args: argparse.Namespace) -> int:
     return 0 if _finished(summary) else 1
 
 
-def _refused_set(args: argparse.Namespace, world: dev.World) -> str | None:
+def _refused_set(
+    questions: Path,
+    record: Path | None,
+    *,
+    tier: str,
+    families: Mapping[str, Mapping] | None,
+) -> str | None:
     """Why a frozen set given as files is not run, or None.
 
-    The one corpus this command wires is the synthetic one, so the set must be a ``dev`` set
-    over the synthetic families; a set of another tier needs the evaluation snapshot.
+    A command runs sets of one ``tier``: ``--questions`` a ``dev`` set over the synthetic
+    families (the one corpus it wires for them), ``--protected`` the ``primary`` set over the
+    frozen split (``families`` None). The tier is read from the freeze record first, and the
+    question file of another tier stays unopened. No message names a question, a family, an
+    edition or a word of the set: a refusal is printed, and it may be the test's (issue #114).
     """
 
-    if args.freeze_record is None:
-        return "--questions is given together with its --freeze-record"
+    option, runs = {
+        "dev": ("--questions", "runs a dev set over the synthetic corpus only"),
+        "primary": ("--protected", "runs the test, a primary set, only"),
+    }[tier]
+    if record is None:
+        return f"{option} is given together with its --freeze-record"
     try:
-        frozen = zq.load_frozen(args.questions, args.freeze_record, world.families)
-    except (OSError, ValueError) as error:
-        return f"{args.questions} is not a frozen set of the synthetic corpus: {error}"
-    if frozen.tier != "dev":
+        recorded = zq.recorded_tier(record)
+    except (OSError, ValueError):
+        return "--freeze-record is not the freeze record of a question set"
+    if recorded != tier:  # decided from the record: the question file stays unopened
+        return f"the freeze record names a {recorded} set; {option} {runs}"
+    try:
+        frozen = zq.load_frozen(questions, record, families)
+    except zq.QuestionSetChanged:
+        return "the question file does not match its freeze record"
+    except zq.QuestionSetInvalid as invalid:
+        corpus = "the synthetic corpus" if families is not None else "the frozen split"
         return (
-            f"a {frozen.tier} set needs the evaluation snapshot; this command wires the "
-            "synthetic corpus only"
+            f"the question file is not a {tier} set of {corpus} "
+            f"({len(invalid.problems)} finding(s), not printed)"
         )
+    except (OSError, ValueError):
+        return "the question file or its freeze record cannot be read"
+    if frozen.tier != tier:  # a record changed by hand: the file's own tier still decides
+        return "the question file and its freeze record name different tiers"
     return None
 
 
@@ -808,13 +967,16 @@ def _report_command(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """``run`` a frozen set over the synthetic corpus live, or ``report`` a finished run.
+    """``run`` a frozen set live, or ``report`` a finished run.
 
     The set is the built-in development set (``--devset``) or a frozen ``dev`` set given as
-    files (``--questions`` with ``--freeze-record``).
+    files (``--questions`` with ``--freeze-record``), both over the synthetic corpus, or the
+    test itself: a frozen ``primary`` set over the evaluation index (``--protected`` with
+    ``--index``).
 
     Exit 2 when the command is refused before anything is sent, 1 when the run stopped early:
-    the matrix, a missing packet, or a judge the pot stopped in either pass.
+    the matrix, a missing packet, a judge the pot stopped in either pass, or an error of a
+    protected run.
     """
 
     parser = argparse.ArgumentParser(description="Z4: answer, judge and report.")
@@ -827,25 +989,73 @@ def main(argv: list[str] | None = None) -> int:
     which.add_argument(
         "--questions", type=Path, help="a frozen dev set over the synthetic corpus"
     )
-    live.add_argument("--freeze-record", type=Path, help="the freeze record of --questions")
+    which.add_argument(
+        "--protected",
+        type=Path,
+        metavar="FROZEN_QUESTIONS",
+        help="the test: a frozen primary set over the evaluation index (--index)",
+    )
+    live.add_argument(
+        "--freeze-record",
+        type=Path,
+        help="the set's freeze record; --protected looks for <name>.freeze.json beside it",
+    )
+    live.add_argument("--index", type=Path, help="the evaluation index (z4_evaluation.py build)")
     live.add_argument("--out", type=Path, required=True, help="an empty local folder")
-    live.add_argument("--pot-usd", required=True, help="the generator's pot")
-    live.add_argument("--judge-pot-usd", required=True, help="the judges' pot")
-    live.add_argument("--effort", required=True, help="the generator's effort")
+    live.add_argument(
+        "--pot-usd", help=f"the generator's pot; --protected: {PROTECTED_POT_USD} unless given"
+    )
+    live.add_argument("--judge-pot-usd", help="the judges' pot")
+    live.add_argument(
+        "--judges",
+        type=Path,
+        default=None,
+        help=f"the judges file; default {JUDGES.name}, --protected: {PROTECTED_JUDGES.name}",
+    )
+    live.add_argument("--effort", help="the generator's effort")
     live.add_argument("--max-input-tokens", type=int, default=zr.Settings().max_input_tokens)
     live.add_argument(
         "--max-output-tokens", type=int, default=zr.Decoding().max_output_tokens
     )
     live.add_argument("--judge-input-tokens", type=int, default=80_000)
+    live.add_argument(
+        "--extractor",
+        choices=zl.EXTRACTORS,
+        default="regex",
+        help="variant C's extractor: the Z3 regex arm, the prompted base model or a LoRA adapter",
+    )
+    live.add_argument(
+        "--extractor-model", default=None, help="the MLX base model; default: the Z3 model"
+    )
+    live.add_argument("--extractor-adapter", type=Path, default=None, help="the adapter folder")
+    live.add_argument(
+        "--extractor-max-tokens", type=int, default=None, help="new tokens per sentence"
+    )
     live.add_argument("--stability", type=int, default=0, help="answers judged twice")
-    live.add_argument("--seed", default="z4-devset")
+    live.add_argument(
+        "--seed", default=None, help="the blind order's seed; --protected: drawn afresh"
+    )
     live.add_argument("--books", type=Path, default=None, help="default: <out>/books")
     told = sub.add_parser("report", help="scores per variant and the judges' agreement")
     told.add_argument("--out", type=Path, required=True, help="a finished run's folder")
     told.add_argument("--reference", type=Path, default=None)
     told.add_argument("--register", type=Path, default=None)
     args = parser.parse_args(argv)
-    return _run_command(args) if args.command == "run" else _report_command(args)
+    if args.command != "run":
+        return _report_command(args)
+    protected = args.protected is not None
+    if protected and args.pot_usd is None:
+        args.pot_usd = PROTECTED_POT_USD
+    if args.seed is None:
+        args.seed = secrets.token_hex(16) if protected else "z4-devset"
+    unset = [
+        f"--{name.replace('_', '-')}"
+        for name in ("pot_usd", "judge_pot_usd", "effort")
+        if getattr(args, name) is None
+    ]
+    if unset:  # no default for a value that is a decision
+        live.error(f"the following arguments are required: {', '.join(unset)}")
+    return _run_command(args)
 
 
 if __name__ == "__main__":
