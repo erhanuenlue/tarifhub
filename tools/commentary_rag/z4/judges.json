@@ -1,0 +1,52 @@
+{
+ "format": "tarifhub-z5-judges/1",
+ "read_on": "2026-12-08",
+ "currency": "USD",
+ "unit": "per million tokens",
+ "litellm": {"minimum": "1.104.2", "used": "1.112.2"},
+ "reasoning": [
+  {
+   "name": "sol",
+   "model": "openai/gpt-6.2-sol",
+   "family": "openai",
+   "key": "OPENAI_API_KEY",
+   "effort": "medium",
+   "max_output_tokens": 8000,
+   "input": "2",
+   "output": "10",
+   "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol (Pricing, text tokens, standard)"
+  },
+  {
+   "name": "neon",
+   "model": "gemini/gemini-4-neon",
+   "family": "google",
+   "key": "GEMINI_API_KEY",
+   "effort": "medium",
+   "max_output_tokens": 8000,
+   "input": "3",
+   "output": "15",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing (Gemini 4 Neon, paid tier, standard; output includes thinking tokens)"
+  }
+ ],
+ "typed": [
+  {
+   "name": "luna",
+   "route": "decisions",
+   "model": "openai/gpt-6-luna",
+   "family": "openai",
+   "key": "OPENAI_API_KEY",
+   "input": "0.10",
+   "source": "https://developers.openai.com/api/docs/guides/decisions (Pricing and availability: uncached input, output not charged)"
+  },
+  {
+   "name": "jev",
+   "route": "systemone",
+   "model": "typesafe/jev-1.14.0",
+   "family": "typesafe",
+   "key": "TYPESAFE_API_KEY",
+   "input": "0.042",
+   "source": "https://docs.typesafe.ai/models (Jev 1.14: USD 0.042 per Mtok input, output free)"
+  }
+ ],
+ "notes": "Standard rates as read on the date above: no batch, flex or priority tier, no cache discount, no long-context or regional multiplier. A cost computed from these rates is a calculated cost, not an invoice. Each call is booked at the dearer of this table and the cost LiteLLM reports."
+}
