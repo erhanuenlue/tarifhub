@@ -1,11 +1,11 @@
 """Offline tests of the protected run (``z4_run.py run --protected``): a ``primary`` set over
 the evaluation index, with everything that could leak kept off the terminal.
 
-Everything is invented but two labels of the public split (a test family's ID and an edition it
-has a part in), which a primary set must name: two invented commentaries indexed under a
-stand-in e5 model (``z4_evaluation.build``), seven invented questions, the scripted generator
-and the judge stand-ins of the run command's tests. No real commentary, no question set from
-``local/``, no model, no network, no paid call.
+Everything is invented, the split too: an invented split stands where the frozen one is for
+each test (``pin_split``), two invented commentaries are indexed under a stand-in e5 model
+(``z4_evaluation.build``), and seven invented questions of its test family go to the scripted
+generator and the judge stand-ins of the run command's tests. No real commentary, no family of
+the repository's split, no question set from ``local/``, no model, no network, no paid call.
 """
 
 from __future__ import annotations
@@ -37,7 +37,16 @@ import z4_runner as zr
 import z5_typed as zt
 from test_passage_index import write_settings
 from test_run_question import StandInE5
-from test_z4_evaluation import MIXED_PAGES, PLAIN_PAGES, write_manifest, write_split
+from test_z4_evaluation import (
+    DEV_FAMILY,
+    MIXED,
+    MIXED_PAGES,
+    PLAIN_PAGES,
+    TEST_FAMILY,
+    pin_split,
+    write_manifest,
+    write_split,
+)
 from test_z4_run import (
     KEYS,
     NOW,
@@ -50,15 +59,6 @@ from test_z4_run import (
 
 ASKED = [f"Frage-{n:02d}" for n in range(1, 8)]  # seven questions: 21 answers, a packet's 20
 OTHER = "2019-01-01"  # a second edition, so that a judge has two to choose from
-
-
-def _test_labels() -> tuple[str, str]:
-    """A test family of the frozen split and an edition it has a part in: labels, no text."""
-
-    test = next(f for f in zq.load_split()["families"] if f["role"] == "test")
-    edition = test["sections"][0].partition("|")[0]
-    assert edition != OTHER
-    return test["family_id"], edition
 
 
 def context_script(request: zr.GenRequest) -> zr.GenResponse:
@@ -139,18 +139,20 @@ def _primary_set(family: str, edition: str) -> dict:
 
 @pytest.fixture
 def protected(tmp_path: Path, monkeypatch) -> Protected:
-    family, edition = _test_labels()
+    family, edition = TEST_FAMILY, MIXED
     for name in KEYS:
         monkeypatch.setenv(name, "set")
     monkeypatch.setattr(ze, "e5", StandInE5)
     corpus = tmp_path / "corpus"
     corpus.mkdir()
+    pin_split(monkeypatch, write_split(corpus / "split.json", edition))
     listed = write_manifest(corpus, {edition: MIXED_PAGES, OTHER: PLAIN_PAGES})
     index = ze.open_index(tmp_path / "evaluation.db", StandInE5())
     ze.build(
         index,
         pi.sources_from_manifest(listed),
-        split=write_split(corpus / "split.json", edition),
+        split=zq.SPLIT_PATH,
+        split_sha256=zq.SPLIT_SHA256,
         frozen_settings=write_settings(
             corpus / "settings.json", product_index.settings(StandInE5()), frozen=True
         ),
@@ -250,9 +252,7 @@ def _rewritten(protected: Protected, change, *, record_follows: bool) -> None:
 def test_no_refusal_of_a_protected_set_names_a_question_a_family_or_an_edition(
     protected: Protected, capsys
 ) -> None:
-    dev_family = next(
-        f["family_id"] for f in zq.load_split()["families"] if f["role"] == "dev"
-    )
+    dev_family = DEV_FAMILY
     private = (*protected.private, dev_family)
 
     def reworded(data: dict) -> None:
@@ -455,4 +455,65 @@ def test_a_file_that_is_no_judges_file_refuses_the_run(
     assert run.main(protected.command("--judges", str(other))) == 2
 
     assert "--judges is not a judges file" in capsys.readouterr().out
+    assert protected.generator.requests == [] and not protected.out.exists()
+
+
+def test_an_error_whose_detail_cannot_be_written_is_still_printed_by_its_kind_only(
+    protected: Protected, monkeypatch, capsys
+) -> None:
+    def broken(args, config):
+        raise RuntimeError("Frage-01: Die Position 9105.00 wird neu aufgenommen")
+
+    monkeypatch.setattr(run, "_live", broken)
+    write_text = Path.write_text
+
+    def full(self, *args, **kwargs):
+        if self.name == "error.txt":
+            raise OSError(28, "No space left on device")
+        return write_text(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", full)
+
+    code = run.main(protected.command())
+
+    said = capsys.readouterr()
+    assert code == 1
+    assert "stopped: RuntimeError" in said.out and "could not be written" in said.out
+    assert [word for word in protected.private if word in said.out + said.err] == []
+
+
+def test_the_books_of_a_protected_run_stay_out_of_the_repository(
+    protected: Protected, tmp_path: Path, monkeypatch, capsys
+) -> None:
+    # a repository of this test: the books name every question, and would lie in its tree
+    monkeypatch.setattr(zq, "REPO", tmp_path / "repository")
+    published = tmp_path / "repository" / "tools" / "books"
+
+    code = run.main(protected.command("--books", str(published)))
+
+    printed = capsys.readouterr().out
+    assert code == 2
+    assert "refused, nothing sent" in printed and "--books" in printed
+    assert protected.generator.requests == [] and not protected.out.exists()
+    assert not published.exists()
+
+
+def test_a_question_on_an_edition_the_index_holds_no_commentary_of_refuses_the_run(
+    protected: Protected, capsys
+) -> None:
+    absent = "2024-10-01"  # a date of the family's year that no commentary here is filed under
+
+    def asks_elsewhere(data: dict) -> None:
+        question = data["questions"][0]
+        question["editions"] = [absent]
+        question["sources"][0]["edition"] = absent
+
+    _rewritten(protected, asks_elsewhere, record_follows=True)
+
+    code = run.main(protected.command())
+
+    printed = capsys.readouterr().out
+    assert code == 2
+    assert "refused, nothing sent" in printed and "1 question" in printed
+    assert [word for word in (*protected.private, absent) if word in printed] == []
     assert protected.generator.requests == [] and not protected.out.exists()

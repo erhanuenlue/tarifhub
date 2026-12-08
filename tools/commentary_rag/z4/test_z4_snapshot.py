@@ -198,6 +198,37 @@ def test_a_page_of_a_test_family_locks_a_passage_assigned_to_another_section(
     assert isinstance(refusal, zr.NotDevelopmentSnapshot)
 
 
+def test_a_test_family_keyed_by_a_source_id_locks_the_passages_filed_under_its_date(
+    tmp_path: Path,
+) -> None:
+    generator = dry.ScriptedGenerator(dry.toy_script)
+    extractor = dry.ScriptedExtractor()
+    # The evaluation snapshot files a commentary under its date and keeps the source's ID
+    # (``source_id``); the split keys a family's sections by that ID, which can be the date
+    # and a word.
+    source = f"{JUL}-urgent"
+    evaluation = _snapshot(
+        {pid: {"section": "2.5", "source_id": source} for pid in TEST_PASSAGES}
+    )
+    families = {
+        **dry.TOY_FAMILIES,
+        "F-toy-test": {
+            "role": "test",
+            "exposure": "unexposed-per-ledger",
+            "years": ("2024",),
+            "sections": [f"{source}|2.5 Synthetische Testfamilie"],
+            "pages": [],
+        },
+    }
+
+    refusal, _ = _run(
+        tmp_path, generator, extractor, evaluation, families, _question_set("dev")
+    )
+
+    assert _shown(TEST_PASSAGES, generator, extractor) == []
+    assert isinstance(refusal, zr.NotDevelopmentSnapshot)
+
+
 def test_a_section_of_a_test_family_covers_its_subsections(tmp_path: Path) -> None:
     generator = dry.ScriptedGenerator(dry.toy_script)
     extractor = dry.ScriptedExtractor()

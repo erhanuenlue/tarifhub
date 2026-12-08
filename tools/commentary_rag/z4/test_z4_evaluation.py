@@ -25,7 +25,8 @@ import passage_index as pi
 import product_index
 import retrieval
 import z4_evaluation as ze
-from test_corpus import make_pdf
+import z4_questions as zq
+from test_corpus import make_pdf, make_sources
 from test_passage_index import BAG, NOW, SETTINGS, Embedder, words, write_settings
 from test_run_question import StandInE5
 
@@ -100,31 +101,49 @@ def write_manifest(root: Path, docs: dict[str, list[list[str]]]) -> Path:
     return manifest
 
 
-def write_split(path: Path, edition: str = MIXED) -> Path:
+TEST_FAMILY, DEV_FAMILY = "F-erfunden-test", "F-erfunden-dev"
+
+
+def write_split(path: Path, edition: str = MIXED, *, sealed: bool = True) -> Path:
     """An invented family split in the frozen split's form: one test family that holds one
-    section and one page of the mixed commentary (listed under ``edition``), one dev family,
-    the sealed 2027 slot."""
+    section and one page of the mixed commentary (listed under ``edition``), one dev family
+    and, unless ``sealed`` is False, the sealed 2027 slot."""
 
     split = {
         "split": "tarifhub-shared-split",
         "version": 1,
         "families": [
             {
-                "family_id": "F-erfunden-test",
+                "family_id": TEST_FAMILY,
                 "role": "test",
+                "exposure": {"status": "unexposed-per-ledger"},
+                "years": [edition[:4]],
                 "sections": [f"{edition}|{TEST_SECTION} Position 9105.00 Beispielanalyse Epsilon"],
                 "pages": [f"{edition} p.{TEST_PAGE}"],
             },
             {
-                "family_id": "F-erfunden-dev",
+                "family_id": DEV_FAMILY,
                 "role": "dev",
+                "exposure": {"status": "exposed"},
+                "years": [edition[:4]],
                 "sections": [f"{edition}|2.1 Position 9101.00 Beispielanalyse Alpha"],
                 "pages": [f"{edition} p.2"],
             },
         ],
-        "reserved": [{"slot": "sealed-2027"}],
+        "reserved": [{"slot": "sealed-2027"}] if sealed else [],
     }
     path.write_text(json.dumps(split), encoding="utf-8")
+    return path
+
+
+def pin_split(monkeypatch, path: Path) -> Path:
+    """Make the invented split at ``path`` the frozen split of one test: its path, its hash
+    and its content stand where the repository's are, and the repository's is not read."""
+
+    invented = json.loads(path.read_text(encoding="utf-8"))
+    monkeypatch.setattr(zq, "SPLIT_PATH", path)
+    monkeypatch.setattr(zq, "SPLIT_SHA256", sha(path.read_bytes()))
+    monkeypatch.setattr(zq, "load_split", lambda given=path: invented)
     return path
 
 
@@ -290,8 +309,8 @@ PRIVATE = ("F-erfunden", "9105.00", "Epsilon", "Beispielanalyse", MIXED, PLAIN, 
 
 
 def _build_command(tmp_path: Path, *, frozen: bool = True) -> list[str]:
-    """The build command over the three invented commentaries (the sealed one's file removed),
-    the invented split and a settings file of the stand-in e5 model."""
+    """The build command over the three invented commentaries (the sealed one's file removed)
+    and a settings file of the stand-in e5 model. The split is the frozen one: ``pin_split``."""
 
     listed = write_manifest(
         tmp_path, {MIXED: MIXED_PAGES, PLAIN: PLAIN_PAGES, SEALED: SEALED_PAGES}
@@ -304,7 +323,6 @@ def _build_command(tmp_path: Path, *, frozen: bool = True) -> list[str]:
         "build",
         "--index", str(tmp_path / "evaluation.db"),
         "--manifest", str(listed),
-        "--split", str(write_split(tmp_path / "split.json")),
         "--frozen-settings", str(settings),
     ]  # fmt: skip
 
@@ -313,6 +331,7 @@ def test_the_build_command_writes_the_index_and_prints_counts_only(
     tmp_path: Path, monkeypatch, capsys
 ) -> None:
     monkeypatch.setattr(ze, "e5", StandInE5)
+    pin_split(monkeypatch, write_split(tmp_path / "split.json"))
 
     assert ze.main(_build_command(tmp_path)) == 0
 
@@ -328,6 +347,7 @@ def test_the_build_command_refuses_settings_that_are_not_frozen(
     tmp_path: Path, monkeypatch, capsys
 ) -> None:
     monkeypatch.setattr(ze, "e5", StandInE5)
+    pin_split(monkeypatch, write_split(tmp_path / "split.json"))
 
     assert ze.main(_build_command(tmp_path, frozen=False)) == 2
 
@@ -337,3 +357,143 @@ def test_the_build_command_refuses_settings_that_are_not_frozen(
     reopened = ze.open_index(tmp_path / "evaluation.db", StandInE5())
     assert reopened.current_revision("evaluation") is None
     reopened.close()
+
+
+def test_the_build_command_builds_from_the_frozen_split_only(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    monkeypatch.setattr(ze, "e5", StandInE5)
+    # a split at the frozen split's place whose bytes are not the pinned ones
+    monkeypatch.setattr(zq, "SPLIT_PATH", write_split(tmp_path / "split.json"))
+
+    assert ze.main(_build_command(tmp_path)) == 2
+
+    printed = capsys.readouterr().out
+    assert "refused" in printed and "1 finding" in printed
+    assert [word for word in PRIVATE if word in printed] == []
+    reopened = ze.open_index(tmp_path / "evaluation.db", StandInE5())
+    assert reopened.revisions() == []  # refused before the first source was read
+    reopened.close()
+
+
+def test_build_refuses_a_split_without_the_sealed_slot_before_a_source_is_read(
+    tmp_path: Path,
+) -> None:
+    listed = write_manifest(
+        tmp_path, {MIXED: MIXED_PAGES, PLAIN: PLAIN_PAGES, SEALED: SEALED_PAGES}
+    )
+    built = _open(tmp_path / "built.db")
+
+    with pytest.raises(pi.PassageIndexError):  # nothing would keep the 2027 source unread
+        ze.build(
+            built,
+            pi.sources_from_manifest(listed),
+            split=write_split(tmp_path / "split.json", sealed=False),
+            frozen_settings=write_settings(tmp_path / "frozen.json", SETTINGS, frozen=True),
+        )
+
+    assert built.revisions() == []
+    built.close()
+
+
+def test_an_evaluation_revision_that_holds_a_sealed_source_gives_no_snapshot(
+    tmp_path: Path, monkeypatch
+) -> None:
+    listed = write_manifest(
+        tmp_path, {MIXED: MIXED_PAGES, PLAIN: PLAIN_PAGES, SEALED: SEALED_PAGES}
+    )
+    sources = pi.sources_from_manifest(listed)
+    locks = exclusions().model_copy(update={"sealed_from": SEALED})
+    opened = _open(tmp_path / "sealed.db")
+    opened.ingest(sources, exclusions=locks)
+    # the passage index itself admits a sealed source to an evaluation revision (ADR-031)
+    opened.ingest_locked(
+        [s for s in sources if s.edition in (MIXED, SEALED)],
+        exclusions=locks,
+        frozen_settings=write_settings(tmp_path / "frozen.json", SETTINGS, frozen=True),
+    )
+    read = []
+    passages = opened.passages
+    monkeypatch.setattr(opened, "passages", lambda *a, **k: read.append(a) or passages(*a, **k))
+
+    with pytest.raises(ze.NoEvaluationRevision, match="sealed"):
+        ze.evaluation_snapshot(opened)
+
+    assert read == []  # refused from the documents' dates, before any passage text
+    opened.close()
+
+
+URGENT = "2023-01-01-urgent"  # a commentary source's ID is its first date, or that and a word
+
+
+def _dated_index(tmp_path: Path) -> pi.PassageIndex:
+    """An index of three invented commentary sources named as a commentary-source manifest
+    names them: one effective on two dates, and two effective on the same date, the second
+    with an ID that is no date and with the one section of a test family."""
+
+    def pages(date: str, position: str, sentence: str) -> list[list[str]]:
+        return [
+            ["Erfundener Kommentar zu den Änderungen der Beispielliste", f"Quelle {position}"],
+            [f"2.1 Position {position} Beispielanalyse", sentence, "Seite 2 von 2"],
+        ]
+
+    listed = make_sources(
+        tmp_path,
+        [
+            ("2022-01-01", ["2022-01-01", "2022-02-01"],
+             pages("2022", "9201.00", "Die Position 9201.00 wird gestrichen.")),
+            ("2023-01-01", ["2023-01-01"],
+             pages("2023", "9202.00", "Die Position 9202.00 wird auf 6,0 Taxpunkte angehoben.")),
+            (URGENT, ["2023-01-01"],
+             pages("2023", "9203.00", "Die Position 9203.00 wird dringlich neu aufgenommen.")),
+        ],
+    )  # fmt: skip
+    sources = pi.sources_from_manifest(listed)
+    [urgent] = [s for s in sources if s.edition == URGENT]
+    locks = pi.ExclusionList(
+        version=1,
+        status="frozen",
+        excluded=(
+            pi.Exclusion(document_sha256=urgent.sha256, reason="test", sections=("2.1",)),
+        ),
+    )
+    opened = _open(tmp_path / "dated.db")
+    opened.ingest(sources, exclusions=locks)
+    opened.ingest_locked(
+        [urgent],
+        exclusions=locks,
+        frozen_settings=write_settings(tmp_path / "frozen.json", SETTINGS, frozen=True),
+    )
+    return opened
+
+
+def test_a_source_is_filed_under_the_date_it_is_first_effective_on(tmp_path: Path) -> None:
+    index = _dated_index(tmp_path)
+
+    snapshot = ze.evaluation_snapshot(index)
+
+    # an edition of the snapshot is a date, as a question and a judge name it
+    assert {p["edition"] for p in snapshot.passages.values()} == {"2022-01-01", "2023-01-01"}
+    [urgent] = [p for p in snapshot.passages.values() if "9203.00 wird" in p["text"]]
+    assert (urgent["edition"], urgent["source_id"]) == ("2023-01-01", URGENT)
+    ranked = snapshot.retriever.rank(
+        "Position 9203.00 dringlich", method="bm25", editions=["2023-01-01"]
+    )
+    found = [snapshot.passages[hit.passage_id] for hit in ranked]
+    assert found[0] is urgent
+    assert {p["source_id"] for p in found} == {"2023-01-01", URGENT}  # both sources of the date
+    assert {p["edition"] for p in found} == {"2023-01-01"}
+    index.close()
+
+
+@pytest.mark.parametrize("edition", ["2022-02-01", "2019-01-01", URGENT])
+def test_the_snapshot_does_not_rank_an_edition_no_source_is_filed_under(
+    tmp_path: Path, edition: str
+) -> None:
+    index = _dated_index(tmp_path)
+    snapshot = ze.evaluation_snapshot(index)
+
+    with pytest.raises(ValueError, match="edition"):  # as retrieval.Retriever.rank
+        snapshot.retriever.rank("Position 9201.00", method="bm25", editions=[edition])
+
+    index.close()

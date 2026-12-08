@@ -441,9 +441,11 @@ def _require_development(
 def _locked(passage: Mapping, parts: Mapping[str, Mapping]) -> bool:
     """Whether a passage lies in a test family's section of its edition (or below one: ``2``
     covers ``2.5``) or on one of its pages, whatever section its record names: the rule of the
-    development snapshot (``passage_index._locked_part``)."""
+    development snapshot (``passage_index._locked_part``). The split keys a part by its
+    commentary source: a record that names one (``source_id``, the evaluation snapshot, where
+    the edition is the date the source is filed under) is looked up by it."""
 
-    part = parts.get(passage["edition"])
+    part = parts.get(passage.get("source_id", passage["edition"]))
     if part is None:
         return False
     section = passage["section"]

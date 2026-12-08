@@ -303,32 +303,49 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 
 - **`build`** ingests every source into a development revision without the sections and pages
   the frozen split locks for its test families, then adds the commentaries those families lie
-  in, whole, as the evaluation revision (`ingest_locked`, ADR-031). It refuses, before the
-  first revision, a settings file that is not frozen or differs from this installation's
-  settings. A source sealed from 2027-01-01 is never opened. It prints revisions, counts and
-  the snapshot's SHA-256; a refusal prints the number of findings, and the findings themselves
-  (file paths, families of the split) only with `--show-findings`.
+  in, whole, as the evaluation revision (`ingest_locked`, ADR-031). It reads the frozen split
+  and no other (`z4_questions.SPLIT_PATH`, by its pinned hash; there is no option for another
+  file). It refuses, before the first revision, a settings file that is not frozen or differs
+  from this installation's settings, a split whose bytes are not the pinned ones and a split
+  without the sealed slot. A source sealed from 2027-01-01 is never opened. It prints
+  revisions, counts and the snapshot's SHA-256; a refusal prints the number of findings, and
+  the findings themselves (file paths, families of the split) only with `--show-findings`.
+- **An edition of the snapshot is a date.** A question and a typed judge name an edition by
+  its date, and the passage index names a commentary by its source ID, which can be the date
+  and a word (the public manifest of 2021 to 2023 has one such source). The snapshot files
+  each commentary under the first date it is effective on, keeps the ID in the record
+  (`source_id`) and ranks a date over every source filed under it. The guard of the other
+  tiers (#88) looks a passage up in the split by that ID.
 - **What `run --protected` reads, in this order.** The freeze record (`--freeze-record`, by
   default `<name>.freeze.json` beside the question file): unless it names a `primary` set, the
   question file is not opened. Then the question file against its record and the frozen split.
-  Then the evaluation revision of `--index`; a missing file is not created.
+  Then the evaluation revision of `--index`; a missing file is not created. A revision that
+  holds a source sealed from 2027 gives no snapshot: it is refused from the documents' dates,
+  before any passage text is read. Then the questions' editions against the snapshot's: a
+  question on an edition without a commentary there refuses the run with a count, before a
+  pot is touched.
 - **What it prints.** Counts, model names, cost and paths. A refusal is worded as above. An
   error after the refusals is printed by its kind only (`stopped: <error class>`, exit 1); its
   message and traceback, which may quote a question or a passage, go to `error.txt` in the run
-  folder. Question IDs, questions, answers and the key are in the run folder's files, as in
-  every run: that folder and the index stay outside the repository (`require_local`).
+  folder, and are not printed either when that file cannot be written. Question IDs,
+  questions, answers and the key are in the run folder's files, as in every run: that folder,
+  the index and the books (`--books`, whose cells are named by their question) stay outside
+  the repository (`require_local`).
 - **Defaults.** The generator's pot is USD 25 (`--pot-usd`), the judges are those of
   `judges-protected.json` (`--judges`), the extractor is `regex` (`--extractor`), the blind
   order's seed is drawn afresh (`--seed`; the synthetic sets keep the fixed `z4-devset`), and a
   packet needs at least 20 accepted answers (seven questions under A, B and C), the packet
   contract's minimum. `--judge-pot-usd` and `--effort` have no default: the command does not
   start without them.
-- **Tested** (`test_z4_protected.py`, `test_z4_evaluation.py`) on two invented commentaries, an
-  invented split, a stand-in e5 model and seven invented questions that carry two labels of the
-  public split (a test family's ID and an edition). The real e5 model, the real manifests and
-  the real split were not run through `build`.
-- **Not covered.** A `primary` set on curated 2027 families: `build` leaves every source sealed
-  from 2027-01-01 unread, so a question on such an edition finds no passage in this index.
+- **Tested** (`test_z4_protected.py`, `test_z4_evaluation.py`) on invented commentaries, a
+  stand-in e5 model, seven invented questions and an invented split that stands where the
+  frozen one is for each test. The real e5 model, the real manifests and the real split were
+  not run through `build`.
+- **Not covered.** Two kinds of question are refused, not answered. A question on a curated
+  2027 family: `build` leaves every source sealed from 2027-01-01 unread, and the run refuses
+  an index that holds one. A question on a date a commentary only stays effective on (the
+  public manifest has one source with two effective dates): a passage record carries one
+  edition, the source's first date.
 
 ## Smoke run on the synthetic set (2026-12-08)
 
@@ -435,6 +452,12 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
     attempt counts against the same pots.
   - A published freeze record lists each question ID with its family (`exposure`): it shows
     which test families the questions cover.
+  - What an edition of the evaluation snapshot is: the first date a commentary is effective
+    on (a source named by a date and a word is filed under that date). A question on a date a
+    commentary only stays effective on is refused; whether such a question names the
+    commentary's first date instead, or a passage may carry several editions.
+  - How the curated 2027 families enter the test: the command leaves sealed sources unread
+    and refuses an index that holds one, so opening them is a change made on purpose.
 - **Temporal error**: the edition a claim names is compared with the question's editions, not
   with a gold date per fact. In a question that compares two editions, a claim that dates a
   change to the wrong one of the two passes this check (statement fulfilment and citation

@@ -9,7 +9,13 @@ commentaries the frozen split's test families lie in, whole.
 and the packet take, and a retriever that ranks through ``PassageIndex.search`` on that one
 revision. ``build`` makes the revision: a development ingest under the split's lock list, then
 the locked ingest of the test families' commentaries under a frozen settings file. A source
-sealed from 2027-01-01 is never opened.
+sealed from 2027-01-01 is never opened: ``build`` leaves it unread, and a revision that holds
+one gives no snapshot.
+
+An edition of the snapshot is a date, as a question and a judge name it: a commentary is filed
+under the first date it is effective on, and its record keeps the source's ID (``source_id``,
+which can be that date and a word, and is what the split keys a family's sections by). A date
+a commentary only stays effective on is no edition of the snapshot.
 
 The index is a local SQLite file outside the repository (it holds test-family text), in a
 schema of its own (``SCHEMA``). Passages are cut and embedded as the product index cuts them
@@ -30,7 +36,7 @@ import argparse
 import hashlib
 import json
 import sys
-from collections.abc import Sequence
+from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -65,14 +71,25 @@ def evaluation_snapshot(index: pi.PassageIndex) -> zr.Snapshot:
             "the index is opened under other settings than its evaluation revision was "
             "built with"
         )
+    held = index.held(revision)  # the documents' metadata: no page and no passage is read
+    if any(date[:4] >= zq.SEALED_YEAR for d in held for date in d.effective_dates):
+        # ADR-031 admits a sealed source to an evaluation revision; this command reads none
+        raise NoEvaluationRevision(
+            "the evaluation revision holds a source sealed from 2027: its text is not read"
+        )
+    filed = {d.document_sha256: d.effective_dates[0] for d in held}
     passages = {}
+    sources: dict[str, set[str]] = {}
     for row in index.passages(revision):
         if row["role"] != ROLE:
             continue
         pid = product_index.passage_id(row["locator"])
+        edition = filed[row["document_sha256"]]
+        sources.setdefault(edition, set()).add(row["edition"])
         passages[pid] = {
             "passage_id": pid,
-            "edition": row["edition"],
+            "edition": edition,
+            "source_id": row["edition"],
             "page": row["page"],
             "page_label": row["page_label"],
             "section": row["section"],
@@ -87,7 +104,8 @@ def evaluation_snapshot(index: pi.PassageIndex) -> zr.Snapshot:
             "source_url": row["source_url"],
         }
     return zr.Snapshot(
-        passages=passages, retriever=IndexRetriever(index, revision, len(passages))
+        passages=passages,
+        retriever=IndexRetriever(index, revision, sources, len(passages)),
     )
 
 
@@ -101,6 +119,7 @@ def build(
     *,
     split: Path,
     frozen_settings: Path,
+    split_sha256: str | None = None,
 ) -> dict:
     """Build the evaluation snapshot's index from ``sources`` and say what it holds, in counts.
 
@@ -108,7 +127,10 @@ def build(
     locks for its test families and without the sealed sources. Then the evaluation revision:
     the commentaries those test families lie in, whole, under the frozen settings file.
 
-    A source the split seals (effective from 2027-01-01) is never opened, in either step.
+    A source the split seals (effective from 2027-01-01) is never opened, in either step: a
+    split without the sealed slot is refused, and so is one whose bytes do not hash to
+    ``split_sha256`` (the command gives the frozen split's pinned hash), before any source
+    is read.
     """
 
     frozen, _ = pi.load_frozen_settings(Path(frozen_settings))
@@ -116,6 +138,12 @@ def build(
         raise pi.PassageIndexError(["the frozen settings differ from this index's settings"])
     sources = list(sources)
     locks = pi.exclusions_from_split(split, sources)
+    if split_sha256 is not None and locks.split_sha256 != split_sha256:
+        raise pi.PassageIndexError(["the split is not the frozen split (its hash is pinned)"])
+    if locks.sealed_from is None:
+        raise pi.PassageIndexError(
+            ["the split reserves no sealed slot: nothing would keep a 2027 source unread"]
+        )
     whole = {s.sha256: locks.lock(s.sha256, s.effective_dates) for s in sources}
     test = [
         s for s in sources if whole[s.sha256] is None and locks.reason_for(s.sha256) == "test"
@@ -148,20 +176,39 @@ def build(
 class IndexRetriever:
     """The runner's retriever over one revision of the index: the hybrid ranking of
     ``retrieval.py`` through ``PassageIndex.search``, over every commentary passage of the
-    editions asked for. No holdout lock is applied: this is the snapshot of the test itself."""
+    editions asked for. No holdout lock is applied: this is the snapshot of the test itself.
 
-    def __init__(self, index: pi.PassageIndex, revision: int, passages: int) -> None:
+    ``sources`` names, per edition (a date), the IDs of the commentary sources filed under it:
+    the index selects by a source's ID."""
+
+    def __init__(
+        self,
+        index: pi.PassageIndex,
+        revision: int,
+        sources: Mapping[str, Collection[str]],
+        passages: int,
+    ) -> None:
         self._index = index
         self._revision = revision
+        self._sources = {edition: sorted(ids) for edition, ids in sources.items()}
         self._passages = passages
 
     def rank(self, query: str, *, method: str, editions) -> list[retrieval.Hit]:
         """The commentary passages of ``editions``, best first, as ``retrieval.Retriever.rank``
-        returns them."""
+        returns them. An edition without a commentary here is refused, as it is there."""
 
+        wanted = list(dict.fromkeys(editions))
+        unknown = sorted(set(wanted) - set(self._sources))
+        if not wanted:
+            raise ValueError("select at least one edition")
+        if unknown:
+            raise ValueError(
+                f"unknown edition(s) {', '.join(unknown)}; the snapshot has "
+                f"{', '.join(sorted(self._sources))}"
+            )
         result = self._index.search(
             query,
-            editions=list(editions),
+            editions=[source for edition in wanted for source in self._sources[edition]],
             roles=[ROLE],
             k=max(1, self._passages),
             revision=self._revision,
@@ -217,7 +264,11 @@ def _build_command(args: argparse.Namespace) -> int:
             s for manifest in args.manifest for s in pi.sources_from_manifest(manifest)
         ]
         report = build(
-            index, sources, split=args.split, frozen_settings=args.frozen_settings
+            index,
+            sources,
+            split=zq.SPLIT_PATH,  # the frozen split and no other: its hash is pinned
+            split_sha256=zq.SPLIT_SHA256,
+            frozen_settings=args.frozen_settings,
         )
     except (pi.PassageIndexError, NoTestSource) as refused:
         problems = getattr(refused, "problems", None) or [str(refused)]
@@ -259,6 +310,7 @@ def _settings_command(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     """``build`` the evaluation index, or write this installation's ``settings`` unfrozen.
 
+    ``build`` reads the frozen split (``z4_questions.SPLIT_PATH``, by its pinned hash).
     Exit 2 when the build is refused: no evaluation revision is published.
     """
 
@@ -274,7 +326,6 @@ def main(argv: list[str] | None = None) -> int:
         help="an AL manifest or a commentary-source manifest; repeat for several",
     )
     make.add_argument("--frozen-settings", type=Path, required=True)
-    make.add_argument("--split", type=Path, default=zq.SPLIT_PATH, help="default: the frozen split")
     make.add_argument("--show-findings", action="store_true", help="print a refusal's findings")
     told = sub.add_parser("settings", help="write this installation's settings, unfrozen")
     told.add_argument("--out", type=Path, required=True, help="a local file")

@@ -700,12 +700,22 @@ def _run_command(args: argparse.Namespace) -> int:
 
 def _stopped_unseen(error: Exception, out: Path) -> int:
     """An error of a protected run: its kind on the terminal, what it says only in the local
-    run folder. A message or a traceback can hold a question, a family or commentary text."""
+    run folder. A message or a traceback can hold a question, a family or commentary text, so
+    it is not printed either when the run folder cannot take it (a full or unwritable volume).
+    """
 
-    out.mkdir(parents=True, exist_ok=True)
+    kind = type(error).__name__
     detail = out / "error.txt"
-    detail.write_text("".join(traceback.format_exception(error)), encoding="utf-8")
-    print(f"stopped: {type(error).__name__}; its message and traceback are in {detail}, not printed")
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+        detail.write_text("".join(traceback.format_exception(error)), encoding="utf-8")
+    except OSError as unwritten:
+        print(
+            f"stopped: {kind}; its message could not be written to {detail} "
+            f"({type(unwritten).__name__}) and is not printed"
+        )
+        return 1
+    print(f"stopped: {kind}; its message and traceback are in {detail}, not printed")
     return 1
 
 
@@ -753,6 +763,14 @@ def _protected_command(args: argparse.Namespace, config: Mapping, out: Path) -> 
             "--protected reads the evaluation index: give --index, the file "
             "z4_evaluation.py build wrote"
         )
+    if refused is None and args.books is not None:
+        try:
+            zq.require_local(args.books)
+        except zq.NotLocal:  # a cell of the books is named by its question
+            refused = (
+                "--books lies in the repository outside its local folder: the books of a "
+                "protected run name its questions"
+            )
     if refused:
         print(f"refused, nothing sent: {refused}")
         return 2
@@ -766,6 +784,13 @@ def _protected_command(args: argparse.Namespace, config: Mapping, out: Path) -> 
             snapshot = ze.evaluation_snapshot(index)
         except ze.NoEvaluationRevision as none:
             print(f"refused, nothing sent: {none}")
+            return 2
+        uncovered = _uncovered(args.protected, record, snapshot)
+        if uncovered:  # before a pot is touched: such a question would be scored without evidence
+            print(
+                f"refused, nothing sent: {uncovered} question(s) of the set ask for an "
+                "edition the evaluation index holds no commentary of (not named here)"
+            )
             return 2
         models = _models(args, config)
         if models is None:
@@ -783,6 +808,16 @@ def _protected_command(args: argparse.Namespace, config: Mapping, out: Path) -> 
         )
     finally:
         index.close()
+
+
+def _uncovered(questions: Path, record: Path, snapshot: zr.Snapshot) -> int:
+    """How many questions of the frozen set name an edition the snapshot holds no commentary
+    of: a curated 2027 edition this index leaves sealed, or a date a commentary only stays
+    effective on."""
+
+    held = {passage["edition"] for passage in snapshot.passages.values()}
+    frozen = zq.load_frozen(questions, record, None)
+    return sum(1 for question in frozen.questions if not set(question.editions) <= held)
 
 
 def _models(args: argparse.Namespace, config: Mapping) -> tuple | None:
@@ -1035,7 +1070,12 @@ def main(argv: list[str] | None = None) -> int:
     live.add_argument(
         "--seed", default=None, help="the blind order's seed; --protected: drawn afresh"
     )
-    live.add_argument("--books", type=Path, default=None, help="default: <out>/books")
+    live.add_argument(
+        "--books",
+        type=Path,
+        default=None,
+        help="default: <out>/books; with --protected a folder outside the repository",
+    )
     told = sub.add_parser("report", help="scores per variant and the judges' agreement")
     told.add_argument("--out", type=Path, required=True, help="a finished run's folder")
     told.add_argument("--reference", type=Path, default=None)
