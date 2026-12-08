@@ -46,6 +46,10 @@ are in `change-analyst.md`.
   `CONSOLE_ALLOWED_HOSTS`.
 - Standalone Compose (`deploy/docker-compose.analyst.yml`): `ANALYST_OFFLINE`, `ANALYST_CONSOLE_PORT`,
   `ANALYST_PHOENIX_PORT`.
+- Z4 run command (`tools/commentary_rag/z4/z4_run.py`, added 2026-12-08): `ANTHROPIC_API_KEY` (the generator),
+  `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` (the judges, named per judge in
+  `tools/commentary_rag/z4/judges.json`), optional `ANTHROPIC_WORKSPACE_ID`, and `OTEL_EXPORTER_OTLP_ENDPOINT` for
+  traces. A missing key is named and nothing is sent.
 - Tests only: `PLAYWRIGHT_MOCK_ANALYST_PORT` (`apps/tarifguard/playwright.config.ts`), the `ANALYST_E2E_*` names
   (`apps/tarifguard/playwright.analyst.config.ts` and `apps/tarifguard/e2e-live/`) and the `HOLDOUT_TEST_*` names
   (`tools/commentary_rag/conftest.py`).

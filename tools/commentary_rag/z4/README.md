@@ -1,10 +1,14 @@
-# Z4 answer evaluation and Z5 rating: prepared, not run
+# Z4 answer evaluation and Z5 judging
 
-This folder prepares the end-to-end answer evaluation (Z4) and its blind human rating with a
-calibrated judge (Z5) of the Change Analyst, as specified in the feasibility specification of
-2026-12-02 (`SPEZIFIKATIONEN.md`, Z4 and Z5). Everything here is tested offline with synthetic
-data and scripted stand-ins. **No live run took place, no model was called, no money was spent.**
-A live run needs a generator adapter, a pot and Erhan's decisions listed at the end.
+This folder holds the end-to-end answer evaluation of the Change Analyst (Z4) and the scoring of
+its answers by four model judges that are measured against one human reference sample (Z5), as
+specified in the feasibility specification of 2026-12-02 (`SPEZIFIKATIONEN.md`, Z4 and Z5) and
+decided in [ADR-036](../../../docs/adr/036-evaluation-data-and-judges.md). One command
+(`z4_run.py`) answers frozen questions under the variants A, B and C with Claude Opus 5.5, lets
+the judges score every answer and shows cost and traces. Everything here is tested offline with
+synthetic data and stand-ins for every model. **No live run has taken place yet: no model was
+called and no money was spent.** The first live run is a smoke run on the synthetic development
+set, after Erhan's budget decision.
 
 ## Files
 
@@ -16,11 +20,18 @@ A live run needs a generator adapter, a pot and Erhan's decisions listed at the 
 | `z4_books.py` | Z4's own books: `results/z4-ledger.jsonl` (judge: `results/z5-judge-ledger.jsonl`), a configurable pot pinned in the ledger, USD 0 by default. |
 | `z4_runner.py` | The A/B/C runner with the `Generator` and `Extractor` interfaces. |
 | `z4_dryrun.py` | The dry run: the runner end to end on a synthetic world with a scripted generator and extractor. |
-| `z5_packets.py` | Blind packets, rating forms, rating files, registration by hash, rater agreement, consensus, judge metrics and unblinding; `intake` and `register` on the command line. |
-| `z5_agreement.py` | Cohen's kappa, raw agreement, consensus with adjudication, judge against consensus, false acceptance, the frozen judge rule. |
-| `z5_judge.py` | The judge interface, its booked runner and the calibration record and check. |
-| `CALIBRATION.md` | The judge calibration protocol. |
-| `BEWERTUNGSANLEITUNG.md`, `beispiel/` | The instruction sheet for the second rater (German) with a filled example on invented data. |
+| `z4_live.py` | The live adapters of the runner: `ClaudeGenerator` (Claude Opus 5.5 over the Messages API) and `PassageExtractor` (variant C, the Z3 extractor per passage; `regex_backend` is its free arm). |
+| `z4_devset.py` | The synthetic development set: an invented commentary in three editions and four questions on it. No real tariff content. |
+| `z4_run.py` | The run command: answer, pack, judge (`run`), then score and compare (`report`). |
+| `z4_scoring.py` | The Z4 scores (statement fulfilment, citation recall and precision, temporal error, abstention) and the overall verdict, computed in code from a typed judge's judgements. |
+| `z5_packets.py` | Blind packets with their reference sample, the rating form and file, registration by hash, each judge against the reference, the judges against each other and unblinding; `intake` and `register` on the command line. |
+| `z5_agreement.py` | Cohen's kappa, raw agreement, false acceptance, AUROC and the thresholds a judge is reported against. |
+| `z5_judge.py` | The reasoning judges' interface, prompt and schema, the booked runner and the calibration record and check. |
+| `z5_reasoning.py` | The reasoning judges through LiteLLM (`openai/gpt-6.2-sol`, `gemini/gemini-4-neon`): one rubric verdict with a written rationale per answer. |
+| `z5_typed.py` | The typed judges through LiteLLM (`openai/gpt-6-luna` over the Decisions API, `typesafe/jev-1.14.0`): small yes/no and choice questions with raw probabilities, all wording in one place. |
+| `judges.json` | The four judges as recorded: model IDs, effort, output allowance and the prices read on 2026-12-08 with their sources. |
+| `CALIBRATION.md` | The judge protocol. |
+| `BEWERTUNGSANLEITUNG.md`, `beispiel/` | The instruction sheet for the reference person (German) with a filled example on invented data. |
 | `test_z4_*.py`, `test_z5_*.py` | The offline tests (pilot suite, network blocked). |
 
 ## Feasibility of the test set
@@ -148,7 +159,7 @@ books=..., out=...)` runs per question, in the order A, B, C:
 - **Dry run:** `python3 tools/commentary_rag/z4/z4_dryrun.py --out <empty folder outside the
   repository>` (synthetic world, books in that folder).
 
-### Interfaces for the live run (not built here)
+### Interfaces of the live run
 
 - `Generator`: `family`, `model`, `count_input(request)`, `ceiling_micro(input_tokens,
   decoding)`, `cost_micro(usage)`, `generate(request, timeout_s=...)` returning an answer text or
@@ -156,46 +167,103 @@ books=..., out=...)` runs per question, in the order A, B, C:
   reservation and not accepted. An adapter maps the provider-neutral `GenRequest` (system,
   appended messages, tools, `tool_choice` auto or none, answer schema, decoding) to its API: the
   Messages API for Claude (with ADR-025's settings in `Decoding.pinned`), the local Qwen route for
-  the free run.
+  the free run. Built: `z4_live.ClaudeGenerator` for Claude Opus 5.5 (adaptive thinking, a pinned
+  effort, the answer schema as structured output, the search as a strict tool, one request per
+  call, no retry and no fallback model). The local Qwen route is not built.
 - `Extractor` (variant C, built by the Z3 work): `extract(text, edition)` returning the Z3 JSON
   `{"aenderungen": [{"position", "art", "gueltig_ab", "tp_alt", "tp_neu", "beleg",
   "begruendung"}]}`, `art` one of tarif, neu, gestrichen, text, `beleg` and `begruendung` as
   `[start, end]` character offsets into the passage, positions and values only when they appear
-  in the passage (`validate_records`). The seam takes a passage, not a sentence.
+  in the passage (`validate_records`). The seam takes a passage, not a sentence. Built:
+  `z4_live.PassageExtractor` cuts a passage into sentences, sends each sentence that writes a
+  position code to its backend and maps the offsets back into the passage. `regex_backend` is the
+  free, deterministic arm (it reads a tariff change and returns no kind for a deletion or a new
+  position); the local model fits the same seam.
 - `Snapshot`: passage records by ID and a retriever over them: the frozen evaluation index for
   a `primary` set, a development snapshot without the test families' sections and pages for a
   `dev` or `retrospective` set (the snapshot rule above). Every record carries `edition`,
   `section` and `page`. The rule reads every record as a commentary passage: in a snapshot that
   mixes document kinds, a passage of another document on a test family's page number of the
   same edition is refused too (it fails closed). The product's corpus (the 2026 manifest) is
-  not touched: nothing here lets a product run retrieve a test-family passage.
+  not touched: nothing here lets a product run retrieve a test-family passage. Built: the
+  synthetic snapshot of `z4_devset`. The adapter from the passage index's evaluation revision to
+  a `Snapshot` is not built, so a `primary` run needs it besides the frozen questions.
 
-## Z5: blind rating
+## The run command
+
+`z4_run.py` works in two stages, so that the person who rates the reference sample sees no judge
+and no variant first.
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run --devset \
+  --out <empty folder outside the repository> --pot-usd <generator pot> --judge-pot-usd <judges' pot> --effort <effort>
+```
+
+- **`run`** answers the questions under A, B and C (`z4_runner`), packs the answers of every
+  question that was answered under all three variants into the blind packet, and lets the typed
+  judges and then the reasoning judges score each answer. With `--stability n` the first `n`
+  answers of the reference sample are judged a second time, in cells of their own (no seeds
+  exist, so stability is measured). It writes `matrix/`, `paket/`, `key.json`,
+  `judge-calls/`, `judgements.json` and `summary.json` into the run folder and prints counts
+  and cost only: no verdict, no variant.
+- **`report --out <that folder>`** gives the Z4 scores per variant, the agreement between every
+  two judges and each judge's stability, and writes `report.json`. With `--reference
+  <rating.json> --register <register.jsonl>` it adds each judge against the human reference.
+  Only a `dev` set is reported without a reference; any other set is refused until its
+  reference file is registered.
+- **Keys.** `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` must
+  be set; a missing one is named and nothing is sent. The folder must be empty.
+- **Pots.** The generator books into `z4-ledger.jsonl`, the judges into
+  `z5-judge-ledger.jsonl`, by default in `<out>/books`, each against the pot given on the
+  command line. A question is admitted only when all seven calls it may need (A 1, B 3, C 3) fit
+  the generator's pot at their ceiling; a judge call is admitted at its ceiling. A call that
+  does not fit is refused unsent, the run goes on with what it has, and the summary names the
+  stop. The summary's cost is what both ledgers hold, with the judges' cost by LiteLLM beside
+  the cost by the recorded prices.
+- **LiteLLM** is not a locked dependency: the command is run with `--with 'litellm==1.112.2'`,
+  and a version below 1.104.2 (the first with `litellm.decisions` and `litellm.systemone`) is
+  refused at start.
+- **Traces.** With `OTEL_EXPORTER_OTLP_ENDPOINT` set (a local Phoenix, started by
+  `tools/commentary_rag/phoenix_serve.sh`) stage one is one trace named by its run ID: the
+  generator's requests to the Messages API and one span per judge call with the model, token
+  counts and stop reason. No text and no cost is written to a span (ADR-030).
+- **Sets.** The command line wires the synthetic development set only (`--devset`). `run()`
+  takes any frozen set and any `Snapshot`.
+
+## Z5: four judges and one human reference
+
+The protocol is `CALIBRATION.md`; the decision and its limits are ADR-036.
 
 1. `z5_packets.select_questions` picks questions round-robin over families in a seeded order;
-   `build_packet` takes every selected question's answers under A, B and C (at least 20),
-   shuffles them with the seed and numbers them X01, X02, ... The packet shows the question,
-   editions, required statements, allowed open points, the answer and the text of its cited
-   passages only. The key (answer ID to question, variant, run, answer hash, the seed and the
-   generator) is written apart, locally only, never in the packet folder.
-2. `write_packet` writes `paket.json`, `paket.md` (German reading copy) and one form per rater,
-   `bewertung-R1.csv` and `bewertung-R2.csv` (`answer_id;feld;urteil;bemerkung`, one row per
-   required statement, `zitate` and `gesamt`).
-3. Each person rates independently (`BEWERTUNGSANLEITUNG.md`, about 1.5 to 2 hours for 20
-   answers). `python3 tools/commentary_rag/z4/z5_packets.py intake <form> --packet ... --rater
-   R2 --out <rating.json>` checks the form (every field once, valid codes) and writes the rating
-   file; `register <rating.json> --packet ... --register <register.jsonl>` fixes it by its
-   SHA-256 and time before any reconciliation.
-4. `evaluate`: kappa and raw agreement between the raters per field group; the consensus, where
-   every disagreement needs a documented adjudication (`tarifhub-z5-adjudication/1`, Erhan or a
-   third person, with a reason), otherwise the evaluation is refused; with the judge's
-   judgements, kappa and raw agreement against the consensus (a missing judgement counts as its
-   own category) and false acceptance (undefined without a human-rejected answer; a missing
-   judgement is never an acceptance) with the frozen rule (kappa at least 0.6, false acceptance
-   at most 0.2). `unblind` then counts the consensus per variant through the key.
-5. The judge (`z5_judge`, protocol in `CALIBRATION.md`): another model family than the
-   generator, the same rubric JSON as the raters, invalid output counted as no judgement, every
-   call booked in its own ledger (USD 0 by default).
+   `build_packet` takes every selected question's answers under A, B and C (at least 20 by
+   default), shuffles them with the seed and numbers them X01, X02, ... The packet shows the
+   question, editions, required statements, allowed open points, the answer and the text of its
+   cited passages only. The same seed fixes the reference sample: 6 to 10 of the answer IDs (8
+   by default), so before any judge ran. The key (answer ID to question, variant, run, answer
+   hash, the seed and the generator) is written apart, locally only, never in the packet folder.
+2. `write_packet` writes `paket.json`, `paket.md` (German reading copy) and the form of the
+   reference person, `bewertung-E1.csv` (`answer_id;feld;urteil;bemerkung`, one row `gesamt`
+   per answer of the sample).
+3. The reference person rates each sample answer as `ja`, `teilweise` or `nein`, blind to the
+   variant and to the judges (`BEWERTUNGSANLEITUNG.md`). `python3
+   tools/commentary_rag/z4/z5_packets.py intake <form> --packet ... --rater E1 --out
+   <rating.json>` checks the form and writes the rating file; `register <rating.json> --packet
+   ... --register <register.jsonl>` fixes it by its SHA-256 and time before any comparison. A
+   file that changed after registration is refused.
+4. The typed judges (`z5_typed`) answer one small question per required statement, per claim
+   and cited passage, and per answer (abstention, edition), each with a raw probability; the
+   default bands turn it into yes (0.7 or more), no (0.3 or less) or `pruefen`. `z4_scoring`
+   computes the Z4 scores and one overall verdict from them in code.
+5. The reasoning judges (`z5_judge`, `z5_reasoning`) read a whole answer and return the rubric
+   JSON with a written rationale; output outside the schema is no judgement. Every judge is of
+   another model family than the generator, and every call is booked in the judges' ledger.
+6. `evaluate`: per judge against the reference, Cohen's kappa, raw agreement and false
+   acceptance (undefined without a rejected answer; a missing judgement is never an acceptance)
+   with the thresholds as a reporting flag (kappa at least 0.6, false acceptance at most 0.2),
+   and for a typed judge the AUROC of its score; between every two judges, kappa and raw
+   agreement over all answers. `pruefen` and a missing judgement are categories of their own.
+   `unblind` then counts the verdicts per variant through the key.
 
 Every measure is checked on toy data against a hand calculation (`test_z5_agreement.py`).
 
@@ -204,20 +272,21 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
 - **k of variant A**: 10 (ADR-026's recommended single-call baseline, equal to B's passage
   budget) or 5 (Phase 3's fixed top 5).
 - **"teilweise" as acceptance** in false acceptance: counted as accepted, as in probe P15.
-- **Unit of kappa**: the overall verdict per answer as the primary measure; statements and
-  citation support reported beside it.
-- **Share of fulfilled statements** for the H1 rule: whether "teilweise" counts 0, 0.5 or 1
-  (`unblind` reports the counts, not a share).
+- **Thresholds**: a reporting flag as built, or a rule that withdraws a judge's scores.
+- **Share of fulfilled statements** for the H1 rule: whether `pruefen` counts 0, 0.5 or 1
+  (`z4_scoring` reports the counts, not a share).
 - **Selection**: the seed for the packet (at least 20 answers, whole questions under A, B and C)
   and for the variance sample (10 test questions, 2 repetitions per variant).
 - **Granularity at the extractor seam**: passages (as built) or sentences (the Z3 contract's
   unit).
+- **The protected run**: the judges' pot (the generator's is USD 25), the generator's effort
+  and output allowance, and the extractor backend of variant C.
 - **Test material**: the 2027 release for an independent curator and the amendment for the
-  lecturer; who writes the questions; who rates second; who adjudicates.
+  lecturer.
 
 ## Not built
 
-The live adapters (Claude, local Qwen), the evaluation index snapshot, the scoring of the Z4
-metrics (statement fulfilment, citation recall and precision, temporal error, abstention) with
-the family-level bootstrap and the H1 rule, and Phase 4's recovery of interrupted cells (a call
-interrupted on the wire stays open at its reservation and its cell is never sent again).
+The local Qwen generator, the adapter from the evaluation index to a `Snapshot`, the
+family-level bootstrap and the H1 rule over the Z4 scores, the calibration of the typed judges'
+bands, and Phase 4's recovery of interrupted cells (a call interrupted on the wire stays open at
+its reservation and its cell is never sent again).

@@ -43,7 +43,10 @@ agreement with the reference next to it. The code is `z5_typed.py` (typed judges
     0.2. With 6 to 10 answers both measures are coarse: one answer moves raw agreement by 10 to
     17 points, and an undefined measure does not meet the thresholds. A judge below them is
     reported with that stated; its scores are then not presented as validated.
-11. Every judge call's cost and latency, whatever the result.
+11. Every judge call's cost and latency, whatever the result, and each judge's stability: the
+    first answers of the reference sample are judged a second time (the providers take no seed),
+    and the report says how many kept their verdict and, for a typed judge, how many single
+    judgements kept their band and the largest shift of a probability.
 
 ## Calibration on dev answers, check on test answers
 
