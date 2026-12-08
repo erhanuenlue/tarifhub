@@ -39,7 +39,9 @@ agreement with the reference next to it. The code is `z5_typed.py` (typed judges
 8. Per typed judge: the AUROC of its score (the mean probability of the statement questions, or
    the abstention probability where an abstention is expected), correct against the rest and
    usable against wrong. It is undefined when the sample holds one class only.
-9. Between every two judges, over all answers of the packet: kappa and raw agreement.
+9. Between every two judges: kappa and raw agreement over the answers both judged, with the
+   number of answers left out because one of the two gave no verdict. Two judges that both
+   gave none have not agreed; with no answer both judged, the measures are undefined.
 10. The thresholds each judge is held against: kappa at least 0.6 and false acceptance at most
     0.2. With 6 to 10 answers both measures are coarse: one answer moves raw agreement by 10 to
     17 points, and an undefined measure does not meet the thresholds. A judge below them is
@@ -47,7 +49,8 @@ agreement with the reference next to it. The code is `z5_typed.py` (typed judges
 11. Every judge call's cost and latency, whatever the result, and each judge's stability: the
     first answers of the reference sample are judged a second time (the providers take no seed),
     and the report says how many kept their verdict and, for a typed judge, how many single
-    judgements kept their band and the largest shift of a probability.
+    judgements could be compared (both passes gave one), how many kept their band and their
+    chosen option, and the largest shift of any one probability.
 
 ## Calibration on dev answers, check on test answers
 

@@ -1,8 +1,8 @@
 """The Z4 run command: the frozen questions under A, B and C with a live generator, every
 accepted answer scored by four judges, in two stages that keep the human reference blind.
 
-``run`` (stage one) runs the matrix (``z4_runner``), packs the answers of every question that
-was answered under all three variants into the blind packet (``z5_packets``) and lets the typed
+``run`` (stage one) runs the matrix (``z4_runner``), packs every accepted answer into the blind
+packet (``z5_packets``), also where another variant failed on the question, and lets the typed
 judges (``z5_typed``) and then the reasoning judges (``z5_judge``) score every answer of it. With
 ``stability`` the first answers of the reference sample are judged a second time, in cells of
 their own. Everything a judge returned is written to ``judgements.json`` in the local run
@@ -11,26 +11,33 @@ variant, because the person who rates the reference sample must see neither firs
 
 ``report`` (stage two) turns the judgements into the Z4 scores per variant (``z4_scoring``),
 the agreement between every two judges and how stable each judge was; with the registered
-reference file, each judge's agreement with that reference (``z5_packets.evaluate``). Only a
-``dev`` set is reported without a reference (``ReferenceMissing``).
+reference file, each judge's agreement with that reference (``z5_packets.evaluate``). Per
+variant it gives the outcome of every cell and the scores of all its answers, and under
+``paired`` the same over the questions every variant answered, which is the view that compares
+the variants. Only a ``dev`` set is reported without a reference (``ReferenceMissing``), and a
+run reported without one takes no reference afterwards (``AlreadyUnblinded``).
 
 Spending: the generator books into ``z4-ledger.jsonl`` and the judges into
 ``z5-judge-ledger.jsonl``, each against its own pot; a call that does not fit is refused before
-it is sent, and the run goes on with what it has. The cost in the summary is what both ledgers
-hold (settled calls at their cost, open reservations at their ceiling), with the judges' cost
-by LiteLLM beside the cost by the recorded prices (``judges.json``).
+it is sent, and the run goes on with what it has. The cost in the summary is what this run
+booked under its run ID (settled calls at their cost, open reservations at their ceiling); what
+the ledgers hold in all, earlier runs included, stands beside it. The judges' cost by LiteLLM
+stands beside the cost by the recorded prices (``judges.json``).
 
 Tracing: the whole of stage one is one trace, its root span named by the run ID
 (``analyst_trace``, ADR-030); spans hold IDs, models, counts and stop reasons, never text or cost.
 
-The command line wires the live clients for the synthetic development set (``z4_devset``):
+The command line wires the live clients over the synthetic corpus (``z4_devset``), for the
+built-in development set or for a frozen ``dev`` set given as files:
 
     python3 tools/commentary_rag/z4/z4_run.py run --devset --out <empty folder outside the
         repository> --pot-usd 1.15 --judge-pot-usd 0.80 --effort medium
+    python3 tools/commentary_rag/z4/z4_run.py run --questions <set.json> --freeze-record
+        <set.freeze.json> --out ... (the same options)
     python3 tools/commentary_rag/z4/z4_run.py report --out <that folder>
 
 A protected run needs the evaluation snapshot as its ``snapshot``; this command does not build
-or read it.
+or read it, and it refuses a set that is not ``dev``.
 """
 
 from __future__ import annotations
@@ -62,8 +69,8 @@ import z5_packets as zp
 import z5_reasoning as zre
 import z5_typed as zt
 
-FORMAT = "tarifhub-z4-run/1"
-REPORT_FORMAT = "tarifhub-z4-report/1"
+FORMAT = "tarifhub-z4-run/2"
+REPORT_FORMAT = "tarifhub-z4-report/2"
 JUDGES_FORMAT = "tarifhub-z5-judges/1"
 JUDGES = Path(__file__).with_name("judges.json")
 GENERATOR_KEY = "ANTHROPIC_API_KEY"
@@ -74,6 +81,11 @@ COUNTED = (*zp.VERDICT_CODES, zs.REVIEW, zs.NONE)
 
 class ReferenceMissing(ValueError):
     """A set that is not ``dev`` is reported only against its registered human reference."""
+
+
+class AlreadyUnblinded(ValueError):
+    """The run was reported without a reference: its verdicts per variant are known, so a
+    reference added now was not given blind and is not measured against the judges."""
 
 
 def prepare_devset(out: Path, *, now: str) -> tuple[Path, Path, dev.World]:
@@ -159,32 +171,35 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
             for r in matrix["records"]
             if r["outcome"] == "answer" and r["repetition"] == 1
         }
-        complete = [
-            q.question_id
+        # every accepted answer is judged, also where another variant failed on the question;
+        # ``complete`` names the questions the variants can be compared on
+        held = {
+            q.question_id: [v for v in zr.VARIANTS if (q.question_id, v) in answered]
             for q in frozen.questions
-            if all((q.question_id, variant) in answered for variant in zr.VARIANTS)
-        ]
+        }
         judgements: dict = {"r1": None, "r2": None}
-        if len(complete) * len(zr.VARIANTS) >= min_answers:
+        if len(answered) >= min_answers:
             packet, key = zp.build_packet(
                 frozen,
                 zp.read_jsonl(out / "matrix" / "answers.jsonl"),
                 matrix["records"],
                 snapshot.passages,
-                question_ids=complete,
+                question_ids=[qid for qid, variants in held.items() if variants],
                 seed=seed,
                 created_at=now,
                 min_answers=min_answers,
                 reference_size=reference_size,
+                partial=True,
             )
             written = zp.write_packet(packet, key, out / "paket", out / "key.json")
             summary["packet"] = {
                 "sha256": written["sha256"],
                 "answers": len(packet["items"]),
-                "questions": complete,
-                "left_out": [
-                    q.question_id for q in frozen.questions if q.question_id not in complete
+                "questions": [qid for qid, variants in held.items() if variants],
+                "complete": [
+                    qid for qid, variants in held.items() if len(variants) == len(zr.VARIANTS)
                 ],
+                "left_out": [qid for qid, variants in held.items() if not variants],
                 "reference": packet["reference"],
             }
 
@@ -223,12 +238,16 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
                 summary["stability"] = {
                     "answers": again,
                     "judges": {
-                        name: _spent(result)
+                        name: {
+                            **_spent(result),
+                            "no_judgement": result["record"]["no_judgement"],
+                            "stopped": result["record"]["stopped"],
+                        }
                         for kind in ("typed", "reasoning")
                         for name, result in judgements["r2"][kind].items()
                     },
                 }
-        spent = [_committed(books), _committed(judge_books)]
+        spent = [_spent_by(books, run_id), _spent_by(judge_books, run_id)]
         summary["cost"] = {
             "generator_micro_usd": spent[0],
             "judges_micro_usd": spent[1],
@@ -236,6 +255,10 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
             "pots_micro_usd": {
                 "generator": books.limit_micro,
                 "judges": judge_books.limit_micro,
+            },
+            "ledgers_micro_usd": {
+                "generator": _committed(books),
+                "judges": _committed(judge_books),
             },
             "litellm_cross_check": _cross_check(judgements),
         }
@@ -261,6 +284,12 @@ def report(
     if reference is None and packet["tier"] != "dev":
         raise ReferenceMissing(
             f"a {packet['tier']} set is reported only against its registered reference"
+        )
+    earlier = out / "report.json"
+    if reference is not None and earlier.exists() and _read(earlier)["reference"] is None:
+        raise AlreadyUnblinded(
+            "this run was already reported without a reference: a reference is registered "
+            "before the first report"
         )
     judgements = _read(out / "judgements.json")
     items = packet["items"]
@@ -295,6 +324,17 @@ def report(
     key = _read(out / "key.json")
     variant_of = {entry["answer_id"]: entry["variant"] for entry in key["items"]}
     counted = zp.unblind(evaluation, out / "key.json")
+    cells = Counter(
+        (record["variant"], record["outcome"])
+        for record in zp.read_jsonl(out / "matrix" / "records.jsonl")
+    )
+    # a summary of format 1 packed complete questions only, under ``questions``
+    complete = set(summary["packet"].get("complete", summary["packet"]["questions"]))
+    paired = {
+        entry["answer_id"]: entry["variant"]
+        for entry in key["items"]
+        if entry["question_id"] in complete
+    }
     result = {
         "format": REPORT_FORMAT,
         "run_id": summary["run_id"],
@@ -315,6 +355,9 @@ def report(
         "inter_judge": evaluation["inter_judge"],
         "variants": {
             variant: {
+                "cells": {
+                    outcome: n for (v, outcome), n in sorted(cells.items()) if v == variant
+                },
                 "answers": sum(v == variant for v in variant_of.values()),
                 "reference": None if reference is None else counted[variant]["reference"],
                 "verdicts": counted[variant]["judges"],
@@ -324,6 +367,17 @@ def report(
                 },
             }
             for variant in sorted(counted)
+        },
+        "paired": {
+            "questions": len(complete),
+            "variants": {
+                variant: _over(
+                    [aid for aid, v in paired.items() if v == variant],
+                    evaluation["verdicts"],
+                    scored,
+                )
+                for variant in sorted(set(paired.values()))
+            },
         },
         "stability": _stability(items, judgements, scored, verdicts),
         "cost": summary["cost"],
@@ -426,8 +480,30 @@ def _spent(result: Mapping) -> dict:
 
 
 def _committed(books: zb.Books) -> int:
+    """Everything the ledger holds against its pot, earlier runs included."""
     with books.session() as session:
         return session.committed()
+
+
+def _spent_by(books: zb.Books, run_id: str) -> int:
+    """What this run booked: its settled calls at their cost, its open reservations in full.
+
+    A ledger shared with earlier runs counts them toward admission (``_committed``), never
+    toward this run's cost.
+    """
+
+    events = zb.read(books.path)
+    held = {
+        e["call_id"]: e["reserved_micro_usd"]
+        for e in events
+        if e["event"] == "reserve" and e["run_id"] == run_id
+    }
+    cost = 0
+    for event in events:
+        if event["event"] in ("settle", "release") and event["call_id"] in held:
+            del held[event["call_id"]]
+            cost += event["cost_micro_usd"] if event["event"] == "settle" else 0
+    return cost + sum(held.values())
 
 
 def _cross_check(judgements: Mapping) -> dict:
@@ -462,6 +538,24 @@ def _score(items: Sequence[Mapping], rows: Sequence[Mapping]) -> dict[str, dict]
     return zs.score(items, rows, abstention_expected=expected)
 
 
+def _over(answer_ids: Sequence[str], verdicts: Mapping, scored: Mapping) -> dict:
+    """One variant over the given answers: every judge's verdicts counted and the typed
+    judges' scores (the answers of the questions every variant answered)."""
+
+    one = dict.fromkeys(answer_ids, "")
+    return {
+        "answers": len(answer_ids),
+        "verdicts": {
+            name: {code: sum(given[aid] == code for aid in answer_ids) for code in COUNTED}
+            for name, given in verdicts.items()
+        },
+        "typed": {
+            name: zs.summarise({aid: rows[aid] for aid in answer_ids}, one)[""]
+            for name, rows in scored.items()
+        },
+    }
+
+
 def _typed_verdicts(scored: Mapping[str, Mapping]) -> dict[str, str | None]:
     return {
         aid: None if row["verdict"] == zs.NONE else row["verdict"]
@@ -476,8 +570,12 @@ def _overall(judged: Mapping[str, Mapping | None], answers: Sequence[str]) -> di
 def _stability(
     items: Sequence[Mapping], judgements: Mapping, scored: Mapping, verdicts: Mapping
 ) -> dict | None:
-    """Per judge, how many repeated answers kept their verdict; for a typed judge also how
-    many single judgements kept their band and the largest shift of a probability."""
+    """Per judge, how many repeated answers kept their verdict.
+
+    For a typed judge also its single judgements: ``questions`` asked again, ``compared`` where
+    both passes gave a judgement, ``same_judgement`` where band and chosen option are both the
+    same, and the largest shift of any one probability (of every option of a choice).
+    """
 
     second = judgements["r2"]
     if second is None:
@@ -487,20 +585,23 @@ def _stability(
         again = [item for item in items if item["answer_id"] in _answer_ids(result)]
         rescored = _typed_verdicts(_score(again, result["judgements"]))
         first = {row["key"]: row for row in judgements["r1"]["typed"][name]["judgements"]}
-        pairs = [(first[row["key"]], row) for row in result["judgements"]]
-        shifts = [
-            abs(a["probability"] - b["probability"])
-            for a, b in pairs
-            if a["probability"] is not None and b["probability"] is not None
+        pairs = [
+            (first[row["key"]], row)
+            for row in result["judgements"]
+            if zs.NONE not in (first[row["key"]]["verdict"], row["verdict"])
         ]
+        shifts = [shift for a, b in pairs for shift in _shifts(a, b)]
         out[name] = {
             "answers": len(rescored),
             "same_verdict": sum(
                 verdicts[name][aid] is not None and verdicts[name][aid] == verdict
                 for aid, verdict in rescored.items()
             ),
-            "questions": len(pairs),
-            "same_judgement": sum(a["verdict"] == b["verdict"] for a, b in pairs),
+            "questions": len(result["judgements"]),
+            "compared": len(pairs),
+            "same_judgement": sum(
+                (a["verdict"], a["choice"]) == (b["verdict"], b["choice"]) for a, b in pairs
+            ),
             "largest_shift": max(shifts) if shifts else None,
         }
     for name, result in second["reasoning"].items():
@@ -513,6 +614,17 @@ def _stability(
             ),
         }
     return out
+
+
+def _shifts(first: Mapping, second: Mapping) -> list[float]:
+    """How far each probability of one judgement moved between the two passes."""
+
+    if first["probabilities"] is None or second["probabilities"] is None:
+        return [abs(first["probability"] - second["probability"])]
+    return [
+        abs(first["probabilities"][label] - second["probabilities"][label])
+        for label in first["probabilities"]
+    ]
 
 
 def _answer_ids(result: Mapping) -> set[str]:
@@ -562,6 +674,12 @@ def _run_command(args: argparse.Namespace) -> int:
     if out.exists() and any(out.iterdir()):
         print(f"refused, nothing sent: {out} is not empty")
         return 2
+    world = dev.world()
+    if not args.devset:
+        refused = _refused_set(args, world)
+        if refused:
+            print(f"refused, nothing sent: {refused}")
+            return 2
     try:
         generator, judges = _live(args, config)
     except ImportError as error:
@@ -571,7 +689,10 @@ def _run_command(args: argparse.Namespace) -> int:
         )
         return 2
     now = zr._now()
-    questions, record, world = prepare_devset(out, now=now)
+    if args.devset:
+        questions, record, world = prepare_devset(out, now=now)
+    else:
+        questions, record = args.questions, args.freeze_record
     folder = args.books or out / "books"
     summary = run(
         questions,
@@ -603,7 +724,39 @@ def _run_command(args: argparse.Namespace) -> int:
         **judges,
     )
     _print_summary(summary, out)
-    return 0 if summary["packet"] and summary["matrix"]["stopped"] is None else 1
+    return 0 if _finished(summary) else 1
+
+
+def _refused_set(args: argparse.Namespace, world: dev.World) -> str | None:
+    """Why a frozen set given as files is not run, or None.
+
+    The one corpus this command wires is the synthetic one, so the set must be a ``dev`` set
+    over the synthetic families; a set of another tier needs the evaluation snapshot.
+    """
+
+    if args.freeze_record is None:
+        return "--questions is given together with its --freeze-record"
+    try:
+        frozen = zq.load_frozen(args.questions, args.freeze_record, world.families)
+    except (OSError, ValueError) as error:
+        return f"{args.questions} is not a frozen set of the synthetic corpus: {error}"
+    if frozen.tier != "dev":
+        return (
+            f"a {frozen.tier} set needs the evaluation snapshot; this command wires the "
+            "synthetic corpus only"
+        )
+    return None
+
+
+def _finished(summary: Mapping) -> bool:
+    """Whether the matrix ran through, a packet exists and no judge stopped in either pass."""
+
+    passes = (summary["judges"], (summary["stability"] or {}).get("judges", {}))
+    return (
+        summary["packet"] is not None
+        and summary["matrix"]["stopped"] is None
+        and not any(judge["stopped"] for judges in passes for judge in judges.values())
+    )
 
 
 def _print_summary(summary: Mapping, out: Path) -> None:
@@ -612,7 +765,7 @@ def _print_summary(summary: Mapping, out: Path) -> None:
     if matrix["stopped"]:
         print(f"the matrix stopped: {matrix['stopped']}")
     if summary["packet"] is None:
-        print("no packet: too few questions were answered under A, B and C")
+        print("no packet: too few cells were answered")
     for name, judge in summary["judges"].items():
         print(
             f"judge {name} ({judge['model']}): {judge['calls']} calls, "
@@ -620,6 +773,9 @@ def _print_summary(summary: Mapping, out: Path) -> None:
             f"{zb.usd(judge['cost_micro_usd'])}"
             + (f", stopped: {judge['stopped']}" if judge["stopped"] else "")
         )
+    for name, judge in ((summary["stability"] or {}).get("judges") or {}).items():
+        if judge["stopped"]:
+            print(f"judge {name}, second pass: {judge['calls']} calls, stopped: {judge['stopped']}")
     pots = cost["pots_micro_usd"]
     print(
         f"cost: generator USD {zb.usd(cost['generator_micro_usd'])} of "
@@ -635,8 +791,8 @@ def _report_command(args: argparse.Namespace) -> int:
         return 2
     try:
         result = report(args.out, reference=args.reference, register=args.register)
-    except ReferenceMissing as missing:
-        print(f"refused: {missing}")
+    except (ReferenceMissing, AlreadyUnblinded) as refused:
+        print(f"refused: {refused}")
         return 2
     except zp.RatingChanged as changed:
         print(f"refused: {changed}")
@@ -652,20 +808,26 @@ def _report_command(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """``run`` the synthetic development set live, or ``report`` a finished run.
+    """``run`` a frozen set over the synthetic corpus live, or ``report`` a finished run.
 
-    Exit 2 when the command is refused before anything is sent, 1 when the run stopped early.
+    The set is the built-in development set (``--devset``) or a frozen ``dev`` set given as
+    files (``--questions`` with ``--freeze-record``).
+
+    Exit 2 when the command is refused before anything is sent, 1 when the run stopped early:
+    the matrix, a missing packet, or a judge the pot stopped in either pass.
     """
 
     parser = argparse.ArgumentParser(description="Z4: answer, judge and report.")
     sub = parser.add_subparsers(dest="command", required=True)
     live = sub.add_parser("run", help="answer under A, B and C and let the judges score")
-    live.add_argument(
-        "--devset",
-        action="store_true",
-        required=True,
-        help="the synthetic development set (the only set this command wires)",
+    which = live.add_mutually_exclusive_group(required=True)
+    which.add_argument(
+        "--devset", action="store_true", help="the built-in synthetic development set"
     )
+    which.add_argument(
+        "--questions", type=Path, help="a frozen dev set over the synthetic corpus"
+    )
+    live.add_argument("--freeze-record", type=Path, help="the freeze record of --questions")
     live.add_argument("--out", type=Path, required=True, help="an empty local folder")
     live.add_argument("--pot-usd", required=True, help="the generator's pot")
     live.add_argument("--judge-pot-usd", required=True, help="the judges' pot")

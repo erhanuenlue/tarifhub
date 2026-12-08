@@ -12,7 +12,8 @@ SHA-256 is pinned here as ``SPLIT_SHA256``):
   the material before and does not work on the system, or the set declares ``authorship``: a
   model drafted it and the author, a person, reviewed and released it (``AI_DRAFTED``). The
   attestation then says what is true of that author, and the freeze record carries the label
-  ``AI_DRAFTED_LABEL``, the drafting model and both dates.
+  ``AI_DRAFTED_LABEL``, the drafting model and both dates. In every tier a set that declares
+  ``authorship`` has a person as its author: the label says a person released it.
 * tier ``retrospective``: exposed material, reported apart. A question comes from a family the
   split marks ``dev``, ``train`` or ``excluded`` and carries that role.
 * tier ``dev``: development questions, from any family that is not a test family.
@@ -511,7 +512,7 @@ def _author(author, tier: str, problems: list[str], *, drafted: bool = False) ->
         )
     if not _date(author["declared_at"]):
         problems.append("author: declared_at must be an ISO date")
-    if tier == "primary" and drafted:
+    if drafted:  # in every tier: the declaration says a person reviewed and released the set
         if author["kind"] != "person":
             problems.append(
                 "author: an AI-drafted set is released by a person, who is its author"

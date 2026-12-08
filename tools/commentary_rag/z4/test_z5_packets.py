@@ -365,12 +365,14 @@ def test_every_judge_is_measured_against_the_one_human_reference(
     assert luna["auroc"]["correct_vs_rest"]["value"] == pytest.approx(7 / 8)
     # Not wrong: 0.6, 0.9, 0.8, 0.5, 0.7 against the one wrong answer at 0.2: 5 of 5 pairs.
     assert luna["auroc"]["usable_vs_wrong"]["value"] == pytest.approx(1.0)
-    # Between the judges, over all six answers: 2 equal (X04, X05).
-    # pe = (ja 4x3 + teilweise 1x1) / 36 = 13/36; kappa = (12/36 - 13/36) / (23/36) = -1/23.
+    # Between the judges, over the five answers both judged (sol gave none on X03): 2 equal
+    # (X04, X05). sol: ja 4, teilweise 1; luna: ja 2, teilweise 1, nein 1, pruefen 1.
+    # pe = (ja 4x2 + teilweise 1x1) / 25 = 9/25; kappa = (10/25 - 9/25) / (16/25) = 1/16.
     (pair,) = result["inter_judge"]
-    assert pair["judges"] == ["luna", "sol"] and pair["n"] == 6
-    assert pair["raw_agreement"] == pytest.approx(2 / 6)
-    assert pair["kappa"] == pytest.approx(-1 / 23)
+    assert pair["judges"] == ["luna", "sol"]
+    assert pair["n"] == 5 and pair["without_verdict"] == 1
+    assert pair["raw_agreement"] == pytest.approx(2 / 5)
+    assert pair["kappa"] == pytest.approx(1 / 16)
     counts = zp.unblind(result, paths["key"])
     assert set(counts) == {"A", "B", "C"}
     assert sum(sum(v["reference"].values()) for v in counts.values()) == 6
@@ -461,3 +463,26 @@ def test_a_form_that_is_not_utf8_is_refused_with_the_fix_named(
     with pytest.raises(zp.RatingInvalid) as caught:
         zp.intake(legacy, paths["packet"], rater_id="E1", submitted_at=CREATED)
     assert any("CSV UTF-8" in p for p in caught.value.problems)
+
+
+
+def test_two_judges_that_both_gave_no_verdict_do_not_agree() -> None:
+    answers = ["X01", "X02", "X03"]
+    stopped = dict.fromkeys(answers)  # a judge the pot stopped before its first call
+
+    (pair,) = zp.inter_judge({"neon": stopped, "sol": dict(stopped)}, answers)
+
+    assert pair == {
+        "judges": ["neon", "sol"],
+        "n": 0,
+        "without_verdict": 3,
+        "kappa": None,
+        "raw_agreement": None,
+    }
+    (half,) = zp.inter_judge(
+        {"neon": {"X01": "ja", "X02": None, "X03": None}, "sol": dict.fromkeys(answers, "ja")},
+        answers,
+    )
+    assert half["n"] == 1 and half["without_verdict"] == 2
+    assert half["raw_agreement"] == 1.0 and half["kappa"] is None  # one category only
+

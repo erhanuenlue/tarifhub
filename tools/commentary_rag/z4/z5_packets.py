@@ -25,8 +25,10 @@ are then measured against that reference and against each other.
   (``RatingChanged``).
 * ``evaluate``: per judge, Cohen's kappa, raw agreement and false acceptance against the
   reference on the sample, and for a judge with probabilities the AUROC of its score; between
-  every two judges, kappa and raw agreement over all answers of the packet. A missing judgement
-  and a typed judge's ``pruefen`` are categories of their own, so they count as disagreement.
+  every two judges, kappa and raw agreement over the answers both judged (``inter_judge``).
+  Against the reference a missing judgement is a category of its own and counts as
+  disagreement; between two judges it is left out and counted, because a shared failure is no
+  agreement. A typed judge's ``pruefen`` is a category of its own everywhere.
 * ``unblind``: the reference's and every judge's verdicts counted per variant, through the key,
   only after all of that.
 
@@ -165,8 +167,13 @@ def build_packet(  # noqa: PLR0913
     repetition: int = 1,
     min_answers: int = MIN_ANSWERS,
     reference_size: int | None = None,
+    partial: bool = False,
 ) -> tuple[dict, dict]:
-    """The packet for the judges and the reference, and the key that unmasks it (local only)."""
+    """The packet for the judges and the reference, and the key that unmasks it (local only).
+
+    ``partial`` leaves out a cell without an accepted answer and keeps the question's other
+    answers; without it such a question refuses the packet.
+    """
 
     questions = {q.question_id: q for q in frozen.questions}
     given = {(a["question_id"], a["variant"], a["repetition"]): a for a in answers}
@@ -183,6 +190,8 @@ def build_packet(  # noqa: PLR0913
             ident = (qid, variant, repetition)
             record, answer = booked.get(ident), given.get(ident)
             if record is None or answer is None or record["outcome"] != "answer":
+                if partial:
+                    continue
                 raise ValueError(f"{qid} has no accepted answer under {variant}")
             digest = hashlib.sha256(
                 json.dumps(answer["answer"], ensure_ascii=False, sort_keys=True).encode(
@@ -560,25 +569,33 @@ def evaluate(
 def inter_judge(
     verdicts: Mapping[str, Mapping[str, str | None]], answers: Sequence[str]
 ) -> list[dict]:
-    """Kappa and raw agreement between every two judges over ``answers``; a missing judgement
-    (None) is the category ``kein_urteil``."""
+    """Kappa and raw agreement between every two judges, over the answers both judged.
+
+    An answer one of the two gave no verdict on (None or ``kein_urteil``) is counted in
+    ``without_verdict`` and left out: two judges that both failed have not agreed. With no
+    answer both judged, kappa and raw agreement are undefined (None).
+    """
+
+    def given(name: str, aid: str) -> str | None:
+        verdict = verdicts[name][aid]
+        return None if verdict in (None, NO_JUDGEMENT) else verdict
 
     names, pairs = sorted(verdicts), []
     for n, first in enumerate(names):
         for second in names[n + 1 :]:
-            a, b = (
-                [
-                    NO_JUDGEMENT if verdicts[name][aid] is None else verdicts[name][aid]
-                    for aid in answers
-                ]
-                for name in (first, second)
-            )
+            both = [
+                (given(first, aid), given(second, aid))
+                for aid in answers
+                if given(first, aid) is not None and given(second, aid) is not None
+            ]
+            a, b = [x for x, _ in both], [y for _, y in both]
             pairs.append(
                 {
                     "judges": [first, second],
-                    "n": len(answers),
-                    "kappa": za.cohen_kappa(a, b),
-                    "raw_agreement": za.raw_agreement(a, b),
+                    "n": len(both),
+                    "without_verdict": len(answers) - len(both),
+                    "kappa": za.cohen_kappa(a, b) if both else None,
+                    "raw_agreement": za.raw_agreement(a, b) if both else None,
                 }
             )
     return pairs

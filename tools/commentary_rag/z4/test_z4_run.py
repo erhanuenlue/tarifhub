@@ -20,8 +20,10 @@ Every expected number is worked out by hand from the four questions and the rule
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import sys
+from collections import Counter
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -208,25 +210,34 @@ def _prepare(out: Path, tier: str) -> tuple[Path, Path, dev.World]:
     return questions, out / "questions.freeze.json", world
 
 
-def _run(out: Path, *, pot: str = "1", judge_pot: str = "1", tier: str = "dev", **options):
+def _run(  # noqa: PLR0913
+    out: Path,
+    *,
+    pot: str = "1",
+    judge_pot: str = "1",
+    tier: str = "dev",
+    books: Path | None = None,
+    run_id: str = "z4-test",
+    script=None,
+    **options,
+):
     questions, freeze, world = _prepare(out, tier)
+    folder = books or out / "books"
     return run.run(
         questions,
         freeze,
         snapshot=world.snapshot,
         families=world.families,
         generator=FixedGenerator(
-            devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))
+            script or devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))
         ),
         extractor=zl.PassageExtractor(zl.regex_backend, model="regex"),
-        books=zb.Books(zb.LEDGER, limit_usd=Decimal(pot), folder=out / "books"),
-        judge_books=zb.Books(
-            zb.JUDGE_LEDGER, limit_usd=Decimal(judge_pot), folder=out / "books"
-        ),
+        books=zb.Books(zb.LEDGER, limit_usd=Decimal(pot), folder=folder),
+        judge_books=zb.Books(zb.JUDGE_LEDGER, limit_usd=Decimal(judge_pot), folder=folder),
         out=out,
         seed="dev-seed",
         now=NOW,
-        run_id="z4-test",
+        run_id=run_id,
         settings=SETTINGS,
         min_answers=zp.REFERENCE_MIN,
         **{**_judges(), **options},
@@ -265,6 +276,7 @@ def test_every_cell_is_answered_packed_and_judged_by_all_four_judges(done) -> No
     assert summary["matrix"] == {"cells": 12, "outcomes": {"answer": 12}, "stopped": None}
     assert summary["packet"]["answers"] == 12
     assert summary["packet"]["questions"] == ["D1", "D2", "D3", "D4"]
+    assert summary["packet"]["complete"] == ["D1", "D2", "D3", "D4"]
     assert summary["packet"]["left_out"] == []
     assert len(summary["packet"]["reference"]) == 8
     judges = summary["judges"]
@@ -341,9 +353,14 @@ def test_a_stability_repetition_judges_two_reference_answers_again(done) -> None
     stability = summary["stability"]
 
     assert stability["answers"] == summary["packet"]["reference"][:2]
-    assert stability["judges"]["sol"] == {"calls": 2, "cost_micro_usd": 6_000}
+    whole = {"no_judgement": 0, "stopped": None}
+    assert stability["judges"]["sol"] == {"calls": 2, "cost_micro_usd": 6_000, **whole}
     repeated = sum(REQUESTS[_questions_of(out)[aid]] for aid in stability["answers"])
-    assert stability["judges"]["jev"] == {"calls": repeated, "cost_micro_usd": repeated * 100}
+    assert stability["judges"]["jev"] == {
+        "calls": repeated,
+        "cost_micro_usd": repeated * 100,
+        **whole,
+    }
 
 
 def test_the_report_scores_each_variant_from_the_typed_judgements(done) -> None:
@@ -375,7 +392,52 @@ def test_the_report_scores_each_variant_from_the_typed_judgements(done) -> None:
         assert verdicts["jev"] == _counts(ja=3, teilweise=1)
         assert verdicts["sol"] == _counts(ja=4)
         assert verdicts["neon"] == _counts(ja=3, nein=1)
+        assert report["variants"][variant]["cells"] == {"answer": 4}
+        # every question was answered under A, B and C: the paired view is the whole view
+        paired = report["paired"]["variants"][variant]
+        assert paired == {"answers": 4, "verdicts": verdicts, "typed": {"luna": luna, "jev": jev}}
+    assert report["paired"]["questions"] == 4
     assert json.loads((out / "report.json").read_text(encoding="utf-8")) == report
+
+
+def test_an_answer_is_judged_although_another_variant_failed_on_its_question(
+    tmp_path: Path,
+) -> None:
+    asked: Counter = Counter()
+
+    def one_fails(request: zr.GenRequest) -> zr.GenResponse:
+        """The third request on 9102.00, the last variant of its question, is no answer."""
+        response = devset_script(request)
+        if "9102.00" in str(request.messages[0]["content"]).split("</frage>")[0]:
+            asked["9102.00"] += 1
+            if asked["9102.00"] == 3:
+                return dataclasses.replace(response, text="kein JSON")
+        return response
+
+    out = tmp_path / "run"
+
+    summary = _run(out, script=one_fails)
+
+    assert summary["matrix"]["outcomes"] == {"answer": 11, "invalid_answer": 1}
+    packet = summary["packet"]
+    assert packet["answers"] == 11
+    assert packet["questions"] == ["D1", "D2", "D3", "D4"] and packet["left_out"] == []
+    assert len(packet["complete"]) == 3
+    assert summary["judges"]["sol"]["calls"] == 11  # the two other answers are judged too
+    assert all(judge["no_judgement"] == 0 for judge in summary["judges"].values())
+    report = run.report(out)
+    answers = {v: report["variants"][v]["answers"] for v in ("A", "B", "C")}
+    assert sorted(answers.values()) == [3, 4, 4]
+    failed = min(answers, key=answers.get)
+    assert report["variants"][failed]["cells"] == {"answer": 3, "invalid_answer": 1}
+    assert report["variants"][failed]["typed"]["luna"]["answers"] == 3
+    # the comparison of the variants: only the three questions all of them answered
+    assert report["paired"]["questions"] == 3
+    for variant in ("A", "B", "C"):
+        paired = report["paired"]["variants"][variant]
+        assert paired["answers"] == 3
+        assert paired["typed"]["luna"]["answers"] == 3
+        assert sum(paired["verdicts"]["sol"].values()) == 3
 
 
 def test_the_report_gives_the_agreement_between_every_two_judges(done) -> None:
@@ -414,6 +476,7 @@ def test_the_report_says_how_stable_each_judge_was_on_the_repeated_answers(done)
         "answers": 2,
         "same_verdict": 2,
         "questions": typed,
+        "compared": typed,
         "same_judgement": typed,
         "largest_shift": 0.0,
     }
@@ -430,11 +493,9 @@ def test_only_a_dev_set_is_reported_without_a_registered_reference(tmp_path: Pat
     assert not (out / "report.json").exists()
 
 
-def test_the_report_measures_each_judge_against_the_registered_reference(
-    tmp_path: Path,
-) -> None:
-    out = tmp_path / "run"
-    summary = _run(out, tier="retrospective", reference_size=10)
+def _reference(out: Path, summary: dict, folder: Path) -> tuple[Path, Path, dict]:
+    """The registered reference of a run: it rejects the answers of D4 and accepts the rest."""
+
     questions = _questions_of(out)
     form = out / "paket" / "bewertung-E1.csv"
     lines = form.read_text(encoding="utf-8-sig").splitlines()
@@ -449,11 +510,45 @@ def test_the_report_measures_each_judge_against_the_registered_reference(
     )
     packet = out / "paket" / "paket.json"
     rating = zp.write_rating(
-        zp.intake(form, packet, rater_id="E1", submitted_at=NOW), tmp_path / "E1.json"
+        zp.intake(form, packet, rater_id="E1", submitted_at=NOW), folder / "E1.json"
     )
-    zp.register(rating, tmp_path / "register.jsonl", packet, now=NOW)
+    zp.register(rating, folder / "register.jsonl", packet, now=NOW)
+    return rating, folder / "register.jsonl", rated
 
-    report = run.report(out, reference=rating, register=tmp_path / "register.jsonl")
+
+def test_a_reference_added_after_a_report_without_one_is_refused(tmp_path: Path) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, reference_size=10)
+    run.report(out)  # a dev set: the verdicts per variant are now known
+    rating, register, _ = _reference(out, summary, tmp_path)
+
+    with pytest.raises(run.AlreadyUnblinded):
+        run.report(out, reference=rating, register=register)
+
+    assert json.loads((out / "report.json").read_text(encoding="utf-8"))["reference"] is None
+
+
+def test_a_dev_set_rated_before_its_first_report_is_measured_against_the_reference(
+    tmp_path: Path,
+) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, reference_size=10)
+    rating, register, _ = _reference(out, summary, tmp_path)
+
+    report = run.report(out, reference=rating, register=register)
+
+    assert report["reference"] == {"rater": "E1", "n": 10}
+    assert run.report(out, reference=rating, register=register)["reference"]["n"] == 10
+
+
+def test_the_report_measures_each_judge_against_the_registered_reference(
+    tmp_path: Path,
+) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, tier="retrospective", reference_size=10)
+    rating, register, rated = _reference(out, summary, tmp_path)
+
+    report = run.report(out, reference=rating, register=register)
 
     assert report["reference"] == {"rater": "E1", "n": 10}
     rejected = sum(verdict == "nein" for verdict in rated.values())
@@ -506,6 +601,58 @@ def test_a_generator_pot_that_cannot_hold_a_question_stops_before_anything_is_se
     assert summary["packet"] is None and summary["judges"] == {}
     assert judges["typed"]["luna"].requests == 0 and judges["reasoning"]["sol"].sent == 0
     assert summary["cost"]["total_micro_usd"] == 0
+
+
+def test_a_choice_that_changes_between_the_passes_is_not_a_stable_judgement(
+    tmp_path: Path,
+) -> None:
+    seen: Counter = Counter()
+
+    def flips(ask: zt.Ask):
+        """Another edition the second time, with the same probability; recall is unreadable."""
+        if ask.metric == "recall":
+            return "unreadable"
+        if ask.metric != "edition":
+            return None
+        seen[ask.key] += 1
+        return "2025-01-01" if seen[ask.key] > 1 else None
+
+    out = tmp_path / "run"
+    typed = {"luna": TypedStub("stub/luna", "openai", flips)}
+    _run(out, stability=6, typed=typed)
+
+    stability = run.report(out)["stability"]["luna"]
+
+    judged = json.loads((out / "judgements.json").read_text(encoding="utf-8"))
+    rows = judged["r2"]["typed"]["luna"]["judgements"]
+    editions = [row for row in rows if row["metric"] == "edition"]
+    unreadable = sum(row["metric"] == "recall" for row in rows)
+    assert editions and unreadable  # six of eight reference answers hold at least one claim
+    assert stability["questions"] == len(rows)
+    assert stability["compared"] == len(rows) - unreadable  # no judgement, nothing to compare
+    assert stability["same_judgement"] == len(rows) - unreadable - len(editions)
+    others = len(editions[0]["probabilities"]) - 1
+    assert stability["largest_shift"] == pytest.approx(0.9 - 0.1 / others)
+
+
+def test_a_run_reports_what_it_spent_itself_not_what_the_ledgers_hold(tmp_path: Path) -> None:
+    books = tmp_path / "books"
+    first = _run(tmp_path / "first", books=books, run_id="z4-first")
+
+    second = _run(tmp_path / "second", books=books, run_id="z4-second")
+
+    # the same cells are booked already: the second run sends nothing
+    assert "answer" not in second["matrix"]["outcomes"]
+    assert second["packet"] is None
+    assert second["cost"]["generator_micro_usd"] == 0
+    assert second["cost"]["judges_micro_usd"] == 0
+    assert second["cost"]["total_micro_usd"] == 0
+    assert first["cost"]["generator_micro_usd"] == 12 * 6_000
+    assert first["cost"]["judges_micro_usd"] == 2 * 5_400 + 2 * 36_000
+    assert second["cost"]["ledgers_micro_usd"] == {
+        "generator": 12 * 6_000,
+        "judges": 2 * 5_400 + 2 * 36_000,
+    }
 
 
 def test_a_judge_pot_that_runs_out_stops_the_judges_and_is_reported(tmp_path: Path) -> None:
@@ -674,6 +821,85 @@ def test_the_command_runs_the_synthetic_set_and_then_reports_it(
     assert "variant A: 4 answers" in second
     assert "jev / luna: kappa" in second
     assert (out / "report.json").is_file()
+
+
+def test_the_command_fails_when_a_judge_was_stopped(tmp_path: Path, monkeypatch, capsys) -> None:
+    _stand_ins(monkeypatch)
+    nothing, half = tmp_path / "nothing", tmp_path / "half"
+
+    # a pot below one typed call: every answer is packed and no judge scores one
+    assert run.main(_command(nothing, "--judge-pot-usd", "0.0001")) == 1
+
+    summary = json.loads((nothing / "summary.json").read_text(encoding="utf-8"))
+    assert summary["matrix"]["outcomes"] == {"answer": 12}
+    assert summary["packet"]["answers"] == 12
+    assert all(judge["stopped"] for judge in summary["judges"].values())
+    assert "stopped" in capsys.readouterr().out
+
+    # the first pass costs 82,800 and its last call is admitted at 79,800 + 22,000; the second
+    # pass then has no room for a reasoning call
+    more = ("--judge-pot-usd", "0.102", "--judge-input-tokens", "1000", "--stability", "2")
+    assert run.main(_command(half, *more)) == 1
+
+    summary = json.loads((half / "summary.json").read_text(encoding="utf-8"))
+    assert not any(judge["stopped"] for judge in summary["judges"].values())
+    assert summary["stability"]["judges"]["sol"]["stopped"] == "admission_budget"
+    assert "second pass" in capsys.readouterr().out
+
+
+def _given(out: Path, questions: Path, record: Path | None) -> list[str]:
+    """The command over a frozen set given as files, in place of the built-in set."""
+
+    files = ["--questions", str(questions)]
+    if record is not None:
+        files += ["--freeze-record", str(record)]
+    return [word for word in _command(out) if word != "--devset"] + files
+
+
+def test_the_command_runs_a_frozen_set_given_as_files(tmp_path: Path, monkeypatch) -> None:
+    _stand_ins(monkeypatch)
+    world = dev.world()
+    second = {
+        **world.questions,
+        "set_id": "second-synthetic-set",
+        "questions": world.questions["questions"][:2],
+    }
+    questions, record = tmp_path / "set" / "questions.json", tmp_path / "set" / "freeze.json"
+    questions.parent.mkdir()
+    questions.write_text(json.dumps(second, ensure_ascii=False, indent=1), encoding="utf-8")
+    zq.freeze(questions, record, now=NOW, families=world.families)
+    out = tmp_path / "run"
+
+    assert run.main(_given(out, questions, record)) == 0
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert summary["set"]["set_id"] == "second-synthetic-set"
+    assert summary["matrix"] == {"cells": 6, "outcomes": {"answer": 6}, "stopped": None}
+    assert summary["packet"]["answers"] == 6
+    assert not (out / "questions.json").exists()  # the set stays where it was frozen
+
+
+def test_the_command_refuses_a_given_set_it_cannot_run(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    questions, record, _ = _prepare(tmp_path / "dev", "dev")
+    out = tmp_path / "run"
+
+    assert run.main(_given(out, questions, None)) == 2
+    assert "--freeze-record" in capsys.readouterr().out
+
+    # a set of another tier needs the evaluation snapshot, which this command does not wire
+    other, its_record, _ = _prepare(tmp_path / "retrospective", "retrospective")
+    assert run.main(_given(out, other, its_record)) == 2
+    assert "synthetic corpus" in capsys.readouterr().out
+
+    questions.write_text(
+        questions.read_text(encoding="utf-8").replace("9101.00", "9101.01"), encoding="utf-8"
+    )
+    assert run.main(_given(out, questions, record)) == 2
+    assert "refused, nothing sent" in capsys.readouterr().out
+    assert generator.requests == [] and not out.exists()
 
 
 def test_the_command_refuses_a_folder_that_already_holds_something(

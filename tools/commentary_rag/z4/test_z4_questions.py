@@ -386,6 +386,16 @@ def test_an_ai_drafted_set_is_released_by_a_person_never_by_a_model() -> None:
     assert any("released by a person" in p for p in _problems(data))
 
 
+def test_a_declared_ai_drafted_set_needs_a_person_in_every_tier() -> None:
+    plain = _set("dev", [_question("Q1", TRAIN_FAMILY)], kind="model")
+    zq.validate(plain)  # without the declaration a dev set may have a model as its author
+
+    declared = copy.deepcopy(plain)
+    declared["authorship"] = _drafted()["authorship"]
+
+    assert any("released by a person" in p for p in _problems(declared))
+
+
 def _unanswerable(qid: str = "Q9") -> dict:
     """A question the commentary does not answer: the expected answer is an abstention."""
 

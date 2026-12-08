@@ -104,7 +104,8 @@ Rules the code enforces (`z4_questions.validate`):
   it, and the author, still a person, reviewed and released it. The two attestations then say
   what is true of that author. The freeze record carries the attestation and, for a declared
   set, the label "KI-gestützt entworfen, vom Autor geprüft und freigegeben" with the drafting
-  model and both dates (ADR-036).
+  model and both dates (ADR-036). In every tier a set that declares `authorship` has a person
+  as its author; without the declaration a `dev` set may have a model as its author.
 - **Structure.** Distinct IDs; at least one required statement, each naming at least one of the
   question's sources; sources within the question's editions, each with a verbatim quote and a
   page (or null for a workbook cell); a 2027 edition only in a curated family.
@@ -200,18 +201,26 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   --out <empty folder outside the repository> --pot-usd <generator pot> --judge-pot-usd <judges' pot> --effort <effort>
 ```
 
-- **`run`** answers the questions under A, B and C (`z4_runner`), packs the answers of every
-  question that was answered under all three variants into the blind packet, and lets the typed
+- **`run`** answers the questions under A, B and C (`z4_runner`), packs every accepted answer
+  into the blind packet, also where another variant failed on the question, and lets the typed
   judges and then the reasoning judges score each answer. With `--stability n` the first `n`
   answers of the reference sample are judged a second time, in cells of their own (no seeds
   exist, so stability is measured). It writes `matrix/`, `paket/`, `key.json`,
   `judge-calls/`, `judgements.json` and `summary.json` into the run folder and prints counts
   and cost only: no verdict, no variant.
 - **`report --out <that folder>`** gives the Z4 scores per variant, the agreement between every
-  two judges and each judge's stability, and writes `report.json`. With `--reference
-  <rating.json> --register <register.jsonl>` it adds each judge against the human reference.
-  Only a `dev` set is reported without a reference; any other set is refused until its
-  reference file is registered.
+  two judges and each judge's stability, and writes `report.json`. Per variant it gives the
+  outcome of every cell (`cells`) and the scores of all its answers; `paired` gives the same
+  over the questions every variant answered, and is the view that compares the variants. With
+  `--reference <rating.json> --register <register.jsonl>` it adds each judge against the human
+  reference. Only a `dev` set is reported without a reference; any other set is refused until
+  its reference file is registered. A run that was reported without a reference takes none
+  afterwards, because its verdicts per variant are then known: for a `dev` run that is to be
+  rated, register the reference before the first report.
+- **Exit status.** `run`: 0 when the matrix ran through, a packet exists and no judge was
+  stopped in either pass; 1 when the run stopped early (the summary and the printed lines name
+  the stop); 2 when it was refused before anything was sent. `report`: 2 when refused, 3 when
+  the reference file changed after its registration.
 - **Keys.** `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` must
   be set; a missing one is named and nothing is sent. The folder must be empty.
 - **Pots.** The generator books into `z4-ledger.jsonl`, the judges into
@@ -219,8 +228,9 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   command line. A question is admitted only when all seven calls it may need (A 1, B 3, C 3) fit
   the generator's pot at their ceiling; a judge call is admitted at its ceiling. A call that
   does not fit is refused unsent, the run goes on with what it has, and the summary names the
-  stop. The summary's cost is what both ledgers hold, with the judges' cost by LiteLLM beside
-  the cost by the recorded prices.
+  stop. The summary's cost is what this run booked under its run ID; what the ledgers hold in
+  all (earlier runs count toward admission when `--books` names shared books) stands beside it,
+  and the judges' cost by LiteLLM beside the cost by the recorded prices.
 - **LiteLLM** is not a locked dependency: the command is run with `--with 'litellm==1.112.2'`,
   and a version below 1.104.2 (the first with `litellm.decisions` and `litellm.systemone`) is
   refused at start.
@@ -228,15 +238,25 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   `tools/commentary_rag/phoenix_serve.sh`) stage one is one trace named by its run ID: the
   generator's requests to the Messages API and one span per judge call with the model, token
   counts and stop reason. No text and no cost is written to a span (ADR-030).
-- **Sets.** The command line wires the synthetic development set only (`--devset`). `run()`
-  takes any frozen set and any `Snapshot`.
+- **Sets.** `--devset` runs the built-in synthetic development set. `--questions <set.json>
+  --freeze-record <set.freeze.json>` runs a frozen `dev` set given as files; a set that changed
+  after its freeze, or one of another tier, is refused before anything is sent. The one corpus
+  the command line wires is the synthetic one: a protected run needs the adapter from the
+  evaluation index to a `Snapshot`, which is not built. `run()` takes any frozen set and any
+  `Snapshot`.
 
 ## Smoke run on the synthetic set (2026-12-08)
 
 One live run of the command at commit `e62e892`, after Erhan's budget decision: generator pot
 USD 1.20, judges' pot USD 0.75, `--effort low`, input cap 6,000 tokens, output allowance 1,500
 tokens, `--stability 2`, variant C with the regex arm. Its summary, report and both ledgers are
-in `../results/2026-12-08-z4-smoke/` (counts, hashes and cost; no text).
+in `../results/2026-12-08-z4-smoke/` (counts, hashes and cost; no text). They are the files
+that run wrote, in the formats `tarifhub-z4-run/1` and `tarifhub-z4-report/1`. The review of
+this ticket changed four reporting rules afterwards (formats 2): the agreement between two
+judges leaves out answers without a verdict, stability also compares the chosen option, the
+cost is the run's own, and the report has a paired view. Reported again from the stored
+judgements under these rules, the smoke run gives the same numbers: no verdict was missing, no
+choice changed between the passes, and all four questions were answered under A, B and C.
 
 | | |
 |---|---|
@@ -262,7 +282,9 @@ The protocol is `CALIBRATION.md`; the decision and its limits are ADR-036.
 
 1. `z5_packets.select_questions` picks questions round-robin over families in a seeded order;
    `build_packet` takes every selected question's answers under A, B and C (at least 20 by
-   default), shuffles them with the seed and numbers them X01, X02, ... The packet shows the
+   default; with `partial`, as the run command calls it, a cell without an accepted answer is
+   left out and the question's other answers stay), shuffles them with the seed and numbers
+   them X01, X02, ... The packet shows the
    question, editions, required statements, allowed open points, the answer and the text of its
    cited passages only. The same seed fixes the reference sample: 6 to 10 of the answer IDs (8
    by default), so before any judge ran. The key (answer ID to question, variant, run, answer
@@ -287,7 +309,9 @@ The protocol is `CALIBRATION.md`; the decision and its limits are ADR-036.
    acceptance (undefined without a rejected answer; a missing judgement is never an acceptance)
    with the thresholds as a reporting flag (kappa at least 0.6, false acceptance at most 0.2),
    and for a typed judge the AUROC of its score; between every two judges, kappa and raw
-   agreement over all answers. `pruefen` and a missing judgement are categories of their own.
+   agreement over the answers both judged, with the number left out (`without_verdict`): two
+   judges that both gave no verdict have not agreed. `pruefen` is a category of its own; against
+   the reference a missing judgement is one too and counts as disagreement.
    `unblind` then counts the verdicts per variant through the key.
 
 Every measure is checked on toy data against a hand calculation (`test_z5_agreement.py`).
@@ -306,6 +330,13 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
   unit).
 - **The protected run**: the judges' pot (the generator's is USD 25), the generator's effort
   and output allowance, and the extractor backend of variant C.
+- **Temporal error**: the edition a claim names is compared with the question's editions, not
+  with a gold date per fact. In a question that compares two editions, a claim that dates a
+  change to the wrong one of the two passes this check (statement fulfilment and citation
+  precision remain). A check per required statement is possible, since a statement's sources
+  carry their edition, and needs one more typed question per statement.
+- **A cell without an accepted answer**: reported per variant under `cells` and left out of
+  the paired view; whether it counts as a wrong answer when the variants are compared.
 - **Test material**: the 2027 release for an independent curator and the amendment for the
   lecturer.
 
@@ -314,4 +345,7 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
 The local Qwen generator, the adapter from the evaluation index to a `Snapshot`, the
 family-level bootstrap and the H1 rule over the Z4 scores, the calibration of the typed judges'
 bands, and Phase 4's recovery of interrupted cells (a call interrupted on the wire stays open at
-its reservation and its cell is never sent again).
+its reservation and its cell is never sent again). The typed judges ask yes/no and choice
+questions only: the `score` type of both routes is not used by any question and not built.
+The command does not refuse a run folder or books under `tools/commentary_rag/local/`:
+`require_local` admits that git-ignored folder by design, for the material of a protected run.
