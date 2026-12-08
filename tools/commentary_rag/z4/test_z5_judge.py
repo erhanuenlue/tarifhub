@@ -49,6 +49,7 @@ def _verdict(aid: str, overall: str = "ja") -> str:
     return json.dumps(
         {
             "answer_id": aid,
+            "rationale": "Die Antwort nennt die Pflichtaussage, die zitierte Stelle trägt sie.",
             "statements": {"S1": "erfuellt"},
             "citation_support": "ja",
             "overall": overall,
@@ -133,6 +134,7 @@ def test_invalid_judge_output_is_no_judgement_never_an_acceptance(
         "X04": json.dumps(
             {
                 "answer_id": "X04",
+                "rationale": "Begründung.",
                 "statements": {},
                 "citation_support": "ja",
                 "overall": "ja",
@@ -185,6 +187,7 @@ def test_the_judge_sees_the_packet_item_and_answers_in_the_raters_rubric(
     schema = zj.judge_schema(item)
     assert schema["required"] == [
         "answer_id",
+        "rationale",
         "statements",
         "citation_support",
         "overall",
@@ -193,6 +196,23 @@ def test_the_judge_sees_the_packet_item_and_answers_in_the_raters_rubric(
     assert zj.parse_judgement(_verdict(item["answer_id"]), item) == json.loads(
         _verdict(item["answer_id"])
     )
+
+
+def test_a_judgement_carries_a_written_rationale_ahead_of_its_verdicts(
+    packet_path: Path,
+) -> None:
+    packet = json.loads(packet_path.read_text(encoding="utf-8"))
+    item = packet["items"][0]
+    schema = zj.judge_schema(item)
+    assert list(schema["properties"])[:2] == ["answer_id", "rationale"]
+    assert schema["properties"]["rationale"] == {"type": "string"}
+    assert "rationale" in zj.JUDGE_SYSTEM
+    given = json.loads(_verdict(item["answer_id"]))
+    assert zj.parse_judgement(json.dumps(given), item)["rationale"] == given["rationale"]
+    bare = {key: value for key, value in given.items() if key != "rationale"}
+    assert zj.parse_judgement(json.dumps(bare), item) is None
+    for empty in ("", "   ", None, 7):
+        assert zj.parse_judgement(json.dumps({**given, "rationale": empty}), item) is None
 
 
 def test_calibration_on_dev_answers_freezes_prompt_judge_and_thresholds(

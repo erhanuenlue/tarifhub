@@ -3,10 +3,11 @@ Z5, "Judge"). No judge model is called here; a live judge needs an adapter and a
 
 * Interface (``Judge``): the packet item (question, required statements, allowed open points,
   the answer and the text of its cited passages, ``judge_content``) and the rubric's JSON schema
-  (``judge_schema``) go in; the same rubric JSON the raters produce comes out (answer_id,
-  statements, citation_support, overall). ``parse_judgement`` accepts exactly that object;
-  anything else (not JSON, another answer ID, a missing or extra field, an unknown code) is no
-  judgement (None), which the evaluation never counts as an acceptance.
+  (``judge_schema``) go in; the rubric JSON of the human rating comes out (answer_id,
+  statements, citation_support, overall) with a written ``rationale`` ahead of the verdicts.
+  ``parse_judgement`` accepts exactly that object; anything else (not JSON, another answer ID, a
+  missing or extra field, an empty rationale, an unknown code) is no judgement (None), which the
+  evaluation never counts as an acceptance.
 * ``run_judge`` refuses a judge of the generator's model family (ZB1 p. 8: Claude judges a local
   generator, a local or Codex model judges Claude) and books every judge call in its own ledger
   (``z5-judge-ledger.jsonl``, pot USD 0 by default, so a paid judge is refused before sending).
@@ -37,7 +38,7 @@ import z5_agreement as za
 import z5_packets as zp
 
 CALIBRATION_FORMAT = "tarifhub-z5-judge-calibration/1"
-JUDGEMENT_KEYS = ("answer_id", "statements", "citation_support", "overall")
+JUDGEMENT_KEYS = ("answer_id", "rationale", "statements", "citation_support", "overall")
 JUDGE_SYSTEM = """\
 You rate one answer to a question about changes to the Swiss Analysenliste, as a careful human \
 rater would, using only the material in the user message.
@@ -57,6 +58,8 @@ some claims are, "nein" if none is or nothing is cited.
 - overall: "ja" if the answer is correct and complete enough for a tariff analyst to rely on, \
 "teilweise" if it is usable but has gaps, "nein" if it is wrong, misleading or fills an open \
 point.
+- rationale: before the verdicts, two to four sentences in German that name what the answer \
+states, what the cited passages state and what decided your verdicts.
 - Reply only with the JSON object of the given schema."""
 
 
@@ -128,6 +131,7 @@ def judge_schema(item: Mapping) -> dict:
         "type": "object",
         "properties": {
             "answer_id": {"type": "string", "enum": [item["answer_id"]]},
+            "rationale": {"type": "string"},
             "statements": {
                 "type": "object",
                 "properties": {
@@ -157,6 +161,8 @@ def parse_judgement(raw, item: Mapping) -> dict | None:
         not isinstance(data, dict)
         or set(data) != set(JUDGEMENT_KEYS)
         or data["answer_id"] != item["answer_id"]
+        or not isinstance(data["rationale"], str)
+        or not data["rationale"].strip()
         or not isinstance(data["statements"], dict)
         or set(data["statements"]) != set(statements)
         or any(v not in zp.STATEMENT_CODES for v in data["statements"].values())

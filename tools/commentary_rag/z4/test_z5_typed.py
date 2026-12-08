@@ -134,7 +134,7 @@ def _books(tmp_path: Path, limit: str = "1") -> zb.Books:
 
 
 def _luna(call) -> zt.DecisionsJudge:
-    return zt.DecisionsJudge(call, model=LUNA, input_usd=0.10)
+    return zt.DecisionsJudge(call, model=LUNA, input_usd="0.10")
 
 
 def _run(judge, tmp_path: Path, item=None, **options) -> dict:
@@ -219,7 +219,7 @@ def test_jev_gets_the_state_as_an_object_and_nouls_with_both_criteria(
     tmp_path: Path,
 ) -> None:
     call = SystemOne()
-    judge = zt.SystemOneJudge(call, model=JEV, input_usd=0.042)
+    judge = zt.SystemOneJudge(call, model=JEV, input_usd="0.042")
 
     result = _run(judge, tmp_path)
 

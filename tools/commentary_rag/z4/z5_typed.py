@@ -40,6 +40,7 @@ import sys
 import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -363,7 +364,7 @@ def _request(  # noqa: PLR0913
             reply, failure = _send(judge, state, named, timeout_s, entry)
             usage = reply.usage if reply is not None else None
             priced = judge.cost_micro(usage) if isinstance(usage, Mapping) else None
-            reported = _micro(reply.cost_usd) if reply is not None else None
+            reported = micro_usd(reply.cost_usd) if reply is not None else None
             known = [amount for amount in (reported, priced) if amount is not None]
             cost = max(known) if known else None  # the dearer reading goes into the books
             basis = "usage" if known else "reservation"
@@ -387,7 +388,7 @@ def _request(  # noqa: PLR0913
     record["calls"].append(entry)
     if reply is None:
         return {name: (None, failure) for name in named}
-    if not _pinned(reply.model, judge.model):
+    if not pinned(reply.model, judge.model):
         return {name: (None, "model_mismatch") for name in named}
     out: dict[str, tuple[Mapping | None, str | None]] = {}
     for name in named:
@@ -446,12 +447,12 @@ def _send(
 
 
 class _Priced:
-    """The prices of one judge: USD per million input tokens, with source and date."""
+    """A typed judge's price: USD per million input tokens (output tokens are not charged)."""
 
-    def __init__(self, model: str, family: str, input_usd: float) -> None:
+    def __init__(self, model: str, family: str, input_usd) -> None:
         self.model = model
         self.family = family
-        self._input = input_usd
+        self._input = price(input_usd)
 
     def ceiling_micro(self, payload_bytes: int) -> int:
         """Every byte of the payload as one input token, plus a fixed allowance."""
@@ -468,7 +469,7 @@ class _Priced:
 class DecisionsJudge(_Priced):
     """The OpenAI Decisions API through ``litellm.decisions``."""
 
-    def __init__(self, call: Callable[..., Any], *, model: str, input_usd: float) -> None:
+    def __init__(self, call: Callable[..., Any], *, model: str, input_usd) -> None:
         super().__init__(model, "openai", input_usd)
         self._call = call
 
@@ -512,7 +513,7 @@ class DecisionsJudge(_Priced):
 class SystemOneJudge(_Priced):
     """TypeSafe's Jev through ``litellm.systemone``."""
 
-    def __init__(self, call: Callable[..., Any], *, model: str, input_usd: float) -> None:
+    def __init__(self, call: Callable[..., Any], *, model: str, input_usd) -> None:
         super().__init__(model, "typesafe", input_usd)
         self._call = call
 
@@ -554,7 +555,7 @@ def litellm_version(installed: str) -> tuple[int, ...]:
     return version
 
 
-def _pinned(returned: str, model: str) -> bool:
+def pinned(returned: str, model: str) -> bool:
     """Whether the responding model is the pinned one: its ID, or a dated snapshot of it."""
 
     name = model.split("/", 1)[-1]
@@ -607,7 +608,21 @@ def _probability(value) -> bool:
     )
 
 
-def _micro(dollars) -> int | None:
+def micro_usd(dollars) -> int | None:
+    """LiteLLM's cost of a response (USD, a float) as whole micro-dollars, rounded up."""
+
     if isinstance(dollars, bool) or not isinstance(dollars, (int, float)) or dollars < 0:
         return None
     return math.ceil(round(dollars * 1_000_000, 6))
+
+
+def price(value) -> Fraction:
+    """A recorded price in USD per million tokens (a decimal string, a Decimal or an int; never
+    a float), which is also micro-dollars per token."""
+
+    if isinstance(value, (bool, float)):
+        raise ValueError("give a price as a decimal string, a Decimal or an int")
+    amount = Fraction(str(value))
+    if amount < 0:
+        raise ValueError("a price is not negative")
+    return amount
