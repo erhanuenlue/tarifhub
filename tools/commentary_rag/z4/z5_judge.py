@@ -12,11 +12,11 @@ Z5, "Judge"). No judge model is called here; a live judge needs an adapter and a
   generator, a local or Codex model judges Claude) and books every judge call in its own ledger
   (``z5-judge-ledger.jsonl``, pot USD 0 by default, so a paid judge is refused before sending).
 * Calibration (``calibrate``, protocol in CALIBRATION.md): the prompt and the thresholds are set
-  on dev answers with human consensus; the record freezes the prompt's SHA-256, the judge's
+  on dev answers the human reference rated; the record freezes the prompt's SHA-256, the judge's
   family and model and the thresholds. ``check`` then runs once on the test answers, refuses dev
   answers, a packet of the calibration's question set, another judge or a changed prompt, and
-  applies the frozen rule (kappa against the consensus at least 0.6, false acceptance at most
-  0.2; otherwise only the human ratings count).
+  reports the judge against the thresholds (kappa against the reference at least 0.6, false
+  acceptance at most 0.2).
 """
 
 from __future__ import annotations
@@ -241,7 +241,7 @@ def run_judge(  # noqa: PLR0913
 
 def calibrate(  # noqa: PLR0913
     packet: Mapping,
-    consensus: Mapping[str, str],
+    reference: Mapping[str, str],
     judgements: Mapping,
     *,
     judge: Judge,
@@ -262,15 +262,15 @@ def calibrate(  # noqa: PLR0913
         "dev": {
             "packet_id": packet.get("packet_id"),
             "questions_sha256": packet["questions_sha256"],
-            "n": len(consensus),
-            **_metrics(consensus, judgements),
+            "n": len(reference),
+            **_metrics(reference, judgements),
         },
     }
 
 
 def check(
     packet: Mapping,
-    consensus: Mapping[str, str],
+    reference: Mapping[str, str],
     judgements: Mapping,
     calibration: Mapping,
     *,
@@ -288,13 +288,13 @@ def check(
         raise JudgeRefused("not the judge the calibration froze")
     if calibration["prompt_sha256"] != prompt_sha256():
         raise JudgeRefused("the judge prompt changed after calibration")
-    metrics = _metrics(consensus, judgements)
+    metrics = _metrics(reference, judgements)
     thresholds = calibration["thresholds"]
     return {
         **metrics,
-        "n": len(consensus),
+        "n": len(reference),
         "decision": za.judge_decision(
-            metrics["against_consensus"]["kappa"],
+            metrics["against_reference"]["kappa"],
             metrics["false_acceptance"]["value"],
             kappa_min=thresholds["kappa_min"],
             fa_max=thresholds["false_acceptance_max"],
@@ -310,11 +310,11 @@ def write_calibration(record: Mapping, path: Path) -> Path:
     return Path(path)
 
 
-def _metrics(consensus: Mapping[str, str], judgements: Mapping) -> dict:
-    judged = {aid: (judgements.get(aid) or {}).get("overall") for aid in consensus}
+def _metrics(reference: Mapping[str, str], judgements: Mapping) -> dict:
+    judged = {aid: (judgements.get(aid) or {}).get("overall") for aid in reference}
     return {
-        "against_consensus": za.judge_against_consensus(judged, consensus),
-        "false_acceptance": za.false_acceptance(judged, consensus),
+        "against_reference": za.judge_against_reference(judged, reference),
+        "false_acceptance": za.false_acceptance(judged, reference),
     }
 
 

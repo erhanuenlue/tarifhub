@@ -230,7 +230,7 @@ def test_calibration_on_dev_answers_freezes_prompt_judge_and_thresholds(
     assert record["judge"] == {"family": "claude", "model": "judge-1"}
     assert record["thresholds"] == {"kappa_min": 0.6, "false_acceptance_max": 0.2}
     assert record["dev"]["false_acceptance"]["value"] == 0.0
-    assert record["dev"]["against_consensus"]["kappa"] == pytest.approx(1.0)
+    assert record["dev"]["against_reference"]["kappa"] == pytest.approx(1.0)
     test_packet = {**packet, "tier": "primary", "questions_sha256": "f" * 64}
     checked = zj.check(test_packet, consensus, judgements, record, judge=judge)
     assert checked["decision"]["reliable"] is True

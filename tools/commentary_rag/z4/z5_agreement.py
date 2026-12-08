@@ -1,21 +1,19 @@
-"""Agreement measures of the Z5 human rating and the judge (SPEZIFIKATIONEN Z5, "Metriken"),
-ported from probe P15 with two corrections the specification requires.
+"""Agreement measures of the Z5 rating: every judge against the one human reference, and the
+judges among themselves (ADR-036), ported from probe P15 with two corrections.
 
-* ``cohen_kappa`` and ``raw_agreement`` between two raters (unweighted kappa; undefined, None,
-  when the expected agreement is 1, that is when both use one and the same category only).
-* ``consensus``: the raters' equal judgements, and for every disagreement the documented
-  adjudication (Erhan or a third person). A disagreement without one refuses the consensus
-  (``Unadjudicated``): never an average, never a guess. An adjudication of a judgement the
-  raters agreed on is refused as well.
-* ``judge_against_consensus``: kappa and raw agreement of the judge against the consensus. A
+* ``cohen_kappa`` and ``raw_agreement`` between two label sequences (unweighted kappa; undefined,
+  None, when the expected agreement is 1, that is when both use one and the same category only).
+* ``judge_against_reference``: kappa and raw agreement of a judge against the reference. A
   missing judgement (invalid judge output) is its own category, ``kein_urteil``, so it counts as
   a disagreement and lowers both measures (P15 had no such case).
-* ``false_acceptance``: among the answers the humans rejected (consensus "nein"), the share the
-  judge did not reject; a missing judgement is not an acceptance (P15 counted anything other than
-  "nein" as accepted, so it would have counted one). Undefined (None) when humans rejected none.
-* ``judge_decision``: the rule frozen in the specification: the judge may be reported as an
-  auxiliary measure only when, on the test answers, kappa against the consensus is at least 0.6
-  and false acceptance at most 0.2; an undefined measure fails the rule.
+* ``false_acceptance``: among the answers the reference rejected ("nein"), the share the judge
+  did not reject; a missing judgement is not an acceptance (P15 counted anything other than
+  "nein" as accepted, so it would have counted one). Undefined (None) when none was rejected.
+* ``auroc``: for a judge that returns probabilities, the share of (positive, negative) answer
+  pairs its score puts in the right order, a tie counting half. An answer without a score is
+  left out and counted. Undefined (None) when the reference holds one class only.
+* ``judge_decision``: the thresholds a judge is reported against: kappa against the reference at
+  least 0.6 and false acceptance at most 0.2; an undefined measure does not meet them.
 
 "teilweise" counts as acceptance in ``false_acceptance``, as in P15 (open decision for Erhan).
 Standard library only.
@@ -29,14 +27,6 @@ from collections.abc import Mapping, Sequence
 NO_JUDGEMENT = "kein_urteil"
 KAPPA_MIN = 0.6
 FALSE_ACCEPTANCE_MAX = 0.2
-
-
-class Unadjudicated(ValueError):
-    """Disagreements without a documented adjudication; ``keys`` names them, sorted."""
-
-    def __init__(self, keys: list) -> None:
-        super().__init__(f"{len(keys)} disagreement(s) without adjudication: refused")
-        self.keys = keys
 
 
 def cohen_kappa(a: Sequence, b: Sequence) -> float | None:
@@ -59,30 +49,12 @@ def raw_agreement(a: Sequence, b: Sequence) -> float:
     return sum(x == y for x, y in zip(a, b, strict=True)) / len(a)
 
 
-def consensus(first: Mapping, second: Mapping, adjudication: Mapping) -> dict:
-    """Equal judgements as they are; every disagreement by its documented adjudication."""
-
-    if set(first) != set(second):
-        raise ValueError("the two raters judged different items")
-    disagreements = sorted(k for k in first if first[k] != second[k])
-    stray = sorted(set(adjudication) - set(disagreements))
-    if stray:
-        raise ValueError(f"adjudication of items the raters agreed on: {stray}")
-    missing = [k for k in disagreements if k not in adjudication]
-    if missing:
-        raise Unadjudicated(missing)
-    return {
-        k: (first[k] if first[k] == second[k] else adjudication[k])
-        for k in sorted(first)
-    }
-
-
-def judge_against_consensus(judge: Mapping, agreed: Mapping) -> dict:
-    """Kappa and raw agreement of the judge against the consensus; a missing judgement (None)
+def judge_against_reference(judge: Mapping, agreed: Mapping) -> dict:
+    """Kappa and raw agreement of the judge against the reference; a missing judgement (None)
     is the category ``kein_urteil``."""
 
     if set(judge) != set(agreed):
-        raise ValueError("the judge and the consensus cover different items")
+        raise ValueError("the judge and the reference cover different items")
     keys = sorted(agreed)
     judged = [NO_JUDGEMENT if judge[k] is None else judge[k] for k in keys]
     human = [agreed[k] for k in keys]
@@ -91,6 +63,26 @@ def judge_against_consensus(judge: Mapping, agreed: Mapping) -> dict:
         "raw_agreement": raw_agreement(judged, human),
         "n": len(keys),
         "no_judgement": sum(judge[k] is None for k in keys),
+    }
+
+
+def auroc(scores: Mapping, positive: Mapping) -> dict:
+    """The area under the ROC curve of a judge's scores against a two-class reference: the
+    share of (positive, negative) pairs with the positive scored higher, a tie counting half."""
+
+    if set(scores) != set(positive):
+        raise ValueError("the scores and the reference cover different answers")
+    scored = [k for k in sorted(scores) if scores[k] is not None]
+    high = [scores[k] for k in scored if positive[k]]
+    low = [scores[k] for k in scored if not positive[k]]
+    pairs = len(high) * len(low)
+    ordered = sum((x > y) + 0.5 * (x == y) for x in high for y in low)
+    return {
+        "value": ordered / pairs if pairs else None,
+        "n": len(scored),
+        "positives": len(high),
+        "negatives": len(low),
+        "no_score": len(scores) - len(scored),
     }
 
 
@@ -116,7 +108,7 @@ def judge_decision(
     kappa_min: float = KAPPA_MIN,
     fa_max: float = FALSE_ACCEPTANCE_MAX,
 ) -> dict:
-    """Whether the judge may be reported as an auxiliary measure (frozen rule)."""
+    """Whether the judge meets the thresholds it is reported against."""
 
     reasons = []
     if kappa is None:

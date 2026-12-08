@@ -1,5 +1,8 @@
-"""Blind rating packets for two people, their rating files and the evaluation (SPEZIFIKATIONEN
-Z5, "Paket", "Bewertung", "Vertrag").
+"""The blind packet of Z5, the one human reference and the evaluation of the judges against it
+(ADR-036).
+
+Agents score every answer; one person, the reference, rates a small sample of them. The judges
+are then measured against that reference and against each other.
 
 * ``select_questions``: which questions go into a packet, round-robin over families in an order
   fixed by a seed, so no family fills the packet before every family has one question.
@@ -8,23 +11,28 @@ Z5, "Paket", "Bewertung", "Vertrag").
   question, its editions, required statements and allowed open points, the answer (status,
   claims with their citations, missing evidence) and the text of the passages the answer cites,
   nothing else: no variant, run, call or booking ID, no model, no supplied or searched passages,
-  no extractor records, no cost or latency, no seed. The key (answer ID to question, variant,
-  repetition, run and answer hash, the seed and the generator) stays local: ``write_packet``
-  refuses a packet or key path that git could publish (``z4_questions.require_local``) and a
-  key inside the packet folder.
-* Rating: each person fills the form ``bewertung-<rater>.csv`` (one row per answer and field:
-  every required statement, ``zitate`` for citation support, ``gesamt`` for the overall
-  verdict); ``intake`` turns it into the rating file (rater_id, answer_id, judgements,
-  submitted_at, the packet's and the form's SHA-256) and refuses gaps, duplicates and unknown
-  codes. ``register`` fixes each rating file by its SHA-256 and time before any reconciliation;
-  a file that changes afterwards is refused (``RatingChanged``).
-* ``rater_agreement``: Cohen's kappa and raw agreement per field group. ``evaluate``: the
-  consensus (every disagreement by a documented adjudication, otherwise refused), and against it
-  the judge's kappa, raw agreement and false acceptance with the frozen decision rule.
-  ``unblind``: the consensus counted per variant, through the key, only after all of that.
+  no extractor records, no cost or latency, no seed. It also fixes the reference sample
+  (``select_reference``): 6 to 10 answer IDs chosen by the seed, before anything is judged. The
+  key (answer ID to question, variant, repetition, run and answer hash, the seed and the
+  generator) stays local: ``write_packet`` refuses a packet or key path that git could publish
+  (``z4_questions.require_local``) and a key inside the packet folder.
+* The reference: the person fills the form ``bewertung-<rater>.csv``, one row per sample answer
+  with the overall verdict ``ja`` (correct), ``teilweise`` (partial) or ``nein`` (wrong); the
+  words richtig, falsch, correct, partial and wrong are read as these codes. ``intake`` turns
+  the form into the reference file (rater_id, packet and form SHA-256, one verdict per answer)
+  and refuses gaps, duplicates, other fields and unknown codes. ``register`` fixes the file by
+  its SHA-256 and time before any comparison; a file that changes afterwards is refused
+  (``RatingChanged``).
+* ``evaluate``: per judge, Cohen's kappa, raw agreement and false acceptance against the
+  reference on the sample, and for a judge with probabilities the AUROC of its score; between
+  every two judges, kappa and raw agreement over all answers of the packet. A missing judgement
+  and a typed judge's ``pruefen`` are categories of their own, so they count as disagreement.
+* ``unblind``: the reference's and every judge's verdicts counted per variant, through the key,
+  only after all of that.
 
-Codes: statements ``erfuellt``, ``teilweise``, ``nicht_erfuellt``; citation support and
-overall ``ja``, ``teilweise``, ``nein`` (umlauts, case and spaces in a form are normalised).
+Codes: overall ``ja``, ``teilweise``, ``nein``; the judges' rubric also has the statement codes
+``erfuellt``, ``teilweise``, ``nicht_erfuellt`` (umlauts, case and spaces in a form are
+normalised).
 """
 
 from __future__ import annotations
@@ -46,17 +54,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import z4_questions as zq
 import z5_agreement as za
 
-PACKET_FORMAT = "tarifhub-z5-packet/1"
+PACKET_FORMAT = "tarifhub-z5-packet/2"
 KEY_FORMAT = "tarifhub-z5-key/1"
-RATING_FORMAT = "tarifhub-z5-rating/1"
+RATING_FORMAT = "tarifhub-z5-rating/2"
 REGISTER_FORMAT = "tarifhub-z5-register/1"
-ADJUDICATION_FORMAT = "tarifhub-z5-adjudication/1"
 STATEMENT_CODES = ("erfuellt", "teilweise", "nicht_erfuellt")
 VERDICT_CODES = ("ja", "teilweise", "nein")
 SUPPORT = "zitate"
 OVERALL = "gesamt"
 MIN_ANSWERS = 20
-RATERS = ("R1", "R2")
+REFERENCE_MIN, REFERENCE_MAX = 6, 10  # the human reference rates this many answers
+REFERENCE_DEFAULT = 8
+REFERENCE_RATER = "E1"
+VERDICT_WORDS = {  # what a person may write for the three overall codes
+    "richtig": "ja",
+    "korrekt": "ja",
+    "correct": "ja",
+    "partial": "teilweise",
+    "falsch": "nein",
+    "wrong": "nein",
+}
+NO_JUDGEMENT = za.NO_JUDGEMENT
 FORM_FIELDS = ("answer_id", "feld", "urteil", "bemerkung")
 STATUS_DE = {
     "answered": "beantwortet",
@@ -120,6 +138,20 @@ def select_questions(questions: Sequence[zq.Question], k: int, seed: str) -> lis
     return picked
 
 
+def select_reference(answer_ids: Sequence[str], n: int, seed: str) -> list[str]:
+    """The n answers the human reference rates (6 to 10), chosen by the seed, sorted by ID."""
+
+    if not REFERENCE_MIN <= n <= REFERENCE_MAX:
+        raise ValueError(f"the reference rates {REFERENCE_MIN} to {REFERENCE_MAX} answers")
+    if len(answer_ids) < n:
+        raise ValueError(f"only {len(answer_ids)} answers, a reference of {n} asked")
+
+    def rank(aid: str) -> str:
+        return hashlib.sha256(f"{seed}|reference|{aid}".encode()).hexdigest()
+
+    return sorted(sorted(answer_ids, key=rank)[:n])
+
+
 def build_packet(  # noqa: PLR0913
     frozen: zq.FrozenSet,
     answers: Sequence[Mapping],
@@ -132,8 +164,9 @@ def build_packet(  # noqa: PLR0913
     variants: Sequence[str] = ("A", "B", "C"),
     repetition: int = 1,
     min_answers: int = MIN_ANSWERS,
+    reference_size: int | None = None,
 ) -> tuple[dict, dict]:
-    """The packet for the raters and the key that unmasks it (local only)."""
+    """The packet for the judges and the reference, and the key that unmasks it (local only)."""
 
     questions = {q.question_id: q for q in frozen.questions}
     given = {(a["question_id"], a["variant"], a["repetition"]): a for a in answers}
@@ -193,8 +226,6 @@ def build_packet(  # noqa: PLR0913
                     }
                     for pid in cited
                 ],
-                "fields": [s.statement_id for s in question.statements]
-                + [SUPPORT, OVERALL],
             }
         )
         entries.append(
@@ -226,6 +257,13 @@ def build_packet(  # noqa: PLR0913
             SUPPORT: list(VERDICT_CODES),
             OVERALL: list(VERDICT_CODES),
         },
+        "reference": select_reference(
+            [item["answer_id"] for item in items],
+            min(len(items), REFERENCE_DEFAULT)
+            if reference_size is None
+            else reference_size,
+            seed,
+        ),
         "items": items,
     }
     key = {
@@ -246,9 +284,9 @@ def write_packet(
     key: Mapping,
     folder: Path,
     key_path: Path,
-    raters: Sequence[str] = RATERS,
+    rater: str = REFERENCE_RATER,
 ) -> dict:
-    """Write the packet, its German reading copy and one form per rater; the key elsewhere."""
+    """Write the packet, the German reading copy and the reference's form; the key elsewhere."""
 
     folder, key_path = zq.require_local(folder), zq.require_local(key_path)
     if folder == key_path.parent or folder in key_path.parents:
@@ -260,37 +298,35 @@ def write_packet(
     digest = hashlib.sha256(raw).hexdigest()
     (folder / "paket.json").write_bytes(raw)
     (folder / "paket.md").write_text(markdown(packet, digest), encoding="utf-8")
-    forms = {}
-    for rater in raters:
-        forms[rater] = folder / f"bewertung-{rater}.csv"
-        with forms[rater].open("w", encoding="utf-8-sig", newline="") as handle:
-            writer = csv.writer(handle, delimiter=";")
-            writer.writerow(FORM_FIELDS)
-            for item in packet["items"]:
-                writer.writerows([item["answer_id"], f, "", ""] for f in item["fields"])
+    form = folder / f"bewertung-{rater}.csv"
+    with form.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.writer(handle, delimiter=";")
+        writer.writerow(FORM_FIELDS)
+        writer.writerows([aid, OVERALL, "", ""] for aid in packet["reference"])
     key_path.parent.mkdir(parents=True, exist_ok=True)
     with key_path.open("xb") as handle:  # a key is written once
         handle.write(render({**key, "packet_sha256": digest}))
     return {
         "packet": folder / "paket.json",
         "sha256": digest,
-        "forms": forms,
+        "form": form,
         "key": key_path,
     }
 
 
 def markdown(packet: Mapping, digest: str) -> str:
-    """The packet as the raters read it (German)."""
+    """The reference answers of the packet as the person reads them (German)."""
 
+    sample = [i for i in packet["items"] if i["answer_id"] in packet["reference"]]
     lines = [
         f"# Bewertungspaket {packet['packet_id']}",
         "",
-        f"{len(packet['items'])} Antworten. Paket-Prüfsumme (SHA-256): `{digest}`.",
-        "Anleitung: BEWERTUNGSANLEITUNG.md. Urteile in die eigene Datei "
+        f"{len(sample)} Antworten. Paket-Prüfsumme (SHA-256): `{digest}`.",
+        "Anleitung: BEWERTUNGSANLEITUNG.md. Urteile in die Datei "
         "bewertung-<Kennung>.csv eintragen.",
         "",
     ]
-    for item in packet["items"]:
+    for item in sample:
         answer = item["answer"]
         lines += [
             f"## Antwort {item['answer_id']}",
@@ -302,7 +338,9 @@ def markdown(packet: Mapping, digest: str) -> str:
             "**Pflichtaussagen**",
             "",
         ]
-        lines += [f"- {s['id']}: {s['text']}" for s in item["required_statements"]]
+        lines += [f"- {s['id']}: {s['text']}" for s in item["required_statements"]] or [
+            "- keine (die Unterlagen beantworten die Frage nicht)"
+        ]
         lines += ["", "**Zulässige offene Punkte**", ""]
         lines += [f"- {p}" for p in item["allowed_open_points"]] or ["- keine"]
         lines += [
@@ -328,16 +366,14 @@ def markdown(packet: Mapping, digest: str) -> str:
         if not item["cited_sources"]:
             lines += ["- keine", ""]
         lines += [
-            f"**Zu bewerten:** {', '.join(item['fields'][:-2])} (erfuellt / teilweise / "
-            "nicht_erfuellt); zitate (ja / teilweise / nein); gesamt (ja / teilweise / "
-            "nein)",
+            "**Zu bewerten:** gesamt: ja (richtig) / teilweise / nein (falsch)",
             "",
         ]
     return "\n".join(lines)
 
 
 def intake(form: Path, packet_path: Path, *, rater_id: str, submitted_at: str) -> dict:
-    """A filled form as a rating file; refuses gaps, duplicates, unknown rows and codes."""
+    """The filled form as the reference file; refuses gaps, duplicates, other rows and codes."""
 
     packet, digest = _packet(packet_path)
     raw = Path(form).read_bytes()
@@ -356,8 +392,8 @@ def intake(form: Path, packet_path: Path, *, rater_id: str, submitted_at: str) -
     problems: list[str] = []
     if not rows or not {"answer_id", "feld", "urteil"} <= set(rows[0]):
         raise RatingInvalid(["the form needs the columns answer_id, feld and urteil"])
-    expected = {(i["answer_id"], f) for i in packet["items"] for f in i["fields"]}
-    found: dict[tuple[str, str], tuple[str, str]] = {}
+    expected = set(packet["reference"])
+    found: dict[str, tuple[str, str]] = {}
     for n, row in enumerate(rows, start=2):
         if None in row:
             problems.append(
@@ -365,48 +401,36 @@ def intake(form: Path, packet_path: Path, *, rater_id: str, submitted_at: str) -
                 "bemerkung? put the remark in quotes)"
             )
             continue
-        ident = ((row.get("answer_id") or "").strip(), (row.get("feld") or "").strip())
-        if ident not in expected:
-            problems.append(
-                f"line {n}: {ident[0]} {ident[1]} is not a field of this packet"
-            )
+        aid, field = (row.get("answer_id") or "").strip(), (row.get("feld") or "").strip()
+        if aid not in expected or field != OVERALL:
+            problems.append(f"line {n}: {aid} {field} is not a row of this form")
             continue
-        if ident in found:
-            problems.append(f"line {n}: {ident[0]} {ident[1]} is rated twice")
+        if aid in found:
+            problems.append(f"line {n}: {aid} is rated twice")
             continue
         verdict = _code(row.get("urteil") or "")
-        codes = VERDICT_CODES if ident[1] in (SUPPORT, OVERALL) else STATEMENT_CODES
+        verdict = VERDICT_WORDS.get(verdict, verdict)
         if not verdict:
-            problems.append(f"line {n}: {ident[0]} {ident[1]} is empty")
-        elif verdict not in codes:
+            problems.append(f"line {n}: {aid} is empty")
+        elif verdict not in VERDICT_CODES:
             problems.append(
-                f"line {n}: {ident[0]} {ident[1]}: use one of {', '.join(codes)}"
+                f"line {n}: {aid}: use one of {', '.join(VERDICT_CODES)} "
+                "(or richtig, falsch)"
             )
-        found[ident] = (verdict, (row.get("bemerkung") or "").strip())
-    problems += [f"{a} {f} is missing" for a, f in sorted(expected - set(found))]
+        found[aid] = (verdict, (row.get("bemerkung") or "").strip())
+    problems += [f"{aid} is missing" for aid in sorted(expected - set(found))]
     if problems:
         raise RatingInvalid(problems)
-    ratings = []
-    for item in packet["items"]:
-        aid = item["answer_id"]
-        statements = {f: found[(aid, f)][0] for f in item["fields"][:-2]}
-        notes = {f: found[(aid, f)][1] for f in item["fields"] if found[(aid, f)][1]}
-        ratings.append(
-            {
-                "answer_id": aid,
-                "statements": statements,
-                "citation_support": found[(aid, SUPPORT)][0],
-                "overall": found[(aid, OVERALL)][0],
-                "notes": notes,
-            }
-        )
     return {
         "format": RATING_FORMAT,
         "packet_sha256": digest,
         "rater_id": rater_id,
         "submitted_at": submitted_at,
         "form_sha256": hashlib.sha256(raw).hexdigest(),
-        "ratings": ratings,
+        "ratings": [
+            {"answer_id": aid, "overall": found[aid][0], "note": found[aid][1]}
+            for aid in packet["reference"]
+        ],
     }
 
 
@@ -421,34 +445,24 @@ def write_rating(rating: Mapping, path: Path) -> Path:
 
 
 def load_rating(path: Path, packet: Mapping, digest: str) -> dict:
-    """A rating file, checked against the packet: every answer and field once, valid codes."""
+    """The reference file, checked against the packet: every sample answer once, valid codes."""
 
     rating = json.loads(Path(path).read_text(encoding="utf-8"))
     problems = []
     if rating.get("format") != RATING_FORMAT or rating.get("packet_sha256") != digest:
-        raise RatingInvalid(["not a rating file of this packet"])
+        raise RatingInvalid(["not a reference file of this packet"])
     if not zq._id(rating.get("rater_id")):
         problems.append("rater_id must be a plain name")
-    items = {i["answer_id"]: i for i in packet["items"]}
-    seen = set()
+    expected, seen = set(packet["reference"]), set()
     for entry in rating.get("ratings", []):
         aid = entry.get("answer_id")
-        if aid not in items or aid in seen:
+        if aid not in expected or aid in seen:
             problems.append(f"{aid}: unknown or repeated answer")
             continue
         seen.add(aid)
-        wanted = items[aid]["fields"][:-2]
-        statements = entry.get("statements", {})
-        if (
-            set(statements) != set(wanted)
-            or any(v not in STATEMENT_CODES for v in statements.values())
-            or entry.get("citation_support") not in VERDICT_CODES
-            or entry.get("overall") not in VERDICT_CODES
-        ):
-            problems.append(
-                f"{aid}: every statement, zitate and gesamt need a valid code"
-            )
-    problems += [f"{aid} is missing" for aid in sorted(set(items) - seen)]
+        if entry.get("overall") not in VERDICT_CODES:
+            problems.append(f"{aid}: the overall verdict needs a valid code")
+    problems += [f"{aid} is missing" for aid in sorted(expected - seen)]
     if problems:
         raise RatingInvalid(problems)
     return rating
@@ -457,7 +471,7 @@ def load_rating(path: Path, packet: Mapping, digest: str) -> dict:
 def register(
     rating_path: Path, register_path: Path, packet_path: Path, *, now: str
 ) -> dict:
-    """Fix a rating file by its SHA-256 and time; a rater's file is registered once."""
+    """Fix the reference file by its SHA-256 and time; a person's file is registered once."""
 
     packet, digest = _packet(packet_path)
     rating = load_rating(rating_path, packet, digest)
@@ -485,83 +499,79 @@ def register(
     return entry
 
 
-def rater_agreement(packet_path: Path, rating_paths: Sequence[Path]) -> dict:
-    """Kappa, raw agreement and disagreements per field group between the two raters."""
-
-    packet, digest = _packet(packet_path)
-    first, second = (_labels(load_rating(p, packet, digest)) for p in rating_paths)
-    result = {}
-    for group in ("statements", SUPPORT, OVERALL):
-        keys = sorted(k for k in first if _group(k[1]) == group)
-        a, b = [first[k] for k in keys], [second[k] for k in keys]
-        result[group] = {
-            "n": len(keys),
-            "kappa": za.cohen_kappa(a, b),
-            "raw_agreement": za.raw_agreement(a, b),
-            "disagreements": sum(x != y for x, y in zip(a, b, strict=True)),
-        }
-    return result
-
-
 def evaluate(
     packet_path: Path,
-    rating_paths: Sequence[Path],
+    reference_path: Path,
     register_path: Path,
     *,
-    adjudication_path: Path | None = None,
-    judgements: Mapping[str, Mapping | None] | None = None,
+    judges: Mapping[str, Mapping[str, str | None]],
+    scores: Mapping[str, Mapping[str, float | None]] | None = None,
 ) -> dict:
-    """Rater agreement, the consensus (refused without adjudication of every disagreement) and,
-    given the judge's judgements (None = no judgement), the judge against the consensus."""
+    """Every judge against the registered human reference, and the judges among themselves.
+
+    ``judges`` gives each judge's overall verdict for every answer of the packet (None: no
+    judgement); ``scores`` a probability score per answer for the judges that have one.
+    """
 
     packet, digest = _packet(packet_path)
+    rating = load_rating(reference_path, packet, digest)
     registered = {
         e["rater_id"]: e
         for e in read_jsonl(register_path)
         if e["packet_sha256"] == digest
     }
-    ratings = []
-    for path in rating_paths:
-        rating = load_rating(path, packet, digest)
-        entry = registered.get(rating["rater_id"])
-        if entry is None or entry["sha256"] != sha256_file(path):
-            raise RatingChanged(
-                f"{Path(path).name} is not the file registered for {rating['rater_id']}"
-            )
-        ratings.append(rating)
-    if len(ratings) != 2 or ratings[0]["rater_id"] == ratings[1]["rater_id"]:
-        raise ValueError("the evaluation needs the files of two different raters")
-    adjudication = _adjudication(adjudication_path, digest) if adjudication_path else {}
-    first, second = _labels(ratings[0]), _labels(ratings[1])
-    agreed = za.consensus(first, second, adjudication)
+    entry = registered.get(rating["rater_id"])
+    if entry is None or entry["sha256"] != sha256_file(reference_path):
+        raise RatingChanged(
+            f"{Path(reference_path).name} is not the file registered for "
+            f"{rating['rater_id']}"
+        )
+    answers = [item["answer_id"] for item in packet["items"]]
+    reference = {e["answer_id"]: e["overall"] for e in rating["ratings"]}
+    sample = sorted(reference)
     result = {
         "packet_sha256": digest,
-        "raters": [r["rater_id"] for r in ratings],
-        "agreement": rater_agreement(packet_path, rating_paths),
-        "consensus": {
-            group: {
-                k[0] if group != "statements" else f"{k[0]}/{k[1]}": v
-                for k, v in agreed.items()
-                if _group(k[1]) == group
-            }
-            for group in ("statements", SUPPORT, OVERALL)
-        },
+        "reference": {"rater": rating["rater_id"], "n": len(sample), "labels": reference},
+        "judges": {},
+        "inter_judge": [],
+        "verdicts": {},
     }
-    if judgements is not None:
-        overall = result["consensus"][OVERALL]
-        judged = {aid: (judgements.get(aid) or {}).get("overall") for aid in overall}
-        versus = za.judge_against_consensus(judged, overall)
-        accepted = za.false_acceptance(judged, overall)
-        result["judge"] = {
-            "against_consensus": versus,
+    for name in sorted(judges):
+        if set(judges[name]) != set(answers):
+            raise ValueError(f"{name} must give a verdict or none for every answer")
+        on_sample = {aid: judges[name][aid] for aid in sample}
+        versus = za.judge_against_reference(on_sample, reference)
+        accepted = za.false_acceptance(on_sample, reference)
+        given = (scores or {}).get(name)
+        result["judges"][name] = {
+            "against_reference": versus,
             "false_acceptance": accepted,
-            "decision": za.judge_decision(versus["kappa"], accepted["value"]),
+            "thresholds": za.judge_decision(versus["kappa"], accepted["value"]),
+            "auroc": None if given is None else _auroc(given, reference),
         }
+        result["verdicts"][name] = {
+            aid: NO_JUDGEMENT if judges[name][aid] is None else judges[name][aid]
+            for aid in answers
+        }
+    names = sorted(judges)
+    for n, first in enumerate(names):
+        for second in names[n + 1 :]:
+            a = [result["verdicts"][first][aid] for aid in answers]
+            b = [result["verdicts"][second][aid] for aid in answers]
+            result["inter_judge"].append(
+                {
+                    "judges": [first, second],
+                    "n": len(answers),
+                    "kappa": za.cohen_kappa(a, b),
+                    "raw_agreement": za.raw_agreement(a, b),
+                }
+            )
     return result
 
 
 def unblind(evaluation: Mapping, key_path: Path) -> dict:
-    """The consensus counted per variant, through the local key (after the evaluation)."""
+    """The reference's and every judge's verdicts counted per variant, through the local key
+    (after the evaluation)."""
 
     key = json.loads(Path(key_path).read_text(encoding="utf-8"))
     if (
@@ -570,16 +580,36 @@ def unblind(evaluation: Mapping, key_path: Path) -> dict:
     ):
         raise ValueError("not the key of this packet")
     variant = {e["answer_id"]: e["variant"] for e in key["items"]}
-    counts: dict[str, dict] = {}
-    for group, codes in (
-        ("statements", STATEMENT_CODES),
-        (SUPPORT, VERDICT_CODES),
-        (OVERALL, VERDICT_CODES),
-    ):
-        for name, label in evaluation["consensus"][group].items():
-            by = counts.setdefault(variant[name.split("/")[0]], {})
-            by.setdefault(group, dict.fromkeys(codes, 0))[label] += 1
-    return dict(sorted(counts.items()))
+    counts: dict[str, dict] = {
+        name: {
+            "reference": dict.fromkeys(VERDICT_CODES, 0),
+            "judges": {
+                judge: dict.fromkeys((*VERDICT_CODES, "pruefen", NO_JUDGEMENT), 0)
+                for judge in evaluation["verdicts"]
+            },
+        }
+        for name in sorted(set(variant.values()))
+    }
+    for aid, label in evaluation["reference"]["labels"].items():
+        counts[variant[aid]]["reference"][label] += 1
+    for judge, verdicts in evaluation["verdicts"].items():
+        for aid, label in verdicts.items():
+            counts[variant[aid]]["judges"][judge][label] += 1
+    return counts
+
+
+def _auroc(scores: Mapping, reference: Mapping[str, str]) -> dict:
+    """The score's ranking of the sample: correct against the rest, and usable against wrong."""
+
+    on_sample = {aid: scores.get(aid) for aid in reference}
+    return {
+        "correct_vs_rest": za.auroc(
+            on_sample, {aid: label == "ja" for aid, label in reference.items()}
+        ),
+        "usable_vs_wrong": za.auroc(
+            on_sample, {aid: label != "nein" for aid, label in reference.items()}
+        ),
+    }
 
 
 def _packet(path: Path) -> tuple[dict, str]:
@@ -590,42 +620,6 @@ def _packet(path: Path) -> tuple[dict, str]:
     return packet, hashlib.sha256(raw).hexdigest()
 
 
-def _labels(rating: Mapping) -> dict[tuple[str, str], str]:
-    labels = {}
-    for entry in rating["ratings"]:
-        aid = entry["answer_id"]
-        labels.update({(aid, sid): v for sid, v in entry["statements"].items()})
-        labels[(aid, SUPPORT)] = entry["citation_support"]
-        labels[(aid, OVERALL)] = entry["overall"]
-    return labels
-
-
-def _group(field: str) -> str:
-    return field if field in (SUPPORT, OVERALL) else "statements"
-
-
-def _adjudication(path: Path, digest: str) -> dict[tuple[str, str], str]:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if data.get("format") != ADJUDICATION_FORMAT or data.get("packet_sha256") != digest:
-        raise ValueError("not an adjudication of this packet")
-    if not zq._id(data.get("adjudicator")) or not data.get("decided_at"):
-        raise ValueError("an adjudication names its adjudicator and date")
-    decisions = {}
-    for d in data.get("decisions", []):
-        ident = (d.get("answer_id"), d.get("feld"))
-        codes = VERDICT_CODES if ident[1] in (SUPPORT, OVERALL) else STATEMENT_CODES
-        if (
-            ident in decisions
-            or d.get("urteil") not in codes
-            or not d.get("begruendung")
-        ):
-            raise ValueError(
-                f"adjudication {ident}: once, with a valid code and a reason"
-            )
-        decisions[ident] = d["urteil"]
-    return decisions
-
-
 def _code(text: str) -> str:
     folded = text.strip().casefold()
     for umlaut, plain in (("ü", "ue"), ("ä", "ae"), ("ö", "oe")):
@@ -634,25 +628,25 @@ def _code(text: str) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """``intake`` a filled form into a rating file, or ``register`` a rating file by its hash.
+    """``intake`` the filled form into the reference file, or ``register`` that file by its hash.
 
     Exit 2 when a form or file is refused, 3 when a registered file changed.
     """
 
     parser = argparse.ArgumentParser(
-        description="Z5 rating files: intake and registration."
+        description="Z5 human reference: intake and registration."
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    take = sub.add_parser("intake", help="turn a filled form into a rating file")
+    take = sub.add_parser("intake", help="turn the filled form into the reference file")
     take.add_argument("form", type=Path)
     take.add_argument("--packet", type=Path, required=True)
     take.add_argument("--rater", required=True)
     take.add_argument(
-        "--out", type=Path, required=True, help="the rating file, written once"
+        "--out", type=Path, required=True, help="the reference file, written once"
     )
     take.add_argument("--submitted-at", default=None, help="default: now (UTC)")
     fix = sub.add_parser(
-        "register", help="fix a rating file by its SHA-256 before any reconciliation"
+        "register", help="fix the reference file by its SHA-256 before any comparison"
     )
     fix.add_argument("rating", type=Path)
     fix.add_argument("--packet", type=Path, required=True)

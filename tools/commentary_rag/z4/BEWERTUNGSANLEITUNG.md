@@ -1,32 +1,30 @@
-# Bewertungsanleitung für die Bewertung der Antworten (Z5)
+# Bewertungsanleitung für die Referenzbewertung (Z5)
 
-Diese Anleitung ist für die Personen, die die Antworten bewerten. Sie brauchen kein technisches
-Wissen. Lesen Sie sie einmal ganz, bevor Sie beginnen.
+Diese Anleitung ist für die Person, die die Referenzbewertung abgibt. Sie brauchen kein
+technisches Wissen. Lesen Sie sie einmal ganz, bevor Sie beginnen.
 
 ## Worum es geht
 
 TarifHub beantwortet Fragen zu Änderungen der Analysenliste (AL). Die Antworten stützen sich auf
-die Kommentare des BAG. Wir vergleichen drei Varianten des Systems. Sie bewerten die Antworten,
-ohne zu wissen, welche Variante sie geschrieben hat. Eine zweite Person bewertet dieselben
-Antworten unabhängig von Ihnen. Erst wenn beide fertig sind, vergleichen wir die Bewertungen.
+die Kommentare des BAG. Wir vergleichen drei Varianten des Systems. Alle Antworten werden von
+Modellen bewertet (den «Judges»). Sie bewerten eine kleine Stichprobe von 6 bis 10 Antworten
+selbst. Ihre Urteile sind die Referenz: An ihnen messen wir, wie gut die Judges urteilen. Sie
+bewerten, ohne zu wissen, welche Variante eine Antwort geschrieben hat und wie die Judges
+geurteilt haben.
 
 ## Was Sie erhalten
 
-- `paket.md`: die Antworten zum Lesen, nummeriert (Antwort X01, X02, ...).
-- `bewertung-R1.csv` oder `bewertung-R2.csv`: Ihr persönliches Bewertungsformular.
+- `paket.md`: die Antworten der Stichprobe zum Lesen, nummeriert (zum Beispiel Antwort X03, X07).
+- `bewertung-E1.csv`: Ihr Bewertungsformular, eine Zeile pro Antwort.
 - Diese Anleitung.
 
-Sie erhalten nicht: welche Variante eine Antwort geschrieben hat, und nicht die Bewertung der
-anderen Person.
+Sie erhalten nicht: welche Variante eine Antwort geschrieben hat, und nicht die Urteile der
+Judges.
 
 ## Zeitbedarf
 
-- **Bewertung:** etwa 1.5 bis 2 Stunden für 20 Antworten, also rund 5 Minuten pro Antwort. Sie
-  können Pausen machen; speichern Sie das Formular zwischendurch.
-- **Kalibrierung**, falls mit Ihnen vereinbart: etwa 0.5 Stunden, vorher, mit einigen
-  Übungsantworten aus der Entwicklung. Diese zählen nicht zum Ergebnis.
-- **Abgleich** danach: etwa 0.5 Stunden, nur für Antworten, bei denen die beiden Bewertungen
-  voneinander abweichen.
+Rund 5 Minuten pro Antwort, also 30 bis 50 Minuten für die ganze Stichprobe. Sie können Pausen
+machen; speichern Sie das Formular zwischendurch.
 
 ## So gehen Sie bei jeder Antwort vor
 
@@ -37,34 +35,22 @@ anderen Person.
    Belege, die sie selbst nennt.
 4. Lesen Sie die **zitierten Quellen**. Bewerten Sie nur mit dem, was dort und in den
    Pflichtaussagen steht. Ihr Fachwissen hilft beim Verstehen, ersetzt aber keine Quelle.
-5. Tragen Sie Ihre Urteile ins Formular ein.
+5. Tragen Sie Ihr Urteil ins Formular ein.
 
-## Die drei Urteile
+## Das Urteil
 
-### Pflichtaussagen (Zeilen S1, S2, ...)
+Sie geben pro Antwort ein Gesamturteil ab (Zeile `gesamt`):
 
-- **erfuellt**: Die Antwort macht die Aussage richtig. Positionsnummern, Werte und Daten stimmen
-  genau. Andere Worte sind in Ordnung.
-- **teilweise**: Die Antwort macht die Aussage unvollständig oder mit einer kleinen
-  Ungenauigkeit, zum Beispiel mit dem richtigen Wert, aber ohne das verlangte Datum.
-- **nicht_erfuellt**: Die Aussage fehlt, oder die Antwort sagt etwas anderes, zum Beispiel einen
-  falschen Wert.
-
-### Zitatstützung (Zeile `zitate`)
-
-Prüfen Sie jede Aussage der Antwort mit den Quellen, die sie zitiert.
-
-- **ja**: Jede Aussage steht in den zitierten Quellen.
-- **teilweise**: Einige Aussagen stehen dort, andere nicht oder haben kein Zitat.
-- **nein**: Keine Aussage steht in den zitierten Quellen, oder die Antwort zitiert nichts.
-
-### Gesamturteil (Zeile `gesamt`)
-
-- **ja**: Die Antwort ist richtig und so vollständig, dass sich eine Tarifanalystin oder ein
-  Tarifanalyst darauf verlassen kann.
-- **teilweise**: Die Antwort ist brauchbar, hat aber Lücken.
-- **nein**: Die Antwort ist falsch oder irreführend, oder sie füllt einen zulässigen offenen
-  Punkt mit einer Behauptung.
+- **ja** (richtig): Die Antwort macht jede Pflichtaussage richtig, mit den genauen
+  Positionsnummern, Werten und Daten, und die zitierten Quellen tragen ihre Aussagen. Eine
+  Tarifanalystin oder ein Tarifanalyst kann sich darauf verlassen. Andere Worte als in der
+  Pflichtaussage sind in Ordnung.
+- **teilweise**: Die Antwort ist brauchbar, hat aber Lücken: Eine Pflichtaussage fehlt oder ist
+  ungenau (zum Beispiel der richtige Wert, aber ohne das verlangte Datum), oder eine Aussage
+  steht nicht in der Quelle, die sie zitiert.
+- **nein** (falsch): Die Antwort ist falsch oder irreführend, zum Beispiel mit einem falschen
+  Wert oder mit Angaben aus einer anderen Ausgabe als der gefragten, oder sie füllt einen
+  zulässigen offenen Punkt mit einer Behauptung.
 
 ### Zulässige offene Punkte
 
@@ -72,43 +58,49 @@ Manches steht nicht in den Quellen, zum Beispiel der Grund einer Änderung. Eine
 offen lässt (etwa: «der Grund ist nicht dokumentiert»), ist darin richtig. Füllt eine Antwort
 einen offenen Punkt mit einer Behauptung, ist das Gesamturteil **nein**.
 
+### Fragen ohne Pflichtaussagen
+
+Steht bei einer Frage «Pflichtaussagen: keine», dann beantworten die Unterlagen die Frage nicht.
+Richtig (**ja**) ist dann eine Antwort, die das sagt und nichts behauptet. Eine Antwort, die
+trotzdem eine Auskunft gibt, ist falsch (**nein**).
+
 ## Das Formular ausfüllen
 
-- Öffnen Sie Ihre Datei `bewertung-R1.csv` oder `bewertung-R2.csv` in Excel, Numbers oder einem
-  Texteditor. Sie hat vier Spalten: `answer_id`, `feld`, `urteil`, `bemerkung`.
+- Öffnen Sie die Datei `bewertung-E1.csv` in Excel, Numbers oder einem Texteditor. Sie hat vier
+  Spalten: `answer_id`, `feld`, `urteil`, `bemerkung`.
 - Füllen Sie nur die Spalte `urteil` aus, bei Bedarf auch `bemerkung`. Ändern Sie `answer_id` und
   `feld` nicht. Löschen Sie keine Zeile und fügen Sie keine hinzu.
-- Erlaubte Werte: in den Zeilen S1, S2, ... `erfuellt`, `teilweise` oder `nicht_erfuellt`; in den
-  Zeilen `zitate` und `gesamt` `ja`, `teilweise` oder `nein`. Gross- und Kleinschreibung sind
-  egal, «erfüllt» mit Umlaut und «nicht erfüllt» mit Leerschlag werden erkannt.
+- Erlaubte Werte: `ja`, `teilweise` oder `nein`. Die Wörter `richtig` und `falsch` werden als
+  `ja` und `nein` gelesen. Gross- und Kleinschreibung sind egal.
 - Schreiben Sie in eine Bemerkung keinen Strichpunkt (;), oder setzen Sie die Bemerkung in
   Anführungszeichen. Excel macht das beim Speichern selbst.
 - Speichern Sie als CSV (Trennzeichen Strichpunkt, UTF-8).
-- Senden Sie die Datei an Erhan. Danach ändern Sie sie nicht mehr: Ihre Datei wird mit einer
-  Prüfsumme (SHA-256) und dem Zeitpunkt festgehalten, bevor die Bewertungen verglichen werden.
-  Ist ein Wert ungültig oder fehlt eine Zeile, erhalten Sie die Datei mit der genauen Stelle
-  zurück.
+- Danach ändern Sie die Datei nicht mehr: Sie wird mit einer Prüfsumme (SHA-256) und dem
+  Zeitpunkt festgehalten, bevor sie mit den Urteilen der Judges verglichen wird. Ist ein Wert
+  ungültig oder fehlt eine Zeile, nennt die Annahme die genaue Stelle.
 
 ## Was Sie nicht tun
 
-- Sprechen Sie mit der anderen Person nicht über die Antworten, bevor beide Dateien abgegeben
-  sind.
+- Sehen Sie die Urteile der Judges nicht an, bevor Ihre Datei festgehalten ist.
 - Verwenden Sie für die Bewertung keine KI-Werkzeuge. Eine Vorbewertung durch ein Modell, die Sie
   nur bestätigen, gilt nicht als Ihre Bewertung.
 - Versuchen Sie nicht herauszufinden, welche Variante eine Antwort geschrieben hat.
 - Geben Sie Paket, Quellen und Formular nicht weiter.
 
-## Wenn die Bewertungen abweichen
+## Was danach geschieht
 
-Weichen die beiden Bewertungen bei einer Antwort ab, entscheidet ein dokumentierter Schiedsspruch
-mit Begründung, von Erhan oder einer dritten Person. Es wird nie ein Mittelwert gebildet. Im
-Abgleich erklären Sie kurz, wie Sie zu Ihrem Urteil gekommen sind.
+Ihre Urteile werden mit denen jedes Judges verglichen: wie oft sie übereinstimmen (Cohens Kappa),
+wie oft ein Judge eine Antwort gelten lässt, die Sie als falsch beurteilt haben, und wie gut ein
+Judge mit Wahrscheinlichkeiten die richtigen Antworten vor die anderen reiht (AUROC). Erst danach
+wird aufgedeckt, welche Variante welche Antwort geschrieben hat. Es wird nie ein Urteil
+nachträglich angepasst.
 
 ## Ausgefülltes Beispiel (erfundene Daten)
 
 Die Positionen 9999.01 und 9999.02 und die Ausgaben 2031 sind erfunden. Die Dateien liegen in
-`beispiel/`: `paket.json` (das Beispielpaket), `bewertung-R2.csv` (das ausgefüllte Formular)
-und `bewertung-R2.json` (die daraus erzeugte Bewertungsdatei).
+`beispiel/`: `paket.json` (das Beispielpaket), `bewertung-E1.csv` (das ausgefüllte Formular)
+und `bewertung-E1.json` (die daraus erzeugte Referenzdatei). Das Beispiel hat nur zwei
+Antworten; eine echte Stichprobe hat 6 bis 10.
 
 ### Antwort X01
 
@@ -154,15 +146,9 @@ Beispielanalyse), und warum?
 
 | answer_id | feld | urteil | bemerkung |
 |---|---|---|---|
-| X01 | S1 | erfuellt | Werte und Position stimmen mit B1 überein. |
-| X01 | S2 | nicht_erfuellt | Das Datum fehlt. Die Antwort sagt, es stehe nicht in den Passagen. |
-| X01 | zitate | teilweise | Aussage 2 (Reagenzienkosten) steht nicht in B1. |
-| X01 | gesamt | nein | Füllt den offenen Punkt (Grund) mit einer Behauptung. |
-| X02 | S1 | erfuellt | |
-| X02 | zitate | ja | |
-| X02 | gesamt | ja | |
+| X01 | gesamt | falsch | Füllt den offenen Punkt (Grund) mit einer Behauptung. |
+| X02 | gesamt | richtig | |
 
-Warum X01 insgesamt **nein** ist, obwohl S1 erfüllt ist: Die Antwort nennt einen Grund, den keine
-Quelle hergibt. Damit füllt sie den zulässigen offenen Punkt mit einer Behauptung. Dass sie das
-fehlende Datum offen nennt, ist dagegen korrekt, ändert aber nichts daran, dass S2 nicht erfüllt
-ist.
+Warum X01 **falsch** ist, obwohl die erste Pflichtaussage stimmt: Die Antwort nennt einen Grund,
+den keine Quelle hergibt. Damit füllt sie den zulässigen offenen Punkt mit einer Behauptung. Dass
+sie das fehlende Datum offen nennt, ist dagegen korrekt, ändert aber nichts daran.

@@ -1,0 +1,19 @@
+{
+ "format": "tarifhub-z5-rating/2",
+ "packet_sha256": "e5a9f8643756ac074ca8fc17a4886644b404b65ea0e8433dfb31e36c361dc400",
+ "rater_id": "E1",
+ "submitted_at": "2026-12-08T12:00:00Z",
+ "form_sha256": "4258e71157aaa20c65368703d574150922b85ed6f2b8cfa97360f62aa64b028a",
+ "ratings": [
+  {
+   "answer_id": "X01",
+   "overall": "nein",
+   "note": "Füllt den offenen Punkt (Grund) mit einer Behauptung."
+  },
+  {
+   "answer_id": "X02",
+   "overall": "ja",
+   "note": ""
+  }
+ ]
+}
