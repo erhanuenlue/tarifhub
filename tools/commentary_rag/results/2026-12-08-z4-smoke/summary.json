@@ -1,0 +1,119 @@
+{
+ "format": "tarifhub-z4-run/1",
+ "run_id": "z4-20261208T115051Z-c0c629",
+ "created_at": "2026-12-08T11:50:51+00:00",
+ "set": {
+  "set_id": "z4-devset",
+  "tier": "dev",
+  "questions_sha256": "b3e8a0fa513fc1e3039b6e811d7033b015d293c46ff2df8434344c13a6d272b8"
+ },
+ "generator": {
+  "family": "claude",
+  "model": "claude-opus-5-5"
+ },
+ "matrix": {
+  "cells": 12,
+  "outcomes": {
+   "answer": 12
+  },
+  "stopped": null
+ },
+ "packet": {
+  "sha256": "c7ebb43bc393d36ba69f862ab3c040c6864deac5b0ad46ad7e4a5ce25a76045e",
+  "answers": 12,
+  "questions": [
+   "D1",
+   "D2",
+   "D3",
+   "D4"
+  ],
+  "left_out": [],
+  "reference": [
+   "X01",
+   "X02",
+   "X03",
+   "X04",
+   "X07",
+   "X08",
+   "X09",
+   "X10"
+  ]
+ },
+ "judges": {
+  "luna": {
+   "kind": "typed",
+   "family": "openai",
+   "model": "openai/gpt-6-luna",
+   "calls": 70,
+   "cost_micro_usd": 2230,
+   "no_judgement": 0,
+   "stopped": null
+  },
+  "jev": {
+   "kind": "typed",
+   "family": "typesafe",
+   "model": "typesafe/jev-1.14.0",
+   "calls": 70,
+   "cost_micro_usd": 1440,
+   "no_judgement": 0,
+   "stopped": null
+  },
+  "sol": {
+   "kind": "reasoning",
+   "family": "openai",
+   "model": "openai/gpt-6.2-sol",
+   "calls": 12,
+   "cost_micro_usd": 36188,
+   "no_judgement": 0,
+   "stopped": null
+  },
+  "neon": {
+   "kind": "reasoning",
+   "family": "google",
+   "model": "gemini/gemini-4-neon",
+   "calls": 12,
+   "cost_micro_usd": 212634,
+   "no_judgement": 0,
+   "stopped": null
+  }
+ },
+ "stability": {
+  "answers": [
+   "X01",
+   "X02"
+  ],
+  "judges": {
+   "luna": {
+    "calls": 18,
+    "cost_micro_usd": 580
+   },
+   "jev": {
+    "calls": 18,
+    "cost_micro_usd": 374
+   },
+   "sol": {
+    "calls": 2,
+    "cost_micro_usd": 6504
+   },
+   "neon": {
+    "calls": 2,
+    "cost_micro_usd": 34743
+   }
+  }
+ },
+ "cost": {
+  "generator_micro_usd": 192560,
+  "judges_micro_usd": 294693,
+  "total_micro_usd": 487253,
+  "pots_micro_usd": {
+   "generator": 1200000,
+   "judges": 750000
+  },
+  "litellm_cross_check": {
+   "calls": 204,
+   "price_table_micro_usd": 294693,
+   "litellm_micro_usd": 294693,
+   "calls_without_litellm_cost": 0
+  }
+ }
+}

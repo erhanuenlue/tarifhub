@@ -6,9 +6,9 @@ specified in the feasibility specification of 2026-12-02 (`SPEZIFIKATIONEN.md`, 
 decided in [ADR-036](../../../docs/adr/036-evaluation-data-and-judges.md). One command
 (`z4_run.py`) answers frozen questions under the variants A, B and C with Claude Opus 5.5, lets
 the judges score every answer and shows cost and traces. Everything here is tested offline with
-synthetic data and stand-ins for every model. **No live run has taken place yet: no model was
-called and no money was spent.** The first live run is a smoke run on the synthetic development
-set, after Erhan's budget decision.
+synthetic data and stand-ins for every model. **One live run has taken place: the smoke run of
+2026-12-08 on the synthetic development set (USD 0.49, below).** No question on real commentary
+material has been answered or judged, and the protected set has not been run.
 
 ## Files
 
@@ -230,6 +230,31 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   counts and stop reason. No text and no cost is written to a span (ADR-030).
 - **Sets.** The command line wires the synthetic development set only (`--devset`). `run()`
   takes any frozen set and any `Snapshot`.
+
+## Smoke run on the synthetic set (2026-12-08)
+
+One live run of the command at commit `e62e892`, after Erhan's budget decision: generator pot
+USD 1.20, judges' pot USD 0.75, `--effort low`, input cap 6,000 tokens, output allowance 1,500
+tokens, `--stability 2`, variant C with the regex arm. Its summary, report and both ledgers are
+in `../results/2026-12-08-z4-smoke/` (counts, hashes and cost; no text).
+
+| | |
+|---|---|
+| Cells | 12 of 12 answered (four questions under A, B and C) in 14 generator calls with 2 searches; the largest request had 3,709 input tokens |
+| Judge calls | 204, none without a judgement: 140 typed and 24 reasoning calls on the 12 answers, 36 typed and 4 reasoning calls on the 2 repeated answers |
+| Cost | USD 0.487253: generator 0.192560, judges 0.294693 (`gpt-6-luna` 0.002810, `jev-1.14.0` 0.001814, `gpt-6.2-sol` 0.042692, `gemini-4-neon` 0.247377) |
+| Cost sources | LiteLLM's cost and the recorded prices agree on each of the 204 judge calls |
+| Trace | one trace of 233 spans in a local Phoenix: the root `z4.run`, 28 generator spans (14 requests, 14 token counts), 176 typed and 28 reasoning judge spans; no text and no cost in any span |
+| Stability | both repeated answers kept their verdict with all four judges; all 23 repeated single judgements kept their band with both typed judges (largest shift of a probability: 0.00 and 0.03) |
+| Verdicts | `gpt-6-luna` and `gemini-4-neon`: `ja` on all 12 answers; `jev-1.14.0`: `ja` on 10, `pruefen` on 2 (one citation each in the review band); `gpt-6.2-sol`: `ja` on 11, `nein` on 1 |
+
+What it shows: the path runs end to end, the pots and the two-stage order hold, cost and traces
+are visible, and the judges differ on a borderline answer (one whose second claim cites the
+earlier edition: two judges accept it, one is unsure of the citation, one rejects the claim's
+wording). What it does not show: anything about A, B and C or about a judge's quality. The
+material is invented, four questions are too few, and no human reference was rated. The
+agreement between two judges is 0.0 or undefined in five of six pairs, because nearly every
+verdict is `ja`: kappa needs answers of more than one kind.
 
 ## Z5: four judges and one human reference
 

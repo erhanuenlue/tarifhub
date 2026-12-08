@@ -27,8 +27,9 @@ agreement with the reference next to it. The code is `z5_typed.py` (typed judges
    packet is built, so before any judge ran. The person rates each as `ja` (correct),
    `teilweise` (partial) or `nein` (wrong), blind to the variant and to the judges. The file is
    registered by SHA-256 before any comparison.
-6. **Spending.** Every judge call is booked in `results/z5-judge-ledger.jsonl`. The pot is USD 0
-   until Erhan sets one (`z4_books.amend_limit`).
+6. **Spending.** Every judge call is booked in a judge ledger (`z5-judge-ledger.jsonl`: the one
+   in `results/` by default, the run folder's own for a run of `z4_run.py`). The pot is USD 0
+   until Erhan sets one (`z4_books.amend_limit`, or the pot given to the run command).
 
 ## What is reported
 
