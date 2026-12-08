@@ -209,6 +209,26 @@ def test_an_all_yes_answer_with_an_unsupported_citation_or_a_wrong_edition_is_pa
     assert verdict(unsettled) == "pruefen"
 
 
+def test_a_claim_that_cites_nothing_keeps_an_all_yes_answer_from_being_correct() -> None:
+    item = _item("X09", 1, [["p1"], []])  # the second claim cites no passage
+    rows = [
+        _row("X09", "statement", ("S1",), "ja", 0.9),
+        _row("X09", "recall", ("S1",), "ja", 0.9),
+        _row("X09", "precision", ("1", "p1"), "ja", 0.9, "supports"),
+        _row("X09", "edition_named", ("1",), "nein", 0.1),
+        _row("X09", "edition_named", ("2",), "nein", 0.1),
+        _row("X09", "abstention", (), "nein", 0.1),
+    ]
+
+    only = zs.score([item], rows, abstention_expected={})["X09"]
+
+    assert only["uncited_claims"] == 1
+    assert only["precision"]["total"] == 1  # precision counts citations, so it stays 1 of 1
+    assert only["verdict"] == "teilweise"
+    cited = zs.score([_item("X09", 1, [["p1"]])], rows, abstention_expected={})["X09"]
+    assert cited["uncited_claims"] == 0 and cited["verdict"] == "ja"
+
+
 def test_a_question_that_was_never_asked_is_a_missing_judgement_not_a_no() -> None:
     item = _item("X09", 1, [["p1"]])
     rows = [_row("X09", "abstention", (), "nein", 0.1)]  # the other requests did not run

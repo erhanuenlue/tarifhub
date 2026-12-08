@@ -8,6 +8,7 @@ can be read and tested. Per answer (``score``):
 * **Citation recall**: the required statements the cited passages state. An answer that cites
   nothing has none (decided here).
 * **Citation precision**: the (claim, cited passage) pairs where the passage supports the claim.
+  A claim that cites nothing has no pair; it is counted apart (``uncited_claims``, decided here).
 * **Temporal error**: per claim, the edition the judge read out of it is compared here with the
   editions of the question. A claim that names no edition is not compared; a claim whose edition
   is unsettled is counted as undecided, never as right or wrong.
@@ -22,8 +23,8 @@ The overall verdict of a typed judge follows one table (``_verdict``): an answer
 no judgement on at all (its requests failed or never ran) is ``kein_urteil``; an unsettled
 abstention is ``pruefen``; where an abstention is expected the answer is ``ja`` if it abstains, else ``nein``;
 a false abstention is ``nein``; otherwise no statement fulfilled is ``nein``, some are
-``teilweise``, all are ``ja`` unless a citation does not support its claim or a claim names an
-edition outside the question (``teilweise``); an unsettled input that could change the verdict
+``teilweise``, all are ``ja`` unless a citation does not support its claim, a claim cites
+nothing or a claim names an edition outside the question (``teilweise``); an unsettled input that could change the verdict
 gives ``pruefen``. The score for ranking (AUROC) is the mean raw probability of the statement
 questions, or the abstention probability where an abstention is expected.
 
@@ -126,6 +127,7 @@ def _answer(item: Mapping, by_key: Mapping[str, Mapping], expected: bool) -> dic
         "outcome": _outcome(abstains, expected),
     }
     statements, precision = _tally(stated), _tally(supported)
+    uncited = sum(not claim["citations"] for claim in claims)
     if expected:
         number = row("abstention").get("probability")
     else:
@@ -136,9 +138,10 @@ def _answer(item: Mapping, by_key: Mapping[str, Mapping], expected: bool) -> dic
         "statements": statements,
         "recall": _tally(recalled),
         "precision": precision,
+        "uncited_claims": uncited,
         "temporal": temporal,
         "abstention": abstention,
-        "verdict": _verdict(statements, precision, temporal, abstention),
+        "verdict": _verdict(statements, precision, temporal, abstention, uncited),
         "score": number,
     }
 
@@ -162,7 +165,11 @@ def _outcome(abstains: str, expected: bool) -> str:
 
 
 def _verdict(
-    statements: Mapping, precision: Mapping, temporal: Mapping, abstention: Mapping
+    statements: Mapping,
+    precision: Mapping,
+    temporal: Mapping,
+    abstention: Mapping,
+    uncited: int,
 ) -> str:
     """The overall verdict of a typed judge for one answer (the table in the module text)."""
 
@@ -179,7 +186,7 @@ def _verdict(
         return NO
     if statements[YES] < statements["total"]:
         return PARTIAL
-    if precision[NO] or temporal["error"]:
+    if precision[NO] or temporal["error"] or uncited:
         return PARTIAL
     if precision[REVIEW] + precision[NONE] + temporal["undecided"]:
         return REVIEW
