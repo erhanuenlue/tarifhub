@@ -48,16 +48,36 @@ any other path inside the repository). Only its freeze record is published.
  "set_id": "z4-primary-v1",
  "tier": "primary",
  "split_sha256": "01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c",
- "author": {"author_id": "K1", "kind": "person", "saw_material_before": false,
-            "works_on_system": false, "declared_at": "2026-12-10"},
+ "author": {"author_id": "K1", "kind": "person", "saw_material_before": true,
+            "works_on_system": true, "declared_at": "2026-12-10"},
+ "authorship": {"mode": "ai_drafted_author_released", "drafted_by": "claude-opus-5-5",
+                "drafted_at": "2026-12-09", "released_at": "2026-12-10"},
  "questions": [{
    "question_id": "Q01", "family_id": "F-...", "use_case": "UC1",
    "question": "...", "editions": ["2024-07-01"],
    "required_statements": [{"statement_id": "S1", "text": "...", "sources": ["Q1"]}],
    "sources": [{"source_id": "Q1", "edition": "2024-07-01", "page": 3, "quote": "..."}],
-   "allowed_open_points": ["..."]}]
+   "allowed_open_points": ["..."]},
+  {"question_id": "Q02", "family_id": "F-...", "use_case": "UC2",
+   "question": "...", "editions": ["2024-07-01"], "abstention_expected": true,
+   "required_statements": [], "sources": [], "allowed_open_points": []}]
 }
 ```
+
+Fields, in the order a question author fills them:
+
+| Field | Meaning |
+|---|---|
+| `format`, `set_id`, `tier`, `split_sha256` | the contract version, a plain name, `primary`, `retrospective` or `dev`, and the pinned split |
+| `author` | the person who answers for the set: ID, `kind`, the two attestations as they are true, the date |
+| `authorship` (optional) | present when a model drafted the set and the author reviewed and released it: `mode` (`ai_drafted_author_released`), `drafted_by` (the model ID), `drafted_at`, `released_at` |
+| `question_id`, `family_id`, `use_case` | a plain ID, the split family the question is about, `UC1`, `UC2` or `UC3` |
+| `question` | the German question text, all a generator sees besides `editions` |
+| `editions` | the ISO dates of the editions the question is about; the gold dates of the temporal check |
+| `required_statements` | what a right answer must say: `statement_id`, German `text`, and the `sources` that state it |
+| `sources` | verbatim `quote` with `edition` and `page` (or `page: null` and `cell` for a workbook), optional `passage_key` |
+| `allowed_open_points` | what an answer may leave open without losing a statement |
+| `abstention_expected` (optional) | `true` when the material does not answer the question: the right answer abstains |
 
 Rules the code enforces (`z4_questions.validate`):
 
@@ -68,16 +88,22 @@ Rules the code enforces (`z4_questions.validate`):
   `dev`: any family that is not a test family.
 - **Demo.** No primary or retrospective question, statement, quote or open point names 4700.00
   or 1368.00.
-- **Author independence.** A primary set is written by a person (`kind: person`) who has not
-  seen the material before and does not work on the system. The attestation goes into the
-  freeze record.
+- **Author.** A primary set is written by a person (`kind: person`) who has not seen the
+  material before and does not work on the system, or it declares `authorship`: a model drafted
+  it, and the author, still a person, reviewed and released it. The two attestations then say
+  what is true of that author. The freeze record carries the attestation and, for a declared
+  set, the label "KI-gestützt entworfen, vom Autor geprüft und freigegeben" with the drafting
+  model and both dates (ADR-036).
 - **Structure.** Distinct IDs; at least one required statement, each naming at least one of the
   question's sources; sources within the question's editions, each with a verbatim quote and a
   page (or null for a workbook cell); a 2027 edition only in a curated family.
+- **Expected abstention.** A question with `abstention_expected: true` carries no required
+  statement and no source. It scores the abstention metric and no other.
 - **Freeze.** `python3 tools/commentary_rag/z4/z4_questions.py freeze <set.json>` validates the
   set and writes `<set>.freeze.json` once: SHA-256 of the file's bytes, the split's and the
   curator rules' hashes, the author's attestation and, per question, its family, the family's
-  role and exposure and who was shown the material (the author). The author's reading is recorded
+  role and exposure and who was shown the material (the author and, for a declared set, the
+  drafting model). The author's reading is recorded
   there and not in `split/exposure-ledger.json`, whose test refuses any entry on a test family.
 - **Refusal.** `load_frozen` refuses a set whose bytes no longer match its record
   (`QuestionSetChanged`); the runner calls it first, so a run never starts on a changed set.

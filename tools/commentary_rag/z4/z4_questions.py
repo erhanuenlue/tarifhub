@@ -9,16 +9,22 @@ SHA-256 is pinned here as ``SPLIT_SHA256``):
   ``test`` role, or from a family an independent curator formed from the sealed 2027 material
   under ``CURATOR-RULES.md`` (its SHA-256 pinned as ``CURATOR_RULES_SHA256``). Its sources lie in
   the family's own years (2027 for a curated family). The author is a person who has not seen
-  the material before and does not work on the system.
+  the material before and does not work on the system, or the set declares ``authorship``: a
+  model drafted it and the author, a person, reviewed and released it (``AI_DRAFTED``). The
+  attestation then says what is true of that author, and the freeze record carries the label
+  ``AI_DRAFTED_LABEL``, the drafting model and both dates.
 * tier ``retrospective``: exposed material, reported apart. A question comes from a family the
   split marks ``dev``, ``train`` or ``excluded`` and carries that role.
 * tier ``dev``: development questions, from any family that is not a test family.
 
-No primary or retrospective question names a demo position (4700.00, 1368.00) anywhere.
+No primary or retrospective question names a demo position (4700.00, 1368.00) anywhere. A
+question the material does not answer sets ``abstention_expected`` and carries no required
+statement and no source: its right answer is an abstention.
 
 ``freeze`` writes the freeze record once, before the first run: the SHA-256 of the file's bytes,
 the split's and the curator rules' hashes, the author's attestation and, per question, its
-family, the family's role and exposure, and who was shown the material (the author). The author's
+family, the family's role and exposure, and who was shown the material (the author and, for
+an AI-drafted set, the drafting model). The author's
 reading is recorded here, not in the split's exposure ledger, whose test forbids an entry on a
 test family. ``load_frozen`` refuses a set whose bytes no longer hash to its record
 (``QuestionSetChanged``), so a run never starts on a changed set. ``model_view`` is all a
@@ -68,7 +74,10 @@ _DEMO = re.compile(r"(?<![\d.])(?:4700\.00|1368\.00)(?!\d)")
 SECTION = re.compile(r"(\d+(?:\.\d+)*)\.?(?:\s|$)")  # the number a section heading starts with
 PAGE = re.compile(r"(\S+) p\.(\d+)")  # a page key of the split: edition and PDF page
 SET_KEYS = {"format", "set_id", "tier", "split_sha256", "author", "questions"}
-OPTIONAL_SET_KEYS = {"curator_rules_sha256", "curated_families", "note"}
+OPTIONAL_SET_KEYS = {"curator_rules_sha256", "curated_families", "note", "authorship"}
+AI_DRAFTED = "ai_drafted_author_released"
+AI_DRAFTED_LABEL = "KI-gestützt entworfen, vom Autor geprüft und freigegeben"
+AUTHORSHIP_KEYS = {"mode", "drafted_by", "drafted_at", "released_at"}
 AUTHOR_KEYS = {
     "author_id",
     "kind",
@@ -86,6 +95,7 @@ QUESTION_KEYS = {
     "sources",
     "allowed_open_points",
 }
+OPTIONAL_QUESTION_KEYS = {"abstention_expected"}
 STATEMENT_KEYS = {"statement_id", "text", "sources"}
 SOURCE_KEYS = {"source_id", "edition", "page", "quote"}
 OPTIONAL_SOURCE_KEYS = {"passage_key", "cell"}
@@ -160,6 +170,7 @@ class Question:
     statements: tuple[Statement, ...]
     sources: tuple[Source, ...]
     open_points: tuple[str, ...]
+    abstention_expected: bool = False  # the material does not answer it: abstaining is right
 
     @property
     def question_sha256(self) -> str:
@@ -268,7 +279,8 @@ def validate(
             for fid in curated
         }
     )
-    _author(data["author"], tier, problems)
+    drafted = _authorship(data, problems)
+    _author(data["author"], tier, problems, drafted=drafted is not None)
     questions = data["questions"]
     if not isinstance(questions, list) or not questions:
         raise QuestionSetInvalid([*problems, "questions must be a non-empty list"])
@@ -301,6 +313,10 @@ def freeze(
     questions = validate(data, families)
     table = dict(families if families is not None else split_families())
     author = data["author"]
+    authorship = _authorship(data, [])
+    shown_to = [author["author_id"]]
+    if authorship is not None:
+        shown_to.append(authorship["drafted_by"])
     record = {
         "format": RECORD_FORMAT,
         "set_id": data["set_id"],
@@ -314,6 +330,15 @@ def freeze(
         "questions": len(questions),
         "families": len({q.family_id for q in questions}),
         "author": {k: author[k] for k in sorted(AUTHOR_KEYS, key=_author_order)},
+        "authorship": authorship
+        and {
+            "mode": authorship["mode"],
+            "label": AI_DRAFTED_LABEL,
+            "drafted_by": authorship["drafted_by"],
+            "drafted_at": authorship["drafted_at"],
+            "reviewed_by": author["author_id"],
+            "released_at": authorship["released_at"],
+        },
         "exposure": [
             {
                 "question_id": q.question_id,
@@ -323,7 +348,7 @@ def freeze(
                     "exposure", CURATED_EXPOSURE
                 ),
                 "use_case": q.use_case,
-                "shown_to": [author["author_id"]],
+                "shown_to": list(shown_to),
             }
             for q in questions
         ],
@@ -445,7 +470,32 @@ def _curated(data: dict, problems: list[str]) -> set[str]:
     return used & declared
 
 
-def _author(author, tier: str, problems: list[str]) -> None:
+def _authorship(data: dict, problems: list[str]) -> dict | None:
+    """The set's declaration that a model drafted it and its author released it, if it has one."""
+
+    if "authorship" not in data:
+        return None
+    declared = data["authorship"]
+    if not isinstance(declared, dict) or set(declared) != AUTHORSHIP_KEYS:
+        problems.append(
+            "authorship must have exactly " + ", ".join(sorted(AUTHORSHIP_KEYS))
+        )
+        return None
+    found = []
+    if declared["mode"] != AI_DRAFTED:
+        found.append(f"authorship: mode must be {AI_DRAFTED}")
+    if not _id(declared["drafted_by"]):
+        found.append("authorship: drafted_by must name the drafting model")
+    dates = [declared["drafted_at"], declared["released_at"]]
+    if not all(_date(d) for d in dates):
+        found.append("authorship: drafted_at and released_at must be ISO dates")
+    elif dates[1] < dates[0]:
+        found.append("authorship: released_at lies before drafted_at")
+    problems += found
+    return None if found else declared
+
+
+def _author(author, tier: str, problems: list[str], *, drafted: bool = False) -> None:
     if not isinstance(author, dict) or set(author) != AUTHOR_KEYS:
         problems.append("author must have exactly " + ", ".join(sorted(AUTHOR_KEYS)))
         return
@@ -461,7 +511,12 @@ def _author(author, tier: str, problems: list[str]) -> None:
         )
     if not _date(author["declared_at"]):
         problems.append("author: declared_at must be an ISO date")
-    if tier == "primary" and (
+    if tier == "primary" and drafted:
+        if author["kind"] != "person":
+            problems.append(
+                "author: an AI-drafted set is released by a person, who is its author"
+            )
+    elif tier == "primary" and (
         author["kind"] != "person"
         or author["saw_material_before"] is not False
         or author["works_on_system"] is not False
@@ -486,7 +541,10 @@ def _question(
     name = qid if _id(qid) else f"question {n}"
     keys = set(item)
     found = [f"{name}: missing {k}" for k in sorted(QUESTION_KEYS - keys)]
-    found += [f"{name}: unexpected {k}" for k in sorted(keys - QUESTION_KEYS)]
+    found += [
+        f"{name}: unexpected {k}"
+        for k in sorted(keys - QUESTION_KEYS - OPTIONAL_QUESTION_KEYS)
+    ]
     if found:
         problems += found
         return None
@@ -511,10 +569,23 @@ def _question(
     )
     if not curated and any(e[:4] >= SEALED_YEAR for e in editions):
         problems.append(f"{name}: a 2027 edition belongs to a curated 2027 family only")
-    sources = _sources(item["sources"], name, editions, problems)
-    statements = _statements(
-        item["required_statements"], name, {s.source_id for s in sources}, problems
-    )
+    abstention = item.get("abstention_expected", False)
+    if not isinstance(abstention, bool):
+        problems.append(f"{name}: abstention_expected must be true or false")
+        abstention = False
+    sources: tuple[Source, ...] = ()
+    statements: tuple[Statement, ...] = ()
+    if abstention:
+        if item["required_statements"] != [] or item["sources"] != []:
+            problems.append(
+                f"{name}: a question with abstention_expected carries no required "
+                "statement and no source"
+            )
+    else:
+        sources = _sources(item["sources"], name, editions, problems)
+        statements = _statements(
+            item["required_statements"], name, {s.source_id for s in sources}, problems
+        )
     points = item["allowed_open_points"]
     if not isinstance(points, list) or not all(_text(p) for p in points):
         problems.append(f"{name}: allowed_open_points must be a list of texts")
@@ -544,6 +615,7 @@ def _question(
         statements=statements,
         sources=sources,
         open_points=tuple(points),
+        abstention_expected=abstention,
     )
 
 
