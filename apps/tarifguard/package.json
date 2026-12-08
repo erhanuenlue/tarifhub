@@ -5,6 +5,7 @@
   "description": "TarifGuard Console — master-detail + review form + labelled AI explain panel over the deterministic tarifhub serving API.",
   "scripts": {
     "dev": "next dev -p 3000",
+    "dev:mock": "node tests/dev-mock.mjs",
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "next lint",

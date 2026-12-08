@@ -1,0 +1,30 @@
+/**
+ * The console with data and no backend: `npm run dev:mock`. It runs the two mock APIs of the
+ * offline browser tests in this process (mock-serving.mjs: hand-written fixture records, not BAG
+ * data; mock-analyst.mjs: a brief recorded from the real Change Analyst API) and starts `next dev`
+ * pointed at both. The mocks get ports of their own (MOCK_PORT or 8789, MOCK_ANALYST_PORT or 8788),
+ * not the ones `npm test` owns, so both can run at once. Arguments go on to `next dev`
+ * (`npm run dev:mock -- -p 3001`).
+ */
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+
+process.env.MOCK_PORT ??= "8789";
+process.env.MOCK_ANALYST_PORT ??= "8788";
+await import("./mock-serving.mjs");
+await import("./mock-analyst.mjs");
+
+const next = spawn(
+  process.execPath,
+  [createRequire(import.meta.url).resolve("next/dist/bin/next"), "dev", "-p", "3000", ...process.argv.slice(2)],
+  {
+    stdio: "inherit",
+    env: {
+      ...process.env,
+      SERVING_BASE_URL: `http://127.0.0.1:${process.env.MOCK_PORT}`,
+      ANALYST_BASE_URL: `http://127.0.0.1:${process.env.MOCK_ANALYST_PORT}`,
+    },
+  },
+);
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => next.kill(signal));
+next.on("exit", (code) => process.exit(code ?? 0));
