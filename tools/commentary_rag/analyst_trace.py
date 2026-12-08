@@ -71,17 +71,31 @@ def _value(value: Any) -> Any:
 
 @contextlib.contextmanager
 def span(name: str, kind: str, **attributes: Any) -> Iterator[Any]:
-    """One span of ``kind`` with ``attributes`` (None values left out); a no-op when off."""
+    """One span of ``kind`` with ``attributes`` (None values left out); a no-op when off.
+
+    An error that leaves the span marks it failed and leaves its kind as ``tarifhub.error``.
+    Its message and traceback are not recorded, as OpenTelemetry would by default: they can
+    quote a question or a passage, and a span holds no text.
+    """
     active = tracer()
     if active is None:
         yield None
         return
-    with active.start_as_current_span(name) as current:
+    with active.start_as_current_span(
+        name, record_exception=False, set_status_on_exception=False
+    ) as current:
         current.set_attribute("openinference.span.kind", kind)
         for key, value in attributes.items():
             if value is not None:
                 current.set_attribute(key, _value(value))
-        yield current
+        try:
+            yield current
+        except Exception as error:
+            from opentelemetry.trace import StatusCode  # noqa: PLC0415 - tracing is on here
+
+            current.set_attribute("tarifhub.error", type(error).__name__)
+            current.set_status(StatusCode.ERROR)
+            raise
 
 
 def annotate(current: Any, **attributes: Any) -> None:

@@ -8,7 +8,9 @@ decided in [ADR-036](../../../docs/adr/036-evaluation-data-and-judges.md). One c
 the judges score every answer and shows cost and traces. Everything here is tested offline with
 synthetic data and stand-ins for every model. **One live run has taken place: the smoke run of
 2026-12-08 on the synthetic development set (USD 0.49, below).** No question on real commentary
-material has been answered or judged, and the protected set has not been run.
+material has been answered or judged, and the protected set has not been run: its command
+(`run --protected`) is built and tested on invented data only, and no evaluation index of the
+real commentaries exists.
 
 ## Files
 
@@ -20,9 +22,10 @@ material has been answered or judged, and the protected set has not been run.
 | `z4_books.py` | Z4's own books: `results/z4-ledger.jsonl` (judge: `results/z5-judge-ledger.jsonl`), a configurable pot pinned in the ledger, USD 0 by default. |
 | `z4_runner.py` | The A/B/C runner with the `Generator` and `Extractor` interfaces. |
 | `z4_dryrun.py` | The dry run: the runner end to end on a synthetic world with a scripted generator and extractor. |
-| `z4_live.py` | The live adapters of the runner: `ClaudeGenerator` (Claude Opus 5.5 over the Messages API) and `PassageExtractor` (variant C, the Z3 extractor per passage; `regex_backend` is its free arm). |
+| `z4_live.py` | The live adapters of the runner: `ClaudeGenerator` (Claude Opus 5.5 over the Messages API) and `PassageExtractor` (variant C, the Z3 extractor per passage). `extractor` builds it by the name of its Z3 arm: `regex` (free), `prompted` or `lora` (a local MLX model). |
 | `z4_devset.py` | The synthetic development set: an invented commentary in three editions and four questions on it. No real tariff content. |
-| `z4_run.py` | The run command: answer, pack, judge (`run`), then score and compare (`report`). |
+| `z4_run.py` | The run command: answer, pack, judge (`run`), then score and compare (`report`). `run --protected` is the test itself. |
+| `z4_evaluation.py` | The evaluation snapshot of the protected run: `build` makes the evaluation index, `evaluation_snapshot` reads its evaluation revision as the runner's `Snapshot`. |
 | `z4_scoring.py` | The Z4 scores (statement fulfilment, citation recall and precision, temporal error, abstention) and the overall verdict, computed in code from a typed judge's judgements. |
 | `z5_packets.py` | Blind packets with their reference sample, the rating form and file, registration by hash, each judge against the reference, the judges against each other and unblinding; `intake` and `register` on the command line. |
 | `z5_agreement.py` | Cohen's kappa, raw agreement, false acceptance, AUROC and the thresholds a judge is reported against. |
@@ -30,6 +33,7 @@ material has been answered or judged, and the protected set has not been run.
 | `z5_reasoning.py` | The reasoning judges through LiteLLM (`openai/gpt-6.2-sol`, `gemini/gemini-4-neon`): one rubric verdict with a written rationale per answer. |
 | `z5_typed.py` | The typed judges through LiteLLM (`openai/gpt-6-luna` over the Decisions API, `typesafe/jev-1.14.0`): small yes/no and choice questions with raw probabilities, all wording in one place. |
 | `judges.json` | The four judges as recorded: model IDs, effort, output allowance and the prices read on 2026-12-08 with their sources. |
+| `judges-protected.json` | The judges of a protected run unless `--judges` names another file: the two typed judges as recorded and two frontier reasoning judges (`openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`) at effort `high`, prices read on 2026-12-08 with their sources. No call has been made to the two. |
 | `CALIBRATION.md` | The judge protocol. |
 | `BEWERTUNGSANLEITUNG.md`, `beispiel/` | The instruction sheet for the reference person (German) with a filled example on invented data. |
 | `test_z4_*.py`, `test_z5_*.py` | The offline tests (pilot suite, network blocked). |
@@ -179,7 +183,12 @@ books=..., out=...)` runs per question, in the order A, B, C:
   `z4_live.PassageExtractor` cuts a passage into sentences, sends each sentence that writes a
   position code to its backend and maps the offsets back into the passage. `regex_backend` is the
   free, deterministic arm (it reads a tariff change and returns no kind for a deletion or a new
-  position); the local model fits the same seam.
+  position). `z4_live.extractor(kind, ...)` builds the extractor by the name of its Z3 arm:
+  `regex`, `prompted` (the MLX base model alone) or `lora` (the base model with the adapter in a
+  folder). A model arm is loaded once, before the run starts, and asked one sentence at a time
+  with the Z3 prompt, greedy, as `extractor_mlx.generate_items` generated. The run record names
+  the arm, the base model and a hash of the adapter's files. The two model arms are tested with
+  a stand-in for mlx-lm: no local model was loaded for this work.
 - `Snapshot`: passage records by ID and a retriever over them: the frozen evaluation index for
   a `primary` set, a development snapshot without the test families' sections and pages for a
   `dev` or `retrospective` set (the snapshot rule above). Every record carries `edition`,
@@ -187,8 +196,11 @@ books=..., out=...)` runs per question, in the order A, B, C:
   mixes document kinds, a passage of another document on a test family's page number of the
   same edition is refused too (it fails closed). The product's corpus (the 2026 manifest) is
   not touched: nothing here lets a product run retrieve a test-family passage. Built: the
-  synthetic snapshot of `z4_devset`. The adapter from the passage index's evaluation revision to
-  a `Snapshot` is not built, so a `primary` run needs it besides the frozen questions.
+  synthetic snapshot of `z4_devset`, and `z4_evaluation.evaluation_snapshot`, which reads the
+  evaluation revision of a passage index (ADR-031): every commentary passage as a record, ranked
+  through the index's own search on that revision, which gives the in-memory retriever's order.
+  It refuses an index without an evaluation revision (it never falls back to a development
+  revision) and an index opened under other settings than that revision was built with.
 
 ## The run command
 
@@ -237,13 +249,103 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 - **Traces.** With `OTEL_EXPORTER_OTLP_ENDPOINT` set (a local Phoenix, started by
   `tools/commentary_rag/phoenix_serve.sh`) stage one is one trace named by its run ID: the
   generator's requests to the Messages API and one span per judge call with the model, token
-  counts and stop reason. No text and no cost is written to a span (ADR-030).
+  counts and stop reason. No text and no cost is written to a span (ADR-030). An error that
+  leaves a span marks it failed with the error's kind (`tarifhub.error`); its message and
+  traceback, which OpenTelemetry records by default, are not written (`analyst_trace.span`,
+  so also for the spans of the Change Analyst API).
 - **Sets.** `--devset` runs the built-in synthetic development set. `--questions <set.json>
   --freeze-record <set.freeze.json>` runs a frozen `dev` set given as files; a set that changed
-  after its freeze, or one of another tier, is refused before anything is sent. The one corpus
-  the command line wires is the synthetic one: a protected run needs the adapter from the
-  evaluation index to a `Snapshot`, which is not built. `run()` takes any frozen set and any
-  `Snapshot`.
+  after its freeze, or one of another tier, is refused before anything is sent. Both run over
+  the synthetic corpus. `--protected <frozen questions>` runs the test over the evaluation
+  index (next section). `run()` takes any frozen set and any `Snapshot`.
+- **Refusals of a set** (issue #114). The tier is read from the freeze record first: the
+  question file of a set the command does not run is not opened. No refusal names a question,
+  a family, an edition or a word of the set; a set that fails validation is refused with the
+  number of findings.
+- **Variant C's extractor.** `--extractor regex` (default), `prompted` or `lora`, with
+  `--extractor-model` (default: the Z3 base model), `--extractor-adapter <folder>` and
+  `--extractor-max-tokens <new tokens per sentence>`. A model arm needs mlx-lm (Apple silicon)
+  in the run's environment and is loaded before anything is sent; an arm that is not fully
+  named, or mlx-lm missing, refuses the run. Z3 measured with mlx-lm 0.32.2 in a scratch
+  environment of its own (Python 3.12, `--no-project`); whether mlx-lm installs beside the
+  ingestion extras this command runs with is not checked.
+- **Judges.** `--judges <file>` names another judges file in the format of `judges.json`.
+
+### The protected run
+
+Not run. It needs a frozen `primary` set (question file and freeze record, local) and the
+evaluation index. The index is built once, in two steps. The first writes this installation's
+index settings (poppler, the parser's hash, the token budget, the e5 model) unfrozen; setting
+`"frozen": true` in that file is Erhan's step:
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai python tools/commentary_rag/z4/z4_evaluation.py settings --out <settings.json outside the repository>
+```
+
+The second builds the index, a local SQLite file, from every manifest that lists a commentary
+of an edition with a test family:
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai python tools/commentary_rag/z4/z4_evaluation.py build --index <evaluation.db outside the repository> \
+  --manifest <AL manifest> --manifest <commentary-source manifest> --frozen-settings <settings.json>
+```
+
+Then the run is one command:
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run \
+  --protected <frozen questions.json> --index <evaluation.db> --out <empty folder outside the repository> \
+  --judge-pot-usd <judges' pot> --effort <effort>
+```
+
+- **`build`** ingests every source into a development revision without the sections and pages
+  the frozen split locks for its test families, then adds the commentaries those families lie
+  in, whole, as the evaluation revision (`ingest_locked`, ADR-031). It reads the frozen split
+  and no other (`z4_questions.SPLIT_PATH`, by its pinned hash; there is no option for another
+  file). It refuses, before the first revision, a settings file that is not frozen or differs
+  from this installation's settings, a split whose bytes are not the pinned ones and a split
+  without the sealed slot. A source sealed from 2027-01-01 is never opened. It prints
+  revisions, counts and the snapshot's SHA-256; a refusal prints the number of findings, and
+  the findings themselves (file paths, families of the split) only with `--show-findings`.
+- **An edition of the snapshot is a date.** A question and a typed judge name an edition by
+  its date, and the passage index names a commentary by its source ID, which can be the date
+  and a word (the public manifest of 2021 to 2023 has one such source). The snapshot files
+  each commentary under the first date it is effective on, keeps the ID in the record
+  (`source_id`) and ranks a date over every source filed under it. The guard of the other
+  tiers (#88) looks a passage up in the split by that ID.
+- **What `run --protected` reads, in this order.** The freeze record (`--freeze-record`, by
+  default `<name>.freeze.json` beside the question file): unless it names a `primary` set, the
+  question file is not opened. Then the question file against its record and the frozen split.
+  Then the evaluation revision of `--index`; a missing file is not created. A revision that
+  holds a source sealed from 2027 gives no snapshot: it is refused from the documents' dates,
+  before any passage text is read. Then the questions' editions against the snapshot's: a
+  question on an edition without a commentary there refuses the run with a count, before a
+  pot is touched.
+- **What it prints.** Counts, model names, cost and paths. A refusal is worded as above. An
+  error after the refusals is printed by its kind only (`stopped: <error class>`, exit 1); its
+  message and traceback, which may quote a question or a passage, go to `error.txt` in the run
+  folder, and are not printed either when that file cannot be written. Question IDs,
+  questions, answers and the key are in the run folder's files, as in every run: that folder,
+  the index and the books (`--books`, whose cells are named by their question) stay outside
+  the repository (`require_local`).
+- **Defaults.** The generator's pot is USD 25 (`--pot-usd`), the judges are those of
+  `judges-protected.json` (`--judges`), the extractor is `regex` (`--extractor`), the blind
+  order's seed is drawn afresh (`--seed`; the synthetic sets keep the fixed `z4-devset`), and a
+  packet needs at least 20 accepted answers (seven questions under A, B and C), the packet
+  contract's minimum. `--judge-pot-usd` and `--effort` have no default: the command does not
+  start without them.
+- **Tested** (`test_z4_protected.py`, `test_z4_evaluation.py`) on invented commentaries, a
+  stand-in e5 model, seven invented questions and an invented split that stands where the
+  frozen one is for each test. The real e5 model, the real manifests and the real split were
+  not run through `build`.
+- **Not covered.** Two kinds of question are refused, not answered. A question on a curated
+  2027 family: `build` leaves every source sealed from 2027-01-01 unread, and the run refuses
+  an index that holds one. A question on a date a commentary only stays effective on (the
+  public manifest has one source with two effective dates): a passage record carries one
+  edition, the source's first date.
 
 ## Smoke run on the synthetic set (2026-12-08)
 
@@ -328,8 +430,34 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
   and for the variance sample (10 test questions, 2 repetitions per variant).
 - **Granularity at the extractor seam**: passages (as built) or sentences (the Z3 contract's
   unit).
-- **The protected run**: the judges' pot (the generator's is USD 25), the generator's effort
-  and output allowance, and the extractor backend of variant C.
+- **The protected run**: every value below is an option of `run --protected` or an entry of
+  `judges-protected.json`; the defaults named are carried over, not decided.
+  - The judges' pot (`--judge-pot-usd`, no default) and whether the generator's pot stays
+    USD 25 (`--pot-usd`).
+  - The generator's effort (`--effort`, no default), its output allowance
+    (`--max-output-tokens`, default the runner's) and its input cap (`--max-input-tokens`).
+  - The reasoning judges' output allowance at effort `high`: 8,000 tokens are carried over from
+    `judges.json`, and thinking tokens count as output. The input cap per judge call
+    (`--judge-input-tokens`, default 80,000).
+  - Unconfirmed without a paid call: that `openai/gpt-6.2-astra` accepts effort `high` (its
+    model page lists no effort values) and that LiteLLM 1.112.2 routes and prices both frontier
+    models.
+  - Variant C's extractor: the arm (`regex`, `prompted`, `lora`), the base model, the adapter
+    folder and the allowance of new tokens per sentence (Z3 sized its cap from the longest
+    target of its dataset). A model arm also needs an environment that holds mlx-lm together
+    with the run's other packages, which is not checked.
+  - The settings file of the evaluation index: marking it frozen.
+  - `--stability`: how many answers of the reference sample are judged twice (default 0).
+  - The books: `<out>/books` per run folder, or one shared `--books` folder, so that a second
+    attempt counts against the same pots.
+  - A published freeze record lists each question ID with its family (`exposure`): it shows
+    which test families the questions cover.
+  - What an edition of the evaluation snapshot is: the first date a commentary is effective
+    on (a source named by a date and a word is filed under that date). A question on a date a
+    commentary only stays effective on is refused; whether such a question names the
+    commentary's first date instead, or a passage may carry several editions.
+  - How the curated 2027 families enter the test: the command leaves sealed sources unread
+    and refuses an index that holds one, so opening them is a change made on purpose.
 - **Temporal error**: the edition a claim names is compared with the question's editions, not
   with a gold date per fact. In a question that compares two editions, a claim that dates a
   change to the wrong one of the two passes this check (statement fulfilment and citation
@@ -342,7 +470,9 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
 
 ## Not built
 
-The local Qwen generator, the adapter from the evaluation index to a `Snapshot`, the
+The local Qwen generator, the evaluation index of the real commentaries (its build command was
+run on invented PDFs only), an evaluation index in Postgres (it is a local SQLite file), a
+check that the protected set runs only once, the
 family-level bootstrap and the H1 rule over the Z4 scores, the calibration of the typed judges'
 bands, and Phase 4's recovery of interrupted cells (a call interrupted on the wire stays open at
 its reservation and its cell is never sent again). The typed judges ask yes/no and choice

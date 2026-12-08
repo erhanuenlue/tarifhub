@@ -19,10 +19,11 @@ the whole reservation. No fallback model is configured: the runner accepts one p
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
@@ -35,6 +36,13 @@ import evidence_agent
 import extractor_context
 import generation
 import z4_runner as zr
+
+
+EXTRACTORS = ("regex", "prompted", "lora")  # the three arms Z3 measured
+
+
+class ExtractorNotConfigured(ValueError):
+    """An extractor arm named without what it needs: nothing is loaded and nothing runs."""
 
 
 class ExtractorFailed(RuntimeError):
@@ -89,6 +97,88 @@ class PassageExtractor:
             if r.beleg is not None
         ]
         return json.dumps({"aenderungen": records}, ensure_ascii=False)
+
+
+def extractor(
+    kind: str,
+    *,
+    model: str = ce.MODEL,
+    adapter: Path | None = None,
+    max_tokens: int | None = None,
+    load: Callable[[str, Path | None], Callable[[str, int], str]] | None = None,
+) -> PassageExtractor:
+    """Variant C's extractor by the name of its Z3 arm (``EXTRACTORS``).
+
+    ``regex`` is the free, deterministic arm. ``prompted`` is the base ``model`` alone and
+    ``lora`` the base model with the LoRA adapter in the folder ``adapter``: loaded once, here,
+    and asked one sentence at a time with the Z3 prompt (``change_extractor.render``) and at
+    most ``max_tokens`` new tokens. ``load`` is the mlx-lm boundary (``load_mlx``).
+
+    The extractor's ``model`` goes into the run's record: the arm, the base model and, for
+    ``lora``, a hash of the adapter's files.
+    """
+
+    problem = _not_configured(kind, adapter, max_tokens)
+    if problem:
+        raise ExtractorNotConfigured(problem)
+    if kind == "regex":
+        return PassageExtractor(regex_backend, model="z3-regex")
+    name = f"z3-{kind}:{model}"
+    if kind == "lora":
+        name += f"+adapter:{_tree_sha256(adapter)}"
+    generate = (load or load_mlx)(model, adapter)
+
+    def backend(edition: str, sentence: str) -> str:
+        rendering = ce.render(edition, sentence, max_tokens=max_tokens)
+        return generate(rendering.prompt, rendering.decoding.max_tokens)
+
+    return PassageExtractor(backend, model=name)
+
+
+def _not_configured(kind: str, adapter: Path | None, max_tokens: int | None) -> str | None:
+    """What is missing or too much for the arm ``kind``, or None."""
+
+    if kind not in EXTRACTORS:
+        return f"the extractor is one of {', '.join(EXTRACTORS)}"
+    if kind == "lora":
+        if adapter is None:
+            return "the lora extractor needs its adapter folder"
+        if not any(p.is_file() for p in Path(adapter).rglob("*")):
+            return "the adapter folder is missing or holds no file"
+    elif adapter is not None:
+        return f"the {kind} extractor takes no adapter"
+    if kind != "regex" and (max_tokens is None or max_tokens < 1):
+        return f"the {kind} extractor needs its allowance of new tokens per sentence"
+    return None
+
+
+def _tree_sha256(folder: Path) -> str:
+    """One hash over a folder's files: each relative name and its bytes, in name order."""
+
+    digest = hashlib.sha256()
+    for path in sorted(p for p in Path(folder).rglob("*") if p.is_file()):
+        digest.update(path.relative_to(folder).as_posix().encode("utf-8") + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def load_mlx(model: str, adapter: Path | None) -> Callable[[str, int], str]:
+    """The local MLX model (with an adapter, if given) as ``(prompt, max_tokens) -> text``:
+    greedy, as the Z3 measurement generated (``extractor_mlx.generate_items``)."""
+
+    from mlx_lm.generate import stream_generate  # noqa: PLC0415 - Apple-silicon env only
+    from mlx_lm.utils import load  # noqa: PLC0415
+
+    loaded, tokenizer = load(model, adapter_path=str(adapter) if adapter else None)
+
+    def generate(prompt: str, max_tokens: int) -> str:
+        tokens = tokenizer.encode(prompt, add_special_tokens=False)
+        return "".join(
+            response.text
+            for response in stream_generate(loaded, tokenizer, tokens, max_tokens=max_tokens)
+        )
+
+    return generate
 
 
 class UnsupportedDecoding(ValueError):

@@ -902,6 +902,78 @@ def test_the_command_refuses_a_given_set_it_cannot_run(
     assert generator.requests == [] and not out.exists()
 
 
+FOREIGN = "F-fremd-77"  # a family the synthetic world does not hold
+PRIVATE = ("D1", "D2", FOREIGN, "F-dev-0", "2024-0", "9101.00", "Bewertung")
+
+
+def _foreign_set(folder: Path) -> tuple[Path, Path]:
+    """The synthetic set with its first question moved to a family of another world, frozen
+    with that family: a stand-in for a set that is not of the synthetic corpus (issue #114)."""
+
+    world = dev.world()
+    first, *rest = world.questions["questions"]
+    moved = {**world.questions, "questions": [{**first, "family_id": FOREIGN}, *rest]}
+    questions, record = folder / "questions.json", folder / "questions.freeze.json"
+    folder.mkdir(parents=True)
+    questions.write_text(json.dumps(moved, ensure_ascii=False, indent=1), encoding="utf-8")
+    known = {**world.families, FOREIGN: world.families["F-dev-01"]}
+    zq.freeze(questions, record, now=NOW, families=known)
+    return questions, record
+
+
+def test_the_refusal_of_a_given_set_names_no_question_and_no_family(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    questions, record = _foreign_set(tmp_path / "set")
+    out = tmp_path / "run"
+
+    assert run.main(_given(out, questions, record)) == 2
+
+    printed = capsys.readouterr().out
+    assert "refused, nothing sent" in printed
+    assert [word for word in PRIVATE if word in printed] == []
+    assert generator.requests == [] and not out.exists()
+
+
+def _record(path: Path, tier: str, **more) -> Path:
+    """A freeze record written by hand: all a command may read before it admits a set."""
+
+    record = {"format": zq.RECORD_FORMAT, "tier": tier, "questions_sha256": "0" * 64, **more}
+    path.write_text(json.dumps(record), encoding="utf-8")
+    return path
+
+
+def test_a_set_that_is_not_dev_is_refused_from_its_freeze_record_alone(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    record = _record(tmp_path / "set.freeze.json", "primary")
+    never_written = tmp_path / "set.json"  # the tier decides before the question file is opened
+
+    assert run.main(_given(tmp_path / "run", never_written, record)) == 2
+
+    printed = capsys.readouterr().out
+    assert "a primary set" in printed and "synthetic corpus" in printed
+    assert "cannot be read" not in printed
+    assert generator.requests == []
+
+
+def test_a_record_changed_to_dev_does_not_admit_a_set_of_another_tier(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    questions, record, _ = _prepare(tmp_path / "set", "retrospective")
+    edited = json.loads(record.read_text(encoding="utf-8")) | {"tier": "dev"}
+    record.write_text(json.dumps(edited), encoding="utf-8")
+    out = tmp_path / "run"
+
+    assert run.main(_given(out, questions, record)) == 2
+
+    assert "different tiers" in capsys.readouterr().out
+    assert generator.requests == [] and not out.exists()
+
+
 def test_the_command_refuses_a_folder_that_already_holds_something(
     tmp_path: Path, monkeypatch, capsys
 ) -> None:
