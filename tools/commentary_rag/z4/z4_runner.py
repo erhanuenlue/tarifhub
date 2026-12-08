@@ -378,8 +378,9 @@ def validate_records(raw, text: str) -> tuple[dict | None, str | None]:
     """Check one extractor output against the Z3 contract for this passage text.
 
     Returns the parsed records or (None, the reason): not_json, schema,
-    position_not_in_passage, number_not_in_passage or offsets. Numbers and positions must
-    appear in the passage; evidence and reason are character offsets into it.
+    position_not_in_passage, number_not_in_passage or offsets. ``art`` is the contract's list of
+    distinct kinds (ADR-034). Numbers and positions must appear in the passage; evidence and
+    reason are character offsets into it.
     """
 
     if not isinstance(raw, str):
@@ -398,7 +399,7 @@ def validate_records(raw, text: str) -> tuple[dict | None, str | None]:
         if (
             not isinstance(item, dict)
             or set(item) != RECORD_KEYS
-            or item["art"] not in ARTS
+            or not _kinds(item["art"])
             or not isinstance(item["position"], str)
             or not CODE.fullmatch(item["position"])
             or (item["gueltig_ab"] is not None and not zq._date(item["gueltig_ab"]))
@@ -832,6 +833,15 @@ def _usage(usage) -> bool:
         and not isinstance(usage.get(k), bool)
         and usage[k] >= 0
         for k in ("input_tokens", "output_tokens")
+    )
+
+
+def _kinds(value) -> bool:
+    """Z3's ``art``: a list of distinct kinds of change, empty when the extractor read none."""
+    return (
+        isinstance(value, list)
+        and all(isinstance(kind, str) and kind in ARTS for kind in value)
+        and len(set(value)) == len(value)
     )
 
 

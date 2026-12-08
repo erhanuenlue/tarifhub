@@ -49,6 +49,7 @@ def _verdict(aid: str, overall: str = "ja") -> str:
     return json.dumps(
         {
             "answer_id": aid,
+            "rationale": "Die Antwort nennt die Pflichtaussage, die zitierte Stelle trägt sie.",
             "statements": {"S1": "erfuellt"},
             "citation_support": "ja",
             "overall": overall,
@@ -124,6 +125,37 @@ def test_the_judge_must_be_another_model_family_than_the_generator(
         _run(packet_path, ScriptedJudge({}, family="Scripted"), tmp_path)
 
 
+def test_a_repetition_judges_the_chosen_answers_again_in_cells_of_its_own(
+    packet_path: Path, tmp_path: Path
+) -> None:
+    judge = ScriptedJudge({}, family="other")
+    books = zb.Books(zb.JUDGE_LEDGER, limit_usd=Decimal("0"), folder=tmp_path / "books")
+
+    def run(**options) -> dict:
+        return zj.run_judge(
+            packet_path,
+            judge,
+            generator_family="scripted",
+            books=books,
+            run_id="judge-test",
+            **options,
+        )
+
+    first = run()
+    assert first["record"]["judged"] == 6 and judge.sent == 6
+    again = run()  # the same cells: nothing is sent twice
+    assert again["record"]["not_run"] == 6 and judge.sent == 6
+
+    second = run(repeat=2, answer_ids=("X02", "X05"))
+
+    assert judge.sent == 8
+    assert sorted(second["judgements"]) == ["X02", "X05"]
+    assert second["record"]["repeat"] == 2 and second["record"]["judged"] == 2
+    assert [c["call_id"].split("/")[-2] for c in second["record"]["calls"]] == ["r2", "r2"]
+    with pytest.raises(ValueError, match="X99"):
+        run(repeat=3, answer_ids=("X99",))
+
+
 def test_invalid_judge_output_is_no_judgement_never_an_acceptance(
     packet_path: Path, tmp_path: Path
 ) -> None:
@@ -133,6 +165,7 @@ def test_invalid_judge_output_is_no_judgement_never_an_acceptance(
         "X04": json.dumps(
             {
                 "answer_id": "X04",
+                "rationale": "Begründung.",
                 "statements": {},
                 "citation_support": "ja",
                 "overall": "ja",
@@ -185,6 +218,7 @@ def test_the_judge_sees_the_packet_item_and_answers_in_the_raters_rubric(
     schema = zj.judge_schema(item)
     assert schema["required"] == [
         "answer_id",
+        "rationale",
         "statements",
         "citation_support",
         "overall",
@@ -193,6 +227,23 @@ def test_the_judge_sees_the_packet_item_and_answers_in_the_raters_rubric(
     assert zj.parse_judgement(_verdict(item["answer_id"]), item) == json.loads(
         _verdict(item["answer_id"])
     )
+
+
+def test_a_judgement_carries_a_written_rationale_ahead_of_its_verdicts(
+    packet_path: Path,
+) -> None:
+    packet = json.loads(packet_path.read_text(encoding="utf-8"))
+    item = packet["items"][0]
+    schema = zj.judge_schema(item)
+    assert list(schema["properties"])[:2] == ["answer_id", "rationale"]
+    assert schema["properties"]["rationale"] == {"type": "string"}
+    assert "rationale" in zj.JUDGE_SYSTEM
+    given = json.loads(_verdict(item["answer_id"]))
+    assert zj.parse_judgement(json.dumps(given), item)["rationale"] == given["rationale"]
+    bare = {key: value for key, value in given.items() if key != "rationale"}
+    assert zj.parse_judgement(json.dumps(bare), item) is None
+    for empty in ("", "   ", None, 7):
+        assert zj.parse_judgement(json.dumps({**given, "rationale": empty}), item) is None
 
 
 def test_calibration_on_dev_answers_freezes_prompt_judge_and_thresholds(
@@ -210,7 +261,7 @@ def test_calibration_on_dev_answers_freezes_prompt_judge_and_thresholds(
     assert record["judge"] == {"family": "claude", "model": "judge-1"}
     assert record["thresholds"] == {"kappa_min": 0.6, "false_acceptance_max": 0.2}
     assert record["dev"]["false_acceptance"]["value"] == 0.0
-    assert record["dev"]["against_consensus"]["kappa"] == pytest.approx(1.0)
+    assert record["dev"]["against_reference"]["kappa"] == pytest.approx(1.0)
     test_packet = {**packet, "tier": "primary", "questions_sha256": "f" * 64}
     checked = zj.check(test_packet, consensus, judgements, record, judge=judge)
     assert checked["decision"]["reliable"] is True

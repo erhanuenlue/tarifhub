@@ -1,0 +1,926 @@
+"""Offline tests of the Z4 run command (``z4_run``) on the synthetic development set: a scripted
+generator, the regex extractor and four judge stand-ins that answer by a written rule. No model,
+no network, no paid call; the books are real, in a temporary folder.
+
+Every expected number is worked out by hand from the four questions and the rules below:
+
+* The generator answers D1, D2 and D3 with one claim that cites one passage, and declines D4,
+  the same under A, B and C: 12 answers, one call each (1,000 input and 200 output tokens at
+  USD 3 and 15 per million: 6,000 micro-dollars a call).
+* A typed judge sends one request per state. D1 (two required statements) has seven states:
+  two statement, two recall, one citation, one claim (edition and edition named) and the
+  abstention; D2 and D3 have five; D4 has the abstention only. That is 18 requests and 21
+  questions per variant, 54 and 63 in all, at 100 micro-dollars a request.
+* ``luna`` says yes to everything but reads the 2025 edition out of the claim on 9103.00, which
+  the question on the July 2024 edition does not ask for: a temporal error, so D3 is partial.
+* ``jev`` says yes to everything but statement S2 (only D1 has one): D1 is partial.
+* ``sol`` accepts every answer; ``neon`` rejects the answers to D4. A call costs 3,000
+  micro-dollars (1,000 input and 100 output tokens at USD 2 and 10 per million).
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+import sys
+from collections import Counter
+from decimal import Decimal
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import analyst_trace
+import z4_books as zb
+import z4_devset as dev
+import z4_dryrun as dry
+import z4_live as zl
+import z4_questions as zq
+import z4_run as run
+import z4_runner as zr
+import z5_packets as zp
+import z5_typed as zt
+
+NOW = "2026-12-08T12:00:00+00:00"
+CITED = {"9101.00": "jul24/p02", "9102.00": "jul24/p03", "9103.00": "jul24/p04"}
+CLAIMS = {
+    "9101.00": "Die Bewertung der Position 9101.00 steigt per 1. Juli 2024 von 12,5 auf 14,0 "
+    "Taxpunkte.",
+    "9102.00": "Die Position 9102.00 wird per 1. Juli 2024 gestrichen.",
+    "9103.00": "Die Position 9103.00 wird mit 20,0 Taxpunkten bewertet.",
+}
+REQUESTS = {"D1": 7, "D2": 5, "D3": 5, "D4": 1}  # one typed request per state, see above
+# a call is reserved at 2,000 x 3 + 500 x 15 = 13,500 micro-dollars, a question at seven calls
+SETTINGS = zr.Settings(max_input_tokens=2_000, decoding=zr.Decoding(max_output_tokens=500))
+
+
+def devset_script(request: zr.GenRequest) -> zr.GenResponse:
+    """One cited claim for the position the question names; no claim for 9109.00."""
+
+    question = str(request.messages[0]["content"]).split("</frage>")[0]
+    code = next((c for c in CITED if c in question), None)
+    if code is None:
+        answer = {
+            "status": "insufficient_evidence",
+            "claims": [],
+            "missing_evidence": ["Die Position 9109.00 kommt in den Unterlagen nicht vor."],
+        }
+    else:
+        answer = {
+            "status": "answered",
+            "claims": [{"text": CLAIMS[code], "citations": [CITED[code]]}],
+            "missing_evidence": [],
+        }
+    return zr.GenResponse(
+        kind="answer",
+        text=json.dumps(answer, ensure_ascii=False),
+        usage={"output_tokens": 200},
+        stop_reason="end_turn",
+    )
+
+
+class FixedGenerator(dry.ScriptedGenerator):
+    """The scripted generator with every request counted at 1,000 input tokens."""
+
+    def count_input(self, request: zr.GenRequest) -> int:
+        """1,000 tokens, whatever the request holds."""
+        self.counted.append(1_000)
+        return 1_000
+
+
+class TypedStub:
+    """A typed judge that answers each question by a rule; 100 micro-dollars a request."""
+
+    def __init__(self, model: str, family: str, exception) -> None:
+        self.model, self.family, self._exception = model, family, exception
+        self.requests = 0
+
+    def ceiling_micro(self, payload_bytes: int) -> int:
+        """A flat 200 micro-dollars."""
+        return 200
+
+    def cost_micro(self, usage) -> int:
+        """A flat 100 micro-dollars."""
+        return 100
+
+    def ask(self, state, named, *, timeout_s: float) -> zt.Reply:
+        """Yes to everything, but for the stub's one exception."""
+        self.requests += 1
+        answers = {name: self._answer(ask) for name, ask in named.items()}
+        return zt.Reply(
+            answers=answers, usage={"input_tokens": 100}, model=self.model, cost_usd=None
+        )
+
+    def _answer(self, ask: zt.Ask) -> dict:
+        if ask.metric == "abstention":
+            return {"probability": 0.1 if ask.state["answer_statements"] else 0.9}
+        if ask.kind == "yes_no":
+            return {"probability": self._exception(ask) or 0.9}
+        labels = [label for label, _ in ask.options]
+        top = self._exception(ask) or ("supports" if "supports" in labels else "2024-07-01")
+        rest = 0.1 / (len(labels) - 1)
+        return {"probabilities": {label: 0.9 if label == top else rest for label in labels}}
+
+
+def luna_exception(ask: zt.Ask):
+    """The 2025 edition for the claim on 9103.00."""
+    if ask.metric == "edition" and "9103.00" in ask.state["claim"]:
+        return "2025-01-01"
+    return None
+
+
+def jev_exception(ask: zt.Ask):
+    """No to the second required statement."""
+    return 0.1 if ask.metric == "statement" and ask.about == ("S2",) else None
+
+
+class ReasoningStub:
+    """A reasoning judge with one overall verdict rule; 3,000 micro-dollars a call."""
+
+    def __init__(self, model: str, family: str, rejects: str | None = None) -> None:
+        self.model, self.family, self._rejects = model, family, rejects
+        self.sent = 0
+
+    def count_input(self, system: str, content: str) -> int:
+        """1,000 tokens."""
+        return 1_000
+
+    def ceiling_micro(self, input_tokens: int) -> int:
+        """The input at USD 2 and 2,000 output tokens at USD 10 per million."""
+        return input_tokens * 2 + 2_000 * 10
+
+    def cost_micro(self, usage) -> int:
+        """The usage at USD 2 and 10 per million tokens."""
+        return usage["input_tokens"] * 2 + usage["output_tokens"] * 10
+
+    def judge(self, system: str, content: str, schema: dict, *, timeout_s: float):
+        """A valid judgement: every statement fulfilled, the overall verdict by the rule."""
+        self.sent += 1
+        (aid,) = schema["properties"]["answer_id"]["enum"]
+        rejected = self._rejects is not None and self._rejects in content
+        verdict = {
+            "answer_id": aid,
+            "rationale": "Die Antwort und die zitierte Stelle wurden verglichen.",
+            "statements": dict.fromkeys(
+                schema["properties"]["statements"]["required"], "erfuellt"
+            ),
+            "citation_support": "ja",
+            "overall": "nein" if rejected else "ja",
+        }
+        return json.dumps(verdict), {
+            "input_tokens": 1_000,
+            "output_tokens": 100,
+            "price_table_micro_usd": 3_000,
+            "litellm_cost_micro_usd": 2_900,
+        }
+
+
+def _judges() -> dict:
+    return {
+        "typed": {
+            "luna": TypedStub("stub/luna", "openai", luna_exception),
+            "jev": TypedStub("stub/jev", "typesafe", jev_exception),
+        },
+        "reasoning": {
+            "sol": ReasoningStub("stub/sol", "openai"),
+            "neon": ReasoningStub("stub/neon", "google", rejects="9109.00"),
+        },
+    }
+
+
+def _prepare(out: Path, tier: str) -> tuple[Path, Path, dev.World]:
+    """The synthetic set frozen in ``out``; under another tier, written here by hand."""
+
+    if tier == "dev":
+        return run.prepare_devset(out, now=NOW)
+    world = dev.world()
+    out.mkdir(parents=True)
+    questions = out / "questions.json"
+    questions.write_text(
+        json.dumps({**world.questions, "tier": tier}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+    )
+    zq.freeze(questions, out / "questions.freeze.json", now=NOW, families=world.families)
+    return questions, out / "questions.freeze.json", world
+
+
+def _run(  # noqa: PLR0913
+    out: Path,
+    *,
+    pot: str = "1",
+    judge_pot: str = "1",
+    tier: str = "dev",
+    books: Path | None = None,
+    run_id: str = "z4-test",
+    script=None,
+    **options,
+):
+    questions, freeze, world = _prepare(out, tier)
+    folder = books or out / "books"
+    return run.run(
+        questions,
+        freeze,
+        snapshot=world.snapshot,
+        families=world.families,
+        generator=FixedGenerator(
+            script or devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))
+        ),
+        extractor=zl.PassageExtractor(zl.regex_backend, model="regex"),
+        books=zb.Books(zb.LEDGER, limit_usd=Decimal(pot), folder=folder),
+        judge_books=zb.Books(zb.JUDGE_LEDGER, limit_usd=Decimal(judge_pot), folder=folder),
+        out=out,
+        seed="dev-seed",
+        now=NOW,
+        run_id=run_id,
+        settings=SETTINGS,
+        min_answers=zp.REFERENCE_MIN,
+        **{**_judges(), **options},
+    )
+
+
+@pytest.fixture(scope="module")
+def done(tmp_path_factory) -> tuple[Path, dict]:
+    out = tmp_path_factory.mktemp("z4run") / "run"
+    return out, _run(out, stability=2)
+
+
+def _counts(**given: int) -> dict[str, int]:
+    return dict.fromkeys(("ja", "teilweise", "nein", "pruefen", "kein_urteil"), 0) | given
+
+
+def _questions_of(out: Path) -> dict[str, str]:
+    key = json.loads((out / "key.json").read_text(encoding="utf-8"))
+    return {entry["answer_id"]: entry["question_id"] for entry in key["items"]}
+
+
+def test_the_synthetic_set_is_frozen_as_a_dev_set_of_four_questions(tmp_path: Path) -> None:
+    questions, freeze, world = run.prepare_devset(tmp_path / "run", now=NOW)
+
+    frozen = zq.load_frozen(questions, freeze, world.families)
+
+    assert frozen.tier == "dev"
+    assert [q.question_id for q in frozen.questions] == ["D1", "D2", "D3", "D4"]
+    assert [q.abstention_expected for q in frozen.questions] == [False, False, False, True]
+    assert world.editions == ("2024-01-01", "2024-07-01", "2025-01-01")
+
+
+def test_every_cell_is_answered_packed_and_judged_by_all_four_judges(done) -> None:
+    out, summary = done
+
+    assert summary["matrix"] == {"cells": 12, "outcomes": {"answer": 12}, "stopped": None}
+    assert summary["packet"]["answers"] == 12
+    assert summary["packet"]["questions"] == ["D1", "D2", "D3", "D4"]
+    assert summary["packet"]["complete"] == ["D1", "D2", "D3", "D4"]
+    assert summary["packet"]["left_out"] == []
+    assert len(summary["packet"]["reference"]) == 8
+    judges = summary["judges"]
+    assert {name: j["kind"] for name, j in judges.items()} == {
+        "luna": "typed",
+        "jev": "typed",
+        "sol": "reasoning",
+        "neon": "reasoning",
+    }
+    assert [judges[n]["calls"] for n in ("luna", "jev", "sol", "neon")] == [54, 54, 12, 12]
+    assert all(j["no_judgement"] == 0 and j["stopped"] is None for j in judges.values())
+    assert json.loads((out / "summary.json").read_text(encoding="utf-8")) == summary
+    assert (out / "paket" / "paket.md").exists()
+    assert (out / "paket" / "bewertung-E1.csv").exists()
+
+
+def test_the_cost_of_the_run_is_the_sum_of_both_ledgers(done) -> None:
+    out, summary = done
+    repeated = sum(
+        REQUESTS[_questions_of(out)[aid]] for aid in summary["stability"]["answers"]
+    )
+
+    cost = summary["cost"]
+
+    assert cost["generator_micro_usd"] == 12 * 6_000
+    assert [summary["judges"][n]["cost_micro_usd"] for n in ("luna", "sol")] == [
+        54 * 100,
+        12 * 3_000,
+    ]
+    stability = 2 * repeated * 100 + 2 * 2 * 3_000
+    assert cost["judges_micro_usd"] == 2 * 5_400 + 2 * 36_000 + stability
+    assert cost["total_micro_usd"] == cost["generator_micro_usd"] + cost["judges_micro_usd"]
+    assert cost["pots_micro_usd"] == {"generator": 1_000_000, "judges": 1_000_000}
+    settled = [
+        sum(
+            e["cost_micro_usd"]
+            for e in zb.read(out / "books" / name)
+            if e["event"] == "settle"
+        )
+        for name in (zb.LEDGER, zb.JUDGE_LEDGER)
+    ]
+    assert settled == [cost["generator_micro_usd"], cost["judges_micro_usd"]]
+    # the stubs' typed calls carry no cost from LiteLLM, the reasoning calls 2,900 each
+    typed_calls, reasoning_calls = 2 * 54 + 2 * repeated, 2 * 12 + 2 * 2
+    assert cost["litellm_cross_check"] == {
+        "calls": typed_calls + reasoning_calls,
+        "price_table_micro_usd": typed_calls * 100 + reasoning_calls * 3_000,
+        "litellm_micro_usd": reasoning_calls * 2_900,
+        "calls_without_litellm_cost": typed_calls,
+    }
+
+
+def test_the_first_stage_shows_no_verdict_and_no_variant(done) -> None:
+    out, summary = done
+
+    text = json.dumps(summary, ensure_ascii=False)
+
+    assert set(summary["judges"]["luna"]) == {
+        "kind",
+        "family",
+        "model",
+        "calls",
+        "no_judgement",
+        "cost_micro_usd",
+        "stopped",
+    }
+    assert "verdict" not in text and "variant" not in text
+    assert not (out / "report.json").exists()
+
+
+def test_a_stability_repetition_judges_two_reference_answers_again(done) -> None:
+    out, summary = done
+
+    stability = summary["stability"]
+
+    assert stability["answers"] == summary["packet"]["reference"][:2]
+    whole = {"no_judgement": 0, "stopped": None}
+    assert stability["judges"]["sol"] == {"calls": 2, "cost_micro_usd": 6_000, **whole}
+    repeated = sum(REQUESTS[_questions_of(out)[aid]] for aid in stability["answers"])
+    assert stability["judges"]["jev"] == {
+        "calls": repeated,
+        "cost_micro_usd": repeated * 100,
+        **whole,
+    }
+
+
+def test_the_report_scores_each_variant_from_the_typed_judgements(done) -> None:
+    out, _ = done
+
+    report = run.report(out)
+
+    assert report["reference"] is None
+    for variant in ("A", "B", "C"):
+        luna = report["variants"][variant]["typed"]["luna"]
+        assert luna["answers"] == 4
+        all_four = {"rate": 1.0, "ja": 4, "total": 4, "undecided": 0}
+        assert luna["statement_fulfilment"] == all_four
+        assert luna["citation_recall"] == all_four
+        assert luna["citation_precision"] == {**all_four, "ja": 3, "total": 3}
+        assert luna["temporal_error"] == {
+            "rate": 1 / 3,
+            "error": 1,
+            "compared": 3,
+            "undecided": 0,
+        }
+        assert luna["abstention"]["correct_abstention"] == 1
+        assert luna["abstention"]["answered"] == 3
+        jev = report["variants"][variant]["typed"]["jev"]
+        assert jev["statement_fulfilment"] == {**all_four, "rate": 0.75, "ja": 3}
+        assert jev["temporal_error"]["rate"] == 0.0
+        verdicts = report["variants"][variant]["verdicts"]
+        assert verdicts["luna"] == _counts(ja=3, teilweise=1)
+        assert verdicts["jev"] == _counts(ja=3, teilweise=1)
+        assert verdicts["sol"] == _counts(ja=4)
+        assert verdicts["neon"] == _counts(ja=3, nein=1)
+        assert report["variants"][variant]["cells"] == {"answer": 4}
+        # every question was answered under A, B and C: the paired view is the whole view
+        paired = report["paired"]["variants"][variant]
+        assert paired == {"answers": 4, "verdicts": verdicts, "typed": {"luna": luna, "jev": jev}}
+    assert report["paired"]["questions"] == 4
+    assert json.loads((out / "report.json").read_text(encoding="utf-8")) == report
+
+
+def test_an_answer_is_judged_although_another_variant_failed_on_its_question(
+    tmp_path: Path,
+) -> None:
+    asked: Counter = Counter()
+
+    def one_fails(request: zr.GenRequest) -> zr.GenResponse:
+        """The third request on 9102.00, the last variant of its question, is no answer."""
+        response = devset_script(request)
+        if "9102.00" in str(request.messages[0]["content"]).split("</frage>")[0]:
+            asked["9102.00"] += 1
+            if asked["9102.00"] == 3:
+                return dataclasses.replace(response, text="kein JSON")
+        return response
+
+    out = tmp_path / "run"
+
+    summary = _run(out, script=one_fails)
+
+    assert summary["matrix"]["outcomes"] == {"answer": 11, "invalid_answer": 1}
+    packet = summary["packet"]
+    assert packet["answers"] == 11
+    assert packet["questions"] == ["D1", "D2", "D3", "D4"] and packet["left_out"] == []
+    assert len(packet["complete"]) == 3
+    assert summary["judges"]["sol"]["calls"] == 11  # the two other answers are judged too
+    assert all(judge["no_judgement"] == 0 for judge in summary["judges"].values())
+    report = run.report(out)
+    answers = {v: report["variants"][v]["answers"] for v in ("A", "B", "C")}
+    assert sorted(answers.values()) == [3, 4, 4]
+    failed = min(answers, key=answers.get)
+    assert report["variants"][failed]["cells"] == {"answer": 3, "invalid_answer": 1}
+    assert report["variants"][failed]["typed"]["luna"]["answers"] == 3
+    # the comparison of the variants: only the three questions all of them answered
+    assert report["paired"]["questions"] == 3
+    for variant in ("A", "B", "C"):
+        paired = report["paired"]["variants"][variant]
+        assert paired["answers"] == 3
+        assert paired["typed"]["luna"]["answers"] == 3
+        assert sum(paired["verdicts"]["sol"].values()) == 3
+
+
+def test_the_report_gives_the_agreement_between_every_two_judges(done) -> None:
+    out, _ = done
+
+    pairs = {tuple(p["judges"]): p for p in run.report(out)["inter_judge"]}
+
+    assert sorted(pairs) == [
+        ("jev", "luna"),
+        ("jev", "neon"),
+        ("jev", "sol"),
+        ("luna", "neon"),
+        ("luna", "sol"),
+        ("neon", "sol"),
+    ]
+    assert all(p["n"] == 12 for p in pairs.values())
+    # luna and jev agree on D2 and D4 only: 6 of 12; each says ja 9 times and teilweise 3 times
+    assert pairs[("jev", "luna")]["raw_agreement"] == 0.5
+    assert pairs[("jev", "luna")]["kappa"] == pytest.approx(float(Fraction(-1, 3)))
+    # jev and neon agree on D2 and D3; expected by chance (9/12)(9/12) = 9/16
+    assert pairs[("jev", "neon")]["kappa"] == pytest.approx(float(Fraction(-1, 7)))
+    # sol says ja every time: agreement is what chance gives, kappa 0
+    assert pairs[("luna", "sol")]["raw_agreement"] == 0.75
+    assert pairs[("luna", "sol")]["kappa"] == pytest.approx(0.0)
+
+
+def test_the_report_says_how_stable_each_judge_was_on_the_repeated_answers(done) -> None:
+    out, summary = done
+    questions = _questions_of(out)
+    asked = {"D1": 8, "D2": 6, "D3": 6, "D4": 1}  # typed questions per answer
+
+    stability = run.report(out)["stability"]
+
+    typed = sum(asked[questions[aid]] for aid in summary["stability"]["answers"])
+    assert stability["luna"] == {
+        "answers": 2,
+        "same_verdict": 2,
+        "questions": typed,
+        "compared": typed,
+        "same_judgement": typed,
+        "largest_shift": 0.0,
+    }
+    assert stability["neon"] == {"answers": 2, "same_verdict": 2}
+
+
+def test_only_a_dev_set_is_reported_without_a_registered_reference(tmp_path: Path) -> None:
+    out = tmp_path / "run"
+    _run(out, tier="retrospective")
+
+    with pytest.raises(run.ReferenceMissing):
+        run.report(out)
+
+    assert not (out / "report.json").exists()
+
+
+def _reference(out: Path, summary: dict, folder: Path) -> tuple[Path, Path, dict]:
+    """The registered reference of a run: it rejects the answers of D4 and accepts the rest."""
+
+    questions = _questions_of(out)
+    form = out / "paket" / "bewertung-E1.csv"
+    lines = form.read_text(encoding="utf-8-sig").splitlines()
+    rated = {
+        aid: "nein" if questions[aid] == "D4" else "ja"
+        for aid in summary["packet"]["reference"]
+    }
+    form.write_text(
+        "\n".join([lines[0], *(f"{aid};gesamt;{verdict};" for aid, verdict in rated.items())])
+        + "\n",
+        encoding="utf-8",
+    )
+    packet = out / "paket" / "paket.json"
+    rating = zp.write_rating(
+        zp.intake(form, packet, rater_id="E1", submitted_at=NOW), folder / "E1.json"
+    )
+    zp.register(rating, folder / "register.jsonl", packet, now=NOW)
+    return rating, folder / "register.jsonl", rated
+
+
+def test_a_reference_added_after_a_report_without_one_is_refused(tmp_path: Path) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, reference_size=10)
+    run.report(out)  # a dev set: the verdicts per variant are now known
+    rating, register, _ = _reference(out, summary, tmp_path)
+
+    with pytest.raises(run.AlreadyUnblinded):
+        run.report(out, reference=rating, register=register)
+
+    assert json.loads((out / "report.json").read_text(encoding="utf-8"))["reference"] is None
+
+
+def test_a_dev_set_rated_before_its_first_report_is_measured_against_the_reference(
+    tmp_path: Path,
+) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, reference_size=10)
+    rating, register, _ = _reference(out, summary, tmp_path)
+
+    report = run.report(out, reference=rating, register=register)
+
+    assert report["reference"] == {"rater": "E1", "n": 10}
+    assert run.report(out, reference=rating, register=register)["reference"]["n"] == 10
+
+
+def test_the_report_measures_each_judge_against_the_registered_reference(
+    tmp_path: Path,
+) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, tier="retrospective", reference_size=10)
+    rating, register, rated = _reference(out, summary, tmp_path)
+
+    report = run.report(out, reference=rating, register=register)
+
+    assert report["reference"] == {"rater": "E1", "n": 10}
+    rejected = sum(verdict == "nein" for verdict in rated.values())
+    assert rejected >= 1  # ten of twelve answers always hold one of the three D4 answers
+    # neon rejects exactly the D4 answers the reference rejects; sol accepts every one of them
+    assert report["judges"]["neon"]["against_reference"]["kappa"] == pytest.approx(1.0)
+    assert report["judges"]["neon"]["false_acceptance"]["value"] == 0.0
+    assert report["judges"]["sol"]["false_acceptance"]["value"] == 1.0
+    assert report["judges"]["sol"]["auroc"] is None
+    assert set(report["judges"]["luna"]["auroc"]) == {"correct_vs_rest", "usable_vs_wrong"}
+    counted = sum(report["variants"][v]["reference"]["nein"] for v in ("A", "B", "C"))
+    assert counted == rejected
+
+
+def test_a_generator_pot_that_cannot_hold_a_question_stops_before_anything_is_sent(
+    tmp_path: Path,
+) -> None:
+    out = tmp_path / "run"
+    generator_calls = []
+
+    def counting(request: zr.GenRequest) -> zr.GenResponse:
+        generator_calls.append(request)
+        return devset_script(request)
+
+    questions, freeze, world = run.prepare_devset(out, now=NOW)
+    judges = _judges()
+
+    summary = run.run(
+        questions,
+        freeze,
+        snapshot=world.snapshot,
+        families=world.families,
+        generator=FixedGenerator(
+            counting, family="claude", prices=(Decimal("3"), Decimal("15"))
+        ),
+        extractor=zl.PassageExtractor(zl.regex_backend, model="regex"),
+        books=zb.Books(zb.LEDGER, limit_usd=Decimal("0.01"), folder=out / "books"),
+        judge_books=zb.Books(zb.JUDGE_LEDGER, limit_usd=Decimal("1"), folder=out / "books"),
+        out=out,
+        seed="dev-seed",
+        now=NOW,
+        run_id="z4-test",
+        settings=SETTINGS,
+        min_answers=zp.REFERENCE_MIN,
+        **judges,
+    )
+
+    assert generator_calls == []
+    assert summary["matrix"]["stopped"] == "admission_budget"
+    assert summary["packet"] is None and summary["judges"] == {}
+    assert judges["typed"]["luna"].requests == 0 and judges["reasoning"]["sol"].sent == 0
+    assert summary["cost"]["total_micro_usd"] == 0
+
+
+def test_a_choice_that_changes_between_the_passes_is_not_a_stable_judgement(
+    tmp_path: Path,
+) -> None:
+    seen: Counter = Counter()
+
+    def flips(ask: zt.Ask):
+        """Another edition the second time, with the same probability; recall is unreadable."""
+        if ask.metric == "recall":
+            return "unreadable"
+        if ask.metric != "edition":
+            return None
+        seen[ask.key] += 1
+        return "2025-01-01" if seen[ask.key] > 1 else None
+
+    out = tmp_path / "run"
+    typed = {"luna": TypedStub("stub/luna", "openai", flips)}
+    _run(out, stability=6, typed=typed)
+
+    stability = run.report(out)["stability"]["luna"]
+
+    judged = json.loads((out / "judgements.json").read_text(encoding="utf-8"))
+    rows = judged["r2"]["typed"]["luna"]["judgements"]
+    editions = [row for row in rows if row["metric"] == "edition"]
+    unreadable = sum(row["metric"] == "recall" for row in rows)
+    assert editions and unreadable  # six of eight reference answers hold at least one claim
+    assert stability["questions"] == len(rows)
+    assert stability["compared"] == len(rows) - unreadable  # no judgement, nothing to compare
+    assert stability["same_judgement"] == len(rows) - unreadable - len(editions)
+    others = len(editions[0]["probabilities"]) - 1
+    assert stability["largest_shift"] == pytest.approx(0.9 - 0.1 / others)
+
+
+def test_a_run_reports_what_it_spent_itself_not_what_the_ledgers_hold(tmp_path: Path) -> None:
+    books = tmp_path / "books"
+    first = _run(tmp_path / "first", books=books, run_id="z4-first")
+
+    second = _run(tmp_path / "second", books=books, run_id="z4-second")
+
+    # the same cells are booked already: the second run sends nothing
+    assert "answer" not in second["matrix"]["outcomes"]
+    assert second["packet"] is None
+    assert second["cost"]["generator_micro_usd"] == 0
+    assert second["cost"]["judges_micro_usd"] == 0
+    assert second["cost"]["total_micro_usd"] == 0
+    assert first["cost"]["generator_micro_usd"] == 12 * 6_000
+    assert first["cost"]["judges_micro_usd"] == 2 * 5_400 + 2 * 36_000
+    assert second["cost"]["ledgers_micro_usd"] == {
+        "generator": 12 * 6_000,
+        "judges": 2 * 5_400 + 2 * 36_000,
+    }
+
+
+def test_a_judge_pot_that_runs_out_stops_the_judges_and_is_reported(tmp_path: Path) -> None:
+    out = tmp_path / "run"
+
+    summary = _run(out, judge_pot="0.04", judge_input_tokens=1_000)
+
+    # the typed judges run first (2 x 5,400); a reasoning call is admitted at its ceiling of
+    # 22,000, so sol's fourth call no longer fits: 10,800 + 3 x 3,000 + 22,000 is over 40,000
+    assert summary["judges"]["luna"]["stopped"] is None
+    assert summary["judges"]["sol"]["calls"] == 3
+    assert summary["judges"]["sol"]["stopped"] == "admission_budget"
+    assert summary["judges"]["neon"]["calls"] == 0
+    assert summary["cost"]["judges_micro_usd"] == 10_800 + 9_000
+    report = run.report(out)
+    assert report["variants"]["A"]["verdicts"]["neon"]["kein_urteil"] == 4
+
+
+def test_the_whole_run_is_one_trace_named_by_its_run_id(tmp_path: Path, monkeypatch) -> None:
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    monkeypatch.setattr(analyst_trace, "_TRACER", provider.get_tracer("test"))
+    monkeypatch.setattr(analyst_trace, "_READY", True)
+
+    _run(tmp_path / "run")
+
+    spans = exporter.get_finished_spans()
+    roots = [s for s in spans if s.parent is None]
+    assert [s.name for s in roots] == ["z4.run"]
+    assert roots[0].attributes["tarifhub.run_id"] == "z4-test"
+    assert {s.context.trace_id for s in spans} == {roots[0].context.trace_id}
+    assert sum(s.name == "judge.typed" for s in spans) == 108
+    assert not any("Taxpunkte" in str(dict(s.attributes)) for s in spans)
+
+
+def test_the_recorded_judges_are_built_with_their_pinned_models_and_prices() -> None:
+    calls = []
+
+    class Stand:
+        """Stands in for the LiteLLM module."""
+
+        @staticmethod
+        def completion(**kwargs):
+            """Never called here."""
+            calls.append(kwargs)
+
+        decisions = systemone = completion
+
+    judges = run.live_judges(Stand, run.load_judges(), version="1.112.2")
+
+    assert {n: j.model for n, j in judges["reasoning"].items()} == {
+        "sol": "openai/gpt-6.2-sol",
+        "neon": "gemini/gemini-4-neon",
+    }
+    assert {n: j.model for n, j in judges["typed"].items()} == {
+        "luna": "openai/gpt-6-luna",
+        "jev": "typesafe/jev-1.14.0",
+    }
+    assert {j.family for group in judges.values() for j in group.values()} == {
+        "openai",
+        "google",
+        "typesafe",
+    }
+    # 1,000 input tokens and the 8,000-token output allowance at USD 2 / 10 and USD 3 / 15
+    assert judges["reasoning"]["sol"].ceiling_micro(1_000) == 2_000 + 80_000
+    assert judges["reasoning"]["neon"].ceiling_micro(1_000) == 3_000 + 120_000
+    # one million input tokens at USD 0.10 and USD 0.042
+    assert judges["typed"]["luna"].cost_micro({"input_tokens": 1_000_000}) == 100_000
+    assert judges["typed"]["jev"].cost_micro({"input_tokens": 1_000_000}) == 42_000
+    assert calls == []
+
+
+def test_a_litellm_without_the_decision_routes_is_refused() -> None:
+    with pytest.raises(RuntimeError, match=r"1\.104\.2"):
+        run.live_judges(object(), run.load_judges(), version="1.103.9")
+
+
+def test_the_command_names_the_missing_keys_and_sends_nothing(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "TYPESAFE_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "set")
+
+    code = run.main(
+        [
+            "run",
+            "--devset",
+            "--out",
+            str(tmp_path / "run"),
+            "--pot-usd",
+            "1.15",
+            "--judge-pot-usd",
+            "0.80",
+            "--effort",
+            "medium",
+        ]
+    )
+
+    printed = capsys.readouterr().out
+    assert code == 2
+    assert "ANTHROPIC_API_KEY, GEMINI_API_KEY, TYPESAFE_API_KEY" in printed
+    assert "OPENAI_API_KEY" not in printed
+    assert not (tmp_path / "run").exists()
+
+
+KEYS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "TYPESAFE_API_KEY")
+
+
+def _command(out: Path, *more: str) -> list[str]:
+    return [
+        "run",
+        "--devset",
+        "--out",
+        str(out),
+        "--pot-usd",
+        "0.50",
+        "--judge-pot-usd",
+        "0.80",
+        "--effort",
+        "medium",
+        "--max-input-tokens",
+        "2000",
+        "--max-output-tokens",
+        "500",
+        *more,
+    ]
+
+
+def _stand_ins(monkeypatch) -> FixedGenerator:
+    """The command line with every key set and stand-ins where it builds the live clients."""
+
+    for name in KEYS:
+        monkeypatch.setenv(name, "set")
+    generator = FixedGenerator(
+        devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))
+    )
+    monkeypatch.setattr(run, "_live", lambda args, config: (generator, _judges()))
+    return generator
+
+
+def test_the_command_runs_the_synthetic_set_and_then_reports_it(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    out = tmp_path / "run"
+    _stand_ins(monkeypatch)
+
+    code = run.main(_command(out, "--stability", "2"))
+
+    first = capsys.readouterr().out
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert code == 0
+    assert summary["matrix"] == {"cells": 12, "outcomes": {"answer": 12}, "stopped": None}
+    assert summary["packet"]["answers"] == 12
+    assert len(summary["stability"]["answers"]) == 2
+    assert summary["cost"]["generator_micro_usd"] == 12 * 6_000
+    assert summary["cost"]["pots_micro_usd"] == {"generator": 500_000, "judges": 800_000}
+    assert (out / "books" / zb.LEDGER).is_file()  # the run's own books, not the repository's
+    assert "12 cells" in first and "judge neon (stub/neon): 12 calls" in first
+    assert "variant" not in first
+
+    assert run.main(["report", "--out", str(out)]) == 0
+
+    second = capsys.readouterr().out
+    assert "variant A: 4 answers" in second
+    assert "jev / luna: kappa" in second
+    assert (out / "report.json").is_file()
+
+
+def test_the_command_fails_when_a_judge_was_stopped(tmp_path: Path, monkeypatch, capsys) -> None:
+    _stand_ins(monkeypatch)
+    nothing, half = tmp_path / "nothing", tmp_path / "half"
+
+    # a pot below one typed call: every answer is packed and no judge scores one
+    assert run.main(_command(nothing, "--judge-pot-usd", "0.0001")) == 1
+
+    summary = json.loads((nothing / "summary.json").read_text(encoding="utf-8"))
+    assert summary["matrix"]["outcomes"] == {"answer": 12}
+    assert summary["packet"]["answers"] == 12
+    assert all(judge["stopped"] for judge in summary["judges"].values())
+    assert "stopped" in capsys.readouterr().out
+
+    # the first pass costs 82,800 and its last call is admitted at 79,800 + 22,000; the second
+    # pass then has no room for a reasoning call
+    more = ("--judge-pot-usd", "0.102", "--judge-input-tokens", "1000", "--stability", "2")
+    assert run.main(_command(half, *more)) == 1
+
+    summary = json.loads((half / "summary.json").read_text(encoding="utf-8"))
+    assert not any(judge["stopped"] for judge in summary["judges"].values())
+    assert summary["stability"]["judges"]["sol"]["stopped"] == "admission_budget"
+    assert "second pass" in capsys.readouterr().out
+
+
+def _given(out: Path, questions: Path, record: Path | None) -> list[str]:
+    """The command over a frozen set given as files, in place of the built-in set."""
+
+    files = ["--questions", str(questions)]
+    if record is not None:
+        files += ["--freeze-record", str(record)]
+    return [word for word in _command(out) if word != "--devset"] + files
+
+
+def test_the_command_runs_a_frozen_set_given_as_files(tmp_path: Path, monkeypatch) -> None:
+    _stand_ins(monkeypatch)
+    world = dev.world()
+    second = {
+        **world.questions,
+        "set_id": "second-synthetic-set",
+        "questions": world.questions["questions"][:2],
+    }
+    questions, record = tmp_path / "set" / "questions.json", tmp_path / "set" / "freeze.json"
+    questions.parent.mkdir()
+    questions.write_text(json.dumps(second, ensure_ascii=False, indent=1), encoding="utf-8")
+    zq.freeze(questions, record, now=NOW, families=world.families)
+    out = tmp_path / "run"
+
+    assert run.main(_given(out, questions, record)) == 0
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert summary["set"]["set_id"] == "second-synthetic-set"
+    assert summary["matrix"] == {"cells": 6, "outcomes": {"answer": 6}, "stopped": None}
+    assert summary["packet"]["answers"] == 6
+    assert not (out / "questions.json").exists()  # the set stays where it was frozen
+
+
+def test_the_command_refuses_a_given_set_it_cannot_run(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    questions, record, _ = _prepare(tmp_path / "dev", "dev")
+    out = tmp_path / "run"
+
+    assert run.main(_given(out, questions, None)) == 2
+    assert "--freeze-record" in capsys.readouterr().out
+
+    # a set of another tier needs the evaluation snapshot, which this command does not wire
+    other, its_record, _ = _prepare(tmp_path / "retrospective", "retrospective")
+    assert run.main(_given(out, other, its_record)) == 2
+    assert "synthetic corpus" in capsys.readouterr().out
+
+    questions.write_text(
+        questions.read_text(encoding="utf-8").replace("9101.00", "9101.01"), encoding="utf-8"
+    )
+    assert run.main(_given(out, questions, record)) == 2
+    assert "refused, nothing sent" in capsys.readouterr().out
+    assert generator.requests == [] and not out.exists()
+
+
+def test_the_command_refuses_a_folder_that_already_holds_something(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    out = tmp_path / "run"
+    out.mkdir()
+    (out / "summary.json").write_text("{}", encoding="utf-8")
+    generator = _stand_ins(monkeypatch)
+
+    assert run.main(_command(out)) == 2
+
+    assert "is not empty" in capsys.readouterr().out
+    assert generator.sent == 0
+    assert sorted(p.name for p in out.iterdir()) == ["summary.json"]
+
+
+def test_the_report_command_refuses_a_reference_without_its_register(
+    tmp_path: Path, capsys
+) -> None:
+    code = run.main(["report", "--out", str(tmp_path), "--reference", str(tmp_path / "r.json")])
+
+    assert code == 2
+    assert "together" in capsys.readouterr().out

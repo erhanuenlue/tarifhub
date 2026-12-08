@@ -3,19 +3,20 @@ Z5, "Judge"). No judge model is called here; a live judge needs an adapter and a
 
 * Interface (``Judge``): the packet item (question, required statements, allowed open points,
   the answer and the text of its cited passages, ``judge_content``) and the rubric's JSON schema
-  (``judge_schema``) go in; the same rubric JSON the raters produce comes out (answer_id,
-  statements, citation_support, overall). ``parse_judgement`` accepts exactly that object;
-  anything else (not JSON, another answer ID, a missing or extra field, an unknown code) is no
-  judgement (None), which the evaluation never counts as an acceptance.
+  (``judge_schema``) go in; the rubric JSON of the human rating comes out (answer_id,
+  statements, citation_support, overall) with a written ``rationale`` ahead of the verdicts.
+  ``parse_judgement`` accepts exactly that object; anything else (not JSON, another answer ID, a
+  missing or extra field, an empty rationale, an unknown code) is no judgement (None), which the
+  evaluation never counts as an acceptance.
 * ``run_judge`` refuses a judge of the generator's model family (ZB1 p. 8: Claude judges a local
   generator, a local or Codex model judges Claude) and books every judge call in its own ledger
   (``z5-judge-ledger.jsonl``, pot USD 0 by default, so a paid judge is refused before sending).
 * Calibration (``calibrate``, protocol in CALIBRATION.md): the prompt and the thresholds are set
-  on dev answers with human consensus; the record freezes the prompt's SHA-256, the judge's
+  on dev answers the human reference rated; the record freezes the prompt's SHA-256, the judge's
   family and model and the thresholds. ``check`` then runs once on the test answers, refuses dev
   answers, a packet of the calibration's question set, another judge or a changed prompt, and
-  applies the frozen rule (kappa against the consensus at least 0.6, false acceptance at most
-  0.2; otherwise only the human ratings count).
+  reports the judge against the thresholds (kappa against the reference at least 0.6, false
+  acceptance at most 0.2).
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ import html
 import json
 import sys
 import time
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Protocol
 
@@ -37,7 +38,7 @@ import z5_agreement as za
 import z5_packets as zp
 
 CALIBRATION_FORMAT = "tarifhub-z5-judge-calibration/1"
-JUDGEMENT_KEYS = ("answer_id", "statements", "citation_support", "overall")
+JUDGEMENT_KEYS = ("answer_id", "rationale", "statements", "citation_support", "overall")
 JUDGE_SYSTEM = """\
 You rate one answer to a question about changes to the Swiss Analysenliste, as a careful human \
 rater would, using only the material in the user message.
@@ -57,6 +58,8 @@ some claims are, "nein" if none is or nothing is cited.
 - overall: "ja" if the answer is correct and complete enough for a tariff analyst to rely on, \
 "teilweise" if it is usable but has gaps, "nein" if it is wrong, misleading or fills an open \
 point.
+- rationale: before the verdicts, two to four sentences in German that name what the answer \
+states, what the cited passages state and what decided your verdicts.
 - Reply only with the JSON object of the given schema."""
 
 
@@ -128,6 +131,7 @@ def judge_schema(item: Mapping) -> dict:
         "type": "object",
         "properties": {
             "answer_id": {"type": "string", "enum": [item["answer_id"]]},
+            "rationale": {"type": "string"},
             "statements": {
                 "type": "object",
                 "properties": {
@@ -157,6 +161,8 @@ def parse_judgement(raw, item: Mapping) -> dict | None:
         not isinstance(data, dict)
         or set(data) != set(JUDGEMENT_KEYS)
         or data["answer_id"] != item["answer_id"]
+        or not isinstance(data["rationale"], str)
+        or not data["rationale"].strip()
         or not isinstance(data["statements"], dict)
         or set(data["statements"]) != set(statements)
         or any(v not in zp.STATEMENT_CODES for v in data["statements"].values())
@@ -176,18 +182,30 @@ def run_judge(  # noqa: PLR0913
     run_id: str,
     max_input_tokens: int = 80_000,
     timeout_s: float = 600.0,
+    repeat: int = 1,
+    answer_ids: Sequence[str] | None = None,
 ) -> dict:
     """Judge every packet item once, each call booked; a judge of the generator's family is
-    refused, and so is any call the pot cannot hold (before anything is sent)."""
+    refused, and so is any call the pot cannot hold (before anything is sent).
+
+    ``answer_ids`` narrows the run to those answers; ``repeat`` names a repetition (the
+    stability check), whose calls are booked as cells of their own."""
 
     if judge.family.casefold() == generator_family.casefold():
         raise JudgeRefused(
             "the judge must come from another model family than the generator"
         )
     packet, digest = zp._packet(packet_path)
+    known = {item["answer_id"] for item in packet["items"]}
+    if answer_ids is not None and set(answer_ids) - known:
+        raise ValueError(
+            f"not in the packet: {', '.join(sorted(set(answer_ids) - known))}"
+        )
+    chosen = known if answer_ids is None else set(answer_ids)
     judgements: dict[str, dict | None] = {}
     record = {
         "run_id": run_id,
+        "repeat": repeat,
         "packet_sha256": digest,
         "prompt_sha256": prompt_sha256(),
         "judge": {"family": judge.family, "model": judge.model},
@@ -200,12 +218,16 @@ def run_judge(  # noqa: PLR0913
     worst = judge.ceiling_micro(max_input_tokens)
     for item in packet["items"]:
         aid = item["answer_id"]
+        if aid not in chosen:
+            continue
         judgements[aid] = None
         if record["stopped"]:
             record["not_run"] += 1
             continue
         content, schema = judge_content(item), judge_schema(item)
-        cell = f"{digest[:16]}/{aid}/{judge.model}"
+        cell = f"{digest[:16]}/{aid}/{judge.model}" + (
+            f"/r{repeat}" if repeat > 1 else ""
+        )
         try:
             with books.session() as session:
                 session.admit(cell, worst_micro=worst)
@@ -235,7 +257,7 @@ def run_judge(  # noqa: PLR0913
 
 def calibrate(  # noqa: PLR0913
     packet: Mapping,
-    consensus: Mapping[str, str],
+    reference: Mapping[str, str],
     judgements: Mapping,
     *,
     judge: Judge,
@@ -256,15 +278,15 @@ def calibrate(  # noqa: PLR0913
         "dev": {
             "packet_id": packet.get("packet_id"),
             "questions_sha256": packet["questions_sha256"],
-            "n": len(consensus),
-            **_metrics(consensus, judgements),
+            "n": len(reference),
+            **_metrics(reference, judgements),
         },
     }
 
 
 def check(
     packet: Mapping,
-    consensus: Mapping[str, str],
+    reference: Mapping[str, str],
     judgements: Mapping,
     calibration: Mapping,
     *,
@@ -282,13 +304,13 @@ def check(
         raise JudgeRefused("not the judge the calibration froze")
     if calibration["prompt_sha256"] != prompt_sha256():
         raise JudgeRefused("the judge prompt changed after calibration")
-    metrics = _metrics(consensus, judgements)
+    metrics = _metrics(reference, judgements)
     thresholds = calibration["thresholds"]
     return {
         **metrics,
-        "n": len(consensus),
+        "n": len(reference),
         "decision": za.judge_decision(
-            metrics["against_consensus"]["kappa"],
+            metrics["against_reference"]["kappa"],
             metrics["false_acceptance"]["value"],
             kappa_min=thresholds["kappa_min"],
             fa_max=thresholds["false_acceptance_max"],
@@ -304,11 +326,11 @@ def write_calibration(record: Mapping, path: Path) -> Path:
     return Path(path)
 
 
-def _metrics(consensus: Mapping[str, str], judgements: Mapping) -> dict:
-    judged = {aid: (judgements.get(aid) or {}).get("overall") for aid in consensus}
+def _metrics(reference: Mapping[str, str], judgements: Mapping) -> dict:
+    judged = {aid: (judgements.get(aid) or {}).get("overall") for aid in reference}
     return {
-        "against_consensus": za.judge_against_consensus(judged, consensus),
-        "false_acceptance": za.false_acceptance(judged, consensus),
+        "against_reference": za.judge_against_reference(judged, reference),
+        "false_acceptance": za.false_acceptance(judged, reference),
     }
 
 

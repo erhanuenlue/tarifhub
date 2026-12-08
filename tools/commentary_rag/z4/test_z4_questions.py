@@ -326,3 +326,105 @@ def test_a_primary_set_is_never_checked_against_a_synthetic_family_table() -> No
     with pytest.raises(zq.QuestionSetInvalid) as caught:
         zq.validate(_set(), families=synthetic)
     assert any("synthetic" in p for p in caught.value.problems)
+
+
+def _drafted(**changes) -> dict:
+    """A primary set the system's author released after a model drafted it."""
+
+    data = _set(saw_material_before=True, works_on_system=True)
+    data["authorship"] = {
+        "mode": "ai_drafted_author_released",
+        "drafted_by": "claude-opus-5-5",
+        "drafted_at": "2026-12-09",
+        "released_at": "2026-12-10",
+        **changes,
+    }
+    return data
+
+
+def test_an_ai_drafted_set_its_author_released_is_a_primary_set_and_is_recorded_so(
+    tmp_path: Path,
+) -> None:
+    data = _drafted()
+    path = _write(tmp_path, data)
+
+    record = zq.freeze(path, tmp_path / "freeze.json", now="2026-12-10T09:00:00+00:00")
+
+    assert record["authorship"] == {
+        "mode": "ai_drafted_author_released",
+        "label": "KI-gestützt entworfen, vom Autor geprüft und freigegeben",
+        "drafted_by": "claude-opus-5-5",
+        "drafted_at": "2026-12-09",
+        "reviewed_by": "K1",
+        "released_at": "2026-12-10",
+    }
+    assert record["author"]["works_on_system"] is True
+    assert {tuple(e["shown_to"]) for e in record["exposure"]} == {
+        ("K1", "claude-opus-5-5")
+    }
+    assert zq.load_frozen(path, tmp_path / "freeze.json").tier == "primary"
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"mode": "ai_written"},
+        {"drafted_by": ""},
+        {"drafted_at": "9 December"},
+        {"released_at": "2026-12-08"},  # released before it was drafted
+        {"reviewer": "K2"},
+    ],
+)
+def test_an_incomplete_authorship_declaration_is_refused(changes: dict) -> None:
+    assert any("authorship" in p for p in _problems(_drafted(**changes)))
+
+
+def test_an_ai_drafted_set_is_released_by_a_person_never_by_a_model() -> None:
+    data = _drafted()
+    data["author"]["kind"] = "model"
+
+    assert any("released by a person" in p for p in _problems(data))
+
+
+def test_a_declared_ai_drafted_set_needs_a_person_in_every_tier() -> None:
+    plain = _set("dev", [_question("Q1", TRAIN_FAMILY)], kind="model")
+    zq.validate(plain)  # without the declaration a dev set may have a model as its author
+
+    declared = copy.deepcopy(plain)
+    declared["authorship"] = _drafted()["authorship"]
+
+    assert any("released by a person" in p for p in _problems(declared))
+
+
+def _unanswerable(qid: str = "Q9") -> dict:
+    """A question the commentary does not answer: the expected answer is an abstention."""
+
+    question = _question(qid, TEST_FAMILIES[0])
+    question.update(abstention_expected=True, required_statements=[], sources=[])
+    return question
+
+
+def test_a_question_the_material_does_not_answer_expects_an_abstention() -> None:
+    answerable, unanswerable = zq.validate(
+        _set(questions=[_question("Q1", TEST_FAMILIES[0]), _unanswerable()])
+    )
+
+    assert (answerable.abstention_expected, unanswerable.abstention_expected) == (
+        False,
+        True,
+    )
+    assert unanswerable.statements == () and unanswerable.sources == ()
+
+
+def test_an_expected_abstention_carries_no_required_statement_and_no_source() -> None:
+    question = _question("Q1", TEST_FAMILIES[0])
+    question["abstention_expected"] = True
+
+    assert any("abstention" in p for p in _problems(_set(questions=[question])))
+
+
+def test_abstention_expected_is_true_or_false() -> None:
+    question = _unanswerable()
+    question["abstention_expected"] = "ja"
+
+    assert any("abstention" in p for p in _problems(_set(questions=[question])))

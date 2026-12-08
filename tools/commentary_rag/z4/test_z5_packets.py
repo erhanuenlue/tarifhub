@@ -1,7 +1,8 @@
-"""Offline tests of the Z5 blind rating packets, rating files and evaluation (``z5_packets``).
+"""Offline tests of the Z5 blind packet, the human reference and the evaluation of the judges
+against it (``z5_packets``).
 
 The answers come from the Z4 dry run (synthetic world, scripted generator): 2 questions under
-A, B and C, so 6 answers. Ratings are invented toy judgements; nothing real is rated.
+A, B and C, so 6 answers. Verdicts are invented toy judgements; nothing real is rated.
 """
 
 from __future__ import annotations
@@ -18,7 +19,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import z4_dryrun as dry
 import z4_questions as zq
-import z5_agreement as za
 import z5_packets as zp
 
 CREATED = "2026-12-02T12:00:00Z"
@@ -61,17 +61,26 @@ def _written(run: dict, tmp_path: Path, seed: str = "toy-seed") -> dict:
 
 
 def _fill(form: Path, verdicts: dict | None = None) -> None:
-    """Fill a form: erfuellt / ja everywhere unless ``verdicts`` says otherwise."""
+    """Fill the reference form: ja everywhere unless ``verdicts`` says otherwise per answer."""
 
     with form.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter=";"))
     for row in rows:
-        default = "erfuellt" if row["feld"].startswith("S") else "ja"
-        row["urteil"] = (verdicts or {}).get((row["answer_id"], row["feld"]), default)
+        row["urteil"] = (verdicts or {}).get(row["answer_id"], "ja")
     with form.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), delimiter=";")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def _reference(paths: dict, tmp_path: Path, verdicts: dict | None = None) -> Path:
+    """The filled form taken in, written and registered: the reference file."""
+
+    _fill(paths["form"], verdicts)
+    rating = zp.intake(paths["form"], paths["packet"], rater_id="E1", submitted_at=CREATED)
+    path = zp.write_rating(rating, tmp_path / "referenz-E1.json")
+    zp.register(path, tmp_path / "register.jsonl", paths["packet"], now=CREATED)
+    return path
 
 
 def test_questions_are_selected_round_robin_over_families_with_the_seed() -> None:
@@ -157,7 +166,23 @@ def test_the_order_follows_the_secret_seed(run: dict) -> None:
     assert order != sorted(order)
 
 
-def test_every_required_statement_has_its_rubric_fields(
+def test_the_reference_sample_is_six_to_ten_answers_fixed_by_the_seed() -> None:
+    answers = [f"X{n:02d}" for n in range(1, 21)]
+
+    picked = zp.select_reference(answers, 8, "seed-a")
+
+    assert len(picked) == 8 and picked == sorted(set(picked))
+    assert set(picked) <= set(answers)
+    assert picked == zp.select_reference(answers, 8, "seed-a")
+    assert picked != zp.select_reference(answers, 8, "seed-b")
+    for size in (5, 11):
+        with pytest.raises(ValueError, match="6 to 10"):
+            zp.select_reference(answers, size, "seed-a")
+    with pytest.raises(ValueError, match="only 7"):
+        zp.select_reference(answers[:7], 8, "seed-a")
+
+
+def test_the_form_asks_one_overall_verdict_for_each_reference_answer(
     run: dict, tmp_path: Path
 ) -> None:
     packet, _ = _build(run)
@@ -166,17 +191,20 @@ def test_every_required_statement_has_its_rubric_fields(
         "zitate": ["ja", "teilweise", "nein"],
         "gesamt": ["ja", "teilweise", "nein"],
     }
-    assert all(item["fields"] == ["S1", "zitate", "gesamt"] for item in packet["items"])
+    assert packet["reference"] == [f"X{n:02d}" for n in range(1, 7)]  # all six answers
+    assert all("fields" not in item for item in packet["items"])
     paths = _written(run, tmp_path)
-    with paths["forms"]["R1"].open(encoding="utf-8-sig", newline="") as handle:
+    with paths["form"].open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter=";"))
-    assert len(rows) == 18 and {r["urteil"] for r in rows} == {""}
-    assert rows[0] == {"answer_id": "X01", "feld": "S1", "urteil": "", "bemerkung": ""}
+    assert len(rows) == 6 and {r["urteil"] for r in rows} == {""}
+    assert rows[0] == {"answer_id": "X01", "feld": "gesamt", "urteil": "", "bemerkung": ""}
 
 
 def test_fewer_answers_than_the_minimum_are_refused(run: dict) -> None:
     with pytest.raises(ValueError):
         _build(run, min_answers=20)
+    with pytest.raises(ValueError):  # six answers cannot give a reference of seven
+        _build(run, reference_size=7)
 
 
 def test_packet_and_key_are_written_only_where_git_cannot_publish_them(
@@ -202,30 +230,46 @@ def test_packet_and_key_are_written_only_where_git_cannot_publish_them(
     assert {p.name for p in (local / "paket").iterdir()} == {
         "paket.json",
         "paket.md",
-        "bewertung-R1.csv",
-        "bewertung-R2.csv",
+        "bewertung-E1.csv",
     }
     stored = json.loads(paths["key"].read_text(encoding="utf-8"))
     assert stored["packet_sha256"] == paths["sha256"]
 
 
-def test_intake_turns_a_filled_form_into_a_rating_file_and_refuses_gaps(
+def test_the_reading_copy_holds_the_reference_answers_only(run: dict) -> None:
+    packet, _ = _build(run)
+    sample = {**packet, "reference": ["X02", "X05"]}
+
+    text = zp.markdown(sample, "0" * 64)
+
+    assert "## Antwort X02" in text and "## Antwort X05" in text
+    assert "## Antwort X01" not in text
+    assert "2 Antworten" in text
+    assert "richtig" in text and "falsch" in text
+    assert "- keine (die Unterlagen" not in text
+    unanswerable = [{**item, "required_statements": []} for item in packet["items"]]
+    assert "- keine (die Unterlagen" in zp.markdown(
+        {**sample, "items": unanswerable}, "0" * 64
+    )
+
+
+def test_intake_turns_the_filled_form_into_the_reference_file_and_refuses_gaps(
     run: dict, tmp_path: Path
 ) -> None:
     paths = _written(run, tmp_path)
-    form = paths["forms"]["R1"]
-    _fill(form, {("X01", "S1"): "Nicht erfüllt", ("X02", "gesamt"): " Teilweise "})
-    rating = zp.intake(form, paths["packet"], rater_id="R1", submitted_at=CREATED)
-    first = rating["ratings"][0]
-    assert first == {
-        "answer_id": "X01",
-        "statements": {"S1": "nicht_erfuellt"},
-        "citation_support": "ja",
-        "overall": "ja",
-        "notes": {},
-    }
-    assert rating["ratings"][1]["overall"] == "teilweise"
-    assert rating["packet_sha256"] == paths["sha256"] and rating["rater_id"] == "R1"
+    form = paths["form"]
+    _fill(form, {"X01": "Falsch", "X02": " Teilweise ", "X03": "correct", "X04": "richtig"})
+    rating = zp.intake(form, paths["packet"], rater_id="E1", submitted_at=CREATED)
+    assert rating["ratings"][0] == {"answer_id": "X01", "overall": "nein", "note": ""}
+    assert [r["overall"] for r in rating["ratings"]] == [
+        "nein",
+        "teilweise",
+        "ja",
+        "ja",
+        "ja",
+        "ja",
+    ]
+    assert rating["packet_sha256"] == paths["sha256"] and rating["rater_id"] == "E1"
 
     def refused(edit) -> list[str]:
         with form.open(encoding="utf-8-sig", newline="") as handle:
@@ -241,7 +285,7 @@ def test_intake_turns_a_filled_form_into_a_rating_file_and_refuses_gaps(
             writer.writeheader()
             writer.writerows(rows)
         with pytest.raises(zp.RatingInvalid) as caught:
-            zp.intake(broken, paths["packet"], rater_id="R1", submitted_at=CREATED)
+            zp.intake(broken, paths["packet"], rater_id="E1", submitted_at=CREATED)
         return caught.value.problems
 
     assert any("missing" in p for p in refused(lambda rows: rows.pop()))
@@ -252,132 +296,126 @@ def test_intake_turns_a_filled_form_into_a_rating_file_and_refuses_gaps(
     assert any(
         "X99" in p for p in refused(lambda rows: rows[0].update(answer_id="X99"))
     )
+    assert any("S1" in p for p in refused(lambda rows: rows[0].update(feld="S1")))
     assert any("empty" in p for p in refused(lambda rows: rows[1].update(urteil="")))
     raw = form.read_text(encoding="utf-8-sig").splitlines()
     raw[3] += ";Rest"  # an unquoted delimiter in a remark adds a column
     extra = tmp_path / "extra.csv"
     extra.write_text("\n".join(raw) + "\n", encoding="utf-8")
     with pytest.raises(zp.RatingInvalid) as caught:
-        zp.intake(extra, paths["packet"], rater_id="R1", submitted_at=CREATED)
+        zp.intake(extra, paths["packet"], rater_id="E1", submitted_at=CREATED)
     assert any("columns" in p for p in caught.value.problems)
 
 
-def test_ratings_are_fixed_by_hash_before_any_evaluation(
+def test_the_reference_is_fixed_by_hash_before_any_evaluation(
     run: dict, tmp_path: Path
 ) -> None:
     paths = _written(run, tmp_path)
-    files = {}
-    for rater in ("R1", "R2"):
-        _fill(paths["forms"][rater])
-        rating = zp.intake(
-            paths["forms"][rater], paths["packet"], rater_id=rater, submitted_at=CREATED
-        )
-        files[rater] = zp.write_rating(rating, tmp_path / f"rating-{rater}.json")
-        entry = zp.register(
-            files[rater], tmp_path / "register.jsonl", paths["packet"], now=CREATED
-        )
-        assert entry["sha256"] == zp.sha256_file(files[rater])
-    files["R1"].write_bytes(files["R1"].read_bytes().replace(b'"ja"', b'"nein"', 1))
+    reference = _reference(paths, tmp_path)
+    entry = zp.read_jsonl(tmp_path / "register.jsonl")[0]
+    assert entry["sha256"] == zp.sha256_file(reference)
+    judges = {"sol": dict.fromkeys((f"X{n:02d}" for n in range(1, 7)), "ja")}
+    reference.write_bytes(reference.read_bytes().replace(b'"ja"', b'"nein"', 1))
     with pytest.raises(zp.RatingChanged):
-        zp.register(
-            files["R1"], tmp_path / "register.jsonl", paths["packet"], now=CREATED
-        )
+        zp.register(reference, tmp_path / "register.jsonl", paths["packet"], now=CREATED)
     with pytest.raises(zp.RatingChanged):
-        zp.evaluate(
-            paths["packet"], (files["R1"], files["R2"]), tmp_path / "register.jsonl"
-        )
+        zp.evaluate(paths["packet"], reference, tmp_path / "register.jsonl", judges=judges)
 
 
-def test_evaluation_reports_agreement_and_refuses_a_consensus_without_adjudication(
+def test_every_judge_is_measured_against_the_one_human_reference(
     run: dict, tmp_path: Path
 ) -> None:
     paths = _written(run, tmp_path)
-    split = {("X01", "gesamt"): "nein", ("X02", "zitate"): "teilweise"}
-    files = {}
-    for rater, verdicts in (("R1", {}), ("R2", split)):
-        _fill(paths["forms"][rater], verdicts)
-        rating = zp.intake(
-            paths["forms"][rater], paths["packet"], rater_id=rater, submitted_at=CREATED
-        )
-        files[rater] = zp.write_rating(rating, tmp_path / f"rating-{rater}.json")
-        zp.register(
-            files[rater], tmp_path / "register.jsonl", paths["packet"], now=CREATED
-        )
-    pair = (files["R1"], files["R2"])
-    agreement = zp.rater_agreement(paths["packet"], pair)
-    # Overall: 5 of 6 equal; R1 says ja on all 6 (one category), R2 ja 5 and nein 1:
-    # pe = (6x5 + 0x1) / 36 = 5/6, po = 5/6, so kappa = 0.
-    assert agreement["gesamt"]["raw_agreement"] == pytest.approx(5 / 6)
-    assert agreement["gesamt"]["kappa"] == pytest.approx(0.0, abs=1e-12)
-    assert agreement["gesamt"]["disagreements"] == 1
-    with pytest.raises(za.Unadjudicated) as missing:
-        zp.evaluate(paths["packet"], pair, tmp_path / "register.jsonl")
-    assert missing.value.keys == [("X01", "gesamt"), ("X02", "zitate")]
-    adjudication = tmp_path / "schiedsspruch.json"
-    adjudication.write_text(
-        json.dumps(
-            {
-                "format": zp.ADJUDICATION_FORMAT,
-                "packet_sha256": paths["sha256"],
-                "adjudicator": "E1",
-                "decided_at": CREATED,
-                "decisions": [
-                    {
-                        "answer_id": "X01",
-                        "feld": "gesamt",
-                        "urteil": "nein",
-                        "begruendung": "Pflichtaussage fehlt.",
-                    },
-                    {
-                        "answer_id": "X02",
-                        "feld": "zitate",
-                        "urteil": "ja",
-                        "begruendung": "Zitat stützt die Aussage.",
-                    },
-                ],
-            }
+    reference = _reference(paths, tmp_path, {"X01": "falsch", "X02": "teilweise"})
+    keys = [f"X{n:02d}" for n in range(1, 7)]
+    # reference: nein, teilweise, ja, ja, ja, ja
+    judges = {
+        "sol": dict(zip(keys, ["ja", "teilweise", None, "ja", "ja", "ja"], strict=True)),
+        "luna": dict(
+            zip(keys, ["nein", "pruefen", "ja", "ja", "ja", "teilweise"], strict=True)
         ),
-        encoding="utf-8",
-    )
-    judgements = {f"X{n:02d}": {"overall": "ja"} for n in range(1, 7)}
-    judgements["X03"] = None  # an invalid judge output: no judgement
+    }
+    scores = {"luna": dict(zip(keys, [0.2, 0.6, 0.9, 0.8, 0.5, 0.7], strict=True))}
+
     result = zp.evaluate(
         paths["packet"],
-        pair,
+        reference,
         tmp_path / "register.jsonl",
-        adjudication_path=adjudication,
-        judgements=judgements,
+        judges=judges,
+        scores=scores,
     )
-    assert result["consensus"]["gesamt"]["X01"] == "nein"
-    # The humans rejected X01 only; the judge accepted it: false acceptance 1 / 1.
-    assert result["judge"]["false_acceptance"]["value"] == 1.0
-    assert result["judge"]["decision"]["reliable"] is False
+
+    assert result["reference"]["rater"] == "E1" and result["reference"]["n"] == 6
+    assert result["reference"]["labels"]["X01"] == "nein"
+    sol, luna = result["judges"]["sol"], result["judges"]["luna"]
+    # sol: 4 of 6 equal. Reference: ja 4, teilweise 1, nein 1; sol: ja 4, teilweise 1, no
+    # judgement 1. pe = (4x4 + 1x1) / 36 = 17/36; kappa = (24/36 - 17/36) / (19/36) = 7/19.
+    assert sol["against_reference"]["raw_agreement"] == pytest.approx(4 / 6)
+    assert sol["against_reference"]["kappa"] == pytest.approx(7 / 19)
+    assert sol["against_reference"]["no_judgement"] == 1
+    # The reference rejected X01 only; sol accepted it: false acceptance 1 of 1.
+    assert sol["false_acceptance"]["value"] == 1.0
+    assert sol["thresholds"]["reliable"] is False
+    assert sol["auroc"] is None  # no probability, no ranking
+    # luna: 4 of 6 equal; luna: ja 3, teilweise 1, nein 1, pruefen 1.
+    # pe = (4x3 + 1x1 + 1x1) / 36 = 14/36; kappa = (24/36 - 14/36) / (22/36) = 5/11.
+    assert luna["against_reference"]["kappa"] == pytest.approx(5 / 11)
+    assert luna["false_acceptance"]["value"] == 0.0
+    # Correct (ja) answers score 0.9, 0.8, 0.5, 0.7; the others 0.2, 0.6: 7 of 8 pairs in order.
+    assert luna["auroc"]["correct_vs_rest"]["value"] == pytest.approx(7 / 8)
+    # Not wrong: 0.6, 0.9, 0.8, 0.5, 0.7 against the one wrong answer at 0.2: 5 of 5 pairs.
+    assert luna["auroc"]["usable_vs_wrong"]["value"] == pytest.approx(1.0)
+    # Between the judges, over the five answers both judged (sol gave none on X03): 2 equal
+    # (X04, X05). sol: ja 4, teilweise 1; luna: ja 2, teilweise 1, nein 1, pruefen 1.
+    # pe = (ja 4x2 + teilweise 1x1) / 25 = 9/25; kappa = (10/25 - 9/25) / (16/25) = 1/16.
+    (pair,) = result["inter_judge"]
+    assert pair["judges"] == ["luna", "sol"]
+    assert pair["n"] == 5 and pair["without_verdict"] == 1
+    assert pair["raw_agreement"] == pytest.approx(2 / 5)
+    assert pair["kappa"] == pytest.approx(1 / 16)
     counts = zp.unblind(result, paths["key"])
-    assert sum(sum(v["gesamt"].values()) for v in counts.values()) == 6
-    assert sum(v["gesamt"]["nein"] for v in counts.values()) == 1
+    assert set(counts) == {"A", "B", "C"}
+    assert sum(sum(v["reference"].values()) for v in counts.values()) == 6
+    assert sum(v["reference"]["nein"] for v in counts.values()) == 1
+    assert sum(v["judges"]["sol"]["kein_urteil"] for v in counts.values()) == 1
+    assert sum(v["judges"]["luna"]["pruefen"] for v in counts.values()) == 1
+    assert sum(sum(v["judges"]["luna"].values()) for v in counts.values()) == 6
 
 
-def test_the_command_line_takes_in_and_registers_a_filled_form(
+def test_a_judge_that_did_not_cover_every_answer_is_refused(
     run: dict, tmp_path: Path
 ) -> None:
     paths = _written(run, tmp_path)
-    _fill(paths["forms"]["R2"])
-    rating = tmp_path / "ratings" / "rating-R2.json"
-    assert (
-        zp.main(
-            [
-                "intake",
-                str(paths["forms"]["R2"]),
-                "--packet",
-                str(paths["packet"]),
-                "--rater",
-                "R2",
-                "--out",
-                str(rating),
-            ]
+    reference = _reference(paths, tmp_path)
+    with pytest.raises(ValueError, match="every answer"):
+        zp.evaluate(
+            paths["packet"],
+            reference,
+            tmp_path / "register.jsonl",
+            judges={"sol": {"X01": "ja"}},
         )
-        == 0
-    )
+
+
+def test_the_command_line_takes_in_and_registers_the_filled_form(
+    run: dict, tmp_path: Path
+) -> None:
+    paths = _written(run, tmp_path)
+    with paths["form"].open(encoding="utf-8-sig") as handle:  # an empty form is refused
+        assert handle.read().count(";;") > 0
+    rating = tmp_path / "ratings" / "referenz-E1.json"
+    command = [
+        "intake",
+        str(paths["form"]),
+        "--packet",
+        str(paths["packet"]),
+        "--rater",
+        "E1",
+        "--out",
+        str(rating),
+    ]
+    assert zp.main(command) == 2
+    _fill(paths["form"])
+    assert zp.main(command) == 0
     register = tmp_path / "ratings" / "register.jsonl"
     assert (
         zp.main(
@@ -393,37 +431,18 @@ def test_the_command_line_takes_in_and_registers_a_filled_form(
         == 0
     )
     entry = zp.read_jsonl(register)[0]
-    assert (entry["rater_id"], entry["sha256"]) == ("R2", zp.sha256_file(rating))
-    with paths["forms"]["R1"].open(
-        encoding="utf-8-sig"
-    ) as handle:  # an empty form is refused
-        assert handle.read().count(";;") > 0
-    assert (
-        zp.main(
-            [
-                "intake",
-                str(paths["forms"]["R1"]),
-                "--packet",
-                str(paths["packet"]),
-                "--rater",
-                "R1",
-                "--out",
-                str(tmp_path / "ratings" / "rating-R1.json"),
-            ]
-        )
-        == 2
-    )
+    assert (entry["rater_id"], entry["sha256"]) == ("E1", zp.sha256_file(rating))
 
 
-def test_the_filled_example_of_the_instruction_sheet_is_a_valid_rating() -> None:
+def test_the_filled_example_of_the_instruction_sheet_is_a_valid_reference() -> None:
     example = Path(zp.__file__).resolve().parent / "beispiel"
     rating = zp.intake(
-        example / "bewertung-R2.csv",
+        example / "bewertung-E1.csv",
         example / "paket.json",
-        rater_id="R2",
-        submitted_at="2026-12-02T12:00:00Z",
+        rater_id="E1",
+        submitted_at="2026-12-08T12:00:00Z",
     )
-    stored = json.loads((example / "bewertung-R2.json").read_text(encoding="utf-8"))
+    stored = json.loads((example / "bewertung-E1.json").read_text(encoding="utf-8"))
     assert rating == stored
     assert [r["overall"] for r in rating["ratings"]] == ["nein", "ja"]
 
@@ -432,10 +451,38 @@ def test_a_form_that_is_not_utf8_is_refused_with_the_fix_named(
     run: dict, tmp_path: Path
 ) -> None:
     paths = _written(run, tmp_path)
-    _fill(paths["forms"]["R1"], {("X01", "S1"): "nicht erfüllt"})
-    text = paths["forms"]["R1"].read_text(encoding="utf-8-sig")
+    _fill(paths["form"], {"X01": "nein"})
+    with paths["form"].open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle, delimiter=";"))
+    rows[0]["bemerkung"] = "Die Pflichtaussage fehlt völlig."
     legacy = tmp_path / "excel.csv"
-    legacy.write_bytes(text.encode("cp1252"))  # what an older Excel export writes
+    with legacy.open("w", encoding="cp1252", newline="") as handle:  # an older Excel export
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), delimiter=";")
+        writer.writeheader()
+        writer.writerows(rows)
     with pytest.raises(zp.RatingInvalid) as caught:
-        zp.intake(legacy, paths["packet"], rater_id="R1", submitted_at=CREATED)
+        zp.intake(legacy, paths["packet"], rater_id="E1", submitted_at=CREATED)
     assert any("CSV UTF-8" in p for p in caught.value.problems)
+
+
+
+def test_two_judges_that_both_gave_no_verdict_do_not_agree() -> None:
+    answers = ["X01", "X02", "X03"]
+    stopped = dict.fromkeys(answers)  # a judge the pot stopped before its first call
+
+    (pair,) = zp.inter_judge({"neon": stopped, "sol": dict(stopped)}, answers)
+
+    assert pair == {
+        "judges": ["neon", "sol"],
+        "n": 0,
+        "without_verdict": 3,
+        "kappa": None,
+        "raw_agreement": None,
+    }
+    (half,) = zp.inter_judge(
+        {"neon": {"X01": "ja", "X02": None, "X03": None}, "sol": dict.fromkeys(answers, "ja")},
+        answers,
+    )
+    assert half["n"] == 1 and half["without_verdict"] == 2
+    assert half["raw_agreement"] == 1.0 and half["kappa"] is None  # one category only
+

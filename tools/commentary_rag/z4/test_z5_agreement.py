@@ -41,31 +41,14 @@ def test_kappa_is_undefined_when_both_use_one_category_only() -> None:
         za.cohen_kappa(["ja"], ["ja", "nein"])
 
 
-def test_consensus_takes_agreements_and_documented_adjudications_only() -> None:
-    first = {"X01": "ja", "X02": "nein", "X03": "teilweise"}
-    second = {"X01": "ja", "X02": "teilweise", "X03": "teilweise"}
-    with pytest.raises(za.Unadjudicated) as missing:
-        za.consensus(first, second, {})
-    assert missing.value.keys == ["X02"]  # never averaged, never guessed
-    assert za.consensus(first, second, {"X02": "nein"}) == {
-        "X01": "ja",
-        "X02": "nein",
-        "X03": "teilweise",
-    }
-    with pytest.raises(ValueError):  # an adjudication of an agreement is refused
-        za.consensus(first, second, {"X01": "nein", "X02": "nein"})
-    with pytest.raises(ValueError):
-        za.consensus(first, {"X01": "ja"}, {})  # the raters rated different answers
-
-
-def test_judge_against_consensus_counts_no_judgement_as_disagreement() -> None:
+def test_judge_against_reference_counts_no_judgement_as_disagreement() -> None:
     # Judge: ja, (none), nein, ja, teilweise against ja, ja, nein, nein, teilweise.
-    # po = 3/5. Consensus: ja 2, nein 2, teilweise 1; judge: ja 2, kein_urteil 1, nein 1,
+    # po = 3/5. Reference: ja 2, nein 2, teilweise 1; judge: ja 2, kein_urteil 1, nein 1,
     # teilweise 1. pe = (2x2 + 2x1 + 1x1 + 0x1) / 25 = 7/25; kappa = (3/5 - 7/25) / (18/25) = 4/9.
     keys = ["X1", "X2", "X3", "X4", "X5"]
     agreed = dict(zip(keys, ["ja", "ja", "nein", "nein", "teilweise"], strict=True))
     judge = dict(zip(keys, ["ja", None, "nein", "ja", "teilweise"], strict=True))
-    result = za.judge_against_consensus(judge, agreed)
+    result = za.judge_against_reference(judge, agreed)
     assert result["raw_agreement"] == pytest.approx(0.6, abs=1e-12)
     assert result["kappa"] == pytest.approx(4 / 9, abs=1e-12)
     assert (result["n"], result["no_judgement"]) == (5, 1)
@@ -113,3 +96,31 @@ def test_the_judge_rule_frozen_in_the_specification(
     assert decision["reliable"] is reliable
     assert decision["reasons"] == ([] if reason is None else [reason])
     assert decision["thresholds"] == {"kappa_min": 0.6, "false_acceptance_max": 0.2}
+
+
+def test_auroc_is_the_share_of_pairs_the_score_puts_in_order() -> None:
+    # Positives 0.9, 0.8, 0.4; negatives 0.7, 0.3. Of the 6 pairs, 5 have the positive higher.
+    scores = {"X1": 0.9, "X2": 0.8, "X3": 0.4, "X4": 0.7, "X5": 0.3}
+    positive = {"X1": True, "X2": True, "X3": True, "X4": False, "X5": False}
+    assert za.auroc(scores, positive) == {
+        "value": pytest.approx(5 / 6),
+        "n": 5,
+        "positives": 3,
+        "negatives": 2,
+        "no_score": 0,
+    }
+
+
+def test_auroc_counts_a_tie_as_half_and_leaves_out_an_answer_without_a_score() -> None:
+    # Positive 0.5 against negatives 0.5 (a tie, 0.5) and 0.2 (in order, 1): 1.5 of 2.
+    scores = {"X1": 0.5, "X2": 0.5, "X3": 0.2, "X4": None}
+    positive = {"X1": True, "X2": False, "X3": False, "X4": True}
+    result = za.auroc(scores, positive)
+    assert result["value"] == pytest.approx(0.75)
+    assert (result["n"], result["no_score"]) == (3, 1)
+
+
+def test_auroc_is_undefined_when_the_reference_holds_one_class_only() -> None:
+    assert za.auroc({"X1": 0.9, "X2": 0.1}, {"X1": True, "X2": True})["value"] is None
+    with pytest.raises(ValueError):
+        za.auroc({"X1": 0.9}, {"X2": True})

@@ -211,12 +211,31 @@ def test_c_gives_valid_extractor_records_as_data_and_counts_invalid_output_once(
     [
         ("kaputt", "not_json"),
         ({"changes": []}, "schema"),
+        *(
+            (
+                {
+                    "aenderungen": [
+                        {
+                            "position": "9001.00",
+                            "art": art,
+                            "gueltig_ab": "2024-07-01",
+                            "tp_alt": None,
+                            "tp_neu": None,
+                            "beleg": [0, 4],
+                            "begruendung": None,
+                        }
+                    ]
+                },
+                "schema",
+            )
+            for art in ("tarif", ["tarif", "tarif"])  # Z3 writes a list of distinct kinds
+        ),
         (
             {
                 "aenderungen": [
                     {
                         "position": "9999.99",
-                        "art": "text",
+                        "art": ["text"],
                         "gueltig_ab": None,
                         "tp_alt": None,
                         "tp_neu": None,
@@ -232,7 +251,7 @@ def test_c_gives_valid_extractor_records_as_data_and_counts_invalid_output_once(
                 "aenderungen": [
                     {
                         "position": "9001.00",
-                        "art": "anders",
+                        "art": ["anders"],
                         "gueltig_ab": None,
                         "tp_alt": None,
                         "tp_neu": None,
@@ -248,7 +267,7 @@ def test_c_gives_valid_extractor_records_as_data_and_counts_invalid_output_once(
                 "aenderungen": [
                     {
                         "position": "9001.00",
-                        "art": "tarif",
+                        "art": ["tarif"],
                         "gueltig_ab": None,
                         "tp_alt": "12.5",
                         "tp_neu": None,
@@ -264,7 +283,7 @@ def test_c_gives_valid_extractor_records_as_data_and_counts_invalid_output_once(
                 "aenderungen": [
                     {
                         "position": "9001.00",
-                        "art": "text",
+                        "art": ["text"],
                         "gueltig_ab": "2024-13-01",
                         "tp_alt": None,
                         "tp_neu": None,
@@ -280,7 +299,7 @@ def test_c_gives_valid_extractor_records_as_data_and_counts_invalid_output_once(
                 "aenderungen": [
                     {
                         "position": "9001.00",
-                        "art": "text",
+                        "art": ["text"],
                         "gueltig_ab": None,
                         "tp_alt": None,
                         "tp_neu": None,
@@ -302,7 +321,7 @@ def test_extractor_output_is_checked_against_the_z3_contract(raw, reason: str) -
         "aenderungen": [
             {
                 "position": "9001.00",
-                "art": "tarif",
+                "art": ["tarif"],
                 "gueltig_ab": "2024-07-01",
                 "tp_alt": None,
                 "tp_neu": "7.5",
