@@ -611,3 +611,90 @@ def test_the_command_names_the_missing_keys_and_sends_nothing(
     assert "ANTHROPIC_API_KEY, GEMINI_API_KEY, TYPESAFE_API_KEY" in printed
     assert "OPENAI_API_KEY" not in printed
     assert not (tmp_path / "run").exists()
+
+
+KEYS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "TYPESAFE_API_KEY")
+
+
+def _command(out: Path, *more: str) -> list[str]:
+    return [
+        "run",
+        "--devset",
+        "--out",
+        str(out),
+        "--pot-usd",
+        "0.50",
+        "--judge-pot-usd",
+        "0.80",
+        "--effort",
+        "medium",
+        "--max-input-tokens",
+        "2000",
+        "--max-output-tokens",
+        "500",
+        *more,
+    ]
+
+
+def _stand_ins(monkeypatch) -> FixedGenerator:
+    """The command line with every key set and stand-ins where it builds the live clients."""
+
+    for name in KEYS:
+        monkeypatch.setenv(name, "set")
+    generator = FixedGenerator(
+        devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))
+    )
+    monkeypatch.setattr(run, "_live", lambda args, config: (generator, _judges()))
+    return generator
+
+
+def test_the_command_runs_the_synthetic_set_and_then_reports_it(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    out = tmp_path / "run"
+    _stand_ins(monkeypatch)
+
+    code = run.main(_command(out, "--stability", "2"))
+
+    first = capsys.readouterr().out
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert code == 0
+    assert summary["matrix"] == {"cells": 12, "outcomes": {"answer": 12}, "stopped": None}
+    assert summary["packet"]["answers"] == 12
+    assert len(summary["stability"]["answers"]) == 2
+    assert summary["cost"]["generator_micro_usd"] == 12 * 6_000
+    assert summary["cost"]["pots_micro_usd"] == {"generator": 500_000, "judges": 800_000}
+    assert (out / "books" / zb.LEDGER).is_file()  # the run's own books, not the repository's
+    assert "12 cells" in first and "judge neon (stub/neon): 12 calls" in first
+    assert "variant" not in first
+
+    assert run.main(["report", "--out", str(out)]) == 0
+
+    second = capsys.readouterr().out
+    assert "variant A: 4 answers" in second
+    assert "jev / luna: kappa" in second
+    assert (out / "report.json").is_file()
+
+
+def test_the_command_refuses_a_folder_that_already_holds_something(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    out = tmp_path / "run"
+    out.mkdir()
+    (out / "summary.json").write_text("{}", encoding="utf-8")
+    generator = _stand_ins(monkeypatch)
+
+    assert run.main(_command(out)) == 2
+
+    assert "is not empty" in capsys.readouterr().out
+    assert generator.sent == 0
+    assert sorted(p.name for p in out.iterdir()) == ["summary.json"]
+
+
+def test_the_report_command_refuses_a_reference_without_its_register(
+    tmp_path: Path, capsys
+) -> None:
+    code = run.main(["report", "--out", str(tmp_path), "--reference", str(tmp_path / "r.json")])
+
+    assert code == 2
+    assert "together" in capsys.readouterr().out
