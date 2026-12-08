@@ -18,8 +18,9 @@ can be read and tested. Per answer (``score``):
 A judgement in the review band (``pruefen``) or a missing one (``kein_urteil``, also for a
 question that was never asked) is counted under its own name: never as a yes, never as a no.
 
-The overall verdict of a typed judge follows one table (``_verdict``): an unsettled abstention is
-``pruefen``; where an abstention is expected the answer is ``ja`` if it abstains, else ``nein``;
+The overall verdict of a typed judge follows one table (``_verdict``): an answer the judge gave
+no judgement on at all (its requests failed or never ran) is ``kein_urteil``; an unsettled
+abstention is ``pruefen``; where an abstention is expected the answer is ``ja`` if it abstains, else ``nein``;
 a false abstention is ``nein``; otherwise no statement fulfilled is ``nein``, some are
 ``teilweise``, all are ``ja`` unless a citation does not support its claim or a claim names an
 edition outside the question (``teilweise``); an unsettled input that could change the verdict
@@ -54,12 +55,13 @@ def score(
     """The scores of every answer from one judge's judgement rows, by answer ID."""
 
     by_key = {row["key"]: row for row in rows}
-    return {
-        item["answer_id"]: _answer(
-            item, by_key, bool(abstention_expected.get(item["answer_id"], False))
-        )
-        for item in items
-    }
+    judged = {row["answer_id"] for row in rows if row["verdict"] != NONE}
+    scored = {}
+    for item in items:
+        aid = item["answer_id"]
+        answer = _answer(item, by_key, bool(abstention_expected.get(aid, False)))
+        scored[aid] = answer if aid in judged else {**answer, "verdict": NONE}
+    return scored
 
 
 def summarise(scored: Mapping[str, Mapping], variant_of: Mapping[str, str]) -> dict:
@@ -90,7 +92,7 @@ def summarise(scored: Mapping[str, Mapping], variant_of: Mapping[str, str]) -> d
             },
             "verdicts": {
                 verdict: sum(a["verdict"] == verdict for a in answers)
-                for verdict in (YES, PARTIAL, NO, REVIEW)
+                for verdict in (YES, PARTIAL, NO, REVIEW, NONE)
             },
         }
     return out

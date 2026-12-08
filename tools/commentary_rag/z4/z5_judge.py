@@ -26,7 +26,7 @@ import html
 import json
 import sys
 import time
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Protocol
 
@@ -182,18 +182,30 @@ def run_judge(  # noqa: PLR0913
     run_id: str,
     max_input_tokens: int = 80_000,
     timeout_s: float = 600.0,
+    repeat: int = 1,
+    answer_ids: Sequence[str] | None = None,
 ) -> dict:
     """Judge every packet item once, each call booked; a judge of the generator's family is
-    refused, and so is any call the pot cannot hold (before anything is sent)."""
+    refused, and so is any call the pot cannot hold (before anything is sent).
+
+    ``answer_ids`` narrows the run to those answers; ``repeat`` names a repetition (the
+    stability check), whose calls are booked as cells of their own."""
 
     if judge.family.casefold() == generator_family.casefold():
         raise JudgeRefused(
             "the judge must come from another model family than the generator"
         )
     packet, digest = zp._packet(packet_path)
+    known = {item["answer_id"] for item in packet["items"]}
+    if answer_ids is not None and set(answer_ids) - known:
+        raise ValueError(
+            f"not in the packet: {', '.join(sorted(set(answer_ids) - known))}"
+        )
+    chosen = known if answer_ids is None else set(answer_ids)
     judgements: dict[str, dict | None] = {}
     record = {
         "run_id": run_id,
+        "repeat": repeat,
         "packet_sha256": digest,
         "prompt_sha256": prompt_sha256(),
         "judge": {"family": judge.family, "model": judge.model},
@@ -206,12 +218,16 @@ def run_judge(  # noqa: PLR0913
     worst = judge.ceiling_micro(max_input_tokens)
     for item in packet["items"]:
         aid = item["answer_id"]
+        if aid not in chosen:
+            continue
         judgements[aid] = None
         if record["stopped"]:
             record["not_run"] += 1
             continue
         content, schema = judge_content(item), judge_schema(item)
-        cell = f"{digest[:16]}/{aid}/{judge.model}"
+        cell = f"{digest[:16]}/{aid}/{judge.model}" + (
+            f"/r{repeat}" if repeat > 1 else ""
+        )
         try:
             with books.session() as session:
                 session.admit(cell, worst_micro=worst)

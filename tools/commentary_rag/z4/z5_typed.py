@@ -556,9 +556,12 @@ def litellm_version(installed: str) -> tuple[int, ...]:
 
 
 def pinned(returned: str, model: str) -> bool:
-    """Whether the responding model is the pinned one: its ID, or a dated snapshot of it."""
+    """Whether the responding model is the pinned one: its ID, with or without the pinned
+    provider prefix, or a dated snapshot of it."""
 
-    name = model.split("/", 1)[-1]
+    provider, _, name = model.rpartition("/")
+    if provider:
+        returned = returned.removeprefix(f"{provider}/")
     return returned == name or SNAPSHOT.fullmatch(returned.removeprefix(name)) is not None
 
 

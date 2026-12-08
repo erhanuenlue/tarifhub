@@ -125,6 +125,37 @@ def test_the_judge_must_be_another_model_family_than_the_generator(
         _run(packet_path, ScriptedJudge({}, family="Scripted"), tmp_path)
 
 
+def test_a_repetition_judges_the_chosen_answers_again_in_cells_of_its_own(
+    packet_path: Path, tmp_path: Path
+) -> None:
+    judge = ScriptedJudge({}, family="other")
+    books = zb.Books(zb.JUDGE_LEDGER, limit_usd=Decimal("0"), folder=tmp_path / "books")
+
+    def run(**options) -> dict:
+        return zj.run_judge(
+            packet_path,
+            judge,
+            generator_family="scripted",
+            books=books,
+            run_id="judge-test",
+            **options,
+        )
+
+    first = run()
+    assert first["record"]["judged"] == 6 and judge.sent == 6
+    again = run()  # the same cells: nothing is sent twice
+    assert again["record"]["not_run"] == 6 and judge.sent == 6
+
+    second = run(repeat=2, answer_ids=("X02", "X05"))
+
+    assert judge.sent == 8
+    assert sorted(second["judgements"]) == ["X02", "X05"]
+    assert second["record"]["repeat"] == 2 and second["record"]["judged"] == 2
+    assert [c["call_id"].split("/")[-2] for c in second["record"]["calls"]] == ["r2", "r2"]
+    with pytest.raises(ValueError, match="X99"):
+        run(repeat=3, answer_ids=("X99",))
+
+
 def test_invalid_judge_output_is_no_judgement_never_an_acceptance(
     packet_path: Path, tmp_path: Path
 ) -> None:

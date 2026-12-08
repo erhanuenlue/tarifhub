@@ -553,12 +553,27 @@ def evaluate(
             aid: NO_JUDGEMENT if judges[name][aid] is None else judges[name][aid]
             for aid in answers
         }
-    names = sorted(judges)
+    result["inter_judge"] = inter_judge(result["verdicts"], answers)
+    return result
+
+
+def inter_judge(
+    verdicts: Mapping[str, Mapping[str, str | None]], answers: Sequence[str]
+) -> list[dict]:
+    """Kappa and raw agreement between every two judges over ``answers``; a missing judgement
+    (None) is the category ``kein_urteil``."""
+
+    names, pairs = sorted(verdicts), []
     for n, first in enumerate(names):
         for second in names[n + 1 :]:
-            a = [result["verdicts"][first][aid] for aid in answers]
-            b = [result["verdicts"][second][aid] for aid in answers]
-            result["inter_judge"].append(
+            a, b = (
+                [
+                    NO_JUDGEMENT if verdicts[name][aid] is None else verdicts[name][aid]
+                    for aid in answers
+                ]
+                for name in (first, second)
+            )
+            pairs.append(
                 {
                     "judges": [first, second],
                     "n": len(answers),
@@ -566,7 +581,7 @@ def evaluate(
                     "raw_agreement": za.raw_agreement(a, b),
                 }
             )
-    return result
+    return pairs
 
 
 def unblind(evaluation: Mapping, key_path: Path) -> dict:

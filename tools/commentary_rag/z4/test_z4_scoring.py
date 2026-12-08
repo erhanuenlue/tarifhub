@@ -222,6 +222,26 @@ def test_a_question_that_was_never_asked_is_a_missing_judgement_not_a_no() -> No
     assert only["score"] is None
 
 
+def test_an_answer_the_judge_never_judged_has_no_verdict_and_is_not_a_review() -> None:
+    item = _item("X09", 1, [["p1"]])
+    failed = [
+        _row("X09", "statement", ("S1",), "kein_urteil"),
+        _row("X09", "abstention", (), "kein_urteil"),
+    ]
+
+    never = zs.score([item], [], abstention_expected={})
+
+    assert never["X09"]["verdict"] == "kein_urteil"
+    assert zs.score([item], failed, abstention_expected={})["X09"]["verdict"] == "kein_urteil"
+    assert zs.summarise(never, {"X09": "A"})["A"]["verdicts"] == {
+        "ja": 0,
+        "teilweise": 0,
+        "nein": 0,
+        "pruefen": 0,
+        "kein_urteil": 1,
+    }
+
+
 def test_the_variants_are_summed_over_their_answers(scored: dict) -> None:
     summary = zs.summarise(scored, VARIANT)
 
@@ -238,11 +258,23 @@ def test_the_variants_are_summed_over_their_answers(scored: dict) -> None:
         "false_abstention": 1,
         "undecided": 0,
     }
-    assert summary["A"]["verdicts"] == {"ja": 1, "teilweise": 1, "nein": 1, "pruefen": 0}
+    assert summary["A"]["verdicts"] == {
+        "ja": 1,
+        "teilweise": 1,
+        "nein": 1,
+        "pruefen": 0,
+        "kein_urteil": 0,
+    }
     # B is X02, X04, X06: statements 3 of 4 with one undecided, recall 4 of 4, precision 3 of 3
     assert summary["B"]["statement_fulfilment"] == {"rate": 0.75, "ja": 3, "total": 4, "undecided": 1}
     assert summary["B"]["citation_recall"]["rate"] == 1.0
     assert summary["B"]["citation_precision"] == {"rate": 1.0, "ja": 3, "total": 3, "undecided": 0}
     assert summary["B"]["temporal_error"] == {"rate": None, "error": 0, "compared": 0, "undecided": 1}
     assert summary["B"]["abstention"]["missed_abstention"] == 1
-    assert summary["B"]["verdicts"] == {"ja": 1, "teilweise": 0, "nein": 1, "pruefen": 1}
+    assert summary["B"]["verdicts"] == {
+        "ja": 1,
+        "teilweise": 0,
+        "nein": 1,
+        "pruefen": 1,
+        "kein_urteil": 0,
+    }

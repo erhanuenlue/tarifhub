@@ -401,6 +401,14 @@ def test_a_dated_snapshot_of_the_pinned_model_is_the_pinned_model(tmp_path: Path
     assert result["record"]["calls"][0]["returned_model"] == "gpt-6-luna-2026-10-14"
 
 
+def test_the_pinned_model_may_come_back_under_its_provider_prefix(tmp_path: Path) -> None:
+    result = _run(_luna(Decisions(model="openai/gpt-6-luna")), tmp_path)
+
+    assert result["record"]["no_judgement"] == 0
+    assert not zt.pinned("azure/gpt-6-luna", "openai/gpt-6-luna")
+    assert not zt.pinned("openai/gpt-6-luna-mini", "openai/gpt-6-luna")
+
+
 def test_a_state_over_the_size_limit_is_not_cut_and_not_sent(tmp_path: Path) -> None:
     call = Decisions()
     long = "Die Position 9101.00 bleibt unverändert. " * 2_000  # about 82,000 bytes
