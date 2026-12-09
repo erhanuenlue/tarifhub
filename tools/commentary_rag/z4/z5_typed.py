@@ -285,11 +285,15 @@ def run_typed(  # noqa: PLR0913
     repeat: int = 1,
     timeout_s: float = 60.0,
     calls: Path | None = None,
+    previous: Mapping | None = None,
 ) -> dict:
     """Ask every typed question of ``items`` once; each request is booked and traced.
 
     ``repeat`` names a repetition of the same questions (the stability check) so its requests
     are booked as cells of their own. ``calls`` is a local folder for the request payloads.
+    ``previous`` resumes a stopped run under the same run ID: this judge's earlier result. A
+    request the books hold is not sent again; its questions keep their earlier rows, and the
+    record counts its earlier requests and calls with this pass's.
     """
 
     if judge.family.casefold() == generator_family.casefold():
@@ -297,17 +301,19 @@ def run_typed(  # noqa: PLR0913
             "the judge must come from another model family than the generator"
         )
     rows: list[dict] = []
+    before = (previous or {}).get("record") or {}
+    earlier = {row["key"]: row for row in (previous or {}).get("judgements") or ()}
     record = {
         "run_id": run_id,
         "judge": {"family": judge.family, "model": judge.model},
         "wording_sha256": wording_sha256(),
         "bands": {"yes_at_or_above": BANDS[0], "no_at_or_below": BANDS[1]},
         "repeat": repeat,
-        "requests": 0,
+        "requests": before.get("requests", 0),
         "questions": 0,
         "no_judgement": 0,
-        "cost_micro_usd": 0,
-        "calls": [],
+        "cost_micro_usd": before.get("cost_micro_usd", 0),
+        "calls": list(before.get("calls", [])),
         "stopped": None,
     }
     for item in items:
@@ -316,6 +322,9 @@ def run_typed(  # noqa: PLR0913
             answered = _request(judge, state, named, cell, books, record, timeout_s, calls)
             for name, ask in named.items():
                 raw, reason = answered.get(name, (None, record["stopped"] or "not_run"))
+                if reason == "already_booked" and ask.key in earlier:
+                    rows.append(earlier[ask.key])  # asked in an earlier pass of this run
+                    continue
                 rows.append(judgement(ask, raw, judge.model, reason))
     record["questions"] = len(rows)
     record["no_judgement"] = sum(row["verdict"] == NONE for row in rows)

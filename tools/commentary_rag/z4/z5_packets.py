@@ -65,8 +65,8 @@ VERDICT_CODES = ("ja", "teilweise", "nein")
 SUPPORT = "zitate"
 OVERALL = "gesamt"
 MIN_ANSWERS = 20
-REFERENCE_MIN, REFERENCE_MAX = 6, 10  # the human reference rates this many answers
-REFERENCE_DEFAULT = 8
+REFERENCE_MIN, REFERENCE_MAX = 6, 60  # the human reference rates this many answers
+REFERENCE_DEFAULT = 20  # one answer per question of the primary set (Erhan, 9 December 2026)
 REFERENCE_RATER = "E1"
 VERDICT_WORDS = {  # what a person may write for the three overall codes
     "richtig": "ja",
@@ -140,18 +140,46 @@ def select_questions(questions: Sequence[zq.Question], k: int, seed: str) -> lis
     return picked
 
 
-def select_reference(answer_ids: Sequence[str], n: int, seed: str) -> list[str]:
-    """The n answers the human reference rates (6 to 10), chosen by the seed, sorted by ID."""
+def select_reference(
+    answers: Mapping[str, tuple[str, str]], n: int, seed: str
+) -> list[str]:
+    """The n answers the human reference rates (6 to 60), sorted by ID.
+
+    ``answers`` maps an answer ID to its family and question. One answer of every question is
+    taken before a second of any: the questions in turn, one family after another in an order
+    fixed by the seed (``select_questions``), and the answer that stands for a question (its
+    variant) chosen by the seed too. Twenty answers of the primary set's twenty questions are
+    therefore one per question and four per family.
+    """
 
     if not REFERENCE_MIN <= n <= REFERENCE_MAX:
         raise ValueError(f"the reference rates {REFERENCE_MIN} to {REFERENCE_MAX} answers")
-    if len(answer_ids) < n:
-        raise ValueError(f"only {len(answer_ids)} answers, a reference of {n} asked")
+    if len(answers) < n:
+        raise ValueError(f"only {len(answers)} answers, a reference of {n} asked")
 
-    def rank(aid: str) -> str:
-        return hashlib.sha256(f"{seed}|reference|{aid}".encode()).hexdigest()
+    def rank(name: str) -> str:
+        return hashlib.sha256(f"{seed}|reference|{name}".encode()).hexdigest()
 
-    return sorted(sorted(answer_ids, key=rank)[:n])
+    of_question: dict[str, list[str]] = {}
+    family_of: dict[str, str] = {}
+    for aid, (family, question) in answers.items():
+        of_question.setdefault(question, []).append(aid)
+        family_of[question] = family
+    queues: dict[str, list[str]] = {}
+    for question in sorted(of_question, key=rank):
+        queues.setdefault(family_of[question], []).append(question)
+    order = []  # every family's first question, then every family's second, and so on
+    while any(queues.values()):
+        for family in sorted(queues, key=rank):
+            if queues[family]:
+                order.append(queues[family].pop(0))
+    stand_in = {q: sorted(ids, key=rank) for q, ids in of_question.items()}
+    picked: list[str] = []
+    while len(picked) < n:
+        for question in order:
+            if stand_in[question] and len(picked) < n:
+                picked.append(stand_in[question].pop(0))
+    return sorted(picked)
 
 
 def build_packet(  # noqa: PLR0913
@@ -267,7 +295,7 @@ def build_packet(  # noqa: PLR0913
             OVERALL: list(VERDICT_CODES),
         },
         "reference": select_reference(
-            [item["answer_id"] for item in items],
+            {e["answer_id"]: (e["family_id"], e["question_id"]) for e in entries},
             min(len(items), REFERENCE_DEFAULT)
             if reference_size is None
             else reference_size,

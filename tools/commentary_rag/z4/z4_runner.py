@@ -245,6 +245,7 @@ def run_matrix(  # noqa: PLR0913
     code_commit: str | None = None,
     clock: Callable[[], float] = time.monotonic,
     families: Mapping[str, Mapping] | None = None,
+    previous: Mapping[str, Mapping] | None = None,
 ) -> dict:
     """Run the frozen questions under the variants, per question in the order A, B, C.
 
@@ -252,6 +253,10 @@ def run_matrix(  # noqa: PLR0913
     when it ran to its end). ``families`` is for a synthetic world only (tests, dry run). A
     set that is not primary is refused over a snapshot that holds a test family's passage or
     a passage of an edition from 2027 on (``NotDevelopmentSnapshot``).
+
+    ``previous`` resumes a stopped run: its records by cell (``cell_id_of``). A cell the books
+    hold is never sent again; its previous record stands in its place and stops nothing. A cell
+    they do not hold (the one a stop refused, those after it) runs as in a new run.
     """
 
     frozen = zq.load_frozen(
@@ -312,13 +317,15 @@ def run_matrix(  # noqa: PLR0913
                     (_cell_id(ctx, question, v, repetition), worst[v])
                     for v in variants[n + 1 :]
                 ]
-                record = _cell(
+                reused = _reused(ctx, _cell_id(ctx, question, variant, repetition), previous)
+                record = reused or _cell(
                     ctx, question, variant, repetition, ranking, worst[variant], later
                 )
                 records.append(record)
                 _append(out / "records.jsonl", record)
-                if record["outcome"] == "spending_stop" or (
-                    record["outcome"] == "refused" and record["detail"] in STOPS
+                if reused is None and (
+                    record["outcome"] == "spending_stop"
+                    or (record["outcome"] == "refused" and record["detail"] in STOPS)
                 ):
                     stopped = record["detail"]
                     break
@@ -477,6 +484,28 @@ def _cell_id(ctx: _Run, question: zq.Question, variant: str, repetition: int) ->
         f"{ctx.frozen.sha256[:16]}/{question.question_id}/{variant}/r{repetition}/"
         f"{ctx.generator.model}"
     )
+
+
+def cell_id_of(record: Mapping) -> str:
+    """The cell a record of ``run_matrix`` belongs to, as the books name it (``_cell_id``)."""
+
+    return (
+        f"{record['questions_sha256'][:16]}/{record['question_id']}/{record['variant']}/"
+        f"r{record['repetition']}/{record['generator']['model']}"
+    )
+
+
+def _reused(ctx: _Run, cell: str, previous: Mapping[str, Mapping] | None) -> dict | None:
+    """The previous record of a cell the books hold, or None: then the cell runs, and meets
+    whatever refusal the books give it."""
+
+    if not previous or cell not in previous:
+        return None
+    try:
+        with ctx.books.session() as session:
+            return dict(previous[cell]) if session.booked(cell) else None
+    except zb.BooksRefused:
+        return None
 
 
 def _cell(  # noqa: PLR0913

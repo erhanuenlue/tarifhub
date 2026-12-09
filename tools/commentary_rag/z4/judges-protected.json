@@ -10,8 +10,8 @@
    "model": "openai/gpt-6.2-astra",
    "family": "openai",
    "key": "OPENAI_API_KEY",
-   "effort": "high",
-   "max_output_tokens": 8000,
+   "effort": "xhigh",
+   "max_output_tokens": 32000,
    "input": "8",
    "output": "40",
    "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra (Pricing, text tokens, standard; requests over 272K input tokens cost more and are not reached at the 80,000-token input cap)"
@@ -22,7 +22,7 @@
    "family": "google",
    "key": "GEMINI_API_KEY",
    "effort": "high",
-   "max_output_tokens": 8000,
+   "max_output_tokens": 32000,
    "input": "4",
    "output": "20",
    "source": "https://ai.google.dev/gemini-api/docs/pricing (Gemini 4 Carbon, paid tier, standard; output includes thinking tokens)"
@@ -48,5 +48,5 @@
    "source": "https://docs.typesafe.ai/models (Jev 1.14: USD 0.042 per Mtok input, output free)"
   }
  ],
- "notes": "The judges of a protected run (z4_run.py run --protected), unless --judges names another file: the two typed judges as recorded in judges.json, and two frontier reasoning judges at effort high. Standard rates as read on the date above: no batch, flex or priority tier, no cache discount, no long-context or regional multiplier. A cost computed from these rates is a calculated cost, not an invoice. Each call is booked at the dearer of this table and the cost LiteLLM reports. Not confirmed by a call, because none was made: that the OpenAI model accepts effort high (its model page lists no effort values), that LiteLLM 1.112.2 routes and prices both reasoning models, and that 8000 output tokens (thinking included) are enough at effort high. The output allowance is carried over from judges.json and is not a decision for this run."
+ "notes": "The judges of a protected run (z4_run.py run --protected), unless --judges names another file: the two typed judges as recorded in judges.json, and two frontier reasoning judges. Decided by Erhan on 10 December 2026: astra at effort xhigh, the strongest effort LiteLLM 1.112.2 documents for this model on Chat Completions (its model table marks xhigh as supported; max is documented for the Responses API only, which this code does not call), carbon at effort high, and an output allowance of 32000 tokens for both, thinking included. Standard rates as read on the date above: no batch, flex or priority tier, no cache discount, no long-context or regional multiplier. A cost computed from these rates is a calculated cost, not an invoice. Each call is booked at the dearer of this table and the cost LiteLLM reports. Not confirmed by a call, because none was made: that the OpenAI model accepts effort xhigh, that LiteLLM 1.112.2 routes and prices both reasoning models, and that 32000 output tokens (thinking included) are enough."
 }

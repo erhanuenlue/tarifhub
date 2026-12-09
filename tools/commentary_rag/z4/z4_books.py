@@ -3,9 +3,11 @@ and settled after it, against a pot of its own (SPEZIFIKATIONEN Z4, "Bücher mit
 jedem bezahlten Aufruf (ADR-028-Muster, eigener Topf)").
 
 The pattern is ADR-026's and ADR-028's, reduced to what Z4 needs: one append-only ledger,
-``z4-ledger.jsonl`` (the judge's calls: ``z5-judge-ledger.jsonl``), beside the Phase 2, 3 and 4
-ledgers in ``results/`` and under the same exclusive folder lock (``generation._ledger_lock``), so
-a Z4 run never interleaves with another booking. Amounts are integer micro-dollars, exact.
+``z4-ledger.jsonl`` (the judges' calls: ``z5-judge-ledger.jsonl``, or one ledger per provider,
+``z5-judge-ledger-<provider>.jsonl``, whose pot is that provider's cap), beside the Phase 2, 3
+and 4 ledgers in ``results/`` and under the same exclusive folder lock
+(``generation._ledger_lock``), so a Z4 run never interleaves with another booking. Amounts are
+integer micro-dollars, exact.
 
 * The pot is configurable and pinned: the first line of a ledger (written together with its
   first reservation) holds its limit; a later session with another limit is refused
@@ -33,6 +35,7 @@ interrupted on the wire stays open at its reservation and its cell is never sent
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -46,6 +49,7 @@ import generation
 BOOKS = Path(__file__).resolve().parents[1] / "results"
 LEDGER = "z4-ledger.jsonl"
 JUDGE_LEDGER = "z5-judge-ledger.jsonl"
+PROVIDER = re.compile(r"[a-z][a-z0-9]*")  # a provider's name, as its key names it
 DEFAULT_LIMIT_USD = Decimal("0")
 EVENTS = ("pin", "amend", "reserve", "settle", "release")
 BASES = ("usage", "reservation")
@@ -87,6 +91,15 @@ def usd(micro_usd: int) -> Decimal:
     return Decimal(micro_usd) / MICRO
 
 
+def judge_ledger(provider: str) -> str:
+    """The judges' ledger of one provider: its pot is that provider's cap, so every judge it
+    bills books against the same cap, and no other provider's judge does."""
+
+    if not isinstance(provider, str) or not PROVIDER.fullmatch(provider):
+        raise ValueError(f"not a provider's name: {provider!r}")
+    return f"z5-judge-ledger-{provider}.jsonl"
+
+
 class Books:
     """One ledger in the books folder with the pot a caller expects it to hold."""
 
@@ -97,8 +110,13 @@ class Books:
         limit_usd=DEFAULT_LIMIT_USD,
         folder: Path | None = None,
     ) -> None:
-        if name not in (LEDGER, JUDGE_LEDGER):
-            raise ValueError(f"the books are {LEDGER} or {JUDGE_LEDGER}")
+        provider = name.removeprefix("z5-judge-ledger-").removesuffix(".jsonl")
+        if name not in (LEDGER, JUDGE_LEDGER) and not (
+            PROVIDER.fullmatch(provider) and name == judge_ledger(provider)
+        ):
+            raise ValueError(
+                f"the books are {LEDGER}, {JUDGE_LEDGER} or a provider's {judge_ledger('x')}"
+            )
         self.name = name
         self.folder = Path(folder) if folder is not None else BOOKS
         self.limit_micro = micro(limit_usd)
@@ -271,6 +289,13 @@ def amend_limit(
                 }
             ]
         )
+
+
+def held_limit(books: Books) -> int | None:
+    """The limit the ledger holds, pinned or last amended, in micro-dollars; None for new
+    books. Read strictly, as a session reads it."""
+
+    return _limit(read(books.path))
 
 
 def read(path: Path) -> list[dict]:
