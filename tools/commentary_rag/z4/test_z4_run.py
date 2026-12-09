@@ -899,10 +899,12 @@ def test_a_judge_pot_that_runs_out_stops_the_judges_and_is_reported(tmp_path: Pa
     assert summary["judges"]["luna"]["stopped"] is None
     assert summary["judges"]["sol"]["calls"] == 3
     assert summary["judges"]["sol"]["stopped"] == "admission_budget"
-    assert summary["judges"]["neon"]["calls"] == 0
+    # sol's stop stops the pass: neon is not reached and is left for a resume
+    assert summary["judges"]["neon"] == {**summary["judges"]["neon"], "calls": 0,
+                                         "stopped": "not_run"}  # fmt: skip
     assert summary["cost"]["judges_micro_usd"] == 10_800 + 9_000
     report = run.report(out)
-    assert report["variants"]["A"]["verdicts"]["neon"]["kein_urteil"] == 4
+    assert "neon" not in report["variants"]["A"]["verdicts"]
 
 
 def _provider_books(folder: Path, **caps: str) -> dict[str, zb.Books]:
@@ -923,11 +925,12 @@ def test_a_provider_s_cap_stops_its_typed_judge_whatever_it_would_send(tmp_path:
     summary = _run(out, judge_books=books)
 
     # a typed request is admitted at its ceiling of 200 and costs 100: after nine requests
-    # (900) the tenth no longer fits typesafe's cap of 1,000, though jev would send 54
+    # (900) the tenth no longer fits typesafe's cap of 1,000, though jev would send 54; its
+    # stop stops the pass, so the reasoning judges are not reached
     judges = summary["judges"]
     assert judges["jev"]["calls"] == 9 and judges["jev"]["stopped"] == "admission_budget"
-    assert [judges[n]["calls"] for n in ("luna", "sol", "neon")] == [54, 12, 12]
-    assert not any(judges[n]["stopped"] for n in ("luna", "sol", "neon"))
+    assert [judges[n]["calls"] for n in ("luna", "sol", "neon")] == [54, 0, 0]
+    assert [judges[n]["stopped"] for n in ("luna", "sol", "neon")] == [None, "not_run", "not_run"]
     assert {n: j["ledger"] for n, j in judges.items()} == {
         "luna": "z5-judge-ledger-openai.jsonl",
         "jev": "z5-judge-ledger-typesafe.jsonl",
@@ -937,16 +940,15 @@ def test_a_provider_s_cap_stops_its_typed_judge_whatever_it_would_send(tmp_path:
     assert summary["cost"]["ledgers"] == {
         "z4-ledger.jsonl": {"pot_micro_usd": 1_000_000, "run_micro_usd": 12 * 6_000,
                             "all_micro_usd": 12 * 6_000},
-        "z5-judge-ledger-openai.jsonl": {"pot_micro_usd": 1_000_000,
-                                         "run_micro_usd": 54 * 100 + 12 * 3_000,
-                                         "all_micro_usd": 54 * 100 + 12 * 3_000},
-        "z5-judge-ledger-gemini.jsonl": {"pot_micro_usd": 1_000_000, "run_micro_usd": 36_000,
-                                         "all_micro_usd": 36_000},
+        "z5-judge-ledger-openai.jsonl": {"pot_micro_usd": 1_000_000, "run_micro_usd": 54 * 100,
+                                         "all_micro_usd": 54 * 100},
+        "z5-judge-ledger-gemini.jsonl": {"pot_micro_usd": 1_000_000, "run_micro_usd": 0,
+                                         "all_micro_usd": 0},
         "z5-judge-ledger-typesafe.jsonl": {"pot_micro_usd": 1_000, "run_micro_usd": 900,
                                            "all_micro_usd": 900},
     }  # fmt: skip
-    assert summary["cost"]["judges_micro_usd"] == 54 * 100 + 2 * 12 * 3_000 + 900
-    for name, settled in (("openai", 41_400), ("gemini", 36_000), ("typesafe", 900)):
+    assert summary["cost"]["judges_micro_usd"] == 54 * 100 + 900
+    for name, settled in (("openai", 5_400), ("gemini", 0), ("typesafe", 900)):
         events = zb.read(out / "books" / zb.judge_ledger(name))
         assert sum(e["cost_micro_usd"] for e in events if e["event"] == "settle") == settled
 
@@ -1144,7 +1146,9 @@ def test_the_command_books_each_provider_against_its_cap(
     assert code == 1  # a judge was stopped
     assert summary["judges"]["jev"]["calls"] == 9  # 9 x 100, the tenth admitted at 200 is over
     assert summary["judges"]["jev"]["stopped"] == "admission_budget"
-    assert not any(summary["judges"][n]["stopped"] for n in ("luna", "sol", "neon"))
+    assert [summary["judges"][n]["stopped"] for n in ("luna", "sol", "neon")] == [
+        None, "not_run", "not_run"
+    ]  # fmt: skip
     pots = {name: ledger["pot_micro_usd"] for name, ledger in summary["cost"]["ledgers"].items()}
     assert pots == {
         zb.LEDGER: 500_000,
@@ -1199,7 +1203,7 @@ def test_a_ledger_that_holds_another_cap_refuses_the_run_before_anything_is_sent
     assert generator.sent == 0
     assert sorted(p.name for p in books.iterdir()) == [zb.judge_ledger("openai")]
 
-def _settled(out: Path) -> dict[str, list[str]]:
+def _settled(out: Path, books: Path | None = None) -> dict[str, list[str]]:
     """Every ledger's settled call IDs, sorted, the run's ID and its packet's digest left out
     (a typed judge's calls carry the one, a reasoning judge's the other, and both differ from
     run to run): what each provider was billed for."""
@@ -1212,7 +1216,7 @@ def _settled(out: Path) -> dict[str, list[str]]:
             for e in zb.read(ledger)
             if e["event"] == "settle"
         )
-        for ledger in sorted((out / "books").glob("*.jsonl"))
+        for ledger in sorted((books or out / "books").glob("*.jsonl"))
     }
 
 
@@ -1374,6 +1378,98 @@ def test_a_run_that_breaks_off_while_judging_keeps_every_finished_judge_s_judgem
     judged = json.loads((out / "judgements.json").read_text(encoding="utf-8"))["r1"]
     assert judged["typed"]["luna"] == kept["typed"]["luna"]
     assert judged["reasoning"]["neon"]["record"]["not_run"] == 4
+
+def test_a_resume_from_another_folder_keeps_the_run_s_own_books(
+    tmp_path: Path, monkeypatch
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    whole = tmp_path / "whole"
+    assert run.main(_command(whole)) == 0
+    sent_by_the_whole_run = generator.sent
+    generator = _stand_ins(monkeypatch)
+    first, other = tmp_path / "first", tmp_path / "other"
+    first.mkdir()
+    other.mkdir()
+    monkeypatch.chdir(first)
+    assert run.main(_command(Path("run"), "--books", "books", "--cap", "anthropic=0.12")) == 1
+    out = first / "run"
+
+    monkeypatch.chdir(other)  # the books were named relative to the first folder
+    assert _amend(out, "anthropic", "0.50") == 0
+    assert run.main(["run", "--resume", "--out", str(out)]) == 0
+
+    assert generator.sent == sent_by_the_whole_run
+    assert not (other / "books").exists()
+    assert _settled(out, first / "books") == _settled(whole)
+
+
+def test_a_judge_s_cap_stop_stops_the_judging_and_a_resume_as_it_is_judges_on(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+
+    assert run.main(_command(out, "--cap", "typesafe=0.001")) == 1
+
+    stopped = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    judges = stopped["judges"]
+    assert {n: j["stopped"] for n, j in judges.items()} == {
+        "luna": None, "jev": "admission_budget", "sol": "not_run", "neon": "not_run"
+    }  # fmt: skip
+    assert judges["sol"]["calls"] == judges["neon"]["calls"] == 0
+    assert stopped["cost"]["ledgers"]["z5-judge-ledger-gemini.jsonl"]["run_micro_usd"] == 0
+    assert f"run --resume --as-is --out {out}" in capsys.readouterr().out
+
+    # under the caps as they are: the judges whose caps allow it judge, jev stays stopped
+    code = run.main(["run", "--resume", "--as-is", "--out", str(out)])
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert code == 1
+    assert {n: j["stopped"] for n, j in summary["judges"].items()} == {
+        "luna": None, "jev": "admission_budget", "sol": None, "neon": None
+    }  # fmt: skip
+    assert summary["judges"]["jev"]["calls"] == judges["jev"]["calls"]
+    assert [summary["judges"][n]["calls"] for n in ("sol", "neon")] == [12, 12]
+
+
+def test_a_resume_that_breaks_off_in_its_first_pass_keeps_the_second_pass_judgements(
+    tmp_path: Path, monkeypatch
+) -> None:
+    _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+    # the first pass fits typesafe's cap; jev's second pass does not
+    assert run.main(_command(out, "--stability", "2", "--cap", "typesafe=0.0057")) == 1
+    kept = json.loads((out / "judgements.json").read_text(encoding="utf-8"))["r2"]
+    assert kept["typed"]["jev"]["record"]["stopped"] == "admission_budget"
+
+    def breaks_off(*args, **kwargs):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(run.zj, "run_judge", breaks_off)  # after the typed judges' checkpoints
+    with pytest.raises(KeyboardInterrupt):
+        run.main(["run", "--resume", "--out", str(out)])
+
+    assert json.loads((out / "judgements.json").read_text(encoding="utf-8"))["r2"] == kept
+
+
+def test_the_estimate_repeats_as_many_answers_as_the_run_s_reference_sample_holds(
+    tmp_path: Path, capsys
+) -> None:
+    # 20 questions, 60 answers: the reference holds 20 by default and up to 60 when asked
+    assert _bounded(questions=20, stability=60)["judged"] == 60 + 20
+    assert _bounded(questions=20, stability=60, reference_size=60)["judged"] == 60 + 60
+    with pytest.raises(ValueError, match="reference"):
+        _bounded(reference_size=5)
+    record = _record(tmp_path / "fragen.freeze.json", "primary", questions=20, families=5)
+    command = ["estimate", "--freeze-record", str(record), "--stability", "60"]
+    assert run.main(command) == 0
+    assert "judge carbon gemini/gemini-4-carbon (gemini, reasoning): 80 calls" in (
+        capsys.readouterr().out
+    )
+    assert run.main([*command, "--reference-size", "60"]) == 0
+    assert "judge carbon gemini/gemini-4-carbon (gemini, reasoning): 120 calls" in (
+        capsys.readouterr().out
+    )
 
 
 def _given(out: Path, questions: Path, record: Path | None) -> list[str]:

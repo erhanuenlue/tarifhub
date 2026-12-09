@@ -322,7 +322,8 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   (40 per answer by default) is an assumption, not a bound. Where a ceiling is over its cap the
   line says so: the cap can stop the run before its end, and a resume finishes it. The total is
   the sum of the bounds. `--cap` overrides a cap as for `run`. `--stability` counts at most the
-  reference sample's answers (20), as the run repeats no others. A `primary` set takes the
+  reference sample's answers (`--reference-size`, 20 by default, as for `run`), as the run
+  repeats no others. A `primary` set takes the
   protected run's judges.
 - **Exit status.** `run`: 0 when the matrix ran through, a packet exists and no judge was
   stopped in either pass; 1 when the run stopped early (the summary and the printed lines name
@@ -355,11 +356,13 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   holds) and in `run-state.json`; `run --resume --out <run folder>` then runs the cells the
   matrix did not reach under the same run ID, seed and creation time, packs and judges. `run
   --resume --as-is --out <run folder>` packs and judges what the stopped matrix answered and
-  runs no more cells. A judge that a cap stopped leaves the packet as it is; after `amend-cap`
-  a resume judges it to its end. A resume takes its set, options and caps from
-  `run-state.json` (`--cap` may name a new one; any other option is refused). Nothing the books
-  hold is sent twice: a booked matrix cell keeps its earlier record, a booked judge call its
-  earlier judgement.
+  runs no more cells. A judge that a cap stopped stops the judging: the judges after it, and
+  the second pass of `--stability`, are not run (`not_run` in the summary). After `amend-cap` a
+  resume judges on from there; `run --resume --as-is` instead lets every judge whose cap allows
+  it judge, and the stopped judge stays stopped. A resume takes its set, options and caps from
+  `run-state.json`, where every path is absolute (`--cap` may name a new cap; any other option
+  is refused). Nothing the books hold is sent twice: a booked matrix cell keeps its earlier
+  record, a booked judge call its earlier judgement.
 - **LiteLLM** is not a locked dependency: the command is run with `--with 'litellm==1.112.2'`,
   and a version below 1.104.2 (the first with `litellm.decisions` and `litellm.systemone`) is
   refused at start.

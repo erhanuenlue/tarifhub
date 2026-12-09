@@ -274,15 +274,17 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
 
                 def keep(done: Mapping) -> None:
                     """The judgements so far, written after every judge: a run that breaks
-                    off keeps those of each judge that finished, for its resume."""
-                    earlier_pass = earlier.get(pass_) or {}
-                    merged = {
-                        kind: {**(earlier_pass.get(kind) or {}), **done[kind]}
-                        for kind in ("typed", "reasoning")
-                    }
-                    _write(out / "judgements.json", {**earlier, **judgements, pass_: merged})
+                    off keeps those of each judge that finished, for its resume. Only this
+                    pass changes: the other keeps what this run or an earlier one left."""
+                    _write(
+                        out / "judgements.json",
+                        {
+                            **_passes(earlier, judgements),
+                            pass_: _merge_pass(earlier.get(pass_), done),
+                        },
+                    )
 
-                return _judge(
+                return _merge_pass(earlier.get(pass_), _judge(
                     packet,
                     written["packet"],
                     typed,
@@ -297,35 +299,31 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
                     answer_ids=answer_ids,
                     previous=earlier.get(pass_),
                     checkpoint=keep,
-                )
+                    stop_at_cap=not as_is,
+                ))
 
             judgements["r1"] = judge(1, None)
             summary["judges"] = {
                 name: {
                     "kind": kind,
-                    "family": judges[name].family,
-                    "model": judges[name].model,
+                    "family": judge_.family,
+                    "model": judge_.model,
                     "ledger": _books_of(judge_books, name).name,
-                    **_spent(result),
-                    "no_judgement": result["record"]["no_judgement"],
-                    "stopped": result["record"]["stopped"],
+                    **_judged(judgements["r1"][kind].get(name)),
                 }
                 for kind, judges in (("typed", typed), ("reasoning", reasoning))
-                for name, result in judgements["r1"][kind].items()
+                for name, judge_ in judges.items()
             }
-            if stability:
+            first_stopped = any(j["stopped"] for j in summary["judges"].values())
+            if stability and (as_is or not first_stopped):
                 again = packet["reference"][:stability]
                 judgements["r2"] = judge(2, again)
                 summary["stability"] = {
                     "answers": again,
                     "judges": {
-                        name: {
-                            **_spent(result),
-                            "no_judgement": result["record"]["no_judgement"],
-                            "stopped": result["record"]["stopped"],
-                        }
-                        for kind in ("typed", "reasoning")
-                        for name, result in judgements["r2"][kind].items()
+                        name: _judged(judgements["r2"][kind].get(name))
+                        for kind, judges in (("typed", typed), ("reasoning", reasoning))
+                        for name in judges
                     },
                 }
         ledgers = {
@@ -348,6 +346,7 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
             "ledgers": ledgers,
             "litellm_cross_check": _cross_check(judgements),
         }
+    judgements = _passes(earlier, judgements)
     _write(out / "judgements.json", judgements)
     _write(out / "summary.json", summary)
     return summary
@@ -548,6 +547,7 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
     typed_requests: int,
     stability: int,
     caps: Mapping[str, Decimal],
+    reference_size: int = zp.REFERENCE_DEFAULT,
 ) -> dict:
     """The most a run can cost, per provider: every call at the ceiling the books reserve it
     at, no call sent. The provider is the key a model is billed under, and its cap the pot of
@@ -565,15 +565,19 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
     typed judge sends). ``fits`` says whether every call fits within the cap at its ceiling;
     where it does not, the cap can stop the run before its end, and a resume finishes it. The
     run judges again the first ``stability`` answers of the reference sample, which holds
-    ``zp.REFERENCE_DEFAULT`` at most.
+    ``reference_size`` at most (the run's ``--reference-size``).
     """
 
     if stability < 0:
         raise ValueError("stability: a run judges no answer twice a negative number of times")
     if typed_requests < 1:
         raise ValueError("typed requests: a typed judge asks every answer at least once")
+    if not zp.REFERENCE_MIN <= reference_size <= zp.REFERENCE_MAX:
+        raise ValueError(
+            f"reference size: the reference rates {zp.REFERENCE_MIN} to {zp.REFERENCE_MAX} answers"
+        )
     answers = questions * len(zr.VARIANTS)
-    judged = answers + min(stability, answers, zp.REFERENCE_DEFAULT)
+    judged = answers + min(stability, answers, reference_size)
     calls = questions * sum(zr._calls(variant, settings) for variant in zr.VARIANTS)
     per_call = generator.ceiling_micro(settings.max_input_tokens, settings.decoding)
     built = _judges_of(_UNSENT, config)
@@ -780,11 +784,14 @@ def _judge(  # noqa: PLR0913 - one judging pass over the packet
     answer_ids: Sequence[str] | None,
     previous: Mapping | None = None,
     checkpoint: Callable[[Mapping], None] | None = None,
+    stop_at_cap: bool = True,
 ) -> dict:
     """Every judge over the packet's answers (or the chosen ones): the cheap typed judges
     first, so a pot that runs out stops the dearest judge last. ``previous`` is this pass as
     an earlier, stopped pass of the run left it (``judgements.json``): each judge resumes it.
-    ``checkpoint`` takes the judges finished so far, after each one."""
+    ``checkpoint`` takes the judges finished so far, after each one. A judge that stops (its
+    provider's cap, a refusal of the books) stops the pass there, unless ``stop_at_cap`` is
+    false: the judges after it are then left for a resume."""
 
     def before(kind: str, name: str) -> Mapping | None:
         return ((previous or {}).get(kind) or {}).get(name)
@@ -810,6 +817,8 @@ def _judge(  # noqa: PLR0913 - one judging pass over the packet
         )
         if checkpoint is not None:
             checkpoint(done)
+        if stop_at_cap and done["typed"][name]["record"]["stopped"]:
+            return done
     for name, judge in reasoning.items():
         done["reasoning"][name] = zj.run_judge(
             packet_path,
@@ -824,6 +833,8 @@ def _judge(  # noqa: PLR0913 - one judging pass over the packet
         )
         if checkpoint is not None:
             checkpoint(done)
+        if stop_at_cap and done["reasoning"][name]["record"]["stopped"]:
+            return done
     return done
 
 
@@ -843,6 +854,34 @@ def _ledgers(books: zb.Books, judge_books: JudgeBooks) -> list[zb.Books]:
 def _spent(result: Mapping) -> dict:
     calls = result["record"]["calls"]
     return {"calls": len(calls), "cost_micro_usd": sum(c["cost_micro_usd"] for c in calls)}
+
+
+def _judged(result: Mapping | None) -> dict:
+    """A judge's calls, cost and stop in one pass; a judge the pass did not reach (an earlier
+    judge stopped it) is ``not_run``."""
+
+    if result is None:
+        return {"calls": 0, "cost_micro_usd": 0, "no_judgement": 0, "stopped": "not_run"}
+    return {
+        **_spent(result),
+        "no_judgement": result["record"]["no_judgement"],
+        "stopped": result["record"]["stopped"],
+    }
+
+
+def _merge_pass(before: Mapping | None, done: Mapping) -> dict:
+    """A pass's judges: those an earlier attempt of the run judged, then this attempt's."""
+
+    return {
+        kind: {**((before or {}).get(kind) or {}), **done[kind]}
+        for kind in ("typed", "reasoning")
+    }
+
+
+def _passes(earlier: Mapping, judgements: Mapping) -> dict:
+    """Both passes as the run holds them: this attempt's where it judged, else the earlier."""
+
+    return {pass_: judgements.get(pass_) or earlier.get(pass_) for pass_ in ("r1", "r2")}
 
 
 def _committed(books: zb.Books) -> int:
@@ -1465,7 +1504,7 @@ def _answer_and_judge(  # noqa: PLR0913 - one run's set, snapshot and models
     now: str,
 ) -> int:
     generator, judges, extractor = models
-    folder = Path(args.books or out / "books")
+    folder = Path(args.books or out / "books").resolve()  # a resume may start elsewhere
     books, judge_books = provider_books(config, args.caps, folder)
     refused = _refused_books(_ledgers(books, judge_books))
     if refused:
@@ -1484,15 +1523,17 @@ def _answer_and_judge(  # noqa: PLR0913 - one run's set, snapshot and models
             "seed": args.seed,
             "set": {
                 "protected": args.protected is not None,
-                "questions": str(questions),
-                "freeze_record": str(record),
-                "index": None if args.index is None else str(args.index),
+                "questions": str(Path(questions).resolve()),
+                "freeze_record": str(Path(record).resolve()),
+                "index": None if args.index is None else str(Path(args.index).resolve()),
             },
-            "judges": str(args.judges or (PROTECTED_JUDGES if args.protected else JUDGES)),
+            "judges": str(
+                Path(args.judges or (PROTECTED_JUDGES if args.protected else JUDGES)).resolve()
+            ),
             "books": str(folder),
             "caps": {provider: str(usd) for provider, usd in sorted(args.caps.items())},
             "options": {
-                name: str(v) if isinstance(v := getattr(args, name), Path) else v
+                name: str(v.resolve()) if isinstance(v := getattr(args, name), Path) else v
                 for name in KEPT
             },
         },
@@ -1625,7 +1666,8 @@ def _print_summary(summary: Mapping, out: Path) -> None:
     elif summary["packet"] is not None:
         print(
             f"written to {out}; a judge stopped: raise its provider's cap with z4_run.py "
-            f"amend-cap and finish with z4_run.py run --resume --out {out}"
+            f"amend-cap and finish with z4_run.py run --resume --out {out}; or let every "
+            f"judge whose cap allows it judge on with z4_run.py run --resume --as-is --out {out}"
         )
 
 
@@ -1692,6 +1734,7 @@ def _estimate_command(args: argparse.Namespace) -> int:
             typed_requests=args.typed_requests,
             stability=args.stability,
             caps=caps,
+            reference_size=args.reference_size,
         )
     except ValueError as error:
         print(f"refused: {error}")
@@ -1875,6 +1918,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     bound.add_argument("--judge-input-tokens", type=int, default=80_000)
     bound.add_argument("--stability", type=int, default=0, help="answers judged twice")
+    bound.add_argument(
+        "--reference-size",
+        type=int,
+        default=zp.REFERENCE_DEFAULT,
+        help="answers the human reference rates, as the run's option: bounds --stability",
+    )
     bound.add_argument(
         "--typed-requests",
         type=int,
