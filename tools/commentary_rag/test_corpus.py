@@ -653,3 +653,66 @@ def test_refuses_a_declared_title_that_is_not_on_page_1(tmp_path):
     assert refused.value.problems == (
         f"{entries[0]['path']}: the declared title of 2022-01-01 is not in the text of page 1",
     )
+
+
+SEALED = "2027-01-01"  # the split's reserved slot: from here on a commentary is Z4 test material
+TEST_MATERIAL = "is effective from 2027-01-01 on: test material, which a corpus does not open"
+
+
+def test_an_edition_effective_from_2027_is_test_material_and_is_not_opened(tmp_path):
+    manifest = make_repo(tmp_path, {JUL: JULY_PAGES, SEALED: SIMPLE})
+    # gone: a refusal about the file would show that the corpus went to open it
+    (tmp_path / f"data/raw/{SEALED}/Kommentar {SEALED}.pdf").unlink()
+
+    with pytest.raises(corpus.CorpusError) as refused:
+        build(manifest)
+
+    assert refused.value.problems == (f"edition {SEALED} {TEST_MATERIAL}",)
+
+
+def test_the_editions_before_2027_of_such_a_manifest_are_built_when_they_are_the_selection(
+    tmp_path,
+):
+    manifest = make_repo(tmp_path, {JUL: JULY_PAGES, SEALED: SIMPLE})
+    (tmp_path / f"data/raw/{SEALED}/Kommentar {SEALED}.pdf").unlink()
+
+    built = corpus.build_corpus(
+        manifest, count_passage_tokens=words, token_budget=400, model_limit=512, editions=[JUL]
+    )
+
+    assert [d.edition for d in built.documents] == [JUL]
+
+
+@pytest.mark.parametrize(
+    ("source_id", "dates"),
+    [(SEALED, [SEALED]), ("2026-07-01", ["2026-07-01", SEALED])],
+    ids=["from_2027", "reaching_into_2027"],
+)
+def test_a_source_effective_from_2027_is_test_material_and_is_not_opened(
+    tmp_path, source_id, dates
+):
+    entries = source_entries(
+        tmp_path, [("2026-01-01", ["2026-01-01"], REGULAR), (source_id, dates, URGENT)]
+    )
+    (tmp_path / entries[1]["path"]).unlink()
+
+    with pytest.raises(corpus.CorpusError) as refused:
+        build_sources(write_sources(tmp_path, entries))
+
+    assert refused.value.problems == (f"source {source_id} {TEST_MATERIAL}",)
+
+
+def test_the_committed_2027_manifest_gives_a_corpus_nothing_to_open(tmp_path):
+    """``data/manifests/bag-al-2027.json`` pins the BAG pre-publication for 2027, Z4 test
+    material. Copied under a root that holds none of its files, so nothing can be read here:
+    the refusal is decided from the manifest alone, before a document is looked for."""
+    committed = Path(__file__).resolve().parents[2] / "data" / "manifests" / "bag-al-2027.json"
+    manifest = tmp_path / "data" / "manifests" / committed.name
+    manifest.parent.mkdir(parents=True)
+    manifest.write_bytes(committed.read_bytes())
+
+    with pytest.raises(corpus.CorpusError) as refused:
+        build(manifest)
+
+    assert refused.value.problems == (f"edition {SEALED} {TEST_MATERIAL}",)
+    assert corpus.holdout.SEALED_FROM == SEALED  # the product's lock and this one share the date

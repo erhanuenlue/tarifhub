@@ -16,9 +16,11 @@ real commentaries exists.
 
 | File | What it is |
 |---|---|
-| `z4_feasibility.py`, `z4-feasibility.json` | How many unseen test families and questions the frozen split supplies without the sealed 2027 material (metadata only). |
+| `z4_feasibility.py`, `z4-feasibility.json` | How many unseen test families and questions the frozen split supplies without the 2027 material (metadata only). |
 | `z4_questions.py` | The question-set contract, its validation against the frozen split, the freeze record and the refusal of a changed set; `validate` and `freeze` on the command line. |
-| `CURATOR-RULES.md` | The frozen rules an independent curator follows to write test questions from the sealed 2027 material, after Erhan's decision. Not applied. SHA-256 pinned in `z4_questions.py`. |
+| `CURATOR-RULES-v2.md` | The frozen rules for test questions from the 2027 pre-publication (9 December 2026, ADR-036): a script counts first, a model drafts, Erhan reviews, corrects, releases and freezes. SHA-256 pinned in `z4_questions.py`. |
+| `CURATOR-RULES.md` | The first version of those rules (2 December 2026), which asked for an independent curator. Never applied and superseded; kept byte for byte as history, SHA-256 pinned in `z4_questions.py`. A set that names a curated family is refused with its hash. |
+| `z4_count_2027.py`, `z4-2027-count.json` | The count of what the pinned 2027 commentary adds to the test (rules 8 to 11 of the second rules), in totals and hashes only; each family's row stays in `z4-2027-families.local.json`, a local file git does not take. Run on 9 December 2026; the report's SHA-256 is pinned in `z4_questions.py`. |
 | `z4_books.py` | Z4's own books: `results/z4-ledger.jsonl` (judge: `results/z5-judge-ledger.jsonl`), a configurable pot pinned in the ledger, USD 0 by default. |
 | `z4_runner.py` | The A/B/C runner with the `Generator` and `Extractor` interfaces. |
 | `z4_dryrun.py` | The dry run: the runner end to end on a synthetic world with a scripted generator and extractor. |
@@ -44,13 +46,70 @@ real commentaries exists.
 `01c8f767...fa1e7c`): **5 unseen families** before 2026 (years 2022 to 2025), 6 labelled
 sentences, 28 positions, all in enumerations of 4 or 6 codes (none in a sentence with at most 3
 codes); 2 of the 5 stay independent when every mention links. The original target of 30
-questions over at least 8 families is **not reachable without the sealed 2027 material**: the
-family count (5 against 8) decides it before any question count. From metadata, at most 6
-independent questions (one per labelled sentence) are in sight; the real number is the
-independent author's. The rest needs the curated 2027 material (`CURATOR-RULES.md`) or the
-amendment for the lecturer drafted with the split. The 19 exposed pool families (4 dev, 15
-train) can give retrospective questions, reported apart; train families are the extractor's
-training material, so variant C has seen them.
+questions over at least 8 families is **not reachable**: the family count (5 against 8) decides
+it before any question count, and the 2027 material adds no family (next section). From
+metadata, at most 6 independent questions (one per labelled sentence) are in sight; the real
+number is the set's author's. The 19 exposed pool families (4 dev, 15 train) can give
+retrospective questions, reported apart; train families are the extractor's training material,
+so variant C has seen them.
+
+### The 2027 material: counted, no new family
+
+The BAG pre-publication for 1 January 2027 is test material for Z4 and never development
+material (ADR-036, section of 9 December 2026). Its four documents are pinned by SHA-256 in
+`data/manifests/bag-al-2027.json`; the files are not in git. The product and the development
+runs stay locked from them by date (`holdout.py`, the snapshot rule below), and the
+development readers that take a manifest (the corpus builders in `corpus.py`, the diagnostics
+`liteparse_ocr.py` and `layout_probe.py`) refuse a commentary effective from 2027-01-01 before
+they open it. The count script reads the commentary only from the manifest that hashes to its
+pin. Nobody read the text for the
+count: `z4_count_2027.py` hashes the commentary against its manifest entry before it extracts
+a page, cuts sections and sentences, forms families with the split's own function
+(`split/freeze_split.py`, `families`) and applies rules 10 and 11 of `CURATOR-RULES-v2.md`
+against the frozen split. It prints totals only. `z4-2027-count.json` holds totals and hashes
+only: no row, ID or number of a single family. Each family's `C27` number, its numbers of
+sections and codes and the outcome go to `z4-2027-families.local.json`, a local file git does
+not take, which names the report by its SHA-256 and is test material like the documents.
+Neither holds a position code, a heading or a family of the split.
+
+The count on 9 December 2026 (7 pages). It ran with the same totals before and after Erhan
+decided that no row of a single family goes into the repository (rules 5, 8 and 20); the final
+script wrote the committed report again, byte for byte:
+
+| Sections with a number | Of them naming a position code | Families formed | Removed as exposed (rule 10) | Merged into a test family (rule 11) | New |
+|---|---|---|---|---|---|
+| 12 | 5 | 5 | 5 | 0 | 0 |
+
+**The 2027 material adds no unexposed family under the frozen rules.** With the split's five
+test families the test stays at 5 families and at most 20 questions (four a family). No curated
+question set can be frozen: the contract below takes a `C27-nn` family only when this count
+gives it as new. The rules that decide the count (9 to 11) were frozen before it and are not
+changed after it; other rules would be a decision made knowing the count (a new rules file, a
+new pin, a new count), and it is Erhan's (ADR-036).
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai python tools/commentary_rag/z4/z4_count_2027.py --downloaded <ISO time of the download>
+```
+
+The command needs the pinned commentary under `data/raw/bag/al/2027-01-01/` (git-ignored; the
+other three pinned files are not read) and rewrites the report and the local detail. Before it
+reads anything it refuses a `--families` path that git would take: one in a work tree with no
+ignore rule for it, or a file git already holds. A changed report no longer matches its pin, and
+every curated family is then refused.
+
+**How far the section rule is checked.** The split's records were cut by two scripts that are
+not in this repository (`finetune-probe/scripts/commentary_mentions.py` and
+`count_records.py`). The count script carries their section rule and their table-of-contents
+gate (`mention_rows`); tests hold both against worked examples. On 9 December 2026 its rows
+(section, page, sentence ID, position code and the number of codes in the sentence) were
+compared with the split's text-free projection (`split/records-meta.json`) on the eleven
+commentaries that hold no test family (effective 2021-02-01, 2021-07-01, 2022-07-01,
+2022-08-01, 2023-03-01, 2023-07-01, 2023-11-01, 2024-07-01, 2025-07-01, 2026-01-01 and
+2026-07-01): equal on all eleven (the one of 2022-08-01 gives no row on either side). The five
+commentaries of the four editions that hold a test family were not read for this, and the 2027
+commentary has no projection to compare with. That comparison was a one-off check outside the
+test suite.
 
 ## Question-set contract
 
@@ -97,8 +156,14 @@ Fields, in the order a question author fills them:
 Rules the code enforces (`z4_questions.validate`):
 
 - **Tiers.** `primary`: only families the split assigns to `test`, or curated 2027 families
-  (`C27-nn`, listed in `curated_families`, with `curator_rules_sha256` equal to the pinned
-  hash); every source lies in the family's own years (2027 for a curated family).
+  (`C27-nn`, listed in `curated_families`, with `curator_rules_sha256` equal to the pinned hash
+  of `CURATOR-RULES-v2.md`); every source lies in the family's own years (2027 for a curated
+  family). A curated family is one the pinned count (`z4-2027-count.json`, by its SHA-256, with
+  the manifest's, the split's and the rules' hashes it names) gives as new, with the same
+  numbers of sections and codes. The count gives totals only; which family is new is read from
+  its local detail, which must name the pinned count and give its totals. The committed count
+  gives none, so no set with a curated family validates today and the local detail is not
+  read; a set without one never reads the count.
   `retrospective`: only exposed families (`dev`, `train`, `excluded`), carrying their role.
   `dev`: any family that is not a test family.
 - **Demo.** No primary or retrospective question, statement, quote or open point names 4700.00
@@ -117,7 +182,8 @@ Rules the code enforces (`z4_questions.validate`):
   statement and no source. It scores the abstention metric and no other.
 - **Freeze.** `python3 tools/commentary_rag/z4/z4_questions.py freeze <set.json>` validates the
   set and writes `<set>.freeze.json` once: SHA-256 of the file's bytes, the split's and the
-  curator rules' hashes, the author's attestation and, per question, its family, the family's
+  curator rules' hashes (with the count's, `count_2027_sha256`, for a set with curated
+  families), the author's attestation and, per question, its family, the family's
   role and exposure and who was shown the material (the author and, for a declared set, the
   drafting model). The author's reading is recorded
   there and not in `split/exposure-ledger.json`, whose test refuses any entry on a test family.
@@ -143,8 +209,8 @@ books=..., out=...)` runs per question, in the order A, B, C:
   every record).
 - **Snapshot rule** (tested, `test_z4_snapshot.py`, issue #88): a `dev` or `retrospective` set
   is refused over a snapshot that holds a passage in a test family's section (or below it: `2`
-  covers `2.5`) or on one of its pages (`NotDevelopmentSnapshot`), before anything is ranked,
-  sent, booked or written. A question is ranked over its editions only, and each of the four
+  covers `2.5`) or on one of its pages, or any passage of an edition from 2027 on
+  (`NotDevelopmentSnapshot`), before anything is ranked, sent, booked or written. A question is ranked over its editions only, and each of the four
   editions with a test family also holds other families, so the edition filter alone would show
   a model test-family text. The parts come from the frozen split (`z4_questions.locked_parts`),
   read as `passage_index.exclusions_from_split` reads them for the development snapshot of
@@ -292,6 +358,11 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   --manifest <AL manifest> --manifest <commentary-source manifest> --frozen-settings <settings.json>
 ```
 
+For a frozen `primary` set that asks on curated 2027 families the same command takes
+`--protected <frozen questions.json>` (and `--freeze-record` when the record does not lie beside
+it): the commentary of the pinned 2027 manifest then joins the evaluation revision. No such set
+exists (the count above), so this form has run on invented commentaries only.
+
 Then the run is one command:
 
 ```bash
@@ -310,6 +381,15 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   without the sealed slot. A source sealed from 2027-01-01 is never opened. It prints
   revisions, counts and the snapshot's SHA-256; a refusal prints the number of findings, and
   the findings themselves (file paths, families of the split) only with `--show-findings`.
+- **`build --protected`** is the one exception to that seal. The freeze record is read first:
+  unless it names a `primary` set, the question file is not opened; a primary set that asks on
+  no curated family is refused too, before a source is read. For a set with a curated family
+  the build takes the commentary of `data/manifests/bag-al-2027.json` and no other 2027 source:
+  the manifest must hash to its pin in `z4_questions.py`, and the commentary's bytes are hashed
+  against their manifest entry before a page is extracted. It joins the evaluation revision
+  only; the development revision never holds a 2027 passage, and a 2027 source of the given
+  manifests that is not the pinned commentary stays unread. The output adds one count: the
+  2027 commentaries added.
 - **An edition of the snapshot is a date.** A question and a typed judge name an edition by
   its date, and the passage index names a commentary by its source ID, which can be the date
   and a word (the public manifest of 2021 to 2023 has one such source). The snapshot files
@@ -321,7 +401,9 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   question file is not opened. Then the question file against its record and the frozen split.
   Then the evaluation revision of `--index`; a missing file is not created. A revision that
   holds a source sealed from 2027 gives no snapshot: it is refused from the documents' dates,
-  before any passage text is read. Then the questions' editions against the snapshot's: a
+  before any passage text is read. It is read only for a set that asks on a curated family, and
+  only when each such source is a commentary of the pinned 2027 manifest, by SHA-256. Then the
+  questions' editions against the snapshot's: a
   question on an edition without a commentary there refuses the run with a count, before a
   pot is touched.
 - **What it prints.** Counts, model names, cost and paths. A refusal is worded as above. An
@@ -341,11 +423,14 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   stand-in e5 model, seven invented questions and an invented split that stands where the
   frozen one is for each test. The real e5 model, the real manifests and the real split were
   not run through `build`.
-- **Not covered.** Two kinds of question are refused, not answered. A question on a curated
-  2027 family: `build` leaves every source sealed from 2027-01-01 unread, and the run refuses
-  an index that holds one. A question on a date a commentary only stays effective on (the
-  public manifest has one source with two effective dates): a passage record carries one
-  edition, the source's first date.
+- **Not covered.** One kind of question is refused, not answered: a question on a date a
+  commentary only stays effective on (the public manifest has one source with two effective
+  dates), because a passage record carries one edition, the source's first date. A question on
+  a curated 2027 family is covered in code (`build --protected`, then `run --protected`:
+  answered over the pinned 2027 commentary, tested on invented material) and has no real case:
+  the count gives no curated family. Over an index built without `--protected` such a question
+  is counted as uncovered and refuses the run. The 2027 workbook, list PDF and amendment are
+  pinned and not indexed: the evaluation index holds commentaries only.
 
 ## Smoke run on the synthetic set (2026-12-08)
 
@@ -456,8 +541,9 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
     on (a source named by a date and a word is filed under that date). A question on a date a
     commentary only stays effective on is refused; whether such a question names the
     commentary's first date instead, or a passage may carry several editions.
-  - How the curated 2027 families enter the test: the command leaves sealed sources unread
-    and refuses an index that holds one, so opening them is a change made on purpose.
+  - The curated 2027 families: decided on 9 December 2026 and built (`build --protected`).
+    What follows from the count (no new family) is open: the five test families stay the whole
+    test, or other curation rules are decided after the count and disclosed as such (ADR-036).
 - **Temporal error**: the edition a claim names is compared with the question's editions, not
   with a gold date per fact. In a question that compares two editions, a claim that dates a
   change to the wrong one of the two passes this check (statement fulfilment and citation
@@ -465,8 +551,8 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
   carry their edition, and needs one more typed question per statement.
 - **A cell without an accepted answer**: reported per variant under `cells` and left out of
   the paired view; whether it counts as a wrong answer when the variants are compared.
-- **Test material**: the 2027 release for an independent curator and the amendment for the
-  lecturer.
+- **Test material**: how the target of interim report 1 (30 questions over at least 8
+  families), which the material does not reach, is reported.
 
 ## Not built
 

@@ -35,7 +35,7 @@ mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # wh
 ## Hard rules
 
 - Never read or write a `.env*` file: variable names are in `docs/agents/environment.md`, and Erhan runs any `.env*` change. Tracked `.env.example` files are public templates present in every clone.
-- Never open, print or summarise evaluation holdout content, sealed 2027 material or anything under `tools/commentary_rag/local/`.
+- Never open, print or summarise holdout content, the 2027 test material or anything under `tools/commentary_rag/local/`; the 2027 test material (its pinned documents and the count's local per-family detail) is read only by the count script, the drafting session of a curated set, the author's review of that set, and the protected build and run for a frozen primary set that declares curated families.
 - No private-gold details (case identities, record relationships, passage or family level facts) in any public text or reviewer brief.
 - Never format the whole repository: lint and fix only the paths you touched (`ruff format .` would rewrite frozen tests).
 - Every paid model call needs Erhan's budget decision first.

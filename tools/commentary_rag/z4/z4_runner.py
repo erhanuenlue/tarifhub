@@ -250,8 +250,8 @@ def run_matrix(  # noqa: PLR0913
 
     Returns the cell records, the error catalogue and the code that stopped the matrix (None
     when it ran to its end). ``families`` is for a synthetic world only (tests, dry run). A
-    set that is not primary is refused over a snapshot that holds a test family's passage
-    (``NotDevelopmentSnapshot``).
+    set that is not primary is refused over a snapshot that holds a test family's passage or
+    a passage of an edition from 2027 on (``NotDevelopmentSnapshot``).
     """
 
     frozen = zq.load_frozen(
@@ -427,8 +427,16 @@ def _require_development(
     snapshot: Snapshot, parts: Mapping[str, Mapping], tier: str
 ) -> None:
     """Refuse a snapshot that holds a passage of a test family (``split/README.md``, "Use of
-    each role"): every text a model receives comes from the snapshot's passage records."""
+    each role"): every text a model receives comes from the snapshot's passage records. A
+    passage of an edition from 2027 on is refused by its date: the 2027 pre-publication is test
+    material that belongs to no family of the split (ADR-036)."""
 
+    sealed = sum(p["edition"][:4] >= zq.SEALED_YEAR for p in snapshot.passages.values())
+    if sealed:
+        raise NotDevelopmentSnapshot(
+            f"the snapshot holds {sealed} passage(s) of an edition from {zq.SEALED_YEAR} on: "
+            f"that material is test material, and a {tier} set never runs over it"
+        )
     held = [p for p in snapshot.passages.values() if _locked(p, parts)]
     if held:
         editions = ", ".join(sorted({p["edition"] for p in held}))

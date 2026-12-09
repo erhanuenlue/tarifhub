@@ -4,8 +4,10 @@ the evaluation index, with everything that could leak kept off the terminal.
 Everything is invented, the split too: an invented split stands where the frozen one is for
 each test (``pin_split``), two invented commentaries are indexed under a stand-in e5 model
 (``z4_evaluation.build``), and seven invented questions of its test family go to the scripted
-generator and the judge stand-ins of the run command's tests. No real commentary, no family of
-the repository's split, no question set from ``local/``, no model, no network, no paid call.
+generator and the judge stand-ins of the run command's tests. Where a test asks on a curated
+2027 family (``curated``), the 2027 manifest, its commentary and its count are invented too.
+No real commentary, nothing of the BAG pre-publication, no family of the repository's split,
+no question set from ``local/``, no model, no network, no paid call.
 """
 
 from __future__ import annotations
@@ -38,11 +40,16 @@ import z5_typed as zt
 from test_passage_index import write_settings
 from test_run_question import StandInE5
 from test_z4_evaluation import (
+    CURATED,
     DEV_FAMILY,
     MIXED,
     MIXED_PAGES,
     PLAIN_PAGES,
+    SEALED,
+    SEALED_PAGES,
     TEST_FAMILY,
+    pin_count,
+    pin_material,
     pin_split,
     write_manifest,
     write_split,
@@ -139,6 +146,18 @@ def _primary_set(family: str, edition: str) -> dict:
 
 @pytest.fixture
 def protected(tmp_path: Path, monkeypatch) -> Protected:
+    return _protected(tmp_path, monkeypatch)
+
+
+@pytest.fixture
+def curated(tmp_path: Path, monkeypatch) -> Protected:
+    """The protected run's world with a curated 2027 family: the last of the seven questions
+    asks on it, and the index was built for that set, so it holds the 2027 commentary."""
+
+    return _protected(tmp_path, monkeypatch, curated=True)
+
+
+def _protected(tmp_path: Path, monkeypatch, *, curated: bool = False) -> Protected:
     family, edition = TEST_FAMILY, MIXED
     for name in KEYS:
         monkeypatch.setenv(name, "set")
@@ -147,6 +166,27 @@ def protected(tmp_path: Path, monkeypatch) -> Protected:
     corpus.mkdir()
     pin_split(monkeypatch, write_split(corpus / "split.json", edition))
     listed = write_manifest(corpus, {edition: MIXED_PAGES, OTHER: PLAIN_PAGES})
+    data = _primary_set(family, edition)
+    if curated:
+        pin_material(
+            monkeypatch, write_manifest(tmp_path / "vorpublikation", {SEALED: SEALED_PAGES})
+        )
+        pin_count(monkeypatch, tmp_path / "count.json")
+        last = data["questions"][-1]
+        last.update(
+            family_id=CURATED,
+            editions=[SEALED],
+            sources=[{**last["sources"][0], "edition": SEALED}],
+        )
+        data.update(
+            curated_families=[{"family_id": CURATED, "sections": 1, "codes": 1}],
+            curator_rules_sha256=zq.CURATOR_RULES_V2_SHA256,
+        )
+    folder = tmp_path / "set"
+    folder.mkdir()
+    questions = folder / "fragen.json"
+    questions.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    zq.freeze(questions, folder / "fragen.freeze.json", now=NOW)
     index = ze.open_index(tmp_path / "evaluation.db", StandInE5())
     ze.build(
         index,
@@ -156,15 +196,9 @@ def protected(tmp_path: Path, monkeypatch) -> Protected:
         frozen_settings=write_settings(
             corpus / "settings.json", product_index.settings(StandInE5()), frozen=True
         ),
+        curated=zq.load_frozen(questions, folder / "fragen.freeze.json") if curated else None,
     )
     index.close()
-    folder = tmp_path / "set"
-    folder.mkdir()
-    questions = folder / "fragen.json"
-    questions.write_text(
-        json.dumps(_primary_set(family, edition), ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    zq.freeze(questions, folder / "fragen.freeze.json", now=NOW)
     generator = FixedGenerator(
         context_script, family="claude", prices=(Decimal("3"), Decimal("15"))
     )
@@ -192,7 +226,7 @@ def protected(tmp_path: Path, monkeypatch) -> Protected:
         generator=generator,
         seen=seen,
         private=("Frage-", family, edition, OTHER, "9105.00", "9101.00", "Epsilon", "Punkt",
-                 "Bewertung", "Beispielanalyse"),
+                 "Bewertung", "Beispielanalyse", CURATED, SEALED, "9107.00", "Versiegelter"),
     )  # fmt: skip
 
 
@@ -517,3 +551,64 @@ def test_a_question_on_an_edition_the_index_holds_no_commentary_of_refuses_the_r
     assert "refused, nothing sent" in printed and "1 question" in printed
     assert [word for word in (*protected.private, absent) if word in printed] == []
     assert protected.generator.requests == [] and not protected.out.exists()
+
+
+def test_a_protected_run_answers_a_question_on_a_curated_2027_family(
+    curated: Protected, capsys
+) -> None:
+    code = run.main(curated.command())
+
+    printed = capsys.readouterr().out
+    assert code == 0
+    summary = json.loads((curated.out / "summary.json").read_text(encoding="utf-8"))
+    assert summary["matrix"] == {"cells": 21, "outcomes": {"answer": 21}, "stopped": None}
+    # the curated question was ranked over the 2027 commentary, which reached the generator
+    shown = " ".join(str(r.messages[0]["content"]) for r in curated.generator.requests)
+    assert "Versiegelter Beispieltext." in shown
+    assert [word for word in curated.private if word in printed] == []
+
+
+def test_a_curated_question_is_uncovered_over_an_index_built_without_the_2027_commentary(
+    curated: Protected, tmp_path: Path, capsys
+) -> None:
+    # the same world's index as a build without --protected leaves it: 2027 unread
+    plain = ze.open_index(tmp_path / "plain.db", StandInE5())
+    ze.build(
+        plain,
+        pi.sources_from_manifest(tmp_path / "corpus" / "data" / "manifests" / "erfunden.json"),
+        split=zq.SPLIT_PATH,
+        split_sha256=zq.SPLIT_SHA256,
+        frozen_settings=tmp_path / "corpus" / "settings.json",
+    )
+    plain.close()
+
+    code = run.main(curated.command("--index", str(tmp_path / "plain.db")))
+
+    printed = capsys.readouterr().out
+    assert code == 2
+    assert "refused, nothing sent" in printed and "1 question" in printed
+    assert [word for word in curated.private if word in printed] == []
+    assert curated.generator.requests == [] and not curated.out.exists()
+
+
+def test_a_set_without_a_curated_family_does_not_run_over_an_index_with_the_2027_commentary(
+    curated: Protected, capsys
+) -> None:
+    def asks_on_the_split_only(data: dict) -> None:
+        last = data["questions"][-1]
+        last.update(
+            family_id=TEST_FAMILY,
+            editions=[MIXED],
+            sources=[{**last["sources"][0], "edition": MIXED}],
+        )
+        del data["curated_families"], data["curator_rules_sha256"]
+
+    _rewritten(curated, asks_on_the_split_only, record_follows=True)
+
+    code = run.main(curated.command())
+
+    printed = capsys.readouterr().out
+    assert code == 2
+    assert "refused, nothing sent" in printed and "sealed" in printed
+    assert [word for word in curated.private if word in printed] == []
+    assert curated.generator.requests == [] and not curated.out.exists()

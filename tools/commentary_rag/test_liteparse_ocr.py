@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import liteparse_ocr
 
 PDF = b"%PDF-1.7\n% synthetic bytes: the stand-in parser never reads them\n"
-EDITION = "2031-07-01"
+EDITION = "2019-07-01"  # invented: no committed manifest lists it, and it lies before the seal
 NANO = "ocria-nano"
 
 
@@ -3095,3 +3095,56 @@ def test_sigterm_during_a_command_removes_its_temporary_folder_and_exits_143(
     assert str(folders[0]) in err  # named before the command could be stopped
     assert not folders[0].exists()  # removed on the way out
     assert handler is record  # main() put back the handler it found
+
+
+SEALED = "2027-01-01"  # the frozen split's reserved slot: from here on a commentary is test material
+
+
+@pytest.mark.parametrize(
+    ("shape", "selector"),
+    [("sources", "--edition"), ("editions", "--edition"), ("sources", "--source-id")],
+)
+def test_a_commentary_effective_from_2027_is_test_material_and_is_not_opened(
+    lib, tmp_path, capsys, shape, selector
+) -> None:
+    # the manifest pins a PDF that is not there: a refusal about the file would mean it was read
+    entry = {"path": "data/raw/sealed.pdf", "sha256": sha(PDF)}
+    if shape == "sources":
+        data = {
+            "kind": "commentary_sources",
+            "sources": [{**entry, "source_id": "sealed", "effective_dates": ["2026-07-01", SEALED]}],
+        }
+    else:
+        data = {
+            "editions": [
+                {"effective_date": SEALED, "documents": [{**entry, "kind": "commentary_pdf"}]}
+            ]
+        }
+    manifest = tmp_path / "sealed-manifest.json"
+    manifest.write_text(json.dumps(data), encoding="utf-8")
+    lib.models.installed = [package(tmp_path)]
+    wanted = SEALED if selector == "--edition" else "sealed"
+
+    assert parse_selected(tmp_path / "root", manifest, selector, wanted) == 1
+
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "test material" in err and "sealed.pdf" not in err
+    assert lib.built == []
+
+
+def test_the_committed_2027_manifest_gives_this_diagnostic_nothing_to_open(
+    lib, tmp_path, capsys
+) -> None:
+    """The manifests folder is read by default, and since 2026-12-09 it pins the BAG
+    pre-publication for 2027 (``bag-al-2027.json``, its PDFs are git-ignored): Z4 test material."""
+    assert liteparse_ocr.SEALED_FROM == SEALED
+    lib.models.installed = [package(tmp_path)]
+
+    code = run("parse", "--edition", SEALED, "--root", str(tmp_path), "--pages", "1",
+               "--ocr-backend", NANO)  # fmt: skip
+
+    out, err = capsys.readouterr()
+    assert (code, out) == (1, "")
+    assert "test material" in err
+    assert lib.built == []

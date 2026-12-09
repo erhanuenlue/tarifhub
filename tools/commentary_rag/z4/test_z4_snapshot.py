@@ -182,6 +182,25 @@ def test_a_set_that_is_not_primary_shows_no_model_a_test_family_passage(
     assert not (tmp_path / "books").exists() and not (tmp_path / "out").exists()
 
 
+@pytest.mark.parametrize("tier", ["dev", "retrospective"])
+def test_a_set_that_is_not_primary_never_runs_over_a_snapshot_with_a_2027_passage(
+    tmp_path: Path, tier: str
+) -> None:
+    generator = dry.ScriptedGenerator(dry.toy_script)
+    extractor = dry.ScriptedExtractor()
+    # The 2027 pre-publication is test material and belongs to no family of the split: its
+    # edition alone locks it (ADR-036). No family of this table holds the two passages.
+    sealed = _snapshot({pid: {"edition": "2027-01-01"} for pid in TEST_PASSAGES})
+
+    refusal, _ = _run(
+        tmp_path, generator, extractor, sealed, dict(dry.TOY_FAMILIES), _question_set(tier)
+    )
+
+    assert isinstance(refusal, zr.NotDevelopmentSnapshot)
+    assert generator.sent == 0 and extractor.calls == []
+    assert not (tmp_path / "books").exists() and not (tmp_path / "out").exists()
+
+
 def test_a_page_of_a_test_family_locks_a_passage_assigned_to_another_section(
     tmp_path: Path,
 ) -> None:

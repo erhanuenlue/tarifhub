@@ -6,8 +6,13 @@ leave open. ``validate`` checks a set against the frozen shared split (``split/s
 SHA-256 is pinned here as ``SPLIT_SHA256``):
 
 * tier ``primary``: the primary holdout. A question comes from a family the split assigns to the
-  ``test`` role, or from a family an independent curator formed from the sealed 2027 material
-  under ``CURATOR-RULES.md`` (its SHA-256 pinned as ``CURATOR_RULES_SHA256``). Its sources lie in
+  ``test`` role, or from a curated family of the 2027 pre-publication, formed under
+  ``CURATOR-RULES-v2.md`` (its SHA-256 pinned as ``CURATOR_RULES_V2_SHA256``; the first rules,
+  ``CURATOR-RULES.md``, stay pinned as history and admit no curated family). A curated family
+  is one the pinned count of that material gives as new, with its numbers of sections and
+  codes (``z4-2027-count.json``, ``COUNT_2027_SHA256``, which holds totals only; each
+  family's row is in its local detail, ``FAMILIES_2027``): a family the count removed as
+  exposed, merged into a test family or does not know is refused. Its sources lie in
   the family's own years (2027 for a curated family). The author is a person who has not seen
   the material before and does not work on the system, or the set declares ``authorship``: a
   model drafted it and the author, a person, reviewed and released it (``AI_DRAFTED``). The
@@ -23,7 +28,8 @@ question the material does not answer sets ``abstention_expected`` and carries n
 statement and no source: its right answer is an abstention.
 
 ``freeze`` writes the freeze record once, before the first run: the SHA-256 of the file's bytes,
-the split's and the curator rules' hashes, the author's attestation and, per question, its
+the split's and the curator rules' hashes (and the count's, for a set with a curated family),
+the author's attestation and, per question, its
 family, the family's role and exposure, and who was shown the material (the author and, for
 an AI-drafted set, the drafting model). The author's
 reading is recorded here, not in the split's exposure ledger, whose test forbids an entry on a
@@ -55,10 +61,33 @@ REPO = HERE.parents[
 LOCAL = ("tools", "commentary_rag", "local")  # the one git-ignored folder of the pilot
 SPLIT_PATH = HERE.parent / "split" / "split.json"
 SPLIT_SHA256 = "01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c"
+# The first rules (2026-12-02) asked for an independent curator and were never applied: they
+# stay byte for byte as history, and no set may name a curated family under their hash.
 CURATOR_RULES = HERE / "CURATOR-RULES.md"
 CURATOR_RULES_SHA256 = (
     "ac6a884857386b4eca3afa9a9d1ad153b42cc1e275f7a205f21eebfb473a0971"
 )
+# The rules a curated 2027 family is formed and asked under (2026-12-09, ADR-036).
+CURATOR_RULES_V2 = HERE / "CURATOR-RULES-v2.md"
+CURATOR_RULES_V2_SHA256 = (
+    "e4a0b5317949978decec0c4b0508fb4526d9b1791e3960361a8e68ea7d3d15de"
+)
+# The four documents of the BAG pre-publication for 1 January 2027, pinned by SHA-256: the only
+# 2027 material the count, a curated family or the protected run reads.
+MATERIAL_2027 = REPO / "data" / "manifests" / "bag-al-2027.json"
+MATERIAL_2027_SHA256 = (
+    "6096e0bf608848211baab3b8e1a8b0fcfeca9afb1adee3216a59624c4615f81f"
+)
+# The count over that commentary (z4_count_2027.py, run on 2026-12-09): totals and hashes only.
+# What rules 10 and 11 decided for each family is its local detail, a file git does not take,
+# which names the count by its SHA-256.
+COUNT_2027 = HERE / "z4-2027-count.json"
+COUNT_2027_SHA256 = (
+    "6840dfdc9fce675df4407f838cd9d2ef35e40b55497fe4566c04a6876e91643a"
+)
+COUNT_FORMAT = "tarifhub-z4-2027-count/1"
+FAMILIES_2027 = HERE / "z4-2027-families.local.json"
+FAMILIES_FORMAT = "tarifhub-z4-2027-families/1"
 FORMAT = "tarifhub-z4-questions/1"
 RECORD_FORMAT = "tarifhub-z4-questions-freeze/1"
 TIERS = ("primary", "retrospective", "dev")
@@ -66,7 +95,7 @@ USE_CASES = ("UC1", "UC2", "UC3")
 DEMO_CODES = ("4700.00", "1368.00")
 CURATED = re.compile(
     r"C27-\d{2}"
-)  # a family formed by the curator from the sealed 2027 material
+)  # a family formed from the 2027 pre-publication under the curator rules
 CURATED_EXPOSURE = "unexposed-curated-2027"
 SEALED_YEAR = "2027"
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}")
@@ -125,6 +154,11 @@ def require_local(path: Path) -> Path:
 
 class SplitChanged(ValueError):
     """The split file no longer hashes to the frozen value: nothing is checked against it."""
+
+
+class CountChanged(ValueError):
+    """The count of the 2027 material is not the pinned file, or it was made under another
+    manifest, split or rules: it says nothing about a curated family."""
 
 
 class QuestionSetInvalid(ValueError):
@@ -203,6 +237,62 @@ def load_split(path: Path = SPLIT_PATH) -> dict:
             f"{path.name} does not hash to the frozen split {SPLIT_SHA256[:12]}"
         )
     return json.loads(raw)
+
+
+def counted_families() -> dict[str, dict]:
+    """The curated 2027 families the pinned count gives as new, by ID: their numbers of
+    sections and codes. Refused unless the count hashes to ``COUNT_2027_SHA256`` and names the
+    pinned manifest, the frozen split and the second curator rules.
+
+    The count holds totals only. When it gives no new family there is none; otherwise the IDs
+    and numbers are read from its local per-family detail (``FAMILIES_2027``), refused unless
+    that names the pinned count by its SHA-256 and its outcomes give the count's totals."""
+
+    raw = COUNT_2027.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != COUNT_2027_SHA256:
+        raise CountChanged(f"{COUNT_2027.name} does not hash to the pinned count")
+    count = json.loads(raw)
+    if (
+        count.get("format") != COUNT_FORMAT
+        or count["manifest"]["sha256"] != MATERIAL_2027_SHA256
+        or count["split_sha256"] != SPLIT_SHA256
+        or count["curator_rules_sha256"] != CURATOR_RULES_V2_SHA256
+    ):
+        raise CountChanged(
+            f"{COUNT_2027.name} was not made under the pinned manifest, split and rules"
+        )
+    totals = count["families"]
+    if totals["new"] == 0:
+        return {}
+    detail = json.loads(FAMILIES_2027.read_bytes())
+    outcomes = [family["outcome"] for family in detail["families"]]
+    if (
+        detail.get("format") != FAMILIES_FORMAT
+        or detail["count_sha256"] != COUNT_2027_SHA256
+        or totals
+        != {
+            "formed": len(outcomes),
+            "removed_as_exposed": outcomes.count("removed"),
+            "merged_into_a_test_family": outcomes.count("merged"),
+            "new": outcomes.count("new"),
+        }
+    ):
+        raise CountChanged(f"{FAMILIES_2027.name} is not the local detail of the pinned count")
+    return {
+        family["family_id"]: {"sections": family["sections"], "codes": family["codes"]}
+        for family in detail["families"]
+        if family["outcome"] == "new"
+    }
+
+
+def curated_families(frozen: FrozenSet) -> tuple[str, ...]:
+    """The curated 2027 families a frozen primary set asks on (none for another tier)."""
+
+    if frozen.tier != "primary":
+        return ()
+    return tuple(
+        sorted({q.family_id for q in frozen.questions if CURATED.fullmatch(q.family_id)})
+    )
 
 
 def split_families(split: dict | None = None) -> dict[str, dict]:
@@ -331,6 +421,9 @@ def freeze(
         "split_sha256": SPLIT_SHA256,
         "families_from": "split.json" if families is None else "synthetic",
         "curator_rules_sha256": data.get("curator_rules_sha256"),
+        # the count a curated family was checked by; a set without one reads no count, and its
+        # record has the keys it had before there was one
+        **({"count_2027_sha256": COUNT_2027_SHA256} if "curator_rules_sha256" in data else {}),
         "frozen_at": now,
         "questions": len(questions),
         "families": len({q.family_id for q in questions}),
@@ -446,7 +539,8 @@ def _date(value) -> bool:
 
 
 def _curated(data: dict, problems: list[str]) -> set[str]:
-    """The curated 2027 families the set declares; each needs the frozen curator rules."""
+    """The curated 2027 families the set declares; each needs the second curator rules and is
+    a family the pinned count gives as new, with the same numbers of sections and codes."""
 
     named = (
         {q.get("family_id") for q in data["questions"] if isinstance(q, dict)}
@@ -455,7 +549,7 @@ def _curated(data: dict, problems: list[str]) -> set[str]:
     )
     used = {f for f in named if isinstance(f, str) and CURATED.fullmatch(f)}
     listed = data.get("curated_families", [])
-    declared: set[str] = set()
+    declared: dict[str, dict] = {}
     if not isinstance(listed, list):
         problems.append("curated_families must be a list")
         listed = []
@@ -478,18 +572,32 @@ def _curated(data: dict, problems: list[str]) -> set[str]:
             continue
         if entry["family_id"] in declared:
             problems.append(f"curated family {entry['family_id']} is listed twice")
-        declared.add(entry["family_id"])
+        declared[entry["family_id"]] = {k: entry[k] for k in ("sections", "codes")}
     if used or declared:
-        if data.get("curator_rules_sha256") != CURATOR_RULES_SHA256:
+        if data.get("curator_rules_sha256") != CURATOR_RULES_V2_SHA256:
             problems.append(
                 "a curated 2027 family needs curator_rules_sha256 of the frozen "
-                "curator rules"
+                f"curator rules, {CURATOR_RULES_V2.name}"
             )
-        for fid in sorted(used - declared):
+        for fid in sorted(used - set(declared)):
             problems.append(f"curated family {fid} is not listed in curated_families")
+        try:
+            counted = counted_families()
+        except (OSError, ValueError, LookupError, TypeError):
+            problems.append(
+                f"the count of the 2027 material ({COUNT_2027.name}, with its local per-family "
+                "detail) is not the pinned one: it admits no curated family"
+            )
+        else:
+            for fid in sorted(declared):
+                if counted.get(fid) != declared[fid]:
+                    problems.append(
+                        f"curated family {fid} is not a new family of the 2027 count with "
+                        "these numbers of sections and codes"
+                    )
     elif "curator_rules_sha256" in data:
         problems.append("curator_rules_sha256 is given but no curated family is used")
-    return used & declared
+    return used & set(declared)
 
 
 def _authorship(data: dict, problems: list[str]) -> dict | None:

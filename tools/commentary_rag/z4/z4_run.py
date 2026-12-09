@@ -781,11 +781,14 @@ def _protected_command(args: argparse.Namespace, config: Mapping, out: Path) -> 
         return 2
     try:
         try:
-            snapshot = ze.evaluation_snapshot(index)
+            # a revision with the pinned 2027 commentary is read for a set that asks on a
+            # curated 2027 family, and for no other set
+            frozen = zq.load_frozen(args.protected, record, None)
+            snapshot = ze.evaluation_snapshot(index, curated=frozen)
         except ze.NoEvaluationRevision as none:
             print(f"refused, nothing sent: {none}")
             return 2
-        uncovered = _uncovered(args.protected, record, snapshot)
+        uncovered = _uncovered(frozen, snapshot)
         if uncovered:  # before a pot is touched: such a question would be scored without evidence
             print(
                 f"refused, nothing sent: {uncovered} question(s) of the set ask for an "
@@ -810,13 +813,12 @@ def _protected_command(args: argparse.Namespace, config: Mapping, out: Path) -> 
         index.close()
 
 
-def _uncovered(questions: Path, record: Path, snapshot: zr.Snapshot) -> int:
+def _uncovered(frozen: zq.FrozenSet, snapshot: zr.Snapshot) -> int:
     """How many questions of the frozen set name an edition the snapshot holds no commentary
-    of: a curated 2027 edition this index leaves sealed, or a date a commentary only stays
-    effective on."""
+    of: a curated 2027 edition of an index that was not built for the set, or a date a
+    commentary only stays effective on."""
 
     held = {passage["edition"] for passage in snapshot.passages.values()}
-    frozen = zq.load_frozen(questions, record, None)
     return sum(1 for question in frozen.questions if not set(question.editions) <= held)
 
 

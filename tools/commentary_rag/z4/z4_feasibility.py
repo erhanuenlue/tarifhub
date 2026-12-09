@@ -1,12 +1,13 @@
-"""How many unseen Z4 test families and questions the frozen split can supply without the sealed
-2027 material (SPEZIFIKATIONEN Z4, "Machbarkeit der Testmenge").
+"""How many unseen Z4 test families and questions the frozen split can supply without the 2027
+material (SPEZIFIKATIONEN Z4, "Machbarkeit der Testmenge"). What the 2027 material adds is
+counted apart (``z4_count_2027.py``, ``z4-2027-count.json``).
 
 It reads only the frozen split (``split/split.json``, refused unless it hashes to the pinned
 value) and its text-free projection (``split/records-meta.json``): family roles, exposure,
 years, counts and the number of codes per labelled sentence. No commentary text, no model, no
 network. The family count decides the target before any question count: 5 unseen families
 against the 8 the original criterion needs. A question count cannot be fixed without reading
-the material, so the report gives bounds from metadata and leaves the number to the independent
+the material, so the report gives bounds from metadata and leaves the number to the set's
 author.
 
     python3 -I tools/commentary_rag/z4/z4_feasibility.py   # rewrites z4-feasibility.json
@@ -78,7 +79,7 @@ def feasibility(split_path: Path = zq.SPLIT_PATH) -> dict:
             "note": (
                 "bounds from metadata only; every labelled sentence is an enumeration of 4 "
                 "or 6 codes, so its positions are not independent questions. The number "
-                "of questions is fixed by the independent author, who reads the material."
+                "of questions is fixed by the set's author, who reads the material."
             ),
         },
         "target_reachable_without_sealed": families >= TARGET["families"],
@@ -92,11 +93,11 @@ def feasibility(split_path: Path = zq.SPLIT_PATH) -> dict:
             "reported apart; train families are the extractor's training "
             "material, so variant C has seen them"
         ),
-        "sealed_2027": "not opened, not counted; the curator's count under CURATOR-RULES.md "
-        "decides what it adds",
+        "sealed_2027": "not read here; what it adds is counted apart, in counts only "
+        "(z4_count_2027.py under CURATOR-RULES-v2.md, z4-2027-count.json)",
         "amendment": (
-            "the target needs the lecturer amendment drafted with the split "
-            "(Erhan decides whether and how to submit it)"
+            "none was written: a target the material cannot reach is reported as not reached "
+            "(how it is reported to the lecturer is Erhan's decision)"
         ),
     }
 
