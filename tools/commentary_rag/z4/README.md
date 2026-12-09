@@ -548,7 +548,12 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
     a matrix cell booked before its record was written, and a judge call booked before its
     judge finished, are not sent again on resume and stay without an answer or a judgement
     (a reasoning judge counts them as `not_run`). The judgements are written after every
-    judge, so a break loses at most the judgements of the judge that was running.
+    judge, so a break loses at most the judgements of the judge that was running; a break
+    during that write itself is not covered (#128).
+  - `run --resume --as-is` is the choice to go on under the caps as they are: the judges
+    after a judge its cap stopped, and the stability pass, judge on under their own caps,
+    so the run does not stop at the first cap in that mode. No cap is exceeded (Erhan, 10
+    December 2026, from the review of #127).
 
 ## Smoke run on the synthetic set (2026-12-08)
 
