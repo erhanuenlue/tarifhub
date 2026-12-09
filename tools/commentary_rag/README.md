@@ -1397,4 +1397,4 @@ lead; each has its offline tests in this suite.
 - `change_extractor.py`, `extractor_*.py`, `templates/`: the Z3 change extractor (ADR-033, ADR-034);
   training and export need scratch environments (MLX, llama.cpp), listed in the evidence page.
 - `z4/`: the Z4/Z5 evaluation preparation; its README, the rater instructions
-  (`BEWERTUNGSANLEITUNG.md`) and the curator rules for the sealed 2027 material.
+  (`BEWERTUNGSANLEITUNG.md`), the curator rules for the 2027 test material and its count.

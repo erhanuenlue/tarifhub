@@ -31,7 +31,7 @@
  "question_bounds": {
   "at_most_one_per_labelled_sentence": 6,
   "at_most_four_per_family": 20,
-  "note": "bounds from metadata only; every labelled sentence is an enumeration of 4 or 6 codes, so its positions are not independent questions. The number of questions is fixed by the independent author, who reads the material."
+  "note": "bounds from metadata only; every labelled sentence is an enumeration of 4 or 6 codes, so its positions are not independent questions. The number of questions is fixed by the set's author, who reads the material."
  },
  "target_reachable_without_sealed": false,
  "reason": "5 unseen families against the 8 the target needs: the family count decides it before any question count",
@@ -40,6 +40,6 @@
   "train": 15
  },
  "retrospective_note": "exposed pool families may give retrospective questions, reported apart; train families are the extractor's training material, so variant C has seen them",
- "sealed_2027": "not opened, not counted; the curator's count under CURATOR-RULES.md decides what it adds",
- "amendment": "the target needs the lecturer amendment drafted with the split (Erhan decides whether and how to submit it)"
+ "sealed_2027": "not read here; what it adds is counted apart, in counts only (z4_count_2027.py under CURATOR-RULES-v2.md, z4-2027-count.json)",
+ "amendment": "none was written: a target the material cannot reach is reported as not reached (how it is reported to the lecturer is Erhan's decision)"
 }

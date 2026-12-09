@@ -3,17 +3,22 @@
 Everything here is invented: two commentaries written into a temporary folder as PDFs (the
 positions 9101.00 to 9106.00 exist in no list), a split written by the test that makes one
 section and one page of the first commentary a test family's, and a SQLite passage index
-built from them with the offline hashing embedder. No real commentary, no question set from
-``local/``, no model, no network. The frozen split of the repository is not read here.
+built from them with the offline hashing embedder. Where a test needs a curated 2027 family,
+the 2027 manifest, its count and the question set are invented too and pinned as the
+repository's are (``curated``). No real commentary, nothing of the BAG pre-publication, no
+question set from ``local/``, no model, no network. The frozen split of the repository is not
+read here.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import sys
 from collections.abc import Iterator
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -145,6 +150,138 @@ def pin_split(monkeypatch, path: Path) -> Path:
     monkeypatch.setattr(zq, "SPLIT_SHA256", sha(path.read_bytes()))
     monkeypatch.setattr(zq, "load_split", lambda given=path: invented)
     return path
+
+
+CURATED = "C27-91"  # the one family the invented count gives the invented 2027 commentary
+
+
+def pin_material(monkeypatch, manifest: Path) -> Path:
+    """Make the invented manifest at ``manifest`` the pinned 2027 manifest of one test."""
+
+    monkeypatch.setattr(zq, "MATERIAL_2027", manifest)
+    monkeypatch.setattr(zq, "MATERIAL_2027_SHA256", sha(manifest.read_bytes()))
+    return manifest
+
+
+def pin_count(monkeypatch, path: Path, outcome: str = "new") -> Path:
+    """An invented count of the invented 2027 commentary, pinned as the committed one is, and
+    its local per-family detail beside it: one family ``CURATED`` (1 section, 1 code) with
+    ``outcome``. Pin the split and the 2027 manifest first: the count names their hashes."""
+
+    report = {
+        "format": zq.COUNT_FORMAT,
+        "manifest": {"file": zq.MATERIAL_2027.name, "sha256": zq.MATERIAL_2027_SHA256},
+        "split_sha256": zq.SPLIT_SHA256,
+        "curator_rules_sha256": zq.CURATOR_RULES_V2_SHA256,
+        "families": {
+            "formed": 1,
+            "removed_as_exposed": int(outcome == "removed"),
+            "merged_into_a_test_family": int(outcome == "merged"),
+            "new": int(outcome == "new"),
+        },
+    }
+    path.write_text(json.dumps(report), encoding="utf-8")
+    detail = {
+        "format": zq.FAMILIES_FORMAT,
+        "count_sha256": sha(path.read_bytes()),
+        "families": [{"family_id": CURATED, "sections": 1, "codes": 1, "outcome": outcome}],
+    }
+    local = path.with_name("families.local.json")
+    local.write_text(json.dumps(detail), encoding="utf-8")
+    monkeypatch.setattr(zq, "COUNT_2027", path)
+    monkeypatch.setattr(zq, "COUNT_2027_SHA256", sha(path.read_bytes()))
+    monkeypatch.setattr(zq, "FAMILIES_2027", local)
+    return path
+
+
+def freeze_set(
+    folder: Path, asked: dict[str, tuple[str, str]], *, tier: str = "primary"
+) -> tuple[Path, Path]:
+    """Freeze an invented question set in ``folder``: per question ID its family and its
+    edition. A set that asks on ``CURATED`` declares it under the second curator rules.
+    Returns the question file and its freeze record."""
+
+    data = {
+        "format": zq.FORMAT,
+        "set_id": "z4-erfunden",
+        "tier": tier,
+        "split_sha256": zq.SPLIT_SHA256,
+        "author": {
+            "author_id": "K1",
+            "kind": "person",
+            "saw_material_before": False,
+            "works_on_system": False,
+            "declared_at": "2026-12-09",
+        },
+        "questions": [
+            {
+                "question_id": qid,
+                "family_id": family,
+                "use_case": "UC1",
+                "question": f"Was sagt der erfundene Kommentar zur Frage {qid}?",
+                "editions": [edition],
+                "required_statements": [
+                    {"statement_id": "S1", "text": "Erfundene Aussage.", "sources": ["B1"]}
+                ],
+                "sources": [
+                    {"source_id": "B1", "edition": edition, "page": 2, "quote": "Erfundener Beleg."}
+                ],
+                "allowed_open_points": [],
+            }
+            for qid, (family, edition) in asked.items()
+        ],
+    }
+    if any(family == CURATED for family, _ in asked.values()):
+        data["curated_families"] = [{"family_id": CURATED, "sections": 1, "codes": 1}]
+        data["curator_rules_sha256"] = zq.CURATOR_RULES_V2_SHA256
+    folder.mkdir(parents=True, exist_ok=True)
+    questions, record = folder / "fragen.json", folder / "fragen.freeze.json"
+    questions.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    zq.freeze(questions, record, now="2026-12-09T12:00:00Z")
+    return questions, record
+
+
+@pytest.fixture
+def curated(tmp_path: Path, monkeypatch) -> SimpleNamespace:
+    """The invented world with a curated 2027 family.
+
+    ``listed``: a manifest of the two commentaries and of a 2027 commentary whose file is gone
+    (opening it refuses). ``material``: the pinned 2027 manifest, in a folder of its own, with
+    that commentary's file. ``frozen``: a frozen primary set that asks on the test family and
+    on the curated family (``questions`` and ``record`` are its files)."""
+
+    listed = write_manifest(
+        tmp_path, {MIXED: MIXED_PAGES, PLAIN: PLAIN_PAGES, SEALED: SEALED_PAGES}
+    )
+    (tmp_path / "data" / "raw" / SEALED / "Kommentar.pdf").unlink()
+    split = pin_split(monkeypatch, write_split(tmp_path / "split.json"))
+    material = pin_material(
+        monkeypatch, write_manifest(tmp_path / "vorpublikation", {SEALED: SEALED_PAGES})
+    )
+    pin_count(monkeypatch, tmp_path / "count.json")
+    questions, record = freeze_set(
+        tmp_path / "set", {"Q1": (TEST_FAMILY, MIXED), "Q2": (CURATED, SEALED)}
+    )
+    return SimpleNamespace(
+        listed=listed,
+        split=split,
+        material=material,
+        commentary=tmp_path / "vorpublikation" / "data" / "raw" / SEALED / "Kommentar.pdf",
+        questions=questions,
+        record=record,
+        frozen=zq.load_frozen(questions, record),
+        settings=write_settings(tmp_path / "frozen.json", SETTINGS, frozen=True),
+    )
+
+
+def _build(index: pi.PassageIndex, world: SimpleNamespace, **more) -> dict:
+    return ze.build(
+        index,
+        pi.sources_from_manifest(world.listed),
+        split=world.split,
+        frozen_settings=world.settings,
+        **more,
+    )
 
 
 def exclusions() -> pi.ExclusionList:
@@ -297,10 +434,152 @@ def test_build_adds_the_test_family_s_commentary_and_never_opens_sealed_material
         "sources": 3,
         "test_sources": 1,
         "sealed_sources_left_unread": 1,
+        "curated_2027_sources": 0,
         "passages": len(snapshot.passages),
         "snapshot_sha256": snapshot.sha256,
     }
     built.close()
+
+
+def test_build_for_a_curated_primary_set_adds_the_pinned_2027_commentary(
+    curated: SimpleNamespace, tmp_path: Path
+) -> None:
+    built = _open(tmp_path / "built.db")
+
+    report = _build(built, curated, curated=curated.frozen)
+
+    snapshot = ze.evaluation_snapshot(built, curated=curated.frozen)
+    assert {p["edition"] for p in snapshot.passages.values()} == {MIXED, PLAIN, SEALED}
+    [sealed] = [p for p in snapshot.passages.values() if p["edition"] == SEALED]
+    assert "Versiegelter Beispieltext." in sealed["text"]
+    # a question on the curated family is ranked over the 2027 commentary
+    ranked = snapshot.retriever.rank("Versiegelter Beispieltext", method="bm25", editions=[SEALED])
+    assert [hit.passage_id for hit in ranked] == [sealed["passage_id"]]
+    # the development revision never holds it
+    development = built.passages(built.current_revision("development"))
+    assert {r["edition"] for r in development} == {MIXED, PLAIN}
+    assert (report["curated_2027_sources"], report["sealed_sources_left_unread"]) == (1, 0)
+    built.close()
+
+
+def test_a_revision_with_the_2027_commentary_is_read_for_its_curated_set_only(
+    curated: SimpleNamespace, tmp_path: Path
+) -> None:
+    built = _open(tmp_path / "built.db")
+    _build(built, curated, curated=curated.frozen)
+    _, record = freeze_set(tmp_path / "plain", {"Q1": (TEST_FAMILY, MIXED)})
+    plain = zq.load_frozen(record.with_name("fragen.json"), record)
+
+    for other in (None, plain):  # no set, or a primary set that asks on no curated family
+        with pytest.raises(ze.NoEvaluationRevision, match="sealed"):
+            ze.evaluation_snapshot(built, curated=other)
+
+    built.close()
+
+
+def test_build_refuses_a_primary_set_that_asks_on_no_curated_family(
+    curated: SimpleNamespace, tmp_path: Path
+) -> None:
+    questions, record = freeze_set(tmp_path / "plain", {"Q1": (TEST_FAMILY, MIXED)})
+    built = _open(tmp_path / "built.db")
+
+    with pytest.raises(ze.NotCurated):
+        _build(built, curated, curated=zq.load_frozen(questions, record))
+
+    assert built.revisions() == []  # refused before a source was read
+    built.close()
+
+
+@pytest.mark.parametrize("tier", ["dev", "retrospective"])
+def test_a_set_that_is_not_primary_admits_no_2027_commentary(
+    curated: SimpleNamespace, tmp_path: Path, tier: str
+) -> None:
+    # the frozen set's questions under another tier: only the test itself reads 2027 material
+    other = dataclasses.replace(curated.frozen, tier=tier)
+    built = _open(tmp_path / "built.db")
+
+    with pytest.raises(ze.NotCurated):
+        _build(built, curated, curated=other)
+
+    assert built.revisions() == []
+    _build(built, curated, curated=curated.frozen)
+    with pytest.raises(ze.NoEvaluationRevision, match="sealed"):
+        ze.evaluation_snapshot(built, curated=other)
+    built.close()
+
+
+def test_a_2027_file_whose_bytes_are_not_its_pinned_entry_s_is_refused_before_it_is_read(
+    curated: SimpleNamespace, tmp_path: Path, monkeypatch
+) -> None:
+    other = make_pdf(
+        [
+            ["Erfundener Kommentar zu den Änderungen der Beispielliste", "per 1. Januar 2027"],
+            ["2.1 Anderer Abschnitt", "Anderer Text unter demselben Namen.", "Seite 2 von 2"],
+        ]
+    )
+    curated.commentary.write_bytes(other)
+    extracted = []
+    extract = corpus._extract_pages
+    monkeypatch.setattr(
+        corpus,
+        "_extract_pages",
+        lambda executable, data: extracted.append(sha(data)) or extract(executable, data),
+    )
+    built = _open(tmp_path / "built.db")
+
+    with pytest.raises(pi.PassageIndexError):
+        _build(built, curated, curated=curated.frozen)
+
+    assert extracted and sha(other) not in extracted  # the two open commentaries only
+    assert built.current_revision("evaluation") is None
+    built.close()
+
+
+def test_a_2027_manifest_that_is_not_the_pinned_one_admits_nothing(
+    curated: SimpleNamespace, tmp_path: Path
+) -> None:
+    # other bytes at the pinned manifest's place: it lists the same file, and is not the pin
+    curated.material.write_bytes(curated.material.read_bytes() + b"\n")
+    built = _open(tmp_path / "built.db")
+
+    with pytest.raises(pi.PassageIndexError):
+        _build(built, curated, curated=curated.frozen)
+
+    assert built.revisions() == []  # refused before a source was read
+    built.close()
+
+
+def test_a_revision_with_the_2027_commentary_gives_no_snapshot_once_its_manifest_changed(
+    curated: SimpleNamespace, tmp_path: Path
+) -> None:
+    built = _open(tmp_path / "built.db")
+    _build(built, curated, curated=curated.frozen)
+    curated.material.write_bytes(curated.material.read_bytes() + b"\n")
+
+    with pytest.raises(ze.NoEvaluationRevision, match="pinned"):
+        ze.evaluation_snapshot(built, curated=curated.frozen)
+
+    built.close()
+
+
+def test_a_revision_with_a_2027_source_the_pinned_manifest_does_not_list_gives_no_snapshot(
+    curated: SimpleNamespace, tmp_path: Path
+) -> None:
+    other = [
+        ["Erfundener Kommentar zu den Änderungen der Beispielliste", "per 1. Juli 2027"],
+        ["2.1 Anderer Abschnitt", "Ein späterer Kommentar, den kein Pin nennt.", "Seite 2 von 2"],
+    ]
+    later = write_manifest(tmp_path / "spaeter", {MIXED: MIXED_PAGES, "2027-07-01": other})
+    sources = pi.sources_from_manifest(later)
+    locks = exclusions().model_copy(update={"sealed_from": SEALED})
+    opened = _open(tmp_path / "later.db")
+    opened.ingest(sources, exclusions=locks)
+    opened.ingest_locked(sources, exclusions=locks, frozen_settings=curated.settings)
+
+    with pytest.raises(ze.NoEvaluationRevision, match="pinned"):
+        ze.evaluation_snapshot(opened, curated=curated.frozen)
+
+    opened.close()
 
 
 # What a build prints must not hold: the invented test family, its section and position, the
@@ -341,6 +620,63 @@ def test_the_build_command_writes_the_index_and_prints_counts_only(
     written = ze.open_index(tmp_path / "evaluation.db", StandInE5())
     assert (MIXED, TEST_SECTION) in _sections(ze.evaluation_snapshot(written).passages)
     written.close()
+
+
+def _settings_of_the_command(tmp_path: Path) -> Path:
+    return write_settings(
+        tmp_path / "settings.json", product_index.settings(StandInE5()), frozen=True
+    )
+
+
+def test_the_build_command_adds_the_2027_commentary_for_a_curated_primary_set(
+    curated: SimpleNamespace, tmp_path: Path, monkeypatch, capsys
+) -> None:
+    monkeypatch.setattr(ze, "e5", StandInE5)
+    command = [
+        "build",
+        "--index", str(tmp_path / "evaluation.db"),
+        "--manifest", str(curated.listed),
+        "--frozen-settings", str(_settings_of_the_command(tmp_path)),
+        "--protected", str(curated.questions),
+    ]  # fmt: skip
+
+    assert ze.main(command) == 0  # the freeze record lies beside the question file
+
+    printed = capsys.readouterr().out
+    assert "1 commentary of the 2027 material added" in printed
+    assert "0 sealed sources left unread" in printed
+    assert [word for word in (*PRIVATE, "C27", "Q2", "Versiegelter") if word in printed] == []
+    written = ze.open_index(tmp_path / "evaluation.db", StandInE5())
+    snapshot = ze.evaluation_snapshot(written, curated=curated.frozen)
+    assert SEALED in {p["edition"] for p in snapshot.passages.values()}
+    written.close()
+
+
+@pytest.mark.parametrize("tier", ["dev", "retrospective"])
+def test_the_build_command_leaves_the_question_file_of_another_tier_unopened(
+    curated: SimpleNamespace, tmp_path: Path, monkeypatch, capsys, tier: str
+) -> None:
+    monkeypatch.setattr(ze, "e5", StandInE5)
+    record = tmp_path / "other.freeze.json"
+    record.write_text(json.dumps({"format": zq.RECORD_FORMAT, "tier": tier}), encoding="utf-8")
+    command = [
+        "build",
+        "--index", str(tmp_path / "evaluation.db"),
+        "--manifest", str(curated.listed),
+        "--frozen-settings", str(_settings_of_the_command(tmp_path)),
+        # no such file: the tier is read from the record, and the question file is not opened
+        "--protected", str(tmp_path / "never-written.json"),
+        "--freeze-record", str(record),
+    ]  # fmt: skip
+
+    assert ze.main(command) == 2
+
+    printed = capsys.readouterr().out
+    assert "refused" in printed and f"a {tier} set" in printed
+    assert [word for word in (*PRIVATE, "C27") if word in printed] == []
+    reopened = ze.open_index(tmp_path / "evaluation.db", StandInE5())
+    assert reopened.revisions() == []  # refused before a source was read
+    reopened.close()
 
 
 def test_the_build_command_refuses_settings_that_are_not_frozen(

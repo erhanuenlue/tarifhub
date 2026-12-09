@@ -42,6 +42,13 @@ rule (`RULE`, copied into `split.json`); the freeze record pins the script's SHA
 6. **Sealed 2027.** The BAG pre-publication for 1 January 2027 appears only as a reserved test
    slot, "sealed-2027: to be curated by an independent curator under frozen rules after Erhan's
    decision", without counts or family names. Nothing of it was opened for this split.
+   **How the slot is read since 9 December 2026** (ADR-036): the words stay, because the split
+   is frozen. The slot reserves every edition from 2027-01-01 as test material for Z4, never
+   development material. "Sealed" still holds for the product and for every development run,
+   which stay locked from it by date (below). "An independent curator" is read as the procedure
+   of `z4/CURATOR-RULES-v2.md`: a script counts first, a model drafts the questions, Erhan
+   reviews, corrects, releases and freezes them. The count of that day gives the material no
+   new family (`z4/z4-2027-count.json`, counts only), so the slot adds nothing to the test.
 
 The build refuses inputs whose pins differ, any record dated after 2026, and inputs that do not
 reproduce P01's counts (35 families, 11 excluded, 24 in the pool, 19 exposed, 5 unexposed; 18, 5
@@ -67,7 +74,8 @@ What follows from it:
   family rule (every mention links), 2 of them stay independent and unexposed
   (`sensitivity` in `split.json`).
 - Z4's target of 30 questions over at least 8 families cannot be met from the test families
-  alone; the rest has to come from the curated 2027 material or from an agreed amendment.
+  alone, and the 2027 material adds no family (count of 9 December 2026, rule 6): the target is
+  not reached.
 - The three families of the model-selection dev set (P13) are `train`. Their sentences may now
   be trained on, so dev checks after this freeze use the `dev` families.
 - The largest family (22 of the 49 positions in sentences with at most 3 codes) is larger than

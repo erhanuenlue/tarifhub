@@ -66,7 +66,9 @@ normalisation are refused) and none a link, and match its manifest's SHA-256, th
 the entry's source ID; a manifest that cannot be read, has neither a ``sources`` nor an
 ``editions`` list, or names a commentary path with a NUL is refused by name, and
 so is a malformed ``editions`` section beside a valid ``sources`` section (with both sections
-valid, the PDF comes from ``sources``). Both backends refuse any variable named ``DYLD_*``,
+valid, the PDF comes from ``sources``). A commentary that a manifest lists as effective on or
+after 2027-01-01 is Z4 test material (the frozen split's reserved slot, ADR-036): an edition or a
+source ID that names one is refused before its file is opened. Both backends refuse any variable named ``DYLD_*``,
 ``LD_*``, ``PDFIUM_*``, ``ORT_*`` or ``LITEPARSE_*`` (but ``LITEPARSE_MODEL_DIR``), even empty,
 before liteparse is imported.
 The OCRia-nano path also refuses another platform than macOS arm64, an empty or relative
@@ -161,6 +163,9 @@ LiteParse = ParseError = models = None
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+# From this date on a commentary is Z4 test material, never development material (the frozen
+# split's reserved slot; holdout.py's SEALED_FROM is the product's copy of the date, ADR-036).
+SEALED_FROM = "2027-01-01"
 # A variable named with one of these prefixes could make the dynamic loader or liteparse load other
 # native code (a PDFium or ONNX Runtime) or change the settings liteparse or ONNX Runtime run with
 # (an inherited ORT_DISABLE_TELEMETRY=0 would keep ONNX Runtime's telemetry client on: liteparse
@@ -565,6 +570,17 @@ def pdf_input(args: argparse.Namespace) -> tuple[dict, bytes]:
                 f"{chosen}: {len(matching)} commentary PDFs in {manifest.name}, expected one"
             )
         found += matching
+    # Test material is not a development tool's to open, whichever manifest pins it: the
+    # manifests folder is read by default, and it lists the pre-publication for 2027.
+    if any(
+        isinstance(date, str) and date >= SEALED_FROM
+        for doc in found
+        for date in doc["editions"]
+    ):
+        raise Refused(
+            f"{chosen}: a commentary effective from {SEALED_FROM} on is test material, which "
+            "this diagnostic does not open"
+        )
     # One PDF that several manifests name (a product manifest lists an edition's commentary, and
     # its intake record names the same file for the same date) is one commentary: the same path
     # pinned by the same SHA-256. Another path or another SHA-256 is another PDF.

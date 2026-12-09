@@ -44,6 +44,10 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 RECORD = HERE / "results" / "2026-11-14-retrieval-corrected.json"
 COMMENTARY_KIND = "commentary_pdf"
+# From this date on a commentary is Z4 test material, never development material (the frozen
+# split's reserved slot; holdout.py's SEALED_FROM is the product's copy of the date, ADR-036).
+# The probe runs outside the project environment, so it keeps its own copy.
+SEALED_FROM = "2027-01-01"
 # The pilot's footer pattern, copied from corpus.py: the probe must run without the pilot.
 FOOTER = re.compile(r"^Seite (\d+) von (\d+)$")
 NUMBER = re.compile(r"^([1-9](?:\.[1-9][0-9]?)?)\.?(?: |$)")
@@ -161,8 +165,15 @@ def normalize(text: str) -> str:
 
 
 def verified_pdf(manifest: Path, root: Path, edition: str) -> tuple[str, str, bytes]:
-    """The edition's commentary PDF from the manifest, read once and checked by SHA-256."""
+    """The edition's commentary PDF from the manifest, read once and checked by SHA-256. An
+    edition from the sealed date on is Z4 test material and is refused before its file is
+    opened."""
 
+    if edition >= SEALED_FROM:
+        raise ProbeError(
+            f"edition {edition}: a commentary effective from {SEALED_FROM} on is test material,"
+            " which this probe does not open"
+        )
     data = json.loads(manifest.read_text(encoding="utf-8"))
     listed = [
         document

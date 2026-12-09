@@ -8,9 +8,14 @@ commentaries the frozen split's test families lie in, whole.
 ``evaluation_snapshot`` reads such a revision: every commentary passage as a record the runner
 and the packet take, and a retriever that ranks through ``PassageIndex.search`` on that one
 revision. ``build`` makes the revision: a development ingest under the split's lock list, then
-the locked ingest of the test families' commentaries under a frozen settings file. A source
-sealed from 2027-01-01 is never opened: ``build`` leaves it unread, and a revision that holds
-one gives no snapshot.
+the locked ingest of the test families' commentaries under a frozen settings file.
+
+A source effective from 2027-01-01 stays sealed: ``build`` leaves it unread, and a revision
+that holds one gives no snapshot. The one exception is the test on curated 2027 families
+(ADR-036): for a frozen ``primary`` set that asks on a curated family, ``build`` adds the
+commentary of the pinned 2027 manifest (``z4_questions.MATERIAL_2027``, by its SHA-256) to the
+evaluation revision, and ``evaluation_snapshot`` reads such a revision for such a set only.
+No other 2027 source is admitted, and the development revision never holds one.
 
 An edition of the snapshot is a date, as a question and a judge name it: a commentary is filed
 under the first date it is effective on, and its record keeps the source's ID (``source_id``,
@@ -25,6 +30,8 @@ schema of its own (``SCHEMA``). Passages are cut and embedded as the product ind
     python3 tools/commentary_rag/z4/z4_evaluation.py build --index <file outside the
         repository> --manifest <AL manifest> --manifest <commentary sources manifest>
         --frozen-settings <settings file, marked frozen>
+        [--protected <frozen primary set with curated 2027 families> [--freeze-record <its
+        freeze record>]]
 
 ``settings`` writes the settings of this installation unfrozen; marking the file frozen is a
 decision of the person who runs the test. Both commands print counts and hashes only.
@@ -57,8 +64,80 @@ class NoEvaluationRevision(ValueError):
     never falls back to a development revision, which lacks the test families' passages."""
 
 
-def evaluation_snapshot(index: pi.PassageIndex) -> zr.Snapshot:
-    """The current evaluation revision of ``index`` as the runner's snapshot."""
+class NotCurated(ValueError):
+    """The set a build is asked to admit 2027 material for is not a frozen primary set that
+    asks on a curated 2027 family. Its message names no question, family or edition."""
+
+
+def curated_set(questions: Path, record: Path) -> zq.FrozenSet:
+    """The frozen primary set at ``questions`` that asks on a curated 2027 family.
+
+    The tier is read from the freeze record first: the question file of a ``dev`` or
+    ``retrospective`` set stays unopened. Refused (``NotCurated``) when the files are not such a
+    set; a set validates only when the pinned count gives each curated family as new."""
+
+    try:
+        tier = zq.recorded_tier(record)
+    except (OSError, ValueError):
+        raise NotCurated("--freeze-record is not the freeze record of a question set") from None
+    if tier != "primary":
+        raise NotCurated(
+            f"the freeze record names a {tier} set: only the test itself, a primary set, "
+            "reads 2027 material"
+        )
+    try:
+        frozen = zq.load_frozen(questions, record, None)
+    except zq.QuestionSetChanged:
+        raise NotCurated("the question file does not match its freeze record") from None
+    except zq.QuestionSetInvalid as invalid:
+        raise NotCurated(
+            "the question file is not a primary set of the frozen split "
+            f"({len(invalid.problems)} finding(s), not printed)"
+        ) from None
+    except (OSError, ValueError):
+        raise NotCurated("the question file or its freeze record cannot be read") from None
+    if not zq.curated_families(frozen):
+        raise NotCurated(
+            "the set asks on no curated 2027 family: build without it, the 2027 material "
+            "stays unread"
+        )
+    return frozen
+
+
+def material_2027(curated: zq.FrozenSet | None) -> list[pi.Source]:
+    """The 2027 commentary a run of ``curated`` may read: the commentary of the pinned 2027
+    manifest for a primary set that asks on a curated family, nothing for any other set.
+
+    Refused when the manifest's bytes do not hash to ``z4_questions.MATERIAL_2027_SHA256``.
+    The passage index hashes the commentary's bytes against its manifest entry before it
+    extracts a page."""
+
+    if curated is None or not zq.curated_families(curated):
+        return []
+    try:
+        pinned = hashlib.sha256(zq.MATERIAL_2027.read_bytes()).hexdigest()
+    except OSError as error:
+        raise pi.PassageIndexError(
+            [f"the 2027 manifest cannot be read ({type(error).__name__})"]
+        ) from None
+    if pinned != zq.MATERIAL_2027_SHA256:
+        raise pi.PassageIndexError(["the 2027 manifest is not the pinned one"])
+    sources = pi.sources_from_manifest(zq.MATERIAL_2027)
+    if not sources or any(s.valid_from[:4] < zq.SEALED_YEAR for s in sources):
+        raise pi.PassageIndexError(
+            ["the 2027 manifest lists no commentary, or one effective before 2027"]
+        )
+    return sources
+
+
+def evaluation_snapshot(
+    index: pi.PassageIndex, *, curated: zq.FrozenSet | None = None
+) -> zr.Snapshot:
+    """The current evaluation revision of ``index`` as the runner's snapshot.
+
+    ``curated`` is the frozen set the snapshot is read for. A revision that holds a source
+    effective from 2027 is read only for a primary set that asks on a curated 2027 family, and
+    only when each such source is a commentary of the pinned 2027 manifest."""
 
     revision = index.current_revision("evaluation")
     if revision is None:
@@ -72,11 +151,30 @@ def evaluation_snapshot(index: pi.PassageIndex) -> zr.Snapshot:
             "built with"
         )
     held = index.held(revision)  # the documents' metadata: no page and no passage is read
-    if any(date[:4] >= zq.SEALED_YEAR for d in held for date in d.effective_dates):
-        # ADR-031 admits a sealed source to an evaluation revision; this command reads none
-        raise NoEvaluationRevision(
-            "the evaluation revision holds a source sealed from 2027: its text is not read"
-        )
+    sealed = {
+        d.document_sha256
+        for d in held
+        if any(date[:4] >= zq.SEALED_YEAR for date in d.effective_dates)
+    }
+    if sealed:
+        # ADR-031 admits a sealed source to an evaluation revision; it is read here for the
+        # test on curated 2027 families only
+        try:
+            admitted = {source.sha256 for source in material_2027(curated)}
+        except pi.PassageIndexError:
+            raise NoEvaluationRevision(
+                "the evaluation revision holds a 2027 source and the 2027 manifest is not the "
+                "pinned one: its text is not read"
+            ) from None
+        if not admitted:
+            raise NoEvaluationRevision(
+                "the evaluation revision holds a source sealed from 2027: its text is not read"
+            )
+        if not sealed <= admitted:
+            raise NoEvaluationRevision(
+                "the evaluation revision holds a 2027 source that is no commentary of the "
+                "pinned 2027 manifest: its text is not read"
+            )
     filed = {d.document_sha256: d.effective_dates[0] for d in held}
     passages = {}
     sources: dict[str, set[str]] = {}
@@ -113,13 +211,14 @@ class NoTestSource(ValueError):
     """The split locks nothing in the sources given: there is no evaluation revision to add."""
 
 
-def build(
+def build(  # noqa: PLR0913 - what it builds from and for, by keyword
     index: pi.PassageIndex,
     sources: Sequence[pi.Source],
     *,
     split: Path,
     frozen_settings: Path,
     split_sha256: str | None = None,
+    curated: zq.FrozenSet | None = None,
 ) -> dict:
     """Build the evaluation snapshot's index from ``sources`` and say what it holds, in counts.
 
@@ -131,8 +230,18 @@ def build(
     split without the sealed slot is refused, and so is one whose bytes do not hash to
     ``split_sha256`` (the command gives the frozen split's pinned hash), before any source
     is read.
+
+    ``curated`` is the frozen primary set the index is built for when it asks on curated 2027
+    families: the commentary of the pinned 2027 manifest then joins the evaluation revision,
+    and nothing else that is sealed. A set that is not primary or asks on no curated family
+    is refused (``NotCurated``) before a source is read.
     """
 
+    if curated is not None and not zq.curated_families(curated):
+        raise NotCurated(
+            "only a primary set that asks on a curated 2027 family admits 2027 material"
+        )
+    material = material_2027(curated)
     frozen, _ = pi.load_frozen_settings(Path(frozen_settings))
     if frozen != index.settings:  # refused before the first revision, not after it
         raise pi.PassageIndexError(["the frozen settings differ from this index's settings"])
@@ -154,20 +263,25 @@ def build(
         sources, exclusions=locks, note="Z4 evaluation index: development members"
     )
     evaluation = index.ingest_locked(
-        test,
+        [*test, *material],
         exclusions=locks,
         frozen_settings=frozen_settings,
-        note="Z4 evaluation index: the test families' commentaries",
+        note="Z4 evaluation index: the test families' commentaries"
+        + (" and the pinned 2027 commentary" if material else ""),
     )
-    snapshot = evaluation_snapshot(index)
+    snapshot = evaluation_snapshot(index, curated=curated)
+    admitted = {source.sha256 for source in material}
     return {
         "development_revision": development.revision,
         "evaluation_revision": evaluation.revision,
-        "sources": len(sources),
+        # the sources given, and the pinned 2027 commentary where it was not among them
+        "sources": len(sources) + len(admitted - whole.keys()),
         "test_sources": len(test),
         "sealed_sources_left_unread": sum(
-            lock is not None and lock.reason == "sealed" for lock in whole.values()
+            lock is not None and lock.reason == "sealed" and sha256 not in admitted
+            for sha256, lock in whole.items()
         ),
+        "curated_2027_sources": len(material),
         "passages": len(snapshot.passages),
         "snapshot_sha256": snapshot.sha256,
     }
@@ -260,6 +374,12 @@ def _build_command(args: argparse.Namespace) -> int:
         print(f"refused: {refused}")
         return 2
     try:
+        curated = None
+        if args.protected is not None:
+            record = args.freeze_record or args.protected.with_name(
+                f"{args.protected.stem}.freeze.json"
+            )
+            curated = curated_set(args.protected, record)
         sources = [
             s for manifest in args.manifest for s in pi.sources_from_manifest(manifest)
         ]
@@ -269,7 +389,11 @@ def _build_command(args: argparse.Namespace) -> int:
             split=zq.SPLIT_PATH,  # the frozen split and no other: its hash is pinned
             split_sha256=zq.SPLIT_SHA256,
             frozen_settings=args.frozen_settings,
+            curated=curated,
         )
+    except NotCurated as refused:  # its message names no question, family or edition
+        print(f"refused: {refused}")
+        return 2
     except (pi.PassageIndexError, NoTestSource) as refused:
         problems = getattr(refused, "problems", None) or [str(refused)]
         print(f"refused: {len(problems)} finding(s)")
@@ -280,13 +404,18 @@ def _build_command(args: argparse.Namespace) -> int:
         return 2
     finally:
         index.close()
-    sealed = report["sealed_sources_left_unread"]
+    sealed, added = report["sealed_sources_left_unread"], report["curated_2027_sources"]
     print(
         f"development revision {report['development_revision']}, "
         f"evaluation revision {report['evaluation_revision']}: {report['passages']} passages "
         f"of {report['sources'] - sealed} sources, {report['test_sources']} of them added "
         f"whole for the test; {sealed} sealed source{'' if sealed == 1 else 's'} left unread"
     )
+    if added:
+        print(
+            f"{added} commentar{'y' if added == 1 else 'ies'} of the 2027 material added for "
+            "the curated set"
+        )
     print(f"snapshot sha256 {report['snapshot_sha256']}")
     return 0
 
@@ -326,6 +455,17 @@ def main(argv: list[str] | None = None) -> int:
         help="an AL manifest or a commentary-source manifest; repeat for several",
     )
     make.add_argument("--frozen-settings", type=Path, required=True)
+    make.add_argument(
+        "--protected",
+        type=Path,
+        help="a frozen primary set that asks on curated 2027 families: the pinned 2027 "
+        "commentary joins the evaluation revision (without it the 2027 material stays unread)",
+    )
+    make.add_argument(
+        "--freeze-record",
+        type=Path,
+        help="the freeze record of --protected (default: <name>.freeze.json beside it)",
+    )
     make.add_argument("--show-findings", action="store_true", help="print a refusal's findings")
     told = sub.add_parser("settings", help="write this installation's settings, unfrozen")
     told.add_argument("--out", type=Path, required=True, help="a local file")

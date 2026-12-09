@@ -962,3 +962,25 @@ def test_a_first_run_refused_at_its_count_leaves_the_ledgers_pin_and_nothing_els
         "outcome": "refused", "detail": "input_over_limit"}
     assert set(written(env)) == {f"books/{evidence_agent.ACTIVE_LEDGER}"}
     assert [e["event"] for e in ledger(env)] == ["baseline"]
+
+
+def test_a_manifest_edition_from_2027_on_is_test_material_and_the_run_reads_and_sends_nothing(
+        isolated, monkeypatch, capsys):
+    """A development run does not read Z4 test material (the split's sealed slot), whichever
+    manifest lists it: since 2026-12-09 a committed one does (``bag-al-2027.json``)."""
+    sealed = "2027-01-01"
+    later = [["Kommentar zu den Änderungen", "per 1. Januar 2027"],
+             ["2.1 Position 3001.00 Iota", _body(3, PLACES[0]), "Seite 2 von 2"]]
+    manifest = make_repo(isolated["tmp"] / "repo" / "sealed", {**_pages(), sealed: later})
+    # gone: a refusal about the file would show that the run went to open it
+    (manifest.parents[2] / f"data/raw/{sealed}/Kommentar {sealed}.pdf").unlink()
+    provider = live(isolated, monkeypatch, final(*ANSWERED))
+
+    code = exit_code(argv({**isolated, "manifest": manifest}, "run", editions=(sealed,)))
+
+    refusal = capsys.readouterr().err
+    assert code == run_question.EXIT_REFUSED
+    assert "test material" in refusal and "not found" not in refusal
+    assert isolated["e5"].queries == []
+    assert (provider.counts, provider.creates) == ([], [])
+    assert written(isolated) == {}

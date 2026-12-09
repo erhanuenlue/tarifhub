@@ -1,0 +1,39 @@
+{
+  "manifest_version": 1,
+  "tariff_system": "EAL",
+  "editions": [
+    {
+      "effective_date": "2027-01-01",
+      "documents": [
+        {
+          "kind": "full_list_xlsx",
+          "path": "data/raw/bag/al/2027-01-01/Vorpublikation_Analysenliste per 1. Januar 2027_Excel-Format.xlsx",
+          "sha256": "3bb713ef053268b35ef9cac95351de11b5a358ec8073f644023c96c46cd9301b",
+          "source_url": "https://www.bag.admin.ch/dam/de/sd-web/YH0sYVyD3dJE/Vorpublikation_Analysenliste%20per%201.%20Januar%202027_Excel-Format.xlsx",
+          "title": "Vorpublikation_Analysenliste per 1. Januar 2027_Excel-Format"
+        },
+        {
+          "kind": "full_list_pdf",
+          "path": "data/raw/bag/al/2027-01-01/Vorpublikation_Analysenliste per 1. Januar 2027.pdf",
+          "sha256": "522df6b6ef59988ada36303ebfc106b41b569bd63566c0c4f60be7100b01c034",
+          "source_url": "https://www.bag.admin.ch/dam/de/sd-web/VNZ96aUvM8OZ/Vorpublikation_Analysenliste%20per%201.%20Januar%202027.pdf",
+          "title": "Vorpublikation_Analysenliste per 1. Januar 2027"
+        },
+        {
+          "kind": "amendment_pdf",
+          "path": "data/raw/bag/al/2027-01-01/Vorpublikation_Änderungen Anhang 3 KLV vom 27. November 2026 per 1. Januar 2027.pdf",
+          "sha256": "435bdce42cbb36f46776abcc65f9cac1306c8ba0cdaff66404651513505d7553",
+          "source_url": "https://www.bag.admin.ch/dam/de/sd-web/xuaI2ME0OuvI/Vorpublikation_%C3%84nderungen%20Anhang%203%20KLV%20vom%2027.%20November%202026%20per%201.%20Januar%202027.pdf",
+          "title": "Vorpublikation_Änderungen Anhang 3 KLV vom 27. November 2026 per 1. Januar 2027"
+        },
+        {
+          "kind": "commentary_pdf",
+          "path": "data/raw/bag/al/2027-01-01/Vorpublikation_Kommentar zu den Änderungen des Anh. 3 KLV per 01.01.27.pdf",
+          "sha256": "af965dec63eee6fd6a37b29c73f757bef8fce93ecb945bcfd6dcaeb7d13d3b13",
+          "source_url": "https://www.bag.admin.ch/dam/de/sd-web/KHdXQ6V7eH1D/Vorpublikation_Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.27.pdf",
+          "title": "Vorpublikation_Kommentar zu den Änderungen vom 27. November 2026 des Anh. 3 KLV per 1. Januar 2027"
+        }
+      ]
+    }
+  ]
+}

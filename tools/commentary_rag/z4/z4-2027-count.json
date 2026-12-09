@@ -1,0 +1,41 @@
+{
+ "format": "tarifhub-z4-2027-count/1",
+ "manifest": {
+  "file": "bag-al-2027.json",
+  "sha256": "6096e0bf608848211baab3b8e1a8b0fcfeca9afb1adee3216a59624c4615f81f"
+ },
+ "commentary": {
+  "sha256": "af965dec63eee6fd6a37b29c73f757bef8fce93ecb945bcfd6dcaeb7d13d3b13",
+  "effective_dates": [
+   "2027-01-01"
+  ],
+  "pages": 7
+ },
+ "split_sha256": "01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c",
+ "curator_rules_sha256": "e4a0b5317949978decec0c4b0508fb4526d9b1791e3960361a8e68ea7d3d15de",
+ "method": {
+  "sections_and_sentences": "as the split's records were cut: the section rule and the table-of-contents gate of finetune-probe/scripts (commentary_mentions.py, count_records.py), the sentence splitter and code pattern of change_extractor.py",
+  "families": "split/freeze_split.py families(), link_max_codes 3",
+  "rules": "CURATOR-RULES-v2.md, rules 9 to 11"
+ },
+ "sections": {
+  "numbered": 12,
+  "naming_a_code": 5
+ },
+ "families": {
+  "formed": 5,
+  "removed_as_exposed": 5,
+  "merged_into_a_test_family": 0,
+  "new": 0
+ },
+ "target": {
+  "questions": 30,
+  "families": 8
+ },
+ "with_the_split_s_test_families": {
+  "families": 5,
+  "questions_at_most": 20
+ },
+ "target_reachable": false,
+ "downloaded": "2026-12-09T00:42:29+01:00"
+}

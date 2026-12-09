@@ -45,9 +45,18 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+
+import holdout
 from tarifhub_ingest.ingestion import manifest as manifest_io
 
 COMMENTARY_KIND = "commentary_pdf"
+# A commentary effective from the split's sealed date on (holdout.SEALED_FROM) is Z4 test
+# material (ADR-036): neither builder below opens one, whichever manifest lists it. What may
+# read it verifies and extracts its bytes itself (z4/z4_count_2027.py, and the passage index's
+# ingest_locked for a curated primary set).
+TEST_MATERIAL = (
+    f"is effective from {holdout.SEALED_FROM} on: test material, which a corpus does not open"
+)
 FRONT_MATTER = "front matter before the first section heading"
 TABLE_OF_CONTENTS = "table of contents"
 NO_TEXT = "no extractable text"
@@ -173,7 +182,9 @@ def build_corpus(  # noqa: PLR0913 - keyword-only options
     ``count_passage_tokens(text)`` must return the token count of the exact input the dense
     embedder encodes for ``text`` (instruction prefix and special tokens included).
     Refuses (:class:`CorpusError`, listing every problem) when a commentary is missing or does
-    not match its hash, when ``pdftotext`` fails, or when a printed page number disagrees.
+    not match its hash, when ``pdftotext`` fails, or when a printed page number disagrees; and,
+    before any document is opened, when an edition it would read is effective from the sealed
+    date on (``TEST_MATERIAL``).
     """
 
     if not 0 < token_budget <= model_limit:
@@ -188,6 +199,13 @@ def build_corpus(  # noqa: PLR0913 - keyword-only options
             raise CorpusError(list(exc.problems)) from None
     else:  # an approved snapshot (holdout.Approved): its one parse, never the file again
         manifest, root = manifest_path.manifest, manifest_path.root
+    sealed = sorted(
+        date
+        for date in (e.effective_date.isoformat() for e in manifest.editions)
+        if date >= holdout.SEALED_FROM and (editions is None or date in editions)
+    )
+    if sealed:
+        raise CorpusError([f"edition {date} {TEST_MATERIAL}" for date in sealed])
     problems: list[str] = []
     verified: list[tuple[str, manifest_io.ManifestDocument, bytes]] = []
     for edition in sorted(manifest.editions, key=lambda e: e.effective_date):
@@ -380,7 +398,8 @@ def build_commentaries(
     source ID) order. Refuses (:class:`CorpusError`, listing every problem) what
     :func:`build_corpus` refuses, a manifest that breaks the schema of
     :class:`CommentarySources`, and a source whose declared title is not in the text of its
-    page 1.
+    page 1. A source with an effective date from the sealed date on is refused before any
+    document is opened (``TEST_MATERIAL``).
     """
 
     if not 0 < token_budget <= model_limit:
@@ -389,6 +408,9 @@ def build_commentaries(
              if token_budget > model_limit else f"token budget {token_budget} must be positive"]
         )
     sources, root = _load_sources(manifest_path)
+    sealed = [s.source_id for s in sources if max(s.effective_dates) >= holdout.SEALED_FROM]
+    if sealed:
+        raise CorpusError([f"source {source_id} {TEST_MATERIAL}" for source_id in sealed])
     problems: list[str] = []
     verified: list[tuple[CommentarySource, manifest_io.ManifestDocument, bytes]] = []
     for source in sources:
