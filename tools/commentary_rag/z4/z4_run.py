@@ -15,7 +15,13 @@ reference file, each judge's agreement with that reference (``z5_packets.evaluat
 variant it gives the outcome of every cell and the scores of all its answers, and under
 ``paired`` the same over the questions every variant answered, which is the view that compares
 the variants. Only a ``dev`` set is reported without a reference (``ReferenceMissing``), and a
-run reported without one takes no reference afterwards (``AlreadyUnblinded``).
+run reported without one takes no reference afterwards (``AlreadyUnblinded``). The same scores
+per family and in total, with each judge against the reference per family, go to
+``families.local.json`` and ``families.local.md`` beside it, never into ``report.json``, and only
+in a run folder git cannot publish.
+
+``estimate`` gives the most a run of a frozen set can cost per provider, from its freeze record
+alone: every call at the ceiling the books would reserve it at, nothing sent.
 
 Spending: the generator books into ``z4-ledger.jsonl`` and the judges into
 ``z5-judge-ledger.jsonl``, each against its own pot; a call that does not fit is refused before
@@ -38,6 +44,7 @@ index (``z4_evaluation``) for the test itself, a frozen ``primary`` set:
     python3 tools/commentary_rag/z4/z4_run.py run --protected <frozen questions.json> --index
         <evaluation index> --out <empty folder> --judge-pot-usd <pot> --effort <effort>
     python3 tools/commentary_rag/z4/z4_run.py report --out <that folder>
+    python3 tools/commentary_rag/z4/z4_run.py estimate --freeze-record <set.freeze.json>
 
 A set given as files is admitted by the tier its freeze record names, before its question file
 is opened, and no refusal names a question, a family, an edition or a word of the set (issue
@@ -57,9 +64,10 @@ import secrets
 import sys
 import traceback
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -73,6 +81,7 @@ import z4_live as zl
 import z4_questions as zq
 import z4_runner as zr
 import z4_scoring as zs
+import z5_agreement as za
 import z5_judge as zj
 import z5_packets as zp
 import z5_reasoning as zre
@@ -80,10 +89,14 @@ import z5_typed as zt
 
 FORMAT = "tarifhub-z4-run/2"
 REPORT_FORMAT = "tarifhub-z4-report/2"
+FAMILIES_FORMAT = "tarifhub-z4-families/1"
+FAMILIES = "families.local.json"  # the scores per family: local only, never in report.json
+FAMILIES_TABLE = "families.local.md"  # the same as tables to read
 JUDGES_FORMAT = "tarifhub-z5-judges/1"
 JUDGES = Path(__file__).with_name("judges.json")
 PROTECTED_JUDGES = Path(__file__).with_name("judges-protected.json")
 PROTECTED_POT_USD = "25"  # the generator's pot of a protected run, unless another is given
+TYPED_REQUESTS = 40  # the estimate's typed requests per answer: an assumption (``estimate``)
 GENERATOR_KEY = "ANTHROPIC_API_KEY"
 LITELLM = "litellm==1.112.2"
 ROUTES = {"decisions": zt.DecisionsJudge, "systemone": zt.SystemOneJudge}
@@ -282,9 +295,11 @@ def report(
     out: Path, *, reference: Path | None = None, register: Path | None = None
 ) -> dict:
     """Stage two: the scores per variant, the judges against each other and, with the
-    registered reference file, against the human reference. Writes ``report.json``."""
+    registered reference file, against the human reference. Writes ``report.json``, and the
+    same scores per family and in total to ``families.local.json`` (``_by_family``), into a
+    run folder git cannot publish (``NotLocal`` otherwise, before anything is written)."""
 
-    out = Path(out)
+    out = zq.require_local(Path(out))
     if (reference is None) != (register is None):
         raise ValueError("a reference file is read together with its register")
     summary = _read(out / "summary.json")
@@ -394,6 +409,18 @@ def report(
         "cost": summary["cost"],
     }
     _write(out / "report.json", result)
+    families = _by_family(
+        key["items"],
+        zp.read_jsonl(out / "matrix" / "records.jsonl"),
+        evaluation["verdicts"],
+        scored,
+        head={k: result[k] for k in ("run_id", "set", "packet_sha256", "reference")},
+        planned=_read(out / "matrix" / "run.json").get("families", {}).values(),
+        given=verdicts,
+        labels=None if reference is None else evaluation["reference"]["labels"],
+    )
+    _write(out / FAMILIES, families)
+    (out / FAMILIES_TABLE).write_text(_family_table(families), encoding="utf-8")
     return result
 
 
@@ -410,6 +437,107 @@ def live_judges(litellm, config: Mapping, *, version: str) -> dict:
     """The four judges over LiteLLM's ``completion``, ``decisions`` and ``systemone``."""
 
     zt.litellm_version(version)
+    return _judges_of(litellm, config)
+
+
+def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the pots
+    config: Mapping,
+    *,
+    questions: int,
+    generator: zr.Generator,
+    settings: zr.Settings,
+    judge_input_tokens: int,
+    typed_requests: int,
+    stability: int,
+    pot_usd: Decimal | None,
+    judge_pot_usd: Decimal | None,
+) -> dict:
+    """The most a run can cost, per provider: every call at the ceiling the books reserve it
+    at, no call sent. The provider is the key a model is billed under.
+
+    The generator: per question A's call and B's and C's calls, each at the input cap and the
+    output allowance (the runner's worst case), and its pot stops it. A reasoning judge: one
+    call per judged answer at ``judge_input_tokens`` and its output allowance. A typed judge:
+    ``typed_requests`` per judged answer, each at the largest state a request may carry. How
+    many it sends follows the answer (two per required statement, one per claim and per cited
+    passage, one more), so that count is an assumption, not a bound: a sum that rests on it
+    is ``conditional``, and ``assumed`` names the providers whose sums do. The judges' pot, when
+    given, stops the four judges together whatever they send. The run judges again the first
+    ``stability`` answers of the reference sample, which holds ``zp.REFERENCE_DEFAULT`` at most.
+    """
+
+    if stability < 0:
+        raise ValueError("stability: a run judges no answer twice a negative number of times")
+    if typed_requests < 1:
+        raise ValueError("typed requests: a typed judge asks every answer at least once")
+    answers = questions * len(zr.VARIANTS)
+    judged = answers + min(stability, answers, zp.REFERENCE_DEFAULT)
+    calls = questions * sum(zr._calls(variant, settings) for variant in zr.VARIANTS)
+    per_call = generator.ceiling_micro(settings.max_input_tokens, settings.decoding)
+    pot = None if pot_usd is None else zb.micro(pot_usd)
+    worst = calls * per_call
+    bound = worst if pot is None else min(worst, pot)
+    built = _judges_of(_UNSENT, config)
+    judges = {}
+    for kind in ("reasoning", "typed"):
+        for entry in config[kind]:
+            judge = built[kind][entry["name"]]
+            if kind == "reasoning":
+                n, one = judged, judge.ceiling_micro(judge_input_tokens)
+            else:
+                n, one = judged * typed_requests, judge.ceiling_micro(zt.MAX_STATE_BYTES)
+            judges[entry["name"]] = {
+                "provider": _provider(entry["key"]),
+                "model": judge.model,
+                "kind": kind,
+                "calls": n,
+                "per_call_micro_usd": one,
+                "ceiling_micro_usd": n * one,
+            }
+    providers = Counter({_provider(GENERATOR_KEY): bound})
+    for judge in judges.values():
+        providers[judge["provider"]] += judge["ceiling_micro_usd"]
+    ceilings = sum(judge["ceiling_micro_usd"] for judge in judges.values())
+    judge_pot = None if judge_pot_usd is None else zb.micro(judge_pot_usd)
+    together = ceilings if judge_pot is None else min(ceilings, judge_pot)
+    assumed = sorted({judge["provider"] for judge in judges.values() if judge["kind"] == "typed"})
+    return {
+        "questions": questions,
+        "answers": answers,
+        "judged": judged,
+        "typed_requests_per_answer": typed_requests,
+        "generator": {
+            "provider": _provider(GENERATOR_KEY),
+            "model": generator.model,
+            "calls": calls,
+            "per_call_micro_usd": per_call,
+            "ceiling_micro_usd": worst,
+            "pot_micro_usd": pot,
+            "bound_micro_usd": bound,
+        },
+        "judges": judges,
+        "providers": dict(providers),
+        "judge_pot_micro_usd": judge_pot,
+        "judges_bound_micro_usd": together,
+        "total_micro_usd": bound + together,
+        "assumed": assumed,
+        # only the judges' pot bounds the typed judges whatever they send
+        "conditional": bool(assumed) and together == ceilings and together != judge_pot,
+    }
+
+
+_UNSENT = SimpleNamespace(completion=None, decisions=None, systemone=None)  # prices only
+
+
+def _provider(key: str) -> str:
+    """The provider a model is billed by, named by its key: ``OPENAI_API_KEY`` is openai."""
+
+    return key.removesuffix("_API_KEY").lower()
+
+
+def _judges_of(litellm, config: Mapping) -> dict:
+    """The judges of ``config`` over the routes of ``litellm``."""
+
     return {
         "typed": {
             j["name"]: ROUTES[j["route"]](
@@ -550,8 +678,8 @@ def _score(items: Sequence[Mapping], rows: Sequence[Mapping]) -> dict[str, dict]
 
 
 def _over(answer_ids: Sequence[str], verdicts: Mapping, scored: Mapping) -> dict:
-    """One variant over the given answers: every judge's verdicts counted and the typed
-    judges' scores (the answers of the questions every variant answered)."""
+    """The given answers: every judge's verdicts counted and the typed judges' scores (None
+    over no answer)."""
 
     one = dict.fromkeys(answer_ids, "")
     return {
@@ -561,8 +689,155 @@ def _over(answer_ids: Sequence[str], verdicts: Mapping, scored: Mapping) -> dict
             for name, given in verdicts.items()
         },
         "typed": {
-            name: zs.summarise({aid: rows[aid] for aid in answer_ids}, one)[""]
+            name: zs.summarise({aid: rows[aid] for aid in answer_ids}, one).get("")
             for name, rows in scored.items()
+        },
+    }
+
+
+def _by_family(  # noqa: PLR0913 - the key, the records, the verdicts, scores and reference
+    entries: Sequence[Mapping],
+    records: Sequence[Mapping],
+    verdicts: Mapping,
+    scored: Mapping,
+    *,
+    head: Mapping,
+    planned: Iterable[str],
+    given: Mapping[str, Mapping[str, str | None]],
+    labels: Mapping[str, str] | None,
+) -> dict:
+    """The scores of every family and of all answers together, in one form: each judge's
+    verdicts counted, the typed judges' scores and the cell outcomes, over all variants and per
+    variant; with the reference's ``labels``, each judge against the reference on the answers
+    of the family it rated (``given``: None where a judge gave no judgement). Every family the
+    run ``planned`` and every variant has its row, also with no answer (a failed variant, a stop
+    before the family). A family is named by its ID, so this is the local file, never
+    ``report.json``."""
+
+    family_of = {e["answer_id"]: e["family_id"] for e in entries}
+    variant_of = {e["answer_id"]: e["variant"] for e in entries}
+
+    def one(answer_ids: Sequence[str], cells: Sequence[Mapping]) -> dict:
+        outcomes = Counter((r["variant"], r["outcome"]) for r in cells)
+        return {
+            **_over(answer_ids, verdicts, scored),
+            "cells": {
+                variant: {o: n for (v, o), n in sorted(outcomes.items()) if v == variant}
+                for variant in zr.VARIANTS
+            },
+            "variants": {
+                variant: _over(
+                    [aid for aid in answer_ids if variant_of[aid] == variant], verdicts, scored
+                )
+                for variant in zr.VARIANTS
+            },
+            "reference": None if labels is None else _against(answer_ids, labels, given),
+        }
+
+    names = sorted({*planned, *family_of.values(), *(r["family_id"] for r in records)})
+    return {
+        "format": FAMILIES_FORMAT,
+        **head,
+        "families": {
+            family: one(
+                [aid for aid in variant_of if family_of[aid] == family],
+                [r for r in records if r["family_id"] == family],
+            )
+            for family in names
+        },
+        "total": one(list(variant_of), records),
+    }
+
+
+def _family_table(families: Mapping) -> str:
+    """The verdicts per family and variant and, with a reference, each judge against it per
+    family, as Markdown tables; the total is the last row of each."""
+
+    rows = [*sorted(families["families"].items()), ("Total", families["total"])]
+    names = sorted(families["total"]["verdicts"])
+
+    def counts(group: Mapping) -> list[str]:
+        return [
+            "/".join(str(group["verdicts"][name][code]) for code in COUNTED) for name in names
+        ]
+
+    def line(*cells) -> str:
+        return "| " + " | ".join(str(cell) for cell in cells) + " |"
+
+    def number(value: float | None) -> str:
+        return "-" if value is None else f"{value:.2f}"
+
+    head = families["set"]
+    out = [
+        "# Z4 scores per family",
+        "",
+        "A local file: a family's row is a fact of the test material and is not published "
+        "(AGENTS.md). report.json holds the total.",
+        "",
+        f"Run {families['run_id']}, set {head['set_id']} ({head['tier']}), packet "
+        f"{families['packet_sha256'][:12]}. Each judge's verdicts as "
+        f"{' / '.join(COUNTED)}.",
+        "",
+        line("Family", "Variant", "Answers", *names),
+        line(*["---"] * (3 + len(names))),
+    ]
+    for family, row in rows:
+        for variant, group in [*row["variants"].items(), ("all", row)]:
+            out.append(line(family, variant, group["answers"], *counts(group)))
+    out.append("")
+    if families["reference"] is None:
+        out.append("no reference given: no judge is measured against it")
+        return "\n".join(out) + "\n"
+    out += [
+        f"## Against the reference ({families['reference']['rater']}, "
+        f"{families['reference']['n']} answers)",
+        "",
+        "n: the family's answers the reference rated. Per judge: raw agreement, kappa and "
+        "false acceptance (accepted of rejected); - where undefined.",
+        "",
+        line("Family", "n", *names),
+        line(*["---"] * (2 + len(names))),
+    ]
+    for family, row in rows:
+        measured = row["reference"]["judges"]
+        out.append(
+            line(
+                family,
+                row["reference"]["n"],
+                *(
+                    "-"
+                    if name not in measured
+                    else f"raw {number(measured[name]['raw_agreement'])}, "
+                    f"kappa {number(measured[name]['kappa'])}, "
+                    f"FA {measured[name]['false_acceptance']['accepted_by_judge']}/"
+                    f"{measured[name]['false_acceptance']['rejected_by_humans']}"
+                    for name in names
+                ),
+            )
+        )
+    return "\n".join(out) + "\n"
+
+
+def _against(
+    answer_ids: Sequence[str],
+    labels: Mapping[str, str],
+    given: Mapping[str, Mapping[str, str | None]],
+) -> dict:
+    """Each judge against the reference on those of the answers the reference rated, measured
+    as ``z5_packets.evaluate`` measures the whole sample; nothing is measured without one."""
+
+    rated = {aid: labels[aid] for aid in answer_ids if aid in labels}
+    return {
+        "n": len(rated),
+        "labels": {code: sum(v == code for v in rated.values()) for code in zp.VERDICT_CODES},
+        "judges": {} if not rated else {
+            name: {
+                **za.judge_against_reference({aid: verdicts[aid] for aid in rated}, rated),
+                "false_acceptance": za.false_acceptance(
+                    {aid: verdicts[aid] for aid in rated}, rated
+                ),
+            }
+            for name, verdicts in sorted(given.items())
         },
     }
 
@@ -987,7 +1262,7 @@ def _report_command(args: argparse.Namespace) -> int:
         return 2
     try:
         result = report(args.out, reference=args.reference, register=args.register)
-    except (ReferenceMissing, AlreadyUnblinded) as refused:
+    except (ReferenceMissing, AlreadyUnblinded, zq.NotLocal) as refused:
         print(f"refused: {refused}")
         return 2
     except zp.RatingChanged as changed:
@@ -1000,7 +1275,120 @@ def _report_command(args: argparse.Namespace) -> int:
     for pair in result["inter_judge"]:
         print(f"{' / '.join(pair['judges'])}: kappa {pair['kappa']}, raw {pair['raw_agreement']}")
     print(f"written to {Path(args.out) / 'report.json'}")
+    # a family's row is a fact of the test material: it stays in the local file
+    folder = zq.require_local(args.out)
+    print(
+        f"scores per family: {folder / FAMILIES} and {folder / FAMILIES_TABLE} "
+        "(local, not printed)"
+    )
     return 0
+
+
+def _estimate_command(args: argparse.Namespace) -> int:
+    """The estimate of a frozen set's run, read from its freeze record alone: the question
+    file stays unopened. A ``primary`` set takes the protected run's judges and pot."""
+
+    try:
+        tier = zq.recorded_tier(args.freeze_record)
+        questions = _read(args.freeze_record)["questions"]
+        if isinstance(questions, bool) or not isinstance(questions, int) or questions < 1:
+            raise ValueError("no question count")
+    except (OSError, ValueError, LookupError):
+        print("refused: --freeze-record is not the freeze record of a question set")
+        return 2
+    protected = tier == "primary"
+    judges = args.judges or (PROTECTED_JUDGES if protected else JUDGES)
+    try:
+        config = load_judges(judges)
+    except (OSError, ValueError, LookupError, TypeError):
+        print("refused: --judges is not a judges file in USD")
+        return 2
+    pot = args.pot_usd or (PROTECTED_POT_USD if protected else None)
+    try:
+        result = _estimated(args, config, questions=questions, pot=pot)
+    except ValueError as error:
+        print(f"refused: {error}")
+        return 2
+    _print_estimate(result, judges=Path(judges).name)
+    return 0
+
+
+def _estimated(args: argparse.Namespace, config: Mapping, *, questions: int, pot) -> dict:
+    return estimate(
+        config,
+        questions=questions,
+        # the effort changes no ceiling: the output allowance bounds thinking and answer
+        generator=zl.ClaudeGenerator(None, effort="high"),
+        settings=zr.Settings(
+            max_input_tokens=args.max_input_tokens,
+            decoding=zr.Decoding(
+                temperature=None, seed=None, max_output_tokens=args.max_output_tokens
+            ),
+        ),
+        judge_input_tokens=args.judge_input_tokens,
+        typed_requests=args.typed_requests,
+        stability=args.stability,
+        pot_usd=None if pot is None else Decimal(pot),
+        judge_pot_usd=None if args.judge_pot_usd is None else Decimal(args.judge_pot_usd),
+    )
+
+
+def _print_estimate(result: Mapping, *, judges: str) -> None:
+    gen = result["generator"]
+    print(
+        f"estimate, no call sent: {result['questions']} questions under A, B and C: "
+        f"{result['answers']} answers, {result['judged']} judged"
+    )
+    print(
+        "every call at the ceiling the books reserve it at, standard rates of "
+        f"pricing.json and {judges}; an upper bound, not a forecast"
+    )
+    print(
+        f"generator {gen['model']} ({gen['provider']}): {gen['calls']} calls at most, "
+        f"USD {zb.usd(gen['per_call_micro_usd'])} each, USD {zb.usd(gen['ceiling_micro_usd'])}"
+        + ("" if gen["pot_micro_usd"] is None else f"; its pot USD {zb.usd(gen['pot_micro_usd'])}")
+    )
+    for name, judge in result["judges"].items():
+        unit = (
+            f"{judge['calls']} calls"
+            if judge["kind"] == "reasoning"
+            else f"{judge['calls']} requests ({result['typed_requests_per_answer']} per answer,"
+            " an assumption)"
+        )
+        print(
+            f"judge {name} {judge['model']} ({judge['provider']}, {judge['kind']}): {unit}, "
+            f"USD {zb.usd(judge['per_call_micro_usd'])} each, "
+            f"USD {zb.usd(judge['ceiling_micro_usd'])}"
+        )
+    assumed = (
+        f"if a typed judge sends at most {result['typed_requests_per_answer']} requests per answer"
+    )
+    for provider, bound in result["providers"].items():
+        print(
+            f"{provider}: at most USD {zb.usd(bound)}"
+            + (f", {assumed}" if provider in result["assumed"] else "")
+        )
+    pot, together = result["judge_pot_micro_usd"], result["judges_bound_micro_usd"]
+    if pot is not None and together == pot:
+        print(
+            f"judges together: at most USD {zb.usd(pot)} "
+            "(their pot: the books admit no judge call past it)"
+        )
+    elif result["conditional"]:
+        print(
+            f"judges together: at most USD {zb.usd(together)}, {assumed}; "
+            + (
+                "no judges' pot given"
+                if pot is None
+                else f"whatever they send, at most their pot, USD {zb.usd(pot)}"
+            )
+        )
+    else:
+        print(f"judges together: at most USD {zb.usd(together)}")
+    print(
+        f"total: at most USD {zb.usd(result['total_micro_usd'])}"
+        + (f", {assumed}" if result["conditional"] else "")
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1082,7 +1470,34 @@ def main(argv: list[str] | None = None) -> int:
     told.add_argument("--out", type=Path, required=True, help="a finished run's folder")
     told.add_argument("--reference", type=Path, default=None)
     told.add_argument("--register", type=Path, default=None)
+    bound = sub.add_parser(
+        "estimate", help="the most a run of a frozen set can cost, per provider; nothing sent"
+    )
+    bound.add_argument(
+        "--freeze-record", type=Path, required=True, help="the set's freeze record (read alone)"
+    )
+    bound.add_argument(
+        "--judges", type=Path, default=None, help="default as for run: by the record's tier"
+    )
+    bound.add_argument(
+        "--pot-usd", default=None, help=f"the generator's pot; primary: {PROTECTED_POT_USD}"
+    )
+    bound.add_argument("--judge-pot-usd", default=None, help="the judges' pot, if decided")
+    bound.add_argument("--max-input-tokens", type=int, default=zr.Settings().max_input_tokens)
+    bound.add_argument(
+        "--max-output-tokens", type=int, default=zr.Decoding().max_output_tokens
+    )
+    bound.add_argument("--judge-input-tokens", type=int, default=80_000)
+    bound.add_argument("--stability", type=int, default=0, help="answers judged twice")
+    bound.add_argument(
+        "--typed-requests",
+        type=int,
+        default=TYPED_REQUESTS,
+        help="typed requests per answer: an assumption, the answers decide the real count",
+    )
     args = parser.parse_args(argv)
+    if args.command == "estimate":
+        return _estimate_command(args)
     if args.command != "run":
         return _report_command(args)
     protected = args.protected is not None

@@ -36,6 +36,7 @@ import z4_live as zl
 import z4_questions as zq
 import z4_run as run
 import z4_runner as zr
+import z5_packets as zp
 import z5_typed as zt
 from test_passage_index import write_settings
 from test_run_question import StandInE5
@@ -612,3 +613,187 @@ def test_a_set_without_a_curated_family_does_not_run_over_an_index_with_the_2027
     assert "refused, nothing sent" in printed and "sealed" in printed
     assert [word for word in curated.private if word in printed] == []
     assert curated.generator.requests == [] and not curated.out.exists()
+
+
+# The mock dry run of the whole protected path: five invented test families, four questions
+# each (the shape of the frozen primary set), every cell answered, four judge stand-ins, an
+# invented reference and the report. ``carbon`` rejects the fourth question of every family
+# and accepts the rest; ``astra`` accepts every answer; the reference rates as carbon does.
+FIVE = [f"F-erfunden-test-{n}" for n in range(1, 6)]
+NAMES = ("Alpha", "Beta", "Gamma", "Delta", "Epsilon")
+FIVE_PAGES = [
+    ["Erfundener Kommentar zu den Änderungen der Beispielliste", "per 1. Juli 2024"],
+    *(
+        [
+            f"2.{n} Position 910{n}.00 Beispielanalyse {name}",
+            f"Die Position 910{n}.00 wird von {n},5 auf {n + 1},0 Taxpunkte angehoben.",
+            f"Seite {n + 1} von 6",
+        ]
+        for n, name in enumerate(NAMES, start=1)
+    ),
+]
+
+
+def _five_split(path: Path, edition: str) -> Path:
+    """An invented split with five test families, one section and page each, and the sealed
+    2027 slot."""
+
+    split = {
+        "split": "tarifhub-shared-split",
+        "version": 1,
+        "families": [
+            {
+                "family_id": family,
+                "role": "test",
+                "exposure": {"status": "unexposed-per-ledger"},
+                "years": [edition[:4]],
+                "sections": [f"{edition}|2.{n} Position 910{n}.00 Beispielanalyse {name}"],
+                "pages": [f"{edition} p.{n + 1}"],
+            }
+            for n, (family, name) in enumerate(zip(FIVE, NAMES, strict=True), start=1)
+        ],
+        "reserved": [{"slot": "sealed-2027"}],
+    }
+    path.write_text(json.dumps(split), encoding="utf-8")
+    return path
+
+
+def _dry_world(root: Path, monkeypatch) -> Protected:
+    """The mock dry run's world: everything the protected command reads, invented."""
+
+    edition = MIXED
+    for name in KEYS:
+        monkeypatch.setenv(name, "set")
+    monkeypatch.setattr(ze, "e5", StandInE5)
+    corpus = root / "corpus"
+    corpus.mkdir(parents=True)
+    pin_split(monkeypatch, _five_split(corpus / "split.json", edition))
+    listed = write_manifest(corpus, {edition: FIVE_PAGES, OTHER: PLAIN_PAGES})
+    template = _primary_set(FIVE[0], edition)
+    data = {
+        **template,
+        "questions": [
+            {
+                **template["questions"][0],
+                "question_id": f"Frage-{f}-{n}",
+                "family_id": family,
+                "question": f"Was gilt laut Kommentar für die Position 910{f}.00, Punkt {n}?",
+            }
+            for f, family in enumerate(FIVE, start=1)
+            for n in range(1, 5)
+        ],
+    }
+    folder = root / "set"
+    folder.mkdir()
+    questions = folder / "fragen.json"
+    questions.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    zq.freeze(questions, folder / "fragen.freeze.json", now=NOW)
+    index = ze.open_index(root / "evaluation.db", StandInE5())
+    ze.build(
+        index,
+        pi.sources_from_manifest(listed),
+        split=zq.SPLIT_PATH,
+        split_sha256=zq.SPLIT_SHA256,
+        frozen_settings=write_settings(
+            corpus / "settings.json", product_index.settings(StandInE5()), frozen=True
+        ),
+    )
+    index.close()
+    generator = FixedGenerator(
+        context_script, family="claude", prices=(Decimal("3"), Decimal("15"))
+    )
+
+    def live(args, config):
+        return generator, {
+            "typed": {
+                "luna": TypedStub("stub/luna", "openai", first_edition),
+                "jev": TypedStub("stub/jev", "typesafe", first_edition),
+            },
+            "reasoning": {
+                "astra": ReasoningStub("stub/astra", "openai"),
+                "carbon": ReasoningStub("stub/carbon", "google", rejects="Punkt 4"),
+            },
+        }
+
+    monkeypatch.setattr(run, "_live", live)
+    return Protected(
+        questions=questions,
+        record=folder / "fragen.freeze.json",
+        index=root / "evaluation.db",
+        out=root / "run",
+        generator=generator,
+        seen={},
+        # whole codes: a run ID (a UTC time and a random suffix) may hold any short digit run
+        private=("Frage-", "F-erfunden", edition, OTHER, "Punkt", "Beispielanalyse", *NAMES,
+                 *(f"910{n}.00" for n in range(1, 6))),
+    )  # fmt: skip
+
+
+def rate_like_carbon(out: Path, folder: Path) -> tuple[Path, Path, dict]:
+    """The invented reference: ``nein`` for the fourth question of a family, ``ja`` else;
+    the rating is taken in and registered as the reference person's would be."""
+
+    key = json.loads((out / "key.json").read_text(encoding="utf-8"))
+    question = {e["answer_id"]: e["question_id"] for e in key["items"]}
+    sample = json.loads((out / "paket" / "paket.json").read_text(encoding="utf-8"))["reference"]
+    rated = {aid: "nein" if question[aid].endswith("-4") else "ja" for aid in sample}
+    form = out / "paket" / "bewertung-E1.csv"
+    first = form.read_text(encoding="utf-8-sig").splitlines()[0]
+    form.write_text(
+        "\n".join([first, *(f"{aid};gesamt;{label};" for aid, label in rated.items())]) + "\n",
+        encoding="utf-8",
+    )
+    folder.mkdir(parents=True, exist_ok=True)
+    packet = out / "paket" / "paket.json"
+    rating = zp.write_rating(
+        zp.intake(form, packet, rater_id="E1", submitted_at=NOW), folder / "E1.json"
+    )
+    zp.register(rating, folder / "register.jsonl", packet, now=NOW)
+    return rating, folder / "register.jsonl", rated
+
+
+def test_a_mock_protected_run_is_reported_per_family_and_in_total(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    world = _dry_world(tmp_path, monkeypatch)
+
+    assert run.main(world.command("--seed", "dry-run")) == 0
+    rating, register, rated = rate_like_carbon(world.out, tmp_path / "referenz")
+    code = run.main(
+        ["report", "--out", str(world.out), "--reference", str(rating), "--register",
+         str(register)]
+    )  # fmt: skip
+
+    printed = capsys.readouterr().out
+    assert code == 0
+    assert [word for word in world.private if word in printed] == []
+    summary = json.loads((world.out / "summary.json").read_text(encoding="utf-8"))
+    assert summary["matrix"] == {"cells": 60, "outcomes": {"answer": 60}, "stopped": None}
+    assert summary["packet"]["answers"] == 60
+    assert not any(word in (world.out / "report.json").read_text(encoding="utf-8")
+                   for word in ("F-erfunden", "Frage-"))  # fmt: skip
+    families = json.loads((world.out / "families.local.json").read_text(encoding="utf-8"))
+    assert sorted(families["families"]) == FIVE
+    family_of = {
+        e["answer_id"]: e["family_id"]
+        for e in json.loads((world.out / "key.json").read_text(encoding="utf-8"))["items"]
+    }
+    for family in FIVE:
+        row = families["families"][family]
+        assert row["answers"] == 12  # four questions under A, B and C
+        assert row["cells"] == {v: {"answer": 4} for v in ("A", "B", "C")}
+        assert row["verdicts"]["carbon"]["ja"] == 9 and row["verdicts"]["carbon"]["nein"] == 3
+        assert row["verdicts"]["astra"]["ja"] == 12
+        assert row["reference"]["n"] == sum(family_of[aid] == family for aid in rated)
+        if row["reference"]["n"]:
+            assert row["reference"]["judges"]["carbon"]["raw_agreement"] == 1.0
+    total = families["total"]
+    assert total["answers"] == 60
+    assert total["verdicts"]["carbon"]["ja"] == 45 and total["verdicts"]["carbon"]["nein"] == 15
+    assert total["reference"]["n"] == 8 and families["reference"] == {"rater": "E1", "n": 8}
+    rejected = sum(label == "nein" for label in rated.values())
+    accepted = total["reference"]["judges"]["astra"]["false_acceptance"]["accepted_by_judge"]
+    assert accepted == rejected  # astra accepts every answer the reference rejects
+    table = (world.out / "families.local.md").read_text(encoding="utf-8")
+    rows = [line for line in table.splitlines() if line.startswith("| F-erfunden-test-")]
+    assert len(rows) == 4 * 5 + 5  # A, B, C and all per family; one row each against E1

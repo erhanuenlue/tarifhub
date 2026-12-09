@@ -295,10 +295,36 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   its reference file is registered. A run that was reported without a reference takes none
   afterwards, because its verdicts per variant are then known: for a `dev` run that is to be
   rated, register the reference before the first report.
+- **Scores per family** (ADR-036: every score of the primary set per family beside the total).
+  `report` also writes `families.local.json` and the same as tables, `families.local.md`: per
+  family and in total, over all variants and per variant, each judge's verdicts counted, the
+  typed judges' scores and the cell outcomes, and with a reference each judge against it on
+  the family's rated answers (n, raw agreement, kappa, false acceptance; nothing measured where
+  the reference rated none of the family). Every family the run planned and every variant has
+  its row, also with no answer (a variant that failed, a stop before the family's question).
+  `report.json` stays the total and names no family. A family's row is a fact of the test
+  material, so these files are local only: before it writes anything, `report` refuses a run
+  folder that lies in the repository outside `local/`, or in any other git work tree where no
+  ignore rule covers it (such as the main checkout around a linked worktree; `run` and the
+  other Z4 commands refuse such a folder too), and it prints the two paths, never a row.
+- **`estimate --freeze-record <set.freeze.json>`** prints the most a run of that set can cost,
+  per provider (the key a model is billed under), with no call sent and the question file
+  unopened: the question count comes from the freeze record. Every call is counted at the
+  ceiling the books reserve it at: the generator's seven calls per question at the input cap
+  and the output allowance, stopped by its pot; a reasoning judge's one call per judged answer
+  at `--judge-input-tokens` and its output allowance; a typed judge's requests at the largest
+  state a request may carry. How many requests a typed judge sends follows the answers (two per
+  required statement, one per claim and per cited passage, one more), so `--typed-requests`
+  (40 per answer by default) is an assumption, not a bound: each sum that rests on it is
+  printed with that condition, and only `--judge-pot-usd` bounds the four judges together
+  whatever they send. `--stability` counts at most the reference sample's answers (8), as the
+  run repeats no others. A `primary` set takes the protected run's judges and pot.
 - **Exit status.** `run`: 0 when the matrix ran through, a packet exists and no judge was
   stopped in either pass; 1 when the run stopped early (the summary and the printed lines name
-  the stop); 2 when it was refused before anything was sent. `report`: 2 when refused, 3 when
-  the reference file changed after its registration.
+  the stop); 2 when it was refused before anything was sent. `report`: 2 when refused (also
+  for a run folder git could publish), 3 when the reference file changed after its
+  registration. `estimate`: 2 when the freeze record or the judges file cannot be read, or a
+  count is one no run has (a negative `--stability`, no typed request).
 - **Keys.** `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` must
   be set; a missing one is named and nothing is sent. The folder must be empty.
 - **Pots.** The generator books into `z4-ledger.jsonl`, the judges into
@@ -363,6 +389,25 @@ For a frozen `primary` set that asks on curated 2027 families the same command t
 it): the commentary of the pinned 2027 manifest then joins the evaluation revision. No such set
 exists (the count above), so this form has run on invented commentaries only.
 
+Before the run, its upper bound per provider (no call sent; of the set it reads the published
+freeze record only, besides the price files):
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai python tools/commentary_rag/z4/z4_run.py estimate \
+  --freeze-record tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json
+```
+
+On 9 December 2026, with the defaults (input cap 80,000 tokens, output allowance 4,096, the
+judges' input cap 80,000, no repeated answers, 40 typed requests per answer) and the prices of
+`pricing.json` and `judges-protected.json`, it gave: anthropic USD 25 (the generator's pot;
+its ceiling over 140 calls is USD 121.03), openai USD 72.48 (`gpt-6.2-astra` 57.60 and
+`gpt-6-luna` 14.88), gemini USD 28.80, typesafe USD 6.25; the judges together USD 107.53,
+in all USD 132.53. The openai and typesafe sums, and so the judges' and the total, hold only if
+a typed judge sends at most 40 requests per answer; a judges' pot bounds them whatever the
+judges send (with `--judge-pot-usd 60`: the judges at most USD 60, in all USD 85). These are
+ceilings, not a forecast: every call is counted at its full input cap and output allowance.
+
 Then the run is one command:
 
 ```bash
@@ -370,6 +415,16 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run \
   --protected <frozen questions.json> --index <evaluation.db> --out <empty folder outside the repository> \
   --judge-pot-usd <judges' pot> --effort <effort>
+```
+
+Then the reference person rates the sample of the packet (`paket/bewertung-E1.csv`), the
+rating is taken in and registered (`z5_packets.py intake`, then `register`, section Z5 below),
+and the run is reported against it:
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai python tools/commentary_rag/z4/z4_run.py report --out <that folder> \
+  --reference <rating.json> --register <register.jsonl>
 ```
 
 - **`build`** ingests every source into a development revision without the sections and pages
@@ -423,6 +478,12 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   stand-in e5 model, seven invented questions and an invented split that stands where the
   frozen one is for each test. The real e5 model, the real manifests and the real split were
   not run through `build`.
+- **Mock dry run** (`test_a_mock_protected_run_is_reported_per_family_and_in_total`): the
+  whole path in the shape of the primary set, with no model and no paid call. An invented split
+  of five test families, four invented questions each, an evaluation index built from invented
+  commentaries, `run --protected`, an invented reference rating of the sample, `report`: 60 of
+  60 cells answered and judged by four stand-ins, `families.local.md` with five families and
+  the total, and `report.json` without a family or question ID.
 - **Not covered.** One kind of question is refused, not answered: a question on a date a
   commentary only stays effective on (the public manifest has one source with two effective
   dates), because a passage record carries one edition, the source's first date. A question on
@@ -533,6 +594,14 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
     with the run's other packages, which is not checked.
   - The settings file of the evaluation index: marking it frozen.
   - `--stability`: how many answers of the reference sample are judged twice (default 0).
+  - The reference sample per family: the code rates 6 to 10 answers (8 by default), chosen by
+    the seed and not stratified. Over five families that leaves most families with one rated
+    answer or none, so a judge's agreement with the reference per family is mostly undefined
+    or rests on one answer (the mock dry run: 1, 1, 1, 4 and 1). The options are those of
+    ADR-036's open question: one answer per question (20) or all 60, which the code's cap of 10
+    does not take today.
+  - The judges' pot against the estimate above: their ceilings add up to USD 107.53, and
+    that sum rests on the assumption of 40 typed requests per answer.
   - The books: `<out>/books` per run folder, or one shared `--books` folder, so that a second
     attempt counts against the same pots.
   - A published freeze record lists each question ID with its family (`exposure`): it shows

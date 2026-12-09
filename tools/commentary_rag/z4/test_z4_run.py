@@ -16,12 +16,16 @@ Every expected number is worked out by hand from the four questions and the rule
 * ``jev`` says yes to everything but statement S2 (only D1 has one): D1 is partial.
 * ``sol`` accepts every answer; ``neon`` rejects the answers to D4. A call costs 3,000
   micro-dollars (1,000 input and 100 output tokens at USD 2 and 10 per million).
+* Each question is a family of its own (D1 in ``F-dev-01`` to D4 in ``F-dev-04``), so a family
+  holds three answers, one per variant.
 """
 
 from __future__ import annotations
 
 import dataclasses
 import json
+import shutil
+import subprocess
 import sys
 from collections import Counter
 from decimal import Decimal
@@ -400,6 +404,62 @@ def test_the_report_scores_each_variant_from_the_typed_judgements(done) -> None:
     assert json.loads((out / "report.json").read_text(encoding="utf-8")) == report
 
 
+def _families(out: Path) -> dict:
+    return json.loads((out / "families.local.json").read_text(encoding="utf-8"))
+
+
+def test_the_report_gives_every_judge_s_verdicts_per_family_and_in_total(done) -> None:
+    out, _ = done
+
+    run.report(out)
+
+    families = _families(out)
+    ja = _counts(ja=3)
+    expected = {  # by the rules above: one family per question, its three answers
+        "F-dev-01": {"luna": ja, "jev": _counts(teilweise=3), "sol": ja, "neon": ja},
+        "F-dev-02": {"luna": ja, "jev": ja, "sol": ja, "neon": ja},
+        "F-dev-03": {"luna": _counts(teilweise=3), "jev": ja, "sol": ja, "neon": ja},
+        "F-dev-04": {"luna": ja, "jev": ja, "sol": ja, "neon": _counts(nein=3)},
+    }
+    assert sorted(families["families"]) == sorted(expected)
+    for family, verdicts in expected.items():
+        row = families["families"][family]
+        assert row["answers"] == 3
+        assert row["verdicts"] == verdicts
+        assert row["cells"] == {"A": {"answer": 1}, "B": {"answer": 1}, "C": {"answer": 1}}
+        for variant in ("A", "B", "C"):
+            assert row["variants"][variant]["answers"] == 1
+            assert row["variants"][variant]["verdicts"] == {
+                name: {code: n // 3 for code, n in counts.items()}
+                for name, counts in verdicts.items()
+            }
+    assert families["families"]["F-dev-01"]["typed"]["jev"]["statement_fulfilment"] == {
+        "rate": 0.5, "ja": 3, "total": 6, "undecided": 0,  # S1 yes, S2 no, three times
+    }  # fmt: skip
+    total = families["total"]
+    assert total["answers"] == 12
+    assert total["verdicts"]["luna"] == _counts(ja=9, teilweise=3)
+    assert total["verdicts"]["neon"] == _counts(ja=9, nein=3)
+    assert total["cells"] == {"A": {"answer": 4}, "B": {"answer": 4}, "C": {"answer": 4}}
+    assert total["reference"] is None and families["reference"] is None
+
+
+def test_the_family_table_has_a_row_per_family_and_variant_and_one_for_the_total(done) -> None:
+    out, _ = done
+
+    run.report(out)
+
+    table = (out / "families.local.md").read_text(encoding="utf-8").splitlines()
+    assert "| Family | Variant | Answers | jev | luna | neon | sol |" in table
+    # ja / teilweise / nein / pruefen / kein_urteil, judges in name order
+    assert "| F-dev-01 | A | 1 | 0/1/0/0/0 | 1/0/0/0/0 | 1/0/0/0/0 | 1/0/0/0/0 |" in table
+    assert "| F-dev-01 | all | 3 | 0/3/0/0/0 | 3/0/0/0/0 | 3/0/0/0/0 | 3/0/0/0/0 |" in table
+    assert "| F-dev-04 | all | 3 | 3/0/0/0/0 | 3/0/0/0/0 | 0/0/3/0/0 | 3/0/0/0/0 |" in table
+    assert "| Total | all | 12 | 9/3/0/0/0 | 9/3/0/0/0 | 9/0/3/0/0 | 12/0/0/0/0 |" in table
+    assert sum(line.startswith("| F-dev-") for line in table) == 4 * 4  # A, B, C and all
+    assert "no reference given: no judge is measured against it" in table
+
+
 def test_an_answer_is_judged_although_another_variant_failed_on_its_question(
     tmp_path: Path,
 ) -> None:
@@ -561,6 +621,167 @@ def test_the_report_measures_each_judge_against_the_registered_reference(
     assert set(report["judges"]["luna"]["auroc"]) == {"correct_vs_rest", "usable_vs_wrong"}
     counted = sum(report["variants"][v]["reference"]["nein"] for v in ("A", "B", "C"))
     assert counted == rejected
+
+
+def test_the_report_measures_each_judge_against_the_reference_per_family(
+    tmp_path: Path,
+) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, tier="retrospective", reference_size=10)
+    rating, register, rated = _reference(out, summary, tmp_path)
+    family_of = {aid: f"F-dev-0{qid[1:]}" for aid, qid in _questions_of(out).items()}
+    sampled = Counter(family_of[aid] for aid in rated)
+
+    run.report(out, reference=rating, register=register)
+
+    families = _families(out)
+    assert families["reference"] == {"rater": "E1", "n": 10}
+    for family, row in families["families"].items():
+        judges = row["reference"]["judges"]
+        assert row["reference"]["n"] == sampled[family]
+        # neon rejects exactly the D4 answers, as the reference does
+        assert judges["neon"]["raw_agreement"] == 1.0
+        # luna reads D3 (F-dev-03) as partial, jev D1 (F-dev-01), and the reference accepts
+        # both; both accept the declined D4 answers (F-dev-04), which the reference rejects
+        assert judges["luna"]["raw_agreement"] == (
+            0.0 if family in ("F-dev-03", "F-dev-04") else 1.0
+        )
+        assert judges["jev"]["raw_agreement"] == (
+            0.0 if family in ("F-dev-01", "F-dev-04") else 1.0
+        )
+    d4 = families["families"]["F-dev-04"]["reference"]
+    assert d4["labels"] == {"ja": 0, "teilweise": 0, "nein": sampled["F-dev-04"]}
+    assert d4["judges"]["sol"]["raw_agreement"] == 0.0
+    assert d4["judges"]["sol"]["false_acceptance"] == {
+        "value": 1.0,
+        "rejected_by_humans": sampled["F-dev-04"],
+        "accepted_by_judge": sampled["F-dev-04"],
+        "no_judgement": 0,
+    }
+    assert d4["judges"]["neon"]["false_acceptance"]["value"] == 0.0
+    # one family, one label: kappa is undefined, however well the judge agrees
+    assert d4["judges"]["neon"]["kappa"] is None
+    d2 = families["families"]["F-dev-02"]["reference"]["judges"]["sol"]
+    assert d2["false_acceptance"]["value"] is None  # the reference rejected nothing there
+    total = families["total"]["reference"]
+    assert total["n"] == 10
+    assert total["judges"]["neon"]["kappa"] == pytest.approx(1.0)
+    assert total["judges"]["sol"]["false_acceptance"]["value"] == 1.0
+    table = (out / "families.local.md").read_text(encoding="utf-8").splitlines()
+    k = sampled["F-dev-04"]
+    # all four judges and the reference: one label each, so kappa is 0 or, for neon, undefined
+    accepts = f"raw 0.00, kappa 0.00, FA {k}/{k}"
+    assert (
+        f"| F-dev-04 | {k} | {accepts} | {accepts} | raw 1.00, kappa -, FA 0/{k} | {accepts} |"
+        in table
+    )
+
+
+def test_the_report_command_names_the_family_file_and_prints_none_of_its_rows(
+    done, capsys
+) -> None:
+    out, _ = done
+
+    code = run.main(["report", "--out", str(out)])
+
+    printed = capsys.readouterr().out
+    assert code == 0
+    assert f"scores per family: {out.resolve() / 'families.local.json'}" in printed
+    assert "F-dev-" not in printed
+    assert "F-dev-" not in (out / "report.json").read_text(encoding="utf-8")
+
+
+def test_a_run_folder_git_could_publish_is_not_reported(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    out = tmp_path / "run"
+    _run(out)
+    # the same folder, now inside a repository of this test and outside its local/ folder
+    monkeypatch.setattr(zq, "REPO", tmp_path)
+
+    code = run.main(["report", "--out", str(out)])
+
+    assert code == 2
+    assert "refused" in capsys.readouterr().out
+    assert not (out / "report.json").exists()
+    assert not (out / "families.local.json").exists()
+
+
+def test_a_run_folder_another_checkout_could_publish_is_not_reported(
+    tmp_path: Path, capsys
+) -> None:
+    # a linked worktree lies inside the main checkout: what this checkout leaves alone, the
+    # main checkout's git still takes unless an ignore rule there covers it
+    main = tmp_path / "main"
+    subprocess.run(["git", "init", "-q", str(main)], check=True)
+    (main / ".gitignore").write_text("local/\n", encoding="utf-8")
+    done = tmp_path / "run"
+    _run(done)
+    shutil.copytree(done, main / "docs" / "run")
+    shutil.copytree(done, main / "local" / "run")
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(zq, "REPO", main / ".claude" / "worktrees" / "z4")
+
+        published = run.main(["report", "--out", str(main / "docs" / "run")])
+        printed = capsys.readouterr().out
+        ignored = run.main(["report", "--out", str(main / "local" / "run")])
+
+    assert published == 2 and "refused" in printed
+    assert not (main / "docs" / "run" / "families.local.json").exists()
+    assert ignored == 0 and (main / "local" / "run" / "families.local.json").exists()
+
+
+def test_a_family_the_run_never_reached_keeps_its_row(tmp_path: Path) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, pot="0.12")  # the generator's pot stops the matrix at D3: D4 is never asked
+    assert summary["matrix"]["stopped"] == "admission_budget"
+    assert summary["packet"]["questions"] == ["D1", "D2"]
+
+    run.report(out)
+
+    families = _families(out)
+    assert sorted(families["families"]) == ["F-dev-01", "F-dev-02", "F-dev-03", "F-dev-04"]
+    never = families["families"]["F-dev-04"]
+    assert never["answers"] == 0 and never["cells"] == {"A": {}, "B": {}, "C": {}}
+    assert [row["answers"] for row in never["variants"].values()] == [0, 0, 0]
+    assert families["families"]["F-dev-03"]["cells"] == {"A": {"refused": 1}, "B": {}, "C": {}}
+    table = (out / "families.local.md").read_text(encoding="utf-8").splitlines()
+    assert "| F-dev-04 | all | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |" in table
+
+
+def test_a_family_without_an_accepted_answer_keeps_its_cells_and_has_no_rated_answer(
+    tmp_path: Path,
+) -> None:
+    def d2_fails(request: zr.GenRequest) -> zr.GenResponse:
+        """Every answer on 9102.00 (D2, family F-dev-02) is no JSON."""
+        response = devset_script(request)
+        if "9102.00" in str(request.messages[0]["content"]).split("</frage>")[0]:
+            return dataclasses.replace(response, text="kein JSON")
+        return response
+
+    out = tmp_path / "run"
+    summary = _run(out, tier="retrospective", reference_size=6, script=d2_fails)
+    rating, register, _ = _reference(out, summary, tmp_path)
+
+    run.report(out, reference=rating, register=register)
+
+    families = _families(out)
+    failed = families["families"]["F-dev-02"]
+    assert failed["answers"] == 0
+    nothing = {"answers": 0, "verdicts": {name: _counts() for name in ("luna", "jev", "sol", "neon")},
+               "typed": {"luna": None, "jev": None}}  # fmt: skip
+    assert failed["variants"] == {"A": nothing, "B": nothing, "C": nothing}
+    assert failed["cells"] == {v: {"invalid_answer": 1} for v in ("A", "B", "C")}
+    assert failed["verdicts"]["sol"] == _counts()
+    assert failed["typed"] == {"luna": None, "jev": None}
+    assert failed["reference"] == {
+        "n": 0,
+        "labels": {"ja": 0, "teilweise": 0, "nein": 0},
+        "judges": {},
+    }
+    assert families["total"]["answers"] == 9 and families["total"]["reference"]["n"] == 6
+    table = (out / "families.local.md").read_text(encoding="utf-8").splitlines()
+    assert "| F-dev-02 | B | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |" in table
 
 
 def test_a_generator_pot_that_cannot_hold_a_question_stops_before_anything_is_sent(
@@ -996,3 +1217,157 @@ def test_the_report_command_refuses_a_reference_without_its_register(
 
     assert code == 2
     assert "together" in capsys.readouterr().out
+
+
+INVENTED_JUDGES = {  # round prices, so every bound below can be worked out by hand
+    "format": run.JUDGES_FORMAT,
+    "currency": "USD",
+    "reasoning": [
+        {"name": "r1", "model": "openai/r-1", "family": "openai", "key": "OPENAI_API_KEY",
+         "effort": "high", "max_output_tokens": 1_000, "input": "2", "output": "10"},
+        {"name": "r2", "model": "gemini/r-2", "family": "google", "key": "GEMINI_API_KEY",
+         "effort": "high", "max_output_tokens": 1_000, "input": "1", "output": "5"},
+    ],
+    "typed": [
+        {"name": "t1", "route": "decisions", "model": "openai/t-1", "family": "openai",
+         "key": "OPENAI_API_KEY", "input": "0.5"},
+        {"name": "t2", "route": "systemone", "model": "typesafe/t-2", "family": "typesafe",
+         "key": "TYPESAFE_API_KEY", "input": "0.25"},
+    ],
+}  # fmt: skip
+
+
+def test_the_estimate_bounds_each_provider_by_the_ceilings_the_books_reserve_at() -> None:
+    result = run.estimate(
+        INVENTED_JUDGES,
+        questions=4,
+        generator=FixedGenerator(
+            devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))
+        ),
+        settings=SETTINGS,
+        judge_input_tokens=10_000,
+        typed_requests=5,
+        stability=2,
+        pot_usd=Decimal("0.30"),
+        judge_pot_usd=None,
+    )
+
+    # 4 questions under A, B and C: 12 answers, 2 of them judged twice
+    assert (result["answers"], result["judged"]) == (12, 14)
+    # A 1, B 3 and C 3 calls per question, each at 2,000 x 3 + 500 x 15 = 13,500
+    assert result["generator"] == {
+        "provider": "anthropic",
+        "model": dry.MODEL,
+        "calls": 28,
+        "per_call_micro_usd": 13_500,
+        "ceiling_micro_usd": 378_000,
+        "pot_micro_usd": 300_000,
+        "bound_micro_usd": 300_000,  # the pot stops it first
+    }
+    judges = result["judges"]
+    # a reasoning call: 10,000 input at its price and 1,000 output at its price; one per answer
+    assert judges["r1"] == {
+        "provider": "openai", "model": "openai/r-1", "kind": "reasoning",
+        "calls": 14, "per_call_micro_usd": 30_000, "ceiling_micro_usd": 420_000,
+    }  # fmt: skip
+    assert judges["r2"]["ceiling_micro_usd"] == 14 * 15_000
+    # a typed request: 60,000 bytes of state plus 2,000 at the input price; 5 per answer
+    assert judges["t1"] == {
+        "provider": "openai", "model": "openai/t-1", "kind": "typed",
+        "calls": 70, "per_call_micro_usd": 31_000, "ceiling_micro_usd": 2_170_000,
+    }  # fmt: skip
+    assert judges["t2"]["ceiling_micro_usd"] == 70 * 15_500
+    assert result["providers"] == {
+        "anthropic": 300_000,
+        "openai": 420_000 + 2_170_000,
+        "gemini": 210_000,
+        "typesafe": 1_085_000,
+    }
+    assert result["judges_bound_micro_usd"] == 3_885_000  # no judges' pot given
+    assert result["conditional"] is True  # so the sum rests on 5 typed requests per answer
+    assert result["assumed"] == ["openai", "typesafe"]  # the providers of a typed judge
+    assert result["total_micro_usd"] == 300_000 + 3_885_000
+
+
+def test_the_judges_pot_bounds_the_judges_together() -> None:
+    result = run.estimate(
+        INVENTED_JUDGES,
+        questions=4,
+        generator=FixedGenerator(devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))),
+        settings=SETTINGS,
+        judge_input_tokens=10_000,
+        typed_requests=5,
+        stability=0,
+        pot_usd=Decimal("1"),
+        judge_pot_usd=Decimal("2"),
+    )
+
+    # the generator's ceiling (378,000) fits its pot; the judges' (3,330,000) does not
+    assert result["generator"]["bound_micro_usd"] == 378_000
+    assert result["judges_bound_micro_usd"] == 2_000_000
+    assert result["conditional"] is False  # the pot stops them, whatever they send
+    assert result["total_micro_usd"] == 378_000 + 2_000_000
+
+
+def test_the_estimate_command_reads_the_question_count_from_the_freeze_record_alone(
+    tmp_path: Path, capsys
+) -> None:
+    record = _record(tmp_path / "fragen.freeze.json", "primary", questions=20, families=5)
+    never_written = tmp_path / "fragen.json"  # the estimate never opens the question file
+
+    code = run.main(["estimate", "--freeze-record", str(record), "--judge-pot-usd", "40"])
+
+    printed = capsys.readouterr().out
+    assert code == 0 and not never_written.exists()
+    assert "20 questions under A, B and C: 60 answers" in printed
+    # the protected run's defaults: its judges and the generator's pot of USD 25
+    assert "anthropic: at most USD 25\n" in printed
+    for model in ("openai/gpt-6.2-astra", "gemini/gemini-4-carbon", "openai/gpt-6-luna",
+                  "typesafe/jev-1.14.0"):  # fmt: skip
+        assert model in printed
+    assumed = "if a typed judge sends at most 40 requests per answer"
+    assert f"openai: at most USD 72.48, {assumed}" in printed
+    assert f"typesafe: at most USD 6.2496, {assumed}" in printed
+    assert "judges together: at most USD 40 (their pot: the books admit no judge call past it)" in printed
+    assert "total: at most USD 65\n" in printed
+
+
+def test_the_estimate_command_refuses_a_file_that_is_no_freeze_record(
+    tmp_path: Path, capsys
+) -> None:
+    other = tmp_path / "anderes.json"
+    other.write_text("{}", encoding="utf-8")
+
+    code = run.main(["estimate", "--freeze-record", str(other)])
+
+    assert code == 2
+    assert "refused" in capsys.readouterr().out
+
+
+def _bounded(**given):
+    options = {
+        "questions": 4,
+        "generator": FixedGenerator(
+            devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))
+        ),
+        "settings": SETTINGS,
+        "judge_input_tokens": 10_000,
+        "typed_requests": 5,
+        "stability": 0,
+        "pot_usd": None,
+        "judge_pot_usd": None,
+    }
+    return run.estimate(INVENTED_JUDGES, **{**options, **given})
+
+
+def test_the_estimate_repeats_no_more_answers_than_the_reference_sample_holds() -> None:
+    # the run judges again the first answers of the reference sample: 8 of 12 at most
+    assert _bounded(stability=20)["judged"] == 12 + 8
+    assert _bounded(stability=3)["judged"] == 12 + 3
+
+
+def test_the_estimate_refuses_a_count_the_run_cannot_have() -> None:
+    with pytest.raises(ValueError, match="stability"):
+        _bounded(stability=-1)
+    with pytest.raises(ValueError, match="typed"):
+        _bounded(typed_requests=0)  # every answer is asked at least whether it abstains
