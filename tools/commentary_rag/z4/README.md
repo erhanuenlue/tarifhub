@@ -300,10 +300,13 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   family and in total, over all variants and per variant, each judge's verdicts counted, the
   typed judges' scores and the cell outcomes, and with a reference each judge against it on
   the family's rated answers (n, raw agreement, kappa, false acceptance; nothing measured where
-  the reference rated none of the family). `report.json` stays the total and names no family.
-  A family's row is a fact of the test material, so these files are local only: `report`
-  refuses a run folder that lies in the repository outside `local/` before it writes anything,
-  and prints the two paths, never a row.
+  the reference rated none of the family). Every family the run planned and every variant has
+  its row, also with no answer (a variant that failed, a stop before the family's question).
+  `report.json` stays the total and names no family. A family's row is a fact of the test
+  material, so these files are local only: before it writes anything, `report` refuses a run
+  folder that lies in the repository outside `local/`, or in any other git work tree where no
+  ignore rule covers it (such as the main checkout around a linked worktree; `run` and the
+  other Z4 commands refuse such a folder too), and it prints the two paths, never a row.
 - **`estimate --freeze-record <set.freeze.json>`** prints the most a run of that set can cost,
   per provider (the key a model is billed under), with no call sent and the question file
   unopened: the question count comes from the freeze record. Every call is counted at the
@@ -312,13 +315,16 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   at `--judge-input-tokens` and its output allowance; a typed judge's requests at the largest
   state a request may carry. How many requests a typed judge sends follows the answers (two per
   required statement, one per claim and per cited passage, one more), so `--typed-requests`
-  (40 per answer by default) is an assumption, not a bound. A `primary` set takes the protected
-  run's judges and pot; `--judge-pot-usd` bounds the four judges together.
+  (40 per answer by default) is an assumption, not a bound: each sum that rests on it is
+  printed with that condition, and only `--judge-pot-usd` bounds the four judges together
+  whatever they send. `--stability` counts at most the reference sample's answers (8), as the
+  run repeats no others. A `primary` set takes the protected run's judges and pot.
 - **Exit status.** `run`: 0 when the matrix ran through, a packet exists and no judge was
   stopped in either pass; 1 when the run stopped early (the summary and the printed lines name
   the stop); 2 when it was refused before anything was sent. `report`: 2 when refused (also
   for a run folder git could publish), 3 when the reference file changed after its
-  registration. `estimate`: 2 when the freeze record or the judges file cannot be read.
+  registration. `estimate`: 2 when the freeze record or the judges file cannot be read, or a
+  count is one no run has (a negative `--stability`, no typed request).
 - **Keys.** `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` must
   be set; a missing one is named and nothing is sent. The folder must be empty.
 - **Pots.** The generator books into `z4-ledger.jsonl`, the judges into
@@ -396,9 +402,11 @@ On 9 December 2026, with the defaults (input cap 80,000 tokens, output allowance
 judges' input cap 80,000, no repeated answers, 40 typed requests per answer) and the prices of
 `pricing.json` and `judges-protected.json`, it gave: anthropic USD 25 (the generator's pot;
 its ceiling over 140 calls is USD 121.03), openai USD 72.48 (`gpt-6.2-astra` 57.60 and
-`gpt-6-luna` 14.88), gemini USD 28.80, typesafe USD 6.25; the judges together USD 107.53
-unless their pot is smaller, in all USD 132.53. These are ceilings, not a forecast: every
-call is counted at its full input cap and output allowance.
+`gpt-6-luna` 14.88), gemini USD 28.80, typesafe USD 6.25; the judges together USD 107.53,
+in all USD 132.53. The openai and typesafe sums, and so the judges' and the total, hold only if
+a typed judge sends at most 40 requests per answer; a judges' pot bounds them whatever the
+judges send (with `--judge-pot-usd 60`: the judges at most USD 60, in all USD 85). These are
+ceilings, not a forecast: every call is counted at its full input cap and output allowance.
 
 Then the run is one command:
 

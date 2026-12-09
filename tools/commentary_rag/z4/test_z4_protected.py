@@ -723,8 +723,9 @@ def _dry_world(root: Path, monkeypatch) -> Protected:
         out=root / "run",
         generator=generator,
         seen={},
-        private=("Frage-", "F-erfunden", edition, OTHER, "910", "Punkt", "Beispielanalyse",
-                 *NAMES),
+        # whole codes: a run ID (a UTC time and a random suffix) may hold any short digit run
+        private=("Frage-", "F-erfunden", edition, OTHER, "Punkt", "Beispielanalyse", *NAMES,
+                 *(f"910{n}.00" for n in range(1, 6))),
     )  # fmt: skip
 
 

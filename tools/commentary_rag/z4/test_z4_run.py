@@ -24,6 +24,8 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import shutil
+import subprocess
 import sys
 from collections import Counter
 from decimal import Decimal
@@ -705,6 +707,48 @@ def test_a_run_folder_git_could_publish_is_not_reported(
     assert not (out / "families.local.json").exists()
 
 
+def test_a_run_folder_another_checkout_could_publish_is_not_reported(
+    tmp_path: Path, capsys
+) -> None:
+    # a linked worktree lies inside the main checkout: what this checkout leaves alone, the
+    # main checkout's git still takes unless an ignore rule there covers it
+    main = tmp_path / "main"
+    subprocess.run(["git", "init", "-q", str(main)], check=True)
+    (main / ".gitignore").write_text("local/\n", encoding="utf-8")
+    done = tmp_path / "run"
+    _run(done)
+    shutil.copytree(done, main / "docs" / "run")
+    shutil.copytree(done, main / "local" / "run")
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(zq, "REPO", main / ".claude" / "worktrees" / "z4")
+
+        published = run.main(["report", "--out", str(main / "docs" / "run")])
+        printed = capsys.readouterr().out
+        ignored = run.main(["report", "--out", str(main / "local" / "run")])
+
+    assert published == 2 and "refused" in printed
+    assert not (main / "docs" / "run" / "families.local.json").exists()
+    assert ignored == 0 and (main / "local" / "run" / "families.local.json").exists()
+
+
+def test_a_family_the_run_never_reached_keeps_its_row(tmp_path: Path) -> None:
+    out = tmp_path / "run"
+    summary = _run(out, pot="0.12")  # the generator's pot stops the matrix at D3: D4 is never asked
+    assert summary["matrix"]["stopped"] == "admission_budget"
+    assert summary["packet"]["questions"] == ["D1", "D2"]
+
+    run.report(out)
+
+    families = _families(out)
+    assert sorted(families["families"]) == ["F-dev-01", "F-dev-02", "F-dev-03", "F-dev-04"]
+    never = families["families"]["F-dev-04"]
+    assert never["answers"] == 0 and never["cells"] == {"A": {}, "B": {}, "C": {}}
+    assert [row["answers"] for row in never["variants"].values()] == [0, 0, 0]
+    assert families["families"]["F-dev-03"]["cells"] == {"A": {"refused": 1}, "B": {}, "C": {}}
+    table = (out / "families.local.md").read_text(encoding="utf-8").splitlines()
+    assert "| F-dev-04 | all | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |" in table
+
+
 def test_a_family_without_an_accepted_answer_keeps_its_cells_and_has_no_rated_answer(
     tmp_path: Path,
 ) -> None:
@@ -723,7 +767,10 @@ def test_a_family_without_an_accepted_answer_keeps_its_cells_and_has_no_rated_an
 
     families = _families(out)
     failed = families["families"]["F-dev-02"]
-    assert failed["answers"] == 0 and failed["variants"] == {}
+    assert failed["answers"] == 0
+    nothing = {"answers": 0, "verdicts": {name: _counts() for name in ("luna", "jev", "sol", "neon")},
+               "typed": {"luna": None, "jev": None}}  # fmt: skip
+    assert failed["variants"] == {"A": nothing, "B": nothing, "C": nothing}
     assert failed["cells"] == {v: {"invalid_answer": 1} for v in ("A", "B", "C")}
     assert failed["verdicts"]["sol"] == _counts()
     assert failed["typed"] == {"luna": None, "jev": None}
@@ -733,6 +780,8 @@ def test_a_family_without_an_accepted_answer_keeps_its_cells_and_has_no_rated_an
         "judges": {},
     }
     assert families["total"]["answers"] == 9 and families["total"]["reference"]["n"] == 6
+    table = (out / "families.local.md").read_text(encoding="utf-8").splitlines()
+    assert "| F-dev-02 | B | 0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |" in table
 
 
 def test_a_generator_pot_that_cannot_hold_a_question_stops_before_anything_is_sent(
@@ -1235,6 +1284,8 @@ def test_the_estimate_bounds_each_provider_by_the_ceilings_the_books_reserve_at(
         "typesafe": 1_085_000,
     }
     assert result["judges_bound_micro_usd"] == 3_885_000  # no judges' pot given
+    assert result["conditional"] is True  # so the sum rests on 5 typed requests per answer
+    assert result["assumed"] == ["openai", "typesafe"]  # the providers of a typed judge
     assert result["total_micro_usd"] == 300_000 + 3_885_000
 
 
@@ -1254,6 +1305,7 @@ def test_the_judges_pot_bounds_the_judges_together() -> None:
     # the generator's ceiling (378,000) fits its pot; the judges' (3,330,000) does not
     assert result["generator"]["bound_micro_usd"] == 378_000
     assert result["judges_bound_micro_usd"] == 2_000_000
+    assert result["conditional"] is False  # the pot stops them, whatever they send
     assert result["total_micro_usd"] == 378_000 + 2_000_000
 
 
@@ -1273,7 +1325,11 @@ def test_the_estimate_command_reads_the_question_count_from_the_freeze_record_al
     for model in ("openai/gpt-6.2-astra", "gemini/gemini-4-carbon", "openai/gpt-6-luna",
                   "typesafe/jev-1.14.0"):  # fmt: skip
         assert model in printed
-    assert "judges together: at most USD 40 (their pot)" in printed
+    assumed = "if a typed judge sends at most 40 requests per answer"
+    assert f"openai: at most USD 72.48, {assumed}" in printed
+    assert f"typesafe: at most USD 6.2496, {assumed}" in printed
+    assert "judges together: at most USD 40 (their pot: the books admit no judge call past it)" in printed
+    assert "total: at most USD 65\n" in printed
 
 
 def test_the_estimate_command_refuses_a_file_that_is_no_freeze_record(
@@ -1286,3 +1342,32 @@ def test_the_estimate_command_refuses_a_file_that_is_no_freeze_record(
 
     assert code == 2
     assert "refused" in capsys.readouterr().out
+
+
+def _bounded(**given):
+    options = {
+        "questions": 4,
+        "generator": FixedGenerator(
+            devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))
+        ),
+        "settings": SETTINGS,
+        "judge_input_tokens": 10_000,
+        "typed_requests": 5,
+        "stability": 0,
+        "pot_usd": None,
+        "judge_pot_usd": None,
+    }
+    return run.estimate(INVENTED_JUDGES, **{**options, **given})
+
+
+def test_the_estimate_repeats_no_more_answers_than_the_reference_sample_holds() -> None:
+    # the run judges again the first answers of the reference sample: 8 of 12 at most
+    assert _bounded(stability=20)["judged"] == 12 + 8
+    assert _bounded(stability=3)["judged"] == 12 + 3
+
+
+def test_the_estimate_refuses_a_count_the_run_cannot_have() -> None:
+    with pytest.raises(ValueError, match="stability"):
+        _bounded(stability=-1)
+    with pytest.raises(ValueError, match="typed"):
+        _bounded(typed_requests=0)  # every answer is asked at least whether it abstains

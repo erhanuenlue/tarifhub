@@ -64,7 +64,7 @@ import secrets
 import sys
 import traceback
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
@@ -415,6 +415,7 @@ def report(
         evaluation["verdicts"],
         scored,
         head={k: result[k] for k in ("run_id", "set", "packet_sha256", "reference")},
+        planned=_read(out / "matrix" / "run.json").get("families", {}).values(),
         given=verdicts,
         labels=None if reference is None else evaluation["reference"]["labels"],
     )
@@ -459,11 +460,18 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
     call per judged answer at ``judge_input_tokens`` and its output allowance. A typed judge:
     ``typed_requests`` per judged answer, each at the largest state a request may carry. How
     many it sends follows the answer (two per required statement, one per claim and per cited
-    passage, one more), so that count is an assumption, not a bound. The judges' pot, when
-    given, stops the four judges together; it bounds no single provider.
+    passage, one more), so that count is an assumption, not a bound: a sum that rests on it
+    is ``conditional``, and ``assumed`` names the providers whose sums do. The judges' pot, when
+    given, stops the four judges together whatever they send. The run judges again the first
+    ``stability`` answers of the reference sample, which holds ``zp.REFERENCE_DEFAULT`` at most.
     """
 
-    judged = questions * len(zr.VARIANTS) + stability
+    if stability < 0:
+        raise ValueError("stability: a run judges no answer twice a negative number of times")
+    if typed_requests < 1:
+        raise ValueError("typed requests: a typed judge asks every answer at least once")
+    answers = questions * len(zr.VARIANTS)
+    judged = answers + min(stability, answers, zp.REFERENCE_DEFAULT)
     calls = questions * sum(zr._calls(variant, settings) for variant in zr.VARIANTS)
     per_call = generator.ceiling_micro(settings.max_input_tokens, settings.decoding)
     pot = None if pot_usd is None else zb.micro(pot_usd)
@@ -489,12 +497,13 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
     providers = Counter({_provider(GENERATOR_KEY): bound})
     for judge in judges.values():
         providers[judge["provider"]] += judge["ceiling_micro_usd"]
-    together = sum(judge["ceiling_micro_usd"] for judge in judges.values())
-    if judge_pot_usd is not None:
-        together = min(together, zb.micro(judge_pot_usd))
+    ceilings = sum(judge["ceiling_micro_usd"] for judge in judges.values())
+    judge_pot = None if judge_pot_usd is None else zb.micro(judge_pot_usd)
+    together = ceilings if judge_pot is None else min(ceilings, judge_pot)
+    assumed = sorted({judge["provider"] for judge in judges.values() if judge["kind"] == "typed"})
     return {
         "questions": questions,
-        "answers": questions * len(zr.VARIANTS),
+        "answers": answers,
         "judged": judged,
         "typed_requests_per_answer": typed_requests,
         "generator": {
@@ -508,9 +517,12 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
         },
         "judges": judges,
         "providers": dict(providers),
-        "judge_pot_micro_usd": None if judge_pot_usd is None else zb.micro(judge_pot_usd),
+        "judge_pot_micro_usd": judge_pot,
         "judges_bound_micro_usd": together,
         "total_micro_usd": bound + together,
+        "assumed": assumed,
+        # only the judges' pot bounds the typed judges whatever they send
+        "conditional": bool(assumed) and together == ceilings and together != judge_pot,
     }
 
 
@@ -690,14 +702,17 @@ def _by_family(  # noqa: PLR0913 - the key, the records, the verdicts, scores an
     scored: Mapping,
     *,
     head: Mapping,
+    planned: Iterable[str],
     given: Mapping[str, Mapping[str, str | None]],
     labels: Mapping[str, str] | None,
 ) -> dict:
     """The scores of every family and of all answers together, in one form: each judge's
     verdicts counted, the typed judges' scores and the cell outcomes, over all variants and per
     variant; with the reference's ``labels``, each judge against the reference on the answers
-    of the family it rated (``given``: None where a judge gave no judgement). A family is named
-    by its ID, so this is the local file, never ``report.json``."""
+    of the family it rated (``given``: None where a judge gave no judgement). Every family the
+    run ``planned`` and every variant has its row, also with no answer (a failed variant, a stop
+    before the family). A family is named by its ID, so this is the local file, never
+    ``report.json``."""
 
     family_of = {e["answer_id"]: e["family_id"] for e in entries}
     variant_of = {e["answer_id"]: e["variant"] for e in entries}
@@ -708,18 +723,18 @@ def _by_family(  # noqa: PLR0913 - the key, the records, the verdicts, scores an
             **_over(answer_ids, verdicts, scored),
             "cells": {
                 variant: {o: n for (v, o), n in sorted(outcomes.items()) if v == variant}
-                for variant in sorted({v for v, _ in outcomes})
+                for variant in zr.VARIANTS
             },
             "variants": {
                 variant: _over(
                     [aid for aid in answer_ids if variant_of[aid] == variant], verdicts, scored
                 )
-                for variant in sorted({variant_of[aid] for aid in answer_ids})
+                for variant in zr.VARIANTS
             },
             "reference": None if labels is None else _against(answer_ids, labels, given),
         }
 
-    names = sorted(set(family_of.values()) | {r["family_id"] for r in records})
+    names = sorted({*planned, *family_of.values(), *(r["family_id"] for r in records)})
     return {
         "format": FAMILIES_FORMAT,
         **head,
@@ -1289,7 +1304,17 @@ def _estimate_command(args: argparse.Namespace) -> int:
         print("refused: --judges is not a judges file in USD")
         return 2
     pot = args.pot_usd or (PROTECTED_POT_USD if protected else None)
-    result = estimate(
+    try:
+        result = _estimated(args, config, questions=questions, pot=pot)
+    except ValueError as error:
+        print(f"refused: {error}")
+        return 2
+    _print_estimate(result, judges=Path(judges).name)
+    return 0
+
+
+def _estimated(args: argparse.Namespace, config: Mapping, *, questions: int, pot) -> dict:
+    return estimate(
         config,
         questions=questions,
         # the effort changes no ceiling: the output allowance bounds thinking and answer
@@ -1306,8 +1331,6 @@ def _estimate_command(args: argparse.Namespace) -> int:
         pot_usd=None if pot is None else Decimal(pot),
         judge_pot_usd=None if args.judge_pot_usd is None else Decimal(args.judge_pot_usd),
     )
-    _print_estimate(result, judges=Path(judges).name)
-    return 0
 
 
 def _print_estimate(result: Mapping, *, judges: str) -> None:
@@ -1337,15 +1360,35 @@ def _print_estimate(result: Mapping, *, judges: str) -> None:
             f"USD {zb.usd(judge['per_call_micro_usd'])} each, "
             f"USD {zb.usd(judge['ceiling_micro_usd'])}"
         )
-    for provider, bound in result["providers"].items():
-        print(f"{provider}: at most USD {zb.usd(bound)}")
-    pot = result["judge_pot_micro_usd"]
-    print(
-        f"judges together: at most USD {zb.usd(result['judges_bound_micro_usd'])} "
-        + ("(no judges' pot given)" if pot is None else "(their pot)"
-           if result["judges_bound_micro_usd"] == pot else "(their pot is larger)")
+    assumed = (
+        f"if a typed judge sends at most {result['typed_requests_per_answer']} requests per answer"
     )
-    print(f"total: at most USD {zb.usd(result['total_micro_usd'])}")
+    for provider, bound in result["providers"].items():
+        print(
+            f"{provider}: at most USD {zb.usd(bound)}"
+            + (f", {assumed}" if provider in result["assumed"] else "")
+        )
+    pot, together = result["judge_pot_micro_usd"], result["judges_bound_micro_usd"]
+    if pot is not None and together == pot:
+        print(
+            f"judges together: at most USD {zb.usd(pot)} "
+            "(their pot: the books admit no judge call past it)"
+        )
+    elif result["conditional"]:
+        print(
+            f"judges together: at most USD {zb.usd(together)}, {assumed}; "
+            + (
+                "no judges' pot given"
+                if pot is None
+                else f"whatever they send, at most their pot, USD {zb.usd(pot)}"
+            )
+        )
+    else:
+        print(f"judges together: at most USD {zb.usd(together)}")
+    print(
+        f"total: at most USD {zb.usd(result['total_micro_usd'])}"
+        + (f", {assumed}" if result["conditional"] else "")
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

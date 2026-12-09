@@ -49,7 +49,9 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
+import subprocess
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -140,7 +142,9 @@ def require_local(path: Path) -> Path:
 
     Question sets, answers, rating packets and keys hold model or commentary text and the
     blinding key: inside the repository they belong only under ``tools/commentary_rag/local/``
-    (the ``.gitignore`` entry), never beside the committed code.
+    (the ``.gitignore`` entry), never beside the committed code. Outside it, a path is refused
+    that another checkout's git would take: this checkout may be a linked worktree that lies
+    inside the main one, or a run folder may lie in any other work tree.
     """
 
     resolved = Path(path).resolve()
@@ -149,7 +153,37 @@ def require_local(path: Path) -> Path:
         local = repo.joinpath(*LOCAL)
         if resolved != local and local not in resolved.parents:
             raise NotLocal(f"{path} lies in the repository outside {'/'.join(LOCAL)}/")
+    elif _git_would_take(resolved):
+        raise NotLocal(f"{path} lies in a git work tree and no ignore rule there covers it")
     return resolved
+
+
+def _git_would_take(path: Path) -> bool:
+    """Whether git could take ``path`` (resolved) into a repository: it lies in a work tree and
+    no ignore rule there covers it, or git already holds it. A path outside every work tree is
+    not taken; when git cannot answer, the path counts as taken (the rule of the 2027 count's
+    local detail, ``z4_count_2027``)."""
+
+    folder = path
+    while not folder.is_dir():
+        folder = folder.parent
+    env = {**os.environ, "LC_ALL": "C"}
+
+    def git(where: Path, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            ["git", "-C", str(where), *args], capture_output=True, text=True, env=env
+        )
+
+    try:
+        top = git(folder, "rev-parse", "--show-toplevel")
+        if top.returncode != 0:
+            return not top.stderr.startswith("fatal: not a git repository")
+        root = Path(top.stdout.strip()).resolve()
+        # asked from the top of the work tree, where the path is relative to; without
+        # --no-index, a file git already holds is not ignored, whatever the rules say
+        return git(root, "check-ignore", "-q", "--", str(path.relative_to(root))).returncode != 0
+    except (OSError, ValueError):
+        return True
 
 
 class SplitChanged(ValueError):

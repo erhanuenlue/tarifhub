@@ -345,6 +345,9 @@ def run_matrix(  # noqa: PLR0913
         "variants": list(variants),
         "repetitions": list(repetitions),
         "questions": [q.question_id for q in chosen],
+        # each planned question's family, also where a stop leaves it unasked (the report's
+        # rows per family); local like the records, which name it per cell
+        "families": {q.question_id: q.family_id for q in chosen},
         "books": books.name,
         "started_at": started,
         "ended_at": _now(),
