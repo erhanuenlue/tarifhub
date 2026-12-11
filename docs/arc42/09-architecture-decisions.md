@@ -4,7 +4,7 @@ This is the consolidated ADR register, adopted from Architecture v2.1 (2026-06):
 
 | # | Decision | Status | ADR |
 |---|----------|--------|-----|
-| 001 | Build the entire core (L0-L2) in Python 3.12 + FastAPI, with Next.js only at L3 | Accepted | [001](../adr/001-python-first-core.md) |
+| 001 | Build the entire core (L0-L2) in Python (3.12 to 3.14) + FastAPI, with Next.js only at L3 | Accepted | [001](../adr/001-python-first-core.md) |
 | 002 | Split services along the freeze line: ingestion (write, pre-freeze) and serving (read, post-freeze) share only the database contract | Accepted | [002](../adr/002-freeze-line-decomposition.md) |
 | 003 | Use one canonical, versioned, immutable record model with a locked, additive-only field set | Accepted | [003](../adr/003-canonical-record-model.md) |
 | 004 | Freeze reviewed records under a SHA-256 content hash with append-only audit-log lineage | Accepted | [004](../adr/004-freeze-content-hash-lineage.md) |

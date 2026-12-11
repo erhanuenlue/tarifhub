@@ -1,6 +1,6 @@
 # ADR-029: A change brief joins the deterministic edition comparison with verified BAG sources, without a model
 
-*Status: Accepted (by Erhan's explicit decision on 2026-12-01; proposed on 2026-11-30) · Date: 2026-11-30 · Decider: Erhan (+ AI-assisted draft)*
+*Status: Accepted (by Erhan's explicit decision on 2026-12-01; proposed on 2026-11-30) · Date: 2026-11-30 · Decider: Erhan (+ draft by a coding agent)*
 
 ## Context
 Zwischenbericht 1 describes use case UC1 as one change brief for selected positions and two editions: the deterministic values before and after, the documented reason, the date from which the change applies, the open questions and a link to the BAG document, edition and page. The parts stood apart: the edition comparison ([ADR-023](023-al-edition-comparison.md), [ADR-024](024-al-workbook-text.md)) gives the values from the frozen records, and the commentary pilot ([ADR-025](025-commentary-retrieval.md), [ADR-026](026-commentary-evidence-search.md)) ranks passages and generates cited answers in a paid call. arc42 §5 listed the brief as planned and not decided.

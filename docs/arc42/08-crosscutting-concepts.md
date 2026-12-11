@@ -12,7 +12,7 @@ The concept that cuts across every layer is the determinism boundary:
 
 > **Figure: The determinism boundary.** Above the freeze line, the pre-freeze ai_map seam and the read-only search and explain seams. Below it, the immutable hashed records and the deterministic serving path. The pre-tool guard hook and the AST boundary tests are the two enforcement points.
 
-It is enforced structurally, not by convention: AST boundary tests (`services/ingestion/tests/test_determinism_boundary.py`, `services/serving/tests/test_serving_boundary.py`) fail CI if an LLM client becomes importable on the value path, and a write-guard hook (`.claude/hooks/guard_frozen.sh`) protects `versioning/`, `audit/` and applied migrations. Everything below assumes this boundary. The full set of autonomous quality gates that lets AI assistance run with full autonomy above this line while never crossing it (the freeze-line guard, the fitness ratchet and the merge green-contract) is described in [the AI-SE framework chapter](../method/ai-se-framework.md).
+It is enforced structurally, not by convention: AST boundary tests (`services/ingestion/tests/test_determinism_boundary.py`, `services/serving/tests/test_serving_boundary.py`) fail CI if an LLM client becomes importable on the value path, and a write-guard hook (`.claude/hooks/guard_frozen.sh`) protects `versioning/`, `audit/` and applied migrations. Everything below assumes this boundary. The full set of autonomous quality gates that lets AI assistance run with full autonomy above this line while never crossing it (the freeze-line guard, the fitness ratchet and the merge green-contract) is described in the inherited base's method chapter (commit `530f850`).
 
 ### A second AI seam, outside the services
 
@@ -92,7 +92,7 @@ The MCP server (`services/mcp/src/tarifhub_mcp/server.py`) is fully async: each 
 
 ## Why Python-first
 
-The workload is a read-mostly serving API in front of a write-time, AI-assisted harmonisation pipeline, and Python owns the AI/data tooling that dominates that pipeline. One canonical Pydantic `TariffRecord` travels end-to-end (parser → freeze → DB row → API response → MCP tool), removing the cross-language mapping defects a polyglot backend would invite. One toolchain (uv, pytest, ruff) keeps a solo engineer fast under a fixed CAS deadline. The strengths of heavier enterprise runtimes (JVM-class concurrency, large-team modularity) are immaterial at this scale and load.
+The workload is a read-mostly serving API in front of a write-time harmonisation pipeline in which a model may propose non-billing fields, and Python owns the AI/data tooling that dominates that pipeline. One canonical Pydantic `TariffRecord` travels end-to-end (parser → freeze → DB row → API response → MCP tool), removing the cross-language mapping defects a polyglot backend would invite. One toolchain (uv, pytest, ruff) keeps a solo engineer fast under a fixed CAS deadline. The strengths of heavier enterprise runtimes (JVM-class concurrency, large-team modularity) are immaterial at this scale and load.
 
 These concepts are stack-portable. This dossier implements them in the Python stack chosen in [ADR-001](../adr/001-python-first-core.md).
 

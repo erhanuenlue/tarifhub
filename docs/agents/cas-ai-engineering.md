@@ -1,7 +1,7 @@
 # CAS AI Engineering: project frame for agents
 
-Read by any session that touches course deliverables. It records which
-course a piece of work belongs to, what counts as this course's contribution, and what the
+Read by any session that touches course deliverables. It records whether
+a piece of work belongs to the inherited base or to this course, what counts as this course's contribution, and what the
 remaining delivery requires. The Phase 4 milestone, issue
 [#62](https://github.com/erhanuenlue/tarifhub/issues/62) (variant 2 assessed through data feasibility, variant 1,
 the agent extension, the working direction since 2026-11-24, run live once and closed as exploratory
@@ -9,13 +9,13 @@ for its case set on 2026-11-29), was completed and closed on 2026-11-30; the
 earlier milestone [#60](https://github.com/erhanuenlue/tarifhub/issues/60) is closed. No milestone of this course
 is open; what remains is the delivery listed below.
 
-## Two courses, one repository
+## Inherited base and this project, one repository
 
-| | Earlier: CAS AI-Assisted Software Engineering | Current: CAS AI Engineering (DS-C-AI001, HS 2026/27) |
+| | Inherited base (commit `530f850`) | Current: CAS AI Engineering (DS-C-AI001, HS 2026/27) |
 |---|---|---|
 | Status | submitted 3 July 2026 | interim reports 1 to 3 written; Phase 4 variant 1 run live once and closed as exploratory for its case set (2026-11-29) |
 | Reference point | baseline commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` | squash commits on `main` after the baseline |
-| Requirement set | historical: `docs/criterion-map.md`, `tools/cas_check.py` | the course's Moodle pages (see Delivery requirements) |
+| Requirement set | historical: its evidence index and structure check, in the GitHub repository at `530f850` | the course's Moodle pages (see Delivery requirements) |
 
 **Inherited at the baseline** (present in `530f850`): AL import from one file (`bag_eal`), the
 EPL source (`bag_epl`, ADR-015),
@@ -119,6 +119,6 @@ Delivery state, checked on 2026-11-30 (planning, not yet decided):
 
 ## Regression check, not requirement set
 
-`python3 tools/cas_check.py --ci` measures the earlier course's structural floor against
-`tools/cas_baseline.json`. Keep it green as a regression check on `docs/` changes; it says
-nothing about this course's requirements.
+`python3 tools/cas_check.py --ci` measures the inherited base's structural floor against
+`tools/cas_baseline.json` (both in the GitHub repository). Keep it
+green as a regression check on `docs/` changes; it says nothing about this course's requirements.

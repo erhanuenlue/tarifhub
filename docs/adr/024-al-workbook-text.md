@@ -1,6 +1,6 @@
 # ADR-024: Compare selected uncarried AL columns as published text, read from the verified workbooks
 
-*Status: Accepted · Date: 2026-10-30 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-10-30 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The edition comparison ([ADR-023](023-al-edition-comparison.md)) classifies positions only by the fields the frozen record carries, and on the 2026 editions 161 positions differ only in German columns it does not carry, among them a new limitation (1474.1) and a cumulation cap lowered from 18 to 13 tax points a day (4707.1, 4707.2). Carrying these columns into the record moves every EAL `record_hash` and changes `HASHED_FIELDS` below the freeze line; storing them beside the records is a schema change and a new write path. A cell's text does not say whether its change is editorial or substantive: for 1762, `Oui` became `Ja` while the French and Italian cells and BAG's change date stayed the same.

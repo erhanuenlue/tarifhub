@@ -20,7 +20,7 @@ way to name and place these without weakening the freeze-line guarantee.
 
 Frame tarifhub as **one platform, four layers**, each with a product/brand name:
 
-- **L0 — Harmonization Engine** (`services/ingestion`): pre-freeze, AI-assisted pipeline →
+- **L0 — Harmonization Engine** (`services/ingestion`): pre-freeze harmonisation pipeline (model-proposed fields) →
   freeze + version + hash + lineage → canonical store.
 - **L1 — TarifCore API** (`services/serving`) + **TarifMCP** (`services/mcp`): deterministic
   read API over frozen records + semantic search; read-only MCP tools for AI agents.

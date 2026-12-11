@@ -1,6 +1,6 @@
 # ADR-013: TarifGuard console demo scope: master-detail, review form, explain panel
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 L3 must demonstrate that the platform is usable at a real surface without becoming a product build-out. The CAS capstone is due 6 July 2026, and graders review code and documentation only: nothing is deployed or executed by them. The constraint that makes this a decision: every console feature competes directly with documentation and review time on a fixed deadline.

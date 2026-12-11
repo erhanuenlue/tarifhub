@@ -1,7 +1,7 @@
 apiVersion: v2
 name: tarifhub
 description: >-
-  tarifhub — AI-assisted Swiss ambulatory tariff harmonization. Deploys the Python
+  tarifhub — Swiss ambulatory tariff harmonization with a deterministic freeze line. Deploys the Python
   ingestion service (pre-freeze) and the FastAPI serving service (deterministic,
   read-only), with an optional in-cluster PostgreSQL + pgvector.
 type: application

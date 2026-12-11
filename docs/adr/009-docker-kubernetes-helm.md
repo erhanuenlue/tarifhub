@@ -1,6 +1,6 @@
 # ADR-009: Docker images + Kubernetes via Helm, compose for local
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The sub-systems (ingestion, serving, MCP, intelligence, apps) must be independently deployable, the hosting target is Switzerland, and local development must be reproducible for a solo operator. Graders review code and documentation only: distribution is proven by Dockerfiles, compose, Helm and CI builds in the repo, not by a live cluster. The K8s proof runs on k3d and is captured into `docs/`.

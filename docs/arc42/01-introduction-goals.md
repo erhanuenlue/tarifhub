@@ -35,7 +35,7 @@ Across all of this, no AI computes or mutates a billing value at serve time. Thi
 | ID | Requirement | Realised by |
 |---|---|---|
 | FR-1 | Ingest & harmonise BAG sources (EAL XLSX, ePL FHIR R5) into the canonical TariffRecord | UC-01 |
-| FR-2 | AI-assisted gap-fill pre-freeze: fill-only, non-billing fields, single seam (ADR-005) | UC-01 |
+| FR-2 | Gap-fill by a model, pre-freeze: fill-only, non-billing fields, single seam (ADR-005) | UC-01 |
 | FR-3 | Deterministic validation + confidence scoring, < 0.85 routes to human review | UC-02 |
 | FR-4 | Freeze: immutable versioned records, SHA-256 record_hash, append-only audit_log | UC-03 |
 | FR-5 | Serve frozen records deterministically by system+code (REST, OpenAPI) | UC-04 |
@@ -86,4 +86,4 @@ The top quality goals are **determinism** (the same query returns the same tarif
 | PIS/HIS vendors (API consumers) | Stable, deterministic, versioned REST/OpenAPI access to tariff data | UC-04, UC-05, UC-06 |
 | Practice users | Fast, reliable tariff lookup in the console. AI assistance clearly labelled and never authoritative for values | UC-08, UC-09 |
 | AI agents (MCP clients) | Read-only, well-typed tool access to frozen tariff data | UC-07 |
-| Solo maintainer (Erhan Ünlü) | Few well-understood components, AI-assisted velocity, CAS hand-in on 6 July 2026 | UC-01 |
+| Solo maintainer (Erhan Ünlü) | Few well-understood components, fast delivery with coding agents, CAS hand-in on 6 July 2026 | UC-01 |

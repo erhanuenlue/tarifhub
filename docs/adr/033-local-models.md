@@ -1,6 +1,6 @@
 # ADR-033: Local models for the Change Analyst: Qwen3-4B-Instruct-2507, pinned rendering, a capped cloud reference
 
-*Status: Proposed · Date: 2026-12-02 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Proposed · Date: 2026-12-02 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Zwischenbericht 1 (Table 4) plans local Qwen3 models behind a LiteLLM gateway, with API models as the reference. [ADR-025](025-commentary-retrieval.md) chose no local generative model. The feasibility check of 1 and 2 December 2026 compared the locally available 4-bit Qwen3-4B-Instruct-2507 and Apertus-8B-Instruct-2509 on the same eight verified development sentences (P13) and tested the portability of the inference path (P12). It found that the rendering path changes the measured fields: Ollama's chat renderer and the template inside each GGUF gave different numbers, and Qwen's template writes an empty think block before a stored answer but not into the generation prompt, which broke the first adapter's JSON (P06).

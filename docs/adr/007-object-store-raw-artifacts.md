@@ -1,6 +1,6 @@
 # ADR-007: S3-compatible object store for raw source artifacts
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Lineage requires keeping the exact bytes ingested: a frozen record is only fully auditable if the source file it came from can be replayed. Raw artifacts (PDF/XLSX/XML/CSV dumps from 20+ sources) are cold, sometimes large, and immutable once fetched: a different access pattern from the hot relational data in ADR-006.

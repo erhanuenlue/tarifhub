@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tarifhub containers (C4 level 2)</title>
+  <!-- Source of c4-container.svg. Drawn with the diagram-design skill 2.6.170 (Architecture type, faithful detail,
+       fit size, system fonts) and exported locally with its export_svg.py. Facts: the container table in
+       docs/arc42/05-building-block-view.md, the compose files in deploy/, ADR-007 and ADR-030. Left out: TarifIQ
+       (L2) and the L3 stubs, which the text beside the figure covers, and the optional ai_map call of ingestion. -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f5f5f5; color: #2d3142; padding: 2rem; }
+    .frame { max-width: 1100px; margin: 0 auto; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', serif; font-size: 2rem; font-weight: 400; margin-bottom: 1rem; }
+    svg { width: 100%; min-width: 760px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>tarifhub containers</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 760 676" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="c4-container-title c4-container-desc">
+      <title id="c4-container-title">tarifhub containers (C4 level 2)</title>
+      <desc id="c4-container-desc">C4 container view of tarifhub: the ingestion service writes frozen records to PostgreSQL, the serving service reads them for vendors, the MCP server and the TarifGuard console, and the Change Analyst API built in this project serves the console page /change-analyst, works on the same database and calls a local or hosted LLM.</desc>
+      <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <!-- system boundary -->
+      <rect x="12" y="112" width="736" height="396" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.35)" stroke-width="1" stroke-dasharray="5,4"/>
+      <rect x="300" y="104" width="80" height="15" rx="2" fill="#f5f5f5"/>
+      <text x="340" y="115.5" fill="#5a6580" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TARIFHUB</text>
+      <!-- connectors -->
+      <line x1="106" y1="84" x2="106" y2="152" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <rect x="114" y="88" width="78" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="153" y="98.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">FILE OR API</text>
+      <line x1="286" y1="84" x2="286" y2="276" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <rect x="294" y="196" width="72" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="330" y="206.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">REST, FHIR</text>
+      <line x1="458" y1="84" x2="458" y2="152" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <rect x="466" y="88" width="27" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="479.5" y="98.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">MCP</text>
+      <line x1="654" y1="84" x2="654" y2="152" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <rect x="662" y="88" width="40" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="682" y="98.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">HTTPS</text>
+      <line x1="458" y1="228" x2="458" y2="276" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <rect x="466" y="244" width="34" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="483" y="254.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">REST</text>
+      <path d="M612,228 V304 Q612,312 604,312 H532" fill="none" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <rect x="556" y="290" width="34" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="573" y="300.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">REST</text>
+      <line x1="688" y1="228" x2="688" y2="392" stroke="#2e5aa8" stroke-width="1.3" marker-end="url(#arrow-link)"/>
+      <rect x="696" y="300" width="34" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="713" y="310.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">REST</text>
+      <line x1="372" y1="348" x2="372" y2="408" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <rect x="380" y="368" width="66" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="413" y="378.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">READS SQL</text>
+      <path d="M188,204 H192 Q200,204 200,212 V372 Q200,380 208,380 H276 Q284,380 284,388 V408" fill="none" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <rect x="116" y="320" width="72" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="152" y="330.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">WRITES SQL</text>
+      <line x1="60" y1="228" x2="60" y2="408" stroke="#4f5d75" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <rect x="68" y="256" width="66" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="101" y="266.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">RAW FILES</text>
+      <line x1="572" y1="444" x2="532" y2="444" stroke="#2e5aa8" stroke-width="1.3" marker-end="url(#arrow-link)"/>
+      <rect x="538" y="422" width="27" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="551.5" y="432.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">SQL</text>
+      <line x1="654" y1="488" x2="654" y2="548" stroke="#2e5aa8" stroke-width="1.3" marker-end="url(#arrow-link)"/>
+      <rect x="662" y="518" width="34" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="679" y="528.5" fill="#5a6580" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">HTTP</text>
+      <!-- outside the system -->
+      <rect x="24" y="24" width="164" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="24" y="24" width="164" height="60" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.40)" stroke-width="1.2"/>
+      <rect x="32" y="30" width="27" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="45.5" y="39.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">EXT</text>
+      <text x="106" y="60" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">BAG sources</text>
+      <text x="106" y="73" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Analysenliste, SL</text>
+      <rect x="212" y="24" width="148" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="212" y="24" width="148" height="60" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.40)" stroke-width="1.2"/>
+      <rect x="220" y="30" width="27" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="233.5" y="39.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">EXT</text>
+      <text x="286" y="60" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PIS/HIS vendor</text>
+      <text x="286" y="73" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">machine client</text>
+      <rect x="384" y="24" width="148" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="384" y="24" width="148" height="60" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.40)" stroke-width="1.2"/>
+      <rect x="392" y="30" width="27" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="405.5" y="39.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">EXT</text>
+      <text x="458" y="60" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AI agent</text>
+      <text x="458" y="73" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MCP client</text>
+      <rect x="572" y="24" width="164" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="572" y="24" width="164" height="60" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.40)" stroke-width="1.2"/>
+      <rect x="580" y="30" width="32" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="596" y="39.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">USER</text>
+      <text x="654" y="60" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Console user</text>
+      <text x="654" y="73" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">browser</text>
+      <rect x="572" y="548" width="164" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="572" y="548" width="164" height="60" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.40)" stroke-width="1.2"/>
+      <rect x="580" y="554" width="27" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="593.5" y="563.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">EXT</text>
+      <text x="654" y="584" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LLM runtime</text>
+      <text x="654" y="597" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Ollama or Claude API</text>
+      <!-- containers -->
+      <rect x="24" y="152" width="164" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="24" y="152" width="164" height="76" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="32" y="158" width="21" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="42.5" y="167.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">L0</text>
+      <text x="106" y="192" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ingestion service</text>
+      <text x="106" y="205" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Python 3.12 to 3.14</text>
+      <text x="106" y="217" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FastAPI, freezes records</text>
+      <rect x="384" y="152" width="148" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="384" y="152" width="148" height="76" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="392" y="158" width="21" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="402.5" y="167.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">L1</text>
+      <text x="458" y="192" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MCP server</text>
+      <text x="458" y="205" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Python, FastMCP</text>
+      <text x="458" y="217" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">read-only tools</text>
+      <rect x="572" y="152" width="164" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="572" y="152" width="164" height="76" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="580" y="158" width="21" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="590.5" y="167.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">L3</text>
+      <text x="654" y="192" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TarifGuard console</text>
+      <text x="654" y="205" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Next.js, React</text>
+      <text x="654" y="217" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+ /change-analyst page</text>
+      <rect x="212" y="276" width="320" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="212" y="276" width="320" height="72" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="220" y="282" width="21" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="230.5" y="291.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">L1</text>
+      <text x="372" y="312" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Serving service</text>
+      <text x="372" y="325" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Python 3.12 to 3.14, FastAPI</text>
+      <text x="372" y="337" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">frozen records, as_of, diff, search</text>
+      <rect x="24" y="408" width="164" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="24" y="408" width="164" height="72" rx="6" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="32" y="414" width="38" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="51" y="423.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">STORE</text>
+      <text x="106" y="444" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Object storage</text>
+      <text x="106" y="457" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MinIO or S3</text>
+      <text x="106" y="469" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">raw source files</text>
+      <rect x="212" y="408" width="320" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="212" y="408" width="320" height="72" rx="6" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="220" y="414" width="38" height="13" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="239" y="423.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">STORE</text>
+      <text x="372" y="444" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PostgreSQL 16 + pgvector</text>
+      <text x="372" y="457" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">frozen records, audit log, embeddings</text>
+      <text x="372" y="469" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">the only contract between L0 and L1</text>
+      <rect x="572" y="392" width="164" height="96" rx="6" fill="#f5f5f5"/>
+      <rect x="572" y="392" width="164" height="96" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <rect x="580" y="398" width="49" height="13" rx="2" fill="transparent" stroke="#2e5aa8" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="604.5" y="407.5" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ANALYST</text>
+      <text x="654" y="440" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Change Analyst API</text>
+      <text x="654" y="453" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Python 3.12 to 3.14</text>
+      <text x="654" y="465" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FastAPI, port 8090</text>
+      <text x="654" y="477" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">brief, import, agent</text>
+      <!-- legend -->
+      <line x1="12" y1="632" x2="748" y2="632" stroke="rgba(45,49,66,0.14)" stroke-width="0.8"/>
+      <rect x="12" y="645" width="18" height="13" rx="2" fill="#ffffff" stroke="#4f5d75" stroke-width="1.1"/>
+      <text x="37" y="655.5" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Inherited base</text>
+      <rect x="132" y="645" width="18" height="13" rx="2" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.1"/>
+      <text x="157" y="655.5" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Built in this project</text>
+      <rect x="280" y="645" width="18" height="13" rx="2" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="1.1"/>
+      <text x="305" y="655.5" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Store</text>
+      <rect x="352" y="645" width="18" height="13" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.40)" stroke-width="1.1"/>
+      <text x="377" y="655.5" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">External</text>
+      <rect x="442" y="645" width="18" height="13" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="1.1" stroke-dasharray="4,3"/>
+      <text x="467" y="655.5" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">System boundary</text>
+      <line x1="580" y1="651.5" x2="608" y2="651.5" stroke="#4f5d75" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <text x="616" y="655.5" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif">Designed (ADR-007)</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

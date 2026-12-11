@@ -1,6 +1,6 @@
 # ADR-016: Canonical Decimal scale contract (stored bytes == hashed bytes)
 
-*Status: Accepted · Date: 2026-06-12 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-12 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The freeze contract ([ADR-004](004-freeze-content-hash-lineage.md)) rests on one promise: what was hashed at freeze is exactly what is stored and served, on every engine, on every re-run. The canonical model accepts arbitrary-scale `Decimal` billing values, but `db/schema.sql` declares `tax_points NUMERIC(12,4)` and `price_chf NUMERIC(12,2)`. A value with more decimal places than the column holds is **silently rounded by Postgres on insert**, so the stored bytes no longer equal the hashed bytes. That is a silent freeze-contract breach: `verify()` would fail on a record nobody knowingly changed, and the SQLite mirror (which keeps the writer's exact text) would diverge from Postgres. The scale of the database column, not the model, is the real contract. The model must honour it before freeze.
