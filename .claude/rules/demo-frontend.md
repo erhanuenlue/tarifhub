@@ -5,7 +5,7 @@ paths:
 
 # TarifGuard Console rules (loaded only when touching apps/)
 
-- **ADR-013 scope guards are law:** master-detail + review form + explain panel — four components (list, detail, review form, explain), plus the read-only coding-check page that ADR-013 acknowledges. No auth, no patient data, no benchmarking. If any other concept appears, stop and flag it.
+- **ADR-013 scope guards are law:** master-detail + review form + explain panel, four components (list, detail, review form, explain), plus the read-only coding-check page that ADR-013 acknowledges and the Change Analyst page `/change-analyst` that ADR-013 adds via ADR-030 (2026-12-02). No auth, no patient data, no benchmarking. If any other concept appears, stop and flag it.
 - The review form is the only write path that changes a record, and it goes through the ingestion API's review endpoint: never the DB, never `freeze()` directly. The one other write action is the Change Analyst's import button (ADR-035, approved by Erhan on 2026-12-03): it starts the existing deterministic manifest import of an approved edition whose originals the manifest pins by SHA-256; it never edits a value.
 - **The original Convergence brand + its visual law are review-blocking** — tokens from `docs/brand/tokens.css`, reference `docs/brand/README.md`:
   - **Frozen/deterministic values: navy `#0C4A6E` + JetBrains Mono 600 tabular** (`.value-certified`), with version + truncated `record_hash` chips visible.

@@ -2,10 +2,9 @@
 paths:
   - "services/**/*.py"
   - "db/**"
-  - "tests/**/*.py"
 ---
 
-# Backend rules (loaded only when touching services/db/tests)
+# Backend rules (loaded only when touching services/ or db/)
 
 - Pydantic v2 models are the contract: parse, don't validate by hand; no raw dicts crossing module boundaries.
 - The pipeline is a pure function of sorted inputs — no wall-clock branching, no randomness without a seeded generator, no network in tests (SQLite mirror + stub embedder are the offline defaults).

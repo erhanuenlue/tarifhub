@@ -6,5 +6,9 @@ Claude Code only: reach for these project skills (`.claude/skills/`) by name.
 - `to-spec`, then `to-tickets`: larger work
 - `implement` or `tdd`: a clear change
 - `diagnosing-bugs`: a hard failure
-- `code-review`, then `pr`: before a PR
+- `code-review`: only when Erhan asks for it by name; a routine ticket ends with the evidence AGENTS.md asks for, then `pr`
 - `codex-reviewer` (agent): the one independent review that AGENTS.md (Review) allows
+
+## Compact Instructions
+
+When compacting, keep the frozen paths, the ticket's acceptance criteria, the branch and PR state, open findings and the files changed so far.

@@ -12,6 +12,6 @@ Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, call the Skill tool with "code-review" to review the work.
+Once done, produce the evidence that AGENTS.md (Definition of done) asks for. Call the Skill tool with "code-review" only if Erhan asked for it.
 
-Commit your work to the current branch.
+Commit to this ticket's own branch, cut from `main` (AGENTS.md, Workflow); never to `main`.
