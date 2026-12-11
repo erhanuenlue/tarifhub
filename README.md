@@ -101,13 +101,13 @@ tarifhub/
 │  ├─ tarifguard/             L3 console (Next.js)
 │  └─ kassenflow/, meldepilot/  stubs for later work, out of scope
 ├─ tools/
-│  ├─ commentary_rag/         NEW: the Change Analyst (retrieval, agent, change brief, API, evaluation)
+│  ├─ commentary_rag/         NEW: the Change Analyst (agent, brief, API, evaluation)
 │  └─ search_eval/, bench/    evaluation and latency of the semantic search
 ├─ notebooks/z6-change-analyst/  NEW: executed notebook on cost, tokens, latency and traces
 ├─ data/manifests/            NEW: path, SHA-256 and download URL of each BAG document
 ├─ db/                        schema.sql and forward-only migrations
-├─ deploy/                    Docker Compose (NEW: docker-compose.analyst.yml, analyst/) and the Helm chart
-├─ docs/                      arc42, decisions (adr/), evidence (evidence/), diagrams (diagrams/)
+├─ deploy/                    Helm chart, Compose (NEW: docker-compose.analyst.yml)
+├─ docs/                      arc42, adr/, evidence/, diagrams/, agents/
 └─ .github/workflows/         CI and the documentation site
 ```
 
@@ -213,7 +213,7 @@ Each step was planned and frozen before its run, has its own ledger and an evide
 |---|---|---|---|
 | Phase 2, retrieval | Recall@5 and MRR@5 of BM25, dense (e5) and hybrid, on 8 development cases | hybrid with edition filter: Recall@5 0.667 → 0.833, MRR@5 0.667 → 0.722 after one correction | [retrieval](docs/evidence/2026-11-14-commentary-retrieval.md), [generation](docs/evidence/2026-11-15-commentary-generation.md) |
 | Phase 3, agent | fixed top 5, fixed top 10 and the evidence agent on 6 frozen cases, rated blind | overall "yes": agent 5 of 5, top 10 4 of 5, top 5 3 of 5 (one run per cell, one rater) | [comparison](docs/evidence/2026-11-21-phase3-E-comparison.md), ADR-026 |
-| Phase 4, coverage | an explicit coverage decision of the agent, one live repetition over 19 cases | three conditions solve 18 of 19 each; the primary outcome is not shown, closed as exploratory | [offline](docs/evidence/2026-11-25-phase4-coverage-decision-offline.md), [books](docs/evidence/2026-11-26-phase4-repetition-books-offline.md), ADR-027, ADR-028 |
+| Phase 4, coverage | an explicit coverage decision of the agent, one live repetition over 19 cases | three conditions solve 18 of 19 each; the planned main result was not demonstrated, closed as exploratory | [offline](docs/evidence/2026-11-25-phase4-coverage-decision-offline.md), [books](docs/evidence/2026-11-26-phase4-repetition-books-offline.md), ADR-027, ADR-028 |
 | Z4 and Z5, judges | three answer variants on unseen material, scored by four judges against a human reference | built and tested offline; the report of the protected run is pending | [plan](tools/commentary_rag/z4/README.md), ADR-036 |
 | Z6, operation | cost, tokens, latency and traces of the Change Analyst | executed notebook with its data | [notebook](notebooks/z6-change-analyst/README.md) |
 
