@@ -80,13 +80,13 @@
     "using-agent-skills": "off",
     "incremental-implementation": "off",
     "context-engineering": "off",
-    "redesign-existing-projects": "off",
-    "industrial-brutalist-ui": "off",
-    "full-output-enforcement": "off",
-    "high-end-visual-design": "off",
-    "stitch-design-taste": "off",
-    "design-taste-frontend": "off",
-    "minimalist-ui": "off",
+    "redesign-skill": "off",
+    "brutalist-skill": "off",
+    "output-skill": "off",
+    "soft-skill": "off",
+    "stitch-skill": "off",
+    "taste-skill": "off",
+    "minimalist-skill": "off",
     "nothing-design": "off"
   },
   "enabledPlugins": {
@@ -105,6 +105,7 @@
     "ralph-loop@claude-code-plugins": false,
     "ralph-loop@claude-plugins-official": false,
     "supabase@claude-plugins-official": false,
+    "superpowers@claude-plugins-official": false,
     "ui-ux-pro-max@ui-ux-pro-max-skill": false,
     "vercel@claude-plugins-official": false
   }
