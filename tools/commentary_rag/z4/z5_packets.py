@@ -53,7 +53,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import generation
 import z4_questions as zq
 import z5_agreement as za
 
@@ -467,6 +466,10 @@ def _fields(where: str, given: Mapping, fields: Sequence[str]) -> list[str]:
 
 
 def _item_problems(aid: str, item: Mapping) -> list[str]:
+    # Imported here, not at the top: generation needs the model SDK, and intake and register
+    # run as plain Python where it is not installed.
+    import generation  # noqa: PLC0415
+
     where = f"{aid}: "
     problems = _fields(where, item, ITEM_FIELDS)
     if problems:

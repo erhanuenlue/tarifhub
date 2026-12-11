@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -292,6 +294,45 @@ def test_the_reading_copy_holds_the_reference_answers_only(run: dict) -> None:
     assert "- keine (die Unterlagen" in zp.markdown(
         {**sample, "items": unanswerable}, "0" * 64
     )
+
+
+def test_intake_and_register_run_as_plain_python_without_the_model_sdk(
+    run: dict, tmp_path: Path
+) -> None:
+    """The reference person's commands need no ``anthropic``: a stand-in package refuses its import."""
+
+    blocker = tmp_path / "no-sdk" / "anthropic"
+    blocker.mkdir(parents=True)
+    (blocker / "__init__.py").write_text(
+        "raise ModuleNotFoundError(\"No module named 'anthropic'\", name='anthropic')\n",
+        encoding="utf-8",
+    )
+    env = {**os.environ, "PYTHONPATH": str(blocker.parent)}
+
+    def python(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, "-B", *args],
+            env=env, capture_output=True, text=True, timeout=120, check=False,
+        )
+
+    assert python("-c", "import anthropic").returncode != 0  # the stand-in works
+    script = str(Path(zp.__file__))
+    helped = python(script, "--help")
+    assert helped.returncode == 0, helped.stderr
+    paths = _written(run, tmp_path)
+    _fill(paths["form"])
+    rating = tmp_path / "referenz-E1.json"
+    took = python(
+        script, "intake", str(paths["form"]), "--packet", str(paths["packet"]),
+        "--rater", "E1", "--out", str(rating), "--submitted-at", CREATED,
+    )
+    assert took.returncode == 0, took.stdout + took.stderr
+    assert json.loads(rating.read_text(encoding="utf-8"))["rater_id"] == "E1"
+    fixed = python(
+        script, "register", str(rating), "--packet", str(paths["packet"]),
+        "--register", str(tmp_path / "register-E1.jsonl"),
+    )
+    assert fixed.returncode == 0, fixed.stdout + fixed.stderr
 
 
 def test_intake_turns_the_filled_form_into_the_reference_file_and_refuses_gaps(
