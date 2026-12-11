@@ -1,9 +1,10 @@
 {
   "model": "claude-opus-5-5",
   "ultracode": false,
+  "effortLevel": "medium",
+  "disableClaudeAiConnectors": true,
   "enabledMcpjsonServers": [
-    "context7",
-    "eraser"
+    "context7"
   ],
   "permissions": {
     "allow": [
@@ -69,6 +70,7 @@
     ]
   },
   "enabledPlugins": {
+    "academic-research-skills@academic-research-skills": false,
     "agent-skills@addy-agent-skills": false,
     "claude-md-management@claude-plugins-official": false,
     "code-review@claude-plugins-official": false,
@@ -76,9 +78,14 @@
     "commit-commands@claude-plugins-official": false,
     "feature-dev@claude-code-plugins": false,
     "feature-dev@claude-plugins-official": false,
+    "figma@claude-plugins-official": false,
     "hookify@claude-plugins-official": false,
+    "impeccable@impeccable": false,
     "pr-review-toolkit@claude-plugins-official": false,
     "ralph-loop@claude-code-plugins": false,
-    "ralph-loop@claude-plugins-official": false
+    "ralph-loop@claude-plugins-official": false,
+    "supabase@claude-plugins-official": false,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": false,
+    "vercel@claude-plugins-official": false
   }
 }
