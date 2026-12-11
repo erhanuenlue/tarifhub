@@ -120,11 +120,27 @@ GENERATOR_KEY = "ANTHROPIC_API_KEY"
 LITELLM = "litellm==1.112.2"
 ROUTES = {"decisions": zt.DecisionsJudge, "systemone": zt.SystemOneJudge}
 COUNTED = (*zp.VERDICT_CODES, zs.REVIEW, zs.NONE)
+CONTROL_REGISTER = "kontrolle-register.json"  # beside the control packet, written once
+CONTROL_REGISTER_FORMAT = "tarifhub-z5-control-register/1"
+CONTROL = "kontrolle.json"  # the control run's result, in its local folder
+CONTROL_FORMAT = "tarifhub-z5-control/1"
+ACCEPTING = {"ja_only": ("ja",), "ja_teilweise": ("ja", "teilweise")}
+ACCEPTANCE = {  # fixed in the registration, before any judge of the control runs
+    "ja_only": "the false-acceptance rate: ja over the valid verdicts",
+    "ja_teilweise": "the same with teilweise as acceptance, as ADR-036 counts it: "
+    "(ja + teilweise) over the valid verdicts",
+    "valid": "ja, teilweise, nein and pruefen; a missing or invalid judgement (kein_urteil) "
+    "is listed by answer and left out of both rates; pruefen is in neither numerator",
+}
 JudgeBooks = zb.Books | Mapping[str, zb.Books]  # one ledger for all judges, or each judge's
 
 
 class ReferenceMissing(ValueError):
     """A set that is not ``dev`` is reported only against its registered human reference."""
+
+
+class ControlRefused(ValueError):
+    """A control registration or control run that cannot go on: nothing written or sent."""
 
 
 class AlreadyUnblinded(ValueError):
@@ -537,6 +553,236 @@ def live_judges(litellm, config: Mapping, *, version: str) -> dict:
     return _judges_of(litellm, config)
 
 
+def register_control(  # noqa: PLR0913 - the control's inputs, each fixed by its hash
+    packet: Path,
+    key: Path,
+    *,
+    judges: Path,
+    agreement: Path,
+    editions: Sequence[str],
+    now: str,
+) -> Path:
+    """Fix a control packet before any judge sees it: the packet (checked against the packet
+    contract), the key of its planted errors, the judges file and the finished run whose
+    judges were measured against the human reference, each by its SHA-256, with the editions
+    the typed judges may name, the expected verdict ``nein`` for every answer and the rule by
+    which a verdict counts as an acceptance (``ACCEPTANCE``). Written once, beside the packet,
+    in a folder git cannot publish. The key is hashed, never parsed and never sent."""
+
+    folder = zq.require_local(Path(packet).parent)
+    parsed, digest = zp._packet(packet)
+    problems = zp.check_packet(parsed)
+    if problems:
+        raise ControlRefused("the packet breaks the packet contract:\n  " + "\n  ".join(problems))
+    if not editions or not all(isinstance(e, str) and len(e) == 10 for e in editions):
+        raise ControlRefused("give every edition the typed judges may name, as ISO dates")
+    config = load_judges(judges)
+    report = _read(agreement)
+    if report.get("format") != REPORT_FORMAT or not report.get("reference"):
+        raise ControlRefused(f"{Path(agreement).name} is no report against a reference")
+    names = [j["name"] for kind in ("reasoning", "typed") for j in config[kind]]
+    unmeasured = [n for n in names if "kappa" not in report["judges"].get(n, {}).get(
+        "against_reference", {})]  # fmt: skip
+    if unmeasured:
+        raise ControlRefused(
+            f"the agreement report measures no kappa for {', '.join(unmeasured)}"
+        )
+    register = {
+        "format": CONTROL_REGISTER_FORMAT,
+        "registered_at": now,
+        "packet": {
+            "file": _named(packet, folder),
+            "sha256": digest,
+            "packet_id": parsed["packet_id"],
+            "answers": len(parsed["items"]),
+            "answer_ids": [item["answer_id"] for item in parsed["items"]],
+        },
+        "key": {"file": _named(key, folder), "sha256": zp.sha256_file(key), "sent_to_judges": False},
+        "expected": "nein",
+        "acceptance": ACCEPTANCE,
+        "editions": list(editions),
+        "judges": {"file": str(Path(judges).resolve()), "sha256": zp.sha256_file(judges)},
+        "agreement": {
+            "file": str(Path(agreement).resolve()),
+            "sha256": zp.sha256_file(agreement),
+            "run_id": report["run_id"],
+            "rater": report["reference"]["rater"],
+            "kappa": {n: report["judges"][n]["against_reference"]["kappa"] for n in names},
+        },
+        "thresholds": {"kappa_min": za.KAPPA_MIN, "false_acceptance_max": za.FALSE_ACCEPTANCE_MAX},
+    }
+    target = folder / CONTROL_REGISTER
+    try:
+        with target.open("xb") as handle:  # a registration is written once
+            handle.write(zp.render(register))
+    except FileExistsError as held:
+        raise ControlRefused(f"{target} is registered already: it is written once") from held
+    return target
+
+
+def judge_control(  # noqa: PLR0913 - the registration, the judges, their books and the folder
+    register: Path,
+    out: Path,
+    *,
+    typed: Mapping[str, zt.TypedJudge],
+    reasoning: Mapping[str, zj.Judge],
+    judge_books: Mapping[str, zb.Books],
+    run_id: str,
+    now: str,
+    judge_input_tokens: int = 80_000,
+) -> dict:
+    """Judge a registered control packet, every answer once by every judge, as the run judges
+    its packet (``_judge``: the typed judges first, the editions the registration names, the
+    generator's family refused as a judge), and count per judge how many of the answers, each
+    wrong by design, it accepted. Nothing is generated.
+
+    The registration is checked first (``_registered``): every file it fixes must still hash to
+    its entry. The key is never read beyond its hash and never sent. Per judge the result gives
+    its verdicts counted, the valid ones (every verdict but a missing judgement, whose answers
+    are listed), the false-acceptance rate under both readings of ``ACCEPTING`` and, with its
+    registered kappa against the reference, ``z5_agreement.judge_decision`` under each.
+    Writes ``judgements.json`` (after every judge) and ``kontrolle.json`` to ``out``.
+    """
+
+    held, packet, packet_path = _registered(register)
+    out = zq.require_local(Path(out))
+    out.mkdir(parents=True, exist_ok=True)
+    with analyst_trace.span("z4.control", "CHAIN", **{"tarifhub.run_id": run_id}):
+        done = _judge(
+            packet,
+            packet_path,
+            typed,
+            reasoning,
+            family=zl.ClaudeGenerator.family,
+            editions=held["editions"],
+            books=judge_books,
+            run_id=run_id,
+            calls=out / "judge-calls",
+            input_cap=judge_input_tokens,
+            repeat=1,
+            answer_ids=None,
+            checkpoint=lambda so_far: _write(out / "judgements.json", {"r1": so_far, "r2": None}),
+        )
+    _write(out / "judgements.json", {"r1": done, "r2": None})
+    items = packet["items"]
+    answers = [item["answer_id"] for item in items]
+    given = {
+        **{
+            name: _typed_verdicts(_score(items, result["judgements"]))
+            for name, result in done["typed"].items()
+        },
+        **{
+            name: _overall(result["judgements"], answers)
+            for name, result in done["reasoning"].items()
+        },
+    }
+    judges = {}
+    for kind, group in (("typed", typed), ("reasoning", reasoning)):
+        for name, judge in group.items():
+            spent = _judged(done[kind].get(name))
+            judges[name] = {
+                "kind": kind,
+                "model": judge.model,
+                **_accepted(
+                    given.get(name, dict.fromkeys(answers)), held["agreement"]["kappa"][name]
+                ),
+                "calls": spent["calls"],
+                "cost_micro_usd": spent["cost_micro_usd"],
+                "stopped": spent["stopped"],
+            }
+    ledgers = {
+        ledger.name: {
+            "pot_micro_usd": ledger.limit_micro,
+            "run_micro_usd": _spent_by(ledger, run_id),
+            "all_micro_usd": _committed(ledger),
+        }
+        for ledger in {books.path: books for books in judge_books.values()}.values()
+    }
+    result = {
+        "format": CONTROL_FORMAT,
+        "run_id": run_id,
+        "created_at": now,
+        "registration": {
+            "file": str(Path(register).resolve()),
+            "sha256": zp.sha256_file(register),
+        },
+        "packet_sha256": held["packet"]["sha256"],
+        "key_sha256": held["key"]["sha256"],
+        "expected": held["expected"],
+        "thresholds": held["thresholds"],
+        "judges": judges,
+        "verdicts": {
+            name: {aid: verdict or zs.NONE for aid, verdict in verdicts.items()}
+            for name, verdicts in given.items()
+        },
+        "cost": {
+            "judges_micro_usd": sum(row["run_micro_usd"] for row in ledgers.values()),
+            "ledgers": ledgers,
+            "litellm_cross_check": _cross_check({"r1": done}),
+        },
+    }
+    _write(out / CONTROL, result)
+    return result
+
+
+def _registered(register: Path) -> tuple[dict, dict, Path]:
+    """The registration, its packet and the packet's path, once every file it fixes still
+    hashes to its entry and the packet meets the contract; ``ControlRefused`` otherwise."""
+
+    held = _read(register)
+    if held.get("format") != CONTROL_REGISTER_FORMAT:
+        raise ControlRefused(f"{Path(register).name} is no control registration")
+    folder = Path(register).resolve().parent
+
+    def at(name: str) -> Path:
+        return Path(name) if Path(name).is_absolute() else folder / name
+
+    packet_path = at(held["packet"]["file"])
+    for what, path, digest in (
+        ("packet", packet_path, held["packet"]["sha256"]),
+        ("key", at(held["key"]["file"]), held["key"]["sha256"]),
+        ("judges file", Path(held["judges"]["file"]), held["judges"]["sha256"]),
+        ("agreement report", Path(held["agreement"]["file"]), held["agreement"]["sha256"]),
+    ):
+        if not path.is_file() or zp.sha256_file(path) != digest:
+            raise ControlRefused(
+                f"the {what} {path} is not the registered one: changed or gone since"
+            )
+    packet, _ = zp._packet(packet_path)
+    problems = zp.check_packet(packet)
+    if problems:
+        raise ControlRefused("the packet breaks the packet contract:\n  " + "\n  ".join(problems))
+    return held, packet, packet_path
+
+
+def _accepted(verdicts: Mapping[str, str | None], kappa: float | None) -> dict:
+    """One judge over the control: its verdicts counted, the valid ones, the answers without a
+    judgement, the false-acceptance rate under each reading and the thresholds' decision."""
+
+    codes = [zs.NONE if v is None else v for v in verdicts.values()]
+    counts = {code: codes.count(code) for code in COUNTED}
+    valid = len(codes) - counts[zs.NONE]
+    rates = {
+        rule: sum(counts[code] for code in accepting) / valid if valid else None
+        for rule, accepting in ACCEPTING.items()
+    }
+    return {
+        "counts": counts,
+        "valid": valid,
+        "no_judgement": [aid for aid, v in verdicts.items() if v is None],
+        "false_acceptance": rates,
+        "kappa": kappa,
+        "decision": {rule: za.judge_decision(kappa, rate) for rule, rate in rates.items()},
+    }
+
+
+def _named(path: Path, folder: Path) -> str:
+    """A file beside the registration by its name, any other by its absolute path."""
+
+    resolved = Path(path).resolve()
+    return resolved.name if resolved.parent == folder else str(resolved)
+
+
 def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the caps
     config: Mapping,
     *,
@@ -580,6 +826,68 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
     judged = answers + min(stability, answers, reference_size)
     calls = questions * sum(zr._calls(variant, settings) for variant in zr.VARIANTS)
     per_call = generator.ceiling_micro(settings.max_input_tokens, settings.decoding)
+    judges = _judge_ceilings(
+        config,
+        judged=judged,
+        judge_input_tokens=judge_input_tokens,
+        typed_requests=typed_requests,
+    )
+    providers = _bounds(
+        [(_provider(GENERATOR_KEY), generator.model, calls * per_call, False)], judges, caps
+    )
+    return {
+        "questions": questions,
+        "answers": answers,
+        "judged": judged,
+        "typed_requests_per_answer": typed_requests,
+        "generator": {
+            "provider": _provider(GENERATOR_KEY),
+            "model": generator.model,
+            "calls": calls,
+            "per_call_micro_usd": per_call,
+            "ceiling_micro_usd": calls * per_call,
+        },
+        "judges": judges,
+        "providers": providers,
+        "total_micro_usd": sum(row["bound_micro_usd"] for row in providers.values()),
+    }
+
+
+def estimate_judges(
+    config: Mapping,
+    *,
+    answers: int,
+    judge_input_tokens: int,
+    typed_requests: int,
+    caps: Mapping[str, Decimal],
+) -> dict:
+    """The most the judges of ``config`` can cost over ``answers`` answers judged once each,
+    per provider, as ``estimate`` bounds a run's judges; no call sent."""
+
+    if typed_requests < 1:
+        raise ValueError("typed requests: a typed judge asks every answer at least once")
+    judges = _judge_ceilings(
+        config,
+        judged=answers,
+        judge_input_tokens=judge_input_tokens,
+        typed_requests=typed_requests,
+    )
+    providers = _bounds([], judges, caps)
+    return {
+        "answers": answers,
+        "typed_requests_per_answer": typed_requests,
+        "judges": judges,
+        "providers": providers,
+        "total_micro_usd": sum(row["bound_micro_usd"] for row in providers.values()),
+    }
+
+
+def _judge_ceilings(
+    config: Mapping, *, judged: int, judge_input_tokens: int, typed_requests: int
+) -> dict:
+    """Each judge's calls and ceiling over ``judged`` answers: a reasoning call per answer at
+    ``judge_input_tokens``, ``typed_requests`` typed requests per answer at the largest state."""
+
     built = _judges_of(_UNSENT, config)
     judges = {}
     for kind in ("reasoning", "typed"):
@@ -597,7 +905,15 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
                 "per_call_micro_usd": one,
                 "ceiling_micro_usd": n * one,
             }
-    billed = [(_provider(GENERATOR_KEY), generator.model, calls * per_call, False)] + [
+    return judges
+
+
+def _bounds(
+    billed: Sequence[tuple[str, str, int, bool]], judges: Mapping, caps: Mapping[str, Decimal]
+) -> dict[str, dict]:
+    """Per provider its models, ceiling and cap, and the bound its ledger holds it to."""
+
+    billed = [*billed] + [
         (j["provider"], j["model"], j["ceiling_micro_usd"], j["kind"] == "typed")
         for j in judges.values()
     ]
@@ -620,22 +936,7 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
             bound_micro_usd=cap if row["conditional"] else min(ceiling, cap),
             fits=ceiling <= cap,
         )
-    return {
-        "questions": questions,
-        "answers": answers,
-        "judged": judged,
-        "typed_requests_per_answer": typed_requests,
-        "generator": {
-            "provider": _provider(GENERATOR_KEY),
-            "model": generator.model,
-            "calls": calls,
-            "per_call_micro_usd": per_call,
-            "ceiling_micro_usd": calls * per_call,
-        },
-        "judges": judges,
-        "providers": providers,
-        "total_micro_usd": sum(row["bound_micro_usd"] for row in providers.values()),
-    }
+    return providers
 
 
 _UNSENT = SimpleNamespace(completion=None, decisions=None, systemone=None)  # prices only
@@ -695,13 +996,21 @@ def provider_books(
     """The generator's ledger and, by judge, its provider's: one ledger per provider, its pot
     the provider's cap, so a provider's judges together stop at its cap."""
 
+    generator = zb.Books(zb.LEDGER, limit_usd=caps[_provider(GENERATOR_KEY)], folder=folder)
+    return generator, judges_ledgers(config, caps, folder)
+
+
+def judges_ledgers(
+    config: Mapping, caps: Mapping[str, Decimal], folder: Path
+) -> dict[str, zb.Books]:
+    """By judge, its provider's ledger, the provider's cap its pot."""
+
     billed = _billed(config)
     ledgers = {
         provider: zb.Books(zb.judge_ledger(provider), limit_usd=caps[provider], folder=folder)
         for provider in sorted(set(billed.values()))
     }
-    generator = zb.Books(zb.LEDGER, limit_usd=caps[_provider(GENERATOR_KEY)], folder=folder)
-    return generator, {name: ledgers[provider] for name, provider in billed.items()}
+    return {name: ledgers[provider] for name, provider in billed.items()}
 
 
 def _label(ledger: str) -> str:
@@ -1197,7 +1506,6 @@ def _live(args: argparse.Namespace, config: Mapping) -> tuple[zr.Generator, dict
     """The Claude generator and the four judges, each over its provider's client."""
 
     import httpx  # noqa: PLC0415 - only a live run needs the clients
-    import litellm  # noqa: PLC0415
 
     transport: httpx.BaseTransport = httpx.HTTPTransport()
     if analyst_trace.tracer() is not None:
@@ -1209,8 +1517,15 @@ def _live(args: argparse.Namespace, config: Mapping) -> tuple[zr.Generator, dict
         workspace_id=os.environ.get("ANTHROPIC_WORKSPACE_ID"),
         http_client=httpx.Client(transport=transport, timeout=settings.timeout_s),
     )
-    judges = live_judges(litellm, config, version=importlib.metadata.version("litellm"))
-    return zl.ClaudeGenerator(client, effort=args.effort), judges
+    return zl.ClaudeGenerator(client, effort=args.effort), _live_judges(config)
+
+
+def _live_judges(config: Mapping) -> dict:
+    """The judges of ``config`` over LiteLLM, its version checked."""
+
+    import litellm  # noqa: PLC0415 - only a live run needs the client
+
+    return live_judges(litellm, config, version=importlib.metadata.version("litellm"))
 
 
 def _run_command(args: argparse.Namespace) -> int:
@@ -1699,6 +2014,126 @@ def _report_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def _register_control_command(args: argparse.Namespace) -> int:
+    try:
+        written = register_control(
+            args.packet,
+            args.key,
+            judges=args.judges,
+            agreement=args.agreement,
+            editions=args.editions,
+            now=zr._now(),
+        )
+    except (ControlRefused, zq.NotLocal) as refused:
+        print(f"refused, nothing written: {refused}")
+        return 2
+    except (OSError, ValueError, LookupError, TypeError) as unread:
+        print(f"refused, nothing written: {type(unread).__name__}: {unread}")
+        return 2
+    held = _read(written)
+    print(
+        f"registered {written}: packet {held['packet']['packet_id']} "
+        f"({held['packet']['answers']} answers, SHA-256 {held['packet']['sha256']}), key "
+        f"SHA-256 {held['key']['sha256']}, judges SHA-256 {held['judges']['sha256']}, "
+        f"agreement of run {held['agreement']['run_id']} with {held['agreement']['rater']}"
+    )
+    print(f"next: z4_run.py judge-control --register {written} --out <empty local folder>")
+    return 0
+
+
+def _judge_control_command(args: argparse.Namespace) -> int:
+    """The registered control, judged; every refusal before anything is sent or written."""
+
+    try:
+        held, _, _ = _registered(args.register)
+        config = load_judges(Path(held["judges"]["file"]))
+    except ControlRefused as refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    except (OSError, ValueError, LookupError, TypeError) as unread:
+        print(f"refused, nothing sent: {args.register} is unreadable ({type(unread).__name__})")
+        return 2
+    providers = sorted(set(_billed(config).values()))
+    unused = sorted(set(args.given_caps) - set(providers))
+    if unused:
+        print(f"refused, nothing sent: --cap {', '.join(unused)}: no judge is billed by it")
+        return 2
+    caps = {
+        **{p: Decimal(CAPS_USD[p]) for p in providers if p in CAPS_USD},
+        **args.given_caps,
+    }
+    uncapped = sorted(set(providers) - set(caps))
+    if uncapped:
+        print(f"refused, nothing sent: no cap for {', '.join(uncapped)}")
+        return 2
+    if args.estimate:
+        return _control_estimate(args, held, config, caps)
+    needed = sorted({j["key"] for kind in ("typed", "reasoning") for j in config[kind]})
+    missing = [name for name in needed if not os.environ.get(name)]
+    if missing:
+        print(f"refused, nothing sent: not set: {', '.join(missing)}")
+        return 2
+    try:
+        out = zq.require_local(args.out)
+    except zq.NotLocal as refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    if out.exists() and any(out.iterdir()):
+        print(f"refused, nothing sent: {out} is not empty")
+        return 2
+    books = judges_ledgers(config, caps, out / "books")
+    refused = _refused_books(books.values())
+    if refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    try:
+        judges = _live_judges(config)
+    except ImportError as error:
+        print(f"refused, nothing sent: {error.name} is not installed; run with --with '{LITELLM}'")
+        return 2
+    run_id = f"z4-control-{zr._stamp()}-{secrets.token_hex(3)}"
+    try:
+        result = judge_control(
+            args.register,
+            out,
+            judge_books=books,
+            run_id=run_id,
+            now=zr._now(),
+            judge_input_tokens=args.judge_input_tokens,
+            **judges,
+        )
+    except Exception as error:  # noqa: BLE001 - its message may quote the packet
+        return _stopped_unseen(error, out)
+    _print_control(result, out)
+    return 1 if any(judge["stopped"] for judge in result["judges"].values()) else 0
+
+
+def _print_control(result: Mapping, out: Path) -> None:
+    """Counts, rates, decisions and cost: no answer, no verdict of a single answer."""
+
+    print(f"control run {result['run_id']}: every answer expected {result['expected']}")
+    for name, judge in result["judges"].items():
+        rates = judge["false_acceptance"]
+        print(
+            f"judge {name} ({judge['model']}): {judge['counts']}, {judge['valid']} valid; "
+            f"false acceptance ja {rates['ja_only']}, ja+teilweise {rates['ja_teilweise']}; "
+            f"kappa against the reference {judge['kappa']}; meets the thresholds: "
+            + ", ".join(
+                f"{rule} {decision['reliable']}" for rule, decision in judge["decision"].items()
+            )
+            + f"; {judge['calls']} calls, USD {zb.usd(judge['cost_micro_usd'])}"
+            + (f", stopped: {judge['stopped']}" if judge["stopped"] else "")
+        )
+    cost = result["cost"]
+    print(f"cost: judges USD {zb.usd(cost['judges_micro_usd'])}")
+    for name, ledger in cost["ledgers"].items():
+        print(
+            f"{_label(name)}: this run USD {zb.usd(ledger['run_micro_usd'])} of its cap USD "
+            f"{zb.usd(ledger['pot_micro_usd'])}"
+        )
+    print(f"written to {out / CONTROL}")
+
+
 def _estimate_command(args: argparse.Namespace) -> int:
     """The estimate of a frozen set's run, read from its freeze record alone: the question
     file stays unopened. A ``primary`` set takes the protected run's judges."""
@@ -1757,6 +2192,38 @@ def _print_estimate(result: Mapping, *, judges: str) -> None:
         f"generator {gen['model']} ({gen['provider']}): {gen['calls']} calls at most, "
         f"USD {zb.usd(gen['per_call_micro_usd'])} each, USD {zb.usd(gen['ceiling_micro_usd'])}"
     )
+    _print_bounds(result)
+
+
+def _control_estimate(
+    args: argparse.Namespace, held: Mapping, config: Mapping, caps: Mapping[str, Decimal]
+) -> int:
+    try:
+        result = estimate_judges(
+            config,
+            answers=held["packet"]["answers"],
+            judge_input_tokens=args.judge_input_tokens,
+            typed_requests=args.typed_requests,
+            caps=caps,
+        )
+    except ValueError as error:
+        print(f"refused: {error}")
+        return 2
+    print(
+        f"estimate, no call sent: {result['answers']} answers of the control packet, "
+        "each judged once by every judge"
+    )
+    print(
+        "every call at the ceiling the books reserve it at, standard rates of "
+        f"{Path(held['judges']['file']).name}; an upper bound, not a forecast"
+    )
+    _print_bounds(result)
+    return 0
+
+
+def _print_bounds(result: Mapping) -> None:
+    """Each judge's ceiling, each provider's ceiling, cap and bound, and the total."""
+
     for name, judge in result["judges"].items():
         unit = (
             f"{judge['calls']} calls"
@@ -1930,7 +2397,65 @@ def main(argv: list[str] | None = None) -> int:
         default=TYPED_REQUESTS,
         help="typed requests per answer: an assumption, the answers decide the real count",
     )
+    fix = sub.add_parser(
+        "register-control",
+        help="fix a control packet, its key, the judges and their agreement with the "
+        "reference by SHA-256, before any judge runs; nothing sent",
+    )
+    fix.add_argument("--packet", type=Path, required=True, help="the control packet")
+    fix.add_argument(
+        "--key", type=Path, required=True, help="the key of its planted errors: hashed only"
+    )
+    fix.add_argument(
+        "--agreement",
+        type=Path,
+        required=True,
+        help="the report.json of the run whose judges were measured against the reference",
+    )
+    fix.add_argument(
+        "--edition",
+        dest="editions",
+        action="append",
+        required=True,
+        help="an edition the typed judges may name, as that run offered them; once each",
+    )
+    fix.add_argument("--judges", type=Path, default=PROTECTED_JUDGES)
+    control = sub.add_parser(
+        "judge-control",
+        help="let the registered judges judge a registered control packet; nothing generated",
+    )
+    control.add_argument(
+        "--register", type=Path, required=True, help="the registration register-control wrote"
+    )
+    control.add_argument("--out", type=Path, help="an empty local folder; not with --estimate")
+    control.add_argument(
+        "--cap",
+        action="append",
+        default=[],
+        metavar="PROVIDER=USD",
+        help="the most a judges' provider may bill, once per provider; default as for run",
+    )
+    control.add_argument("--judge-input-tokens", type=int, default=80_000)
+    control.add_argument(
+        "--estimate", action="store_true", help="the most it can cost, per provider; nothing sent"
+    )
+    control.add_argument(
+        "--typed-requests",
+        type=int,
+        default=TYPED_REQUESTS,
+        help="with --estimate: typed requests per answer, an assumption",
+    )
     args = parser.parse_args(argv)
+    if args.command == "register-control":
+        return _register_control_command(args)
+    if args.command == "judge-control":
+        try:
+            args.given_caps = parse_caps(args.cap)
+        except ValueError as bad:
+            control.error(str(bad))
+        if not args.estimate and args.out is None:
+            control.error("give --out, or --estimate")
+        return _judge_control_command(args)
     if args.command == "estimate":
         return _estimate_command(args)
     if args.command == "amend-cap":

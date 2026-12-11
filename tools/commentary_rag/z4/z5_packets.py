@@ -53,6 +53,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import generation
 import z4_questions as zq
 import z5_agreement as za
 
@@ -407,6 +408,103 @@ def markdown(packet: Mapping, digest: str) -> str:
             "",
         ]
     return "\n".join(lines)
+
+
+PACKET_FIELDS = ("format", "packet_id", "created_at", "set_id", "tier", "questions_sha256",
+                 "rubric", "reference", "items")  # fmt: skip
+ITEM_FIELDS = ("answer_id", "question", "editions", "required_statements",
+               "allowed_open_points", "answer", "cited_sources")  # fmt: skip
+SOURCE_FIELDS = ("passage_key", "edition", "page", "section", "text")
+
+
+def check_packet(packet: Mapping) -> list[str]:
+    """The packet's problems against the contract ``build_packet`` writes it by, or none.
+
+    The fields exactly (no variant, model or other field beside them), the rubric, unique
+    answer IDs, a reference sample of the packet's answers, every answer in the generator's
+    answer schema and its cited sources exactly the passages its claims cite. A problem names
+    fields and answer IDs only, never a text of the packet: it may be test material.
+    """
+
+    if not isinstance(packet, Mapping):
+        return ["the packet is not an object"]
+    problems = _fields("", packet, PACKET_FIELDS)
+    if problems:
+        return problems
+    if packet["format"] != PACKET_FORMAT:
+        problems.append(f"format is not {PACKET_FORMAT}")
+    if packet["rubric"] != {
+        "statements": list(STATEMENT_CODES),
+        SUPPORT: list(VERDICT_CODES),
+        OVERALL: list(VERDICT_CODES),
+    }:
+        problems.append("rubric is not the packet rubric")
+    if not isinstance(packet["items"], list) or not packet["items"]:
+        return [*problems, "items is not a list of answers"]
+    seen: list[str] = []
+    for n, item in enumerate(packet["items"], start=1):
+        if not isinstance(item, Mapping) or not isinstance(item.get("answer_id"), str):
+            problems.append(f"item {n} has no answer_id")
+            continue
+        aid = item["answer_id"]
+        if aid in seen:
+            problems.append(f"answer {aid} twice")
+        seen.append(aid)
+        problems += _item_problems(aid, item)
+    reference = packet["reference"]
+    if not isinstance(reference, list) or len(set(reference)) != len(reference):
+        problems.append("reference is not a list of distinct answer IDs")
+    else:
+        problems += [f"reference {aid} is no answer of the packet" for aid in reference
+                     if aid not in seen]  # fmt: skip
+    return problems
+
+
+def _fields(where: str, given: Mapping, fields: Sequence[str]) -> list[str]:
+    return [f"{where}missing {k}" for k in fields if k not in given] + [
+        f"{where}unexpected {k}" for k in sorted(set(given) - set(fields))
+    ]
+
+
+def _item_problems(aid: str, item: Mapping) -> list[str]:
+    where = f"{aid}: "
+    problems = _fields(where, item, ITEM_FIELDS)
+    if problems:
+        return problems
+    if not isinstance(item["question"], str) or not item["question"].strip():
+        problems.append(f"{where}question is not a text")
+    if not isinstance(item["editions"], list) or not all(
+        isinstance(e, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", e) for e in item["editions"]
+    ):
+        problems.append(f"{where}editions are not ISO dates")
+    statements = item["required_statements"]
+    if not isinstance(statements, list):
+        problems.append(f"{where}required_statements is not a list")
+    else:
+        problems += [
+            f"{where}required statement {n} does not have exactly id and text"
+            for n, s in enumerate(statements, start=1)
+            if not isinstance(s, Mapping) or set(s) != {"id", "text"}
+            or not all(isinstance(v, str) for v in s.values())
+        ]
+    if not isinstance(item["allowed_open_points"], list) or not all(
+        isinstance(p, str) for p in item["allowed_open_points"]
+    ):
+        problems.append(f"{where}allowed_open_points is not a list of texts")
+    answer = generation._schema_problems(item["answer"])  # names fields, never model text
+    if answer:
+        return [*problems, *(f"{where}answer: {p}" for p in answer)]
+    sources = item["cited_sources"]
+    if not isinstance(sources, list) or not all(
+        isinstance(s, Mapping) and set(s) == set(SOURCE_FIELDS) for s in sources
+    ):
+        return [*problems, f"{where}cited_sources do not each have exactly "
+                + ", ".join(SOURCE_FIELDS)]  # fmt: skip
+    cited = {c for claim in item["answer"]["claims"] for c in claim["citations"]}
+    keys = [s["passage_key"] for s in sources]
+    if len(set(keys)) != len(keys) or set(keys) != cited:
+        problems.append(f"{where}cited_sources are not the passages its claims cite")
+    return problems
 
 
 def intake(form: Path, packet_path: Path, *, rater_id: str, submitted_at: str) -> dict:

@@ -26,10 +26,10 @@ real commentaries exists.
 | `z4_dryrun.py` | The dry run: the runner end to end on a synthetic world with a scripted generator and extractor. |
 | `z4_live.py` | The live adapters of the runner: `ClaudeGenerator` (Claude Opus 5.5 over the Messages API) and `PassageExtractor` (variant C, the Z3 extractor per passage). `extractor` builds it by the name of its Z3 arm: `regex` (free), `prompted` or `lora` (a local MLX model). |
 | `z4_devset.py` | The synthetic development set: an invented commentary in three editions and four questions on it. No real tariff content. |
-| `z4_run.py` | The run command: answer, pack, judge (`run`), then score and compare (`report`). `run --protected` is the test itself. |
+| `z4_run.py` | The run command: answer, pack, judge (`run`), then score and compare (`report`). `run --protected` is the test itself. `register-control` and `judge-control` judge a control packet of planted errors without generating (section below). |
 | `z4_evaluation.py` | The evaluation snapshot of the protected run: `build` makes the evaluation index, `evaluation_snapshot` reads its evaluation revision as the runner's `Snapshot`. |
 | `z4_scoring.py` | The Z4 scores (statement fulfilment, citation recall and precision, temporal error, abstention) and the overall verdict, computed in code from a typed judge's judgements. |
-| `z5_packets.py` | Blind packets with their reference sample, the rating form and file, registration by hash, each judge against the reference, the judges against each other and unblinding; `intake` and `register` on the command line. |
+| `z5_packets.py` | Blind packets with their reference sample, the packet contract (`check_packet`), the rating form and file, registration by hash, each judge against the reference, the judges against each other and unblinding; `intake` and `register` on the command line. |
 | `z5_agreement.py` | Cohen's kappa, raw agreement, false acceptance, AUROC and the thresholds a judge is reported against. |
 | `z5_judge.py` | The reasoning judges' interface, prompt and schema, the booked runner and the calibration record and check. |
 | `z5_reasoning.py` | The reasoning judges through LiteLLM (`openai/gpt-6.2-sol`, `gemini/gemini-4-neon`): one rubric verdict with a written rationale per answer. |
@@ -627,6 +627,43 @@ The protocol is `CALIBRATION.md`; the decision and its limits are ADR-036.
    `unblind` then counts the verdicts per variant through the key.
 
 Every measure is checked on toy data against a hand calculation (`test_z5_agreement.py`).
+
+### A control packet of planted errors
+
+A control packet holds answers that are wrong by design, in the packet format, so the judges'
+false acceptance can be measured where the reference sample rejected nothing. Two commands judge
+it without generating an answer:
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai python tools/commentary_rag/z4/z4_run.py register-control --packet <paket.json> \
+  --key <key file> --agreement <a reported run's report.json> --edition <ISO date> [--edition ...]
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py \
+  judge-control --register <kontrolle-register.json> --out <empty local folder> [--cap <provider>=<USD>]
+```
+
+- **`register-control`** checks the packet against the packet contract (`z5_packets.check_packet`:
+  the fields exactly, the rubric, unique answer IDs, every answer in the generator's answer
+  schema, its cited sources exactly the passages its claims cite; a problem names fields and
+  answer IDs only) and writes `kontrolle-register.json` beside it, once: the SHA-256 of the
+  packet, of the key, of the judges file (`judges-protected.json` by default) and of the
+  agreement report, each judge's kappa against the reference from that report, the editions
+  the typed judges may name, the expected verdict `nein` for every answer, and the acceptance
+  rule. The key is hashed, never parsed, and no judge receives it.
+- **`judge-control`** refuses, before anything is sent, a registered file that no longer hashes
+  to its entry, a packet that breaks the contract, a missing API key, a cap for a provider no
+  judge is billed by and a folder that holds something. It then judges every answer once with
+  every judge, as `run` judges its packet (typed judges first, each provider's ledger in
+  `<out>/books` capped, no judge of the generator's family), and writes `judgements.json` and
+  `kontrolle.json`. Per judge: its verdicts counted, the valid ones (all but a missing
+  judgement, whose answers are listed), the false-acceptance rate `ja / valid` and, as ADR-036
+  counts `teilweise`, `(ja + teilweise) / valid` (`pruefen` is in neither numerator), and
+  `z5_agreement.judge_decision` from the registered kappa and each rate. `--estimate` prints
+  each provider's bound for the registered answers and sends nothing.
+- **Limits.** A control run has no resume: a judge its cap stops is reported (exit 1) and a new
+  run judges the packet again in a new folder. The rates measure the detection of the planted
+  errors, not the judges' error rate on ordinary answers.
 
 ## Open decisions (Erhan)
 
