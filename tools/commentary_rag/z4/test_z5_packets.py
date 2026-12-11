@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -166,20 +169,60 @@ def test_the_order_follows_the_secret_seed(run: dict) -> None:
     assert order != sorted(order)
 
 
-def test_the_reference_sample_is_six_to_ten_answers_fixed_by_the_seed() -> None:
-    answers = [f"X{n:02d}" for n in range(1, 21)]
+def _primary_shape() -> dict[str, tuple[str, str]]:
+    """60 answer IDs in the shape of the primary set: 5 families, 4 questions each, every
+    question answered under A, B and C (an invented layout, no real question)."""
 
-    picked = zp.select_reference(answers, 8, "seed-a")
+    answers, n = {}, 0
+    for f in range(1, 6):
+        for q in range(1, 5):
+            for _ in range(3):
+                n += 1
+                answers[f"X{n:02d}"] = (f"F{f}", f"F{f}-q{q}")
+    return answers
 
-    assert len(picked) == 8 and picked == sorted(set(picked))
-    assert set(picked) <= set(answers)
-    assert picked == zp.select_reference(answers, 8, "seed-a")
-    assert picked != zp.select_reference(answers, 8, "seed-b")
-    for size in (5, 11):
-        with pytest.raises(ValueError, match="6 to 10"):
+
+def test_the_reference_sample_is_one_answer_per_question_fixed_by_the_seed() -> None:
+    answers = _primary_shape()
+
+    picked = zp.select_reference(answers, zp.REFERENCE_DEFAULT, "seed-a")
+
+    assert zp.REFERENCE_DEFAULT == 20
+    assert len(picked) == 20 and picked == sorted(set(picked))
+    assert Counter(answers[aid][1] for aid in picked) == dict.fromkeys(
+        {question for _, question in answers.values()}, 1
+    )  # each of the 20 questions once
+    assert Counter(answers[aid][0] for aid in picked) == dict.fromkeys(
+        ("F1", "F2", "F3", "F4", "F5"), 4
+    )
+    assert picked == zp.select_reference(answers, 20, "seed-a")
+    assert picked != zp.select_reference(answers, 20, "seed-b")  # which variant: the seed
+
+
+def test_a_smaller_sample_takes_every_family_in_turn_and_a_larger_one_a_second_answer() -> None:
+    answers = _primary_shape()
+
+    seven = zp.select_reference(answers, 7, "seed-a")
+    twenty_five = zp.select_reference(answers, 25, "seed-a")
+
+    families = Counter(answers[aid][0] for aid in seven)
+    assert sorted(families.values()) == [1, 1, 1, 2, 2]  # all five before any twice
+    assert len({answers[aid][1] for aid in seven}) == 7
+    per_question = Counter(answers[aid][1] for aid in twenty_five)
+    assert sorted(per_question.values()) == [1] * 15 + [2] * 5  # every question before a second
+    assert sorted(Counter(answers[aid][0] for aid in twenty_five).values()) == [5] * 5
+
+
+def test_the_reference_sample_is_six_to_sixty_answers_and_no_more_than_were_given() -> None:
+    answers = _primary_shape()
+
+    assert len(zp.select_reference(answers, 60, "seed-a")) == 60
+    for size in (5, 61):
+        with pytest.raises(ValueError, match="6 to 60"):
             zp.select_reference(answers, size, "seed-a")
+    few = dict(list(answers.items())[:7])
     with pytest.raises(ValueError, match="only 7"):
-        zp.select_reference(answers[:7], 8, "seed-a")
+        zp.select_reference(few, 8, "seed-a")
 
 
 def test_the_form_asks_one_overall_verdict_for_each_reference_answer(
@@ -251,6 +294,45 @@ def test_the_reading_copy_holds_the_reference_answers_only(run: dict) -> None:
     assert "- keine (die Unterlagen" in zp.markdown(
         {**sample, "items": unanswerable}, "0" * 64
     )
+
+
+def test_intake_and_register_run_as_plain_python_without_the_model_sdk(
+    run: dict, tmp_path: Path
+) -> None:
+    """The reference person's commands need no ``anthropic``: a stand-in package refuses its import."""
+
+    blocker = tmp_path / "no-sdk" / "anthropic"
+    blocker.mkdir(parents=True)
+    (blocker / "__init__.py").write_text(
+        "raise ModuleNotFoundError(\"No module named 'anthropic'\", name='anthropic')\n",
+        encoding="utf-8",
+    )
+    env = {**os.environ, "PYTHONPATH": str(blocker.parent)}
+
+    def python(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, "-B", *args],
+            env=env, capture_output=True, text=True, timeout=120, check=False,
+        )
+
+    assert python("-c", "import anthropic").returncode != 0  # the stand-in works
+    script = str(Path(zp.__file__))
+    helped = python(script, "--help")
+    assert helped.returncode == 0, helped.stderr
+    paths = _written(run, tmp_path)
+    _fill(paths["form"])
+    rating = tmp_path / "referenz-E1.json"
+    took = python(
+        script, "intake", str(paths["form"]), "--packet", str(paths["packet"]),
+        "--rater", "E1", "--out", str(rating), "--submitted-at", CREATED,
+    )
+    assert took.returncode == 0, took.stdout + took.stderr
+    assert json.loads(rating.read_text(encoding="utf-8"))["rater_id"] == "E1"
+    fixed = python(
+        script, "register", str(rating), "--packet", str(paths["packet"]),
+        "--register", str(tmp_path / "register-E1.jsonl"),
+    )
+    assert fixed.returncode == 0, fixed.stdout + fixed.stderr
 
 
 def test_intake_turns_the_filled_form_into_the_reference_file_and_refuses_gaps(

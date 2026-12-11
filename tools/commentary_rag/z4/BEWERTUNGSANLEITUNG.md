@@ -7,10 +7,10 @@ technisches Wissen. Lesen Sie sie einmal ganz, bevor Sie beginnen.
 
 TarifHub beantwortet Fragen zu Änderungen der Analysenliste (AL). Die Antworten stützen sich auf
 die Kommentare des BAG. Wir vergleichen drei Varianten des Systems. Alle Antworten werden von
-Modellen bewertet (den «Judges»). Sie bewerten eine kleine Stichprobe von 6 bis 10 Antworten
-selbst. Ihre Urteile sind die Referenz: An ihnen messen wir, wie gut die Judges urteilen. Sie
-bewerten, ohne zu wissen, welche Variante eine Antwort geschrieben hat und wie die Judges
-geurteilt haben.
+Modellen bewertet (den «Judges»). Sie bewerten eine kleine Stichprobe von 20 Antworten selbst,
+eine pro Frage. Ihre Urteile sind die Referenz: An ihnen messen wir, wie gut die Judges
+urteilen. Sie bewerten, ohne zu wissen, welche Variante eine Antwort geschrieben hat und wie
+die Judges geurteilt haben.
 
 ## Was Sie erhalten
 
@@ -23,7 +23,7 @@ Judges.
 
 ## Zeitbedarf
 
-Rund 5 Minuten pro Antwort, also 30 bis 50 Minuten für die ganze Stichprobe. Sie können Pausen
+Rund 5 Minuten pro Antwort, also rund 100 Minuten für die ganze Stichprobe. Sie können Pausen
 machen; speichern Sie das Formular zwischendurch.
 
 ## So gehen Sie bei jeder Antwort vor
@@ -100,7 +100,7 @@ nachträglich angepasst.
 Die Positionen 9999.01 und 9999.02 und die Ausgaben 2031 sind erfunden. Die Dateien liegen in
 `beispiel/`: `paket.json` (das Beispielpaket), `bewertung-E1.csv` (das ausgefüllte Formular)
 und `bewertung-E1.json` (die daraus erzeugte Referenzdatei). Das Beispiel hat nur zwei
-Antworten; eine echte Stichprobe hat 6 bis 10.
+Antworten; eine echte Stichprobe hat 20, eine pro Frage.
 
 ### Antwort X01
 

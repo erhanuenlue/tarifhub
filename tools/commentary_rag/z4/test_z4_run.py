@@ -199,8 +199,11 @@ def _judges() -> dict:
 
 
 def _prepare(out: Path, tier: str) -> tuple[Path, Path, dev.World]:
-    """The synthetic set frozen in ``out``; under another tier, written here by hand."""
+    """The synthetic set frozen in ``out``; under another tier, written here by hand. A run
+    that is resumed finds it frozen there already."""
 
+    if (out / "questions.freeze.json").exists():
+        return out / "questions.json", out / "questions.freeze.json", dev.world()
     if tier == "dev":
         return run.prepare_devset(out, now=NOW)
     world = dev.world()
@@ -237,7 +240,10 @@ def _run(  # noqa: PLR0913
         ),
         extractor=zl.PassageExtractor(zl.regex_backend, model="regex"),
         books=zb.Books(zb.LEDGER, limit_usd=Decimal(pot), folder=folder),
-        judge_books=zb.Books(zb.JUDGE_LEDGER, limit_usd=Decimal(judge_pot), folder=folder),
+        judge_books=options.pop(
+            "judge_books",
+            zb.Books(zb.JUDGE_LEDGER, limit_usd=Decimal(judge_pot), folder=folder),
+        ),
         out=out,
         seed="dev-seed",
         now=NOW,
@@ -282,7 +288,7 @@ def test_every_cell_is_answered_packed_and_judged_by_all_four_judges(done) -> No
     assert summary["packet"]["questions"] == ["D1", "D2", "D3", "D4"]
     assert summary["packet"]["complete"] == ["D1", "D2", "D3", "D4"]
     assert summary["packet"]["left_out"] == []
-    assert len(summary["packet"]["reference"]) == 8
+    assert len(summary["packet"]["reference"]) == 12  # fewer than 20 answers: all of them
     judges = summary["judges"]
     assert {name: j["kind"] for name, j in judges.items()} == {
         "luna": "typed",
@@ -313,7 +319,10 @@ def test_the_cost_of_the_run_is_the_sum_of_both_ledgers(done) -> None:
     stability = 2 * repeated * 100 + 2 * 2 * 3_000
     assert cost["judges_micro_usd"] == 2 * 5_400 + 2 * 36_000 + stability
     assert cost["total_micro_usd"] == cost["generator_micro_usd"] + cost["judges_micro_usd"]
-    assert cost["pots_micro_usd"] == {"generator": 1_000_000, "judges": 1_000_000}
+    assert {name: ledger["pot_micro_usd"] for name, ledger in cost["ledgers"].items()} == {
+        zb.LEDGER: 1_000_000,
+        zb.JUDGE_LEDGER: 1_000_000,
+    }
     settled = [
         sum(
             e["cost_micro_usd"]
@@ -342,6 +351,7 @@ def test_the_first_stage_shows_no_verdict_and_no_variant(done) -> None:
         "kind",
         "family",
         "model",
+        "ledger",
         "calls",
         "no_judgement",
         "cost_micro_usd",
@@ -733,7 +743,9 @@ def test_a_run_folder_another_checkout_could_publish_is_not_reported(
 
 def test_a_family_the_run_never_reached_keeps_its_row(tmp_path: Path) -> None:
     out = tmp_path / "run"
-    summary = _run(out, pot="0.12")  # the generator's pot stops the matrix at D3: D4 is never asked
+    stopped = _run(out, pot="0.12")  # the generator's pot stops the matrix at D3: D4 never asked
+    assert stopped["matrix"]["stopped"] == "admission_budget" and stopped["packet"] is None
+    summary = _run(out, pot="0.12", resume=True, as_is=True)  # packs what the matrix answered
     assert summary["matrix"]["stopped"] == "admission_budget"
     assert summary["packet"]["questions"] == ["D1", "D2"]
 
@@ -870,9 +882,10 @@ def test_a_run_reports_what_it_spent_itself_not_what_the_ledgers_hold(tmp_path: 
     assert second["cost"]["total_micro_usd"] == 0
     assert first["cost"]["generator_micro_usd"] == 12 * 6_000
     assert first["cost"]["judges_micro_usd"] == 2 * 5_400 + 2 * 36_000
-    assert second["cost"]["ledgers_micro_usd"] == {
-        "generator": 12 * 6_000,
-        "judges": 2 * 5_400 + 2 * 36_000,
+    held = {name: ledger["all_micro_usd"] for name, ledger in second["cost"]["ledgers"].items()}
+    assert held == {
+        zb.LEDGER: 12 * 6_000,
+        zb.JUDGE_LEDGER: 2 * 5_400 + 2 * 36_000,
     }
 
 
@@ -886,10 +899,58 @@ def test_a_judge_pot_that_runs_out_stops_the_judges_and_is_reported(tmp_path: Pa
     assert summary["judges"]["luna"]["stopped"] is None
     assert summary["judges"]["sol"]["calls"] == 3
     assert summary["judges"]["sol"]["stopped"] == "admission_budget"
-    assert summary["judges"]["neon"]["calls"] == 0
+    # sol's stop stops the pass: neon is not reached and is left for a resume
+    assert summary["judges"]["neon"] == {**summary["judges"]["neon"], "calls": 0,
+                                         "stopped": "not_run"}  # fmt: skip
     assert summary["cost"]["judges_micro_usd"] == 10_800 + 9_000
     report = run.report(out)
-    assert report["variants"]["A"]["verdicts"]["neon"]["kein_urteil"] == 4
+    assert "neon" not in report["variants"]["A"]["verdicts"]
+
+
+def _provider_books(folder: Path, **caps: str) -> dict[str, zb.Books]:
+    """One ledger per provider, each with its cap, by the judge that books into it."""
+
+    ledgers = {
+        provider: zb.Books(zb.judge_ledger(provider), limit_usd=Decimal(cap), folder=folder)
+        for provider, cap in caps.items()
+    }
+    return {"luna": ledgers["openai"], "sol": ledgers["openai"], "neon": ledgers["gemini"],
+            "jev": ledgers["typesafe"]}  # fmt: skip
+
+
+def test_a_provider_s_cap_stops_its_typed_judge_whatever_it_would_send(tmp_path: Path) -> None:
+    out = tmp_path / "run"
+    books = _provider_books(out / "books", openai="1", gemini="1", typesafe="0.001")
+
+    summary = _run(out, judge_books=books)
+
+    # a typed request is admitted at its ceiling of 200 and costs 100: after nine requests
+    # (900) the tenth no longer fits typesafe's cap of 1,000, though jev would send 54; its
+    # stop stops the pass, so the reasoning judges are not reached
+    judges = summary["judges"]
+    assert judges["jev"]["calls"] == 9 and judges["jev"]["stopped"] == "admission_budget"
+    assert [judges[n]["calls"] for n in ("luna", "sol", "neon")] == [54, 0, 0]
+    assert [judges[n]["stopped"] for n in ("luna", "sol", "neon")] == [None, "not_run", "not_run"]
+    assert {n: j["ledger"] for n, j in judges.items()} == {
+        "luna": "z5-judge-ledger-openai.jsonl",
+        "jev": "z5-judge-ledger-typesafe.jsonl",
+        "sol": "z5-judge-ledger-openai.jsonl",
+        "neon": "z5-judge-ledger-gemini.jsonl",
+    }
+    assert summary["cost"]["ledgers"] == {
+        "z4-ledger.jsonl": {"pot_micro_usd": 1_000_000, "run_micro_usd": 12 * 6_000,
+                            "all_micro_usd": 12 * 6_000},
+        "z5-judge-ledger-openai.jsonl": {"pot_micro_usd": 1_000_000, "run_micro_usd": 54 * 100,
+                                         "all_micro_usd": 54 * 100},
+        "z5-judge-ledger-gemini.jsonl": {"pot_micro_usd": 1_000_000, "run_micro_usd": 0,
+                                         "all_micro_usd": 0},
+        "z5-judge-ledger-typesafe.jsonl": {"pot_micro_usd": 1_000, "run_micro_usd": 900,
+                                           "all_micro_usd": 900},
+    }  # fmt: skip
+    assert summary["cost"]["judges_micro_usd"] == 54 * 100 + 900
+    for name, settled in (("openai", 5_400), ("gemini", 0), ("typesafe", 900)):
+        events = zb.read(out / "books" / zb.judge_ledger(name))
+        assert sum(e["cost_micro_usd"] for e in events if e["event"] == "settle") == settled
 
 
 def test_the_whole_run_is_one_trace_named_by_its_run_id(tmp_path: Path, monkeypatch) -> None:
@@ -965,10 +1026,6 @@ def test_the_command_names_the_missing_keys_and_sends_nothing(
             "--devset",
             "--out",
             str(tmp_path / "run"),
-            "--pot-usd",
-            "1.15",
-            "--judge-pot-usd",
-            "0.80",
             "--effort",
             "medium",
         ]
@@ -990,10 +1047,14 @@ def _command(out: Path, *more: str) -> list[str]:
         "--devset",
         "--out",
         str(out),
-        "--pot-usd",
-        "0.50",
-        "--judge-pot-usd",
-        "0.80",
+        "--cap",
+        "anthropic=0.50",
+        "--cap",
+        "openai=0.80",
+        "--cap",
+        "gemini=0.80",
+        "--cap",
+        "typesafe=0.80",
         "--effort",
         "medium",
         "--max-input-tokens",
@@ -1031,7 +1092,11 @@ def test_the_command_runs_the_synthetic_set_and_then_reports_it(
     assert summary["packet"]["answers"] == 12
     assert len(summary["stability"]["answers"]) == 2
     assert summary["cost"]["generator_micro_usd"] == 12 * 6_000
-    assert summary["cost"]["pots_micro_usd"] == {"generator": 500_000, "judges": 800_000}
+    pots = {name: ledger["pot_micro_usd"] for name, ledger in summary["cost"]["ledgers"].items()}
+    assert pots == {
+        zb.LEDGER: 500_000,
+        **{zb.judge_ledger(p): 800_000 for p in ("openai", "gemini", "typesafe")},
+    }
     assert (out / "books" / zb.LEDGER).is_file()  # the run's own books, not the repository's
     assert "12 cells" in first and "judge neon (stub/neon): 12 calls" in first
     assert "variant" not in first
@@ -1048,8 +1113,9 @@ def test_the_command_fails_when_a_judge_was_stopped(tmp_path: Path, monkeypatch,
     _stand_ins(monkeypatch)
     nothing, half = tmp_path / "nothing", tmp_path / "half"
 
-    # a pot below one typed call: every answer is packed and no judge scores one
-    assert run.main(_command(nothing, "--judge-pot-usd", "0.0001")) == 1
+    # caps below one typed call: every answer is packed and no judge scores one
+    low = [w for p in ("openai", "gemini", "typesafe") for w in ("--cap", f"{p}=0.0001")]
+    assert run.main(_command(nothing, *low)) == 1
 
     summary = json.loads((nothing / "summary.json").read_text(encoding="utf-8"))
     assert summary["matrix"]["outcomes"] == {"answer": 12}
@@ -1057,15 +1123,353 @@ def test_the_command_fails_when_a_judge_was_stopped(tmp_path: Path, monkeypatch,
     assert all(judge["stopped"] for judge in summary["judges"].values())
     assert "stopped" in capsys.readouterr().out
 
-    # the first pass costs 82,800 and its last call is admitted at 79,800 + 22,000; the second
-    # pass then has no room for a reasoning call
-    more = ("--judge-pot-usd", "0.102", "--judge-input-tokens", "1000", "--stability", "2")
+    # openai's first pass costs 41,400 (luna 54 x 100, sol 12 x 3,000), its last call admitted
+    # at 38,400 + 22,000; in the second pass luna's few requests fit and sol's call does not
+    more = ("--cap", "openai=0.0614", "--judge-input-tokens", "1000", "--stability", "2")
     assert run.main(_command(half, *more)) == 1
 
     summary = json.loads((half / "summary.json").read_text(encoding="utf-8"))
     assert not any(judge["stopped"] for judge in summary["judges"].values())
     assert summary["stability"]["judges"]["sol"]["stopped"] == "admission_budget"
     assert "second pass" in capsys.readouterr().out
+
+
+def test_the_command_books_each_provider_against_its_cap(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+
+    code = run.main(_command(out, "--cap", "typesafe=0.001"))
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert code == 1  # a judge was stopped
+    assert summary["judges"]["jev"]["calls"] == 9  # 9 x 100, the tenth admitted at 200 is over
+    assert summary["judges"]["jev"]["stopped"] == "admission_budget"
+    assert [summary["judges"][n]["stopped"] for n in ("luna", "sol", "neon")] == [
+        None, "not_run", "not_run"
+    ]  # fmt: skip
+    pots = {name: ledger["pot_micro_usd"] for name, ledger in summary["cost"]["ledgers"].items()}
+    assert pots == {
+        zb.LEDGER: 500_000,
+        zb.judge_ledger("openai"): 800_000,
+        zb.judge_ledger("gemini"): 800_000,
+        zb.judge_ledger("typesafe"): 1_000,
+    }
+    printed = capsys.readouterr().out
+    assert "typesafe: this run USD 0.0009, in all USD 0.0009 of its cap USD 0.001" in printed
+
+
+def test_the_caps_default_to_erhan_s_decision() -> None:
+    assert run.CAPS_USD == {"anthropic": "80", "openai": "120", "gemini": "45", "typesafe": "4.5"}
+
+
+def test_a_cap_the_run_cannot_use_refuses_it_before_anything_is_sent(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+
+    # a provider no model of the run is billed by: likely a misspelt one
+    assert run.main(_command(out, "--cap", "google=5")) == 2
+    assert "google" in capsys.readouterr().out
+    # a judge billed by the generator's provider would spend its cap from a second ledger
+    billed = json.loads(run.JUDGES.read_text(encoding="utf-8"))
+    billed["reasoning"][0]["key"] = "ANTHROPIC_API_KEY"
+    judges = tmp_path / "judges.json"
+    judges.write_text(json.dumps(billed), encoding="utf-8")
+    assert run.main(_command(out, "--judges", str(judges))) == 2
+    assert "anthropic" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        run.main(_command(out, "--cap", "openai"))
+    assert generator.sent == 0 and not out.exists()
+
+
+def test_a_ledger_that_holds_another_cap_refuses_the_run_before_anything_is_sent(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    books = tmp_path / "books"
+    books.mkdir()
+    pin = {"event": "pin", "ledger": zb.judge_ledger("openai"), "limit_micro_usd": 700_000,
+           "at": NOW}  # fmt: skip
+    (books / zb.judge_ledger("openai")).write_text(json.dumps(pin) + "\n", encoding="utf-8")
+
+    code = run.main(_command(tmp_path / "run", "--books", str(books)))
+
+    printed = capsys.readouterr().out
+    assert code == 2 and "refused, nothing sent" in printed
+    assert "openai" in printed and "USD 0.7" in printed and "USD 0.8" in printed
+    assert generator.sent == 0
+    assert sorted(p.name for p in books.iterdir()) == [zb.judge_ledger("openai")]
+
+def _settled(out: Path, books: Path | None = None) -> dict[str, list[str]]:
+    """Every ledger's settled call IDs, sorted, the run's ID and its packet's digest left out
+    (a typed judge's calls carry the one, a reasoning judge's the other, and both differ from
+    run to run): what each provider was billed for."""
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    run_id, packet = summary["run_id"], summary["packet"]["sha256"][:16]
+    return {
+        ledger.name: sorted(
+            e["call_id"].replace(run_id, "<run>").replace(packet, "<packet>")
+            for e in zb.read(ledger)
+            if e["event"] == "settle"
+        )
+        for ledger in sorted((books or out / "books").glob("*.jsonl"))
+    }
+
+
+def _amend(out: Path, provider: str, usd: str) -> int:
+    return run.main(["amend-cap", "--out", str(out), "--provider", provider, "--usd", usd,
+                     "--decided-by", "Erhan", "--reason", "the test raises it"])  # fmt: skip
+
+
+def test_a_generator_cap_stop_packs_nothing_and_a_resume_finishes_the_run(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    whole = tmp_path / "whole"
+    assert run.main(_command(whole)) == 0
+    sent_by_the_whole_run = generator.sent
+    generator = _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+
+    code = run.main(_command(out, "--cap", "anthropic=0.12"))
+
+    stopped = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert code == 1
+    assert stopped["matrix"]["stopped"] == "admission_budget" and stopped["packet"] is None
+    assert stopped["judges"] == {} and not (out / "paket").exists()
+    assert f"run --resume --out {out}" in capsys.readouterr().out
+    assert _amend(out, "anthropic", "0.50") == 0
+    ledger = zb.read(out / "books" / zb.LEDGER)
+    assert [(e["limit_micro_usd"], e["decided_by"]) for e in ledger if e["event"] == "amend"] == [
+        (500_000, "Erhan")
+    ]
+
+    assert run.main(["run", "--resume", "--out", str(out)]) == 0
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert summary["run_id"] == stopped["run_id"]
+    assert summary["matrix"] == {"cells": 12, "outcomes": {"answer": 12}, "stopped": None}
+    assert summary["packet"]["answers"] == 12
+    assert len(zp.read_jsonl(out / "matrix" / "records.jsonl")) == 12
+    # nothing booked was sent twice: both passes together sent and settled what one run does
+    assert generator.sent == sent_by_the_whole_run
+    assert _settled(out) == _settled(whole)
+    assert run.main(["report", "--out", str(out)]) == 0
+
+
+def test_a_judge_s_cap_stop_is_finished_by_a_resume_that_sends_nothing_twice(
+    tmp_path: Path, monkeypatch
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    whole = tmp_path / "whole"
+    assert run.main(_command(whole)) == 0
+    whole_summary = json.loads((whole / "summary.json").read_text(encoding="utf-8"))
+    generator = _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+    assert run.main(_command(out, "--cap", "typesafe=0.001")) == 1
+    sent = generator.sent
+    assert _amend(out, "typesafe", "0.80") == 0
+
+    assert run.main(["run", "--resume", "--out", str(out)]) == 0
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert generator.sent == sent  # the matrix was packed: it is not run again
+    assert summary["packet"]["answers"] == whole_summary["packet"]["answers"]
+    judges = summary["judges"]
+    assert {n: (j["calls"], j["stopped"]) for n, j in judges.items()} == {
+        n: (j["calls"], None) for n, j in whole_summary["judges"].items()
+    }
+    assert _settled(out) == _settled(whole)
+    judged = json.loads((out / "judgements.json").read_text(encoding="utf-8"))
+    rows = judged["r1"]["typed"]["jev"]["judgements"]
+    assert not any(row["reason"] == "already_booked" for row in rows)
+
+
+def test_a_resume_as_it_is_packs_and_judges_what_the_stopped_matrix_answered(
+    tmp_path: Path, monkeypatch
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+    assert run.main(_command(out, "--cap", "anthropic=0.12")) == 1
+    sent = generator.sent
+
+    code = run.main(["run", "--resume", "--as-is", "--out", str(out)])
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert code == 1  # the run is still short of its matrix
+    assert generator.sent == sent
+    assert summary["matrix"]["stopped"] == "admission_budget"
+    assert summary["packet"]["questions"] == ["D1", "D2"]
+    assert all(not judge["stopped"] for judge in summary["judges"].values())
+
+
+def test_a_resume_takes_its_options_from_the_run_and_refuses_new_ones(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+    assert run.main(_command(out, "--cap", "anthropic=0.12")) == 1
+    sent = generator.sent
+    capsys.readouterr()
+
+    for more in (["--devset"], ["--effort", "high"], ["--stability", "3"]):
+        with pytest.raises(SystemExit) as refused:
+            run.main(["run", "--resume", "--out", str(out), *more])
+        assert refused.value.code == 2
+    # without amend-cap the ledger holds the cap the run expects: the matrix stops again
+    assert run.main(["run", "--resume", "--out", str(out)]) == 1
+    assert run.main(["run", "--resume", "--out", str(tmp_path / "nichts")]) == 2
+    assert "run-state.json" in capsys.readouterr().out
+    assert generator.sent == sent
+
+
+def test_amend_cap_refuses_a_cap_below_what_the_ledger_holds_or_without_a_reason(
+    tmp_path: Path, monkeypatch
+) -> None:
+    _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+    assert run.main(_command(out, "--cap", "anthropic=0.12")) == 1
+    before = (out / "books" / zb.LEDGER).read_bytes()
+
+    assert _amend(out, "anthropic", "0.01") == 2  # below what it has committed
+    assert _amend(out, "mistral", "5") == 2  # no ledger of this run
+    with pytest.raises(SystemExit):
+        run.main(["amend-cap", "--out", str(out), "--provider", "anthropic", "--usd", "1"])
+    assert (out / "books" / zb.LEDGER).read_bytes() == before
+
+class BreaksOff(ReasoningStub):
+    """A reasoning judge whose run is interrupted at its fourth call (Ctrl-C, not a cap stop;
+    an error of a judge call is no judgement and stops nothing)."""
+
+    def judge(self, system: str, content: str, schema: dict, *, timeout_s: float):
+        """The stand-in's judgement, until the fourth call."""
+        if self.sent == 3:
+            raise KeyboardInterrupt
+        return super().judge(system, content, schema, timeout_s=timeout_s)
+
+
+def test_a_run_that_breaks_off_while_judging_keeps_every_finished_judge_s_judgements(
+    tmp_path: Path, monkeypatch
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+    first = _judges()
+    first["reasoning"]["neon"] = BreaksOff("stub/neon", "google", rejects="9109.00")
+    monkeypatch.setattr(run, "_live", lambda args, config: (generator, first))
+    with pytest.raises(KeyboardInterrupt):
+        run.main(_command(out))
+    kept = json.loads((out / "judgements.json").read_text(encoding="utf-8"))["r1"]
+    assert sorted(kept["typed"]) == ["jev", "luna"] and sorted(kept["reasoning"]) == ["sol"]
+
+    again = _judges()
+    monkeypatch.setattr(run, "_live", lambda args, config: (generator, again))
+    run.main(["run", "--resume", "--out", str(out)])
+
+    # the finished judges are not asked again; the judge that broke off goes on, and its four
+    # calls booked before the break (three answered, one open) are not sent a second time
+    sent = {name: judge.requests for name, judge in again["typed"].items()} | {
+        name: judge.sent for name, judge in again["reasoning"].items()
+    }
+    assert sent == {"luna": 0, "jev": 0, "sol": 0, "neon": 12 - 4}
+    judged = json.loads((out / "judgements.json").read_text(encoding="utf-8"))["r1"]
+    assert judged["typed"]["luna"] == kept["typed"]["luna"]
+    assert judged["reasoning"]["neon"]["record"]["not_run"] == 4
+
+def test_a_resume_from_another_folder_keeps_the_run_s_own_books(
+    tmp_path: Path, monkeypatch
+) -> None:
+    generator = _stand_ins(monkeypatch)
+    whole = tmp_path / "whole"
+    assert run.main(_command(whole)) == 0
+    sent_by_the_whole_run = generator.sent
+    generator = _stand_ins(monkeypatch)
+    first, other = tmp_path / "first", tmp_path / "other"
+    first.mkdir()
+    other.mkdir()
+    monkeypatch.chdir(first)
+    assert run.main(_command(Path("run"), "--books", "books", "--cap", "anthropic=0.12")) == 1
+    out = first / "run"
+
+    monkeypatch.chdir(other)  # the books were named relative to the first folder
+    assert _amend(out, "anthropic", "0.50") == 0
+    assert run.main(["run", "--resume", "--out", str(out)]) == 0
+
+    assert generator.sent == sent_by_the_whole_run
+    assert not (other / "books").exists()
+    assert _settled(out, first / "books") == _settled(whole)
+
+
+def test_a_judge_s_cap_stop_stops_the_judging_and_a_resume_as_it_is_judges_on(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+
+    assert run.main(_command(out, "--cap", "typesafe=0.001")) == 1
+
+    stopped = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    judges = stopped["judges"]
+    assert {n: j["stopped"] for n, j in judges.items()} == {
+        "luna": None, "jev": "admission_budget", "sol": "not_run", "neon": "not_run"
+    }  # fmt: skip
+    assert judges["sol"]["calls"] == judges["neon"]["calls"] == 0
+    assert stopped["cost"]["ledgers"]["z5-judge-ledger-gemini.jsonl"]["run_micro_usd"] == 0
+    assert f"run --resume --as-is --out {out}" in capsys.readouterr().out
+
+    # under the caps as they are: the judges whose caps allow it judge, jev stays stopped
+    code = run.main(["run", "--resume", "--as-is", "--out", str(out)])
+
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert code == 1
+    assert {n: j["stopped"] for n, j in summary["judges"].items()} == {
+        "luna": None, "jev": "admission_budget", "sol": None, "neon": None
+    }  # fmt: skip
+    assert summary["judges"]["jev"]["calls"] == judges["jev"]["calls"]
+    assert [summary["judges"][n]["calls"] for n in ("sol", "neon")] == [12, 12]
+
+
+def test_a_resume_that_breaks_off_in_its_first_pass_keeps_the_second_pass_judgements(
+    tmp_path: Path, monkeypatch
+) -> None:
+    _stand_ins(monkeypatch)
+    out = tmp_path / "run"
+    # the first pass fits typesafe's cap; jev's second pass does not
+    assert run.main(_command(out, "--stability", "2", "--cap", "typesafe=0.0057")) == 1
+    kept = json.loads((out / "judgements.json").read_text(encoding="utf-8"))["r2"]
+    assert kept["typed"]["jev"]["record"]["stopped"] == "admission_budget"
+
+    def breaks_off(*args, **kwargs):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(run.zj, "run_judge", breaks_off)  # after the typed judges' checkpoints
+    with pytest.raises(KeyboardInterrupt):
+        run.main(["run", "--resume", "--out", str(out)])
+
+    assert json.loads((out / "judgements.json").read_text(encoding="utf-8"))["r2"] == kept
+
+
+def test_the_estimate_repeats_as_many_answers_as_the_run_s_reference_sample_holds(
+    tmp_path: Path, capsys
+) -> None:
+    # 20 questions, 60 answers: the reference holds 20 by default and up to 60 when asked
+    assert _bounded(questions=20, stability=60)["judged"] == 60 + 20
+    assert _bounded(questions=20, stability=60, reference_size=60)["judged"] == 60 + 60
+    with pytest.raises(ValueError, match="reference"):
+        _bounded(reference_size=5)
+    record = _record(tmp_path / "fragen.freeze.json", "primary", questions=20, families=5)
+    command = ["estimate", "--freeze-record", str(record), "--stability", "60"]
+    assert run.main(command) == 0
+    assert "judge carbon gemini/gemini-4-carbon (gemini, reasoning): 80 calls" in (
+        capsys.readouterr().out
+    )
+    assert run.main([*command, "--reference-size", "60"]) == 0
+    assert "judge carbon gemini/gemini-4-carbon (gemini, reasoning): 120 calls" in (
+        capsys.readouterr().out
+    )
 
 
 def _given(out: Path, questions: Path, record: Path | None) -> list[str]:
@@ -1237,7 +1641,11 @@ INVENTED_JUDGES = {  # round prices, so every bound below can be worked out by h
 }  # fmt: skip
 
 
-def test_the_estimate_bounds_each_provider_by_the_ceilings_the_books_reserve_at() -> None:
+CAPS = {"anthropic": Decimal("0.30"), "openai": Decimal("5"), "gemini": Decimal("0.10"),
+        "typesafe": Decimal("1")}  # fmt: skip
+
+
+def test_the_estimate_bounds_each_provider_by_its_ceilings_and_its_cap() -> None:
     result = run.estimate(
         INVENTED_JUDGES,
         questions=4,
@@ -1248,8 +1656,7 @@ def test_the_estimate_bounds_each_provider_by_the_ceilings_the_books_reserve_at(
         judge_input_tokens=10_000,
         typed_requests=5,
         stability=2,
-        pot_usd=Decimal("0.30"),
-        judge_pot_usd=None,
+        caps=CAPS,
     )
 
     # 4 questions under A, B and C: 12 answers, 2 of them judged twice
@@ -1261,8 +1668,6 @@ def test_the_estimate_bounds_each_provider_by_the_ceilings_the_books_reserve_at(
         "calls": 28,
         "per_call_micro_usd": 13_500,
         "ceiling_micro_usd": 378_000,
-        "pot_micro_usd": 300_000,
-        "bound_micro_usd": 300_000,  # the pot stops it first
     }
     judges = result["judges"]
     # a reasoning call: 10,000 input at its price and 1,000 output at its price; one per answer
@@ -1277,36 +1682,38 @@ def test_the_estimate_bounds_each_provider_by_the_ceilings_the_books_reserve_at(
         "calls": 70, "per_call_micro_usd": 31_000, "ceiling_micro_usd": 2_170_000,
     }  # fmt: skip
     assert judges["t2"]["ceiling_micro_usd"] == 70 * 15_500
-    assert result["providers"] == {
-        "anthropic": 300_000,
-        "openai": 420_000 + 2_170_000,
-        "gemini": 210_000,
-        "typesafe": 1_085_000,
-    }
-    assert result["judges_bound_micro_usd"] == 3_885_000  # no judges' pot given
-    assert result["conditional"] is True  # so the sum rests on 5 typed requests per answer
-    assert result["assumed"] == ["openai", "typesafe"]  # the providers of a typed judge
-    assert result["total_micro_usd"] == 300_000 + 3_885_000
+    providers = result["providers"]
+    # the generator's ceiling is over its cap: the cap stops it first
+    assert providers["anthropic"] == {
+        "models": [dry.MODEL], "ceiling_micro_usd": 378_000, "conditional": False,
+        "cap_micro_usd": 300_000, "bound_micro_usd": 300_000, "fits": False,
+    }  # fmt: skip
+    # a typed judge's ceiling rests on 5 requests per answer, so only the cap bounds it
+    assert providers["openai"] == {
+        "models": ["openai/r-1", "openai/t-1"], "ceiling_micro_usd": 420_000 + 2_170_000,
+        "conditional": True, "cap_micro_usd": 5_000_000, "bound_micro_usd": 5_000_000,
+        "fits": True,
+    }  # fmt: skip
+    assert providers["gemini"]["bound_micro_usd"] == 100_000  # its cap, below 210,000
+    assert providers["typesafe"] == {
+        "models": ["typesafe/t-2"], "ceiling_micro_usd": 1_085_000, "conditional": True,
+        "cap_micro_usd": 1_000_000, "bound_micro_usd": 1_000_000, "fits": False,
+    }  # fmt: skip
+    assert list(providers) == ["anthropic", "openai", "gemini", "typesafe"]
+    assert result["total_micro_usd"] == 300_000 + 5_000_000 + 100_000 + 1_000_000
 
 
-def test_the_judges_pot_bounds_the_judges_together() -> None:
-    result = run.estimate(
-        INVENTED_JUDGES,
-        questions=4,
-        generator=FixedGenerator(devset_script, family="claude", prices=(Decimal("3"), Decimal("15"))),
-        settings=SETTINGS,
-        judge_input_tokens=10_000,
-        typed_requests=5,
-        stability=0,
-        pot_usd=Decimal("1"),
-        judge_pot_usd=Decimal("2"),
-    )
+def test_a_ceiling_below_its_cap_is_the_bound_of_a_provider_without_a_typed_judge() -> None:
+    result = _bounded(caps={**CAPS, "anthropic": Decimal("1"), "gemini": Decimal("1")})
 
-    # the generator's ceiling (378,000) fits its pot; the judges' (3,330,000) does not
-    assert result["generator"]["bound_micro_usd"] == 378_000
-    assert result["judges_bound_micro_usd"] == 2_000_000
-    assert result["conditional"] is False  # the pot stops them, whatever they send
-    assert result["total_micro_usd"] == 378_000 + 2_000_000
+    assert result["providers"]["anthropic"]["bound_micro_usd"] == 378_000
+    assert result["providers"]["anthropic"]["fits"] is True
+    assert result["providers"]["gemini"]["bound_micro_usd"] == 12 * 15_000
+
+
+def test_the_estimate_refuses_a_provider_without_a_cap() -> None:
+    with pytest.raises(ValueError, match="no cap for typesafe"):
+        _bounded(caps={p: usd for p, usd in CAPS.items() if p != "typesafe"})
 
 
 def test_the_estimate_command_reads_the_question_count_from_the_freeze_record_alone(
@@ -1315,21 +1722,37 @@ def test_the_estimate_command_reads_the_question_count_from_the_freeze_record_al
     record = _record(tmp_path / "fragen.freeze.json", "primary", questions=20, families=5)
     never_written = tmp_path / "fragen.json"  # the estimate never opens the question file
 
-    code = run.main(["estimate", "--freeze-record", str(record), "--judge-pot-usd", "40"])
+    code = run.main(["estimate", "--freeze-record", str(record)])
 
     printed = capsys.readouterr().out
     assert code == 0 and not never_written.exists()
     assert "20 questions under A, B and C: 60 answers" in printed
-    # the protected run's defaults: its judges and the generator's pot of USD 25
-    assert "anthropic: at most USD 25\n" in printed
     for model in ("openai/gpt-6.2-astra", "gemini/gemini-4-carbon", "openai/gpt-6-luna",
                   "typesafe/jev-1.14.0"):  # fmt: skip
         assert model in printed
+    line = {
+        provider: next(row for row in printed.splitlines() if row.startswith(f"{provider} ("))
+        for provider in ("anthropic", "openai", "gemini", "typesafe")
+    }
+    # the protected run's judges and Erhan's caps
     assumed = "if a typed judge sends at most 40 requests per answer"
-    assert f"openai: at most USD 72.48, {assumed}" in printed
-    assert f"typesafe: at most USD 6.2496, {assumed}" in printed
-    assert "judges together: at most USD 40 (their pot: the books admit no judge call past it)" in printed
-    assert "total: at most USD 65\n" in printed
+    reached = "the cap is reached before every call fits at its ceiling"
+    assert line["anthropic"].endswith(f"; cap USD 80; at most USD 80; {reached}")
+    # astra 60 x (80,000 x 8 + 32,000 x 40) = 115.20, luna 60 x 40 x 62,000 x 0.10 = 14.88
+    assert line["openai"] == (
+        "openai (openai/gpt-6.2-astra, openai/gpt-6-luna): ceiling USD 130.08, "
+        f"{assumed}; cap USD 120; at most USD 120 whatever it sends; {reached}"
+    )
+    assert line["gemini"] == (  # 60 x (80,000 x 4 + 32,000 x 20)
+        f"gemini (gemini/gemini-4-carbon): ceiling USD 57.6; cap USD 45; at most USD 45; {reached}"
+    )
+    assert line["typesafe"] == (
+        f"typesafe (typesafe/jev-1.14.0): ceiling USD 6.2496, {assumed}; cap USD 4.5; at most "
+        f"USD 4.5 whatever it sends; {reached}"
+    )
+    assert "total: at most USD 249.5, whatever a typed judge sends\n" in printed
+    raised = run.main(["estimate", "--freeze-record", str(record), "--cap", "anthropic=130"])
+    assert raised == 0 and "cap USD 130; at most USD 121.03" in capsys.readouterr().out
 
 
 def test_the_estimate_command_refuses_a_file_that_is_no_freeze_record(
@@ -1354,15 +1777,14 @@ def _bounded(**given):
         "judge_input_tokens": 10_000,
         "typed_requests": 5,
         "stability": 0,
-        "pot_usd": None,
-        "judge_pot_usd": None,
+        "caps": CAPS,
     }
     return run.estimate(INVENTED_JUDGES, **{**options, **given})
 
 
 def test_the_estimate_repeats_no_more_answers_than_the_reference_sample_holds() -> None:
-    # the run judges again the first answers of the reference sample: 8 of 12 at most
-    assert _bounded(stability=20)["judged"] == 12 + 8
+    # the run judges again the first answers of the reference sample: of 12, all 12 at most
+    assert _bounded(stability=30)["judged"] == 12 + 12
     assert _bounded(stability=3)["judged"] == 12 + 3
 
 

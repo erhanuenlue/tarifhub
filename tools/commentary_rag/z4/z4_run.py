@@ -21,14 +21,22 @@ per family and in total, with each judge against the reference per family, go to
 in a run folder git cannot publish.
 
 ``estimate`` gives the most a run of a frozen set can cost per provider, from its freeze record
-alone: every call at the ceiling the books would reserve it at, nothing sent.
+alone: every call at the ceiling the books would reserve it at, against the provider's cap,
+nothing sent.
 
-Spending: the generator books into ``z4-ledger.jsonl`` and the judges into
-``z5-judge-ledger.jsonl``, each against its own pot; a call that does not fit is refused before
-it is sent, and the run goes on with what it has. The cost in the summary is what this run
-booked under its run ID (settled calls at their cost, open reservations at their ceiling); what
-the ledgers hold in all, earlier runs included, stands beside it. The judges' cost by LiteLLM
-stands beside the cost by the recorded prices (``judges.json``).
+Spending: every provider has a cap (``CAPS_USD``, ``--cap <provider>=<USD>``) and one ledger
+whose pot it is: the generator books into ``z4-ledger.jsonl``, each judges' provider into
+``z5-judge-ledger-<provider>.jsonl``. Every call is admitted at its ceiling against its
+provider's cap and refused before it is sent when it does not fit, so a typed judge stops at its
+cap whatever number of requests it would send, and the other providers go on. A ledger that
+holds another cap than the run expects refuses the run before anything is sent. A matrix the cap
+stopped is not packed: ``amend-cap`` records a raised cap with who decided it and why, and
+``run --resume`` continues the run in its folder from ``run-state.json`` (its set, options, seed,
+run ID); ``run --resume --as-is`` packs and judges what the matrix answered instead. Nothing the
+books hold is sent twice. The cost in the summary is what this run booked under its run ID
+(settled calls at their cost, open reservations at their ceiling), per ledger; what each ledger
+holds in all, earlier runs included, stands beside it. The judges' cost by LiteLLM stands
+beside the cost by the recorded prices (``judges.json``).
 
 Tracing: the whole of stage one is one trace, its root span named by the run ID
 (``analyst_trace``, ADR-030); spans hold IDs, models, counts and stop reasons, never text or cost.
@@ -38,11 +46,14 @@ built-in development set or for a frozen ``dev`` set given as files, and over th
 index (``z4_evaluation``) for the test itself, a frozen ``primary`` set:
 
     python3 tools/commentary_rag/z4/z4_run.py run --devset --out <empty folder outside the
-        repository> --pot-usd 1.15 --judge-pot-usd 0.80 --effort medium
+        repository> --cap anthropic=1.15 --effort medium
     python3 tools/commentary_rag/z4/z4_run.py run --questions <set.json> --freeze-record
         <set.freeze.json> --out ... (the same options)
     python3 tools/commentary_rag/z4/z4_run.py run --protected <frozen questions.json> --index
-        <evaluation index> --out <empty folder> --judge-pot-usd <pot> --effort <effort>
+        <evaluation index> --out <empty folder> --effort <effort>
+    python3 tools/commentary_rag/z4/z4_run.py amend-cap --out <that folder> --provider
+        <provider> --usd <cap> --decided-by <who> --reason <why>
+    python3 tools/commentary_rag/z4/z4_run.py run --resume [--as-is] --out <that folder>
     python3 tools/commentary_rag/z4/z4_run.py report --out <that folder>
     python3 tools/commentary_rag/z4/z4_run.py estimate --freeze-record <set.freeze.json>
 
@@ -50,8 +61,8 @@ A set given as files is admitted by the tier its freeze record names, before its
 is opened, and no refusal names a question, a family, an edition or a word of the set (issue
 #114). A protected run prints counts, model names, cost and paths only: an error is printed by
 its kind, and what it says is written to ``error.txt`` in the local run folder. Its defaults are
-the generator's pot of USD 25, the judges of ``judges-protected.json`` and a seed drawn afresh;
-the judges' pot and the generator's effort have none.
+the caps of ``CAPS_USD``, the judges of ``judges-protected.json``, a reference sample of one
+answer per question and a seed drawn afresh; the generator's effort has none.
 """
 
 from __future__ import annotations
@@ -64,7 +75,7 @@ import secrets
 import sys
 import traceback
 from collections import Counter
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
@@ -87,7 +98,7 @@ import z5_packets as zp
 import z5_reasoning as zre
 import z5_typed as zt
 
-FORMAT = "tarifhub-z4-run/2"
+FORMAT = "tarifhub-z4-run/3"
 REPORT_FORMAT = "tarifhub-z4-report/2"
 FAMILIES_FORMAT = "tarifhub-z4-families/1"
 FAMILIES = "families.local.json"  # the scores per family: local only, never in report.json
@@ -95,16 +106,41 @@ FAMILIES_TABLE = "families.local.md"  # the same as tables to read
 JUDGES_FORMAT = "tarifhub-z5-judges/1"
 JUDGES = Path(__file__).with_name("judges.json")
 PROTECTED_JUDGES = Path(__file__).with_name("judges-protected.json")
-PROTECTED_POT_USD = "25"  # the generator's pot of a protected run, unless another is given
+# the most each provider may bill a run, by the provider's name (Erhan, 9 December 2026): one
+# ledger per provider holds it as its pot, overridable by --cap <provider>=<USD>
+CAPS_USD = {"anthropic": "80", "openai": "120", "gemini": "45", "typesafe": "4.5"}
+STATE = "run-state.json"  # what a stopped run is resumed from: its set, options and caps
+STATE_FORMAT = "tarifhub-z4-run-state/1"
+# the options a run keeps for its resume, as the command line names them
+KEPT = ("effort", "max_input_tokens", "max_output_tokens", "judge_input_tokens", "stability",
+        "reference_size", "extractor", "extractor_model", "extractor_adapter",
+        "extractor_max_tokens")  # fmt: skip
 TYPED_REQUESTS = 40  # the estimate's typed requests per answer: an assumption (``estimate``)
 GENERATOR_KEY = "ANTHROPIC_API_KEY"
 LITELLM = "litellm==1.112.2"
 ROUTES = {"decisions": zt.DecisionsJudge, "systemone": zt.SystemOneJudge}
 COUNTED = (*zp.VERDICT_CODES, zs.REVIEW, zs.NONE)
+CONTROL_REGISTER = "kontrolle-register.json"  # beside the control packet, written once
+CONTROL_REGISTER_FORMAT = "tarifhub-z5-control-register/1"
+CONTROL = "kontrolle.json"  # the control run's result, in its local folder
+CONTROL_FORMAT = "tarifhub-z5-control/1"
+ACCEPTING = {"ja_only": ("ja",), "ja_teilweise": ("ja", "teilweise")}
+ACCEPTANCE = {  # fixed in the registration, before any judge of the control runs
+    "ja_only": "the false-acceptance rate: ja over the valid verdicts",
+    "ja_teilweise": "the same with teilweise as acceptance, as ADR-036 counts it: "
+    "(ja + teilweise) over the valid verdicts",
+    "valid": "ja, teilweise, nein and pruefen; a missing or invalid judgement (kein_urteil) "
+    "is listed by answer and left out of both rates; pruefen is in neither numerator",
+}
+JudgeBooks = zb.Books | Mapping[str, zb.Books]  # one ledger for all judges, or each judge's
 
 
 class ReferenceMissing(ValueError):
     """A set that is not ``dev`` is reported only against its registered human reference."""
+
+
+class ControlRefused(ValueError):
+    """A control registration or control run that cannot go on: nothing written or sent."""
 
 
 class AlreadyUnblinded(ValueError):
@@ -136,7 +172,7 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
     typed: Mapping[str, zt.TypedJudge],
     reasoning: Mapping[str, zj.Judge],
     books: zb.Books,
-    judge_books: zb.Books,
+    judge_books: JudgeBooks,
     out: Path,
     seed: str,
     now: str,
@@ -147,28 +183,44 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
     reference_size: int | None = None,
     stability: int = 0,
     judge_input_tokens: int = 80_000,
+    resume: bool = False,
+    as_is: bool = False,
 ) -> dict:
     """Stage one: answer, pack and judge; return the summary of counts and cost.
 
     ``families`` is for a synthetic world only. ``judge_input_tokens`` is the most input one
     reasoning call may carry (each call is admitted at that size's ceiling).
+
+    A matrix the books stopped is not packed: its answers wait, and ``resume`` (with the same
+    run ID, seed and creation time) runs the cells it did not reach, then packs and judges.
+    ``as_is`` packs and judges what a stopped matrix answered, without running it again. A
+    packet, once written, stays the run's packet: a resume judges it to its end. Nothing the
+    books hold is sent twice; what an earlier pass answered or judged stands in its place.
     """
 
     out = zq.require_local(Path(out))
     out.mkdir(parents=True, exist_ok=True)
+    judged_before = out / "judgements.json"
+    earlier = _read(judged_before) if resume and judged_before.exists() else {}
+    packed = resume and (out / "key.json").exists()
     with analyst_trace.span("z4.run", "CHAIN", **{"tarifhub.run_id": run_id}):
-        matrix = zr.run_matrix(
-            questions,
-            freeze_record,
-            generator=generator,
-            snapshot=snapshot,
-            books=books,
-            out=out / "matrix",
-            extractor=extractor,
-            settings=settings,
-            run_id=run_id,
-            families=families,
-        )
+        if packed or (resume and as_is):  # the matrix stands as it is
+            matrix = _matrix_as_it_was(out / "matrix")
+        else:
+            matrix = zr.run_matrix(
+                questions,
+                freeze_record,
+                generator=generator,
+                snapshot=snapshot,
+                books=books,
+                out=out / "matrix",
+                extractor=extractor,
+                settings=settings,
+                run_id=run_id,
+                families=families,
+                previous=_records_so_far(out / "matrix") if resume else None,
+            )
+            (out / "matrix" / RECORDS_BEFORE).unlink(missing_ok=True)
         frozen = zq.load_frozen(questions, freeze_record, families)
         outcomes = Counter(r["outcome"] for r in matrix["records"])
         summary = {
@@ -202,7 +254,10 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
             for q in frozen.questions
         }
         judgements: dict = {"r1": None, "r2": None}
-        if len(answered) >= min_answers:
+        if packed:
+            packet, digest = zp._packet(out / "paket" / "paket.json")
+            written = {"packet": out / "paket" / "paket.json", "sha256": digest}
+        elif (matrix["stopped"] is None or as_is) and len(answered) >= min_answers:
             packet, key = zp.build_packet(
                 frozen,
                 zp.read_jsonl(out / "matrix" / "answers.jsonl"),
@@ -216,6 +271,9 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
                 partial=True,
             )
             written = zp.write_packet(packet, key, out / "paket", out / "key.json")
+        else:
+            packet = None
+        if packet is not None:
             summary["packet"] = {
                 "sha256": written["sha256"],
                 "answers": len(packet["items"]),
@@ -228,7 +286,21 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
             }
 
             def judge(repeat: int, answer_ids: Sequence[str] | None) -> dict:
-                return _judge(
+                pass_ = f"r{repeat}"
+
+                def keep(done: Mapping) -> None:
+                    """The judgements so far, written after every judge: a run that breaks
+                    off keeps those of each judge that finished, for its resume. Only this
+                    pass changes: the other keeps what this run or an earlier one left."""
+                    _write(
+                        out / "judgements.json",
+                        {
+                            **_passes(earlier, judgements),
+                            pass_: _merge_pass(earlier.get(pass_), done),
+                        },
+                    )
+
+                return _merge_pass(earlier.get(pass_), _judge(
                     packet,
                     written["packet"],
                     typed,
@@ -241,54 +313,95 @@ def run(  # noqa: PLR0913 - one run's questions, snapshot, models, pots and fold
                     input_cap=judge_input_tokens,
                     repeat=repeat,
                     answer_ids=answer_ids,
-                )
+                    previous=earlier.get(pass_),
+                    checkpoint=keep,
+                    stop_at_cap=not as_is,
+                ))
 
             judgements["r1"] = judge(1, None)
             summary["judges"] = {
                 name: {
                     "kind": kind,
-                    "family": judges[name].family,
-                    "model": judges[name].model,
-                    **_spent(result),
-                    "no_judgement": result["record"]["no_judgement"],
-                    "stopped": result["record"]["stopped"],
+                    "family": judge_.family,
+                    "model": judge_.model,
+                    "ledger": _books_of(judge_books, name).name,
+                    **_judged(judgements["r1"][kind].get(name)),
                 }
                 for kind, judges in (("typed", typed), ("reasoning", reasoning))
-                for name, result in judgements["r1"][kind].items()
+                for name, judge_ in judges.items()
             }
-            if stability:
+            first_stopped = any(j["stopped"] for j in summary["judges"].values())
+            if stability and (as_is or not first_stopped):
                 again = packet["reference"][:stability]
                 judgements["r2"] = judge(2, again)
                 summary["stability"] = {
                     "answers": again,
                     "judges": {
-                        name: {
-                            **_spent(result),
-                            "no_judgement": result["record"]["no_judgement"],
-                            "stopped": result["record"]["stopped"],
-                        }
-                        for kind in ("typed", "reasoning")
-                        for name, result in judgements["r2"][kind].items()
+                        name: _judged(judgements["r2"][kind].get(name))
+                        for kind, judges in (("typed", typed), ("reasoning", reasoning))
+                        for name in judges
                     },
                 }
-        spent = [_spent_by(books, run_id), _spent_by(judge_books, run_id)]
+        ledgers = {
+            ledger.name: {
+                "pot_micro_usd": ledger.limit_micro,
+                "run_micro_usd": _spent_by(ledger, run_id),
+                "all_micro_usd": _committed(ledger),
+            }
+            for ledger in _ledgers(books, judge_books)
+        }
+        spent = [
+            ledgers[books.name]["run_micro_usd"],
+            sum(row["run_micro_usd"] for name, row in ledgers.items() if name != books.name),
+        ]
         summary["cost"] = {
             "generator_micro_usd": spent[0],
             "judges_micro_usd": spent[1],
             "total_micro_usd": sum(spent),
-            "pots_micro_usd": {
-                "generator": books.limit_micro,
-                "judges": judge_books.limit_micro,
-            },
-            "ledgers_micro_usd": {
-                "generator": _committed(books),
-                "judges": _committed(judge_books),
-            },
+            # one ledger per pot: with a ledger per provider, its pot is that provider's cap
+            "ledgers": ledgers,
             "litellm_cross_check": _cross_check(judgements),
         }
+    judgements = _passes(earlier, judgements)
     _write(out / "judgements.json", judgements)
     _write(out / "summary.json", summary)
     return summary
+
+
+RECORDS_BEFORE = "records.before-resume.jsonl"  # a resumed matrix's earlier records
+
+
+def _records_so_far(folder: Path) -> dict[str, dict]:
+    """The matrix records of the earlier passes, by cell, the latest of a cell winning; kept
+    in ``RECORDS_BEFORE`` while ``records.jsonl`` is written anew, so a pass that breaks off
+    loses none of them."""
+
+    records: dict[str, dict] = {}
+    for name in (RECORDS_BEFORE, "records.jsonl"):
+        if (folder / name).exists():
+            records.update((zr.cell_id_of(r), r) for r in zp.read_jsonl(folder / name))
+    part = folder / f"{RECORDS_BEFORE}.part"
+    part.write_text(
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records.values()),
+        encoding="utf-8",
+    )
+    part.replace(folder / RECORDS_BEFORE)
+    (folder / "records.jsonl").unlink(missing_ok=True)
+    return records
+
+
+def _matrix_as_it_was(folder: Path) -> dict:
+    """A matrix that is not run again: its records so far and the stop its last pass met."""
+
+    records = list(_records_so_far(folder).values())
+    with (folder / "records.jsonl").open("w", encoding="utf-8") as handle:
+        handle.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in records)
+    (folder / RECORDS_BEFORE).unlink()
+    ran = folder / "run.json"
+    return {
+        "records": records,
+        "stopped": _read(ran).get("stopped") if ran.exists() else "interrupted",
+    }
 
 
 def report(
@@ -440,7 +553,237 @@ def live_judges(litellm, config: Mapping, *, version: str) -> dict:
     return _judges_of(litellm, config)
 
 
-def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the pots
+def register_control(  # noqa: PLR0913 - the control's inputs, each fixed by its hash
+    packet: Path,
+    key: Path,
+    *,
+    judges: Path,
+    agreement: Path,
+    editions: Sequence[str],
+    now: str,
+) -> Path:
+    """Fix a control packet before any judge sees it: the packet (checked against the packet
+    contract), the key of its planted errors, the judges file and the finished run whose
+    judges were measured against the human reference, each by its SHA-256, with the editions
+    the typed judges may name, the expected verdict ``nein`` for every answer and the rule by
+    which a verdict counts as an acceptance (``ACCEPTANCE``). Written once, beside the packet,
+    in a folder git cannot publish. The key is hashed, never parsed and never sent."""
+
+    folder = zq.require_local(Path(packet).parent)
+    parsed, digest = zp._packet(packet)
+    problems = zp.check_packet(parsed)
+    if problems:
+        raise ControlRefused("the packet breaks the packet contract:\n  " + "\n  ".join(problems))
+    if not editions or not all(isinstance(e, str) and len(e) == 10 for e in editions):
+        raise ControlRefused("give every edition the typed judges may name, as ISO dates")
+    config = load_judges(judges)
+    report = _read(agreement)
+    if report.get("format") != REPORT_FORMAT or not report.get("reference"):
+        raise ControlRefused(f"{Path(agreement).name} is no report against a reference")
+    names = [j["name"] for kind in ("reasoning", "typed") for j in config[kind]]
+    unmeasured = [n for n in names if "kappa" not in report["judges"].get(n, {}).get(
+        "against_reference", {})]  # fmt: skip
+    if unmeasured:
+        raise ControlRefused(
+            f"the agreement report measures no kappa for {', '.join(unmeasured)}"
+        )
+    register = {
+        "format": CONTROL_REGISTER_FORMAT,
+        "registered_at": now,
+        "packet": {
+            "file": _named(packet, folder),
+            "sha256": digest,
+            "packet_id": parsed["packet_id"],
+            "answers": len(parsed["items"]),
+            "answer_ids": [item["answer_id"] for item in parsed["items"]],
+        },
+        "key": {"file": _named(key, folder), "sha256": zp.sha256_file(key), "sent_to_judges": False},
+        "expected": "nein",
+        "acceptance": ACCEPTANCE,
+        "editions": list(editions),
+        "judges": {"file": str(Path(judges).resolve()), "sha256": zp.sha256_file(judges)},
+        "agreement": {
+            "file": str(Path(agreement).resolve()),
+            "sha256": zp.sha256_file(agreement),
+            "run_id": report["run_id"],
+            "rater": report["reference"]["rater"],
+            "kappa": {n: report["judges"][n]["against_reference"]["kappa"] for n in names},
+        },
+        "thresholds": {"kappa_min": za.KAPPA_MIN, "false_acceptance_max": za.FALSE_ACCEPTANCE_MAX},
+    }
+    target = folder / CONTROL_REGISTER
+    try:
+        with target.open("xb") as handle:  # a registration is written once
+            handle.write(zp.render(register))
+    except FileExistsError as held:
+        raise ControlRefused(f"{target} is registered already: it is written once") from held
+    return target
+
+
+def judge_control(  # noqa: PLR0913 - the registration, the judges, their books and the folder
+    register: Path,
+    out: Path,
+    *,
+    typed: Mapping[str, zt.TypedJudge],
+    reasoning: Mapping[str, zj.Judge],
+    judge_books: Mapping[str, zb.Books],
+    run_id: str,
+    now: str,
+    judge_input_tokens: int = 80_000,
+) -> dict:
+    """Judge a registered control packet, every answer once by every judge, as the run judges
+    its packet (``_judge``: the typed judges first, the editions the registration names, the
+    generator's family refused as a judge), and count per judge how many of the answers, each
+    wrong by design, it accepted. Nothing is generated.
+
+    The registration is checked first (``_registered``): every file it fixes must still hash to
+    its entry. The key is never read beyond its hash and never sent. Per judge the result gives
+    its verdicts counted, the valid ones (every verdict but a missing judgement, whose answers
+    are listed), the false-acceptance rate under both readings of ``ACCEPTING`` and, with its
+    registered kappa against the reference, ``z5_agreement.judge_decision`` under each.
+    Writes ``judgements.json`` (after every judge) and ``kontrolle.json`` to ``out``.
+    """
+
+    held, packet, packet_path = _registered(register)
+    out = zq.require_local(Path(out))
+    out.mkdir(parents=True, exist_ok=True)
+    with analyst_trace.span("z4.control", "CHAIN", **{"tarifhub.run_id": run_id}):
+        done = _judge(
+            packet,
+            packet_path,
+            typed,
+            reasoning,
+            family=zl.ClaudeGenerator.family,
+            editions=held["editions"],
+            books=judge_books,
+            run_id=run_id,
+            calls=out / "judge-calls",
+            input_cap=judge_input_tokens,
+            repeat=1,
+            answer_ids=None,
+            checkpoint=lambda so_far: _write(out / "judgements.json", {"r1": so_far, "r2": None}),
+        )
+    _write(out / "judgements.json", {"r1": done, "r2": None})
+    items = packet["items"]
+    answers = [item["answer_id"] for item in items]
+    given = {
+        **{
+            name: _typed_verdicts(_score(items, result["judgements"]))
+            for name, result in done["typed"].items()
+        },
+        **{
+            name: _overall(result["judgements"], answers)
+            for name, result in done["reasoning"].items()
+        },
+    }
+    judges = {}
+    for kind, group in (("typed", typed), ("reasoning", reasoning)):
+        for name, judge in group.items():
+            spent = _judged(done[kind].get(name))
+            judges[name] = {
+                "kind": kind,
+                "model": judge.model,
+                **_accepted(
+                    given.get(name, dict.fromkeys(answers)), held["agreement"]["kappa"][name]
+                ),
+                "calls": spent["calls"],
+                "cost_micro_usd": spent["cost_micro_usd"],
+                "stopped": spent["stopped"],
+            }
+    ledgers = {
+        ledger.name: {
+            "pot_micro_usd": ledger.limit_micro,
+            "run_micro_usd": _spent_by(ledger, run_id),
+            "all_micro_usd": _committed(ledger),
+        }
+        for ledger in {books.path: books for books in judge_books.values()}.values()
+    }
+    result = {
+        "format": CONTROL_FORMAT,
+        "run_id": run_id,
+        "created_at": now,
+        "registration": {
+            "file": str(Path(register).resolve()),
+            "sha256": zp.sha256_file(register),
+        },
+        "packet_sha256": held["packet"]["sha256"],
+        "key_sha256": held["key"]["sha256"],
+        "expected": held["expected"],
+        "thresholds": held["thresholds"],
+        "judges": judges,
+        "verdicts": {
+            name: {aid: verdict or zs.NONE for aid, verdict in verdicts.items()}
+            for name, verdicts in given.items()
+        },
+        "cost": {
+            "judges_micro_usd": sum(row["run_micro_usd"] for row in ledgers.values()),
+            "ledgers": ledgers,
+            "litellm_cross_check": _cross_check({"r1": done}),
+        },
+    }
+    _write(out / CONTROL, result)
+    return result
+
+
+def _registered(register: Path) -> tuple[dict, dict, Path]:
+    """The registration, its packet and the packet's path, once every file it fixes still
+    hashes to its entry and the packet meets the contract; ``ControlRefused`` otherwise."""
+
+    held = _read(register)
+    if held.get("format") != CONTROL_REGISTER_FORMAT:
+        raise ControlRefused(f"{Path(register).name} is no control registration")
+    folder = Path(register).resolve().parent
+
+    def at(name: str) -> Path:
+        return Path(name) if Path(name).is_absolute() else folder / name
+
+    packet_path = at(held["packet"]["file"])
+    for what, path, digest in (
+        ("packet", packet_path, held["packet"]["sha256"]),
+        ("key", at(held["key"]["file"]), held["key"]["sha256"]),
+        ("judges file", Path(held["judges"]["file"]), held["judges"]["sha256"]),
+        ("agreement report", Path(held["agreement"]["file"]), held["agreement"]["sha256"]),
+    ):
+        if not path.is_file() or zp.sha256_file(path) != digest:
+            raise ControlRefused(
+                f"the {what} {path} is not the registered one: changed or gone since"
+            )
+    packet, _ = zp._packet(packet_path)
+    problems = zp.check_packet(packet)
+    if problems:
+        raise ControlRefused("the packet breaks the packet contract:\n  " + "\n  ".join(problems))
+    return held, packet, packet_path
+
+
+def _accepted(verdicts: Mapping[str, str | None], kappa: float | None) -> dict:
+    """One judge over the control: its verdicts counted, the valid ones, the answers without a
+    judgement, the false-acceptance rate under each reading and the thresholds' decision."""
+
+    codes = [zs.NONE if v is None else v for v in verdicts.values()]
+    counts = {code: codes.count(code) for code in COUNTED}
+    valid = len(codes) - counts[zs.NONE]
+    rates = {
+        rule: sum(counts[code] for code in accepting) / valid if valid else None
+        for rule, accepting in ACCEPTING.items()
+    }
+    return {
+        "counts": counts,
+        "valid": valid,
+        "no_judgement": [aid for aid, v in verdicts.items() if v is None],
+        "false_acceptance": rates,
+        "kappa": kappa,
+        "decision": {rule: za.judge_decision(kappa, rate) for rule, rate in rates.items()},
+    }
+
+
+def _named(path: Path, folder: Path) -> str:
+    """A file beside the registration by its name, any other by its absolute path."""
+
+    resolved = Path(path).resolve()
+    return resolved.name if resolved.parent == folder else str(resolved)
+
+
+def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the caps
     config: Mapping,
     *,
     questions: int,
@@ -449,34 +792,102 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
     judge_input_tokens: int,
     typed_requests: int,
     stability: int,
-    pot_usd: Decimal | None,
-    judge_pot_usd: Decimal | None,
+    caps: Mapping[str, Decimal],
+    reference_size: int = zp.REFERENCE_DEFAULT,
 ) -> dict:
     """The most a run can cost, per provider: every call at the ceiling the books reserve it
-    at, no call sent. The provider is the key a model is billed under.
+    at, no call sent. The provider is the key a model is billed under, and its cap the pot of
+    its ledger.
 
     The generator: per question A's call and B's and C's calls, each at the input cap and the
-    output allowance (the runner's worst case), and its pot stops it. A reasoning judge: one
-    call per judged answer at ``judge_input_tokens`` and its output allowance. A typed judge:
-    ``typed_requests`` per judged answer, each at the largest state a request may carry. How
-    many it sends follows the answer (two per required statement, one per claim and per cited
-    passage, one more), so that count is an assumption, not a bound: a sum that rests on it
-    is ``conditional``, and ``assumed`` names the providers whose sums do. The judges' pot, when
-    given, stops the four judges together whatever they send. The run judges again the first
-    ``stability`` answers of the reference sample, which holds ``zp.REFERENCE_DEFAULT`` at most.
+    output allowance (the runner's worst case). A reasoning judge: one call per judged answer at
+    ``judge_input_tokens`` and its output allowance. A typed judge: ``typed_requests`` per
+    judged answer, each at the largest state a request may carry. How many it sends follows the
+    answer (two per required statement, one per claim and per cited passage, one more), so that
+    count is an assumption: a provider's ceiling that rests on it is ``conditional``.
+
+    A provider's bound is what its ledger lets it bill: its ceiling, or its cap when that is
+    lower or when the ceiling is conditional (the books admit no call past the cap, whatever a
+    typed judge sends). ``fits`` says whether every call fits within the cap at its ceiling;
+    where it does not, the cap can stop the run before its end, and a resume finishes it. The
+    run judges again the first ``stability`` answers of the reference sample, which holds
+    ``reference_size`` at most (the run's ``--reference-size``).
     """
 
     if stability < 0:
         raise ValueError("stability: a run judges no answer twice a negative number of times")
     if typed_requests < 1:
         raise ValueError("typed requests: a typed judge asks every answer at least once")
+    if not zp.REFERENCE_MIN <= reference_size <= zp.REFERENCE_MAX:
+        raise ValueError(
+            f"reference size: the reference rates {zp.REFERENCE_MIN} to {zp.REFERENCE_MAX} answers"
+        )
     answers = questions * len(zr.VARIANTS)
-    judged = answers + min(stability, answers, zp.REFERENCE_DEFAULT)
+    judged = answers + min(stability, answers, reference_size)
     calls = questions * sum(zr._calls(variant, settings) for variant in zr.VARIANTS)
     per_call = generator.ceiling_micro(settings.max_input_tokens, settings.decoding)
-    pot = None if pot_usd is None else zb.micro(pot_usd)
-    worst = calls * per_call
-    bound = worst if pot is None else min(worst, pot)
+    judges = _judge_ceilings(
+        config,
+        judged=judged,
+        judge_input_tokens=judge_input_tokens,
+        typed_requests=typed_requests,
+    )
+    providers = _bounds(
+        [(_provider(GENERATOR_KEY), generator.model, calls * per_call, False)], judges, caps
+    )
+    return {
+        "questions": questions,
+        "answers": answers,
+        "judged": judged,
+        "typed_requests_per_answer": typed_requests,
+        "generator": {
+            "provider": _provider(GENERATOR_KEY),
+            "model": generator.model,
+            "calls": calls,
+            "per_call_micro_usd": per_call,
+            "ceiling_micro_usd": calls * per_call,
+        },
+        "judges": judges,
+        "providers": providers,
+        "total_micro_usd": sum(row["bound_micro_usd"] for row in providers.values()),
+    }
+
+
+def estimate_judges(
+    config: Mapping,
+    *,
+    answers: int,
+    judge_input_tokens: int,
+    typed_requests: int,
+    caps: Mapping[str, Decimal],
+) -> dict:
+    """The most the judges of ``config`` can cost over ``answers`` answers judged once each,
+    per provider, as ``estimate`` bounds a run's judges; no call sent."""
+
+    if typed_requests < 1:
+        raise ValueError("typed requests: a typed judge asks every answer at least once")
+    judges = _judge_ceilings(
+        config,
+        judged=answers,
+        judge_input_tokens=judge_input_tokens,
+        typed_requests=typed_requests,
+    )
+    providers = _bounds([], judges, caps)
+    return {
+        "answers": answers,
+        "typed_requests_per_answer": typed_requests,
+        "judges": judges,
+        "providers": providers,
+        "total_micro_usd": sum(row["bound_micro_usd"] for row in providers.values()),
+    }
+
+
+def _judge_ceilings(
+    config: Mapping, *, judged: int, judge_input_tokens: int, typed_requests: int
+) -> dict:
+    """Each judge's calls and ceiling over ``judged`` answers: a reasoning call per answer at
+    ``judge_input_tokens``, ``typed_requests`` typed requests per answer at the largest state."""
+
     built = _judges_of(_UNSENT, config)
     judges = {}
     for kind in ("reasoning", "typed"):
@@ -494,39 +905,145 @@ def estimate(  # noqa: PLR0913 - the set's size, the models, the limits and the 
                 "per_call_micro_usd": one,
                 "ceiling_micro_usd": n * one,
             }
-    providers = Counter({_provider(GENERATOR_KEY): bound})
-    for judge in judges.values():
-        providers[judge["provider"]] += judge["ceiling_micro_usd"]
-    ceilings = sum(judge["ceiling_micro_usd"] for judge in judges.values())
-    judge_pot = None if judge_pot_usd is None else zb.micro(judge_pot_usd)
-    together = ceilings if judge_pot is None else min(ceilings, judge_pot)
-    assumed = sorted({judge["provider"] for judge in judges.values() if judge["kind"] == "typed"})
-    return {
-        "questions": questions,
-        "answers": answers,
-        "judged": judged,
-        "typed_requests_per_answer": typed_requests,
-        "generator": {
-            "provider": _provider(GENERATOR_KEY),
-            "model": generator.model,
-            "calls": calls,
-            "per_call_micro_usd": per_call,
-            "ceiling_micro_usd": worst,
-            "pot_micro_usd": pot,
-            "bound_micro_usd": bound,
-        },
-        "judges": judges,
-        "providers": dict(providers),
-        "judge_pot_micro_usd": judge_pot,
-        "judges_bound_micro_usd": together,
-        "total_micro_usd": bound + together,
-        "assumed": assumed,
-        # only the judges' pot bounds the typed judges whatever they send
-        "conditional": bool(assumed) and together == ceilings and together != judge_pot,
-    }
+    return judges
+
+
+def _bounds(
+    billed: Sequence[tuple[str, str, int, bool]], judges: Mapping, caps: Mapping[str, Decimal]
+) -> dict[str, dict]:
+    """Per provider its models, ceiling and cap, and the bound its ledger holds it to."""
+
+    billed = [*billed] + [
+        (j["provider"], j["model"], j["ceiling_micro_usd"], j["kind"] == "typed")
+        for j in judges.values()
+    ]
+    providers: dict[str, dict] = {}
+    for provider, model, ceiling, assumed in billed:
+        if provider not in caps:
+            raise ValueError(f"no cap for {provider}: give --cap {provider}=<USD>")
+        row = providers.setdefault(
+            provider,
+            {"models": [], "ceiling_micro_usd": 0, "conditional": False,
+             "cap_micro_usd": zb.micro(caps[provider])},
+        )  # fmt: skip
+        row["models"].append(model)
+        row["ceiling_micro_usd"] += ceiling
+        row["conditional"] = row["conditional"] or assumed
+    for row in providers.values():
+        cap, ceiling = row.pop("cap_micro_usd"), row["ceiling_micro_usd"]
+        row.update(
+            cap_micro_usd=cap,
+            bound_micro_usd=cap if row["conditional"] else min(ceiling, cap),
+            fits=ceiling <= cap,
+        )
+    return providers
 
 
 _UNSENT = SimpleNamespace(completion=None, decisions=None, systemone=None)  # prices only
+
+
+def _billed(config: Mapping) -> dict[str, str]:
+    """The provider each judge of ``config`` is billed by, by the judge's name."""
+
+    return {j["name"]: _provider(j["key"]) for kind in ("typed", "reasoning") for j in config[kind]}
+
+
+def parse_caps(values: Iterable[str]) -> dict[str, Decimal]:
+    """``--cap`` values, ``<provider>=<USD>`` each, as a cap in USD by the provider's name; a
+    later value for a provider replaces an earlier one, as a later option does."""
+
+    caps: dict[str, Decimal] = {}
+    for value in values:
+        provider, sep, amount = value.partition("=")
+        if not sep or not zb.PROVIDER.fullmatch(provider):
+            raise ValueError(f"--cap {value!r}: give <provider>=<USD>")
+        try:
+            zb.micro(amount)  # a non-negative amount in whole micro-dollars
+        except (ArithmeticError, ValueError, TypeError) as bad:
+            raise ValueError(f"--cap {value!r}: {amount!r} is no amount in USD") from bad
+        caps[provider] = Decimal(amount)
+    return caps
+
+
+def _refused_caps(
+    config: Mapping, *, given: Mapping[str, Decimal], caps: Mapping[str, Decimal]
+) -> str | None:
+    """Why the caps do not fit the run's models, or None: a judge billed by the generator's
+    provider would spend that provider's money from a second ledger, a cap given for a
+    provider no model is billed by is likely misspelt, and every provider needs a cap."""
+
+    generator = _provider(GENERATOR_KEY)
+    billed = _billed(config)
+    shared = sorted(name for name, provider in billed.items() if provider == generator)
+    if shared:
+        return (
+            f"judge(s) {', '.join(shared)} billed by {generator}, the generator's provider: "
+            "each provider has one cap and one ledger, so no judge may share the generator's"
+        )
+    used = {generator, *billed.values()}
+    unused = sorted(set(given) - used)
+    if unused:
+        return f"--cap {', '.join(unused)}: no model of this run is billed by it"
+    uncapped = sorted(used - set(caps))
+    if uncapped:
+        return f"no cap for {', '.join(uncapped)}: give --cap <provider>=<USD>"
+    return None
+
+
+def provider_books(
+    config: Mapping, caps: Mapping[str, Decimal], folder: Path
+) -> tuple[zb.Books, dict[str, zb.Books]]:
+    """The generator's ledger and, by judge, its provider's: one ledger per provider, its pot
+    the provider's cap, so a provider's judges together stop at its cap."""
+
+    generator = zb.Books(zb.LEDGER, limit_usd=caps[_provider(GENERATOR_KEY)], folder=folder)
+    return generator, judges_ledgers(config, caps, folder)
+
+
+def judges_ledgers(
+    config: Mapping, caps: Mapping[str, Decimal], folder: Path
+) -> dict[str, zb.Books]:
+    """By judge, its provider's ledger, the provider's cap its pot."""
+
+    billed = _billed(config)
+    ledgers = {
+        provider: zb.Books(zb.judge_ledger(provider), limit_usd=caps[provider], folder=folder)
+        for provider in sorted(set(billed.values()))
+    }
+    return {name: ledgers[provider] for name, provider in billed.items()}
+
+
+def _label(ledger: str) -> str:
+    """A ledger by whom it bills: the generator's provider or a judges' provider."""
+
+    if ledger == zb.LEDGER:
+        return f"{_provider(GENERATOR_KEY)} (generator)"
+    if ledger == zb.JUDGE_LEDGER:
+        return "judges"
+    return ledger.removeprefix("z5-judge-ledger-").removesuffix(".jsonl")
+
+
+def _refused_books(ledgers: Iterable[zb.Books]) -> str | None:
+    """Why a ledger cannot take this run, or None; read before anything is sent. A ledger that
+    holds another cap than the run expects stays as it is: amend-cap records a new one."""
+
+    for ledger in ledgers:
+        if not ledger.folder.exists():
+            continue  # new books: nothing to check, and nothing is created here
+        try:
+            with ledger.session():
+                pass
+        except zb.BooksRefused as refused:
+            label = _label(ledger.name)
+            if refused.code == "limit_changed":
+                return (
+                    f"the {label} ledger {ledger.path} holds a cap of USD "
+                    f"{zb.usd(zb.held_limit(ledger))}, this run expects USD "
+                    f"{zb.usd(ledger.limit_micro)}: give the cap it holds, or record the new "
+                    "one with amend-cap"
+                )
+            return f"the {label} ledger {ledger.path}: {refused.code}"
+    return None
 
 
 def _provider(key: str) -> str:
@@ -568,54 +1085,112 @@ def _judge(  # noqa: PLR0913 - one judging pass over the packet
     *,
     family: str,
     editions: Sequence[str],
-    books: zb.Books,
+    books: JudgeBooks,
     run_id: str,
     calls: Path,
     input_cap: int,
     repeat: int,
     answer_ids: Sequence[str] | None,
+    previous: Mapping | None = None,
+    checkpoint: Callable[[Mapping], None] | None = None,
+    stop_at_cap: bool = True,
 ) -> dict:
     """Every judge over the packet's answers (or the chosen ones): the cheap typed judges
-    first, so a pot that runs out stops the dearest judge last."""
+    first, so a pot that runs out stops the dearest judge last. ``previous`` is this pass as
+    an earlier, stopped pass of the run left it (``judgements.json``): each judge resumes it.
+    ``checkpoint`` takes the judges finished so far, after each one. A judge that stops (its
+    provider's cap, a refusal of the books) stops the pass there, unless ``stop_at_cap`` is
+    false: the judges after it are then left for a resume."""
+
+    def before(kind: str, name: str) -> Mapping | None:
+        return ((previous or {}).get(kind) or {}).get(name)
+
+    done: dict = {"typed": {}, "reasoning": {}}
 
     chosen = [
         item
         for item in packet["items"]
         if answer_ids is None or item["answer_id"] in answer_ids
     ]
-    return {
-        "typed": {
-            name: zt.run_typed(
-                chosen,
-                judge,
-                editions=editions,
-                generator_family=family,
-                books=books,
-                run_id=run_id,
-                repeat=repeat,
-                calls=calls,
-            )
-            for name, judge in typed.items()
-        },
-        "reasoning": {
-            name: zj.run_judge(
-                packet_path,
-                judge,
-                generator_family=family,
-                books=books,
-                run_id=run_id,
-                max_input_tokens=input_cap,
-                repeat=repeat,
-                answer_ids=answer_ids,
-            )
-            for name, judge in reasoning.items()
-        },
-    }
+    for name, judge in typed.items():
+        done["typed"][name] = zt.run_typed(
+            chosen,
+            judge,
+            editions=editions,
+            generator_family=family,
+            books=_books_of(books, name),
+            run_id=run_id,
+            repeat=repeat,
+            calls=calls,
+            previous=before("typed", name),
+        )
+        if checkpoint is not None:
+            checkpoint(done)
+        if stop_at_cap and done["typed"][name]["record"]["stopped"]:
+            return done
+    for name, judge in reasoning.items():
+        done["reasoning"][name] = zj.run_judge(
+            packet_path,
+            judge,
+            generator_family=family,
+            books=_books_of(books, name),
+            run_id=run_id,
+            max_input_tokens=input_cap,
+            repeat=repeat,
+            answer_ids=answer_ids,
+            previous=before("reasoning", name),
+        )
+        if checkpoint is not None:
+            checkpoint(done)
+        if stop_at_cap and done["reasoning"][name]["record"]["stopped"]:
+            return done
+    return done
+
+
+def _books_of(books: JudgeBooks, name: str) -> zb.Books:
+    """The ledger a judge books into: the one ledger, or the judge's own (its provider's)."""
+
+    return books if isinstance(books, zb.Books) else books[name]
+
+
+def _ledgers(books: zb.Books, judge_books: JudgeBooks) -> list[zb.Books]:
+    """The generator's ledger, then every judges' ledger once, by its file."""
+
+    given = [books, *([judge_books] if isinstance(judge_books, zb.Books) else judge_books.values())]
+    return list({ledger.path: ledger for ledger in given}.values())
 
 
 def _spent(result: Mapping) -> dict:
     calls = result["record"]["calls"]
     return {"calls": len(calls), "cost_micro_usd": sum(c["cost_micro_usd"] for c in calls)}
+
+
+def _judged(result: Mapping | None) -> dict:
+    """A judge's calls, cost and stop in one pass; a judge the pass did not reach (an earlier
+    judge stopped it) is ``not_run``."""
+
+    if result is None:
+        return {"calls": 0, "cost_micro_usd": 0, "no_judgement": 0, "stopped": "not_run"}
+    return {
+        **_spent(result),
+        "no_judgement": result["record"]["no_judgement"],
+        "stopped": result["record"]["stopped"],
+    }
+
+
+def _merge_pass(before: Mapping | None, done: Mapping) -> dict:
+    """A pass's judges: those an earlier attempt of the run judged, then this attempt's."""
+
+    return {
+        kind: {**((before or {}).get(kind) or {}), **done[kind]}
+        for kind in ("typed", "reasoning")
+    }
+
+
+def _passes(earlier: Mapping, judgements: Mapping) -> dict:
+    """Both passes as the run holds them: this attempt's where it judged, else the earlier."""
+
+    return {pass_: judgements.get(pass_) or earlier.get(pass_) for pass_ in ("r1", "r2")}
 
 
 def _committed(books: zb.Books) -> int:
@@ -931,7 +1506,6 @@ def _live(args: argparse.Namespace, config: Mapping) -> tuple[zr.Generator, dict
     """The Claude generator and the four judges, each over its provider's client."""
 
     import httpx  # noqa: PLC0415 - only a live run needs the clients
-    import litellm  # noqa: PLC0415
 
     transport: httpx.BaseTransport = httpx.HTTPTransport()
     if analyst_trace.tracer() is not None:
@@ -943,8 +1517,15 @@ def _live(args: argparse.Namespace, config: Mapping) -> tuple[zr.Generator, dict
         workspace_id=os.environ.get("ANTHROPIC_WORKSPACE_ID"),
         http_client=httpx.Client(transport=transport, timeout=settings.timeout_s),
     )
-    judges = live_judges(litellm, config, version=importlib.metadata.version("litellm"))
-    return zl.ClaudeGenerator(client, effort=args.effort), judges
+    return zl.ClaudeGenerator(client, effort=args.effort), _live_judges(config)
+
+
+def _live_judges(config: Mapping) -> dict:
+    """The judges of ``config`` over LiteLLM, its version checked."""
+
+    import litellm  # noqa: PLC0415 - only a live run needs the client
+
+    return live_judges(litellm, config, version=importlib.metadata.version("litellm"))
 
 
 def _run_command(args: argparse.Namespace) -> int:
@@ -961,9 +1542,13 @@ def _run_command(args: argparse.Namespace) -> int:
     if missing:
         print(f"refused, nothing sent: not set: {', '.join(missing)}")
         return 2
+    refused = _refused_caps(config, given=args.given_caps, caps=args.caps)
+    if refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
     out = zq.require_local(args.out)
-    if out.exists() and any(out.iterdir()):
-        print(f"refused, nothing sent: {out} is not empty")
+    if args.resumed is None and out.exists() and any(out.iterdir()):
+        print(f"refused, nothing sent: {out} is not empty (run --resume continues a run)")
         return 2
     if not protected:
         return _synthetic_command(args, config, out)
@@ -971,6 +1556,97 @@ def _run_command(args: argparse.Namespace) -> int:
         return _protected_command(args, config, out)
     except Exception as error:  # noqa: BLE001 - its message may quote a question or a passage
         return _stopped_unseen(error, out)
+
+
+def _resume_command(args: argparse.Namespace) -> int:
+    """A stopped run, continued in its folder: its set, options, seed, run ID and creation
+    time from ``STATE``; its caps too, unless ``--cap`` names another."""
+
+    try:
+        out = zq.require_local(args.out)
+    except zq.NotLocal as refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    state = _state(out)
+    if state is None:
+        print(f"refused, nothing sent: {out} holds no {STATE} of a run to resume")
+        return 2
+    held = state["set"]
+    args.devset = False
+    args.protected = Path(held["questions"]) if held["protected"] else None
+    args.questions = None if held["protected"] else Path(held["questions"])
+    args.freeze_record = Path(held["freeze_record"])
+    args.index = None if held["index"] is None else Path(held["index"])
+    args.judges, args.books, args.seed = Path(state["judges"]), Path(state["books"]), state["seed"]
+    for name, value in state["options"].items():
+        setattr(args, name, Path(value) if name == "extractor_adapter" and value else value)
+    args.caps = {**{p: Decimal(usd) for p, usd in state["caps"].items()}, **args.given_caps}
+    args.resumed = state
+    return _run_command(args)
+
+
+def _state(out: Path) -> dict | None:
+    """The run state in ``out``, or None when there is none to read."""
+
+    try:
+        state = _read(out / STATE)
+    except (OSError, ValueError):
+        return None
+    return state if state.get("format") == STATE_FORMAT else None
+
+
+def _amend_cap_command(args: argparse.Namespace) -> int:
+    """Record a provider's new cap in the run's ledger, with who decided it and why, and keep
+    it for the run's resume. Nothing is sent."""
+
+    try:
+        out = zq.require_local(args.out)
+    except zq.NotLocal as refused:
+        print(f"refused: {refused}")
+        return 2
+    state = _state(out)
+    if state is None:
+        print(f"refused: {out} holds no {STATE} of a run")
+        return 2
+    provider = args.provider
+    if provider not in state["caps"]:
+        print(f"refused: no ledger of this run bills {provider}")
+        return 2
+    name = zb.LEDGER if provider == _provider(GENERATOR_KEY) else zb.judge_ledger(provider)
+    folder = Path(state["books"])
+    try:
+        held = zb.held_limit(zb.Books(name, folder=folder))
+        if held is None:
+            print(f"refused: nothing is booked for {provider} yet; a run pins the cap it is given")
+            return 2
+        new = Decimal(args.usd)
+        zb.amend_limit(
+            zb.Books(name, limit_usd=zb.usd(held), folder=folder),
+            new,
+            decided_by=args.decided_by,
+            reason=args.reason,
+            now=zr._now(),
+        )
+    except zb.BooksRefused as refused:
+        print(f"refused: the {provider} ledger: {refused.code}")
+        return 2
+    except (ArithmeticError, ValueError) as bad:
+        print(f"refused: {bad}")
+        return 2
+    state["caps"][provider] = str(new)
+    _write(out / STATE, state)
+    print(
+        f"{provider}: cap USD {zb.usd(held)} raised to USD {new}, decided by "
+        f"{args.decided_by}; next: z4_run.py run --resume --out {out}"
+    )
+    return 0
+
+
+def _unkept(argv: Sequence[str]) -> list[str]:
+    """The options of a resume's command line that it does not take: its run keeps them."""
+
+    taken = {"--resume", "--as-is", "--out", "--cap"}
+    return sorted({w.split("=", 1)[0] for w in argv if w.startswith("--")} - taken)
 
 
 def _stopped_unseen(error: Exception, out: Path) -> int:
@@ -1017,6 +1693,7 @@ def _synthetic_command(args: argparse.Namespace, config: Mapping, out: Path) -> 
         args,
         out,
         models,
+        config=config,
         questions=questions,
         record=record,
         snapshot=world.snapshot,
@@ -1077,6 +1754,7 @@ def _protected_command(args: argparse.Namespace, config: Mapping, out: Path) -> 
             args,
             out,
             models,
+            config=config,
             questions=args.protected,
             record=record,
             snapshot=snapshot,
@@ -1132,6 +1810,7 @@ def _answer_and_judge(  # noqa: PLR0913 - one run's set, snapshot and models
     out: Path,
     models: tuple,
     *,
+    config: Mapping,
     questions: Path,
     record: Path,
     snapshot: zr.Snapshot,
@@ -1140,7 +1819,40 @@ def _answer_and_judge(  # noqa: PLR0913 - one run's set, snapshot and models
     now: str,
 ) -> int:
     generator, judges, extractor = models
-    folder = args.books or out / "books"
+    folder = Path(args.books or out / "books").resolve()  # a resume may start elsewhere
+    books, judge_books = provider_books(config, args.caps, folder)
+    refused = _refused_books(_ledgers(books, judge_books))
+    if refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    resumed = args.resumed
+    run_id = resumed["run_id"] if resumed else f"z4-{zr._stamp()}-{secrets.token_hex(3)}"
+    now = resumed["created_at"] if resumed else now
+    out.mkdir(parents=True, exist_ok=True)
+    _write(
+        out / STATE,
+        {
+            "format": STATE_FORMAT,
+            "run_id": run_id,
+            "created_at": now,
+            "seed": args.seed,
+            "set": {
+                "protected": args.protected is not None,
+                "questions": str(Path(questions).resolve()),
+                "freeze_record": str(Path(record).resolve()),
+                "index": None if args.index is None else str(Path(args.index).resolve()),
+            },
+            "judges": str(
+                Path(args.judges or (PROTECTED_JUDGES if args.protected else JUDGES)).resolve()
+            ),
+            "books": str(folder),
+            "caps": {provider: str(usd) for provider, usd in sorted(args.caps.items())},
+            "options": {
+                name: str(v.resolve()) if isinstance(v := getattr(args, name), Path) else v
+                for name in KEPT
+            },
+        },
+    )
     summary = run(
         questions,
         record,
@@ -1148,14 +1860,15 @@ def _answer_and_judge(  # noqa: PLR0913 - one run's set, snapshot and models
         families=families,
         generator=generator,
         extractor=extractor,
-        books=zb.Books(zb.LEDGER, limit_usd=Decimal(args.pot_usd), folder=folder),
-        judge_books=zb.Books(
-            zb.JUDGE_LEDGER, limit_usd=Decimal(args.judge_pot_usd), folder=folder
-        ),
+        books=books,
+        judge_books=judge_books,
         out=out,
         seed=args.seed,
         now=now,
-        run_id=f"z4-{zr._stamp()}-{secrets.token_hex(3)}",
+        run_id=run_id,
+        reference_size=args.reference_size,
+        resume=resumed is not None,
+        as_is=args.as_is,
         settings=zr.Settings(
             max_input_tokens=args.max_input_tokens,
             decoding=zr.Decoding(
@@ -1235,7 +1948,14 @@ def _print_summary(summary: Mapping, out: Path) -> None:
     print(f"run {summary['run_id']}: {matrix['cells']} cells {matrix['outcomes']}")
     if matrix["stopped"]:
         print(f"the matrix stopped: {matrix['stopped']}")
-    if summary["packet"] is None:
+    if summary["packet"] is None and matrix["stopped"]:
+        print(
+            "no packet: the matrix stopped before its end. Raise the cap with z4_run.py "
+            f"amend-cap --out {out} --provider <provider> --usd <USD> --decided-by <who> "
+            f"--reason <why>, then z4_run.py run --resume --out {out}; or pack and judge what "
+            f"it answered with z4_run.py run --resume --as-is --out {out}"
+        )
+    elif summary["packet"] is None:
         print("no packet: too few cells were answered")
     for name, judge in summary["judges"].items():
         print(
@@ -1247,13 +1967,23 @@ def _print_summary(summary: Mapping, out: Path) -> None:
     for name, judge in ((summary["stability"] or {}).get("judges") or {}).items():
         if judge["stopped"]:
             print(f"judge {name}, second pass: {judge['calls']} calls, stopped: {judge['stopped']}")
-    pots = cost["pots_micro_usd"]
     print(
-        f"cost: generator USD {zb.usd(cost['generator_micro_usd'])} of "
-        f"{zb.usd(pots['generator'])}, judges USD {zb.usd(cost['judges_micro_usd'])} of "
-        f"{zb.usd(pots['judges'])}, total USD {zb.usd(cost['total_micro_usd'])}"
+        f"cost: generator USD {zb.usd(cost['generator_micro_usd'])}, judges USD "
+        f"{zb.usd(cost['judges_micro_usd'])}, total USD {zb.usd(cost['total_micro_usd'])}"
     )
-    print(f"written to {out}; next: z4_run.py report --out {out}")
+    for name, ledger in cost["ledgers"].items():
+        print(
+            f"{_label(name)}: this run USD {zb.usd(ledger['run_micro_usd'])}, in all USD "
+            f"{zb.usd(ledger['all_micro_usd'])} of its cap USD {zb.usd(ledger['pot_micro_usd'])}"
+        )
+    if _finished(summary):
+        print(f"written to {out}; next: z4_run.py report --out {out}")
+    elif summary["packet"] is not None:
+        print(
+            f"written to {out}; a judge stopped: raise its provider's cap with z4_run.py "
+            f"amend-cap and finish with z4_run.py run --resume --out {out}; or let every "
+            f"judge whose cap allows it judge on with z4_run.py run --resume --as-is --out {out}"
+        )
 
 
 def _report_command(args: argparse.Namespace) -> int:
@@ -1284,9 +2014,129 @@ def _report_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def _register_control_command(args: argparse.Namespace) -> int:
+    try:
+        written = register_control(
+            args.packet,
+            args.key,
+            judges=args.judges,
+            agreement=args.agreement,
+            editions=args.editions,
+            now=zr._now(),
+        )
+    except (ControlRefused, zq.NotLocal) as refused:
+        print(f"refused, nothing written: {refused}")
+        return 2
+    except (OSError, ValueError, LookupError, TypeError) as unread:
+        print(f"refused, nothing written: {type(unread).__name__}: {unread}")
+        return 2
+    held = _read(written)
+    print(
+        f"registered {written}: packet {held['packet']['packet_id']} "
+        f"({held['packet']['answers']} answers, SHA-256 {held['packet']['sha256']}), key "
+        f"SHA-256 {held['key']['sha256']}, judges SHA-256 {held['judges']['sha256']}, "
+        f"agreement of run {held['agreement']['run_id']} with {held['agreement']['rater']}"
+    )
+    print(f"next: z4_run.py judge-control --register {written} --out <empty local folder>")
+    return 0
+
+
+def _judge_control_command(args: argparse.Namespace) -> int:
+    """The registered control, judged; every refusal before anything is sent or written."""
+
+    try:
+        held, _, _ = _registered(args.register)
+        config = load_judges(Path(held["judges"]["file"]))
+    except ControlRefused as refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    except (OSError, ValueError, LookupError, TypeError) as unread:
+        print(f"refused, nothing sent: {args.register} is unreadable ({type(unread).__name__})")
+        return 2
+    providers = sorted(set(_billed(config).values()))
+    unused = sorted(set(args.given_caps) - set(providers))
+    if unused:
+        print(f"refused, nothing sent: --cap {', '.join(unused)}: no judge is billed by it")
+        return 2
+    caps = {
+        **{p: Decimal(CAPS_USD[p]) for p in providers if p in CAPS_USD},
+        **args.given_caps,
+    }
+    uncapped = sorted(set(providers) - set(caps))
+    if uncapped:
+        print(f"refused, nothing sent: no cap for {', '.join(uncapped)}")
+        return 2
+    if args.estimate:
+        return _control_estimate(args, held, config, caps)
+    needed = sorted({j["key"] for kind in ("typed", "reasoning") for j in config[kind]})
+    missing = [name for name in needed if not os.environ.get(name)]
+    if missing:
+        print(f"refused, nothing sent: not set: {', '.join(missing)}")
+        return 2
+    try:
+        out = zq.require_local(args.out)
+    except zq.NotLocal as refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    if out.exists() and any(out.iterdir()):
+        print(f"refused, nothing sent: {out} is not empty")
+        return 2
+    books = judges_ledgers(config, caps, out / "books")
+    refused = _refused_books(books.values())
+    if refused:
+        print(f"refused, nothing sent: {refused}")
+        return 2
+    try:
+        judges = _live_judges(config)
+    except ImportError as error:
+        print(f"refused, nothing sent: {error.name} is not installed; run with --with '{LITELLM}'")
+        return 2
+    run_id = f"z4-control-{zr._stamp()}-{secrets.token_hex(3)}"
+    try:
+        result = judge_control(
+            args.register,
+            out,
+            judge_books=books,
+            run_id=run_id,
+            now=zr._now(),
+            judge_input_tokens=args.judge_input_tokens,
+            **judges,
+        )
+    except Exception as error:  # noqa: BLE001 - its message may quote the packet
+        return _stopped_unseen(error, out)
+    _print_control(result, out)
+    return 1 if any(judge["stopped"] for judge in result["judges"].values()) else 0
+
+
+def _print_control(result: Mapping, out: Path) -> None:
+    """Counts, rates, decisions and cost: no answer, no verdict of a single answer."""
+
+    print(f"control run {result['run_id']}: every answer expected {result['expected']}")
+    for name, judge in result["judges"].items():
+        rates = judge["false_acceptance"]
+        print(
+            f"judge {name} ({judge['model']}): {judge['counts']}, {judge['valid']} valid; "
+            f"false acceptance ja {rates['ja_only']}, ja+teilweise {rates['ja_teilweise']}; "
+            f"kappa against the reference {judge['kappa']}; meets the thresholds: "
+            + ", ".join(
+                f"{rule} {decision['reliable']}" for rule, decision in judge["decision"].items()
+            )
+            + f"; {judge['calls']} calls, USD {zb.usd(judge['cost_micro_usd'])}"
+            + (f", stopped: {judge['stopped']}" if judge["stopped"] else "")
+        )
+    cost = result["cost"]
+    print(f"cost: judges USD {zb.usd(cost['judges_micro_usd'])}")
+    for name, ledger in cost["ledgers"].items():
+        print(
+            f"{_label(name)}: this run USD {zb.usd(ledger['run_micro_usd'])} of its cap USD "
+            f"{zb.usd(ledger['pot_micro_usd'])}"
+        )
+    print(f"written to {out / CONTROL}")
+
+
 def _estimate_command(args: argparse.Namespace) -> int:
     """The estimate of a frozen set's run, read from its freeze record alone: the question
-    file stays unopened. A ``primary`` set takes the protected run's judges and pot."""
+    file stays unopened. A ``primary`` set takes the protected run's judges."""
 
     try:
         tier = zq.recorded_tier(args.freeze_record)
@@ -1296,41 +2146,36 @@ def _estimate_command(args: argparse.Namespace) -> int:
     except (OSError, ValueError, LookupError):
         print("refused: --freeze-record is not the freeze record of a question set")
         return 2
-    protected = tier == "primary"
-    judges = args.judges or (PROTECTED_JUDGES if protected else JUDGES)
+    judges = args.judges or (PROTECTED_JUDGES if tier == "primary" else JUDGES)
     try:
         config = load_judges(judges)
     except (OSError, ValueError, LookupError, TypeError):
         print("refused: --judges is not a judges file in USD")
         return 2
-    pot = args.pot_usd or (PROTECTED_POT_USD if protected else None)
     try:
-        result = _estimated(args, config, questions=questions, pot=pot)
+        caps = {**{p: Decimal(usd) for p, usd in CAPS_USD.items()}, **parse_caps(args.cap)}
+        result = estimate(
+            config,
+            questions=questions,
+            # the effort changes no ceiling: the output allowance bounds thinking and answer
+            generator=zl.ClaudeGenerator(None, effort="high"),
+            settings=zr.Settings(
+                max_input_tokens=args.max_input_tokens,
+                decoding=zr.Decoding(
+                    temperature=None, seed=None, max_output_tokens=args.max_output_tokens
+                ),
+            ),
+            judge_input_tokens=args.judge_input_tokens,
+            typed_requests=args.typed_requests,
+            stability=args.stability,
+            caps=caps,
+            reference_size=args.reference_size,
+        )
     except ValueError as error:
         print(f"refused: {error}")
         return 2
     _print_estimate(result, judges=Path(judges).name)
     return 0
-
-
-def _estimated(args: argparse.Namespace, config: Mapping, *, questions: int, pot) -> dict:
-    return estimate(
-        config,
-        questions=questions,
-        # the effort changes no ceiling: the output allowance bounds thinking and answer
-        generator=zl.ClaudeGenerator(None, effort="high"),
-        settings=zr.Settings(
-            max_input_tokens=args.max_input_tokens,
-            decoding=zr.Decoding(
-                temperature=None, seed=None, max_output_tokens=args.max_output_tokens
-            ),
-        ),
-        judge_input_tokens=args.judge_input_tokens,
-        typed_requests=args.typed_requests,
-        stability=args.stability,
-        pot_usd=None if pot is None else Decimal(pot),
-        judge_pot_usd=None if args.judge_pot_usd is None else Decimal(args.judge_pot_usd),
-    )
 
 
 def _print_estimate(result: Mapping, *, judges: str) -> None:
@@ -1346,8 +2191,39 @@ def _print_estimate(result: Mapping, *, judges: str) -> None:
     print(
         f"generator {gen['model']} ({gen['provider']}): {gen['calls']} calls at most, "
         f"USD {zb.usd(gen['per_call_micro_usd'])} each, USD {zb.usd(gen['ceiling_micro_usd'])}"
-        + ("" if gen["pot_micro_usd"] is None else f"; its pot USD {zb.usd(gen['pot_micro_usd'])}")
     )
+    _print_bounds(result)
+
+
+def _control_estimate(
+    args: argparse.Namespace, held: Mapping, config: Mapping, caps: Mapping[str, Decimal]
+) -> int:
+    try:
+        result = estimate_judges(
+            config,
+            answers=held["packet"]["answers"],
+            judge_input_tokens=args.judge_input_tokens,
+            typed_requests=args.typed_requests,
+            caps=caps,
+        )
+    except ValueError as error:
+        print(f"refused: {error}")
+        return 2
+    print(
+        f"estimate, no call sent: {result['answers']} answers of the control packet, "
+        "each judged once by every judge"
+    )
+    print(
+        "every call at the ceiling the books reserve it at, standard rates of "
+        f"{Path(held['judges']['file']).name}; an upper bound, not a forecast"
+    )
+    _print_bounds(result)
+    return 0
+
+
+def _print_bounds(result: Mapping) -> None:
+    """Each judge's ceiling, each provider's ceiling, cap and bound, and the total."""
+
     for name, judge in result["judges"].items():
         unit = (
             f"{judge['calls']} calls"
@@ -1363,31 +2239,18 @@ def _print_estimate(result: Mapping, *, judges: str) -> None:
     assumed = (
         f"if a typed judge sends at most {result['typed_requests_per_answer']} requests per answer"
     )
-    for provider, bound in result["providers"].items():
+    for provider, row in result["providers"].items():
         print(
-            f"{provider}: at most USD {zb.usd(bound)}"
-            + (f", {assumed}" if provider in result["assumed"] else "")
+            f"{provider} ({', '.join(row['models'])}): ceiling USD "
+            f"{zb.usd(row['ceiling_micro_usd'])}"
+            + (f", {assumed}" if row["conditional"] else "")
+            + f"; cap USD {zb.usd(row['cap_micro_usd'])}; at most USD "
+            f"{zb.usd(row['bound_micro_usd'])}"
+            + (" whatever it sends" if row["conditional"] else "")
+            + ("" if row["fits"] else "; the cap is reached before every call fits at its ceiling")
         )
-    pot, together = result["judge_pot_micro_usd"], result["judges_bound_micro_usd"]
-    if pot is not None and together == pot:
-        print(
-            f"judges together: at most USD {zb.usd(pot)} "
-            "(their pot: the books admit no judge call past it)"
-        )
-    elif result["conditional"]:
-        print(
-            f"judges together: at most USD {zb.usd(together)}, {assumed}; "
-            + (
-                "no judges' pot given"
-                if pot is None
-                else f"whatever they send, at most their pot, USD {zb.usd(pot)}"
-            )
-        )
-    else:
-        print(f"judges together: at most USD {zb.usd(together)}")
     print(
-        f"total: at most USD {zb.usd(result['total_micro_usd'])}"
-        + (f", {assumed}" if result["conditional"] else "")
+        f"total: at most USD {zb.usd(result['total_micro_usd'])}, whatever a typed judge sends"
     )
 
 
@@ -1407,7 +2270,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Z4: answer, judge and report.")
     sub = parser.add_subparsers(dest="command", required=True)
     live = sub.add_parser("run", help="answer under A, B and C and let the judges score")
-    which = live.add_mutually_exclusive_group(required=True)
+    which = live.add_mutually_exclusive_group()
     which.add_argument(
         "--devset", action="store_true", help="the built-in synthetic development set"
     )
@@ -1428,9 +2291,13 @@ def main(argv: list[str] | None = None) -> int:
     live.add_argument("--index", type=Path, help="the evaluation index (z4_evaluation.py build)")
     live.add_argument("--out", type=Path, required=True, help="an empty local folder")
     live.add_argument(
-        "--pot-usd", help=f"the generator's pot; --protected: {PROTECTED_POT_USD} unless given"
+        "--cap",
+        action="append",
+        default=[],
+        metavar="PROVIDER=USD",
+        help="the most a provider may bill, once per provider; default "
+        + ", ".join(f"{p}={usd}" for p, usd in CAPS_USD.items()),
     )
-    live.add_argument("--judge-pot-usd", help="the judges' pot")
     live.add_argument(
         "--judges",
         type=Path,
@@ -1458,7 +2325,24 @@ def main(argv: list[str] | None = None) -> int:
     )
     live.add_argument("--stability", type=int, default=0, help="answers judged twice")
     live.add_argument(
+        "--reference-size",
+        type=int,
+        default=None,
+        help=f"answers the human reference rates, {zp.REFERENCE_MIN} to {zp.REFERENCE_MAX}; "
+        f"default {zp.REFERENCE_DEFAULT}, one per question, or all answers if fewer",
+    )
+    live.add_argument(
         "--seed", default=None, help="the blind order's seed; --protected: drawn afresh"
+    )
+    live.add_argument(
+        "--resume",
+        action="store_true",
+        help=f"continue the stopped run in --out with its own set and options ({STATE})",
+    )
+    live.add_argument(
+        "--as-is",
+        action="store_true",
+        help="with --resume: pack and judge what a stopped matrix answered, run no more cells",
     )
     live.add_argument(
         "--books",
@@ -1466,6 +2350,14 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="default: <out>/books; with --protected a folder outside the repository",
     )
+    raise_ = sub.add_parser(
+        "amend-cap", help="record a provider's raised cap for a run's resume; nothing sent"
+    )
+    raise_.add_argument("--out", type=Path, required=True, help="the stopped run's folder")
+    raise_.add_argument("--provider", required=True, help="the provider, as --cap names it")
+    raise_.add_argument("--usd", required=True, help="its new cap in USD")
+    raise_.add_argument("--decided-by", required=True, help="who decided it")
+    raise_.add_argument("--reason", required=True, help="why")
     told = sub.add_parser("report", help="scores per variant and the judges' agreement")
     told.add_argument("--out", type=Path, required=True, help="a finished run's folder")
     told.add_argument("--reference", type=Path, default=None)
@@ -1480,9 +2372,13 @@ def main(argv: list[str] | None = None) -> int:
         "--judges", type=Path, default=None, help="default as for run: by the record's tier"
     )
     bound.add_argument(
-        "--pot-usd", default=None, help=f"the generator's pot; primary: {PROTECTED_POT_USD}"
+        "--cap",
+        action="append",
+        default=[],
+        metavar="PROVIDER=USD",
+        help="a provider's cap, as for run; default "
+        + ", ".join(f"{p}={usd}" for p, usd in CAPS_USD.items()),
     )
-    bound.add_argument("--judge-pot-usd", default=None, help="the judges' pot, if decided")
     bound.add_argument("--max-input-tokens", type=int, default=zr.Settings().max_input_tokens)
     bound.add_argument(
         "--max-output-tokens", type=int, default=zr.Decoding().max_output_tokens
@@ -1490,28 +2386,109 @@ def main(argv: list[str] | None = None) -> int:
     bound.add_argument("--judge-input-tokens", type=int, default=80_000)
     bound.add_argument("--stability", type=int, default=0, help="answers judged twice")
     bound.add_argument(
+        "--reference-size",
+        type=int,
+        default=zp.REFERENCE_DEFAULT,
+        help="answers the human reference rates, as the run's option: bounds --stability",
+    )
+    bound.add_argument(
         "--typed-requests",
         type=int,
         default=TYPED_REQUESTS,
         help="typed requests per answer: an assumption, the answers decide the real count",
     )
+    fix = sub.add_parser(
+        "register-control",
+        help="fix a control packet, its key, the judges and their agreement with the "
+        "reference by SHA-256, before any judge runs; nothing sent",
+    )
+    fix.add_argument("--packet", type=Path, required=True, help="the control packet")
+    fix.add_argument(
+        "--key", type=Path, required=True, help="the key of its planted errors: hashed only"
+    )
+    fix.add_argument(
+        "--agreement",
+        type=Path,
+        required=True,
+        help="the report.json of the run whose judges were measured against the reference",
+    )
+    fix.add_argument(
+        "--edition",
+        dest="editions",
+        action="append",
+        required=True,
+        help="an edition the typed judges may name, as that run offered them; once each",
+    )
+    fix.add_argument("--judges", type=Path, default=PROTECTED_JUDGES)
+    control = sub.add_parser(
+        "judge-control",
+        help="let the registered judges judge a registered control packet; nothing generated",
+    )
+    control.add_argument(
+        "--register", type=Path, required=True, help="the registration register-control wrote"
+    )
+    control.add_argument("--out", type=Path, help="an empty local folder; not with --estimate")
+    control.add_argument(
+        "--cap",
+        action="append",
+        default=[],
+        metavar="PROVIDER=USD",
+        help="the most a judges' provider may bill, once per provider; default as for run",
+    )
+    control.add_argument("--judge-input-tokens", type=int, default=80_000)
+    control.add_argument(
+        "--estimate", action="store_true", help="the most it can cost, per provider; nothing sent"
+    )
+    control.add_argument(
+        "--typed-requests",
+        type=int,
+        default=TYPED_REQUESTS,
+        help="with --estimate: typed requests per answer, an assumption",
+    )
     args = parser.parse_args(argv)
+    if args.command == "register-control":
+        return _register_control_command(args)
+    if args.command == "judge-control":
+        try:
+            args.given_caps = parse_caps(args.cap)
+        except ValueError as bad:
+            control.error(str(bad))
+        if not args.estimate and args.out is None:
+            control.error("give --out, or --estimate")
+        return _judge_control_command(args)
     if args.command == "estimate":
         return _estimate_command(args)
+    if args.command == "amend-cap":
+        return _amend_cap_command(args)
     if args.command != "run":
         return _report_command(args)
     protected = args.protected is not None
-    if protected and args.pot_usd is None:
-        args.pot_usd = PROTECTED_POT_USD
+    try:
+        args.given_caps = parse_caps(args.cap)
+    except ValueError as bad:
+        live.error(str(bad))
+    args.resumed = None
+    if args.as_is and not args.resume:
+        live.error("--as-is continues a stopped run: give it with --resume")
+    if args.resume:
+        unkept = _unkept(sys.argv[1:] if argv is None else argv)
+        if unkept:
+            live.error(
+                f"a resumed run keeps its set and options ({STATE}); not taken: "
+                + ", ".join(unkept)
+            )
+        return _resume_command(args)
+    if not (args.devset or args.questions or protected):
+        live.error("one of the arguments --devset --questions --protected is required")
+    if args.reference_size is not None and not (
+        zp.REFERENCE_MIN <= args.reference_size <= zp.REFERENCE_MAX
+    ):
+        live.error(f"--reference-size: {zp.REFERENCE_MIN} to {zp.REFERENCE_MAX} answers")
+    args.caps = {**{p: Decimal(usd) for p, usd in CAPS_USD.items()}, **args.given_caps}
     if args.seed is None:
         args.seed = secrets.token_hex(16) if protected else "z4-devset"
-    unset = [
-        f"--{name.replace('_', '-')}"
-        for name in ("pot_usd", "judge_pot_usd", "effort")
-        if getattr(args, name) is None
-    ]
-    if unset:  # no default for a value that is a decision
-        live.error(f"the following arguments are required: {', '.join(unset)}")
+    if args.effort is None:  # no default for a value that is a decision
+        live.error("the following arguments are required: --effort")
     return _run_command(args)
 
 

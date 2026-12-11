@@ -12,10 +12,10 @@ are then measured against that reference and against each other.
   claims with their citations, missing evidence) and the text of the passages the answer cites,
   nothing else: no variant, run, call or booking ID, no model, no supplied or searched passages,
   no extractor records, no cost or latency, no seed. It also fixes the reference sample
-  (``select_reference``): 6 to 10 answer IDs chosen by the seed, before anything is judged. The
-  key (answer ID to question, variant, repetition, run and answer hash, the seed and the
-  generator) stays local: ``write_packet`` refuses a packet or key path that git could publish
-  (``z4_questions.require_local``) and a key inside the packet folder.
+  (``select_reference``): 20 answer IDs by default, one per question, chosen by the seed before
+  anything is judged. The key (answer ID to question, variant, repetition, run and answer hash,
+  the seed and the generator) stays local: ``write_packet`` refuses a packet or key path that
+  git could publish (``z4_questions.require_local``) and a key inside the packet folder.
 * The reference: the person fills the form ``bewertung-<rater>.csv``, one row per sample answer
   with the overall verdict ``ja`` (correct), ``teilweise`` (partial) or ``nein`` (wrong); the
   words richtig, falsch, correct, partial and wrong are read as these codes. ``intake`` turns
@@ -65,8 +65,8 @@ VERDICT_CODES = ("ja", "teilweise", "nein")
 SUPPORT = "zitate"
 OVERALL = "gesamt"
 MIN_ANSWERS = 20
-REFERENCE_MIN, REFERENCE_MAX = 6, 10  # the human reference rates this many answers
-REFERENCE_DEFAULT = 8
+REFERENCE_MIN, REFERENCE_MAX = 6, 60  # the human reference rates this many answers
+REFERENCE_DEFAULT = 20  # one answer per question of the primary set (Erhan, 9 December 2026)
 REFERENCE_RATER = "E1"
 VERDICT_WORDS = {  # what a person may write for the three overall codes
     "richtig": "ja",
@@ -140,18 +140,46 @@ def select_questions(questions: Sequence[zq.Question], k: int, seed: str) -> lis
     return picked
 
 
-def select_reference(answer_ids: Sequence[str], n: int, seed: str) -> list[str]:
-    """The n answers the human reference rates (6 to 10), chosen by the seed, sorted by ID."""
+def select_reference(
+    answers: Mapping[str, tuple[str, str]], n: int, seed: str
+) -> list[str]:
+    """The n answers the human reference rates (6 to 60), sorted by ID.
+
+    ``answers`` maps an answer ID to its family and question. One answer of every question is
+    taken before a second of any: the questions in turn, one family after another in an order
+    fixed by the seed (``select_questions``), and the answer that stands for a question (its
+    variant) chosen by the seed too. Twenty answers of the primary set's twenty questions are
+    therefore one per question and four per family.
+    """
 
     if not REFERENCE_MIN <= n <= REFERENCE_MAX:
         raise ValueError(f"the reference rates {REFERENCE_MIN} to {REFERENCE_MAX} answers")
-    if len(answer_ids) < n:
-        raise ValueError(f"only {len(answer_ids)} answers, a reference of {n} asked")
+    if len(answers) < n:
+        raise ValueError(f"only {len(answers)} answers, a reference of {n} asked")
 
-    def rank(aid: str) -> str:
-        return hashlib.sha256(f"{seed}|reference|{aid}".encode()).hexdigest()
+    def rank(name: str) -> str:
+        return hashlib.sha256(f"{seed}|reference|{name}".encode()).hexdigest()
 
-    return sorted(sorted(answer_ids, key=rank)[:n])
+    of_question: dict[str, list[str]] = {}
+    family_of: dict[str, str] = {}
+    for aid, (family, question) in answers.items():
+        of_question.setdefault(question, []).append(aid)
+        family_of[question] = family
+    queues: dict[str, list[str]] = {}
+    for question in sorted(of_question, key=rank):
+        queues.setdefault(family_of[question], []).append(question)
+    order = []  # every family's first question, then every family's second, and so on
+    while any(queues.values()):
+        for family in sorted(queues, key=rank):
+            if queues[family]:
+                order.append(queues[family].pop(0))
+    stand_in = {q: sorted(ids, key=rank) for q, ids in of_question.items()}
+    picked: list[str] = []
+    while len(picked) < n:
+        for question in order:
+            if stand_in[question] and len(picked) < n:
+                picked.append(stand_in[question].pop(0))
+    return sorted(picked)
 
 
 def build_packet(  # noqa: PLR0913
@@ -267,7 +295,7 @@ def build_packet(  # noqa: PLR0913
             OVERALL: list(VERDICT_CODES),
         },
         "reference": select_reference(
-            [item["answer_id"] for item in items],
+            {e["answer_id"]: (e["family_id"], e["question_id"]) for e in entries},
             min(len(items), REFERENCE_DEFAULT)
             if reference_size is None
             else reference_size,
@@ -379,6 +407,107 @@ def markdown(packet: Mapping, digest: str) -> str:
             "",
         ]
     return "\n".join(lines)
+
+
+PACKET_FIELDS = ("format", "packet_id", "created_at", "set_id", "tier", "questions_sha256",
+                 "rubric", "reference", "items")  # fmt: skip
+ITEM_FIELDS = ("answer_id", "question", "editions", "required_statements",
+               "allowed_open_points", "answer", "cited_sources")  # fmt: skip
+SOURCE_FIELDS = ("passage_key", "edition", "page", "section", "text")
+
+
+def check_packet(packet: Mapping) -> list[str]:
+    """The packet's problems against the contract ``build_packet`` writes it by, or none.
+
+    The fields exactly (no variant, model or other field beside them), the rubric, unique
+    answer IDs, a reference sample of the packet's answers, every answer in the generator's
+    answer schema and its cited sources exactly the passages its claims cite. A problem names
+    fields and answer IDs only, never a text of the packet: it may be test material.
+    """
+
+    if not isinstance(packet, Mapping):
+        return ["the packet is not an object"]
+    problems = _fields("", packet, PACKET_FIELDS)
+    if problems:
+        return problems
+    if packet["format"] != PACKET_FORMAT:
+        problems.append(f"format is not {PACKET_FORMAT}")
+    if packet["rubric"] != {
+        "statements": list(STATEMENT_CODES),
+        SUPPORT: list(VERDICT_CODES),
+        OVERALL: list(VERDICT_CODES),
+    }:
+        problems.append("rubric is not the packet rubric")
+    if not isinstance(packet["items"], list) or not packet["items"]:
+        return [*problems, "items is not a list of answers"]
+    seen: list[str] = []
+    for n, item in enumerate(packet["items"], start=1):
+        if not isinstance(item, Mapping) or not isinstance(item.get("answer_id"), str):
+            problems.append(f"item {n} has no answer_id")
+            continue
+        aid = item["answer_id"]
+        if aid in seen:
+            problems.append(f"answer {aid} twice")
+        seen.append(aid)
+        problems += _item_problems(aid, item)
+    reference = packet["reference"]
+    if not isinstance(reference, list) or len(set(reference)) != len(reference):
+        problems.append("reference is not a list of distinct answer IDs")
+    else:
+        problems += [f"reference {aid} is no answer of the packet" for aid in reference
+                     if aid not in seen]  # fmt: skip
+    return problems
+
+
+def _fields(where: str, given: Mapping, fields: Sequence[str]) -> list[str]:
+    return [f"{where}missing {k}" for k in fields if k not in given] + [
+        f"{where}unexpected {k}" for k in sorted(set(given) - set(fields))
+    ]
+
+
+def _item_problems(aid: str, item: Mapping) -> list[str]:
+    # Imported here, not at the top: generation needs the model SDK, and intake and register
+    # run as plain Python where it is not installed.
+    import generation  # noqa: PLC0415
+
+    where = f"{aid}: "
+    problems = _fields(where, item, ITEM_FIELDS)
+    if problems:
+        return problems
+    if not isinstance(item["question"], str) or not item["question"].strip():
+        problems.append(f"{where}question is not a text")
+    if not isinstance(item["editions"], list) or not all(
+        isinstance(e, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", e) for e in item["editions"]
+    ):
+        problems.append(f"{where}editions are not ISO dates")
+    statements = item["required_statements"]
+    if not isinstance(statements, list):
+        problems.append(f"{where}required_statements is not a list")
+    else:
+        problems += [
+            f"{where}required statement {n} does not have exactly id and text"
+            for n, s in enumerate(statements, start=1)
+            if not isinstance(s, Mapping) or set(s) != {"id", "text"}
+            or not all(isinstance(v, str) for v in s.values())
+        ]
+    if not isinstance(item["allowed_open_points"], list) or not all(
+        isinstance(p, str) for p in item["allowed_open_points"]
+    ):
+        problems.append(f"{where}allowed_open_points is not a list of texts")
+    answer = generation._schema_problems(item["answer"])  # names fields, never model text
+    if answer:
+        return [*problems, *(f"{where}answer: {p}" for p in answer)]
+    sources = item["cited_sources"]
+    if not isinstance(sources, list) or not all(
+        isinstance(s, Mapping) and set(s) == set(SOURCE_FIELDS) for s in sources
+    ):
+        return [*problems, f"{where}cited_sources do not each have exactly "
+                + ", ".join(SOURCE_FIELDS)]  # fmt: skip
+    cited = {c for claim in item["answer"]["claims"] for c in claim["citations"]}
+    keys = [s["passage_key"] for s in sources]
+    if len(set(keys)) != len(keys) or set(keys) != cited:
+        problems.append(f"{where}cited_sources are not the passages its claims cite")
+    return problems
 
 
 def intake(form: Path, packet_path: Path, *, rater_id: str, submitted_at: str) -> dict:

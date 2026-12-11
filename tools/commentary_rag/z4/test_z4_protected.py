@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analyst_trace
 import passage_index as pi
 import product_index
+import z4_books as zb
 import z4_dryrun as dry
 import z4_evaluation as ze
 import z4_live as zl
@@ -110,7 +111,6 @@ class Protected:
             "--protected", str(questions or self.questions),
             "--index", str(self.index),
             "--out", str(self.out),
-            "--judge-pot-usd", "5",
             "--effort", "medium",
             "--max-input-tokens", "2000",
             "--max-output-tokens", "500",
@@ -212,9 +212,9 @@ def _protected(tmp_path: Path, monkeypatch, *, curated: bool = False) -> Protect
                 "luna": TypedStub("stub/luna", "openai", first_edition),
                 "jev": TypedStub("stub/jev", "typesafe", first_edition),
             },
-            "reasoning": {
-                "astra": ReasoningStub("stub/astra", "openai"),
-                "carbon": ReasoningStub("stub/carbon", "google"),
+            "reasoning": {  # named as the judges file names them, as the live judges are
+                j["name"]: ReasoningStub(f"stub/{j['name']}", j["family"])
+                for j in config["reasoning"]
             },
         }
 
@@ -243,7 +243,13 @@ def test_the_protected_command_runs_a_primary_set_over_the_evaluation_index(
     assert summary["matrix"] == {"cells": 21, "outcomes": {"answer": 21}, "stopped": None}
     assert summary["packet"]["answers"] == 21
     assert sorted(summary["judges"]) == ["astra", "carbon", "jev", "luna"]
-    assert summary["cost"]["pots_micro_usd"] == {"generator": 25_000_000, "judges": 5_000_000}
+    pots = {name: ledger["pot_micro_usd"] for name, ledger in summary["cost"]["ledgers"].items()}
+    assert pots == {  # the caps Erhan decided, each the pot of its provider's ledger
+        zb.LEDGER: 80_000_000,
+        zb.judge_ledger("openai"): 120_000_000,
+        zb.judge_ledger("gemini"): 45_000_000,
+        zb.judge_ledger("typesafe"): 4_500_000,
+    }
     # the test family's part is in the snapshot the run read, and reached the generator
     shown = " ".join(str(r.messages[0]["content"]) for r in protected.generator.requests)
     assert "Die Position 9105.00 wird neu aufgenommen" in shown
@@ -354,7 +360,10 @@ def test_a_protected_run_needs_an_index_that_holds_an_evaluation_revision(
 
 def _named(config: dict) -> dict:
     return {
-        "reasoning": [(j["name"], j["model"], j["effort"]) for j in config["reasoning"]],
+        "reasoning": [
+            (j["name"], j["model"], j["effort"], j["max_output_tokens"])
+            for j in config["reasoning"]
+        ],
         "typed": [(j["name"], j["model"]) for j in config["typed"]],
     }
 
@@ -372,17 +381,17 @@ def test_a_protected_run_takes_the_frontier_judges_unless_another_file_is_given(
     run.main(_command(tmp_path / "drei"))  # the synthetic set keeps the recorded four
     synthetic = _named(protected.seen["config"])
 
-    assert by_default == {
+    assert by_default == {  # Erhan, 10 December 2026: astra at xhigh, both at 32,000 tokens
         "reasoning": [
-            ("astra", "openai/gpt-6.2-astra", "high"),
-            ("carbon", "gemini/gemini-4-carbon", "high"),
+            ("astra", "openai/gpt-6.2-astra", "xhigh", 32_000),
+            ("carbon", "gemini/gemini-4-carbon", "high", 32_000),
         ],
         "typed": RECORDED_TYPED,
     }
     recorded = {
         "reasoning": [
-            ("sol", "openai/gpt-6.2-sol", "medium"),
-            ("neon", "gemini/gemini-4-neon", "medium"),
+            ("sol", "openai/gpt-6.2-sol", "medium", 8_000),
+            ("neon", "gemini/gemini-4-neon", "medium", 8_000),
         ],
         "typed": RECORDED_TYPED,
     }
@@ -463,20 +472,16 @@ def test_an_error_inside_a_protected_run_leaves_none_of_its_text_in_the_trace(
     assert root.attributes["tarifhub.error"] == "RuntimeError"  # the kind is kept
 
 
-def test_the_judges_pot_and_the_effort_of_a_protected_run_have_no_default(
-    protected: Protected, capsys
-) -> None:
-    def without(option: str) -> list[str]:
-        words = protected.command()
-        at = words.index(option)
-        return words[:at] + words[at + 2 :]
+def test_the_effort_of_a_run_has_no_default(protected: Protected, capsys) -> None:
+    words = protected.command()
+    at = words.index("--effort")
 
-    for option in ("--judge-pot-usd", "--effort"):
-        with pytest.raises(SystemExit) as stopped:
-            run.main(without(option))
-        assert stopped.value.code == 2 and option in capsys.readouterr().err
-    with pytest.raises(SystemExit):  # the synthetic sets still need every one of the three
-        run.main([word for word in _command(protected.out) if word not in ("--pot-usd", "0.50")])
+    with pytest.raises(SystemExit) as stopped:
+        run.main(words[:at] + words[at + 2 :])
+
+    assert stopped.value.code == 2 and "--effort" in capsys.readouterr().err
+    with pytest.raises(SystemExit):  # the synthetic sets need it too
+        run.main([word for word in _command(protected.out) if word not in ("--effort", "medium")])
 
     assert protected.generator.requests == [] and not protected.out.exists()
 
@@ -774,23 +779,23 @@ def test_a_mock_protected_run_is_reported_per_family_and_in_total(
                    for word in ("F-erfunden", "Frage-"))  # fmt: skip
     families = json.loads((world.out / "families.local.json").read_text(encoding="utf-8"))
     assert sorted(families["families"]) == FIVE
-    family_of = {
-        e["answer_id"]: e["family_id"]
+    question_of = {
+        e["answer_id"]: e["question_id"]
         for e in json.loads((world.out / "key.json").read_text(encoding="utf-8"))["items"]
     }
+    assert len({question_of[aid] for aid in rated}) == 20  # one rated answer per question
     for family in FIVE:
         row = families["families"][family]
         assert row["answers"] == 12  # four questions under A, B and C
         assert row["cells"] == {v: {"answer": 4} for v in ("A", "B", "C")}
         assert row["verdicts"]["carbon"]["ja"] == 9 and row["verdicts"]["carbon"]["nein"] == 3
         assert row["verdicts"]["astra"]["ja"] == 12
-        assert row["reference"]["n"] == sum(family_of[aid] == family for aid in rated)
-        if row["reference"]["n"]:
-            assert row["reference"]["judges"]["carbon"]["raw_agreement"] == 1.0
+        assert row["reference"]["n"] == 4  # each of its four questions once
+        assert row["reference"]["judges"]["carbon"]["raw_agreement"] == 1.0
     total = families["total"]
     assert total["answers"] == 60
     assert total["verdicts"]["carbon"]["ja"] == 45 and total["verdicts"]["carbon"]["nein"] == 15
-    assert total["reference"]["n"] == 8 and families["reference"] == {"rater": "E1", "n": 8}
+    assert total["reference"]["n"] == 20 and families["reference"] == {"rater": "E1", "n": 20}
     rejected = sum(label == "nein" for label in rated.values())
     accepted = total["reference"]["judges"]["astra"]["false_acceptance"]["accepted_by_judge"]
     assert accepted == rejected  # astra accepts every answer the reference rejects

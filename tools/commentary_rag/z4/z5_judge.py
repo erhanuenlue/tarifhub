@@ -184,12 +184,16 @@ def run_judge(  # noqa: PLR0913
     timeout_s: float = 600.0,
     repeat: int = 1,
     answer_ids: Sequence[str] | None = None,
+    previous: Mapping | None = None,
 ) -> dict:
     """Judge every packet item once, each call booked; a judge of the generator's family is
     refused, and so is any call the pot cannot hold (before anything is sent).
 
     ``answer_ids`` narrows the run to those answers; ``repeat`` names a repetition (the
-    stability check), whose calls are booked as cells of their own."""
+    stability check), whose calls are booked as cells of their own. ``previous`` resumes a
+    stopped run over the same packet: this judge's earlier result. An answer the books hold is
+    not judged again; it keeps its earlier judgement (or none), and the record lists its
+    earlier calls with this pass's."""
 
     if judge.family.casefold() == generator_family.casefold():
         raise JudgeRefused(
@@ -203,6 +207,7 @@ def run_judge(  # noqa: PLR0913
         )
     chosen = known if answer_ids is None else set(answer_ids)
     judgements: dict[str, dict | None] = {}
+    earlier = (previous or {}).get("judgements") or {}
     record = {
         "run_id": run_id,
         "repeat": repeat,
@@ -212,7 +217,7 @@ def run_judge(  # noqa: PLR0913
         "judged": 0,
         "no_judgement": 0,
         "not_run": 0,
-        "calls": [],
+        "calls": list(((previous or {}).get("record") or {}).get("calls", [])),
         "stopped": None,
     }
     worst = judge.ceiling_micro(max_input_tokens)
@@ -245,6 +250,10 @@ def run_judge(  # noqa: PLR0913
                     timeout_s,
                 )
         except zb.BooksRefused as refused:
+            if refused.code == "already_booked" and aid in earlier:
+                judgements[aid] = earlier[aid]  # judged in an earlier pass of this run
+                record["judged" if earlier[aid] is not None else "no_judgement"] += 1
+                continue
             if refused.code == "already_booked":
                 record["not_run"] += 1
                 continue

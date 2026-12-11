@@ -21,21 +21,21 @@ real commentaries exists.
 | `CURATOR-RULES-v2.md` | The frozen rules for test questions from the 2027 pre-publication (9 December 2026, ADR-036): a script counts first, a model drafts, Erhan reviews, corrects, releases and freezes. SHA-256 pinned in `z4_questions.py`. |
 | `CURATOR-RULES.md` | The first version of those rules (2 December 2026), which asked for an independent curator. Never applied and superseded; kept byte for byte as history, SHA-256 pinned in `z4_questions.py`. A set that names a curated family is refused with its hash. |
 | `z4_count_2027.py`, `z4-2027-count.json` | The count of what the pinned 2027 commentary adds to the test (rules 8 to 11 of the second rules), in totals and hashes only; each family's row stays in `z4-2027-families.local.json`, a local file git does not take. Run on 9 December 2026; the report's SHA-256 is pinned in `z4_questions.py`. |
-| `z4_books.py` | Z4's own books: `results/z4-ledger.jsonl` (judge: `results/z5-judge-ledger.jsonl`), a configurable pot pinned in the ledger, USD 0 by default. |
+| `z4_books.py` | Z4's own books: `results/z4-ledger.jsonl` (judges: `results/z5-judge-ledger.jsonl`, or one `z5-judge-ledger-<provider>.jsonl` per provider, as the run command keeps them), a configurable pot pinned in the ledger, USD 0 by default. |
 | `z4_runner.py` | The A/B/C runner with the `Generator` and `Extractor` interfaces. |
 | `z4_dryrun.py` | The dry run: the runner end to end on a synthetic world with a scripted generator and extractor. |
 | `z4_live.py` | The live adapters of the runner: `ClaudeGenerator` (Claude Opus 5.5 over the Messages API) and `PassageExtractor` (variant C, the Z3 extractor per passage). `extractor` builds it by the name of its Z3 arm: `regex` (free), `prompted` or `lora` (a local MLX model). |
 | `z4_devset.py` | The synthetic development set: an invented commentary in three editions and four questions on it. No real tariff content. |
-| `z4_run.py` | The run command: answer, pack, judge (`run`), then score and compare (`report`). `run --protected` is the test itself. |
+| `z4_run.py` | The run command: answer, pack, judge (`run`), then score and compare (`report`). `run --protected` is the test itself. `register-control` and `judge-control` judge a control packet of planted errors without generating (section below). |
 | `z4_evaluation.py` | The evaluation snapshot of the protected run: `build` makes the evaluation index, `evaluation_snapshot` reads its evaluation revision as the runner's `Snapshot`. |
 | `z4_scoring.py` | The Z4 scores (statement fulfilment, citation recall and precision, temporal error, abstention) and the overall verdict, computed in code from a typed judge's judgements. |
-| `z5_packets.py` | Blind packets with their reference sample, the rating form and file, registration by hash, each judge against the reference, the judges against each other and unblinding; `intake` and `register` on the command line. |
+| `z5_packets.py` | Blind packets with their reference sample, the packet contract (`check_packet`), the rating form and file, registration by hash, each judge against the reference, the judges against each other and unblinding; `intake` and `register` on the command line. |
 | `z5_agreement.py` | Cohen's kappa, raw agreement, false acceptance, AUROC and the thresholds a judge is reported against. |
 | `z5_judge.py` | The reasoning judges' interface, prompt and schema, the booked runner and the calibration record and check. |
 | `z5_reasoning.py` | The reasoning judges through LiteLLM (`openai/gpt-6.2-sol`, `gemini/gemini-4-neon`): one rubric verdict with a written rationale per answer. |
 | `z5_typed.py` | The typed judges through LiteLLM (`openai/gpt-6-luna` over the Decisions API, `typesafe/jev-1.14.0`): small yes/no and choice questions with raw probabilities, all wording in one place. |
 | `judges.json` | The four judges as recorded: model IDs, effort, output allowance and the prices read on 2026-12-08 with their sources. |
-| `judges-protected.json` | The judges of a protected run unless `--judges` names another file: the two typed judges as recorded and two frontier reasoning judges (`openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`) at effort `high`, prices read on 2026-12-08 with their sources. No call has been made to the two. |
+| `judges-protected.json` | The judges of a protected run unless `--judges` names another file: the two typed judges as recorded and two frontier reasoning judges (`openai/gpt-6.2-astra` at effort `xhigh`, `gemini/gemini-4-carbon` at effort `high`, both with 32,000 output tokens, as Erhan decided on 2026-12-10), prices read on 2026-12-08 with their sources. No call has been made to the two. |
 | `CALIBRATION.md` | The judge protocol. |
 | `BEWERTUNGSANLEITUNG.md`, `beispiel/` | The instruction sheet for the reference person (German) with a filled example on invented data. |
 | `test_z4_*.py`, `test_z5_*.py` | The offline tests (pilot suite, network blocked). |
@@ -276,7 +276,7 @@ and no variant first.
 ```bash
 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
   --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run --devset \
-  --out <empty folder outside the repository> --pot-usd <generator pot> --judge-pot-usd <judges' pot> --effort <effort>
+  --out <empty folder outside the repository> --effort <effort> [--cap <provider>=<USD> ...]
 ```
 
 - **`run`** answers the questions under A, B and C (`z4_runner`), packs every accepted answer
@@ -284,8 +284,10 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   judges and then the reasoning judges score each answer. With `--stability n` the first `n`
   answers of the reference sample are judged a second time, in cells of their own (no seeds
   exist, so stability is measured). It writes `matrix/`, `paket/`, `key.json`,
-  `judge-calls/`, `judgements.json` and `summary.json` into the run folder and prints counts
-  and cost only: no verdict, no variant.
+  `judge-calls/`, `judgements.json`, `summary.json` and `run-state.json` into the run folder
+  and prints counts and cost only: no verdict, no variant. A matrix that a cap stopped is not
+  packed (see **Caps** and **Resume**). The reference sample is one answer per question
+  (`--reference-size`, 6 to 60, default 20; all answers when there are fewer).
 - **`report --out <that folder>`** gives the Z4 scores per variant, the agreement between every
   two judges and each judge's stability, and writes `report.json`. Per variant it gives the
   outcome of every cell (`cells`) and the scores of all its answers; `paired` gives the same
@@ -311,30 +313,56 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   per provider (the key a model is billed under), with no call sent and the question file
   unopened: the question count comes from the freeze record. Every call is counted at the
   ceiling the books reserve it at: the generator's seven calls per question at the input cap
-  and the output allowance, stopped by its pot; a reasoning judge's one call per judged answer
-  at `--judge-input-tokens` and its output allowance; a typed judge's requests at the largest
-  state a request may carry. How many requests a typed judge sends follows the answers (two per
+  and the output allowance; a reasoning judge's one call per judged answer at
+  `--judge-input-tokens` and its output allowance; a typed judge's requests at the largest
+  state a request may carry. Per provider it prints its models, their ceiling, its cap and its
+  bound: the ceiling, or the cap where that is lower, and the cap whenever a typed judge bills
+  the provider, because how many requests a typed judge sends follows the answers (two per
   required statement, one per claim and per cited passage, one more), so `--typed-requests`
-  (40 per answer by default) is an assumption, not a bound: each sum that rests on it is
-  printed with that condition, and only `--judge-pot-usd` bounds the four judges together
-  whatever they send. `--stability` counts at most the reference sample's answers (8), as the
-  run repeats no others. A `primary` set takes the protected run's judges and pot.
+  (40 per answer by default) is an assumption, not a bound. Where a ceiling is over its cap the
+  line says so: the cap can stop the run before its end, and a resume finishes it. The total is
+  the sum of the bounds. `--cap` overrides a cap as for `run`. `--stability` counts at most the
+  reference sample's answers (`--reference-size`, 20 by default, as for `run`), as the run
+  repeats no others. A `primary` set takes the
+  protected run's judges.
 - **Exit status.** `run`: 0 when the matrix ran through, a packet exists and no judge was
   stopped in either pass; 1 when the run stopped early (the summary and the printed lines name
-  the stop); 2 when it was refused before anything was sent. `report`: 2 when refused (also
+  the stop and the command that goes on); 2 when it was refused before anything was sent.
+  `amend-cap`: 2 when refused (no run state, a provider the run has no ledger for, a cap below
+  what the ledger holds, nothing booked yet). `report`: 2 when refused (also
   for a run folder git could publish), 3 when the reference file changed after its
   registration. `estimate`: 2 when the freeze record or the judges file cannot be read, or a
   count is one no run has (a negative `--stability`, no typed request).
 - **Keys.** `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` must
-  be set; a missing one is named and nothing is sent. The folder must be empty.
-- **Pots.** The generator books into `z4-ledger.jsonl`, the judges into
-  `z5-judge-ledger.jsonl`, by default in `<out>/books`, each against the pot given on the
-  command line. A question is admitted only when all seven calls it may need (A 1, B 3, C 3) fit
-  the generator's pot at their ceiling; a judge call is admitted at its ceiling. A call that
-  does not fit is refused unsent, the run goes on with what it has, and the summary names the
-  stop. The summary's cost is what this run booked under its run ID; what the ledgers hold in
-  all (earlier runs count toward admission when `--books` names shared books) stands beside it,
-  and the judges' cost by LiteLLM beside the cost by the recorded prices.
+  be set; a missing one is named and nothing is sent. The folder must be empty (`--resume`
+  continues in a run's own folder).
+- **Caps.** Every provider has a cap, the most it may bill the run: `--cap <provider>=<USD>`,
+  once per provider, by default anthropic 80, openai 120, gemini 45 and typesafe 4.5 (Erhan, 9
+  December 2026). Each provider books into a ledger of its own, by default in `<out>/books`,
+  whose pot is its cap: the generator into `z4-ledger.jsonl`, the judges of a provider into
+  `z5-judge-ledger-<provider>.jsonl`, so a provider's judges stop together at its cap. A
+  question is admitted only when all seven calls it may need (A 1, B 3, C 3) fit the
+  generator's cap at their ceiling; every judge call and every typed request is admitted at its
+  ceiling, so a typed judge stops at its cap whatever number of requests it would send. A call
+  that does not fit is refused unsent. The run is refused before anything is sent when a cap
+  names a provider no model of the run is billed by, when a judge is billed by the generator's
+  provider, and when a ledger holds another cap than the run expects. The summary's cost is
+  what this run booked under its run ID, per ledger; what each ledger holds in all (earlier runs
+  count toward admission when `--books` names shared books) stands beside it, and the judges'
+  cost by LiteLLM beside the cost by the recorded prices.
+- **Resume.** A matrix that a cap stopped is not packed: the run ends with exit 1, its answers
+  and books kept. `amend-cap --out <run folder> --provider <provider> --usd <cap> --decided-by
+  <who> --reason <why>` records the raised cap in that provider's ledger (never below what it
+  holds) and in `run-state.json`; `run --resume --out <run folder>` then runs the cells the
+  matrix did not reach under the same run ID, seed and creation time, packs and judges. `run
+  --resume --as-is --out <run folder>` packs and judges what the stopped matrix answered and
+  runs no more cells. A judge that a cap stopped stops the judging: the judges after it, and
+  the second pass of `--stability`, are not run (`not_run` in the summary). After `amend-cap` a
+  resume judges on from there; `run --resume --as-is` instead lets every judge whose cap allows
+  it judge, and the stopped judge stays stopped. A resume takes its set, options and caps from
+  `run-state.json`, where every path is absolute (`--cap` may name a new cap; any other option
+  is refused). Nothing the books hold is sent twice: a booked matrix cell keeps its earlier
+  record, a booked judge call its earlier judgement.
 - **LiteLLM** is not a locked dependency: the command is run with `--with 'litellm==1.112.2'`,
   and a version below 1.104.2 (the first with `litellm.decisions` and `litellm.systemone`) is
   refused at start.
@@ -365,8 +393,8 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 
 ### The protected run
 
-Not run. It needs a frozen `primary` set (question file and freeze record, local) and the
-evaluation index. The index is built once, in two steps. The first writes this installation's
+It needs a frozen `primary` set (question file and freeze record, local) and the evaluation
+index. The index is built once, in two steps. The first writes this installation's
 index settings (poppler, the parser's hash, the token budget, the e5 model) unfrozen; setting
 `"frozen": true` in that file is Erhan's step:
 
@@ -398,15 +426,26 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   --freeze-record tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json
 ```
 
-On 9 December 2026, with the defaults (input cap 80,000 tokens, output allowance 4,096, the
-judges' input cap 80,000, no repeated answers, 40 typed requests per answer) and the prices of
-`pricing.json` and `judges-protected.json`, it gave: anthropic USD 25 (the generator's pot;
-its ceiling over 140 calls is USD 121.03), openai USD 72.48 (`gpt-6.2-astra` 57.60 and
-`gpt-6-luna` 14.88), gemini USD 28.80, typesafe USD 6.25; the judges together USD 107.53,
-in all USD 132.53. The openai and typesafe sums, and so the judges' and the total, hold only if
-a typed judge sends at most 40 requests per answer; a judges' pot bounds them whatever the
-judges send (with `--judge-pot-usd 60`: the judges at most USD 60, in all USD 85). These are
-ceilings, not a forecast: every call is counted at its full input cap and output allowance.
+The evaluation index was built on 9 December 2026, outside the repository, with the settings
+Erhan confirmed (`pdftotext` 26.02.0, the chunker's hash, a token budget of 256 under the
+model limit of 512, `intfloat/multilingual-e5-large` at revision `3d7cfbd`, BM25 k1 1.2 and b
+0.75, RRF k 60, rerank top 20) and the manifests `bag-al-commentaries-2021-2023.json` and
+`bag-al-2024-2025.json`. No sealed source was read. Hashes (SHA-256): the frozen settings file
+`26d0fb33ee8849e207af086abf2f1c0a4ee19e44cbd8e4a3587ae136a66c9a1f` (settings hash
+`984f6cdaeaad7c9ed5f178a6a55222ae5c2ce9ea67a6b6465e51f22ca32ef4aa`), the evaluation snapshot
+`c7e165ccec21dcdcb9fe7d56b05dec3e0a0ed3ece613c4d21e5c8ae5c690403e` and the file `evaluation.db`
+`f6cea5540d41dbd1845a628ab2f8cd3a3d6d31312e497af5a18ac3b88fe54ded`. Its counts per revision
+stay in the local build log: the difference between the two revisions is test material.
+
+On 10 December 2026, with the run's settings (input cap 80,000 tokens, `--max-output-tokens
+32000`, the judges' input cap 80,000, no repeated answers, 40 typed requests per answer), the
+judges of `judges-protected.json` and the default caps, `estimate --max-output-tokens 32000`
+gave per provider (ceiling, cap, bound): anthropic USD 206.98, 80, 80 (140 calls); openai USD
+130.08 (`gpt-6.2-astra` 115.20 at 32,000 output tokens, `gpt-6-luna` 14.88), 120, 120; gemini
+USD 57.60, 45, 45; typesafe USD 6.25, 4.5, 4.5; in all at most USD 249.50. Every ceiling but the
+typed judges' assumes each call at its full input cap and output allowance, so these are
+bounds, not a forecast: the books admit a call against what earlier calls actually cost, and
+each cap stops its provider before it is exceeded.
 
 Then the run is one command:
 
@@ -414,7 +453,7 @@ Then the run is one command:
 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
   --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run \
   --protected <frozen questions.json> --index <evaluation.db> --out <empty folder outside the repository> \
-  --judge-pot-usd <judges' pot> --effort <effort>
+  --effort high --max-output-tokens 32000
 ```
 
 Then the reference person rates the sample of the packet (`paket/bewertung-E1.csv`), the
@@ -460,7 +499,7 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   only when each such source is a commentary of the pinned 2027 manifest, by SHA-256. Then the
   questions' editions against the snapshot's: a
   question on an edition without a commentary there refuses the run with a count, before a
-  pot is touched.
+  ledger is touched.
 - **What it prints.** Counts, model names, cost and paths. A refusal is worded as above. An
   error after the refusals is printed by its kind only (`stopped: <error class>`, exit 1); its
   message and traceback, which may quote a question or a passage, go to `error.txt` in the run
@@ -468,16 +507,17 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   questions, answers and the key are in the run folder's files, as in every run: that folder,
   the index and the books (`--books`, whose cells are named by their question) stay outside
   the repository (`require_local`).
-- **Defaults.** The generator's pot is USD 25 (`--pot-usd`), the judges are those of
-  `judges-protected.json` (`--judges`), the extractor is `regex` (`--extractor`), the blind
-  order's seed is drawn afresh (`--seed`; the synthetic sets keep the fixed `z4-devset`), and a
-  packet needs at least 20 accepted answers (seven questions under A, B and C), the packet
-  contract's minimum. `--judge-pot-usd` and `--effort` have no default: the command does not
-  start without them.
+- **Defaults.** The caps above (`--cap`), the judges of `judges-protected.json` (`--judges`),
+  the extractor `regex` (`--extractor`), a reference sample of one answer per question
+  (`--reference-size 20`), a seed for the blind order drawn afresh (`--seed`; the synthetic
+  sets keep the fixed `z4-devset`), and a packet of at least 20 accepted answers (seven
+  questions under A, B and C), the packet contract's minimum. `--effort` has no default: the
+  command does not start without it.
 - **Tested** (`test_z4_protected.py`, `test_z4_evaluation.py`) on invented commentaries, a
   stand-in e5 model, seven invented questions and an invented split that stands where the
-  frozen one is for each test. The real e5 model, the real manifests and the real split were
-  not run through `build`.
+  frozen one is for each test. The real e5 model, the real manifests and the real split ran
+  through `build` once, for the evaluation index above (9 December 2026, outside the
+  repository).
 - **Mock dry run** (`test_a_mock_protected_run_is_reported_per_family_and_in_total`): the
   whole path in the shape of the primary set, with no model and no paid call. An invented split
   of five test families, four invented questions each, an evaluation index built from invented
@@ -492,6 +532,28 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   the count gives no curated family. Over an index built without `--protected` such a question
   is counted as uncovered and refuses the run. The 2027 workbook, list PDF and amendment are
   pinned and not indexed: the evaluation index holds commentaries only.
+- **Stated limits** (Erhan's sorting of the review of #123, and this change).
+  - A git checkout of its own inside `tools/commentary_rag/local/` is not detected:
+    `require_local` admits that folder by design, so a run folder or books placed in such a
+    checkout could be published through it.
+  - A directory-only ignore rule (such as `/run/`) does not match a run folder that does not
+    exist yet, so `run` refuses such a folder; the check errs toward refusing.
+  - The reference rates four answers per family (one per question): each judge's agreement
+    with it per family rests on four answers and is indicative, not a basis for a decision per
+    family.
+  - How many requests a typed judge sends per answer is an assumption in `estimate` (40). Only
+    the provider's cap bounds what it bills, so a typed judge can stop at its cap before every
+    answer is judged; a resume after `amend-cap` finishes it.
+  - A run that breaks off (Ctrl-C, a killed process; a cap stop is no break) keeps its books:
+    a matrix cell booked before its record was written, and a judge call booked before its
+    judge finished, are not sent again on resume and stay without an answer or a judgement
+    (a reasoning judge counts them as `not_run`). The judgements are written after every
+    judge, so a break loses at most the judgements of the judge that was running; a break
+    during that write itself is not covered (#128).
+  - `run --resume --as-is` is the choice to go on under the caps as they are: the judges
+    after a judge its cap stopped, and the stability pass, judge on under their own caps,
+    so the run does not stop at the first cap in that mode. No cap is exceeded (Erhan, 10
+    December 2026, from the review of #127).
 
 ## Smoke run on the synthetic set (2026-12-08)
 
@@ -534,8 +596,10 @@ The protocol is `CALIBRATION.md`; the decision and its limits are ADR-036.
    left out and the question's other answers stay), shuffles them with the seed and numbers
    them X01, X02, ... The packet shows the
    question, editions, required statements, allowed open points, the answer and the text of its
-   cited passages only. The same seed fixes the reference sample: 6 to 10 of the answer IDs (8
-   by default), so before any judge ran. The key (answer ID to question, variant, run, answer
+   cited passages only. The same seed fixes the reference sample, so before any judge ran: 6
+   to 60 of the answer IDs, 20 by default, one answer of every question before a second of any
+   (the questions in turn, one family after another, the answer standing for a question chosen
+   by the seed). Over the primary set that is one answer per question and four per family. The key (answer ID to question, variant, run, answer
    hash, the seed and the generator) is written apart, locally only, never in the packet folder.
 2. `write_packet` writes `paket.json`, `paket.md` (German reading copy) and the form of the
    reference person, `bewertung-E1.csv` (`answer_id;feld;urteil;bemerkung`, one row `gesamt`
@@ -564,6 +628,48 @@ The protocol is `CALIBRATION.md`; the decision and its limits are ADR-036.
 
 Every measure is checked on toy data against a hand calculation (`test_z5_agreement.py`).
 
+### A control packet of planted errors
+
+A control packet holds answers that are wrong by design, in the packet format, so the judges'
+false acceptance can be measured where the reference sample rejected nothing. Two commands judge
+it without generating an answer:
+
+```bash
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai python tools/commentary_rag/z4/z4_run.py register-control --packet <paket.json> \
+  --key <key file> --agreement <a reported run's report.json> --edition <ISO date> [--edition ...]
+UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
+  --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py \
+  judge-control --register <kontrolle-register.json> --out <empty local folder> [--cap <provider>=<USD>]
+```
+
+- **`register-control`** checks the packet against the packet contract (`z5_packets.check_packet`:
+  the fields exactly, the rubric, unique answer IDs, every answer in the generator's answer
+  schema, its cited sources exactly the passages its claims cite; a problem names fields and
+  answer IDs only) and writes `kontrolle-register.json` beside it, once: the SHA-256 of the
+  packet, of the key, of the judges file (`judges-protected.json` by default) and of the
+  agreement report, each judge's kappa against the reference from that report, the editions
+  the typed judges may name, the expected verdict `nein` for every answer, and the acceptance
+  rule. The key is hashed, never parsed, and no judge receives it.
+- **`judge-control`** refuses, before anything is sent, a registered file that no longer hashes
+  to its entry, a packet that breaks the contract, a missing API key, a cap for a provider no
+  judge is billed by and a folder that holds something. It then judges every answer once with
+  every judge, as `run` judges its packet (typed judges first, each provider's ledger in
+  `<out>/books` capped, no judge of the generator's family), and writes `judgements.json` and
+  `kontrolle.json`. Per judge: its verdicts counted, the valid ones (all but a missing
+  judgement, whose answers are listed), the false-acceptance rate `ja / valid` and, as ADR-036
+  counts `teilweise`, `(ja + teilweise) / valid` (`pruefen` is in neither numerator), and
+  `z5_agreement.judge_decision` from the registered kappa and each rate. `--estimate` prints
+  each provider's bound for the registered answers and sends nothing.
+- **Limits.** A control run has no resume: a judge its cap stops is reported (exit 1) and a new
+  run judges the packet again in a new folder. The rates measure the detection of the planted
+  errors, not the judges' error rate on ordinary answers.
+
+The results of the protected run of 9 December 2026, its reference E1 and the control of 11
+December 2026 (judge against E1, control false acceptance, the thresholds, scores per variant,
+cost, limits) are in
+[`docs/evidence/2026-12-11-z4-primary-run.md`](../../../docs/evidence/2026-12-11-z4-primary-run.md).
+
 ## Open decisions (Erhan)
 
 - **k of variant A**: 10 (ADR-026's recommended single-call baseline, equal to B's passage
@@ -577,33 +683,23 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
 - **Granularity at the extractor seam**: passages (as built) or sentences (the Z3 contract's
   unit).
 - **The protected run**: every value below is an option of `run --protected` or an entry of
-  `judges-protected.json`; the defaults named are carried over, not decided.
-  - The judges' pot (`--judge-pot-usd`, no default) and whether the generator's pot stays
-    USD 25 (`--pot-usd`).
-  - The generator's effort (`--effort`, no default), its output allowance
-    (`--max-output-tokens`, default the runner's) and its input cap (`--max-input-tokens`).
-  - The reasoning judges' output allowance at effort `high`: 8,000 tokens are carried over from
-    `judges.json`, and thinking tokens count as output. The input cap per judge call
-    (`--judge-input-tokens`, default 80,000).
-  - Unconfirmed without a paid call: that `openai/gpt-6.2-astra` accepts effort `high` (its
-    model page lists no effort values) and that LiteLLM 1.112.2 routes and prices both frontier
-    models.
+  `judges-protected.json`. Decided on 9 and 10 December 2026: the caps per provider (anthropic
+  USD 80, openai 120, gemini 45, typesafe 4.5), the generator's effort `high` with 32,000
+  output tokens (`--max-output-tokens 32000`), `gpt-6.2-astra` at effort `xhigh`, both reasoning
+  judges at 32,000 output tokens, a reference sample of one answer per question (20), and the
+  frozen settings of the evaluation index (built, above). Open:
+  - The generator's input cap (`--max-input-tokens`, default 80,000) and the input cap per
+    judge call (`--judge-input-tokens`, default 80,000).
+  - Unconfirmed without a paid call: that `openai/gpt-6.2-astra` accepts effort `xhigh`
+    (LiteLLM 1.112.2's model table says it does), that LiteLLM routes and prices both frontier
+    models, and that 32,000 output tokens hold the thinking at these efforts.
   - Variant C's extractor: the arm (`regex`, `prompted`, `lora`), the base model, the adapter
     folder and the allowance of new tokens per sentence (Z3 sized its cap from the longest
     target of its dataset). A model arm also needs an environment that holds mlx-lm together
     with the run's other packages, which is not checked.
-  - The settings file of the evaluation index: marking it frozen.
   - `--stability`: how many answers of the reference sample are judged twice (default 0).
-  - The reference sample per family: the code rates 6 to 10 answers (8 by default), chosen by
-    the seed and not stratified. Over five families that leaves most families with one rated
-    answer or none, so a judge's agreement with the reference per family is mostly undefined
-    or rests on one answer (the mock dry run: 1, 1, 1, 4 and 1). The options are those of
-    ADR-036's open question: one answer per question (20) or all 60, which the code's cap of 10
-    does not take today.
-  - The judges' pot against the estimate above: their ceilings add up to USD 107.53, and
-    that sum rests on the assumption of 40 typed requests per answer.
   - The books: `<out>/books` per run folder, or one shared `--books` folder, so that a second
-    attempt counts against the same pots.
+    attempt counts against the same caps.
   - A published freeze record lists each question ID with its family (`exposure`): it shows
     which test families the questions cover.
   - What an edition of the evaluation snapshot is: the first date a commentary is effective
@@ -625,8 +721,7 @@ Every measure is checked on toy data against a hand calculation (`test_z5_agreem
 
 ## Not built
 
-The local Qwen generator, the evaluation index of the real commentaries (its build command was
-run on invented PDFs only), an evaluation index in Postgres (it is a local SQLite file), a
+The local Qwen generator, an evaluation index in Postgres (it is a local SQLite file), a
 check that the protected set runs only once, the
 family-level bootstrap and the H1 rule over the Z4 scores, the calibration of the typed judges'
 bands, and Phase 4's recovery of interrupted cells (a call interrupted on the wire stays open at
