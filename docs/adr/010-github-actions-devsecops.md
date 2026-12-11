@@ -1,6 +1,6 @@
 # ADR-010: GitHub Actions CI/CD with DevSecOps gates
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The codebase is solo-owned and largely AI-produced, so quality and supply-chain assurance cannot rest on human discipline: every gate must be automated and visible in logs a grader can read. Above all, the inviolable rule ("No AI computes or mutates a billing value at serve time.") needs machine enforcement on every push, not a code-review convention.

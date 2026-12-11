@@ -150,7 +150,7 @@ def ai_map(
     source_version: str | None = None,
     settings: Settings | None = None,
 ) -> TariffRecord:
-    """AI-assisted mapping seam (pre-freeze only).
+    """Mapping seam where a model may fill non-billing fields (pre-freeze only).
 
     Default / offline / CI: returns the deterministic :func:`map_raw` result. When
     an ``ANTHROPIC_API_KEY`` is configured, a live Claude harmonizer *may* refine

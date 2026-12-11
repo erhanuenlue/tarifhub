@@ -1,6 +1,6 @@
 # ADR-004: Freeze, content-hash and lineage as the determinism anchor
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Tariff values are billing-relevant: they must be reproducible, auditable and stable. The rule "No AI computes or mutates a billing value at serve time" needs a mechanical anchor on the data itself: a served value must be provably the value that was reviewed and frozen, regardless of prompts, models or code changes since.

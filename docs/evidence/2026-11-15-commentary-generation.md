@@ -148,7 +148,7 @@ required claims were stated and each answer cited a passage covering their suppo
 claims (D5-R1, D5-R2, D6-R3) are semantic and left to human review. A passing term check is not
 semantic validation: it cannot see polarity or attribution.
 
-## Observations for the review (AI-assisted reading, not a human rating)
+## Observations for the review (a coding agent's reading, not a human rating)
 
 These come from reading the answers in the local review sheet with Claude (the same model family
 as the generator), so they are not independent and decide nothing:

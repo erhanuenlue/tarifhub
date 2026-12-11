@@ -1,6 +1,6 @@
 # ADR-022: Install the Python images from their lockfiles and build every image before merge
 
-*Status: Accepted · Date: 2026-10-29 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-10-29 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 CI tests and scans the committed `uv.lock` files and never re-resolves them (the owner decision of 2026-06-11 noted in `ci.yml`), but the four Python Dockerfiles ran `pip install .`, which re-resolved the open `pyproject.toml` ranges on every build. Built in October 2026, the images differed from their locks in 17 to 37 package versions, and the MCP image no longer started (`mcp` 2.3.0 instead of the locked 1.30.0). The `images` job ran on `main` only ([ADR-010](010-github-actions-devsecops.md)), so a broken image build showed up only after merge.

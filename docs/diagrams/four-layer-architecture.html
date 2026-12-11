@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The four layers and the freeze line</title>
+  <!-- Drawn with the diagram-design skill 2.6.170 (commit d7b0176, Layer stack type, fit size, font source system)
+       from the four-layer view in docs/arc42/03-context-scope.md and 05-building-block-view.md and the earlier
+       source docs/img/diagrams/four-layer-architecture.eraser. Each layer is labelled by what it does. Sized for the
+       A4 report width of 170 mm: the viewBox is 560 wide, so the smallest text (9) prints at 7.7 pt and the layer
+       names (15) at 12.9 pt. Exported locally to docs/img/diagrams/four-layer-architecture.png with the plugin's
+       export_png.py (scale 3). -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 560px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Layer stack · arc42 §3 and §5 · Diagram Design</p>
+    <h1>The four layers and the freeze line</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 560 472" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="four-layer-architecture-title four-layer-architecture-desc">
+      <title id="four-layer-architecture-title">The four layers and the freeze line</title>
+      <desc id="four-layer-architecture-desc">Layer stack of tarifhub: L0 harmonisation sits above the freeze line and is the only layer where a model may propose non-billing fields, at the ai_map step; the freeze writes a SHA-256 record hash; L1 serving, L2 rules and L3 apps sit below the line and read frozen values without changing them.</desc>
+      <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+      <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- direction indicator, left margin: values are written once above the line and only read below it -->
+      <text x="48" y="76" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">WRITE</text>
+      <text x="48" y="88" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">ONCE</text>
+      <line x1="48" y1="100" x2="48" y2="404" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+      <text x="48" y="424" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">READ</text>
+      <text x="48" y="436" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">ONLY</text>
+
+      <!-- above the freeze line -->
+      <text x="88" y="36" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ABOVE THE FREEZE LINE · PRE-FREEZE</text>
+      <rect x="88" y="48" width="448" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="88" y="48" width="448" height="72" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/>
+      <rect x="100" y="62" width="28" height="16" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
+      <text x="114" y="73" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">L0</text>
+      <text x="136" y="75" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Harmonisation</text>
+      <text x="524" y="74" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">services/ingestion</text>
+      <text x="136" y="94" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">adapters · parsers · ai_map · validate · score · review · freeze</text>
+      <text x="136" y="109" fill="#5a6580" font-size="10" font-family="'Geist', system-ui, sans-serif">A model may propose non-billing fields, only at the ai_map step.</text>
+
+      <!-- the freeze line: the one focal element -->
+      <rect x="88" y="136" width="448" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="88" y="136" width="448" height="56" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+      <text x="136" y="161" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Freeze line</text>
+      <text x="136" y="180" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">record_hash (SHA-256) · no model computes or changes a served value</text>
+
+      <!-- below the freeze line: one silhouette, hairline dividers -->
+      <text x="88" y="220" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">BELOW THE FREEZE LINE · DETERMINISTIC · READ-ONLY</text>
+      <rect x="88" y="232" width="448" height="216" rx="6" fill="#f5f5f5"/>
+      <rect x="88" y="232" width="448" height="216" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/>
+      <line x1="88" y1="304" x2="536" y2="304" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+      <line x1="88" y1="376" x2="536" y2="376" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+
+      <!-- L1 -->
+      <rect x="100" y="246" width="28" height="16" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
+      <text x="114" y="257" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">L1</text>
+      <text x="136" y="259" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Serving</text>
+      <text x="524" y="258" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">services/serving · services/mcp</text>
+      <text x="136" y="278" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">TarifCore: REST, FHIR R4, version diff, search</text>
+      <text x="136" y="293" fill="#5a6580" font-size="10" font-family="'Geist', system-ui, sans-serif">TarifMCP: read-only tools that return frozen records verbatim.</text>
+
+      <!-- L2 -->
+      <rect x="100" y="318" width="28" height="16" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
+      <text x="114" y="329" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">L2</text>
+      <text x="136" y="331" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Rules</text>
+      <text x="524" y="330" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">services/intelligence</text>
+      <text x="136" y="350" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">TarifIQ: frozen rule table, combinability, crosswalk</text>
+      <text x="136" y="365" fill="#5a6580" font-size="10" font-family="'Geist', system-ui, sans-serif">Offline-tested scaffold; the feature is post-CAS scope.</text>
+
+      <!-- L3 -->
+      <rect x="100" y="390" width="28" height="16" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
+      <text x="114" y="401" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">L3</text>
+      <text x="136" y="403" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif">Apps</text>
+      <text x="524" y="402" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">apps/tarifguard</text>
+      <text x="136" y="422" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">TarifGuard: search, record detail, review, explain</text>
+      <text x="136" y="437" fill="#5a6580" font-size="10" font-family="'Geist', system-ui, sans-serif">Read-only over values: shows frozen records as served.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

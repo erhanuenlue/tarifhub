@@ -1,6 +1,6 @@
 # ADR-034: The change extractor is an experiment outside the value path, trained and served locally
 
-*Status: Proposed · Date: 2026-12-02 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Proposed · Date: 2026-12-02 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 H2 asks whether a LoRA adapter improves structured extraction over the same base model. The extractor turns a commentary sentence into change records (position, kind, validity, stated TP values, evidence and reason as offsets); variant C of Z4 hands them to the generator. The feasibility spike of 1 and 2 December 2026 trained an adapter that was worse than the base on eight development sentences (P13) and had no portable serving route (P12). The data are small: the frozen split (`tools/commentary_rag/split/`, SHA-256 `01c8f767…a1e7c`) leaves 15 train families, 4 dev families and 5 test families before 2026, and the test families hold enumeration sentences only.

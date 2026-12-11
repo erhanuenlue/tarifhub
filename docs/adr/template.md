@@ -1,6 +1,6 @@
 # ADR-0XX: Title (decision, not topic)
 
-*Status: Proposed | Accepted | Superseded by ADR-0YY · Date: YYYY-MM-DD · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Proposed | Accepted | Superseded by ADR-0YY · Date: YYYY-MM-DD · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 What forces are at play? Two to four sentences. Name the constraint that makes this a decision rather than a preference.

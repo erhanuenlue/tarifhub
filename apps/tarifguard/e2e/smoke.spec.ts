@@ -66,9 +66,9 @@ test("capture console screenshots for the arc42 docs", async ({ page }) => {
   await expect(page.getByText("AA.00.0010").first()).toBeVisible();
   await shot("master-list.png");
 
-  // Detail — provenance + AI-assisted note + multilingual (SL medication with a price).
+  // Detail — provenance + pre-freeze proposal note + multilingual (SL medication with a price).
   await page.goto("/tariffs/SL/7680565740013");
-  await expect(page.getByText(/AI-assisted/i)).toBeVisible();
+  await expect(page.getByText(/Proposed before freeze/i)).toBeVisible();
   await expect(page.getByText("source document")).toBeVisible();
   await shot("detail-provenance.png");
 

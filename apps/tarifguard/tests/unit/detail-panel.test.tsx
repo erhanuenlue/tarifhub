@@ -28,10 +28,10 @@ describe("DetailPanel — frozen-record detail", () => {
       },
     });
     const { container } = render(<DetailPanel record={record} />);
-    expect(screen.getByText(/AI-assisted/i)).toBeTruthy();
+    expect(screen.getByText(/Proposed before freeze/i)).toBeTruthy();
     expect(screen.getByText(/claude-opus-4-8/)).toBeTruthy();
     // The AI note is plain muted text, not the certified-value styling.
-    const note = screen.getByText(/AI-assisted/i).closest("p");
+    const note = screen.getByText(/Proposed before freeze/i).closest("p");
     expect(note?.querySelector(".value-certified")).toBeNull();
   });
 

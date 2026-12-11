@@ -1,6 +1,6 @@
 # ADR-006: PostgreSQL 16 + pgvector as the single store
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The platform needs transactional integrity for its append-only lineage design (immutable frozen versions, uniqueness over the version tuple and over `record_hash`, an append-only `audit_log`) *and* multilingual semantic search, hostable in Switzerland by a solo operator. Every additional datastore is another system to secure, back up, and reconcile with the lineage story: the constraint is operational surface, not query features.

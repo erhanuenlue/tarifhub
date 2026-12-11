@@ -3,7 +3,7 @@
 # Build:  mkdocs build -f docs/mkdocs.yml --strict
 
 site_name: tarifhub
-site_description: AI-assisted harmonisation above a deterministic freeze line. FFHS CAS AI-Assisted Software Engineering.
+site_description: Tariff harmonisation with model-proposed fields above a deterministic freeze line. Inherited base (commit 530f850) and the FFHS CAS AI Engineering project.
 site_author: Erhan Ünlü
 docs_dir: .
 site_dir: ../site
@@ -56,7 +56,6 @@ markdown_extensions:
 nav:
   - Table of Contents: index.md
   - Summary: summary.md
-  - Report structure: report-structure.md
   - Architecture:
       - 1 · Introduction & Goals: arc42/01-introduction-goals.md
       - 2 · Constraints: arc42/02-constraints.md
@@ -108,15 +107,6 @@ nav:
       - 11 · Risks & Technical Debt: arc42/11-risks-technical-debt.md
       - 12 · Test Strategy: arc42/13-test-strategy.md
       - 13 · Glossary: arc42/12-glossary.md
-  - Appendix:
-      - AI-Assisted Method:
-          - The AI-SE Framework: method/ai-se-framework.md
-          - AI Tools & Workflow: method/ai-tools.md
-          - Decision Matrix: method/decision-matrix.md
-          - Journal (excerpts): method/journal.md
-          - Conclusion: method/fazit.md
-          - Selbständigkeitserklärung: method/eigenstaendigkeit.md
-      - Evidence Index: criterion-map.md
 
 plugins:
   - search
@@ -127,7 +117,5 @@ plugins:
       exclude:
         - index.md
         - summary.md
-        - report-structure.md
         - adr/*.md
         - method/*.md
-        - criterion-map.md

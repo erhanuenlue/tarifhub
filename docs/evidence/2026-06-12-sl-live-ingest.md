@@ -23,7 +23,7 @@ DB. No rounding.
 | skipped (idempotent) | 0 |
 | parse_failures (GTIN-less packages, fail-closed) | 109 (never frozen) |
 | flagged for review | 111 → **review rate 1.08 %** (target < 15 %) |
-| AI-assisted records | 47 (all `ai_fields=["category"]`) |
+| Records with model-filled fields | 47 (all `ai_fields=["category"]`) |
 | confidence distribution | 10 188 @ 1.0 · 111 @ 0.75 |
 | wall clock | 574 s incl. e5 embedding (~18 rec/s) |
 
@@ -75,7 +75,7 @@ is a *different* set from the 47 AI-`category`-filled records of §2c: a born-tr
 record with a price, unit, category and valid_from scores 1.0, so filling a category
 does not by itself flag a record.
 
-### 2c. AI-assisted records: category fills only, never designations
+### 2c. Records with model-filled fields: category fills only, never designations
 
 ```
 $ docker exec tarifhub-db psql -U tarifhub -d tarifhub -c \
@@ -96,7 +96,7 @@ $ docker exec tarifhub-db psql -U tarifhub -d tarifhub -c \
 (1 row)
 ```
 
-**Proves:** exactly 47 AI-assisted records, and the only field the model ever filled
+**Proves:** exactly 47 records with model-filled fields, and the only field the model ever filled
 is `category`. SL is born-trilingual, so designations needed nothing.
 
 ### 2d. Audit log: append-only, one freeze row per frozen record

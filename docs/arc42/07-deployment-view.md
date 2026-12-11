@@ -198,9 +198,9 @@ evidence below imports locally built images (`k3d image import`) instead of pull
 from a registry.
 
 This image build is one stage of the wider CI/CD and quality-gate machinery that governs the
-AI-assisted build: lint and tests, the determinism boundary tests, secrets and vulnerability
-scans, and the anchor ratchet. That machinery and the earlier course's `/ship` pipeline it sat
-inside are described, as of that course, in [the AI-SE framework chapter](../method/ai-se-framework.md);
+changes written with coding agents: lint and tests, the determinism boundary tests, secrets and vulnerability
+scans, and the anchor ratchet. That machinery and the `/ship` pipeline of the inherited base it sat
+inside are described in the inherited base's method chapter (commit `530f850`);
 the current workflow (one ticket, one draft pull request, merged by Erhan) is in `AGENTS.md`.
 
 ## Evidence 2: the full stack runs under Compose

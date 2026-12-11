@@ -1,6 +1,6 @@
 # ADR-008: API styles: REST primary, FHIR R4 and MCP built, GraphQL and XML designed
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Integrators differ: software vendors want REST/OpenAPI or flexible queries, healthcare interop expects FHIR, the incumbents publish fixed XML, and AI agents consume tools over MCP. The incumbents' one-format distribution is exactly the gap tarifhub targets: breadth of API style is product, not polish.

@@ -1,6 +1,6 @@
 # ADR-005: Single AI seam (ai_map) with human-in-the-loop
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Harmonising 20+ source formats across DE/FR/IT is the problem AI should help with, without ever owning a value. The inviolable rule is fixed: **"No AI computes or mutates a billing value at serve time."** The question is therefore not whether AI helps but where exactly, and how the seam stays deterministic when the model itself is not.

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1064 644" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-overview-title architecture-overview-desc" id="architecture-overview-root">
+      <title id="architecture-overview-title">TarifHub architecture overview</title>
+      <desc id="architecture-overview-desc">Public BAG sources feed the inherited base, which freezes tariff records in PostgreSQL and serves them through an API and a console; the Change Analyst built in this project imports dated editions, compares them deterministically, retrieves commentary passages and shows a change brief and cited agent answers on a console page.</desc>
+      <defs>
+      <style>#architecture-overview-root { font-family: 'Geist', system-ui, sans-serif; color: #2d3142; }
+      #architecture-overview-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#architecture-overview-root .diagram-container { overflow-x: visible; }
+}</style>
+      <marker id="architecture-overview-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      <marker id="architecture-overview-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <rect x="208" y="48" width="840" height="224" rx="8" fill="#2d3142" stroke="rgba(45,49,66,0.30)" stroke-width="1" fill-opacity="0.04"/>
+      <text x="216" y="72" fill="#4f5d75" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">Inherited base (530f850)</text>
+      <rect x="208" y="288" width="840" height="244" rx="8" fill="#2e5aa8" stroke="rgba(46,90,168,0.50)" stroke-width="1" fill-opacity="0.05"/>
+      <text x="216" y="312" fill="#2e5aa8" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">This project: Change Analyst</text>
+      <text x="16" y="72" fill="#4f5d75" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif">BAG sources (public)</text>
+      <line x1="412" y1="38" x2="412" y2="420" stroke="#bf4520" stroke-width="2.4" stroke-dasharray="7,4"/>
+      <text x="412" y="28" fill="#bf4520" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Freeze line</text>
+      <!-- sources -->
+      <line x1="184" y1="128" x2="224" y2="128" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#architecture-overview-arrow)"/>
+      <line x1="184" y1="204" x2="224" y2="204" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#architecture-overview-arrow)"/>
+      <path d="M184,228 H188 Q196,228 196,236 V452 Q196,460 204,460 H224" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <line x1="184" y1="488" x2="224" y2="488" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <!-- base -->
+      <line x1="392" y1="172" x2="448" y2="172" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#architecture-overview-arrow)"/>
+      <line x1="616" y1="128" x2="664" y2="128" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#architecture-overview-arrow)"/>
+      <line x1="832" y1="128" x2="872" y2="128" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#architecture-overview-arrow)"/>
+      <line x1="748.0" y1="164" x2="748.0" y2="180" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#architecture-overview-arrow)"/>
+      <!-- project -->
+      <line x1="308.0" y1="436" x2="308.0" y2="408" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <path d="M392,370 H420 Q428,370 428,362 V236 Q428,228 436,228 H448" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <line x1="532.0" y1="252" x2="532.0" y2="332" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <line x1="616" y1="356" x2="664" y2="356" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <line x1="392" y1="474" x2="448" y2="474" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <path d="M616,460 H632 Q640,460 640,452 V392 Q640,384 648,384 H664" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <line x1="616" y1="488" x2="664" y2="488" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <path d="M832,370 H844 Q852,370 852,378 V452 Q852,460 860,460 H872" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <line x1="832" y1="488" x2="872" y2="488" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <line x1="956.0" y1="436" x2="956.0" y2="408" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <line x1="956.0" y1="332" x2="956.0" y2="252" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#architecture-overview-arrow-link)"/>
+      <!-- nodes -->
+      <rect x="16" y="92" width="168" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="16" y="92" width="168" height="72" rx="6" fill="#2d3142" stroke="rgba(45,49,66,0.40)" stroke-width="1.2" fill-opacity="0.03"/>
+      <text x="100.0" y="127" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Spezialitätenliste</text>
+      <text x="100.0" y="144" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FHIR R5 feed</text>
+      <rect x="16" y="180" width="168" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="16" y="180" width="168" height="72" rx="6" fill="#2d3142" stroke="rgba(45,49,66,0.40)" stroke-width="1.2" fill-opacity="0.03"/>
+      <text x="100.0" y="215" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Analysenliste</text>
+      <text x="100.0" y="232" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">XLSX + PDF</text>
+      <rect x="16" y="436" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="16" y="436" width="168" height="76" rx="6" fill="#2d3142" stroke="rgba(45,49,66,0.40)" stroke-width="1.2" fill-opacity="0.03"/>
+      <text x="100.0" y="473" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Commentaries</text>
+      <text x="100.0" y="490" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PDF per edition</text>
+      <rect x="224" y="92" width="168" height="160" rx="6" fill="#f5f5f5"/>
+      <rect x="224" y="92" width="168" height="160" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="232" y="99" width="22" height="14" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="243.0" y="109.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">L0</text>
+      <text x="308.0" y="142" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ingestion</text>
+      <text x="308.0" y="159" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">load, parse, map,</text>
+      <text x="308.0" y="173" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">validate, score, freeze</text>
+      <text x="308.0" y="187" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle"></text>
+      <text x="308.0" y="201" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">LLM may fill only</text>
+      <text x="308.0" y="215" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">non-billing fields</text>
+      <rect x="448" y="92" width="168" height="160" rx="6" fill="#f5f5f5"/>
+      <rect x="448" y="92" width="168" height="160" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="456" y="99" width="41" height="14" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="476.5" y="109.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">STORE</text>
+      <text x="532.0" y="142" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PostgreSQL</text>
+      <text x="532.0" y="159" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+ pgvector</text>
+      <text x="532.0" y="173" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle"></text>
+      <text x="532.0" y="187" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">frozen records:</text>
+      <text x="532.0" y="201" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">versioned, hashed,</text>
+      <text x="532.0" y="215" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">never edited</text>
+      <rect x="664" y="92" width="168" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="664" y="92" width="168" height="72" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="672" y="99" width="22" height="14" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="683.0" y="109.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">L1</text>
+      <text x="748.0" y="131" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Serving + MCP</text>
+      <text x="748.0" y="148" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">REST, FHIR R4, search</text>
+      <rect x="664" y="180" width="168" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="664" y="180" width="168" height="72" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="672" y="187" width="22" height="14" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="683.0" y="197.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">L2</text>
+      <text x="748.0" y="219" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TarifIQ</text>
+      <text x="748.0" y="236" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">rule checks, no LLM</text>
+      <rect x="872" y="92" width="168" height="160" rx="6" fill="#f5f5f5"/>
+      <rect x="872" y="92" width="168" height="160" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <rect x="880" y="99" width="22" height="14" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="891.0" y="109.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">L3</text>
+      <text x="956.0" y="150" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TarifGuard console</text>
+      <text x="956.0" y="167" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Next.js</text>
+      <text x="956.0" y="181" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle"></text>
+      <text x="956.0" y="195" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">search, record detail,</text>
+      <text x="956.0" y="209" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">review, explain</text>
+      <rect x="224" y="332" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="224" y="332" width="168" height="76" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <text x="308.0" y="369" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Dated import</text>
+      <text x="308.0" y="386" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">one version per edition</text>
+      <rect x="224" y="436" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="224" y="436" width="168" height="76" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <text x="308.0" y="473" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Manifests</text>
+      <text x="308.0" y="490" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">path, SHA-256, date</text>
+      <rect x="448" y="332" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="448" y="332" width="168" height="76" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <text x="532.0" y="369" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Edition comparison</text>
+      <text x="532.0" y="386" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">deterministic diff</text>
+      <rect x="448" y="436" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="448" y="436" width="168" height="76" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <text x="532.0" y="473" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retrieval</text>
+      <text x="532.0" y="490" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">BM25 + e5 embedding</text>
+      <rect x="664" y="332" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="664" y="332" width="168" height="76" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <rect x="672" y="339" width="47" height="14" rx="2" fill="none" stroke="#2e5aa8" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="695.5" y="349.5" fill="#2e5aa8" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">NO LLM</text>
+      <text x="748.0" y="373" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Change brief</text>
+      <text x="748.0" y="390" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">values + cited sources</text>
+      <rect x="664" y="436" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="664" y="436" width="168" height="76" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <rect x="672" y="443" width="29" height="14" rx="2" fill="none" stroke="#2e5aa8" stroke-opacity="0.5" stroke-width="0.8"/>
+      <text x="686.5" y="453.5" fill="#2e5aa8" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">LLM</text>
+      <text x="748.0" y="477" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Evidence agent</text>
+      <text x="748.0" y="494" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">max 2 searches, cites</text>
+      <rect x="872" y="332" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="872" y="332" width="168" height="76" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <text x="956.0" y="369" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Console page</text>
+      <text x="956.0" y="386" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/change-analyst</text>
+      <rect x="872" y="436" width="168" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="872" y="436" width="168" height="76" rx="6" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <text x="956.0" y="473" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Change Analyst API</text>
+      <text x="956.0" y="490" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FastAPI, port 8090</text>
+      <line x1="16" y1="556" x2="1048" y2="556" stroke="rgba(45,49,66,0.14)" stroke-width="0.8"/>
+      <rect x="16" y="573" width="20" height="14" rx="2" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+      <text x="44" y="584" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">Inherited base</text>
+      <rect x="160" y="573" width="20" height="14" rx="2" fill="#e6eefa" stroke="#2e5aa8" stroke-width="1.2"/>
+      <text x="188" y="584" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">Built in this project</text>
+      <rect x="328" y="573" width="20" height="14" rx="2" fill="#2d3142" stroke="rgba(45,49,66,0.40)" stroke-width="1.2" fill-opacity="0.03"/>
+      <text x="356" y="584" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">Public source</text>
+      <line x1="456" y1="580" x2="488" y2="580" stroke="#bf4520" stroke-width="2.4" stroke-dasharray="7,4"/>
+      <text x="496" y="584" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">Freeze line: right of it, no LLM computes or changes a tariff value</text>
+      <text x="16" y="612" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">An LLM runs in three places: ingestion (non-billing fields, before the freeze), reading the commentary during an import, and the evidence agent.</text>
+      <text x="16" y="630" fill="#4f5d75" font-size="12" font-family="'Geist', system-ui, sans-serif">None of the three computes or changes a tariff value.</text>
+      </svg>

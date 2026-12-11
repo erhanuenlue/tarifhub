@@ -14,7 +14,7 @@ their USD 100, and no Phase 4 ledger exists yet. Decision records: amendments A1
 
 ## 1. Inherited platform and what this step adds
 
-- **Inherited** (the earlier course's baseline `530f850`, 3 July 2026): no commentary retrieval
+- **Inherited** (the inherited base, commit `530f850`, 3 July 2026): no commentary retrieval
   and no agent. This course added cited answers over the BAG commentaries (ADR-025), the bounded
   evidence-seeking agent with its per-call spending protection (ADR-026, measured in Phase 3) and,
   on 2026-11-25, condition D with its frozen evaluation (ADR-027).

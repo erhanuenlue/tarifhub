@@ -2,7 +2,7 @@
 
 - Swiss ambulatory tariff data platform: sources are harmonised into frozen, versioned records and served deterministically.
 - Current work: the CAS AI Engineering project, submission 8 Jan 2027, graded on demo, evaluation and readable code.
-- Inherited base: the earlier course's platform, submitted 3 Jul 2026 (tip `530f850`). Its records are history, left as they are.
+- Inherited base: the platform submitted on 3 Jul 2026 (tip `530f850`). Its records are history, left as they are.
 
 ## Invariant
 

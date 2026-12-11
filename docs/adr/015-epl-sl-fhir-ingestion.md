@@ -1,6 +1,6 @@
 # ADR-015: BAG ePL Spezialitätenliste (FHIR R5) ingestion
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 BAG ships the Spezialitätenliste FHIR-only from June 2026: a monthly NDJSON bulk export, one IDMP `ch-idmp-bundle` per line, ~6 800 products / ~10 400 reimbursed packages. It is the platform's format-diversity proof: a hierarchical FHIR R5 resource graph must harmonise into the same canonical `TariffRecord` ([ADR-003](003-canonical-record-model.md)) as EAL's flat XLSX, with no AI on the value path.

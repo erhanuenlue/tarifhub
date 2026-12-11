@@ -1,6 +1,6 @@
 # ADR-002: Service decomposition along the freeze line
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The platform's one inviolable rule, "No AI computes or mutates a billing value at serve time", should be physically enforceable, not a code convention. Independently deployable sub-systems are also a CAS criterion and an operational good. The AI-rich harmonisation stage (write-time) and the deterministic serving stage (read-time) have opposite quality profiles and scaling behaviour.
