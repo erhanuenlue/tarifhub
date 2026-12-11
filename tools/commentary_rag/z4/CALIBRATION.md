@@ -23,10 +23,10 @@ agreement with the reference next to it. The code is `z5_typed.py` (typed judges
 4. **Bands.** A typed judge's probability is kept raw. Until they are calibrated on a reference
    sample, the default bands apply: 0.7 or more is yes, 0.3 or less is no, between is `pruefen`
    (review). `pruefen` is its own category and is never counted as a yes or a no.
-5. **Reference sample.** 6 to 10 answers of the packet, chosen by the packet's seed when the
-   packet is built, so before any judge ran. The person rates each as `ja` (correct),
-   `teilweise` (partial) or `nein` (wrong), blind to the variant and to the judges. The file is
-   registered by SHA-256 before any comparison.
+5. **Reference sample.** 20 answers of the packet, one per question, chosen by the packet's
+   seed when the packet is built, so before any judge ran. The person rates each as `ja`
+   (correct), `teilweise` (partial) or `nein` (wrong), blind to the variant and to the judges.
+   The file is registered by SHA-256 before any comparison.
 6. **Spending.** Every judge call is booked in a judge ledger (`z5-judge-ledger.jsonl`: the one
    in `results/` by default, the run folder's own for a run of `z4_run.py`). The pot is USD 0
    until Erhan sets one (`z4_books.amend_limit`, or the pot given to the run command).
@@ -43,9 +43,10 @@ agreement with the reference next to it. The code is `z5_typed.py` (typed judges
    number of answers left out because one of the two gave no verdict. Two judges that both
    gave none have not agreed; with no answer both judged, the measures are undefined.
 10. The thresholds each judge is held against: kappa at least 0.6 and false acceptance at most
-    0.2. With 6 to 10 answers both measures are coarse: one answer moves raw agreement by 10 to
-    17 points, and an undefined measure does not meet the thresholds. A judge below them is
-    reported with that stated; its scores are then not presented as validated.
+    0.2. With 20 answers both measures are still coarse: one answer moves raw agreement by 5
+    percentage points, and false acceptance by more, because it counts only the answers the
+    reference rejected. An undefined measure does not meet the thresholds. A judge below them
+    is reported with that stated; its scores are then not presented as validated.
 11. Every judge call's cost and latency, whatever the result, and each judge's stability: the
     first answers of the reference sample are judged a second time (the providers take no seed),
     and the report says how many kept their verdict and, for a typed judge, how many single

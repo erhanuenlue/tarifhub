@@ -12,10 +12,10 @@ are then measured against that reference and against each other.
   claims with their citations, missing evidence) and the text of the passages the answer cites,
   nothing else: no variant, run, call or booking ID, no model, no supplied or searched passages,
   no extractor records, no cost or latency, no seed. It also fixes the reference sample
-  (``select_reference``): 6 to 10 answer IDs chosen by the seed, before anything is judged. The
-  key (answer ID to question, variant, repetition, run and answer hash, the seed and the
-  generator) stays local: ``write_packet`` refuses a packet or key path that git could publish
-  (``z4_questions.require_local``) and a key inside the packet folder.
+  (``select_reference``): 20 answer IDs by default, one per question, chosen by the seed before
+  anything is judged. The key (answer ID to question, variant, repetition, run and answer hash,
+  the seed and the generator) stays local: ``write_packet`` refuses a packet or key path that
+  git could publish (``z4_questions.require_local``) and a key inside the packet folder.
 * The reference: the person fills the form ``bewertung-<rater>.csv``, one row per sample answer
   with the overall verdict ``ja`` (correct), ``teilweise`` (partial) or ``nein`` (wrong); the
   words richtig, falsch, correct, partial and wrong are read as these codes. ``intake`` turns
