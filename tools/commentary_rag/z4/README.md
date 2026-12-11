@@ -665,6 +665,11 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   run judges the packet again in a new folder. The rates measure the detection of the planted
   errors, not the judges' error rate on ordinary answers.
 
+The results of the protected run of 9 December 2026, its reference E1 and the control of 11
+December 2026 (judge against E1, control false acceptance, the thresholds, scores per variant,
+cost, limits) are in
+[`docs/evidence/2026-12-11-z4-primary-run.md`](../../../docs/evidence/2026-12-11-z4-primary-run.md).
+
 ## Open decisions (Erhan)
 
 - **k of variant A**: 10 (ADR-026's recommended single-call baseline, equal to B's passage
