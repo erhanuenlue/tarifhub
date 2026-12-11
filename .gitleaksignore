@@ -45,3 +45,8 @@ notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:140
 notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:313
 notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:483
 notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:661
+
+# False positive: the invented marker string the control tests send through judge-control to prove that no
+# judge request carries the answer key ("SECRET", a stand-in, not a credential). Global fingerprint
+# (file:rule:line), so it also holds for the squash-merge commit.
+tools/commentary_rag/z4/test_z4_control.py:generic-api-key:124
