@@ -1,12 +1,12 @@
 # ADR-001: Python-first core, Next.js only at L3
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Framework choice is free: the CAS rubric is stack-neutral, and the owner has ruled out Java/JVM. The system is a read-mostly, cache-friendly API over a write-time-heavy AI pipeline, built and run by one engineer against a tight deadline. The canonical `TariffRecord` model already exists in Python, and the earlier hybrid plan (Quarkus serving next to Python ingestion) had produced exactly the model drift a two-toolchain core invites.
 
 ## Decision
-We use Python 3.12 + FastAPI for the entire core (L0 ingestion, L1 serving + MCP, L2 intelligence) and Next.js only for L3 app front-ends, making the MVP single-language Python.
+We use Python 3.12 (3.12 to 3.14 are supported) + FastAPI for the entire core (L0 ingestion, L1 serving + MCP, L2 intelligence) and Next.js only for L3 app front-ends, making the MVP single-language Python.
 
 ## Alternatives weighed
 - **Keep Quarkus serving as-built**: a valid option (the port had a real reconciliation cost). Rejected for the solo-toolchain cost: two build chains, two model definitions, Python/Panache drift.

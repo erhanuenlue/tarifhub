@@ -1,6 +1,6 @@
 # ADR-012: Data residency in Switzerland, LLM region boundary for patient data
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Public tariff data and patient data have different legal footing under the revFADP: L0 to L2 handle only published tariff catalogues, while the L3 apps will touch practice and patient context. One residency rule for both would either over-constrain the harmonisation core or under-protect the apps, and that asymmetry is what forces a decision.

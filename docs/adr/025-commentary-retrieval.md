@@ -1,6 +1,6 @@
 # ADR-025: Retrieve BAG commentary passages and generate cited explanations in `tools/`, outside the tariff services
 
-*Status: Accepted (by Erhan's explicit decision on 2026-11-14; proposed the same day) · Date: 2026-11-14 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted (by Erhan's explicit decision on 2026-11-14; proposed the same day) · Date: 2026-11-14 · Decider: Erhan (+ analysis by a coding agent)*
 
 > **Update 2026-12-01:** [ADR-029](029-change-brief.md) (accepted) makes one exception to the rule below that the pilot has no access to the tariff database: the change brief CLI, `change_brief.py`, reads the frozen tariff comparison through a read-only connection and calls no generative model. Retrieval, generation and the evidence-seeking agent keep this ADR's boundary.
 

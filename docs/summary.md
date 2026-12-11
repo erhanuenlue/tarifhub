@@ -13,7 +13,7 @@ read frozen data over MCP. The core promise is that a delivered value is provabl
 the value that was reviewed and frozen.
 
 The system answers this with one capability chain, harmonise → freeze → serve deterministically → find → explain, organised into four layers separated by an enforced freeze line. Above the
-line lies the AI-assisted harmonisation (L0): adapters, parsers, the mapping into the
+line lies the harmonisation (L0), where a model may propose non-billing fields: adapters, parsers, the mapping into the
 canonical `TariffRecord` data model, the validation and the scoring. Below
 the line lies the deterministic, read-only serving API (L1, TarifCore with REST and FHIR
 R4, point-in-time and diff queries) together with the read-only MCP tools (TarifMCP). Above

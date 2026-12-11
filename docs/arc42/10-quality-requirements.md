@@ -210,7 +210,7 @@ verified on the SQLite mirror.
 | records frozen | 1 279 (every record carries an e5 embedding + an append-only audit entry) |
 | skipped (idempotent) | 0 |
 | flagged for review | 0, **review rate 0.0 %** |
-| AI-assisted records | **0** (see note) |
+| Records with model-filled fields | **0** (see note) |
 | confidence distribution | all 1 279 records at 1.0 |
 | wall clock | 70.6 s (incl. e5 embedding) |
 
@@ -242,7 +242,7 @@ cross-checked against the append-only `audit_log` and the live DB. Full run evid
 | skipped (idempotent) | 0 |
 | parse failures (package without GTIN, fail-closed) | 109 (never frozen) |
 | flagged for review | 111, **review rate 1.08 %** (target < 15 %) |
-| AI-assisted records | 47 (all `ai_fields=["category"]`, see note) |
+| Records with model-filled fields | 47 (all `ai_fields=["category"]`, see note) |
 | confidence distribution | 10 188 @ 1.0 · 111 @ 0.75 |
 | wall clock | 574 s incl. e5 embedding (~18 rec/s) |
 
@@ -318,7 +318,7 @@ so `frozen = 0` is a zero-API proof), 29 % faster than the first ingest. See the
 | languages | DE canonical, FR/IT by sheet join | DE/FR/IT all present per product (born-trilingual) |
 | records frozen | 1 279 | 10 299 (109 GTIN-less packages fail-closed, never frozen) |
 | review rate | 0.0 % | 1.08 % (111 of 10 299) |
-| AI-assisted records | 0 (complete feed) | 47 (ATC-less products → `category` fill only, designations born-trilingual) |
+| Records with model-filled fields | 0 (complete feed) | 47 (ATC-less products → `category` fill only, designations born-trilingual) |
 
 ### XLSX vs FHIR R5: what format diversity costs harmonisation
 

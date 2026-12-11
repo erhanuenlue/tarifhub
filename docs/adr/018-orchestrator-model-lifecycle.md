@@ -21,5 +21,5 @@ instruction (ultrathink) covers the Opus orchestrator.
 
 **Consequences.** One pin point, a one-command switch, zero behavioural change elsewhere in
 the pipeline (gates, green-contract, hooks, board and CI are model-agnostic). The model
-lifecycle itself is documented evidence of operating an AI-assisted engineering process
+lifecycle itself is documented evidence of operating an engineering process with coding agents
 across a model transition: Fable 5 for the early blocks, Opus 4.8 from the switch onward.

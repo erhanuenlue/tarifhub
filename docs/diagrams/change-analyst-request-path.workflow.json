@@ -1,0 +1,400 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How the Change Analyst answers",
+    "locale": "en",
+    "feedback_links": false,
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/change-analyst-request-path.html",
+    "repository": {
+      "url": "https://github.com/erhanuenlue/tarifhub.git",
+      "revision": "8eee744d5417682ffd7c8311a2f560c4bd367fe5"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Console page"
+        },
+        "backend": {
+          "label": "Plain code, no LLM"
+        },
+        "database": {
+          "label": "Store"
+        },
+        "cloud": {
+          "label": "LLM"
+        }
+      }
+    },
+    "views": [
+      {
+        "id": "brief_view",
+        "label": "Change brief, no LLM",
+        "focus": [
+          "select",
+          "compare",
+          "records",
+          "brief",
+          "shown"
+        ],
+        "note": "Values and reasons come from the stored editions and the official documents."
+      },
+      {
+        "id": "agent_view",
+        "label": "Agent answer with a budget",
+        "focus": [
+          "brief",
+          "retrieval",
+          "index",
+          "agent",
+          "search",
+          "ledger",
+          "check",
+          "answer"
+        ],
+        "note": "At most two searches and three LLM calls, each booked first."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "page",
+      "label": "Console page"
+    },
+    {
+      "id": "code",
+      "label": "Comparison, brief and budget"
+    },
+    {
+      "id": "agentlane",
+      "label": "Evidence agent"
+    },
+    {
+      "id": "stores",
+      "label": "Commentary search"
+    }
+  ],
+  "groups": [],
+  "mainPath": [
+    "select",
+    "compare",
+    "brief",
+    "agent",
+    "check",
+    "answer"
+  ],
+  "nodes": [
+    {
+      "id": "select",
+      "lane": "page",
+      "col": 1,
+      "type": "frontend",
+      "label": "Selection",
+      "sublabel": "positions + editions",
+      "explanation": "The user picks one or more positions and two editions. The question is built from that selection by plain code.",
+      "sources": [
+        {
+          "path": "apps/tarifguard/app/change-analyst/page.tsx",
+          "line": 261
+        },
+        {
+          "path": "tools/commentary_rag/change_brief.py",
+          "line": 1271,
+          "end_line": 1282,
+          "label": "question"
+        }
+      ]
+    },
+    {
+      "id": "shown",
+      "lane": "page",
+      "col": 2,
+      "type": "frontend",
+      "label": "Brief on the page",
+      "sublabel": "shown without an LLM",
+      "explanation": "The brief is complete without any model call. The agent answer is an extra step that the user starts.",
+      "sources": [
+        {
+          "path": "tools/commentary_rag/analyst_api.py",
+          "line": 529,
+          "end_line": 610
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "lane": "page",
+      "col": 5,
+      "type": "frontend",
+      "label": "Cited answer",
+      "sublabel": "each claim cited",
+      "explanation": "Every statement cites the passages it was drawn from. A statement that contradicts the brief is withheld with its reason.",
+      "sources": [
+        {
+          "path": "apps/tarifguard/components/analyst/AgentPanel.tsx",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "lane": "code",
+      "col": 1,
+      "type": "backend",
+      "label": "Edition comparison",
+      "sublabel": "edition A against B",
+      "explanation": "Reads the stored records of both editions and refuses unless each stored edition equals its verified full list.",
+      "sources": [
+        {
+          "path": "services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py",
+          "line": 274,
+          "end_line": 290
+        }
+      ]
+    },
+    {
+      "id": "brief",
+      "lane": "code",
+      "col": 2,
+      "type": "backend",
+      "label": "Change brief",
+      "sublabel": "values + reasons",
+      "explanation": "Combines the comparison with the official commentary passages it can verify. No model call.",
+      "sources": [
+        {
+          "path": "tools/commentary_rag/change_brief.py",
+          "line": 1337,
+          "end_line": 1350
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "lane": "agentlane",
+      "col": 5,
+      "type": "backend",
+      "label": "Answer check",
+      "sublabel": "against the brief",
+      "explanation": "Checks the draft against the brief before it is shown and withholds contradictions. It never rewrites a statement.",
+      "sources": [
+        {
+          "path": "tools/commentary_rag/product_evidence.py",
+          "line": 953,
+          "end_line": 965
+        }
+      ]
+    },
+    {
+      "id": "retrieval",
+      "lane": "stores",
+      "col": 2,
+      "type": "backend",
+      "label": "Retrieval",
+      "sublabel": "BM25 + e5, top 5",
+      "explanation": "Two rankings of the commentary passages of the selected editions, fused by reciprocal rank.",
+      "sources": [
+        {
+          "path": "tools/commentary_rag/retrieval.py",
+          "line": 71
+        },
+        {
+          "path": "tools/commentary_rag/retrieval.py",
+          "line": 123,
+          "end_line": 131,
+          "label": "rank fusion"
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "lane": "agentlane",
+      "col": 3,
+      "type": "cloud",
+      "label": "Evidence agent",
+      "sublabel": "max 3 LLM calls",
+      "explanation": "A local model by default, or Claude when a key and a spending limit are set. It gets the verified facts and at most ten passages.",
+      "sources": [
+        {
+          "path": "tools/commentary_rag/evidence_agent.py",
+          "line": 975
+        },
+        {
+          "path": "tools/commentary_rag/evidence_agent.py",
+          "line": 1228
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "lane": "stores",
+      "col": 3,
+      "type": "backend",
+      "label": "Search tool",
+      "sublabel": "max 2 searches",
+      "explanation": "The agent may ask for more passages. Code checks the request, runs the same ranking and returns at most five new passages.",
+      "sources": [
+        {
+          "path": "tools/commentary_rag/evidence_search.py",
+          "line": 31,
+          "end_line": 40
+        },
+        {
+          "path": "tools/commentary_rag/evidence_search.py",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "lane": "code",
+      "col": 0,
+      "type": "database",
+      "label": "Frozen records",
+      "sublabel": "PostgreSQL",
+      "sources": [
+        {
+          "path": "services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py",
+          "line": 322
+        }
+      ]
+    },
+    {
+      "id": "index",
+      "lane": "stores",
+      "col": 1,
+      "type": "database",
+      "label": "Passage index",
+      "sublabel": "text + vectors",
+      "sources": [
+        {
+          "path": "tools/commentary_rag/passage_index.py",
+          "line": 798,
+          "end_line": 813
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "lane": "code",
+      "col": 3,
+      "type": "database",
+      "label": "Ledger",
+      "sublabel": "spending limit",
+      "explanation": "Each call is reserved at its ceiling before it is sent and settled afterwards. A call above the limit is not sent.",
+      "sources": [
+        {
+          "path": "tools/commentary_rag/evidence_agent.py",
+          "line": 1271,
+          "end_line": 1284
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_select",
+      "from": "select",
+      "to": "compare",
+      "label": "A + B",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e_read",
+      "from": "records",
+      "to": "compare",
+      "label": "reads"
+    },
+    {
+      "id": "e_brief",
+      "from": "compare",
+      "to": "brief",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_show",
+      "from": "brief",
+      "to": "shown",
+      "label": "brief"
+    },
+    {
+      "id": "e_facts",
+      "from": "brief",
+      "to": "agent",
+      "label": "verified facts",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "e_index",
+      "from": "index",
+      "to": "retrieval",
+      "label": "passages"
+    },
+    {
+      "id": "e_top",
+      "from": "retrieval",
+      "to": "agent",
+      "label": "top 5",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ask",
+      "from": "agent",
+      "to": "search",
+      "label": "query"
+    },
+    {
+      "id": "e_back",
+      "from": "search",
+      "to": "agent",
+      "label": "more",
+      "role": "return",
+      "labelSegment": 1
+    },
+    {
+      "id": "e_book",
+      "from": "agent",
+      "to": "ledger",
+      "label": "books calls"
+    },
+    {
+      "id": "e_draft",
+      "from": "agent",
+      "to": "check",
+      "label": "draft answer",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_answer",
+      "from": "check",
+      "to": "answer",
+      "label": "checked",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Change brief",
+      "items": [
+        "Both editions are compared field by field in plain code",
+        "Reasons are quoted from the official commentary, or stay open"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Agent answer",
+      "items": [
+        "At most 2 searches, 3 LLM calls and 10 passages per question",
+        "Every call is booked in the ledger before it is sent",
+        "The draft is checked against the brief before it is shown"
+      ]
+    }
+  ]
+}

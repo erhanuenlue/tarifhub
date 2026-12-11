@@ -1,11 +1,12 @@
 // diagramType: flowchart-diagram
-// Rendered with the eraser-diagrams skill (Eraser /render). Regenerate: feed this DSL to the Eraser MCP and export PNG (imageQuality 3, theme light).
+// Earlier source, kept for reference. four-layer-architecture.png in this folder is now rendered locally from
+// docs/diagrams/four-layer-architecture.html (diagram-design skill, export_png.py, scale 3).
 title tarifhub four-layer architecture and the freeze line
 direction down
 colorMode pastel
 typeface clean
 
-Above [color: orange, label: "Above the freeze line: AI-assisted harmonisation (pre-freeze only)"] {
+Above [color: orange, label: "Above the freeze line: harmonisation with model-proposed fields (pre-freeze only)"] {
   L0 [color: orange, icon: zap, label: "L0 Harmonisation: adapters, parsers, ai_map (single AI seam), validate, score, review, freeze (SHA-256 record_hash)"]
 }
 FREEZE [shape: parallelogram, color: red, icon: lock, label: "FREEZE LINE: no AI computes or mutates a billing value at serve time"]

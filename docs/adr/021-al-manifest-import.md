@@ -1,6 +1,6 @@
 # ADR-021: Import dated BAG AL editions from a hash-checked manifest, one transaction per batch
 
-*Status: Accepted · Date: 2026-10-27 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-10-27 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The Change Analyst compares BAG Analysenliste editions, so every frozen AL record must carry the effective date of its edition. The BAG file names carry no machine-readable date, the downloads are local and git-ignored, frozen rows cannot be rewritten, and the code below the freeze line (`versioning/`, `audit/`) must not change. A batch that stops half way, or that races another writer, must therefore never leave a partial or out-of-order edition behind.

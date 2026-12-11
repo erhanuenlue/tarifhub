@@ -8,7 +8,7 @@ limit for Phases 2 and 3. Decision record: [ADR-027](../adr/027-coverage-decisio
 
 ## 1. Inherited platform, Phase 3 baseline, Phase 4 capability
 
-- **Inherited** (the earlier course's baseline `530f850`, 3 July 2026): AL import, frozen hashed
+- **Inherited** (the inherited base, commit `530f850`, 3 July 2026): AL import, frozen hashed
   records, REST and FHIR, pgvector search with multilingual-e5, read-only MCP tools, the console and
   TarifIQ. No commentary retrieval and no agent.
 - **Measured Phase 3 baseline** (this course; [evidence](2026-11-21-phase3-E-comparison.md),

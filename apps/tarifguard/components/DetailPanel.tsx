@@ -12,7 +12,7 @@ import {
 } from "@/components/brand";
 import { primaryValue, type TariffRecord } from "@/lib/api";
 
-/** Read AI-harmonisation provenance out of the record's free-form metadata, safely. */
+/** Read the provenance of fields a model proposed before freeze out of the record's free-form metadata, safely. */
 function aiProvenance(metadata: Record<string, unknown>): {
   assisted: boolean;
   fields: string[];
@@ -172,14 +172,14 @@ export function DetailPanel({
         </section>
       ) : null}
 
-      {/* AI-harmonisation provenance — disclosed, labelled, never styled as a value. */}
+      {/* Provenance of fields proposed before freeze — disclosed, labelled, never styled as a value. */}
       {ai.assisted ? (
         <p className="rounded-md border border-line bg-bg px-3 py-2 text-xs text-muted">
-          <span className="font-semibold uppercase tracking-wide text-muted">AI-assisted (pre-freeze)</span>{" "}
+          <span className="font-semibold uppercase tracking-wide text-muted">Proposed before freeze</span>{" "}
           non-billing fields were proposed by{" "}
           <span className="font-mono">{ai.model ?? "an AI model"}</span>
           {ai.fields.length > 0 ? <> · fields: <span className="font-mono">{ai.fields.join(", ")}</span></> : null}.
-          The certified value above was never AI-computed.
+          The certified value above was never computed by a model.
         </p>
       ) : null}
     </article>

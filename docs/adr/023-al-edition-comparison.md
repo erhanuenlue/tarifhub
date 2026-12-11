@@ -1,6 +1,6 @@
 # ADR-023: Compare AL editions in ingestion, against their hash-verified full lists
 
-*Status: Accepted · Date: 2026-10-30 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-10-30 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The Change Analyst needs the positions added, removed or changed between two AL editions. Stored rows alone cannot prove an edition complete: a partial run that names the edition, or a file that follows the filename convention, stamps the same `valid_from` and `source_version` as a full manifest import, and a per-code `version` is no edition. Serving may import only `models` and `embeddings` from ingestion, and its image holds no workbooks. The frozen record carries only some of the workbook's columns.

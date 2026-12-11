@@ -2,7 +2,7 @@
 
 - Swiss ambulatory tariff data platform: sources are harmonised into frozen, versioned records and served deterministically.
 - Current work: the CAS AI Engineering project, submission 8 Jan 2027, graded on demo, evaluation and readable code.
-- Inherited base: the earlier course's platform, submitted 3 Jul 2026 (tip `530f850`). Its records are history, left as they are.
+- Inherited base: the platform submitted on 3 Jul 2026 (tip `530f850`). Its records are history, left as they are.
 
 ## Invariant
 
@@ -39,7 +39,7 @@ mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # wh
 - No private-gold details (case identities, record relationships, passage or family level facts) in any public text or reviewer brief.
 - Never format the whole repository: lint and fix only the paths you touched (`ruff format .` would rewrite frozen tests).
 - Every paid model call needs Erhan's budget decision first.
-- Documentation and report text carries no em-dash: use a comma, a colon, a period or parentheses.
+- Report to Erhan in German with Swiss spelling (ss, no ß); code, commits, PR and issue text stay English. Documentation and report text carries no em-dash: use a comma, a colon, a period or parentheses.
 
 `.claude/settings.json` denies `Read` and `Edit` (so also Write and NotebookEdit) on `.env*` and `tools/commentary_rag/local/**`. It asks Erhan before `git push`, `git merge` and `gh pr create`,
 `ready`, `merge`, `close` or `reopen`, and denies `git push --force` and `git push -f` outright. A shell command can still reach those paths: the rules bind in every tool and harness.
@@ -47,6 +47,8 @@ mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # wh
 ## Workflow
 
 One ticket, one branch cut from `main`, one small draft PR against `main`. Plan first, then test-first where behaviour changes, then verify, then open the PR. Erhan marks it ready and merges.
+When nothing needs Erhan, keep going; do not stop to ask. A question that needs many ADR or evidence files goes to a subagent that returns only the conclusion.
+If Erhan corrects the same point twice, stop, name the one AGENTS.md line that would have prevented it, and suggest `/clear` with a sharper prompt.
 
 ## Review
 
@@ -71,6 +73,8 @@ One ticket, one branch cut from `main`, one small draft PR against `main`. Plan 
 3. CI is green.
 4. Docs change only when behaviour or architecture changed.
 5. An ADR only when the decision is hard to reverse, surprising without context and a real trade-off.
+6. A closing report: Blocked on me / Changed / Found / Evidence (command and result) / Not verified.
+7. When a ticket exists, its last action is one issue comment: Done / Next / Blocked.
 
 ## Pointers
 

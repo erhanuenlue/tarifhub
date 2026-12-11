@@ -4,7 +4,7 @@ The terms that recur across this report, each defined as implemented in the repo
 
 | Term | Definition |
 |---|---|
-| **Freeze line** | The architectural boundary that separates AI-assisted, pre-freeze harmonisation (L0) from the deterministic, read-only serving layers below it (L1+). No AI computes or mutates a billing value at serve time. |
+| **Freeze line** | The architectural boundary that separates pre-freeze harmonisation (L0), where a model may propose non-billing fields, from the deterministic, read-only serving layers below it (L1+). No AI computes or mutates a billing value at serve time. |
 | **Freeze** | The pipeline step (`versioning/freeze_record.py`) that stamps a record's `record_hash` and makes it immutable. Re-freezing an already-frozen record raises `ValueError`. |
 | **record_hash** | The SHA-256 hash over a record's sorted canonical content (excluding `record_hash`, `created_at`, `version`). It is the integrity anchor and the idempotency key, `UNIQUE` in the database. |
 | **ai_map** | The single live-AI seam inside the services (`mappers/tariff_mapper.py`), running only pre-freeze: it wraps the deterministic `map_raw` and may fill missing non-billing fields via schema-constrained structured output. |

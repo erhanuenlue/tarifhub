@@ -1,6 +1,6 @@
 # ADR-031: A passage index in PostgreSQL/pgvector, published by revision, beside the tariff records
 
-*Status: Proposed · Date: 2026-12-02 · Decider: Erhan (+ AI-assisted draft)*
+*Status: Proposed · Date: 2026-12-02 · Decider: Erhan (+ draft by a coding agent)*
 
 ## Context
 [ADR-025](025-commentary-retrieval.md) keeps the commentary passages in memory: each run reads the hash-verified PDFs again and ranks about 40 passages of 2026. The Change Analyst ([ADR-029](029-change-brief.md), [ADR-030](030-change-analyst-api.md)) needs more: the BAG Analysenliste documents from 2021 on, searchable by edition, role and date; citations that still resolve after a corrected document appears at the same URL; a future edition searchable on publication but governing answers only from its effective date; and the locked evaluation sources of the shared family split kept out of every development snapshot. [ADR-006](006-postgres-pgvector.md) makes PostgreSQL with pgvector the single store. The feasibility probe P05 (2026-12-01) tried revisions, publication and citations on a disposable container.

@@ -1,6 +1,6 @@
 # ADR-011: OpenTelemetry-based observability
 
-*Status: Accepted · Date: 2026-06-11 · Amended: 2026-07-01 (instrumented in the serving service) · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Amended: 2026-07-01 (instrumented in the serving service) · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The platform is a set of distributed sub-systems (ingestion, serving, MCP, console) in two language runtimes, so behaviour must be traceable across process boundaries without a per-service bespoke solution. The constraint that makes this a decision: lineage correlation, where an operator must be able to connect any served response to the exact frozen record version behind it.

@@ -10,11 +10,14 @@ tarifhub ingests Swiss ambulatory tariff sources (BAG EAL XLSX, FHIR catalogues)
 
 ![C4 container view](../diagrams/c4-container.svg)
 
+> **Figure: The containers.** White containers belong to the inherited base (commit `530f850`), the blue one is built in this project. TarifIQ (L2) and the L3 stubs are left out; the text below covers them.
+
 | Container | Repo path | Layer | Responsibility |
 |-----------|-----------|-------|----------------|
-| Ingestion service | `services/ingestion/` | L0 | AI-assisted harmonisation pipeline: load → parse → map → validate → score → flag → freeze → store → audit |
+| Ingestion service | `services/ingestion/` | L0 | Harmonisation pipeline (a model may propose non-billing fields): load → parse → map → validate → score → flag → freeze → store → audit |
 | Serving API (TarifCore) | `services/serving/` | L1 | Read-only REST: list/get tariffs (incl. `?as_of=` point-in-time), version diff, deterministic semantic search (pgvector on Postgres, in-process cosine offline, [ADR-017](../adr/017-deterministic-search-fallback-explain.md)), record-grounded `/api/v1/explain`, FHIR R4 read adapter (ChargeItemDefinition/CodeSystem). The generated OpenAPI document is committed at `services/serving/openapi.json` and drift-tested against `app.openapi()` (see [§8](08-crosscutting-concepts.md)). No write path, no LLM client importable (AST-tested) |
 | MCP server (TarifMCP) | `services/mcp/` | L1 | `search_tariffs`, `get_tariff`, `explain_record`: read-only httpx proxies to the serving API, returning frozen records verbatim |
+| Change Analyst API | `tools/commentary_rag/` | beside the layers | Built in this project: edition import and comparison, the change brief without a model, and the bounded evidence agent with cited answers, served to the console page `/change-analyst` on port 8090 ([ADR-029](../adr/029-change-brief.md), [ADR-030](../adr/030-change-analyst-api.md)). It never changes a tariff value; its LLM is a local model through Ollama, or Claude |
 | TarifGuard console | `apps/tarifguard/` | L3 | Four surfaces over the serving API: master-detail search, frozen-record detail, a human review form (the one write path, backed by the ingestion review endpoint), and a labelled AI explain panel with server-side de-identification |
 | KassenFlow, MeldePilot | `apps/kassenflow/`, `apps/meldepilot/` | L3 (out of platform scope) | Out-of-scope future-work demo stubs ([ADR-013](../adr/013-demo-scope.md)), not part of the graded MVP. Planned as thin read-only Next.js clients over serving (L1) and TarifIQ (L2) that compute no billing value, packaged like every sub-system (Dockerfile + Helm) but shipped `enabled: false` and not yet wired up. Listed here so the building-block view matches what Compose and Helm deploy ([§7](07-deployment-view.md)) |
 | Database | `db/` | n/a | PostgreSQL 16 + pgvector, `schema.sql` + forward-only migrations, the only contract between L0 and L1 |
@@ -77,7 +80,7 @@ Master list: search over frozen records, with certified values in navy mono and 
 
 ![TarifGuard master list](../img/console/master-list.png)
 
-Frozen-record detail: the certified value, provenance, multilingual designation, and the AI-assisted harmonisation disclosed as a labelled note, never as a value.
+Frozen-record detail: the certified value, provenance, multilingual designation, and the fields a model proposed before freeze, disclosed as a labelled note, never as a value.
 
 ![TarifGuard detail panel](../img/console/detail-provenance.png)
 

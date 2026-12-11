@@ -1,6 +1,6 @@
 # ADR-019: Centralised RFC 7807 error handling, uniform across all HTTP surfaces
 
-*Status: Accepted · Date: 2026-06-19 · Amended: 2026-06-20 (extended to ingestion, intelligence and the BFF) · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-19 · Amended: 2026-06-20 (extended to ingestion, intelligence and the BFF) · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 The serving API raised `HTTPException` inline at roughly eight sites and had no application-level exception handler. An unexpected repository or driver error therefore surfaced as a bare, unstructured HTTP 500, and the error envelope was defined route by route rather than once. For a read API that is part of the graded deliverable, error responses are part of the contract and need one predictable, documented shape (crosscutting concept "error handling", arc42 §8).

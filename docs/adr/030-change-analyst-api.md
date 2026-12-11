@@ -1,6 +1,6 @@
 # ADR-030: A read-only Change Analyst API serves the change brief to the console and to a standalone installation
 
-*Status: Accepted (Erhan, 2026-12-02) · Date: 2026-12-02 · Decider: Erhan (+ AI-assisted draft) · Extends [ADR-029](029-change-brief.md) (the CLI becomes a service), [ADR-013](013-demo-scope.md) (console scope) and [ADR-026](026-commentary-evidence-search.md) (product books for the agent); keeps [ADR-005](005-single-ai-seam.md) and [ADR-023](023-al-edition-comparison.md)*
+*Status: Accepted (Erhan, 2026-12-02) · Date: 2026-12-02 · Decider: Erhan (+ draft by a coding agent) · Extends [ADR-029](029-change-brief.md) (the CLI becomes a service), [ADR-013](013-demo-scope.md) (console scope) and [ADR-026](026-commentary-evidence-search.md) (product books for the agent); keeps [ADR-005](005-single-ai-seam.md) and [ADR-023](023-al-edition-comparison.md)*
 
 
 *Extended on 2026-12-02 by [ADR-035](035-edition-import-section-reading.md) (proposed): the API also runs the edition import the page starts (jobs, a store and the passage index in the installation's PostgreSQL; tariff records only through the manifest import's child process). The decision below is unchanged.*

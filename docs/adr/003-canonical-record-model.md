@@ -1,6 +1,6 @@
 # ADR-003: Canonical, versioned, immutable record model
 
-*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ AI-assisted analysis)*
+*Status: Accepted · Date: 2026-06-11 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Sources differ in structure, language and value type (tax points vs. CHF prices), while consumers need one stable shape. Because ingestion and serving share only the database (ADR-002), the record model *is* the integration contract: instability here breaks both sides at once.
