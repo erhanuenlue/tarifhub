@@ -2,7 +2,7 @@
 
 Z4 is new work of the CAS project (the platform inherited from the earlier course stands at `530f850`, 3 July 2026). This page reports the paid protected run over the frozen primary set `z4-primary-v1` (questions SHA-256 `d6b0f98e…2e6e5b`, ADR-036), the human reference E1 on 20 of its answers, and a control of 20 answers that are wrong by design, judged by the same four judges on 11 December 2026. Every figure comes from the local run folders (outside Git) through `z4_run.py report` and `z4_run.py judge-control`; no question, answer, passage or per-family row is reproduced here.
 
-**Result.** astra (`gpt-6.2-astra`) is the only judge that meets the thresholds of ADR-036, under both readings of acceptance: kappa 0.69 against E1, and on the 20 answers with a planted error it said `ja` to none (false acceptance 0.00) and `teilweise` to 2 (0.10 when `teilweise` counts as acceptance). No judge said `ja` to any control answer. carbon (kappa 0.41), jev (0.26) and luna (0.13) miss the kappa threshold, so their scores are reported as not validated. By astra's verdicts the variants come out B (19 of 20 `ja`), A (18), C (16), but no two variants differ on more than 3 of the 20 questions: a description of this run, not a demonstrated difference. The control cost USD 4.51; with the main run (USD 18.23) the evaluation cost USD 22.74.
+**Result.** astra (`gpt-6.2-astra`) is the only judge that meets the thresholds of ADR-036, under both readings of acceptance: kappa 0.69 against E1, and on the 20 answers with a planted error it said `ja` to none (false acceptance 0.00) and `teilweise` to 2 (0.10 when `teilweise` counts as acceptance). No judge said `ja` to any control answer. carbon (kappa 0.41), jev (0.26) and luna (0.13) miss the kappa threshold, so their scores are reported as not validated. By astra's verdicts the variants come out B (19 of 20 `ja`), A (18), C (16), but the totals are at most 3 `ja` apart and no two variants get different verdicts on more than 4 of the 20 questions (A and C): a description of this run, not a demonstrated difference. The control cost USD 4.51; with the main run (USD 18.23) the evaluation cost USD 22.74.
 
 ## Run and reference
 
@@ -63,7 +63,7 @@ A judge meets the thresholds with kappa against E1 of at least 0.6 and false acc
 
 ## 4. Scores per variant
 
-Verdicts of each judge over the 20 answers of each variant, and E1's verdicts on the answers of its sample that fall in the variant (the sample is drawn per question, not per variant: 9 answers of A, 7 of B, 4 of C). Every question was answered under all three variants, so the paired view equals this one. Only astra meets the thresholds, so only its column is validated; ADR-036 reports the other judges' scores as not validated.
+Verdicts of each judge over the 20 answers of each variant, and E1's verdicts on the answers of its sample that fall in the variant (the sample is drawn per question, not per variant: 9 answers of A, 7 of B, 4 of C). Every question was answered under all three variants, so the paired view equals this one. Only astra meets the thresholds, a reporting flag and not a validation of its scores (section 8); ADR-036 reports the other judges' scores as not validated.
 
 | Variant | E1 sample (ja / teilweise / nein) | astra | carbon | jev | luna |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Verdicts of each judge over the 20 answers of each variant, and E1's verdicts on
 
 Judge columns give `ja` / `teilweise` / `nein` of 20; "none" is a missing judgement.
 
-**Ranking.** By astra's verdicts: B 19, A 18, C 16 `ja` of 20. Per question (`ja` above `teilweise` above `nein`), B is above A on 2 questions and below on 1, A is above C on 3 and below on 1, B is above C on 3 and below on none; every other question gets the same verdict under both variants. carbon (not validated) counts A 17, B 16, C 15 `ja` with 6 judgements missing, and per question it puts A and C level (1 question each way). E1's sample shares (A 7 of 9, B 6 of 7, C 3 of 4 `ja`) hold too few answers per variant to order them. No test of a difference between variants was registered, and with at most 3 of 20 questions apart over five families none could be shown: C is last in astra's count, A and B are level within one question.
+**Ranking.** By astra's verdicts: B 19, A 18, C 16 `ja` of 20. Per question (`ja` above `teilweise` above `nein`), B is above A on 2 questions and below on 1, A is above C on 3 and below on 1, B is above C on 3 and below on none; every other question gets the same verdict under both variants. carbon (not validated) counts A 17, B 16, C 15 `ja` with 6 judgements missing, and per question it puts A and C level (1 question each way). E1's sample shares (A 7 of 9, B 6 of 7, C 3 of 4 `ja`) hold too few answers per variant to order them. No test of a difference between variants was registered, and with totals at most 3 `ja` apart and different verdicts on at most 4 of 20 questions (A against C) over five families, none could be shown: C is last in astra's count, A and B are level within one question.
 
 The typed judges' scores, computed in code from their judgements (`z4_scoring`), not validated (both are below kappa 0.6 against E1):
 
@@ -136,5 +136,7 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py judge-control \
   --register <kontrolle-register.json> --out <empty folder> --cap openai=10 --cap gemini=15 --cap typesafe=1
 ```
+
+The per-question counts of the ranking in section 4 are not part of `report`, which counts verdicts per variant only: they come from a local comparison over the run folder's `judgements.json` and `key.json` (each reasoning judge's overall verdict per answer as `z4_run._overall` reads it, joined to its question and variant through the key), of which only the counts are published.
 
 The control ran at commit `b699d4d` (run `z4-control-20261211T212803Z-b7830c`).
