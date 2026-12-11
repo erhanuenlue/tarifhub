@@ -69,6 +69,26 @@
       }
     ]
   },
+  "skillOverrides": {
+    "code-review-and-quality": "off",
+    "test-driven-development": "off",
+    "debugging-and-error-recovery": "off",
+    "spec-driven-development": "off",
+    "planning-and-task-breakdown": "off",
+    "git-workflow-and-versioning": "off",
+    "documentation-and-adrs": "off",
+    "using-agent-skills": "off",
+    "incremental-implementation": "off",
+    "context-engineering": "off",
+    "redesign-existing-projects": "off",
+    "industrial-brutalist-ui": "off",
+    "full-output-enforcement": "off",
+    "high-end-visual-design": "off",
+    "stitch-design-taste": "off",
+    "design-taste-frontend": "off",
+    "minimalist-ui": "off",
+    "nothing-design": "off"
+  },
   "enabledPlugins": {
     "academic-research-skills@academic-research-skills": false,
     "agent-skills@addy-agent-skills": false,
