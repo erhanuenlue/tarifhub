@@ -25,7 +25,7 @@ uvx ruff check --config services/ingestion/pyproject.toml tools/commentary_rag
 ## Start
 
 Native, from a fresh clone: run the steps in this order, the first three in one terminal from the repository root. The
-times were measured on a fresh clone on 2026-12-12 (macOS, Apple silicon, uv and npm caches warm, a fast connection).
+times were measured on two fresh clones on 2026-12-12 (macOS, Apple silicon, uv and npm caches warm, a fast connection).
 
 ```bash
 # 1. Both databases as SQLite files: the tariff records and the store (comparisons, briefs, import jobs, passage index).
@@ -50,15 +50,15 @@ HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-ven
 - Step 2 is the provisioning of the standalone installation, run natively: it downloads exactly the documents
   `data/manifests/bag-al.json` pins (https on bag.admin.ch, no redirect, each kept only with its SHA-256) into
   `data/raw/`, which Git ignores; an edition the frozen holdout locks is neither fetched nor opened. It then fetches the
-  pinned e5 revision into the Hugging Face cache (`HF_HOME`) and imports the January edition. Measured: 27 s, 8
-  originals (24 MB) and 9 e5 files (2.1 GB). A second run downloads nothing.
-- Step 3 is up in 2 s. Without `TARIFHUB_ANALYST_STORE_URL` the API answers 503 "Speicher nicht eingerichtet" and the
+  pinned e5 revision into the Hugging Face cache (`HF_HOME`) and imports the January edition. Measured: 27 to 28 s,
+  8 originals (24 MB) and 9 e5 files (2.1 GB). A second run downloads nothing.
+- Step 3 is up in 2 to 6 s. Without `TARIFHUB_ANALYST_STORE_URL` the API answers 503 "Speicher nicht eingerichtet" and the
   page shows that text in its import panel.
-- Step 4: `npm ci` took 72 s (511 MB), the console then answered in 8 s. The page lists both editions and offers
+- Step 4: `npm ci` took 31 to 72 s (506 packages, 511 MB), the console then answered in 3 to 8 s. The page lists both editions and offers
   "Fassung 1. Juli 2026 importieren". The import job reads the originals of step 2 and downloads nothing. Its section
   reading needs a local Ollama at `TARIFHUB_ANALYST_OLLAMA` (default `http://127.0.0.1:11434`) with the model
   `qwen3:4b-instruct-2507-q4_K_M` (pulled once with `ollama pull`, 2.5 GB). The steps before it (records, comparison,
-  index, briefs) took 35 s.
+  index, briefs) took 35 s; the first import after a start waits about 30 s more while the API loads e5.
 
 The standalone installation and the live browser test:
 
