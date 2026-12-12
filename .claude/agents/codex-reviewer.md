@@ -29,7 +29,7 @@ Steps:
 
    ```sh
    codex review -c sandbox_mode=read-only \
-     -c model=gpt-6.2-astra -c review_model=gpt-6.2-astra \
+     -c model=gpt-6.3-astra -c review_model=gpt-6.3-astra \
      -c model_reasoning_effort=ultra -c features.memories=false - < "$REVIEW_BRIEF"
    ```
 
