@@ -390,3 +390,137 @@ def test_the_example_style_states_the_answer_s_form_without_the_schema():
         local_provider.to_ollama(body, schema_hint=False)["messages"][0]["content"]
         == "S"
     )
+
+
+# --------------------------------------------------------------------------- #
+# Issue #163: with the search tool offered Qwen3-4B answered in the schema's own shape (the answer
+# nested under "properties"); the adapter asks once more with the schema as Ollama's format, so
+# decoding is constrained, and the loop checks that answer like any other.
+# --------------------------------------------------------------------------- #
+
+
+def schema_echo() -> dict:
+    """The shape of the #163 answer (a synthetic double): the answer inside the schema's keys."""
+    body = {
+        "type": "object",
+        "properties": {
+            "status": {"type": "string", "enum": ["answered"]},
+            "claims": [{"text": "Synthetisch.", "citations": ["jul/k"]}],
+            "missing_evidence": ["synthetisch"],
+        },
+        "required": ["status", "claims", "missing_evidence"],
+        "additionalProperties": False,
+    }
+    return {"message": {"role": "assistant", "content": json.dumps(body)}}
+
+
+def generations(ollama: Ollama) -> list[dict]:
+    return [r for r in ollama.requests if r["options"]["num_predict"] != 0]
+
+
+def local_run(tmp_path, ollama: Ollama):
+    books, spending = product(tmp_path)
+    return run(
+        Provider(Clock()),
+        books,
+        spending,
+        config=generation.Config(model=LOCAL),
+        client=local_client(ollama),
+    )
+
+
+def test_an_answer_in_the_schema_s_shape_is_asked_again_with_decoding_constrained(
+    tmp_path,
+):
+    ollama = Ollama(schema_echo(), answer(("Die Pauschale gilt.", ["jul/k"])))
+    result = local_run(tmp_path, ollama)
+    assert (result.outcome, result.status) == ("answer", "answered")
+    first, again = generations(ollama)
+    assert "format" not in first and "tools" in first
+    assert again["format"] == generation.ANSWER_SCHEMA
+    # the same prompt (Ollama reuses its evaluated prefix): only the format is added
+    assert {k: v for k, v in again.items() if k != "format"} == first
+    (call,) = result.record["calls"]  # one call of the loop, two passes of the adapter
+    assert call["usage"]["output_tokens"] == 240  # both passes' output is counted
+    message = json.loads(result.local["responses"][0])
+    assert [p["shape"] for p in message["local_passes"]] == ["off_schema", "fits"]
+    assert [p["format"] for p in message["local_passes"]] == [False, True]
+
+
+def test_text_that_is_not_json_is_asked_again_too(tmp_path):
+    prose = {"message": {"role": "assistant", "content": "Die Pauschale sinkt."}}
+    ollama = Ollama(prose, answer(("Die Pauschale gilt.", ["jul/k"])))
+    result = local_run(tmp_path, ollama)
+    assert result.outcome == "answer"
+    message = json.loads(result.local["responses"][0])
+    assert [p["shape"] for p in message["local_passes"]] == ["not_json", "fits"]
+
+
+def test_an_answer_of_the_schema_s_form_or_a_search_is_not_asked_again(tmp_path):
+    ollama = Ollama(
+        tool_call("Pauschale Juli", "die Begründung"),
+        answer(("Die Pauschale gilt.", ["jul/k"])),
+    )
+    result = local_run(tmp_path, ollama)
+    assert result.outcome == "answer" and len(result.record["searches"]) == 1
+    assert len(generations(ollama)) == 2  # the search and the answer, nothing asked again
+
+
+def test_an_answer_asked_again_still_has_its_citations_checked(tmp_path):
+    ollama = Ollama(schema_echo(), answer(("Erfunden.", ["jul/erfunden"])))
+    result = local_run(tmp_path, ollama)
+    assert (result.outcome, result.detail) == (
+        "invalid_answer",
+        "citations_outside_supplied",
+    )
+
+
+def test_an_answer_off_the_schema_twice_is_refused_by_the_loop(tmp_path):
+    ollama = Ollama(schema_echo(), schema_echo())
+    result = local_run(tmp_path, ollama)
+    assert (result.outcome, result.detail) == ("invalid_answer", "schema_invalid")
+    assert len(generations(ollama)) == 2  # asked again once, never more
+
+
+def test_the_last_call_without_a_tool_is_not_asked_again():
+    calls = []
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        calls.append(json.loads(request.content))
+        return httpx.Response(
+            200, json={**schema_echo(), "prompt_eval_count": 10, "eval_count": 5}
+        )
+
+    transport = local_provider.OllamaTransport(
+        "http://ollama.test", upstream=httpx.MockTransport(ollama)
+    )
+    body = {
+        "model": LOCAL,
+        "max_tokens": 100,
+        "system": "S",
+        "tools": [{"name": "search_commentary", "input_schema": {"type": "object"}}],
+        "tool_choice": {"type": "none"},
+        "output_config": {
+            "format": {"type": "json_schema", "schema": generation.ANSWER_SCHEMA}
+        },
+        "messages": [{"role": "user", "content": "Frage"}],
+    }
+    response = transport.handle_request(
+        httpx.Request("POST", "http://local-provider/v1/messages", json=body)
+    )
+    assert response.status_code == 200 and len(calls) == 1  # already constrained
+
+
+def test_the_adapter_s_check_follows_the_schema_it_is_given():
+    schema = generation.ANSWER_SCHEMA
+    good = {"status": "partial", "claims": [{"text": "x", "citations": ["a"]}],
+            "missing_evidence": []}
+    assert local_provider.shape(json.dumps(good), schema) == "fits"
+    assert local_provider.shape(json.dumps({**good, "status": "sicher"}), schema) == "off_schema"
+    assert local_provider.shape(json.dumps({**good, "x": 1}), schema) == "off_schema"
+    assert local_provider.shape(json.dumps({"claims": []}), schema) == "off_schema"
+    assert local_provider.shape("[]", schema) == "off_schema"
+    assert local_provider.shape("Text", schema) == "not_json"
+    nested = evidence_agent.COVERAGE_ANSWER_SCHEMA
+    assert local_provider.shape(json.dumps({"coverage": {}, "answer": good}), nested) in (
+        "fits", "off_schema")  # decided by the schema, never an error

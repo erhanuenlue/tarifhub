@@ -10,6 +10,7 @@ import {
   type Problem,
   CHECK_LABEL,
   HOW_LABEL,
+  answerProblemsText,
   longDate,
   searchesText,
   shownStatements,
@@ -165,6 +166,11 @@ export function AgentPanel({
               Keine angenommene Antwort: {run.outcome}
               {run.detail ? " (" + run.detail + ")" : ""}. Der Lauf ist trotzdem vollständig verbucht und
               aufgezeichnet.
+              {answerProblemsText(run.answer_problems) ? (
+                <span className="block" data-testid="agent-answer-problems">
+                  {answerProblemsText(run.answer_problems)}
+                </span>
+              ) : null}
             </p>
           ) : null}
           {run.verification && run.verification.status !== "not_checked" ? (

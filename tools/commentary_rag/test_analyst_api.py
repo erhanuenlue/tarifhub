@@ -760,3 +760,137 @@ def test_a_quote_with_a_substituted_position_number_is_not_found_on_its_page():
     swapped = real.replace("1474.10", "1777.00")
     assert analyst_api.mark_text(page, swapped)[0] is False
     assert analyst_api.mark_text(page, real.replace("PlGF", "Präeklampsie"))[0] is True
+
+
+# --------------------------------------------------------------------------- #
+# Issue #163: a refused answer names its failing checks by kind (a closed vocabulary with counts,
+# never a string the model chose), in the response and in the run's record; the loop's own record
+# keeps only its integer count.
+# --------------------------------------------------------------------------- #
+
+# the shape the local model returned in #163: the answer nested in the schema's own keys (a
+# synthetic double, not the model's text)
+SCHEMA_ECHO = {
+    "type": "object",
+    "properties": {
+        "status": {"type": "string", "enum": ["answered"]},
+        "claims": [{"text": "Synthetisch.", "citations": ["jul/k"]}],
+        "missing_evidence": ["synthetisch"],
+    },
+    "required": ["status", "claims", "missing_evidence"],
+    "additionalProperties": False,
+}
+
+
+class FixedOllama(CitingOllama):
+    """Ollama, scripted: counts, and the same text for every generation."""
+
+    def __init__(self, content: str) -> None:
+        super().__init__()
+        self.content = content
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        """A token count, or the fixed text."""
+        body = json.loads(request.content)
+        self.requests.append(body)
+        if body["options"]["num_predict"] == 0:
+            return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
+        return httpx.Response(
+            200,
+            json={
+                "message": {"role": "assistant", "content": self.content},
+                "prompt_eval_count": 900,
+                "eval_count": 40,
+                "done_reason": "stop",
+            },
+        )
+
+
+def _agent_run(api, tmp_path) -> tuple[dict, dict]:
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    record = json.loads(
+        (tmp_path / "runs" / f"{run['run_id']}.json").read_text(encoding="utf-8")
+    )
+    return run, record
+
+
+def test_an_answer_in_the_schema_s_shape_is_refused_with_its_kinds(
+    api, tmp_path, monkeypatch
+):
+    _local(monkeypatch, FixedOllama(json.dumps(SCHEMA_ECHO)))
+    run, record = _agent_run(api, tmp_path)
+    assert (run["outcome"], run["detail"]) == ("invalid_answer", "schema_invalid")
+    kinds = {"missing_key": 3, "unexpected_key": 4, "schema_copied": 1}
+    assert run["answer_problems"] == kinds
+    assert record["answer_problems"] == kinds
+    assert record["record"]["schema_problems"] == 7  # the loop's count stays an integer
+
+
+def test_the_kinds_name_no_key_the_model_chose(api, tmp_path, monkeypatch):
+    content = json.dumps(
+        {"status": "answered", "claims": [], "missing_evidence": [], "Begründung": 1}
+    )
+    _local(monkeypatch, FixedOllama(content))
+    run, record = _agent_run(api, tmp_path)
+    assert run["answer_problems"] == {"unexpected_key": 1}
+    assert set(run["answer_problems"]) <= set(analyst_api.ANSWER_PROBLEM_KINDS)
+    assert "Begründung" not in json.dumps(record["answer_problems"], ensure_ascii=False)
+
+
+@pytest.mark.parametrize(
+    ("content", "kinds"),
+    [
+        ("Die Pauschale sinkt.", {"not_json": 1}),
+        ("[1, 2]", {"not_an_object": 1}),
+        (
+            json.dumps({"status": "sicher", "claims": [], "missing_evidence": []}),
+            {"status_value": 1},
+        ),
+        (
+            json.dumps(
+                {"status": "partial", "claims": [{"text": "x"}], "missing_evidence": [1]}
+            ),
+            {"missing_evidence_shape": 1, "claim_shape": 1},
+        ),
+        (
+            json.dumps(
+                {
+                    "status": "partial",
+                    "claims": [{"text": 1, "citations": []}],
+                    "missing_evidence": [],
+                }
+            ),
+            {"claim_type": 1},
+        ),
+        (
+            json.dumps(
+                {"status": "partial", "claims": "keine", "missing_evidence": []}
+            ),
+            {"claims_shape": 1},
+        ),
+        (
+            json.dumps(
+                {
+                    "status": "partial",
+                    "claims": [{"text": "x", "citations": ["erfunden/p1"]}],
+                    "missing_evidence": [],
+                }
+            ),
+            {"citation_not_supplied": 1},
+        ),
+    ],
+)
+def test_each_failing_check_has_its_kind(api, tmp_path, monkeypatch, content, kinds):
+    _local(monkeypatch, FixedOllama(content))
+    run, _ = _agent_run(api, tmp_path)
+    assert run["outcome"] == "invalid_answer"
+    assert run["answer_problems"] == kinds
+
+
+def test_an_accepted_answer_has_no_problem_kinds(api, tmp_path, monkeypatch):
+    _local(monkeypatch, CitingOllama())
+    run, record = _agent_run(api, tmp_path)
+    assert run["outcome"] == "answer"
+    assert run["answer_problems"] is None and record["answer_problems"] is None

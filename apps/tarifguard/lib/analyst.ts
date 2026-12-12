@@ -669,6 +669,29 @@ export const CHECK_LABEL: Record<string, string> = {
   not_named: "nicht erwähnt",
 };
 
+/** The kinds of a refused answer's failing checks (analyst_api.ANSWER_PROBLEM_KINDS). */
+export const PROBLEM_LABEL: Record<string, string> = {
+  not_json: "kein JSON",
+  not_an_object: "kein JSON-Objekt",
+  missing_key: "Feld fehlt",
+  unexpected_key: "unerwartetes Feld",
+  schema_copied: "Form des Schemas statt einer Antwort",
+  status_value: "Status ungültig",
+  missing_evidence_shape: "fehlende Belege keine Textliste",
+  claims_shape: "Aussagen keine Liste",
+  claim_shape: "Aussage ohne genau Text und Belege",
+  claim_type: "Aussage mit falschem Typ",
+  citation_not_supplied: "zitiert eine nicht gelieferte Passage",
+  other: "andere",
+};
+
+/** A refused answer's failing checks as one line; "" when the run names none. */
+export function answerProblemsText(problems: Record<string, number> | null | undefined): string {
+  const kinds = Object.entries(problems ?? {});
+  if (kinds.length === 0) return "";
+  return "Fehlgeschlagene Prüfungen: " + kinds.map(([k, n]) => `${PROBLEM_LABEL[k] ?? k} ${n}`).join(" · ");
+}
+
 /** Who searched in a run: "Suchen: Modell 0, Dienst 1 von 2". A run recorded before the count
  * names the model's searches and the service's follow-ups, with no budget made up. */
 export function searchesText(run: {
@@ -764,6 +787,8 @@ export interface AgentRunResponse {
   cost_usd: number;
   elapsed_ms: number;
   books: { ledger: string; limit_usd: number };
+  /** A refused answer's failing checks by kind and count (#163); absent in older records. */
+  answer_problems?: Record<string, number> | null;
   /** Sent only by the console's mock (tests/mock-analyst.mjs): a stored run replayed, not
    * generated now. The real API never sends it. */
   replay?: boolean;
