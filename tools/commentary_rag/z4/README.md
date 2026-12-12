@@ -98,10 +98,12 @@ reads anything it refuses a `--families` path that git would take: one in a work
 ignore rule for it, or a file git already holds. A changed report no longer matches its pin, and
 every curated family is then refused.
 
-**How far the section rule is checked.** The split's records were cut by two scripts that are
-not in this repository (`finetune-probe/scripts/commentary_mentions.py` and
-`count_records.py`). The count script carries their section rule and their table-of-contents
-gate (`mention_rows`); tests hold both against worked examples. On 9 December 2026 its rows
+**How far the section rule is checked.** The split's records were cut by two scripts of the
+probe of 1 December 2026, now vendored in `../probe_records/` (`commentary_mentions.py` and
+`count_records.py`), which rebuild the records byte for byte from the public documents. The
+count script carries their section rule and their table-of-contents gate (`mention_rows`);
+tests hold both against worked examples, and `test_probe_records.py` runs the vendored scripts
+on the same examples and checks that they give the count script's rows. On 9 December 2026 its rows
 (section, page, sentence ID, position code and the number of codes in the sentence) were
 compared with the split's text-free projection (`split/records-meta.json`) on the eleven
 commentaries that hold no test family (effective 2021-02-01, 2021-07-01, 2022-07-01,

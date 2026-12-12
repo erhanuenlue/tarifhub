@@ -51,8 +51,8 @@ THINK = "<think>\n\n</think>\n\n"
 END_OF_TURN = IM_END + "\n"
 
 # Copied verbatim from tools/commentary_rag/change_brief.py (_ANY_CODE at bce31b8, _PAIR at
-# 39349c8), the patterns finetune-probe/scripts/commentary_mentions.py used to build the training
-# sentences. Deduplicate with the Change Brief when the branches meet.
+# 39349c8), the patterns the probe's commentary_mentions.py (vendored in probe_records/) used to
+# build the training sentences. Deduplicate with the Change Brief when the branches meet.
 _ANY_CODE = re.compile(r"(?<![\d.])(\d{4}\.\d{2})(?!\d)")
 _NUMBER = r"\d+(?:[.,]\d+)?"
 _PAIR = re.compile(
@@ -64,8 +64,8 @@ _PAIR = re.compile(
 _NUMBER_TOKEN = re.compile(r"(?<![\d.,:])\d+(?:[.,]\d+)?(?![\d]|[.,:]\d)")
 _POSITION = re.compile(r"\d{4}\.\d{2}")
 
-# The sentence splitter of finetune-probe/scripts/commentary_mentions.py, which cut the training
-# sentences: a sentence ends at . ! or ? before whitespace and a capital, quote or parenthesis,
+# The sentence splitter of the probe's commentary_mentions.py (vendored in probe_records/), which
+# cut the training sentences: a sentence ends at . ! or ? before whitespace and a capital, quote or parenthesis,
 # unless the word before is an abbreviation, an ordinal (1.) or a single letter.
 _SENTENCE_END = re.compile(r"[.!?](?=\s+[A-ZÄÖÜ«„\"(])")
 _ABBREVIATIONS = frozenset(
