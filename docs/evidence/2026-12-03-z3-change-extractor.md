@@ -162,6 +162,12 @@ Each of these fits the measurements above; none was tested as a cause.
 
 What would test the causes of the abstention is named under Limits: a configuration chosen by a train-only criterion, which needs a recorded decision before any further dev comparison.
 
+## What this page does not yet record
+
+Added 12 December 2026.
+
+- **Adapted modules:** the adapter configuration of the repeat run (`tools/commentary_rag/results/2026-12-12-z3-repeat/adapter-seed-0/adapter_config.json`) sets rank 8, scale 20, dropout 0, 8 layers and 66 training items and names no target modules; `extractor_mlx.py` calls `linear_to_lora_layers` without a `keys` entry, so the library default applies. The adapted module names are not recorded in the repository. Read from the source of mlx-lm 0.32.2, not from the adapter weights (which are not committed): without `keys`, `mlx_lm/tuner/utils.py` converts every linear and embedding module of the last `num_layers` decoder blocks, and a decoder block of `mlx_lm/models/qwen3.py` holds the linear modules `self_attn.q_proj`, `self_attn.k_proj`, `self_attn.v_proj`, `self_attn.o_proj`, `mlp.gate_proj`, `mlp.up_proj` and `mlp.down_proj` (no embedding). By that reading these seven projections in the last 8 blocks were adapted; the weights file of a run would confirm it.
+
 ## Where each part is
 
 | Item asked for | Where |
