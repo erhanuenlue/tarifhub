@@ -40,10 +40,17 @@ test("search → detail → review (mocked) → explain, with the visual law int
   await expect(page.getByRole("heading", { name: "Frozen" })).toBeVisible();
   await expect(page.getByText(/v2/).first()).toBeVisible();
 
-  // 4. Explain: the labelled AI surface. The label text is real CSS (::before), not markup.
+  // 4. Explain: the serving API's rule-built explanation, deterministic text, so it renders
+  // outside every AI surface (issue #136).
   await page.goto("/explain");
   await page.getByLabel("tariff code").fill("AA.00.0010");
   await page.getByRole("button", { name: "Explain" }).click();
+  await expect(page.getByTestId("explanation")).toBeVisible();
+  await expect(page.locator(".ai-content")).toHaveCount(0);
+
+  // 5. The labelled AI surface of the home page legend. The label text is real CSS (::before),
+  // not markup.
+  await page.goto("/");
   const ai = page.locator(".ai-content").first();
   await expect(ai).toBeVisible();
   const label = await ai.evaluate((el) => getComputedStyle(el, "::before").content);
@@ -88,10 +95,10 @@ test("capture console screenshots for the arc42 docs", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Frozen" })).toBeVisible();
   await shot("review-frozen.png");
 
-  // Explain — the labelled AI surface.
+  // Explain — the deterministic explanation (no model, outside the AI surface).
   await page.goto("/explain");
   await page.getByLabel("tariff code").fill("AA.00.0010");
   await page.getByRole("button", { name: "Explain" }).click();
-  await expect(page.locator(".ai-content").first()).toBeVisible();
+  await expect(page.getByTestId("explanation")).toBeVisible();
   await shot("explain-panel.png");
 });

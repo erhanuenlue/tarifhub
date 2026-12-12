@@ -121,7 +121,7 @@ export function AgentPanel({
       {recorded > 0 ? (
         <p className="text-xs text-muted" data-testid="agent-replay-note">
           Zu genau dieser Frage gibt es eine aufgezeichnete Antwort aus der Entwicklung (Wiedergabe, hier nicht
-          gezeigt). Die Antwort unten wird jetzt neu erzeugt.
+          gezeigt).{run?.replay ? "" : " Die Antwort unten wird jetzt neu erzeugt."}
         </p>
       ) : null}
       <button
@@ -148,7 +148,9 @@ export function AgentPanel({
         <div className="space-y-3" data-testid="agent-run">
           <p className="flex flex-wrap items-center gap-2 text-xs">
             <span className="chip-version" data-testid="agent-run-id">Lauf {run.run_id}</span>
-            <span className="chip-version">neu erzeugt</span>
+            <span className="chip-version" data-testid="agent-origin">
+              {run.replay ? "gespeicherte Antwort (Wiedergabe)" : "neu erzeugt"}
+            </span>
             <span className="chip-version" data-testid="agent-provider">
               {run.provider.route === "local" ? "lokal" : "Claude"}: {run.provider.model}
             </span>
