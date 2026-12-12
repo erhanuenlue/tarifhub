@@ -16,7 +16,7 @@ This is the consolidated ADR register, adopted from Architecture v2.1 (2026-06):
 | 010 | Run GitHub Actions CI/CD with DevSecOps gates: gitleaks, Trivy, Syft SBOM, image builds (GHCR push decided, not yet wired) | Accepted | [010](../adr/010-github-actions-devsecops.md) |
 | 011 | Standardise observability on OpenTelemetry → Prometheus/Grafana, with Sentry for errors | Accepted | [011](../adr/011-opentelemetry-observability.md) |
 | 012 | Host persistent data in Switzerland. L3 de-identifies server-side and routes LLM calls via an EU/CH model region | Accepted | [012](../adr/012-data-residency-llm-region.md) |
-| 013 | TarifGuard console demo limited to master-detail + review form + labelled explain panel, with no auth and no patient data | Accepted | [013](../adr/013-demo-scope.md) |
+| 013 | TarifGuard console demo limited to master-detail + review form + explain panel (rule-generated explanation, no model), with no auth and no patient data | Accepted | [013](../adr/013-demo-scope.md) |
 | 014 | arc42-light retained as the documentation framework over Diátaxis, pure C4+ADR, and Starlight | Accepted | [014](../adr/014-arc42-light.md) |
 | 015 | Ingest the BAG ePL Spezialitätenliste (FHIR R5 NDJSON) per reimbursed package, keyed by GTIN, retail price as the canonical value, money-only | Accepted | [015](../adr/015-epl-sl-fhir-ingestion.md) |
 | 016 | Quantise billing values to the canonical NUMERIC scales pre-freeze so stored bytes == hashed bytes on every engine, and lossy values fail closed to review | Accepted | [016](../adr/016-decimal-scale-contract.md) |

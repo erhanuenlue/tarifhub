@@ -64,7 +64,7 @@ Models run only before a record is frozen, where they may fill non-billing field
 | **L1 Serving** (TarifCore) | read-only REST and FHIR R4 API: point in time, version diff, semantic search | `services/serving/` | inherited, extended |
 | **L1 MCP** (TarifMCP) | read-only tools for AI agents: `search_tariffs`, `get_tariff`, `explain_record` | `services/mcp/` | inherited |
 | **L2 Intelligence** (TarifIQ) | deterministic rule checks over frozen records, no LLM | `services/intelligence/` | inherited |
-| **L3 Console** (TarifGuard) | search, record detail, human review, labelled explain panel, coding check, **Change Analyst page** | `apps/tarifguard/` | inherited, extended |
+| **L3 Console** (TarifGuard) | search, record detail, human review, explain panel (rule-generated, no model), coding check, **Change Analyst page** | `apps/tarifguard/` | inherited, extended |
 | **Change Analyst** | change brief without an LLM, bounded evidence agent, API, evaluation | `tools/commentary_rag/` | **new** |
 
 PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the only contract between L0 and L1. The container view and all other diagrams are in the [architecture documentation](docs/arc42/05-building-block-view.md).
