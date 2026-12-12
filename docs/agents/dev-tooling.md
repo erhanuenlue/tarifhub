@@ -35,6 +35,24 @@ allowed). Never add `--disable-socket` to a shared configuration: the ingestion 
 - **Pin:** commit `d7b0176` (version 2.6.170), installed at user scope from the local checkout
   `~/.local/share/claude-plugins-pinned/diagram-design`. A session that cannot load the plugin reads
   `skills/diagram-design/SKILL.md` from that checkout and says so. The skin is the plugin's default until Erhan chooses another.
+- **Inherited drawings:** the drawings of the base `530f850` (the `.eraser` files in `docs/diagrams/` with their `.svg`,
+  and `docs/img/diagrams/`) stay as they are, byte for byte. A new or revised drawing uses diagram-design or Archify,
+  never eraser.io.
+
+## Archify (interactive request-path drawing)
+
+- **What:** a Claude Code skill that renders a JSON description of a diagram into one self-contained, interactive HTML
+  page (light and dark theme, its own viewer and licence notices inside the file).
+- **Version and place:** 3.3.5, installed as a user skill in `~/.claude/skills/archify/` (`package.json` and the
+  page's `generator` meta tag both name 3.3.5).
+- **Use in this repository:** one drawing, the Change Analyst request path: the source
+  `docs/diagrams/change-analyst-request-path.workflow.json`, the page `change-analyst-request-path.html` and the README image
+  `change-analyst-request-path.png` beside them.
+- **Regenerate:** edit the JSON, check it with
+  `node ~/.claude/skills/archify/bin/archify.mjs validate workflow docs/diagrams/change-analyst-request-path.workflow.json --quality showcase --repo-root .`,
+  then write the page with
+  `node ~/.claude/skills/archify/bin/archify.mjs finalize workflow docs/diagrams/change-analyst-request-path.workflow.json docs/diagrams/change-analyst-request-path.html --quality showcase --repo-root . --json`,
+  both from the repository root. Renew the PNG from the new page and check both themes before committing.
 
 ## LiteParse with OCRia-nano-1 (diagnostic only, opt-in)
 

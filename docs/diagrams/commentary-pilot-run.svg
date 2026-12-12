@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 600 648" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="commentary-pilot-run-title commentary-pilot-run-desc" id="commentary-pilot-run-root">
+      <title id="commentary-pilot-run-title">One pilot run</title>
+      <desc id="commentary-pilot-run-desc">Sequence of one recorded pilot run with run_generation.py: prepare reruns the frozen retrieval through run_eval.py, which builds the corpus and returns the top 5 per case that must match the saved record; plan reads the model entry and counts every request with the Messages API; run reserves each case's ceiling in the ledger, sends the question, editions and five passages once, checks schema and citations and settles at the cost of the reported usage, within the attempt cap, and returns the record and review sheet; report rebuilds both from the ledger and local/.</desc>
+      <defs>
+      <style>#commentary-pilot-run-root { --color-paper:   #f5f5f5;   
+      --color-ink:     #2d3142;   
+      --color-muted:   #4f5d75;   
+      --color-accent:  #bf4520;   
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #commentary-pilot-run-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #commentary-pilot-run-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#commentary-pilot-run-root .diagram-container { overflow-x: visible; }
+}</style>
+      <marker id="commentary-pilot-run-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      <marker id="commentary-pilot-run-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+      <marker id="commentary-pilot-run-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <!-- LOOP fragment: one pass per case -->
+      <rect x="100" y="332" width="480" height="152" rx="4" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.22"/>
+      <rect x="100" y="332" width="40" height="16" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/>
+      <text x="120" y="344" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">LOOP</text>
+      <text x="106" y="364" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[each case,</text>
+      <text x="106" y="376" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">within the</text>
+      <text x="106" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">attempt cap]</text>
+      <!-- lifelines -->
+      <line x1="76" y1="88" x2="76" y2="592" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+      <line x1="192" y1="88" x2="192" y2="592" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+      <line x1="304" y1="88" x2="304" y2="592" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+      <line x1="416" y1="88" x2="416" y2="592" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+      <line x1="528" y1="88" x2="528" y2="592" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+      <!-- activation bars -->
+      <rect x="188" y="104" width="8" height="476" fill="#2d3142" stroke="#4f5d75" stroke-width="0.8" fill-opacity="0.06"/>
+      <rect x="300" y="136" width="8" height="36" fill="#2d3142" stroke="#4f5d75" stroke-width="0.8" fill-opacity="0.06"/>
+      <rect x="412" y="356" width="8" height="10" fill="#2d3142" stroke="#4f5d75" stroke-width="0.8" fill-opacity="0.06"/>
+      <rect x="412" y="466" width="8" height="10" fill="#2d3142" stroke="#4f5d75" stroke-width="0.8" fill-opacity="0.06"/>
+      <rect x="524" y="252" width="8" height="38" fill="#2d3142" stroke="#4f5d75" stroke-width="0.8" fill-opacity="0.06"/>
+      <rect x="524" y="386" width="8" height="36" fill="#2d3142" stroke="#4f5d75" stroke-width="0.8" fill-opacity="0.06"/>
+      <!-- messages -->
+      <path d="M 76 112 H 188" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 196 140 H 300" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 300 166 H 196" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 196 182 H 204 A 8 8 0 0 1 212 190 V 194 A 8 8 0 0 1 204 202 H 196" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 76 232 H 188" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 196 258 H 524" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow-link)"/>
+      <path d="M 196 284 H 524" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow-link)"/>
+      <path d="M 76 316 H 188" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 196 360 H 412" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#commentary-pilot-run-arrow-accent)"/>
+      <path d="M 196 392 H 524" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow-link)"/>
+      <path d="M 524 418 H 196" fill="none" stroke="#2e5aa8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#commentary-pilot-run-arrow-link)"/>
+      <path d="M 196 432 H 204 A 8 8 0 0 1 212 440 V 444 A 8 8 0 0 1 204 452 H 196" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 196 470 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 188 508 H 76" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 76 540 H 188" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <path d="M 196 554 H 204 A 8 8 0 0 1 212 562 V 566 A 8 8 0 0 1 204 574 H 196" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <!-- message labels -->
+      <rect x="114" y="95" width="56" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="142.0" y="105" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PREPARE</text>
+      <rect x="202" y="123" width="92" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="248.0" y="133" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RERUN RANKING</text>
+      <rect x="200" y="149" width="96" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="248.0" y="159" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TOP 5 PER CASE</text>
+      <rect x="218" y="185" width="80" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="258.0" y="195" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MATCH SAVED</text>
+      <rect x="124" y="215" width="36" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="142.0" y="225" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PLAN</text>
+      <rect x="320" y="241" width="80" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="360.0" y="251" fill="#2e5aa8" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL ENTRY</text>
+      <rect x="318" y="267" width="84" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="360.0" y="277" fill="#2e5aa8" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COUNT TOKENS</text>
+      <rect x="126" y="299" width="32" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="142.0" y="309" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RUN</text>
+      <rect x="252" y="343" width="104" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="304.0" y="353" fill="#bf4520" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RESERVE CEILING</text>
+      <rect x="312" y="375" width="96" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="360.0" y="385" fill="#2e5aa8" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">Q + 5 PASSAGES</text>
+      <rect x="314" y="401" width="92" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="360.0" y="411" fill="#2e5aa8" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLAIMS, USAGE</text>
+      <rect x="218" y="435" width="92" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="264.0" y="445" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SCHEMA, CITES</text>
+      <rect x="256" y="453" width="96" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="304.0" y="463" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SETTLE · USAGE</text>
+      <rect x="84" y="491" width="92" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="130.0" y="501" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RECORD, SHEET</text>
+      <rect x="118" y="523" width="48" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="142.0" y="533" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REPORT</text>
+      <rect x="218" y="557" width="56" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="246.0" y="567" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REBUILD</text>
+      <text x="426" y="376" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[else refused]</text>
+      <text x="282" y="567" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[from the ledger and local/]</text>
+      <!-- step badges: where the numbered steps of the text begin -->
+      <circle cx="192" cy="140" r="7" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+      <text x="192" y="143" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">1</text>
+      <circle cx="304" cy="166" r="7" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+      <text x="304" y="169" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">2</text>
+      <circle cx="76" cy="232" r="7" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+      <text x="76" y="235" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">3</text>
+      <circle cx="76" cy="316" r="7" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+      <text x="76" y="319" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">4</text>
+      <circle cx="76" cy="540" r="7" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+      <text x="76" y="543" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">5</text>
+      <!-- actors -->
+      <rect x="24" y="40" width="104" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="24" y="40" width="104" height="48" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+      <text x="76" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Operator</text>
+      <text x="76" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">local shell</text>
+      <rect x="140" y="40" width="104" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="140" y="40" width="104" height="48" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+      <text x="192" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pilot</text>
+      <text x="192" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_generation.py</text>
+      <rect x="252" y="40" width="104" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="252" y="40" width="104" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="304" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retrieval</text>
+      <text x="304" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">via run_eval.py</text>
+      <rect x="364" y="40" width="104" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="364" y="40" width="104" height="48" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+      <text x="416" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ledger</text>
+      <text x="416" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">results/</text>
+      <rect x="476" y="40" width="104" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="476" y="40" width="104" height="48" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+      <text x="528" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Messages API</text>
+      <text x="528" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">claude-opus-5-5</text>
+      <line x1="24" y1="600" x2="580" y2="600" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+      <text x="24" y="618" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LEGEND</text>
+      <rect x="104" y="613" width="16" height="12" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+      <text x="128" y="622" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Focal: pilot, reservation</text>
+      <path d="M 264 619 H 292" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#commentary-pilot-run-arrow-link)"/>
+      <text x="300" y="622" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">HTTP call</text>
+      <path d="M 364 619 H 392" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#commentary-pilot-run-arrow)"/>
+      <text x="400" y="622" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Return</text>
+      <circle cx="460" cy="619" r="7" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+      <text x="460" y="622" fill="#f5f5f5" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="600">n</text>
+      <text x="476" y="622" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Step n of the text</text>
+      </svg>
