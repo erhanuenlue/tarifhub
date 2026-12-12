@@ -18,9 +18,6 @@ ROOT = pathlib.Path(
     os.environ.get("CAS_ROOT") or pathlib.Path(__file__).resolve().parents[1]
 )
 
-# Owned by a parallel ticket (#135) at the time of #138; its header comment is fixed there.
-PARALLEL_OWNED = {"apps/tarifguard/lib/analyst.ts"}
-
 # (rule id, pattern, why it is stale, exempt paths)
 RULES = [
     (
@@ -45,7 +42,7 @@ RULES = [
         "adr-029-030-proposed",
         re.compile(r"ADR-0(?:29|30),\s+proposed|ADR-030 and ADR-035, proposed"),
         "ADR-029 and ADR-030 are accepted",
-        PARALLEL_OWNED,
+        set(),
     ),
 ]
 

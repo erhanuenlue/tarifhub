@@ -1,5 +1,5 @@
 /**
- * Types and helpers for the Change Analyst (ADR-030, proposed): the TarifGuard page that shows
+ * Types and helpers for the Change Analyst (ADR-030, accepted): the TarifGuard page that shows
  * the change brief of ADR-029 with a drill-down to the hash-checked BAG originals.
  *
  * DETERMINISM BOUNDARY
