@@ -68,6 +68,18 @@ describe("the change analyst page without a store", () => {
     expect(screen.queryByTestId("import-start")).toBeNull();
   });
 
+  it("names an unreachable API (the proxy's 502) and still offers the next edition", async () => {
+    const unreachable = { title: "Analyst-Dienst nicht erreichbar", status: 502, detail: "fetch failed" };
+    api({
+      "/api/analyst/editions": { status: 200, body: EDITIONS },
+      "/api/analyst/comparisons": { status: 200, body: [] },
+      "/api/analyst/imports/latest": { status: 502, body: unreachable },
+    });
+    render(<ChangeAnalystPage />);
+    expect((await screen.findByTestId("import-error")).textContent).toContain("Analyst-Dienst nicht erreichbar");
+    expect(screen.getByTestId("import-start")).toBeTruthy();
+  });
+
   it("still offers the next edition when the store answers", async () => {
     api({
       "/api/analyst/editions": { status: 200, body: EDITIONS },

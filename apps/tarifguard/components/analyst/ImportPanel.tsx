@@ -22,9 +22,11 @@ import {
  * steps until it ends. "Erneut importieren" runs the same job again on unchanged files: its report
  * shows that nothing was written twice.
  *
- * When the API cannot list the editions or read the import jobs (503 "Speicher nicht eingerichtet"
- * when no store is configured, or any other problem), the panel names that problem in its error
- * box and offers no import, so the user can fix the cause (issue #157).
+ * When the API cannot list the editions or read the import jobs, the panel names the problem in
+ * its error box, so the user can fix the cause (issue #157). It offers no import when the editions
+ * are unknown or the API answers 503 (no store configured, "Speicher nicht eingerichtet"): a start
+ * would be refused the same way. A 502 of the console's proxy (API unreachable) may pass, so the
+ * import stays offered then.
  */
 export function ImportPanel({
   editions,
@@ -39,7 +41,7 @@ export function ImportPanel({
 }) {
   const [job, setJob] = useState<ImportJob | null>(null);
   const [error, setError] = useState<Problem | null>(null);
-  // the problem of the first read of the import jobs (a missing store, for one): no import starts
+  // the problem of the first read of the import jobs (a missing store, for one)
   const [blocked, setBlocked] = useState<Problem | null>(null);
   const [starting, setStarting] = useState(false);
   const finished = useRef<string | null>(null);
@@ -98,7 +100,7 @@ export function ImportPanel({
   }
 
   const problem = error ?? blocked ?? unavailable;
-  const importable = !blocked && !unavailable;
+  const importable = !unavailable && blocked?.status !== 503;
   const stored = editions.filter((e) => e.stored);
   const next = importable ? editions.find((e, i) => !e.stored && i > 0 && editions[i - 1].stored) : undefined;
   const last = stored[stored.length - 1];
