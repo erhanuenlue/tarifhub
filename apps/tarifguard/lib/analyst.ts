@@ -188,7 +188,7 @@ export interface EditionsResponse {
 }
 
 /* ----------------------------------------------------------------------------------------------
- * The edition import (ADR-035, proposed): a job the page starts, its steps, and the comparison it
+ * The edition import (ADR-035, accepted): a job the page starts, its steps, and the comparison it
  * persists with one brief per affected position.
  * -------------------------------------------------------------------------------------------- */
 

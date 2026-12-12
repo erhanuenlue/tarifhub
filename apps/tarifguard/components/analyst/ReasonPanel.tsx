@@ -20,7 +20,7 @@ import {
 import { ReasonBadge } from "./ComparisonOverview";
 
 /**
- * Why a position changed, as the section reading found it (ADR-035, proposed): the AI reading,
+ * Why a position changed, as the section reading found it (ADR-035, accepted): the AI reading,
  * kept apart from the deterministic brief (PositionCard) and from the original (SourceViewer).
  *
  * Which sections belong to which change is decided by the local model, which read the whole

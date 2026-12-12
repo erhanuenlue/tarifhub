@@ -1,5 +1,5 @@
 """The Change Analyst's passage index: the edition import fills it, the agent searches it (ADR-035,
-proposed, on the index of ADR-031).
+accepted, on the index of ADR-031, accepted).
 
 The index (passage_index.py) lives in its own schema, ``analyst_index``, apart from the Z1
 measurement schema. It holds the commentary PDFs of the imported editions, cut by the same parser

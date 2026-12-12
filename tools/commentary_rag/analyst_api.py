@@ -24,7 +24,7 @@ It also asks the bounded agent of ADR-026 for a fresh answer to a brief's questi
 model in Ollama by default (``local_provider``, no cost), Claude only with a key and a limit above
 zero. That answer is generated text; the console shows it on its labelled AI surface.
 
-Since ADR-035 (proposed) it also runs the edition import the console starts
+Since ADR-035 (accepted) it also runs the edition import the console starts
 (``POST /api/v1/imports``, edition_import.py): the manifest import of the tariff records in a child
 process without an API key, the comparison, the passage index, the briefs of every affected
 position and the section readings of the local model, kept in the store (analyst_store.py). The
@@ -1805,7 +1805,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
 
 
 # --------------------------------------------------------------------------- #
-# The edition import and its persisted comparisons (ADR-035, proposed): a browser action starts
+# The edition import and its persisted comparisons (ADR-035, accepted): a browser action starts
 # a job (edition_import.py) that runs in a thread of this process, one at a time; the console
 # follows its steps and then reads the comparison and each position's brief from the store.
 # --------------------------------------------------------------------------- #
