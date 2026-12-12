@@ -23,6 +23,17 @@ The translation, exactly:
   that citations name received passages only (``"example"``), or nothing (``False``). On
   2026-12-02 Qwen3-4B copied the schema's shape on two-position questions with the first, and
   invented a passage ID on the three-position question with the second.
+* **Asked again.** When the model answers in text while a tool is offered and the text does not
+  fit the request's answer schema (``shape``: not JSON, or off the schema), the adapter sends the
+  same request once more with the schema as Ollama's ``format``, so decoding is constrained and the
+  form is right by construction (issue #163: Qwen3-4B returned the answer nested in the schema's
+  own keys). The prompt is unchanged, so Ollama reuses its evaluated prefix and the second pass
+  costs only its output. The first pass is streamed and stopped as soon as its first key lies
+  outside the (closed) schema, which the loop would refuse whatever followed: on the container's
+  CPU (about 3 output tokens a second) a copied schema then costs seconds, not minutes, and the
+  two passes fit the agent's time budget. The loop checks that answer as it checks any other: its citations must
+  be passages it supplied; nothing is loosened. Both passes are listed in ``local_passes`` beside
+  the message (form, shape, tokens, seconds); the usage counts the prompt once and both outputs.
 * **Decoding.** Temperature 0 and a fixed seed; ``max_tokens`` becomes ``num_predict``, capped at
   ``max_output``. The agent's ``thinking`` and ``effort`` settings have no Ollama counterpart and are
   not sent.
@@ -36,6 +47,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import time
 from typing import Any
 
 import httpx
@@ -74,6 +87,56 @@ def _example(schema: dict) -> Any:
     if kind == "array":
         return [_example(schema.get("items") or {})]
     return "…"
+
+
+def _fits(value: Any, schema: dict) -> bool:
+    """Whether a value has the form of a JSON schema (enum, type, properties, required,
+    additionalProperties false, items); a construct it does not know is taken as fitting."""
+    if "enum" in schema:
+        return value in schema["enum"]
+    kind = schema.get("type")
+    if kind == "object":
+        if not isinstance(value, dict):
+            return False
+        properties = schema.get("properties") or {}
+        if any(k not in value for k in schema.get("required") or []):
+            return False
+        if schema.get("additionalProperties") is False and set(value) - set(properties):
+            return False
+        return all(_fits(value[k], properties[k]) for k in value if k in properties)
+    if kind == "array":
+        items = schema.get("items") or {}
+        return isinstance(value, list) and all(_fits(v, items) for v in value)
+    if kind == "string":
+        return isinstance(value, str)
+    if kind == "boolean":
+        return isinstance(value, bool)
+    if kind in ("integer", "number"):
+        allowed = int if kind == "integer" else (int, float)
+        return isinstance(value, allowed) and not isinstance(value, bool)
+    return True
+
+
+def shape(text: str, schema: dict) -> str:
+    """How an answer's text stands to its schema: fits, off_schema or not_json."""
+    try:
+        value = json.loads(text)
+    except ValueError:
+        return "not_json"
+    return "fits" if _fits(value, schema) else "off_schema"
+
+
+_FIRST_KEY = re.compile(r'\s*\{\s*"((?:[^"\\]|\\.)*)"\s*:')
+
+
+def off_from_start(prefix: str, schema: dict) -> bool:
+    """Whether the start of an answer's text already lies outside a closed object schema: its
+    first key is complete and not one of the schema's properties (with additionalProperties
+    false no text that follows can make it fit). Anything else is read to its end."""
+    if schema.get("type") != "object" or schema.get("additionalProperties") is not False:
+        return False
+    first = _FIRST_KEY.match(prefix)
+    return first is not None and first.group(1) not in (schema.get("properties") or {})
 
 
 def to_ollama(
@@ -217,6 +280,18 @@ def from_ollama(model: str, data: dict) -> dict:
     }
 
 
+def _noted(data: dict, form: str, seconds: float, *, constrained: bool, stopped: bool) -> dict:
+    """One pass of a request as ``local_passes`` lists it: no text, only its form and cost."""
+    return {
+        "format": constrained,
+        "shape": form,
+        "stopped_early": stopped,
+        "input_tokens": int(data.get("prompt_eval_count") or 0),
+        "output_tokens": int(data.get("eval_count") or 0),
+        "seconds": seconds,
+    }
+
+
 class OllamaTransport(httpx.BaseTransport):
     """The transport of an Anthropic client whose model runs in Ollama at ``ollama_url``."""
 
@@ -229,11 +304,13 @@ class OllamaTransport(httpx.BaseTransport):
         timeout_s: float = 900.0,
         upstream: httpx.BaseTransport | None = None,
         schema_hint: bool | str = "schema",
+        ask_again: bool = True,
     ) -> None:
         self._client = httpx.Client(
             base_url=ollama_url.rstrip("/"), timeout=timeout_s, transport=upstream
         )
         self._num_ctx, self._max_output, self._hint = num_ctx, max_output, schema_hint
+        self._ask_again = ask_again
 
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         """Answer /v1/messages/count_tokens and /v1/messages from Ollama's /api/chat."""
@@ -266,17 +343,7 @@ class OllamaTransport(httpx.BaseTransport):
             )
         return httpx.Response(200, json={"input_tokens": counted})
 
-    def _create(self, body: dict) -> httpx.Response:
-        payload = to_ollama(
-            body,
-            num_ctx=self._num_ctx,
-            max_output=self._max_output,
-            schema_hint=self._hint,
-        )
-        answer = self._chat(payload)
-        if answer.status_code != 200:
-            return _error(answer.status_code, "api_error", answer.text[:300])
-        data = answer.json()
+    def _overflow(self, data: dict, payload: dict) -> httpx.Response | None:
         if (
             int(data.get("prompt_eval_count") or 0) + payload["options"]["num_predict"]
             > self._num_ctx
@@ -286,7 +353,91 @@ class OllamaTransport(httpx.BaseTransport):
                 "invalid_request_error",
                 f"the prompt and output exceed num_ctx {self._num_ctx}",
             )
-        return httpx.Response(200, json=from_ollama(body["model"], data))
+        return None
+
+    def _pass(self, payload: dict) -> tuple[dict | None, httpx.Response | None, float]:
+        """One /api/chat pass: its data, or the error response to return; and its seconds."""
+        started = time.monotonic()
+        answer = self._chat(payload)
+        seconds = round(time.monotonic() - started, 1)
+        if answer.status_code != 200:
+            return None, _error(answer.status_code, "api_error", answer.text[:300]), seconds
+        data = answer.json()
+        return data, self._overflow(data, payload), seconds
+
+    def _streamed(
+        self, payload: dict, schema: dict
+    ) -> tuple[dict | None, httpx.Response | None, float, bool]:
+        """The first pass, streamed: stopped as soon as its first key lies outside a closed
+        schema (the loop would refuse that answer whatever follows), else read to its end."""
+        started, content, calls, last, stopped = time.monotonic(), "", [], {}, False
+        with self._client.stream("POST", "/api/chat", json={**payload, "stream": True}) as answer:
+            if answer.status_code != 200:
+                answer.read()
+                seconds = round(time.monotonic() - started, 1)
+                return None, _error(answer.status_code, "api_error", answer.text[:300]), seconds, False
+            chunks = 0
+            for line in answer.iter_lines():
+                if not line.strip():
+                    continue
+                last = json.loads(line)
+                chunks += 1
+                message = last.get("message") or {}
+                content += message.get("content") or ""
+                calls += message.get("tool_calls") or []
+                if last.get("done"):
+                    break
+                if not calls and off_from_start(content, schema):
+                    stopped = True  # leaving the block closes the stream: Ollama stops generating
+                    break
+        seconds = round(time.monotonic() - started, 1)
+        data = {k: v for k, v in last.items() if k not in ("message", "done")}
+        data["message"] = {"role": "assistant", "content": content}
+        if calls:
+            data["message"]["tool_calls"] = calls
+        if stopped:  # no final chunk: its output is the chunks read, one token each
+            data = {"message": data["message"], "eval_count": chunks, "done_reason": "stop"}
+            return data, None, seconds, True
+        return data, self._overflow(data, payload), seconds, False
+
+    def _create(self, body: dict) -> httpx.Response:
+        payload = to_ollama(
+            body,
+            num_ctx=self._num_ctx,
+            max_output=self._max_output,
+            schema_hint=self._hint,
+        )
+        schema = ((body.get("output_config") or {}).get("format") or {}).get("schema")
+        if "tools" not in payload or schema is None or not self._ask_again:
+            data, failed, _ = self._pass(payload)
+            if failed is not None:
+                return failed
+            return httpx.Response(200, json=from_ollama(body["model"], data))
+        data, failed, seconds, stopped = self._streamed(payload, schema)
+        if failed is not None:
+            return failed
+        message = data.get("message") or {}
+        passes = []
+        if not message.get("tool_calls"):
+            form = "off_schema" if stopped else shape(message.get("content") or "", schema)
+            passes.append(_noted(data, form, seconds, constrained=False, stopped=stopped))
+            if form != "fits":
+                again, failed, seconds = self._pass({**payload, "format": schema})
+                if failed is not None:
+                    return failed
+                form = shape((again.get("message") or {}).get("content") or "", schema)
+                passes.append(_noted(again, form, seconds, constrained=True, stopped=False))
+                data = {
+                    **again,
+                    "prompt_eval_count": again.get("prompt_eval_count")
+                    or data.get("prompt_eval_count"),
+                    "eval_count": int(data.get("eval_count") or 0)
+                    + int(again.get("eval_count") or 0),
+                }
+        answer = from_ollama(body["model"], data)
+        if passes:
+            answer["local_passes"] = passes
+        return httpx.Response(200, json=answer)
 
     def close(self) -> None:
         """Close the connection pool to Ollama."""

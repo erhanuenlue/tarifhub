@@ -1335,6 +1335,72 @@ class AgentRunResponse(BaseModel):
     cost_usd: float
     elapsed_ms: int
     books: dict
+    # a refused answer's failing checks by kind and count (ANSWER_PROBLEM_KINDS); None otherwise
+    answer_problems: dict[str, int] | None = None
+
+
+# The failing checks of a refused answer, by kind (#163): a closed vocabulary, so the record and
+# the console never carry a string the model chose (a key it invented, its status word). The kinds
+# are read from the loop's own check (generation.validate) on the last response; schema_copied is
+# a sign beside them (the answer sits in a JSON schema's own keys), not one of the problems.
+ANSWER_PROBLEM_KINDS = (
+    "not_json",
+    "not_an_object",
+    "missing_key",
+    "unexpected_key",
+    "schema_copied",
+    "status_value",
+    "missing_evidence_shape",
+    "claims_shape",
+    "claim_shape",
+    "claim_type",
+    "citation_not_supplied",
+    "other",
+)
+_PROBLEM_KIND = (  # the start of each problem text generation._schema_problems writes
+    (re.compile(r"not JSON\b"), "not_json"),
+    (re.compile(r"answer is not an object$"), "not_an_object"),
+    (re.compile(r"missing_evidence is not\b"), "missing_evidence_shape"),
+    (re.compile(r"missing "), "missing_key"),
+    (re.compile(r"unexpected "), "unexpected_key"),
+    (re.compile(r"status is not\b"), "status_value"),
+    (re.compile(r"claims is not a list$"), "claims_shape"),
+    (re.compile(r"claim \d+ does not have exactly\b"), "claim_shape"),
+    (re.compile(r"claim \d+ has a wrong type$"), "claim_type"),
+)
+
+
+def answer_problems(outcome: str, responses: list, supplied: list) -> dict[str, int] | None:
+    """The failing checks of a refused answer by kind and count, None for any other outcome.
+
+    ``responses`` are the loop's raw responses (local only), ``supplied`` the passage IDs it had
+    supplied; the last response is the answer the loop checked.
+    """
+    if outcome != "invalid_answer" or not responses:
+        return None
+    try:
+        message = json.loads(responses[-1])
+        text = "".join(
+            b.get("text", "")
+            for b in message.get("content") or []
+            if isinstance(b, dict) and b.get("type") == "text"
+        )
+    except (ValueError, AttributeError):
+        return {"other": 1}
+    _, problems, outside = generation.validate(text, list(supplied))
+    kinds: dict[str, int] = {}
+    for problem in problems:
+        kind = next((k for p, k in _PROBLEM_KIND if p.match(problem)), "other")
+        kinds[kind] = kinds.get(kind, 0) + 1
+    if outside:
+        kinds["citation_not_supplied"] = len(outside)
+    try:
+        data = json.loads(text)
+    except ValueError:
+        data = None
+    if isinstance(data, dict) and {"type", "properties"} <= set(data):
+        kinds["schema_copied"] = 1
+    return kinds or {"other": 1}
 
 
 def _provider() -> tuple[dict, object, generation.Config, evidence_agent.ProductBooks]:
@@ -1785,6 +1851,11 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         cost_usd=round(sum(c.get("cost_usd") or 0.0 for c in calls), 6),
         elapsed_ms=round((time.perf_counter() - started) * 1000),
         books={"ledger": books.ledger.name, "limit_usd": books.limit_usd},
+        answer_problems=answer_problems(
+            result.outcome,
+            result.local.get("responses") or [],
+            result.record.get("supplied") or list(given),
+        ),
     )
     folder.mkdir(parents=True, exist_ok=True)
     (runs_dir() / f"{run_id}.json").write_text(
