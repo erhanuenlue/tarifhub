@@ -136,6 +136,10 @@ hat", "Dasselbe gilt für 4700.00." as a next sentence). So the rule was taken b
 statements are read by their whole wording instead. What a closed form shows is true whenever its conditions
 hold, because every word of the statement belongs to the form and each thing the form says is checked.
 
+The recheck of this correction (one run, the same model and effort, on the diff of
+`tools/commentary_rag/product_evidence.py` against `main` `0f514d5`: 95 lines added, none removed) reported
+no finding. The review contract allows no further round.
+
 ## Tests
 
 `tools/commentary_rag/test_answer_check.py`, at the seam `product_evidence.verify`, with the passages the
