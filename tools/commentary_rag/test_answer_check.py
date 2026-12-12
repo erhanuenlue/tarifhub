@@ -1249,3 +1249,28 @@ def test_an_earlier_value_stated_as_the_new_one_is_named_as_such():
         "Der Brief hat 21.6 als früheren Taxpunktwert von 4700.00, nicht als neuen; belegt ist "
         "4700.00: Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25."
     )
+
+
+# --- the four regressions of the correction round, on Erhan's list for #144 -------------------------
+
+
+def test_a_wrong_new_value_of_the_one_selected_position_is_withheld():
+    # regression 1: "diese Position" with nothing named before falls back to the one position
+    assert withheld(["Diese Position sinkt auf 21.6 TP."], [AUFTRAGSTAXE]) == [("single_value", 0)]
+
+
+def test_each_value_is_dated_only_by_its_own_clause():
+    # regression 2: the date of the second predicate does not date the first value
+    claim = "Die Auftragstaxe betrug 21.6 TP und ab 1. Juli 2026 beträgt sie 16.6 TP."
+    assert withheld([claim], [AUFTRAGSTAXE]) == []
+
+
+def test_unchanged_said_of_another_subject_is_no_status_of_the_position():
+    # regression 3: the designation is the subject of the second sentence, not the position
+    claim = "Die Auftragstaxe sinkt auf 16.6 TP. Die Bezeichnung bleibt unverändert."
+    assert withheld([claim], [AUFTRAGSTAXE]) == []
+
+
+def test_a_negated_value_is_not_read_as_stated():
+    # regression 4: "nicht" is no word of an inverted subject
+    assert withheld(["Die Auftragstaxe beträgt nicht 59.4 TP."], [AUFTRAGSTAXE]) == []

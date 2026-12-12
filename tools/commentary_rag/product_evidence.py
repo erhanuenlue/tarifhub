@@ -1128,8 +1128,10 @@ NEW_VALUE = re.compile(
     re.IGNORECASE,
 )
 # "beträgt" may stand before its subject ("ab 1. Juli 2026 beträgt die Auftragstaxe 16.6 TP"): up
-# to five words without a digit, or a position number in parentheses, between it and the value
-_INVERTED = r"(?:(?:[^\W\d]\w*|\(\d{4}\.\d{2}\))\s+){0,5}?"
+# to five words without a digit, or a position number in parentheses, between it and the value; a
+# negation is no such word ("beträgt nicht 59.4 TP" states no value)
+_NEGATION = "|".join(sorted(NEGATIONS, key=len, reverse=True))
+_INVERTED = rf"(?:(?!(?:{_NEGATION})\b)(?:[^\W\d]\w*|\(\d{{4}}\.\d{{2}}\))\s+){{0,5}}?"
 ANY_VALUE = re.compile(
     rf"\b(?:(?:beträgt|betragen|betrug|betrugen)\s+{_INVERTED}"
     rf"|(?:liegt|liegen|lag|lagen)\s+bei\s+"
@@ -1158,12 +1160,15 @@ def _groups(text: str, positions: Sequence[Mapping]) -> list[list]:
     return groups
 
 
-def _stated_for(text: str, at: int, positions: Sequence[Mapping]) -> list[Mapping]:
+def _stated_for(
+    text: str, at: int, positions: Sequence[Mapping], *, whole: bool = True
+) -> list[Mapping]:
     """The positions a value or a cue at ``at`` is stated for: the group named last before it in its
-    part (_part: a sentence end, a semicolon or a contrast ends one), else the first after it there; in a part that names none, the group "diese
-    Position" points back to, else the one position the whole text names, else the one selected
-    position. Empty when the wording leaves it open. A position the brief does not cover counts as
-    named, so it never passes the statement on to a selected one."""
+    part (_part: a sentence end, a semicolon or a contrast ends one), else the first after it
+    there; in a part that names none, the group "diese Position" points back to, and (``whole``)
+    else the one position the whole text names, else the one selected position. Empty when the
+    wording leaves it open. A position the brief does not cover counts as named, so it never passes
+    the statement on to a selected one."""
     a, b = _part(text, at)
     part = _groups(text[a:b], positions)
     if part:
@@ -1171,7 +1176,10 @@ def _stated_for(text: str, at: int, positions: Sequence[Mapping]) -> list[Mappin
         return (before[-1] if before else part[0])[2]
     if ANAPHORA.search(text[a:b]):
         earlier = _groups(text[:a], positions)
-        return earlier[-1][2] if earlier else []
+        if earlier:
+            return earlier[-1][2]
+    if not whole:
+        return []
     named = {p["bag_code"]: p for g in _groups(text, positions) for p in g[2]}
     if named:
         return list(named.values()) if len(named) == 1 else []
@@ -1179,10 +1187,10 @@ def _stated_for(text: str, at: int, positions: Sequence[Mapping]) -> list[Mappin
 
 
 def _edition_value(text: str, at: int, position: Mapping) -> tuple[str, set] | None:
-    """Where the sentence part of a value dates it with a full effective date that is the edition of
-    one of the position's own steps: that date (long form) and the values the position changes to
-    with that edition."""
-    a, b = _part(text, at)
+    """Where the clause of a value (_clause: a comma, "und" or "sowie" also ends one) dates it with a
+    full effective date that is the edition of one of the position's own steps: that date (long
+    form) and the values the position changes to with that edition."""
+    a, b = _clause(text, at)
     for year, month, day, *_ in _effective_dates(text[a:b]):
         if day is None:
             continue
@@ -1274,7 +1282,9 @@ def _status_check(
                 continue
             scoped = [
                 selected[q["bag_code"]]
-                for q in _stated_for(text, m.start(), positions)
+                # a cue concerns a position its own part names or "diese Position" points back to,
+                # never one the text names only elsewhere ("Die Bezeichnung bleibt unverändert.")
+                for q in _stated_for(text, m.start(), positions, whole=False)
                 if q["bag_code"] in selected
             ]
             if not scoped:
