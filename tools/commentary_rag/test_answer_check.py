@@ -1198,3 +1198,54 @@ def test_true_statements_of_an_unchanged_tariff_or_a_struck_position_stay():
     assert withheld(["Position 6107.35 bleibt unverändert."], [MICROARRAY]) == [
         ("position_status", 0)
     ]
+
+
+# --- the correction round of the review of 0bd6761 (#135) ----------------------------------------
+
+
+def test_a_wrong_value_in_every_value_form_is_withheld():
+    claims = [
+        "Die Auftragstaxe wird neu mit 15.6 TP vergütet.",  # R1: "neu mit"
+        "Ab 1. Juli 2026 beträgt die Auftragstaxe 21.6 TP.",  # R2: the earlier value, dated
+        "Die Auftragstaxe bleibt insgesamt unverändert.",  # R4: "insgesamt" is no total here
+        "Im Brief wird die Auftragstaxe genannt. Diese Position wird gestrichen.",  # R5
+    ]
+    assert withheld(claims, [AUFTRAGSTAXE]) == [
+        ("single_value", 0),
+        ("single_value", 1),
+        ("position_status", 2),
+        ("position_status", 3),
+    ]
+    # the dated value of its own edition stays
+    assert withheld(["Ab 1. Juli 2026 beträgt die Auftragstaxe 16.6 TP."], [AUFTRAGSTAXE]) == []
+
+
+def test_a_value_or_a_status_stated_for_positions_named_together_holds_for_each():
+    both = "Die Positionen 4700.00 und 1368.00 liegen neu bei 64.4 TP."  # R3
+    assert withheld([both], [AUFTRAGSTAXE, SCREENING]) == [("single_value", 0)]
+    struck = "Die Positionen 4700.00 und 8888.00 werden gestrichen."
+    assert withheld([struck], [AUFTRAGSTAXE, REMOVED]) == [("position_status", 0)]
+
+
+def test_the_amount_of_a_change_is_no_value_of_the_position():
+    # R6: the passage states the cut of 5 TP
+    assert withheld(["Die Senkung der Auftragstaxe beträgt 5 TP."], [AUFTRAGSTAXE]) == []
+
+
+def test_a_removed_position_has_no_new_value():
+    # R7
+    (held,) = _held([{"text": "Position 8888.00 beträgt neu 10 TP.", "citations": [S25_5]}], [REMOVED])
+    assert (held["kind"], held["reason"]) == (
+        "single_value",
+        "Der Brief führt 8888.00 in der späteren Ausgabe nicht mehr; einen neuen Taxpunktwert hat "
+        "sie nicht.",
+    )
+
+
+def test_an_earlier_value_stated_as_the_new_one_is_named_as_such():
+    # R8
+    (held,) = _held([{"text": "Position 4700.00 sinkt auf 21.6 TP.", "citations": [S25_5]}], [AUFTRAGSTAXE])
+    assert held["reason"] == (
+        "Der Brief hat 21.6 als früheren Taxpunktwert von 4700.00, nicht als neuen; belegt ist "
+        "4700.00: Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25."
+    )

@@ -706,16 +706,14 @@ const UNCITED = new Set(["uncited"]);
 // since #135 one tax-point value the brief does not have for the position ("single_value") and a
 // changed position called "unverändert" or a kept one called "gestrichen" ("position_status").
 
-/** What the check against the brief covers, said with every headline: a statement of another
- * kind is shown without being checked. */
-const CHECK_SCOPE =
-  "Geprüft: ob jede Aussage eine Passage zitiert, Taxpunkt-Schritte und einzelne Taxpunktwerte, " +
-  "«unverändert» und «gestrichen», verneinte Änderungen, Erwähnungen, Zusammenhänge und Begründungen " +
-  "sowie Daten des Inkrafttretens; anderen Inhalt prüft der Brief nicht.";
-
 /** The headline of the check against the brief: how many statements were withheld, and why, and
  * what the check covers. */
 export function verificationText(v: Pick<AgentVerification, "status" | "withheld">): string {
+  // what the check covers, said with every headline: content of another kind is shown unchecked
+  const CHECK_SCOPE =
+    "Geprüft: ob jede Aussage eine Passage zitiert, Taxpunkt-Schritte und einzelne Taxpunktwerte, " +
+    "«unverändert» und «gestrichen», verneinte Änderungen, Erwähnungen, Zusammenhänge und Begründungen " +
+    "sowie Daten des Inkrafttretens; anderen Inhalt prüft der Brief nicht.";
   if (v.status === "consistent")
     return `Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen. ${CHECK_SCOPE}`;
   const open = v.withheld.filter((w) => NOT_CHECKABLE.has(w.kind)).length;
