@@ -45,7 +45,7 @@ are in `change-analyst.md`.
 - Console (`apps/tarifguard/lib/analyst.ts`, `apps/tarifguard/app/api/analyst/[...path]/route.ts`): `ANALYST_BASE_URL`,
   `CONSOLE_ALLOWED_HOSTS`.
 - Standalone Compose (`deploy/docker-compose.analyst.yml`): `ANALYST_OFFLINE`, `ANALYST_CONSOLE_PORT`,
-  `ANALYST_PHOENIX_PORT`.
+  `ANALYST_PHOENIX_PORT`, `ANALYST_IMAGE_TAG`.
 - Z4 run command (`tools/commentary_rag/z4/z4_run.py`, added 2026-12-08): `ANTHROPIC_API_KEY` (the generator),
   `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` (the judges, named per judge in
   `tools/commentary_rag/z4/judges.json`), optional `ANTHROPIC_WORKSPACE_ID`, and `OTEL_EXPORTER_OTLP_ENDPOINT` for

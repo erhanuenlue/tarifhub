@@ -21,17 +21,26 @@ import {
  * and the section-wise reading of the commentary by the local model. The panel follows the job's
  * steps until it ends. "Erneut importieren" runs the same job again on unchanged files: its report
  * shows that nothing was written twice.
+ *
+ * When the API cannot list the editions or read the import jobs (503 "Speicher nicht eingerichtet"
+ * when no store is configured, or any other problem), the panel names that problem in its error
+ * box and offers no import, so the user can fix the cause (issue #157).
  */
 export function ImportPanel({
   editions,
+  unavailable = null,
   onImported,
 }: {
   editions: EditionsResponse["editions"];
+  /** The problem of a failed editions request: shown here, and no import is offered. */
+  unavailable?: Problem | null;
   /** Called once per finished job, with the job: its report names the comparison it built. */
   onImported: (job: ImportJob) => void;
 }) {
   const [job, setJob] = useState<ImportJob | null>(null);
   const [error, setError] = useState<Problem | null>(null);
+  // the problem of the first read of the import jobs (a missing store, for one): no import starts
+  const [blocked, setBlocked] = useState<Problem | null>(null);
   const [starting, setStarting] = useState(false);
   const finished = useRef<string | null>(null);
 
@@ -49,7 +58,7 @@ export function ImportPanel({
         setJob(found);
         if (found && found.status !== "running") finished.current = found.job_id;
       })
-      .catch(() => undefined);
+      .catch((err) => setBlocked(asProblem(err)));
   }, [poll]);
 
   useEffect(() => {
@@ -88,8 +97,10 @@ export function ImportPanel({
     }
   }
 
+  const problem = error ?? blocked ?? unavailable;
+  const importable = !blocked && !unavailable;
   const stored = editions.filter((e) => e.stored);
-  const next = editions.find((e, i) => !e.stored && i > 0 && editions[i - 1].stored);
+  const next = importable ? editions.find((e, i) => !e.stored && i > 0 && editions[i - 1].stored) : undefined;
   const last = stored[stored.length - 1];
   const running = job?.status === "running";
   const added = (job?.report?.added ?? null) as Record<string, number> | null;
@@ -129,7 +140,7 @@ export function ImportPanel({
             Fassung {longDate(next.effective_date)} importieren
           </button>
         ) : null}
-        {!next && last && stored.length > 1 ? (
+        {importable && !next && last && stored.length > 1 ? (
           <button
             type="button"
             onClick={() => start(last.effective_date)}
@@ -141,10 +152,10 @@ export function ImportPanel({
           </button>
         ) : null}
       </div>
-      {error ? (
+      {problem ? (
         <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" role="alert" data-testid="import-error">
-          <p className="font-semibold">{error.title}</p>
-          <p>{error.detail}</p>
+          <p className="font-semibold">{problem.title}</p>
+          <p>{problem.detail}</p>
         </div>
       ) : null}
       {job ? (
@@ -184,6 +195,12 @@ export function ImportPanel({
       ) : null}
     </section>
   );
+}
+
+/** A thrown problem document as it is, anything else (a network error) as an unreachable service. */
+function asProblem(err: unknown): Problem {
+  if (err && typeof err === "object" && "title" in err && "status" in err) return err as Problem;
+  return { title: "Analyst-Dienst nicht erreichbar", status: 0, detail: String((err as Error)?.message ?? err) };
 }
 
 const STEPS_ORDER = ["tariffs", "comparison", "index", "briefs", "reading", "reasons"];

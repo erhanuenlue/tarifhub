@@ -26,7 +26,7 @@
 name: tarifhub-change-analyst
 
 x-analyst-image: &analyst-image
-  image: tarifhub-analyst:local
+  image: tarifhub-analyst:${ANALYST_IMAGE_TAG:-local}
   build:
     context: ..
     dockerfile: deploy/analyst/Dockerfile
@@ -153,7 +153,7 @@ services:
         condition: service_healthy
 
   analyst-console:
-    image: tarifhub-console:local
+    image: tarifhub-console:${ANALYST_IMAGE_TAG:-local}
     build:
       context: ../apps/tarifguard
     environment:
