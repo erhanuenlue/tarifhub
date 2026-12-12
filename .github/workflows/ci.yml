@@ -226,6 +226,8 @@ jobs:
       - uses: actions/checkout@v6
       - name: CAS anchor ratchet (fails only on regressions)
         run: python3 tools/cas_check.py --ci
+      - name: No stale submission statements (tools/submission_check.py)
+        run: python3 tools/submission_check.py
       - name: CAS status artifact
         if: always()
         run: python3 tools/cas_check.py --ci --json > cas-status.json

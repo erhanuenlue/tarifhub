@@ -1,4 +1,4 @@
-"""Change Analyst API (ADR-030, proposed): the change brief of ADR-029 behind a read-only HTTP API.
+"""Change Analyst API (ADR-030): the change brief of ADR-029 behind a read-only HTTP API.
 
 This is the server half of the browser journey of the CAS AI Engineering project (Zwischenbericht
 1, UC1, goal Z7): a tariff catalogue user selects two editions of the BAG Analysenliste and some

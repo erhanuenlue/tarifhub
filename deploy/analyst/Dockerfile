@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# TarifHub Change Analyst API (ADR-030 and ADR-035, proposed): tools/commentary_rag/analyst_api.py
+# TarifHub Change Analyst API (ADR-030; ADR-035, proposed): tools/commentary_rag/analyst_api.py
 # with the ingestion package (frozen records, edition comparison, manifest import) and the e5 extra.
 # It serves the briefs, runs the edition import the console starts (the manifest import of the
 # records in a child process without an API key) and the agent; generated text comes from the

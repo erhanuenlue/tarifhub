@@ -1,4 +1,4 @@
-"""Offline tests for the Change Analyst API (ADR-030, proposed): the HTTP contract over
+"""Offline tests for the Change Analyst API (ADR-030): the HTTP contract over
 ``change_brief.build``.
 
 The API runs in-process (FastAPI's TestClient, no socket) against the temporary repository of
@@ -208,9 +208,9 @@ def test_a_workbook_row_shows_the_stored_text_beside_the_contract_value(api):
     )
     tp = next(c for c in view["cells"] if c["column"] == "TP")
     assert tp["contract_value"] == "16.6"
-    assert (
-        float(tp["raw"]) == 16.6
-    )  # the digits the file stores, not a re-rendered float
+    # The cell text exactly as the fixture's XML stores it (<v>16.6</v>), compared as a string. The
+    # fixture stores the shortest spelling, so this cannot tell the stored text from a re-rendered float.
+    assert tp["raw"] == "16.6"
     assert re.fullmatch(rf"[A-Z]+{view['row']}", tp["cell"])
     assert api.get(cells, params={"position": "1234.00"}).status_code == 404
 
