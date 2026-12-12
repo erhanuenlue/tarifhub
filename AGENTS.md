@@ -41,36 +41,40 @@ mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # wh
 - Every paid model call needs Erhan's budget decision first.
 - Report to Erhan in German with Swiss spelling (ss, no ß); code, commits, PR and issue text stay English. Documentation and report text carries no em-dash: use a comma, a colon, a period or parentheses.
 
-`.claude/settings.json` denies `Read` and `Edit` (so also Write and NotebookEdit) on `.env*` and `tools/commentary_rag/local/**`. It asks Erhan before `git push`, `git merge` and `gh pr create`,
-`ready`, `merge`, `close` or `reopen`, and denies `git push --force` and `git push -f` outright. A shell command can still reach those paths: the rules bind in every tool and harness.
+`.claude/settings.json` denies `Read` and `Edit` (so also Write and NotebookEdit) on `.env*` and `tools/commentary_rag/local/**`. It also denies force, delete and `main` pushes, `gh pr merge --admin` and any `gh api` call on branch protection or rulesets,
+and asks Erhan only before `gh pr close` and `reopen`. A shell command can still reach those paths: the rules bind in every tool and harness.
 
 ## Workflow
 
-One ticket, one branch cut from `main`, one small draft PR against `main`. Plan first, then test-first where behaviour changes, then verify, then open the PR. Erhan marks it ready and merges.
+One ticket, one branch cut from `main`, one small draft PR against `main`. Plan first, then test-first where behaviour changes, then verify, then open the PR, then land it (Landing).
 When nothing needs Erhan, keep going; do not stop to ask. A question that needs many ADR or evidence files goes to a subagent that returns only the conclusion.
 If Erhan corrects the same point twice, stop, name the one AGENTS.md line that would have prevented it, and suggest `/clear` with a sharper prompt.
 
 ## Review
 
 - Routine tickets: tests or a visual check. No independent review.
-- Changes to tariff values, source admission, holdout isolation, evaluation logic
-  or CI security: one read-only Codex review of the ticket diff against the
-  ticket's acceptance criteria.
-- The reviewer reports only defects that break an acceptance criterion or an
-  invariant (AI on the value path, holdout content exposed, a secret in the repo).
+- Changes to tariff values, source admission, holdout isolation, evaluation logic or CI security: one read-only Codex review of the ticket diff against the ticket's acceptance criteria.
+- The reviewer reports only defects that break an acceptance criterion or an invariant (AI on the value path, holdout content exposed, a secret in the repo).
   It skips style, hardening and inputs the pinned project data cannot produce.
-- A finding is a blocker only with a reproduction on the pinned data or a failing
-  test. Erhan decides severity, not the reviewer.
-- One correction round, then one recheck of the correction only. Test and check
-  code written for the ticket is not reviewed again.
-- Whatever remains goes to Erhan as one list. He sorts each item: blocker, issue
-  for later, or documented limit. Then the ticket merges or stops. No further round.
+- A finding is a blocker only with a reproduction on the pinned data or a failing test. Erhan decides severity, not the reviewer.
+- One correction round, then one recheck of the correction only. Test and check code written for the ticket is not reviewed again.
+- Whatever remains goes to Erhan as one list in the PR body and the closing report. He sorts each item: blocker, issue
+  for later, or documented limit. Only a P1 with a reproduction keeps the PR from landing. No further round.
+
+## Landing
+
+A session lands only the PR of its own branch, from its own worktree, with these commands as written, bare, one per call: `gh pr ready`,
+`gh pr update-branch`, `gh pr checks --watch --required`, `gh pr merge --squash --delete-branch`. Land only when every required check
+passed on the last push, no P1 with a reproduction is open (Review) and the diff changes no tariff value, holdout or 2027 material
+without Erhan's yes for this ticket. Paid runs, FFHS submissions and source approvals stay Erhan's: leave the PR a draft and report.
+If main moved and the merge is rejected, repeat `update-branch` and the check watch, at most three rounds, then stop and report.
+Never pass a PR number, `--admin` or `--repo`; never merge, close or approve another PR; never touch branch protection.
 
 ## Definition of done
 
 1. The ticket's acceptance evidence exists.
 2. Tests for the touched service pass locally.
-3. CI is green.
+3. CI is green and the PR is landed (Landing), or stopped with the reason.
 4. Docs change only when behaviour or architecture changed.
 5. An ADR only when the decision is hard to reverse, surprising without context and a real trade-off.
 6. A closing report: Blocked on me / Changed / Found / Evidence (command and result) / Not verified.
