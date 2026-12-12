@@ -1,8 +1,8 @@
 # Z3 change extractor: matched base-versus-LoRA comparison on the dev families (exploratory)
 
-Run of 2 December 2026 on the M1 Pro (32 GB), local models only, USD 0: no provider, API or cloud GPU was called. Everything below was computed from the frozen split (`tools/commentary_rag/split/`, `split.json` SHA-256 `01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c`, verified before every step) and the probe records of 1 December 2026 (`finetune-probe/derived/records.json`, SHA-256 `f7055d0197e08eb13509485bdc8f35d875baa55cde996da927e4f64dadd794df`). No model saw a sentence of a test family or anything of the sealed 2027 material; the test evaluation is written and frozen, not run. Decisions are in [ADR-033](../adr/033-local-models.md) and [ADR-034](../adr/034-change-extractor.md) (both Proposed).
+Run of 2 December 2026 on the M1 Pro (32 GB), local models only, USD 0: no provider, API or cloud GPU was called. Everything below was computed from the frozen split (`tools/commentary_rag/split/`, `split.json` SHA-256 `01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c`, verified before every step) and the probe records of 1 December 2026 (`finetune-probe/derived/records.json`, SHA-256 `f7055d0197e08eb13509485bdc8f35d875baa55cde996da927e4f64dadd794df`, rebuilt byte for byte from the public BAG documents by `tools/commentary_rag/probe_records/`). No model saw a sentence of a test family or anything of the sealed 2027 material; the test evaluation is written and frozen, not run. Decisions are in [ADR-033](../adr/033-local-models.md) and [ADR-034](../adr/034-change-extractor.md) (both Proposed).
 
-**Result: H2 is not decidable on this material, and the dev comparison says why.** The three LoRA seeds answer in the contract's format every time (11 of 11) but return almost nothing: 2, 0 and 1 of the 17 dev gold entries. The base finds none under the frozen contract, because it writes `art` as a string, and 4 of 17 when that one format slip is forgiven. The dev families carry one kind of change only (text, 17 of 17), fewer than 20 gold entries, so rule H2 reports "nicht entscheidbar" even before the test; the five test families hold enumeration sentences only, so H2 is not decidable on the pre-2026 holdout either. The adapters do not even reproduce their own training data: seed 0 answers non-empty on 7 of its 66 training sentences, whose targets are non-empty in 55 cases, although the training loss fell to about 0.14. Measured with the reloaded adapter, teacher-forced, at the one token where the answer either opens a record or closes the list: the gold token is the most probable in 8 of the 55 positive training sentences (base model: 27 of 55) and in 1 of the 10 positive dev sentences (base: 5 of 10); the negatives are right in 11 of 11. Fine-tuning taught the format (mean loss over the gold answers 0.82 for the base, 0.13 for the adapter) and moved that one decision towards abstention. The exported adapter (GGUF f16 and Q8_0, served by Ollama) answers byte for byte like the native MLX adapter on all 13 dev sentences and on 63 of 66 train sentences.
+**Result: H2 is not decidable on this material, and the dev comparison says why.** The three LoRA seeds answer in the contract's format every time (11 of 11) but return almost nothing: 2, 0 and 1 of the 17 dev gold entries. The base finds none under the frozen contract, because it writes `art` as a string, and 4 of 17 when that one format slip is forgiven. The dev families carry one kind of change only (text, 17 of 17), fewer than 20 gold entries, so rule H2 reports "nicht entscheidbar" even before the test; the five test families hold enumeration sentences only, so H2 is not decidable on the pre-2026 holdout either. The adapters do not even reproduce their own training data: seed 0 answers non-empty on 7 of its 66 training sentences, whose targets are non-empty in 55 cases, although the training loss fell to about 0.14. Measured with the reloaded adapter, teacher-forced, at the one token where the answer either opens a record or closes the list: the gold token is the most probable in 8 of the 55 positive training sentences (base model: 27 of 55) and in 1 of the 10 positive dev sentences (base: 5 of 10); the negatives are right in 11 of 11. A plausible reading, not tested as a cause: fine-tuning taught the format (mean loss over the gold answers 0.82 for the base, 0.13 for the adapter) and moved that one decision towards abstention. The exported adapter (GGUF f16 and Q8_0, served by Ollama) answers byte for byte like the native MLX adapter on all 13 dev sentences and on 63 of 66 train sentences.
 
 ## What was built
 
@@ -10,6 +10,7 @@ Run of 2 December 2026 on the M1 Pro (32 GB), local models only, USD 0: no provi
 |---|---|
 | `tools/commentary_rag/change_extractor.py` | Contract, the one rendering function (`render`) for training and generation, strict answer parsing, token-exact "stated number" test, the regex arm, the sentence splitter of the training data. |
 | `tools/commentary_rag/templates/qwen3-4b-instruct-2507-4bit-50d42775.jinja` | The chat template of `mlx-community/Qwen3-4B-Instruct-2507-4bit` at revision `50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b`, SHA-256 `40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541`. |
+| `tools/commentary_rag/probe_records/` | The build of the probe records from the 53 public BAG documents (the probe's four scripts, vendored, and the pinned inputs); added on 12 December 2026. |
 | `tools/commentary_rag/extractor_dataset.py` | Gold rules, role guard, train and dev JSONL, counts, hand-check sheet. |
 | `tools/commentary_rag/extractor_metrics.py` | Metric definitions and decision rule H2, frozen. |
 | `tools/commentary_rag/extractor_test_eval.py` | The one-time test evaluation, frozen, not run. |
@@ -82,7 +83,7 @@ No arm invented a position or a number. The regex arm's recall is 1 by construct
 
 **Enumerations** (2 dev sentences, 14 gold entries): no model arm found a position (base contract-valid 0 of 2, every seed answered an empty list); regex 14/14 positions, FA 0.75, evidence-span F1 0.26.
 
-**Predicted kinds** (all 13 dev sentences): base none under the contract; seed 0 neu 1, text 1; seed 1 none; seed 2 text 1. The adapters did not collapse to a majority kind as P13's did; they abstain. Their validation loss fell from 0.93 to about 0.15 while greedy decoding still chose the empty list: the loss is spread over the whole target, the abstention is one token (median margin at that token, gold minus closing the list, on the positive training sentences: -0.375 nats for seed 0; the reloaded adapter's mean loss on the dev answers, 0.1495, equals the trainer's last validation loss, so the reload is faithful).
+**Predicted kinds** (all 13 dev sentences): base none under the contract; seed 0 neu 1, text 1; seed 1 none; seed 2 text 1. The adapters did not collapse to a majority kind as P13's did; they abstain. Their validation loss fell from 0.93 to about 0.15 while greedy decoding still chose the empty list. A plausible explanation, not tested: the loss is spread over the whole target, the abstention is one token (median margin at that token, gold minus closing the list, on the positive training sentences: -0.375 nats for seed 0; the reloaded adapter's mean loss on the dev answers, 0.1495, equals the trainer's last validation loss, so the reload is faithful).
 
 **Per independent group** (family x year, primary): F-8504b30e3477|2022 (2 gold), F-b30ad653c34f|2022 (1), F-ef8e42c180d9|2025 (3), F-f5a014432ede|2022 (11). The base scores 0 everywhere; seed 2 gets the one entry of F-b30ad653c34f, seed 0 two of three in F-ef8e42c180d9, nothing else is found.
 
@@ -100,7 +101,7 @@ No arm invented a position or a number. The regex arm's recall is 1 by construct
 | GGUF f16, Ollama (Metal) | 13 | 13 | 13 of 13 |
 | GGUF Q8_0, Ollama (Metal) | 13 | 13 | 13 of 13 |
 
-11 of the 13 dev answers are the empty list, so this parity rests on two non-empty answers. An extra check ran the same three models on the 66 train sentences (a parity check only, no evaluation claim): both GGUF files agree with the native adapter on 63 of 66 answers, text and records, and with each other on all 66. Of the three differences, two are sentences where MLX answered the empty list and the GGUF models one record, and one is a GGUF answer that ran to the token cap (truncated, a failure) where MLX stopped after 178 tokens. The abstention decision is a near tie that small numeric differences flip. The native adapter answered non-empty on only 7 of its 66 training sentences (55 of their targets are non-empty): it does not reproduce its own training data. Wall time for the 66 sentences: MLX 101.8 s, GGUF Q8_0 111.1 s, GGUF f16 185.7 s (the f16 time includes the 2374-token runaway). Not run: the GGUF in the Linux container (the Docker VM has 7.7 GiB, shared with the running demo stack; a 4.3 GB model beside it risked the demo).
+11 of the 13 dev answers are the empty list, so this parity rests on two non-empty answers. An extra check ran the same three models on the 66 train sentences (a parity check only, no evaluation claim): both GGUF files agree with the native adapter on 63 of 66 answers, text and records, and with each other on all 66. Of the three differences, two are sentences where MLX answered the empty list and the GGUF models one record, and one is a GGUF answer that ran to the token cap (truncated, a failure) where MLX stopped after 178 tokens. A plausible cause, not tested: the abstention decision is a near tie that small numeric differences flip. The native adapter answered non-empty on only 7 of its 66 training sentences (55 of their targets are non-empty): it does not reproduce its own training data. Wall time for the 66 sentences: MLX 101.8 s, GGUF Q8_0 111.1 s, GGUF f16 185.7 s (the f16 time includes the 2374-token runaway). Not run: the GGUF in the Linux container (the Docker VM has 7.7 GiB, shared with the running demo stack; a 4.3 GB model beside it risked the demo).
 
 ## Variant C
 
@@ -113,17 +114,47 @@ No arm invented a position or a number. The regex arm's recall is 1 by construct
 ## Limits
 
 - Dev measures one kind: a constant "text" answer would be perfect on `art`, and a three-kind adapter is not tested at all. The dev comparison is development evidence on 4 families and 17 entries, not an H2 result.
-- Labels say what changed in the list, often not what the sentence says (calibration above). The adapters learned to abstain where the sentence gives no cue.
+- Labels say what changed in the list, often not what the sentence says (calibration above). A plausible cause of the abstention, not tested: the adapters learned to abstain where the sentence gives no cue.
 - Evidence and reason spans are rule-based silver spans; evidence-span F1 measures agreement with rule E, not with hand spans. Character offsets are hard for the models: every evidence span the adapters gave was [0, 100], whatever the sentence, and the mean offset error of the few matched predictions is about 100 characters.
 - The frozen contract counts a string `art` as invalid; the diagnostic shows that this decides the base-versus-adapter ordering on dev.
 - The P13 dev-set families are train now, so the P13 dev comparison is no clean dev check (split worker, finding 2).
 - The protocol was fixed before the first run and not tuned. A configuration that reproduces the training targets (chosen by a train-only criterion, for example the decision-token accuracy above) is untested; changing it now needs a recorded decision before any further dev comparison.
 
+## Measurement logs
+
+The run folder of 2 December 2026 was not kept: the per-seed training output of `mlx_lm` (loss per report, learning rate, iterations), the adapters with their configuration, the dev answers and the dev report JSON. On 12 December 2026 it was neither on the machine that ran it nor in the repository. What remains is what this document recorded at the time: the per-seed table under "Rendering, decoding and training" (training time, peak memory, first and last training loss, dev validation loss before and after, adapter SHA-256 prefixes) and the results tables. The settings and commands are fixed (Reproduce), but a new run would write new logs, not these, and a new training run is a new decision (Limits); none was made.
+
+## Plausible causes (not tested)
+
+Each of these fits the measurements above; none was tested as a cause.
+
+- The adapters answer in the contract's format but abstain: fine-tuning may have taught the format (mean loss over the gold answers 0.82 for the base, 0.13 for the adapter) while moving the one decision token, open a record or close the list, towards closing (gold token most probable in 8 of 55 positive training sentences with the reloaded adapter, 27 of 55 for the base).
+- The training and validation loss fell while greedy decoding still chose the empty list: the loss is spread over the whole target, while the abstention is decided at one token (median margin -0.375 nats for seed 0).
+- The adapters may have learned to abstain where the sentence gives no cue: labels come from the list diff, and the sentence often does not say what changed (calibration above).
+- The three train answers where the GGUF exports differ from the native adapter: small numeric differences may flip a near tie at the abstention token.
+
+What would test the causes of the abstention is named under Limits: a configuration chosen by a train-only criterion, which needs a recorded decision before any further dev comparison.
+
+## Where each part is
+
+| Item asked for | Where |
+|---|---|
+| Code | `tools/commentary_rag/probe_records/` (records build), `extractor_dataset.py`, `change_extractor.py`, `extractor_mlx.py`, `extractor_dev_report.py`, `extractor_metrics.py`, `extractor_test_eval.py`, `extractor_export.py` (all under `tools/commentary_rag/`) |
+| Data provision | `tools/commentary_rag/probe_records/README.md` and `inputs.json` (the 53 public BAG documents with URL and SHA-256), `tools/commentary_rag/split/` (frozen split), section "Data" |
+| Settings | Section "Rendering, decoding and training", `tools/commentary_rag/extractor_h2_freeze.json`, `tools/commentary_rag/templates/qwen3-4b-instruct-2507-4bit-50d42775.jinja` |
+| Measurement logs | Section "Measurement logs": the per-seed table only, the run folder was not kept |
+| Evaluation | Sections "Results on the dev families" and "Export", `extractor_metrics.py`, `extractor_dev_report.py`; the test evaluation (`extractor_test_eval.py`) is frozen and not run |
+| Plausible causes | Section "Plausible causes (not tested)" and "Limits" |
+
 ## Reproduce
 
+The first two commands rebuild the probe records outside the repository (`records.json` `f7055d01…94df`); the dataset step then writes `train.jsonl` `74d949b3…89d1` and `dev.jsonl` `ec19f0fd…456c`. Details and the inputs: `tools/commentary_rag/probe_records/README.md`.
+
 ```bash
+uv run --project services/ingestion --no-sync python tools/commentary_rag/probe_records/build_records.py fetch --raw <raw>
+uv run --project services/ingestion --no-sync python tools/commentary_rag/probe_records/build_records.py build --raw <raw> --out <build>
 python3 -I tools/commentary_rag/split/freeze_split.py verify
-python3 -I tools/commentary_rag/extractor_dataset.py build --records <finetune-probe>/derived/records.json --out <data>
+python3 -I tools/commentary_rag/extractor_dataset.py build --records <build>/records.json --out <data>
 HF_HUB_OFFLINE=1 uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python tools/commentary_rag/extractor_mlx.py \
   generate --model <mlx-community/Qwen3-4B-Instruct-2507-4bit@50d42775> --items <data>/dev.jsonl --max-tokens 2374 --out <runs>/base/dev-answers.jsonl
 HF_HUB_OFFLINE=1 uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python tools/commentary_rag/extractor_mlx.py \
