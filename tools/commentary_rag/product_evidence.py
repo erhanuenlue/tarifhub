@@ -798,6 +798,20 @@ def _textual(words: list[str], positions: Sequence[Mapping]) -> bool:
     )
 
 
+def _changed(named: list[Mapping], *, tariff: bool) -> list[Mapping]:
+    """The named positions the brief shows changed: by a tax-point step, or (unless the statement
+    is about the tariff alone) by a text change or a status other than unchanged."""
+    return [
+        p
+        for p in named
+        if _steps(p)
+        or (
+            not tariff
+            and (p.get("text_changes") or p.get("status") not in (None, "unchanged"))
+        )
+    ]
+
+
 def _contradiction(  # noqa: PLR0913 - the evidence by keyword
     kind: str,
     named: list[Mapping],
@@ -810,17 +824,7 @@ def _contradiction(  # noqa: PLR0913 - the evidence by keyword
     """Why the verified evidence contradicts a statement denying ``kind`` for ``named``; a
     denied change of the tariff (``tariff``) is checked against tax-point steps only."""
     if kind == "change":
-        changed = [
-            p
-            for p in named
-            if _steps(p)
-            or (
-                not tariff
-                and (
-                    p.get("text_changes") or p.get("status") not in (None, "unchanged")
-                )
-            )
-        ]
+        changed = _changed(named, tariff=tariff)
         if changed:
             return (
                 "Der Brief belegt: "
@@ -1015,6 +1019,13 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
                         f"wann die Änderung von {p['bag_code']} gilt.",
                     )
                     break
+        if found is None:  # a single value is shown under missing evidence too, so it is checked
+            found = _value_check(text, positions, excerpts)
+        if found is None:
+            found = _status_check(text, positions, excerpts)
+        if found is None and where == "claims" and not citations:
+            # a claim rests on the passages it cites; missing evidence cites none by design
+            found = ("uncited", "Die Aussage zitiert keine Passage; sie ist nicht belegt.")
         if found:
             withheld.append(
                 {
@@ -1103,6 +1114,207 @@ def _step_check(
         found = _net_marking(text, step, paired, earlier)
         if found:
             return found
+    return None
+
+
+# One tax-point value stated for a position (#135): a new value ("sinkt auf 16.6 TP", "beträgt neu
+# 16.6 TP", "wird neu mit 16.6 TP vergütet"), which must be a value the position changes to, or a
+# value as such ("beträgt 16.6 TP", "wird mit 16.6 TP vergütet"), which must be one the brief has
+# for it in any compared edition, and the value of its edition where an effective date dates it. A
+# difference ("um 5 TP"), the amount of a change ("die Senkung beträgt 5 TP") or an amount without
+# such a verb ("der Antrag von 10 TP") is no value of the position.
+NEW_VALUE = re.compile(
+    rf"\b(?:auf|neu(?:\s+(?:bei|mit))?|beträgt\s+neu|betragen\s+neu)\s+({NUMBER})\s*{UNIT}\b",
+    re.IGNORECASE,
+)
+# "beträgt" may stand before its subject ("ab 1. Juli 2026 beträgt die Auftragstaxe 16.6 TP"): up
+# to five words without a digit, or a position number in parentheses, between it and the value; a
+# negation is no such word ("beträgt nicht 59.4 TP" states no value)
+_NEGATION = "|".join(sorted(NEGATIONS, key=len, reverse=True))
+_INVERTED = rf"(?:(?!(?:{_NEGATION})\b)(?:[^\W\d]\w*|\(\d{{4}}\.\d{{2}}\))\s+){{0,5}}?"
+ANY_VALUE = re.compile(
+    rf"\b(?:(?:beträgt|betragen|betrug|betrugen)\s+{_INVERTED}"
+    rf"|(?:liegt|liegen|lag|lagen)\s+bei\s+"
+    rf"|(?:wird|werden|wurde|wurden|ist|sind|war|waren)\s+mit\s+)({NUMBER})\s*{UNIT}\b",
+    re.IGNORECASE,
+)
+CHANGE_AMOUNT = re.compile(
+    r"senkung|erhöhung|reduktion|reduzierung|kürzung|differenz|unterschied|änderung|anpassung",
+    re.IGNORECASE,
+)
+
+
+def _groups(text: str, positions: Sequence[Mapping]) -> list[list]:
+    """The positions the text names, each group of positions named together ("die Positionen
+    4700.00 und 1368.00", "die Auftragstaxe (4700.00)") as one: [start, end, positions], a position
+    the brief does not cover included (_subjects)."""
+    groups: list[list] = []
+    for start, end, p in _subjects(text, positions):
+        last = groups[-1] if groups else None
+        if last and JOINED.fullmatch(text[last[1] : max(start, last[1])]):
+            last[1] = max(last[1], end)
+            if all(q["bag_code"] != p["bag_code"] for q in last[2]):
+                last[2].append(p)
+        else:
+            groups.append([start, end, [p]])
+    return groups
+
+
+def _stated_for(
+    text: str, at: int, positions: Sequence[Mapping], *, whole: bool = True
+) -> list[Mapping]:
+    """The positions a value or a cue at ``at`` is stated for: the group named last before it in its
+    part (_part: a sentence end, a semicolon or a contrast ends one), else the first after it
+    there; in a part that names none, the group "diese Position" points back to, and (``whole``)
+    else the one position the whole text names, else the one selected position. Empty when the
+    wording leaves it open. A position the brief does not cover counts as named, so it never passes
+    the statement on to a selected one."""
+    a, b = _part(text, at)
+    part = _groups(text[a:b], positions)
+    if part:
+        before = [g for g in part if g[1] <= at - a]
+        return (before[-1] if before else part[0])[2]
+    if ANAPHORA.search(text[a:b]):
+        earlier = _groups(text[:a], positions)
+        if earlier:
+            return earlier[-1][2]
+    if not whole:
+        return []
+    named = {p["bag_code"]: p for g in _groups(text, positions) for p in g[2]}
+    if named:
+        return list(named.values()) if len(named) == 1 else []
+    return list(positions) if len(positions) == 1 else []
+
+
+def _edition_value(text: str, at: int, position: Mapping) -> tuple[str, set] | None:
+    """Where the clause of a value (_clause: a comma, "und" or "sowie" also ends one) dates it with a
+    full effective date that is the edition of one of the position's own steps: that date (long
+    form) and the values the position changes to with that edition."""
+    a, b = _clause(text, at)
+    for year, month, day, *_ in _effective_dates(text[a:b]):
+        if day is None:
+            continue
+        iso = f"{year:04d}-{month:02d}-{day:02d}"
+        values = {_decimal(y) for _, y, e in _edition_steps(position) if e == iso}
+        values.discard(None)
+        if values:
+            return _long_date(iso), values
+    return None
+
+
+def _value_check(
+    text: str, positions: Sequence[Mapping], excerpts: Mapping[str, Sequence] | None
+) -> tuple[str, str] | None:
+    """A single tax-point value the brief does not have for a position it is stated for. An amount
+    inside a stated step is the step's (_step_check); a position whose tax points the brief does
+    not give is not checked here; a removed position has no new value."""
+    steps = [m.span() for rule in STEPS for m in rule.finditer(text)]
+    steps += [m.span() for m in JOINED_AMOUNTS.finditer(text)]
+    selected = {p["bag_code"]: p for p in positions}
+    for rule, new in ((NEW_VALUE, True), (ANY_VALUE, False)):
+        for m in rule.finditer(text):
+            if any(a <= m.start(1) < b for a, b in steps):
+                continue
+            a, _ = _part(text, m.start())
+            if not new and CHANGE_AMOUNT.search(text[a : m.start(1)]):
+                continue  # the amount of a change, not a value of the position
+            stated = _decimal(m[1])
+            for p in (selected[q["bag_code"]] for q in _stated_for(text, m.start(1), positions)
+                      if q["bag_code"] in selected):
+                code, shown = p["bag_code"], f"{p['bag_code']}: {_summary(p, excerpts or {})}"
+                if new and p.get("status") == "removed":
+                    return (
+                        "single_value",
+                        f"Der Brief führt {code} in der späteren Ausgabe nicht mehr; einen neuen "
+                        "Taxpunktwert hat sie nicht.",
+                    )
+                known = [(x, y) for x, y, _ in _edition_steps(p)] + _steps(p)
+                later = {_decimal(y) for _, y in known} - {None}
+                earlier = {_decimal(x) for x, _ in known} - {None}
+                dated = _edition_value(text, m.start(1), p)
+                if dated and stated not in dated[1]:
+                    values = ", ".join(sorted(str(v) for v in dated[1]))
+                    return (
+                        "single_value",
+                        f"Der Brief hat für {code} ab {dated[0]} den Taxpunktwert {values}, nicht "
+                        f"{m[1]}; belegt ist {shown}.",
+                    )
+                if new and later and stated not in later and stated in earlier:
+                    return (
+                        "single_value",
+                        f"Der Brief hat {m[1]} als früheren Taxpunktwert von {code}, nicht als "
+                        f"neuen; belegt ist {shown}.",
+                    )
+                if (later or earlier) and stated not in later | (set() if new else earlier):
+                    return (
+                        "single_value",
+                        f"Der Brief hat für {code} keinen Taxpunktwert {m[1]}; belegt ist {shown}.",
+                    )
+    return None
+
+
+# A position called unchanged or struck (#135). "Unverändert" is checked like a denied change: about
+# the tariff alone against the tax-point steps, else against every change. "Gestrichen" is checked
+# against the brief's status: only a removed position is struck. A part of the text struck within a
+# position ("der Verweis wurde gestrichen") and a total kept unchanged ("die Gesamtvergütung bleibt
+# unverändert", "die gesamte Vergütung") are no such statement.
+UNCHANGED = re.compile(r"\bunver(?:ä|ae)ndert\w*", re.IGNORECASE)
+STRUCK = re.compile(r"\b(?:gestrichen\w*|streicht|streichen|streichung\w*)", re.IGNORECASE)
+STRUCK_PARTS = ("satz", "zusatz", "absatz", "wort", "hinweis", "fussnote", "ziffer", "passus", "teil")
+TOTAL = ("gesamt", "summe")
+
+
+def _status_check(
+    text: str, positions: Sequence[Mapping], excerpts: Mapping[str, Sequence] | None
+) -> tuple[str, str] | None:
+    """A position called "unverändert" that the brief shows changed, or one called "gestrichen"
+    that the brief keeps in the later edition, for every position the cue is stated for
+    (_stated_for). A negated cue ("nicht gestrichen") or an open question ("ob ...") is not
+    checked."""
+    selected = {p["bag_code"]: p for p in positions}
+    for rule, struck in ((UNCHANGED, False), (STRUCK, True)):
+        for m in rule.finditer(text):
+            a, b = _part(text, m.start())
+            words = _words(text[a:b])
+            if "ob" in words or text[a:b].rstrip().endswith("?"):
+                continue
+            if NEGATIONS & set(_words(text[a : m.start()])[-3:]):
+                continue
+            scoped = [
+                selected[q["bag_code"]]
+                # a cue concerns a position its own part names or "diese Position" points back to,
+                # never one the text names only elsewhere ("Die Bezeichnung bleibt unverändert.")
+                for q in _stated_for(text, m.start(), positions, whole=False)
+                if q["bag_code"] in selected
+            ]
+            if not scoped:
+                continue
+            if struck:
+                if _textual(words, scoped) or any(w.startswith(STRUCK_PARTS) for w in words):
+                    continue
+                kept = [p for p in scoped if p.get("status") not in (None, "removed")]
+                if kept:
+                    codes = ", ".join(p["bag_code"] for p in kept)
+                    none = "sie nicht" if len(kept) == 1 else "keine davon"
+                    return (
+                        "position_status",
+                        f"Der Brief führt {codes} in der späteren Ausgabe weiter; "
+                        f"gestrichen ist {none}.",
+                    )
+                continue
+            if any(w.startswith(TOTAL) for w in words):
+                continue
+            tariff = any(w.startswith(TARIFF) or w == "tp" for w in words) and not _textual(
+                words, scoped
+            )
+            changed = _changed(scoped, tariff=tariff)
+            if changed:
+                return (
+                    "position_status",
+                    "Der Brief belegt eine Änderung: "
+                    + "; ".join(f"{p['bag_code']}: {_summary(p, excerpts or {})}" for p in changed)
+                    + ".",
+                )
     return None
 
 
