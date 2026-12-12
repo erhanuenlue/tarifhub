@@ -61,8 +61,8 @@ it("shows the fixture records of the mock serving API", async () => {
   });
 }, 60_000);
 
-it("reaches the mock Change Analyst API", async () => {
+it("reaches the mock Change Analyst API, which says it is the mock (the console's mock notice, issue #136)", async () => {
   const response = await fetch(`${base}/api/analyst/health`);
   expect(response.status).toBe(200);
-  expect(await response.json()).toEqual({ status: "ok", api_version: "1", warm: true });
+  expect(await response.json()).toEqual({ status: "ok", api_version: "1", warm: true, mock: true });
 }, 60_000);

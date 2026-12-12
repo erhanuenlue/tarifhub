@@ -764,6 +764,9 @@ export interface AgentRunResponse {
   cost_usd: number;
   elapsed_ms: number;
   books: { ledger: string; limit_usd: number };
+  /** Sent only by the console's mock (tests/mock-analyst.mjs): a stored run replayed, not
+   * generated now. The real API never sends it. */
+  replay?: boolean;
 }
 
 /** An RFC 7807 problem as the API and the BFF return it. */

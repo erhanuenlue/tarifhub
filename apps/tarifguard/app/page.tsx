@@ -5,6 +5,11 @@ import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 
 const SURFACES = [
   {
+    href: "/change-analyst",
+    title: "Change Analyst",
+    body: "Compare two BAG editions of the analysis list: every changed position with its verified official change, the commentary passages that give a reason, and a labelled AI reading.",
+  },
+  {
     href: "/search",
     title: "Search → detail",
     body: "Semantic and code search over frozen records; open one to see the certified value, provenance and version history.",
@@ -17,7 +22,7 @@ const SURFACES = [
   {
     href: "/explain",
     title: "Explain",
-    body: "A plain-language, record-grounded explanation on a clearly labelled AI surface. Input is a tariff code only.",
+    body: "A plain-language explanation assembled by a rule from the frozen records, no model involved. Input is a tariff code only.",
   },
   {
     href: "/coding-check",
