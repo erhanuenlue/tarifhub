@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The commentary pilot's components</title>
+  <!-- Drawn with the diagram-design skill 2.6.170 (commit d7b0176, Architecture type, faithful detail, font source system)
+       from the Mermaid figure of docs/arc42/05-building-block-view.md and checked against tools/commentary_rag on main (4fed665):
+       imports of corpus.py, retrieval.py, run_eval.py, run_question.py, run_generation.py, evidence_agent.py and evidence_search.py, generation.MODEL,
+       run_question.CONDITION_NAMES and evidence_agent.HISTORICAL_SHA256. viewBox 632 wide for the A4 report width of 170 mm: 9 px text prints at 7.3 pt. -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 632px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet. Must come after the
+       svg rule above. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · ADR-025, ADR-026 · Diagram Design</p>
+    <h1>The commentary pilot's components</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 632 676" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="commentary-pilot-components-title commentary-pilot-components-desc">
+      <title id="commentary-pilot-components-title">The commentary pilot's components</title>
+      <desc id="commentary-pilot-components-desc">Component view of the commentary RAG pilot in tools/commentary_rag: the manifest feeds the corpus (corpus.py with the holdout lock of holdout.py), the ingestion package is imported read-only by corpus.py and run_question.py (manifest loader with hash check) and by run_eval.py (e5 embedder), retrieval ranks passages for the evaluation and for the one-question runner (top 10 under fixed10, top 5 under agent), the runner starts the evidence agent, which uses the commentary search and the request, checks and ledger of generation.py, generation and the agent call the Anthropic Messages API with claude-opus-5-5 (the agent's edge dotted, verified only for its recorded live runs), and outputs go to results/ (committed) and local/ (git-ignored), from which the agent reads its books (dotted).</desc>
+      <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+      <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <!-- zone: the tool folder; drawn first -->
+      <rect x="24" y="128" width="584" height="468" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <rect x="104" y="132" width="148" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="178" y="141" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TOOLS/COMMENTARY_RAG</text>
+      <rect x="40" y="480" width="552" height="100" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <rect x="56" y="484" width="108" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="110" y="493" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">OUTPUT FOLDERS</text>
+      <!-- connectors, drawn before the nodes -->
+      <path d="M 93 100 V 168" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 289 100 V 144 Q 289 152 281 152 H 155 Q 147 152 147 160 V 168" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <path d="M 343 100 V 168" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <path d="M 120 236 V 276" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 120 344 V 384" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 200 298 H 210 Q 218 298 218 290 V 210 Q 218 202 226 202 H 236" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 316 236 V 276" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 316 384 V 344" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 432 214 H 430 Q 424 214 424 220 V 314 Q 424 320 418 320 H 396" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 512 236 V 276" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 539 168 V 100" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <path d="M 396 296 H 404 Q 410 296 410 290 V 122 Q 410 116 416 116 H 479 Q 485 116 485 110 V 100" fill="none" stroke="#2e5aa8" stroke-width="1.2" stroke-dasharray="1.5,3" marker-end="url(#arrow-link)"/>
+      <path d="M 218 504 V 338 Q 218 330 226 330 H 236" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="1.5,3" marker-end="url(#arrow)"/>
+      <!-- arrow labels -->
+      <rect x="128" y="249" width="60" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="158.0" y="259" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PASSAGES</text>
+      <rect x="128" y="357" width="60" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="158.0" y="367" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RANKINGS</text>
+      <rect x="324" y="249" width="84" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="366.0" y="259" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ONE QUESTION</text>
+      <rect x="324" y="357" width="80" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="364.0" y="367" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SEARCH TOOL</text>
+      <!-- nodes -->
+      <rect x="40" y="40" width="160" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="40" width="160" height="60" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+      <text x="120" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Commentary manifest</text>
+      <text x="120" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">data/manifests/bag-al.json</text>
+      <text x="120" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PDF per edition, SHA-256</text>
+      <rect x="236" y="40" width="160" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="236" y="40" width="160" height="60" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="316" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ingestion package</text>
+      <text x="316" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">read-only: loader with</text>
+      <text x="316" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">hash check, e5 embedder</text>
+      <rect x="432" y="40" width="160" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="432" y="40" width="160" height="60" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="512" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Messages API</text>
+      <text x="512" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Anthropic</text>
+      <text x="512" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">claude-opus-5-5</text>
+      <rect x="40" y="168" width="160" height="68" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="168" width="160" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="120" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Corpus</text>
+      <text x="120" y="203" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">corpus.py · holdout.py</text>
+      <text x="120" y="215" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">holdout lock, pdftotext,</text>
+      <text x="120" y="227" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">page-bounded passages</text>
+      <rect x="236" y="168" width="160" height="68" rx="6" fill="#f5f5f5"/>
+      <rect x="236" y="168" width="160" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="316" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">One-question runner</text>
+      <text x="316" y="203" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_question.py</text>
+      <text x="316" y="215" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fixed10: top 10, default</text>
+      <text x="316" y="227" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent: top 5</text>
+      <rect x="432" y="168" width="160" height="68" rx="6" fill="#f5f5f5"/>
+      <rect x="432" y="168" width="160" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="512" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Generation</text>
+      <text x="512" y="203" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">generation.py</text>
+      <text x="512" y="215" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_generation.py</text>
+      <text x="512" y="227" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">checks, budget ledger</text>
+      <rect x="40" y="276" width="160" height="68" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="276" width="160" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="120" y="296" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retrieval</text>
+      <text x="120" y="311" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">retrieval.py</text>
+      <text x="120" y="323" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">BM25 + e5 + RRF over</text>
+      <text x="120" y="335" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">the selected editions</text>
+      <rect x="236" y="276" width="160" height="68" rx="6" fill="#f5f5f5"/>
+      <rect x="236" y="276" width="160" height="68" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+      <text x="316" y="296" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Evidence agent</text>
+      <text x="316" y="311" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">evidence_agent.py</text>
+      <text x="316" y="323" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">every call at its ceiling</text>
+      <text x="316" y="335" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Phase 2 ledger pinned</text>
+      <rect x="432" y="276" width="160" height="68" rx="6" fill="#f5f5f5"/>
+      <rect x="432" y="276" width="160" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="512" y="296" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Answer checks</text>
+      <text x="512" y="311" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">answers.py</text>
+      <text x="512" y="323" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">deterministic</text>
+      <rect x="40" y="384" width="160" height="68" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="384" width="160" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="120" y="404" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Evaluation</text>
+      <text x="120" y="419" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">evaluation.py</text>
+      <text x="120" y="431" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_eval.py: loads e5,</text>
+      <text x="120" y="443" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">dev cases, metrics</text>
+      <rect x="236" y="384" width="160" height="68" rx="6" fill="#f5f5f5"/>
+      <rect x="236" y="384" width="160" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="316" y="404" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Commentary search</text>
+      <text x="316" y="419" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">evidence_search.py</text>
+      <text x="316" y="431" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bounds in code,</text>
+      <text x="316" y="443" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ranking passed in</text>
+      <rect x="56" y="504" width="264" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="56" y="504" width="264" height="60" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="188" y="524" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">results/</text>
+      <text x="188" y="539" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">committed JSON: rankings, metrics,</text>
+      <text x="188" y="551" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ledger, usage, cost</text>
+      <rect x="336" y="504" width="240" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="336" y="504" width="240" height="60" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="456" y="524" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">local/</text>
+      <text x="456" y="539" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">git-ignored: passage text, raw</text>
+      <text x="456" y="551" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">requests and responses, review</text>
+      <line x1="40" y1="612" x2="592" y2="612" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="630" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LEGEND</text>
+      <rect x="104" y="625" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+      <text x="128" y="634" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Focal: the agent</text>
+      <rect x="232" y="625" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="256" y="634" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Module</text>
+      <path d="M 312 631 H 340" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <text x="348" y="634" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">HTTP call</text>
+      <path d="M 412 631 H 440" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <text x="448" y="634" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Read-only import</text>
+      <path d="M 480 649 H 508" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="1.5,3" marker-end="url(#arrow)"/>
+      <text x="516" y="652" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Dotted: see text</text>
+      <rect x="104" y="643" width="16" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="128" y="652" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Folder</text>
+      <rect x="232" y="643" width="16" height="12" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="256" y="652" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Outside the tool</text>
+      <rect x="372" y="643" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+      <text x="396" y="652" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Input</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

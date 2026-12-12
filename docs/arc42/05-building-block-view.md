@@ -100,45 +100,9 @@ Explain panel (UC-09, live): the explanation is no AI output and is shown outsid
 
 `tools/commentary_rag/` answers questions about the BAG commentaries on the changes to the Analysenliste with passages cited by edition, document and page ([ADR-025](../adr/025-commentary-retrieval.md)). It is a local command-line tool, not a container: it has no image, no port and no database connection, and serving, MCP and the console neither call it nor show its output. It depends on the ingestion service in one direction only, importing the manifest loader with its hash check and the e5 embedder; no service imports the tool.
 
-```mermaid
-flowchart TB
-  MAN["data/manifests/bag-al.json<br/>commentary PDF per edition, SHA-256"]
-  ING["services/ingestion, imported read-only:<br/>manifest loader + hash check, e5 embedder"]
-  subgraph PILOT["tools/commentary_rag: local tool, no database access"]
-    direction TB
-    COR["corpus.py<br/>verified bytes, pdftotext, page-bounded passages"]
-    RET["retrieval.py<br/>BM25 + e5 + RRF over the selected editions"]
-    EVA["evaluation.py, run_eval.py<br/>dev cases, retrieval metrics"]
-    GEN["generation.py, run_generation.py<br/>requests, schema and citation checks, budget ledger"]
-    ANS["answers.py<br/>deterministic answer checks"]
-    SEA["evidence_search.py<br/>commentary search: bounds in code"]
-    AGT["evidence_agent.py<br/>one question's agent loop, every call accounted<br/>at its own ceiling, tested offline, run live (§10)"]
-    RQ["run_question.py<br/>one question: input checks, fresh retrieval,<br/>one run under fixed10 (top 10, the default)<br/>or agent (top 5), outputs, exit codes"]
-    COR --> RET
-    RET --> EVA
-    RET --> GEN
-    GEN --> ANS
-    RET -->|"ranking, passed in"| SEA
-    GEN -->|"passage renderer"| SEA
-    SEA --> AGT
-    GEN -->|"request, schema, checks,<br/>prices, cost, folder lock"| AGT
-    RET -->|"fresh top 10 or top 5, same retriever<br/>for the agent's searches"| RQ
-    RQ --> AGT
-  end
-  MAN --> COR
-  ING -.-> COR
-  ING -.-> RET
-  GEN <--> API["Anthropic Messages API<br/>claude-opus-5-5"]
-  AGT -.->|"run steps only, live runs recorded:<br/>contract verified in part"| API
-  EVA --> RES["results/, committed JSON<br/>rankings, metrics, ledger, usage, cost"]
-  ANS --> RES
-  GEN --> LOC["local/, git-ignored<br/>passage text, raw requests and responses, review"]
-  RQ --> RES
-  RQ --> LOC
-  RES -.->|"Phase 2 ledger, read only, hash pinned in code;<br/>Phase 3 ledger and Phase 4 books beside it, one folder lock per cell"| AGT
-```
+![The commentary pilot's components: the manifest and the read-only ingestion imports feed the corpus with its holdout lock; retrieval ranks passages for the evaluation and for the one-question runner (top 10 under fixed10, top 5 under agent); the runner starts the evidence agent, which uses the commentary search and the request, checks and ledger of generation.py; generation and the agent call the Messages API with claude-opus-5-5; outputs go to results/ and local/](../diagrams/commentary-pilot-components.svg)
 
-> **Figure: The commentary pilot and its dependencies.** The pilot reads the hash-verified commentary PDFs through the ingestion manifest loader, ranks their passages and sends the top five per question to Claude. Dashed: imports from the ingestion service. The commentary search ranks with a retriever passed in and renders its results with the passage renderer of `generation.py`; it makes no model call. The agent loop takes a provider client as a parameter and is tested against a mocked HTTP transport. Its callers are `run_question.py`, which ranks one question afresh and hands it over once under one condition (`fixed10` by default, the top 10 in one call without any tool, or the loop as `agent`), and `run_comparison.py`, which hands each question to it under three conditions; only their explicit `run` steps build a live client, and they have been executed three times (the one-question runner on 2026-11-20 for dev case D1, [evidence](../evidence/2026-11-20-phase3-d1-agent-run.md); the comparison runner on 2026-11-21 for E1 to E6, [evidence](../evidence/2026-11-21-phase3-E-comparison.md), and on 2026-11-29 for Phase 4 repetition 1, [§10](10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation)), so the loop's edge to the API stays dotted and its contract is verified only for what those runs exercised. The runner writes a public record of metadata to `results/` and the answer, the raw requests and responses and the full result to `local/`. Dotted from `results/`: the loop's books, the recorded Phase 2 ledger it reads, whose SHA-256 the agent's code pins, the one active ledger beside it that later Phase 2 and 3 spending goes to, written by the D1 run and the Phase 3 comparison, and Phase 4's own books ([ADR-028](../adr/028-phase4-books.md)), written by repetition 1; the tests use temporary copies. From `generation.py` the agent takes the request content, schema, checks, prices, cost calculation and folder lock, but computes its own ceiling. The pilot has no edge to the database or to the serving, MCP and console containers above. The figure predates `change_brief.py` (ADR-029, accepted), which also reads the tariff database, read-only, through the ingestion edition comparison.
+> **Figure: The commentary pilot and its dependencies.** The pilot reads the hash-verified commentary PDFs through the ingestion manifest loader, ranks their passages and sends the top five per question to Claude. Dashed: imports from the ingestion service. The commentary search ranks with a retriever passed in and renders its results with the passage renderer of `generation.py`; it makes no model call. The agent loop takes a provider client as a parameter and is tested against a mocked HTTP transport. Its callers are `run_question.py`, which ranks one question afresh and hands it over once under one condition (`fixed10` by default, the top 10 in one call without any tool, or the loop as `agent`), and `run_comparison.py`, which hands each question to it under three conditions; only their explicit `run` steps build a live client, and they have been executed three times (the one-question runner on 2026-11-20 for dev case D1, [evidence](../evidence/2026-11-20-phase3-d1-agent-run.md); the comparison runner on 2026-11-21 for E1 to E6, [evidence](../evidence/2026-11-21-phase3-E-comparison.md), and on 2026-11-29 for Phase 4 repetition 1, [§10](10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation)), so the loop's edge to the API stays dotted and its contract is verified only for what those runs exercised. The runner writes a public record of metadata to `results/` and the answer, the raw requests and responses and the full result to `local/`. Dotted from `results/`: the loop's books, the recorded Phase 2 ledger it reads, whose SHA-256 the agent's code pins, the one active ledger beside it that later Phase 2 and 3 spending goes to, written by the D1 run and the Phase 3 comparison, and Phase 4's own books ([ADR-028](../adr/028-phase4-books.md)), written by repetition 1; the tests use temporary copies. From `generation.py` the agent takes the request content, schema, checks, prices, cost calculation and folder lock, but computes its own ceiling. The pilot has no edge to the database or to the serving, MCP and console containers above. The figure predates `change_brief.py` (ADR-029, accepted), which also reads the tariff database, read-only, through the ingestion edition comparison. Drawn with the diagram-design plugin; editable source: [commentary-pilot-components.html](../diagrams/commentary-pilot-components.html).
 
 | Module | Responsibility |
 |---|---|
