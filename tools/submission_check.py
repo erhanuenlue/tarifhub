@@ -39,9 +39,9 @@ RULES = [
         set(),
     ),
     (
-        "adr-029-030-proposed",
-        re.compile(r"ADR-0(?:29|30),\s+proposed|ADR-030 and ADR-035, proposed"),
-        "ADR-029 and ADR-030 are accepted",
+        "adr-accepted-not-proposed",
+        re.compile(r"ADR-0(?:29|30|31|35),\s+proposed|ADR-0(?:31|35) \(proposed"),
+        "ADR-029, ADR-030, ADR-031 and ADR-035 are accepted",
         set(),
     ),
 ]

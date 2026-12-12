@@ -252,7 +252,7 @@
       "col": 0,
       "type": "database",
       "label": "Frozen records",
-      "sublabel": "PostgreSQL",
+      "sublabel": "SQLite",
       "sources": [
         {
           "path": "services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py",

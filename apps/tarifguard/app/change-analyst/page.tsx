@@ -23,7 +23,7 @@ import {
 } from "@/lib/analyst";
 
 /**
- * Change Analyst (ADR-030; ADR-035, proposed; UC1 of Zwischenbericht 1, goal Z7): what changed
+ * Change Analyst (ADR-030; ADR-035, accepted; UC1 of Zwischenbericht 1, goal Z7): what changed
  * between two editions of the BAG Analysenliste, why, and where it stands.
  *
  * The journey: the installation holds the first edition; one click imports the next approved one,
