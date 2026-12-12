@@ -914,6 +914,97 @@ def _contradiction(  # noqa: PLR0913 - the evidence by keyword
     return None
 
 
+def _form(words: str) -> re.Pattern:
+    """A statement form: these words in this order and no others, a position number at ``{a}``,
+    ``{b}`` and ``{own}``, and a full stop or none at the end."""
+    number = {name: f"(?P<{name}>{CODE.pattern})" for name in ("a", "b", "own")}
+    return re.compile(words.replace(" ", r"\s+").format(**number) + r"\.?")
+
+
+# Two statements of the three-position control (run ca-20261212T185233Z-3aeac273) are true of a
+# position whose tariff stayed while its Limitationen text changed. The rules below read each as
+# denying that text change, because a word about the text stands in the same sentence. A rule that
+# reads the tariff's clause apart from the rest also lets false statements pass (a position only
+# compared with, a second negation, a pronoun for the text, a next sentence that carries the
+# denial on), so each statement has a closed form: the whole statement is these words, and the
+# brief must confirm everything the form says (_link_open, _text_change_only). Any other wording
+# keeps the reading of the rules below.
+LINK_OPEN_TARIFF_KEPT = _form(
+    "Es fehlt eine (?:direkte )?Erklärung für den (?:dokumentierten )?Zusammenhang zwischen den "
+    "Änderungen bei (?:den )?Position(?:en)? {a} und {b}, (?:da|weil) (?:die )?Position {own} "
+    "keine Änderung im Tarif hat"
+    "(?P<editorial> und die Änderung in der Limitation (?:nur|lediglich) eine Redaktionssache ist)?"
+)
+TEXT_CHANGE_NOT_TARIFF = _form(
+    "Es fehlt (?:eine Belegung|ein Beleg) für die Aussage, dass die Änderung in der Limitation von "
+    "(?:Position )?{own} eine Änderung des Tarifs darstellt, (?:da|weil) die verifizierten Angaben "
+    "besagen, dass der Tarif unverändert bleibt"
+)
+
+
+def _tariff_kept(position: Mapping) -> bool:
+    """The brief keeps the position in the later edition and shows no tax-point step of it."""
+    return position.get("status") in (None, "unchanged") and not _steps(position)
+
+
+def _limitation_changed(position: Mapping) -> bool:
+    """The brief shows a change of the position's Limitationen text."""
+    return any(
+        c["column"].casefold().startswith("limitation")
+        for c in position.get("text_changes") or []
+    )
+
+
+def _link_open(
+    text: str,
+    named: Sequence[Mapping],
+    supplied: Sequence[str],
+    records: Mapping[str, Mapping],
+) -> bool:
+    """The statement has the form LINK_OPEN_TARIFF_KEPT and the brief confirms each thing it says:
+    both positions changed and no supplied passage names them together, its own position is one of
+    the two and kept its tariff, and (where the statement says so) the Limitationen text of that
+    position changed and a supplied passage that carries this change calls it editorial."""
+    m = LINK_OPEN_TARIFF_KEPT.fullmatch(text.strip())
+    selected = {p["bag_code"]: p for p in named}
+    if (
+        not m
+        or m["a"] == m["b"]
+        or m["own"] not in (m["a"], m["b"])
+        or not {m["a"], m["b"]} <= set(selected)
+    ):
+        return False
+    pair, own = [selected[m["a"]], selected[m["b"]]], selected[m["own"]]
+    editorial = not m["editorial"] or (
+        _limitation_changed(own)
+        and any(
+            "redaktion" in records[pid]["text"].casefold()
+            and not _negated(_words(records[pid]["text"]), ("redaktion",), 3, 0)
+            for pid in supplied
+            if pid in _content_ids(own)
+        )
+    )
+    return (
+        len(_changed(pair, tariff=False)) == len(pair)
+        and _contradiction("relationship", pair, supplied, records) is None
+        and _tariff_kept(own)
+        and editorial
+    )
+
+
+def _text_change_only(text: str, scoped: Sequence[Mapping]) -> bool:
+    """The statement has the form TEXT_CHANGE_NOT_TARIFF, is stated for its own position alone, and
+    the brief confirms what it says: the Limitationen text of that position changed, its tariff did
+    not."""
+    m = TEXT_CHANGE_NOT_TARIFF.fullmatch(text.strip())
+    return (
+        bool(m)
+        and [p["bag_code"] for p in scoped] == [m["own"]]
+        and _limitation_changed(scoped[0])
+        and _tariff_kept(scoped[0])
+    )
+
+
 def _denied(
     text: str,
     named: list[Mapping],
@@ -925,6 +1016,8 @@ def _denied(
     positions that sentence names (or the statement's, when it names none). A sentence is judged
     by the first kind of denial it holds (change before relationship, reason, validity and
     mention): "nennen kein Inkrafttreten" denies a date, not that the position is named."""
+    if _link_open(text, named, supplied, records):
+        return None  # a closed form the brief confirms in full: its denial is true
     sentences = _sentences(text)
     for at, sentence in enumerate(sentences):
         words = _words(sentence)
@@ -1335,6 +1428,8 @@ def _status_check(
                 continue
             if any(w.startswith(TOTAL) for w in words):
                 continue
+            if _text_change_only(text, scoped):
+                continue  # a closed form the brief confirms in full: the tariff is unchanged
             tariff = any(w.startswith(TARIFF) or w == "tp" for w in words) and not _textual(
                 words, scoped
             )
