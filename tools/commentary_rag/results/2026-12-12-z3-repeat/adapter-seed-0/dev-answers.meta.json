@@ -1,0 +1,11 @@
+{
+ "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+ "adapter": "adapter-seed-0",
+ "items": 13,
+ "max_tokens": 2374,
+ "wall_s": 21.7,
+ "max_rss_gb": 2.63,
+ "peak_mlx_gb": 3.64,
+ "prompt_sha256": "b502511de9f71f03033a8e5be3a64426eefc61cad8102d3172f2101457c2afd7",
+ "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
+}

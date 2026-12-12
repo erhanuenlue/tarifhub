@@ -122,7 +122,34 @@ No arm invented a position or a number. The regex arm's recall is 1 by construct
 
 ## Measurement logs
 
-The run folder of 2 December 2026 was not kept: the per-seed training output of `mlx_lm` (loss per report, learning rate, iterations), the adapters with their configuration, the dev answers and the dev report JSON. On 12 December 2026 it was neither on the machine that ran it nor in the repository. What remains is what this document recorded at the time: the per-seed table under "Rendering, decoding and training" (training time, peak memory, first and last training loss, dev validation loss before and after, adapter SHA-256 prefixes) and the results tables. The settings and commands are fixed (Reproduce), but a new run would write new logs, not these, and a new training run is a new decision (Limits); none was made.
+The run folder of 2 December 2026 was not kept: the per-seed training output of `mlx_lm` (loss per report, learning rate, iterations), the adapters with their configuration, the dev answers and the dev report JSON. On 12 December 2026 it was neither on the machine that ran it nor in the repository. What remains of the original run is what this document recorded at the time: the per-seed table under "Rendering, decoding and training" (training time, peak memory, first and last training loss, dev validation loss before and after, adapter SHA-256 prefixes) and the results tables.
+
+The measurement logs now published come from the repeat run of 12 December 2026 (next section), not from the original run: `tools/commentary_rag/results/2026-12-12-z3-repeat/` holds per seed `train-log.json` (every loss report) and `adapter_config.json`, the `.meta.json` of all four generations, the dev report JSON, a `SHA256SUMS` over the whole runs folder (adapter weights and dev answers included, which are not committed) and a README with machine, package versions, commands and the load before each step.
+
+## Repeat run of 12 December 2026
+
+A repeat run of 2026-12-12 of the run above, decided in #151: same records, same dataset files, same settings, same seeds and the same commands (Reproduce), on an Apple M1 Pro with 32 GB, local only, USD 0. Nothing was tuned or changed. Train and dev only; the test evaluation stays not run. Before any training, `train.jsonl` hashed to `74d949b3…89d1` and `dev.jsonl` to `ec19f0fd…456c`. Environment: mlx-lm 0.32.2, mlx 0.32.5, transformers 5.25.1, numpy 2.5.5, Python 3.12.13, as recorded for the original run. The base model (revision `50d42775…`) was downloaded again on 12 December 2026, because the local cache no longer held it; its `model.safetensors` hashes to `2a73c6c2…173f`. The original run did not record that hash. The run started after the fresh-start review of #152 had finished, at a one-minute load average of 1.2 to 1.9 before each step; two idle analyst container stacks stayed up (details in the folder's README). Logs: `tools/commentary_rag/results/2026-12-12-z3-repeat/`.
+
+| Seed | Training: reported · repeat | Peak MLX memory: reported · repeat | Train loss, first and last report: reported · repeat | Dev validation loss, before and after: reported · repeat | Adapter SHA-256: reported · repeat |
+|---|---|---|---|---|---|
+| 0 | 490.1 s · 466.4 s | 4.83 GB · 4.83 GB | 0.608, 0.144 · 0.608, 0.144 | 0.932, 0.149 · 0.932, 0.149 | `15911c5d…3483` · `15911c5d…3483` |
+| 1 | 486.2 s · 463.2 s | 4.83 GB · 4.83 GB | 0.618, 0.128 · 0.618, 0.128 | 0.932, 0.169 · 0.932, 0.169 | `1938c3be…bbcc` · `1938c3be…bbcc` |
+| 2 | 484.9 s · 463.4 s | 4.73 GB · 4.83 GB | 0.594, 0.141 · 0.594, 0.141 | 0.932, 0.125 · 0.932, 0.125 | `99106b71…ff3d` · `99106b71…ff3d` |
+
+| Dev arm (11 primary sentences, 17 gold entries) | Contract-valid: reported · repeat | Gold entries found: reported · repeat | Fields right art · gueltig_ab · tp_alt · tp_neu: reported · repeat |
+|---|---|---|---|
+| base, frozen contract | 5/11 · 5/11 | 0/17 · 0/17 | 0 · 0 · 0 · 0 both |
+| base, string `art` forgiven (diagnostic) | 9/11 · 9/11 | 4/17 · 4/17 | 1 · 4 · 4 · 4 both |
+| LoRA seed 0 | 11/11 · 11/11 | 2/17 · 2/17 | 1 · 2 · 2 · 2 both |
+| LoRA seed 1 | 11/11 · 11/11 | 0/17 · 0/17 | 0 · 0 · 0 · 0 both |
+| LoRA seed 2 | 11/11 · 11/11 | 1/17 · 1/17 | 1 · 1 · 1 · 1 both |
+
+Differences, as found:
+
+- **Training time:** 21.5 to 23.7 s shorter per seed (about 5 percent). Plausible, not established: a different state of the machine (other processes, the Docker VM, temperature); the original run's load was not recorded.
+- **Peak MLX memory, seed 2:** 4.83 GB in the repeat against the reported 4.73 GB; seeds 0 and 1 are equal. Plausible, not established: MLX's peak counts the buffers alive at one moment, which can depend on when freed memory is returned; a recording slip in the original table is not ruled out either.
+- **Generation:** base 38.8 s for 13 sentences (reported 38.6 s), adapters 21.7, 19.6 and 20.7 s (reported about 21 s); peak MLX 3.02 GB and 3.64 GB as reported. Mean seconds per primary sentence: base 1.8 (median 2.1) against the reported 2.0, the seeds 1.5, 1.3 and 1.4 as reported. Process RSS was about 2.6 GB in training and in the adapter generations, as reported, but 1.44 GB in the base generation, where the original recorded about 2.6 GB "throughout"; cause not established.
+- **No difference** in anything the model computed: the first and last train loss and the validation loss before and after agree to the three decimals reported, and each adapter's SHA-256 agrees in the 12 hex digits the original recorded (its full hashes were not kept, so byte identity is likely but not established). Every dev figure of "Results on the dev families" is reproduced: the table above, field accuracy, macro-F1, evidence-span F1, offset errors, reason and abstention counts, the per-group results, the enumerations, the predicted kinds and rule H2 on dev ("nicht entscheidbar", mean difference +0.074 in macro-F1 and +0.054 in field accuracy). MLX training is not guaranteed to be bit-identical across runs; on this machine and with these pins it gave the same recorded values.
 
 ## Plausible causes (not tested)
 
@@ -142,13 +169,13 @@ What would test the causes of the abstention is named under Limits: a configurat
 | Code | `tools/commentary_rag/probe_records/` (records build), `extractor_dataset.py`, `change_extractor.py`, `extractor_mlx.py`, `extractor_dev_report.py`, `extractor_metrics.py`, `extractor_test_eval.py`, `extractor_export.py` (all under `tools/commentary_rag/`) |
 | Data provision | `tools/commentary_rag/probe_records/README.md` and `inputs.json` (the 53 public BAG documents with URL and SHA-256), `tools/commentary_rag/split/` (frozen split), section "Data" |
 | Settings | Section "Rendering, decoding and training", `tools/commentary_rag/extractor_h2_freeze.json`, `tools/commentary_rag/templates/qwen3-4b-instruct-2507-4bit-50d42775.jinja` |
-| Measurement logs | Section "Measurement logs": the per-seed table only, the run folder was not kept |
+| Measurement logs | `tools/commentary_rag/results/2026-12-12-z3-repeat/` (repeat run of 12 December 2026, section "Repeat run of 12 December 2026"); of the original run only the per-seed table remains, its run folder was not kept (section "Measurement logs") |
 | Evaluation | Sections "Results on the dev families" and "Export", `extractor_metrics.py`, `extractor_dev_report.py`; the test evaluation (`extractor_test_eval.py`) is frozen and not run |
 | Plausible causes | Section "Plausible causes (not tested)" and "Limits" |
 
 ## Reproduce
 
-The report reads `<runs>/base/dev-answers.jsonl` and `<runs>/adapter-seed-<n>/dev-answers.jsonl` for seeds 0, 1 and 2. Running the training again is a new run with new logs (Limits, Measurement logs). The first two commands rebuild the probe records outside the repository (`records.json` `f7055d01…94df`); the dataset step then writes `train.jsonl` `74d949b3…89d1` and `dev.jsonl` `ec19f0fd…456c`. Details and the inputs: `tools/commentary_rag/probe_records/README.md`.
+The report reads `<runs>/base/dev-answers.jsonl` and `<runs>/adapter-seed-<n>/dev-answers.jsonl` for seeds 0, 1 and 2. Running the training again is a new run with new logs (Limits, Measurement logs); the repeat run of 12 December 2026 ran these commands with all four package pins (`--with mlx==0.32.5 --with transformers==5.25.1 --with numpy==2.5.5` added) and from the runs folder (its README). The first two commands rebuild the probe records outside the repository (`records.json` `f7055d01…94df`); the dataset step then writes `train.jsonl` `74d949b3…89d1` and `dev.jsonl` `ec19f0fd…456c`. Details and the inputs: `tools/commentary_rag/probe_records/README.md`.
 
 ```bash
 uv run --project services/ingestion --no-sync python tools/commentary_rag/probe_records/build_records.py fetch --raw <raw>
