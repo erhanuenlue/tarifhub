@@ -829,13 +829,6 @@ def _textual(words: list[str], positions: Sequence[Mapping]) -> bool:
     )
 
 
-def _tariff_alone(words: list[str], positions: Sequence[Mapping]) -> bool:
-    """The words speak of the tariff and of no text of a position."""
-    return any(w.startswith(TARIFF) or w == "tp" for w in words) and not _textual(
-        words, positions
-    )
-
-
 def _changed(named: list[Mapping], *, tariff: bool) -> list[Mapping]:
     """The named positions the brief shows changed: by a tax-point step, or (unless the statement
     is about the tariff alone) by a text change or a status other than unchanged."""
@@ -941,9 +934,6 @@ def _denied(
                 if kind == "change"
                 else []
             )
-            # where in each denying clause the denial itself stands, and what else it says
-            stands = [_denials(clause) for clause in denying]
-            carrying = [unit for own, _ in stands for unit in own]
             negated = (
                 bool(denying)
                 if kind == "change"
@@ -973,16 +963,6 @@ def _denied(
                     # clause ("... 6107.35 wurden nicht geändert; Position 4700.00 sinkt ...")
                     own = [p for p in scoped if any(names(c, p) for c in denying)]
                     scoped = own or scoped
-                    # and of these the ones it singles out: named again where the denial itself
-                    # stands ("... bei 1368.00 und 6107.35, da die Position 6107.35 keine Änderung
-                    # im Tarif hat"). A position named only there may be a comparison ("... bei
-                    # 4700.00 nichts, da wie bei 6107.35 keine Änderung ..."): it narrows nothing
-                    rest = sentence
-                    for unit in carrying:
-                        rest = rest.replace(unit, " ")
-                    singled = [p for p in scoped if any(names(u, p) for u in carrying)]
-                    if singled and all(names(rest, p) for p in singled):
-                        scoped = singled
                 if not scoped and kind == "change" and ANAPHORA.search(sentence):
                     # "dieser Position": the position the claim named before this sentence
                     before_text = " ".join(sentences[:at])
@@ -990,11 +970,11 @@ def _denied(
             if not scoped:
                 break
             # a denial about the tariff alone ("der Tarif wurde nicht geändert, aber die Spalte
-            # ... wurde angepasst") is checked against the tax-point steps only, clause by clause;
-            # so is one that stands apart from a stated text change in its clause (_tariff_apart)
+            # ... wurde angepasst") is checked against the tax-point steps only, clause by clause
             tariff = kind == "change" and all(
-                _tariff_alone(_words(clause), scoped) or _tariff_apart(own, others, scoped)
-                for clause, (own, others) in zip(denying, stands, strict=True)
+                any(w.startswith(TARIFF) or w == "tp" for w in _words(clause))
+                and not _textual(_words(clause), scoped)
+                for clause in denying
             )
             why = _contradiction(
                 kind, scoped, supplied, records, excerpts=excerpts, tariff=tariff
@@ -1355,10 +1335,8 @@ def _status_check(
                 continue
             if any(w.startswith(TOTAL) for w in words):
                 continue
-            # "unverändert" said of the tariff in a statement of its own ("..., dass der Tarif
-            # unverändert bleibt") is about the tariff alone (_tariff_apart)
-            tariff = _tariff_alone(words, scoped) or _tariff_apart(
-                *_around(text, a, b, m.start()), scoped
+            tariff = any(w.startswith(TARIFF) or w == "tp" for w in words) and not _textual(
+                words, scoped
             )
             changed = _changed(scoped, tariff=tariff)
             if changed:
@@ -1640,62 +1618,6 @@ def _clause(text: str, at: int) -> tuple[int, int]:
     a, b = _part(text, at)
     cuts = [a, *(m.end() for m in STEP_BOUNDARY.finditer(text, a, b)), b]
     return next(clause for clause in zip(cuts, cuts[1:]) if clause[0] <= at < clause[1])
-
-
-# where a subordinate clause begins after a comma ("..., da die Position ...", "..., dass der Tarif
-# unverändert bleibt"): it is a statement of its own beside its main clause
-SUBCLAUSE = re.compile(r",\s*(?=(?:da|weil|dass)\b)")
-# a conjunct after "und" whose subject is a change itself ("... und die Änderung in der Limitation
-# nur eine Redaktionssache ist"): it states that change, unless it holds a negation
-STATED_CHANGE = re.compile(
-    r"\s+und\s+(?=(?:die|diese)\s+(?:\w+\s+)?(?:Änderung|Anpassung)(?:en)?\b)", re.IGNORECASE
-)
-
-
-def _units(text: str, a: int, b: int) -> list[tuple[int, int]]:
-    """Where each statement of ``text[a:b]`` starts and ends: a subordinate clause begins a new one
-    (SUBCLAUSE), and so does a conjunct that states a change (STATED_CHANGE) without a negation."""
-    units = []
-    cuts = [a, *(m.end() for m in SUBCLAUSE.finditer(text, a, b)), b]
-    for x, y in zip(cuts, cuts[1:]):
-        m = STATED_CHANGE.search(text, x, y)
-        if m and not NEGATIONS & set(_words(text[m.end() : y])):
-            units += [(x, m.end()), (m.end(), y)]
-        else:
-            units.append((x, y))
-    return units
-
-
-def _around(text: str, a: int, b: int, at: int) -> tuple[list[str], list[str]]:
-    """The statement of ``text[a:b]`` (_units) that holds ``at``, and the others."""
-    own: list[str] = []
-    others: list[str] = []
-    for x, y in _units(text, a, b):
-        (own if x <= at < y else others).append(text[x:y])
-    return own, others
-
-
-def _denials(clause: str) -> tuple[list[str], list[str]]:
-    """The statements of a clause (_units) that deny a change by themselves, and the others, when
-    the former carry its whole denial: the others together deny none. Else the clause itself."""
-    units = [clause[x:y] for x, y in _units(clause, 0, len(clause))]
-    denying = [u for u in units if denies_change(_words(u))]
-    others = [u for u in units if u not in denying]
-    if denying and not denies_change(_words(" ".join(others))):
-        return denying, others
-    return [clause], []
-
-
-def _tariff_apart(own: list[str], others: list[str], positions: Sequence[Mapping]) -> bool:
-    """A statement is about the tariff alone where it stands (``own``), and where another statement
-    of the sentence speaks of a text, that one states the text's change, without a negation ("...
-    keine Änderung im Tarif hat und die Änderung in der Limitation nur eine Redaktionssache ist").
-    A text said to stay ("..., da die Limitation dieselbe ist") is not set apart."""
-    return all(_tariff_alone(_words(u), positions) for u in own) and all(
-        CHANGE_WORD.search(u) and not NEGATIONS & set(_words(u))
-        for u in others
-        if _textual(_words(u), positions)
-    )
 
 
 def _claimed_dates(text: str, earlier: str | None) -> list[tuple]:

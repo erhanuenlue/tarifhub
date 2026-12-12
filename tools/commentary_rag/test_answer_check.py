@@ -1487,6 +1487,20 @@ STILL_WITHHELD = (
         "Tarif unverändert bleibt.",
         "position_status",
     ),
+    # and so is a form with a sentence after it: "Dasselbe" carries its denial on to 4700.00, whose
+    # tariff changed, or its "unverändert" on to the Limitation, whose text changed
+    (
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 1368.00 und 6107.35, da die Position 6107.35 keine Änderung im "
+        "Tarif hat. Dasselbe gilt für 4700.00.",
+        "change",
+    ),
+    (
+        "Es fehlt eine Belegung für die Aussage, dass die Änderung in der Limitation von 6107.35 "
+        "eine Änderung des Tarifs darstellt, da die verifizierten Angaben besagen, dass der Tarif "
+        "unverändert bleibt. Dasselbe gilt für die Limitation.",
+        "position_status",
+    ),
 )
 
 
