@@ -1,6 +1,6 @@
 # ADR-036: Z4 answers are scored by four model judges and measured against one human reference sample
 
-*Status: Proposed · Date: 2026-12-08 · Decider: Erhan (+ analysis by a coding agent)*
+*Status: Proposed (kept deliberately: implemented and used for the Z4 run; ten points open for Erhan, see Open for Erhan) · Date: 2026-12-08 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
 Z4 compares three variants of the Change Analyst (A fixed retrieval, B the bounded agent, C the agent with extractor records) on frozen questions. Its numbers are only worth something if the evaluation data cannot leak into development and if the scoring can be checked. The specification of 2 December 2026 planned two independent human raters with a documented consensus and one calibrated judge. A second rater is not available, and the questions are drafted with a model. In the ticket of 8 December 2026 Erhan decided that model judges score every answer and that he rates a small sample as the human reference. The lecturer of the course confirmed this rule for the project work, as Erhan relayed it on 8 December 2026 (the message itself is not reproduced here): Erhan is the human reference, the judges are validated against his ratings, the criteria and the limits of this self-evaluation are documented, above all where a judge accepts an unsupported answer, and development examples stay apart from the final test cases. This ADR records how the evaluation data are protected, by which criteria an answer is rated and how far the judges can be trusted.

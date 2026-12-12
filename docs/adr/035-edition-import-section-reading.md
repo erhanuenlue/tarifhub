@@ -1,6 +1,6 @@
 # ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section
 
-*Status: Proposed · Date: 2026-12-03 · Decider: Erhan (+ draft by a coding agent) · Extends [ADR-030](030-change-analyst-api.md) (the API now also starts an import), [ADR-029](029-change-brief.md) (a brief for every affected position), [ADR-031](031-passage-index.md) (a product schema of the passage index) and [ADR-033](033-local-models.md) (Qwen3-4B reads the commentary); keeps [ADR-005](005-single-ai-seam.md), [ADR-021](021-al-manifest-import.md) and [ADR-023](023-al-edition-comparison.md)*
+*Status: Proposed (three of its decisions accepted by Erhan on 2026-12-03, see the note below; the ADR as a whole open) · Date: 2026-12-03 · Decider: Erhan (+ draft by a coding agent) · Extends [ADR-030](030-change-analyst-api.md) (the API now also starts an import), [ADR-029](029-change-brief.md) (a brief for every affected position), [ADR-031](031-passage-index.md) (a product schema of the passage index) and [ADR-033](033-local-models.md) (Qwen3-4B reads the commentary); keeps [ADR-005](005-single-ai-seam.md), [ADR-021](021-al-manifest-import.md) and [ADR-023](023-al-edition-comparison.md)*
 
 *2026-12-03: three decisions in this ADR accepted by Erhan: the browser action that starts the existing deterministic import of an approved, hash-pinned edition; what a reason is (the roles); and that section 4.1 explains 6107.35's correction by content. See the amendment at the end; the ADR as a whole stays proposed.*
 
