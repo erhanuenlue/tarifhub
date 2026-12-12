@@ -148,7 +148,7 @@ What would test the causes of the abstention is named under Limits: a configurat
 
 ## Reproduce
 
-The first two commands rebuild the probe records outside the repository (`records.json` `f7055d01…94df`); the dataset step then writes `train.jsonl` `74d949b3…89d1` and `dev.jsonl` `ec19f0fd…456c`. Details and the inputs: `tools/commentary_rag/probe_records/README.md`.
+The report reads `<runs>/base/dev-answers.jsonl` and `<runs>/adapter-seed-<n>/dev-answers.jsonl` for seeds 0, 1 and 2. Running the training again is a new run with new logs (Limits, Measurement logs). The first two commands rebuild the probe records outside the repository (`records.json` `f7055d01…94df`); the dataset step then writes `train.jsonl` `74d949b3…89d1` and `dev.jsonl` `ec19f0fd…456c`. Details and the inputs: `tools/commentary_rag/probe_records/README.md`.
 
 ```bash
 uv run --project services/ingestion --no-sync python tools/commentary_rag/probe_records/build_records.py fetch --raw <raw>
@@ -157,7 +157,12 @@ python3 -I tools/commentary_rag/split/freeze_split.py verify
 python3 -I tools/commentary_rag/extractor_dataset.py build --records <build>/records.json --out <data>
 HF_HUB_OFFLINE=1 uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python tools/commentary_rag/extractor_mlx.py \
   generate --model <mlx-community/Qwen3-4B-Instruct-2507-4bit@50d42775> --items <data>/dev.jsonl --max-tokens 2374 --out <runs>/base/dev-answers.jsonl
-HF_HUB_OFFLINE=1 uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python tools/commentary_rag/extractor_mlx.py \
-  train --model <same> --data <data> --seed 0 --max-tokens 2374 --out <runs>/adapter-seed-0   # then generate with --adapter
+for seed in 0 1 2; do
+  HF_HUB_OFFLINE=1 uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python tools/commentary_rag/extractor_mlx.py \
+    train --model <same> --data <data> --seed "$seed" --max-tokens 2374 --out <runs>/adapter-seed-"$seed"
+  HF_HUB_OFFLINE=1 uv run --no-project --python 3.12 --with mlx-lm==0.32.2 python tools/commentary_rag/extractor_mlx.py \
+    generate --model <same> --adapter <runs>/adapter-seed-"$seed" --items <data>/dev.jsonl --max-tokens 2374 \
+    --out <runs>/adapter-seed-"$seed"/dev-answers.jsonl
+done
 python3 -I tools/commentary_rag/extractor_dev_report.py --data <data> --runs <runs> --out <report.json>
 ```

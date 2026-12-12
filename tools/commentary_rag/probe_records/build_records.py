@@ -36,6 +36,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 PLAN = HERE / "inputs.json"
+# The git-ignored folder of local run material, held-out derivatives included: never an input.
+LOCAL = HERE.parent / "local"
+_LOCAL_ROOTS = (os.path.abspath(LOCAL), os.path.join(os.path.realpath(LOCAL.parent), LOCAL.name))
 GROUPS = ("full_lists", "amendments", "commentaries")
 SEALED_YEAR = 2027  # documents effective from 1 January 2027 are never read here
 RECORDS_SHA256 = "f7055d0197e08eb13509485bdc8f35d875baa55cde996da927e4f64dadd794df"
@@ -63,6 +66,10 @@ class OutputInsideRepository(RuntimeError):
 
 class InputMismatch(RuntimeError):
     """An input is missing or its bytes are not the pinned ones."""
+
+
+class ProtectedInput(RuntimeError):
+    """A raw folder or input file lies under ``tools/commentary_rag/local/``."""
 
 
 class SealedEdition(RuntimeError):
@@ -123,15 +130,26 @@ def _refuse_work_tree(out: Path) -> Path:
     return resolved
 
 
-def _resolve(entries: Sequence[Mapping], raw: Sequence[Path]) -> list[Path]:
-    """Each entry's file under one of the ``raw`` folders, checked against its pin."""
+def _under_local(path: str) -> bool:
+    return any(path == root or path.startswith(root + os.sep) for root in _LOCAL_ROOTS)
 
+
+def _resolve(entries: Sequence[Mapping], raw: Sequence[Path]) -> list[Path]:
+    """Each entry's file under one of the ``raw`` folders, checked against its pin. A raw folder
+    under ``local/`` is refused before anything in it is touched, a file that resolves there
+    before its bytes are read."""
+
+    for root in raw:
+        if _under_local(os.path.abspath(os.path.expanduser(root))):  # no file system access
+            raise ProtectedInput(f"{root} lies under {LOCAL}")
     found = []
     for entry in entries:
         where = f"{entry['edition']}/{entry['name']}"
         path = next((Path(r) / where for r in raw if (Path(r) / where).is_file()), None)
         if path is None:
             raise InputMismatch(f"{where} is in none of the raw folders")
+        if _under_local(os.path.realpath(path)):
+            raise ProtectedInput(f"{path} resolves under {LOCAL}")
         digest = sha256_file(path)
         if digest != entry["sha256"]:
             raise InputMismatch(f"{path} has SHA-256 {digest}, the pin is {entry['sha256']}")
@@ -217,11 +235,15 @@ def _download(url: str) -> bytes:
 
 def fetch(plan: Mapping, raw: Path, opener: Callable[[str], bytes] = _download) -> list[Path]:
     """Download each input from its URL to ``raw/<edition>/<name>``; a file already there with
-    the pinned bytes is kept. Bytes that are not the pin are refused and not written."""
+    the pinned bytes is kept. Bytes that are not the pin are refused and not written. ``raw``
+    must lie outside every git work tree, as the build's output does: it receives the test
+    editions' commentaries."""
 
+    entries = _entries(plan)
+    raw = _refuse_work_tree(Path(raw))
     written = []
-    for entry in _entries(plan):
-        target = Path(raw) / entry["edition"] / entry["name"]
+    for entry in entries:
+        target = raw / entry["edition"] / entry["name"]
         if target.is_file() and sha256_file(target) == entry["sha256"]:
             continue
         data = opener(entry["url"])

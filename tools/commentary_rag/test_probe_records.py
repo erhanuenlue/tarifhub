@@ -277,3 +277,27 @@ def test_fetch_stores_each_document_under_its_edition_and_refuses_other_bytes(
     with pytest.raises(br.InputMismatch):
         br.fetch(plan, raw=tmp_path / "again", opener=served.__getitem__)
     assert not (tmp_path / "again" / "2024-01-01" / "alt.xlsx").exists()
+
+
+def test_the_build_refuses_a_raw_folder_under_local_before_it_reads_a_file(
+    tmp_path: Path, stub_pdftotext: None
+) -> None:
+    plan = invented_plan(tmp_path / "raw-in")
+    cache = HERE / "local" / "probe-raw"
+
+    with pytest.raises(br.ProtectedInput):
+        br.build(plan, raw=[tmp_path / "raw-in", cache], out=tmp_path / "out")
+    assert not (tmp_path / "out").exists()
+
+
+def test_fetch_refuses_a_destination_inside_the_work_tree_before_it_downloads(
+    tmp_path: Path,
+) -> None:
+    plan = invented_plan(tmp_path / "raw-in")
+    asked: list[str] = []
+    inside = REPO / "tools" / "commentary_rag" / "probe-raw-fetched"
+
+    with pytest.raises(br.OutputInsideRepository):
+        br.fetch(plan, raw=inside, opener=lambda url: asked.append(url) or b"")
+    assert asked == []
+    assert not inside.exists()

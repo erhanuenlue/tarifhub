@@ -56,6 +56,10 @@ three hashes above. Environment: Python 3.13.12 (the ingestion environment), ope
 pdftotext (poppler) 26.02.0. The probe's own Python, openpyxl and poppler versions were not
 recorded.
 
+**Platform.** The build has run on macOS only; Linux was not tried. On
+Windows the scripts' text-mode writes would end lines with CRLF, so `records.json` would not hash
+to the pin; the scripts are kept unchanged and Windows is not supported.
+
 ## The originals and what changed
 
 The originals are in `finetune-probe/scripts/` of the CAS delivery folder of 30 November 2026
@@ -85,7 +89,9 @@ Every other change is in how they are run (`build_records.py`), not in the scrip
   files it opens without an encoding (the probe ran on macOS, whose locale is UTF-8).
 - **The amendment sheets.** `probe_sheets.py` writes compact JSON to stdout; the probe kept that
   output re-indented by one space, and the build does the same.
-- **Output.** `--out` is refused inside this repository or any git work tree, and must be empty.
+- **Output.** `--out` is refused inside this repository or any git work tree, and must be empty;
+  so is the `fetch` folder, which receives the test editions' commentaries. A `--raw` folder
+  under `tools/commentary_rag/local/` is refused before anything in it is read.
   A document effective from 2027 in the plan is refused before any file is read.
 
 `test_probe_records.py` runs the chain on invented documents (a stub `pdftotext` passes plain
