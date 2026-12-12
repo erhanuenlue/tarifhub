@@ -76,11 +76,14 @@ const NEW = () => built(NEW_VIEW.comparison, 2);
 // Sources whose local bytes no longer match the manifest: a made-up hash, and the January list
 // PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
 const TAMPERED = new Set(["f".repeat(64), "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895"]);
-// A 1 x 1 white PNG: the page image stand-in.
-const PNG = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC",
-  "base64",
-);
+// The page image stand-in: a page-sized SVG that says it is the mock's, not a picture of the
+// original (issue #136). The console shows it in an <img>, as it shows the real API's PNG.
+const pageImage = (page) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">` +
+  `<rect width="595" height="842" fill="#ffffff" stroke="#E2E8F0" stroke-width="2"/>` +
+  `<text x="297.5" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" fill="#0C4A6E">Mock-Seitenbild</text>` +
+  `<text x="297.5" y="440" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#475569">Seite ${Number(page)}: kein Bild des Originals</text>` +
+  `</svg>`;
 
 function send(res, status, body, type = "application/json") {
   res.writeHead(status, { "content-type": type });
@@ -106,7 +109,9 @@ createServer((req, res) => {
           : positions.includes("1368.00")
             ? SEARCH.run
             : IMPORT.agent;
-      setTimeout(() => send(res, 200, answer), 400);
+      // replay: the mock's signal that this answer is a stored run, not one generated now. The real
+      // API never sends it; the console labels such an answer as a replay (issue #136).
+      setTimeout(() => send(res, 200, { ...answer, replay: true }), 400);
     });
     return;
   }
@@ -124,7 +129,9 @@ createServer((req, res) => {
     return send(res, 204, "");
   }
   const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
-  if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true });
+  // mock: the signal that this is the mock, not the real API (which never sends it). The console
+  // shows its mock notice on it (issue #136).
+  if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true, mock: true });
   if (parts[0] === "editions") return send(res, 200, state.imports ? IMPORT.editions_after : IMPORT.editions_before);
   if (parts[0] === "imports" && parts.length === 1) {
     // every job, newest first; listing asks for no job, so it moves none on
@@ -180,7 +187,7 @@ createServer((req, res) => {
       const view = FIXTURE.cells[sha + "/" + url.searchParams.get("position")];
       return view ? send(res, 200, view) : problem(res, 404, "Position fehlt", "not in the fixture");
     }
-    if (sub === "pages" && last === "image") return send(res, 200, PNG, "image/png");
+    if (sub === "pages" && last === "image") return send(res, 200, pageImage(page), "image/svg+xml");
     if (sub === "pages") {
       const view = FIXTURE.pages[sha + "/" + page];
       if (view) return send(res, 200, view);

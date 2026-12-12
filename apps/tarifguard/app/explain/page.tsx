@@ -2,7 +2,6 @@
 
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 
-import { AiContent } from "@/components/brand";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { TariffCard } from "@/components/TariffCard";
 import type { TariffRecord } from "@/lib/api";
@@ -65,7 +64,7 @@ export default function ExplainPage() {
         <h1 className="text-xl font-semibold text-navy">Explain</h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-body">
           A record-grounded explanation for a tariff code. The backend explain seam takes a
-          code only — the explanation is assembled from frozen records, never invented. Any
+          code only: a rule assembles the explanation from frozen records, no model writes it. Any
           optional clinical context is de-identified server-side and shown as an audit; it is
           never sent to the model.
         </p>
@@ -106,10 +105,15 @@ export default function ExplainPage() {
 
       {error ? <p className="blocked rounded-md px-3 py-2 text-sm">{error}</p> : null}
 
+      {/* The serving API assembles the explanation by a rule from record fields (no model):
+          deterministic text, so it sits outside the labelled AI surface (issue #136). */}
       {data?.explanation ? (
-        <AiContent>
-          <p className="whitespace-pre-line text-sm leading-relaxed">{data.explanation}</p>
-        </AiContent>
+        <section className="rounded-lg border border-line bg-card p-4" data-testid="explanation">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">
+            Deterministic explanation (rule-based, no model)
+          </h2>
+          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-body">{data.explanation}</p>
+        </section>
       ) : null}
 
       {data?.records && data.records.length > 0 ? (
