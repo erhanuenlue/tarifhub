@@ -52,7 +52,34 @@ allowed). Never add `--disable-socket` to a shared configuration: the ingestion 
   `node ~/.claude/skills/archify/bin/archify.mjs validate workflow docs/diagrams/change-analyst-request-path.workflow.json --quality showcase --repo-root .`,
   then write the page with
   `node ~/.claude/skills/archify/bin/archify.mjs finalize workflow docs/diagrams/change-analyst-request-path.workflow.json docs/diagrams/change-analyst-request-path.html --quality showcase --repo-root . --json`,
-  both from the repository root. Renew the PNG from the new page and check both themes before committing.
+  both from the repository root. Check both themes of the new page, then renew the PNG (next point).
+- **PNG:** the README image is the page's own export "SVG · Light", rendered by Playwright's Chromium at 847 x 652 CSS
+  pixels with device scale 2 and cut to the band from y = 32 to y = 594 (1694 x 1124 pixels, light theme). It needs the
+  console's dependencies once: `(cd apps/tarifguard && npm ci && npx playwright install chromium)`. Then, from the
+  repository root:
+
+  ```bash
+  OUT=docs/diagrams/change-analyst-request-path.png node - <<'EOF'
+  const { chromium } = require('./apps/tarifguard/node_modules/playwright');
+  (async () => {
+    const browser = await chromium.launch();
+    const viewer = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+    await viewer.goto('file://' + process.cwd() + '/docs/diagrams/change-analyst-request-path.html');
+    await viewer.click('#btn-export');
+    const [download] = await Promise.all([viewer.waitForEvent('download'), viewer.click('#export-menu [data-format="svg-light"]')]);
+    const svg = require('path').join(require('os').tmpdir(), 'change-analyst-request-path-light.svg');
+    await download.saveAs(svg);
+    const page = await browser.newPage({ viewport: { width: 847, height: 652 }, deviceScaleFactor: 2 });
+    await page.goto('file://' + svg);
+    await page.screenshot({ path: process.env.OUT, clip: { x: 0, y: 32, width: 847, height: 562 } });
+    await browser.close();
+  })();
+  EOF
+  ```
+
+  Run on 2026-12-12 on macOS with Playwright 1.61.1 against the committed page, it wrote a file with the same SHA-256 as
+  the committed PNG. The temporary SVG needs its `.svg` name: saved without it, Chromium renders a different image. The
+  CLI's `export-svg` gives the same layout but paler node fills and label chips without a border, so it is not this route.
 
 ## LiteParse with OCRia-nano-1 (diagnostic only, opt-in)
 
