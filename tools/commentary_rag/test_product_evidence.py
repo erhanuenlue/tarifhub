@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import evidence_search
+import pytest
 import product_evidence as pe
 
 JUL = "2026-07-01"
@@ -268,7 +269,7 @@ def test_a_position_no_supplied_passage_names_gets_a_follow_up_search_that_adds_
         S25_1,
         S25_7,
     )  # returned and naming 1368.00, best first
-    final = pe.assemble([], [done], supplied)
+    final = pe.assemble([], [done], supplied, positions=[AUFTRAGSTAXE, SCREENING])
     assert final == [
         (S25_5, "followup"),
         (S25_1, "followup"),
@@ -851,3 +852,119 @@ def test_a_respectively_sentence_pairs_the_positions_with_the_steps_in_order():
     )
     assert _withheld_claims(swapped) == [("value", 0)]
     assert _withheld_claims(paired) == []
+
+
+# Issue #97: synthetic positions and passage ids only (no commentary text). Five selected
+# positions; the first three carry the brief's anchors, the last two only follow-up finds.
+def _synthetic(code: str, *pids: str) -> dict:
+    return {
+        "bag_code": code,
+        "designation": f"Synthetische Position {code}",
+        "commentary": [{"passage_id": pid, "match": "number"} for pid in pids],
+    }
+
+
+P1 = _synthetic("9001.00", "x/a1", "x/a2")
+P2 = _synthetic("9002.00", "x/b1", "x/b2")
+P3 = _synthetic("9003.00", "x/c1")
+P4 = _synthetic("9004.00")
+P5 = _synthetic("9005.00")
+SEEDED = ["x/a1", "x/b1", "x/c1", "x/a2", "x/b2"]  # as seed() gives them: one per round
+
+
+def _found(code: str, *added: str) -> pe.FollowUp:
+    return pe.FollowUp(code, code, "passages", added, added, {})
+
+
+def test_follow_up_finds_never_push_out_a_position_s_only_seeded_passage():
+    follow_ups = [
+        _found("9004.00", "x/d1", "x/d2", "x/d3"),
+        _found("9005.00", "x/e1", "x/e2", "x/e3"),
+    ]
+    chosen = pe.assemble(
+        SEEDED, follow_ups, ["x/r1", "x/r2"], positions=[P1, P2, P3, P4, P5]
+    )
+    assert chosen == [
+        ("x/a1", "brief"),  # 9001.00's best seeded passage
+        ("x/b1", "brief"),  # 9002.00's
+        ("x/c1", "brief"),  # 9003.00's only one
+        ("x/d1", "followup"),  # 9004.00's first find
+        ("x/e1", "followup"),  # 9005.00's
+    ]
+
+
+# When the follow-ups add no more than the free slots, the old rule and the fair one agree: the
+# brief's passages, then the follow-ups' finds, then the fresh ranking. Hand-read from that rule.
+FITTING = {
+    "one find for the last free slot": (
+        [AUFTRAGSTAXE, SCREENING, MICROARRAY],
+        [S25_5, S25_7, S24_1, S25_1],
+        [_found("6107.35", S41_1)],
+        [S26_1, S23_2],
+        [
+            (S25_5, "brief"),
+            (S25_7, "brief"),
+            (S24_1, "brief"),
+            (S25_1, "brief"),
+            (S41_1, "followup"),
+        ],
+    ),
+    "finds beside section 4.1, then the ranking": (
+        [MICROARRAY_CONTENT, AUFTRAGSTAXE, SCREENING],
+        [S41_1],
+        [_found("4700.00", S25_5, S24_1), _found("1368.00", S25_7)],
+        [S22_1, S26_1],
+        [
+            (S41_1, "brief"),
+            (S25_5, "followup"),
+            (S24_1, "followup"),
+            (S25_7, "followup"),
+            (S22_1, "initial"),
+        ],
+    ),
+    "no seed, the follow-up of D1": (
+        [AUFTRAGSTAXE, SCREENING],
+        [],
+        [_found("1368.00", S25_5, S25_1, S25_7)],
+        [S23_2, S24_1, S26_1, S41_1, S22_1],
+        [
+            (S25_5, "followup"),
+            (S25_1, "followup"),
+            (S25_7, "followup"),
+            (S23_2, "initial"),
+            (S24_1, "initial"),
+        ],
+    ),
+    "no follow-up": (
+        [AUFTRAGSTAXE, SCREENING, MICROARRAY_CONTENT],
+        [S25_5, S25_7, S41_1, S24_1],
+        [],
+        [S41_1, S26_1, S23_2],
+        [
+            (S25_5, "brief"),
+            (S25_7, "brief"),
+            (S41_1, "brief"),
+            (S24_1, "brief"),
+            (S26_1, "initial"),
+        ],
+    ),
+    "a find the seed already has counts once": (
+        [AUFTRAGSTAXE, SCREENING],
+        [S25_5, S24_1],
+        [_found("1368.00", S25_5, S25_7, S25_1)],
+        [S26_1, S41_1],
+        [
+            (S25_5, "brief"),
+            (S24_1, "brief"),
+            (S25_7, "followup"),
+            (S25_1, "followup"),
+            (S26_1, "initial"),
+        ],
+    ),
+}
+
+
+@pytest.mark.parametrize("case", FITTING.values(), ids=FITTING.keys())
+def test_follow_ups_that_fit_the_free_slots_leave_the_initial_passages_unchanged(case):
+    positions, seeded, follow_ups, ranking, expected = case
+    assert pe.assemble(seeded, follow_ups, ranking, positions=positions) == expected

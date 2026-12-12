@@ -599,6 +599,7 @@ NoticeKind = Literal[
     "no_documents",
     "edition_not_indexed",
     "edition_not_in_force",
+    "nothing_in_force",
     "edition_without_passages",
     "page_not_machine_readable",
 ]
@@ -1924,7 +1925,8 @@ class PassageIndex:
         ]
         if as_of is not None:
             try:
-                date.fromisoformat(as_of)
+                # compared as text with the ISO dates of the index: one spelling for every date
+                as_of = date.fromisoformat(as_of).isoformat()
             except ValueError:
                 problems.append(f"as_of {as_of!r} is not an ISO date")
         if problems:
@@ -2068,6 +2070,13 @@ class PassageIndex:
                             text=(f"Fassung {edition}: gilt am {as_of} nicht."),
                         )
                     )
+            if selected and not in_force and not editions:
+                notices.append(
+                    Notice(
+                        kind="nothing_in_force",
+                        text=f"Am {as_of} gilt keine Fassung im Index.",
+                    )
+                )
             selected = in_force
         for d in selected:
             if d["passages"] == 0:

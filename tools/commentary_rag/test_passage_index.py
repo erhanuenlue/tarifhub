@@ -917,3 +917,31 @@ def test_two_concurrent_ingests_of_one_new_document_publish_one_revision(
         "added",
         "duplicate",
     ]
+
+
+def test_an_as_of_date_no_document_covers_gives_a_notice_not_an_empty_list(
+    open_index, tmp_path
+):
+    # issue #97: without an edition filter the date alone leaves nothing in force
+    index = open_index()
+    index.ingest(
+        sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY)), exclusions=NONE
+    )
+    before = index.search("Tarif", as_of="2025-06-01", k=5)
+    assert before.hits == []
+    assert [(n.kind, n.text) for n in before.notices] == [
+        ("nothing_in_force", "Am 2025-06-01 gilt keine Fassung im Index.")
+    ]
+
+
+@pytest.mark.parametrize("spelling", ["20260101", "2026-W01-4"])
+def test_an_as_of_date_selects_the_same_documents_in_any_iso_spelling(
+    open_index, tmp_path, spelling
+):
+    # issue #97: 1 January 2026 (2026-W01-4 is the Thursday of ISO week 1) is in January's edition
+    index = open_index()
+    index.ingest(
+        sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY)), exclusions=NONE
+    )
+    found = index.search("Tarif", as_of=spelling, k=10)
+    assert {h.edition for h in found.hits} == {JAN}

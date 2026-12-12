@@ -501,6 +501,14 @@ def uncovered(
     ]
 
 
+def _anchored(position: Mapping) -> set[str]:
+    """The passages the brief anchors to the position, by commentary or by content."""
+    return {
+        a.get("passage_id")
+        for a in [*(position.get("commentary") or []), *(position.get("content") or [])]
+    }
+
+
 def _content_ids(position: Mapping) -> set[str]:
     """The passages the brief links to the position by the content of its text change."""
     return {a.get("passage_id") for a in position.get("content") or []}
@@ -562,20 +570,43 @@ def follow_up(  # noqa: PLR0913 - the search tool takes its bounds by keyword
     return done
 
 
-def assemble(
+def assemble(  # noqa: PLR0913 - the selected positions and their quotes by keyword
     seeded: Sequence[str],
     follow_ups: Sequence[FollowUp],
     ranking: Sequence[str],
     limit: int = MAX_INITIAL,
+    *,
+    positions: Sequence[Mapping],
+    first: Sequence[Sequence[str]] | None = None,
 ) -> list[tuple[str, str]]:
-    """The initial passages with how each came: the follow-ups' finds before the seed's tail,
-    then the fresh ranking, ``limit`` in all."""
-    adds: list[str] = []
+    """The initial passages with how each came, ``limit`` in all, filled one position at a time
+    as ``seed`` fills them: in the order selected, each position not yet covered first gets one
+    passage (its best seeded one, else its first follow-up find), then the remaining follow-up
+    finds, then the seed's tail, then the fresh ranking. So follow-up finds never push out a
+    position's only verified passage.
+
+    A seeded passage belongs to a position when ``seed`` took it from that position's ``first``
+    passages or the brief's anchors. Listed by origin: the brief's passages in seed order, the
+    follow-ups' finds, then the ranking's."""
+    found: dict[str, list[str]] = {}
     for done in follow_ups:
-        adds += [pid for pid in done.added if pid not in adds and pid not in seeded]
-    adds = adds[:limit]
-    chosen = [(pid, "brief") for pid in seeded[: max(0, limit - len(adds))]]
-    chosen += [(pid, "followup") for pid in adds]
+        found.setdefault(done.position, []).extend(
+            pid for pid in done.added if pid not in seeded
+        )
+    adds = list(dict.fromkeys(pid for finds in found.values() for pid in finds))
+    taken: set[str] = set()
+    for n, position in enumerate(positions):
+        own = {*(first[n] if first else ()), *_anchored(position)}
+        queue = [pid for pid in seeded if pid in own] or found.get(
+            position["bag_code"], []
+        )
+        if queue and len(taken) < limit and not taken & set(queue):
+            taken.add(queue[0])
+    for pid in [*adds, *seeded]:
+        if len(taken) < limit:
+            taken.add(pid)
+    chosen = [(pid, "brief") for pid in seeded if pid in taken]
+    chosen += [(pid, "followup") for pid in adds if pid in taken]
     for pid in ranking:
         if len(chosen) >= limit:
             break

@@ -1631,7 +1631,12 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             if body.evidence == "brief"
             else []
         )
-        base = [pid for pid, _ in product_evidence.assemble(seeded, [], ranked)]
+        base = [
+            pid
+            for pid, _ in product_evidence.assemble(
+                seeded, [], ranked, positions=positions, first=first
+            )
+        ]
         with (
             trace.span(
                 "analyst.follow_up", "CHAIN", **{"tarifhub.run_id": run_id}
@@ -1649,7 +1654,9 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             trace.annotate(
                 followed, **{"output.value": [f.position for f in follow_ups]}
             )
-        initial = product_evidence.assemble(seeded, follow_ups, ranked)
+        initial = product_evidence.assemble(
+            seeded, follow_ups, ranked, positions=positions, first=first
+        )
         facts = product_evidence.facts(positions, excerpts, follow_ups)
         task = evidence_agent.AgentTask(
             case_id=run_id,
