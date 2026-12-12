@@ -13,117 +13,43 @@ records, read-only, for the brief and its provenance; the passage index (`passag
 the Change Analyst's store (`analyst_store.py`) keep their own schemas and touch no tariff table. Generated text never computes, updates or replaces a
 tariff record or billing result, though it may quote tariff numbers the BAG passages state.
 
-**Status after the run (2026-11-15, 00:33 CET):** retrieval is measured (below); its
-pre-generation rerun reproduced the saved run exactly. The first generation run
-(`2026-11-15-generation`, 2026-11-15 00:21 to 00:33 CET) produced eight schema-valid answers on
-first attempts for a calculated $1.93; every citation lies in its own context, D1 abstained on its
-retrieval miss and U1/U2 abstained as expected
-(`docs/evidence/2026-11-15-commentary-generation.md`). These were deterministic checks on
-AI-drafted dev cases; semantic support, the rubric and the cases then awaited Erhan's review.
+## How to run it
 
-**Human review (completed 2026-11-15):** Erhan Ünlü reviewed the eight stored answers against the
-passages and metadata the generator received, the rubric and both commentaries (one reviewer, not
-blinded). He judged all 48 structured claims supported by what they cite, but 27 of them fully
-relevant to their question (14 partly, 7 not); 14 of the 19 required rubric claims are covered and
-the 5 missing ones are all D1's, so D1 stays an end-to-end failure although its abstention was
-justified (overall partly appropriate); U1 and U2 abstained appropriately. Aggregates, method and limitations:
-`results/2026-11-15-human-review-summary.json`; detailed ratings stay local. This describes one run
-on eight dev cases with no held-out test, not an accuracy figure.
+Every command runs from the repository root. In the order a newcomer needs them:
 
-**Seeking missing evidence (UC2), offline increments (2026-11-15, 16 and 18):**
-`evidence_search.py` is the commentary search of the evidence-seeking agent (ADR-026, proposed),
-one read-only search whose bounds are code; `evidence_agent.py` is the agent's loop for one
-question, with per-call spending protection; `run_question.py` is the one-question runner that
-ranks a question afresh and hands it to the loop once. All three are tested offline, against a
-mocked provider with temporary ledgers, and the deadline is cooperative, not a hard limit. Its
-books: USD 100 is one aggregate limit for Phase 2 and Phase 3 together;
-[`results/generation-ledger.jsonl`](results/generation-ledger.jsonl) stays byte-identical and
-counts with all it committed (USD 1.930804, SHA-256
-`e0d031ac4b648f5cd1e086c85ae55c3778254b1b70afcc5a9be461a8a4cf5caa`), and all later spending goes
-to one active ledger beside it, [`results/phase3-ledger.jsonl`](results/phase3-ledger.jsonl). The
-hash is pinned in the agent's code, not chosen by a caller. The comparison with fixed top-5 and
-top-10 contexts is built and tested offline since 2026-11-21 and ran live once that day (below):
-all three conditions use the agent's accounting path, and the Phase 2 runner must not be used
-during Phase 3 to bypass it.
+1. **Tests**, offline (no model, no key, no network): the first command under
+   [Commands](#commands-from-the-repository-root), which also recomputes and compares the recorded retrieval runs.
+2. **One question** under `fixed10` or the agent: `run_question.py prepare` offline, `run` only when a live run is
+   authorised. See [One question with the evidence-seeking agent](#one-question-with-the-evidence-seeking-agent).
+3. **Change brief** (UC1) for chosen positions and two editions, offline: see
+   [Change brief](#change-brief-uc1-one-brief-for-selected-positions-and-two-editions).
+4. **Change Analyst API** with the console page, natively or as the standalone installation: the native start is in
+   [`docs/agents/change-analyst.md`, section Start](../../docs/agents/change-analyst.md#start); routes, settings and the
+   standalone command are under [Change Analyst API](#change-analyst-api-adr-030-the-brief-in-the-browser).
+5. **Edition import** from the January to the July 2026 edition, one click on the page: see
+   [Edition import](#edition-import-adr-035-one-click-from-january-to-the-whole-july-edition).
 
-**First live run (2026-11-20, dev case D1, code of `main` at `df5d20d`):** one authorised
-invocation of `run_question.py run` (evidence:
-[`docs/evidence/2026-11-20-phase3-d1-agent-run.md`](../../docs/evidence/2026-11-20-phase3-d1-agent-run.md),
-public record [`results/2026-11-20-question-D1.json`](results/2026-11-20-question-D1.json)). Two
-calls, both priced from their usage within their reservations (USD 0.560552 calculated, nothing
-left reserved, USD 2.491356 committed in all), one search, ten passages supplied, so the passage
-cap left no second search; a structurally accepted `partial` answer that cites one of D1's two
-previously missing passages (`2026-07-01/p6/s2.5/5`; `2026-07-01/p7/s2.5/1` was not retrieved,
-its rank for the agent's query unknown). The live provider contract is verified only for what
-that run exercised; no error, timeout or deadline path has run live. One development
-observation, not an evaluation. No earlier record changed.
+The pilot's research runs come after these: [Generation](#generation) (Phase 2),
+[Comparing the three conditions](#comparing-the-three-conditions-phase-3) (Phase 3),
+[Phase 4](#phase-4-the-coverage-decision-condition-d-frozen-then-run-live-once) and
+[Tracing one synthetic run in a local Phoenix](#tracing-one-synthetic-run-in-a-local-phoenix). Their live steps are paid
+and run only on Erhan's explicit authorisation.
 
-**Human review of the D1 run (confirmed 2026-11-21):** Erhan Ünlü rated the stored answer in a
-local worksheet (one reviewer, not blinded). Claims: support 16 yes, 1 partly, 0 no; relevance 9
-fully, 4 partly, 4 not. Rubric: 3 of 5 items covered, 1 partly, 1 not. Reported gaps: 5 accurate,
-1 partly; 3 fully relevant, 1 partly, 2 not. `partial` judged appropriate; the agent's overall
-behaviour partly appropriate. The answer covered both tariff changes and how they offset each
-other, the effective date only partly, and missed the evaluation through 30 June 2028 and the
-recalculation under transAL-2, whose passage the agent never received. Scoped to this one dev
-case; details on the evidence page, ratings and notes local.
+## Evidence
 
-**Phase 3 comparison, offline increment (2026-11-21):** `run_comparison.py` runs each question
-under three conditions through the agent's one accounting path: A (`fixed5`), the Phase 2 request
-with the hybrid top 5; B (`fixed10`), the same request with the top 10; C (`agent`), the
-evidence-seeking agent from the top 5. Each cell (case and condition) is its own identity in the
-books, and one case ID names one question over one edition selection. Built and tested offline
-(mocked provider, temporary ledgers), then run live once on 2026-11-21 (next paragraph). Its
-evaluation set is six cases, E1 to E6, AI-drafted,
-decided by Erhan and frozen on 2026-11-21 before any retrieval or generation on them (hashes in
-[`results/2026-11-21-phase3-E-freeze.json`](results/2026-11-21-phase3-E-freeze.json); questions,
-gold evidence and rubric kept local). Its offline plan for these cases is
-[`results/2026-11-21-comparison-plan.json`](results/2026-11-21-comparison-plan.json): 18 cells,
-a worst case of USD 44.352 against USD 97.508644 of headroom (a bound) and about USD 6.29 estimated
-(from development cases, not a bound). Details under "Comparing the three conditions" below.
-
-**Phase 3 comparison, live run and blinded review (run 2026-11-21, ratings confirmed
-2026-11-22):** one authorised invocation of `run_comparison.py run` on E1 to E6 with the code of
-`main` at `861994b` (evidence:
-[`docs/evidence/2026-11-21-phase3-E-comparison.md`](../../docs/evidence/2026-11-21-phase3-E-comparison.md),
-public record [`results/2026-11-21-phase3-E-comparison.json`](results/2026-11-21-phase3-E-comparison.json),
-review summary [`results/2026-11-22-phase3-E-review-summary.json`](results/2026-11-22-phase3-E-review-summary.json)).
-18 of 18 cells answered; 24 calls, each reserved and settled from usage within its reservation,
-USD 4.569196 calculated, USD 7.060552 committed in all, nothing outstanding. Erhan rated the 18
-answers blinded (neutral IDs, conditions withheld); his ratings were fixed by hash
-([`results/2026-11-22-phase3-E-review-lock.json`](results/2026-11-22-phase3-E-review-lock.json))
-before the key was opened. Primary set E2 to E6 (E1 apart, D1 overlap): overall verdict `yes` on
-3 of 5 cases for A, 4 of 5 for B and 5 of 5 for C; required claims covered 8, 10 (plus 1 partly)
-and 11 of 11; gold evidence items in context 7, 11 and 13 of 13. C changed the verdict against B
-on one case, E2, through the one passage its search added from outside the fixed top 10 that
-carries required evidence; B and C reached the same overall verdict and required-claim coverage on
-E3 to E6, and on E4 to E6 A already sufficed. Calculated cost on E2 to E6: A 1.288300, B 1.261744,
-C 1.237324 USD; C made one more call per case and sent 2.1 times B's input; output tokens dominate
-every cell's cost, and one run per cell establishes no repeatable cost difference.
-On E1, C alone covered both required claims. One run per cell, six cases, one reviewer: an
-observation on this set, not an accuracy figure.
-
-**Phase 4, live repetition 1 and blinded review (run and ratings 2026-11-29):** one authorised
-invocation of `run_comparison.py run --design phase4` on the 19 frozen cases with the code of
-`main` at `09821ec`, 600 s per cell (public record
-[`results/2026-11-29-phase4-r1-comparison.json`](results/2026-11-29-phase4-r1-comparison.json),
-books [`results/phase4-ledger.jsonl`](results/phase4-ledger.jsonl)). 19 of 19 cases and 57 of 57
-cells answered; 76 calls (B 19, C 30, D 27), each settled from usage within its reservation;
-USD 11.77676 calculated of the USD 40 limit, nothing outstanding. Codex pre-rated the blinded
-packet (neutral IDs, verbatim answers, the frozen parts and the cited passages; no key, no results
-by condition), Erhan checked and confirmed every line, and the ratings were fixed by SHA-256 before
-the key was opened. B, C and D each solved 18 of 19 cases; T3 is the only
-assessable decision threshold that distinguished C from D. T1, T2, T3 and T5 are met, T4 and R1
-are not assessable in this run, R2 is met: the primary outcome is not established, reported as
-exploratory, and the frozen reference outcome keeps the fixed top 10 as the default for a
-single-call answer. That is the study's recommendation; the one-question runner
-(`run_question.py`, below) now follows it as its default condition, `fixed10`, while the Phase 2
-pipeline (`run_generation.py`, Generation above) still sends the top 5, as ADR-025 specifies.
-Erhan closed
-Phase 4 for this case set on
-2026-11-29: ADR-027 stays proposed, and no further runs or budget go to D. Aggregates only; the
-rating tallies, the search-measure counts and the case-level results stay local. Details under
-"Phase 4" below and in
-[arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation).
+- [Run narratives of the pilot](../../docs/evidence/2026-12-12-commentary-pilot-run-narratives.md): the dated status paragraphs that
+  opened this README until 2026-12-12 (the first generation run and its human review, the D1 run, the Phase 3
+  comparison and its blinded review, Phase 4 repetition 1), the Phase 3 plan, evaluation set and live run, and the
+  Phase 4 dry run, rehearsals and live repetition 1, moved there verbatim.
+- One page per run or decision in [`docs/evidence/`](../../docs/evidence/), among them the
+  [first generation run](../../docs/evidence/2026-11-15-commentary-generation.md), the
+  [D1 run](../../docs/evidence/2026-11-20-phase3-d1-agent-run.md), the
+  [Phase 3 comparison](../../docs/evidence/2026-11-21-phase3-E-comparison.md) and the
+  [change brief](../../docs/evidence/2026-11-30-change-brief.md).
+- The Z3 LoRA experiment (change extractor, base against LoRA):
+  [`docs/evidence/2026-12-03-z3-change-extractor.md`](../../docs/evidence/2026-12-03-z3-change-extractor.md).
+- The recorded evaluation in aggregate:
+  [arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation).
 
 ## Files
 
@@ -488,71 +414,6 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 python3 tools/commentary_rag/sign_test_power.py --out tools/commentary_rag/results/<new power report>.json
 ```
 
-## Generation
-
-The generation tests use the offline command above: the provider is a mocked HTTP transport,
-and the live key is removed from the test environment.
-
-The pilot, from the repository root. `prepare` needs the cached e5 model and no network; `plan`
-and `run` read `ANTHROPIC_API_KEY` from the root `.env` through uv (presence is checked, the value
-is never printed or stored). A key that is not scoped to a workspace also needs
-`ANTHROPIC_WORKSPACE_ID` in `.env`; it is sent as the `anthropic-workspace-id` header and its value
-is not recorded. uv's `--env-file` does not override a variable already set in the shell, so
-`env ANTHROPIC_WORKSPACE_ID=` keeps the header off while the key still comes from `.env` (the
-2026-11-15 run used this).
-
-```bash
-HF_HUB_OFFLINE=1 uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
-  python tools/commentary_rag/run_generation.py prepare --tag <date>
-uv run --project services/ingestion --frozen --offline --extra ai --extra dev --env-file .env \
-  python tools/commentary_rag/run_generation.py plan --tag <date>
-uv run --project services/ingestion --frozen --offline --extra ai --extra dev --env-file .env \
-  python tools/commentary_rag/run_generation.py run --tag <date>
-uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
-  python tools/commentary_rag/run_generation.py report --tag <date> [--sheet-only]
-(cd services/ingestion && uv sync --frozen --offline --extra dev)
-```
-
-`report` refuses for the 2026-11-15 run, since its record and review sheet exist: re-rendering
-`local/2026-11-15-review-sheet.md` would empty the ratings the completed review was checked
-against (by hash). Erhan's ratings live in `local/2026-11-15-human-review.json`. Every other step
-refuses in the same way when its output exists.
-
-Fixed settings: `claude-opus-5-5`, effort `max` (the repository's quality-before-cost rule; the
-API default for this model is `medium`), adaptive thinking, `max_tokens` 32,000 (thinking and
-answer together), non-streaming with a 1,200 s timeout, client retries off, at most 10 attempts
-in the ledger, a failed case retried only after every case had one attempt, valid answers never
-repeated, any other 4xx or a different returned model stops the run, USD 100 cumulative budget.
-Before sending, each request's input is counted with the token-counting endpoint and its ceiling
-(counted input + 10 % margin at $4/MTok, plus 32,000 output tokens at $20/MTok) is reserved in
-the ledger; a timeout or connection error is charged at its reservation. Costs are calculated
-from reported usage and `pricing.json`, not taken from an invoice.
-
-What the offline tests cover: each request carries only its own case's question and passages and
-none of the scoring fields, sends no tools, fallbacks or sampling parameters, and is counted
-before it is sent; schema violations, cut-off answers and out-of-context citations are kept as
-reported, never repaired; one HTTP call per attempt; retries within the cap; blockers stop the
-run; a request whose ceiling would pass the budget is never sent; a rerun never repeats a valid
-answer; a second run on the same ledger is refused while one is sending; a valid answer is
-settled only after its response is saved; provider errors are redacted of key and workspace
-identifiers; the answer checks' denominators; every step refuses to overwrite an earlier output,
-`run` refuses contexts that differ from the saved record in any field the request carries, and
-`report` refuses a saved response whose hash differs from its ledger entry and reports the
-attempts whose requests its run saved; a `run` refused by another run's lock publishes nothing;
-`--prepared` defaults to the step's own tag. What they miss: real model behaviour, real token counts,
-real prices and whether a cited passage supports a claim.
-
-**Code after the recorded run.** The 2026-11-15 run record names the tool files it ran with by
-SHA-256 (`run.environment.tool_files_sha256`, uncommitted on top of `88cd681`). Changed since, on
-2026-11-15: the steps and `run_eval.py --out` refuse to overwrite an existing output; the tests
-no longer skip for a missing dependency; and, after an independent review, `run` checks every
-field of the contexts against the saved record, a run holds a lock on the ledger, a valid answer
-is settled only after its response is saved, `report` verifies response hashes and covers only
-its own run's attempts (those whose requests it saved), a run refused by another run's lock
-publishes nothing, `--prepared` defaults to the step's own tag, provider error text is redacted,
-and evidence of unattempted cases is no longer counted under failed generations. None of this changes a request, a recorded value or a
-metric of the recorded run, which did not exercise this code (its contexts pass the new checks).
-
 ## One question with the evidence-seeking agent
 
 `run_question.py` runs exactly one question under one condition of `evidence_agent.CONDITIONS`,
@@ -798,12 +659,12 @@ contract, each from the very bytes it checked (since Round 7: read once and hash
 opened again by its path). The brief calls no model; a fresh answer of the bounded agent (below) does. It writes a run
 record per brief or answer, the rendered pages and the product books, nothing else.
 
+Start it natively as [`docs/agents/change-analyst.md`](../../docs/agents/change-analyst.md#start) describes in its
+section "Start": both databases (`TARIFHUB_DB_URL` and `TARIFHUB_ANALYST_STORE_URL`), the provisioning step, then the
+API on port 8090. The start lines this section held until 2026-12-12 predate that start (#166) and are kept as history in the
+[run narratives](../../docs/evidence/2026-12-12-commentary-pilot-run-narratives.md#change-analyst-api-adr-030-the-brief-in-the-browser).
+
 ```bash
-# Native, from the repository root, with the database of the change brief (see above):
-TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-al.db" HF_HUB_OFFLINE=1 \
-  UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --extra trace \
-  uvicorn analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090
 # The console, pointed at it (any SERVING_BASE_URL; only the Change Analyst page uses this API):
 cd apps/tarifguard && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev
 # open http://127.0.0.1:3000/change-analyst
@@ -940,13 +801,78 @@ takes `"comparison": "<key>"`: the agent reads that comparison's briefs and sear
 revision the comparison was built on. Run twice on unchanged files, the job writes nothing: its report
 compares the rows of every table before and after.
 
+## Generation
+
+The generation tests use the offline command above: the provider is a mocked HTTP transport,
+and the live key is removed from the test environment.
+
+The pilot, from the repository root. `prepare` needs the cached e5 model and no network; `plan`
+and `run` read `ANTHROPIC_API_KEY` from the root `.env` through uv (presence is checked, the value
+is never printed or stored). A key that is not scoped to a workspace also needs
+`ANTHROPIC_WORKSPACE_ID` in `.env`; it is sent as the `anthropic-workspace-id` header and its value
+is not recorded. uv's `--env-file` does not override a variable already set in the shell, so
+`env ANTHROPIC_WORKSPACE_ID=` keeps the header off while the key still comes from `.env` (the
+2026-11-15 run used this).
+
+```bash
+HF_HUB_OFFLINE=1 uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
+  python tools/commentary_rag/run_generation.py prepare --tag <date>
+uv run --project services/ingestion --frozen --offline --extra ai --extra dev --env-file .env \
+  python tools/commentary_rag/run_generation.py plan --tag <date>
+uv run --project services/ingestion --frozen --offline --extra ai --extra dev --env-file .env \
+  python tools/commentary_rag/run_generation.py run --tag <date>
+uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
+  python tools/commentary_rag/run_generation.py report --tag <date> [--sheet-only]
+(cd services/ingestion && uv sync --frozen --offline --extra dev)
+```
+
+`report` refuses for the 2026-11-15 run, since its record and review sheet exist: re-rendering
+`local/2026-11-15-review-sheet.md` would empty the ratings the completed review was checked
+against (by hash). Erhan's ratings live in `local/2026-11-15-human-review.json`. Every other step
+refuses in the same way when its output exists.
+
+Fixed settings: `claude-opus-5-5`, effort `max` (the repository's quality-before-cost rule; the
+API default for this model is `medium`), adaptive thinking, `max_tokens` 32,000 (thinking and
+answer together), non-streaming with a 1,200 s timeout, client retries off, at most 10 attempts
+in the ledger, a failed case retried only after every case had one attempt, valid answers never
+repeated, any other 4xx or a different returned model stops the run, USD 100 cumulative budget.
+Before sending, each request's input is counted with the token-counting endpoint and its ceiling
+(counted input + 10 % margin at $4/MTok, plus 32,000 output tokens at $20/MTok) is reserved in
+the ledger; a timeout or connection error is charged at its reservation. Costs are calculated
+from reported usage and `pricing.json`, not taken from an invoice.
+
+What the offline tests cover: each request carries only its own case's question and passages and
+none of the scoring fields, sends no tools, fallbacks or sampling parameters, and is counted
+before it is sent; schema violations, cut-off answers and out-of-context citations are kept as
+reported, never repaired; one HTTP call per attempt; retries within the cap; blockers stop the
+run; a request whose ceiling would pass the budget is never sent; a rerun never repeats a valid
+answer; a second run on the same ledger is refused while one is sending; a valid answer is
+settled only after its response is saved; provider errors are redacted of key and workspace
+identifiers; the answer checks' denominators; every step refuses to overwrite an earlier output,
+`run` refuses contexts that differ from the saved record in any field the request carries, and
+`report` refuses a saved response whose hash differs from its ledger entry and reports the
+attempts whose requests its run saved; a `run` refused by another run's lock publishes nothing;
+`--prepared` defaults to the step's own tag. What they miss: real model behaviour, real token counts,
+real prices and whether a cited passage supports a claim.
+
+**Code after the recorded run.** The 2026-11-15 run record names the tool files it ran with by
+SHA-256 (`run.environment.tool_files_sha256`, uncommitted on top of `88cd681`). Changed since, on
+2026-11-15: the steps and `run_eval.py --out` refuse to overwrite an existing output; the tests
+no longer skip for a missing dependency; and, after an independent review, `run` checks every
+field of the contexts against the saved record, a run holds a lock on the ledger, a valid answer
+is settled only after its response is saved, `report` verifies response hashes and covers only
+its own run's attempts (those whose requests it saved), a run refused by another run's lock
+publishes nothing, `--prepared` defaults to the step's own tag, provider error text is redacted,
+and evidence of unattempted cases is no longer counted under failed generations. None of this changes a request, a recorded value or a
+metric of the recorded run, which did not exercise this code (its contexts pass the new checks).
+
 ## Comparing the three conditions (Phase 3)
 
 `run_comparison.py` runs a set of questions under three conditions, each cell (one case under one
 condition) through `evidence_agent.run_case` and therefore through the same books, ceiling,
 admission, reservations, settlements, persistence, lock and answer checks. Built and tested
 offline on 2026-11-21 and **run live once**, the same day, on E1 to E6 ("Live run and blinded
-review" below); every further live run needs its own explicit authorisation.
+review" in the [run narratives](../../docs/evidence/2026-12-12-commentary-pilot-run-narratives.md#comparing-the-three-conditions-phase-3)); every further live run needs its own explicit authorisation.
 
 | | A `fixed5` | B `fixed10` | C `agent` |
 |---|---|---|---|
@@ -1029,63 +955,8 @@ runner's table; the matrix exits with the first of 7, 5, 6, 3, 4, 0 that any cel
 cell already in the books is skipped and sets the code only when no cell ran. The outputs of every
 cell that ended are written even when an unexpected error stops the matrix (exit 1).
 
-**Proposed plan (2026-11-21, offline):**
-[`results/2026-11-21-comparison-plan.json`](results/2026-11-21-comparison-plan.json), made by `plan`
-against the recorded books for the six cases E1 to E6 from their IDs and editions, before they were
-frozen (their editions did not change; see the evaluation set below). Neither their questions nor
-their gold evidence or rubric are committed, and no retrieval or generation has been run on them. 18 cells in the order E1 A, B, C, then E2
-and so on; none is in the books, so every case pairs as `new`. The plan was made from the code of
-this branch (its `planned.git_head`) and states the assumptions of its bounds: the 80,000-token
-input cap, the 10 % margin at the dearest input rate (8 USD per million), the 32,000-token output
-allowance at 20 USD per million, the 1.1 US multiplier and the prices of `pricing.json`.
-
-| Figure | USD | Kind |
-|---|---|---|
-| Committed when planned (Phase 2 1.930804 + D1 0.560552) | 2.491356 | recorded |
-| Headroom under the limit of 100 | 97.508644 | recorded |
-| One call at the 80,000-token input cap | 1.4784 | bound |
-| One case (A + B + C admissions) | 7.392 | bound |
-| The matrix's worst case (6 cases) | 44.352 | bound: the admission check, not an expected cost |
-| Headroom after the worst case | 53.156644 | bound |
-| Estimate per cell: A, B, C | 0.24135, 0.24647, 0.560552 | ESTIMATE |
-| Estimate for the matrix | about 6.29 | ESTIMATE |
-
-The estimates are calculated costs of earlier usage settlements, not bounds or invoices: A from
-Phase 2's eight fixed top-5 requests, C from the one D1 agent run, and B, never observed, as A plus
-five passages' input (1,280 tokens at 4 USD per million). They come from development cases and say
-nothing firm about E1 to E6.
-
-**Evaluation set (frozen 2026-11-21):** six cases, AI-drafted by Claude from the text of the two
-commentaries without any retrieval or generation on them, decided by Erhan on 2026-11-21 (questions,
-required and optional elements, expected statuses and reporting rules; he also ruled on the one
-source conflict the verifier raised), checked by a fresh verifier agent that did not draft them,
-and frozen the same day, before this comparison. They are not called held-out or blind: the
-drafter knew D1's retrieval ranks, and E1 reuses D1's evidence passage. Three local files, never
-committed: the runner input (each case's ID, question and editions, the only file `run` reads), the
-private gold evidence and the private rubric. The
-[freeze record](results/2026-11-21-phase3-E-freeze.json) holds their SHA-256 and each question's
-SHA-256 as every reservation of its cells records it, so the books of a later run can be matched
-to the frozen set. Scoring rules: required claims are scored and optional material never is; the
-required-evidence denominator holds the supports of the required claims only, so Evidence Recall is
-N/A for a case without them; check terms are aids, never a verdict; section anchors are
-checked by a person, since coverage matches edition, page and quote. Reporting: E1 apart from E2 to
-E6 (D1 overlap); for E4 and E5, single-edition January questions, B receives 10 of the January
-commentary's 11 passages; E2's edition filter keeps January out of every condition, so E2 does not
-test edition selection.
-
-**Live run and blinded review (2026-11-21, ratings confirmed 2026-11-22):** the run matched the
-plan's order and bounds; the estimate (about 6.29) was above the calculated USD 4.569196. Every C
-cell searched once, after its first call, and that search filled the ten-passage budget, so no C
-cell made a third call. The review packet showed each answer under a neutral ID with the frozen
-rubric and the text of the passages it cites; how it was produced, counts, costs and timings
-were withheld. Erhan's marks were transferred into a structured ratings file that reproduces his
-completed packet line for line, the hashes were committed before the key was opened, and a local
-script repeated every check (18 IDs once each, one answer per condition per case, under every ID
-the status, claims with citations and named gaps of the cell the key names, each saved answer
-hashing to the public record) before joining ratings and key. Results by case and condition, the
-searches followed from passage to cited claim to covered rubric item, the cost reconciliation,
-the limits and the recommendation are on the
-[evidence page](../../docs/evidence/2026-11-21-phase3-E-comparison.md).
+The offline plan for E1 to E6 (2026-11-21), the evaluation set frozen that day and the live run with its blinded
+review are recorded in the [run narratives](../../docs/evidence/2026-12-12-commentary-pilot-run-narratives.md#comparing-the-three-conditions-phase-3).
 
 What the offline tests show (`test_evidence_agent.py`, `test_run_comparison.py`, mocked provider,
 temporary books): A and B receive exactly the top 5 and top 10 of one ranking in rank order (rank 11
@@ -1250,44 +1121,10 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
   --out <new file under tools/commentary_rag/local/> --label <text>
 ```
 
-**Dry run (2026-11-25, simulated):** the ordinary entry point with a scripted provider (no key, no
-provider call), the real corpus and cached e5 model, the frozen runner input and a scratch copy of
-the books: the 19-case matrix was refused before the model loaded; three batches of 8, 8 and 3
-cases in the frozen order were admitted and ran 57 cells (88 simulated calls, each settled from its
-simulated usage in the scratch books); the real books and `results/` stayed byte-identical; the
-public records held no passage ID, and the scorer, merging the three batches, found all 19 cases
-complete and no trace anomaly. Simulated
-answers and costs measure nothing about the model; the scored measures depend on the private gold
-and stay local.
-
-**Rehearsal (2026-11-26, simulated) of Phase 4's books:** the same entry point and inputs with
-disposable books: one repetition in one invocation (57 cells, 77 simulated calls, each sent and
-booked once; the scorer found all 19 cases complete), a concurrent invocation refused by the lock
-with nothing counted, sent, booked or written, an interruption while a call was on the wire resumed
-under a new tag without sending any call again (the interrupted call kept open, its case
-incomplete), a stop before the first case that no longer fit under expensive scripted usage, an
-exact fit admitted and one micro-dollar short refused before the model loaded; the repository's
-`results/` stayed byte-identical with no Phase 4 ledger
-([evidence](../../docs/evidence/2026-11-26-phase4-repetition-books-offline.md)).
-
-**Rehearsal (2026-11-27, simulated) of the approved fixes:** the same entry point, inputs and
-disposable books on the fixed code: the scenarios above with the same results; an interruption while
-a C call 2 was on the wire kept that cell as run with its open call unconfirmed, and the restart
-completed the repetition without sending any call again; while a Phase 4 run loaded the model, a
-Phase 3 and a second Phase 4 invocation under its tag were refused before loading anything, and
-while a Phase 3 invocation loaded, a Phase 4 invocation under its tag was refused (the Phase 3
-invocation, interrupted before its first cell, gave its claim back); a replay failure in C of one
-case and in D of another each stopped the run with the cell recorded as run, its search kept, and
-two restarts completed the repetition with no call sent twice ([evidence](../../docs/evidence/2026-11-26-phase4-repetition-books-offline.md#8-the-fixes-of-2026-11-27)).
-
-**Live repetition 1 (2026-11-29), on Erhan's authorisation (cap USD 40):** before it ran, the code
-was `main` at `09821ec` with a clean tree, every file and source-document hash of the freeze record
-held (among them the runner input, the private cases, both rubrics, the condition contract and both
-commentary PDFs; its code hashes describe the code at the freeze, `8aacf99`, not the run's
-`09821ec`), the Phase 2 and 3 books matched the freeze, no
-Phase 4 ledger or run folder existed, and the offline `plan` showed 57 cells and USD 40 of
-headroom. From the repository root, with the key from the root `.env` through uv and the workspace
-header off as in the earlier live runs (the machine was kept awake with `caffeinate`):
+The dry run (2026-11-25), the rehearsals of Phase 4's books (2026-11-26 and 2026-11-27) and live repetition 1
+(2026-11-29) are recorded in the
+[run narratives](../../docs/evidence/2026-12-12-commentary-pilot-run-narratives.md#phase-4-the-coverage-decision-condition-d-frozen-then-run-live-once).
+Repetition 1 ran this command; no further Phase 4 run is authorised:
 
 ```bash
 HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
@@ -1297,18 +1134,6 @@ HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-ven
   --cases tools/commentary_rag/local/2026-11-25-phase4-freeze/runner/cases.json \
   --time-budget-s 600 --tag 2026-11-29-phase4-r1
 ```
-
-One invocation ran all 57 cells in the frozen order, exit 0, in 65 min 18 s (the comparison
-runner's recorded interval, `started_at` 12:25:46 to `finished_at` 13:31:04 UTC in the public record): every case admitted in
-turn, 76 calls each counted, reserved, sent and settled from usage within its reservation, every
-one returned by `claude-opus-5-5`; USD 11.77676 committed, nothing retained, released or open; no
-cell aborted; every C and D cell made at most two calls and one search, and all 27 of D's coverage
-checks passed. The scorer found the repetition complete with no trace anomaly. Both outputs are
-committed (`676c7d3`), so the ledger in Git is the source to restore a lost working copy from. The
-blinded review and its outcome are summarised at the top of this README and in
-[arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation);
-the review packet, the blinding key, the ratings and the case-level scoring stay local. No further
-Phase 4 run is authorised.
 
 ## Tracing one synthetic run in a local Phoenix
 
@@ -1387,15 +1212,18 @@ the pilot tests never import the file. The UI is http://127.0.0.1:6016 (project
   embedder's private prefix helper (`_e5_input`) and its model handle (`_model`, for the
   tokenizer). A change there breaks these tests or the run, never the services.
 
-## Goals Z1 to Z5: building blocks of 2026-12-02 (proposed, not wired into the product)
+## Goals Z1 to Z5: building blocks of 2026-12-02
 
 Built by workers in isolated worktrees on Erhan's delegation of 2026-12-02 and integrated by the
 lead; each has its offline tests in this suite.
+Two of them are used by the product today (`split/` and `passage_index.py`); the others are not wired into it.
 
 - `split/`: the frozen split by family and year (`python3 split/freeze_split.py verify`); read its
-  README before any training or test run.
+  README before any training or test run. `holdout.py` reads it for the frozen holdout of the Change Analyst's
+  provisioning, edition import and API.
 - `passage_index.py`, `run_index_eval.py`: the Z1 passage index (ADR-031) and its measurement;
-  PostgreSQL legs run only with `TARIFHUB_PG_TEST_URL` on a disposable server.
+  PostgreSQL legs run only with `TARIFHUB_PG_TEST_URL` on a disposable server. The product uses the index
+  through `product_index.py`, `edition_import.py` and `analyst_store.py`.
 - `ocr_compare/`: the Z1 parser comparison (ADR-032), with its own README and scratch environments.
 - `change_extractor.py`, `extractor_*.py`, `templates/`: the Z3 change extractor (ADR-033, ADR-034);
   training and export need scratch environments (MLX, llama.cpp), listed in the evidence page.
