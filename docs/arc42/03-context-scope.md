@@ -22,12 +22,17 @@ inputs are public federal tariff lists, outputs are frozen tariff records.
 | PIS/HIS systems | REST/OpenAPI + FHIR R4 read | frozen tariff records, versions, diffs, search | UC-04, UC-05, UC-06 |
 | AI agents | MCP (`search_tariffs`, `get_tariff`, `explain_record`, read-only) | frozen records verbatim | UC-07 |
 
-**Outside this boundary: the commentary pilot.** The commentary RAG pilot ([ADR-025](../adr/025-commentary-retrieval.md)) is a local tool in `tools/commentary_rag/`, not part of L0 to L3. It has two partners of its own, and neither reaches the tariff database or the served interfaces. It sends no patient data: only a question, the selected editions and public commentary text.
+**Beside the layers: the commentary pilot and the Change Analyst.** `tools/commentary_rag/` is not part of L0 to L3 and is called by neither serving nor MCP. It holds the commentary RAG pilot ([ADR-025](../adr/025-commentary-retrieval.md)), local commands without a database connection, and the Change Analyst API ([ADR-030](../adr/030-change-analyst-api.md), `analyst_api.py`), an HTTP service on port 8090 behind the console page `/change-analyst`. Neither sends patient data: only positions, editions, a question and public BAG text.
 
 | Communication partner | Interface | Data exchanged | Used by |
 | --- | --- | --- | --- |
-| BAG commentary on the changes to the Analysenliste | PDF per edition, pinned by SHA-256 in `data/manifests/bag-al.json`, read through the ingestion manifest loader | commentary text with editions and page numbers | commentary pilot |
-| Anthropic Messages API | HTTPS, direct, `claude-opus-5-5` | out: one question, its editions and five passages with provenance; in: answer status, claims with passage citations, missing evidence, token usage | commentary pilot (`plan`, `run`) |
+| BAG originals (Analysenliste, amendments, commentaries) | PDF and XLSX by URL, pinned by SHA-256 in the manifests of `data/manifests/`; read through the ingestion manifest loader, downloaded by `analyst_provision.py` (https on bag.admin.ch, no redirects) | commentary text, sheets and workbook cells with edition and page | pilot, Change Analyst |
+| Tariff database (`TARIFHUB_DB_URL`) | ingestion `Database`, `connect(read_only=True)`; the import job writes records only through the manifest import ([ADR-021](../adr/021-al-manifest-import.md)) in a child process without an API key | frozen AL records per edition, the edition comparison | Change Analyst (brief, comparison, import) |
+| TarifGuard console | HTTP: its route `/api/analyst/...` forwards a fixed list of GET paths and the POSTs `agent-runs` and `imports` to `ANALYST_BASE_URL`, answers relayed verbatim | briefs, comparisons, source pages and cells, import jobs, agent answers | Change Analyst |
+| Local model server (Ollama) | HTTP `/api/chat`, Qwen3-4B; `local_provider.py` puts it behind the Messages contract | out: a question and passages, or one commentary section; in: an answer or a reading | Change Analyst (agent by default, section reading) |
+| Hugging Face Hub | HTTPS, pinned revision | `intfloat/multilingual-e5-large` model files | Change Analyst provisioning |
+| Anthropic Messages API | HTTPS, direct, `claude-opus-5-5` | out: a question, its editions and passages with provenance; in: answer status, claims with passage citations, missing evidence, token usage | pilot and Z4 run (`run` steps; `plan` of `run_generation.py` counts tokens); Change Analyst agent only with `TARIFHUB_ANALYST_PROVIDER=claude`, a key and a limit above 0 |
+| Judge providers (OpenAI, Google, TypeSafe) | HTTPS through LiteLLM, models named in `z4/judges.json` | an answer to score; a verdict | Z4 run only |
 
 ## External data sources (L0 ingestion)
 
