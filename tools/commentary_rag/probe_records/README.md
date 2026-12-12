@@ -56,9 +56,12 @@ three hashes above. Environment: Python 3.13.12 (the ingestion environment), ope
 pdftotext (poppler) 26.02.0. The probe's own Python, openpyxl and poppler versions were not
 recorded.
 
-**Platform.** The build has run on macOS only; Linux was not tried. On
-Windows the scripts' text-mode writes would end lines with CRLF, so `records.json` would not hash
-to the pin; the scripts are kept unchanged and Windows is not supported.
+**Limits** (decided 12 December 2026, #139; accepted, not planned):
+
+- A folder named `LOCAL` (or another case alias of `local/`) on a case-insensitive file system passes the `--raw` check, which compares path strings.
+- A `--raw` symlink pointing into `local/` is checked by its link name; entries under it are looked up before the file-level check refuses an input that resolves there.
+- `fetch` checks its destination folder only; an edition subfolder that is a symlink into a git work tree is not caught.
+- On native Windows the scripts' text-mode writes end lines with CRLF, so `records.json` does not hash to the pin; the scripts stay unchanged and Windows is not supported. The build has run on macOS only; Linux was not tried.
 
 ## The originals and what changed
 
@@ -105,7 +108,8 @@ pinned by `data/manifests/` (`bag-al-commentaries-2021-2023.json`, `bag-al-2024-
 `bag-al.json`). The 30 documents below are pinned by nothing in `data/manifests/`: their URL
 and SHA-256 are the probe's download record of 1 December 2026 (page
 <https://www.bag.admin.ch/de/analysenliste-al>), and `inputs.json` carries the same values for
-this build only. Adding them to a manifest is source admission and is not done here.
+this build only. Decided 12 December 2026 (#139): they stay out of `data/manifests/`, and this
+listing is their record.
 
 | Edition | Kind | File | URL | SHA-256 |
 |---|---|---|---|---|
