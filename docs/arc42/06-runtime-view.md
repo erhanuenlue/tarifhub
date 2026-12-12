@@ -60,31 +60,9 @@ The commentary pilot (`tools/commentary_rag/`, [§5](05-building-block-view.md#o
 4. **Generate (`run`).** The contexts must equal the saved record in every field the request carries, and one run at a time holds the ledger's lock. For each case the ceiling is reserved in the append-only ledger, refused if it would pass the budget or the attempt cap, and only then is one request sent. It holds the question, the editions and the five passages as escaped, untrusted data, without tools, web search, fallback model or client retries. The answer must match the schema (status `answered`, `partial` or `insufficient_evidence`, claims with passage citations, missing evidence), and every citation is checked against that request's own passages. A failure is recorded as it came, never repaired.
 5. **Record (`report`).** The public record in `results/` keeps configuration, contexts by hash, every attempt with usage and calculated cost, and the deterministic checks. Passage text, raw requests and responses and the human-review sheet stay in the git-ignored `local/` folder. No step overwrites an earlier output.
 
-```mermaid
-sequenceDiagram
-  autonumber
-  actor Op as Operator (local shell)
-  participant Pilot as run_generation.py
-  participant Ret as corpus.py + retrieval.py
-  participant Led as Ledger (results/)
-  participant API as Anthropic Messages API
-  Op->>Pilot: prepare
-  Pilot->>Ret: verified PDFs to passages, rank the selected editions
-  Ret-->>Pilot: top 5 per case (must equal the saved record)
-  Op->>Pilot: plan
-  Pilot->>API: count_tokens per request (nothing generated)
-  Op->>Pilot: run
-  loop each case, within the attempt cap
-    Pilot->>Led: reserve the ceiling (refused over budget)
-    Pilot->>API: messages.create(question, editions, 5 passages)
-    API-->>Pilot: status, claims with citations, missing evidence
-    Pilot->>Pilot: schema and citation-membership checks
-    Pilot->>Led: settle at the cost of the reported usage
-  end
-  Pilot-->>Op: record (results/), review sheet (local/)
-```
+![One pilot run: prepare reruns the frozen retrieval through run_eval.py and checks the top 5 per case against the saved record; plan reads the model entry and counts every request; run reserves each case's ceiling, sends one request with the question and five passages, checks schema and citations and settles at the reported usage; report rebuilds the record and the review sheet](../diagrams/commentary-pilot-run.svg){ width="560" }
 
-> **Figure: One pilot run.** The steps are separate local commands. The only network partner is the Anthropic API; the tariff database, serving, MCP and the console take no part.
+> **Figure: One pilot run.** The steps are separate local commands. The only network partner is the Anthropic API; the tariff database, serving, MCP and the console take no part. Drawn with the diagram-design plugin; editable source: [commentary-pilot-run.html](../diagrams/commentary-pilot-run.html).
 
 The recorded run, its checks and the human review are in [§10](10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation).
 

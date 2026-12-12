@@ -45,7 +45,9 @@ Not read at all: what a RUN does to the files, what an ENV sets, what the base i
 who may read a file (its owner and mode), which stage a build is told to make (the last one is
 read, the one a build without a target makes), and which folder a build is given as its context
 (the repository's root is taken for it, the folder deploy/docker-compose.analyst.yml names). The
-image checks itself at build time (the Dockerfile's ``holdout.lock()`` step).
+image checks itself at build time (the Dockerfile's ``holdout.lock()`` step), and the last test
+below holds the CI job ``images`` to building every tracked Dockerfile in the context its Compose
+file gives it, so that step runs before a merge (issue #99).
 """
 
 from __future__ import annotations
@@ -54,10 +56,12 @@ import json
 import os
 import posixpath
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -979,3 +983,115 @@ def test_the_rules_of_the_build_context_are_read_in_the_committed_forms_alone():
         "! data",
     ):
         _refused(form, in_context, rule + "\n", "data/manifests/a.json")
+
+
+# Every tracked Dockerfile is built by the CI job ``images`` (issue #99), with the build context
+# the Compose files give it. The job's build steps run in bash with ``docker`` replaced by a
+# function that records its arguments, so the check reads what the job would build, whatever
+# shell form the step takes, and builds nothing.
+
+ROOT = DEPLOY.parents[1]  # the repository itself: the autouse fixture moves holdout.REPO
+WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
+
+
+def _tracked(pattern: str) -> list[str]:
+    listed = subprocess.run(
+        ["git", "ls-files", pattern], cwd=ROOT, capture_output=True, text=True, check=True
+    )
+    return listed.stdout.split()
+
+
+class _ComposeLoader(yaml.SafeLoader):
+    """Compose's merge tags (``!override``, ``!reset``) read as the plain value they tag."""
+
+
+_ComposeLoader.add_multi_constructor(
+    "!",
+    lambda loader, suffix, node: (
+        loader.construct_sequence(node)
+        if isinstance(node, yaml.SequenceNode)
+        else loader.construct_mapping(node)
+        if isinstance(node, yaml.MappingNode)
+        else loader.construct_scalar(node)
+    ),
+)
+
+
+def compose_contexts() -> dict[str, set[str]]:
+    """Each Dockerfile a tracked Compose file builds, with the contexts it builds it in, both as
+    paths from the repository's root. A build without a context (an override) adds nothing."""
+    found: dict[str, set[str]] = {}
+    for name in _tracked("*compose*.yml"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        services = (yaml.load(text, Loader=_ComposeLoader) or {}).get("services") or {}
+        for service in services.values():
+            build = service.get("build")
+            if isinstance(build, str):
+                build = {"context": build}
+            if not build or "context" not in build:
+                continue
+            context = posixpath.normpath(posixpath.join(posixpath.dirname(name), build["context"]))
+            dockerfile = posixpath.normpath(
+                posixpath.join(context, build.get("dockerfile", "Dockerfile"))
+            )
+            found.setdefault(dockerfile, set()).add(context)
+    return found
+
+
+def _build(arguments: list[str]) -> tuple[str, str]:
+    """The Dockerfile and the context of one ``docker build``, in the forms the job uses."""
+    assert arguments[:1] == ["build"], f"the images job runs docker {arguments[:1]}"
+    dockerfile, given = None, []
+    rest = iter(arguments[1:])
+    for word in rest:
+        if word in ("-f", "--file"):
+            dockerfile = next(rest)
+        elif word in ("-t", "--tag"):
+            next(rest)
+        else:
+            assert not word.startswith("-"), f"a docker build flag this check does not read: {word}"
+            given.append(word)
+    assert len(given) == 1, f"a docker build without exactly one context: {arguments}"
+    return posixpath.normpath(dockerfile or posixpath.join(given[0], "Dockerfile")), (
+        posixpath.normpath(given[0])
+    )
+
+
+def ci_builds(calls: Path, workflow: Path = WORKFLOW) -> dict[str, set[str]]:
+    """Each Dockerfile the job ``images`` builds, with the contexts it builds it in; ``calls`` is
+    a scratch file for the recorded arguments."""
+    steps = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["images"]["steps"]
+    record = (
+        'docker() { printf \'%s\\n\' "$@" >>"$DOCKER_CALLS"; echo \'--\' >>"$DOCKER_CALLS"; }\n'
+    )
+    found: dict[str, set[str]] = {}
+    for step in steps:
+        script = step.get("run", "")
+        if "docker build" not in script:
+            continue
+        calls.write_text("")
+        subprocess.run(
+            ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", record + script],
+            cwd=ROOT,
+            env={"PATH": os.environ["PATH"], "DOCKER_CALLS": str(calls)},
+            check=True,
+        )
+        words = calls.read_text().splitlines()
+        call: list[str] = []
+        for word in words:
+            if word != "--":
+                call.append(word)
+                continue
+            dockerfile, context = _build(call)
+            found.setdefault(dockerfile, set()).add(context)
+            call = []
+    return found
+
+
+def test_every_tracked_dockerfile_is_built_in_ci_with_the_context_compose_gives_it(tmp_path):
+    compose = compose_contexts()
+    expected = {
+        dockerfile: compose.get(dockerfile, {posixpath.dirname(dockerfile)})
+        for dockerfile in _tracked("*Dockerfile")
+    }
+    assert ci_builds(tmp_path / "docker-calls") == expected

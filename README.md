@@ -79,6 +79,10 @@ PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the
 4. **Answer.** The evidence agent may search at most twice and call the LLM at most three times. Every call is booked in a ledger with a spending limit before it is sent.
 5. **Check.** The draft is checked against the brief: whether each claim cites a passage, tax-point steps and single tax-point values, a position called unchanged ("unverändert") or struck ("gestrichen"), denied changes, mentions, relationships and reasons, and effective dates. A statement that fails a check is withheld with its reason, never rewritten; other content is shown unchecked.
 
+### How the Change Analyst was evaluated (Z4)
+
+[![The Z4 evaluation: 20 frozen questions answered under variants A, B and C, 60 answers judged by four judges and checked against a human reference and a control of planted errors; only astra meets the ADR-036 thresholds](docs/diagrams/z4-evaluation.svg)](docs/evidence/2026-12-11-z4-primary-run.md)
+
 ### Models in the product
 
 | Model | Where | Role |

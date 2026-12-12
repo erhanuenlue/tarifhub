@@ -260,3 +260,19 @@ jobs:
             ctx="$(dirname $df)"; [ "$df" = "services/serving/Dockerfile" ] && ctx=.
             docker build -f "$df" -t "tarifhub-$(basename $(dirname $df)):ci" "$ctx"
           done
+      - name: Build the Change Analyst image (deploy/docker-compose.analyst.yml)
+        # Repo-root context, narrowed by deploy/analyst/Dockerfile.dockerignore, as Compose builds
+        # it. Its holdout.lock() step fails the build when a manifest the lock pins is missing
+        # from the image (the API would answer 503). Nothing is pushed.
+        run: docker build -f deploy/analyst/Dockerfile -t tarifhub-analyst:ci .
+      - name: Change Analyst image starts and answers its health check (no network, no data)
+        # No volume, no secret, no network: health reads only the manifest baked into the image.
+        run: |
+          cid=$(docker run -d --network none tarifhub-analyst:ci)
+          for i in $(seq 1 30); do
+            if docker exec "$cid" python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/api/v1/health', timeout=4)" 2>/dev/null; then
+              echo "health ok after ${i}s"; docker rm -f "$cid" >/dev/null; exit 0
+            fi
+            sleep 1
+          done
+          docker logs "$cid"; docker rm -f "$cid" >/dev/null; exit 1
