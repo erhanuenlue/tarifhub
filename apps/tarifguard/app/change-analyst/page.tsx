@@ -23,7 +23,7 @@ import {
 } from "@/lib/analyst";
 
 /**
- * Change Analyst (ADR-030; ADR-035, proposed; UC1 of Zwischenbericht 1, goal Z7): what changed
+ * Change Analyst (ADR-030; ADR-035, accepted; UC1 of Zwischenbericht 1, goal Z7): what changed
  * between two editions of the BAG Analysenliste, why, and where it stands.
  *
  * The journey: the installation holds the first edition; one click imports the next approved one,
@@ -56,6 +56,8 @@ export default function ChangeAnalystPage() {
   const [position, setPosition] = useState<PositionView | null>(null);
   const [loadingPosition, setLoadingPosition] = useState(false);
   const [error, setError] = useState<Problem | null>(null);
+  // a failed editions request (a missing store, for one): named in the import panel (issue #157)
+  const [editionsError, setEditionsError] = useState<Problem | null>(null);
   const [open, setOpen] = useState<Anchor | null>(null);
 
   // bumped on every reload, so a comparison a retry replaced under the same key is fetched again
@@ -64,8 +66,11 @@ export default function ChangeAnalystPage() {
   /** Reloads editions and comparisons; prefer: the key a finished import built, selected when listed. */
   const reload = useCallback((prefer?: string) => {
     getJson<EditionsResponse>("/api/analyst/editions")
-      .then((body) => setEditions(body.editions))
-      .catch((err) => setError(asProblem(err)));
+      .then((body) => {
+        setEditions(body.editions);
+        setEditionsError(null);
+      })
+      .catch((err) => setEditionsError(asProblem(err)));
     getJson<ComparisonInfo[]>("/api/analyst/comparisons")
       .then((found) => {
         setComparisons(found);
@@ -139,7 +144,7 @@ export default function ChangeAnalystPage() {
         </p>
       </header>
 
-      <ImportPanel editions={editions} onImported={imported} />
+      <ImportPanel editions={editions} unavailable={editionsError} onImported={imported} />
 
       {error ? (
         <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" data-testid="error" role="alert">

@@ -154,7 +154,7 @@ Stop the mock start, then point the console at it from a second terminal:
 (cd apps/tarifguard && SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev)
 ```
 
-**The Change Analyst on the real documents.** [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "Start", has the commands for the native start (API on port 8090) and for the standalone Docker installation (`deploy/docker-compose.analyst.yml`, console on port 3300). Neither needs a key; the Docker installation downloads the public BAG originals on its first start.
+**The Change Analyst on the real documents.** [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "Start", has the commands for the native start (API on port 8090) and for the standalone Docker installation (`deploy/docker-compose.analyst.yml`, console on port 3300). Neither needs a key. Both download the public BAG originals the manifest pins (by URL and SHA-256) and the pinned e5 revision once: the native start with its provisioning step, the Docker installation on its first start.
 
 ## With your own API keys
 
