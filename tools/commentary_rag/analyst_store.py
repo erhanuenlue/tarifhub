@@ -1,4 +1,4 @@
-"""The Change Analyst's store (ADR-035, proposed): import jobs, section readings, model calls,
+"""The Change Analyst's store (ADR-035, accepted): import jobs, section readings, model calls,
 and the comparisons and position briefs an import persists.
 
 One schema, ``analyst``, in the installation's PostgreSQL (SQLite in tests), through

@@ -1,4 +1,4 @@
-# Standalone TarifHub Change Analyst (ADR-030; ADR-035, proposed): the browser journey of UC1
+# Standalone TarifHub Change Analyst (ADR-030; ADR-035, accepted): the browser journey of UC1
 # without the rest of the platform and without any file from a developer's home directory.
 #
 #   docker compose -f deploy/docker-compose.analyst.yml up --build -d   # first start: provisions

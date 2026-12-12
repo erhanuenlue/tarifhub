@@ -1,5 +1,5 @@
 """Read the BAG commentary section by section and link each change to the sentences that
-state and justify it (the Change Analyst's edition import, ADR-035, proposed).
+state and justify it (the Change Analyst's edition import, ADR-035, accepted).
 
 The deterministic brief (change_brief.py, ADR-029) finds a commentary sentence only when the
 sentence names a position by number or designation. A reason often stands elsewhere: in the next

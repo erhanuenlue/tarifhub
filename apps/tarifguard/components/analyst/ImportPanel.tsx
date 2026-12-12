@@ -12,7 +12,7 @@ import {
 } from "@/lib/analyst";
 
 /**
- * The editions of the installation and the import of an approved one (ADR-035, proposed).
+ * The editions of the installation and the import of an approved one (ADR-035, accepted).
  *
  * The page shows which editions are in the tariff database and offers the next approved one
  * (listed and hash-pinned in the manifest, its originals already verified) for import. One click

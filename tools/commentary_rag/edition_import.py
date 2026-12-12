@@ -1,4 +1,4 @@
-"""The Change Analyst's edition import (ADR-035, proposed): one browser action brings an approved
+"""The Change Analyst's edition import (ADR-035, accepted): one browser action brings an approved
 edition into the installation, and everything after it runs by itself.
 
 A job runs these steps in order and records each in the store, so the console can follow it:

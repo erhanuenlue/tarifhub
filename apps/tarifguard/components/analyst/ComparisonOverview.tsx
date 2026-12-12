@@ -21,7 +21,7 @@ import {
 export const EXAMPLES = ["4700.00", "1368.00", "6107.35"];
 
 /**
- * A persisted edition comparison (ADR-035, proposed): what it covers and every affected position.
+ * A persisted edition comparison (ADR-035, accepted): what it covers and every affected position.
  *
  * Coverage first: how many positions changed and how, how many commentary sections the local model
  * read and with which result, which documents are in the search index and which are not (and why).

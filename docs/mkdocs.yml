@@ -97,11 +97,11 @@ nav:
           - "ADR-028 · Phase 4 books: a separate cap, the repetition in the identity, admission by case": adr/028-phase4-books.md
           - "ADR-029 · Change brief from the edition comparison and verified BAG sources (accepted)": adr/029-change-brief.md
           - "ADR-030 · Read-only Change Analyst API for the console and a standalone installation (accepted)": adr/030-change-analyst-api.md
-          - "ADR-031 · A passage index in PostgreSQL/pgvector, published by revision (proposed)": adr/031-passage-index.md
+          - "ADR-031 · A passage index in PostgreSQL/pgvector, published by revision (accepted)": adr/031-passage-index.md
           - "ADR-032 · Intake parser routing, every reading checked against the workbook (proposed)": adr/032-intake-parser-routing.md
           - "ADR-033 · Local models for the Change Analyst: Qwen3-4B, pinned rendering (proposed)": adr/033-local-models.md
           - "ADR-034 · The change extractor, an experiment outside the value path (proposed)": adr/034-change-extractor.md
-          - "ADR-035 · Edition import from the browser, the commentary read by section (proposed)": adr/035-edition-import-section-reading.md
+          - "ADR-035 · Edition import from the browser, the commentary read by section (accepted)": adr/035-edition-import-section-reading.md
           - "ADR-036 · Z4 scored by four model judges, measured against one human reference sample (proposed)": adr/036-evaluation-data-and-judges.md
       - 10 · Quality Requirements: arc42/10-quality-requirements.md
       - 11 · Risks & Technical Debt: arc42/11-risks-technical-debt.md
