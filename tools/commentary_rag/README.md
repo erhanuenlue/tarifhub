@@ -4,11 +4,14 @@ This folder ranks passages of the two BAG commentaries on the changes to the Ana
 (editions 2026-01-01 and 2026-07-01) with BM25, the repository's multilingual-e5 embedder and
 their reciprocal rank fusion, evaluates the rankings on eight dev cases, and sends each case's
 top 5 passages (hybrid, edition filter) to `claude-opus-5-5` for a cited German answer
-(ADR-025, `docs/adr/025-commentary-retrieval.md`, accepted 2026-11-14). Nothing here writes the
-tariff database or frozen records, and only the change brief (`change_brief.py`, ADR-029, accepted)
-reads them, read-only and without any model call; generated text never computes, updates or
-replaces a tariff record or billing result, though it may quote tariff numbers the BAG passages
-state.
+(ADR-025, `docs/adr/025-commentary-retrieval.md`, accepted 2026-11-14). No code here computes or
+changes a tariff value. Tariff records are written only by the ingestion's manifest import, which
+the Change Analyst's provisioning and edition import (`analyst_provision.py`, `edition_import.py`,
+ADR-030, ADR-035) call to freeze an approved edition, as any other import does. The change brief
+(`change_brief.py`, ADR-029) and the Change Analyst API (`analyst_api.py`, ADR-030) read the frozen
+records, read-only, for the brief and its provenance; the passage index (`passage_index.py`) and
+the Change Analyst's store (`analyst_store.py`) keep their own schemas and touch no tariff table. Generated text never computes, updates or replaces a
+tariff record or billing result, though it may quote tariff numbers the BAG passages state.
 
 **Status after the run (2026-11-15, 00:33 CET):** retrieval is measured (below); its
 pre-generation rerun reproduced the saved run exactly. The first generation run
@@ -429,7 +432,7 @@ The corrections followed the baseline's D2 and D6 misses, so they are informed b
 
 ## Commands (from the repository root)
 
-Offline tests, all 414 (no model, no key, no network; pytest-socket blocks Python sockets in each
+Offline tests, every one of them (no model, no key, no network; pytest-socket blocks Python sockets in each
 test): poppler's `pdftotext`, the ingestion `ai` extra (the locked `anthropic` client) and the
 `dev` extra's `pytest-socket` are required, and the suite refuses to start without them. A
 separate environment keeps the `ai` extra out of the ingestion venv (CI runs the same suite in its

@@ -7,7 +7,7 @@ import { z } from "zod";
 import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
 
 /**
- * Server-side proxy for the Change Analyst page (ADR-030 and ADR-035, proposed): forwards a FIXED
+ * Server-side proxy for the Change Analyst page (ADR-030; ADR-035, proposed): forwards a FIXED
  * set of GET paths and two POSTs to the Analyst API at ANALYST_BASE_URL and relays its answer
  * verbatim (JSON, PDF, workbook or PNG). Nothing is computed here; a value is never parsed or changed.
  *

@@ -58,7 +58,7 @@ correction's link to section 2.3 and sentences that name only other positions.
 | 3 `imp-20261202T220724Z-ed512b60` (after the API code changed: the agent's seed passages, the comparison key from versions instead of file hashes) | 1 comparison with 174 briefs under the new key; 0 records, passages, embeddings, readings | 0 |
 | 4 `imp-20261202T220752Z-5dd6ffbb` | nothing | 0 |
 
-## Automatic checks (notebook section 9.4)
+## Automatic checks (notebook section 8.4)
 
 | Check | Checked | Passed |
 |---|---|---|

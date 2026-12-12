@@ -1,5 +1,5 @@
 """A local provider for the bounded agent: Ollama behind the Anthropic Messages contract the
-agent loop speaks (ADR-030, proposed; the model choice of the feasibility study, Qwen3-4B).
+agent loop speaks (ADR-030; the model choice of the feasibility study, Qwen3-4B).
 
 The agent loop (``evidence_agent.run_case``) talks to an ``anthropic.Anthropic``
 client and reads the raw JSON of two calls: ``/v1/messages/count_tokens`` and ``/v1/messages``.

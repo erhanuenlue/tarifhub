@@ -1,5 +1,4 @@
-"""Change Brief: one readable brief for selected AL positions between two editions (ADR-029,
-proposed).
+"""Change Brief: one readable brief for selected AL positions between two editions (ADR-029).
 
 A tariff catalogue user names positions, in the BAG's notation (``4700.00``) or as the frozen
 records store them (``4700``), and two editions of the manifest. Without any model call the brief

@@ -7,34 +7,55 @@ searches every tracked text file, minus the paths a rule exempts, and exits 1 on
 Usage:
   python3 tools/submission_check.py        # list matches; exit 1 if there is one
 """
+
 import os
 import pathlib
 import re
 import subprocess
 import sys
 
-ROOT = pathlib.Path(os.environ.get("CAS_ROOT") or pathlib.Path(__file__).resolve().parents[1])
+ROOT = pathlib.Path(
+    os.environ.get("CAS_ROOT") or pathlib.Path(__file__).resolve().parents[1]
+)
 
 # Owned by a parallel ticket (#135) at the time of #138; its header comment is fixed there.
 PARALLEL_OWNED = {"apps/tarifguard/lib/analyst.ts"}
 
 # (rule id, pattern, why it is stale, exempt paths)
 RULES = [
-    ("z4-pending", re.compile(r"report of the protected run is pending"),
-     "the Z4 protected run is reported in docs/evidence/2026-12-11-z4-primary-run.md", set()),
-    ("z4-two-raters", re.compile(r"Bewertung durch zwei Personen"),
-     "Z4 was rated by one person (docs/evidence/2026-12-11-z4-primary-run.md)", set()),
-    ("offline-414", re.compile(r"Offline tests, all 414"),
-     "the commentary tool has far more offline tests than 414", set()),
-    ("adr-029-030-proposed", re.compile(r"\(ADR-0(?:29|30),\s+proposed\)"),
-     "ADR-029 and ADR-030 are accepted", PARALLEL_OWNED),
+    (
+        "z4-pending",
+        re.compile(r"report of the protected run is pending"),
+        "the Z4 protected run is reported in docs/evidence/2026-12-11-z4-primary-run.md",
+        set(),
+    ),
+    (
+        "z4-two-raters",
+        re.compile(r"Bewertung durch zwei Personen"),
+        "Z4 was rated by one person (docs/evidence/2026-12-11-z4-primary-run.md)",
+        set(),
+    ),
+    (
+        "offline-414",
+        re.compile(r"Offline tests, all 414"),
+        "the commentary tool has far more offline tests than 414",
+        set(),
+    ),
+    (
+        "adr-029-030-proposed",
+        re.compile(r"ADR-0(?:29|30),\s+proposed|ADR-030 and ADR-035, proposed"),
+        "ADR-029 and ADR-030 are accepted",
+        PARALLEL_OWNED,
+    ),
 ]
 
 SELF = "tools/submission_check.py"
 
 
 def tracked_files():
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+    out = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True
+    ).stdout
     return [p for p in out.decode("utf-8").split("\0") if p and p != SELF]
 
 

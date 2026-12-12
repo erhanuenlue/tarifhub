@@ -1,4 +1,4 @@
-"""Offline tests for the standalone provisioning (analyst_provision.py, ADR-030, proposed).
+"""Offline tests for the standalone provisioning (analyst_provision.py, ADR-030).
 
 No connection is opened: the download guard is checked before any request, the originals step
 runs against a temporary repository whose files are present or missing, and the e5 step against

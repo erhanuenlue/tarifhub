@@ -554,6 +554,17 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
     after a judge its cap stopped, and the stability pass, judge on under their own caps,
     so the run does not stop at the first cap in that mode. No cap is exceeded (Erhan, 10
     December 2026, from the review of #127).
+- **Tooling limits** (issues labelled `limit` by Erhan on 2026-12-12; documented, not fixed).
+  - #115: `report` leaves out a variant that has no accepted answer.
+  - #116: `run` does not judge when fewer than six answers are accepted.
+  - #117: `report` accepts a second reference after a first report with a reference.
+  - #118: `run` exits with status 0 although a judge returned no judgement.
+  - #125: `run` accepts a negative `--stability`.
+  - #126: the git check for local files exists twice.
+  - #128: the judgements checkpoint is not written atomically.
+  - #132: `register-control` binds a judge's kappa by name only, not to E1 or the judge's model.
+  - #133: in the control, the reasoning judges reread the packet file instead of the hash-verified copy.
+  - #134: `check_packet` (Z5 packets) accepts a cited source without passage text.
 
 ## Smoke run on the synthetic set (2026-12-08)
 

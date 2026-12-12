@@ -1,4 +1,4 @@
-"""Offline tests for the Change Brief (ADR-029, proposed): ``change_brief.main`` end to end.
+"""Offline tests for the Change Brief (ADR-029): ``change_brief.main`` end to end.
 
 A temporary repository holds the committed ingestion fixture workbooks of 1 January and 1 July
 2026 (real BAG rows: 1000 unchanged at 76.5 TP, 1368 from 59.4 to 64.4 TP, 4700 "Auftragstaxe"
