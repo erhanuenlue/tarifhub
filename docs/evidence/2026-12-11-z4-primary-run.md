@@ -4,6 +4,10 @@ Z4 is new work of the CAS project (the platform inherited from the earlier cours
 
 **Result.** astra (`gpt-6.2-astra`) is the only judge that meets the thresholds of ADR-036, under both readings of acceptance: kappa 0.69 against E1, and on the 20 answers with a planted error it said `ja` to none (false acceptance 0.00) and `teilweise` to 2 (0.10 when `teilweise` counts as acceptance). No judge said `ja` to any control answer. carbon (kappa 0.41), jev (0.26) and luna (0.13) miss the kappa threshold, so their scores are reported as not validated. By astra's verdicts the variants come out B (19 of 20 `ja`), A (18), C (16), but the totals are at most 3 `ja` apart and no two variants get different verdicts on more than 4 of the 20 questions (A and C): a description of this run, not a demonstrated difference. The control cost USD 4.51; with the main run (USD 18.23) the evaluation cost USD 22.74.
 
+![The Z4 evaluation: the frozen primary set z4-primary-v1 (20 questions, 5 families) is answered by claude-opus-5-5 under variants A, B and C; the 60 answers are judged by astra, carbon, luna and jev and compared with the human reference E1 and with a control of 20 answers with one planted error each; only astra meets the ADR-036 thresholds](../diagrams/z4-evaluation.svg){ width="560" }
+
+> **Figure: The Z4 evaluation and its result.** The numbers are those of the tables below. Drawn with the diagram-design plugin; editable source: [z4-evaluation.html](../diagrams/z4-evaluation.html).
+
 ## Run and reference
 
 | Item | Value |

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Z4 evaluation and its result</title>
+  <!-- Drawn with the diagram-design skill 2.6.170 (commit d7b0176, Data flow type, fit size, font source system).
+       Every number comes from docs/evidence/2026-12-11-z4-primary-run.md; nothing is computed here. No question,
+       family, answer or passage is shown. viewBox 600 wide: 9 px text prints at 7.2 pt on A4. -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 600px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet. Must come after the
+       svg rule above. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · ADR-036 · Diagram Design</p>
+    <h1>The Z4 evaluation and its result</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 600 836" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="z4-evaluation-title z4-evaluation-desc">
+      <title id="z4-evaluation-title">The Z4 evaluation and its result</title>
+      <desc id="z4-evaluation-desc">The Z4 evaluation: the frozen primary set z4-primary-v1 (20 questions from 5 families) is answered by the generator claude-opus-5-5 under variant A (fixed retrieval), B (bounded agent) and C (agent with extractor records), 60 answers in a packet that shows no variant; the human reference E1 rates 20 of them, one per question (16 ja, 4 teilweise, 0 nein), and a control of 20 answers with one planted error each is written for the same questions; the judges astra and carbon (reasoning) and luna and jev (typed) judge both, and against the ADR-036 thresholds (kappa against E1 at least 0.6, false acceptance at most 0.2) only astra qualifies: kappa 0.69, false acceptance 0.00 and 0.10 with teilweise, while carbon (0.41), jev (0.26) and luna (0.13) miss the kappa threshold.</desc>
+      <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+      <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <!-- zone: the four judges -->
+      <rect x="128" y="508" width="344" height="80" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <rect x="140" y="512" width="88" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="184" y="521" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">FOUR JUDGES</text>
+      <!-- connectors -->
+      <path d="M 300 100 V 132" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 256 180 V 192 Q 256 200 248 200 H 128 Q 120 200 120 208 V 220" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 300 180 V 220" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 344 180 V 192 Q 344 200 352 200 H 472 Q 480 200 480 208 V 220" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 120 280 V 312" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 300 280 V 312" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 480 280 V 312" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 404 70 H 572 Q 580 70 580 78 V 432 Q 580 440 572 440 H 560" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 140 364 V 404" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 300 364 V 508" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 420 476 V 508" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 300 588 V 624" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 80 476 V 624" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 520 476 V 624" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- arrow labels -->
+      <rect x="440" y="53" width="96" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="488" y="63" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SAME QUESTIONS</text>
+      <rect x="148" y="377" width="108" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="202.0" y="387" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ONE PER QUESTION</text>
+      <rect x="308" y="433" width="48" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="332.0" y="443" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALL 60</text>
+      <rect x="88" y="597" width="44" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="110.0" y="607" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">KAPPA</text>
+      <rect x="420" y="597" width="92" height="14" rx="2" fill="#f5f5f5"/>
+      <text x="466.0" y="607" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FALSE ACCEPT.</text>
+      <!-- nodes -->
+      <rect x="196" y="40" width="208" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="196" y="40" width="208" height="60" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="300" y="60" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Frozen primary set</text>
+      <text x="300" y="75" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">z4-primary-v1</text>
+      <text x="300" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20 questions · 5 families</text>
+      <rect x="212" y="132" width="176" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="212" y="132" width="176" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="300" y="152" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Generator</text>
+      <text x="300" y="167" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">claude-opus-5-5</text>
+      <rect x="40" y="220" width="160" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="220" width="160" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="120" y="240" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Variant A</text>
+      <text x="120" y="255" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fixed retrieval</text>
+      <text x="120" y="267" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20 answers</text>
+      <rect x="220" y="220" width="160" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="220" y="220" width="160" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="300" y="240" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Variant B</text>
+      <text x="300" y="255" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bounded agent</text>
+      <text x="300" y="267" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20 answers</text>
+      <rect x="400" y="220" width="160" height="60" rx="6" fill="#f5f5f5"/>
+      <rect x="400" y="220" width="160" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="480" y="240" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Variant C</text>
+      <text x="480" y="255" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent with extractor</text>
+      <text x="480" y="267" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">records · 20 answers</text>
+      <rect x="40" y="312" width="520" height="52" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="312" width="520" height="52" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="300" y="332" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Packet: 60 answers</text>
+      <text x="300" y="347" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">shows no variant; the key stays local</text>
+      <rect x="40" y="404" width="200" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="404" width="200" height="72" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+      <text x="140" y="424" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Human reference E1</text>
+      <text x="140" y="439" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20 answers, blind to variant</text>
+      <text x="140" y="451" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">16 ja · 4 teilweise · 0 nein</text>
+      <text x="140" y="463" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">rated by the author</text>
+      <rect x="360" y="404" width="200" height="72" rx="6" fill="#f5f5f5"/>
+      <rect x="360" y="404" width="200" height="72" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+      <text x="460" y="424" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Control</text>
+      <text x="460" y="439" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20 answers, one planted</text>
+      <text x="460" y="451" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">error each, by the author</text>
+      <text x="460" y="463" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">expected verdict: nein</text>
+      <rect x="136" y="528" width="76" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="136" y="528" width="76" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="174" y="548" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">astra</text>
+      <text x="174" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">reasoning</text>
+      <rect x="220" y="528" width="76" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="220" y="528" width="76" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="258" y="548" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">carbon</text>
+      <text x="258" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">reasoning</text>
+      <rect x="304" y="528" width="76" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="304" y="528" width="76" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="342" y="548" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">luna</text>
+      <text x="342" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">typed</text>
+      <rect x="388" y="528" width="76" height="48" rx="6" fill="#f5f5f5"/>
+      <rect x="388" y="528" width="76" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="426" y="548" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">jev</text>
+      <text x="426" y="563" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">typed</text>
+      <!-- thresholds and result per judge -->
+      <rect x="40" y="624" width="520" height="140" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="624" width="520" height="140" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="300" y="644" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">ADR-036 thresholds: kappa against E1 at least 0.6, false acceptance at most 0.2</text>
+      <text x="56" y="664" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">JUDGE</text>
+      <text x="124" y="664" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">KIND</text>
+      <text x="216" y="664" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">KAPPA</text>
+      <text x="216" y="675" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">AGAINST E1</text>
+      <text x="312" y="664" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">FALSE ACC.</text>
+      <text x="312" y="675" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">JA</text>
+      <text x="408" y="664" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">FALSE ACC.</text>
+      <text x="408" y="675" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">JA+TEILWEISE</text>
+      <text x="488" y="664" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">MEETS</text>
+      <line x1="48" y1="680" x2="552" y2="680" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+      <rect x="44" y="684" width="512" height="18" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+      <text x="56" y="697" fill="#2d3142" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">astra</text>
+      <text x="124" y="697" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">reasoning</text>
+      <text x="216" y="697" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.69</text>
+      <text x="312" y="697" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.00</text>
+      <text x="408" y="697" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.10</text>
+      <text x="488" y="697" fill="#bf4520" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">yes</text>
+      <text x="56" y="717" fill="#2d3142" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">carbon</text>
+      <text x="124" y="717" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">reasoning</text>
+      <text x="216" y="717" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.41</text>
+      <text x="312" y="717" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.00</text>
+      <text x="408" y="717" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.00</text>
+      <text x="488" y="717" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">no: kappa</text>
+      <text x="56" y="737" fill="#2d3142" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">jev</text>
+      <text x="124" y="737" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">typed</text>
+      <text x="216" y="737" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.26</text>
+      <text x="312" y="737" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.00</text>
+      <text x="408" y="737" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.20</text>
+      <text x="488" y="737" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">no: kappa</text>
+      <text x="56" y="757" fill="#2d3142" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">luna</text>
+      <text x="124" y="757" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">typed</text>
+      <text x="216" y="757" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.13</text>
+      <text x="312" y="757" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.00</text>
+      <text x="408" y="757" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">0.20</text>
+      <text x="488" y="757" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">no: kappa</text>
+      <line x1="40" y1="776" x2="560" y2="776" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="794" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LEGEND</text>
+      <rect x="104" y="789" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+      <text x="128" y="798" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Focal: meets the thresholds</text>
+      <rect x="304" y="789" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="328" y="798" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Generation</text>
+      <rect x="420" y="789" width="16" height="12" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="444" y="798" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Judge model</text>
+      <rect x="104" y="807" width="16" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="128" y="816" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Frozen or packed data</text>
+      <rect x="304" y="807" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+      <text x="328" y="816" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Written by the author</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
