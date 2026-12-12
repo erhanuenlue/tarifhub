@@ -93,10 +93,11 @@ built from this branch.
 - **The control.** Both control runs are accepted by the loop (`answer`), and in both the check against the
   brief reports all three official changes reported and the commentary cited. In both it says
   "contradicted": statements of the answer that the verified evidence contradicts were withheld (shown as
-  withheld, never rewritten), one relationship statement after, three statements before. Whether the fix
-  changed the control is shown by these two runs only (n=1 each), and the model is not deterministic. In
-  run 3 the adapter did not act (the first answer fitted the schema), so the difference between the two
-  control runs is not the fix's doing.
+  withheld, never rewritten), one relationship statement after, three statements before. The control is
+  contradicted in both states; the fix does not make it worse; the cause of the difference in withheld
+  claims is not established (n=1 each). The two runs ran on different images: in run 3 the streaming
+  adapter read the first pass to its end (it fitted the schema, so nothing was asked again), in run 6 the
+  adapter of `main` read it in one response.
 - **Repeats.** Runs 2, 4 and 5 (the same input after the fix) gave the same 677 output tokens and the same
   citations. Run 1 and the #152 run (the same input before) differed: 730 and 742 output tokens, the same
   kinds.
