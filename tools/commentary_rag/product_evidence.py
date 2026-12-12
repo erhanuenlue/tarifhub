@@ -798,6 +798,20 @@ def _textual(words: list[str], positions: Sequence[Mapping]) -> bool:
     )
 
 
+def _changed(named: list[Mapping], *, tariff: bool) -> list[Mapping]:
+    """The named positions the brief shows changed: by a tax-point step, or (unless the statement
+    is about the tariff alone) by a text change or a status other than unchanged."""
+    return [
+        p
+        for p in named
+        if _steps(p)
+        or (
+            not tariff
+            and (p.get("text_changes") or p.get("status") not in (None, "unchanged"))
+        )
+    ]
+
+
 def _contradiction(  # noqa: PLR0913 - the evidence by keyword
     kind: str,
     named: list[Mapping],
@@ -810,17 +824,7 @@ def _contradiction(  # noqa: PLR0913 - the evidence by keyword
     """Why the verified evidence contradicts a statement denying ``kind`` for ``named``; a
     denied change of the tariff (``tariff``) is checked against tax-point steps only."""
     if kind == "change":
-        changed = [
-            p
-            for p in named
-            if _steps(p)
-            or (
-                not tariff
-                and (
-                    p.get("text_changes") or p.get("status") not in (None, "unchanged")
-                )
-            )
-        ]
+        changed = _changed(named, tariff=tariff)
         if changed:
             return (
                 "Der Brief belegt: "
@@ -1015,6 +1019,13 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
                         f"wann die Änderung von {p['bag_code']} gilt.",
                     )
                     break
+        if found is None:  # a single value is shown under missing evidence too, so it is checked
+            found = _value_check(text, positions, excerpts)
+        if found is None:
+            found = _status_check(text, positions, excerpts)
+        if found is None and where == "claims" and not citations:
+            # a claim rests on the passages it cites; missing evidence cites none by design
+            found = ("uncited", "Die Aussage zitiert keine Passage; sie ist nicht belegt.")
         if found:
             withheld.append(
                 {
@@ -1103,6 +1114,138 @@ def _step_check(
         found = _net_marking(text, step, paired, earlier)
         if found:
             return found
+    return None
+
+
+# One tax-point value stated for a position (#135): a new value ("sinkt auf 16.6 TP", "beträgt neu
+# 16.6 TP"), which must be a value the position changes to, or a value as such ("beträgt 16.6 TP",
+# "wird mit 16.6 TP vergütet"), which must be one the brief has for it in any compared edition. A
+# difference ("um 5 TP") or an amount without such a verb ("der Antrag von 10 TP") is no value.
+NEW_VALUE = re.compile(
+    rf"\b(?:auf|neu(?:\s+bei)?|beträgt\s+neu|betragen\s+neu)\s+({NUMBER})\s*{UNIT}\b",
+    re.IGNORECASE,
+)
+ANY_VALUE = re.compile(
+    rf"\b(?:beträgt|betragen|betrug|betrugen|liegt\s+bei|liegen\s+bei|lag\s+bei|lagen\s+bei"
+    rf"|(?:wird|werden|wurde|wurden|ist|sind|war|waren)\s+mit)\s+({NUMBER})\s*{UNIT}\b",
+    re.IGNORECASE,
+)
+
+
+def _value_owner(text: str, at: int, positions: Sequence[Mapping]) -> Mapping | None:
+    """The one selected position a single value at ``at`` is stated for: the one its own segment
+    names (a comma, "und" or "sowie" ends one), else the one its sentence part names, else the one
+    the whole text names, else the one selected position. A position the brief does not cover, or
+    more than one, leaves the value unchecked."""
+    hard = [0, *(m.end() for m in HARD_BOUNDARY.finditer(text)), len(text)]
+    a = max(h for h in hard if h <= at)
+    b = min(h for h in hard if h > at)
+    soft = [m.start() for m in STEP_BOUNDARY.finditer(text, a, b)]
+    s = max([a, *(x for x in soft if x <= at)])
+    e = min([b, *(x for x in soft if x > at)])
+    selected = {p["bag_code"] for p in positions}
+    for span in ((s, e), (a, b), (0, len(text))):
+        found = {m[2]["bag_code"]: m[2] for m in _subjects(text[span[0] : span[1]], positions)}
+        if found:
+            (code, owner), *rest = found.items()
+            return owner if not rest and code in selected else None
+    return positions[0] if len(positions) == 1 else None
+
+
+def _value_check(
+    text: str, positions: Sequence[Mapping], excerpts: Mapping[str, Sequence] | None
+) -> tuple[str, str] | None:
+    """A single tax-point value the brief does not have for the position it is stated for. An
+    amount inside a stated step is the step's (_step_check); a position whose tax points the brief
+    does not give is not checked here."""
+    steps = [m.span() for rule in STEPS for m in rule.finditer(text)]
+    steps += [m.span() for m in JOINED_AMOUNTS.finditer(text)]
+    for rule, new in ((NEW_VALUE, True), (ANY_VALUE, False)):
+        for m in rule.finditer(text):
+            if any(a <= m.start(1) < b for a, b in steps):
+                continue
+            p = _value_owner(text, m.start(1), positions)
+            if p is None:
+                continue
+            known = [(x, y) for x, y, _ in _edition_steps(p)] + _steps(p)
+            values = {_decimal(y) for _, y in known} | (
+                set() if new else {_decimal(x) for x, _ in known}
+            )
+            values.discard(None)
+            if values and _decimal(m[1]) not in values:
+                return (
+                    "single_value",
+                    f"Der Brief hat für {p['bag_code']} keinen Taxpunktwert {m[1]}; belegt ist "
+                    f"{p['bag_code']}: {_summary(p, excerpts or {})}.",
+                )
+    return None
+
+
+# A position called unchanged or struck (#135). "Unverändert" is checked like a denied change: about
+# the tariff alone against the tax-point steps, else against every change. "Gestrichen" is checked
+# against the brief's status: only a removed position is struck. A part of the text struck within a
+# position ("der Verweis wurde gestrichen") and a total kept unchanged ("die Gesamtvergütung bleibt
+# unverändert") are no such statement.
+UNCHANGED = re.compile(r"\bunver(?:ä|ae)ndert\w*", re.IGNORECASE)
+STRUCK = re.compile(r"\b(?:gestrichen\w*|streicht|streichen|streichung\w*)", re.IGNORECASE)
+STRUCK_PARTS = ("satz", "zusatz", "absatz", "wort", "hinweis", "fussnote", "ziffer", "passus", "teil")
+TOTAL = ("gesamt", "insgesamt", "summe")
+
+
+def _status_check(
+    text: str, positions: Sequence[Mapping], excerpts: Mapping[str, Sequence] | None
+) -> tuple[str, str] | None:
+    """A position called "unverändert" that the brief shows changed, or one called "gestrichen"
+    that the brief keeps in the later edition. A cue counts for the positions its own segment
+    names (a comma, "und" or "sowie" ends one), else for those of its clause; a negated cue ("nicht
+    gestrichen") or an open question ("ob ...") is not checked."""
+    for sentence in HARD_BOUNDARY.split(text):  # a sentence end is not the period of a day
+        for clause in _clauses(sentence):
+            words = _words(clause)
+            if "ob" in words or clause.rstrip().endswith("?"):
+                continue
+            for rule, struck in ((UNCHANGED, False), (STRUCK, True)):
+                for m in rule.finditer(clause):
+                    if NEGATIONS & set(_words(clause[: m.start()])[-3:]):
+                        continue
+                    soft = [0, *(x.start() for x in STEP_BOUNDARY.finditer(clause)), len(clause)]
+                    a = max(x for x in soft if x <= m.start())
+                    b = min(x for x in soft if x > m.start())
+                    # the positions its segment names, else its clause; a position the brief does
+                    # not cover counts as named, so it never passes the cue to a selected one
+                    subjects = _subjects(clause[a:b], positions) or _subjects(clause, positions)
+                    codes = {s[2]["bag_code"] for s in subjects}
+                    scoped = [p for p in positions if p["bag_code"] in codes]
+                    if not scoped:
+                        continue
+                    if struck:
+                        if _textual(words, scoped) or any(w.startswith(STRUCK_PARTS) for w in words):
+                            continue
+                        kept = [p for p in scoped if p.get("status") not in (None, "removed")]
+                        if kept:
+                            codes = ", ".join(p["bag_code"] for p in kept)
+                            none = "sie nicht" if len(kept) == 1 else "keine davon"
+                            return (
+                                "position_status",
+                                f"Der Brief führt {codes} in der späteren Ausgabe weiter; "
+                                f"gestrichen ist {none}.",
+                            )
+                        continue
+                    if any(w.startswith(TOTAL) for w in words):
+                        continue
+                    tariff = any(w.startswith(TARIFF) or w == "tp" for w in words) and not _textual(
+                        words, scoped
+                    )
+                    changed = _changed(scoped, tariff=tariff)
+                    if changed:
+                        return (
+                            "position_status",
+                            "Der Brief belegt eine Änderung: "
+                            + "; ".join(
+                                f"{p['bag_code']}: {_summary(p, excerpts or {})}" for p in changed
+                            )
+                            + ".",
+                        )
     return None
 
 

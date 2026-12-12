@@ -27,11 +27,13 @@ from test_product_evidence import (
     EXCERPTS,
     JUL,
     MICROARRAY,
+    MICROARRAY_CONTENT,
     RECORDS,
     S22_1,
     S24_1,
     S25_5,
     S25_7,
+    S41_1,
     SCREENING,
 )
 
@@ -249,7 +251,7 @@ def test_each_step_of_a_three_edition_brief_is_checked_against_its_own_edition(t
         "Die Senkung der Position 4700.00 von 21.6 TP auf 19.0 TP gilt ab 1. April 2026.",
         "Die Senkung der Position 4700.00 von 19.0 TP auf 16.6 TP gilt ab 1. April 2026.",
     ]
-    assert withheld(claims, [three], citations=()) == [("value", 3), ("validity_date", 5)]
+    assert withheld(claims, [three]) == [("value", 3), ("validity_date", 5)]
 
 
 def test_each_date_of_a_three_edition_brief_belongs_to_its_own_step(three):
@@ -259,7 +261,7 @@ def test_each_date_of_a_three_edition_brief_belongs_to_its_own_step(three):
         "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 19.0 TP und per 1. April 2026 von "
         "19.0 TP auf 16.6 TP.",
     ]
-    assert withheld(claims, [three], citations=()) == [("validity_date", 1)]
+    assert withheld(claims, [three]) == [("validity_date", 1)]
 
 
 # --- effective dates --------------------------------------------------------------------------
@@ -277,12 +279,13 @@ def test_a_claimed_effective_date_must_be_the_one_of_the_official_edition():
 
 
 def test_a_text_change_applies_from_the_later_edition():
-    position = {**MICROARRAY, "valid_from": JUL}
+    # cited by section 4.1, the passage that carries 6107.35's change by content
+    position = {**MICROARRAY_CONTENT, "valid_from": JUL}
     claims = [
         "Die Textänderung der Position 6107.35 gilt ab 1. Juli 2026.",
         "Die Textänderung der Position 6107.35 gilt ab 1. Januar 2026.",
     ]
-    assert withheld(claims, [position], citations=()) == [("validity_date", 1)]
+    assert withheld(claims, [position], citations=(S41_1,)) == [("validity_date", 1)]
 
 
 def test_decision_publication_and_edition_dates_are_not_effective_dates():
@@ -341,7 +344,7 @@ def test_mit_wirkung_vom_gives_an_effective_date():
 
 def test_a_date_the_brief_leaves_open_is_never_shown_as_checked():
     # a removed position: the brief names no date from which the removal applies
-    assert withheld(["Position 8888.00 entfällt per 1. Juli 2026."], [REMOVED], citations=()) == [
+    assert withheld(["Position 8888.00 entfällt per 1. Juli 2026."], [REMOVED]) == [
         ("validity_open", 0)
     ]
 
@@ -404,7 +407,7 @@ def test_each_clause_dates_the_positions_it_names(three_both):
         "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 19.0 TP; Position 1368.00 "
         "steigt per 1. April 2026 von 59.4 TP auf 64.4 TP.",
     ]
-    assert withheld(claims, three_both, citations=()) == [("validity_date", 1)]
+    assert withheld(claims, three_both) == [("validity_date", 1)]
 
 
 def test_a_step_whose_amendment_prints_only_the_new_value_is_dated_by_the_frozen_records(
@@ -424,7 +427,7 @@ def test_a_step_whose_amendment_prints_only_the_new_value_is_dated_by_the_frozen
         "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. April 2026.",
         "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Juli 2026.",
     ]
-    assert withheld(claims, [position], citations=()) == [("validity_date", 1)]
+    assert withheld(claims, [position]) == [("validity_date", 1)]
 
 
 def test_a_denied_reason_the_brief_finds_is_told_apart_from_an_unsupported_one():
@@ -468,10 +471,10 @@ def test_every_form_of_a_step_and_its_date_is_checked(form, subject, where):
 
 
 def _reason(claim: str, positions: list, earlier: str | None = None) -> str:
-    """The reason the check gives for withholding the one claim (cited by no passage)."""
+    """The reason the check gives for withholding the one claim (cited by S25_5)."""
     answer = {
         "status": "answered",
-        "claims": [{"text": claim, "citations": []}],
+        "claims": [{"text": claim, "citations": [S25_5]}],
         "missing_evidence": [],
     }
     result = pe.verify(answer, positions, RECORDS, [S24_1, S25_5, S25_7], EXCERPTS, earlier=earlier)
@@ -480,11 +483,11 @@ def _reason(claim: str, positions: list, earlier: str | None = None) -> str:
 
 
 def _status(claim: str, positions: list, earlier: str | None) -> str:
-    """How the console shows the one claim (cited by no passage): verified, contradicted, not
+    """How the console shows the one claim (cited by S25_5): verified, contradicted, not
     checkable, or unsupported (apps/tarifguard/lib/analyst.ts)."""
     answer = {
         "status": "answered",
-        "claims": [{"text": claim, "citations": []}],
+        "claims": [{"text": claim, "citations": [S25_5]}],
         "missing_evidence": [],
     }
     result = pe.verify(answer, positions, RECORDS, [S24_1, S25_5, S25_7], EXCERPTS, earlier=earlier)
@@ -869,7 +872,7 @@ def test_a_date_after_its_step_behind_a_comma_stays_unbound(three):
         "Position 4700.00 sinkt von 21.6 TP auf 19.0 TP, gültig ab 1. Juli 2026, und von 19.0 TP "
         "auf 16.6 TP, gültig ab 1. April 2026.",
     ]
-    assert withheld(claims, [three], citations=()) == [("validity_open", 0), ("validity_open", 1)]
+    assert withheld(claims, [three]) == [("validity_open", 0), ("validity_open", 1)]
 
 
 def test_a_date_belongs_to_the_one_step_of_its_own_clause(three):
@@ -889,7 +892,7 @@ def test_a_date_belongs_to_the_one_step_of_its_own_clause(three):
         "Position 4700.00 sinkt von 21.6 TP auf 19.0 TP und per 1. März 2026 von 19.0 TP auf "
         "16.6 TP.",
     ]
-    assert withheld(claims, [three], citations=()) == [
+    assert withheld(claims, [three]) == [
         ("validity_date", 1),
         ("validity_open", 2),
         ("validity_open", 3),
@@ -911,7 +914,7 @@ def test_two_positions_joined_by_a_comma_and_und_keep_each_its_own_date(three_bo
         "Position 4700.00 sinkt per 1. Juli 2026 von 21.6 TP auf 19.0 TP, und Position 1368.00 "
         "steigt per 1. April 2026 von 59.4 TP auf 64.4 TP.",
     ]
-    assert withheld(claims, three_both, citations=()) == [("validity_date", 1)]
+    assert withheld(claims, three_both) == [("validity_date", 1)]
 
 
 def test_a_sign_belongs_to_its_amount_and_a_mark_of_open_role_leaves_the_step_unchecked():
@@ -968,7 +971,7 @@ def test_a_dash_joins_two_tax_point_amounts_never_a_position_number(three_both):
         "4700.00 sinkt von 19.0 TP auf 99.0 TP – 3 weitere Positionen bleiben gleich.",
         "4700.00 sinkt von 19.0 TP auf 16.6 TP – 1. Juli 2026.",
     ]
-    assert withheld(claims, three_both, citations=()) == [
+    assert withheld(claims, three_both) == [
         ("value", 1),
         ("value", 3),
         ("value", 4),
@@ -1100,3 +1103,98 @@ def test_the_console_shows_what_the_service_check_says_about_dates():
         "open": [("validity_open", 1)],
     }
     assert json.loads(CONSOLE.read_text(encoding="utf-8")) == fixture
+
+
+# --- claims without a citation, single tax-point values, "unverändert" and "gestrichen" (#135) -----
+
+
+def _held(claims: list[dict], positions: list, missing: tuple[str, ...] = ()) -> list[dict]:
+    """Every withheld statement of one answer, after checking that the answer was not rewritten."""
+    answer = {"status": "answered", "claims": claims, "missing_evidence": list(missing)}
+    before = json.dumps(answer, sort_keys=True)
+    result = pe.verify(answer, positions, RECORDS, [S24_1, S25_5, S25_7], EXCERPTS)
+    assert json.dumps(answer, sort_keys=True) == before
+    return result["withheld"]
+
+
+def test_a_claim_without_a_citation_is_withheld_with_its_text_kept():
+    text = "Position 4700.00 sinkt von 21.6 TP auf 16.6 TP."
+    (held,) = _held([{"text": text, "citations": []}], [AUFTRAGSTAXE])
+    assert (held["where"], held["index"], held["kind"], held["text"]) == ("claims", 0, "uncited", text)
+    assert held["reason"] == "Die Aussage zitiert keine Passage; sie ist nicht belegt."
+    # the same claim with a citation stays, and missing evidence carries no citations by design
+    assert _held([{"text": text, "citations": [S25_5]}], [AUFTRAGSTAXE]) == []
+    assert _held([], [AUFTRAGSTAXE], missing=("Keine Passage nennt ein Inkrafttreten.",)) == []
+
+
+def test_a_wrong_single_tax_point_value_of_a_position_of_the_brief_is_withheld():
+    wrong = "Die Auftragstaxe (4700.00) beträgt neu 15.6 TP."
+    (held,) = _held([{"text": wrong, "citations": [S25_5]}], [AUFTRAGSTAXE])
+    assert (held["kind"], held["text"], held["positions"]) == ("single_value", wrong, ["4700.00"])
+    assert held["reason"] == (
+        "Der Brief hat für 4700.00 keinen Taxpunktwert 15.6; belegt ist 4700.00: Taxpunkte "
+        "21.6 → 16.6; Änderungsdokument S. 25."
+    )
+    right = "Die Auftragstaxe (4700.00) beträgt neu 16.6 TP."
+    assert _held([{"text": right, "citations": [S25_5]}], [AUFTRAGSTAXE]) == []
+
+
+def test_a_changed_position_called_unchanged_is_withheld():
+    claim = "Die Taxpunkte der Position 4700.00 bleiben unverändert."
+    (held,) = _held([{"text": claim, "citations": [S25_5]}], [AUFTRAGSTAXE])
+    assert (held["kind"], held["text"]) == ("position_status", claim)
+    assert held["reason"] == (
+        "Der Brief belegt eine Änderung: 4700.00: Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25."
+    )
+
+
+def test_a_kept_position_called_struck_is_withheld():
+    claim = "Die Position 4700.00 wird per 1. Juli 2026 gestrichen."
+    (held,) = _held([{"text": claim, "citations": [S25_5]}], [AUFTRAGSTAXE])
+    assert (held["kind"], held["text"]) == ("position_status", claim)
+    assert held["reason"] == (
+        "Der Brief führt 4700.00 in der späteren Ausgabe weiter; gestrichen ist sie nicht."
+    )
+
+
+def test_true_values_differences_and_other_amounts_stay():
+    claims = [
+        "Position 4700.00 sinkt um 5 TP auf 16.6 TP.",  # a difference, and the right new value
+        "Die Auftragstaxe wird neu mit 16.6 TP vergütet.",
+        "Die Auftragstaxe betrug 21.6 TP.",  # the value before the change
+        "Der Antrag des Labors von 10 TP wurde nicht übernommen.",  # no value of the position
+        "Position 1779.00 beträgt 99.0 TP.",  # a position the brief does not cover
+    ]
+    assert withheld(claims, [AUFTRAGSTAXE]) == []
+    # a value of the earlier edition stated as the new one is wrong
+    assert withheld(["Position 4700.00 sinkt auf 21.6 TP."], [AUFTRAGSTAXE]) == [
+        ("single_value", 0)
+    ]
+
+
+def test_a_value_belongs_to_the_position_its_own_segment_names():
+    right = "Position 4700.00 sinkt auf 16.6 TP und Position 1368.00 steigt auf 64.4 TP."
+    swapped = "Position 4700.00 sinkt auf 64.4 TP und Position 1368.00 steigt auf 16.6 TP."
+    assert withheld([right, swapped], [AUFTRAGSTAXE, SCREENING]) == [("single_value", 1)]
+
+
+def test_a_wrong_single_value_under_missing_evidence_is_withheld_too():
+    held = _held([], [AUFTRAGSTAXE], missing=("Offen ist, warum 4700.00 neu 15.6 TP beträgt.",))
+    assert [(w["where"], w["kind"]) for w in held] == [("missing_evidence", "single_value")]
+
+
+def test_true_statements_of_an_unchanged_tariff_or_a_struck_position_stay():
+    claims = [
+        "Die Taxpunkte der Position 6107.35 bleiben unverändert.",  # only its text changed
+        "Die Gesamtvergütung für 4700.00 und 1368.00 bleibt unverändert.",  # a total
+        "Position 8888.00 wird gestrichen.",  # removed in the later edition
+        "Bei 6107.35 wurde der Verweis auf SR 11.11 gestrichen.",  # a part of the text
+        "Position 4700.00 wird nicht gestrichen.",  # negated
+        "Offen ist, ob 4700.00 unverändert bleibt.",  # an open question
+        "Position 4700.00 sinkt, Position 9999.00 wird gestrichen.",  # another position is struck
+    ]
+    assert withheld(claims, [AUFTRAGSTAXE, SCREENING, MICROARRAY, REMOVED]) == []
+    # a position whose text changed is not unchanged as a whole
+    assert withheld(["Position 6107.35 bleibt unverändert."], [MICROARRAY]) == [
+        ("position_status", 0)
+    ]

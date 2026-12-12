@@ -429,7 +429,7 @@ def test_a_true_negative_about_the_tariff_of_a_position_whose_text_changed_stays
                     "'Limitationen' geändert. Diese Änderung wird in der Passage zu Position 1368.00 "
                     "dokumentiert."
                 ),
-                "citations": [],
+                "citations": [S25_5],
             }
         ],
         "missing_evidence": [],
@@ -475,7 +475,8 @@ def test_open_points_about_in_force_and_evaluation_stay_even_where_passages_name
 
 def test_claude_s_true_statements_of_2026_12_02_stay():
     # run ca-20261202T162345Z-e8c8d6cb, verbatim: a pronoun ("diese Position" is 6107.35), an
-    # adjective ("gültige Tarif") and a question clause ("nennen nicht, welche") deny nothing
+    # adjective ("gültige Tarif") and a question clause ("nennen nicht, welche") deny nothing; claim
+    # 0 cites no passage and is withheld for that alone (#135)
     answer = {
         "status": "partial",
         "claims": [
@@ -506,7 +507,9 @@ def test_claude_s_true_statements_of_2026_12_02_stay():
         [S25_5, S25_7, S24_1, S25_1],
         EXCERPTS,
     )
-    assert (result["status"], result["withheld"]) == ("consistent", [])
+    assert [(w["where"], w["index"], w["kind"]) for w in result["withheld"]] == [
+        ("claims", 0, "uncited")
+    ]
 
 
 def test_a_denied_wording_or_a_sentence_without_a_position_denies_no_mention():
@@ -592,7 +595,12 @@ def test_the_saved_denials_of_6107_35_s_official_text_change_are_withheld():
     supplied = [S24_1, S26_1, S23_2, S41_1, S25_1]
     result = pe.verify(A8F4735F, [MICROARRAY], RECORDS, supplied, EXCERPTS)
     withheld = {(w["where"], w["index"]): w["kind"] for w in result["withheld"]}
-    assert withheld == {("claims", 0): "change", ("claims", 1): "change"}
+    assert withheld == {
+        ("claims", 0): "change",
+        ("claims", 1): "change",
+        ("claims", 2): "uncited",  # no citation (#135); the check finds nothing else in it
+        ("claims", 3): "uncited",
+    }
     assert result["checks"][0]["official_change"] == "not_reported"
 
 
@@ -709,9 +717,11 @@ def test_the_true_4_1_reason_stays_and_the_denial_is_withheld_with_the_content_l
         "unrelated_citations": [],
     }
     denied = pe.verify(A8F4735F, [MICROARRAY_CONTENT], RECORDS, [S41_1], EXCERPTS)
-    assert {(w["where"], w["index"]) for w in denied["withheld"]} == {
-        ("claims", 0),
-        ("claims", 1),
+    assert {(w["where"], w["index"], w["kind"]) for w in denied["withheld"]} == {
+        ("claims", 0, "change"),
+        ("claims", 1, "change"),
+        ("claims", 2, "uncited"),  # no citation (#135)
+        ("claims", 3, "uncited"),
     }
 
 
@@ -723,7 +733,7 @@ def test_a_true_sentence_denying_the_tariff_but_stating_the_text_change_stays():
             {
                 "text": "Bei 6107.35 wurde der Tarif nicht geändert, aber die Spalte Limitationen "
                 "wurde angepasst.",
-                "citations": [],
+                "citations": [S41_1],
             }
         ],
         "missing_evidence": [],

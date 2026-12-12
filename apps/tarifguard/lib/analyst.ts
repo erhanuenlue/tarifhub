@@ -697,21 +697,41 @@ const NOT_CHECKABLE = new Set(["uncheckable", "validity_open"]);
  * brief finds ("reason") is contradicted, not unsupported. */
 const UNSUPPORTED = new Set(["validity_citation", "reason_citation"]);
 
-/** The headline of the check against the brief: how many statements were withheld, and why. */
+/** Withheld kinds that cite no passage at all: a claim with an empty citation list (#135). Missing
+ * evidence cites none by design and is never withheld for that. */
+const UNCITED = new Set(["uncited"]);
+
+// Every other withheld kind the verified evidence contradicts: a denied change, relationship,
+// reason, validity or mention, a tax-point step ("value"), an effective date ("validity_date"), and
+// since #135 one tax-point value the brief does not have for the position ("single_value") and a
+// changed position called "unverändert" or a kept one called "gestrichen" ("position_status").
+
+/** What the check against the brief covers, said with every headline: a statement of another
+ * kind is shown without being checked. */
+const CHECK_SCOPE =
+  "Geprüft: ob jede Aussage eine Passage zitiert, Taxpunkt-Schritte und einzelne Taxpunktwerte, " +
+  "«unverändert» und «gestrichen», verneinte Änderungen, Erwähnungen, Zusammenhänge und Begründungen " +
+  "sowie Daten des Inkrafttretens; anderen Inhalt prüft der Brief nicht.";
+
+/** The headline of the check against the brief: how many statements were withheld, and why, and
+ * what the check covers. */
 export function verificationText(v: Pick<AgentVerification, "status" | "withheld">): string {
-  if (v.status === "consistent") return "Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen.";
+  if (v.status === "consistent")
+    return `Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen. ${CHECK_SCOPE}`;
   const open = v.withheld.filter((w) => NOT_CHECKABLE.has(w.kind)).length;
   const unsupported = v.withheld.filter((w) => UNSUPPORTED.has(w.kind)).length;
-  const contradicted = v.withheld.length - open - unsupported;
+  const uncited = v.withheld.filter((w) => UNCITED.has(w.kind)).length;
+  const contradicted = v.withheld.length - open - unsupported - uncited;
   const head = `Gegen den Brief geprüft: ${v.withheld.length} Aussage(n) zurückgehalten`;
   const all: [number, string, string][] = [
     [contradicted, "widersprechen den verifizierten Belegen", "weil die verifizierten Belege ihnen widersprechen"],
     [unsupported, "belegen ihre Zitate nicht", "weil ihre Zitate sie nicht belegen"],
+    [uncited, "zitieren keine Passage", "weil sie keine Passage zitieren"],
     [open, "kann der Brief nicht prüfen", "weil der Brief sie nicht prüfen kann"],
   ];
   const parts = all.filter(([n]) => n > 0);
-  if (parts.length === 1) return `${head}, ${parts[0][2]}.`;
-  return `${head}: ${parts.map(([n, text]) => `${n} ${text}`).join(", ")}.`;
+  if (parts.length === 1) return `${head}, ${parts[0][2]}. ${CHECK_SCOPE}`;
+  return `${head}: ${parts.map(([n, text]) => `${n} ${text}`).join(", ")}. ${CHECK_SCOPE}`;
 }
 
 /** The statements of an answer that may be shown: every one the check did not withhold. */

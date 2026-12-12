@@ -74,7 +74,7 @@ PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the
 2. **Brief.** The change brief joins each change with the official passage that documents it. If no passage gives a reason, the reason stays open. No LLM is involved.
 3. **Search.** Retrieval ranks the commentary passages with BM25 and an e5 embedding, fused by reciprocal rank, strictly within the selected editions.
 4. **Answer.** The evidence agent may search at most twice and call the LLM at most three times. Every call is booked in a ledger with a spending limit before it is sent.
-5. **Check.** The draft is checked against the brief. A statement that contradicts it is withheld with its reason, never rewritten.
+5. **Check.** The draft is checked against the brief: whether each claim cites a passage, tax-point steps and single tax-point values, a position called unchanged ("unverändert") or struck ("gestrichen"), denied changes, mentions, relationships and reasons, and effective dates. A statement that fails a check is withheld with its reason, never rewritten; other content is shown unchecked.
 
 ### Models in the product
 
