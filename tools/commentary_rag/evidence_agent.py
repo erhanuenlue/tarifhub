@@ -291,7 +291,7 @@ class Spending:
 
 @dataclass(frozen=True)
 class ProductBooks:
-    """The Change Analyst's own books (ADR-030, proposed): one ledger outside ``BOOKS``, its own
+    """The Change Analyst's own books (ADR-030): one ledger outside ``BOOKS``, its own
     limit, and the prices of the model it accounts (a local model's are zero). A product run never
     reads or writes the research books, and a frozen Phase 4 case is refused here as well."""
 

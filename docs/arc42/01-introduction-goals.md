@@ -17,7 +17,7 @@ One trustworthy machine interface to ambulatory tariff data, in its three elemen
 
 - **Target group:** PIS/HIS vendors as machine consumers (REST/OpenAPI + FHIR R4 read), tariff experts who review uncertain mappings, practice users who look up records in the console, and AI agents that read frozen data over MCP.
 - **Need:** one versioned, provenance-carrying interface where a *served value is provably the value that was reviewed and frozen*, replacing per-vendor parsing and hand-reconciled version transitions with a single auditable source.
-- **Scope:** the CAS/MVP scope is the **data foundation** (two BAG sources: EAL XLSX, ePL FHIR R5), a **thin read-only serving API + MCP tools**, and the **TarifGuard console demo** (master-detail lookup, review form, labelled explain panel, [ADR-013](../adr/013-demo-scope.md)). Explicitly out of scope at MVP: TARDOC, patient data anywhere, and benchmarking. The human-in-the-loop review write-back is now implemented: the console review form proxies to the ingestion review endpoint (behind `INGEST_BASE_URL`), which validates, freezes and audits a new immutable version.
+- **Scope:** the CAS/MVP scope is the **data foundation** (two BAG sources: EAL XLSX, ePL FHIR R5), a **thin read-only serving API + MCP tools**, and the **TarifGuard console demo** (master-detail lookup, review form, an explain panel with a rule-generated explanation, [ADR-013](../adr/013-demo-scope.md)). Explicitly out of scope at MVP: TARDOC, patient data anywhere, and benchmarking. The human-in-the-loop review write-back is now implemented: the console review form proxies to the ingestion review endpoint (behind `INGEST_BASE_URL`), which validates, freezes and audits a new immutable version.
 
 Across all of this, no AI computes or mutates a billing value at serve time. This is the value-path invariant established in §8 (Crosscutting Concepts).
 
@@ -27,7 +27,7 @@ Across all of this, no AI computes or mutates a billing value at serve time. Thi
 - **UC-03 (freeze):** freeze seals AI contributions with provenance (`ai_model`, `ai_fields` recorded in metadata) into immutable, hash-verifiable versions. AI work becomes auditable, never silently mutable.
 - **UC-04 (serve deterministically):** deliberately zero AI. The value path is provably LLM-free, enforced by an AST boundary test in CI, so the determinism guarantee is itself a verified property of the deliverable.
 - **UC-06 (find):** multilingual-e5 embeddings give cross-lingual DE/FR/IT retrieval over frozen records. ML ranks, never alters, the served values.
-- **UC-09 (explain):** the serving `/api/v1/explain` endpoint is deterministic and record-grounded (no AI on the value path). The AI value is the L3 console's labelled, de-identified AI explanation seam, which can never change a served value.
+- **UC-09 (explain):** the serving `/api/v1/explain` endpoint is deterministic and record-grounded (no AI on the value path). The L3 console's explain panel shows that rule-generated text (no model), de-identified on input and shown outside the AI surface (PR #141 moves it there); it can never change a served value.
 - **Change explanation (pilot, outside the platform):** a local tool retrieves passages of the BAG commentaries on AL changes and has Claude write a German answer citing them by edition and page ([ADR-025](../adr/025-commentary-retrieval.md)). It is not wired into serving, MCP or the console, has no database access and never computes a tariff value; it was evaluated on eight dev cases ([§10](10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation)). Beside it, the change brief ([ADR-029](../adr/029-change-brief.md), accepted) joins the deterministic edition comparison, read-only, with verified BAG sources and calls no model; since 2026-12-02 a read-only Change Analyst API serves it to a TarifGuard page and to a standalone installation ([ADR-030](../adr/030-change-analyst-api.md), accepted).
 
 ## Functional requirements
@@ -42,7 +42,7 @@ Across all of this, no AI computes or mutates a billing value at serve time. Thi
 | FR-6 | Point-in-time and diff queries over record versions | UC-05 |
 | FR-7 | Multilingual semantic search (pgvector HNSW cosine, multilingual-e5 embeddings) | UC-06 |
 | FR-8 | Read-only MCP tools: search_tariffs, get_tariff, explain_record | UC-07, UC-09 |
-| FR-9 | TarifGuard console: master-detail lookup, review form (implemented, store-backed freeze via the ingestion review endpoint), labelled AI explain panel | UC-02, UC-08, UC-09 |
+| FR-9 | TarifGuard console: master-detail lookup, review form (implemented, store-backed freeze via the ingestion review endpoint), explain panel with a rule-generated explanation (no model) | UC-02, UC-08, UC-09 |
 
 ## Use-case catalogue
 
@@ -56,7 +56,7 @@ These five form the platform's value chain: harmonise → freeze → serve deter
 | UC-03 | Freeze record | Pipeline (automatic post-validation, expert approval loop via the ingestion review endpoint) | record passes deterministic validation and scoring | immutable version with SHA-256 record_hash + append-only audit entry | FR-4 | live |
 | UC-04 | Read tariff by code | API consumer (PIS/HIS) | GET /api/v1/tariffs/{system}/{code} | frozen record, served verbatim | FR-5 | live |
 | UC-06 | Semantic search | API consumer | free-text query (DE/FR/IT) against the search endpoint | ranked frozen records via pgvector cosine similarity | FR-7 | live |
-| UC-09 | Explain record | Practice user | user requests an explanation of a record (serving endpoint, console explain panel) | serving returns a deterministic, record-grounded explanation. The L3 console additionally shows a labelled, de-identified AI explanation. Served values never altered | FR-8, FR-9 | live (serving endpoint deterministic and record-grounded, console AI panel + de-id live) |
+| UC-09 | Explain record | Practice user | user requests an explanation of a record (serving endpoint, console explain panel) | serving returns a deterministic, record-grounded explanation. The L3 console shows that explanation, rule-generated (no model) and shown outside the AI surface (PR #141 moves it there), with the optional context de-identified. Served values never altered | FR-8, FR-9 | live (serving endpoint deterministic and record-grounded, console panel + de-id live) |
 
 ### Supporting use cases
 

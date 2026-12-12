@@ -36,7 +36,7 @@ const found: Record<string, unknown> = {};
 
 test.setTimeout(3_600_000);
 
-test("ADR-035: one click imports July 2026, every affected position opens its brief and its sources", async ({ page }) => {
+test("ADR-035: July 2026 is imported (by one click when it is not yet), the comparison lists its 174 positions and four of them open their brief and reason", async ({ page }) => {
   await page.goto("/change-analyst");
   await expect(page.getByTestId("edition-2026-01-01")).toContainText("importiert");
   const start = page.getByTestId("import-start");

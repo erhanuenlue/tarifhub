@@ -25,7 +25,7 @@ with every input it reads in `daten/`. It needs no repository code, no service a
 - `daten/replay-2026-12-03/summary.json`: an offline replay of the July 2026 import through the code of
   2026-12-03 (the reason roles, the content link, the per-change status), with the local model's saved
   readings of 2 December instead of a model call; a regression check of the rules, not a measurement of a
-  model. Section 12 of the notebook reads it; sections 7 and 9 carry dated corrections of that day.
+  model. Section 11 of the notebook reads it; sections 7 and 8 carry dated corrections of that day.
 
 Run records hold only public BAG material (the AL editions of 2026 and their commentaries) and the
 answers generated from it; no credential, no private case and no local path.

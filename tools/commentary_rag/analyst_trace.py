@@ -1,4 +1,4 @@
-"""Traces of the Change Analyst API (ADR-030, proposed): one span tree per run, named by its run ID.
+"""Traces of the Change Analyst API (ADR-030): one span tree per run, named by its run ID.
 
 A brief and an agent answer each get a root span carrying ``tarifhub.run_id``, the same ID the
 console shows and the run record and the notebook use; under it the phases of the run (the brief's

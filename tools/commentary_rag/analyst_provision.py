@@ -1,4 +1,4 @@
-"""Provision a standalone Change Analyst installation (ADR-030, proposed) from public sources only.
+"""Provision a standalone Change Analyst installation (ADR-030) from public sources only.
 
 The standalone Compose file (deploy/docker-compose.analyst.yml) runs this once on a fresh volume
 before the API starts; nothing comes from a developer's home directory. Each step is checked and

@@ -2,13 +2,6 @@
 
 **One machine interface to Swiss ambulatory tariff data: every record frozen, versioned and traceable to its official source, and every change between two editions explained with cited evidence.**
 
-[![CI](https://github.com/erhanuenlue/tarifhub/actions/workflows/ci.yml/badge.svg)](https://github.com/erhanuenlue/tarifhub/actions/workflows/ci.yml)
-[![Docs](https://github.com/erhanuenlue/tarifhub/actions/workflows/docs.yml/badge.svg)](https://erhanuenlue.github.io/tarifhub/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12_to_3.14-blue.svg)
-![PostgreSQL 16 with pgvector](https://img.shields.io/badge/PostgreSQL_16-pgvector-336791.svg)
-![Next.js 15](https://img.shields.io/badge/Next.js-15-black.svg)
-
 ## Tools used and third-party code
 
 Declaration of AI use and third-party code, as required for the FFHS submission.
@@ -20,6 +13,9 @@ Declaration of AI use and third-party code, as required for the FFHS submission.
 | diagram-design and Archify (Claude Code skills, run locally) | drew diagrams | `docs/diagrams/` |
 | Eraser | drew earlier diagrams | diagrams of the inherited base only |
 | Context7 | library documentation lookup | no file of its own |
+| Claude Opus 5.5 (`claude-opus-5-5`) | drafted the Z4 questions; the author reviewed, corrected and released them (ADR-036) | the frozen set `z4-primary-v1`, [freeze record](tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json) |
+| OpenAI Codex CLI | pre-rated the blinded Phase 4 review packet; the author checked and confirmed every line before the key was opened | Phase 4 ratings, [§10](docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation) |
+| Four Z4 judges: `gpt-6.2-astra` and `gemini-4-carbon` (reasoning), `gpt-6-luna` and `jev-1.14.0` (typed) | scored the Z4 answers and the control; validated against the author's ratings (ADR-036) | [Z4 evidence](docs/evidence/2026-12-11-z4-primary-run.md) |
 
 The author set the goals and constraints, took the decisions in `docs/adr/` and is responsible for the result. Where model output was accepted, corrected or rejected is recorded in the pull requests and in `docs/evidence/`.
 
@@ -30,6 +26,13 @@ The author set the goals and constraints, took the decisions in `docs/adr/` and 
 - `tools/commentary_rag/templates/`: the chat template of the Qwen3 MLX build (pinned by SHA-256, ADR-033)
 - `docs/diagrams/change-analyst-request-path.html`: the embedded Archify viewer (Apache-2.0 and MIT, notices inside the file)
 
+[![CI](https://github.com/erhanuenlue/tarifhub/actions/workflows/ci.yml/badge.svg)](https://github.com/erhanuenlue/tarifhub/actions/workflows/ci.yml)
+[![Docs](https://github.com/erhanuenlue/tarifhub/actions/workflows/docs.yml/badge.svg)](https://erhanuenlue.github.io/tarifhub/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12_to_3.14-blue.svg)
+![PostgreSQL 16 with pgvector](https://img.shields.io/badge/PostgreSQL_16-pgvector-336791.svg)
+![Next.js 15](https://img.shields.io/badge/Next.js-15-black.svg)
+
 ## Inherited base and this project
 
 | | Inherited base, commit `530f850` | This project, `530f850..main` |
@@ -37,7 +40,7 @@ The author set the goals and constraints, took the decisions in `docs/adr/` and 
 | What | The platform: ingestion, frozen and versioned records, the serving API (REST, FHIR R4), semantic search, MCP tools, TarifIQ and the TarifGuard console (ADR-001 to ADR-019) | The **Change Analyst**: dated edition import, deterministic edition comparison, retrieval over the official commentaries, the change brief, the bounded evidence agent, its API, console page, standalone installation and evaluation (ADR-020 to ADR-036) |
 | Where | `services/`, `apps/tarifguard/`, `db/`, `deploy/helm/` | New: `tools/commentary_rag/`, `notebooks/z6-change-analyst/`, `data/manifests/`, `deploy/docker-compose.analyst.yml`, `deploy/analyst/`. Extended: `services/ingestion`, `services/serving`, `apps/tarifguard` (page `/change-analyst`) |
 
-`git diff --stat 530f850..main` lists every changed file. The full account with pull requests and evidence is in [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).
+`git diff --stat 530f850..main` lists every changed file in a full clone; a static list per folder, for a shallow clone or the FFHS copy, is in the account below. The full account with pull requests and evidence is in [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).
 
 ## What it does
 
@@ -61,7 +64,7 @@ Models run only before a record is frozen, where they may fill non-billing field
 | **L1 Serving** (TarifCore) | read-only REST and FHIR R4 API: point in time, version diff, semantic search | `services/serving/` | inherited, extended |
 | **L1 MCP** (TarifMCP) | read-only tools for AI agents: `search_tariffs`, `get_tariff`, `explain_record` | `services/mcp/` | inherited |
 | **L2 Intelligence** (TarifIQ) | deterministic rule checks over frozen records, no LLM | `services/intelligence/` | inherited |
-| **L3 Console** (TarifGuard) | search, record detail, human review, labelled explain panel, coding check, **Change Analyst page** | `apps/tarifguard/` | inherited, extended |
+| **L3 Console** (TarifGuard) | search, record detail, human review, explain panel (rule-generated, no model), coding check, **Change Analyst page** | `apps/tarifguard/` | inherited, extended |
 | **Change Analyst** | change brief without an LLM, bounded evidence agent, API, evaluation | `tools/commentary_rag/` | **new** |
 
 PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the only contract between L0 and L1. The container view and all other diagrams are in the [architecture documentation](docs/arc42/05-building-block-view.md).
@@ -214,7 +217,7 @@ Each step was planned and frozen before its run, has its own ledger and an evide
 | Phase 2, retrieval | Recall@5 and MRR@5 of BM25, dense (e5) and hybrid, on 8 development cases | hybrid with edition filter: Recall@5 0.667 → 0.833, MRR@5 0.667 → 0.722 after one correction | [retrieval](docs/evidence/2026-11-14-commentary-retrieval.md), [generation](docs/evidence/2026-11-15-commentary-generation.md) |
 | Phase 3, agent | fixed top 5, fixed top 10 and the evidence agent on 6 frozen cases, rated blind | overall "yes": agent 5 of 5, top 10 4 of 5, top 5 3 of 5 (one run per cell, one rater) | [comparison](docs/evidence/2026-11-21-phase3-E-comparison.md), ADR-026 |
 | Phase 4, coverage | an explicit coverage decision of the agent, one live repetition over 19 cases | three conditions solve 18 of 19 each; the planned main result was not demonstrated, closed as exploratory | [offline](docs/evidence/2026-11-25-phase4-coverage-decision-offline.md), [books](docs/evidence/2026-11-26-phase4-repetition-books-offline.md), ADR-027, ADR-028 |
-| Z4 and Z5, judges | three answer variants on unseen material, scored by four judges against a human reference | built and tested offline; the report of the protected run is pending | [plan](tools/commentary_rag/z4/README.md), ADR-036 |
+| Z4 and Z5, judges | three answer variants on unseen material, scored by four judges against a human reference | run on 9 to 11 December 2026: only `gpt-6.2-astra` meets the thresholds (kappa 0.69 against the human reference, no `ja` to 20 planted errors); by its verdicts B 19, A 18, C 16 `ja` of 20, no demonstrated difference (one rater, 20 answers, five families) | [evidence](docs/evidence/2026-12-11-z4-primary-run.md), [plan](tools/commentary_rag/z4/README.md), ADR-036 |
 | Z6, operation | cost, tokens, latency and traces of the Change Analyst | executed notebook with its data | [notebook](notebooks/z6-change-analyst/README.md) |
 
 These are observations on a few cases checked by one person, not estimates for other questions. The limits are listed in [`tools/commentary_rag/README.md`](tools/commentary_rag/README.md#limitations).

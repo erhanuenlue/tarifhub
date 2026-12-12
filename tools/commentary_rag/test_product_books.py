@@ -1,4 +1,4 @@
-"""Offline tests for the Change Analyst's own books and local provider (ADR-030, proposed).
+"""Offline tests for the Change Analyst's own books and local provider (ADR-030).
 
 The product books (``evidence_agent.ProductBooks``) let the bounded agent answer a question for the
 console without touching the research books: one ledger outside ``BOOKS``, its own limit, the
