@@ -30,14 +30,14 @@
       "Bash(npm run build *)",
       "Bash(npm test *)",
       "Bash(npm run test *)",
-      "Bash(docker build *)"
+      "Bash(docker build *)",
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr ready)",
+      "Bash(gh pr update-branch)",
+      "Bash(gh pr merge --squash --delete-branch)"
     ],
     "ask": [
-      "Bash(git push *)",
-      "Bash(git merge *)",
-      "Bash(gh pr create *)",
-      "Bash(gh pr ready *)",
-      "Bash(gh pr merge *)",
       "Bash(gh pr close *)",
       "Bash(gh pr reopen *)"
     ],
@@ -53,7 +53,22 @@
       "Bash(kubectl delete*)",
       "Bash(helm uninstall*)",
       "Edit(.env*)",
-      "Edit(**/.env*)"
+      "Edit(**/.env*)",
+      "Bash(git push *--force*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git push * +*)",
+      "Bash(git push *--delete*)",
+      "Bash(git push * :*)",
+      "Bash(git push * main)",
+      "Bash(git push *:main*)",
+      "Bash(git push *refs/heads/main*)",
+      "Bash(gh pr create *--repo*)",
+      "Bash(gh pr create * -R *)",
+      "Bash(gh pr merge *--admin*)",
+      "Bash(gh api *protection*)",
+      "Bash(gh api *rulesets*)",
+      "Bash(gh repo edit *)"
     ]
   },
   "hooks": {
