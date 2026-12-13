@@ -1274,3 +1274,252 @@ def test_unchanged_said_of_another_subject_is_no_status_of_the_position():
 def test_a_negated_value_is_not_read_as_stated():
     # regression 4: "nicht" is no word of an inverted subject
     assert withheld(["Die Auftragstaxe beträgt nicht 59.4 TP."], [AUFTRAGSTAXE]) == []
+
+
+# --- the three-position control of #167: the tariff of 6107.35 beside its text change ---------------
+
+# The control's positions as the persisted comparison gives them: 4700.00 21.6 -> 16.6 TP, 1368.00
+# 59.4 -> 64.4 TP, 6107.35 with 1620 TP in both editions and only its Limitationen text changed.
+CONTROL = [AUFTRAGSTAXE, SCREENING, MICROARRAY_CONTENT]
+
+
+def _control(*missing: str, records: Mapping = RECORDS) -> list[dict]:
+    """Every withheld statement of an answer to the control, with the passages the run supplied:
+    the commentary on 4700.00 and 1368.00, and section 4.1, which carries the change of 6107.35."""
+    answer = {"status": "partial", "claims": [], "missing_evidence": list(missing)}
+    supplied = [S24_1, S25_5, S25_7, S41_1]
+    return pe.verify(answer, CONTROL, records, supplied, EXCERPTS, earlier="2026-01-01")["withheld"]
+
+
+def test_an_unchanged_tariff_said_in_its_own_subordinate_clause_stays():
+    # run ca-20261212T185233Z-3aeac273 (local model), missing evidence 4, verbatim and true:
+    # "unverändert" is said of the tariff in its own "dass" clause, the Limitation in another
+    true = (
+        "Es fehlt eine Belegung für die Aussage, dass die Änderung in der Limitation von 6107.35 "
+        "eine Änderung des Tarifs darstellt, da die verifizierten Angaben besagen, dass der Tarif "
+        "unverändert bleibt."
+    )
+    assert _control(true) == []
+
+
+def test_a_denied_tariff_change_in_its_own_subordinate_clause_stays():
+    # the same run, missing evidence 1, verbatim and true: the "da" clause denies a change of the
+    # tariff of 6107.35 alone; 1368.00 stands in the main clause, and the conjunct after "und"
+    # states the Limitation change, it does not deny it
+    true = (
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 1368.00 und 6107.35, da die Position 6107.35 keine Änderung im "
+        "Tarif hat und die Änderung in der Limitation nur eine Redaktionssache ist."
+    )
+    assert _control(true) == []
+
+
+def test_the_two_statements_stay_in_the_other_words_of_their_forms():
+    # the few words a form leaves open say the same thing, and each statement is true of 6107.35
+    true = (
+        "Es fehlt eine Erklärung für den Zusammenhang zwischen den Änderungen bei den Positionen "
+        "1368.00 und 6107.35, weil Position 6107.35 keine Änderung im Tarif hat und die Änderung "
+        "in der Limitation lediglich eine Redaktionssache ist.",
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 4700.00 und 6107.35, da die Position 6107.35 keine Änderung im "
+        "Tarif hat.",
+        "Es fehlt ein Beleg für die Aussage, dass die Änderung in der Limitation von Position "
+        "6107.35 eine Änderung des Tarifs darstellt, weil die verifizierten Angaben besagen, dass "
+        "der Tarif unverändert bleibt.",
+    )
+    assert _control(*true) == []
+
+
+def test_the_control_s_denial_of_the_documented_link_stays_withheld():
+    # runs ca-20261212T183801Z-8c0177df (missing evidence 0) and ca-20261212T185233Z-3aeac273
+    # (missing evidence 0), verbatim and false: the passage they name states the link itself
+    # ("... indem der Tarif für die Position 1368.00 ... erhöht wird, da die Auftragstaxe ...
+    # reduziert wird")
+    false = (
+        "Der dokumentierte Zusammenhang zwischen den Änderungen bei Positionen 4700.00 und 1368.00 "
+        "wird nur indirekt durch die Begründung in der Passage 2026-07-01/p6/s2.5/5 erklärt, aber "
+        "keine explizite Verknüpfung zwischen den beiden Positionen wird direkt dargelegt.",
+        "Der dokumentierte Zusammenhang zwischen den Änderungen bei Position 4700.00 und 1368.00 "
+        "wird nur indirekt durch die Begründung in der Passage 2026-07-01/p6/s2.5/5 erwähnt, aber "
+        "keine explizite Verknüpfung zwischen den beiden Positionen wird dargestellt.",
+    )
+    held = _control(*false)
+    assert [(w["index"], w["kind"], w["positions"]) for w in held] == [
+        (0, "relationship", ["4700.00", "1368.00"]),
+        (1, "relationship", ["4700.00", "1368.00"]),
+    ]
+    assert {w["reason"] for w in held} == {
+        "Passage 2026-07-01/p6/s2.5/5 nennt 4700.00 und 1368.00 zusammen."
+    }
+
+
+# False statements of the kinds the two forms touch: each is withheld before and after them.
+STILL_WITHHELD = (
+    # the plain forms
+    ("Zwischen den Positionen 4700.00 und 1368.00 ist kein Zusammenhang dokumentiert.", "relationship"),
+    ("Die Taxpunkte der Position 4700.00 bleiben unverändert.", "position_status"),
+    ("Die Position 4700.00 wird per 1. Juli 2026 gestrichen.", "position_status"),
+    ("Die Auftragstaxe (4700.00) beträgt neu 15.6 TP.", "single_value"),
+    ("Für die Position 4700.00 ist keine Änderung dokumentiert.", "change"),
+    ("Position 6107.35 bleibt unverändert.", "position_status"),
+    # "unverändert" in a clause of its own: of a tariff that changed, or of the text
+    ("Es ist belegt, dass der Tarif von 4700.00 unverändert bleibt.", "position_status"),
+    (
+        "Die verifizierten Angaben besagen, dass die Limitation von 6107.35 unverändert bleibt.",
+        "position_status",
+    ),
+    (
+        "Die verifizierten Angaben besagen, dass Limitation und Tarif von 6107.35 unverändert "
+        "bleiben.",
+        "position_status",
+    ),
+    # the other clause says that the text stays, or denies its change
+    (
+        "Der Tarif von 6107.35 bleibt unverändert, da auch die Limitation gleich bleibt.",
+        "position_status",
+    ),
+    (
+        "Zu 6107.35 ist belegt, dass der Tarif unverändert bleibt und die Änderung der Limitation "
+        "nicht erfolgt ist.",
+        "position_status",
+    ),
+    ("Position 6107.35 hat keine Änderung im Tarif, da die Limitation dieselbe ist.", "change"),
+    # a denied change that covers the text too
+    (
+        "Es fehlt eine Erklärung, da die Position 6107.35 keine Änderung im Tarif hat und keine "
+        "Änderung in der Limitation.",
+        "change",
+    ),
+    (
+        "Es fehlt eine Erklärung, da die Position 6107.35 keine Änderung im Tarif hat und die "
+        "Änderung in der Limitation nicht belegt ist.",
+        "change",
+    ),
+    (
+        "Es fehlt eine Erklärung, da die Position 6107.35 keine Änderung im Tarif hat und ebenso "
+        "wenig eine Änderung der Limitation.",
+        "change",
+    ),
+    (
+        "Es gibt keine Belege, dass sich die Limitation von 6107.35 geändert hat, da der Tarif von "
+        "6107.35 nicht geändert wurde.",
+        "change",
+    ),
+    # a denied tariff change of a position whose tariff changed, named in the denial or before it
+    (
+        "Es fehlt eine Erklärung zu 6107.35, da die Position 1368.00 keine Änderung im Tarif hat.",
+        "change",
+    ),
+    (
+        "Bei Position 4700.00 gibt es nichts, da wie bei 6107.35 keine Änderung der Taxpunkte "
+        "erfolgte.",
+        "change",
+    ),
+    # The six statements of the review of this change (Codex, 2026-12-13): a rule that read the
+    # tariff's clause apart from the rest of its sentence let each of them pass.
+    # 6107.35 only compared with, the denial is about 4700.00
+    (
+        "Beim Vergleich mit 6107.35 zeigt sich für 4700.00, dass der Tarif wie bei 6107.35 nicht "
+        "geändert wurde.",
+        "change",
+    ),
+    (
+        "Der Tarif von 6107.35 wurde nicht geändert; wie bei 6107.35 gilt auch für 4700.00, dass "
+        "der Tarif nicht geändert wurde.",
+        "change",
+    ),
+    # a second negation, or one verb, that reaches the text change
+    (
+        "Bei 6107.35 wurde der Tarif nicht geändert und es ist nicht belegt, dass die Limitation "
+        "angepasst wurde.",
+        "change",
+    ),
+    (
+        "Im Brief zu 6107.35 fehlen die Änderung der Taxpunkte und die Änderung der Limitation.",
+        "change",
+    ),
+    # "unverändert" said of the Limitation by a pronoun, and a change said not to have happened
+    (
+        "Für die Limitation von 6107.35 zeigt das Änderungsdokument, dass sie wie der Tarif "
+        "unverändert bleibt.",
+        "position_status",
+    ),
+    (
+        "Der Tarif von 6107.35 bleibt unverändert, da die Änderung der Limitation ausblieb.",
+        "position_status",
+    ),
+    # the words of a form with one fact of the brief against them: the tariff of its own position
+    # changed (1368.00, 4700.00), or its own position is not one of the two whose link is open
+    (
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 1368.00 und 6107.35, da die Position 1368.00 keine Änderung im "
+        "Tarif hat und die Änderung in der Limitation nur eine Redaktionssache ist.",
+        "change",
+    ),
+    (
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 4700.00 und 1368.00, da die Position 6107.35 keine Änderung im "
+        "Tarif hat.",
+        "change",
+    ),
+    (
+        "Es fehlt eine Belegung für die Aussage, dass die Änderung in der Limitation von 4700.00 "
+        "eine Änderung des Tarifs darstellt, da die verifizierten Angaben besagen, dass der Tarif "
+        "unverändert bleibt.",
+        "position_status",
+    ),
+    # a form with one word more is no longer the form
+    (
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 1368.00 und 6107.35, da die Position 6107.35 wie 1368.00 keine "
+        "Änderung im Tarif hat.",
+        "change",
+    ),
+    (
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 1368.00 und 6107.35, da auch die Position 6107.35 keine Änderung "
+        "im Tarif hat und die Änderung in der Limitation nur eine Redaktionssache ist.",
+        "change",
+    ),
+    (
+        "Es fehlt eine Belegung für die Aussage, dass die Änderung in der Limitation von 6107.35 "
+        "eine Änderung des Tarifs darstellt, da die verifizierten Angaben besagen, dass auch der "
+        "Tarif unverändert bleibt.",
+        "position_status",
+    ),
+    # and so is a form with a sentence after it: "Dasselbe" carries its denial on to 4700.00, whose
+    # tariff changed, or its "unverändert" on to the Limitation, whose text changed
+    (
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 1368.00 und 6107.35, da die Position 6107.35 keine Änderung im "
+        "Tarif hat. Dasselbe gilt für 4700.00.",
+        "change",
+    ),
+    (
+        "Es fehlt eine Belegung für die Aussage, dass die Änderung in der Limitation von 6107.35 "
+        "eine Änderung des Tarifs darstellt, da die verifizierten Angaben besagen, dass der Tarif "
+        "unverändert bleibt. Dasselbe gilt für die Limitation.",
+        "position_status",
+    ),
+)
+
+
+@pytest.mark.parametrize(("false", "kind"), STILL_WITHHELD)
+def test_false_statements_of_the_same_kinds_stay_withheld(false, kind):
+    assert [w["kind"] for w in _control(false)] == [kind]
+
+
+def test_a_form_whose_passages_say_otherwise_stays_withheld():
+    # the verbatim statement of the run against other passages. Where a supplied passage names the
+    # two positions together, their link is documented; where the passage that carries the change
+    # of 6107.35 does not call it editorial, "nur eine Redaktionssache" has no support.
+    statement = (
+        "Es fehlt eine direkte Erklärung für den dokumentierten Zusammenhang zwischen den "
+        "Änderungen bei Position 1368.00 und 6107.35, da die Position 6107.35 keine Änderung im "
+        "Tarif hat und die Änderung in der Limitation nur eine Redaktionssache ist."
+    )
+    together = "Die Positionen 1368.00 und 6107.35 werden gemeinsam angepasst."
+    plain = "In einigen Positionen wird der Verweis auf das MedBG (SR 811.11) angepasst."
+    for text in (together, plain):
+        records = {**RECORDS, S41_1: {**RECORDS[S41_1], "text": text}}
+        assert [w["kind"] for w in _control(statement, records=records)] == ["change"]
