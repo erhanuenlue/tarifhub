@@ -26,4 +26,6 @@ We install each Python image's runtime dependencies from its committed `uv.lock`
 - (-) A local MCP build trusts its lock; only the CI check catches a stale one.
 - (-) Every pull request now also runs the seven builds, about three minutes in CI.
 
+*Update 2026-12-13: Superseded for the Docker part only. The images, the `images` job, the Dockerfiles, the `.dockerignore` files and `WITH_E5` are gone. The lock discipline stands: every service installs from its `uv.lock` with `uv sync --frozen`, and CI fails on a stale lock through `uv lock --check`, now the first step of job `python` (with `UV_FROZEN` unset for that step, which the job otherwise sets).*
+
 *Lineage: new, no legacy counterpart; amends [ADR-010](010-github-actions-devsecops.md), whose image builds ran on `main` only.*

@@ -17,4 +17,6 @@ We decompose the platform into separate, independently containerised sub-systems
 - (+) Sub-systems scale, deploy and fail independently: the read side stays up while ingestion changes.
 - (-) The shared schema (ADR-003) becomes the integration contract and must stay stable. Every schema change is a cross-service coordination. Revisit if a use case genuinely needs richer write/read interaction than the shared database can express.
 
+*Update 2026-12-13: Superseded for the Docker part only. The image part of the enforcement (the serving image shipped no LLM client) is gone with the images. The rule is still enforced: the serving package's runtime dependencies name no LLM client, and the frozen AST test `services/serving/tests/test_serving_boundary.py` fails on an import of one. Everything else in this ADR stands.*
+
 *Lineage: refines legacy/001-two-service-split.md (keeps the split, drops its Quarkus serving side per ADR-001).*

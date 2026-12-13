@@ -26,3 +26,5 @@ We do not pursue Apertus-8B-Instruct-2509.
 - (-) Changes the stated reason of ADR-025's rejected alternative; the cloud model stays the quality reference.
 - (-) Container inference on a Mac is CPU only (P12: about 7 tokens/s); the standalone profile should point at a host-native endpoint where latency matters.
 - (-) The P13 evidence is eight sentences with one greedy run each; revisit when a larger local model fits the M1 Pro or the cloud reference shows a gap the local model cannot close.
+
+*2026-12-13: Superseded for the Docker part only. The route "in the Linux container for the standalone profile" was removed with the Compose installation ([ADR-030](030-change-analyst-api.md), addendum of 2026-12-13): the local model runs natively through Ollama on Metal only. The container measurement (P12: about 7 tokens/s on the CPU) stays as the reason. The pin stands: GGUF blob sha256 `85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9`. Everything else in this ADR stands.*

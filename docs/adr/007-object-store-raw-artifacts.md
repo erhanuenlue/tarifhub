@@ -17,4 +17,6 @@ We store immutable raw source artifacts in S3-compatible object storage (MinIO i
 - (-) One more infrastructure component and credential set. The database cannot enforce referential integrity into the bucket, so revisit (add a consistency-check job) when the first artifact-reference mismatch surfaces.
 - (-) Honest status: the MinIO dev profile exists in `deploy/docker-compose.yml` today. The production wiring (Exoscale SOS, `audit_log` artifact references) is designed, not yet built.
 
+*Update 2026-12-13: Superseded for the Docker part only. The MinIO Compose profile no longer exists. The decision stands: any S3-compatible server is enough, and the production wiring is still designed, not built.*
+
 *Lineage: new.*
