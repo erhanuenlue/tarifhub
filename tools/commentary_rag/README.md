@@ -23,9 +23,9 @@ Every command runs from the repository root. In the order a newcomer needs them:
    authorised. See [One question with the evidence-seeking agent](#one-question-with-the-evidence-seeking-agent).
 3. **Change brief** (UC1) for chosen positions and two editions, offline: see
    [Change brief](#change-brief-uc1-one-brief-for-selected-positions-and-two-editions).
-4. **Change Analyst API** with the console page, natively or as the standalone installation: the native start is in
-   [`docs/agents/change-analyst.md`, section Start](../../docs/agents/change-analyst.md#start); routes, settings and the
-   standalone command are under [Change Analyst API](#change-analyst-api-adr-030-the-brief-in-the-browser).
+4. **Change Analyst API** with the console page, started natively: the start is in
+   [`docs/agents/change-analyst.md`, section Start](../../docs/agents/change-analyst.md#start); routes and settings
+   are under [Change Analyst API](#change-analyst-api-adr-030-the-brief-in-the-browser).
 5. **Edition import** from the January to the July 2026 edition, one click on the page: see
    [Edition import](#edition-import-adr-035-one-click-from-january-to-the-whole-july-edition).
 
@@ -649,8 +649,8 @@ of three large PDFs); a recorded demonstration is in
 
 ## Change Analyst API (ADR-030): the brief in the browser
 
-`analyst_api.py` serves the change brief over HTTP for the TarifGuard page `/change-analyst` and
-for the standalone installation ([ADR-030](../../docs/adr/030-change-analyst-api.md)). It calls
+`analyst_api.py` serves the change brief over HTTP for the TarifGuard page `/change-analyst`
+([ADR-030](../../docs/adr/030-change-analyst-api.md)). It calls
 `change_brief.build` unchanged and adds, per brief, a run ID (`ca-<UTC time>-<8 hex>`), the
 measured build time and one anchor per claim (the document's SHA-256, its role, edition and page,
 and the words to mark). It serves the hash-checked originals, one page as PNG with the marked
@@ -666,12 +666,8 @@ API on port 8090. The start lines this section held until 2026-12-12 predate tha
 
 ```bash
 # The console, pointed at it (any SERVING_BASE_URL; only the Change Analyst page uses this API):
-cd apps/tarifguard && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev
+cd apps/tarifguard && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev -- -H 127.0.0.1
 # open http://127.0.0.1:3000/change-analyst
-
-# Standalone: provisions the public originals, the database and e5 into volumes, no home folder
-# (the 2026 commentaries are admitted by their verified intake records since 2026-12-06: split/README.md):
-docker compose -f deploy/docker-compose.analyst.yml up --build   # http://127.0.0.1:3300/change-analyst
 
 # The live browser test against a running console (real API, real originals):
 cd apps/tarifguard && ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts
@@ -714,12 +710,13 @@ calls to Ollama at `TARIFHUB_ANALYST_OLLAMA`, model `TARIFHUB_ANALYST_LOCAL_MODE
 answer's form in one system sentence, `TARIFHUB_ANALYST_SCHEMA_HINT=schema` (default), `example`
 or `0`; the evidence page of 2026-12-02 records how Qwen3-4B fared with each.
 
-`analyst_provision.py` prepares a standalone volume: the manifest's originals by URL and SHA-256
+`analyst_provision.py` prepares a native installation: the manifest's originals by URL and SHA-256
 (bag.admin.ch only, no redirects), the editions of the start manifest (`data/manifests/bag-al-start.json`,
-the first edition only) imported into SQLite by the ingestion's manifest import, the pinned e5
-revision and a generated database password; since 2026-12-04 the documents of an edition the frozen holdout
+the first edition only) imported into SQLite by the ingestion's manifest import, and the pinned e5
+revision; its record goes to `tarifhub-analyst-provision.json` in the system temp directory unless
+`--record` or `TARIFHUB_ANALYST_PROVISION_RECORD` names another file; since 2026-12-04 the documents of an edition the frozen holdout
 locks (`holdout.py`, which checks `split/split.json` against the SHA-256 `split/freeze.json` pins) are
-neither fetched nor hashed, and only permitted editions are imported; `--offline` checks a provisioned volume without opening a
+neither fetched nor hashed, and only permitted editions are imported; `--offline` checks a provisioned copy without opening a
 connection; `--import-only --manifest data/manifests/bag-al.json` is the first step of an edition import. Since Round 5
 (2026-12-04) the full and the start manifest are each approved once (`holdout.approve`: the split first, then one read
 of the manifest's bytes, the lock bound to that parse) and every step reads those approvals; the start manifest must be
@@ -730,7 +727,7 @@ approved before any document is read.
 
 ## Edition import (ADR-035): one click from January to the whole July edition
 
-The standalone installation starts with the January 2026 edition (its commentary is admitted by a verified
+A native installation starts with the January 2026 edition (its commentary is admitted by a verified
 intake record, `data/manifests/bag-al-commentaries-2026.json`, as July's is: `split/README.md`). The Change Analyst page offers the
 next approved edition of the manifest; its button calls `POST /api/v1/imports {"edition": "2026-07-01"}`
 and `edition_import.py` runs one job in a thread of the API ([ADR-035](../../docs/adr/035-edition-import-section-reading.md)):
@@ -795,8 +792,8 @@ record counts the model's and the service's searches apart (`evidence.searches`)
 | `GET /api/v1/comparisons`, `/comparisons/{key}` | the persisted comparisons; one with its summary and every affected position |
 | `GET /api/v1/comparisons/{key}/positions/{code}` | one position's brief, anchors, frozen records, excerpts and reason |
 
-The store and the index live in the installation's PostgreSQL (`analyst-db`, pgvector image); natively,
-`TARIFHUB_ANALYST_STORE_URL=sqlite:///...` is enough. With a persisted comparison, `POST /api/v1/agent-runs`
+The store and the index live in the database `TARIFHUB_ANALYST_STORE_URL` names: a SQLite file
+(`sqlite:///...`) for a native start; a `postgresql://` URL works too, for a server you run yourself. With a persisted comparison, `POST /api/v1/agent-runs`
 takes `"comparison": "<key>"`: the agent reads that comparison's briefs and searches the passage index
 revision the comparison was built on. Run twice on unchanged files, the job writes nothing: its report
 compares the rows of every table before and after.

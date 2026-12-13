@@ -71,6 +71,8 @@ A added, M changed, D deleted.
 | `.claude/` | 38 | 6 | 17 | agent setup and skills (maintenance) |
 | repository root, `scripts/`, `tools/` (other), `vault/` | 2 | 13 | | `README.md`, `AGENTS.md`, `CLAUDE.md` and helper scripts |
 
+On 13 Dec 2026 the Dockerfiles, the Compose files and the Helm chart were removed from the repository (see the ADR-009 addendum); the rows above describe the state at c292909.
+
 ## Evidence
 
 - Phase 2: [retrieval](../evidence/2026-11-14-commentary-retrieval.md) and
