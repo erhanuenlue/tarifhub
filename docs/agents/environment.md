@@ -40,6 +40,9 @@ are in `change-analyst.md`.
   `TARIFHUB_ANALYST_BOOKS`, `TARIFHUB_ANALYST_STORE_URL`, `TARIFHUB_ANALYST_PROVIDER`, `TARIFHUB_ANALYST_LOCAL_MODEL`,
   `TARIFHUB_ANALYST_OLLAMA`, `TARIFHUB_ANALYST_NUM_CTX`, `TARIFHUB_ANALYST_LIMIT_USD`, `TARIFHUB_ANALYST_SCHEMA_HINT`,
   `TARIFHUB_ANALYST_PROVISION_RECORD`.
+- The local agent's own settings, added on 2026-12-13 (`_provider()` in `analyst_api.py`; unset, each keeps the value
+  of before): `TARIFHUB_ANALYST_AGENT_MODEL`, `TARIFHUB_ANALYST_THINK`, `TARIFHUB_ANALYST_MAX_OUTPUT`,
+  `TARIFHUB_ANALYST_TEMPERATURE`, `TARIFHUB_ANALYST_SEED`.
 - Console (`apps/tarifguard/lib/analyst.ts`, `apps/tarifguard/app/api/analyst/[...path]/route.ts`): `ANALYST_BASE_URL`,
   `CONSOLE_ALLOWED_HOSTS`.
 - Z4 run command (`tools/commentary_rag/z4/z4_run.py`, added 2026-12-08): `ANTHROPIC_API_KEY` (the generator),
