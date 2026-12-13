@@ -22,7 +22,7 @@ The harness runs the labelled query set both ways and reports the difference.
 ## Run (live: Postgres+pgvector with the e5 model)
 
 ```bash
-docker compose -f deploy/docker-compose.yml up -d db   # Postgres 16 + pgvector
+# A PostgreSQL 16 with pgvector that you run yourself, with db/schema.sql applied.
 # ... ingest the EAL list so frozen records carry e5 embeddings ...
 
 TARIFHUB_DB_URL=postgresql://tarif:tarif@localhost:5432/tarifhub \

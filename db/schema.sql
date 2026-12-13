@@ -3,8 +3,8 @@
 -- (001_init.sql is the authoritative baseline DDL; this file restates the chain so
 -- CI, the Postgres parity harnesses and reviewers can apply or read it as one file).
 -- A schema change lands as a new migration first, then this snapshot is updated to
--- match in the same PR (see db/migrations/README.md). The compose entrypoints mount
--- it as 00_schema.sql ahead of the idempotent migrations. The Python canonical model
+-- match in the same PR (see db/migrations/README.md). CI's parity harnesses apply it
+-- to a scratch database (services/ingestion/tests/_parity.py). The Python canonical model
 -- and the FastAPI serving layer map onto these columns; they are a FROZEN contract:
 -- extend additively, never break.
 

@@ -34,8 +34,7 @@ apps/kassenflow/
 │  ├─ layout.tsx   shell + preview banner
 │  ├─ page.tsx     landing: purpose + "scope / coming in development" (planned screens)
 │  └─ globals.css
-├─ lib/deident.ts  de-identification choke point (the only LLM-payload builder)
-└─ Dockerfile      multi-stage Node build (Next standalone)
+└─ lib/deident.ts  de-identification choke point (the only LLM-payload builder)
 ```
 
 ## Run locally

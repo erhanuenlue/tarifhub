@@ -67,7 +67,8 @@ transaction, whether it runs from the CLI or from a direct `import_manifest(path
 call: a failure part way, or another writer changing the stored editions during the run,
 rolls the whole batch back. Against Postgres the run needs the e5 embedder
 (`TARIFHUB_EMBEDDINGS=e5`), since the `vector(1024)` column rejects the 16-dim offline stub;
-`deploy/docker-compose.verify.yml` runs it in containers against a throwaway Postgres.
+CI's job `python-parity` runs the Postgres legs of these tests against a throwaway PostgreSQL service
+container (the Compose verification stack that also ran it was removed on 13 Dec 2026).
 Manifest paths are NFC, and each path component is matched on disk by its NFC form, the
 same way on every file system: the two July 2026 PDFs that macOS saved with NFD names are
 found on a Linux disk too, and two files whose names differ only in normalisation are

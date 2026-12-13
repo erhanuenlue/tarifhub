@@ -5,6 +5,7 @@ with every input it reads in `daten/`. It needs no repository code, no service a
 
 - `daten/native-runs/`, `daten/standalone-runs/`: one record per run as the Change Analyst API writes it
   (`TARIFHUB_ANALYST_RUNS/<run_id>.json`), from TarifHub (native) and from the standalone Compose installation.
+  That installation was removed on 13 Dec 2026 ([ADR-030](../../docs/adr/030-change-analyst-api.md) addendum); its runs stay as recorded.
 - `daten/books/`: the product books of the agent runs (local model at USD 0; Claude since the afternoon of
   2026-12-02, on Erhan's budget decision).
 - `daten/books-research/`: copies of the research books committed in `tools/commentary_rag/results/`

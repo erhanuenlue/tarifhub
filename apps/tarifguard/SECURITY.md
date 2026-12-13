@@ -18,15 +18,16 @@ findings are in `devDependencies` and have not been re-triaged here.
 
 ## The runtime boundary
 
-The production artefact is a Next.js `output: "standalone"` image (`Dockerfile`). Its
-runtime stage copies only the traced standalone server, `.next/static` and `public`. The
-advisories reach that image in two different ways, and neither is reachable on the
-request-serving path.
+The console starts natively: `npm run dev` for development, or `next build` with
+`output: "standalone"` and `node .next/standalone/server.js`, which runs only the traced
+standalone server with `.next/static` and `public` (the `Dockerfile` that packaged that bundle
+as an image was removed on 13 Dec 2026). The advisories are judged on these native starts;
+they reach them in two different ways, and neither is reachable on the request-serving path.
 
 The Vitest test stack (`vite`, `vitest`, `esbuild`, `@vitest/mocker`, `vite-node`) are
-`devDependencies`. They are installed only in the build stage and are never traced into the
-standalone bundle, so they are absent from the running container (confirmed: no `vite`,
-`vitest` or `esbuild` directory under `.next/standalone`).
+`devDependencies`. They are never traced into the standalone bundle, so they are absent from
+the standalone server (confirmed: no `vite`, `vitest` or `esbuild` directory under
+`.next/standalone`); under `npm run dev` they are installed but run only for `npm test`.
 
 PostCSS is different. The copy our own CSS pipeline uses is build-time only and was patched
 (see below), but `next` also bundles its own `postcss@8.4.31`, and because `next` is a
