@@ -894,3 +894,147 @@ def test_an_accepted_answer_has_no_problem_kinds(api, tmp_path, monkeypatch):
     run, record = _agent_run(api, tmp_path)
     assert run["outcome"] == "answer"
     assert run["answer_problems"] is None and record["answer_problems"] is None
+
+
+# --------------------------------------------------------------------------- #
+# The comparison of larger local models (2026-12-13): the agent's model, thinking, output length,
+# temperature and seed are read from the environment of the API process, sent to Ollama and
+# written into the run's provider record. Unset, the local route asks what it asked before.
+# --------------------------------------------------------------------------- #
+
+NEW_SETTINGS = (
+    "TARIFHUB_ANALYST_AGENT_MODEL",
+    "TARIFHUB_ANALYST_THINK",
+    "TARIFHUB_ANALYST_MAX_OUTPUT",
+    "TARIFHUB_ANALYST_TEMPERATURE",
+    "TARIFHUB_ANALYST_SEED",
+)
+PINNED = "qwen3:4b-instruct-2507-q4_K_M"
+LARGER = "gemma4:12b-it-q4_K_M"
+
+
+@pytest.fixture()
+def no_settings(monkeypatch):
+    for name in (*NEW_SETTINGS, "TARIFHUB_ANALYST_LOCAL_MODEL", "TARIFHUB_ANALYST_NUM_CTX"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_with_no_new_setting_the_local_route_asks_what_it_asked_before(
+    api, tmp_path, monkeypatch, no_settings
+):
+    ollama = CitingOllama()
+    _local(monkeypatch, ollama)
+    run, record = _agent_run(api, tmp_path)
+    assert run["outcome"] == "answer"
+    assert len(ollama.requests) == 2  # the count and the one generation
+    for request in ollama.requests:
+        assert request["model"] == PINNED and "think" not in request
+        assert set(request) == {"model", "messages", "stream", "options", "tools"}
+    count, generated = (json.dumps(r["options"]) for r in ollama.requests)
+    assert count == '{"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 0}'
+    assert generated == '{"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 2048}'
+    assert run["provider"] == record["provider"] == {
+        "route": "local",
+        "model": PINNED,
+        "base": "http://127.0.0.1:11434",
+        "num_ctx": 16384,
+        "schema_hint": "schema",
+        "think": None,  # the key is not sent: the model's own default
+        "max_output": 2048,
+        "temperature": 0,
+        "seed": 0,
+    }
+
+
+def test_the_new_settings_reach_ollama_and_the_provider_record(
+    api, tmp_path, monkeypatch, no_settings
+):
+    for name, value in zip(NEW_SETTINGS, (LARGER, "false", "8192", "1.0", "3"), strict=True):
+        monkeypatch.setenv(name, value)
+    ollama = CitingOllama()
+    _local(monkeypatch, ollama)
+    run, record = _agent_run(api, tmp_path)
+    assert run["outcome"] == "answer", run
+    count, generated = ollama.requests
+    assert count["model"] == generated["model"] == LARGER
+    assert count["think"] is False and generated["think"] is False
+    assert generated["options"] == {
+        "temperature": 1.0,
+        "seed": 3,
+        "num_ctx": 16384,
+        "num_predict": 8192,
+    }
+    sent = {"model": LARGER, "think": False, "max_output": 8192, "temperature": 1.0, "seed": 3}
+    assert {k: run["provider"][k] for k in sent} == sent
+    assert record["provider"] == run["provider"]
+    # every request's timing is saved with the call's raw response (the count, the generation)
+    saved = tmp_path / "runs" / "agent" / run["run_id"] / "responses"
+    (response,) = sorted(saved.iterdir())
+    timing = json.loads(response.read_text("utf-8"))["local_timing"]
+    assert [t["request"] for t in timing] == ["count", "generate"]
+
+
+@pytest.mark.parametrize(
+    ("value", "sent"),
+    [("true", True), ("false", False), ("low", "low"), ("high", "high")],
+)
+@pytest.mark.usefixtures("no_settings")
+def test_think_is_sent_as_a_switch_or_as_a_level(api, tmp_path, monkeypatch, value, sent):
+    monkeypatch.setenv("TARIFHUB_ANALYST_THINK", value)
+    ollama = CitingOllama()
+    _local(monkeypatch, ollama)
+    run, _ = _agent_run(api, tmp_path)
+    assert [r["think"] for r in ollama.requests] == [sent, sent]
+    assert run["provider"]["think"] == sent
+
+
+@pytest.mark.parametrize(
+    "chosen",  # the agent's setting, the local model's setting, the model asked
+    [
+        (None, None, PINNED),  # local_provider.AGENT_DEFAULT_MODEL
+        (None, "mistral:latest", "mistral:latest"),  # the setting of before still chooses
+        (LARGER, "mistral:latest", LARGER),  # the agent's own setting comes first
+    ],
+)
+@pytest.mark.usefixtures("no_settings")
+def test_the_agent_s_model_is_its_own_setting_then_the_local_model_then_the_default(
+    api, tmp_path, monkeypatch, chosen
+):
+    agent, local, asked = chosen
+    if agent:
+        monkeypatch.setenv("TARIFHUB_ANALYST_AGENT_MODEL", agent)
+    if local:
+        monkeypatch.setenv("TARIFHUB_ANALYST_LOCAL_MODEL", local)
+    assert local_provider.AGENT_DEFAULT_MODEL == local_provider.DEFAULT_MODEL == PINNED
+    ollama = CitingOllama()
+    _local(monkeypatch, ollama)
+    run, _ = _agent_run(api, tmp_path)
+    assert {r["model"] for r in ollama.requests} == {asked}
+    assert run["provider"]["model"] == asked
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("TARIFHUB_ANALYST_THINK", "ja"),
+        ("TARIFHUB_ANALYST_MAX_OUTPUT", "viel"),
+        ("TARIFHUB_ANALYST_MAX_OUTPUT", "0"),
+        ("TARIFHUB_ANALYST_MAX_OUTPUT", "16384"),  # prompt and output must fit num_ctx
+        ("TARIFHUB_ANALYST_TEMPERATURE", "-1"),
+        ("TARIFHUB_ANALYST_TEMPERATURE", "warm"),
+        ("TARIFHUB_ANALYST_SEED", "1.5"),
+    ],
+)
+def test_a_setting_that_cannot_be_read_refuses_the_run_before_any_call(
+    api, monkeypatch, no_settings, name, value
+):
+    monkeypatch.setenv(name, value)
+    ollama = CitingOllama()
+    _local(monkeypatch, ollama)
+    refused = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    )
+    assert refused.status_code == 503
+    assert refused.json()["title"] == "Provider falsch konfiguriert"
+    assert name in refused.json()["detail"]
+    assert ollama.requests == []

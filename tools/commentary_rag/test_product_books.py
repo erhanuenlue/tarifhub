@@ -573,3 +573,224 @@ def test_the_adapter_s_check_follows_the_schema_it_is_given():
     nested = evidence_agent.COVERAGE_ANSWER_SCHEMA
     assert local_provider.shape(json.dumps({"coverage": {}, "answer": good}), nested) in (
         "fits", "off_schema")  # decided by the schema, never an error
+
+
+# --------------------------------------------------------------------------- #
+# The comparison of larger local models (2026-12-13): thinking, output length, temperature and
+# seed are settings of the transport, and every /api/chat request of a call leaves its timing
+# beside the message. With no setting given the requests are those of before, byte for byte.
+# --------------------------------------------------------------------------- #
+
+SMALL = {"type": "object"}  # a small answer schema, so the expected requests can be written out
+HINT = (
+    "S\n\nWenn du antwortest statt zu suchen, antworte nur mit einem JSON-Objekt nach diesem "
+    'Schema: {"type": "object"}'
+)
+TOOL = {
+    "type": "function",
+    "function": {
+        "name": "search_commentary",
+        "description": "",
+        "parameters": {"type": "object"},
+    },
+}
+
+
+def messages_body(choice: str) -> dict:
+    return {
+        "model": LOCAL,
+        "max_tokens": 32000,
+        "system": "S",
+        "tools": [{"name": "search_commentary", "input_schema": {"type": "object"}}],
+        "tool_choice": {"type": choice},
+        "output_config": {"format": {"type": "json_schema", "schema": SMALL}},
+        "messages": [{"role": "user", "content": "Frage"}],
+    }
+
+
+def expected(system: str, predict: int, **rest) -> dict:
+    """One request as the adapter of before sent it: the keys in their order."""
+    return {
+        "model": LOCAL,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": "Frage"},
+        ],
+        "stream": rest.pop("stream", False),
+        "options": {"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": predict},
+        **rest,
+    }
+
+
+def sent_by(**settings) -> list[bytes]:
+    """The raw /api/chat requests of one count, one call with the tool offered and one without,
+    through a transport with ``settings``."""
+    raw: list[bytes] = []
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        raw.append(request.content)
+        return httpx.Response(
+            200,
+            json={
+                "message": {"role": "assistant", "content": "{}"},
+                "prompt_eval_count": 10,
+                "eval_count": 2,
+                "done": True,
+                "done_reason": "stop",
+            },
+        )
+
+    transport = local_provider.OllamaTransport(
+        "http://ollama.test", upstream=httpx.MockTransport(ollama), **settings
+    )
+    for path, choice in (
+        ("/v1/messages/count_tokens", "auto"),
+        ("/v1/messages", "auto"),
+        ("/v1/messages", "none"),
+    ):
+        answered = transport.handle_request(
+            httpx.Request("POST", "http://local-provider" + path, json=messages_body(choice))
+        )
+        assert answered.status_code == 200, answered.text
+    return raw
+
+
+def test_with_no_setting_the_requests_are_those_of_before_byte_for_byte():
+    as_before = [
+        expected(HINT, 0, tools=[TOOL]),  # the count: the prompt of the call, nothing generated
+        expected(HINT, 2048, stream=True, tools=[TOOL]),
+        expected("S", 2048, format=SMALL),
+    ]
+    assert sent_by() == [
+        httpx.Request("POST", "http://ollama.test/api/chat", json=body).content
+        for body in as_before
+    ]
+
+
+@pytest.mark.parametrize(
+    ("settings", "where", "value"),
+    [
+        ({"think": False}, ("think",), False),
+        ({"think": True}, ("think",), True),
+        ({"think": "high"}, ("think",), "high"),
+        ({"temperature": 0.7}, ("options", "temperature"), 0.7),
+        ({"seed": 3}, ("options", "seed"), 3),
+        ({"max_output": 8192}, ("options", "num_predict"), 8192),
+    ],
+)
+def test_each_setting_changes_exactly_its_key_of_a_request(settings, where, value):
+    def without(request: dict) -> dict:
+        out = json.loads(json.dumps(request))
+        holder = out[where[0]] if len(where) == 2 else out
+        holder.pop(where[-1], None)
+        return out
+
+    def at(request: dict):
+        holder = request[where[0]] if len(where) == 2 else request
+        return holder[where[-1]]
+
+    plain = [json.loads(r) for r in sent_by()]
+    changed = [json.loads(r) for r in sent_by(**settings)]
+    assert [without(r) for r in changed] == [without(r) for r in plain]
+    generated = changed[1:]  # the count generates nothing: its num_predict stays 0
+    assert [at(r) for r in generated] == [value, value]
+    if where != ("options", "num_predict"):
+        assert at(changed[0]) == value  # the count renders the same prompt
+
+
+TIMING = {
+    "total_duration": 9_000_000_000,
+    "load_duration": 1_500_000_000,
+    "prompt_eval_count": 3300,
+    "prompt_eval_duration": 2_000_000_000,
+    "eval_count": 77,
+    "eval_duration": 5_000_000_000,
+}
+
+
+def thinking_ollama(text: str):
+    """Ollama with a thinking model: a count, then a reply whose stream starts with two thinking
+    chunks, goes on with the answer's text and ends with the timing object (or, not streamed,
+    one object with both fields)."""
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        if body["options"]["num_predict"] == 0:
+            return httpx.Response(
+                200,
+                json={"prompt_eval_count": 3300, "eval_count": 0, "load_duration": 4_000_000_000},
+            )
+        last = {**TIMING, "done": True, "done_reason": "stop"}
+        if not body["stream"]:
+            message = {"role": "assistant", "content": text, "thinking": "Ich denke."}
+            return httpx.Response(200, json={**last, "message": message})
+        pieces = [
+            {"message": {"role": "assistant", "content": "", "thinking": "Ich "}, "done": False},
+            {"message": {"role": "assistant", "content": "", "thinking": "denke."}, "done": False},
+            *(
+                {"message": {"role": "assistant", "content": text[i : i + 4]}, "done": False}
+                for i in range(0, len(text), 4)
+            ),
+            {**last, "message": {"role": "assistant", "content": ""}},
+        ]
+        return httpx.Response(
+            200, content=b"".join((json.dumps(p) + "\n").encode() for p in pieces)
+        )
+
+    return ollama
+
+
+@pytest.mark.parametrize("choice", ["auto", "none"])
+def test_a_thinking_reply_is_counted_once_and_its_timing_is_recorded(choice):
+    text = json.dumps({"status": "answered"})
+    transport = local_provider.OllamaTransport(
+        "http://ollama.test", upstream=httpx.MockTransport(thinking_ollama(text)), think=True
+    )
+
+    def ask(path: str) -> dict:
+        request = httpx.Request(
+            "POST", "http://local-provider" + path, json=messages_body(choice)
+        )
+        return json.loads(transport.handle_request(request).read())
+
+    assert ask("/v1/messages/count_tokens") == {"input_tokens": 3300}
+    message = ask("/v1/messages")
+    assert message["content"] == [{"type": "text", "text": text}]  # the thinking is not the answer
+    # Ollama's eval_count holds thinking and answer together: it is the output, counted once
+    assert message["usage"]["output_tokens"] == 77
+    count, generated = message["local_timing"]
+    assert count == {
+        "request": "count",
+        "format": False,
+        "stopped_early": False,
+        "total_duration": None,
+        "load_duration": 4_000_000_000,
+        "prompt_eval_count": 3300,
+        "prompt_eval_duration": None,
+        "eval_count": 0,
+        "eval_duration": None,
+        "thinking_chars": 0,
+    }
+    assert generated == {
+        "request": "generate",
+        "format": choice == "none",
+        "stopped_early": False,
+        **TIMING,
+        "thinking_chars": len("Ich denke."),
+    }
+    assert "thinking_tokens" not in json.dumps(message)  # Ollama reports no such count
+
+
+def test_the_timing_of_every_request_reaches_the_run_s_saved_response(tmp_path):
+    ollama = Ollama(schema_echo(), answer(("Die Pauschale gilt.", ["jul/k"])))
+    result = local_run(tmp_path, ollama)
+    assert result.outcome == "answer"
+    message = json.loads(result.local["responses"][0])
+    timing = message["local_timing"]
+    assert [(t["request"], t["format"], t["stopped_early"]) for t in timing] == [
+        ("count", False, False),
+        ("generate", False, True),  # stopped at the first key outside the schema
+        ("generate", True, False),  # asked again with the schema
+    ]
+    saved = tmp_path / "product" / "artifacts" / "responses" / "T1-agent-call1.json"
+    assert json.loads(saved.read_text("utf-8"))["local_timing"] == timing
