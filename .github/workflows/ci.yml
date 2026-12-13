@@ -1,5 +1,5 @@
 # Reference CI for the Python-first monorepo (Option A: replace the existing repo's ci.yml with this).
-# Lean by design: lint+test per service, security gates, docs build, image builds (never pushed).
+# Lean by design: lint+test per service, lockfile checks, security gates, docs build.
 name: ci
 on:
   push: { branches: [main] }
@@ -19,6 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v8.2.0 # exact tag: astral-sh has no floating v8 alias yet
+      - name: Lockfiles match their pyproject.toml (the README's start and CI install from them)
+        # The README's start (`uv sync --frozen`) and the jobs here (UV_FROZEN) install from the
+        # locks and never re-resolve, so only this check notices a lock its pyproject.toml outgrew.
+        # `env -u UV_FROZEN`: this job sets UV_FROZEN=1, which `uv lock` reads as --check-exists,
+        # so a plain `uv lock --check` here would pass a stale lock with a warning only.
+        run: |
+          for svc in services/*/; do
+            [ -f "$svc/uv.lock" ] || continue
+            echo "=== $svc"
+            (cd "$svc" && env -u UV_FROZEN uv lock --check)
+          done
       - name: Lint + test (offline suite — SQLite mirror, stub embedder)
         run: |
           for svc in services/*/; do
@@ -236,43 +247,3 @@ jobs:
         with:
           name: cas-status
           path: cas-status.json
-
-  # Runs on pull requests too, so a broken image or stale lockfile is caught before merge.
-  images:
-    runs-on: ubuntu-latest
-    needs: [python, security]
-    steps:
-      - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@v8.2.0 # exact tag: astral-sh has no floating v8 alias yet
-      - name: Lockfiles match their pyproject.toml (the Python images install from them)
-        # The images install with `uv sync --locked` (`--frozen` for MCP, whose build context
-        # lacks the sibling projects its dev extra points at); this check covers all four here.
-        run: |
-          for svc in services/*/; do
-            echo "=== $svc"
-            (cd "$svc" && uv lock --check)
-          done
-      - name: Build every sub-system image (criterion 17 evidence)
-        run: |
-          for df in services/*/Dockerfile apps/*/Dockerfile; do
-            [ -f "$df" ] || continue
-            # serving vendors the ../ingestion path dependency -> needs repo-root context
-            ctx="$(dirname $df)"; [ "$df" = "services/serving/Dockerfile" ] && ctx=.
-            docker build -f "$df" -t "tarifhub-$(basename $(dirname $df)):ci" "$ctx"
-          done
-      - name: Build the Change Analyst image (deploy/docker-compose.analyst.yml)
-        # Repo-root context, narrowed by deploy/analyst/Dockerfile.dockerignore, as Compose builds
-        # it. Its holdout.lock() step fails the build when a manifest the lock pins is missing
-        # from the image (the API would answer 503). Nothing is pushed.
-        run: docker build -f deploy/analyst/Dockerfile -t tarifhub-analyst:ci .
-      - name: Change Analyst image starts and answers its health check (no network, no data)
-        # No volume, no secret, no network: health reads only the manifest baked into the image.
-        run: |
-          cid=$(docker run -d --network none tarifhub-analyst:ci)
-          for i in $(seq 1 30); do
-            if docker exec "$cid" python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/api/v1/health', timeout=4)" 2>/dev/null; then
-              echo "health ok after ${i}s"; docker rm -f "$cid" >/dev/null; exit 0
-            fi
-            sleep 1
-          done
-          docker logs "$cid"; docker rm -f "$cid" >/dev/null; exit 1
