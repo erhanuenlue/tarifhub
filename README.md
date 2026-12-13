@@ -37,8 +37,8 @@ The author set the goals and constraints, took the decisions in `docs/adr/` and 
 
 | | Inherited base, commit `530f850` | This project, `530f850..main` |
 |---|---|---|
-| What | The platform: ingestion, frozen and versioned records, the serving API (REST, FHIR R4), semantic search, MCP tools, TarifIQ and the TarifGuard console (ADR-001 to ADR-019) | The **Change Analyst**: dated edition import, deterministic edition comparison, retrieval over the official commentaries, the change brief, the bounded evidence agent, its API, console page, standalone installation and evaluation (ADR-020 to ADR-036) |
-| Where | `services/`, `apps/tarifguard/`, `db/`, `deploy/helm/` | New: `tools/commentary_rag/`, `notebooks/z6-change-analyst/`, `data/manifests/`, `deploy/docker-compose.analyst.yml`, `deploy/analyst/`. Extended: `services/ingestion`, `services/serving`, `apps/tarifguard` (page `/change-analyst`) |
+| What | The platform: ingestion, frozen and versioned records, the serving API (REST, FHIR R4), semantic search, MCP tools, TarifIQ and the TarifGuard console (ADR-001 to ADR-019) | The **Change Analyst**: dated edition import, deterministic edition comparison, retrieval over the official commentaries, the change brief, the bounded evidence agent, its API, console page, native start (Claude API or a local model through Ollama) and evaluation (ADR-020 to ADR-036) |
+| Where | `services/`, `apps/tarifguard/`, `db/` | New: `tools/commentary_rag/`, `notebooks/z6-change-analyst/`, `data/manifests/`. Extended: `services/ingestion`, `services/serving`, `apps/tarifguard` (page `/change-analyst`) |
 
 `git diff --stat 530f850..main` lists every changed file in a full clone; a static list per folder, for a shallow clone or the FFHS copy, is in the account below. The full account with pull requests and evidence is in [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).
 
@@ -113,7 +113,6 @@ tarifhub/
 ├─ notebooks/z6-change-analyst/  NEW: executed notebook on cost, tokens, latency and traces
 ├─ data/manifests/            NEW: path, SHA-256 and download URL of each BAG document
 ├─ db/                        schema.sql and forward-only migrations
-├─ deploy/                    Helm chart, Compose (NEW: docker-compose.analyst.yml)
 ├─ docs/                      arc42, adr/, evidence/, diagrams/, agents/
 └─ .github/workflows/         CI and the documentation site
 ```
@@ -154,7 +153,7 @@ Stop the mock start, then point the console at it from a second terminal:
 (cd apps/tarifguard && SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev)
 ```
 
-**The Change Analyst on the real documents.** [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "Start", has the commands for the native start (API on port 8090) and for the standalone Docker installation (`deploy/docker-compose.analyst.yml`, console on port 3300). Neither needs a key. Both download the public BAG originals the manifest pins (by URL and SHA-256) and the pinned e5 revision once: the native start with its provisioning step, the Docker installation on its first start.
+**The Change Analyst on the real documents.** [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "Start", has the prerequisites and the commands of the native start: the API on port 8090 and the console on port 3000, after a provisioning step that downloads the public BAG originals the manifest pins (by URL and SHA-256) and the pinned e5 revision once. By default the agent uses a local model through Ollama (`ollama pull qwen3:4b-instruct-2507-q4_K_M`, about 2.5 GB; no key, no cost); Claude needs your own key and a dollar limit above 0. The same page says how to pick another local model. Docker is not needed and not supported. The mock start above calls no model: its answers are stored fixtures, recorded from runs of the real API or hand-written, so a mock answer is never mistaken for a model run (the console marks it "gespeicherte Antwort (Wiedergabe)").
 
 ## With your own API keys
 
@@ -206,7 +205,7 @@ On Linux, use `npx playwright install --with-deps chromium`. Results on 11 Decem
 | `services/ingestion` | 356 passed, 4 skipped |
 | `services/mcp` | 17 passed |
 | `services/intelligence` | 63 passed |
-| `tools/commentary_rag` (Change Analyst) | 2,144 passed |
+| `tools/commentary_rag` (Change Analyst) | 2,270 passed (13 December 2026) |
 | `apps/tarifguard`, Vitest | 85 passed in 12 files |
 | `apps/tarifguard`, Playwright | 36 passed, 28 skipped |
 

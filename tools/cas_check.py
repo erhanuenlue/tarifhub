@@ -173,9 +173,7 @@ def ELEMENTS():
     a(("16.guardrails", 16, "Guardrails dokumentiert", 1, lambda: re.search(r"guardrail|freeze|gap-gate", corpus, re.I) is not None, "docs/arc42/"))
     a(("16.hitl", 16, "Human-in-the-Loop dokumentiert", 1, lambda: re.search(r"Human-in-the-Loop|Review-?Queue|review queue", corpus, re.I) is not None, "docs/arc42/"))
     # 17 — Container (captures due Block 2)
-    a(("17.compose", 17, "Compose vorhanden", 0, lambda: (ROOT / "deploy" / "docker-compose.yml").exists(), "deploy/docker-compose.yml"))
-    a(("17.dockerfiles", 17, "Dockerfiles je Sub-System (≥4)", 0, lambda: nglob("services/*/Dockerfile") + nglob("apps/*/Dockerfile") >= 4, "services/,apps/"))
-    a(("17.helm", 17, "Helm-Chart", 0, lambda: nglob("deploy/helm/*/Chart.yaml") >= 1, "deploy/helm/"))
+    # 17.compose, 17.dockerfiles, 17.helm removed 2026-12-13: Docker removed, see the ADR-009 addendum
     a(("17.justify", 17, "Stilwahl begründet (ADR-002/006 im Bericht)", 0, lambda: re.search(r"ADR-00[26]", rd(ARC / "04-solution-strategy.md") + rd(ARC / "07-deployment-view.md")) is not None, "arc42/04+07"))
     a(("17.captures", 17, "Betriebs-Evidenz erfasst (docs/img)", 2, lambda: nglob("docs/img/**/*") >= 1 and any(p.is_file() for p in ROOT.glob("docs/img/**/*")), "docs/img/"))
     # 18 — Fazit (due Block 3)

@@ -2,8 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * The LIVE browser test of the Change Analyst (ADR-030): runs against a console that is already
- * running and connected to the real Analyst API with the real BAG originals, either the
- * TarifGuard dev server or the standalone Compose installation. It is not part of npm test (CI
+ * running and connected to the real Analyst API with the real BAG originals: the TarifGuard dev
+ * server of the native start (docs/agents/change-analyst.md). It is not part of npm test (CI
  * runs the mocked smoke in e2e/); run it with
  *
  *   ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts

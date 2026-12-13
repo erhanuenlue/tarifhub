@@ -170,7 +170,7 @@ test("UC1: two editions, three positions, every claim opens its original", async
 });
 
 test("Z2: a fresh run of the bounded agent ends in an answer or a named outcome, and every citation an answer shows opens", async ({ page }) => {
-  test.setTimeout(900_000); // a cold local model on a container CPU can take several minutes
+  test.setTimeout(900_000); // a cold local model on a CPU-only host can take several minutes
   await page.goto("/change-analyst");
   await page.getByTestId("adhoc").locator("summary").click();
   await page.getByLabel("Von Fassung").selectOption("2026-01-01");

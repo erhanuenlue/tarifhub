@@ -18,10 +18,10 @@ import { expect, type Page, test } from "@playwright/test";
  * named and linked by the content of the change («811.11»), the deterministic brief shows the
  * content sentence; 1474.10's two changes are described without a reason; 4700.00's brief shows
  * the designation sentence of section 2.4 and its reading keeps the direct reason apart from the
- * background. The import takes about 20 minutes on the CPU of a Docker VM; a second import must
- * write nothing.
+ * background. The import took about 20 minutes on the CPU of a Docker VM (the Compose installation,
+ * removed on 2026-12-13); a second import must write nothing.
  *
- *   ANALYST_E2E_URL=http://127.0.0.1:3300 npx playwright test -c playwright.analyst.config.ts \
+ *   ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts \
  *     e2e-live/change-analyst-import.live.spec.ts
  */
 

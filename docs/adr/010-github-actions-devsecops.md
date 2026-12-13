@@ -20,4 +20,6 @@ We use GitHub Actions as the single CI/CD pipeline: per-service ruff + pytest (o
 
 *Update 2026-10-29: since [ADR-022](022-locked-image-builds.md), the `images` job also runs on pull requests, after a lockfile check, and the Python images install from their `uv.lock`. The GHCR push and the Helm deploy are still not wired.*
 
+*Update 2026-12-13: Superseded for the Docker part only. The image builds were removed with the `images` job; its lockfile check runs in job `python`. The GHCR push was never wired and is dropped. The other gates (gitleaks, Trivy as a filesystem scan, Syft, the per-service lint and tests) stand.*
+
 *Lineage: new, no legacy counterpart (formalises the existing `ci.yml`).*

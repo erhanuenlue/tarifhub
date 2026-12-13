@@ -2,15 +2,17 @@
 
 This is the server half of the browser journey of the CAS AI Engineering project (Zwischenbericht
 1, UC1, goal Z7): a tariff catalogue user selects two editions of the BAG Analysenliste and some
-positions in the TarifGuard console (or in the standalone Compose installation) and reads one brief
-that keeps four kinds of statement apart: the official values (the deterministic edition comparison
-of ADR-023/024 over the frozen records), the official documents that state them (amendment and full
-lists, checked page by page), the BAG commentary's own words, and what stays open.
+positions in the TarifGuard console (both started natively, docs/agents/change-analyst.md) and
+reads one brief that keeps four kinds of statement apart: the official values (the deterministic
+edition comparison of ADR-023/024 over the frozen records), the official documents that state them
+(amendment and full lists, checked page by page), the BAG commentary's own words, and what stays
+open.
 
 What this module adds to ``change_brief.build`` (which it calls unchanged, see ADR-029):
 
-* one HTTP contract for both deployments (``GET /api/v1/brief``), with a ``run_id`` and the
-  measured build time in every response, so the UI, a trace and the notebook can name the same run;
+* one HTTP contract for the console and any other client (``GET /api/v1/brief``), with a
+  ``run_id`` and the measured build time in every response, so the UI, a trace and the notebook can
+  name the same run;
 * drill-down anchors: for every claim of the brief the SHA-256 of the document that states it, its
   page and the words to mark on that page, so the browser can open exactly that place;
 * the hash-checked originals themselves (``/api/v1/sources/{sha256}``), one page as an image with
@@ -125,7 +127,7 @@ _MEDIA = {
 
 # --------------------------------------------------------------------------- #
 # Configuration: read from the environment on every call (no cache), so a test or a
-# container sets it before the request, never before the import.
+# shell that starts the API sets it before the request, never before the import.
 # --------------------------------------------------------------------------- #
 
 
@@ -1892,7 +1894,8 @@ def _store() -> analyst_store.Store:
         raise _Refusal(
             503,
             "Speicher nicht eingerichtet",
-            "set TARIFHUB_ANALYST_STORE_URL or the TARIFHUB_ANALYST_PG_* settings",
+            "set TARIFHUB_ANALYST_STORE_URL; a native start uses a sqlite:/// URL "
+            "(docs/agents/change-analyst.md, section Start)",
         )
     store = analyst_store.Store(url)
     if (

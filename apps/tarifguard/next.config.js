@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Build a self-contained server bundle so the Docker runtime stage stays small.
+  // Build a self-contained production server (node .next/standalone/server.js).
   output: "standalone",
   // Pin the file-tracing root to this app directory. The repo has sibling lockfiles
   // (apps/kassenflow, apps/meldepilot) and parent-directory lockfiles, any of which Next

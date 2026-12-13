@@ -86,7 +86,7 @@ def evaluate(query_path: bool) -> tuple[list[dict], dict]:
     if db.dialect != "postgresql":
         raise SystemExit(
             f"eval requires Postgres+pgvector; TARIFHUB_DB_URL points at {db.dialect}. "
-            "Start it with `docker compose up -d db` and set TARIFHUB_DB_URL."
+            "Point TARIFHUB_DB_URL at a PostgreSQL 16 with pgvector that you run yourself."
         )
 
     embedder = get_embedder()

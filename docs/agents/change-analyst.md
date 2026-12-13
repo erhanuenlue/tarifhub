@@ -1,7 +1,7 @@
 # Change Analyst: commands for agents
 
-Read this before you test or start the Change Analyst: `tools/commentary_rag/`, the console page `/change-analyst` and
-`deploy/docker-compose.analyst.yml`. It holds only the commands that cannot be guessed. The full reference is
+Read this before you test or start the Change Analyst: `tools/commentary_rag/` and the console page `/change-analyst`,
+both started natively. It holds only the commands that cannot be guessed. The full reference is
 `tools/commentary_rag/README.md`; the decisions are ADR-029 (change brief), ADR-030 (API), ADR-033 (local models) and
 ADR-035 (edition import). Variable names are in `environment.md`.
 
@@ -24,8 +24,27 @@ uvx ruff check --config services/ingestion/pyproject.toml tools/commentary_rag
 
 ## Start
 
-Native, from a fresh clone: run the steps in this order, the first three in one terminal from the repository root. The
-times were measured on two fresh clones on 2026-12-12 (macOS, Apple silicon, uv and npm caches warm, a fast connection).
+The API, the console and the local model run as native processes. Docker is not needed and not supported.
+
+### Before you start
+
+- poppler: `brew install poppler`. The API calls `pdfinfo`, `pdftotext -bbox` and `pdftoppm` and does not check for
+  them before it calls them. Without `pdftotext` a brief answers 409 "Brief verweigert" ("pdftotext not found: install
+  poppler") and the test suite does not start; without `pdftoppm` a page image answers 503 "Darstellung nicht
+  verfügbar"; without `pdfinfo` a page request fails with a server error.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, and Node.js 22 with npm 10.
+- For route A below and for the section reading of every import: Ollama (`brew install ollama`, or the app from
+  ollama.com) and the pinned model, pulled once (2.5 GB): `ollama pull qwen3:4b-instruct-2507-q4_K_M`. Optional
+  integrity check: `ls ~/.ollama/models/blobs | grep 85e4a5b7` shows the blob
+  `sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9`, and
+  `shasum -a 256 ~/.ollama/models/blobs/sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9`
+  prints the digest the file name carries. ADR-033 pins it as `85e4a5b7…8b9`: compare the first eight and the last
+  three characters.
+
+### Steps
+
+From a fresh clone: run the steps in this order, the first three in one terminal from the repository root. The times
+were measured on two fresh clones on 2026-12-12 (macOS, Apple silicon, uv and npm caches warm, a fast connection).
 
 ```bash
 # 1. Both databases as SQLite files: the tariff records and the store (comparisons, briefs, import jobs, passage index).
@@ -35,45 +54,80 @@ export TARIFHUB_ANALYST_STORE_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-analyst-st
 # 2. Once: the originals the manifest pins, the pinned e5 revision and the January edition (no key, no AI step).
 env -u ANTHROPIC_API_KEY UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
   uv run --project services/ingestion --frozen --extra ai --extra dev --extra trace \
-  python tools/commentary_rag/analyst_provision.py --start-manifest data/manifests/bag-al-start.json \
-  --record "${TMPDIR:-/tmp}/tarifhub-provision.json"
+  python tools/commentary_rag/analyst_provision.py --start-manifest data/manifests/bag-al-start.json
 
-# 3. The API on both databases, in the foreground:
+# 3. The API on both databases, in the foreground (route A, the local model, unless you set route B):
 HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
   uv run --project services/ingestion --frozen --offline --extra ai --extra dev --extra trace \
   uvicorn analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090
 
-# 4. A second terminal, from the repository root: the console, then http://127.0.0.1:3000/change-analyst
-(cd apps/tarifguard && npm ci && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev)
+# 4. A second terminal, from the repository root: the console on loopback, then http://127.0.0.1:3000/change-analyst
+(cd apps/tarifguard && npm ci && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev -- -H 127.0.0.1)
 ```
 
-- Step 2 is the provisioning of the standalone installation, run natively: it downloads exactly the documents
-  `data/manifests/bag-al.json` pins (https on bag.admin.ch, no redirect, each kept only with its SHA-256) into
-  `data/raw/`, which Git ignores; an edition the frozen holdout locks is neither fetched nor opened. It then fetches the
-  pinned e5 revision into the Hugging Face cache (`HF_HOME`) and imports the January edition. Measured: 27 to 28 s,
-  8 originals (24 MB) and 9 e5 files (2.1 GB). A second run downloads nothing.
+- Step 2 downloads exactly the documents `data/manifests/bag-al.json` pins (https on bag.admin.ch, no redirect, each
+  kept only with its SHA-256) into `data/raw/`, which Git ignores; an edition the frozen holdout locks is neither
+  fetched nor opened. It then fetches the pinned e5 revision into the Hugging Face cache (`HF_HOME`) and imports the
+  January edition. Measured: 27 to 28 s, 8 originals (24 MB) and 9 e5 files (2.1 GB). A second run downloads nothing.
+  Its record goes to `tarifhub-analyst-provision.json` in the system temp directory (`$TMPDIR` on macOS); `--record
+  <file>` or `TARIFHUB_ANALYST_PROVISION_RECORD` names another file, and a target that cannot be written stops the run
+  before anything is fetched.
 - Step 3 is up in 2 to 6 s. Without `TARIFHUB_ANALYST_STORE_URL` the API answers 503 "Speicher nicht eingerichtet" and the
   page shows that text in its import panel.
-- Step 4: `npm ci` took 31 to 72 s (506 packages, 511 MB), the console then answered in 3 to 8 s. The page lists both editions and offers
+- Step 4: `next dev` listens on every interface unless `-H 127.0.0.1` keeps it on loopback. `npm ci` took 31 to 72 s
+  (506 packages, 511 MB), the console then answered in 3 to 8 s. The page lists both editions and offers
   "Fassung 1. Juli 2026 importieren". The import job reads the originals of step 2 and downloads nothing. Its section
-  reading needs a local Ollama at `TARIFHUB_ANALYST_OLLAMA` (default `http://127.0.0.1:11434`) with the model
-  `qwen3:4b-instruct-2507-q4_K_M` (pulled once with `ollama pull`, 2.5 GB). The steps before it (records, comparison,
+  reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
   index, briefs) took 35 s; the first import after a start waits about 30 s more while the API loads e5.
 
-The standalone installation and the live browser test:
+### Route A: a local model through Ollama (the default: no key, no cost)
+
+The API uses it while `TARIFHUB_ANALYST_PROVIDER` is unset or `local`. It reaches Ollama at `TARIFHUB_ANALYST_OLLAMA`
+(default `http://127.0.0.1:11434`) and asks the model `TARIFHUB_ANALYST_LOCAL_MODEL` (default
+`qwen3:4b-instruct-2507-q4_K_M`) with the context size `TARIFHUB_ANALYST_NUM_CTX` (default 16384). The section reading
+of an import uses the same three settings. Whether Ollama is up: `curl -fsS http://127.0.0.1:11434/api/version`.
+
+**The local model, natively.** On a Mac with Apple silicon Ollama runs the model on the GPU through Metal ("Ollama
+supports GPU acceleration on Apple devices via the Metal API", [Ollama: Hardware support](https://docs.ollama.com/gpu));
+a container on a Mac has no GPU, and Ollama's [Docker page](https://docs.ollama.com/docker) names GPU acceleration only
+for Nvidia and AMD. To choose another model, run `ollama pull <tag>`, set `TARIFHUB_ANALYST_LOCAL_MODEL=<tag>` (and
+`TARIFHUB_ANALYST_NUM_CTX` when the model needs another context size) in the environment of the API process of step 3,
+and restart the API. The pinned `qwen3:4b-instruct-2507-q4_K_M` is the only tag this repository has measured for the
+Change Analyst; any other tag is your own experiment. When the model answers in text that does not fit the answer
+schema while a tool is offered, the local adapter (`local_provider.py`) sends the request once more with the schema as
+Ollama's `format`; the agent loop checks that answer as it checks any other, and an answer that still fails the checks
+ends the run with the outcome `invalid_answer` and its failing checks by kind (`answer_problems`), without an answer.
+
+### Route B: Claude through the API (your key, a dollar limit)
+
+Start the API of step 3 with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD` above 0 and
+`ANTHROPIC_API_KEY`, the key only from your local, git-ignored env file through `uv run --env-file <file>`. Without the
+key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". The import's section reading still uses
+the local model of route A (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the pinned
+model and the network.
+
+### Route C: the console's mock (stored fixtures, no model)
 
 ```bash
-# The standalone installation, then http://127.0.0.1:3300/change-analyst:
-docker compose -f deploy/docker-compose.analyst.yml up --build -d
+(cd apps/tarifguard && npm ci && npm run dev:mock)
+```
 
-# The live browser test against a running console:
+Open <http://localhost:3000/change-analyst>. The script starts two mock APIs and the console: no Change Analyst API,
+no Ollama and no key. The Change Analyst API itself has no mock provider:
+`TARIFHUB_ANALYST_PROVIDER` accepts only `local` and `claude`. The mock calls no model: its answers are stored fixtures
+in `apps/tarifguard/tests/fixtures/`, two recorded from runs of the real API with the local model on 2 December 2026
+and two hand-written (each file's `_provenance` or `note`, and the `run_id` and `provider` of its runs, say which),
+never a live model answer. While it runs, the console shows a banner that starts with "Mock-Modus:" and marks an agent
+answer it plays back with the chip "gespeicherte Antwort (Wiedergabe)".
+
+### The live browser test and the notebook
+
+```bash
+# The live browser test against a running console of step 4:
 (cd apps/tarifguard && ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts)
 ```
 
-- The standalone installation needs no key and no file from a home directory. Its first start downloads the public
-  originals and the e5 revision that the manifest pins; a later start needs no network (`ANALYST_OFFLINE=1`).
-- A second installation beside the first sets `ANALYST_IMAGE_TAG=<name>` beside `-p <name>`, so its build does not
-  retag the images the first one runs (default tag `local`), and moves its ports:
-  `ANALYST_IMAGE_TAG=<name> ANALYST_CONSOLE_PORT=3310 ANALYST_PHOENIX_PORT=6016 docker compose -p <name> -f deploy/docker-compose.analyst.yml up --build -d`.
 - The Z6 notebook runs in place: `cd notebooks/z6-change-analyst`, then
   `uv run --no-project --with nbclient --with nbformat --with ipykernel python ausfuehren.py`.
+
+The standalone Compose installation was removed on 13 Dec 2026, see the ADR-030 addendum.

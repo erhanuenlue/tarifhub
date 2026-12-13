@@ -23,6 +23,7 @@ from fastapi.testclient import TestClient
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyst_api
+import analyst_store
 import local_provider
 from test_analyst_api import CitingOllama
 import test_change_brief
@@ -231,3 +232,51 @@ def test_the_brief_and_the_persisted_comparison_show_section_4_1_alike(medbg_api
     )
     assert [q["text"] for q in change["reasons"]] == [sentence]
     assert {a["claim"] for a in persisted["anchors"]} >= {"commentary_content"}
+
+
+# --------------------------------------------------------------------------- #
+# The store's one setting: TARIFHUB_ANALYST_STORE_URL (a native start uses a SQLite file)
+# --------------------------------------------------------------------------- #
+
+FORMER_PARTS = (  # read by the removed Compose database only (until 2026-12-13)
+    "TARIFHUB_ANALYST_PG_HOST",
+    "TARIFHUB_ANALYST_PG_USER",
+    "TARIFHUB_ANALYST_PG_DB",
+    "TARIFHUB_ANALYST_PG_PASSWORD_FILE",
+)
+
+
+@pytest.fixture()
+def no_store(monkeypatch):
+    for name in ("TARIFHUB_ANALYST_STORE_URL", *FORMER_PARTS):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_without_a_store_url_there_is_no_store(no_store):
+    assert analyst_store.url_from_environment() is None
+
+
+def test_a_sqlite_store_url_is_used_as_it_is(no_store, monkeypatch):
+    monkeypatch.setenv("TARIFHUB_ANALYST_STORE_URL", "sqlite:////somewhere/analyst-store.db")
+    assert analyst_store.url_from_environment() == "sqlite:////somewhere/analyst-store.db"
+
+
+def test_the_former_postgresql_parts_configure_no_store(no_store, monkeypatch, tmp_path):
+    password = tmp_path / "password"
+    password.write_text("not-a-secret\n", encoding="utf-8")
+    for name, value in zip(
+        FORMER_PARTS, ("analyst-db", "analyst", "analyst", str(password)), strict=True
+    ):
+        monkeypatch.setenv(name, value)
+    assert analyst_store.url_from_environment() is None
+
+
+def test_without_a_store_url_the_api_answers_503_and_names_the_one_setting(no_store):
+    answered = TestClient(analyst_api.app).get("/api/v1/imports")
+    assert answered.status_code == 503
+    problem = answered.json()
+    assert (problem["title"], problem["detail"]) == (
+        "Speicher nicht eingerichtet",
+        "set TARIFHUB_ANALYST_STORE_URL; a native start uses a sqlite:/// URL "
+        "(docs/agents/change-analyst.md, section Start)",
+    )

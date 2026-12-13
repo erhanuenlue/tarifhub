@@ -1,11 +1,36 @@
 # Deployment View
 
-tarifhub ships as a set of independently containerised sub-systems. This chapter shows the
+> **Update 2026-12-13:** the Docker, Compose and Helm parts of this chapter describe the base as submitted on 3 July
+> 2026 (`530f850`). They were removed on 13 Dec 2026 ([ADR-009 addendum](../adr/009-docker-kubernetes-helm.md)).
+> Current deployment: native processes, see the section below.
+
+As submitted on 3 July 2026, tarifhub shipped as a set of independently containerised sub-systems. This chapter shows the
 deployment topology, the chosen architecture style and why, and the evidence that the
 solution is actually runnable, both under Docker Compose and on Kubernetes. The runtime
 proof is captured here as quoted output plus illustrative screenshots, so it can be followed
 from the document alone. Full verbatim capture is in
 [`docs/evidence/2026-06-13-distribution.md`](../evidence/2026-06-13-distribution.md).
+
+## Current deployment: native processes (since 13 Dec 2026)
+
+Every part runs as a native process from a clone of the repository. Each Python service installs from its own lockfile
+(`uv sync --frozen`), and CI fails when a lockfile no longer matches its `pyproject.toml` (`uv lock --check` in job
+`python`); the console installs with `npm ci`.
+
+| Process | Started with | Port |
+|---|---|---|
+| ingestion batch | `python -m tarifhub_ingest.cli`, runs to completion | none |
+| ingestion review API | `uvicorn tarifhub_ingest.main:app` | 8000 by default |
+| serving (L1) | `scripts/run_serving.sh` or `uvicorn tarifhub_serving.main:app` | 8000 |
+| Change Analyst API | `uvicorn analyst_api:app` ([start](../agents/change-analyst.md#start)) | 8090 |
+| console (TarifGuard) | `npm run dev` | 3000 |
+
+The review API and serving both default to port 8000: when both run, start one of them on another port (`--port`).
+The stores are SQLite files by default; a PostgreSQL with pgvector is optional and one you run yourself (no local start
+is documented; CI's job `python-parity` supplies one as a service container). The Change Analyst asks a local model
+through Ollama, which runs natively on the Mac's GPU through Metal, or Claude through the Anthropic API with the
+reader's own key and a dollar limit ([ADR-033](../adr/033-local-models.md)). The figure and the sections below show
+the base as submitted on 3 July 2026.
 
 ## Sub-systems and their containers
 
@@ -15,7 +40,7 @@ may use AI. Everything right of it is the deterministic value path and ships no 
 
 ![Deployment topology: k3d Kubernetes (Helm) and CI/CD](../img/diagrams/deployment-view.png)
 
-> **Figure: The deployment topology.** The Helm chart for the k3d Kubernetes proof: an nginx ingress in front of the read/serve workloads (serving, MCP, console, TarifIQ) and the ingestion review API, over a Postgres-plus-pgvector store, with two optional L3 stubs off by default. Ingestion runs as two distinct workloads: the long-running review API (a Deployment plus Service the console reaches via INGEST_BASE_URL) and the run-to-completion batch pipeline (a Kubernetes Job, or a CronJob on a schedule). CI builds every image and a gated workflow deploys the docs to Pages. Local development uses docker-compose with profiles.
+> **Figure: The deployment topology of the base as submitted on 3 July 2026 (`530f850`; Docker, Compose and Helm removed on 13 Dec 2026).** The Helm chart for the k3d Kubernetes proof: an nginx ingress in front of the read/serve workloads (serving, MCP, console, TarifIQ) and the ingestion review API, over a Postgres-plus-pgvector store, with two optional L3 stubs off by default. Ingestion runs as two distinct workloads: the long-running review API (a Deployment plus Service the console reaches via INGEST_BASE_URL) and the run-to-completion batch pipeline (a Kubernetes Job, or a CronJob on a schedule). CI builds every image and a gated workflow deploys the docs to Pages. Local development uses docker-compose with profiles.
 
 | Sub-system | Layer | Image | Port | Side of freeze line |
 |---|---|---|---|---|
@@ -37,11 +62,11 @@ All read-side sub-systems, in or out of the MVP path, stay post-freeze and ship 
 
 ### Not deployed: the commentary RAG pilot (except the Change Analyst API)
 
-The commentary pilot (`tools/commentary_rag/`, [ADR-025](../adr/025-commentary-retrieval.md)) has no image, no Compose service, no Helm template and no port, with one exception since 2026-12-02: its Change Analyst API (next section). It runs on a developer machine from the repository root through `uv` in the ingestion project's environment with the `ai` extra (the locked `anthropic` client and the e5 stack), with poppler's `pdftotext` installed and, for `prepare`, the e5 model already in the local Hugging Face cache. `plan` and `run` read `ANTHROPIC_API_KEY` from the root `.env` through `uv run --env-file` and reach the Anthropic API directly; the other steps and the tests need no network (pytest-socket blocks Python sockets in each test). Its outputs are files, not tables: JSON records and an append-only JSONL ledger in `tools/commentary_rag/results/` (committed), and passage text, raw requests and responses and the human-review files in the git-ignored `tools/commentary_rag/local/`. There is no passage table in PostgreSQL and no monitoring, and its runs send no telemetry; an offline tracing demonstration can send synthetic spans to a local Phoenix ([§8](08-crosscutting-concepts.md#observability)). In CI only its offline tests run, in their own `commentary-rag` job ([§13](13-test-strategy.md#what-ci-runs-per-pr)).
+The commentary pilot (`tools/commentary_rag/`, [ADR-025](../adr/025-commentary-retrieval.md)) has no port, with one exception since 2026-12-02: its Change Analyst API, started natively on port 8090 (above; its Compose installation of 2 to 13 Dec 2026 is in the history below). It runs on a developer machine from the repository root through `uv` in the ingestion project's environment with the `ai` extra (the locked `anthropic` client and the e5 stack), with poppler's `pdftotext` installed and, for `prepare`, the e5 model already in the local Hugging Face cache. `plan` and `run` read `ANTHROPIC_API_KEY` from the root `.env` through `uv run --env-file` and reach the Anthropic API directly; the other steps and the tests need no network (pytest-socket blocks Python sockets in each test). Its outputs are files, not tables: JSON records and an append-only JSONL ledger in `tools/commentary_rag/results/` (committed), and passage text, raw requests and responses and the human-review files in the git-ignored `tools/commentary_rag/local/`. There is no passage table in PostgreSQL and no monitoring, and its runs send no telemetry; an offline tracing demonstration can send synthetic spans to a local Phoenix ([§8](08-crosscutting-concepts.md#observability)). In CI only its offline tests run, in their own `commentary-rag` job ([§13](13-test-strategy.md#what-ci-runs-per-pr)).
 
-### Standalone: the Change Analyst (ADR-030)
+### History, dated 2 to 13 Dec 2026
 
-`deploy/docker-compose.analyst.yml` (Compose project `tarifhub-change-analyst`) runs the Change Analyst journey on its own ([ADR-030](../adr/030-change-analyst-api.md), [ADR-035](../adr/035-edition-import-section-reading.md)), without the rest of the platform, without supplied credentials and without any file from a developer's home directory. `analyst-provision` (image `tarifhub-analyst:local` from `deploy/analyst/Dockerfile`, the ingestion package with its `ai` extra and poppler) downloads exactly the originals the manifest pins for every edition, by URL and SHA-256 on bag.admin.ch, imports only the first edition (the start manifest `data/manifests/bag-al-start.json`, January 2026) into SQLite with the deterministic manifest import, fetches the pinned e5 revision and writes a random password for the installation's PostgreSQL into its own volume; on a provisioned volume it downloads nothing, and `ANALYST_OFFLINE=1` makes it refuse any download. `analyst-db` (pgvector image pinned by digest) holds the store and the passage index, on the internal network only, its password read from that file. `analyst-api` serves from the volumes on an internal network with no route out and runs the edition import the page starts; its manifest import runs in a child process without an API key. The console (`apps/tarifguard`'s image) publishes `/change-analyst` on 127.0.0.1:3300 (`ANALYST_CONSOLE_PORT`). For the bounded agent and the section reading, `ollama-provision` pulls Qwen3-4B once into a volume and checks its blob against the pinned SHA-256, and `ollama` serves it on the internal network (CPU only: Docker on macOS has no Metal). A local Phoenix receives one trace per brief, answer and import job, named by its run or job ID; its UI is published on 127.0.0.1:6006 only (`ANALYST_PHOENIX_PORT`). Measured on 2026-12-02 for ADR-030 (Linux ARM64, Docker on the M1 Pro): fresh volumes provisioned in 25 s and the stack healthy in 38 s (72 s with the model pull), a later start without network in 15 s, a local answer in about 4 minutes on the container's CPU ([evidence](../evidence/2026-12-02-change-analyst.md)); the import of July 2026 is measured in the [evidence of ADR-035](../evidence/2026-12-03-change-analyst-import.md). Since Round 6 of PR #87 (2026-12-05) the frozen holdout admits a commentary only on a verified intake record (`tools/commentary_rag/split/README.md`). Since 2026-12-06 the two 2026 commentaries of the committed manifests each have one (`data/manifests/bag-al-commentaries-2026.json`, pinned in `holdout.py`, approved by Erhan as curator), so `analyst-provision` imports the first edition and `analyst-api` and the console start; between the two dates provisioning stopped before it fetched or read anything ("the frozen holdout locks every edition it lists"). The image holds every manifest the lock pins: its build runs the lock once and stops when one is missing or is not the bytes pinned (`deploy/analyst/Dockerfile`), and `tools/commentary_rag/test_analyst_image.py` checks the Dockerfile and its build context against the pins without building. The figures above were measured before the rule of Round 6; a second installation provisioned from fresh volumes after the admission (Compose project `tarifhub-4700` on 127.0.0.1:3301, up in 112 s) and the journey of 4700.00 on it are recorded in the [evidence of 2026-12-06](../evidence/2026-12-06-change-analyst-4700-real.md).
+The standalone Change Analyst (ADR-030) as it ran from 2 to 13 December 2026, kept as the record of what the addenda of ADR-030, ADR-033 and ADR-035 cite; the installation was removed on 13 Dec 2026. `deploy/docker-compose.analyst.yml` (Compose project `tarifhub-change-analyst`) runs the Change Analyst journey on its own ([ADR-030](../adr/030-change-analyst-api.md), [ADR-035](../adr/035-edition-import-section-reading.md)), without the rest of the platform, without supplied credentials and without any file from a developer's home directory. `analyst-provision` (image `tarifhub-analyst:local` from `deploy/analyst/Dockerfile`, the ingestion package with its `ai` extra and poppler) downloads exactly the originals the manifest pins for every edition, by URL and SHA-256 on bag.admin.ch, imports only the first edition (the start manifest `data/manifests/bag-al-start.json`, January 2026) into SQLite with the deterministic manifest import, fetches the pinned e5 revision and writes a random password for the installation's PostgreSQL into its own volume; on a provisioned volume it downloads nothing, and `ANALYST_OFFLINE=1` makes it refuse any download. `analyst-db` (pgvector image pinned by digest) holds the store and the passage index, on the internal network only, its password read from that file. `analyst-api` serves from the volumes on an internal network with no route out and runs the edition import the page starts; its manifest import runs in a child process without an API key. The console (`apps/tarifguard`'s image) publishes `/change-analyst` on 127.0.0.1:3300 (`ANALYST_CONSOLE_PORT`). For the bounded agent and the section reading, `ollama-provision` pulls Qwen3-4B once into a volume and checks its blob against the pinned SHA-256, and `ollama` serves it on the internal network (CPU only: Docker on macOS has no Metal). A local Phoenix receives one trace per brief, answer and import job, named by its run or job ID; its UI is published on 127.0.0.1:6006 only (`ANALYST_PHOENIX_PORT`). Measured on 2026-12-02 for ADR-030 (Linux ARM64, Docker on the M1 Pro): fresh volumes provisioned in 25 s and the stack healthy in 38 s (72 s with the model pull), a later start without network in 15 s, a local answer in about 4 minutes on the container's CPU ([evidence](../evidence/2026-12-02-change-analyst.md)); the import of July 2026 is measured in the [evidence of ADR-035](../evidence/2026-12-03-change-analyst-import.md). Since Round 6 of PR #87 (2026-12-05) the frozen holdout admits a commentary only on a verified intake record (`tools/commentary_rag/split/README.md`). Since 2026-12-06 the two 2026 commentaries of the committed manifests each have one (`data/manifests/bag-al-commentaries-2026.json`, pinned in `holdout.py`, approved by Erhan as curator), so `analyst-provision` imports the first edition and `analyst-api` and the console start; between the two dates provisioning stopped before it fetched or read anything ("the frozen holdout locks every edition it lists"). The image holds every manifest the lock pins: its build runs the lock once and stops when one is missing or is not the bytes pinned (`deploy/analyst/Dockerfile`), and `tools/commentary_rag/test_analyst_image.py` checks the Dockerfile and its build context against the pins without building. The figures above were measured before the rule of Round 6; a second installation provisioned from fresh volumes after the admission (Compose project `tarifhub-4700` on 127.0.0.1:3301, up in 112 s) and the journey of 4700.00 on it are recorded in the [evidence of 2026-12-06](../evidence/2026-12-06-change-analyst-4700-real.md).
 
 ## Style choice: distributed services along the freeze line
 
@@ -49,17 +74,17 @@ The CAS rubric treats a **modular monolith** as equally valid as
 **distributed services**. The choice must simply be justified. tarifhub chooses distributed
 services, decomposed along the freeze line ([ADR-002](../adr/002-freeze-line-decomposition.md)):
 the value-path invariant ("no AI computes or mutates a billing value at serve time") becomes a
-*process boundary* rather than a convention inside one process. The serving image physically
-ships no LLM client, so the AST boundary test plus the image contents enforce the rule
-mechanically, and the read side scales, deploys and fails independently of the AI-rich write
+*process boundary* rather than a convention inside one process. The serving package's runtime
+dependencies name no LLM client, and the frozen AST test `services/serving/tests/test_serving_boundary.py`
+enforces it. The read side runs, scales and fails independently of the AI-rich write
 side, whose quality profile is opposite. The cost is a shared schema as the integration
 contract ([ADR-003](../adr/003-canonical-record-model.md)). A modular monolith would have
 been a legitimate alternative but would reduce the freeze line to an in-process convention.
-Packaging is one image per sub-system, one Helm chart for Kubernetes, and Compose with
-profiles for local development ([ADR-009](../adr/009-docker-kubernetes-helm.md)). PostgreSQL 16
-+ pgvector is the single store ([ADR-006](../adr/006-postgres-pgvector.md)).
+Packaging is one lockfile per service, each service started natively; as submitted on 3 July 2026 it was one image
+per sub-system, one Helm chart and Compose ([ADR-009](../adr/009-docker-kubernetes-helm.md)), removed on 13 Dec 2026.
+PostgreSQL 16 + pgvector is the single store ([ADR-006](../adr/006-postgres-pgvector.md)).
 
-## Local development: Docker Compose with profiles
+## Local development (as submitted 3 July 2026): Docker Compose with profiles
 
 Two compose files cover two deliberately different jobs, and both are kept because the
 documentation and scripts reference both. The root `docker-compose.yml` is the **full
@@ -172,6 +197,8 @@ the new binding per port, the credential wiring and a review round trip through 
 
 ## Evidence 1: every sub-system image builds in CI
 
+Removed 2026-12-13.
+
 The `images` job (`.github/workflows/ci.yml`, on pull requests and on `main`, after `python` +
 `security`) builds every `services/*/Dockerfile` and `apps/*/Dockerfile`. The BuildKit
 "naming to" lines from the CI log, one per image, show all seven building:
@@ -204,6 +231,8 @@ inside are described in the inherited base's method chapter (commit `530f850`);
 the current workflow (one ticket, one draft pull request, merged by Erhan) is in `AGENTS.md`.
 
 ## Evidence 2: the full stack runs under Compose
+
+Removed 2026-12-13.
 
 `docker compose -f docker-compose.yml --profile services --profile apps up -d` brings up eight
 independent containers. This root compose is the lighter local-development profile: it carries no
@@ -244,6 +273,8 @@ is a host-loopback measurement on a single replica, not a load test. It bounds t
 path, not concurrency.
 
 ## Evidence 3: the chart deploys on Kubernetes (k3d)
+
+Removed 2026-12-13.
 
 The Helm chart `deploy/helm/tarifhub` comprises:
 
@@ -398,6 +429,8 @@ so the `WITH_E5=1` build path and the overlay are verified by this recorded manu
 by a CI job.
 
 ## Production target
+
+Removed 2026-12-13: not pursued in the CAS project.
 
 The hosting target is Switzerland for data residency ([ADR-012](../adr/012-data-residency-llm-region.md)).
 k3d is the local CAS proof and a managed Swiss Kubernetes (Exoscale/Infomaniak) is the

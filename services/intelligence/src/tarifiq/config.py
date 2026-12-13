@@ -17,15 +17,15 @@ from pydantic import AliasChoices, Field, SecretStr, field_validator, model_vali
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Base URL of the L1 TarifCore serving API (system of record for frozen tariff values).
-# 8000 is the port serving actually binds (Dockerfile CMD and compose alike).
+# 8000 is the port serving binds natively (scripts/run_serving.sh and the README's uvicorn line).
 DEFAULT_SERVING_BASE_URL = "http://localhost:8000"
 DEFAULT_REQUEST_TIMEOUT = 10.0
 # Offline-first, like the ingestion service: the bundled frozen store is used unless an
 # operator explicitly opts into reading live frozen records (TARIFIQ_OFFLINE=0 + a
 # reachable SERVING_BASE_URL). This keeps the test suite hermetic with zero config.
 DEFAULT_OFFLINE = True
-# Bind address for the console-script entry point (main.run). The Docker CMD passes
-# uvicorn flags directly and does not read these; the defaults match it byte-for-byte.
+# Bind address for the console-script entry point (main.run). A `uvicorn` command line
+# passes its own --host and --port and does not read these.
 DEFAULT_API_HOST = "0.0.0.0"
 DEFAULT_API_PORT = 8070
 

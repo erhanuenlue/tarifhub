@@ -1,13 +1,13 @@
-"""Provision a standalone Change Analyst installation (ADR-030) from public sources only.
+"""Provision a native Change Analyst installation (ADR-030) from public sources only.
 
-The standalone Compose file (deploy/docker-compose.analyst.yml) runs this once on a fresh volume
-before the API starts; nothing comes from a developer's home directory. Each step is checked and
-idempotent, so a second run on a provisioned volume downloads nothing:
+Run it once before the API starts (docs/agents/change-analyst.md, section Start): every document
+and the e5 model come from their public sources, pinned by SHA-256 or revision. Each step is checked
+and idempotent, so a second run on a provisioned copy downloads nothing:
 
 1. **Originals.** Every document of the manifest, downloaded from its BAG URL (https on
    bag.admin.ch only, redirects refused, at most 64 MB) and kept only when its SHA-256 equals the
    manifest's. Only the manifest's documents are fetched: the BAG page is never crawled, so a file
-   the manifest does not pin (the sealed 2027 pre-publication among them) never enters a volume.
+   the manifest does not pin (the sealed 2027 pre-publication among them) never enters the copy.
    The documents of an edition the frozen holdout locks (holdout.py) are neither fetched nor
    hashed nor opened; the record lists them as locked.
 2. **Database.** The permitted editions imported into a SQLite file by the ingestion's own
@@ -15,7 +15,10 @@ idempotent, so a second run on a provisioned volume downloads nothing:
 3. **e5 model.** intfloat/multilingual-e5-large at a pinned revision into HF_HOME, only the files
    sentence-transformers loads; the cache's ``main`` points at that revision, so the API loads it
    offline by name.
-4. **Record.** A JSON record of what was provisioned (hashes, revision, counts, seconds).
+4. **Record.** A JSON record of what was provisioned (hashes, revision, counts, seconds), by default
+   tarifhub-analyst-provision.json in the system temp directory (``--record`` or
+   TARIFHUB_ANALYST_PROVISION_RECORD names another file). Its folder is checked before step 1, so a
+   run never fails after its downloads only because the record cannot be written.
 
 The database step imports the editions of the start manifest (``--start-manifest``,
 TARIFHUB_ANALYST_START_MANIFEST; the full manifest when unset) that the frozen holdout permits; a
@@ -26,7 +29,7 @@ reads those approvals. The start manifest must be a selection the full manifest 
 (_start_within): each edition it imports permitted by the full manifest's lock and listed there
 with each of its documents (by SHA-256) under the same date, and each of its supporting documents
 listed there; otherwise the run fails before anything is fetched, opened or imported. The
-standalone installation starts with the first edition only (``data/manifests/bag-al-start.json``)
+installation starts with the first edition only (``data/manifests/bag-al-start.json``)
 and a later one is imported from the browser (edition_import.py, ADR-035), whose job calls
 ``--import-only`` with the full manifest, the requested edition as ``--edition`` and, as
 ``--manifest-sha256``, the SHA-256 of the manifest bytes the job approved: other bytes refuse the
@@ -34,8 +37,6 @@ run before any document is read. An ``--import-only`` run reads only
 editions the frozen holdout permits (holdout.py): those named with ``--edition`` (a locked one
 refuses the run), or every permitted edition of the manifest when none is named. The originals of
 every permitted edition are fetched here, so the API never needs the network.
-When TARIFHUB_ANALYST_PG_PASSWORD_FILE is set, a random password for the installation's PostgreSQL
-is written there once (the database and the API read it from that file; it is never printed).
 
 ``--offline`` opens no connection and fails when anything is missing or differs: the check of a later
 run without network.
@@ -51,7 +52,6 @@ import hashlib
 import json
 import os
 import re
-import secrets
 import sys
 import tempfile
 import time
@@ -281,7 +281,7 @@ def database(manifest: Path | holdout.Approved, editions: list[date] | None = No
     url = os.environ.get("TARIFHUB_DB_URL", "")
     if not url.startswith("sqlite:///"):
         raise ProvisionError(
-            "TARIFHUB_DB_URL must name a SQLite file (sqlite:////data/al.db)"
+            "TARIFHUB_DB_URL must name a SQLite file (sqlite:///<folder>/al.db)"
         )
     Path(url.removeprefix("sqlite:///")).parent.mkdir(parents=True, exist_ok=True)
     db = Database.from_url(url)
@@ -338,15 +338,23 @@ def _sha256_argument(value: str) -> str:
     return value
 
 
-def database_password(path: Path) -> str:
-    """Step 0: the installation's database password, written once (owner-only) and kept."""
-    if path.is_file() and path.read_text(encoding="utf-8").strip():
-        return "present"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(handle, "w", encoding="utf-8") as out:
-        out.write(secrets.token_hex(24) + "\n")
-    return "created"
+RECORD_NAME = "tarifhub-analyst-provision.json"  # the record's default name, in the temp directory
+
+
+def record_target(path: Path) -> Path:
+    """The record's file, checked before step 1: its folder is created when missing and must take
+    a new file, so a run never fails after its downloads only because the record cannot be
+    written there."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".record-check-"):
+            pass
+    except OSError as exc:
+        raise ProvisionError(
+            f"the record cannot be written to {path} ({exc.strerror or exc}); name another file "
+            "with --record or TARIFHUB_ANALYST_PROVISION_RECORD"
+        ) from exc
+    return path
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -397,8 +405,10 @@ def main(argv: list[str] | None = None) -> int:
         "--record",
         type=Path,
         default=Path(
-            os.environ.get("TARIFHUB_ANALYST_PROVISION_RECORD", "/data/provision.json")
+            os.environ.get("TARIFHUB_ANALYST_PROVISION_RECORD")
+            or Path(tempfile.gettempdir()) / RECORD_NAME
         ),
+        help=f"the JSON record of the run (default: {RECORD_NAME} in the system temp directory)",
     )
     args = parser.parse_args(argv)
     if args.editions and not args.import_only:
@@ -426,9 +436,8 @@ def main(argv: list[str] | None = None) -> int:
         }
         print(json.dumps(summary, ensure_ascii=False, default=str))
         return EXIT_OK
-    password = os.environ.get("TARIFHUB_ANALYST_PG_PASSWORD_FILE")
     try:
-        secret = database_password(Path(password)) if password else "not configured"
+        record_target(args.record)  # before any step: never fail after the downloads
         # each manifest approved once (the holdout first, then one read of its bytes) before any
         # document is read; every step below reads these approvals
         full = holdout.approve(args.manifest)
@@ -453,7 +462,6 @@ def main(argv: list[str] | None = None) -> int:
         "manifest": str(args.manifest),
         "manifest_sha256": full.sha256,  # the bytes approved, not the file read again
         "start_manifest": str(start.path),
-        "database_password": secret,
         "originals": files,
         "downloaded": sum(1 for f in files if f["action"] == "downloaded"),
         "e5": model,

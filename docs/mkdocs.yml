@@ -75,7 +75,7 @@ nav:
           - "ADR-006 · PostgreSQL 16 + pgvector as the single store": adr/006-postgres-pgvector.md
           - "ADR-007 · S3-compatible object store for raw source artifacts": adr/007-object-store-raw-artifacts.md
           - "ADR-008 · API styles: REST primary, plus GraphQL, FHIR R4, XML and MCP": adr/008-api-styles.md
-          - "ADR-009 · Docker images + Kubernetes via Helm; compose for local": adr/009-docker-kubernetes-helm.md
+          - "ADR-009 · Docker images + Kubernetes via Helm; compose for local (Docker part superseded 13 Dec 2026)": adr/009-docker-kubernetes-helm.md
           - "ADR-010 · GitHub Actions CI/CD with DevSecOps gates": adr/010-github-actions-devsecops.md
           - "ADR-011 · OpenTelemetry-based observability": adr/011-opentelemetry-observability.md
           - "ADR-012 · Data residency in Switzerland; LLM region boundary for patient data": adr/012-data-residency-llm-region.md
@@ -88,7 +88,7 @@ nav:
           - "ADR-019 · Centralised RFC 7807 error handling in the serving API": adr/019-rfc7807-error-handling.md
           - "ADR-020 · Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol)": adr/020-codex-seat-model-lifecycle.md
           - "ADR-021 · Dated BAG AL editions from a hash-checked manifest, one transaction": adr/021-al-manifest-import.md
-          - "ADR-022 · Python images from their lockfiles, every image built before merge": adr/022-locked-image-builds.md
+          - "ADR-022 · Python images from their lockfiles, every image built before merge (Docker part superseded 13 Dec 2026)": adr/022-locked-image-builds.md
           - "ADR-023 · AL edition comparison against the hash-verified full lists": adr/023-al-edition-comparison.md
           - "ADR-024 · AL workbook texts compared as published, from the verified workbooks": adr/024-al-workbook-text.md
           - "ADR-025 · BAG commentary retrieval and cited explanations outside the services": adr/025-commentary-retrieval.md
@@ -96,7 +96,7 @@ nav:
           - "ADR-027 · Explicit coverage decision of the evidence-seeking agent (proposed)": adr/027-coverage-decision.md
           - "ADR-028 · Phase 4 books: a separate cap, the repetition in the identity, admission by case": adr/028-phase4-books.md
           - "ADR-029 · Change brief from the edition comparison and verified BAG sources (accepted)": adr/029-change-brief.md
-          - "ADR-030 · Read-only Change Analyst API for the console and a standalone installation (accepted)": adr/030-change-analyst-api.md
+          - "ADR-030 · Read-only Change Analyst API for the console and a standalone installation (accepted) (Docker part superseded 13 Dec 2026)": adr/030-change-analyst-api.md
           - "ADR-031 · A passage index in PostgreSQL/pgvector, published by revision (accepted)": adr/031-passage-index.md
           - "ADR-032 · Intake parser routing, every reading checked against the workbook (proposed)": adr/032-intake-parser-routing.md
           - "ADR-033 · Local models for the Change Analyst: Qwen3-4B, pinned rendering (proposed)": adr/033-local-models.md

@@ -1,8 +1,9 @@
 """The Change Analyst's store (ADR-035, accepted): import jobs, section readings, model calls,
 and the comparisons and position briefs an import persists.
 
-One schema, ``analyst``, in the installation's PostgreSQL (SQLite in tests), through
-passage_index's small dialect layer. Every row is written once under its key: a reading by its cache
+One schema, ``analyst``, in the database TARIFHUB_ANALYST_STORE_URL names (a SQLite file for a
+native start and in tests; a ``postgresql://`` URL works too), through passage_index's small dialect
+layer. Every row is written once under its key: a reading by its cache
 key (model, prompt version, section text, groups), a comparison by its key (the documents of both
 editions, the index revision, the model and the code that built it), a position brief by the
 comparison and the position. A rerun therefore finds its rows and writes none. The one exception: a
@@ -16,7 +17,6 @@ import json
 import os
 import uuid
 from datetime import UTC, datetime
-from pathlib import Path
 from typing import Any
 
 import passage_index as pi
@@ -82,19 +82,9 @@ class Busy(RuntimeError):
 
 
 def url_from_environment() -> str | None:
-    """The store's database URL: TARIFHUB_ANALYST_STORE_URL, or PostgreSQL from the
-    TARIFHUB_ANALYST_PG_* parts with the password read from its file (never from the
-    environment itself). None when neither is configured."""
-    url = os.environ.get("TARIFHUB_ANALYST_STORE_URL")
-    if url:
-        return url
-    host = os.environ.get("TARIFHUB_ANALYST_PG_HOST")
-    if not host:
-        return None
-    secret = Path(os.environ["TARIFHUB_ANALYST_PG_PASSWORD_FILE"]).read_text().strip()
-    user = os.environ.get("TARIFHUB_ANALYST_PG_USER", "analyst")
-    database = os.environ.get("TARIFHUB_ANALYST_PG_DB", "analyst")
-    return f"postgresql://{user}:{secret}@{host}:5432/{database}"
+    """The store's database URL: TARIFHUB_ANALYST_STORE_URL as it is (a ``sqlite:///`` file for a
+    native start). None when it is unset; the API then answers 503."""
+    return os.environ.get("TARIFHUB_ANALYST_STORE_URL") or None
 
 
 def _now() -> str:

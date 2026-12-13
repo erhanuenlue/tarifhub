@@ -28,7 +28,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_POSITIONS = 10;
 const KEY = /^[0-9a-f]{64}$/;
 const BAG_CODE = /^\d{4}\.\d{2}$/;
-const TIMEOUT_MS = 300_000; // a cold brief in a CPU container can take a minute or more
+const TIMEOUT_MS = 300_000; // a cold brief on a CPU-only host can take a minute or more
 
 function allowed(path: string[]): boolean {
   const [head, sha, sub, page, last] = path;
@@ -125,12 +125,12 @@ const AgentRunBody = z.object({
   comparison: z.string().regex(KEY).optional(),
 });
 const ImportBody = z.object({ edition: z.string().regex(ISO_DATE) });
-const AGENT_TIMEOUT_MS = 900_000; // a local model on a CPU container can take minutes
+const AGENT_TIMEOUT_MS = 900_000; // a local model on a CPU-only host can take minutes
 
 /**
  * One JSON POST with an idle limit of `timeoutMs`. Node's global fetch stops waiting for the
  * response headers after 300 s whatever its AbortSignal says (undici's headersTimeout); a fresh
- * local answer on a CPU container can take longer (2026-12-02), so the agent run goes through
+ * local answer on a CPU-only host can take longer (2026-12-02), so the agent run goes through
  * node:http, whose socket timeout is the only limit.
  */
 function postJson(url: string, body: string, timeoutMs: number): Promise<{ status: number; text: string }> {

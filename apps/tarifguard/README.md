@@ -52,8 +52,7 @@ apps/tarifguard/
 │     ├─ explain/route.ts            code-only seam + de-identification audit
 │     └─ coding-check/route.ts
 ├─ components/                       NavBar, TariffCard, DetailPanel, ReviewForm, brand primitives
-├─ lib/  api.ts (typed serving client + contracts) · deident.ts · review-fixtures.ts
-└─ Dockerfile                        multi-stage Node build (Next standalone)
+└─ lib/  api.ts (typed serving client + contracts) · deident.ts · review-fixtures.ts
 ```
 
 The browser never holds `SERVING_BASE_URL`: pages call same-origin handlers under `app/api/*`,

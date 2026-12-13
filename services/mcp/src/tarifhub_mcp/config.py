@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     read_timeout: float = Field(
         default=DEFAULT_READ_TIMEOUT, validation_alias="MCP_HTTP_READ_TIMEOUT"
     )
-    # "streamable-http" for the container/Service; "stdio" for a local agent.
+    # "streamable-http" for an HTTP server; "stdio" for a local agent.
     transport: str = Field(default="streamable-http", validation_alias="MCP_TRANSPORT")
     host: str = Field(default="0.0.0.0", validation_alias="MCP_HOST")
     port: int = Field(default=8090, validation_alias="MCP_PORT")
