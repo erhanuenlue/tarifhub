@@ -29,8 +29,8 @@ The translation, exactly:
   form is right by construction (issue #163: Qwen3-4B returned the answer nested in the schema's
   own keys). The prompt is unchanged, so Ollama reuses its evaluated prefix and the second pass
   costs only its output. The first pass is streamed and stopped as soon as its first key lies
-  outside the (closed) schema, which the loop would refuse whatever followed: on the container's
-  CPU (about 3 output tokens a second) a copied schema then costs seconds, not minutes, and the
+  outside the (closed) schema, which the loop would refuse whatever followed: on a CPU-only
+  host (about 3 output tokens a second) a copied schema then costs seconds, not minutes, and the
   two passes fit the agent's time budget. The loop checks that answer as it checks any other: its citations must
   be passages it supplied; nothing is loosened. Both passes are listed in ``local_passes`` beside
   the message (form, shape, tokens, seconds); the usage counts the prompt once and both outputs.

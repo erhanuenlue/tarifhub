@@ -10,8 +10,8 @@
  * parses, rounds or derives a tariff value: decimal values stay strings and are shown verbatim.
  *
  * The browser talks only to this app's own BFF route /api/analyst/... (app/api/analyst), which
- * forwards a fixed set of read-only paths to ANALYST_BASE_URL on the server. The same API serves
- * the standalone Compose installation, so both deployments show one contract.
+ * forwards a fixed set of read-only paths to ANALYST_BASE_URL on the server, the Change Analyst API
+ * started natively (docs/agents/change-analyst.md), so the page and any other client see one contract.
  */
 
 /** One change of a compared field, as the edition comparison reports it (decimal strings). */

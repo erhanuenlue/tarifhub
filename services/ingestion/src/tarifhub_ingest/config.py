@@ -25,8 +25,8 @@ DEFAULT_EMBEDDINGS_BACKEND = "stub"
 # Claude model for the pre-freeze harmonizer. Exact string, no date suffix; this
 # model has no temperature/top_p/top_k knobs. Override with TARIFHUB_AI_MODEL.
 DEFAULT_AI_MODEL = "claude-opus-4-8"
-# Bind address for the console-script entry point (main.run). The Docker CMD passes
-# uvicorn flags directly and does not read these; the defaults match it byte-for-byte.
+# Bind address for the console-script entry point (main.run). A `uvicorn` command line
+# passes its own --host and --port and does not read these.
 DEFAULT_API_HOST = "0.0.0.0"
 DEFAULT_API_PORT = 8000
 

@@ -256,7 +256,7 @@ def run() -> None:
     """Console-script entry point: serve the app with uvicorn.
 
     Host and port come from the env-driven :class:`Settings` (TARIFHUB_API_HOST /
-    TARIFHUB_API_PORT), defaulting to the same 0.0.0.0:8000 the Docker CMD passes.
+    TARIFHUB_API_PORT), defaulting to 0.0.0.0:8000.
     """
 
     import uvicorn  # noqa: PLC0415  (lazy: keep module import light for tests)
