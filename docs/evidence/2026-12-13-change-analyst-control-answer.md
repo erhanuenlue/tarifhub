@@ -11,8 +11,11 @@ was open: either the model states something false, or the check withholds someth
 the brief's verified facts and the supplied passages, finds one false statement in each run that the check
 withholds rightly and two true statements in run 6 that it withheld wrongly, and records the change that
 lets those two stay: one closed statement form each, not a general rule. It does not make the control end
-`consistent`: the false statement is the model's and stays withheld. It measures no rate (two recorded
-answers, one model, one machine).
+`consistent`: the false statement is the model's and stays withheld. Three live runs on the installation
+built from this branch (Live proof) repeat the recorded answers of today's `main` exactly: 4700.00 ends
+consistent, and the control ends `answer (partial)` with that one false statement withheld and nothing
+else. No live answer held a statement of the two forms: those are shown by the tests and by the replay of
+run 6's record. It measures no rate (two recorded answers and three live runs, one model, one machine).
 
 ## The data the statements are judged against
 
@@ -200,19 +203,118 @@ The check of `main` and the changed one, run over the same inputs.
 
 ## Live proof
 
-Not run at the time of this commit: the live runs need the machine alone. They are added here when done.
+Three live runs on 2026-12-13 between 11:19 and 11:44 UTC on the standalone installation `tarifhub-fresh`
+(Docker Desktop on Apple silicon, CPU only, ten CPUs for the Docker VM, `num_ctx` 8192, hint `schema`),
+built from this branch at `7027a81` and started on the installation's existing volumes (the July comparison
+imported on 2026-12-12, no new import):
+
+```bash
+ANALYST_IMAGE_TAG=control ANALYST_OFFLINE=1 ANALYST_CONSOLE_PORT=3310 ANALYST_PHOENIX_PORT=6016 \
+  docker compose -p tarifhub-fresh -f deploy/docker-compose.analyst.yml up --build -d
+```
+
+**The images.** `ANALYST_IMAGE_TAG` did what the compose file documents: the three built services
+(`analyst-provision`, `analyst-api`, `analyst-console`) ran on `:control`, none pointed at another tag, and
+the tags of earlier work kept their ids.
+
+| Image | Before the build | After the runs |
+|---|---|---|
+| `tarifhub-analyst:control` | (none) | `e282625e0006` |
+| `tarifhub-console:control` | (none) | `24478ba9b2c5` |
+| `tarifhub-analyst:local`, `tarifhub-console:local` | `1fde070b8421`, `617cb1f1ea52` | the same |
+| `tarifhub-analyst:fresh`, `tarifhub-console:fresh` | `4276fe03884b`, `2915382f4077` | the same |
+| `tarifhub-analyst:agent`, `tarifhub-console:agent` | `957deb73d86b`, `0d854c0e35c7` | the same |
+
+The check inside the API container is this branch's: the SHA-256 of
+`/app/tools/commentary_rag/product_evidence.py` in the container is `77a9800cdcf9...`, the same as the
+branch's file; the file of `main` (`0f514d5`) gives `7cd86d10f742...`.
+
+**How a run was asked.** Through the console's own proxy, as the page sends it and as #167 did:
+`POST /api/analyst/agent-runs` on `127.0.0.1:3310` with the positions, `from` 2026-01-01, `to` 2026-07-01
+and the key of the persisted comparison (`ba88b315d10f...`, created 2026-12-12, current). One request per
+run, no retry.
+
+**The machine.** Before the build (11:17:59 UTC): load averages 1.93, 2.51, 2.45, no container running, no
+test, build, Playwright or model process of any session. One other Claude Code session was open the whole
+time; by the author's word it only reads files and runs no test, build or container, so it was not waited
+for. Six agent processes of an older session were open and near idle (each under 5 % of one core whenever
+sampled). A host-native Ollama (0.40.10) listens on `127.0.0.1:11434` with no model loaded: it is not the
+one the stack uses, the API talks to its own `ollama` service on the internal Docker network, which is not
+published on the host. During a run the Docker VM took 880 to 960 % CPU (the model on ten cores) and the
+load average rose above 60, more than ten busy cores explain. No process of another session was among the
+busy ones: after L1 macOS's own services (Spotlight, a contacts sync) were busy for about two minutes, and
+L2 started when they had settled.
+
+**The runs**, one line each. Every run made one generation call of the loop and no search (model 0 of 2,
+service follow-ups 0).
+
+| Run | Positions | Outcome | Seconds | Calls | Model searches | Service follow-ups | Check against the brief |
+|---|---|---|---|---|---|---|---|
+| L1 `ca-20261213T111930Z-48c6e25c` | 4700.00 (the first request after the start, model cold) | `answer (partial)` | 369.5 | 1 | 0 | 0 | `consistent`: nothing withheld |
+| L2 `ca-20261213T112753Z-d23ad84a` | 4700.00, 1368.00, 6107.35 | `answer (partial)` | 438.9 | 1 | 0 | 0 | `contradicted`: 1 statement withheld |
+| L3 `ca-20261213T113545Z-65cf8da1` | 4700.00, 1368.00, 6107.35 | `answer (partial)` | 462.6 | 1 | 0 | 0 | `contradicted`: 1 statement withheld |
+
+**The withheld statement**, the same in L2 and L3 (missing evidence 0):
+
+- kind `relationship`, reason "Passage 2026-07-01/p6/s2.5/3 nennt 4700.00 und 1368.00 zusammen.";
+- text: "Der dokumentierte Zusammenhang zwischen den Änderungen bei Positionen 4700.00 und 1368.00 wird nur
+  indirekt durch die Begründung in der Passage 2026-07-01/p6/s2.5/5 erklärt, aber keine explizite
+  Verknüpfung zwischen den beiden Positionen wird direkt dargelegt."
+
+It is the false statement of run 3, word for word. The other seven statements of each control answer are
+shown.
+
+**Against the recorded runs.** Sampling is deterministic (temperature 0, seed 0), and the live runs repeat
+the records exactly. The request of L1 has the SHA-256 of run 5 of #167
+(`ca-20261212T184635Z-113073d1`, `6795c12d03f2...`), the requests of L2 and L3 that of run 3
+(`397fa396e60d...`). In each case the answer and the verification in the run record equal the earlier
+record's field for field: eight statements with their citations, the same facts text, the same five
+passages, 3318 input and 677 output tokens for L1, 3505 and 775 for L2 and L3. L2 and L3 equal each other.
+So the classification of run 3 above is the classification of the live control: one statement withheld,
+and it is false; nothing true is withheld.
+
+**What the live runs do not show.** No live answer held one of the two statements the closed forms read.
+Those come from run 6, whose request had the same SHA-256 as run 3's but whose answer the adapter without
+the fix of #167 read differently. On today's code a live answer therefore did not exercise the forms: they
+are shown by the tests and by the replay of run 6's record (Old check against new check).
+
+**Where the seconds went** (the model server's log; a run is one count of the prompt and one generation):
+
+| Run | Count (prompt evaluation) | Generation |
+|---|---|---|
+| run 5 of #167 (2026-12-12, cold) | 3318 tokens in 146.8 s (22.6 per second) | 674 tokens in 152.8 s (4.40 per second) |
+| L1 (cold) | 3318 tokens in 164.0 s (20.2 per second) | 674 tokens in 186.9 s (3.60 per second) |
+| L2 | 2638 tokens in 132.8 s (19.9 per second; the start of the prompt was still held from L1) | 775 tokens in 303.9 s (2.55 per second) |
+| L3 | 2.6 s (the same prompt was still held) | 775 tokens in 457.9 s (1.69 per second) |
+
+The same tokens were generated as on 2026-12-12 (run 3: 775 tokens in 165.7 s, the #167 page), so the work
+was the same, but the generation was 1.2, 1.8 and 2.8 times slower and slower from run to run, while the
+count kept its speed. The cause is not established: macOS recorded no thermal or performance warning, the
+Mac was on AC power, its swap was nearly full (13.5 of 14.3 GB used after L1), the load average stood far
+above the VM's ten cores, and another session was open. Both control runs ended inside the 600 s deadline
+of a question (161 s and 137 s to spare). The
+control as the first question after a start was not run on this image: a full count of its 3505 tokens
+takes about 175 s at 20 tokens per second, and with L3's generation that sum would pass the deadline;
+whether it does was not measured.
+
+**Afterwards.** The containers were stopped (`docker compose -p tarifhub-fresh ... stop`), nothing was
+removed. The stack itself wrote one line to `provision.runs.jsonl` and three run records into the data
+volume (12 run records now); nothing in a volume was changed by hand.
 
 ## Findings
 
-- **The control still ends with one statement withheld, and rightly.** In both recorded answers the local
-  model writes under missing evidence that the passages lay out no explicit link between 4700.00 and
-  1368.00, while it cites the passage that states the link and states it in its own first claim. The check
-  cannot make that statement true. What can change it is outside this check: the wording of the facts text
-  (`product_evidence.facts`, a product decision), the prompt or schema (shared with the frozen evaluation),
-  another model, or accepting it as what the demo shows (a false statement withheld with its reason).
+- **The control still ends with one statement withheld, and rightly.** In both recorded answers and in
+  both live control runs the local model writes under missing evidence that the passages lay out no
+  explicit link between 4700.00 and 1368.00, while it cites the passage that states the link and states it
+  in its own first claim. The check cannot make that statement true. What can change it is outside this
+  check: the wording of the facts text (`product_evidence.facts`, a product decision), the prompt or schema
+  (shared with the frozen evaluation), another model, or accepting it as what the demo shows (a false
+  statement withheld with its reason). The author's decision of 2026-12-13: it is a known limit of the
+  local model and is recorded as one (Limits); this ticket changes none of the three.
 - **The two wrongly withheld statements come from the arm without the fix of #167.** The recorded answer of
   today's `main` (run 3) holds neither of them, so the two forms change nothing in it. Whether a live answer
-  words a true tariff statement in a clause of its own again is for the live runs to show.
+  words a true tariff statement in a clause of its own again was for the live runs to show: the three of
+  2026-12-13 held none (Live proof), because the same request gives the same answer.
 - **A word rule for such clauses is not safe.** The review and the tests above show that a rule which reads
   the tariff's clause apart also lets false statements pass. True statements in other words therefore stay
   withheld (Limits). Reading them would need the grammar of the sentence, not its words, or an answer whose
@@ -222,7 +324,14 @@ Not run at the time of this commit: the live runs need the machine alone. They a
   statement is withheld, whatever the kind. The console headline words the kinds apart; for this control it
   reads that one statement is withheld because the verified evidence contradicts it, which is the case. For
   the recorded Claude answers the status would also read `contradicted`, while the headline says that the
-  statements cite no passage.
+  statements cite no passage. The live control confirms it: its one withheld statement has the kind
+  `relationship`, which the verified evidence contradicts, so the word `contradicted` does not mislead for
+  this control. It would for an answer whose withheld statements are all `uncited` or of a kind the brief
+  cannot check.
+- **The live generation was slower than the day before, for the same answer.** The three live runs
+  generated the tokens of the recorded runs at 3.60, 2.55 and 1.69 tokens per second (4.40 to 4.68 on
+  2026-12-12), slower from run to run, with the cause not established (Live proof). The control took 438.9
+  and 462.6 s of the 600 s a question may take.
 - **False details pass where the check has no kind for them**: the column named "Bezeichnung" (run 3,
   claims 2), the cost-covering laboratory and the content of the media release (run 6, claims 0 and 1), a
   false premise in an open question (run 6, missing 3). The console headline says that other content is not
@@ -235,9 +344,34 @@ Not run at the time of this commit: the live runs need the machine alone. They a
 
 ## Limits
 
-- Two recorded answers of one model (Qwen3-4B, q4_K_M) on one machine; no rate.
-- The position items are the committed fixture's, shown equal to the records' in everything `facts` and
-  `verify` read; the persisted comparison itself was not read (no stack ran).
+- Two recorded answers and three live runs (4700.00 once, the control twice) of one model (Qwen3-4B,
+  q4_K_M) on the CPU of the Docker VM of one Mac. The two live control runs are one deterministic answer
+  given twice, not two samples; no rate.
+- **A known limit of the local model: it denies a link that the passage it names states.** In run 3
+  (`ca-20261212T183801Z-8c0177df`), run 6 (`ca-20261212T185233Z-3aeac273`) and the live runs L2
+  (`ca-20261213T112753Z-d23ad84a`) and L3 (`ca-20261213T113545Z-65cf8da1`) the model writes under missing
+  evidence that the link between 4700.00 and 1368.00 is explained only indirectly by passage
+  `2026-07-01/p6/s2.5/5` and that no explicit link between the two positions is laid out ("... aber keine
+  explizite Verknüpfung zwischen den beiden Positionen wird direkt dargelegt."). The data says the
+  opposite: that passage states the link in one sentence ("... indem der Tarif für die Position 1368.00
+  von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert
+  wird."), and the first claim of the same answer states it too. The check withholds the statement with
+  its reason (kind `relationship`: "Passage 2026-07-01/p6/s2.5/3 nennt 4700.00 und 1368.00 zusammen.").
+  This is a limit of the model, not a defect of the check, and this ticket changes neither the facts text
+  nor the prompt nor the answer schema. What the demo shows: the control ends `answer (partial)` with this
+  one statement withheld, listed as withheld with its reason and never rewritten; the other seven
+  statements are shown.
+- The live runs ran without any other session's test, build, Playwright, Docker or model process, but not
+  on an idle machine: one other session was open (reading only), and the generation slowed from run to run
+  with the cause not established. Their seconds are those of this Mac in that half hour, not a timing.
+- The two closed forms were not exercised by a live answer (Live proof), and the control as the first
+  question after a start was not run on this image.
+- The console page was not opened in a browser for the live runs: they were asked through its proxy, and
+  what the page shows of a withheld statement is read from its code (`verificationText` in
+  `apps/tarifguard/lib/analyst.ts`, `AgentPanel.tsx`).
+- The position items of the classification and the replays are the committed fixture's, shown equal to the
+  records' in everything `facts` and `verify` read. The live runs read the persisted comparison itself and
+  gave the same facts text and the same verification as the records.
 - The two forms are tied to the wording of run 6. True statements in other words are withheld as on `main`,
   for example "Zu 6107.35 ist belegt, dass der Tarif unverändert bleibt und die Änderung in der Limitation
   nur eine Redaktionssache ist.", "Die Position 6107.35 hat keine Änderung im Tarif und die Änderung in der
