@@ -1892,7 +1892,8 @@ def _store() -> analyst_store.Store:
         raise _Refusal(
             503,
             "Speicher nicht eingerichtet",
-            "set TARIFHUB_ANALYST_STORE_URL or the TARIFHUB_ANALYST_PG_* settings",
+            "set TARIFHUB_ANALYST_STORE_URL; a native start uses a sqlite:/// URL "
+            "(docs/agents/change-analyst.md, section Start)",
         )
     store = analyst_store.Store(url)
     if (
