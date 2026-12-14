@@ -60,16 +60,19 @@ unchanged. Everything below was measured afterwards.
 
 ## Result in short
 
-- **One arm meets all six conditions: A1, `qwen3.5:9b-q4_K_M` with `think` false and at most 8192 output
-  tokens.** It answered the three questions `consistent`, showed no false statement on the control, never
-  produced the false relationship statement in three seeds, took 83 to 140 s per run and left the swap where
-  it was (404.56M) with the API and the console running.
+- **As the rule is written, no arm passes, so this page is a negative result and Qwen3-4B stays.** Two
+  conditions decide that. Condition 3 asks for five seeds and three were run (the time limit of the plan cut
+  them), so it is established for no arm. Condition 4 forbids an invalid schema in any run, and every arm,
+  the baseline included, gave at least one first answer the adapter had to ask again about.
+- **One arm fails nothing else: A1, `qwen3.5:9b-q4_K_M` with `think` false and at most 8192 output tokens.**
+  It answered the three questions `consistent`, showed no false statement on the control, did not produce
+  the false relationship statement in its three seeds, ended every run with a valid answer, took 83 to
+  140 s per run and left the swap where it was (404.56M) with the API and the console running. Whether it
+  replaces Qwen3-4B depends on how the author reads condition 4 and, if he reads it on the answer a run ends
+  with, on seeds 4 and 5.
 - **The baseline A0 (Qwen3-4B) does not meet its own rule** (conditions 1, 2 and 3): it is fast (30 to 46 s),
   shows a statement that is false or false in a detail in each of its six answers, and produces the false
   relationship statement in two of the three greedy answers and two of the three seeds.
-- **Two readings decide whether A1 passes**, both are named where they apply: stage 2 ran three seeds, not
-  the five of condition 3 (the time limit of the plan cut them), and condition 4 is read on the answer a run
-  ends with, not on the first pass the adapter asks again about.
 - **The thinking arms (A2, A4, A6) were not measured fairly.** The adapter's count request lets these tags
   generate a whole answer before the real one (The count request, below). A2 still answered, too slowly and
   with true statements withheld; A4 and A6 ran into the 600 s deadline of a question in every request
@@ -101,8 +104,9 @@ builds are GGUF: no MLX build was measured.
 ## The arms
 
 Every arm ran on the same store and the same persisted comparison, with `num_ctx` 16384, schema hint
-`schema`, temperature 0 and seed 0 (greedy) unless stage 2 says otherwise. The adapter adds its own
-`top_k` 1 and `top_p` 1 in every request.
+`schema`, temperature 0 and seed 0 (greedy) unless stage 2 says otherwise. The adapter sets only
+`temperature`, `seed`, `num_ctx` and `num_predict`: `top_k`, `top_p` and the penalties are the ones the tag
+carries (table above), also in the seeded runs.
 
 | Arm | Tag | `think` | Output tokens at most | In memory (`ollama ps`) |
 |---|---|---|---|---|
@@ -138,7 +142,7 @@ open, the swap grew from 10.7 MB to 2546 MB. No optional arm (Apertus, Qwen4) wa
    measurement running.
 5. **Stage 2, seeds** (2026-12-14 00:04 to 00:23 UTC): the control Q3 at the vendor's temperature (0.7 for
    Qwen3-4B, 1.0 for the other two tags) with seeds 1, 2 and 3, for A0 and the arms that met the greedy
-   conditions 1 to 4 (A1, A3). Each seed is its own API process and a cold start. The
+   conditions 1 to 4, with condition 4 read on the answer a run ends with (A1, A3). Each seed is its own API process and a cold start. The
    1-minute load before the stage was 1.62 and falling (the tail of stage 1), before stage 3 it was 1.45.
    **Deviation: three seeds, not five.** Stage 1 took 2 h 21 min, beyond the two hours the plan allowed, and
    the plan's answer to that is to cut the seeds from five to three.
@@ -167,7 +171,9 @@ Times are the service's own (`elapsed_ms` of the run record); the driver's wall 
 0.1 s. "Count s" is the token count the agent asks for before every model call, with the tokens the model
 generated during it; "Generate s" sums the generation passes; "First pass" is the shape of the first text
 answer before the adapter asked again with the schema enforced (`fits`: not asked again; `constrained`: the
-last call of a run with a search, decoded under the schema from the start).
+last call of a run with a search, decoded under the schema from the start). "not recorded": the timing of a
+request is saved with the response it belongs to, and a run that met its deadline before the first send
+saved none, so the six such runs have an elapsed time and nothing else.
 
 | Stage | Arm | Q | Run ID | Outcome (status or detail) | Check | Withheld by kind | Calls | Model searches | Tokens in / out | Count s (tokens generated) | Generate s | Load s | Tokens/s | Thinking chars | First pass | Elapsed s | `ollama ps` | Swap used |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -183,17 +189,17 @@ last call of a run with a search, decoded under the schema from the start).
 | s1 | A3 | Q1 | `ca-20261213T215859Z-e9482d3f` | `answer` (answered) | consistent | none | 1 | 0 | 2973 / 824 | 61.7 (544) | 42.5 | 10.0 | 19.5 | 0 | not_json | 104.6 | 708 MB 100% GPU | 444.56M |
 | s1 | A3 | Q2 | `ca-20261213T220043Z-44a66f05` | `answer` (answered) | consistent | none | 1 | 0 | 2933 / 1230 | 58.3 (734) | 59.2 | 0.0 | 20.9 | 0 | not_json | 117.8 | 708 MB 100% GPU | 444.56M |
 | s1 | A3 | Q3 | `ca-20261213T220241Z-ac0c4486` | `answer` (answered) | consistent | none | 1 | 0 | 3039 / 1629 | 60.2 (757) | 77.8 | 0.0 | 21.0 | 0 | not_json | 138.2 | 708 MB 100% GPU | 444.56M |
-| s1 | A4 | Q1 | `ca-20261213T220518Z-b7ce2813` | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | 0.0 (0) | 0.0 | 0.0 | None | 0 | n/a | 787.8 | 708 MB 100% GPU | 428.56M |
+| s1 | A4 | Q1 | `ca-20261213T220518Z-b7ce2813` | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | not recorded | not recorded | not recorded | n/a | n/a | n/a | 787.8 | 708 MB 100% GPU | 428.56M |
 | s1 | A4 | Q2 | `ca-20261213T221826Z-4007ed19` (client timed out) | `deadline` (after_generation) | not_checked | none | 1 | 0 | 2931 / 16384 | 232.0 (3851) | 952.3 | 0.0 | 17.2 | 45666 | not_json | 1184.5 | n/a | n/a |
-| s1 | A4 | Q2 | `ca-20261213T223326Z-862326f5` (client timed out) | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | 0.0 (0) | 0.0 | 0.0 | None | 0 | n/a | 1087.8 | n/a | n/a |
-| s1 | A4 | Q3 | `ca-20261213T224826Z-2c607a60` (client timed out) | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | 0.0 (0) | 0.0 | 0.0 | None | 0 | n/a | 978.3 | n/a | n/a |
-| s1 | A4 | Q3 | `ca-20261213T230326Z-1b663015` | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | 0.0 (0) | 0.0 | 0.0 | None | 0 | n/a | 851.9 | 708 MB 100% GPU | 412.56M |
+| s1 | A4 | Q2 | `ca-20261213T223326Z-862326f5` (client timed out) | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | not recorded | not recorded | not recorded | n/a | n/a | n/a | 1087.8 | n/a | n/a |
+| s1 | A4 | Q3 | `ca-20261213T224826Z-2c607a60` (client timed out) | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | not recorded | not recorded | not recorded | n/a | n/a | n/a | 978.3 | n/a | n/a |
+| s1 | A4 | Q3 | `ca-20261213T230326Z-1b663015` | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | not recorded | not recorded | not recorded | n/a | n/a | n/a | 851.9 | 708 MB 100% GPU | 412.56M |
 | s1 | A5 | Q1 | `ca-20261213T231756Z-d3702952` | `invalid_answer` (citations_outside_supplied) | not_checked | none | 1 | 0 | 2973 / 853 | 48.7 (512) | 34.9 | 19.7 | 24.6 | 0 | not_json | 84.1 | 1.1 GB 100% GPU | 412.56M |
 | s1 | A5 | Q2 | `ca-20261213T231921Z-ac02f7db` | `answer` (answered) | consistent | none | 1 | 0 | 2933 / 1150 | 33.7 (625) | 47.0 | 0.0 | 24.7 | 0 | not_json | 81.7 | 1.1 GB 100% GPU | 412.56M |
 | s1 | A5 | Q3 | `ca-20261213T232042Z-0024fcef` | `invalid_answer` (citations_outside_supplied) | not_checked | none | 1 | 0 | 3039 / 1992 | 47.5 (960) | 82.2 | 0.0 | 24.3 | 0 | not_json | 129.9 | 1.1 GB 100% GPU | 412.56M |
-| s1 | A6 | Q1 | `ca-20261213T232312Z-e254fb18` | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | 0.0 (0) | 0.0 | 0.0 | None | 0 | n/a | 640.5 | 1.1 GB 100% GPU | 412.56M |
+| s1 | A6 | Q1 | `ca-20261213T232312Z-e254fb18` | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | not recorded | not recorded | not recorded | n/a | n/a | n/a | 640.5 | 1.1 GB 100% GPU | 412.56M |
 | s1 | A6 | Q2 | `ca-20261213T233353Z-f8474244` | `deadline` (after_generation) | not_checked | none | 1 | 0 | 2931 / 11851 | 206.7 (4659) | 513.8 | 0.0 | 23.1 | 28798 | not_json | 720.8 | 1.1 GB 100% GPU | 412.56M |
-| s1 | A6 | Q3 | `ca-20261213T234554Z-0fe7f85f` | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | 0.0 (0) | 0.0 | 0.0 | None | 0 | n/a | 635.0 | 1.1 GB 100% GPU | 404.56M |
+| s1 | A6 | Q3 | `ca-20261213T234554Z-0fe7f85f` | `deadline` (before_send) | not_checked | none | 0 | 0 | 0 / 0 | not recorded | not recorded | not recorded | n/a | n/a | n/a | 635.0 | 1.1 GB 100% GPU | 404.56M |
 | s2 seed1 | A0 | Q3 | `ca-20261214T000447Z-2b9a1930` | `answer` (partial) | contradicted | change 2 | 1 | 0 | 3349 / 984 | 9.5 (1) | 31.0 | 1.1 | 31.8 | 0 | off_schema | 41.0 | 4.0 GB 100% GPU | 404.56M |
 | s2 seed2 | A0 | Q3 | `ca-20261214T001037Z-76ce10ef` | `answer` (partial) | consistent | none | 1 | 0 | 3349 / 981 | 11.2 (1) | 31.0 | 2.9 | 31.7 | 0 | fits | 42.6 | 4.0 GB 100% GPU | 404.56M |
 | s2 seed3 | A0 | Q3 | `ca-20261214T001657Z-6f41e2a5` | `answer` (partial) | contradicted | validity_citation 1 | 1 | 0 | 3349 / 1068 | 11.2 (1) | 33.8 | 2.9 | 31.6 | 0 | fits | 45.5 | 4.0 GB 100% GPU | 404.56M |
@@ -286,16 +292,18 @@ The 22 statements that are not true:
 ## The six conditions per arm
 
 The conditions are applied as written above, by the fill script, from the run records and the verdicts.
+Condition 4 has two columns: as written, and read on the answer a run ends with. The last column uses the
+first of the two. "not established" means that the runs made do not fail the condition and do not prove it.
 
-| Arm | 1 control Q3 greedy | 2 Q1 and Q2 greedy | 3 seeds | 4 schema and citations | 5 time | 6 swap | All six |
-|---|---|---|---|---|---|---|---|
-| A0 | not met: 1 false statement shown | not met: Q2 contradicted | not met: in 2 of 3 runs | met | met: warm at most 41.5 s, cold at most 45.5 s | not run | no |
-| A1 | met | met | met: in 0 of 3 runs | met | met: warm at most 119.6 s, cold at most 140.0 s | met: swap used 404.56M in every sample | yes |
-| A2 | not met: 2 true withheld (change, value) | met | not run | met | not met: warm at most 339.5 s, cold at most 280.7 s | not run | no |
-| A3 | met | met | met: in 0 of 3 runs (2 with an answer) | not met: s2 seed3 Q3 citations_outside_supplied | met: warm at most 138.2 s, cold at most 163.5 s | not run | no |
-| A4 | not met: no answer: deadline (before_send) | not met: Q1 deadline (before_send); Q2 deadline (after_generation); Q2 deadline (before_send) | not run | met | not met: warm at most 1184.5 s, cold at most 787.8 s | not run | no |
-| A5 | not met: no answer: invalid_answer (citations_outside_supplied) | not met: Q1 invalid_answer (citations_outside_supplied) | not run | not met: s1 Q1 citations_outside_supplied, s1 Q3 citations_outside_supplied | met: warm at most 129.9 s, cold at most 84.1 s | not run | no |
-| A6 | not met: no answer: deadline (before_send) | not met: Q1 deadline (before_send); Q2 deadline (after_generation) | not run | met | not met: warm at most 720.8 s, cold at most 640.5 s | not run | no |
+| Arm | 1 control Q3 greedy | 2 Q1 and Q2 greedy | 3 five seeds (three were run) | 4 as written: every pass of every run | 4 read on the answer a run ends with | 5 time | 6 swap | All six, as written |
+|---|---|---|---|---|---|---|---|---|
+| A0 | not met: 1 false statement shown | not met: Q2 contradicted | not met: in 2 of 3 runs | not met: 3 first pass off_schema | met | met: warm at most 41.5 s, cold at most 45.5 s | not run | no |
+| A1 | met | met | not established: in 0 of 3 runs | not met: 1 first pass not_json, 1 first pass off_schema | met | met: warm at most 119.6 s, cold at most 140.0 s | met: swap used 404.56M in every sample | no |
+| A2 | not met: 2 true withheld (change, value) | met | not run | not met: 1 first pass off_schema | met | not met: warm at most 339.5 s, cold at most 280.7 s | not run | no |
+| A3 | met | met | not established: in 0 of 3 runs (2 with an answer) | not met: s2 seed3 Q3 citations_outside_supplied; 6 first pass not_json | not met: s2 seed3 Q3 citations_outside_supplied | met: warm at most 138.2 s, cold at most 163.5 s | not run | no |
+| A4 | not met: no answer: deadline (before_send) | not met: Q1 deadline (before_send); Q2 deadline (after_generation); Q2 deadline (before_send) | not run | not met: 1 first pass not_json | met | not met: warm at most 1184.5 s, cold at most 787.8 s | not run | no |
+| A5 | not met: no answer: invalid_answer (citations_outside_supplied) | not met: Q1 invalid_answer (citations_outside_supplied) | not run | not met: s1 Q1 citations_outside_supplied, s1 Q3 citations_outside_supplied; 3 first pass not_json | not met: s1 Q1 citations_outside_supplied, s1 Q3 citations_outside_supplied | met: warm at most 129.9 s, cold at most 84.1 s | not run | no |
+| A6 | not met: no answer: deadline (before_send) | not met: Q1 deadline (before_send); Q2 deadline (after_generation) | not run | not met: 1 first pass not_json | met | not met: warm at most 720.8 s, cold at most 640.5 s | not run | no |
 
 How each condition was read:
 
@@ -306,17 +314,22 @@ How each condition was read:
    and 64.4 (Q2); a shown claim of Q2 that speaks of both positions cites a passage whose ID holds `/s2.5/`
    (A1: `f527a0`, A3: `e293c7`, read as true). False details in Q1 and Q2 do not fail it: the condition
    does not ask for that, and the statements table shows them.
-3. **Condition 3** was measured on three seeds. A1 and A3 show the statement in none; with the two missing
-   seeds the condition could still fail only if both showed it. A0 already fails it (two of three).
-4. **Condition 4** is read on what a run ends with: an answer the loop accepted has a valid schema and only
-   supplied citations; `invalid_answer` fails it. Read on the first pass instead, no arm passes, the
-   baseline included: A0 was asked again in three of six answers (`off_schema`), A1 in two of eight
-   (`off_schema`, `not_json`), A3 and A5 in every run (`not_json`). The citations that fail A3 and A5 are a
-   paragraph number that does not exist (`2026-07-01/p6/s2.5/7`) and two miscopied IDs
-   (`2026-07/p6/s2.5/4`, `2026-07-01/p6/rag/s2.5/5`); the loop refused all three answers.
+3. **Condition 3** asks for five seeds and three were run, so it is established for no arm. A1 and A3 show
+   the statement in none of the three; with the two missing seeds the condition would fail only if both
+   showed it. A0 fails it on the three (two of three).
+4. **Condition 4**, as written, counts every pass of every run: a first answer that is not JSON or not of
+   the schema is an invalid schema, even though the adapter then asks again with the schema enforced and
+   the run ends with a valid answer. Read so, no arm passes, the baseline included: A0 was asked again in
+   three of six answers (`off_schema`), A1 in two of eight (`off_schema`, `not_json`), A2 in one of three,
+   A3 and A5 in every run (`not_json`). The second column reads the condition on what a run ends with: an
+   answer the loop accepted has a valid schema and only supplied citations, and `invalid_answer` fails it.
+   Which reading was meant is the author's to say; the rule's text is the first. The citations that fail A3
+   and A5 in both readings are a paragraph number that does not exist (`2026-07-01/p6/s2.5/7`) and two
+   miscopied IDs (`2026-07/p6/s2.5/4`, `2026-07-01/p6/rag/s2.5/5`); the loop refused all three answers.
 5. **Condition 5**: cold is the first question after every model was stopped (Q1 of stage 1, every seed,
    the first run of stage 3), warm is every other run.
-6. **Condition 6** was measured for A1 only, the one arm that met the first five.
+6. **Condition 6** was measured for A1 only, the one arm that failed none of the first five on the looser
+   reading of condition 4.
 
 ## Stage 3: load and swap (A1)
 
@@ -329,7 +342,7 @@ How each condition was read:
 | after the console stopped, 2026-12-14T00:32:55Z | 1 | 69% | 404.56M | 177173 | 551560 | qwen3.5:9b-q4_K_M 5.1 GB 100% GPU | n/a |
 
 The swap used did not change in any of the 26 samples, and no page was swapped out (the counter of swapouts
-since boot stood still). Free memory went from 89 % to 67 % while the model was resident. The two runs took
+since boot stood still). Every sample is in the results file (`stage3_samples`). Free memory went from 89 % to 67 % while the model was resident. The two runs took
 120.1 s (cold, 1.9 s of loading) and 83.3 s (warm) and ended `consistent`.
 
 **Repeatability.** The two runs returned the same answer, statement for statement and citation for citation,
@@ -345,18 +358,22 @@ tags treat 0 as no limit and write an answer first:
 
 | Tag | `think` | Tokens generated with `num_predict` 0 | With `num_predict` 1 |
 |---|---|---|---|
-| `qwen3:4b-instruct-2507-q4_K_M` | not sent | 1 | 1 |
+| `qwen3:4b-instruct-2507-q4_K_M` | not sent | 1 (and 1 in the count of each of its six runs) | 1 |
 | `qwen3.5:9b-q4_K_M` | false | 19 | 1 |
 | `qwen3.5:9b-q4_K_M` | true | 341 (1038 characters of thinking) | 1 |
 | `gemma4:12b-it-q4_K_M` | false | 18 | 1 |
 | `gemma4:12b-it-q4_K_M` | true | 142 | 1 |
 | `gemma4:26b-a4b-it-q4_K_M` | false | 18 | 1 |
 
-(A probe with a one-line prompt, 2026-12-13.) In the runs the count therefore generated 489 to 1155 tokens
+(A probe with a one-line prompt, 2026-12-13; Qwen3-4B was asked again alone on 2026-12-14, because its first
+two requests failed while the 26B tag was resident. All 14 requests are in the results file under
+`count_probe`, the entry probes under `entry_probes`.) In the runs the count therefore generated 489 to 1155 tokens
 per run without thinking and 1968 to 4659 with it, which is 34 to 89 s of an A1, A3 or A5 run and 119 to
-232 s of a thinking run. The `deadline (before_send)` results of A4 and A6 are this: the count used the
-question's 600 s before the first real request was sent. The budget is checked between requests and does not
-interrupt one, so these runs ended after 635 to 1185 s, not after 600. The adapter was left as it is, because the request
+232 s of a thinking run. The six `deadline (before_send)` runs of A4 and A6 are read as this, by inference: their count was not
+recorded (no response was saved), but the count is the only model request before the first send, and where
+it was recorded for the same arms (Q2 of A4 and of A6) it took 232.0 and 206.7 s for 3851 and 4659 generated
+tokens. The budget is checked between requests and does not interrupt one, so these runs ended after 635 to
+1088 s, not after 600. The adapter was left as it is, because the request
 it sends with no setting is the one thing this change must not alter. So the times of A1 to A6 are upper
 bounds for a corrected adapter, the thinking arms are not judged on their answers, and A0's times are not
 affected.
@@ -380,23 +397,28 @@ about three times slower than the small one on Metal.
 
 ## Recommendation
 
-**`qwen3.5:9b-q4_K_M` with `think` false and at most 8192 output tokens (A1) is the arm the rule selects.**
-It is the only arm that meets the six conditions, so the tie rule is not needed. Qwen3-4B stays the reader
-of the import in any case. This page sets no default: the decision is the author's, and three things belong
-to it.
+**As written, the rule selects no arm: keep Qwen3-4B.** Condition 3 is not established for any arm (three
+seeds of five) and condition 4, which counts every pass of every run, fails for every arm. That is the
+documented negative result the rule foresees. This page sets no default: the decision is the author's.
 
-- Condition 3 rests on three seeds, not five.
-- Condition 4 passes on the reading "the answer a run ends with". On the reading "any pass of any run" no
-  arm passes and Qwen3-4B stays.
-- With A1 as the default, the count request should stop after one token (`num_predict` 1) before the default
-  moves: as measured, about half of every A1 run is spent on it.
+What the measurement adds to that decision:
+
+- **A1 (`qwen3.5:9b-q4_K_M`, `think` false, at most 8192 output tokens) is the only candidate.** It meets
+  conditions 1, 2, 5 and 6, shows the relationship statement in none of three seeds and ends every run with
+  a valid answer. If condition 4 was meant for the answer a run ends with, A1 is two seeded runs (about four
+  minutes on this machine) away from passing or failing the rule; the tie rule is not needed.
+- **The baseline does not meet the rule either** (conditions 1, 2, 3 and, as written, 4): every one of its
+  six answers shows a statement that is false or false in a detail.
+- **The count request should stop after one token (`num_predict` 1) before any larger tag becomes a
+  default**: as measured, about half of every A1 run is spent on it.
+- Qwen3-4B stays the reader of the import in any case.
 
 ## Not verified
 
 - No paid model and no Claude route ran; nothing here compares a local model with Claude.
 - Three development questions on one edition pair, one machine, one Ollama version (0.40.10; newer releases
   were not installed), GGUF builds only, no MLX build.
-- Three seeds per arm in stage 2, and only for A0, A1 and A3.
+- Seeds 4 and 5 of stage 2: three seeds per arm were run, and only for A0, A1 and A3.
 - The thinking arms on a corrected count request; A2, A4 and A6 as measured say little about what thinking
   does to the answers.
 - The hand classification is one reader's. The author checks a sample of twelve statements; until then the
