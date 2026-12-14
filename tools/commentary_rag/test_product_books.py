@@ -174,15 +174,21 @@ def test_the_pinned_limit_holds_and_a_run_over_it_is_never_sent(tmp_path):
     assert provider.creates == [] and provider.counts == []
 
 
-def test_only_the_model_may_differ_from_the_phase_2_settings(tmp_path):
+def test_only_the_model_and_the_effort_may_differ_from_the_phase_2_settings(tmp_path):
+    """The effort sets no ceiling (#179): the Claude route asks below the research's max; every
+    setting that sets the ceiling stays Phase 2's."""
     books, spending = product(tmp_path)
-    with pytest.raises(ValueError, match="but for the model"):
-        run(
-            Provider(Clock()),
-            books,
-            spending,
-            config=generation.Config(max_tokens=1000),
-        )
+    for changed in (
+        generation.Config(max_tokens=1000),
+        generation.Config(input_margin=1.0),
+        generation.Config(budget_usd=1.0),
+    ):
+        with pytest.raises(ValueError, match="but for the model and the effort"):
+            run(Provider(Clock()), books, spending, config=changed)
+    result = run(
+        Provider(Clock()), books, spending, config=generation.Config(effort="high")
+    )
+    assert result.outcome != "refused", result.detail
     with pytest.raises(ValueError, match="Phase 4 repetition"):
         retriever, passages, _ = world()
         evidence_agent.run_case(

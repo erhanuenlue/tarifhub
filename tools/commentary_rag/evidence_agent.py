@@ -1107,9 +1107,11 @@ def _product_spending(spending: Spending, chosen: Condition, config: generation.
     if (isinstance(product.limit_usd, bool) or not isinstance(product.limit_usd, int | float)
             or not math.isfinite(product.limit_usd) or product.limit_usd < 0):
         raise ValueError("the product limit must be a finite amount of USD, 0 or more")
-    if replace(config, model=generation.MODEL) != generation.Config():
+    # the effort sets no ceiling: the Claude route asks below the research's max (#179)
+    if replace(config, model=generation.MODEL, effort=generation.Config().effort) \
+            != generation.Config():
         raise ValueError("the product books take the Phase 2 settings that set each ceiling, but "
-                         "for the model")
+                         "for the model and the effort")
     return replace(spending, ledger=ledger)
 
 
