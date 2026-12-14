@@ -330,6 +330,26 @@ def test_the_facts_name_the_supplied_passage_that_documents_a_link():
     assert text == pe.facts(selected, EXCERPTS, []) + "\n" + LINKED + "\n" + NOT_A_GAP
 
 
+# July 2026, section 2.5, the laboratory's application: it names both positions, but a reduction
+# of 10 TP that no edition applied, not the verified steps 21.6 → 16.6 and 59.4 → 64.4
+APPLICATION = (
+    "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor "
+    "des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei "
+    "einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von "
+    "einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein "
+    "abgesehen werden müsse."
+)
+
+
+def test_only_a_sentence_with_the_verified_steps_of_both_positions_is_a_documented_link():
+    selected = [AUFTRAGSTAXE, SCREENING]
+    applied = {**RECORDS[S25_5], "passage_id": f"{JUL}/p6/s2.5/3", "text": APPLICATION}
+    plain = pe.facts(selected, EXCERPTS, [])
+    both = pe.facts(selected, EXCERPTS, [], passages=[applied, RECORDS[S25_5]])
+    assert both == plain + "\n" + LINKED + "\n" + NOT_A_GAP
+    assert pe.facts(selected, EXCERPTS, [], passages=[applied]) == plain
+
+
 def test_without_a_passage_naming_both_positions_the_facts_stay_as_they_were():
     selected = [AUFTRAGSTAXE, SCREENING]
     # each passage names one of the two: S24_1 the Auftragstaxe, S25_7 the number 1368.00
