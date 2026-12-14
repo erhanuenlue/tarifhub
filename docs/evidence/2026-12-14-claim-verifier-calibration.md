@@ -199,7 +199,13 @@ all seven were corrected in one round, each with a test that failed before the c
    to 0.7070).
 
 The results file recomputed with the corrected code is byte-identical: no call of the collection failed, so
-correction 3 changes no reading here. The recheck of the corrections is recorded in PR #177.
+correction 3 changes no reading here.
+
+One targeted recheck of the corrections only (`8cc0d65..7233cd9`, same CLI, model and effort) found corrections 1
+and 3 to 7 fixed. For correction 2 it reports one P2 with an offline reproduction: a judge that answers after its
+timeout is no longer counted, but its run is replaced by a failed one, so the record loses that call's cost and
+latency (two stub judges: total cost 0.03 instead of 0.0301, the late judge 0 calls). The verdict is right; the
+recorded cost of a late call is too low. AGENTS.md allows no further round: the item is on Erhan's list in PR #177.
 
 ## Reproduce
 
