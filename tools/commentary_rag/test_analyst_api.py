@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyst_api
 import analyst_trace
+import claim_verifier
 import generation
 import local_provider
 from test_change_brief import JAN, JUL, _tree
@@ -829,6 +830,83 @@ def test_the_agent_gets_the_brief_s_evidence_and_a_contradicting_negative_is_wit
         (tmp_path / "runs" / f"{run['run_id']}.json").read_text(encoding="utf-8")
     )
     assert record["verification"] == verification
+
+
+def test_without_a_judge_key_the_run_records_that_only_the_code_checks_ran(api, monkeypatch):
+    _local(monkeypatch, ReplayingOllama())
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["4700.00", "1368.00"], "from": JAN, "to": JUL},
+    ).json()
+
+    assert run["verification"]["source_check"] == {
+        "status": "off", "reason": "no judge key set", "judges": []}
+    assert run["verification"]["unconfirmed"] == []
+
+
+class StandInJudge:
+    """A judge for the API test: it contradicts missing evidence 2 of the replayed answer with
+    its first passage and finds nothing on the others."""
+
+    name, model, threshold, timeout_s = "stand-in", "stub/stand-in", 0.7, 5.0
+
+    def judge(self, items, texts):
+        """One reading per group of passages."""
+        def spread(item, n):
+            if (item.where, item.index, n) == ("missing_evidence", 2, 0):
+                return {"supports": 0.05, "contradicts": 0.9, "says_nothing": 0.05}
+            return {"supports": 0.2, "contradicts": 0.1, "says_nothing": 0.7}
+
+        readings = {
+            i.key: [claim_verifier.Reading(g, spread(i, n), None) for n, g in enumerate(i.groups)]
+            for i in items
+        }
+        return claim_verifier.JudgeRun(self.name, self.model, readings, latency_s=0.1, calls=1)
+
+
+def test_the_source_check_runs_after_the_code_checks_and_its_verdicts_are_recorded(
+    api, tmp_path, monkeypatch
+):
+    _local(monkeypatch, ReplayingOllama())
+    monkeypatch.setattr(
+        analyst_api.claim_verifier, "configured", lambda environ: ([StandInJudge()], None)
+    )
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["4700.00", "1368.00"], "from": JAN, "to": JUL},
+    ).json()
+
+    verification = run["verification"]
+    kinds = {(w["where"], w["index"]): w["kind"] for w in verification["withheld"]}
+    assert kinds == {  # the code checks' three first, then the source check's
+        ("claims", 0): "change",
+        ("missing_evidence", 0): "mention",
+        ("missing_evidence", 1): "relationship",
+        ("missing_evidence", 2): "gap_stated_by_source",
+    }
+    assert [(u["where"], u["index"]) for u in verification["unconfirmed"]] == [
+        ("missing_evidence", 3)]
+    source = verification["source_check"]
+    assert (source["status"], [j["name"] for j in source["judges"]]) == ("ran", ["stand-in"])
+    assert source["skipped"] == 3
+    record = json.loads((tmp_path / "runs" / f"{run['run_id']}.json").read_text("utf-8"))
+    assert record["verification"] == verification
+
+
+def test_an_unknown_judge_in_the_switch_refuses_the_run_before_any_model_call(
+    api, monkeypatch
+):
+    ollama = ReplayingOllama()
+    _local(monkeypatch, ollama)
+    monkeypatch.setenv("TARIFHUB_ANALYST_VERIFIER", "luna,oracle")
+    response = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["4700.00"], "from": JAN, "to": JUL},
+    )
+
+    assert response.status_code == 503
+    assert "oracle" in response.json()["detail"]
+    assert ollama.requests == []
 
 
 def test_a_position_no_passage_names_gets_a_follow_up_within_the_loop_s_two_searches(

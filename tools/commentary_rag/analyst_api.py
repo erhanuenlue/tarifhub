@@ -80,6 +80,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analyst_store
 import analyst_trace as trace
 import change_brief
+import claim_verifier
 import edition_import
 import evidence_agent
 import evidence_search
@@ -1352,7 +1353,9 @@ class AgentRunResponse(BaseModel):
     ]  # per search: the agent's query and what it brought, by passage ID
     calls: list[dict]  # per generation call: tokens, cost, stop reason
     evidence: dict  # how the initial passages were chosen and the facts stated beside the question
-    verification: dict  # the answer checked against the brief before it is shown
+    # the answer checked against the brief before it is shown, then each statement against the
+    # verbatim passages (source_check, unconfirmed: #176; absent in a run recorded before)
+    verification: dict
     cost_usd: float
     elapsed_ms: int
     books: dict
@@ -1715,6 +1718,11 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             for p in built.positions
         }
     provider, client, config, books = _provider()
+    # the source check's judges (#176), chosen before any model call: a wrong switch costs nothing
+    try:
+        judges, unjudged = claim_verifier.configured(os.environ)
+    except ValueError as exc:
+        raise _Refusal(503, "Quellenprüfung falsch eingestellt", str(exc)) from None
     index = None
     with _AGENT_LOCK:
         with _E5_LOCK:
@@ -1878,6 +1886,32 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         excerpts,
         earlier=body.start.isoformat(),
     )
+    # then the source check: each statement the code checks showed, against the verbatim passages
+    with trace.span(
+        "claim_verifier.check",
+        "EVALUATOR",
+        **{"tarifhub.run_id": run_id, "tarifhub.judges": [j.name for j in judges]},
+    ) as checked:
+        verification = claim_verifier.check(
+            result.answer,
+            verification,
+            records=records,
+            supplied=result.record.get("supplied") or list(given),
+            positions=positions,
+            judges=judges,
+            off_reason=unjudged,
+        )
+        source = verification["source_check"]
+        trace.annotate(
+            checked,
+            **{
+                "tarifhub.source_check": source["status"],
+                "tarifhub.withheld": len(verification["withheld"]),
+                "tarifhub.unconfirmed": len(verification["unconfirmed"]),
+                "tarifhub.latency_s": source.get("latency_s"),
+                "tarifhub.cost_usd": source.get("cost_usd"),
+            },
+        )
 
     def passage(pid: str, how: str, rank: int | None) -> Passage:
         p = records[pid]

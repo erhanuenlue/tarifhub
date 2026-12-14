@@ -1,0 +1,51 @@
+{
+ "format": "tarifhub-claim-verifier/1",
+ "read_on": "2026-12-14",
+ "currency": "USD",
+ "unit": "per million tokens",
+ "policy": "strict",
+ "default": ["luna", "astra"],
+ "calibration": "docs/evidence/2026-12-14-claim-verifier-calibration.md",
+ "judges": [
+  {
+   "name": "luna",
+   "route": "decisions",
+   "model": "openai/gpt-6-luna",
+   "family": "openai",
+   "key": "OPENAI_API_KEY",
+   "url": "https://api.openai.com/v1/decisions",
+   "input": "0.10",
+   "threshold": 0.9,
+   "timeout_s": 10,
+   "source": "https://developers.openai.com/api/docs/guides/decisions (POST /v1/decisions, gpt-6-luna only, uncached input USD 0.10 per million tokens, output not charged)"
+  },
+  {
+   "name": "jev",
+   "route": "systemone",
+   "model": "typesafe/jev-1.14.0",
+   "family": "typesafe",
+   "key": "TYPESAFE_API_KEY",
+   "url": "https://api.typesafe.ai/v1/systemone",
+   "input": "0.042",
+   "threshold": 0.7,
+   "timeout_s": 10,
+   "source": "https://docs.typesafe.ai/go/api.md and https://docs.typesafe.ai/go/models.md (POST /v1/systemone, jev-1.14.0, USD 0.042 per million input tokens, output free)"
+  },
+  {
+   "name": "astra",
+   "route": "chat",
+   "model": "openai/gpt-6.3-astra",
+   "family": "openai",
+   "key": "OPENAI_API_KEY",
+   "url": "https://api.openai.com/v1/chat/completions",
+   "effort": "low",
+   "max_output_tokens": 8000,
+   "input": "8",
+   "output": "40",
+   "threshold": 0.9,
+   "timeout_s": 20,
+   "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra (standard: input USD 8, output USD 40 per million tokens; Chat Completions supported; effort low to max; structured outputs)"
+  }
+ ],
+ "notes": "Prices as read on the date above, standard tier, no cache discount: a cost computed from them is a calculated cost, not an invoice. Thresholds and the default judge set were chosen by the pre-registered rule of claim_calibration.py on the first half of the development set (the page the field calibration names); the timeouts are about three times the slowest whole answer measured there (luna 2.3 s, jev 0.3 s, astra 7.1 s)."
+}

@@ -11,6 +11,7 @@ import {
   CHECK_LABEL,
   HOW_LABEL,
   answerProblemsText,
+  checksRanText,
   longDate,
   searchesText,
   shownStatements,
@@ -173,6 +174,11 @@ export function AgentPanel({
               ) : null}
             </p>
           ) : null}
+          {run.verification ? (
+            <p className="text-xs text-muted" data-testid="agent-checks-ran">
+              {checksRanText(run.verification.source_check, run.replay)}
+            </p>
+          ) : null}
           {run.verification && run.verification.status !== "not_checked" ? (
             <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs" data-testid="agent-verification">
               <p className={run.verification.status === "consistent" ? "text-success" : "font-medium text-warning"}>
@@ -203,7 +209,34 @@ export function AgentPanel({
                     <AiContent className="ai-content-compact align-top">
                       <span className="line-through">{w.text}</span>
                     </AiContent>
+                    {(w.passage_ids ?? (w.passage_id ? [w.passage_id] : [])).map((id) =>
+                      byId.get(id) ? (
+                        <PassageButton key={id} passage={byId.get(id)!} onOpen={open} testId="agent-withheld-passage" />
+                      ) : null,
+                    )}
                     <span className="block not-italic">Grund: {w.reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {run.verification?.unconfirmed?.length ? (
+            <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs text-body" data-testid="agent-unconfirmed">
+              <p className="font-medium text-warning">
+                Nicht durch die Quelle bestätigt (nicht als belegt gezeigt; die Quellenprüfung fand keine Bestätigung):
+              </p>
+              <ul className="list-disc space-y-1 pl-5">
+                {run.verification.unconfirmed.map((u) => (
+                  <li key={u.where + u.index}>
+                    <AiContent className="ai-content-compact align-top">
+                      <span>{u.text}</span>
+                    </AiContent>
+                    {(u.where === "claims" ? run.answer?.claims[u.index]?.citations ?? [] : []).map((id) =>
+                      byId.get(id) ? (
+                        <PassageButton key={id} passage={byId.get(id)!} onOpen={open} testId="agent-unconfirmed-passage" />
+                      ) : null,
+                    )}
+                    <span className="block not-italic">Grund: {u.reason}</span>
                   </li>
                 ))}
               </ul>
@@ -219,16 +252,7 @@ export function AgentPanel({
                     {claim.citations.map((id) => {
                       const passage = byId.get(id);
                       return passage ? (
-                        <button
-                          key={id}
-                          type="button"
-                          onClick={() => open(passage)}
-                          className="ml-1 rounded border border-line px-1.5 text-xs text-blue hover:text-navy"
-                          data-testid="agent-citation"
-                        >
-                          S. {passage.page}
-                          <span className="ml-1 text-muted">{HOW_LABEL[passage.how] ?? passage.how}</span>
-                        </button>
+                        <PassageButton key={id} passage={passage} onOpen={open} testId="agent-citation" />
                       ) : (
                         <span key={id} className="ml-1 text-xs">[{id}]</span>
                       );
@@ -337,3 +361,27 @@ const STATUS: Record<string, string> = {
   partial: "teilweise beantwortet",
   insufficient_evidence: "Evidenz reicht nicht",
 };
+
+/** A button that opens a supplied passage on its page in the original (a citation of the answer,
+ * or the passage the source check read). */
+function PassageButton({
+  passage,
+  onOpen,
+  testId,
+}: {
+  passage: AgentPassage;
+  onOpen: (p: AgentPassage) => void;
+  testId: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(passage)}
+      className="ml-1 rounded border border-line px-1.5 text-xs text-blue hover:text-navy"
+      data-testid={testId}
+    >
+      S. {passage.page}
+      <span className="ml-1 text-muted">{HOW_LABEL[passage.how] ?? passage.how}</span>
+    </button>
+  );
+}

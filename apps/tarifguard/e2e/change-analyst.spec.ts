@@ -236,6 +236,11 @@ test("6107.35: the official text change, the sentence that carries it by content
   await expect(page.getByTestId("agent-run")).toBeVisible();
   await expect(page.getByTestId("agent-searches")).toBeVisible();
   await expect(page.getByTestId("agent-searches")).toHaveText("Suchen: Modell 0, Dienst 1 von 2");
+  // the mock replays a stored run: never shown as checked by the source check's judges (#176)
+  await expect(page.getByTestId("agent-checks-ran")).toHaveText(
+    "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).",
+  );
+  await expect(page.getByTestId("agent-unconfirmed")).toHaveCount(0);
   const verification = page.getByTestId("agent-verification");
   await expect(verification).toContainText("2 Aussage(n) zurückgehalten");
   expect(await verification.evaluate((el) => el.closest(".ai-content"))).toBeNull();

@@ -40,4 +40,18 @@ describe("the headline of the answer check", () => {
         SCOPE,
     );
   });
+
+  it("counts the statements the source check withheld apart from those the brief contradicts (#176)", () => {
+    expect(verificationText({ status: "contradicted", withheld: [w("gap_stated_by_source")] })).toBe(
+      "Gegen den Brief geprüft: 1 Aussage(n) zurückgehalten, weil laut Quellenprüfung eine Passage ihnen widerspricht." +
+        SCOPE,
+    );
+    expect(
+      verificationText({ status: "contradicted", withheld: [w("relationship"), w("source_contradicts"), w("uncited")] }),
+    ).toBe(
+      "Gegen den Brief geprüft: 3 Aussage(n) zurückgehalten: 1 widersprechen den verifizierten Belegen, " +
+        "1 widersprechen laut Quellenprüfung einer Passage, 1 zitieren keine Passage." +
+        SCOPE,
+    );
+  });
 });
