@@ -1,0 +1,20 @@
+{
+  "set": "i175-regression-v1",
+  "purpose": "Development questions for issue #175, step B: questions the link line was not built on (Q1 to Q3 were). Written from the public BAG commentaries of the two imported editions only; the frozen Z4 primary set, holdout and 2027 material were not opened.",
+  "written_at": "2026-12-14T20:26:02Z",
+  "written_before_first_run": true,
+  "editions_available": ["2026-01-01", "2026-07-01"],
+  "note": "The store holds two editions, so every question asks from 2026-01-01 to 2026-07-01; N5 asks about a change the 2026-01-01 commentary explains, which is no change inside this window.",
+  "questions": [
+    {"id": "N1", "positions": ["4700.00", "4707.10"], "from": "2026-01-01", "to": "2026-07-01",
+     "basis": "2026-07-01 commentary, section 2.4: the Auftragstaxe is cut by CHF 5, and the maximum cumulation of the surcharges 4707.10 and 4707.20 goes from 18 to 13 TP per day"},
+    {"id": "N2", "positions": ["1779.00", "1777.00"], "from": "2026-01-01", "to": "2026-07-01",
+     "basis": "2026-07-01 commentary, section 2.1: the new position 1779.00 (PlGF) may not be cumulated with 1777.00 (sFlt-1/PlGF ratio)"},
+    {"id": "N3", "positions": ["1006.00", "1749.00"], "from": "2026-01-01", "to": "2026-07-01",
+     "basis": "2026-07-01 commentary, section 2.4: both among the ten positions cut by 20 percent"},
+    {"id": "N4", "positions": ["1245.00", "1718.10"], "from": "2026-01-01", "to": "2026-07-01",
+     "basis": "2026-07-01 commentary, section 2.4: both among the ten positions cut by 10 percent"},
+    {"id": "N5", "positions": ["1583.00", "1583.01"], "from": "2026-01-01", "to": "2026-07-01",
+     "basis": "2026-01-01 commentary, section 2.1: the limitations of both change per 1 January 2026, so inside this window neither changes"}
+  ]
+}
