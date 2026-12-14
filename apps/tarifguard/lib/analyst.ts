@@ -640,6 +640,46 @@ export interface AgentWithheld {
   positions: string[];
   kind: string;
   reason: string;
+  /** Set when the source check withheld it (#176): the passage that contradicts the statement,
+   * the judge's probability and the judge's name. */
+  passage_id?: string;
+  probability?: number;
+  judge?: string;
+}
+
+/** A statement the source check could not confirm against its passages (#176): shown apart,
+ * never as established. */
+export interface AgentUnconfirmed {
+  where: "claims" | "missing_evidence";
+  index: number;
+  text: string;
+  positions: string[];
+  kind: "not_confirmed";
+  cause: string;
+  reason: string;
+}
+
+/** One judge of the source check as it ran. */
+export interface AgentJudge {
+  name: string;
+  model: string;
+  threshold: number;
+  latency_s: number;
+  cost_usd: number;
+  calls: number;
+  failed: number;
+  error?: string | null;
+}
+
+/** The source check (#176): typed decision models read each statement against the verbatim
+ * passages after the code checks. "off" when no judge is configured. */
+export interface AgentSourceCheck {
+  status: "off" | "ran" | "failed" | "not_checked";
+  reason?: string;
+  policy?: string;
+  judges: AgentJudge[];
+  latency_s?: number;
+  cost_usd?: number;
 }
 
 /** Per position, how the answer came out against the brief (a deterministic check). */
@@ -657,6 +697,9 @@ export interface AgentVerification {
   status: "consistent" | "contradicted" | "not_checked";
   withheld: AgentWithheld[];
   checks: AgentCheck[];
+  /** Absent in a run recorded before the source check (#176): then only the code checks ran. */
+  unconfirmed?: AgentUnconfirmed[];
+  source_check?: AgentSourceCheck;
 }
 
 export const CHECK_LABEL: Record<string, string> = {
@@ -724,6 +767,10 @@ const UNSUPPORTED = new Set(["validity_citation", "reason_citation"]);
  * evidence cites none by design and is never withheld for that. */
 const UNCITED = new Set(["uncited"]);
 
+/** Withheld kinds of the source check (#176): a judge read a supplied passage as contradicting a
+ * claim, or as stating what a missing-evidence entry calls missing. */
+const SOURCE = new Set(["source_contradicts", "gap_stated_by_source"]);
+
 // Every other withheld kind the verified evidence contradicts: a denied change, relationship,
 // reason, validity or mention, a tax-point step ("value"), an effective date ("validity_date"), and
 // since #135 one tax-point value the brief does not have for the position ("single_value") and a
@@ -742,10 +789,12 @@ export function verificationText(v: Pick<AgentVerification, "status" | "withheld
   const open = v.withheld.filter((w) => NOT_CHECKABLE.has(w.kind)).length;
   const unsupported = v.withheld.filter((w) => UNSUPPORTED.has(w.kind)).length;
   const uncited = v.withheld.filter((w) => UNCITED.has(w.kind)).length;
-  const contradicted = v.withheld.length - open - unsupported - uncited;
+  const source = v.withheld.filter((w) => SOURCE.has(w.kind)).length;
+  const contradicted = v.withheld.length - open - unsupported - uncited - source;
   const head = `Gegen den Brief geprüft: ${v.withheld.length} Aussage(n) zurückgehalten`;
   const all: [number, string, string][] = [
     [contradicted, "widersprechen den verifizierten Belegen", "weil die verifizierten Belege ihnen widersprechen"],
+    [source, "widersprechen laut Quellenprüfung einer Passage", "weil laut Quellenprüfung eine Passage ihnen widerspricht"],
     [unsupported, "belegen ihre Zitate nicht", "weil ihre Zitate sie nicht belegen"],
     [uncited, "zitieren keine Passage", "weil sie keine Passage zitieren"],
     [open, "kann der Brief nicht prüfen", "weil der Brief sie nicht prüfen kann"],
@@ -755,12 +804,34 @@ export function verificationText(v: Pick<AgentVerification, "status" | "withheld
   return `${head}: ${parts.map(([n, text]) => `${n} ${text}`).join(", ")}. ${CHECK_SCOPE}`;
 }
 
-/** The statements of an answer that may be shown: every one the check did not withhold. */
+/** Which checks ran on an answer, as one line (#176). A replayed answer was not checked now,
+ * whatever its record holds, and a run recorded before the source check ran the code checks only. */
+export function checksRanText(source: AgentSourceCheck | undefined, replay = false): string {
+  if (replay) return "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).";
+  if (!source || source.status === "not_checked") return "Nur Code-Prüfungen.";
+  const names = source.judges.map((j) => j.name).join(", ");
+  if (source.status === "off") {
+    if (source.reason === "no judge key set") return "Nur Code-Prüfungen (Quellenprüfung aus: kein Schlüssel gesetzt).";
+    return "Nur Code-Prüfungen (Quellenprüfung ausgeschaltet).";
+  }
+  if (source.status === "failed")
+    return `Code-Prüfungen; die Quellenprüfung (${names}) ist fehlgeschlagen: keine Aussage gilt als bestätigt.`;
+  const cost = source.cost_usd === undefined ? "" : `, USD ${source.cost_usd.toFixed(4)}`;
+  const took = source.latency_s === undefined ? "" : ` (${source.latency_s.toFixed(1)} s${cost})`;
+  return `Code-Prüfungen und Quellenprüfung: ${names}${took}.`;
+}
+
+/** The statements of an answer that may be shown as they stand: every one the checks did not
+ * withhold and the source check did not leave unconfirmed (those are listed apart). */
 export function shownStatements(run: Pick<AgentRunResponse, "answer" | "verification">): {
   claims: { text: string; citations: string[] }[];
   missing: string[];
 } {
-  const held = new Set((run.verification?.withheld ?? []).map((w) => w.where + ":" + w.index));
+  const held = new Set(
+    [...(run.verification?.withheld ?? []), ...(run.verification?.unconfirmed ?? [])].map(
+      (w) => w.where + ":" + w.index,
+    ),
+  );
   return {
     claims: (run.answer?.claims ?? []).filter((_, i) => !held.has("claims:" + i)),
     missing: (run.answer?.missing_evidence ?? []).filter((_, i) => !held.has("missing_evidence:" + i)),
