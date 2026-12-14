@@ -32,7 +32,7 @@ const texts = (id: string) => screen.queryAllByTestId(id).map((e) => e.textConte
 const MEANING = {
   confirmed: "bestätigt: Die Quellenprüfung hat die Aussage gegen ihre Passagen gelesen, und alle Prüfer finden sie dort belegt.",
   withheld:
-    "zurückgehalten: Eine Prüfung fand einen Widerspruch zu den Belegen. Die Aussage wird nicht als Antwort gezeigt; der Grund steht bei ihr.",
+    "zurückgehalten: Eine Prüfung hält die Aussage zurück, weil die Belege ihr widersprechen, ihre Zitate sie nicht tragen oder der Brief sie nicht prüfen kann. Sie wird nicht als Antwort gezeigt; der Grund steht bei ihr.",
   unconfirmed:
     "nicht bestätigt: Die Quellenprüfung fand in den Passagen keine Bestätigung. Falsch ist die Aussage damit nicht, aber sie gilt nicht als belegt.",
   unchecked:
@@ -135,6 +135,27 @@ describe("one mark per statement", () => {
       "Aussage 3: zurückgehalten",
     ]);
     expect(texts("agent-mark-meaning")).toEqual([MEANING.withheld, MEANING.unchecked]);
+  });
+
+  it("never explains a statement withheld as uncheckable as contradicted (live run ca-20261214T232005Z-4275a8a6)", async () => {
+    const uncheckable = {
+      ...MOCK.answered,
+      verification: {
+        ...MOCK.answered.verification,
+        status: "contradicted",
+        withheld: [
+          {
+            where: "missing_evidence", index: 0, text: "x", positions: [], kind: "uncheckable",
+            reason: "Die Aussage lässt offen, zu welcher Position der Taxpunkt-Schritt gehört; er ist nicht geprüft.",
+          },
+        ],
+      },
+    };
+    await answer(uncheckable);
+    expect(texts("agent-mark")).toEqual(["Aussage 1: bestätigt", "Fehlende Evidenz 1: zurückgehalten"]);
+    const withheld = texts("agent-mark-meaning").find((m) => m.startsWith("zurückgehalten"));
+    expect(withheld).toBe(MEANING.withheld);
+    expect(withheld).toContain("der Brief sie nicht prüfen kann");
   });
 
   it("marks nothing as confirmed when every judge failed", async () => {

@@ -36,9 +36,19 @@ test("a real Claude question about 4700.00: attempts, then the notice or one mar
   const comparison = page.getByTestId("comparison");
   await comparison.getByLabel("Position suchen").fill("4700.00");
   await comparison.getByTestId("row-4700.00").click();
+  // the API's own answer, as the BFF relays it: the record of what the console was given
+  const answered = page.waitForResponse(
+    (r) => r.url().endsWith("/api/analyst/agent-runs") && r.request().method() === "POST",
+    { timeout: 15 * 60_000 },
+  );
   await page.getByTestId("agent-start").click();
+  const response = await answered;
+  expect(response.status()).toBe(200);
+  const body = await response.json();
+  expect(body.mock).toBeUndefined();
+  expect(body.replay).toBeUndefined();
   const run = page.getByTestId("agent-run");
-  await expect(run).toBeVisible({ timeout: 15 * 60_000 });
+  await expect(run).toBeVisible({ timeout: 60_000 });
 
   await expect(run.getByTestId("agent-origin")).toHaveText("neu erzeugt");
   await expect(run.getByTestId("agent-provider")).toHaveText(/^Claude: /);
@@ -62,7 +72,10 @@ test("a real Claude question about 4700.00: attempts, then the notice or one mar
 
   if (SHOTS) {
     fs.mkdirSync(SHOTS, { recursive: true });
-    await page.getByTestId("agent-panel").screenshot({ path: path.join(SHOTS, "claude-route-live-4700.png") });
+    // LIVE, not mock: the file names say so, beside the mock pictures
+    await page.getByTestId("agent-panel").screenshot({ path: path.join(SHOTS, "live-claude-4700.png") });
+    await run.getByTestId("agent-tools").locator("summary").click();
+    await page.getByTestId("agent-panel").screenshot({ path: path.join(SHOTS, "live-claude-4700-tools.png") });
   }
   if (REPORT) {
     const record = {
@@ -74,6 +87,8 @@ test("a real Claude question about 4700.00: attempts, then the notice or one mar
       notice,
       marks,
       meanings: await run.getByTestId("agent-mark-meaning").allTextContents(),
+      shown_claims: await run.getByTestId("agent-claim").allTextContents(),
+      api: body,
     };
     fs.writeFileSync(REPORT, JSON.stringify(record, null, 1) + "\n");
   }

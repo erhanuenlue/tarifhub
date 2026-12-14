@@ -935,7 +935,7 @@ export const MARK_LABEL: Record<StatementMark, string> = {
 export const MARK_MEANING: Record<StatementMark, string> = {
   confirmed: "Die Quellenprüfung hat die Aussage gegen ihre Passagen gelesen, und alle Prüfer finden sie dort belegt.",
   withheld:
-    "Eine Prüfung fand einen Widerspruch zu den Belegen. Die Aussage wird nicht als Antwort gezeigt; der Grund steht bei ihr.",
+    "Eine Prüfung hält die Aussage zurück, weil die Belege ihr widersprechen, ihre Zitate sie nicht tragen oder der Brief sie nicht prüfen kann. Sie wird nicht als Antwort gezeigt; der Grund steht bei ihr.",
   unconfirmed:
     "Die Quellenprüfung fand in den Passagen keine Bestätigung. Falsch ist die Aussage damit nicht, aber sie gilt nicht als belegt.",
   unchecked:

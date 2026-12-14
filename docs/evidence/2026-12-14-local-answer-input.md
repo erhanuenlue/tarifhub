@@ -683,7 +683,8 @@ every answer. The console shows what the API returns:
   at both efforts, or it said nothing.
 - Every statement of the answer gets one mark, outside the AI surface:
   - "bestätigt": the source check ran and every judge confirms it.
-  - "zurückgehalten": a code check or the source check found a contradiction.
+  - "zurückgehalten": a code check or the source check holds it back. The evidence contradicts it, its
+    citations do not carry it, or the brief cannot check it.
   - "nicht bestätigt": the source check found no confirmation.
   - "nicht von der Quellenprüfung gelesen": the source check did not run.
 - Below the marks, the console says in plain words what each mark it used means.
@@ -702,8 +703,46 @@ comparison, row 4700.00, BFF and agent panel.
 | An answer that says nothing: the notice | [mock-claude-empty.png](2026-12-14-local-answer-input/console/mock-claude-empty.png) |
 | Withheld, unconfirmed and confirmed statements | [mock-claude-marks.png](2026-12-14-local-answer-input/console/mock-claude-marks.png) |
 
-A real question on the Claude route goes through `apps/tarifguard/e2e-live/claude-route.live.spec.ts`. It
-is a paid run and starts only with `ANALYST_E2E_CLAUDE=1`.
+### LIVE: two real questions on the Claude route
+
+`apps/tarifguard/e2e-live/claude-route.live.spec.ts` asked about 4700.00 twice through the console. It is a
+paid run and starts only with `ANALYST_E2E_CLAUDE=1`. Setup:
+
+- the native start of `docs/agents/change-analyst.md`: step 2, then the July 2026 import on the page, with
+  the local model reading the sections;
+- the API with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD=25` and a fresh ledger;
+- the source check on `auto`, which ran luna and astra.
+
+Each run is recorded as the console received it, without passage texts, in
+[live-claude-4700.json](2026-12-14-local-answer-input/console/live-claude-4700.json).
+
+| LIVE run | Attempts | Status | Statements | Marks | Agent cost | Source check |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ca-20261214T232005Z-4275a8a6` (before the legend fix) | 1, effort high, answer | partial | 11 claims, 5 gaps | 8 bestätigt, 7 nicht bestätigt, 1 zurückgehalten | USD 0.119972 | USD 0.065587, 8.0 s |
+| `ca-20261214T232220Z-a8be2e43` | 1, effort high, answer | answered | 10 claims, 4 gaps | 6 bestätigt, 8 nicht bestätigt | USD 0.116540 | USD 0.065206, 6.8 s |
+
+- **The ledger:** 4 reservations and 4 settlements, one per generation call (two calls per run, the second
+  after the model's own search). It booked USD 0.236512. The judges are paid apart from this ledger: USD
+  0.130793. Neither run needed the attempt at effort `low` or a notice.
+- **A defect, found and fixed between the runs.** In run 1 a gap statement was withheld because the brief
+  cannot check it (kind `uncheckable`). The legend still explained «zurückgehalten» as a contradiction,
+  against the headline beside it. The legend now names the three reasons for withholding: the evidence
+  contradicts it, its citations do not carry it, or the brief cannot check it. Test first, in
+  `tests/unit/agent-claude-route.test.tsx`. Run 2 withheld nothing, so its picture shows no
+  «zurückgehalten»; the MOCK picture of the marks shows the new wording.
+- **What the strict source check leaves unconfirmed.** It needs every judge to confirm. In run 2 luna did
+  not confirm Aussage 1, the cut of 4700.00 from 21.6 TP to 16.6 TP (luna 0.82, astra 1.00). The verified
+  brief states that change. So the console lists a statement as «nicht bestätigt» that the brief carries.
+  The meaning shown beside the mark says exactly that much: not shown as established, not called false.
+
+- **The import log:** the API logged e5's warning "521 > 512" during the import. It is the splitter counting
+  a whole section before it splits it; no stored passage is near the limit (at most 254 of 512 tokens).
+  Read-only evidence and a proposal in #180. Retrieval is unchanged here.
+
+| LIVE screenshot | Run |
+| --- | --- |
+| [live-claude-4700.png](2026-12-14-local-answer-input/console/live-claude-4700.png), [with the tool calls](2026-12-14-local-answer-input/console/live-claude-4700-tools.png) | run 2 |
+| [live-claude-4700-run1-before-fix.png](2026-12-14-local-answer-input/console/live-claude-4700-run1-before-fix.png), [with the tool calls](2026-12-14-local-answer-input/console/live-claude-4700-run1-before-fix-tools.png) | run 1, the legend before the fix |
 
 ## What each change did
 
@@ -766,7 +805,8 @@ is a paid run and starts only with `ANALYST_E2E_CLAUDE=1`.
 ## Not verified
 
 - The second attempt at effort `low` and the notice on the real API: no C2 run needed them; they are
-  covered by tests with a stub that thinks until the limit. The console shows both, but only on MOCK runs.
+  covered by tests with a stub that thinks until the limit. The console shows both, but only on MOCK runs:
+  neither live run needed them.
   The thinking arms and the Gemma tags were not run again with the
   one-token count.
 - A second reader of the B2 and C2 verdicts.
@@ -774,8 +814,9 @@ is a paid run and starts only with `ANALYST_E2E_CLAUDE=1`.
   module; its latency was not measured here. The branch has held PR #177 since the merge of the console
   step.
 - A line without the sentence (only the passage ID): not tried.
-- The console with the new facts: no real question was asked through it. Only the MOCK runs of the
-  section "The console" were.
+- The console with the new facts: two real questions, both about 4700.00 ("LIVE: two real questions"). No
+  other position was asked through the console, and no statement of the two live answers was judged here for
+  truth.
 - Other edition pairs: the store holds two editions.
 - The frozen evaluation is untouched: no primary set, holdout or 2027 material was opened, and this page
   says nothing about them.

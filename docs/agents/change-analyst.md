@@ -130,7 +130,8 @@ that fails or answers late confirms nothing. The judges, their thresholds and th
   and jev; astra adds about 3 to 7 s, luna and jev under 2.5 s. The run's verification records the judges that ran,
   each statement's verdict, the latency and the calculated cost (`source_check`).
 - In the console: one mark per statement of the answer, outside the AI surface: "bestätigt" (the source check ran and
-  every judge confirms it), "zurückgehalten" (a code check or the source check found a contradiction), "nicht
+  every judge confirms it), "zurückgehalten" (a code check or the source check holds it back: the evidence contradicts it, its citations
+  do not carry it, or the brief cannot check it), "nicht
   bestätigt", or "nicht von der Quellenprüfung gelesen" (the check did not run). Below the marks, the console says in
   plain words what each mark it used means. On the Claude route the console also lists each attempt (effort, how it
   ended, cost); a run that ends without an answer shows the API's notice in place of the answer.
