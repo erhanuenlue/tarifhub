@@ -92,6 +92,14 @@ def _block_network() -> Iterator[None]:
 
 
 @pytest.fixture(autouse=True)
+def _no_judge_keys(monkeypatch) -> None:
+    """No judge key and no verifier switch from the shell: the source check stays off unless a
+    test configures it, so no test can reach a judge's provider."""
+    for name in ("OPENAI_API_KEY", "TYPESAFE_API_KEY", "TARIFHUB_ANALYST_VERIFIER"):
+        monkeypatch.delenv(name, raising=False)
+
+
+@pytest.fixture(autouse=True)
 def _local_untouched() -> Iterator[None]:
     """Fail a test that reached into local/, also one whose code caught the refusal."""
     start = len(_reached)

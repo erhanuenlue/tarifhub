@@ -78,6 +78,7 @@ PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the
 3. **Search.** Retrieval ranks the commentary passages with BM25 and an e5 embedding, fused by reciprocal rank, strictly within the selected editions.
 4. **Answer.** The evidence agent may search at most twice and call the LLM at most three times. Every call is booked in a ledger with a spending limit before it is sent.
 5. **Check.** The draft is checked against the brief: whether each claim cites a passage, tax-point steps and single tax-point values, a position called unchanged ("unverändert") or struck ("gestrichen"), denied changes, mentions, relationships and reasons, and effective dates. A statement that fails a check is withheld with its reason, never rewritten; other content is shown unchecked.
+6. **Source check.** When a judge key is set, typed decision models read each remaining statement against the verbatim text of its passages, in parallel. A statement a passage contradicts is withheld with the passage and the probability; a statement the judges do not confirm is listed as not confirmed by the source, apart from the answer. Without a key this step is off and the console says "Nur Code-Prüfungen". It never touches a tariff value ([calibration](docs/evidence/2026-12-14-claim-verifier-calibration.md)).
 
 ### How the Change Analyst was evaluated (Z4)
 
@@ -91,6 +92,7 @@ PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the
 | `claude-opus-5-5` (LLM) | Change Analyst | cited answers and the evidence agent (ADR-025, ADR-026) |
 | Qwen3-4B-Instruct-2507 (local LLM) | Change Analyst, through Ollama | reads the commentary section by section during an import and is the agent's default without a key (ADR-033, ADR-035) |
 | multilingual-e5-large (embedding) | search and retrieval | ranks records and passages; tests use a deterministic stub |
+| `gpt-6-luna` and `gpt-6.3-astra` (OpenAI), `jev-1.14.0` (TypeSafe) | Change Analyst, after the code checks, only with a key | the source check: each statement against its passages; default luna and astra, chosen by a development calibration ([evidence](docs/evidence/2026-12-14-claim-verifier-calibration.md)) |
 | Four judges (LLM-as-a-judge) | evaluation only | score answers against a human reference; named in `tools/commentary_rag/z4/judges.json` and `judges-protected.json` (ADR-036) |
 
 Generated text is always labelled as such. A LoRA fine-tuning experiment on the local model (ADR-034, [evidence](docs/evidence/2026-12-03-z3-change-extractor.md)) and an OCR diagnostic are not part of the product path.
@@ -163,7 +165,11 @@ Configuration comes from environment variables only: `cp .env.example .env` and 
 |---|---|
 | `ANTHROPIC_API_KEY` | field proposals before the freeze, cited answers and the evidence agent |
 | `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD` | switch the console's agent from the local model to Claude, with a spending limit above 0 |
-| `OPENAI_API_KEY`, `GEMINI_API_KEY`, `TYPESAFE_API_KEY` | the judges of the evaluation only |
+| `OPENAI_API_KEY`, `TYPESAFE_API_KEY` | the source check of the agent's answer (on when a key is set), and judges of the evaluation |
+| `TARIFHUB_ANALYST_VERIFIER` | the source check: unset or `auto` (default judges with a key), `off`, or a list such as `luna,jev,astra` |
+| `GEMINI_API_KEY` | a judge of the evaluation only |
+
+With a judge key the statements of an agent answer and the text of their passages (public BAG commentary) go to OpenAI or TypeSafe; with the local model and no judge key nothing leaves the machine. Details in [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "The source check".
 
 Paid runs are guarded: each component books its cost in its own ledger with a limit and refuses a run that would exceed it. `prepare` is offline, only `run` calls a model. One cited answer:
 

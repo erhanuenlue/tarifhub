@@ -9,6 +9,7 @@ import {
   type AgentEvidence,
   bffPath,
   changeCount,
+  checksRanText,
   CLAIM_LABELS,
   countsText,
   evidenceMatchLabel,
@@ -263,6 +264,58 @@ describe("analyst helpers", () => {
       claims: [{ text: "1368.00 steigt von 59.4 auf 64.4 TP.", citations: ["p"] }],
       missing: ["Begründung für 6107.35 offen."],
     });
+  });
+
+  it("shows no statement the source check left unconfirmed (#176)", () => {
+    const answer = {
+      status: "answered",
+      claims: [
+        { text: "4700.00 sinkt von 21.6 auf 16.6 TP.", citations: ["a"] },
+        { text: "Alle Änderungen gelten ab 1. Juli 2026.", citations: ["b"] },
+      ],
+      missing_evidence: ["Es fehlt der Zusammenhang mit 1368.00."],
+    };
+    const verification = {
+      status: "contradicted" as const,
+      withheld: [
+        { where: "missing_evidence" as const, index: 0, text: "", positions: [], kind: "gap_stated_by_source", reason: "" },
+      ],
+      unconfirmed: [
+        { where: "claims" as const, index: 1, text: "", positions: [], kind: "not_confirmed", cause: "says_nothing", reason: "" },
+      ],
+      checks: [],
+    };
+    expect(shownStatements({ answer, verification })).toEqual({
+      claims: [{ text: "4700.00 sinkt von 21.6 auf 16.6 TP.", citations: ["a"] }],
+      missing: [],
+    });
+  });
+
+  it("says which checks ran: the code checks alone, or with the source check and its judges (#176)", () => {
+    expect(checksRanText(undefined)).toBe("Nur Code-Prüfungen.");
+    expect(checksRanText({ status: "off", reason: "no judge key set", judges: [] })).toBe(
+      "Nur Code-Prüfungen (Quellenprüfung aus: kein Schlüssel gesetzt).",
+    );
+    expect(checksRanText({ status: "off", reason: "TARIFHUB_ANALYST_VERIFIER=off", judges: [] })).toBe(
+      "Nur Code-Prüfungen (Quellenprüfung ausgeschaltet).",
+    );
+    const judge = (name: string) => ({ name, model: `x/${name}`, threshold: 0.9, latency_s: 1, cost_usd: 0.01, calls: 1, failed: 0 });
+    expect(
+      checksRanText({ status: "ran", judges: [judge("luna"), judge("astra")], latency_s: 6.2, cost_usd: 0.0351 }),
+    ).toBe("Code-Prüfungen und Quellenprüfung: luna, astra (6.2 s, USD 0.0351).");
+    expect(checksRanText({ status: "failed", judges: [judge("luna")], latency_s: 10.3, cost_usd: 0 })).toBe(
+      "Code-Prüfungen; die Quellenprüfung (luna) ist fehlgeschlagen: keine Aussage gilt als bestätigt.",
+    );
+    // a replayed answer was not checked now: its line names what the record holds, as recorded
+    expect(checksRanText(undefined, true)).toBe(
+      "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).",
+    );
+    expect(checksRanText({ status: "ran", judges: [judge("luna")], latency_s: 1, cost_usd: 0 }, true)).toBe(
+      "Gespeicherte Antwort: Code-Prüfungen und Quellenprüfung (luna) wie aufgezeichnet; bei der Wiedergabe nicht neu ausgeführt.",
+    );
+    expect(checksRanText({ status: "failed", judges: [judge("luna")], latency_s: 1, cost_usd: 0 }, true)).toBe(
+      "Gespeicherte Antwort: die aufgezeichnete Quellenprüfung (luna) ist fehlgeschlagen; bei der Wiedergabe nicht neu ausgeführt.",
+    );
   });
 
   it("reads positions from a free-text field, in order and without repeats", () => {
