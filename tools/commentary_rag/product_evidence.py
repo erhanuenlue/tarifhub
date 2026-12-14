@@ -665,20 +665,12 @@ NOT_A_GAP = (
 )
 
 
-def _states_step(sentence: str, position: Mapping) -> bool:
-    """The sentence prints both values of one of the position's verified tax-point steps."""
-    known = [(a, b) for a, b, _ in _edition_steps(position)] + _steps(position)
-    return any(a and b and _has(sentence, a) and _has(sentence, b) for a, b in known)
-
-
 def _documented_links(
     positions: Sequence[Mapping], passages: Sequence[Mapping]
 ) -> list[str]:
     """Per pair of selected positions, each supplied passage with a sentence that names both
-    (``names``, as the check of a denied relationship reads them) and states the verified tax-point
-    step of each, quoted; then that such a link is no gap (issue #175: the local model listed a
-    link one passage states as missing). A sentence that names both without their steps (an
-    application of 10 TP) is left out: the model mixed its figure into the decision."""
+    (``names``, as the check of a denied relationship reads them), quoted; then that such a link
+    is no gap (issue #175: the local model listed a link one passage states as missing)."""
     lines = []
     for p, q in combinations(positions, 2):
         for passage in passages:
@@ -686,7 +678,7 @@ def _documented_links(
                 (
                     s.strip()
                     for s in SENTENCE_END.split(passage["text"])
-                    if names(s, p) and names(s, q) and _states_step(s, p) and _states_step(s, q)
+                    if names(s, p) and names(s, q)
                 ),
                 None,
             )
