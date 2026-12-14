@@ -11,10 +11,17 @@ answer a run ends with), four follow-up steps ran on the same branch: a narrower
 (measured, then reverted), a check on questions the line was not built on, the Claude route (six runs,
 USD 4.31), and the lessons at the end of this page.
 
+In the evening, after Erhan's next decisions (fix, do not document as limits), a third round: the Claude
+route asks at effort high and never ends with an empty answer (issue #179, step C2), the line quotes only
+whole sentences (step B2), the merged source check of PR #177 read every new answer, and Erhan's blind
+sample of twelve verdicts is recorded as the human reference, with its consequence for how statements are
+judged.
+
 **Development measurement on three public development questions and four regression questions, not an
 evaluation result: do not cite it as one.** Nothing frozen was touched: no primary set, no holdout and no 2027 material was opened. The agent's
-prompt, schema and checks (ADR-026), the answer check `product_evidence.verify` and the default local model
-are unchanged.
+prompt, schema and answer checks (ADR-026), the answer check `product_evidence.verify` and the default local
+model are unchanged; one check of the product books in `evidence_agent.py` now lets the effort differ
+(step C2).
 
 ## Result in short
 
@@ -49,6 +56,22 @@ are unchanged.
   true with and without the line, and no answer listed the documented link as missing. Three of the six
   runs gave no answer at all: Opus thought until the 32,000-token output allowance ran out (Q3 both times,
   N1 without the line).
+- **Fixed in step C2: the Claude route now asks at effort `high`, and no run ends with an empty answer**
+  (issue #179). If thinking still uses up the output, the run asks once more at `low`, then ends with a
+  stated notice. Q3 and N1, line off and on, three runs each: 12 of 12 answered at the first attempt, 18 to
+  33 s and USD 0.06 to 0.13 a run (USD 1.26 in all, against USD 4.31 for six runs in step C), 151 of 152
+  statements true in content; the one statement false in a detail was withheld by the code checks.
+- **Fixed in step B2: the line quotes only whole sentences.** No footnote list, no table piece, and the
+  split no longer cuts at "Nr." or "bzw.". On N3 and N4 the line no longer fires, so the four new errors
+  of step B on N4 are gone. Where it fires (N1, N2, Q2, Q3; Qwen3-4B greedy), link denials fell from 5 to 0
+  and shown statements went from 24 true / 5 false in a detail / 7 false to 16 / 3 / 0.
+- **After the source check of PR #177, no statement that is not true is shown as confirmed.** It withheld
+  12 of the 13 false statements of the 24 new answers; 13 statements that are not true remain, all listed
+  as unconfirmed beside their passages (USD 1.06, run after the fact with `main`'s module).
+- **Erhan's blind sample: 6 of 12 verdicts agree exactly, and the session judge is too lenient**: in four
+  cases it accepted a statement whose cited passage did not cover all of it. From step B2 on, content and
+  citation are judged apart (on C2, 12 of 142 true statements shown cite incompletely), and the sheet shows
+  the document title.
 - **Condition 4 of PR #174's rule is read on the answer a run ends with** (Erhan's decision, reasons in
   step 1). On that reading A1 meets all six conditions with the old count. This page changes neither the
   rule nor the default model.
@@ -392,6 +415,8 @@ clean answer (N4) made worse, and quotes that are not always sentences. One gree
 separate the line's effect from the change any prompt edit makes to a greedy answer. Erhan's decision to
 keep the line stands; these results are for him to weigh.
 
+The quotes that are not sentences are fixed in step B2 below.
+
 ## Step C: the Claude route
 
 `claude-opus-5-5` through the Claude route, the control question Q3 and the regression questions N1 and N2,
@@ -433,12 +458,193 @@ What it shows:
 - One run per cell, so a difference between off and on is no effect: the N1 pair differs in whether an
   answer came at all.
 
+The empty answers are fixed in step C2 below.
+
+## Human reference: Erhan's blind sample
+
+Erhan read twelve statements of steps 0 to 3 blind, on a sheet without arm, step or the author's verdict,
+and wrote his verdicts down before he opened the key. His sheet and his comparison are committed unchanged:
+[sample-sheet-reviewed.md](2026-12-14-local-answer-input/sample-sheet-reviewed.md) and
+[sample-comparison.md](2026-12-14-local-answer-input/sample-comparison.md).
+
+- **6 of 12 verdicts agree exactly.** In two (`13d359`, `22a45a`) both readings find an error and weigh it
+  differently (he: false; the key: false in a detail).
+- **In four the key accepted as true a statement whose cited passage does not cover all of it** (`27b0c4`,
+  `3c7987`, `7da718`, `93f842`): the attribution needs the paragraph before, the date or the official
+  gazette reference is only on the title page, or "in allen Passagen" says more than the passages do.
+- Counted only on whether a statement passes as true without reservation, **8 of 12** agree.
+
+**Finding: the session judge (the author of the change, reading blind) is too lenient.** It judged a
+statement true when the whole document backs it, and did not ask whether the passages it cites do. From
+step B2 on, as Erhan proposed, every statement gets two verdicts: **content** (true, false in a detail,
+false, against the whole document) and **citation** (complete, or incomplete when a part needs a passage it
+does not cite or the title page). The sheet now shows the document title above every passage, so a fact
+from the title page is visible as such. The verdicts of steps 0 to C are left as they were; they are content
+verdicts in the new sense, and the four cases above show what they miss.
+
+## Step C2: the Claude route asks at effort high (#179)
+
+Step C left three of six Claude runs without an answer. Issue
+[#179](https://github.com/erhanuenlue/tarifhub/issues/179) records the cause from the run records: the
+Claude route asked at effort `max`, and the answer call spent 29,492 to 32,000 of its 32,000 output tokens
+thinking, so the structured answer was cut (`incomplete_generation`, `stop_max_tokens`).
+
+What the documentation of `claude-opus-5-5` says (Anthropic, model migration guide, checked 14 December):
+thinking cannot be switched off and takes no `budget_tokens` (both return 400); effort is the only control
+of its depth (`low` to `max`, default `medium`, `max` uncapped); thinking counts toward `max_tokens`, a hard
+limit the model is not told about; at least `high` is recommended for work that needs judgement.
+
+The fix (commit `ac4939b`, test first):
+
+- The Claude route asks at effort `high` instead of `max`; `max_tokens` stays 32,000.
+- If the answer is still lost to thinking (`incomplete_generation` with `stop_max_tokens`), the run asks once
+  more at effort `low`, as its own case in the product books, so the worst case of each attempt is reserved
+  and admitted before it is sent.
+- If that is lost too, the run ends with a stated outcome and a notice ("Keine Antwort: Claude hat das
+  Ausgabelimit von 32'000 Tokens in 2 Versuchen (Effort high, dann low) mit Nachdenken ausgeschöpft ..."),
+  never with an empty answer. Each attempt is listed with its effort, outcome and cost, and every call is
+  billed.
+- One check of the product books in `evidence_agent.py` had to change: the books took exactly the Phase 2
+  settings but for the model, and now take them but for the model and the effort (the effort sets no
+  ceiling; max_tokens, input margin and budget are still checked). The research books, the agent's prompt,
+  schema and answer checks are unchanged.
+
+Red first: the three new API tests failed on the old code, and the third reproduced Q3's empty answer at
+effort `max` with a stub that thinks until the limit (`incomplete_generation`, answer `None`); the product
+books test failed with the old message. Green: 256 tests of the books, API, agent and generation modules;
+the whole commentary suite, 2307 tests, 0 failures.
+
+The rerun, as Erhan asked: Q3 and N1, the line off and on, three runs each, twelve runs, one ledger
+(`claude-books-179`, limit USD 25, confirmed in the ledger's first line). Erhan started it with the key
+from his shell; `.env` was not read.
+
+| Q | Line | Run | Status | Code check | Shown T / D / F | Withheld by the code checks | Output tokens (thinking) of the last call | Cost USD | Elapsed s |
+|---|---|---|---|---|---|---|---|---|---|
+| Q3 | off | `23cf38f5` | partial | consistent | 13 / 0 / 0 | none | 2,653 (438) | 0.112236 | 27.1 |
+| Q3 | off | `23265f8b` | partial | consistent | 19 / 0 / 0 | none | 3,165 (165) | 0.122116 | 28.7 |
+| Q3 | off | `540180fd` | partial | consistent | 15 / 0 / 0 | none | 2,653 (231) | 0.114804 | 26.7 |
+| Q3 | on | `5ade536e` | answered | contradicted | 11 / 0 / 0 | 1 true (`validity_citation`) | 2,728 (152) | 0.120072 | 25.3 |
+| Q3 | on | `69e626fc` | partial | contradicted | 11 / 0 / 0 | 1 true (`validity_citation`) | 2,612 (237) | 0.115880 | 24.3 |
+| Q3 | on | `cd257779` | answered | consistent | 15 / 0 / 0 | none | 2,929 (222) | 0.124908 | 27.2 |
+| N1 | off | `38466c38` | answered | contradicted | 13 / 0 / 0 | 1 true (`value`) | 3,305 (1,203) | 0.128448 | 32.7 |
+| N1 | off | `eb92e782` | answered | contradicted | 12 / 0 / 0 | 1 true (`value`) | 2,231 (185) | 0.106196 | 22.7 |
+| N1 | off | `2d447870` | answered | contradicted | 10 / 0 / 0 | 1 true, 1 false in a detail (`value`) | 1,880 (0) | 0.103664 | 21.5 |
+| N1 | on | `1750b665` | answered | contradicted | 7 / 0 / 0 | 2 true (`uncited`, `value`) | 2,119 (453) | 0.063920 | 18.1 |
+| N1 | on | `2f03d4f7` | answered | contradicted | 6 / 0 / 0 | 1 true (`value`) | 2,173 (651) | 0.065000 | 19.4 |
+| N1 | on | `ed7ca00d` | answered | contradicted | 10 / 0 / 0 | 1 true (`value`) | 3,148 (1,297) | 0.084500 | 25.8 |
+
+**Actual cost: USD 1.261744** (21 calls, the sum of the settlements in the ledger; the most expensive call
+cost USD 0.098). Step C cost USD 4.31 for six runs, three of them without an answer.
+
+What it shows:
+
+- **Every one of the twelve runs ended with an answer**, at the first attempt at effort `high`; no run
+  needed the second attempt at `low`, so no notice was shown. The answer call used 1,880 to 3,305 output
+  tokens, 0 to 1,297 of them thinking, against 32,000 before. A run took 18 to 33 s instead of about 300 s,
+  and cost USD 0.06 to 0.13 instead of about USD 0.80.
+- **The answers are true.** Of 152 statements, 151 are true in content; one (`15bc33`, N1 without the line)
+  says the cut of the cumulation from 18 to 13 TP "corresponds" to the cut of the Auftragstaxe by 5 TP,
+  an inference the document does not make, and the code checks withheld it (`value`). No answer listed the
+  documented link as missing, with or without the line.
+- **Citations are less complete than content.** 12 of the 142 true statements shown cite passages that do
+  not cover them in full; 9 of those 12 take the commentary's title or date from the title page, which no
+  passage carries.
+- Statuses `partial` (Q3 without the line, and once with it) come from statements of `missing_evidence`
+  (for example that the passages carry no in-force sentence for section 2.4); `contradicted` comes only from
+  true statements the code checks withheld, as in step C.
+- The console shows the outcome and its detail, not yet the notice or the list of attempts; the API
+  returns both.
+
+## Step B2: the line quotes whole sentences
+
+Step B found that the line quoted pieces that are not sentences: on N1 the sentence of `p4/s2.4/3` with the
+list of 40 position numbers the passage text carries after it (a footnote of section 2.3), on N4 a piece of
+the table of `p5/s2.4/1`, and the sentence split cut at "Nr." and "bzw.". The fix (commit `bbf78b9`, test
+first, in `product_evidence.py`; `verify` is unchanged):
+
+- the split does not end a sentence after a common abbreviation (Nr., bzw., Abs., Art., Pos., z.B. and
+  others) or after a one- or two-digit ordinal;
+- a link is quoted only from a whole sentence: it starts with a capital or a quotation mark, ends with
+  `.`, `!` or `?`, contains no table row (a position number followed by a percentage), and is not mostly
+  position numbers or numbers.
+
+Red first with the N1 and N4 cases (the N1 quote carried the footnote list; the N4 table was quoted; an
+invented sentence with "Nr." was not quoted), then green: 42 tests of `product_evidence`. Replayed over the
+facts of every recorded run, the quotes of Q1 to Q3 and N2 are unchanged, N1 keeps the sentence and drops
+the list, and N3 and N4 get no line (no whole sentence names both positions).
+
+The rerun, as Erhan asked: N1 to N4 and Q2, Q3, Qwen3-4B greedy, the line off and on in the same code.
+The source check of PR #177 then read every answer (next section); the last four columns give its result.
+
+| Q | Line | Run | Status | Code check | Shown T / D / F | of the true: citation incomplete | Source check: confirmed T / D / F | unconfirmed T / D / F | withheld T / D / F |
+|---|---|---|---|---|---|---|---|---|---|
+| N1 | off | `b55f2e7c` | partial | contradicted | 4 / 0 / 3 | 0 | 4 / 0 / 0 | 0 / 0 / 1 | 0 / 0 / 2 |
+| N1 | on | `28e600f1` | answered | contradicted | 3 / 0 / 0 | 2 | 0 / 0 / 0 | 3 / 0 / 0 | 0 / 0 / 0 |
+| N2 | off | `e50eeac2` | partial | consistent | 8 / 2 / 2 | 0 | 3 / 0 / 0 | 5 / 2 / 0 | 0 / 0 / 2 |
+| N2 | on | `94f103f8` | answered | consistent | 4 / 1 / 0 | 3 | 2 / 0 / 0 | 2 / 1 / 0 | 0 / 0 / 0 |
+| N3 | off | `0bef0eb7` | partial | consistent | 6 / 2 / 3 | 1 | 4 / 0 / 0 | 2 / 2 / 0 | 0 / 0 / 3 |
+| N3 | on (did not fire) | `2b6b0e68` | partial | consistent | 6 / 2 / 3 | 1 | 4 / 0 / 0 | 2 / 2 / 0 | 0 / 0 / 3 |
+| N4 | off | `0ebe73c4` | partial | consistent | 11 / 0 / 0 | 1 | 6 / 0 / 0 | 5 / 0 / 0 | 0 / 0 / 0 |
+| N4 | on (did not fire) | `a65faf80` | partial | consistent | 11 / 0 / 0 | 1 | 6 / 0 / 0 | 5 / 0 / 0 | 0 / 0 / 0 |
+| Q2 | off | `d77ec85b` | partial | contradicted | 4 / 1 / 2 | 1 | 1 / 0 / 0 | 3 / 1 / 0 | 0 / 0 / 2 |
+| Q2 | on | `8719d8f6` | answered | consistent | 5 / 1 / 0 | 2 | 3 / 0 / 0 | 2 / 1 / 0 | 0 / 0 / 0 |
+| Q3 | off | `91b20c05` | partial | consistent | 8 / 2 / 0 | 2 | 3 / 0 / 0 | 5 / 2 / 0 | 0 / 0 / 0 |
+| Q3 | on | `bf911214` | answered | consistent | 4 / 1 / 0 | 1 | 2 / 0 / 0 | 2 / 1 / 0 | 0 / 0 / 0 |
+
+On N3 and N4 the answers with the line on are word for word those with it off, so the new errors of step B
+on N4 are gone. Summed over the four questions where the line fired (N1, N2, Q2, Q3):
+
+| | Line off | Line on |
+|---|---|---|
+| Link denials shown | 5 (`4e9a47`, `98c1a7`, `a85393`, `090918` false; `1ccef9` false in a detail) | 0 |
+| Shown before the source check: true / false in a detail / false | 24 / 5 / 7 | 16 / 3 / 0 |
+| Of the true: citation incomplete | 3 | 8 |
+| Answers `answered` | 0 of 4 | 4 of 4 |
+
+The line still carries the laboratory's 10 TP into one answer (`485933`, Q2) and the date question of
+`93f842` stays (`91a354`, Q3: "in allen Passagen" again). A greedy run per cell, so the totals are signals.
+
+## The source check of PR #177 on every answer
+
+PR #177 (merged to `main` as `0f1c84d`, not in this branch) adds a source check after
+`product_evidence.verify`: two judges (`gpt-6-luna` and `gpt-6.3-astra`, policy strict) read each
+statement the code checks left standing against its passages. A statement a passage contradicts is
+withheld; one the judges do not both confirm is listed as unconfirmed and not shown as established. It ran
+here after the fact, with `main`'s module unchanged, over the 24 answers of B2 and C2 (Erhan's key; USD
+1.057779 for 241 statements).
+
+After the code checks and the source check together, of 255 statements:
+
+| Content verdict | Shown as confirmed | Listed as unconfirmed | Withheld by the source check | Withheld by the code checks |
+|---|---|---|---|---|
+| true | 124 | 89 | 3 | 13 |
+| false in a detail | 0 | 12 | 0 | 1 |
+| false | 0 | 1 | 12 | 0 |
+
+- **No false statement and no statement false in a detail is shown as confirmed.** The source check
+  withheld 12 of the 13 false statements (all from Qwen3-4B, 9 with the line off), among them four of the
+  five link denials.
+- **13 statements that are not true remain, all listed as unconfirmed** (by run in `results.json`):
+  `dc11c1` (false: N1 without the line, the 4707.10 change listed as undocumented); the details `1c57ef` and
+  `485933` (the CHF 10 or 10 TP taken as the decision), `1ccef9` (a link said to be indirect), `4e60ed` and
+  `f1a9be` (the handbook said to be updated regularly; the document says it must be), `5a119f` and `887ba4` (tax points given as
+  CHF), `9f8371` (a new position said to be raised), `b14052` (the decision tied to the media release),
+  `2c77fa` (the change of 6107.35 said to be undocumented, though `p8/s4.1/1` describes it), and `5e8ee0`, `91a354` (all passages said to
+  state the date). Most are wrong in what the cited passage does not say, which a reader of the
+  unconfirmed list sees beside the passages.
+- **The source check is strict at a cost**: 89 true statements are only unconfirmed, and it withheld three
+  true ones, all of them statements of what the passages lack (`c71b86`, `a2c7ff`, `2c7719`).
+- The check ran beside the product, not in it: this branch is cut from PR #174's branch, which does not
+  have PR #177.
+
 ## What each change did
 
 | Change | Link denials | Check status | First pass | Elapsed | Keep |
 |---|---|---|---|---|---|
 | Count request, `num_predict` 1 | unchanged (identical answers) | unchanged | unchanged | A1 greedy 82.9 / 119.6 / 117.7 s to 48.6 / 78.2 / 78.5 s; A0 unchanged | yes |
 | Link line (V1) | A0 8 to 0 where it applies; A1 0 to 0; on the regression questions 3 to 0 | A0 `consistent` 4 of 7 to 7 of 7 where it applies; A1 6 of 8 either way | A0 fits 4 of 7 to 7 of 7 where it applies; A1 about the same | A0 Q2 31.0 to 37.5 s, Q3 and its seeds 40.8 to 45.9 s before and 39.1 to 50.1 s after (423 more input tokens, other answers); A1 not separable from the count change | yes (Erhan's decision); on the regression questions statements false in a detail rose from 2 to 6 |
+| Link line, whole sentences only (B2) | 5 to 0 where it fires (N1, N2, Q2, Q3); N3, N4 no line | `answered` 0 of 4 to 4 of 4 where it fires | not measured apart | about the same | yes |
+| Claude route at effort `high`, one retry at `low`, a stated outcome (C2) | none either way | 12 of 12 answered (3 of 6 without an answer at `max`) | | about 300 s to 18 to 33 s a run; USD 0.80 to 0.06 to 0.13 | yes |
 | Link line V2 (only sentences with both verified steps) | 0 to 1 (borderline) against V1 | A0 `consistent` 7 of 7 to 5 of 7 against V1; two A1 answers invalid | A0 fits 7 of 7 to 5 of 7 | A0 31.1 to 46.7 s, A1 49.6 to 91.9 s | no: reverted |
 
 ## Lessons
@@ -459,6 +665,14 @@ What it shows:
   first run, with the line switched off and on in otherwise the same code. There it removed the link
   denials too (3 to 0), but added statements false in a detail (2 to 6): the separate check found what the
   development questions could not show.
+- **A blind reader is not yet a strict reader.** Hiding the arm and the step kept the session judge from
+  favouring the change, but not from accepting a statement because the whole document backs it. Erhan's
+  sample found four such cases in twelve. Judging the content and the citation apart, with the title page
+  visible, makes that second question explicit: on the Claude answers, content was right 151 times in 152
+  and the citation incomplete 12 times in 142.
+- **A bounded effort beat a bigger allowance.** The empty Claude answers were not a model limit but a
+  setting: effort `max` let thinking take all 32,000 tokens. At `high` the same questions took a few
+  hundred to 1,300 thinking tokens and every answer arrived, at a sixth of the cost.
 - **Limits.** One Mac, one Ollama version, one edition pair, one to six runs per cell, greedy runs that
   change with any prompt edit. One reader, the author of the change, judged every statement, with the run
   and the step hidden while reading, until Erhan's blind sample checks part of the verdicts. This is a
@@ -468,7 +682,9 @@ What it shows:
 
 - One Mac, one Ollama version, one edition pair, three development and four regression questions, one to
   six runs per cell: the drop from 8 to 0 is a clear signal for this question and this model, not a rate.
-- One reader, the same who wrote the change, read every statement. The new statements were read on a sheet
+- One reader, the same who wrote the change, read every statement; Erhan's sample of twelve shows that this
+  reader was too lenient on citations before step B2. The B2 and C2 verdicts use the stricter two-part
+  scheme, but by the same reader, and no second person has read them yet. The new statements were read on a sheet
   that hid the arm and the step, then the key was opened; the reader knew which runs were in the sheet.
   Statements word for word as in PR #174 keep PR #174's verdicts.
 - The seeded runs repeat: all six A0 runs of PR #174 came back word for word, also the three seeded ones.
@@ -481,12 +697,14 @@ What it shows:
 
 ## Not verified
 
-- The Claude route beyond one run per cell (step C): whether its thinking runs out on Q3 every time, and
-  what an answer to Q3 would say. The thinking arms and the Gemma tags were not run again with the
+- The second attempt at effort `low` and the notice on the real API: no C2 run needed them; they are
+  covered by tests with a stub that thinks until the limit. The console does not yet show the notice or
+  the attempts. The thinking arms and the Gemma tags were not run again with the
   one-token count.
-- Erhan's blind sample of the verdicts: until then every verdict is the author's.
-- A line that quotes only real sentences (the split cuts tables and keeps footnote lists, step B), or a
-  line without the sentence: not tried.
+- A second reader of the B2 and C2 verdicts.
+- The source check inside this branch: it ran after the fact with `main`'s module, because this branch
+  does not have PR #177; its latency was not measured here.
+- A line without the sentence (only the passage ID): not tried.
 - The console with the new facts: no question was asked through it.
 - Other edition pairs: the store holds two editions.
 - The frozen evaluation is untouched: no primary set, holdout or 2027 material was opened, and this page
