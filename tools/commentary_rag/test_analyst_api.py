@@ -295,7 +295,7 @@ class CitingOllama:
         """A token count, or an answer that cites the first passage of the user message."""
         body = json.loads(request.content)
         self.requests.append(body)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
         first = re.search(
             r'<passage id="([^"]+)"', body["messages"][1]["content"]
@@ -424,7 +424,7 @@ class SearchingOllama(CitingOllama):
         """A count, a search request, then an answer citing what the search found."""
         body = json.loads(request.content)
         self.requests.append(body)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
         tools = [m for m in body["messages"] if m["role"] == "tool"]
         if not tools:
@@ -585,7 +585,7 @@ class ReplayingOllama(CitingOllama):
         """A token count, or the old answer citing the first passage given."""
         body = json.loads(request.content)
         self.requests.append(body)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
         first = re.search(
             r'<passage id="([^"]+)"', body["messages"][1]["content"]
@@ -793,7 +793,7 @@ class FixedOllama(CitingOllama):
         """A token count, or the fixed text."""
         body = json.loads(request.content)
         self.requests.append(body)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
         return httpx.Response(
             200,
@@ -931,7 +931,8 @@ def test_with_no_new_setting_the_local_route_asks_what_it_asked_before(
         assert request["model"] == PINNED and "think" not in request
         assert set(request) == {"model", "messages", "stream", "options", "tools"}
     count, generated = (json.dumps(r["options"]) for r in ollama.requests)
-    assert count == '{"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 0}'
+    # the count stops after one token (issue #175; before, num_predict 0)
+    assert count == '{"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 1}'
     assert generated == '{"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 2048}'
     assert run["provider"] == record["provider"] == {
         "route": "local",
