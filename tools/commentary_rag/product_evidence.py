@@ -658,7 +658,42 @@ def _summary(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
 
 
 # a sentence ends at . ! or ? before a capital, never at the period of a day ("per 1. Juli 2025")
-SENTENCE_END = re.compile(r"(?<!\b\d\.)(?<!\b\d\d\.)(?<=[.!?])\s+(?=[A-ZÄÖÜ«(])")
+# Abbreviations of the commentary that end in a full stop but end no sentence ("Pos.-Nr.",
+# "Vitamin B12 bzw. Cobalamin", "Art. 13", "S. 25"); a sentence never ends after one of them.
+ABBREVIATIONS = (
+    "Abs", "Art", "Bst", "Kap", "Nr", "Pos", "S", "Ziff", "bspw", "bzw", "ca", "d.h", "gem",
+    "inkl", "lit", "resp", "sog", "u.a", "vgl", "z.B",
+)
+_AFTER_ABBREVIATION = "".join(rf"(?<!\b{re.escape(a)}\.)" for a in ABBREVIATIONS)
+# A sentence ends at ".", "!" or "?" before a capital, a quote, a bracket or a number (a list of
+# numbers after a sentence starts a piece of its own), but not after an ordinal ("1. Juli") or an
+# abbreviation.
+SENTENCE_END = re.compile(
+    rf"(?<!\b\d\.)(?<!\b\d\d\.){_AFTER_ABBREVIATION}(?<=[.!?])\s+(?=[A-ZÄÖÜ«(\d])"
+)
+_POSITION_NUMBER = re.compile(r"\b\d{4}\.\d{2}\b")
+# a table row read as text: a position number followed by a bare figure of its next column
+_TABLE_ROW = re.compile(r"\b\d{4}\.\d{2}\s+\d{1,3}(?=\s|$)")
+_ENDS_ABBREVIATED = re.compile(rf"\b(?:{'|'.join(re.escape(a) for a in ABBREVIATIONS)})\.$")
+
+
+def whole_sentence(text: str) -> bool:
+    """The piece is one whole sentence of prose (issue #175, point 2): it starts with a capital or
+    a quote, ends with a full stop, "!" or "?" (an abbreviation's stop does not count), holds no
+    table row and is mostly words, not a list of numbers."""
+    piece = text.strip()
+    tokens = piece.split()
+    words = [t for t in tokens if re.search(r"[A-Za-zÄÖÜäöüß]{2}", t)]
+    return (
+        bool(re.match(r"[A-ZÄÖÜ«„]", piece))
+        and bool(re.search(r"[.!?][»“\")]?$", piece))
+        and not _ENDS_ABBREVIATED.search(piece)
+        and not _TABLE_ROW.search(piece)
+        and len(_POSITION_NUMBER.findall(piece)) * 2 <= len(words)
+        and len(words) * 2 > len(tokens)
+    )
+
+
 NOT_A_GAP = (
     "Ein so belegter Zusammenhang ist keine Lücke und kein offener Prüfpunkt: nenne ihn nicht in "
     "missing_evidence. missing_evidence darf leer sein, wenn nichts anderes fehlt."
@@ -668,9 +703,11 @@ NOT_A_GAP = (
 def _documented_links(
     positions: Sequence[Mapping], passages: Sequence[Mapping]
 ) -> list[str]:
-    """Per pair of selected positions, each supplied passage with a sentence that names both
-    (``names``, as the check of a denied relationship reads them), quoted; then that such a link
-    is no gap (issue #175: the local model listed a link one passage states as missing)."""
+    """Per pair of selected positions, each supplied passage with a whole sentence
+    (``whole_sentence``) that names both (``names``, as the check of a denied relationship reads
+    them), quoted; then that such a link is no gap (issue #175: the local model listed a link one
+    passage states as missing). A list of numbers or a table row that names both is no sentence
+    and documents no link."""
     lines = []
     for p, q in combinations(positions, 2):
         for passage in passages:
@@ -678,7 +715,7 @@ def _documented_links(
                 (
                     s.strip()
                     for s in SENTENCE_END.split(passage["text"])
-                    if names(s, p) and names(s, q)
+                    if whole_sentence(s) and names(s, p) and names(s, q)
                 ),
                 None,
             )

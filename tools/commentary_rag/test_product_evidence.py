@@ -339,6 +339,72 @@ def test_without_a_passage_naming_both_positions_the_facts_stay_as_they_were():
     )
 
 
+# Issue #175, Erhan's point 2: the line quotes whole sentences only. The two passages below are
+# the public commentary of 1 July 2026 as the import reads them (p4/s2.4/3 and p5/s2.4/1), where
+# the line of the regression runs N1 and N4 quoted a footnote list and a table piece.
+N1_PASSAGE = (
+    "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der "
+    "Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, "
+    "6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, "
+    "6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, "
+    "6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60, 6222.56, 6223.56, 6223.60, "
+    "6224.61, 6225.60, 6226.56, 6227.61, 6228.60, 6229.56, 6230.56, 6230.60. 6231.60, 6232.56, "
+    "6233.56, 6233.60,"
+)
+N1_SENTENCE = (
+    "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der "
+    "Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+)
+TABLE_PASSAGE = (
+    "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: "
+    "Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) "
+    "1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 "
+    "Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, "
+    "Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung "
+    "der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder "
+    "Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 "
+    "Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 "
+    "Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10"
+)
+
+
+def bare(code: str) -> dict:
+    """A selected position by its number alone (no designation to name it by)."""
+    return {"bag_code": code, "designation": None}
+
+
+def passage(pid: str, text: str) -> dict:
+    return {"passage_id": pid, "edition": JUL, "text": text}
+
+
+def test_the_line_quotes_the_sentence_without_the_footnote_list_after_it():
+    supplied = [passage(f"{JUL}/p4/s2.4/3", N1_PASSAGE)]
+    lines = pe.facts([AUFTRAGSTAXE, bare("4707.10")], {}, [], passages=supplied)
+    assert lines.splitlines()[-2:] == [
+        f"Belegter Zusammenhang: Passage {JUL}/p4/s2.4/3 nennt 4700.00 und 4707.10 "
+        f"zusammen: «{N1_SENTENCE}»",
+        NOT_A_GAP,
+    ]
+
+
+@pytest.mark.parametrize("pair", [("1245.00", "1718.10"), ("1006.00", "1749.00")])
+def test_a_table_that_lists_both_positions_is_no_sentence_and_no_link(pair):
+    supplied = [passage(f"{JUL}/p5/s2.4/1", TABLE_PASSAGE)]
+    selected = [bare(code) for code in pair]
+    assert pe.facts(selected, {}, [], passages=supplied) == pe.facts(selected, {}, [])
+
+
+def test_a_sentence_is_not_cut_at_an_abbreviation():
+    # invented prose (no commentary states it): "Nr." and "bzw." end no sentence
+    sentence = (
+        "Die Position 1749.00 (Vitamin B12 bzw. Cobalamin) wird wie die Pos.-Nr. 1006.00 um "
+        "20 % gekürzt."
+    )
+    supplied = [passage(f"{JUL}/p9/s9.9/1", f"Vorher steht ein Satz. {sentence} Danach einer.")]
+    lines = pe.facts([bare("1006.00"), bare("1749.00")], {}, [], passages=supplied)
+    assert f"zusammen: «{sentence}»" in lines
+
+
 def test_the_old_negative_answer_is_withheld_where_the_verified_evidence_contradicts_it():
     supplied = [S25_5, S25_7, S24_1, S25_1]
     result = pe.verify(OLD_ANSWER, [AUFTRAGSTAXE, SCREENING], RECORDS, supplied)
