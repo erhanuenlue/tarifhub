@@ -5668,6 +5668,36 @@
    "done_reason": "stop"
   }
  ],
+ "entry_probe_ollama_ps": [
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "at": "2026-12-13T21:12:15Z",
+   "ollama_ps": [
+    "gemma4:12b-it-q4_K_M    6114515d63c1    708 MB    100% GPU     16384      llamacpp    4 minutes from now    "
+   ]
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "at": "2026-12-13T21:12:48Z",
+   "ollama_ps": [
+    "gemma4:26b-a4b-it-q4_K_M    5571076f3d70    17 GB    100% GPU     16384      llamacpp    4 minutes from now    "
+   ]
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "at": "2026-12-13T21:11:08Z",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M    56671c2ab938    5.1 GB    100% GPU     16384      llamacpp    4 minutes from now    "
+   ]
+  },
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "at": "2026-12-13T21:11:03Z",
+   "ollama_ps": [
+    "qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    4.0 GB    100% GPU     16384      llamacpp    4 minutes from now    "
+   ]
+  }
+ ],
  "count_probe": [
   {
    "tag": "qwen3:4b-instruct-2507-q4_K_M",

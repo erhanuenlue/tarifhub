@@ -120,8 +120,11 @@ carries (table above), also in the seeded runs.
 
 Every arm fitted: `ollama ps` said `100% GPU` after every run. The sizes of the two Gemma tags are what
 `ollama ps` printed and are not the memory the models took: while the 26B tag was resident in the entry
-probe, a second model could not start (`llama-server chat error: Compute error`) and, with a browser still
-open, the swap grew from 10.7 MB to 2546 MB. No optional arm (Apertus, Qwen4) was run.
+probe (`ollama ps`: 17 GB, in the results file under `entry_probe_ollama_ps`), a second model could not
+start (`llama-server chat error: Compute error`, under `count_probe`) and, with a browser still open, the
+swap used grew from 10.7 MB to 2546 MB. The two swap figures are a note of the running log, read by hand
+with `sysctl vm.swapusage` before and after the probes: they were not stored as samples and are not in the
+results file. No optional arm (Apertus, Qwen4) was run.
 
 ## How it was run
 
