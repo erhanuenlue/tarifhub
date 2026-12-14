@@ -552,8 +552,8 @@ What it shows:
 - Statuses `partial` (Q3 without the line, and once with it) come from statements of `missing_evidence`
   (for example that the passages carry no in-force sentence for section 2.4); `contradicted` comes only from
   true statements the code checks withheld, as in step C.
-- The console shows the outcome and its detail, not yet the notice or the list of attempts; the API
-  returns both.
+- At the time of these runs the console showed the outcome and its detail, not the notice or the list of
+  attempts; section "The console" below adds both.
 
 ## Step B2: the line quotes whole sentences
 
@@ -673,6 +673,38 @@ two and two passages without a position pair (`p5/s2.4/2`, `p7/s2.5/1`, now spli
 other sentences; every link line of Q1 to Q3 and N1 to N4 is unchanged, so the measured runs stand. The
 whole commentary suite: 2311 tests, 0 failures.
 
+## The console: attempts, notice and one mark per statement
+
+The branch now holds `main`'s source check (PR #177, merged in without conflict), so the API runs it on
+every answer. The console shows what the API returns:
+
+- On the Claude route, each attempt: effort, how it ended and its cost.
+- A run without an answer shows the API's notice in place of the answer: the answer was lost to thinking
+  at both efforts, or it said nothing.
+- Every statement of the answer gets one mark, outside the AI surface:
+  - "bestätigt": the source check ran and every judge confirms it.
+  - "zurückgehalten": a code check or the source check found a contradiction.
+  - "nicht bestätigt": the source check found no confirmation.
+  - "nicht von der Quellenprüfung gelesen": the source check did not run.
+- Below the marks, the console says in plain words what each mark it used means.
+
+The five pictures below are MOCK runs, not model output. They are hand-written in
+`apps/tarifguard/tests/fixtures/analyst-claude-cases.json` and served by the console's mock API. The console
+labels each one "Mock-Antwort (Testdaten, nicht erzeugt)". The offline test
+`apps/tarifguard/e2e/claude-route.spec.ts` walks the real journey for each of them: page, import,
+comparison, row 4700.00, BFF and agent panel.
+
+| MOCK case | Screenshot |
+| --- | --- |
+| Answered at effort high | [mock-claude-answered.png](2026-12-14-local-answer-input/console/mock-claude-answered.png) |
+| Answered at effort low, after high was lost to thinking | [mock-claude-low-retry.png](2026-12-14-local-answer-input/console/mock-claude-low-retry.png) |
+| Lost at both efforts: the notice | [mock-claude-notice.png](2026-12-14-local-answer-input/console/mock-claude-notice.png) |
+| An answer that says nothing: the notice | [mock-claude-empty.png](2026-12-14-local-answer-input/console/mock-claude-empty.png) |
+| Withheld, unconfirmed and confirmed statements | [mock-claude-marks.png](2026-12-14-local-answer-input/console/mock-claude-marks.png) |
+
+A real question on the Claude route goes through `apps/tarifguard/e2e-live/claude-route.live.spec.ts`. It
+is a paid run and starts only with `ANALYST_E2E_CLAUDE=1`.
+
 ## What each change did
 
 | Change | Link denials | Check status | First pass | Elapsed | Keep |
@@ -734,14 +766,16 @@ whole commentary suite: 2311 tests, 0 failures.
 ## Not verified
 
 - The second attempt at effort `low` and the notice on the real API: no C2 run needed them; they are
-  covered by tests with a stub that thinks until the limit. The console does not yet show the notice or
-  the attempts. The thinking arms and the Gemma tags were not run again with the
+  covered by tests with a stub that thinks until the limit. The console shows both, but only on MOCK runs.
+  The thinking arms and the Gemma tags were not run again with the
   one-token count.
 - A second reader of the B2 and C2 verdicts.
-- The source check inside this branch: it ran after the fact with `main`'s module, because this branch
-  does not have PR #177; its latency was not measured here.
+- The source check inside this branch: for the runs on this page it ran after the fact, with `main`'s
+  module; its latency was not measured here. The branch has held PR #177 since the merge of the console
+  step.
 - A line without the sentence (only the passage ID): not tried.
-- The console with the new facts: no question was asked through it.
+- The console with the new facts: no real question was asked through it. Only the MOCK runs of the
+  section "The console" were.
 - Other edition pairs: the store holds two editions.
 - The frozen evaluation is untouched: no primary set, holdout or 2027 material was opened, and this page
   says nothing about them.

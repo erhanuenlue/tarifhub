@@ -808,8 +808,10 @@ export function verificationText(v: Pick<AgentVerification, "status" | "withheld
 
 /** Which checks ran on an answer, as one line (#176). A replayed answer was not checked now: its
  * line names the judges its record holds as recorded (the verdicts below come from the record).
- * A run recorded before the source check ran the code checks only. */
-export function checksRanText(source: AgentSourceCheck | undefined, replay = false): string {
+ * A run recorded before the source check ran the code checks only; a mock run ran nothing. */
+export function checksRanText(source: AgentSourceCheck | undefined, replay = false, mock = false): string {
+  if (mock)
+    return "Mock-Antwort aus den Testdaten: kein Modell und keine Prüfung lief; die Markierungen sind die der Testdaten.";
   const names = (source?.judges ?? []).map((j) => j.name).join(", ");
   if (replay) {
     const again = "bei der Wiedergabe nicht neu ausgeführt.";
@@ -837,14 +839,27 @@ export function shownStatements(run: Pick<AgentRunResponse, "answer" | "verifica
   claims: { text: string; citations: string[] }[];
   missing: string[];
 } {
+  const shown = shownWithIndex(run);
+  return { claims: shown.claims.map((c) => c.claim), missing: shown.missing.map((m) => m.text) };
+}
+
+/** The shown statements with their index in the answer, so the panel numbers them as the marks do. */
+export function shownWithIndex(run: Pick<AgentRunResponse, "answer" | "verification">): {
+  claims: { claim: { text: string; citations: string[] }; index: number }[];
+  missing: { text: string; index: number }[];
+} {
   const held = new Set(
     [...(run.verification?.withheld ?? []), ...(run.verification?.unconfirmed ?? [])].map(
       (w) => w.where + ":" + w.index,
     ),
   );
   return {
-    claims: (run.answer?.claims ?? []).filter((_, i) => !held.has("claims:" + i)),
-    missing: (run.answer?.missing_evidence ?? []).filter((_, i) => !held.has("missing_evidence:" + i)),
+    claims: (run.answer?.claims ?? [])
+      .map((claim, index) => ({ claim, index }))
+      .filter(({ index }) => !held.has("claims:" + index)),
+    missing: (run.answer?.missing_evidence ?? [])
+      .map((text, index) => ({ text, index }))
+      .filter(({ index }) => !held.has("missing_evidence:" + index)),
   };
 }
 
@@ -862,7 +877,7 @@ export interface AgentRunResponse {
   answer: { status: string; claims: { text: string; citations: string[] }[]; missing_evidence: string[] } | null;
   passages: AgentPassage[];
   searches: { record: Record<string, unknown>; arguments: Record<string, unknown> | null }[];
-  calls: { call: number; tool_choice: string | null; counted_input_tokens: number; usage: Record<string, number> | null; cost_usd: number; stop_reason: string | null }[];
+  calls: { call: number; tool_choice: string | null; counted_input_tokens: number; usage: Record<string, number> | null; cost_usd: number; stop_reason: string | null; effort?: string | null }[];
   evidence: AgentEvidence;
   verification: AgentVerification;
   cost_usd: number;
@@ -873,6 +888,84 @@ export interface AgentRunResponse {
   /** Sent only by the console's mock (tests/mock-analyst.mjs): a stored run replayed, not
    * generated now. The real API never sends it. */
   replay?: boolean;
+  /** Sent only by the console's mock for its hand-written test runs (tests/fixtures/
+   * analyst-claude-cases.json): no model and no check ran. The real API never sends it. */
+  mock?: boolean;
+  /** The Claude route's attempts (#179), in order; empty on the local route and in older records. */
+  attempts?: AgentAttempt[];
+  /** Why a run ends without an answer although it was asked again or said nothing, in German. */
+  notice?: string | null;
+}
+
+/** One attempt of the Claude route (#179): the effort it asked at, how it ended, what it cost. */
+export interface AgentAttempt {
+  effort: string;
+  case?: string | null;
+  outcome: string;
+  detail: string | null;
+  cost_usd: number;
+}
+
+/** How an attempt ended, in plain words. */
+export function attemptOutcomeText(a: Pick<AgentAttempt, "outcome" | "detail">): string {
+  if (a.outcome === "answer") return "Antwort erhalten";
+  if (a.outcome === "incomplete_generation" && a.detail === "stop_max_tokens")
+    return "Ausgabelimit mit Nachdenken ausgeschöpft, keine Antwort";
+  if (a.outcome === "invalid_answer" && a.detail === "empty_answer") return "leere Antwort";
+  return a.outcome + (a.detail ? ` (${a.detail})` : "");
+}
+
+/** One attempt as one line: "Versuch 1: Effort high · Antwort erhalten · USD 0.0921". */
+export function attemptText(a: AgentAttempt, n: number): string {
+  return `Versuch ${n}: Effort ${a.effort} · ${attemptOutcomeText(a)} · USD ${a.cost_usd.toFixed(4)}`;
+}
+
+/** What the checks made of one statement: confirmed by the source check, withheld (by a code check
+ * or the source check), not confirmed by the source check, or not read by it (it did not run). */
+export type StatementMark = "confirmed" | "withheld" | "unconfirmed" | "unchecked";
+
+export const MARK_LABEL: Record<StatementMark, string> = {
+  confirmed: "bestätigt",
+  withheld: "zurückgehalten",
+  unconfirmed: "nicht bestätigt",
+  unchecked: "nicht von der Quellenprüfung gelesen",
+};
+
+/** What each mark means, in plain words. */
+export const MARK_MEANING: Record<StatementMark, string> = {
+  confirmed: "Die Quellenprüfung hat die Aussage gegen ihre Passagen gelesen, und alle Prüfer finden sie dort belegt.",
+  withheld:
+    "Eine Prüfung fand einen Widerspruch zu den Belegen. Die Aussage wird nicht als Antwort gezeigt; der Grund steht bei ihr.",
+  unconfirmed:
+    "Die Quellenprüfung fand in den Passagen keine Bestätigung. Falsch ist die Aussage damit nicht, aber sie gilt nicht als belegt.",
+  unchecked:
+    "Die Quellenprüfung hat diese Aussage nicht gelesen. Die Code-Prüfungen fanden keinen Widerspruch; bestätigt ist sie damit nicht.",
+};
+
+/** A statement's name in the answer: "Aussage 2" or "Fehlende Evidenz 1" (counted from 1). */
+export function statementName(where: "claims" | "missing_evidence", index: number): string {
+  return (where === "claims" ? "Aussage " : "Fehlende Evidenz ") + (index + 1);
+}
+
+/** Every statement of the answer in its order, with its mark. A statement is confirmed only when
+ * the source check ran and neither withheld it nor left it unconfirmed; when it did not run (off,
+ * not checked, a run recorded before it), a statement no code check withheld is unchecked. */
+export function statementMarks(
+  run: Pick<AgentRunResponse, "answer" | "verification">,
+): { where: "claims" | "missing_evidence"; index: number; name: string; mark: StatementMark }[] {
+  const v = run.verification;
+  const held = new Set((v?.withheld ?? []).map((w) => w.where + ":" + w.index));
+  const open = new Set((v?.unconfirmed ?? []).map((u) => u.where + ":" + u.index));
+  const ran = v?.source_check?.status === "ran";
+  const mark = (where: "claims" | "missing_evidence", index: number) => {
+    const key = where + ":" + index;
+    const m: StatementMark = held.has(key) ? "withheld" : open.has(key) ? "unconfirmed" : ran ? "confirmed" : "unchecked";
+    return { where, index, name: statementName(where, index), mark: m };
+  };
+  return [
+    ...(run.answer?.claims ?? []).map((_, i) => mark("claims", i)),
+    ...(run.answer?.missing_evidence ?? []).map((_, i) => mark("missing_evidence", i)),
+  ];
 }
 
 /** An RFC 7807 problem as the API and the BFF return it. */

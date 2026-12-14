@@ -10,11 +10,17 @@ import {
   type Problem,
   CHECK_LABEL,
   HOW_LABEL,
+  MARK_LABEL,
+  MARK_MEANING,
+  type StatementMark,
   answerProblemsText,
+  attemptText,
   checksRanText,
   longDate,
   searchesText,
-  shownStatements,
+  shownWithIndex,
+  statementMarks,
+  statementName,
   unrelatedCitationsText,
   verificationText,
 } from "@/lib/analyst";
@@ -32,7 +38,12 @@ import {
  * reason outside it. Beside it the panel shows everything the run did: the provider and model, who
  * searched (the model's own searches and the service's follow-ups share one budget), how each
  * passage came, each search with what it found, each generation call with its tokens and cost, and
- * the run ID that names the same run in the run record and the trace. What the model asked its own
+ * the run ID that names the same run in the run record and the trace. On the Claude route it lists
+ * each attempt (effort, how it ended, cost), and a run that ends without an answer although it was
+ * asked again, or with an answer that says nothing, shows the service's notice instead. Every
+ * statement of the answer carries one mark outside the AI surface (confirmed by the source check,
+ * withheld, not confirmed, or not read by it), with what each mark used means in plain words. A
+ * mock run (the console's test data) is labelled as such. What the model asked its own
  * search for is generated text too and sits on an AI surface of its own; the service's follow-up
  * and the search tool's record are the service's and stay outside. A cited passage opens at its
  * page.
@@ -123,7 +134,7 @@ export function AgentPanel({
       {recorded > 0 ? (
         <p className="text-xs text-muted" data-testid="agent-replay-note">
           Zu genau dieser Frage gibt es eine aufgezeichnete Antwort aus der Entwicklung (Wiedergabe, hier nicht
-          gezeigt).{run?.replay ? "" : " Die Antwort unten wird jetzt neu erzeugt."}
+          gezeigt).{run?.replay || run?.mock ? "" : " Die Antwort unten wird jetzt neu erzeugt."}
         </p>
       ) : null}
       <button
@@ -151,7 +162,11 @@ export function AgentPanel({
           <p className="flex flex-wrap items-center gap-2 text-xs">
             <span className="chip-version" data-testid="agent-run-id">Lauf {run.run_id}</span>
             <span className="chip-version" data-testid="agent-origin">
-              {run.replay ? "gespeicherte Antwort (Wiedergabe)" : "neu erzeugt"}
+              {run.mock
+                ? "Mock-Antwort (Testdaten, nicht erzeugt)"
+                : run.replay
+                  ? "gespeicherte Antwort (Wiedergabe)"
+                  : "neu erzeugt"}
             </span>
             <span className="chip-version" data-testid="agent-provider">
               {run.provider.route === "local" ? "lokal" : "Claude"}: {run.provider.model}
@@ -162,7 +177,24 @@ export function AgentPanel({
               {searchesText(run)}
             </span>
           </p>
-          {run.outcome !== "answer" ? (
+          {run.notice ? (
+            <p className="rounded-md bg-warning/10 px-3 py-2 text-sm font-medium text-warning" role="status" data-testid="agent-notice">
+              {run.notice}
+            </p>
+          ) : null}
+          {run.attempts?.length ? (
+            <div className="text-xs text-body" data-testid="agent-attempts">
+              <p className="font-medium">Versuche auf der Claude-Route (jeder ist verbucht):</p>
+              <ol className="pl-1">
+                {run.attempts.map((a, i) => (
+                  <li key={i} className="font-mono" data-testid="agent-attempt">
+                    {attemptText(a, i + 1)}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+          {run.outcome !== "answer" && !run.notice ? (
             <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-warning" data-testid="agent-outcome">
               Keine angenommene Antwort: {run.outcome}
               {run.detail ? " (" + run.detail + ")" : ""}. Der Lauf ist trotzdem vollständig verbucht und
@@ -176,9 +208,10 @@ export function AgentPanel({
           ) : null}
           {run.verification ? (
             <p className="text-xs text-muted" data-testid="agent-checks-ran">
-              {checksRanText(run.verification.source_check, run.replay)}
+              {checksRanText(run.verification.source_check, run.replay, run.mock)}
             </p>
           ) : null}
+          {run.answer ? <StatementMarks run={run} /> : null}
           {run.verification && run.verification.status !== "not_checked" ? (
             <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs" data-testid="agent-verification">
               <p className={run.verification.status === "consistent" ? "text-success" : "font-medium text-warning"}>
@@ -206,6 +239,7 @@ export function AgentPanel({
               <ul className="list-disc space-y-1 pl-5">
                 {run.verification.withheld.map((w) => (
                   <li key={w.where + w.index}>
+                    <StatementNumber where={w.where} index={w.index} />
                     <AiContent className="ai-content-compact align-top">
                       <span className="line-through">{w.text}</span>
                     </AiContent>
@@ -228,6 +262,7 @@ export function AgentPanel({
               <ul className="list-disc space-y-1 pl-5">
                 {run.verification.unconfirmed.map((u) => (
                   <li key={u.where + u.index}>
+                    <StatementNumber where={u.where} index={u.index} />
                     <AiContent className="ai-content-compact align-top">
                       <span>{u.text}</span>
                     </AiContent>
@@ -245,9 +280,9 @@ export function AgentPanel({
           {run.answer ? (
             <AiContent className="space-y-2 text-sm">
               <p data-testid="agent-status">Status: {STATUS[run.answer.status] ?? run.answer.status}</p>
-              <ul className="list-disc space-y-1 pl-5">
-                {shownStatements(run).claims.map((claim, i) => (
-                  <li key={i} data-testid="agent-claim">
+              <ol className="list-decimal space-y-1 pl-5">
+                {shownWithIndex(run).claims.map(({ claim, index }) => (
+                  <li key={index} value={index + 1} data-testid="agent-claim">
                     {claim.text}{" "}
                     {claim.citations.map((id) => {
                       const passage = byId.get(id);
@@ -259,15 +294,15 @@ export function AgentPanel({
                     })}
                   </li>
                 ))}
-              </ul>
-              {shownStatements(run).missing.length ? (
+              </ol>
+              {shownWithIndex(run).missing.length ? (
                 <div>
                   <p className="font-medium">Fehlende Evidenz laut Agent:</p>
-                  <ul className="list-disc pl-5">
-                    {shownStatements(run).missing.map((m, i) => (
-                      <li key={i}>{m}</li>
+                  <ol className="list-decimal pl-5">
+                    {shownWithIndex(run).missing.map(({ text, index }) => (
+                      <li key={index} value={index + 1}>{text}</li>
                     ))}
-                  </ul>
+                  </ol>
                 </div>
               ) : null}
             </AiContent>
@@ -341,9 +376,9 @@ export function AgentPanel({
             ) : null}
             <p className="mt-2 font-medium">Generierungsaufrufe</p>
             <ul className="pl-1">
-              {run.calls.map((c) => (
-                <li key={c.call} className="font-mono">
-                  Aufruf {c.call}: {c.usage?.input_tokens ?? c.counted_input_tokens} Tokens ein,{" "}
+              {run.calls.map((c, i) => (
+                <li key={i} className="font-mono" data-testid="agent-call">
+                  {c.effort ? `Effort ${c.effort}, ` : ""}Aufruf {c.call}: {c.usage?.input_tokens ?? c.counted_input_tokens} Tokens ein,{" "}
                   {c.usage?.output_tokens ?? "?"} aus, Ende {c.stop_reason ?? "?"}, USD {c.cost_usd}
                 </li>
               ))}
@@ -353,6 +388,49 @@ export function AgentPanel({
         </div>
       ) : null}
     </section>
+  );
+}
+
+/** A statement's name in the answer, outside the AI surface: "Aussage 4". */
+function StatementNumber({ where, index }: { where: "claims" | "missing_evidence"; index: number }) {
+  return (
+    <span className="mr-1 font-medium text-navy" data-testid="agent-statement-number">
+      {statementName(where, index)}
+    </span>
+  );
+}
+
+const MARK_TONE: Record<StatementMark, string> = {
+  confirmed: "text-success",
+  withheld: "text-error",
+  unconfirmed: "text-warning",
+  unchecked: "text-muted",
+};
+
+/** One mark per statement of the answer, in its order, and what each mark used means. The checks'
+ * result, so it stays outside the AI surface; the statements themselves are named by number. */
+function StatementMarks({ run }: { run: AgentRunResponse }) {
+  const marks = statementMarks(run);
+  if (!marks.length) return null;
+  const used = (Object.keys(MARK_LABEL) as StatementMark[]).filter((m) => marks.some((s) => s.mark === m));
+  return (
+    <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs text-body" data-testid="agent-marks">
+      <p className="font-medium text-navy">Prüfergebnis je Aussage</p>
+      <ul className="flex flex-wrap gap-x-4 gap-y-0.5">
+        {marks.map((s) => (
+          <li key={s.where + s.index} data-testid="agent-mark" title={MARK_MEANING[s.mark]}>
+            {s.name}: <span className={"font-medium " + MARK_TONE[s.mark]}>{MARK_LABEL[s.mark]}</span>
+          </li>
+        ))}
+      </ul>
+      <dl className="space-y-0.5 text-muted" data-testid="agent-marks-legend">
+        {used.map((m) => (
+          <div key={m} data-testid="agent-mark-meaning">
+            <dt className={"inline font-medium " + MARK_TONE[m]}>{MARK_LABEL[m]}</dt>: <dd className="inline">{MARK_MEANING[m]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
