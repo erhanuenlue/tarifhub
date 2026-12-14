@@ -1286,6 +1286,17 @@ AGENT_BUDGET_S = (
 # still lost to thinking is asked once more at ``low``, which leaves the most room for it.
 CLAUDE_EFFORTS = ("high", "low")
 LOST_TO_THINKING = ("incomplete_generation", "stop_max_tokens")
+# A valid answer with no statement and no gap says nothing; on the Claude route it is no answer
+# (Codex review of #178, finding 1). The attempts and their bookings stay as they were.
+EMPTY_ANSWER = ("invalid_answer", "empty_answer")
+
+
+def _says_nothing(result: evidence_agent.CaseResult) -> bool:
+    """An accepted answer without a claim and without a stated gap."""
+    answer = result.answer or {}
+    return result.outcome == "answer" and not answer.get("claims") and not answer.get(
+        "missing_evidence"
+    )
 
 
 class AgentRunRequest(BaseModel):
@@ -1850,6 +1861,10 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         finally:
             if index is not None:
                 index.close()
+    empty = provider["route"] == "claude" and _says_nothing(result)
+    if empty:
+        outcome, detail = EMPTY_ANSWER
+        result = replace(result, outcome=outcome, status=None, detail=detail, answer=None)
     commentary = {
         d.edition: d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"
     }
@@ -1927,6 +1942,12 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             f"{len(tried)} Versuchen (Effort {efforts_tried}) mit Nachdenken ausgeschöpft, "
             "bevor die Antwort vollständig war. Alle Versuche sind verbucht."
         )
+    elif empty:
+        notice = (
+            "Keine Antwort: Claude hat eine Antwort ohne eine Aussage und ohne einen offenen Punkt "
+            "geliefert (keine Aussage, nichts belegt). Sie wird nicht als Antwort gezeigt. Alle "
+            "Versuche sind verbucht."
+        )
     response = AgentRunResponse(
         run_id=run_id,
         brief_run_id=body.brief_run_id,
@@ -1969,7 +1990,9 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         cost_usd=round(sum(c.get("cost_usd") or 0.0 for c in calls), 6),
         elapsed_ms=round((time.perf_counter() - started) * 1000),
         books={"ledger": books.ledger.name, "limit_usd": books.limit_usd},
-        answer_problems=answer_problems(
+        answer_problems=None  # an empty answer fails no check: it says nothing
+        if empty
+        else answer_problems(
             result.outcome,
             result.local.get("responses") or [],
             result.record.get("supplied") or list(given),

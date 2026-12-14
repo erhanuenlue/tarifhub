@@ -405,6 +405,53 @@ def test_a_sentence_is_not_cut_at_an_abbreviation():
     assert f"zusammen: «{sentence}»" in lines
 
 
+# public commentary text, 2026-07-01 edition (Codex review of #178, findings 2 and 3)
+BULLET_PASSAGE = (
+    "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene "
+    "redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung "
+    "die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären "
+    "Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen "
+    "Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der "
+    "Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL "
+    "steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort "
+    "«und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten "
+    "per 1. Juli 2026 in Kraft."
+)
+BULLET_SENTENCE = (
+    "In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, "
+    "6500.51, 6500.53, 6500.56 das Wort «und» zweimal."
+)
+QUOTED_TITLE_PASSAGE = (
+    "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, "
+    "1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument "
+    "«Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und "
+    "der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu "
+    "immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den "
+    "immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und "
+    "1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+)
+
+
+def test_a_bullet_ends_the_sentence_before_it():
+    """Finding 2: the quote ran from the sentence on 1653.00 across the bullet into the one that
+    names both positions."""
+    supplied = [passage(f"{JUL}/p8/s4.1/1", BULLET_PASSAGE)]
+    lines = pe.facts([bare("6500.50"), bare("6500.51")], {}, [], passages=supplied)
+    assert lines.splitlines()[-2:] == [
+        f"Belegter Zusammenhang: Passage {JUL}/p8/s4.1/1 nennt 6500.50 und 6500.51 "
+        f"zusammen: «{BULLET_SENTENCE}»",
+        NOT_A_GAP,
+    ]
+
+
+def test_a_piece_cut_inside_a_quoted_title_is_no_whole_sentence():
+    """Finding 3: the split cuts the quoted title at "Patientenproben." and the rest, with a
+    closing » and no opening «, passed as a whole sentence."""
+    supplied = [passage(f"{JUL}/p3/s2.2/1", QUOTED_TITLE_PASSAGE)]
+    selected = [bare("1012.00"), bare("1013.00")]
+    assert pe.facts(selected, {}, [], passages=supplied) == pe.facts(selected, {}, [])
+
+
 def test_the_old_negative_answer_is_withheld_where_the_verified_evidence_contradicts_it():
     supplied = [S25_5, S25_7, S24_1, S25_1]
     result = pe.verify(OLD_ANSWER, [AUFTRAGSTAXE, SCREENING], RECORDS, supplied)

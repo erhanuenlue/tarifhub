@@ -667,9 +667,9 @@ ABBREVIATIONS = (
 _AFTER_ABBREVIATION = "".join(rf"(?<!\b{re.escape(a)}\.)" for a in ABBREVIATIONS)
 # A sentence ends at ".", "!" or "?" before a capital, a quote, a bracket or a number (a list of
 # numbers after a sentence starts a piece of its own), but not after an ordinal ("1. Juli") or an
-# abbreviation.
+# abbreviation. A bullet ("•") ends the piece before it too (Codex review of #178, finding 2).
 SENTENCE_END = re.compile(
-    rf"(?<!\b\d\.)(?<!\b\d\d\.){_AFTER_ABBREVIATION}(?<=[.!?])\s+(?=[A-ZÄÖÜ«(\d])"
+    rf"(?<!\b\d\.)(?<!\b\d\d\.){_AFTER_ABBREVIATION}(?<=[.!?])\s+(?=[A-ZÄÖÜ«(\d])|\s*•\s*"
 )
 _POSITION_NUMBER = re.compile(r"\b\d{4}\.\d{2}\b")
 # a table row read as text: a position number followed by a bare figure of its next column
@@ -680,7 +680,8 @@ _ENDS_ABBREVIATED = re.compile(rf"\b(?:{'|'.join(re.escape(a) for a in ABBREVIAT
 def whole_sentence(text: str) -> bool:
     """The piece is one whole sentence of prose (issue #175, point 2): it starts with a capital or
     a quote, ends with a full stop, "!" or "?" (an abbreviation's stop does not count), holds no
-    table row and is mostly words, not a list of numbers."""
+    table row and is mostly words, not a list of numbers. Its quotation marks are balanced: a
+    piece cut inside a quoted title is no sentence (Codex review of #178, finding 3)."""
     piece = text.strip()
     tokens = piece.split()
     words = [t for t in tokens if re.search(r"[A-Za-zÄÖÜäöüß]{2}", t)]
@@ -691,6 +692,8 @@ def whole_sentence(text: str) -> bool:
         and not _TABLE_ROW.search(piece)
         and len(_POSITION_NUMBER.findall(piece)) * 2 <= len(words)
         and len(words) * 2 > len(tokens)
+        and piece.count("«") == piece.count("»")
+        and piece.count("„") == piece.count("“")
     )
 
 

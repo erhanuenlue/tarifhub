@@ -580,10 +580,12 @@ class ThinkingClaude:
     """The Messages API, scripted: a request at an effort in ``exhausted`` spends the whole output
     allowance on thinking and ends ``max_tokens`` with no text, as call 2 of run
     ca-20261214T205017Z-d7efa5e8 did (Q3, effort max: 32,000 output tokens, all thinking); any
-    other effort answers citing the first passage it was given."""
+    other effort answers citing the first passage it was given, or, at an effort in ``empty``,
+    with a valid answer that holds no statement at all (Codex review of #178, finding 1)."""
 
-    def __init__(self, exhausted: set[str]) -> None:
+    def __init__(self, exhausted: set[str], empty: frozenset[str] = frozenset()) -> None:
         self.exhausted = exhausted
+        self.empty = empty
         self.efforts: list[str] = []  # the effort of every generation request, in order
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
@@ -620,10 +622,11 @@ class ThinkingClaude:
         first = re.search(
             r'<passage id="([^"]+)"', body["messages"][0]["content"]
         ).group(1)
+        claims = [] if effort in self.empty else [{"text": "Der Tarif steigt.", "citations": [first]}]
         text = json.dumps(
             {
-                "status": "partial",
-                "claims": [{"text": "Der Tarif steigt.", "citations": [first]}],
+                "status": "answered" if effort in self.empty else "partial",
+                "claims": claims,
                 "missing_evidence": [],
             }
         )
@@ -724,6 +727,42 @@ def test_an_answer_lost_to_thinking_twice_ends_with_a_stated_outcome_not_an_empt
     )
     assert claude.efforts == ["high", "low"]  # no third attempt
     assert "Ausgabelimit" in run["notice"] and run["notice"].startswith("Keine Antwort")
+
+
+@pytest.mark.parametrize(
+    "case",  # (efforts lost to thinking, efforts that answer empty, efforts asked)
+    [({"high"}, frozenset({"low"}), ["high", "low"]), (set(), frozenset({"high"}), ["high"])],
+)
+def test_a_valid_answer_without_any_statement_is_no_answer_on_the_claude_route(
+    api, monkeypatch, tmp_path, case
+):
+    """Codex review of #178, finding 1: the retry at low (or the first attempt) returns
+    {"status": "answered", "claims": [], "missing_evidence": []}, which the schema accepts. The run
+    must not show it as an answer: it ends with a stated outcome and a notice, every attempt still
+    listed and booked as it was."""
+    exhausted, empty, efforts = case
+    claude = ThinkingClaude(exhausted=exhausted, empty=empty)
+    _claude(monkeypatch, claude)
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert (run["outcome"], run["detail"], run["answer"]) == (
+        "invalid_answer",
+        "empty_answer",
+        None,
+    ), run
+    assert claude.efforts == efforts
+    assert run["notice"].startswith("Keine Antwort") and "keine Aussage" in run["notice"]
+    assert [a["effort"] for a in run["attempts"]] == efforts
+    assert run["cost_usd"] == pytest.approx(sum(a["cost_usd"] for a in run["attempts"]))
+    ledger = [
+        json.loads(line)
+        for line in (tmp_path / "runs" / "books" / "analyst-claude-ledger.jsonl")
+        .read_text("utf-8")
+        .splitlines()
+    ]
+    settled = [e["case"] for e in ledger if e["event"] == "settle"]
+    assert settled == [run["run_id"], *(f"{run['run_id']}-{e}" for e in efforts[1:])]
 
 
 class ReplayingOllama(CitingOllama):
