@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import sys
 import threading
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -576,3 +577,87 @@ def test_astra_s_one_verdict_per_statement_decides_a_missing_evidence_entry():
         S25_5,
         0.88,
     )
+
+
+# --- the review round of PR #177: one test per finding ------------------------------------------
+
+
+def test_an_answer_the_code_check_withheld_whole_is_not_put_to_the_judges():
+    answer = _missing(DENIALS["docker"])
+    positions = [AUFTRAGSTAXE, SCREENING]
+    code = pe.verify(answer, positions, RECORDS, SUPPLIED, EXCERPTS, earlier="2026-01-01")
+    judge = Oracle("luna", _states_the_link)
+
+    checked = cv.check(
+        answer, code, records=RECORDS, supplied=SUPPLIED, positions=positions, judges=[judge]
+    )
+
+    assert [w["kind"] for w in checked["withheld"]] == ["relationship"]
+    assert (checked["unconfirmed"], judge.seen) == ([], [])
+    assert checked["source_check"] == {
+        "status": "not_checked",
+        "reason": "no statement left after the code checks",
+        "judges": [],
+    }
+
+
+class Delayed(Oracle):
+    """A judge that answers after ``delay`` seconds, with its own ``timeout_s``."""
+
+    def __init__(self, name, decide, *, delay: float, timeout_s: float) -> None:
+        super().__init__(name, decide)
+        self.delay, self.timeout_s = delay, timeout_s
+
+    def judge(self, items, texts):
+        """The readings, after the delay."""
+        time.sleep(self.delay)
+        return super().judge(items, texts)
+
+
+def test_a_judge_that_answered_after_its_own_timeout_is_late_whatever_the_order():
+    # astra waits up to 1 s and answers at 0.75 s; luna may take 0.1 s (plus the grace) and
+    # answers at 0.55 s, while the check still waits for astra
+    astra = Delayed("astra", _supports, delay=0.75, timeout_s=1.0)
+    luna = Delayed("luna", _supports, delay=0.55, timeout_s=0.1)
+
+    _, checked = _control(astra, luna)
+
+    verdicts = [r["verdicts"]["luna"] for r in checked["source_check"]["statements"]]
+    assert {(v["relation"], v["reason"]) for v in verdicts} == {(None, "timeout")}
+    assert [u["cause"] for u in checked["unconfirmed"]] == ["call_failed"] * 6
+
+
+def test_a_contradiction_stands_when_another_passage_of_the_entry_has_no_reading():
+    readings = [
+        cv.Reading((S25_5,), _spread("contradicts", 0.95), None),
+        cv.Reading((S24_1,), None, "refusal"),
+    ]
+
+    found = cv.verdict(TWO[1], readings, 0.9)
+
+    assert (found.relation, found.probability, found.passages) == ("contradicts", 0.95, (S25_5,))
+
+
+def test_a_claim_two_cited_passages_contradict_together_names_each_passage():
+    answer = {
+        "status": "answered",
+        "claims": [{"text": TWO[0].text, "citations": [S25_5, S24_1]}],
+        "missing_evidence": [],
+    }
+    code = {"status": "consistent", "withheld": [], "checks": []}
+    judge = Oracle("jev", lambda item, group: "contradicts")
+
+    checked = cv.check(answer, code, records=RECORDS, supplied=SUPPLIED, judges=[judge])
+
+    [held] = checked["withheld"]
+    assert (held["kind"], held["passage_id"], held["passage_ids"]) == (
+        "source_contradicts",
+        S25_5,
+        [S25_5, S24_1],
+    )
+    assert f"Passagen {S25_5}, {S24_1} widersprechen der Aussage" in held["reason"]
+
+
+def test_a_list_of_judges_none_of_which_has_its_key_leaves_the_check_off():
+    assert cv.configured({cv.SWITCH: "luna"}) == ([], "no judge key set")
+    assert cv.configured({cv.SWITCH: "luna,jev,astra"}) == ([], "no judge key set")

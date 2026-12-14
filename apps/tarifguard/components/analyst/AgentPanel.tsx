@@ -209,9 +209,11 @@ export function AgentPanel({
                     <AiContent className="ai-content-compact align-top">
                       <span className="line-through">{w.text}</span>
                     </AiContent>
-                    {w.passage_id && byId.get(w.passage_id) ? (
-                      <PassageButton passage={byId.get(w.passage_id)!} onOpen={open} testId="agent-withheld-passage" />
-                    ) : null}
+                    {(w.passage_ids ?? (w.passage_id ? [w.passage_id] : [])).map((id) =>
+                      byId.get(id) ? (
+                        <PassageButton key={id} passage={byId.get(id)!} onOpen={open} testId="agent-withheld-passage" />
+                      ) : null,
+                    )}
                     <span className="block not-italic">Grund: {w.reason}</span>
                   </li>
                 ))}

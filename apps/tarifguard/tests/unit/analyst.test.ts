@@ -306,9 +306,15 @@ describe("analyst helpers", () => {
     expect(checksRanText({ status: "failed", judges: [judge("luna")], latency_s: 10.3, cost_usd: 0 })).toBe(
       "Code-Prüfungen; die Quellenprüfung (luna) ist fehlgeschlagen: keine Aussage gilt als bestätigt.",
     );
-    // a replayed answer was not checked now, whatever its record holds
-    expect(checksRanText({ status: "ran", judges: [judge("luna")], latency_s: 1, cost_usd: 0 }, true)).toBe(
+    // a replayed answer was not checked now: its line names what the record holds, as recorded
+    expect(checksRanText(undefined, true)).toBe(
       "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).",
+    );
+    expect(checksRanText({ status: "ran", judges: [judge("luna")], latency_s: 1, cost_usd: 0 }, true)).toBe(
+      "Gespeicherte Antwort: Code-Prüfungen und Quellenprüfung (luna) wie aufgezeichnet; bei der Wiedergabe nicht neu ausgeführt.",
+    );
+    expect(checksRanText({ status: "failed", judges: [judge("luna")], latency_s: 1, cost_usd: 0 }, true)).toBe(
+      "Gespeicherte Antwort: die aufgezeichnete Quellenprüfung (luna) ist fehlgeschlagen; bei der Wiedergabe nicht neu ausgeführt.",
     );
   });
 

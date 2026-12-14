@@ -224,11 +224,13 @@ def configured(env: Mapping[str, str], config: Mapping | None = None) -> tuple[l
         names = [n for n in config["default"] if env.get(by_name[n]["key"])]
         if not names:
             return [], "no judge key set"
-    else:  # a list names its judges; one without its key runs and confirms nothing
+    else:  # a list names its judges; one without its key runs and confirms nothing, none: off
         names = [n.strip() for n in mode.split(",") if n.strip()]
         unknown = [n for n in names if n not in by_name]
         if unknown or not names:
             raise ValueError(f"{SWITCH}: unknown judge {', '.join(unknown) or '(none named)'}")
+        if not any(env.get(by_name[n]["key"]) for n in names):
+            return [], "no judge key set"
     client = shared_client()
     return [build(by_name[n], env.get(by_name[n]["key"]) or None, client) for n in names], None
 
@@ -280,12 +282,13 @@ def verdict(item: Item, readings: Sequence[Reading] | None, threshold: float) ->
         return Verdict(None, None, (), "no_passage")
     if not readings:
         return Verdict(None, None, (), "no_answer")
-    failed = next((r for r in readings if r.spread is None), None)
-    if failed is not None:  # one group without a reading: the statement has no verdict
-        return Verdict(None, None, (), failed.reason)
-    worst = max(readings, key=lambda r: r.spread["contradicts"])
-    if worst.spread["contradicts"] >= threshold:
+    read = [r for r in readings if r.spread is not None]
+    worst = max(read, key=lambda r: r.spread["contradicts"], default=None)
+    if worst is not None and worst.spread["contradicts"] >= threshold:
         return Verdict("contradicts", worst.spread["contradicts"], worst.passages, None)
+    failed = next((r for r in readings if r.spread is None), None)
+    if failed is not None:  # a group without a reading: a contradiction stands, nothing else
+        return Verdict(None, None, (), failed.reason)
     if item.where == "claims":
         best = max(readings, key=lambda r: r.spread["supports"])
         held = best.spread["supports"] >= threshold
@@ -319,15 +322,24 @@ def run_judges(
     judges: Sequence[Judge], batch: Sequence[Item], texts: Mapping[str, str]
 ) -> list[JudgeRun]:
     """Every judge on ``batch`` in parallel; a judge that fails or misses its own timeout has no
-    readings. The wait never exceeds the longest timeout (plus ``GRACE``)."""
+    readings, and so has one that finished after its own timeout while another judge was awaited.
+    The wait never exceeds the longest timeout (plus ``GRACE``)."""
+
+    def timed(judge: Judge) -> tuple[JudgeRun, float]:
+        run = judge.judge(batch, texts)
+        return run, time.monotonic()
+
     pool = ThreadPoolExecutor(max_workers=max(1, len(judges)))
     started = time.monotonic()
-    futures = [pool.submit(j.judge, batch, texts) for j in judges]
+    futures = [pool.submit(timed, j) for j in judges]
     runs = []
     for judge, future in zip(judges, futures, strict=True):
-        left = started + judge.timeout_s + GRACE - time.monotonic()
+        deadline = started + judge.timeout_s + GRACE
         try:
-            runs.append(future.result(timeout=max(0.0, left)))
+            run, finished = future.result(timeout=max(0.0, deadline - time.monotonic()))
+            if finished > deadline:  # done while an earlier judge was awaited: still late
+                raise FutureTimeout
+            runs.append(run)
         except FutureTimeout:
             future.cancel()
             runs.append(_failed(judge, batch, "timeout", time.monotonic() - started))
@@ -658,9 +670,13 @@ def check(  # noqa: PLR0913 - one answer, its code check and the evidence by key
         return {**verification, "unconfirmed": [], "source_check": source}
     held = frozenset((w["where"], w["index"]) for w in verification["withheld"])
     batch = items(answer, supplied, held)
+    if not batch:
+        reason = "no statement left after the code checks"
+        source = {"status": "not_checked", "reason": reason, "judges": []}
+        return {**verification, "unconfirmed": [], "source_check": source}
     texts = {pid: records[pid]["text"] for i in batch for g in i.groups for pid in g}
     started = time.monotonic()
-    runs = run_judges(judges, batch, texts) if batch else []
+    runs = run_judges(judges, batch, texts)
     latency = round(time.monotonic() - started, 3)
     withheld, unconfirmed, rows = list(verification["withheld"]), [], []
     for item in batch:
@@ -689,7 +705,7 @@ def check(  # noqa: PLR0913 - one answer, its code check and the evidence by key
     status = verification["status"]
     if any(w.get("kind") in ("source_contradicts", "gap_stated_by_source") for w in withheld):
         status = "contradicted"
-    every_failed = runs and all(not r.calls or r.failed >= r.calls for r in runs)
+    every_failed = all(not r.calls or r.failed >= r.calls for r in runs)
     source = {
         "status": "failed" if every_failed else "ran",
         "policy": policy,
@@ -737,18 +753,22 @@ def _withheld(item: Item, verdicts: Mapping[str, Verdict]) -> dict:
         key=lambda nv: -(nv[1].probability or 0),
     )
     name, top = against[0]
-    passage = ", ".join(top.passages)
+    one = len(top.passages) == 1
+    passage = ("Passage " if one else "Passagen ") + ", ".join(top.passages)
     if item.where == "missing_evidence":
         kind = "gap_stated_by_source"
-        said = f"Passage {passage} nennt, was die Aussage als fehlend bezeichnet"
+        said = f"{passage} {'nennt' if one else 'nennen'}, was die Aussage als fehlend bezeichnet"
     else:
         kind = "source_contradicts"
-        said = f"Passage {passage} widerspricht der Aussage"
+        said = f"{passage} {'widerspricht' if one else 'widersprechen'} der Aussage"
+        if not one:
+            said += " (zusammen gelesen)"
     by = ", ".join(f"{n} {v.probability:.2f}" for n, v in against)
     return {
         "kind": kind,
         "reason": f"Quellenprüfung: {said} ({by}).",
-        "passage_id": top.passages[0] if len(top.passages) == 1 else passage,
+        "passage_id": top.passages[0],  # the first; passage_ids names every one read together
+        "passage_ids": list(top.passages),
         "probability": top.probability,
         "judge": name,
     }

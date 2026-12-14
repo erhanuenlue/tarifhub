@@ -104,7 +104,7 @@ target of at most 3 s is missed by every set with astra**; luna, jev and luna wi
 
 **Tokens and cost**, calculated from the reported usage and the prices in `claim_verifier.json` (standard tier, no
 cache discount; not an invoice). All 23 answers: luna 120 requests, 130,733 input tokens, USD 0.0131; jev 120
-requests, 139,383 input tokens, USD 0.0059; astra 23 requests, 54,701 input and 6,734 output tokens, USD 0.7071.
+requests, 139,383 input tokens, USD 0.0059; astra 23 requests, 54,701 input and 6,734 output tokens, USD 0.7070.
 Per answer luna and astra cost about USD 0.03, nearly all of it astra.
 
 ## Decision left to Erhan
@@ -179,7 +179,27 @@ including the probe and the nine uncited statements. No Anthropic or Gemini call
 
 ## Review
 
-Pending.
+One independent read-only Codex review (AGENTS.md, Review) of the ticket diff `cd4e94b..8cc0d65` (19 files) against
+the acceptance criteria of #176 and the invariant: Codex CLI 0.177.1, model `gpt-6.3-astra`, reasoning effort
+`ultra`, sandbox read-only (as the CLI reported them). It reported seven findings, each with an offline reproduction;
+all seven were corrected in one round, each with a test that failed before the correction:
+
+1. An answer whose every statement the code checks withheld raised an error with judges configured; now the judges are
+   not asked and the source check is `not_checked` ("no statement left after the code checks").
+2. A judge that finished after its own timeout while an earlier judge was awaited still counted; now its finishing
+   time is compared with its own deadline.
+3. A missing-evidence entry lost a contradiction by one passage when another passage had no reading; now the
+   contradiction stands.
+4. A claim two cited passages contradict together named them in one string the console could not open; now
+   `passage_ids` names each and the console opens each.
+5. An explicit judge list of which no judge has its key ran and failed; now the check is off ("no judge key set").
+6. A replayed answer whose record holds judge verdicts showed "Nur Code-Prüfungen" above those verdicts; now its line
+   says the verdicts are the recorded ones and were not run again.
+7. The cost of astra on this page read USD 0.7071; the results file and the tokens give USD 0.706968 (corrected
+   to 0.7070).
+
+The results file recomputed with the corrected code is byte-identical: no call of the collection failed, so
+correction 3 changes no reading here. The recheck of the corrections is recorded in PR #177.
 
 ## Reproduce
 

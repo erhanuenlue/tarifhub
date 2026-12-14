@@ -119,11 +119,43 @@ describe("the source check in the agent panel", () => {
     expect(screen.queryByTestId("agent-unconfirmed")).toBeNull();
   });
 
-  it("never shows a replayed answer as checked by judges", async () => {
-    await answer({ ...RUN, replay: true });
+  it("never shows a replayed answer as checked by judges now", async () => {
+    await answer({ ...DATES.open, replay: true });
     expect(screen.getByTestId("agent-checks-ran").textContent).toBe(
       "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).",
     );
-    expect(screen.getByTestId("agent-run").textContent).not.toContain("Quellenprüfung: luna");
+  });
+
+  it("says that a replayed answer's judge verdicts are the recorded ones (review of PR #177)", async () => {
+    await answer({ ...RUN, replay: true });
+    const line = screen.getByTestId("agent-checks-ran").textContent;
+    expect(line).toBe(
+      "Gespeicherte Antwort: Code-Prüfungen und Quellenprüfung (luna) wie aufgezeichnet; bei der Wiedergabe nicht neu ausgeführt.",
+    );
+    // the line and the recorded verdicts shown below it agree
+    expect(screen.getByTestId("agent-withheld").textContent).toContain("luna 0.95");
+  });
+
+  it("opens each passage of a group the source check read together (review of PR #177)", async () => {
+    const SECOND = "2026-07-01/p4/s2.2/2";
+    const onOpen = await answer({
+      ...RUN,
+      passages: [...RUN.passages, { ...RUN.passages[0], passage_id: SECOND, page: 5 }],
+      verification: {
+        ...RUN.verification,
+        withheld: [
+          {
+            ...RUN.verification.withheld[0],
+            kind: "source_contradicts",
+            passage_id: PASSAGE,
+            passage_ids: [PASSAGE, SECOND],
+          },
+        ],
+      },
+    });
+    const buttons = within(screen.getByTestId("agent-withheld")).getAllByTestId("agent-withheld-passage");
+    expect(buttons.map((b) => b.textContent)).toEqual(["S. 4Ranking", "S. 5Ranking"]);
+    fireEvent.click(buttons[1]);
+    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ page: 5 }));
   });
 });

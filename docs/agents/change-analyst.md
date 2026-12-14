@@ -119,7 +119,8 @@ that fails or answers late confirms nothing. The judges, their thresholds and th
 
 - Switch: `TARIFHUB_ANALYST_VERIFIER` in the API's environment: unset or `auto` runs the default judges (`luna`,
   `astra`) whose key is set; `off` runs none; `luna,jev,astra` or any subset runs those (an unknown name refuses the
-  run with 503 before any model call; a listed judge without its key confirms nothing).
+  run with 503 before any model call; a listed judge without its key confirms nothing, and a list none of
+  whose judges has its key leaves the check off).
 - Keys: `OPENAI_API_KEY` (luna through OpenAI Decisions, astra through Chat Completions) and `TYPESAFE_API_KEY` (jev),
   only from your local, git-ignored env file through `uv run --env-file <file>`. They are never committed.
 - What leaves the machine: each judged statement and the verbatim text of its passages (BAG commentary, public), sent

@@ -640,9 +640,11 @@ export interface AgentWithheld {
   positions: string[];
   kind: string;
   reason: string;
-  /** Set when the source check withheld it (#176): the passage that contradicts the statement,
-   * the judge's probability and the judge's name. */
+  /** Set when the source check withheld it (#176): the passage that contradicts the statement
+   * (the first, when the judge read several together: passage_ids names each), the judge's
+   * probability and the judge's name. */
   passage_id?: string;
+  passage_ids?: string[];
   probability?: number;
   judge?: string;
 }
@@ -804,12 +806,20 @@ export function verificationText(v: Pick<AgentVerification, "status" | "withheld
   return `${head}: ${parts.map(([n, text]) => `${n} ${text}`).join(", ")}. ${CHECK_SCOPE}`;
 }
 
-/** Which checks ran on an answer, as one line (#176). A replayed answer was not checked now,
- * whatever its record holds, and a run recorded before the source check ran the code checks only. */
+/** Which checks ran on an answer, as one line (#176). A replayed answer was not checked now: its
+ * line names the judges its record holds as recorded (the verdicts below come from the record).
+ * A run recorded before the source check ran the code checks only. */
 export function checksRanText(source: AgentSourceCheck | undefined, replay = false): string {
-  if (replay) return "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).";
+  const names = (source?.judges ?? []).map((j) => j.name).join(", ");
+  if (replay) {
+    const again = "bei der Wiedergabe nicht neu ausgeführt.";
+    if (source?.status === "ran")
+      return `Gespeicherte Antwort: Code-Prüfungen und Quellenprüfung (${names}) wie aufgezeichnet; ${again}`;
+    if (source?.status === "failed")
+      return `Gespeicherte Antwort: die aufgezeichnete Quellenprüfung (${names}) ist fehlgeschlagen; ${again}`;
+    return "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).";
+  }
   if (!source || source.status === "not_checked") return "Nur Code-Prüfungen.";
-  const names = source.judges.map((j) => j.name).join(", ");
   if (source.status === "off") {
     if (source.reason === "no judge key set") return "Nur Code-Prüfungen (Quellenprüfung aus: kein Schlüssel gesetzt).";
     return "Nur Code-Prüfungen (Quellenprüfung ausgeschaltet).";
