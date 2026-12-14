@@ -312,6 +312,33 @@ def test_the_facts_state_the_verified_changes_and_what_stays_open():
     ) in text
 
 
+# Issue #175: the facts name the supplied passage that documents a link, so the model is not left
+# to list that link as missing. The lines are hand-written German, the sentence is SENTENCE.
+LINKED = (
+    f"Belegter Zusammenhang: Passage {S25_5} nennt 4700.00 und 1368.00 zusammen: «{SENTENCE}»"
+)
+NOT_A_GAP = (
+    "Ein so belegter Zusammenhang ist keine Lücke und kein offener Prüfpunkt: nenne ihn nicht in "
+    "missing_evidence. missing_evidence darf leer sein, wenn nichts anderes fehlt."
+)
+
+
+def test_the_facts_name_the_supplied_passage_that_documents_a_link():
+    selected = [AUFTRAGSTAXE, SCREENING, MICROARRAY]
+    supplied = [RECORDS[pid] for pid in (S41_1, S24_1, S25_1, S25_5, S25_7)]
+    text = pe.facts(selected, EXCERPTS, [], passages=supplied)
+    assert text == pe.facts(selected, EXCERPTS, []) + "\n" + LINKED + "\n" + NOT_A_GAP
+
+
+def test_without_a_passage_naming_both_positions_the_facts_stay_as_they_were():
+    selected = [AUFTRAGSTAXE, SCREENING]
+    # each passage names one of the two: S24_1 the Auftragstaxe, S25_7 the number 1368.00
+    supplied = [RECORDS[pid] for pid in (S24_1, S25_7, S41_1)]
+    assert pe.facts(selected, EXCERPTS, [], passages=supplied) == pe.facts(
+        selected, EXCERPTS, []
+    )
+
+
 def test_the_old_negative_answer_is_withheld_where_the_verified_evidence_contradicts_it():
     supplied = [S25_5, S25_7, S24_1, S25_1]
     result = pe.verify(OLD_ANSWER, [AUFTRAGSTAXE, SCREENING], RECORDS, supplied)

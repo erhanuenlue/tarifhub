@@ -657,12 +657,48 @@ def _summary(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
     return "; ".join(parts) + (f"; Änderungsdokument S. {page}" if page else "")
 
 
+# a sentence ends at . ! or ? before a capital, never at the period of a day ("per 1. Juli 2025")
+SENTENCE_END = re.compile(r"(?<!\b\d\.)(?<!\b\d\d\.)(?<=[.!?])\s+(?=[A-ZÄÖÜ«(])")
+NOT_A_GAP = (
+    "Ein so belegter Zusammenhang ist keine Lücke und kein offener Prüfpunkt: nenne ihn nicht in "
+    "missing_evidence. missing_evidence darf leer sein, wenn nichts anderes fehlt."
+)
+
+
+def _documented_links(
+    positions: Sequence[Mapping], passages: Sequence[Mapping]
+) -> list[str]:
+    """Per pair of selected positions, each supplied passage with a sentence that names both
+    (``names``, as the check of a denied relationship reads them), quoted; then that such a link
+    is no gap (issue #175: the local model listed a link one passage states as missing)."""
+    lines = []
+    for p, q in combinations(positions, 2):
+        for passage in passages:
+            sentence = next(
+                (
+                    s.strip()
+                    for s in SENTENCE_END.split(passage["text"])
+                    if names(s, p) and names(s, q)
+                ),
+                None,
+            )
+            if sentence:
+                lines.append(
+                    f"Belegter Zusammenhang: Passage {passage['passage_id']} nennt "
+                    f"{p['bag_code']} und {q['bag_code']} zusammen: «{sentence}»"
+                )
+    return [*lines, NOT_A_GAP] if lines else []
+
+
 def facts(
     positions: Sequence[Mapping],
     excerpts: Mapping[str, Sequence],
     follow_ups: Sequence[FollowUp],
+    *,
+    passages: Sequence[Mapping] = (),
 ) -> str:
-    """The brief's verified official changes, stated beside the question (German)."""
+    """The brief's verified official changes, stated beside the question (German); then the
+    links the supplied ``passages`` document between the selected positions."""
     lines = [
         "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten "
         "geprüft; sie sind keine Passagen und werden nicht zitiert):"
@@ -700,7 +736,7 @@ def facts(
                 "verifizierte Angabe und kein Beleg."
             )
         )
-    return "\n".join(lines)
+    return "\n".join([*lines, *_documented_links(positions, passages)])
 
 
 def _words(text: str) -> list[str]:

@@ -1787,12 +1787,15 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         initial = product_evidence.assemble(
             seeded, follow_ups, ranked, positions=positions, first=first
         )
-        facts = product_evidence.facts(positions, excerpts, follow_ups)
+        supplied = tuple(records[pid] for pid, _ in initial)
+        facts = product_evidence.facts(
+            positions, excerpts, follow_ups, passages=supplied
+        )
         task = evidence_agent.AgentTask(
             case_id=run_id,
             question=f"{question}\n\n{facts}",
             editions=tuple(editions),
-            passages=tuple(records[pid] for pid, _ in initial),
+            passages=supplied,
         )
         # the follow-ups used rounds of the loop's own two searches
         limits = evidence_search.SearchLimits(
