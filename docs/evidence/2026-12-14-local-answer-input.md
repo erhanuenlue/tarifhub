@@ -637,6 +637,42 @@ After the code checks and the source check together, of 255 statements:
 - The check ran beside the product, not in it: this branch is cut from PR #174's branch, which does not
   have PR #177.
 
+## Independent review (Codex)
+
+The change to the product books check counts as evaluation logic, so the PR got the one read-only Codex
+review AGENTS.md (Review) allows, run through the `codex-reviewer` agent in a fresh clone of the head
+commit (no git-ignored material, the tracked agent memories hidden).
+
+| | Review | Recheck of the correction |
+|---|---|---|
+| Model, effort (as Codex reported them) | `gpt-6.3-astra`, `ultra`, read-only sandbox, codex-cli 0.177.1 | the same |
+| Head commit | `d11beae` | `a5f43e2` |
+| Scope | `git diff ee49d8a d11beae` (the PR against its base), limited to `analyst_api.py`, `evidence_agent.py`, `product_evidence.py` and their three test files | `git diff d11beae a5f43e2`, `analyst_api.py` and `product_evidence.py` (test code is not reviewed again) |
+| Criteria | (a) the relaxed books check still refuses every deviation that matters for the cost cap; (b) the retry at `low` is reserved and settled as its own case and no run ends with an empty answer shown as an answer; (c) the whole-sentence quoting cannot drop, alter or reorder a verified passage or anything `verify` reads | items 1 to 3 below closed, (b) and (c) not broken |
+| Result | no P1; three P2, below; (a) holds | items 1 to 3 closed, no new defect |
+
+The three P2 findings and what changed (commit `a5f43e2`, one correction round, each test red on
+`d11beae` and green after):
+
+1. **A schema-valid answer with no statement passed as an answer.** If the retry at `low` (or the first
+   attempt) returned `{"status": "answered", "claims": [], "missing_evidence": []}`, the run ended as an
+   answer with nothing in it. On the Claude route such an answer now ends `invalid_answer` /
+   `empty_answer` with a notice; the attempts, calls, cost and books entries stay as they were
+   (`test_a_valid_answer_without_any_statement_is_no_answer_on_the_claude_route`, first attempt and
+   retry).
+2. **A bullet did not end a sentence.** For 6500.50 and 6500.51 the line quoted, from the public passage
+   `p8/s4.1/1`, the sentence on 1653.00 together with the one that names both. A bullet now ends the
+   sentence before it (`test_a_bullet_ends_the_sentence_before_it`).
+3. **A piece cut inside a quoted title passed as a whole sentence.** In `p3/s2.2/1` the split cuts the
+   quoted title of the reference document at "Patientenproben.", and the rest (with a closing » and no
+   opening «) was quoted as a link between 1012.00 and 1013.00. A piece with unbalanced quotation marks is
+   no longer a whole sentence (`test_a_piece_cut_inside_a_quoted_title_is_no_whole_sentence`).
+
+Checked on the recorded data: of the 24 passages in the saved requests of this page's runs, only these
+two and two passages without a position pair (`p5/s2.4/2`, `p7/s2.5/1`, now split at their bullets) give
+other sentences; every link line of Q1 to Q3 and N1 to N4 is unchanged, so the measured runs stand. The
+whole commentary suite: 2311 tests, 0 failures.
+
 ## What each change did
 
 | Change | Link denials | Check status | First pass | Elapsed | Keep |
