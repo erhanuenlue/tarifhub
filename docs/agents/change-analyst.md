@@ -130,6 +130,12 @@ that fails or answers late confirms nothing. The judges, their thresholds and th
 - Cost and time: measured on the development set, per answer about USD 0.02 to 0.05 for astra, under USD 0.001 for luna
   and jev; astra adds about 3 to 7 s, luna and jev under 2.5 s. The run's verification records the judges that ran,
   each statement's verdict, the latency and the calculated cost (`source_check`).
+- In the console: one mark per statement of the answer, outside the AI surface: "bestätigt" (the source check ran and
+  every judge confirms it), "zurückgehalten" (a code check or the source check holds it back: the evidence contradicts it, its citations
+  do not carry it, or the brief cannot check it), "nicht
+  bestätigt", or "nicht von der Quellenprüfung gelesen" (the check did not run). Below the marks, the console says in
+  plain words what each mark it used means. On the Claude route the console also lists each attempt (effort, how it
+  ended, cost); a run that ends without an answer shows the API's notice in place of the answer.
 
 ### Route C: the console's mock (stored fixtures, no model)
 
@@ -141,16 +147,20 @@ Open <http://localhost:3000/change-analyst>. The script starts two mock APIs and
 no Ollama and no key. The Change Analyst API itself has no mock provider:
 `TARIFHUB_ANALYST_PROVIDER` accepts only `local` and `claude`. The mock calls no model: its answers are stored fixtures
 in `apps/tarifguard/tests/fixtures/`, two recorded from runs of the real API with the local model on 2 December 2026
-and two hand-written (each file's `_provenance` or `note`, and the `run_id` and `provider` of its runs, say which),
+and three hand-written (each file's `_provenance` or `note`, and the `run_id` and `provider` of its runs, say which),
 never a live model answer. While it runs, the console shows a banner that starts with "Mock-Modus:" and marks an agent
 answer it plays back with the chip "gespeicherte Antwort (Wiedergabe)"; such an answer is never shown as checked by the
-source check's judges.
+source check's judges. The hand-written Claude-route runs of `analyst-claude-cases.json` (attempts, notices, marks) are
+served only when a test picks one, and carry the chip "Mock-Antwort (Testdaten, nicht erzeugt)".
 
 ### The live browser test and the notebook
 
 ```bash
 # The live browser test against a running console of step 4:
 (cd apps/tarifguard && ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts)
+# One paid question on route B (API started with TARIFHUB_ANALYST_PROVIDER=claude), with a screenshot:
+(cd apps/tarifguard && ANALYST_E2E_CLAUDE=1 ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/claude \
+  npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts)
 ```
 
 - The Z6 notebook runs in place: `cd notebooks/z6-change-analyst`, then

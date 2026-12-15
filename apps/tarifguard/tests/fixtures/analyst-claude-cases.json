@@ -1,0 +1,897 @@
+{
+ "_provenance": "MOCK. Hand-written runs of the Claude route for the console's tests (e2e/claude-route.spec.ts, tests/unit/agent-claude-route.test.tsx); no model call, no judge call. Built from the synthetic 4700.00 run of analyst-dates.json (its passages, its code-check withholdings of claims 0 and 2); the attempts, costs, notices and the source check's verdicts are invented in the shape analyst_api.py and claim_verifier.py return. tests/mock-analyst.mjs serves them with mock: true, which the real API never sends.",
+ "answered": {
+  "run_id": "mock-claude-answered",
+  "brief_run_id": null,
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "provider": {
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "base": "https://api.anthropic.com"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "answer",
+  "status": "answered",
+  "detail": null,
+  "answer": {
+   "status": "answered",
+   "claims": [
+    {
+     "text": "Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ]
+    }
+   ],
+   "missing_evidence": [
+    "Der Kommentar nennt keine Übergangsfrist für die Senkung."
+   ]
+  },
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 1
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 2
+   },
+   {
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "edition": "2026-07-01",
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 3
+   }
+  ],
+  "searches": [],
+  "calls": [
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 3810
+    },
+    "cost_usd": 0.0921,
+    "stop_reason": "end_turn",
+    "effort": "high"
+   }
+  ],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [],
+   "agent_search_rounds": 0,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [],
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   }
+  },
+  "verification": {
+   "status": "consistent",
+   "withheld": [],
+   "checks": [
+    {
+     "position": "4700.00",
+     "official_change": "not_reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ],
+   "unconfirmed": [],
+   "source_check": {
+    "status": "ran",
+    "policy": "strict",
+    "judges": [
+     {
+      "name": "luna",
+      "model": "openai/gpt-6-luna",
+      "threshold": 0.9,
+      "latency_s": 2.1,
+      "cost_usd": 0.0011,
+      "calls": 1,
+      "failed": 0,
+      "error": null
+     },
+     {
+      "name": "astra",
+      "model": "openai/gpt-6.3-astra",
+      "threshold": 0.9,
+      "latency_s": 3.4,
+      "cost_usd": 0.0042,
+      "calls": 1,
+      "failed": 0,
+      "error": null
+     }
+    ],
+    "latency_s": 3.5,
+    "cost_usd": 0.0053,
+    "skipped": 0,
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "outcome": "confirmed",
+      "verdicts": {}
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "outcome": "confirmed",
+      "verdicts": {}
+     }
+    ]
+   }
+  },
+  "cost_usd": 0.0921,
+  "elapsed_ms": 24100,
+  "books": {
+   "ledger": "analyst-claude-ledger.jsonl",
+   "limit_usd": 25
+  },
+  "attempts": [
+   {
+    "effort": "high",
+    "case": "mock",
+    "outcome": "answer",
+    "detail": null,
+    "cost_usd": 0.0921
+   }
+  ],
+  "notice": null
+ },
+ "low_retry": {
+  "run_id": "mock-claude-low-retry",
+  "brief_run_id": null,
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "provider": {
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "base": "https://api.anthropic.com"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "answer",
+  "status": "answered",
+  "detail": null,
+  "answer": {
+   "status": "answered",
+   "claims": [
+    {
+     "text": "Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ]
+    }
+   ],
+   "missing_evidence": [
+    "Der Kommentar nennt keine Übergangsfrist für die Senkung."
+   ]
+  },
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 1
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 2
+   },
+   {
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "edition": "2026-07-01",
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 3
+   }
+  ],
+  "searches": [],
+  "calls": [
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 32000
+    },
+    "cost_usd": 0.6764,
+    "stop_reason": "max_tokens",
+    "effort": "high"
+   },
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 2950
+    },
+    "cost_usd": 0.0955,
+    "stop_reason": "end_turn",
+    "effort": "low"
+   }
+  ],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [],
+   "agent_search_rounds": 0,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [],
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   }
+  },
+  "verification": {
+   "status": "consistent",
+   "withheld": [],
+   "checks": [
+    {
+     "position": "4700.00",
+     "official_change": "not_reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ],
+   "unconfirmed": [],
+   "source_check": {
+    "status": "ran",
+    "policy": "strict",
+    "judges": [
+     {
+      "name": "luna",
+      "model": "openai/gpt-6-luna",
+      "threshold": 0.9,
+      "latency_s": 2.1,
+      "cost_usd": 0.0011,
+      "calls": 1,
+      "failed": 0,
+      "error": null
+     },
+     {
+      "name": "astra",
+      "model": "openai/gpt-6.3-astra",
+      "threshold": 0.9,
+      "latency_s": 3.4,
+      "cost_usd": 0.0042,
+      "calls": 1,
+      "failed": 0,
+      "error": null
+     }
+    ],
+    "latency_s": 3.5,
+    "cost_usd": 0.0053,
+    "skipped": 0,
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "outcome": "confirmed",
+      "verdicts": {}
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "outcome": "confirmed",
+      "verdicts": {}
+     }
+    ]
+   }
+  },
+  "cost_usd": 0.7719,
+  "elapsed_ms": 191300,
+  "books": {
+   "ledger": "analyst-claude-ledger.jsonl",
+   "limit_usd": 25
+  },
+  "attempts": [
+   {
+    "effort": "high",
+    "case": "mock",
+    "outcome": "incomplete_generation",
+    "detail": "stop_max_tokens",
+    "cost_usd": 0.6764
+   },
+   {
+    "effort": "low",
+    "case": "mock",
+    "outcome": "answer",
+    "detail": null,
+    "cost_usd": 0.0955
+   }
+  ],
+  "notice": null
+ },
+ "notice": {
+  "run_id": "mock-claude-notice",
+  "brief_run_id": null,
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "provider": {
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "base": "https://api.anthropic.com"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "incomplete_generation",
+  "status": null,
+  "detail": "stop_max_tokens",
+  "answer": null,
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 1
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 2
+   },
+   {
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "edition": "2026-07-01",
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 3
+   }
+  ],
+  "searches": [],
+  "calls": [
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 32000
+    },
+    "cost_usd": 0.6764,
+    "stop_reason": "max_tokens",
+    "effort": "high"
+   },
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 32000
+    },
+    "cost_usd": 0.6764,
+    "stop_reason": "max_tokens",
+    "effort": "low"
+   }
+  ],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [],
+   "agent_search_rounds": 0,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [],
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   }
+  },
+  "verification": {
+   "status": "not_checked",
+   "withheld": [],
+   "checks": [],
+   "unconfirmed": [],
+   "source_check": {
+    "status": "not_checked",
+    "reason": "no answer",
+    "judges": []
+   }
+  },
+  "cost_usd": 1.3528,
+  "elapsed_ms": 402800,
+  "books": {
+   "ledger": "analyst-claude-ledger.jsonl",
+   "limit_usd": 25
+  },
+  "attempts": [
+   {
+    "effort": "high",
+    "case": "mock",
+    "outcome": "incomplete_generation",
+    "detail": "stop_max_tokens",
+    "cost_usd": 0.6764
+   },
+   {
+    "effort": "low",
+    "case": "mock",
+    "outcome": "incomplete_generation",
+    "detail": "stop_max_tokens",
+    "cost_usd": 0.6764
+   }
+  ],
+  "notice": "Keine Antwort: Claude hat das Ausgabelimit von 32'000 Tokens in 2 Versuchen (Effort high, dann low) mit Nachdenken ausgeschöpft, bevor die Antwort vollständig war. Alle Versuche sind verbucht."
+ },
+ "empty": {
+  "run_id": "mock-claude-empty",
+  "brief_run_id": null,
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "provider": {
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "base": "https://api.anthropic.com"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "invalid_answer",
+  "status": null,
+  "detail": "empty_answer",
+  "answer": null,
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 1
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 2
+   },
+   {
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "edition": "2026-07-01",
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 3
+   }
+  ],
+  "searches": [],
+  "calls": [
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 32000
+    },
+    "cost_usd": 0.6764,
+    "stop_reason": "max_tokens",
+    "effort": "high"
+   },
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 410
+    },
+    "cost_usd": 0.0444,
+    "stop_reason": "end_turn",
+    "effort": "low"
+   }
+  ],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [],
+   "agent_search_rounds": 0,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [],
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   }
+  },
+  "verification": {
+   "status": "not_checked",
+   "withheld": [],
+   "checks": [],
+   "unconfirmed": [],
+   "source_check": {
+    "status": "not_checked",
+    "reason": "no answer",
+    "judges": []
+   }
+  },
+  "cost_usd": 0.7208,
+  "elapsed_ms": 188200,
+  "books": {
+   "ledger": "analyst-claude-ledger.jsonl",
+   "limit_usd": 25
+  },
+  "attempts": [
+   {
+    "effort": "high",
+    "case": "mock",
+    "outcome": "incomplete_generation",
+    "detail": "stop_max_tokens",
+    "cost_usd": 0.6764
+   },
+   {
+    "effort": "low",
+    "case": "mock",
+    "outcome": "answer",
+    "detail": null,
+    "cost_usd": 0.0444
+   }
+  ],
+  "notice": "Keine Antwort: Claude hat eine Antwort ohne eine Aussage und ohne einen offenen Punkt geliefert (keine Aussage, nichts belegt). Sie wird nicht als Antwort gezeigt. Alle Versuche sind verbucht."
+ },
+ "marks": {
+  "run_id": "mock-claude-marks",
+  "brief_run_id": null,
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "provider": {
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "base": "https://api.anthropic.com"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "answer",
+  "status": "answered",
+  "detail": null,
+  "answer": {
+   "status": "answered",
+   "claims": [
+    {
+     "text": "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Januar 2026.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ]
+    },
+    {
+     "text": "Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ]
+    },
+    {
+     "text": "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ]
+    },
+    {
+     "text": "Die Senkung der Position 4700.00 gilt nur für Leistungen im Notfall.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ]
+    },
+    {
+     "text": "Der Kommentar begründet die Senkung der Position 4700.00 mit tieferen Kosten.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ]
+    }
+   ],
+   "missing_evidence": [
+    "Der Kommentar nennt keine Übergangsfrist für die Senkung."
+   ]
+  },
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 1
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 2
+   },
+   {
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "edition": "2026-07-01",
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 3
+   }
+  ],
+  "searches": [],
+  "calls": [
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 4120
+    },
+    "cost_usd": 0.0983,
+    "stop_reason": "end_turn",
+    "effort": "high"
+   }
+  ],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [],
+   "agent_search_rounds": 0,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [],
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   }
+  },
+  "verification": {
+   "status": "contradicted",
+   "checks": [
+    {
+     "position": "4700.00",
+     "official_change": "not_reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ],
+   "withheld": [
+    {
+     "where": "claims",
+     "index": 0,
+     "text": "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Januar 2026.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "validity_date",
+     "reason": "Laut Brief gilt die Änderung von 4700.00 ab 1. Juli 2026 (Stichtag der amtlichen Fassung); die Aussage nennt 1. Januar 2026."
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "text": "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "validity_citation",
+     "reason": "Die zitierten Passagen gehören zu anderen Änderungen; keine belegt, ab wann die Änderung von 4700.00 gilt."
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "text": "Die Senkung der Position 4700.00 gilt nur für Leistungen im Notfall.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "source_contradicts",
+     "reason": "Quellenprüfung: Passage 2026-07-01/p4/s2.4/1 widerspricht der Aussage (luna 0.93).",
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "passage_ids": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "probability": 0.93,
+     "judge": "luna"
+    }
+   ],
+   "unconfirmed": [
+    {
+     "where": "claims",
+     "index": 4,
+     "text": "Der Kommentar begründet die Senkung der Position 4700.00 mit tieferen Kosten.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "not_confirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht durch die Quelle bestätigt: luna belegt (Bestätigung 0.94), astra nicht belegt (Bestätigung 0.31)."
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "policy": "strict",
+    "judges": [
+     {
+      "name": "luna",
+      "model": "openai/gpt-6-luna",
+      "threshold": 0.9,
+      "latency_s": 2.1,
+      "cost_usd": 0.0011,
+      "calls": 1,
+      "failed": 0,
+      "error": null
+     },
+     {
+      "name": "astra",
+      "model": "openai/gpt-6.3-astra",
+      "threshold": 0.9,
+      "latency_s": 3.4,
+      "cost_usd": 0.0042,
+      "calls": 1,
+      "failed": 0,
+      "error": null
+     }
+    ],
+    "latency_s": 3.5,
+    "cost_usd": 0.0053,
+    "skipped": 0,
+    "statements": [
+     {
+      "where": "claims",
+      "index": 1,
+      "outcome": "confirmed",
+      "verdicts": {}
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "outcome": "withheld",
+      "verdicts": {}
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "outcome": "unconfirmed",
+      "verdicts": {}
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "outcome": "confirmed",
+      "verdicts": {}
+     }
+    ]
+   }
+  },
+  "cost_usd": 0.0983,
+  "elapsed_ms": 26800,
+  "books": {
+   "ledger": "analyst-claude-ledger.jsonl",
+   "limit_usd": 25
+  },
+  "attempts": [
+   {
+    "effort": "high",
+    "case": "mock",
+    "outcome": "answer",
+    "detail": null,
+    "cost_usd": 0.0983
+   }
+  ],
+  "notice": null
+ }
+}

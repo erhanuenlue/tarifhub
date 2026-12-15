@@ -25,7 +25,11 @@ const DATES = JSON.parse(readFileSync(new URL("./fixtures/analyst-dates.json", i
 // one search of its own (hand-written, no model call: the fixture's _provenance). The recorded
 // runs hold no search of the model, and the console has to show one.
 const SEARCH = JSON.parse(readFileSync(new URL("./fixtures/analyst-search.json", import.meta.url), "utf8"));
-const state = { imports: 0, polls: 0, made: [], at: 0 };
+// MOCK runs of the Claude route (attempts, notice, one mark per statement), hand-written with no
+// model or judge call (the fixture's _provenance). A test picks one through PUT /api/v1/mock/
+// agent-case; the next answer for 4700.00 is that run, sent with mock: true.
+const CLAUDE = JSON.parse(readFileSync(new URL("./fixtures/analyst-claude-cases.json", import.meta.url), "utf8"));
+const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
 // comparison is listed as built by an earlier one (current: false); every later job changes nothing.
@@ -102,6 +106,12 @@ createServer((req, res) => {
     req.on("end", () => {
       const request = JSON.parse(body || "{}");
       const positions = request.positions ?? [];
+      // mock: the signal that this answer is one of the mock's own hand-written runs, not one
+      // generated now. The real API never sends it; the console labels such an answer as a mock.
+      if (state.agentCase && positions.includes("4700.00")) {
+        const run = { ...CLAUDE[state.agentCase], mock: true };
+        return setTimeout(() => send(res, 200, run), 400);
+      }
       const answer = !request.comparison
         ? FIXTURE.agent // captured once
         : positions.includes("4700.00")
@@ -119,6 +129,19 @@ createServer((req, res) => {
     if (running()) return problem(res, 409, "Import läuft bereits", "import " + job("running").job_id + " is still running");
     accept();
     return send(res, 202, job("running"));
+  }
+  // Not a call of the real API, and one the console does not forward: the MOCK run of the Claude
+  // route the next answer for 4700.00 is ({"case": null} goes back to the stored runs).
+  if (req.method === "PUT" && url.pathname === "/api/v1/mock/agent-case") {
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      const name = JSON.parse(body || "{}").case ?? null;
+      if (name !== null && (name.startsWith("_") || !(name in CLAUDE))) return problem(res, 404, "Kein Mock-Fall", String(name));
+      state.agentCase = name;
+      send(res, 204, "");
+    });
+    return;
   }
   // Not a call of the real API, and one the console does not forward: the mock forgets its
   // imports, for a control that needs an installation on which none has run.

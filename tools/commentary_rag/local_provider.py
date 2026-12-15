@@ -10,8 +10,10 @@ count (404) and ignores the answer schema.
 
 The translation, exactly:
 
-* **Count.** The request is sent with ``num_predict: 0``; Ollama's ``prompt_eval_count`` is the prompt
-  in the model's own tokens, chat template and tools included. A prompt that does not fit the
+* **Count.** The request is sent with ``num_predict: 1``; Ollama's ``prompt_eval_count`` is the prompt
+  in the model's own tokens, chat template and tools included. (With ``num_predict: 0`` Qwen3-4B
+  stopped after one token, but qwen3.5 and gemma4 took 0 as no limit and wrote a whole answer
+  nobody read: issue #175.) A prompt that does not fit the
   context window (``num_ctx``) is refused (HTTP 400), never truncated silently.
 * **Messages.** The system prompt, user text, the assistant's text and ``tool_use`` blocks (as
   ``tool_calls``) and each ``tool_result`` (as a ``tool`` message) keep their order.
@@ -319,7 +321,7 @@ def _timed(data: dict, request: str, *, constrained: bool = False, stopped: bool
     time and tokens (None where it reports nothing) and how many characters the model thought."""
     thinking = (data.get("message") or {}).get("thinking") or ""
     return {
-        "request": request,  # count (num_predict 0) or generate
+        "request": request,  # count (num_predict 1) or generate
         "format": constrained,
         "stopped_early": stopped,
         **{key: data.get(key) for key in TIMING_KEYS},
@@ -371,7 +373,7 @@ class OllamaTransport(httpx.BaseTransport):
 
     def _count(self, body: dict) -> httpx.Response:
         payload = to_ollama({**body, "max_tokens": 1}, num_ctx=self._num_ctx, **self._sampling)
-        payload["options"]["num_predict"] = 0
+        payload["options"]["num_predict"] = 1  # one token: 0 is no limit for some models
         answer = self._chat(payload)
         if answer.status_code != 200:
             return _error(answer.status_code, "api_error", answer.text[:300])

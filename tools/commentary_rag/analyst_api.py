@@ -63,7 +63,7 @@ import time
 import uuid
 import xml.etree.ElementTree as ET
 import zipfile
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
@@ -1279,6 +1279,25 @@ _LOADED: dict[tuple, object] = {}  # the verified corpus and e5, per manifest an
 AGENT_BUDGET_S = (
     600.0  # the agent's deadline for one question (pinned with the product books)
 )
+# The Claude route's efforts, in order (#179). Claude Opus 5.5 takes no thinking budget
+# (``budget_tokens`` is a 400): effort is its only control, and thinking counts toward
+# ``max_tokens``, a limit the model is not told about. At the research settings' uncapped ``max``
+# it spent the whole 32,000-token allowance of a call on thinking in 3 of 6 runs (#175, step C),
+# so the route asks at ``high``, the documented floor for intelligence-sensitive work; an answer
+# still lost to thinking is asked once more at ``low``, which leaves the most room for it.
+CLAUDE_EFFORTS = ("high", "low")
+LOST_TO_THINKING = ("incomplete_generation", "stop_max_tokens")
+# A valid answer with no statement and no gap says nothing; on the Claude route it is no answer
+# (Codex review of #178, finding 1). The attempts and their bookings stay as they were.
+EMPTY_ANSWER = ("invalid_answer", "empty_answer")
+
+
+def _says_nothing(result: evidence_agent.CaseResult) -> bool:
+    """An accepted answer without a claim and without a stated gap."""
+    answer = result.answer or {}
+    return result.outcome == "answer" and not answer.get("claims") and not answer.get(
+        "missing_evidence"
+    )
 
 
 class AgentRunRequest(BaseModel):
@@ -1342,6 +1361,10 @@ class AgentRunResponse(BaseModel):
     books: dict
     # a refused answer's failing checks by kind and count (ANSWER_PROBLEM_KINDS); None otherwise
     answer_problems: dict[str, int] | None = None
+    # the Claude route's attempts (#179): effort, outcome, detail and cost of each, in order
+    attempts: list[dict] = []
+    # why a run ends without an answer although it was asked again, in German; None otherwise
+    notice: str | None = None
 
 
 # The failing checks of a refused answer, by kind (#163): a closed vocabulary, so the record and
@@ -1427,7 +1450,7 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
                 "Claude nicht freigegeben",
                 "the Claude route needs a key and TARIFHUB_ANALYST_LIMIT_USD above 0",
             )
-        config = generation.Config()
+        config = generation.Config(effort=CLAUDE_EFFORTS[0])
         books = evidence_agent.ProductBooks(
             ledger=folder / "analyst-claude-ledger.jsonl",
             limit_usd=limit,
@@ -1795,12 +1818,15 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         initial = product_evidence.assemble(
             seeded, follow_ups, ranked, positions=positions, first=first
         )
-        facts = product_evidence.facts(positions, excerpts, follow_ups)
+        supplied = tuple(records[pid] for pid, _ in initial)
+        facts = product_evidence.facts(
+            positions, excerpts, follow_ups, passages=supplied
+        )
         task = evidence_agent.AgentTask(
             case_id=run_id,
             question=f"{question}\n\n{facts}",
             editions=tuple(editions),
-            passages=tuple(records[pid] for pid, _ in initial),
+            passages=supplied,
         )
         # the follow-ups used rounds of the loop's own two searches
         limits = evidence_search.SearchLimits(
@@ -1811,26 +1837,42 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         spending = evidence_agent.Spending(
             ledger=books.ledger, baseline=None, baseline_sha256=None, artifacts=folder
         )
+        # the Claude route asks again, at the next effort, a question whose answer was lost
+        # to thinking (#179); every attempt is its own case in the books, the first under the
+        # run's own ID; the local route has no effort and asks once
+        efforts = CLAUDE_EFFORTS if provider["route"] == "claude" else (None,)
+        attempts: list[tuple[str | None, evidence_agent.CaseResult]] = []
         try:
-            with trace.searches(evidence_search):
-                result = evidence_agent.run_case(
-                    task,
-                    client=client,
-                    retriever=retriever,
-                    passages=records,
-                    clock=time.monotonic,
-                    budget_s=AGENT_BUDGET_S,
-                    spending=spending,
-                    config=config,
-                    condition="agent",
-                    limits=limits,
-                    product=books,
-                )
+            for effort in efforts:
+                case = (
+                    run_id if not attempts else f"{run_id}-{effort}"
+                )  # one case ID per attempt
+                with trace.searches(evidence_search):
+                    result = evidence_agent.run_case(
+                        replace(task, case_id=case),
+                        client=client,
+                        retriever=retriever,
+                        passages=records,
+                        clock=time.monotonic,
+                        budget_s=AGENT_BUDGET_S,
+                        spending=spending,
+                        config=config if effort is None else replace(config, effort=effort),
+                        condition="agent",
+                        limits=limits,
+                        product=books,
+                    )
+                attempts.append((effort, result))
+                if (result.outcome, result.detail) != LOST_TO_THINKING:
+                    break
         except ValueError as exc:
             raise _Refusal(409, "Lauf verweigert", str(exc)) from None
         finally:
             if index is not None:
                 index.close()
+    empty = provider["route"] == "claude" and _says_nothing(result)
+    if empty:
+        outcome, detail = EMPTY_ANSWER
+        result = replace(result, outcome=outcome, status=None, detail=detail, answer=None)
     commentary = {
         d.edition: d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"
     }
@@ -1906,7 +1948,40 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         "cost_usd",
         "stop_reason",
     )
-    calls = [{k: c.get(k) for k in keys} for c in result.record.get("calls", [])]
+    calls = [
+        {**{k: c.get(k) for k in keys}, "effort": effort}
+        for effort, attempt in attempts
+        for c in attempt.record.get("calls", [])
+    ]
+    tried = [
+        {
+            "effort": effort,
+            "case": attempt.record.get("case"),
+            "outcome": attempt.outcome,
+            "detail": attempt.detail,
+            "cost_usd": round(
+                sum(c.get("cost_usd") or 0.0 for c in attempt.record.get("calls", [])),
+                6,
+            ),
+        }
+        for effort, attempt in attempts
+        if effort is not None
+    ]
+    notice = None
+    if (result.outcome, result.detail) == LOST_TO_THINKING and len(tried) > 1:
+        allowance = f"{config.max_tokens:,}".replace(",", "'")
+        efforts_tried = ", dann ".join(a["effort"] for a in tried)
+        notice = (
+            f"Keine Antwort: Claude hat das Ausgabelimit von {allowance} Tokens in "
+            f"{len(tried)} Versuchen (Effort {efforts_tried}) mit Nachdenken ausgeschöpft, "
+            "bevor die Antwort vollständig war. Alle Versuche sind verbucht."
+        )
+    elif empty:
+        notice = (
+            "Keine Antwort: Claude hat eine Antwort ohne eine Aussage und ohne einen offenen Punkt "
+            "geliefert (keine Aussage, nichts belegt). Sie wird nicht als Antwort gezeigt. Alle "
+            "Versuche sind verbucht."
+        )
     response = AgentRunResponse(
         run_id=run_id,
         brief_run_id=body.brief_run_id,
@@ -1949,11 +2024,15 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         cost_usd=round(sum(c.get("cost_usd") or 0.0 for c in calls), 6),
         elapsed_ms=round((time.perf_counter() - started) * 1000),
         books={"ledger": books.ledger.name, "limit_usd": books.limit_usd},
-        answer_problems=answer_problems(
+        answer_problems=None  # an empty answer fails no check: it says nothing
+        if empty
+        else answer_problems(
             result.outcome,
             result.local.get("responses") or [],
             result.record.get("supplied") or list(given),
         ),
+        attempts=tried,
+        notice=notice,
     )
     folder.mkdir(parents=True, exist_ok=True)
     (runs_dir() / f"{run_id}.json").write_text(
@@ -1962,6 +2041,8 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 "kind": "agent",
                 **response.model_dump(mode="json"),
                 "record": result.record,
+                # the records of earlier attempts whose answer was lost to thinking (#179)
+                "earlier_records": [a.record for _, a in attempts[:-1]],
             },
             ensure_ascii=False,
             indent=1,

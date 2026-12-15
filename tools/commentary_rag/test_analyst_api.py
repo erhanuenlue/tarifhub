@@ -296,7 +296,7 @@ class CitingOllama:
         """A token count, or an answer that cites the first passage of the user message."""
         body = json.loads(request.content)
         self.requests.append(body)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
         first = re.search(
             r'<passage id="([^"]+)"', body["messages"][1]["content"]
@@ -425,7 +425,7 @@ class SearchingOllama(CitingOllama):
         """A count, a search request, then an answer citing what the search found."""
         body = json.loads(request.content)
         self.requests.append(body)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
         tools = [m for m in body["messages"] if m["role"] == "tool"]
         if not tools:
@@ -577,6 +577,195 @@ def generation_client(handler):
     )
 
 
+class ThinkingClaude:
+    """The Messages API, scripted: a request at an effort in ``exhausted`` spends the whole output
+    allowance on thinking and ends ``max_tokens`` with no text, as call 2 of run
+    ca-20261214T205017Z-d7efa5e8 did (Q3, effort max: 32,000 output tokens, all thinking); any
+    other effort answers citing the first passage it was given, or, at an effort in ``empty``,
+    with a valid answer that holds no statement at all (Codex review of #178, finding 1)."""
+
+    def __init__(self, exhausted: set[str], empty: frozenset[str] = frozenset()) -> None:
+        self.exhausted = exhausted
+        self.empty = empty
+        self.efforts: list[str] = []  # the effort of every generation request, in order
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        """A token count, a call lost to thinking, or an answer citing the first passage."""
+        body = json.loads(request.content)
+        if request.url.path == "/v1/messages/count_tokens":
+            return httpx.Response(200, json={"input_tokens": 1500})
+        effort = body["output_config"]["effort"]
+        self.efforts.append(effort)
+        cap = body["max_tokens"]
+        message = {
+            "id": "msg_test",
+            "type": "message",
+            "role": "assistant",
+            "model": generation.MODEL,
+            "stop_sequence": None,
+        }
+        if effort in self.exhausted:
+            return httpx.Response(
+                200,
+                json={
+                    **message,
+                    "stop_reason": "max_tokens",
+                    "content": [{"type": "thinking", "thinking": "", "signature": "s"}],
+                    "usage": {
+                        "input_tokens": 1500,
+                        "output_tokens": cap,
+                        "output_tokens_details": {"thinking_tokens": cap},
+                        "cache_creation_input_tokens": 0,
+                        "cache_read_input_tokens": 0,
+                    },
+                },
+            )
+        first = re.search(
+            r'<passage id="([^"]+)"', body["messages"][0]["content"]
+        ).group(1)
+        claims = [] if effort in self.empty else [{"text": "Der Tarif steigt.", "citations": [first]}]
+        text = json.dumps(
+            {
+                "status": "answered" if effort in self.empty else "partial",
+                "claims": claims,
+                "missing_evidence": [],
+            }
+        )
+        return httpx.Response(
+            200,
+            json={
+                **message,
+                "stop_reason": "end_turn",
+                "content": [
+                    {"type": "thinking", "thinking": "", "signature": "s"},
+                    {"type": "text", "text": text},
+                ],
+                "usage": {
+                    "input_tokens": 1500,
+                    "output_tokens": 2000,
+                    "output_tokens_details": {"thinking_tokens": 1200},
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 0,
+                },
+            },
+        )
+
+
+def _claude(monkeypatch, handler) -> None:
+    monkeypatch.setenv("TARIFHUB_ANALYST_PROVIDER", "claude")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-a-secret")
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "25")
+    monkeypatch.setattr(
+        analyst_api.generation,
+        "client",
+        lambda key, config, **_: generation_client(handler),
+    )
+
+
+def test_the_claude_route_asks_for_a_bounded_effort_not_the_uncapped_max(
+    api, monkeypatch
+):
+    """#179: at effort max, Opus 5.5 spent all 32,000 output tokens of a call on thinking in 3
+    of 6 runs; the route asks at a bounded effort and keeps the allowance."""
+    claude = ThinkingClaude(exhausted=set())
+    _claude(monkeypatch, claude)
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert run["outcome"] == "answer", run
+    assert claude.efforts and set(claude.efforts) == {analyst_api.CLAUDE_EFFORTS[0]}
+    assert "max" not in analyst_api.CLAUDE_EFFORTS
+    assert [a["effort"] for a in run["attempts"]] == ["high"]
+
+
+def test_an_answer_lost_to_thinking_is_asked_again_at_the_lowest_effort(
+    api, monkeypatch, tmp_path
+):
+    """The empty answer of Q3 (stop max_tokens, thinking only), replayed: the route asks the
+    question once more at the lowest effort, and the run ends with that attempt's answer, both
+    attempts booked and shown."""
+    claude = ThinkingClaude(exhausted={"high"})
+    _claude(monkeypatch, claude)
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert run["outcome"] == "answer", run
+    assert run["answer"]["claims"][0]["text"] == "Der Tarif steigt."
+    assert claude.efforts == ["high", "low"]
+    assert [(a["effort"], a["outcome"], a["detail"]) for a in run["attempts"]] == [
+        ("high", "incomplete_generation", "stop_max_tokens"),
+        ("low", "answer", None),
+    ]
+    assert run["notice"] is None
+    costs = [a["cost_usd"] for a in run["attempts"]]
+    assert all(c > 0 for c in costs)
+    assert run["cost_usd"] == pytest.approx(sum(costs))
+    assert [c["effort"] for c in run["calls"]] == ["high", "low"]
+    ledger = [
+        json.loads(line)
+        for line in (tmp_path / "runs" / "books" / "analyst-claude-ledger.jsonl")
+        .read_text("utf-8")
+        .splitlines()
+    ]
+    settled = [e for e in ledger if e["event"] == "settle"]
+    assert [e["case"] for e in settled] == [run["run_id"], f"{run['run_id']}-low"]
+
+
+def test_an_answer_lost_to_thinking_twice_ends_with_a_stated_outcome_not_an_empty_one(
+    api, monkeypatch
+):
+    """Every effort exhausted, the uncapped max included: before the fix this is the empty
+    answer of Q3 itself (one attempt at max, no answer, no word why)."""
+    claude = ThinkingClaude(exhausted={"max", "high", "low"})
+    _claude(monkeypatch, claude)
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert (run["outcome"], run["detail"], run["answer"]) == (
+        "incomplete_generation",
+        "stop_max_tokens",
+        None,
+    )
+    assert claude.efforts == ["high", "low"]  # no third attempt
+    assert "Ausgabelimit" in run["notice"] and run["notice"].startswith("Keine Antwort")
+
+
+@pytest.mark.parametrize(
+    "case",  # (efforts lost to thinking, efforts that answer empty, efforts asked)
+    [({"high"}, frozenset({"low"}), ["high", "low"]), (set(), frozenset({"high"}), ["high"])],
+)
+def test_a_valid_answer_without_any_statement_is_no_answer_on_the_claude_route(
+    api, monkeypatch, tmp_path, case
+):
+    """Codex review of #178, finding 1: the retry at low (or the first attempt) returns
+    {"status": "answered", "claims": [], "missing_evidence": []}, which the schema accepts. The run
+    must not show it as an answer: it ends with a stated outcome and a notice, every attempt still
+    listed and booked as it was."""
+    exhausted, empty, efforts = case
+    claude = ThinkingClaude(exhausted=exhausted, empty=empty)
+    _claude(monkeypatch, claude)
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert (run["outcome"], run["detail"], run["answer"]) == (
+        "invalid_answer",
+        "empty_answer",
+        None,
+    ), run
+    assert claude.efforts == efforts
+    assert run["notice"].startswith("Keine Antwort") and "keine Aussage" in run["notice"]
+    assert [a["effort"] for a in run["attempts"]] == efforts
+    assert run["cost_usd"] == pytest.approx(sum(a["cost_usd"] for a in run["attempts"]))
+    ledger = [
+        json.loads(line)
+        for line in (tmp_path / "runs" / "books" / "analyst-claude-ledger.jsonl")
+        .read_text("utf-8")
+        .splitlines()
+    ]
+    settled = [e["case"] for e in ledger if e["event"] == "settle"]
+    assert settled == [run["run_id"], *(f"{run['run_id']}-{e}" for e in efforts[1:])]
+
+
 class ReplayingOllama(CitingOllama):
     """Ollama, scripted: answers with the local model's D1 answer of run
     ca-20261202T114422Z-d4efb1a9 (before the fix), verbatim but for its citations, which name
@@ -586,7 +775,7 @@ class ReplayingOllama(CitingOllama):
         """A token count, or the old answer citing the first passage given."""
         body = json.loads(request.content)
         self.requests.append(body)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
         first = re.search(
             r'<passage id="([^"]+)"', body["messages"][1]["content"]
@@ -871,7 +1060,7 @@ class FixedOllama(CitingOllama):
         """A token count, or the fixed text."""
         body = json.loads(request.content)
         self.requests.append(body)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(200, json={"prompt_eval_count": 900, "eval_count": 1})
         return httpx.Response(
             200,
@@ -1009,7 +1198,8 @@ def test_with_no_new_setting_the_local_route_asks_what_it_asked_before(
         assert request["model"] == PINNED and "think" not in request
         assert set(request) == {"model", "messages", "stream", "options", "tools"}
     count, generated = (json.dumps(r["options"]) for r in ollama.requests)
-    assert count == '{"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 0}'
+    # the count stops after one token (issue #175; before, num_predict 0)
+    assert count == '{"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 1}'
     assert generated == '{"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 2048}'
     assert run["provider"] == record["provider"] == {
         "route": "local",

@@ -174,15 +174,21 @@ def test_the_pinned_limit_holds_and_a_run_over_it_is_never_sent(tmp_path):
     assert provider.creates == [] and provider.counts == []
 
 
-def test_only_the_model_may_differ_from_the_phase_2_settings(tmp_path):
+def test_only_the_model_and_the_effort_may_differ_from_the_phase_2_settings(tmp_path):
+    """The effort sets no ceiling (#179): the Claude route asks below the research's max; every
+    setting that sets the ceiling stays Phase 2's."""
     books, spending = product(tmp_path)
-    with pytest.raises(ValueError, match="but for the model"):
-        run(
-            Provider(Clock()),
-            books,
-            spending,
-            config=generation.Config(max_tokens=1000),
-        )
+    for changed in (
+        generation.Config(max_tokens=1000),
+        generation.Config(input_margin=1.0),
+        generation.Config(budget_usd=1.0),
+    ):
+        with pytest.raises(ValueError, match="but for the model and the effort"):
+            run(Provider(Clock()), books, spending, config=changed)
+    result = run(
+        Provider(Clock()), books, spending, config=generation.Config(effort="high")
+    )
+    assert result.outcome != "refused", result.detail
     with pytest.raises(ValueError, match="Phase 4 repetition"):
         retriever, passages, _ = world()
         evidence_agent.run_case(
@@ -211,7 +217,7 @@ def test_a_frozen_phase_4_case_is_not_booked_in_the_product_books(tmp_path):
 
 
 class Ollama:
-    """Ollama's /api/chat, scripted: a count for every num_predict 0, else the next reply."""
+    """Ollama's /api/chat, scripted: a count for every num_predict 1, else the next reply."""
 
     def __init__(self, *replies, counted: int = 2000) -> None:
         self.replies, self.counted, self.requests = list(replies), counted, []
@@ -223,7 +229,7 @@ class Ollama:
         body = json.loads(request.content)
         self.requests.append(body)
         assert request.url.path == "/api/chat"
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             assert body["stream"] is False
             return httpx.Response(
                 200, json={"prompt_eval_count": self.counted, "eval_count": 1}
@@ -315,7 +321,7 @@ def test_the_local_model_searches_answers_and_costs_nothing(tmp_path):
     assert len(result.record["searches"]) == 1
     assert [c["cost_usd"] for c in result.record["calls"]] == [0.0, 0.0]
     assert all(c["returned_model"] == LOCAL for c in result.record["calls"])
-    sent = [r for r in ollama.requests if r["options"]["num_predict"] != 0]
+    sent = [r for r in ollama.requests if r["options"]["num_predict"] != 1]
     assert (
         "tools" in sent[0] and "format" not in sent[0]
     )  # a tool offered: no constrained answer
@@ -356,8 +362,8 @@ def test_a_prompt_beyond_the_context_window_is_refused_not_truncated(tmp_path):
     )
     assert (result.outcome, result.detail) == ("provider_error", "http_400")
     assert all(
-        r["options"]["num_predict"] == 0 for r in ollama.requests
-    )  # nothing generated
+        r["options"]["num_predict"] == 1 for r in ollama.requests
+    )  # only the count was sent, no generation
 
 
 def test_a_response_maps_to_one_anthropic_message_with_the_requested_model():
@@ -439,7 +445,7 @@ def schema_echo() -> dict:
 
 
 def generations(ollama: Ollama) -> list[dict]:
-    return [r for r in ollama.requests if r["options"]["num_predict"] != 0]
+    return [r for r in ollama.requests if r["options"]["num_predict"] != 1]
 
 
 def local_run(tmp_path, ollama: Ollama):
@@ -655,9 +661,35 @@ def sent_by(**settings) -> list[bytes]:
     return raw
 
 
+def test_the_count_request_stops_after_one_token_and_counts_the_prompt_alone():
+    # Issue #175: with num_predict 0 a larger tag (qwen3.5, gemma4) generated a whole answer
+    # nobody read; with 1 every tag measured stops after one token (PR #174, count_probe)
+    sent: list[dict] = []
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(
+            200, json={"prompt_eval_count": 3349, "eval_count": 1, "done": True}
+        )
+
+    transport = local_provider.OllamaTransport(
+        "http://ollama.test", upstream=httpx.MockTransport(ollama)
+    )
+    answered = transport.handle_request(
+        httpx.Request(
+            "POST",
+            "http://local-provider/v1/messages/count_tokens",
+            json=messages_body("auto"),
+        )
+    )
+    assert json.loads(answered.read()) == {"input_tokens": 3349}
+    assert [r["options"]["num_predict"] for r in sent] == [1]
+
+
 def test_with_no_setting_the_requests_are_those_of_before_byte_for_byte():
     as_before = [
-        expected(HINT, 0, tools=[TOOL]),  # the count: the prompt of the call, nothing generated
+        # the count: the prompt of the call and one generated token (issue #175; before, 0)
+        expected(HINT, 1, tools=[TOOL]),
         expected(HINT, 2048, stream=True, tools=[TOOL]),
         expected("S", 2048, format=SMALL),
     ]
@@ -692,7 +724,7 @@ def test_each_setting_changes_exactly_its_key_of_a_request(settings, where, valu
     plain = [json.loads(r) for r in sent_by()]
     changed = [json.loads(r) for r in sent_by(**settings)]
     assert [without(r) for r in changed] == [without(r) for r in plain]
-    generated = changed[1:]  # the count generates nothing: its num_predict stays 0
+    generated = changed[1:]  # the count generates one token: its num_predict stays 1
     assert [at(r) for r in generated] == [value, value]
     if where != ("options", "num_predict"):
         assert at(changed[0]) == value  # the count renders the same prompt
@@ -715,7 +747,7 @@ def thinking_ollama(text: str):
 
     def ollama(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
-        if body["options"]["num_predict"] == 0:
+        if body["options"]["num_predict"] == 1:  # the count
             return httpx.Response(
                 200,
                 json={"prompt_eval_count": 3300, "eval_count": 0, "load_duration": 4_000_000_000},
