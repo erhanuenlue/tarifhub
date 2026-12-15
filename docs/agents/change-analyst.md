@@ -92,8 +92,9 @@ supports GPU acceleration on Apple devices via the Metal API", [Ollama: Hardware
 a container on a Mac has no GPU, and Ollama's [Docker page](https://docs.ollama.com/docker) names GPU acceleration only
 for Nvidia and AMD. To choose another model, run `ollama pull <tag>`, set `TARIFHUB_ANALYST_LOCAL_MODEL=<tag>` (and
 `TARIFHUB_ANALYST_NUM_CTX` when the model needs another context size) in the environment of the API process of step 3,
-and restart the API. The pinned `qwen3:4b-instruct-2507-q4_K_M` is the only tag this repository has measured for the
-Change Analyst; any other tag is your own experiment. When the model answers in text that does not fit the answer
+and restart the API. The pinned `qwen3:4b-instruct-2507-q4_K_M` stays the default: of three larger tags measured on
+2026-12-13, none met the pre-registered rule ([comparison](../evidence/2026-12-13-local-model-comparison.md)), and any
+other tag is your own experiment. When the model answers in text that does not fit the answer
 schema while a tool is offered, the local adapter (`local_provider.py`) sends the request once more with the schema as
 Ollama's `format`; the agent loop checks that answer as it checks any other, and an answer that still fails the checks
 ends the run with the outcome `invalid_answer` and its failing checks by kind (`answer_problems`), without an answer.
