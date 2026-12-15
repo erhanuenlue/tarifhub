@@ -84,6 +84,12 @@ def test_a_number_with_a_minus_is_another_number(minus):
     assert missing(f"1368.00: {minus}5 TP.", positions=[SCREENING]) == (f"{minus}5",)
 
 
+@pytest.mark.parametrize("minus", ["− ", "-\N{NARROW NO-BREAK SPACE}", "\N{NON-BREAKING HYPHEN}", "minus "])
+def test_a_spaced_or_spelled_minus_is_a_minus_too(minus):
+    assert missing(f"Die Veränderung beträgt {minus}20 %.") == (f"{minus}20",)
+    assert missing(f"Die Veränderung beträgt {minus}CHF 85 Millionen.") == (f"{minus}CHF 85",)
+
+
 def test_a_range_and_a_price_s_dash_are_no_minus():
     assert missing("Kosten von CHF 8-10, also CHF 8.- bis 10.–.") == ()
     assert missing("In Rund-20-Fällen.") == ()

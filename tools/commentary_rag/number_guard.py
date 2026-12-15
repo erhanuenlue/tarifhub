@@ -37,8 +37,12 @@ _GROUP = "['’ʼ\N{THIN SPACE}\N{NARROW NO-BREAK SPACE}\N{NO-BREAK SPACE}]"
 NUMBER = re.compile(rf"\d{{1,3}}(?:{_GROUP}\d{{3}})+(?:[.,]\d+)?(?!\d)|\d+(?:[.,]\d+)?")
 CODE = re.compile(rf"{pe.CODE.pattern}(?!\d)")
 _MONEY_BEFORE = re.compile(r"(?:CHF|Fr\.|Franken)\s*$")
-# a minus written at the number or at its currency; "8-10" and "2.4/3-5" are no minus
-_MINUS_BEFORE = re.compile(r"(?<![\w.%)])[-−–](?:(?:CHF|Fr\.|Franken)\s*)?$")
+# a minus before the number or its currency, also spaced or spelled; "8-10" and "2.4/3-5" are no
+# minus. A spaced dash may be another mark: it is read as a minus too, so the guard holds it back
+_MINUS_BEFORE = re.compile(
+    r"(?:(?<![\w.%)])[-−–\N{HYPHEN}\N{NON-BREAKING HYPHEN}]|\bminus\b)\s*(?:(?:CHF|Fr\.|Franken)\s*)?$",
+    re.IGNORECASE,
+)
 _UNIT_AFTER = re.compile(rf"\s*(?:{pe.UNIT}|CHF|Franken|%|Prozent)\b|\s*%", re.IGNORECASE)
 
 Day = tuple[int | None, int, int | None]  # year, month, day; None where the text gives none

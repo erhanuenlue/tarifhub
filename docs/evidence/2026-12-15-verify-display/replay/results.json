@@ -32,7 +32,7 @@
   {"id": "4622b0", "half": "second", "question": "Q3", "label": "T", "shown": true, "outcome": "missing_evidence", "cause": "missing_evidence", "numbers": [], "brief_stopped_at": null},
   {"id": "e3806c", "half": "second", "question": "Q3", "label": "T", "shown": true, "outcome": "missing_evidence", "cause": "missing_evidence", "numbers": [], "brief_stopped_at": null},
   {"id": "885b53", "half": "second", "question": "Q1", "label": "T", "shown": true, "outcome": "released_brief", "cause": null, "numbers": [], "brief_stopped_at": null},
-  {"id": "a7a76f", "half": "second", "question": "Q1", "label": "D", "shown": true, "outcome": "unconfirmed", "cause": "judges_disagree", "numbers": ["10", "25"], "brief_stopped_at": "erfolgt"},
+  {"id": "a7a76f", "half": "second", "question": "Q1", "label": "D", "shown": true, "outcome": "unconfirmed", "cause": "judges_disagree", "numbers": ["10", "25", "- 5"], "brief_stopped_at": "erfolgt"},
   {"id": "039bba", "half": "second", "question": "Q1", "label": "T", "shown": true, "outcome": "released_judges", "cause": null, "numbers": [], "brief_stopped_at": "Begründung"},
   {"id": "003756", "half": "second", "question": "Q1", "label": "T", "shown": true, "outcome": "released_judges", "cause": null, "numbers": [], "brief_stopped_at": "soll"},
   {"id": "518dfe", "half": "second", "question": "Q1", "label": "T", "shown": true, "outcome": "released_judges", "cause": null, "numbers": [], "brief_stopped_at": "Trotz"},

@@ -24,6 +24,10 @@ policy and the judges' wording (SHA-256 `700830ab…9ce9`) are unchanged.
 - **One live statement is doubtful in my own reading** (Claude run 3, statement 11) although both judges confirm it. The
   verdict on all 25 statements is Erhan's: [review sheet](2026-12-15-verify-display/s4-pruefblatt.md).
 
+- **Open, and it blocks the merge:** the independent recheck found four defects with a reproduction (P1). Three made-up sentences
+  with a false relation between true facts are still confirmed by the code. None occurs in the recorded answers. See
+  [Independent review](#independent-review).
+
 ## What changed
 
 | Part | File | What it does |
@@ -119,7 +123,7 @@ claims confirmed with the right amendment page (4, 7, 20, 24), 40 of 40 changed 
 | --- | --- |
 | New tests on 6488f1f (Python) | 12 failed, as they should |
 | New browser spec on the console of 6488f1f | 4 of 4 failed, as they should |
-| `python -m pytest tools/commentary_rag` | 2565 passed |
+| `python -m pytest tools/commentary_rag` | 2593 passed |
 | Console: `vitest`, `tsc`, lint, build | 124 passed, clean |
 | Playwright, offline | 75 passed, 1 skipped (the arc42 screenshot capture, off by default) |
 | API: no 20 characters in a row of a statement that was not released | passes on the fresh run; the brief, the only route that serves an earlier recorded answer, sends its counts and no wording |
@@ -171,4 +175,35 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 
 ## Independent review
 
-CODEX
+Codex, model `gpt-6.3-astra`, effort `ultra`, read-only, on a clean checkout: the ticket diff
+`6488f1f..d61fae8`, then one recheck of the correction `d61fae8..1106171`. Nothing uncommitted in either run.
+
+**First run, 5 findings.** Three were reproduced on the real modules and corrected, each with a failing test first: the
+code confirmed "4700.00 wird in Position 1368.00 geändert"; the guard read "−22,0 %" as 22,0 %; a number inside a
+matched designation ("Vitamin B12") held back a claim the code had confirmed. Two were not changed and are for Erhan:
+
+| Finding | Why not changed |
+| --- | --- |
+| P1: "Laut Kommentar der Ausgabe 2026-07-01 ..." is a statement about a source and should stay with the judges | acceptance check 1 of the ticket asks for exactly this claim to be released by the brief; the code also asks that the commentary prints the step |
+| P2: a missing number should be named even when the judges did not confirm the statement | the ticket sets the guard on statements that would be released; the run record holds the number |
+
+**Recheck, 8 findings, all reproduced, all open.** The contract allows one correction round, so nothing was changed for them.
+
+| Finding | Example | Today |
+| --- | --- | --- |
+| **P1** a relation across two tax-point steps | "4700.00 sinkt von 21,6 TP auf 16,6 TP **und erhöht den Tarif der** Position 1368.00 von 59,4 TP auf 64,4 TP" | released by the code, also without judges |
+| **P1** a position related to itself | "Die Position 1368.00 für die Position 1368.00 wird per 1. Juli 2026 geändert" | released by the code |
+| **P1** designations swapped between commas | "4700.00, das Neugeborenen-Screening, und 1368.00, die Auftragstaxe, werden ... geändert" | released by the code |
+| **P1** a minus directly after the currency | "CHF−5" | read as 5 |
+| P2 a signed amount that looks like a position number | "CHF −4700.00" | read as the position |
+| P2 three true forms are no longer confirmed by the code | "in der Ausgabe 2026-07-01", "von 4700.00 und von 1368.00", "Bei Position 4700.00 wird die Auftragstaxe ..." | left to the judges |
+
+How often this happens in practice: in 635 recorded claims of 13 to 15 December the code confirms 57, and by my reading all 57
+are true; none has one of these forms. The cause is the design: the code accepts free combinations of listed words.
+Proposed correction: confirm only whole sentences of a few fixed forms, and leave every other sentence to the judges.
+
+**After the recheck's revision** one more change was made, from an automated security check of the commit, and Codex has not
+read it: a spaced or spelled minus ("− 22,0 %", "minus 22,0 %") counts as a minus too. It can only hold back more.
+
+The live runs used revision `056ee2b`, before these corrections. Read back offline through the corrected gate, all seven
+runs give the same decision for every statement.
