@@ -22,7 +22,8 @@
      "name": "Aussage 2",
      "text": "Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.",
      "citations": [
-      "2026-07-01/p6/s2.5/5"
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p5/s2.4/3"
      ],
      "mark": "confirmed",
      "confirmed_by": "judges",
@@ -45,6 +46,18 @@
     "rank": 1
    },
    {
+    "passage_id": "2026-07-01/p5/s2.4/3",
+    "edition": "2026-07-01",
+    "page": 5,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "context": null,
+    "document_sha256": null,
+    "how": "initial",
+    "rank": 2
+   },
+   {
     "passage_id": "2026-07-01/p6/s2.5/5",
     "edition": "2026-07-01",
     "page": 6,
@@ -54,7 +67,7 @@
     "context": null,
     "document_sha256": null,
     "how": "initial",
-    "rank": 2
+    "rank": 3
    },
    {
     "passage_id": "2026-07-01/p7/s2.5/1",
@@ -66,7 +79,7 @@
     "context": null,
     "document_sha256": null,
     "how": "initial",
-    "rank": 3
+    "rank": 4
    }
   ],
   "searches": [],
@@ -128,7 +141,7 @@
     "versions": {
      "gate": "answer-gate/1",
      "brief_confirmation": "brief-confirmation/3",
-     "number_guard": "number-guard/3"
+     "number_guard": "number-guard/4"
     }
    },
    "checks": [
@@ -137,7 +150,9 @@
      "official_change": "not_reported",
      "commentary": "cited",
      "reason": "n/a",
-     "unrelated_citations": []
+     "unrelated_citations": [
+      "2026-07-01/p5/s2.4/3"
+     ]
     }
    ]
   },
@@ -239,7 +254,7 @@
     "versions": {
      "gate": "answer-gate/1",
      "brief_confirmation": "brief-confirmation/3",
-     "number_guard": "number-guard/3"
+     "number_guard": "number-guard/4"
     }
    },
    "checks": [

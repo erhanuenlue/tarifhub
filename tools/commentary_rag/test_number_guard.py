@@ -20,7 +20,19 @@ JUL = "2026-07-01"
 
 
 def passage(text: str, context: str = "", edition: str = JUL, pid: str = "2026-07-01/p4/s2.4/3"):
-    return {"passage_id": pid, "edition": edition, "text": text, "context": context}
+    """One record as the index gives it (generation._passage reads every field of it)."""
+    _, page, section, _ = pid.split("/")
+    return {
+        "passage_id": pid,
+        "edition": edition,
+        "document_title": "Kommentar",
+        "page": int(page[1:]),
+        "page_label": None,
+        "section": section[1:],
+        "section_title": "Titel",
+        "text": text,
+        "context": context,
+    }
 
 
 SAVINGS = passage(
@@ -31,8 +43,10 @@ SAVINGS = passage(
 TABLE = passage("1368.00 59.4 64.4", context="Pos.-Nr. | TP 2025 | TP 2026 | Anteil 12 %")
 
 
-def missing(text: str, *cited, positions=()):
-    return number_guard.missing(text, list(cited) or [SAVINGS], list(positions))
+def missing(text: str, *cited, positions=(), confirmed=None):
+    """The guard on a statement the code confirmed for ``positions``, unless told otherwise."""
+    by = [p["bag_code"] for p in positions] if confirmed is None else confirmed
+    return number_guard.missing(text, list(cited) or [SAVINGS], list(positions), confirmed=by)
 
 
 @pytest.mark.parametrize(
@@ -42,13 +56,28 @@ def missing(text: str, *cited, positions=()):
         "Rund 20% der 86'000 Aufträge lösen Kosten von CHF 8.- bis 10.- aus.",
         "Die Kosten liegen zwischen CHF 8.00 und CHF 10.–.",
         "Die Auftragstaxe soll gemäss dem Runden Tisch gesenkt werden.",
-        "Laut der Ausgabe 2026-07-01 sollen CHF 85 Millionen eingespart werden.",
-        "Per 1. Juli 2026 sollen CHF 85 Millionen eingespart werden.",
-        "Im Jahr 2026 sollen CHF 85 Millionen eingespart werden.",
     ],
 )
-def test_a_number_of_the_cited_passage_or_its_edition_is_accounted_for(text):
+def test_a_number_of_the_cited_passage_is_accounted_for(text):
     assert missing(text) == ()
+
+
+@pytest.mark.parametrize(
+    ("text", "date"),
+    [
+        ("Per 1. Juli 2026 sollen CHF 85 Millionen eingespart werden.", "1. Juli 2026"),
+        ("Im Juli 2026 sollen CHF 85 Millionen eingespart werden.", "Juli 2026"),
+        ("Im Jahr 2026 sollen CHF 85 Millionen eingespart werden.", "2026"),
+        ("Laut der Ausgabe 2026-07-01 sollen CHF 85 Millionen eingespart werden.", "2026-07-01"),
+    ],
+)
+def test_a_date_counts_only_where_the_passage_s_text_prints_it(text, date):
+    """The edition and the document's title are the passage's header: an address, no evidence."""
+    dated = passage("Diese Änderungen treten per 1. Juli 2026 in Kraft.", pid="2026-07-01/p5/s2.4/3")
+    earlier = passage("Der Tarif ist per 1. Juli 2025 in Kraft getreten.", pid="2026-07-01/p6/s2.5/5")
+
+    assert missing(text) == missing(text, SAVINGS, earlier) == (date,)
+    assert missing(text, SAVINGS, dated) == ()
 
 
 @pytest.mark.parametrize(
@@ -130,9 +159,9 @@ def test_a_designation_the_code_matched_brings_its_own_numbers_only():
     assert number_guard.missing(text, [passage("1749.00")], [], names=["Vitamin B12"]) == ("12",)
 
 
-def test_the_table_header_the_model_saw_counts_as_the_passage_s_text():
-    assert missing("Der Anteil beträgt 12 %.", TABLE) == ()
-    assert missing("Der Anteil beträgt 12 %.", SAVINGS) == ("12",)
+def test_the_table_header_beside_a_passage_is_no_evidence():
+    assert missing("Der Tarif beträgt 64.4 TP.", TABLE) == ()
+    assert missing("Der Anteil beträgt 12 %.", TABLE) == ("12",)
 
 
 def test_numbers_are_taken_from_every_cited_passage_and_from_no_other():
@@ -143,25 +172,27 @@ def test_numbers_are_taken_from_every_cited_passage_and_from_no_other():
     assert number_guard.missing("CHF 85 Millionen.", [], []) == ("85",)
 
 
-def test_a_brief_fact_counts_for_the_position_the_statement_names():
-    stated = (
-        "Position 4700.00: 21.6 -> 16.6 TP (um 5 TP) ab 1. Juli 2026, Änderungsdokument S. 25."
-    )
+def test_an_official_fact_counts_only_where_the_code_confirmed_the_statement():
+    stated = "Position 4700.00: 21.6 -> 16.6 TP ab 1. Juli 2026"
+    both = [TAXE, SCREENING]
 
-    assert missing(stated, positions=[TAXE]) == ()
-    assert missing("Die Auftragstaxe sinkt auf 16.6 TP.", positions=[TAXE]) == ()
-    assert missing("Der Tarif sinkt auf 16.6 TP.", positions=[TAXE]) == ("16.6",)
-    assert missing("Position 4700.00: 59.4 TP.", positions=[TAXE, SCREENING]) == ("59.4",)
+    assert missing(stated, positions=both, confirmed=["4700.00"]) == ()
+    assert missing(stated, positions=both, confirmed=[]) == (
+        "4700.00",
+        "21.6",
+        "16.6",
+        "1. Juli 2026",
+    )
+    assert missing("Position 4700.00: 59.4 TP.", positions=both, confirmed=["4700.00"]) == ("59.4",)
     assert missing("Position 6107.35 behält 1620 TP.", positions=[MICROARRAY]) == ()
 
 
 def test_a_brief_fact_that_is_not_officially_confirmed_does_not_count():
     disputed = _check(TAXE, "official_amendment", status="conflict")
 
-    assert missing("Die Position 4700.00 sinkt auf 16.6 TP.", positions=[disputed]) == (
-        "4700.00",
-        "16.6",
-    )
+    stated = "Die Position 4700.00 sinkt auf 16.6 TP."
+
+    assert missing(stated, positions=[disputed]) == ("4700.00", "16.6")
 
 
 def test_a_position_number_is_no_amount_and_an_amount_no_position_number():

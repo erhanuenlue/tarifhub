@@ -386,6 +386,8 @@ describe("the agent run's labels", () => {
     // a run recorded before the count: the model's searches and the follow-ups, no budget made up
     expect(searchesText({ searches: [], evidence })).toBe("Suchen: Modell 0, Dienst 1");
     expect(HOW_LABEL.followup).toBe("Nachsuche des Dienstes");
+    expect(HOW_LABEL.validity).toBe("Gültigkeit der Änderung");
+    expect(HOW_LABEL.continuation).toBe("Fortsetzung nach dem Seitenumbruch");
   });
 
   it("names the citations of a claim about the validity that belong to other changes", () => {

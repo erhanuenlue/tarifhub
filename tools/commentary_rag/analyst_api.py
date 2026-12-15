@@ -65,6 +65,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import asdict, replace
 from datetime import UTC, date, datetime
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import quote
@@ -88,6 +89,7 @@ import evidence_search
 import generation
 import holdout
 import local_provider
+import passage_links
 import product_evidence
 import product_index
 import retrieval
@@ -1337,8 +1339,10 @@ class Passage(BaseModel):
     # the table header the model saw with the passage; None for a passage outside a table
     context: str | None = None
     document_sha256: str | None
-    how: str  # brief (anchored by the brief), followup (a follow-up search), initial (the fresh
-    # ranking) or search (found by the agent)
+    # brief (anchored by the brief), validity (dates the position's change), continuation (reads on
+    # after the page break of the passage before it), followup (a follow-up search), initial (the
+    # fresh ranking) or search (found by the agent)
+    how: str
     rank: int | None = None
 
 
@@ -1777,9 +1781,14 @@ def _agent_run(
                     "database": _database(),
                 }
             else:
-                # the retriever embeds every passage when it is built: under the lock as well
+                # the same passages as the index's, cut from the corpus in memory; the retriever
+                # embeds every one when it is built: under the lock as well
+                loaded = replace(
+                    loaded,
+                    built=product_index.in_memory(loaded.built, approved.root, loaded.e5),
+                )
                 retriever = _Serialized(
-                    retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
+                    retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5))
                 )
                 records = run_question._records(loaded)
                 searched = {"source": "in_memory_corpus"}
@@ -1800,7 +1809,8 @@ def _agent_run(
                     "tarifhub.index_revision": searched.get("revision"),
                 },
             )
-        ranked = [h.passage_id for h in ranking]
+        addresses = passage_links.addresses(records)
+        ranked = sorted((h.passage_id for h in ranking), key=addresses.__contains__)
         # per position, the passages of the sentences the import's section reading linked come
         # first (a section that names no position is otherwise found by no search), then the
         # brief's anchors; one position at a time, so each keeps evidence within the budget
@@ -1809,17 +1819,31 @@ def _agent_run(
             if body.comparison
             else None
         )
-        seeded = (
-            product_evidence.seed(positions, records, editions, first=first)
-            if body.evidence == "brief"
-            else []
-        )
-        base = [
-            pid
-            for pid, _ in product_evidence.assemble(
-                seeded, [], ranked, positions=positions, first=first
+        # what belongs together (passage_links.py): the brief's anchors on these passages, the
+        # passage that dates each position's change and the continuation of an open page end
+        placed = passage_links.resolved(positions, records)
+        continued = passage_links.continuations(records)
+        seeded, dated = [], []
+        if body.evidence == "brief":
+            seeded = product_evidence.seed(
+                placed, records, editions, product_evidence.CANDIDATES, first=first
             )
-        ]
+            dated = [
+                found
+                for p in placed
+                if (found := passage_links.validity(p, records))
+                and records[found.passage_id]["edition"] in editions
+            ]
+        select = partial(
+            product_evidence.assemble,
+            seeded,
+            positions=placed,
+            first=first,
+            validity=[d.passage_id for d in dated],
+            continued=continued,
+            linking=product_evidence.linking(placed, seeded, records),
+        )
+        base = [pid for pid, _ in select([], ranked)]
         with (
             trace.span(
                 "analyst.follow_up", "CHAIN", **{"tarifhub.run_id": run_id}
@@ -1827,7 +1851,7 @@ def _agent_run(
             trace.searches(evidence_search, initiator="service"),
         ):
             follow_ups = product_evidence.follow_up(
-                product_evidence.uncovered(positions, base, records),
+                product_evidence.uncovered(placed, base, records),
                 base,
                 editions,
                 retriever=retriever,
@@ -1837,9 +1861,7 @@ def _agent_run(
             trace.annotate(
                 followed, **{"output.value": [f.position for f in follow_ups]}
             )
-        initial = product_evidence.assemble(
-            seeded, follow_ups, ranked, positions=positions, first=first
-        )
+        initial = select(follow_ups, ranked)
         supplied = tuple(records[pid] for pid, _ in initial)
         facts = product_evidence.facts(
             positions, excerpts, follow_ups, passages=supplied
@@ -1873,7 +1895,10 @@ def _agent_run(
                     result = evidence_agent.run_case(
                         replace(task, case_id=case),
                         client=client,
-                        retriever=retriever,
+                        # a fresh one per attempt: it follows what the question was supplied
+                        retriever=passage_links.LinkedRetriever(
+                            retriever, continued, [pid for pid, _ in initial], addresses
+                        ),
                         passages=records,
                         clock=time.monotonic,
                         budget_s=AGENT_BUDGET_S,
@@ -1909,7 +1934,7 @@ def _agent_run(
     ) as checked:
         gated = answer_gate.gate(
             result.answer,
-            positions=positions,
+            positions=placed,
             records=records,
             supplied=result.record.get("supplied") or list(given),
             excerpts=excerpts,
@@ -2022,6 +2047,15 @@ def _agent_run(
             "question": question,
             "facts": facts,
             "seeded": seeded,
+            # how the passage that dates each position's change was found
+            "validity": [asdict(d) for d in dated],
+            "continued": {
+                pid: after
+                for pid, after in continued.items()
+                if pid in given or pid in found
+            },
+            # the brief's passages that the five places of the start did not hold
+            "displaced": [pid for pid in seeded if pid not in given],
             "follow_ups": [asdict(f) for f in follow_ups],
             "agent_search_rounds": limits.max_rounds,
             # who searched: the service's follow-ups and the model's own search requests share
@@ -2037,7 +2071,7 @@ def _agent_run(
             "search": searched,
             "uncovered": [
                 p["bag_code"]
-                for p in product_evidence.uncovered(positions, list(given), records)
+                for p in product_evidence.uncovered(placed, list(given), records)
             ],
         },
         verification=gated.verification,
@@ -2189,6 +2223,15 @@ def _persisted(
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
         _refuse_locked(found, approved)
+        if found["summary"]["index"].get("schema") != product_index.SCHEMA:
+            # its revision number names other passages in today's index (#186)
+            raise _Refusal(
+                409,
+                "Vergleich veraltet",
+                "Dieser Vergleich gehört zu einem früheren Suchindex mit anders geschnittenen "
+                f"Kommentarpassagen. Bitte die Fassung {found['to_edition']} noch einmal "
+                "importieren; gespeicherte Lesungen des Kommentars werden wiederverwendet.",
+            )
         if (found["from_edition"], found["to_edition"]) != (
             body.start.isoformat(),
             body.end.isoformat(),

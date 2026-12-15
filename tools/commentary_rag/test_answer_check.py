@@ -33,6 +33,7 @@ from test_product_evidence import (
     RECORDS,
     S22_1,
     S24_1,
+    S24_3,
     S25_5,
     S25_7,
     S41_1,
@@ -1086,14 +1087,14 @@ def console_fixture() -> dict:
                 },
                 {
                     "text": "Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.",
-                    "citations": [S25_5],
+                    "citations": [S25_5, S24_3],
                 },
                 {
                     "text": "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
                     "citations": [S25_7],
                 },
             ],
-            [S24_1, S25_5, S25_7],
+            [S24_1, S24_3, S25_5, S25_7],
         ),
         # a removed position: the brief names no date from which the removal applies
         "open": _synthetic_run(

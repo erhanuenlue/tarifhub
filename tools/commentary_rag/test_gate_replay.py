@@ -35,7 +35,9 @@ def test_live_run_1_releases_the_expected_claims():
     gated = replay.live(RUN_1)
 
     # claim 10 repeats the birth-rate reasoning; every judge supports it, so it is on Erhan's sheet
-    assert _released(gated) == dict.fromkeys((1, 2, 3, 4, 5, 6, 9, 10), "judges")
+    assert _released(gated) == dict.fromkeys((2, 3, 4, 5, 6, 9, 10), "judges")
+    # claim 1 names the edition and the amendment's page: neither stands in a text it cites (#186)
+    assert gated.protocol["gate"]["statements"][0]["numbers"] == ["2026-07-01", "25"]
     assert gated.verification["missing_evidence"]["count"] == 5
 
 
@@ -119,7 +121,7 @@ def test_no_false_statement_of_the_calibration_set_is_released():
     }
 
     assert [i for i, label in released.items() if label != "T"] == []
-    assert len(released) >= 80  # 79 that the code checks of #174 showed, and one it withheld
+    assert len(released) == 76  # 75 that the code checks of #174 showed, and one it withheld
 
 
 def test_the_calibration_s_report_command_states_the_gate_s_figures(tmp_path, capsys):
@@ -134,7 +136,7 @@ def test_the_calibration_s_report_command_states_the_gate_s_figures(tmp_path, ca
         "first": [71, 6, 2], "second": [75, 7, 5], "both": [146, 13, 7],
     }  # fmt: skip
     assert {k: [t[label]["released"] for label in "TDF"] for k, t in tables.items()} == {
-        "first": [41, 0, 0], "second": [38, 0, 0], "both": [79, 0, 0],
+        "first": [41, 0, 0], "second": [34, 0, 0], "both": [75, 0, 0],
     }  # fmt: skip
     assert len(result["per_statement"]) == 174
     assert json.loads(capsys.readouterr().out)["guard"] == result["guard"]
@@ -185,22 +187,28 @@ def _groups(text: str) -> list[str]:
 
 
 def test_every_number_of_every_released_statement_is_accounted_for():
-    """S3 over the whole set: an independent reading, digit group by digit group."""
+    """S3 over the whole set: an independent reading, digit group by digit group. The passage's ID
+    in a statement is its address; nothing else of its header counts, and the official line only
+    where the code confirmed the statement (#186)."""
     data = replay.inputs()
     checked = 0
     for codes, shown in _every_released_claim():
         cited = [data["records"][pid] for pid in shown["citations"]]
-        source = " ".join(f"{p['context'] or ''} {p['text']} {p['edition']} {p['id']}" for p in cited)
+        source, text = " ".join(p["text"] for p in cited), shown["text"]
+        for p in cited:
+            text = text.replace(p["passage_id"], "")
         for code in codes:
             item = data["positions"][code]["item"]
-            if pe.names(shown["text"], item) or code in {a["position"] for a in shown["anchors"]}:
+            if code in {a["position"] for a in shown["anchors"]}:
                 step = [v for s in item["tax_point_steps"] for v in (s["from_value"], s["to_value"])]
                 pages = [c["page"] for c in item["checks"] if c["source"] == "official_amendment"]
                 source += " ".join(map(str, ["", code, *step, *pages, "1. Juli 2026 2026-07-01"]))
                 source += " 5 "  # both steps of the set differ by 5 TP
+        if "1. Juli 2026" in source:  # the same date, as some statements write it
+            source += " 2026-07-01"
         known = set(_groups(source))
         known |= {g for k in known for g in k.split(".")}
-        groups = _groups(shown["text"])
+        groups = _groups(text)
         assert [g for g in groups if g not in known] == [], shown["text"]
         checked += len(groups)
     assert checked > 200
@@ -351,4 +359,4 @@ def test_the_guard_sees_a_foreign_number_and_the_code_never_confirms_a_mutated_c
 
     assert seen[1][0] == seen[1][1] > 100  # every number that is in no source
     assert seen[2][0] > 500  # swapped numbers: reported, covered by the judges, no target
-    assert number_guard.VERSION == "number-guard/3"
+    assert number_guard.VERSION == "number-guard/4"

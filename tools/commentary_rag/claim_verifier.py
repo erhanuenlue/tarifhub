@@ -46,11 +46,16 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "z4"))
 
+import generation
 import product_evidence
 import z5_typed as zt  # the Z4 transport classes, imported as they are (their wording is not used)
 
 CONFIG = Path(__file__).with_name("claim_verifier.json")
 CONFIG_FORMAT = "tarifhub-claim-verifier/1"
+# How a judge gets a passage, recorded with every check beside the wording's hash: the string the
+# answering model reads (generation._passage: edition, document, page, section, title, table
+# header, text). Until 2026-12-15 the judges got the bare text, and no version was recorded.
+PASSAGE_FORMAT = "generation._passage/1"
 SWITCH = "TARIFHUB_ANALYST_VERIFIER"  # auto (default), off, or a comma list of judge names
 RELATIONS = ("supports", "contradicts", "says_nothing")
 POLICIES = ("strict", "lenient")
@@ -674,7 +679,8 @@ def check(  # noqa: PLR0913 - one answer, its code check and the evidence by key
         reason = "no statement left after the code checks"
         source = {"status": "not_checked", "reason": reason, "judges": []}
         return {**verification, "unconfirmed": [], "source_check": source}
-    texts = {pid: records[pid]["text"] for i in batch for g in i.groups for pid in g}
+    cited = {pid for i in batch for g in i.groups for pid in g}
+    texts = {pid: generation._passage(records[pid]) for pid in cited}
     started = time.monotonic()
     runs = run_judges(judges, batch, texts)
     latency = round(time.monotonic() - started, 3)
@@ -723,6 +729,7 @@ def check(  # noqa: PLR0913 - one answer, its code check and the evidence by key
             for j, run in zip(judges, runs, strict=True)
         ],
         "wording_sha256": wording_sha256(),
+        "passage_format": PASSAGE_FORMAT,
         "latency_s": latency,
         "cost_usd": round(sum(r.cost_usd for r in runs), 6),
         "skipped": len(held),

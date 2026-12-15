@@ -22,6 +22,7 @@ import product_evidence as pe
 
 JUL = "2026-07-01"
 S24_1 = f"{JUL}/p4/s2.4/1"
+S24_3 = f"{JUL}/p5/s2.4/3"
 S25_1 = f"{JUL}/p6/s2.5/1"
 S25_5 = f"{JUL}/p6/s2.5/5"
 S25_7 = f"{JUL}/p7/s2.5/1"
@@ -44,6 +45,7 @@ EVALUATION = (
 TEXTS = {
     S24_1: "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der "
     "Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    S24_3: "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
     S25_1: "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
     S25_5: SENTENCE,
     S25_7: EVALUATION + " Diese Änderung tritt per 1. Juli 2026 in Kraft.",
@@ -1159,3 +1161,98 @@ def test_a_verified_change_keeps_its_place_beside_an_unconfirmed_one():
     place = {code: next(n for n, line in enumerate(lines) if line.startswith(f"- {code}"))
              for code in ("4700.00", "1368.00")}
     assert verified < place["1368.00"] < stated < place["4700.00"]
+
+
+# --- the continuation of a page and the date of the change (#186) ---------------------------------
+
+OPEN, NEXT, DATE = "x/a1", "x/a1-next", "x/date"
+
+
+def test_a_supplied_passage_with_an_open_end_brings_its_continuation_directly_after_it():
+    chosen = pe.assemble(
+        SEEDED, [], ["x/r1", "x/r2"], positions=[P1, P2, P3], continued={OPEN: NEXT}
+    )
+    assert chosen[:2] == [(OPEN, "brief"), (NEXT, "continuation")]
+    assert len(chosen) == pe.MAX_INITIAL  # it counts: the agent takes five passages, no more
+    found = pe.assemble(
+        [], [_found("9001.00", OPEN)], ["x/r1"], positions=[P1], continued={OPEN: NEXT}
+    )
+    assert found == [(OPEN, "followup"), (NEXT, "continuation"), ("x/r1", "initial")]
+    ranked = pe.assemble([], [], ["x/r1", OPEN], positions=[P1], continued={OPEN: NEXT})
+    assert ranked == [("x/r1", "initial"), (OPEN, "initial"), (NEXT, "continuation")]
+    closed = pe.assemble(SEEDED, [], [], positions=[P1, P2, P3], continued={"x/other": NEXT})
+    assert NEXT not in {pid for pid, _ in closed}  # the control
+
+
+def test_an_open_passage_is_not_supplied_without_its_continuation():
+    """One place left: the passage that needs two leaves it to the next one."""
+    chosen = pe.assemble(
+        [], [], ["x/r1", "x/r2", OPEN, "x/r3"], 3, positions=[P1], continued={OPEN: NEXT}
+    )
+    assert chosen == [("x/r1", "initial"), ("x/r2", "initial"), ("x/r3", "initial")]
+
+
+def test_the_date_of_the_change_keeps_its_place_against_follow_ups_and_ranking():
+    follow_ups = [_found("9004.00", "x/d1", "x/d2", "x/d3")]
+    chosen = pe.assemble(
+        SEEDED, follow_ups, ["x/r1"], positions=[P1, P2, P4], validity=[DATE, None, DATE]
+    )
+    origins = dict(chosen)
+    assert origins[DATE] == "validity" and len(chosen) == pe.MAX_INITIAL
+    assert {"x/a1", "x/b1", "x/d1"} <= set(origins)  # every position keeps its best passage
+
+
+def test_a_date_that_the_brief_or_a_page_break_already_brings_takes_one_place():
+    chosen = pe.assemble(
+        [OPEN, "x/b1"], [], [], positions=[P1, P2], validity=[NEXT, "x/b1"], continued={OPEN: NEXT}
+    )
+    assert chosen == [(OPEN, "brief"), (NEXT, "validity"), ("x/b1", "brief")]
+
+
+DATE_2, DATE_3 = "x/date2", "x/date3"
+
+
+def test_every_date_has_a_place_where_a_shorter_choice_of_passages_leaves_it_one():
+    """9001.00's best passage needs two places; its second one needs one, and then all fit."""
+    seeded = [OPEN, "x/b1", "x/c1", "x/a2"]
+    chosen = pe.assemble(
+        seeded, [], [], positions=[P1, P2, P3], validity=[DATE, DATE_3], continued={OPEN: NEXT}
+    )
+    assert {pid for pid, _ in chosen} == {"x/a2", "x/b1", "x/c1", DATE, DATE_3}
+    alone = pe.assemble(seeded, [], [], positions=[P1], validity=[DATE], continued={OPEN: NEXT})
+    assert [pid for pid, _ in alone][:2] == [OPEN, NEXT]  # the control: the best one where it fits
+
+
+def test_where_six_places_are_needed_every_position_keeps_a_passage_and_the_last_date_is_left_out():
+    chosen = pe.assemble(
+        SEEDED, [], ["x/r1"], positions=[P1, P2, P3], validity=[DATE, DATE_2, DATE_3]
+    )
+    assert {pid for pid, _ in chosen} == {"x/a1", "x/b1", "x/c1", DATE, DATE_2}
+
+
+def test_a_date_after_a_page_break_brings_the_beginning_of_its_text():
+    """The date of 1368.00 stands on page 7, the sentence it goes on from on page 6."""
+    chosen = pe.assemble(
+        ["x/b1", "x/c1", "x/b2"],
+        [],
+        ["x/r1"],
+        positions=[P2, P3],
+        validity=[DATE, NEXT],
+        continued={OPEN: NEXT},
+    )
+    ids = [pid for pid, _ in chosen]
+    assert set(ids) == {"x/b1", "x/c1", DATE, OPEN, NEXT}
+    assert ids.index(NEXT) == ids.index(OPEN) + 1
+
+
+def test_a_passage_that_links_two_selected_positions_comes_before_the_rest_of_the_seed():
+    """The facts quote the link from a supplied passage, so it must not leave the start."""
+    records = {pid: {"text": "Der Tarif sinkt."} for pid in SEEDED}
+    records["x/b2"] = {"text": "Weil der Tarif von 9001.00 sinkt, steigt jener von 9002.00."}
+    linking = pe.linking([P1, P2], SEEDED, records)
+    assert linking == ["x/b2"]
+    assert pe.linking([P1], SEEDED, records) == []
+    chosen = pe.assemble(
+        SEEDED, [], [], positions=[P1, P2], validity=[DATE, DATE_2], linking=linking
+    )
+    assert {pid for pid, _ in chosen} == {"x/a1", "x/b1", "x/b2", DATE, DATE_2}

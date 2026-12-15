@@ -1,12 +1,17 @@
-"""The number guard of an answer (issue #182): a statement is shown only when every number in it
-has a place it comes from.
+"""The number guard of an answer (issues #182 and #186): a statement is shown only when every number
+in it, dates and position numbers included, is printed where the user is sent to read it.
 
 The judges are told that exact figures are checked by other means, and the checks of
 ``product_evidence`` read only tax-point steps, values and dates of the selected positions. So a
 changed amount in CHF, a percentage or a count had no reader. ``missing`` names the numbers of a
-statement that occur neither in its cited passages (their text and the table header the model saw
-with it, their edition and their ID) nor in a fact the brief verified officially for a position the
-statement names.
+statement that have no evidence. Evidence is the text of a passage the statement cites, and, only
+for a statement the code itself confirmed (``brief_confirmation``), the official line it confirmed.
+
+The header of a passage is none: edition, document title, page, section and table header say where
+the text stands, not what it says. The judges read them with the text and took the title's date for
+the passage's own ("per 1. Juli 2026 ... in der Passage direkt genannt", six live runs of 15 December
+2026). A number the judges' word alone would release must therefore stand in the cited text, even
+when the official line has it too.
 
 The guard never confirms anything. It finds a number that is not there; it does not see two numbers
 of the same passage swapped, which only the judges can.
@@ -22,7 +27,7 @@ from decimal import Decimal
 import brief_confirmation
 import product_evidence as pe
 
-VERSION = "number-guard/3"
+VERSION = "number-guard/4"
 
 _MONTH = "|".join(pe.MONTHS)
 # a day with or without its year, a numeric date, an ISO date, a month with its year
@@ -101,11 +106,11 @@ def numbers(text: str) -> Numbers:
 
 
 def _known(cited: Sequence[Mapping], positions: Sequence[Mapping]) -> Numbers:
-    """What a statement's numbers may be: those of its cited passages and of the verified facts of
-    the positions it names."""
+    """What a statement's numbers may be: those of the texts it cites and of the verified facts of
+    the ``positions`` the code confirmed it for."""
     known = Numbers()
     for passage in cited:
-        read = numbers(f"{passage.get('context') or ''}\n{passage['text']}\n{passage['edition']}")
+        read = numbers(passage["text"])
         known.dates.update(read.dates)
         known.codes.update(read.codes)
         known.values.update(read.values)
@@ -147,11 +152,11 @@ def missing(
     confirmed: Collection[str] = (),
     names: Sequence[str] = (),
 ) -> tuple[str, ...]:
-    """The numbers of ``text`` with no place they come from, as written and in their order.
-    ``cited`` are the records of its cited passages, ``positions`` the brief's selected ones. A
-    position counts when the statement names it or the code confirmed the statement for it
-    (``confirmed``: a long designation, or a claim about every selected position). ``names`` are
-    the designations the code matched in it ("Vitamin B12"): their own numbers are the brief's."""
+    """The numbers of ``text`` without evidence, as written and in their order. ``cited`` are the
+    records of its cited passages, ``positions`` the brief's selected ones; of these only those the
+    code confirmed the statement for count (``confirmed``, empty for a statement left to the
+    judges). ``names`` are the designations the code matched in it ("Vitamin B12"): their own
+    numbers are the brief's."""
     for name in names:
         text = text.replace(name, " " * len(name), 1)
     for passage in cited:  # the ID of a cited passage names that passage, nothing else
@@ -161,8 +166,7 @@ def missing(
         [
             p
             for p in positions
-            if (pe.names(text, p) or p["bag_code"] in confirmed)
-            and brief_confirmation.officially_confirmed(p)
+            if p["bag_code"] in confirmed and brief_confirmation.officially_confirmed(p)
         ],
     )
     years = {Decimal(day[0]).normalize() for day in known.dates if day[0]}

@@ -1,0 +1,1268 @@
+{
+ "_provenance": "LIVE. One run per route on the same question after the header rule of the number guard (number-guard/4), revision d741b35. From the local run records (the protocol, never sent to a user).",
+ "runs": {
+  "ca-20261215T205112Z-b6a6df9b": {
+   "route": "local 1",
+   "created_at": "2026-12-15T20:51:12+00:00",
+   "provider": {
+    "route": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": null,
+    "max_output": 2048,
+    "temperature": 0,
+    "seed": 0
+   },
+   "cost_usd": 0.0,
+   "elapsed_ms": 46116,
+   "status": "partial",
+   "answer": {
+    "status": "partial",
+    "claims": [
+     {
+      "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Die Änderung der Auftragstaxe für Position 4700.00 erfolgt im Rahmen einer allgemeinen Reduktion der Auftragstaxe um 5 TP, wie in der Passage mit der ID 2026-07-01/p6/s2.5/4 beschrieben. Diese Reduktion ist Teil einer Empfehlung des Runden Tisches zur Kostendämpfung im Gesundheitswesen.",
+      "citations": [
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Die Änderung der Auftragstaxe für Position 4700.00 ist eng mit der Position 1368.00 verknüpft, da die Auftragstaxe um 5 TP reduziert wird, um die Gesamtvorgutung für das Neugeborenen-Screening Schweiz beizubehalten. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 erklärt.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Die Änderung tritt per 1. Juli 2026 in Kraft und ist Teil der Änderungen des Anhangs 3 KLV vom 9. Juni 2026, wie in der Passage mit der ID 2026-07-01/p6/s2.5/4 und 2026-07-01/p6/s2.5/5 angegeben.",
+      "citations": [
+       "2026-07-01/p6/s2.5/4",
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Die Änderung ist Teil eines umfassenden Tarifmodells, das auch die Position 1368.00 betrifft, wobei der Tarif für diese Position von 59.4 TP auf 64.4 TP erhöht wird, um die Reduktion der Auftragstaxe zu kompensieren. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 genannt.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     }
+    ],
+    "missing_evidence": [
+     "Keine Passage bezieht sich explizit auf die Position 4700.00 im Zusammenhang mit der Änderung der Auftragstaxe, außer indirekt durch Verweis auf die Position 1368.00 und die Reduktion der Auftragstaxe. Es fehlt eine direkte Begründung für die Änderung der Position 4700.00.",
+     "Es fehlt eine explizite Aussage über den dokumentierten Zusammenhang zwischen der Position 4700.00 und den anderen Positionen oder Anträgen, die in der Passage erwähnt werden.",
+     "Es fehlt eine Aussage über die Gültigkeit der Änderung für die Position 4700.00 nach dem 1. Juli 2026, obwohl die Änderung in der Passage mit der ID 2026-07-01/p6/s2.5/5 als wirksam beschrieben wird.",
+     "Es fehlt eine klare Aussage über offene Prüfpunkte oder kritische Fragen, die im Zusammenhang mit der Änderung der Position 4700.00 bestehen."
+    ]
+   },
+   "attempts": [],
+   "source_check": {
+    "status": "ran",
+    "policy": "strict",
+    "judges": [
+     {
+      "name": "luna",
+      "model": "openai/gpt-6-luna",
+      "threshold": 0.9,
+      "latency_s": 2.334,
+      "cost_usd": 0.000976,
+      "calls": 6,
+      "failed": 0,
+      "error": null
+     },
+     {
+      "name": "astra",
+      "model": "openai/gpt-6.3-astra",
+      "threshold": 0.9,
+      "latency_s": 7.456,
+      "cost_usd": 0.04136,
+      "calls": 1,
+      "failed": 0,
+      "error": null
+     }
+    ],
+    "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+    "passage_format": "generation._passage/1",
+    "latency_s": 7.456,
+    "cost_usd": 0.042336,
+    "skipped": 0,
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.95,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 0.95,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "says_nothing",
+        "probability": 0.17,
+        "passages": [
+         "2026-07-01/p6/s2.5/4"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "says_nothing",
+        "probability": 0.01,
+        "passages": [
+         "2026-07-01/p6/s2.5/4"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "outcome": "withheld",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.95,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "contradicts",
+        "probability": 0.98,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "says_nothing",
+        "probability": 0.43,
+        "passages": [
+         "2026-07-01/p6/s2.5/4",
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 0.96,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.95,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "says_nothing",
+        "probability": 0.03,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "outcome": "withheld",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.9,
+        "passages": [
+         "2026-07-01/p6/s2.5/4"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "contradicts",
+        "probability": 0.96,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "outcome": "withheld",
+      "verdicts": {
+       "luna": {
+        "relation": "says_nothing",
+        "probability": 0.48,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "contradicts",
+        "probability": 0.99,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 1.0,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "says_nothing",
+        "probability": 0.85,
+        "passages": [
+         "2026-07-01/p7/s2.5/1"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 3,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.96,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "says_nothing",
+        "probability": 0.86,
+        "passages": [
+         "2026-07-01/p5/s2.4/3"
+        ],
+        "reason": null
+       }
+      }
+     }
+    ],
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/4"
+    }
+   },
+   "withheld": [
+    {
+     "where": "claims",
+     "index": 2,
+     "text": "Die Änderung der Auftragstaxe für Position 4700.00 ist eng mit der Position 1368.00 verknüpft, da die Auftragstaxe um 5 TP reduziert wird, um die Gesamtvorgutung für das Neugeborenen-Screening Schweiz beizubehalten. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 erklärt.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "source_contradicts",
+     "reason": "Quellenprüfung: Passage 2026-07-01/p6/s2.5/5 widerspricht der Aussage (astra 0.98).",
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "passage_ids": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "probability": 0.98,
+     "judge": "astra"
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "text": "Keine Passage bezieht sich explizit auf die Position 4700.00 im Zusammenhang mit der Änderung der Auftragstaxe, außer indirekt durch Verweis auf die Position 1368.00 und die Reduktion der Auftragstaxe. Es fehlt eine direkte Begründung für die Änderung der Position 4700.00.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "gap_stated_by_source",
+     "reason": "Quellenprüfung: Passage 2026-07-01/p6/s2.5/5 nennt, was die Aussage als fehlend bezeichnet (astra 0.96).",
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "passage_ids": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "probability": 0.96,
+     "judge": "astra"
+    },
+    {
+     "where": "missing_evidence",
+     "index": 1,
+     "text": "Es fehlt eine explizite Aussage über den dokumentierten Zusammenhang zwischen der Position 4700.00 und den anderen Positionen oder Anträgen, die in der Passage erwähnt werden.",
+     "positions": [
+      "4700.00"
+     ],
+     "kind": "gap_stated_by_source",
+     "reason": "Quellenprüfung: Passage 2026-07-01/p6/s2.5/5 nennt, was die Aussage als fehlend bezeichnet (astra 0.99).",
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "passage_ids": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "probability": 0.99,
+     "judge": "astra"
+    }
+   ],
+   "gate": {
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/4"
+    },
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "name": "Aussage 1",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "number_not_in_citation",
+      "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026",
+      "numbers": [
+       "1. Juli 2026"
+      ],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "2026-07-01/p6/s2.5/5",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "name": "Aussage 2",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "says_nothing",
+      "reason": "Keine zitierte Passage trägt die Aussage",
+      "numbers": [
+       "4700.00"
+      ],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "2026-07-01/p6/s2.5/4",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "name": "Aussage 3",
+      "mark": "withheld",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "source_contradicts",
+      "reason": "Eine Passage widerspricht der Aussage",
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "name": "Aussage 4",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "judges_disagree",
+      "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+      "numbers": [
+       "1. Juli 2026",
+       "3",
+       "9. Juni 2026"
+      ],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "3",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "name": "Aussage 5",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "judges_disagree",
+      "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "name": "Fehlende Evidenz 1",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "name": "Fehlende Evidenz 2",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "name": "Fehlende Evidenz 3",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 3,
+      "name": "Fehlende Evidenz 4",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     }
+    ]
+   },
+   "passages": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "how": "brief"
+    },
+    {
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "how": "brief"
+    },
+    {
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "how": "brief"
+    },
+    {
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "how": "continuation"
+    },
+    {
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "how": "validity"
+    }
+   ]
+  },
+  "ca-20261215T205212Z-bbbc924d": {
+   "route": "claude 1",
+   "created_at": "2026-12-15T20:52:12+00:00",
+   "provider": {
+    "route": "claude",
+    "model": "claude-opus-5-5",
+    "base": "https://api.anthropic.com"
+   },
+   "cost_usd": 0.104276,
+   "elapsed_ms": 39584,
+   "status": "answered",
+   "answer": {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Laut Brief sinken die Taxpunkte der Position 4700.00 (Auftragstaxe) von 21.6 auf 16.6. Auch der Kommentar der Ausgabe vom 1. Juli 2026 nennt diese Senkung um 5 TP von 21.6 TP auf 16.6 TP.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Auslöser war der Runde Tisch zur Kostendämpfung. Dort haben sich die Mitglieder und der Verband der medizinischen Laboratorien der Schweiz (FAMH) geeinigt, dass Laboratorien ab dem 1. Juli 2026 keine «fees for service» mehr an Ärztinnen und Ärzte zahlen. So sollen mögliche Fehlanreize wegfallen.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1"
+      ]
+     },
+     {
+      "text": "Der Runde Tisch empfahl, die Auftragstaxe per 1. Juli 2026 zu überprüfen und etwa um CHF 10.- zu senken. Damit sollte der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Die erwartete Einsparung lag bei jährlich rund CHF 85 Millionen.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1",
+       "2026-07-01/p6/s2.5/3"
+      ]
+     },
+     {
+      "text": "Das EDI hat die EAMGK-AL angehört und den Vorschlag übernommen, aber verursachergerechter umgesetzt. Die Auftragstaxe wird nur um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einspart. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+      "citations": [
+       "2026-07-01/p4/s2.4/2",
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Begründung für die Kürzung der Auftragstaxe: Bei etwa der Hälfte der abgerechneten Auftragstaxen wurde vorsichtig geschätzt eine «fee for service» von rund CHF 8 bis 10.- gezahlt. Mit Blick auf das Gebot der Wirtschaftlichkeit und Billigkeit hält der Kommentar eine Kürzung um CHF 5.- für sachgerecht.",
+      "citations": [
+       "2026-07-01/p5/s2.4/2"
+      ]
+     },
+     {
+      "text": "Folgeänderung: Weil die Auftragstaxe gekürzt wird, sinkt auch die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag.",
+      "citations": [
+       "2026-07-01/p4/s2.4/3"
+      ]
+     },
+     {
+      "text": "Ausgleich bei Position 1368.00 (Neugeborenen-Screening): Damit die gesamte Vergütung für das Neugeborenen-Screening Schweiz gleich bleibt, steigt der Tarif von 1368.00 von 59.4 TP auf 64.4 TP. Grund ist die Senkung der Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Begründung für diesen Ausgleich: Die Argumente für die Kürzung der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter zahlt das Labor vermutlich keine «fees for service». Auch das Argument der Zentralisierung greift nicht, weil es seit vielen Jahren das einzige Labor in der Schweiz mit dieser Analyse ist.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5",
+       "2026-07-01/p7/s2.5/1"
+      ]
+     },
+     {
+      "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich hatte eine Tariferhöhung beantragt. Nach dessen Angaben wäre bei einer Kürzung der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt und das Screening müsste eingestellt werden. Der Kommentar hält einen höheren Aufwand bei der Auftragstaxe für plausibel, aber nicht quantifizierbar. Gründe sind fehlende Vornamen, Rückfragen, viele Papierrechnungen und sinkende Geburtenzahlen.",
+      "citations": [
+       "2026-07-01/p6/s2.5/3",
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Gültigkeit: Die Änderungen nach Abschnitt 2.4 treten per 1. Juli 2026 in Kraft, ebenso die Änderung von 1368.00. Der Kommentar bezeichnet sie als Massnahmen, die gegenüber transAL-2 vorgezogen werden. Das Projekt transAL-2 mit der Neutarifierung aller Positionen (ausser den Schnellen Analysen) läuft planmässig weiter.",
+      "citations": [
+       "2026-07-01/p5/s2.4/3",
+       "2026-07-01/p7/s2.5/1"
+      ]
+     },
+     {
+      "text": "Prüfpunkte laut Kommentar: Der Tarif von 1368.00 bleibt bis 30. Juni 2028 in Evaluation und wird im Rahmen von transAL-2 mit dem neuen Tarifmodell neu berechnet. Die Kosteneinsparungen der beschlossenen Änderungen sollen künftig überwacht werden.",
+      "citations": [
+       "2026-07-01/p7/s2.5/1",
+       "2026-07-01/p5/s2.4/3"
+      ]
+     }
+    ],
+    "missing_evidence": [
+     "Die Passagen sprechen teils von einer Kürzung um CHF 5.- (Abschnitt 2.4) und teils von 5 TP (Abschnitt 2.5). Wie beides über den Taxpunktwert zusammenhängt, steht nicht in den Passagen.",
+     "Ob die neue Auftragstaxe 4700.00 befristet ist oder in Evaluation steht, belegen die Passagen nicht. Eine Evaluation bis 30. Juni 2028 ist nur für 1368.00 genannt.",
+     "Den Wortlaut der Position 4700.00 im Änderungsdokument (S. 25) enthalten die Passagen nicht. Ob sich ausser dem Tarif weitere Bedingungen oder Limitationen ändern, ist daraus nicht ersichtlich."
+    ]
+   },
+   "attempts": [
+    {
+     "effort": "high",
+     "case": "ca-20261215T205212Z-bbbc924d",
+     "outcome": "answer",
+     "detail": null,
+     "cost_usd": 0.104276
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "policy": "strict",
+    "judges": [
+     {
+      "name": "luna",
+      "model": "openai/gpt-6-luna",
+      "threshold": 0.9,
+      "latency_s": 0.962,
+      "cost_usd": 0.001944,
+      "calls": 16,
+      "failed": 0,
+      "error": null
+     },
+     {
+      "name": "astra",
+      "model": "openai/gpt-6.3-astra",
+      "threshold": 0.9,
+      "latency_s": 8.839,
+      "cost_usd": 0.067352,
+      "calls": 1,
+      "failed": 0,
+      "error": null
+     }
+    ],
+    "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+    "passage_format": "generation._passage/1",
+    "latency_s": 8.839,
+    "cost_usd": 0.069296,
+    "skipped": 0,
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "says_nothing",
+        "probability": 0.67,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 0.99,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 1.0,
+        "passages": [
+         "2026-07-01/p4/s2.4/1"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p4/s2.4/1"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.97,
+        "passages": [
+         "2026-07-01/p4/s2.4/1",
+         "2026-07-01/p6/s2.5/3"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p4/s2.4/1"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.95,
+        "passages": [
+         "2026-07-01/p4/s2.4/2",
+         "2026-07-01/p6/s2.5/4"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p4/s2.4/2"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.99,
+        "passages": [
+         "2026-07-01/p5/s2.4/2"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p5/s2.4/2"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 5,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.99,
+        "passages": [
+         "2026-07-01/p4/s2.4/3"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p4/s2.4/3"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 6,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.99,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 7,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 1.0,
+        "passages": [
+         "2026-07-01/p6/s2.5/5",
+         "2026-07-01/p7/s2.5/1"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p7/s2.5/1"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 8,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "says_nothing",
+        "probability": 0.84,
+        "passages": [
+         "2026-07-01/p6/s2.5/3",
+         "2026-07-01/p6/s2.5/4"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 0.94,
+        "passages": [
+         "2026-07-01/p6/s2.5/3"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 9,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.93,
+        "passages": [
+         "2026-07-01/p5/s2.4/3",
+         "2026-07-01/p7/s2.5/1"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 0.97,
+        "passages": [
+         "2026-07-01/p5/s2.4/3"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "claims",
+      "index": 10,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.95,
+        "passages": [
+         "2026-07-01/p7/s2.5/1",
+         "2026-07-01/p5/s2.4/3"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p7/s2.5/1"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "says_nothing",
+        "probability": 0.75,
+        "passages": [
+         "2026-07-01/p6/s2.5/4"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 0.99,
+        "passages": [
+         "2026-07-01/p6/s2.5/4"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "outcome": "confirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "supports",
+        "probability": 0.94,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 1,
+        "passages": [
+         "2026-07-01/p7/s2.5/1"
+        ],
+        "reason": null
+       }
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "outcome": "unconfirmed",
+      "verdicts": {
+       "luna": {
+        "relation": "says_nothing",
+        "probability": 0.73,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       },
+       "astra": {
+        "relation": "supports",
+        "probability": 0.99,
+        "passages": [
+         "2026-07-01/p6/s2.5/5"
+        ],
+        "reason": null
+       }
+      }
+     }
+    ],
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/4"
+    }
+   },
+   "withheld": [],
+   "gate": {
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/4"
+    },
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "name": "Aussage 1",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "judges_disagree",
+      "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+      "numbers": [
+       "1. Juli 2026"
+      ],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1.",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "name": "Aussage 2",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Auslöser",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "name": "Aussage 3",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "10.-",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "name": "Aussage 4",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "5.-",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "name": "Aussage 5",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "8",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 5,
+      "name": "Aussage 6",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "4707.10",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 6,
+      "name": "Aussage 7",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 7,
+      "name": "Aussage 8",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Begründung",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 8,
+      "name": "Aussage 9",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "judges_disagree",
+      "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Neugeborenen-Screening",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 9,
+      "name": "Aussage 10",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "number_not_in_citation",
+      "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 2.4",
+      "numbers": [
+       "2.4"
+      ],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "2.4",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 10,
+      "name": "Aussage 11",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "name": "Fehlende Evidenz 1",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "name": "Fehlende Evidenz 2",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "name": "Fehlende Evidenz 3",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     }
+    ]
+   },
+   "passages": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "how": "brief"
+    },
+    {
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "how": "brief"
+    },
+    {
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "how": "brief"
+    },
+    {
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "how": "continuation"
+    },
+    {
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "how": "validity"
+    },
+    {
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "how": "search"
+    },
+    {
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "how": "search"
+    },
+    {
+     "passage_id": "2026-07-01/p4/s2.4/3",
+     "how": "search"
+    },
+    {
+     "passage_id": "2026-07-01/p4/s2.4/2",
+     "how": "search"
+    },
+    {
+     "passage_id": "2026-07-01/p5/s2.4/1",
+     "how": "search"
+    }
+   ]
+  }
+ }
+}

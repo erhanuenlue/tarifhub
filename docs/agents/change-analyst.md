@@ -80,6 +80,22 @@ HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-ven
   reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
   index, briefs) took 35 s; the first import after a start waits about 30 s more while the API loads e5.
 
+### After an update from before 15 December 2026
+
+The commentary passages are cut anew (each footnote apart), into a new part of the store file. Import the edition once more:
+
+1. Stop the API, update the code and start it again (steps 3 and 4) with the same `TARIFHUB_DB_URL` and
+   `TARIFHUB_ANALYST_STORE_URL` as before.
+2. On the page, choose "Erneut importieren" for July 2026, or with the API running:
+
+```bash
+curl -sS -X POST -H 'content-type: application/json' -d '{"edition": "2026-07-01"}' http://127.0.0.1:8090/api/v1/imports
+curl -sS http://127.0.0.1:8090/api/v1/imports/latest
+```
+
+The import indexes January as well. It took 21 s and read no section again: the stored readings stay valid. Until then an answer
+to the old comparison is refused with "Vergleich veraltet". The old comparison and the old index stay in the file, unused.
+
 ### Route A: a local model through Ollama (the default: no key, no cost)
 
 The API uses it while `TARIFHUB_ANALYST_PROVIDER` is unset or `local`. It reaches Ollama at `TARIFHUB_ANALYST_OLLAMA`
@@ -112,8 +128,10 @@ model and the network.
 A statement of the model is shown only when it is confirmed (`answer_gate.py`, #182): every judge of the source check
 below finds it in its cited passages, or the code confirms it (`brief_confirmation.py`, mark "bestätigt (Code,
 Änderungsdokument S. N)"): every sentence has one of a few fixed forms, and every position, step and date in it is that
-of the brief, whose step the official amendment confirms. A sentence of any other form is left to the judges. In both cases
-every number in it must stand in its cited passages or in the officially confirmed brief (`number_guard.py`). The rest is
+of the brief, whose step the official amendment confirms. A sentence of any other form is left to the judges, and then every
+number, date and position number in it must be printed in the text of a passage it cites (`number_guard.py`, #186). The
+header the judges read with a passage (edition, document title, page, section, table header) is no evidence, and the
+official line counts only for a statement the code confirmed. The rest is
 "Nicht übernommen": the API and the console give its number, a mark and a plain reason, never its wording. Entries the
 model lists as missing evidence are only counted. The raw answer, every verdict with its judge and probability, and the
 gate's decision per statement stay in the run record (`TARIFHUB_ANALYST_RUNS/<run_id>.json`).
@@ -143,7 +161,8 @@ nothing. The judges, their thresholds and the default set are in
   whose judges has its key leaves the check off).
 - Keys: `OPENAI_API_KEY` (luna through OpenAI Decisions, astra through Chat Completions) and `TYPESAFE_API_KEY` (jev),
   only from your local, git-ignored env file through `uv run --env-file <file>`. They are never committed.
-- What leaves the machine: each judged statement and the verbatim text of its passages (BAG commentary, public), sent
+- What leaves the machine: each judged statement and its passages as the answering model read them (edition, document title,
+  page, section, table header and the verbatim text of the BAG commentary, all public), sent
   to `api.openai.com` and `api.typesafe.ai`. The question, the brief and the records are not sent. With the local
   route and no judge key, nothing leaves the machine: set `TARIFHUB_ANALYST_VERIFIER=off` to make that explicit.
 - Cost and time: measured on the development set, per answer about USD 0.02 to 0.05 for astra, under USD 0.001 for luna

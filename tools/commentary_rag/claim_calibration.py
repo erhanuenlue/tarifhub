@@ -30,6 +30,10 @@ The rule, fixed before the first paid call (14 December 2026):
 * ``report --gate`` (issue #182, offline) reads the recorded verdicts of the default set back through
   the release gate of the API (``gate_replay``): what a user would be shown of the same statements,
   with the code confirmation and the number guard. It needs no local run record and no readings.
+* Since 15 December (issue #186) the judges read each passage in the envelope of the answering
+  model (``claim_verifier.PASSAGE_FORMAT``). ``--format`` names what a collection sends and which
+  readings a report reads: ``envelope`` (the recorded text in it) or ``text`` (the bare text of the
+  readings of 14 December). Thresholds, judges, policy, labels and wording stay.
 * The lenient policy (at least one judge supports and none contradicts) is reported beside the
   strict one; the choice between them stays Erhan's.
 """
@@ -54,6 +58,7 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import claim_verifier as cv
+import generation
 
 GRID = (0.5, 0.6, 0.7, 0.8, 0.9)
 LABELS = {"T": "true", "D": "false_in_a_detail", "F": "false"}
@@ -93,13 +98,23 @@ class DevRun:
     question: str
     answer: Mapping
     supplied: tuple[str, ...]
-    texts: Mapping[str, str]  # passage ID to verbatim text, from the local run record
+    texts: Mapping[str, str]  # what a judge gets per passage ID, from the local run record
     statements: tuple[Statement, ...]
 
 
-def load(results: Path, runs_root: Path) -> list[DevRun]:
+def load(
+    results: Path, runs_root: Path, fields: Mapping[str, Mapping] | None = None
+) -> list[DevRun]:
     """The runs of ``results`` that have statements, joined with their local run records by run
-    ID; the statements are the answer's claims and then its missing-evidence entries, in order."""
+    ID; the statements are the answer's claims and then its missing-evidence entries, in order.
+    ``fields`` puts each recorded text in the judges' envelope: per passage ID the document title,
+    page label and table header, which a run record does not keep (passage_replay.inputs)."""
+
+    def sent(passage: Mapping) -> str:
+        if fields is None:
+            return passage["text"]
+        return generation._passage({**fields[passage["passage_id"]], **passage})
+
     published = json.loads(Path(results).read_text(encoding="utf-8"))["runs"]
     records = {p.stem: p for p in Path(runs_root).glob("*/runs/*.json")}
     out = []
@@ -125,7 +140,7 @@ def load(results: Path, runs_root: Path) -> list[DevRun]:
                 run["question"],
                 answer,
                 tuple(record["record"].get("supplied") or ()),
-                {p["passage_id"]: p["text"] for p in record["passages"]},
+                {p["passage_id"]: sent(p) for p in record["passages"]},
                 statements,
             )
         )
@@ -480,6 +495,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--runs", type=Path, help="the local run records' root")
     parser.add_argument("--raw", type=Path, help="local readings folder")
     parser.add_argument("--judges", default="luna,jev,astra")
+    parser.add_argument("--format", choices=("envelope", "text"), default="envelope")
     parser.add_argument("--only", help="comma list of run IDs (collect)")
     parser.add_argument("--ledger", type=Path, help="local ledger (collect)")
     parser.add_argument("--cap", action="append", default=[], help="host=USD (collect)")
@@ -491,9 +507,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         return gate_replay.main(["report", *(["--write", str(args.write)] if args.write else [])])
     if not (args.results and args.runs and args.raw):
         parser.error("--results, --runs and --raw are needed (or report --gate)")
-    runs = load(args.results, args.runs)
+    fields, kind = None, cv.wording_sha256()[:12]
+    if args.format == "envelope":
+        import passage_replay  # noqa: PLC0415 - it reads the release gate, which reads this module
+
+        fields = passage_replay.inputs()["before"]
+        kind += "-" + cv.PASSAGE_FORMAT.replace("/", "-")
+    runs = load(args.results, args.runs, fields)
     names = [n.strip() for n in args.judges.split(",")]
-    folder = args.raw / cv.wording_sha256()[:12]
+    folder = args.raw / kind
     if args.command == "collect":
         import os  # noqa: PLC0415 - only the paid command reads the keys
 
@@ -509,7 +531,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             caps,
             prices,
             args.ledger,
-            raw=args.raw / "http" / cv.wording_sha256()[:12],
+            raw=args.raw / "http" / kind,
         )
         client = httpx.Client(transport=budget)
         judges = [cv.build(entries[n], os.environ.get(entries[n]["key"]), client) for n in names]

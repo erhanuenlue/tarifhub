@@ -583,12 +583,15 @@ export function stepSummary(step: ImportStep): string {
   }
 }
 
-/** How a passage reached the agent: anchored by the brief, found by the service's follow-up
- * search, from the fresh ranking, or found by the agent's own search. */
-export type PassageHow = "brief" | "followup" | "initial" | "search";
+/** How a passage reached the agent: anchored by the brief, the passage that dates the position's
+ * change, the one that reads on after a page break, found by the service's follow-up search, from
+ * the fresh ranking, or found by the agent's own search. */
+export type PassageHow = "brief" | "validity" | "continuation" | "followup" | "initial" | "search";
 
 export const HOW_LABEL: Record<PassageHow, string> = {
   brief: "vom Brief mitgegeben",
+  validity: "Gültigkeit der Änderung",
+  continuation: "Fortsetzung nach dem Seitenumbruch",
   followup: "Nachsuche des Dienstes",
   initial: "Ranking",
   search: "Suche des Modells",
@@ -754,7 +757,7 @@ export function unrelatedCitationsText(check: { unrelated_citations?: string[] }
  * that shows the check stop a violation (tools/commentary_rag/test_answer_gate.py reads this text). */
 export const CODE_CHECKS = [
   "ob sie eine Passage zitiert oder der Code sie am Änderungsdokument bestätigt",
-  "ob jede Zahl in den zitierten Passagen oder im amtlich bestätigten Brief steht",
+  "ob jede Zahl und jedes Datum im Text der zitierten Passagen steht, oder im amtlich bestätigten Brief, wenn der Code die Aussage bestätigt",
   "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht",
   "ob sie eine Änderung verneint, die der Brief belegt",
 ];
@@ -858,7 +861,7 @@ export const MARK_LABEL: Record<Exclude<StatementMark, "confirmed">, string> = {
  * not part of the answer. */
 export const MARK_MEANING: Record<"judges" | "brief" | Exclude<StatementMark, "confirmed">, string> = {
   judges:
-    "Alle Prüfmodelle finden die Aussage in den zitierten Passagen belegt, und jede ihrer Zahlen steht dort oder im amtlich bestätigten Brief.",
+    "Alle Prüfmodelle finden die Aussage in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen.",
   brief:
     "Der Code hat jeden Bestandteil der Aussage mit dem Brief abgeglichen, dessen Werte das amtliche Änderungsdokument auf der genannten Seite bestätigt.",
   withheld:

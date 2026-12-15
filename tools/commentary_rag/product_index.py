@@ -1,9 +1,10 @@
 """The Change Analyst's passage index: the edition import fills it, the agent searches it (ADR-035,
 accepted, on the index of ADR-031, accepted).
 
-The index (passage_index.py) lives in its own schema, ``analyst_index``, apart from the Z1
-measurement schema. It holds the commentary PDFs of the imported editions, cut by the same parser
-as the brief's corpus (corpus.py), so a passage's locator is the brief's passage ID
+The index (passage_index.py) lives in its own schema (``SCHEMA``), apart from the Z1 measurement
+schema. It holds the commentary PDFs of the imported editions, cut by the same parser as the
+brief's corpus (corpus.py) and then made to match the printed page (product_passages.py: each
+footnote its own passage), so a body passage's locator is the brief's passage ID
 (``kommentar/2026-07-01/p6/s2.5/1`` holds passage ``2026-07-01/p6/s2.5/1``). Only the commentary
 has a parser; the amendment, the list PDFs and the handbook are reported as not indexed (the brief
 reads their pages for its checks, ADR-029).
@@ -21,18 +22,28 @@ covers in the database: the query selects the permitted documents' passages only
 from __future__ import annotations
 
 import hashlib
+import re
 import shutil
 import subprocess
 from collections.abc import Iterable
+from dataclasses import replace
 from pathlib import Path
 
 import corpus
 import holdout
 import passage_index as pi
+import product_passages
 import retrieval
 
+from tarifhub_ingest.ingestion import manifest as manifest_io
+
 HERE = Path(__file__).resolve().parent
-SCHEMA = "analyst_index"
+# The first product index (``analyst_index``, until #186) holds passages with the footnotes joined to
+# the body text. An index never mixes two cuts (PassageIndex.ingest refuses one built with other
+# settings), and stored runs still cite the old one, so a new cut gets a new schema and the old
+# one is left as it is: never read, written or dropped by this code.
+SCHEMA = "analyst_index_v2"
+_SMALL_NUMBER = re.compile(r"(?:(?<=[^\W\d_])|\s)\d{1,2}(?![\w.,])")
 TOKEN_BUDGET = (
     256  # run_question.TOKEN_BUDGET: the brief's corpus is cut with the same budget
 )
@@ -47,7 +58,8 @@ _KIND_LABEL = {
 
 def settings(e5) -> pi.IndexSettings:
     """What determines the product index's passages and vectors (its hash goes with each
-    revision): poppler's version, the parser's code, the token budget and the e5 model."""
+    revision): poppler's version, the parser's code and the product cut's, the token budget and
+    the e5 model."""
     pdftotext = shutil.which("pdftotext") or "pdftotext"
     poppler = subprocess.run(
         [pdftotext, "-v"], capture_output=True, text=True, check=False
@@ -56,23 +68,91 @@ def settings(e5) -> pi.IndexSettings:
     model = e5.provenance
     return pi.IndexSettings(
         parser=poppler,
-        chunker=f"corpus._parse, corpus.py sha256 {parser}",
+        chunker=f"corpus._parse, corpus.py sha256 {parser}; product_passages.cut, sha256 "
+        f"{product_passages.source_sha256()}",
         token_budget=TOKEN_BUDGET,
         embedding_model=f"{model['model']}@{model.get('cache_revision')}",
         model_limit=e5.limit,
     )
 
 
-def open_index(url: str, e5) -> pi.PassageIndex:
-    """The product index at ``url`` (``postgresql://`` in the installation, ``sqlite:///`` in
-    tests), with the installation's e5 model."""
-    return pi.PassageIndex.open(
+class ProductIndex(pi.PassageIndex):
+    """The passage index over the product's passages (product_passages.cut), in its own tables."""
+
+    @classmethod
+    def open(cls, url: str, *, schema: str = SCHEMA, **ports) -> ProductIndex:
+        """Connect and create the schema. A SQLite file has no schemas: there the passage index
+        would share its tables with every other index in the file (the store and the first product
+        index live in one file, ``TARIFHUB_ANALYST_STORE_URL``), so the schema's name is their
+        prefix."""
+        db = pi._Db(url, schema)
+        if db.kind == "sqlite":
+            db.prefix = f"{schema}_"
+        try:
+            db.create()
+        except BaseException:
+            db.close()
+            raise
+        return cls(db, **ports)
+
+    def _pieces(self, source: pi.Source, pages: list[str], result):
+        """The parser's passages made the product's, from the same bytes: read once more, they
+        are checked against the source's SHA-256 again."""
+        data, problems = manifest_io._verify(source.root, source.document, keep=True)
+        if problems or data is None:
+            raise pi.PassageIndexError(problems)
+        made = product_passages.cut(result.passages, data, self._count_passage)
+        return super()._pieces(source, pages, replace(result, passages=list(made.passages)))
+
+    def uncut(
+        self, edition: str, document: manifest_io.ManifestDocument, data: bytes
+    ) -> list[corpus.Passage]:
+        """The evaluation parser's passages of a commentary from its checked bytes, with this
+        index's token budget: what the section reading takes (edition_import.py)."""
+        executable = shutil.which(self._pdftotext)
+        if executable is None:
+            raise pi.PassageIndexError([f"{self._pdftotext} not found: install poppler"])
+        pages, problem = corpus._extract_pages(executable, data)
+        if problem:
+            raise pi.PassageIndexError([f"{document.path}: {problem}"])
+        budget = self.settings.token_budget
+        return corpus._parse(
+            edition, document, document.sha256, pages, self._count_passage, budget
+        ).passages
+
+
+def _count(e5):
+    return lambda text: e5.count(text, "passage")
+
+
+def embedder(e5) -> product_passages.WholeTextEmbedder:
+    """The e5 model as both ways to the product's passages embed with it."""
+    return product_passages.WholeTextEmbedder(e5.embedder, _count(e5), e5.limit)
+
+
+def in_memory(built: corpus.Corpus, root: Path, e5) -> corpus.Corpus:
+    """The verified corpus with the product's passages, cut as the index cuts them, for an agent run
+    without a stored comparison. Each commentary's bytes are read again (under ``root``) and
+    checked against the SHA-256 the corpus was built from."""
+    passages: list[corpus.Passage] = []
+    for document in built.documents:
+        data = (root / document.path).read_bytes()
+        if hashlib.sha256(data).hexdigest() != document.sha256:
+            raise corpus.CorpusError([f"{document.path}: the bytes changed since it was read"])
+        own = [p for p in built.passages if p.document_sha256 == document.sha256]
+        passages += product_passages.cut(own, data, _count(e5)).passages
+    return replace(built, passages=tuple(passages))
+
+
+def open_index(url: str, e5) -> ProductIndex:
+    """The product index at ``url`` (``postgresql://`` or ``sqlite:///``), with the installation's
+    e5 model."""
+    return ProductIndex.open(
         url,
-        embedder=e5.embedder,
-        count_passage_tokens=lambda text: e5.count(text, "passage"),
+        embedder=embedder(e5),
+        count_passage_tokens=_count(e5),
         count_query_tokens=lambda text: e5.count(text, "query"),
         settings=settings(e5),
-        schema=SCHEMA,
     )
 
 
@@ -310,17 +390,28 @@ def records(
 def quoted_passages(records: dict[str, dict], quotes: list[dict]) -> list[str]:
     """The passages that hold the reason sentences of a persisted brief (section reading), in the
     order of the quotes: the agent starts from what the reading found, also where the section
-    names no position (the follow-up search looks for the number and would miss it)."""
+    names no position (the follow-up search looks for the number and would miss it). A quote keeps
+    the digit of a footnote's marker, which the passage does not have (``_without_small_numbers``).
+    Where one page says the same sentence in two sections, the quote's own section is meant."""
     found: list[str] = []
     for quote in quotes:
-        wanted = corpus.normalize(quote["text"])[:120]
-        for pid, record in records.items():
-            if (
-                record.get("document_sha256") == quote["document_sha256"]
-                and record["page"] == quote["page"]
-                and wanted in corpus.normalize(record["text"])
-                and pid not in found
-            ):
-                found.append(pid)
+        here = [
+            pid
+            for pid, record in records.items()
+            if record.get("document_sha256") == quote["document_sha256"]
+            and record["page"] == quote["page"]
+        ]
+        here.sort(key=lambda pid: records[pid]["section"] != quote.get("section"))  # stable
+        for form in (corpus.normalize, _without_small_numbers):
+            wanted = form(quote["text"])[:120]
+            holding = [pid for pid in here if wanted in form(records[pid]["text"])]
+            if holding:
+                found += [pid for pid in holding[:1] if pid not in found]
                 break
     return found
+
+
+def _without_small_numbers(text: str) -> str:
+    """The text without one- and two-digit numbers that stand alone or end a word: a quote and its
+    passage compared this way agree whether or not a footnote's marker is printed."""
+    return _SMALL_NUMBER.sub("", corpus.normalize(text))

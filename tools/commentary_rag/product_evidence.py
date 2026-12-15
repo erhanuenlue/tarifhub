@@ -24,7 +24,7 @@ negation; they are a guard against the contradiction seen on D1, not a judgement
 from __future__ import annotations
 
 import re
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 from itertools import combinations
@@ -32,9 +32,10 @@ from itertools import combinations
 import change_evidence as ev
 import evidence_search
 
-MAX_INITIAL = (
-    5  # the agent condition's initial passages (evidence_agent.CONDITIONS["agent"])
-)
+# the agent condition's initial passages (evidence_agent.CONDITIONS["agent"]): run_case refuses more,
+# so a continuation and the date of a change take places among the five
+MAX_INITIAL = 5
+CANDIDATES = 10  # seeded passages the five places are chosen from (assemble)
 MAX_FOLLOW_UPS = 2  # follow-up searches use the loop's own two search rounds
 PER_POSITION = 3  # passages one follow-up may add, best first, each naming its position
 SHORT_DESIGNATION = (
@@ -570,7 +571,15 @@ def follow_up(  # noqa: PLR0913 - the search tool takes its bounds by keyword
     return done
 
 
-def assemble(  # noqa: PLR0913 - the selected positions and their quotes by keyword
+def linking(
+    positions: Sequence[Mapping], seeded: Sequence[str], records: Mapping[str, Mapping]
+) -> list[str]:
+    """The seeded passages that document a link between two of the selected positions."""
+    pairs = list(combinations(positions, 2))
+    return [p for p in seeded if any(_link(records[p]["text"], *pair) for pair in pairs)]
+
+
+def assemble(  # noqa: PLR0913 - the selected positions and their passages by keyword
     seeded: Sequence[str],
     follow_ups: Sequence[FollowUp],
     ranking: Sequence[str],
@@ -578,41 +587,113 @@ def assemble(  # noqa: PLR0913 - the selected positions and their quotes by keyw
     *,
     positions: Sequence[Mapping],
     first: Sequence[Sequence[str]] | None = None,
+    validity: Sequence[str | None] = (),
+    continued: Mapping[str, str] | None = None,
+    linking: Sequence[str] = (),
 ) -> list[tuple[str, str]]:
-    """The initial passages with how each came, ``limit`` in all, filled one position at a time
-    as ``seed`` fills them: in the order selected, each position not yet covered first gets one
-    passage (its best seeded one, else its first follow-up find), then the remaining follow-up
-    finds, then the seed's tail, then the fresh ranking. So follow-up finds never push out a
-    position's only verified passage.
+    """The initial passages with how each came, ``limit`` in all. Their places go, in this order,
+
+    1. to one seeded passage of each position and the passages that date the positions' changes
+       (``validity``, passage_links.validity), chosen together so that as many dates as possible
+       fit (``_own_and_dates``);
+    2. to the first follow-up find of a position without a seeded passage;
+    3. to the passages that link two selected positions (``linking``), the remaining follow-up
+       finds, the seed's tail and the fresh ranking.
+
+    So follow-up finds never push out a position's only verified passage or its date. Where the
+    selection needs more than ``limit`` places, each position keeps a passage of its own and the
+    last positions' dates are left out.
+
+    A passage that ends its page in an open sentence and the one that continues it (``continued``,
+    passage_links.continuations) are supplied together, in reading order, or not at all. Both
+    count; where only one place is left, the next passage takes it.
 
     A seeded passage belongs to a position when ``seed`` took it from that position's ``first``
     passages or the brief's anchors. Listed by origin: the brief's passages in seed order, the
-    follow-ups' finds, then the ranking's."""
+    dates, the follow-ups' finds, then the ranking's."""
+    continued = continued or {}
+    begun = {after: pid for pid, after in continued.items()}
     found: dict[str, list[str]] = {}
     for done in follow_ups:
         found.setdefault(done.position, []).extend(
             pid for pid in done.added if pid not in seeded
         )
     adds = list(dict.fromkeys(pid for finds in found.values() for pid in finds))
-    taken: set[str] = set()
+    dates = list(dict.fromkeys(pid for pid in validity if pid))
+
+    def unit(pid: str) -> list[str]:
+        """The passage with the one it goes on from and the one that continues it."""
+        group = [pid]
+        while (before := begun.get(group[0])) and before not in group:
+            group.insert(0, before)
+        while (after := continued.get(group[-1])) and after not in group:
+            group.append(after)
+        return group
+
+    anchored = []
     for n, position in enumerate(positions):
         own = {*(first[n] if first else ()), *_anchored(position)}
-        queue = [pid for pid in seeded if pid in own] or found.get(
-            position["bag_code"], []
-        )
-        if queue and len(taken) < limit and not taken & set(queue):
-            taken.add(queue[0])
-    for pid in [*adds, *seeded]:
-        if len(taken) < limit:
-            taken.add(pid)
-    chosen = [(pid, "brief") for pid in seeded if pid in taken]
-    chosen += [(pid, "followup") for pid in adds if pid in taken]
-    for pid in ranking:
-        if len(chosen) >= limit:
-            break
-        if pid not in {c for c, _ in chosen}:
-            chosen.append((pid, "initial"))
-    return chosen
+        anchored.append([pid for pid in seeded if pid in own])
+    taken = _own_and_dates(seeded, [q for q in anchored if q], dates, unit, limit)
+
+    def take(pid: str) -> bool:
+        group = {*unit(pid)}
+        if len(taken | group) > limit:
+            return False
+        taken.update(group)
+        return True
+
+    for position, queue in zip(positions, anchored, strict=True):
+        finds = found.get(position["bag_code"], [])
+        if not queue and not taken & set(finds):
+            any(take(pid) for pid in finds)  # the best one that fits
+    ranked = [pid for pid in dict.fromkeys(ranking) if pid not in {*seeded, *dates, *adds}]
+    for pid in [*linking, *adds, *seeded, *ranked]:
+        take(pid)
+    origins = [(seeded, "brief"), (dates, "validity"), (adds, "followup"), (ranked, "initial")]
+    origin = {pid: how for pids, how in reversed(origins) for pid in pids}
+    chosen: dict[str, str] = {}
+    for pid in dict.fromkeys(pid for pids, _ in origins for pid in pids):
+        if pid in taken and pid not in chosen:
+            group = unit(pid)
+            for p in group:  # the beginning of a passage's text comes as the passage does
+                begins = group.index(p) < group.index(pid)
+                chosen[p] = origin.get(p, origin[pid] if begins else "continuation")
+    return list(chosen.items())
+
+
+def _own_and_dates(
+    seeded: Sequence[str],
+    queues: Sequence[Sequence[str]],
+    dates: Sequence[str],
+    unit: Callable[[str], list[str]],
+    limit: int,
+) -> set[str]:
+    """The places of the positions' own passages (one of each queue) and of the dates: as many
+    positions as possible have a passage, then as many dates as possible fit, then each position's
+    passage is its best one. Every choice of seeded passages is tried (``seed`` gives at most ten)."""
+    chosen: tuple[tuple, set[str]] | None = None
+    for size in range(min(len(seeded), limit) + 1):
+        for own in combinations(seeded, size):
+            places = {p for pid in own for p in unit(pid)}
+            if len(places) > limit:
+                continue
+            ranks = [
+                next((n for n, pid in enumerate(queue) if pid in places), None) for queue in queues
+            ]
+            # the dates that take the fewest places first, then in the order selected
+            for pid in sorted(dates, key=lambda d: len({*unit(d)} - places)):
+                if len(places | {*unit(pid)}) <= limit:
+                    places |= {*unit(pid)}
+            key = (
+                sum(rank is None for rank in ranks),
+                -sum(pid in places for pid in dates),
+                [len(seeded) if rank is None else rank for rank in ranks],
+                size,
+            )
+            if chosen is None or key < chosen[0]:
+                chosen = key, places
+    return chosen[1] if chosen else set()
 
 
 def _amendment_page(position: Mapping) -> int | None:
@@ -703,6 +784,18 @@ NOT_A_GAP = (
 )
 
 
+def _link(text: str, p: Mapping, q: Mapping) -> str | None:
+    """The first whole sentence of the text that names both positions."""
+    return next(
+        (
+            s.strip()
+            for s in SENTENCE_END.split(text)
+            if whole_sentence(s) and names(s, p) and names(s, q)
+        ),
+        None,
+    )
+
+
 def _documented_links(
     positions: Sequence[Mapping], passages: Sequence[Mapping]
 ) -> list[str]:
@@ -714,14 +807,7 @@ def _documented_links(
     lines = []
     for p, q in combinations(positions, 2):
         for passage in passages:
-            sentence = next(
-                (
-                    s.strip()
-                    for s in SENTENCE_END.split(passage["text"])
-                    if whole_sentence(s) and names(s, p) and names(s, q)
-                ),
-                None,
-            )
+            sentence = _link(passage["text"], p, q)
             if sentence:
                 lines.append(
                     f"Belegter Zusammenhang: Passage {passage['passage_id']} nennt "

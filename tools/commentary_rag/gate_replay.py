@@ -103,20 +103,23 @@ def recorded(verdicts: Mapping[str, Mapping[str, Mapping]]) -> list[RecordedJudg
     ]
 
 
-def replay(
+def replay(  # noqa: PLR0913 - one recorded run: its answer, what it was given, its judges
     answer: Mapping,
     codes: Sequence[str],
     supplied: Sequence[str],
     judges: Sequence[cv.Judge],
     off_reason: str | None = None,
+    *,
+    records: Mapping[str, Mapping] | None = None,
 ) -> answer_gate.Gated:
-    """One recorded answer through the product's gate."""
+    """One recorded answer through the product's gate, over the passages the runs were given or
+    over ``records`` (passage_replay: the same commentary cut again)."""
     data = inputs()
     chosen = [data["positions"][c] for c in codes]
     return answer_gate.gate(
         answer,
         positions=[p["item"] for p in chosen],
-        records=data["records"],
+        records=data["records"] if records is None else records,
         supplied=supplied,
         excerpts={c: [tuple(x) for x in data["positions"][c]["excerpts"]] for c in codes},
         anchors=[a for p in chosen for a in p["anchors"]],
@@ -160,9 +163,18 @@ def _response(run_id: str, gated: answer_gate.Gated) -> dict:
     ).model_dump(mode="json")
 
 
+def _passages_run() -> dict:
+    """The live run of issue #186 that the console's mock serves: its answer and verdicts through
+    the gate over the product's own passages, in the response the API sent."""
+    import passage_replay  # noqa: PLC0415 - it imports this module
+
+    return passage_replay.console_run()
+
+
 def console_runs() -> dict:
     """The gated answers the console's mock serves (``CONSOLE``): live run 2 with its recorded
-    verdicts, the same run without a judge, and a hand-written answer of which nothing holds."""
+    verdicts, the same run without a judge, a hand-written answer of which nothing holds, and a
+    live run over the product's own passages."""
     frame = inputs()["live_runs"][RUN_2]
     supports = {"relation": "supports", "probability": 1.0}
     keyed = {f"claims:{n}": dict.fromkeys(JUDGES, supports) for n in range(len(REFUSED["claims"]))}
@@ -172,7 +184,8 @@ def console_runs() -> dict:
             "it differs. run_2 and run_2_source_check_off: live run "
             f"{RUN_2} (Claude route) read back through the release gate (answer_gate.gate), with its "
             "recorded verdicts and with no judge. nothing_released: hand-written claims in the same "
-            "frame, both judges made to support them (no model call)."
+            "frame, both judges made to support them (no model call). passages: a live run of "
+            "issue #186 over the passages with each footnote apart (passage_replay.console_run)."
         ),
         "run_2": _response(RUN_2, live(RUN_2)),
         "run_2_source_check_off": _response(RUN_2, live(RUN_2, source_check=False)),
@@ -180,14 +193,18 @@ def console_runs() -> dict:
             "mock-nichts-belegt",
             replay(REFUSED, frame["positions"], frame["supplied"], recorded(keyed)),
         ),
+        "passages": _passages_run(),
     }
 
 
-def calibration() -> Iterator[tuple[dict, answer_gate.Gated]]:
+def calibration(
+    judged: Path = VERDICTS, records: Mapping[str, Mapping] | None = None
+) -> Iterator[tuple[dict, answer_gate.Gated]]:
     """Every labelled run of the comparison with what the gate decides on it. The run's statements
-    carry the label (``verdict``: T, D or F) and whether the code checks of its time showed it."""
+    carry the label (``verdict``: T, D or F) and whether the code checks of its time showed it.
+    ``judged`` holds the verdicts (a report of ``claim_calibration``)."""
     labels = json.loads(LABELS.read_text(encoding="utf-8"))["runs"]
-    verdicts = json.loads(VERDICTS.read_text(encoding="utf-8"))["per_statement"]
+    verdicts = json.loads(judged.read_text(encoding="utf-8"))["per_statement"]
     for run in labels:
         if not run["statements"]:
             continue
@@ -201,7 +218,9 @@ def calibration() -> Iterator[tuple[dict, answer_gate.Gated]]:
             )
         codes = QUESTIONS[run["question"]]
         supplied = inputs()["supplied"][run["run_id"]]
-        yield run, replay(answer, codes, supplied, recorded(keyed))
+        if records is not None:
+            supplied = [pid for pid in supplied if pid in records]
+        yield run, replay(answer, codes, supplied, recorded(keyed), records=records)
 
 
 def half(run_ids: Sequence[str]) -> dict[str, str]:
@@ -298,6 +317,32 @@ def mutations(
 # --- the report and the console's fixture ---------------------------------------------------------
 
 
+def _rows(run: Mapping, gated: answer_gate.Gated) -> list[dict]:
+    """Each labelled statement of a run with what the gate decided on it."""
+    decided = {(r["where"], r["index"]): r for r in gated.protocol["gate"]["statements"]}
+    part = half(list(inputs()["supplied"]))[run["run_id"]]
+    return [
+        {
+            "id": s["id"],
+            "half": part,
+            "question": run["question"],
+            "label": s["verdict"],
+            "shown": s["check"] == "shown",
+            "outcome": _outcome(row),
+            "cause": row["cause"],
+            "numbers": row.get("numbers") or [],
+            "brief_stopped_at": (row.get("brief") or {}).get("word"),
+        }
+        for s in run["statements"]
+        for row in (decided[s["key"]],)
+    ]
+
+
+def calibration_rows(judged: Path, records: Mapping[str, Mapping] | None = None) -> list[dict]:
+    """The labelled statements under the verdicts of ``judged`` and the passages of ``records``."""
+    return [row for run, gated in calibration(judged, records) for row in _rows(run, gated)]
+
+
 def report() -> dict:
     """Everything the evidence page states about the replays."""
     live_runs, released = {}, []
@@ -308,24 +353,9 @@ def report() -> dict:
             "statements": [_line(r) for r in gated.protocol["gate"]["statements"]],
         }
         released += [(run["positions"], c) for c in gated.answer["claims"]]
-    rows, splits = [], half(list(inputs()["supplied"]))
+    rows = []
     for run, gated in calibration():
-        decided = {(r["where"], r["index"]): r for r in gated.protocol["gate"]["statements"]}
-        for s in run["statements"]:
-            row = decided[s["key"]]
-            rows.append(
-                {
-                    "id": s["id"],
-                    "half": splits[run["run_id"]],
-                    "question": run["question"],
-                    "label": s["verdict"],
-                    "shown": s["check"] == "shown",
-                    "outcome": _outcome(row),
-                    "cause": row["cause"],
-                    "numbers": row.get("numbers") or [],
-                    "brief_stopped_at": (row.get("brief") or {}).get("word"),
-                }
-            )
+        rows += _rows(run, gated)
         released += [(QUESTIONS[run["question"]], c) for c in gated.answer["claims"]]
     caught = Counter()
     for codes, c in released:

@@ -24,9 +24,12 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import corpus
 import edition_import
+import holdout
 import product_index
 import run_question
+import section_reader
 from analyst_store import Store
 from test_change_brief import JAN, JUL, StandInE5, build_repo
 
@@ -292,3 +295,51 @@ def test_a_new_derivation_is_built_from_the_cached_readings_without_a_model_call
     finally:
         index.close()
         store.close()
+
+
+# --------------------------------------------------------------------------- #
+# The product's own passages (#186)
+# --------------------------------------------------------------------------- #
+
+
+def test_a_comparison_names_the_index_schema_it_was_built_on(installation, monkeypatch):
+    """Revisions restart at 1 in a new schema, so the number alone does not tell two apart."""
+    env = installation
+    approved = holdout.approve(env["manifest"])
+    days = (date.fromisoformat(JAN), date.fromisoformat(JUL))
+    new = edition_import.comparison_key(approved, *days, 1, "stand-in")
+    monkeypatch.setattr(product_index, "SCHEMA", "analyst_index")
+    assert edition_import.comparison_key(approved, *days, 1, "stand-in") != new
+
+
+def test_the_reading_takes_the_sections_of_the_evaluation_parser(installation, monkeypatch):
+    """The product index holds each footnote apart; the section reading moves the footnotes itself
+    and needs them where the parser left them. Its sections, and with them the keys of the stored
+    readings, are what the first product index gave it."""
+    env = installation
+    seen = []
+    original = section_reader.sections
+
+    def recorded(passages, notes):
+        seen.append((list(passages), list(notes)))
+        return original(passages, notes)
+
+    monkeypatch.setattr(section_reader, "sections", recorded)
+    store = Store(f"sqlite:///{env['tmp'] / 'store.db'}")
+    index = product_index.open_index(f"sqlite:///{env['tmp'] / 'index.db'}", env["e5"])
+    try:
+        report = run_job(env, store, index)
+        summary = store.comparison(report["comparison_key"])["summary"]
+        assert summary["index"]["schema"] == product_index.SCHEMA
+    finally:
+        index.close()
+        store.close()
+    ((passages, _),) = seen
+    built = corpus.build_corpus(
+        env["manifest"],
+        count_passage_tokens=lambda text: env["e5"].count(text, "passage"),
+        token_budget=product_index.TOKEN_BUDGET,
+        model_limit=env["e5"].limit,
+        editions=[JUL],
+    )
+    assert passages == [p for p in built.passages if p.edition == JUL]
