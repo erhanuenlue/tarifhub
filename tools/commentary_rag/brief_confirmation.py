@@ -30,7 +30,7 @@ from dataclasses import dataclass
 
 import product_evidence as pe
 
-VERSION = "brief-confirmation/1"  # recorded with every source check
+VERSION = "brief-confirmation/2"  # recorded with every source check
 
 # The closed list: what a word may do in a confirmed claim. A word belongs here only when a test in
 # test_brief_confirmation shows it cannot carry a false fact: a direction is compared with the
@@ -85,15 +85,19 @@ ABBREVIATED = re.compile(r"Pos\.(?=\s)")
 CUT = re.compile(r"(?:\s*,)?\s*(?:\.\.\.|…)")  # how a claim marks a shortened designation
 MARKS = frozenset(",:()«»„“”\"")
 SENTENCE_MARKS = frozenset(".;")
+JOINTS = frozenset((",", "und", "sowie"))
+ARTICLES = frozenset("der die das dem den des position positionen pos.".split())
 
 
 @dataclass(frozen=True)
 class Confirmation:
-    """The outcome for one claim: the positions it is confirmed for and their amendment anchors,
-    or, when false, the word (or the fact) it stopped at and why."""
+    """The outcome for one claim: the positions it is confirmed for, their amendment anchors and
+    the designations as the claim writes them, or, when false, the word (or the fact) it stopped
+    at and why."""
 
     positions: tuple[str, ...] = ()
     anchors: tuple[Mapping, ...] = ()
+    names: tuple[str, ...] = ()
     word: str | None = None
     why: str | None = None
 
@@ -224,6 +228,37 @@ def _clauses(sentence: list[_Token]) -> list[list[_Token]]:
     return [sentence[a:b] for a, b in zip(cuts, [*cuts[1:], len(sentence)])]
 
 
+def _unrelated(sentence: Sequence[_Token]) -> None:
+    """Refuse a relation the brief does not state: "4700.00 wird in 1368.00 geändert". Two
+    positions stand side by side only as a list ("4700.00 und 1368.00"), a position and its
+    designation only next to each other, and "in", "von" and "zur" only in "in Kraft" and after a
+    noun ("die Änderung von 4700.00") or, for "zur", at the start of a sentence with a step."""
+    solid = [t for t in sentence if not (t.kind == "mark" and t.text != ",")]
+    for before, t, after in zip([None, *solid], solid, [*solid[1:], None]):
+        word = t.text.lower() if t.kind == "word" else ""
+        if word == "in" and not (after and after.text.lower() == "kraft"):
+            raise _Refused(t.text, "a relation the brief does not state")
+        if word == "zur" and before is None and any(t.kind == "step" for t in sentence):
+            continue
+        if word in ("von", "zur") and not (
+            before
+            and before.kind == "word"
+            and before.text[0].isupper()
+            and before.value in (TARIFF, CHANGE, UP, DOWN)
+        ):
+            raise _Refused(t.text, "a relation the brief does not state")
+    places = [n for n, t in enumerate(solid) if t.kind in ("number", "name")]
+    for a, b in zip(places, places[1:]):
+        one, two = ({t.value} if t.kind == "number" else t.value for t in (solid[a], solid[b]))
+        between = solid[a + 1 : b]
+        if any(t.kind == "step" for t in between):
+            continue  # two clauses, each with its own step
+        words = {t.text.lower() for t in between if t.value != TARIFF or t.kind != "word"}
+        allowed = ARTICLES | JOINTS | ({"für"} if one & two else set())
+        if not words <= allowed or not (one & two or words & JOINTS):
+            raise _Refused(solid[b].text, "a relation the brief does not state")
+
+
 def _named(clause: Sequence[_Token]) -> list[str]:
     """The selected positions a clause names, by number or designation. A designation beside a
     number must be that position's own."""
@@ -344,6 +379,7 @@ def _sentence(
     first = next((t for t in sentence if t.kind != "mark"), None)
     if first and (first.value == AUXILIARY or first.text.lower() in VERBS):
         raise _Refused(first.text, "a question or a condition")
+    _unrelated(sentence)
     facts: list[tuple[str, str]] = []
     clauses = _clauses(sentence)
     for clause in clauses:
@@ -412,4 +448,8 @@ def confirm(
         ]
     except _Refused as refused:
         return Confirmation(word=refused.word, why=refused.why)
-    return Confirmation(tuple(dict.fromkeys(code for code, _ in facts)), tuple(found))
+    return Confirmation(
+        tuple(dict.fromkeys(code for code, _ in facts)),
+        tuple(found),
+        tuple(t.text for t in tokens if t.kind == "name"),
+    )

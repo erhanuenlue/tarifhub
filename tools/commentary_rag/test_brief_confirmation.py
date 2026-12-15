@@ -68,6 +68,10 @@ TRUE_FACTS = [  # every one states only what the briefs verify
     "4700.00: 21.6 → 16.6 TP.",
     "Die Änderung der Positionen 4700.00, 1368.00 und 6107.35 tritt per 1. Juli 2026 in Kraft.",
     "Die Taxpunkte der Position 6107.35 bleiben unverändert.",
+    "Die Positionen 4700.00 und 1368.00 werden per 1. Juli 2026 geändert.",
+    "Die Auftragstaxe für die Position 4700.00 wird von 21.6 TP auf 16.6 TP reduziert.",
+    "Zur Position 4700.00 «Auftragstaxe» wurden die Taxpunkte von 21.6 auf 16.6 reduziert.",  # fffeed
+    "Die Reduktion von Position 4700.00 von 21.6 TP auf 16.6 TP tritt per 1. Juli 2026 in Kraft.",
 ]
 
 
@@ -174,6 +178,19 @@ MUTATIONS = [  # acceptance 3 and the mutation test of every word class of the c
     ("a longer number", "Die Auftragstaxe sinkt von 21.6 TP auf 16.65 TP."),
     ("a spelled number", "Die Auftragstaxe sinkt um fünf TP, von 21.6 TP auf 16.6 TP."),
     ("a dash for a step", "Der Tarif der Position 4700.00: 21.6 TP - 16.6 TP."),
+    # a relation between positions, or of a position to itself, is no fact of the brief
+    ("renumbered", "Die Position 4700.00 wird per 1. Juli 2026 in Position 1368.00 geändert."),
+    ("renumbered, short", "Änderung der Position 4700.00 in 1368.00 per 1. Juli 2026."),
+    ("changed by another position", "Die Position 4700.00 wird von der Position 1368.00 geändert."),
+    ("changed at another position", "Die Position 4700.00 wird bei der Position 1368.00 geändert."),
+    ("changed for another position", "Die Position 4700.00 wird für die Position 1368.00 geändert."),
+    ("one position of another", "Die Position 4700.00 der Position 1368.00 wird geändert."),
+    ("one position named as another", "Die Position 4700.00 (Position 1368.00) wird geändert."),
+    ("turned into a name", f"Die Position 4700.00 {STEP} gesenkt, zur Auftragstaxe geändert."),
+    ("turned into tax points", "Die Position 4700.00 wird in Taxpunkte geändert."),
+    ("the tariff turned into the position", "Der Tarif wird zur Position 4700.00 geändert."),
+    ("the tariff turned into it, turned around", "Zur Position 4700.00 wird der Tarif geändert."),
+    ("the tariff changed by the position", "Der Tarif wird von der Position 4700.00 geändert."),
 ]
 
 

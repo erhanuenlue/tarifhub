@@ -131,6 +131,37 @@ def test_the_calibration_s_report_command_states_the_gate_s_figures(tmp_path, ca
     assert json.loads(capsys.readouterr().out)["guard"] == result["guard"]
 
 
+@pytest.mark.parametrize(
+    ("code", "text"),
+    [
+        ("1749.00", "Der Tarif der Position 1749.00 (Vitamin B12) sinkt von 22.5 TP auf 18 TP."),
+        ("3396.00", "Position 3396.00 (Chlamydia trachomatis, 1 Keim): 47.7 → 42.9 TP."),
+    ],
+)
+def test_a_designation_with_a_number_does_not_hold_back_a_code_confirmed_claim(code, text):
+    answer = {"claims": [{"text": text, "citations": []}], "missing_evidence": []}
+
+    out = replay.replay(answer, [code], [], (), off_reason="no judge key set")
+
+    assert _released(out) == {1: "brief"}
+
+
+def test_a_changed_sign_is_not_released_though_every_judge_supports_it():
+    text = "Von 2019 bis 2023 betrug die Veränderung bei den Privatlaboratorien −22,0 %."
+    cited = "2026-07-01/p5/s2.4/2"
+    supports = {"relation": "supports", "probability": 1.0}
+    judges = replay.recorded({"claims:0": dict.fromkeys(replay.JUDGES, supports)})
+
+    def asked(text: str):
+        answer = {"claims": [{"text": text, "citations": [cited]}], "missing_evidence": []}
+        return replay.replay(answer, ["4700.00"], [cited], judges)
+
+    assert _released(asked(text.replace("−", ""))) == {1: "judges"}
+    changed = asked(text)
+    assert _released(changed) == {}
+    assert changed.verification["not_released"][0]["reason"].endswith("Passagen: −22,0")
+
+
 def _every_released_claim():
     for run_id, run in replay.inputs()["live_runs"].items():
         yield from ((run["positions"], c) for c in replay.live(run_id).answer["claims"])
@@ -311,4 +342,4 @@ def test_the_guard_sees_a_foreign_number_and_the_code_never_confirms_a_mutated_c
 
     assert seen[1][0] == seen[1][1] > 100  # every number that is in no source
     assert seen[2][0] > 500  # swapped numbers: reported, covered by the judges, no target
-    assert number_guard.VERSION == "number-guard/1"
+    assert number_guard.VERSION == "number-guard/2"

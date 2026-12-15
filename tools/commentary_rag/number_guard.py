@@ -22,7 +22,7 @@ from decimal import Decimal
 import brief_confirmation
 import product_evidence as pe
 
-VERSION = "number-guard/1"
+VERSION = "number-guard/2"
 
 _MONTH = "|".join(pe.MONTHS)
 # a day with or without its year, a numeric date, an ISO date, a month with its year
@@ -37,6 +37,8 @@ _GROUP = "['’ʼ\N{THIN SPACE}\N{NARROW NO-BREAK SPACE}\N{NO-BREAK SPACE}]"
 NUMBER = re.compile(rf"\d{{1,3}}(?:{_GROUP}\d{{3}})+(?:[.,]\d+)?(?!\d)|\d+(?:[.,]\d+)?")
 CODE = re.compile(rf"{pe.CODE.pattern}(?!\d)")
 _MONEY_BEFORE = re.compile(r"(?:CHF|Fr\.|Franken)\s*$")
+# a minus written at the number or at its currency; "8-10" and "2.4/3-5" are no minus
+_MINUS_BEFORE = re.compile(r"(?<![\w.%)])[-−–](?:(?:CHF|Fr\.|Franken)\s*)?$")
 _UNIT_AFTER = re.compile(rf"\s*(?:{pe.UNIT}|CHF|Franken|%|Prozent)\b|\s*%", re.IGNORECASE)
 
 Day = tuple[int | None, int, int | None]  # year, month, day; None where the text gives none
@@ -64,8 +66,9 @@ def _day(m: re.Match) -> Day:
 
 
 def numbers(text: str) -> Numbers:
-    """Every number of ``text``. "42,5" is 42.5, "86'000" is 86000 and "10.-" is 10; four digits,
-    a point and two digits are a position number unless a unit or a currency makes them an amount."""
+    """Every number of ``text``. "42,5" is 42.5, "86'000" is 86000, "10.-" is 10 and "−5" is -5;
+    four digits, a point and two digits are a position number unless a unit or a currency makes
+    them an amount."""
     found = Numbers()
 
     def take(m: re.Match) -> str:
@@ -79,7 +82,9 @@ def numbers(text: str) -> Numbers:
             found.codes.setdefault(m[0], m[0])
         else:
             value = Decimal(re.sub(_GROUP, "", m[0]).replace(",", ".")).normalize()
-            found.values.setdefault(value, m[0])
+            minus = _MINUS_BEFORE.search(rest[: m.start()])
+            start = minus.start() if minus else m.start()
+            found.values.setdefault(-value if minus else value, text[start : m.end()])
     return found
 
 
@@ -92,13 +97,16 @@ def _known(cited: Sequence[Mapping], positions: Sequence[Mapping]) -> Numbers:
         known.dates.update(read.dates)
         known.codes.update(read.codes)
         known.values.update(read.values)
+        # "−20 %" in a passage also carries "20 % weniger"; the judges read the direction
+        known.values.update({abs(v): w for v, w in read.values.items()})
     for position in positions:
         known.codes[position["bag_code"]] = position["bag_code"]
         for a, b, edition in pe._edition_steps(position):
             ends = [v for v in (pe._decimal(a), pe._decimal(b)) if v is not None]
             known.values.update({v: str(v) for v in ends})
             if len(ends) == 2:
-                known.values[abs(ends[0] - ends[1]).normalize()] = "difference"
+                change = (ends[1] - ends[0]).normalize()
+                known.values.update({change: "difference", abs(change): "difference"})
             if edition:
                 known.dates.update(numbers(edition).dates)
         for check in position.get("checks") or []:
@@ -125,11 +133,15 @@ def missing(
     positions: Sequence[Mapping],
     *,
     confirmed: Collection[str] = (),
+    names: Sequence[str] = (),
 ) -> tuple[str, ...]:
     """The numbers of ``text`` with no place they come from, as written and in their order.
     ``cited`` are the records of its cited passages, ``positions`` the brief's selected ones. A
     position counts when the statement names it or the code confirmed the statement for it
-    (``confirmed``: a long designation, or a claim about every selected position)."""
+    (``confirmed``: a long designation, or a claim about every selected position). ``names`` are
+    the designations the code matched in it ("Vitamin B12"): their own numbers are the brief's."""
+    for name in names:
+        text = text.replace(name, " " * len(name), 1)
     for passage in cited:  # the ID of a cited passage names that passage, nothing else
         text = re.sub(rf"(?<!\w){re.escape(passage['passage_id'])}(?![\w/])", " ", text)
     known = _known(

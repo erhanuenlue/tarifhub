@@ -182,6 +182,7 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
             [records[pid] for pid in citations if pid in records],
             positions,
             confirmed=read[n].positions,
+            names=read[n].names,
         )
         if by and numbers:
             mark, by, cause = "unconfirmed", None, "number_not_in_citation"

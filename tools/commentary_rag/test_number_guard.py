@@ -71,6 +71,31 @@ def test_a_number_without_a_place_is_named_as_written(text, numbers):
     assert missing(text) == numbers
 
 
+@pytest.mark.parametrize("minus", ["-", "−", "–"])
+def test_a_number_with_a_minus_is_another_number(minus):
+    assert missing(f"Die Veränderung beträgt {minus}20 %.") == (f"{minus}20",)
+    assert missing(f"Die Veränderung beträgt {minus}42,5 Mio.") == (f"{minus}42,5",)
+    assert missing(f"Die Veränderung beträgt CHF {minus}85 Millionen.") == (f"{minus}85",)
+    assert missing(f"Die Veränderung beträgt {minus}CHF 85 Millionen.") == (f"{minus}CHF 85",)
+    # printed so in the passage, or the verified step of the position goes down by as much
+    assert missing(f"Es sind {minus}20 %.", passage("Veränderung: −20 %")) == ()
+    assert missing("Es sind 20 % weniger.", passage("Veränderung: −20 %")) == ()
+    assert missing(f"Auftragstaxe: {minus}5 TP.", positions=[TAXE]) == ()
+    assert missing(f"1368.00: {minus}5 TP.", positions=[SCREENING]) == (f"{minus}5",)
+
+
+def test_a_range_and_a_price_s_dash_are_no_minus():
+    assert missing("Kosten von CHF 8-10, also CHF 8.- bis 10.–.") == ()
+    assert missing("In Rund-20-Fällen.") == ()
+
+
+def test_a_designation_the_code_matched_brings_its_own_numbers_only():
+    text = "Der Tarif der Position 1749.00 (Vitamin B12) sinkt. Es sind 12 Labors."
+
+    assert number_guard.missing("(Vitamin B12)", [], [], names=["Vitamin B12"]) == ()
+    assert number_guard.missing(text, [passage("1749.00")], [], names=["Vitamin B12"]) == ("12",)
+
+
 def test_the_table_header_the_model_saw_counts_as_the_passage_s_text():
     assert missing("Der Anteil beträgt 12 %.", TABLE) == ()
     assert missing("Der Anteil beträgt 12 %.", SAVINGS) == ("12",)
