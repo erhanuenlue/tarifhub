@@ -7,7 +7,9 @@ from __future__ import annotations
 import json
 import re
 import sys
+from itertools import count
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -53,6 +55,13 @@ def test_live_run_2_without_a_judge_releases_the_core_fact_alone():
 
     assert _released(gated) == {1: "brief"}
     assert "9 von 10 Aussagen sind nicht übernommen" in gated.verification["notice"]
+
+
+def test_the_mock_answers_do_not_depend_on_how_long_the_replay_takes(monkeypatch):
+    ticks = count(step=0.7)
+    monkeypatch.setattr(replay.cv, "time", SimpleNamespace(monotonic=lambda: next(ticks)))
+
+    assert json.loads(replay.CONSOLE.read_text(encoding="utf-8")) == replay.console_runs()
 
 
 def test_the_console_s_mock_answers_are_the_gate_s_own_output():

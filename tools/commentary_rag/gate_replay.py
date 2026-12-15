@@ -150,10 +150,13 @@ def _response(run_id: str, gated: answer_gate.Gated) -> dict:
     searches = [
         {**s, "arguments": analyst_api._search_terms(s["arguments"])} for s in frame["searches"]
     ]
+    source = gated.verification["source_check"]
+    if source["latency_s"] is not None:  # how long the replay took is no fact of the run
+        source = {**source, "latency_s": 0.0}
     return analyst_api.AgentRunResponse(
         **{**frame, "passages": passages, "run_id": run_id, "searches": searches},
         answer=gated.answer,
-        verification=gated.verification,
+        verification={**gated.verification, "source_check": source},
     ).model_dump(mode="json")
 
 

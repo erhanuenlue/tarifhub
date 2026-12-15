@@ -121,7 +121,7 @@ claims confirmed with the right amendment page (4, 7, 20, 24), 40 of 40 changed 
 | --- | --- |
 | New tests on 6488f1f (Python) | 12 failed, as they should |
 | New browser spec on the console of 6488f1f | 4 of 4 failed, as they should |
-| `python -m pytest tools/commentary_rag` | 2634 passed |
+| `python -m pytest tools/commentary_rag` | 2635 passed |
 | Console: `vitest`, `tsc`, lint, build | 124 passed, clean |
 | Playwright, offline | 75 passed, 1 skipped (the arc42 screenshot capture, off by default) |
 | API: no 20 characters in a row of a statement that was not released | passes on the fresh run; the brief, the only route that serves an earlier recorded answer, sends its counts and no wording |
