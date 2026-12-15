@@ -22,7 +22,7 @@ from decimal import Decimal
 import brief_confirmation
 import product_evidence as pe
 
-VERSION = "number-guard/2"
+VERSION = "number-guard/3"
 
 _MONTH = "|".join(pe.MONTHS)
 # a day with or without its year, a numeric date, an ISO date, a month with its year
@@ -37,12 +37,15 @@ _GROUP = "['’ʼ\N{THIN SPACE}\N{NARROW NO-BREAK SPACE}\N{NO-BREAK SPACE}]"
 NUMBER = re.compile(rf"\d{{1,3}}(?:{_GROUP}\d{{3}})+(?:[.,]\d+)?(?!\d)|\d+(?:[.,]\d+)?")
 CODE = re.compile(rf"{pe.CODE.pattern}(?!\d)")
 _MONEY_BEFORE = re.compile(r"(?:CHF|Fr\.|Franken)\s*$")
-# a minus before the number or its currency, also spaced or spelled; "8-10" and "2.4/3-5" are no
-# minus. A spaced dash may be another mark: it is read as a minus too, so the guard holds it back
+# a minus before the number or its currency: attached, spaced or spelled, also right after a currency,
+# a unit, a word or a bracket ("CHF−5"); a plain hyphen after another word joins ("Rund-20-"). "8-10",
+# "2.4/3-5" and "10.–" are none. A spaced dash may be another mark: it is held back as a minus
 _MINUS_BEFORE = re.compile(
-    r"(?:(?<![\w.%)])[-−–\N{HYPHEN}\N{NON-BREAKING HYPHEN}]|\bminus\b)\s*(?:(?:CHF|Fr\.|Franken)\s*)?$",
+    r"(?:(?:(?<![\w.%)])|(?<=CHF)|(?<=Fr\.)|(?<=Franken)|(?<=TP))[-\N{HYPHEN}\N{NON-BREAKING HYPHEN}−–]"
+    r"|(?:(?<=[^\W\d_])|(?<=\)))[−–]|\bminus\b)\s*(?:(?:CHF|Fr\.|Franken)\s*)?$",
     re.IGNORECASE,
 )
+_LIST_DASH = re.compile(r"[-–]\s+")  # "- 4700.00 Auftragstaxe": a mark of a list, no minus
 _UNIT_AFTER = re.compile(rf"\s*(?:{pe.UNIT}|CHF|Franken|%|Prozent)\b|\s*%", re.IGNORECASE)
 
 Day = tuple[int | None, int, int | None]  # year, month, day; None where the text gives none
@@ -71,8 +74,8 @@ def _day(m: re.Match) -> Day:
 
 def numbers(text: str) -> Numbers:
     """Every number of ``text``. "42,5" is 42.5, "86'000" is 86000, "10.-" is 10 and "−5" is -5;
-    four digits, a point and two digits are a position number unless a unit or a currency makes
-    them an amount."""
+    four digits, a point and two digits are a position number unless a unit, a currency or a minus
+    makes them an amount."""
     found = Numbers()
 
     def take(m: re.Match) -> str:
@@ -81,13 +84,18 @@ def numbers(text: str) -> Numbers:
 
     rest = DATE.sub(take, text)
     for m in NUMBER.finditer(rest):
-        amount = _MONEY_BEFORE.search(rest[: m.start()]) or _UNIT_AFTER.match(rest, m.end())
+        minus = _MINUS_BEFORE.search(rest[: m.start()])
+        start = minus.start() if minus else m.start()
+        amount = (
+            _MONEY_BEFORE.search(rest[: m.start()])
+            or _MONEY_BEFORE.search(rest[:start])
+            or _UNIT_AFTER.match(rest, m.end())
+            or (minus and not _LIST_DASH.fullmatch(minus[0]))
+        )
         if CODE.fullmatch(m[0]) and not amount:
             found.codes.setdefault(m[0], m[0])
         else:
             value = Decimal(re.sub(_GROUP, "", m[0]).replace(",", ".")).normalize()
-            minus = _MINUS_BEFORE.search(rest[: m.start()])
-            start = minus.start() if minus else m.start()
             found.values.setdefault(-value if minus else value, text[start : m.end()])
     return found
 

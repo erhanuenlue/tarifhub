@@ -298,8 +298,8 @@ def test_the_protocol_keeps_the_raw_answer_every_verdict_and_each_decision():
     )
     assert protocol["gate"]["versions"] == {
         "gate": answer_gate.VERSION,
-        "brief_confirmation": "brief-confirmation/2",
-        "number_guard": "number-guard/2",
+        "brief_confirmation": "brief-confirmation/3",
+        "number_guard": "number-guard/3",
     }
 
 

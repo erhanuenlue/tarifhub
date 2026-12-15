@@ -110,8 +110,9 @@ model and the network.
 ### What "bestätigt" means, and the release gate (both routes)
 
 A statement of the model is shown only when it is confirmed (`answer_gate.py`, #182): every judge of the source check
-below finds it in its cited passages, or the code matched every part of it against the brief's position, whose step the
-official amendment confirms (`brief_confirmation.py`, mark "bestätigt (Code, Änderungsdokument S. N)"). In both cases
+below finds it in its cited passages, or the code confirms it (`brief_confirmation.py`, mark "bestätigt (Code,
+Änderungsdokument S. N)"): every sentence has one of a few fixed forms, and every position, step and date in it is that
+of the brief, whose step the official amendment confirms. A sentence of any other form is left to the judges. In both cases
 every number in it must stand in its cited passages or in the officially confirmed brief (`number_guard.py`). The rest is
 "Nicht übernommen": the API and the console give its number, a mark and a plain reason, never its wording. Entries the
 model lists as missing evidence are only counted. The raw answer, every verdict with its judge and probability, and the

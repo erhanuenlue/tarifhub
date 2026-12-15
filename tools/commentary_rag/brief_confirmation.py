@@ -5,12 +5,15 @@ The judges of ``claim_verifier`` are told not to judge figures and dates; the ch
 auf 16.6 TP" could stay unconfirmed although the brief checked exactly this against the official
 amendment. ``confirm`` closes that gap, and nothing else.
 
-How it reads a claim: from left to right, as a sequence of facts the brief knows (a tax-point step,
-its difference, an effective date, an edition, a position) and words of one short closed list
-(``WORDS``). A character that is neither refuses the whole claim, so a reason, a purpose, a
-negation, an amount in CHF or a remark about a passage never rides along with a verified step. The
-facts are then bound to the positions of their own clause and compared with the brief; a step binds
-to every position its clause names, and a wrong direction, date or difference refuses.
+How it reads a claim: sentence by sentence, each against a few fixed forms (``STEPS``, ``PAIR``,
+``CHANGES``, ``KEPT``). A form is one whole sentence with its words in their order and slots for the
+facts the brief knows: a position, its designation, a tax-point step, its difference, an effective
+date, an edition. The forms are those of recorded true claims. Words are never combined freely, so
+true parts cannot add up to a false whole: a relation between two positions, a reason, a purpose, a
+negation, an amount in CHF or a remark about a passage has no form. The facts in the slots are then
+compared with the brief: a designation must be that of its own number, a step, its direction, its
+difference and every date must be those of the position. A sentence of any other form is left to the
+judges, also when it is true.
 
 Every position involved needs an officially confirmed change: each official check of the brief
 (amendment and lists) confirmed, its coverage without a conflict or an open point, and an amendment
@@ -30,35 +33,59 @@ from dataclasses import dataclass
 
 import product_evidence as pe
 
-VERSION = "brief-confirmation/2"  # recorded with every source check
+VERSION = "brief-confirmation/3"  # recorded with every source check
 
-# The closed list: what a word may do in a confirmed claim. A word belongs here only when a test in
-# test_brief_confirmation shows it cannot carry a false fact: a direction is compared with the
-# step, a change word needs a change of the brief, "unverändert" needs kept tax points, a validity
-# word needs a verified date, and the rest (None) only joins them.
-DOWN, UP, CHANGE, KEPT, STAYS, VALID, TARIFF, AUXILIARY = (
-    "down", "up", "change", "kept", "stays", "valid", "tariff", "auxiliary",
-)  # fmt: skip
-WORDS: dict[str, str | None] = {
-    **dict.fromkeys(
-        "reduziert gesenkt gekürzt verringert sinkt sinken sank sanken reduktion senkung "
-        "kürzung".split(),
-        DOWN,
-    ),
-    **dict.fromkeys(
-        "erhöht angehoben steigt steigen stieg stiegen erhöhung anhebung".split(), UP
-    ),
-    **dict.fromkeys("änderung änderungen geändert ändert ändern angepasst anpassung".split(), CHANGE),
-    "unverändert": KEPT,
-    **dict.fromkeys("bleibt bleiben blieb blieben".split(), STAYS),
-    **dict.fromkeys("kraft gültig gilt gelten tritt treten trat traten".split(), VALID),
-    **dict.fromkeys("tarif tarifs tarife taxpunkt taxpunkte taxpunkten tp".split(), TARIFF),
-    **dict.fromkeys("wird werden wurde wurden worden".split(), AUXILIARY),
-    **dict.fromkeys("der die das dem den des".split()),
-    **dict.fromkeys("für von bei in und sowie zur position positionen".split()),
+DIRECTION = {
+    **dict.fromkeys("reduziert gesenkt gekürzt verringert sinkt sinken sank sanken".split(), -1),
+    **dict.fromkeys("erhöht angehoben steigt steigen stieg stiegen".split(), 1),
 }
-SIGN = {DOWN: -1, UP: 1}
-VERBS = frozenset("sinkt sinken sank sanken steigt steigen stieg stiegen gilt gelten tritt".split())
+
+# The fixed forms. Capitals are slots, lower case is the word itself; a sentence must match one form
+# from its first word to its last. Add a form only for a whole sentence, with a true claim and its
+# mutations in test_brief_confirmation.
+_LABEL = r"(?: \( NAME \)| QUOTE NAME QUOTE)?"
+_CODE = rf"position NUMBER{_LABEL}"
+_NAMED = r"NAME(?: \( (?:position )?NUMBER \))?"
+_IS = "(?:wird|werden|wurde|wurden)"
+_TURNED = "(?:reduziert|gesenkt|gekürzt|verringert|erhöht|angehoben)"
+_TURNS = "(?:sinkt|sinken|sank|sanken|steigt|steigen|stieg|stiegen)"
+_TARIFF = "(?:der tarif|die taxpunkte)"
+_OF = rf"(?:(?:der|für|für die) {_CODE}|(?:der|des) {_NAMED})"
+_ITS_TARIFF = rf"{_TARIFF} {_OF}"
+_SUBJECT = rf"(?:(?:die )?{_CODE}|(?:der|die|das) {_NAMED}|{_ITS_TARIFF})"
+_FIRST = rf"(?:{_SUBJECT}|{_TARIFF} von {_CODE})"  # "von" only where no verb stands before it
+_BY = rf"(?:(?:DIFFERENCE )?STEP {_TURNED}|DIFFERENCE {_TURNED} , STEP)"
+_NOTE = r"(?: \( (?:DIFFERENCE|EDITION) \))?"
+_AT = "(?:bei|bei der|zur)"
+_LIST = rf"NUMBER{_LABEL}(?: , NUMBER{_LABEL})*(?: und NUMBER{_LABEL})?"
+_WHEN = "(?:DATE|in der EDITION)"
+STEPS = (  # one position and its step
+    rf"{_FIRST} {_IS}(?: DATE)? {_BY}{_NOTE}",
+    rf"(?:DATE|SOURCE) {_IS} {_SUBJECT} {_BY}{_NOTE}",
+    rf"{_FIRST} {_TURNS}(?: DATE)? STEP{_NOTE}",
+    rf"(?:DATE|SOURCE) {_TURNS} {_SUBJECT} STEP{_NOTE}",
+    rf"{_AT} {_CODE} {_IS} {_TARIFF}(?: DATE)? {_BY}",
+    rf"{_AT} position NUMBER {_IS} (?:der|die|das) NAME(?: DATE)? {_BY}",
+    rf"(?:zur )?{_CODE} : (?:{_TARIFF}|(?:der|die|das) NAME) {_IS}(?: DATE)? {_BY}",
+    rf"{_CODE} : taxpunkte STEP {_TURNED}",
+    rf"(?:position )?NUMBER{_LABEL} : STEP",
+)
+PAIR = (  # two tariffs side by side, each with its own step: "der Tarif" is no object of a verb
+    rf"(?:(?:DATE|SOURCE) {_IS} {_ITS_TARIFF}|{_ITS_TARIFF} {_IS}) STEP {_TURNED} "
+    rf"und der tarif {_OF} STEP {_TURNED}",
+    rf"{_ITS_TARIFF} {_TURNS} STEP (?:,|und) der tarif {_OF} {_TURNS} STEP",
+)
+CHANGES = (  # the positions changed, and when
+    rf"die (?:änderung|änderungen) (?:der|von) (?:position|positionen) {_LIST} (?:tritt|treten) DATE in kraft",
+    r"die (?:änderung|änderungen)(?: der positionen)? (?:tritt|treten) DATE in kraft(?: \( EDITION \))?",
+    rf"die position NUMBER{_LABEL} {_IS} {_WHEN} geändert",
+    rf"die positionen {_LIST} {_IS} {_WHEN} geändert",
+    rf"{_ITS_TARIFF} {_IS} {_WHEN} geändert",
+    rf"die tarife von {_CODE} und von {_CODE} {_IS} {_WHEN} geändert",
+    rf"für {_CODE} und für {_CODE} {_IS} {_WHEN} der tarif geändert",
+)
+KEPT = (rf"{_ITS_TARIFF} (?:bleibt|bleiben|blieb|blieben) unverändert",)
+VOCABULARY = frozenset(re.findall("[a-zäöü]+", " ".join(STEPS + PAIR + CHANGES + KEPT)))
 
 _N = r"(?<![\d.,])\d+(?:[.,]\d+)?(?![\d]|[.,]\d)"
 _TP = rf"(?:\s*{pe.UNIT}(?:\s*\(TP\))?(?!\w))"
@@ -83,10 +110,9 @@ NUMBER = re.compile(rf"{pe.CODE.pattern}(?![\d]|[.,]\d)")
 WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 ABBREVIATED = re.compile(r"Pos\.(?=\s)")
 CUT = re.compile(r"(?:\s*,)?\s*(?:\.\.\.|…)")  # how a claim marks a shortened designation
-MARKS = frozenset(",:()«»„“”\"")
+MARKS = frozenset(",:()")
+QUOTES = frozenset("«»„“”\"")
 SENTENCE_MARKS = frozenset(".;")
-JOINTS = frozenset((",", "und", "sowie"))
-ARTICLES = frozenset("der die das dem den des position positionen pos.".split())
 
 
 @dataclass(frozen=True)
@@ -115,9 +141,14 @@ class _Refused(Exception):
 
 @dataclass(frozen=True)
 class _Token:
-    kind: str  # step, difference, date, attribution, edition, number, name, mark, word
+    kind: str  # the slot it fills (capitals), or "word", "mark" and "end"
     text: str
     value: object = None
+
+    @property
+    def symbol(self) -> str:
+        """How the forms write it."""
+        return self.kind if self.kind.isupper() else self.text.lower()
 
 
 def _iso(groups: Sequence[str | None]) -> str:
@@ -157,8 +188,7 @@ def _designation(text: str, at: int, positions: Sequence[Mapping]) -> tuple[int,
 
 
 def _read(text: str, positions: Sequence[Mapping]) -> list[_Token]:
-    """The claim as tokens; the first thing that is neither a fact's form nor a listed word
-    refuses."""
+    """The claim as tokens: the facts' forms as slots, everything else as it stands."""
     tokens: list[_Token] = []
     at = 0
 
@@ -173,32 +203,38 @@ def _read(text: str, positions: Sequence[Mapping]) -> list[_Token]:
             continue
         step = next((m for rule in STEP if (m := rule.match(text, at))), None)
         if step:
-            take("step", step.end(), (pe._decimal(step[1]), pe._decimal(step[2])))
+            take("STEP", step.end(), (pe._decimal(step[1]), pe._decimal(step[2])))
         elif m := DIFFERENCE.match(text, at):
-            take("difference", m.end(), pe._decimal(m[1]))
+            take("DIFFERENCE", m.end(), pe._decimal(m[1]))
         elif m := DATE.match(text, at):
-            take("date", m.end(), _iso(m.groups()))
+            take("DATE", m.end(), _iso(m.groups()))
         elif m := ATTRIBUTION.match(text, at):
-            take("attribution", m.end(), m[1])
+            take("SOURCE", m.end(), m[1])
         elif m := EDITION.match(text, at):
-            take("edition", m.end(), m[1])
+            take("EDITION", m.end(), m[1])
         elif m := NUMBER.match(text, at):
             if m[0] not in {p["bag_code"] for p in positions}:
                 raise _Refused(m[0], "not a selected position")
-            take("number", m.end(), m[0])
+            take("NUMBER", m.end(), m[0])
         elif found := _designation(text, at, positions):
-            take("name", found[0], found[1])
+            take("NAME", found[0], found[1])
         elif m := ABBREVIATED.match(text, at):
-            take("word", m.end())
+            tokens.append(_Token("word", "position"))
+            at = m.end()
         elif m := WORD.match(text, at):
-            if m[0].lower() not in WORDS:
-                raise _Refused(m[0], "not a word the code can confirm")
-            take("word", m.end(), WORDS[m[0].lower()])
-        elif text[at] in MARKS | SENTENCE_MARKS:
+            take("word", m.end())
+        elif text[at] in QUOTES:
+            take("QUOTE", at + 1)
+        elif text[at] in MARKS:
             take("mark", at + 1)
+        elif text[at] in SENTENCE_MARKS:
+            take("end", at + 1)
         else:
             end = re.compile(r"\S+").match(text, at).end()
             raise _Refused(text[at:end], "not a fact of the brief")
+    for t in tokens:
+        if t.kind == "word" and t.text.lower() not in VOCABULARY:
+            raise _Refused(t.text, "not a word of the fixed forms")
     return tokens
 
 
@@ -206,78 +242,30 @@ def _sentences(tokens: Sequence[_Token]) -> list[list[_Token]]:
     """The claim's sentences: a full stop or a semicolon ends one."""
     out: list[list[_Token]] = [[]]
     for token in tokens:
-        if token.kind == "mark" and token.text in SENTENCE_MARKS:
+        if token.kind == "end":
             out.append([])
         else:
             out[-1].append(token)
     return [s for s in out if s]
 
 
-def _clauses(sentence: list[_Token]) -> list[list[_Token]]:
-    """One clause per tax-point step. Between two steps exactly one comma, "und" or "sowie" may
-    stand: with none or several, which step a word belongs to is open."""
-    steps = [n for n, t in enumerate(sentence) if t.kind == "step"]
-    cuts = [0]
-    for a, b in zip(steps, steps[1:]):
-        joints = [
-            n for n in range(a + 1, b) if sentence[n].text.lower() in (",", "und", "sowie")
-        ]
-        if len(joints) != 1:
-            raise _Refused(sentence[b].text, "which position the step belongs to is open")
-        cuts.append(joints[0])
-    return [sentence[a:b] for a, b in zip(cuts, [*cuts[1:], len(sentence)])]
-
-
-def _unrelated(sentence: Sequence[_Token]) -> None:
-    """Refuse a relation the brief does not state: "4700.00 wird in 1368.00 geändert". Two
-    positions stand side by side only as a list ("4700.00 und 1368.00"), a position and its
-    designation only next to each other, and "in", "von" and "zur" only in "in Kraft" and after a
-    noun ("die Änderung von 4700.00") or, for "zur", at the start of a sentence with a step."""
-    solid = [t for t in sentence if not (t.kind == "mark" and t.text != ",")]
-    for before, t, after in zip([None, *solid], solid, [*solid[1:], None]):
-        word = t.text.lower() if t.kind == "word" else ""
-        if word == "in" and not (after and after.text.lower() == "kraft"):
-            raise _Refused(t.text, "a relation the brief does not state")
-        if word == "zur" and before is None and any(t.kind == "step" for t in sentence):
-            continue
-        if word in ("von", "zur") and not (
-            before
-            and before.kind == "word"
-            and before.text[0].isupper()
-            and before.value in (TARIFF, CHANGE, UP, DOWN)
-        ):
-            raise _Refused(t.text, "a relation the brief does not state")
-    places = [n for n, t in enumerate(solid) if t.kind in ("number", "name")]
-    for a, b in zip(places, places[1:]):
-        one, two = ({t.value} if t.kind == "number" else t.value for t in (solid[a], solid[b]))
-        between = solid[a + 1 : b]
-        if any(t.kind == "step" for t in between):
-            continue  # two clauses, each with its own step
-        words = {t.text.lower() for t in between if t.value != TARIFF or t.kind != "word"}
-        allowed = ARTICLES | JOINTS | ({"für"} if one & two else set())
-        if not words <= allowed or not (one & two or words & JOINTS):
-            raise _Refused(solid[b].text, "a relation the brief does not state")
-
-
 def _named(clause: Sequence[_Token]) -> list[str]:
-    """The selected positions a clause names, by number or designation. A designation beside a
-    number must be that position's own."""
-    numbers = list(dict.fromkeys(t.value for t in clause if t.kind == "number"))
-    solid = [t for t in clause if not (t.kind == "mark" and t.text in "()«»„“”\"")]
-    for a, b in zip(solid, solid[1:]):
-        pair = {a.kind: a, b.kind: b}
-        if set(pair) == {"number", "name"} and pair["number"].value not in pair["name"].value:
-            raise _Refused(pair["name"].text, "the designation of another position")
-    codes = list(numbers)
-    for token in (t for t in clause if t.kind == "name"):
-        if numbers:
-            if not token.value & set(numbers):
-                raise _Refused(token.text, "the designation of another position")
-        elif len(token.value) != 1:
-            raise _Refused(token.text, "a designation several positions share")
-        else:
-            codes += [c for c in token.value if c not in codes]
-    return codes
+    """The selected positions a clause names, by number or designation. A designation must be that
+    of its own number: the only one of the clause, or in a list the one right before it."""
+    numbers = [t.value for t in clause if t.kind == "NUMBER"]
+    if len(set(numbers)) != len(numbers):
+        raise _Refused(numbers[0], "names one position twice")
+    own = numbers[0] if len(numbers) == 1 else None
+    for t in clause:
+        if t.kind == "NUMBER":
+            own = t.value
+        elif t.kind == "NAME" and numbers and own not in t.value:
+            raise _Refused(t.text, "the designation of another position")
+        elif t.kind == "NAME" and not numbers:
+            if len(t.value) != 1:
+                raise _Refused(t.text, "a designation several positions share")
+            return list(t.value)
+    return numbers
 
 
 def officially_confirmed(position: Mapping) -> bool:
@@ -323,50 +311,65 @@ def _commentary_states(position: Mapping, edition: str) -> bool:
     )
 
 
-def _clause_edition(clause: Sequence[_Token], position: Mapping) -> str:
-    """The edition whose amendment makes the one fact of ``clause`` true for ``position``."""
-    code = position["bag_code"]
-    roles = {t.value: t.text for t in clause if t.kind == "word"}
-    steps = [t for t in clause if t.kind == "step"]
-    turns = [t for t in clause if t.kind == "word" and t.value in SIGN]
-    differences = [t for t in clause if t.kind == "difference"]
-    if steps:
-        (a, b), written = steps[0].value, steps[0].text
-        for role in (KEPT, STAYS):
-            if role in roles:
-                raise _Refused(roles[role], "the brief changes these tax points")
-        found = [
-            e
-            for x, y, e in pe._edition_steps(position)
-            if e and a != b and (pe._decimal(x), pe._decimal(y)) == (a, b)
-        ]
-        if len(found) != 1:
-            raise _Refused(written, f"not a step of one edition for {code}")
-        for t in turns:
-            if (b > a) != (SIGN[t.value] > 0):
-                raise _Refused(t.text, "the step goes the other way")
-        for t in differences:
-            if t.value != abs(b - a):
-                raise _Refused(t.text, "not the difference of the step")
-        return found[0]
-    for t in [*turns, *differences]:
-        raise _Refused(t.text, "no verified step beside it")
-    dated = pe._dated_editions(position)
+def _step_edition(clause: Sequence[_Token], position: Mapping) -> str:
+    """The edition whose amendment prints the one step of ``clause`` for ``position``."""
+    step = next(t for t in clause if t.kind == "STEP")
+    a, b = step.value
+    found = [
+        e
+        for x, y, e in pe._edition_steps(position)
+        if e and a != b and (pe._decimal(x), pe._decimal(y)) == (a, b)
+    ]
+    if len(found) != 1:
+        raise _Refused(step.text, f"not a step of one edition for {position['bag_code']}")
+    for t in clause:
+        turn = DIRECTION.get(t.text.lower()) if t.kind == "word" else None
+        if turn and (b > a) != (turn > 0):
+            raise _Refused(t.text, "the step goes the other way")
+        if t.kind == "DIFFERENCE" and t.value != abs(b - a):
+            raise _Refused(t.text, "not the difference of the step")
+    return found[0]
+
+
+def _changed_edition(position: Mapping, *, tariff: bool, kept: bool) -> str:
+    """The one edition that changes ``position``: its tax points (``tariff``) or, with ``kept``,
+    anything but its tax points."""
+    code, dated = position["bag_code"], pe._dated_editions(position)
     if len(dated) != 1:
         raise _Refused(code, "changed by several editions or by none")
-    if KEPT in roles:
-        if CHANGE in roles or VALID in roles or TARIFF not in roles:
-            raise _Refused(roles[KEPT], "only the tax points can be confirmed as unchanged")
-        if not pe._tariff_kept(position) or pe._edition_steps(position):
-            raise _Refused(roles[KEPT], f"the brief changes the tax points of {code}")
-        return dated[0]
-    if STAYS in roles:
-        raise _Refused(roles[STAYS], "no verified state beside it")
-    if CHANGE not in roles:
-        raise _Refused(code, "states no fact of the brief")
-    if TARIFF in roles and not pe._edition_steps(position):
-        raise _Refused(roles[CHANGE], f"the brief keeps the tax points of {code}")
+    if kept and (not pe._tariff_kept(position) or pe._edition_steps(position)):
+        raise _Refused(code, f"the brief changes the tax points of {code}")
+    if tariff and not pe._edition_steps(position):
+        raise _Refused(code, f"the brief keeps the tax points of {code}")
     return dated[0]
+
+
+def _has(forms: Sequence[str], shape: str) -> bool:
+    return any(re.fullmatch(form, shape) for form in forms)
+
+
+def _stated(
+    sentence: list[_Token], selected: Mapping[str, Mapping], everyone: Sequence[str]
+) -> list[tuple[str, str]]:
+    """The (position, edition) pairs a sentence of a fixed form states."""
+    shape = " ".join(t.symbol for t in sentence)
+    clauses = [sentence]
+    if _has(PAIR, shape):
+        step = next(n for n, t in enumerate(sentence) if t.kind == "STEP")
+        joint = next(n for n in range(step, len(sentence)) if sentence[n].symbol in (",", "und"))
+        clauses = [sentence[:joint], sentence[joint + 1 :]]
+    elif not _has(STEPS, shape):
+        kept = _has(KEPT, shape)
+        if not kept and not _has(CHANGES, shape):
+            raise _Refused(sentence[0].text, "not a sentence of the fixed forms")
+        codes = _named(sentence)
+        if not codes:
+            if len(everyone) > 1 and len(everyone) != len(selected):
+                raise _Refused(sentence[0].text, "which position it is about is open")
+            codes = list(everyone)
+        tariff = not kept and any(t.symbol in ("tarif", "tarife", "taxpunkte") for t in sentence)
+        return [(c, _changed_edition(selected[c], tariff=tariff, kept=kept)) for c in codes]
+    return [(c, _step_edition(clause, selected[c])) for clause in clauses for c in _named(clause)]
 
 
 def _sentence(
@@ -376,36 +379,16 @@ def _sentence(
     editions: Sequence[str],
 ) -> list[tuple[str, str]]:
     """The (position, edition) pairs whose amendments make the sentence true."""
-    first = next((t for t in sentence if t.kind != "mark"), None)
-    if first and (first.value == AUXILIARY or first.text.lower() in VERBS):
-        raise _Refused(first.text, "a question or a condition")
-    _unrelated(sentence)
-    facts: list[tuple[str, str]] = []
-    clauses = _clauses(sentence)
-    for clause in clauses:
-        codes = _named(clause)
-        if not codes:
-            if len(everyone) > 1 and len(everyone) != len(selected):
-                raise _Refused(clause[0].text, "which position it is about is open")
-            codes = list(everyone)
-        facts += [(code, _clause_edition(clause, selected[code])) for code in codes]
-    turning = [any(t.value in SIGN for t in c if t.kind == "word") for c in clauses]
-    if any(turning) and not all(turning):
-        raise _Refused(clauses[turning.index(False)][0].text, "a step without its own direction")
-    dates = [t for t in sentence if t.kind == "date"]
-    if not dates and (valid := [t for t in sentence if t.value == VALID]):
-        raise _Refused(valid[0].text, "no date beside it")
+    facts = _stated(sentence, selected, everyone)
     for code, edition in facts:
         if edition not in editions:
             raise _Refused(edition, "not an edition of this question")
-        for t in (t for t in sentence if t.kind in ("edition", "attribution") and t.value):
-            if t.value != edition:
+        for t in sentence:
+            if t.kind in ("EDITION", "SOURCE") and t.value and t.value != edition:
                 raise _Refused(t.text, f"not the edition that changes {code}")
-        for t in (t for t in sentence if t.kind == "attribution"):
-            if not _commentary_states(selected[code], edition):
+            if t.kind == "SOURCE" and not _commentary_states(selected[code], edition):
                 raise _Refused(t.text, f"the commentary does not state the step of {code}")
-        for t in dates:
-            if t.value != edition or not _date_verified(selected[code]):
+            if t.kind == "DATE" and (t.value != edition or not _date_verified(selected[code])):
                 raise _Refused(t.text, f"not a verified effective date of {code}")
     return facts
 
@@ -430,8 +413,8 @@ def confirm(
     selected = {p["bag_code"]: p for p in positions}
     try:
         tokens = _read(text, positions)
-        named = [t.value for t in tokens if t.kind == "number"]
-        named += [code for t in tokens if t.kind == "name" for code in sorted(t.value)]
+        named = [t.value for t in tokens if t.kind == "NUMBER"]
+        named += [code for t in tokens if t.kind == "NAME" for code in sorted(t.value)]
         everyone = list(dict.fromkeys(named)) or list(selected)
         facts = [
             fact
@@ -451,5 +434,5 @@ def confirm(
     return Confirmation(
         tuple(dict.fromkeys(code for code, _ in facts)),
         tuple(found),
-        tuple(t.text for t in tokens if t.kind == "name"),
+        tuple(t.text for t in tokens if t.kind == "NAME"),
     )

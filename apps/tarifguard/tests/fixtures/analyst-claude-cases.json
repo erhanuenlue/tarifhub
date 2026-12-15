@@ -123,8 +123,8 @@
     "cost_usd": 0.0053,
     "versions": {
      "gate": "answer-gate/1",
-     "brief_confirmation": "brief-confirmation/2",
-     "number_guard": "number-guard/2"
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/3"
     }
    },
    "checks": [
@@ -289,8 +289,8 @@
     "cost_usd": 0.0053,
     "versions": {
      "gate": "answer-gate/1",
-     "brief_confirmation": "brief-confirmation/2",
-     "number_guard": "number-guard/2"
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/3"
     }
    },
    "checks": [
@@ -447,8 +447,8 @@
     "cost_usd": null,
     "versions": {
      "gate": "answer-gate/1",
-     "brief_confirmation": "brief-confirmation/2",
-     "number_guard": "number-guard/2"
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/3"
     }
    },
    "checks": [
@@ -605,8 +605,8 @@
     "cost_usd": null,
     "versions": {
      "gate": "answer-gate/1",
-     "brief_confirmation": "brief-confirmation/2",
-     "number_guard": "number-guard/2"
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/3"
     }
    },
    "checks": [
@@ -799,8 +799,8 @@
     "cost_usd": 0.0053,
     "versions": {
      "gate": "answer-gate/1",
-     "brief_confirmation": "brief-confirmation/2",
-     "number_guard": "number-guard/2"
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/3"
     }
    },
    "checks": [

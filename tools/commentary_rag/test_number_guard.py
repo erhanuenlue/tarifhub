@@ -90,7 +90,35 @@ def test_a_spaced_or_spelled_minus_is_a_minus_too(minus):
     assert missing(f"Die Veränderung beträgt {minus}CHF 85 Millionen.") == (f"{minus}CHF 85",)
 
 
+@pytest.mark.parametrize("currency", ["CHF", "Fr.", "Franken"])
+@pytest.mark.parametrize("minus", ["-", "−", "–"])
+def test_a_minus_directly_after_the_currency_is_a_minus(currency, minus):
+    assert missing(f"Die Veränderung beträgt {currency}{minus}85 Millionen.") == (f"{minus}85",)
+    assert missing(f"1368.00: {currency}{minus}5", positions=[SCREENING]) == (f"{minus}5",)
+
+
+@pytest.mark.parametrize("before", ["TP", "Taxpunkte", "um", "(Neugeborenen-Screening)"])
+@pytest.mark.parametrize("minus", ["−", "–"])
+def test_a_minus_directly_after_a_unit_a_word_or_a_bracket_is_a_minus(before, minus):
+    assert missing(f"1368.00: {before}{minus}5", positions=[SCREENING]) == (f"{minus}5",)
+    assert missing(f"4700.00: {before}{minus}5", positions=[TAXE]) == ()
+
+
+@pytest.mark.parametrize("amount", ["CHF −4700.00", "CHF−4700.00", "−CHF 4700.00", "−4700.00"])
+def test_a_negative_amount_is_no_position_number(amount):
+    written = amount.removeprefix("CHF").strip()
+
+    assert missing(f"Die Veränderung beträgt {amount}.", positions=[TAXE]) == (written,)
+    assert missing("Die Auftragstaxe kostet CHF 4700.00.", positions=[TAXE]) == ("4700.00",)
+
+
+def test_a_dash_before_a_listed_position_is_no_minus():
+    assert missing("Betroffen: - 4700.00 Auftragstaxe, – 1368.00", positions=[TAXE, SCREENING]) == ()
+    assert missing("Die Positionen 4700.00–1368.00.", positions=[TAXE, SCREENING]) == ()
+
+
 def test_a_range_and_a_price_s_dash_are_no_minus():
+    assert missing("Zwischen 8−10 CHF.") == ()
     assert missing("Kosten von CHF 8-10, also CHF 8.- bis 10.–.") == ()
     assert missing("In Rund-20-Fällen.") == ()
 

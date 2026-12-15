@@ -32,7 +32,7 @@ policy and the judges' wording (SHA-256 `700830ab…9ce9`) are unchanged.
 
 | Part | File | What it does |
 | --- | --- | --- |
-| Code confirmation | `tools/commentary_rag/brief_confirmation.py` | confirms a claim only when every part of it is a fact of the brief whose step the official amendment confirms, or a word of one short closed list |
+| Code confirmation | `tools/commentary_rag/brief_confirmation.py` | confirms a claim only when every sentence of it has one of a few fixed forms and every position, step and date in it is a fact of the brief whose step the official amendment confirms |
 | Number guard | `tools/commentary_rag/number_guard.py` | every number of a statement must stand in its cited passages, with the table header the model saw, or in the officially confirmed brief; confirms nothing itself |
 | Release gate | `tools/commentary_rag/answer_gate.py` | the one function that decides what the API sends; without judges only code-confirmed claims |
 | Answer check | `tools/commentary_rag/product_evidence.py` | a "Begründung" given for one position only from sections devoted to other positions is withheld; a change without official confirmation is no longer called "verifiziert" |
@@ -64,7 +64,7 @@ USD 0.5554 (model 0.3501, judges 0.2054), local route USD 0.0987 (judges only), 
 
 Why the model's own core sentence was not taken over: in Claude run 1 it also says where the changes are documented, in
 run 2 it speaks about "Ihrem Brief" and what the passages confirm, in run 3 it says who decided ("hat das EDI"). The brief
-verifies none of these. The closed list was not widened for these runs. In the local runs the sentence adds the wrong
+verifies none of these. No form was added for these runs. In the local runs the sentence adds the wrong
 reason (the one of 1368.00) and is withheld.
 
 What the API sent is in `2026-12-15-verify-display/live/responses.json`. The raw answers, every verdict with its judge and
@@ -96,7 +96,7 @@ verdicts. T is true, D false in a detail, F false.
 - Over all 174 statements 45 true claims are not released: 22 judges disagree, 21 no passage carries it, 2 code checks.
 - The number guard held back no statement of this set: no true one lost, no false one caught.
 - **`cc05fe`**, the one statement both judges wrongly confirmed (the reason of 1368.00 given for 4700.00), is now withheld by
-  the reason rule in `product_evidence.py`. Neither the code confirmation (it stops at "wobei") nor the guard (its numbers
+  the reason rule in `product_evidence.py`. Neither the code confirmation (the sentence has none of the fixed forms) nor the guard (its numbers
   stand in the passage) catches it. Over 82 recorded runs with 494 claims the rule withholds 7. All 7 give the reason of
   1368.00 for 4700.00. The rule was written after seeing `cc05fe`, so this is no independent test.
 

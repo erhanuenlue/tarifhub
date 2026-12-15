@@ -13,6 +13,7 @@ from __future__ import annotations
 import copy
 import json
 import sys
+from itertools import permutations
 from pathlib import Path
 
 import pytest
@@ -69,9 +70,12 @@ TRUE_FACTS = [  # every one states only what the briefs verify
     "Die Änderung der Positionen 4700.00, 1368.00 und 6107.35 tritt per 1. Juli 2026 in Kraft.",
     "Die Taxpunkte der Position 6107.35 bleiben unverändert.",
     "Die Positionen 4700.00 und 1368.00 werden per 1. Juli 2026 geändert.",
-    "Die Auftragstaxe für die Position 4700.00 wird von 21.6 TP auf 16.6 TP reduziert.",
     "Zur Position 4700.00 «Auftragstaxe» wurden die Taxpunkte von 21.6 auf 16.6 reduziert.",  # fffeed
-    "Die Reduktion von Position 4700.00 von 21.6 TP auf 16.6 TP tritt per 1. Juli 2026 in Kraft.",
+    # the three true forms the recheck found refused
+    "Die Positionen 4700.00 und 1368.00 werden in der Ausgabe 2026-07-01 geändert.",
+    "Die Tarife von Position 4700.00 und von Position 1368.00 werden per 1. Juli 2026 geändert.",
+    "Für Position 4700.00 und für Position 1368.00 wird per 1. Juli 2026 der Tarif geändert.",
+    "Bei Position 4700.00 wird die Auftragstaxe per 1. Juli 2026 von 21,6 TP auf 16,6 TP gesenkt.",
 ]
 
 
@@ -191,6 +195,63 @@ MUTATIONS = [  # acceptance 3 and the mutation test of every word class of the c
     ("the tariff turned into the position", "Der Tarif wird zur Position 4700.00 geändert."),
     ("the tariff turned into it, turned around", "Zur Position 4700.00 wird der Tarif geändert."),
     ("the tariff changed by the position", "Der Tarif wird von der Position 4700.00 geändert."),
+    # the recheck of 15 December: true parts, freely combined into a false whole
+    (
+        "an effect of one step on another",
+        "Die Position 4700.00 sinkt von 21,6 TP auf 16,6 TP und erhöht den Tarif der Position "
+        "1368.00 von 59,4 TP auf 64,4 TP.",
+    ),
+    (
+        "an effect of one step on another, named in full",
+        "Die Position 4700.00 sinkt von 21,6 TP auf 16,6 TP und erhöht den Tarif der Position "
+        "1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, ...) von 59,4 TP auf "
+        "64,4 TP.",
+    ),
+    (
+        "an effect of one step on another, passive",
+        "Durch die Position 4700.00, von 21.6 TP auf 16.6 TP gesenkt, wird der Tarif der Position "
+        "1368.00 von 59.4 TP auf 64.4 TP erhöht.",
+    ),
+    (
+        "one step in the other",
+        "Der Tarif der Position 4700.00 sinkt von 21.6 TP auf 16.6 TP bei der Erhöhung der Position "
+        "1368.00 von 59.4 TP auf 64.4 TP.",
+    ),
+    (
+        "a position related to itself",
+        "Die Position 1368.00 für die Position 1368.00 wird per 1. Juli 2026 geändert.",
+    ),
+    (
+        "a position related to itself, with its step",
+        "Der Tarif der Position 4700.00 für die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+    ),
+    ("a list of one position", "Die Positionen 4700.00 und 4700.00 werden per 1. Juli 2026 geändert."),
+    (
+        "designations swapped between commas",
+        "Die Position 4700.00, das Neugeborenen-Screening, und die Position 1368.00, die "
+        "Auftragstaxe, werden per 1. Juli 2026 geändert.",
+    ),
+    (
+        "designations swapped in brackets",
+        "Die Positionen 4700.00 (Neugeborenen-Screening) und 1368.00 (Auftragstaxe) werden per 1. "
+        "Juli 2026 geändert.",
+    ),
+    (
+        "designations swapped before the numbers",
+        "Das Neugeborenen-Screening (Position 4700.00) sinkt von 21.6 TP auf 16.6 TP.",
+    ),
+    (
+        "another position's designation in the predicate",
+        "Bei Position 4700.00 wird das Neugeborenen-Screening von 21.6 TP auf 16.6 TP gesenkt.",
+    ),
+    (
+        "the wrong edition in a list",
+        "Die Positionen 4700.00 und 1368.00 werden in der Ausgabe 2026-01-01 geändert.",
+    ),
+    (
+        "a tariff change listed for a text-only position",
+        "Die Tarife von Position 4700.00 und von Position 6107.35 werden per 1. Juli 2026 geändert.",
+    ),
 ]
 
 
@@ -199,8 +260,28 @@ def test_a_changed_claim_is_not_confirmed(text):
     assert not confirm(text, ALL)
 
 
-def test_the_closed_list_holds_no_negation_and_no_reason_word():
-    assert not set(bc.WORDS) & (set(pe.NEGATIONS) | set(pe.REASONS) | {"da", "weil", "dient", "um"})
+LEFT_TO_THE_JUDGES = [  # true, but none of the fixed forms: no confirmation is no verdict
+    "Die Auftragstaxe für die Position 4700.00 wird von 21.6 TP auf 16.6 TP reduziert.",
+    "Die Reduktion von Position 4700.00 von 21.6 TP auf 16.6 TP tritt per 1. Juli 2026 in Kraft.",
+    "Reduziert wird der Tarif der Position 4700.00 von 21.6 TP auf 16.6 TP.",
+]
+
+
+@pytest.mark.parametrize("text", LEFT_TO_THE_JUDGES)
+def test_a_true_sentence_of_no_fixed_form_is_left_to_the_judges(text):
+    assert not confirm(text, ALL)
+
+
+def test_the_forms_hold_no_negation_and_no_reason_word():
+    assert not bc.VOCABULARY & (set(pe.NEGATIONS) | set(pe.REASONS) | {"da", "weil", "dient", "um"})
+
+
+def test_the_words_of_a_true_claim_in_another_order_are_not_confirmed():
+    words = "Der Tarif der Position 4700.00 | sinkt | per 1. Juli 2026 | von 21.6 TP auf 16.6 TP"
+    parts = words.split(" | ")
+    confirmed = {o for o in permutations(parts) if confirm(" ".join(o) + ".", ALL)}
+
+    assert confirmed == {tuple(parts), (parts[2], parts[1], parts[0], parts[3])}
 
 
 def test_a_refusal_names_the_word_it_stopped_at():

@@ -342,4 +342,4 @@ def test_the_guard_sees_a_foreign_number_and_the_code_never_confirms_a_mutated_c
 
     assert seen[1][0] == seen[1][1] > 100  # every number that is in no source
     assert seen[2][0] > 500  # swapped numbers: reported, covered by the judges, no target
-    assert number_guard.VERSION == "number-guard/2"
+    assert number_guard.VERSION == "number-guard/3"
