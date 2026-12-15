@@ -55,7 +55,8 @@ An arm replaces Qwen3-4B only if all six hold:
 A tie goes to the smaller model, then the faster one. If no arm passes, Qwen3-4B stays and this page is a
 documented negative result.
 
-Everything above this line was committed before the first run (`77b84c8`, 2026-12-13 21:15 UTC) and is
+Everything above this line was committed before the first run (commit `77b84c8` of pull request #174,
+2026-12-13 21:15 UTC; the squash merge keeps it on the pull request, not on `main`) and is
 unchanged. Everything below was measured afterwards.
 
 ## Result in short
@@ -88,7 +89,7 @@ unchanged. Everything below was measured afterwards.
 | System | macOS 15.8.3 (24H241), on AC power, Low Power Mode off, no thermal or performance warning recorded |
 | Model server | Ollama 0.40.10, native, runner `llamacpp` on Metal (its log: 20.8 GiB available to the GPU); the service as installed, none of its settings changed |
 | Not running | Docker Desktop, a browser, any second model |
-| Code | this branch at `dc575ca` (the adapter settings), on `main` `cd4e94b` |
+| Code | commit `dc575ca` of pull request #174 (the adapter settings), on `main` `cd4e94b` |
 | Embedder | `intfloat/multilingual-e5-small`, loaded before the first timed question of every arm |
 
 | Tag | Arms | Parameters | Build | Digest | Size on disk | Licence | `thinking` in `/api/show` | Sampling the tag carries |
@@ -415,6 +416,9 @@ What the measurement adds to that decision:
 - **The count request should stop after one token (`num_predict` 1) before any larger tag becomes a
   default**: as measured, about half of every A1 run is spent on it.
 - Qwen3-4B stays the reader of the import in any case.
+
+**Decision of the author, 2026-12-15: keep.** `qwen3:4b-instruct-2507-q4_K_M` stays the default model of the
+agent; the negative result above stands as measured.
 
 ## Not verified
 
