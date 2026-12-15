@@ -1159,3 +1159,49 @@ def test_a_verified_change_keeps_its_place_beside_an_unconfirmed_one():
     place = {code: next(n for n, line in enumerate(lines) if line.startswith(f"- {code}"))
              for code in ("4700.00", "1368.00")}
     assert verified < place["1368.00"] < stated < place["4700.00"]
+
+
+# --- the continuation of a page and the date of the change (#186) ---------------------------------
+
+OPEN, NEXT, DATE = "x/a1", "x/a1-next", "x/date"
+
+
+def test_a_supplied_passage_with_an_open_end_brings_its_continuation_directly_after_it():
+    chosen = pe.assemble(
+        SEEDED, [], ["x/r1", "x/r2"], positions=[P1, P2, P3], continued={OPEN: NEXT}
+    )
+    assert chosen[:2] == [(OPEN, "brief"), (NEXT, "continuation")]
+    assert len(chosen) == pe.MAX_INITIAL  # it counts: the agent takes five passages, no more
+    found = pe.assemble(
+        [], [_found("9001.00", OPEN)], ["x/r1"], positions=[P1], continued={OPEN: NEXT}
+    )
+    assert found == [(OPEN, "followup"), (NEXT, "continuation"), ("x/r1", "initial")]
+    ranked = pe.assemble([], [], ["x/r1", OPEN], positions=[P1], continued={OPEN: NEXT})
+    assert ranked == [("x/r1", "initial"), (OPEN, "initial"), (NEXT, "continuation")]
+    closed = pe.assemble(SEEDED, [], [], positions=[P1, P2, P3], continued={"x/other": NEXT})
+    assert NEXT not in {pid for pid, _ in closed}  # the control
+
+
+def test_an_open_passage_is_not_supplied_without_its_continuation():
+    """One place left: the passage that needs two leaves it to the next one."""
+    chosen = pe.assemble(
+        [], [], ["x/r1", "x/r2", OPEN, "x/r3"], 3, positions=[P1], continued={OPEN: NEXT}
+    )
+    assert chosen == [("x/r1", "initial"), ("x/r2", "initial"), ("x/r3", "initial")]
+
+
+def test_the_date_of_the_change_keeps_its_place_against_follow_ups_and_ranking():
+    follow_ups = [_found("9004.00", "x/d1", "x/d2", "x/d3")]
+    chosen = pe.assemble(
+        SEEDED, follow_ups, ["x/r1"], positions=[P1, P2, P4], validity=[DATE, None, DATE]
+    )
+    origins = dict(chosen)
+    assert origins[DATE] == "validity" and len(chosen) == pe.MAX_INITIAL
+    assert {"x/a1", "x/b1", "x/d1"} <= set(origins)  # every position keeps its best passage
+
+
+def test_a_date_that_the_brief_or_a_page_break_already_brings_takes_one_place():
+    chosen = pe.assemble(
+        [OPEN, "x/b1"], [], [], positions=[P1, P2], validity=[NEXT, "x/b1"], continued={OPEN: NEXT}
+    )
+    assert chosen == [(OPEN, "brief"), (NEXT, "validity"), ("x/b1", "brief")]

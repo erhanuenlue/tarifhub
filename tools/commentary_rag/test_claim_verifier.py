@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import claim_verifier as cv
+import generation
 import httpx
 import pytest
 import product_evidence as pe
@@ -33,6 +34,10 @@ from test_product_evidence import (
     SCREENING,
 )
 
+CALIBRATED = (
+    Path(__file__).resolve().parents[2]
+    / "docs/evidence/2026-12-14-claim-verifier-calibration/results.json"
+)
 CONTROL = [AUFTRAGSTAXE, SCREENING, MICROARRAY_CONTENT]
 SUPPLIED = [S24_1, S25_5, S25_7, S41_1]
 
@@ -661,3 +666,67 @@ def test_a_claim_two_cited_passages_contradict_together_names_each_passage():
 def test_a_list_of_judges_none_of_which_has_its_key_leaves_the_check_off():
     assert cv.configured({cv.SWITCH: "luna"}) == ([], "no judge key set")
     assert cv.configured({cv.SWITCH: "luna,jev,astra"}) == ([], "no judge key set")
+
+
+# --- the judges read what the answering model reads (#186) ----------------------------------------
+
+TABLED = {
+    "passage_id": "2026-07-01/p5/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 5,
+    "page_label": "5/9",
+    "section": "2.4",
+    "section_title": "Tarifanpassung «Analysenliste»",
+    "document_title": "Änderungen per 1. Juli 2026",
+    "text": "Vitamin D 1006.00 20",
+    "context": "Bezeichnung Pos.-Nr. Kürzung um (in %)",
+}
+
+
+def _checked(name: str, seen: list) -> dict:
+    """One claim citing TABLED, through ``check`` to the judge's transport (its answer is refused:
+    what was sent is what is asked here)."""
+    client = _client(lambda body: httpx.Response(500, json={"error": "x"}), seen)
+    claim = {"text": "Vitamin D wird um 20 % gekürzt.", "citations": [TABLED["passage_id"]]}
+    answer = {"status": "answered", "claims": [claim], "missing_evidence": []}
+    code = {"status": "consistent", "withheld": [], "checks": []}
+    return cv.check(
+        answer,
+        code,
+        records={TABLED["passage_id"]: TABLED},
+        supplied=[TABLED["passage_id"]],
+        judges=[cv.build(ENTRY[name], "test-key", client)],
+    )
+
+
+@pytest.mark.parametrize("name", ["luna", "jev", "astra"])
+def test_every_judge_gets_the_passage_in_the_answering_model_s_envelope(name):
+    seen: list = []
+    source = _checked(name, seen)["source_check"]
+
+    body = json.loads(seen[0].content)
+    if name == "luna":
+        state = json.loads(body["input"])
+    elif name == "jev":
+        state = body["state"]
+    else:
+        state = json.loads(body["messages"][-1]["content"])
+    sent = state["passages"][TABLED["passage_id"]]
+    assert sent == generation._passage(TABLED)
+    for part in (
+        'ausgabe="2026-07-01"',
+        'dokument="Änderungen per 1. Juli 2026"',
+        'seite="5"',
+        'abschnitt="2.4"',
+        'abschnittstitel="Tarifanpassung «Analysenliste»"',
+        "<tabellenkopf>Bezeichnung Pos.-Nr. Kürzung um (in %)</tabellenkopf>",
+        "Vitamin D 1006.00 20",
+    ):
+        assert part in sent
+    assert source["passage_format"] == cv.PASSAGE_FORMAT
+
+
+def test_the_wording_is_the_calibrated_one_and_the_envelope_has_its_own_version():
+    recorded = json.loads(CALIBRATED.read_text(encoding="utf-8"))
+    assert [cv.wording_sha256()] == recorded["wording_sha256"]
+    assert cv.PASSAGE_FORMAT not in json.dumps(cv.WORDING)

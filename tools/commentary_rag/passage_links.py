@@ -1,0 +1,196 @@
+"""Which commentary passages belong together in the Change Analyst's evidence (issue #186).
+
+The product's passages are cut at every page end and section (product_passages.py), and the brief
+anchors a position to the evaluation corpus's passages (ADR-029). Three rules join them again:
+
+* ``continuations``: the last passage of a section on a page that ends in an open sentence ("...
+  nicht zutreffen:") is continued by the section's first passage on the next page. Who gets the
+  first gets the second directly after it (product_evidence.assemble; ``LinkedRetriever`` for the
+  model's own searches).
+* ``resolved``: an anchor whose match stands in a footnote points to the footnote's passage. The
+  brief's corpus still joins a footnote to the body text above it.
+* ``validity``: the passage that says from when the change of the position's own section applies,
+  from the brief's ``in_force`` anchors.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+
+import change_brief
+import change_evidence as ev
+import corpus
+import evidence_search
+import product_evidence
+import retrieval
+
+_FOOTNOTE = re.compile(r"/fn\d+$")
+_CLOSED = (".", "?", "!", "»", ")", '"', "“", "”", "’", "'")
+
+
+def continuations(records: Mapping[str, Mapping]) -> dict[str, str]:
+    """Per passage that ends its page in an open sentence, the passage that continues it: the same
+    section's first one on the next page. A sentence is open when it ends with a colon or without
+    a closing mark. Footnotes are printed below the text and neither end nor continue it."""
+    pieces: dict[tuple, list[tuple[int, str]]] = {}
+    for pid, r in records.items():
+        if r["section"] is not None and not _FOOTNOTE.search(pid):
+            key = (r["edition"], r.get("document_sha256"), r["section"], r["page"])
+            pieces.setdefault(key, []).append((int(pid.rsplit("/", 1)[-1]), pid))
+    out = {}
+    for (*document, section, page), here in sorted(pieces.items(), key=str):
+        following = pieces.get((*document, section, page + 1))
+        last = max(here)[1]
+        if following and not records[last]["text"].rstrip().endswith(_CLOSED):
+            out[last] = min(following)[1]
+    return out
+
+
+class LinkedRetriever:
+    """A run's ranking for the model's own searches, in which a passage with an open end is followed
+    by its continuation.
+
+    The search tool (evidence_search.search_commentary) returns the first new passages among the top
+    of the ranking, at most five a search and ten a question, so what it will return is decided
+    here: a continuation is ranked directly after its passage, and a passage whose continuation no
+    longer fits is ranked last instead of being supplied alone. ``supplied`` is what the question
+    has at the start; the passages of each search are added as the tool adds them. One retriever
+    serves one question, once."""
+
+    def __init__(
+        self,
+        retriever,
+        continued: Mapping[str, str],
+        supplied: Iterable[str],
+        limits: evidence_search.SearchLimits | None = None,
+    ) -> None:
+        self._retriever = retriever
+        self._continued = continued
+        self._supplied = set(supplied)
+        self._limits = limits or evidence_search.SearchLimits()
+
+    def rank(self, query: str, *, method: str, editions) -> list[retrieval.Hit]:
+        """The ranking of the query with each continuation after its passage."""
+        hits = self._retriever.rank(query, method=method, editions=editions)
+        by_id = {h.passage_id: h for h in hits}
+        left = min(self._limits.per_search, self._limits.max_passages - len(self._supplied))
+        first: list[str] = []  # the ranking as far as this search can return it
+        late: list[str] = []
+        for hit in hits:
+            if hit.passage_id in first:
+                continue
+            group = [hit.passage_id]
+            while (after := self._continued.get(group[-1])) in by_id and after not in group:
+                group.append(after)
+            group = [pid for pid in group if pid == hit.passage_id or pid not in first]
+            new = [pid for pid in group if pid not in self._supplied]
+            if len(new) > 1 and len(new) > left:
+                late.append(hit.passage_id)
+                continue
+            # a continuation the question already has keeps its own rank
+            first += [pid for pid in group if pid == hit.passage_id or pid in new]
+            left -= len(new)
+        order = [*first, *late]
+        seen = order[: self._limits.window]
+        room = min(self._limits.per_search, self._limits.max_passages - len(self._supplied))
+        self._supplied.update([pid for pid in seen if pid not in self._supplied][: max(0, room)])
+        return [by_id[pid] for pid in order]
+
+
+def resolved(positions: Sequence[Mapping], records: Mapping[str, Mapping]) -> list[dict]:
+    """The positions with every anchor on the product passage that holds its match. An anchor moves
+    only when its passage does not name the position (by number or designation), or holds none of
+    the matched words of a text change, and a footnote printed on that page does."""
+    footnotes: dict[tuple, list[str]] = {}
+    for pid, r in records.items():
+        if _FOOTNOTE.search(pid):
+            footnotes.setdefault((r["edition"], r["page"]), []).append(pid)
+
+    def moved(position: Mapping, kind: str, anchor: Mapping) -> Mapping:
+        def holds(pid: str) -> bool:
+            text = records[pid]["text"] if pid in records else ""
+            if kind == "commentary":
+                return product_evidence.names(text, position)
+            return any(word in text.casefold() for word in anchor.get("matched") or ())
+
+        if holds(anchor["passage_id"]):
+            return anchor
+        for pid in footnotes.get((anchor["edition"], anchor["page"]), ()):
+            if holds(pid):
+                return {**anchor, "passage_id": pid, "section": records[pid]["section"]}
+        return anchor
+
+    return [
+        {
+            **position,
+            **{
+                kind: [moved(position, kind, a) for a in position.get(kind) or []]
+                for kind in ("commentary", "content")
+            },
+        }
+        for position in positions
+    ]
+
+
+@dataclass(frozen=True)
+class Validity:
+    """The passage that dates a position's change, and how it was found: the brief's ``in_force``
+    anchor in the position's ``own_section`` (its heading names the position), in a
+    ``position_section`` (it names the position, its heading no other one) or in an
+    ``section_of_others`` (its heading names another position); or, when the brief anchors none there,
+    the ``section_sentence`` that the brief's own pattern finds."""
+
+    position: str
+    passage_id: str
+    way: str
+
+
+def validity(position: Mapping, records: Mapping[str, Mapping]) -> Validity | None:
+    """The in-force sentence of the section that holds the position's own change (``position`` as
+    ``resolved`` gives it), or None when that section states none.
+
+    The brief anchors the sentence of every section that mentions the position. July 2026 states
+    the step of 4700.00 in section 2.5, whose heading and date are about 1368.00, and lowers the
+    tariff in section 2.4, whose heading names no position. So the heading decides first and the
+    position's best anchor only between equals."""
+    best: dict[tuple, int] = {}  # each section that holds an anchor of the position
+    for anchor in [*(position.get("commentary") or []), *(position.get("content") or [])]:
+        pid = anchor["passage_id"]
+        if pid in records:
+            key = (records[pid]["edition"], records[pid]["section"])
+            rank = product_evidence._priority(position, anchor, records[pid]["text"])
+            best[key] = max(best.get(key, 0), rank)
+
+    def order(pid: str, own: bool) -> tuple[int, int]:
+        record = records[pid]
+        others = set(ev.CODE.findall(record["section_title"] or "")) - {position["bag_code"]}
+        rank = best.get((record["edition"], record["section"]), 0)
+        return (0 if own else 2 if others else 1), -rank
+
+    found = []
+    for n, anchor in enumerate(position.get("in_force") or []):
+        pid, own = anchor["passage_id"], bool(anchor.get("own_section"))
+        # a section outside ``best`` names the position only in a footnote of another section
+        if pid in records and (own or _section(records[pid]) in best):
+            found.append((*order(pid, own), n, pid))
+    if found:
+        way, _, _, pid = min(found)
+        ways = ("own_section", "position_section", "section_of_others")
+        return Validity(position["bag_code"], pid, ways[way])
+    stated = [
+        (*order(pid, False), n, pid)
+        for n, (pid, r) in enumerate(records.items())
+        if _section(r) in best and _dates(r["text"])
+    ]
+    return Validity(position["bag_code"], min(stated)[-1], "section_sentence") if stated else None
+
+
+def _section(record: Mapping) -> tuple:
+    return record["edition"], record["section"]
+
+
+def _dates(text: str) -> bool:
+    """Whether a sentence of the text says from when a change applies, as the brief reads it."""
+    return any(change_brief._IN_FORCE.search(s) for s in corpus._sentences(text))

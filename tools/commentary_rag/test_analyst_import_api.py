@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analyst_api
 import analyst_store
 import local_provider
+import product_index
 from test_analyst_api import CitingOllama
 import test_change_brief
 from test_change_brief import JAN, JUL
@@ -312,3 +313,112 @@ def test_without_a_store_url_the_api_answers_503_and_names_the_one_setting(no_st
         "set TARIFHUB_ANALYST_STORE_URL; a native start uses a sqlite:/// URL "
         "(docs/agents/change-analyst.md, section Start)",
     )
+
+
+# --------------------------------------------------------------------------- #
+# A comparison of another index schema (#186)
+# --------------------------------------------------------------------------- #
+
+
+def _agent_run(api, key: str):
+    return api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["4700.00"], "from": JAN, "to": JUL, "comparison": key},
+    )
+
+
+@pytest.mark.parametrize("schema", [None, "analyst_index", "analyst_index_v9"])
+def test_a_comparison_of_another_index_schema_is_refused_in_plain_german(
+    api, monkeypatch, schema
+):
+    """Its revision number would name other passages in today's index. None: a comparison stored
+    before the schema was recorded."""
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    assert wait_for_job(api)["status"] == "done"
+    (comparison,) = api.get("/api/v1/comparisons").json()
+    assert comparison["summary"]["index"]["schema"] == product_index.SCHEMA
+    original = analyst_store.Store.comparison
+
+    def other(self, key):
+        found = original(self, key)
+        index = {k: v for k, v in found["summary"]["index"].items() if k != "schema"}
+        if schema is not None:
+            index["schema"] = schema
+        return {**found, "summary": {**found["summary"], "index": index}}
+
+    def unread(*args, **kwargs):
+        raise AssertionError("the index was read for a comparison it does not belong to")
+
+    monkeypatch.setattr(analyst_store.Store, "comparison", other)
+    monkeypatch.setattr(product_index, "records", unread)
+    refused = _agent_run(api, comparison["comparison_key"])
+    assert refused.status_code == 409
+    problem = refused.json()
+    assert problem["title"] == "Vergleich veraltet"
+    assert "noch einmal importieren" in problem["detail"] and JUL in problem["detail"]
+
+
+def test_a_comparison_of_the_current_schema_is_not_refused_as_outdated(api):
+    """The control: the run goes past the stored comparison (and ends at the missing model)."""
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    assert wait_for_job(api)["status"] == "done"
+    (comparison,) = api.get("/api/v1/comparisons").json()
+    answered = _agent_run(api, comparison["comparison_key"]).json()
+    assert answered.get("title") != "Vergleich veraltet"
+
+
+# --------------------------------------------------------------------------- #
+# What the agent starts from, with and without a stored comparison (#186)
+# --------------------------------------------------------------------------- #
+
+OPEN_END = [page[:] for page in test_change_brief.JULY_COMMENTARY]
+OPEN_END[1].insert(-1, "Die Argumente treffen beim Neugeborenen-Screening nicht zu:")
+
+
+@pytest.fixture()
+def open_end_api(tmp_path, monkeypatch):
+    """The API over a repository whose section 2.5 breaks off at the end of page 2."""
+    manifest = test_change_brief.build_repo(tmp_path / "open", july_commentary=OPEN_END)
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'open' / 'al.db'}")
+    monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(manifest))
+    monkeypatch.setenv("TARIFHUB_ANALYST_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setenv("TARIFHUB_ANALYST_RUNS", str(tmp_path / "runs"))
+    monkeypatch.setenv("TARIFHUB_ANALYST_STORE_URL", f"sqlite:///{tmp_path / 'store.db'}")
+    monkeypatch.setattr(analyst_api, "DOCUMENTS", analyst_api._Documents())
+    monkeypatch.setattr(analyst_api, "_LOADED", {})
+    monkeypatch.setattr(analyst_api, "_reader", Reader)
+    original = local_provider.client
+    monkeypatch.setattr(
+        analyst_api.local_provider,
+        "client",
+        lambda url, **options: original(
+            url, upstream=httpx.MockTransport(CitingOllama()), **options
+        ),
+    )
+    return TestClient(analyst_api.app)
+
+
+@pytest.mark.parametrize("path", ["comparison", "no comparison"])
+def test_both_agent_paths_start_with_the_continuation_and_the_date(open_end_api, path):
+    api = open_end_api
+    body = {"positions": ["4700.00"], "from": JAN, "to": JUL}
+    if path == "comparison":
+        assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+        assert wait_for_job(api)["status"] == "done"
+        (comparison,) = api.get("/api/v1/comparisons").json()
+        body["comparison"] = comparison["comparison_key"]
+    answered = api.post("/api/v1/agent-runs", json=body)
+    assert answered.status_code == 200, answered.text
+    run = answered.json()
+
+    given = [(p["passage_id"], p["how"]) for p in run["passages"] if p["how"] != "search"]
+    ids = [pid for pid, _ in given]
+    start = ids.index("2026-07-01/p2/s2.5/1")
+    assert ids[start + 1] == "2026-07-01/p3/s2.5/1"  # the page break, read on
+    assert run["evidence"]["continued"] == {"2026-07-01/p2/s2.5/1": "2026-07-01/p3/s2.5/1"}
+    (dated,) = run["evidence"]["validity"]
+    # section 2.4 lowers the Auftragstaxe; the date of 2.5 is about 1368.00
+    assert (dated["position"], dated["passage_id"]) == ("4700.00", "2026-07-01/p2/s2.4/1")
+    text = {p["passage_id"]: p["text"] for p in run["passages"]}
+    assert "treten per 1. Juli 2026 in Kraft" in text[dated["passage_id"]]
+    assert run["evidence"]["displaced"] == []

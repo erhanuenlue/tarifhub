@@ -20,7 +20,19 @@ JUL = "2026-07-01"
 
 
 def passage(text: str, context: str = "", edition: str = JUL, pid: str = "2026-07-01/p4/s2.4/3"):
-    return {"passage_id": pid, "edition": edition, "text": text, "context": context}
+    """One record as the index gives it (generation._passage reads every field of it)."""
+    _, page, section, _ = pid.split("/")
+    return {
+        "passage_id": pid,
+        "edition": edition,
+        "document_title": "Kommentar",
+        "page": int(page[1:]),
+        "page_label": None,
+        "section": section[1:],
+        "section_title": "Titel",
+        "text": text,
+        "context": context,
+    }
 
 
 SAVINGS = passage(

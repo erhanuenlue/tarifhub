@@ -10,7 +10,7 @@ language model reads one whole section at a time, and code does everything else:
 * **Sections** are the commentary parser's passages (corpus.py, unchanged), grouped by section
   number and split into numbered sentences (S1, S2, ...) with their page. A footnote moves to the
   section whose text carries its marker. Its text is set smaller than the body text, so the PDF's
-  word boxes show where it starts. In July 2026, footnote 1 lists 131 positions under section 2.3,
+  word boxes show where it starts. In July 2026, footnote 1 lists 132 positions under section 2.3,
   although the page's text places it in section 2.4.
 * **Change groups** collect the positions with the same official change: the same workbook column
   with the same words removed and inserted, read from the edition comparison. One reading then
@@ -206,21 +206,35 @@ def _joined(lines: list[list[Word]]) -> str:
     return corpus.normalize(text)
 
 
-def footnotes(data: bytes, *, pdftotext: str = "pdftotext") -> list[Footnote]:
-    """The footnotes of a commentary PDF (its bytes, as the caller checked them against the
-    SHA-256 the manifest pins) with the section of each marker.
+@dataclass(frozen=True)
+class Marker:
+    """A footnote's number where the text calls it, with the words around it on its line."""
+
+    number: int
+    page: int
+    before: str
+    after: str
+
+
+@dataclass(frozen=True)
+class _Layout:
+    """What the word boxes of a commentary PDF show beside its text."""
+
+    headings: list[tuple[int, float, str]]  # (page, top, section number)
+    markers: list[tuple[int, float, Marker]]  # (page, top, marker), in reading order
+    notes: list[tuple[int, int, str]]  # (number, page, text)
+
+
+def _layout(data: bytes, pdftotext: str) -> _Layout:
+    """The numbered headings, the footnotes and their markers of a commentary PDF.
 
     On every page the body size is the most frequent word height. A footnote starts with a small
     number at the left of a line set in footnote size (60 to 92 % of the body size) and runs to
-    the next footnote or the page's foot. A marker is a small number inside the text above. The
-    section of a marker is the last numbered heading (set larger than the body) before it.
+    the next footnote or the page's foot. A marker is a small number inside the text above. A
+    numbered heading is set larger than the body.
     """
     pages = _pages_of_words(data, pdftotext)
-    headings: list[tuple[int, float, str]] = []  # (page, top, number)
-    markers: dict[
-        int, tuple[int, float]
-    ] = {}  # footnote number -> (page, top) of its marker
-    notes: list[tuple[int, int, str]] = []  # (number, page, text)
+    out = _Layout([], [], [])
     for index, words in enumerate(pages, start=1):
         if not words:
             continue
@@ -249,15 +263,16 @@ def footnotes(data: bytes, *, pdftotext: str = "pdftotext") -> list[Footnote]:
             first = line[0]
             match = _HEADING.match(first[0])
             if match and first[2] < foot and first[4] - first[2] >= 1.05 * body:
-                headings.append((index, first[2] - 4, match[1]))
-            for w in line[1:]:
+                out.headings.append((index, first[2] - 4, match[1]))
+            for k, w in enumerate(line[1:], start=1):
                 if (
                     w[0].isdigit()
                     and len(w[0]) <= 2
                     and w[4] - w[2] < 0.8 * body
                     and w[2] < foot
                 ):
-                    markers.setdefault(int(w[0]), (index, w[2]))
+                    before, after = (" ".join(x[0] for x in part) for part in (line[:k], line[k + 1 :]))
+                    out.markers.append((index, w[2], Marker(int(w[0]), index, before, after)))
         for k, n in enumerate(starts):
             end = starts[k + 1] if k + 1 < len(starts) else len(lines)
             body_lines = [
@@ -265,16 +280,35 @@ def footnotes(data: bytes, *, pdftotext: str = "pdftotext") -> list[Footnote]:
                 for line in lines[n:end]
             ]
             text = _joined([line for line in body_lines if line])
-            notes.append((int(lines[n][0][0]), index, text))
+            out.notes.append((int(lines[n][0][0]), index, text))
+    return out
+
+
+def footnotes(data: bytes, *, pdftotext: str = "pdftotext") -> list[Footnote]:
+    """The footnotes of a commentary PDF (its bytes, as the caller checked them against the
+    SHA-256 the manifest pins) with the section of each marker: the last numbered heading before
+    the first marker of the footnote's number (``_layout`` says how both are found)."""
+    layout = _layout(data, pdftotext)
+    first: dict[int, tuple[int, float]] = {}
+    for page, top, marker in layout.markers:
+        first.setdefault(marker.number, (page, top))
     out = []
-    for number, page, text in notes:
-        where = markers.get(number)
+    for number, page, text in layout.notes:
+        where = first.get(number)
         section = None
         if where is not None:
-            before = [h for h in headings if (h[0], h[1]) <= where]
+            before = [h for h in layout.headings if (h[0], h[1]) <= where]
             section = before[-1][2] if before else None
         out.append(Footnote(number, page, text, section))
     return out
+
+
+def markers(data: bytes, *, pdftotext: str = "pdftotext") -> list[Marker]:
+    """Every place where the text of a page calls a footnote printed on that page, in reading
+    order. A small number without such a footnote (an exponent) is no marker."""
+    layout = _layout(data, pdftotext)
+    printed = {(number, page) for number, page, _ in layout.notes}
+    return [m for _, _, m in layout.markers if (m.number, m.page) in printed]
 
 
 def _squashed(text: str) -> tuple[str, list[int]]:

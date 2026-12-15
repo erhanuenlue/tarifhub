@@ -32,9 +32,9 @@ from itertools import combinations
 import change_evidence as ev
 import evidence_search
 
-MAX_INITIAL = (
-    5  # the agent condition's initial passages (evidence_agent.CONDITIONS["agent"])
-)
+# the agent condition's initial passages (evidence_agent.CONDITIONS["agent"]): run_case refuses more,
+# so a continuation and the date of a change take places among the five
+MAX_INITIAL = 5
 MAX_FOLLOW_UPS = 2  # follow-up searches use the loop's own two search rounds
 PER_POSITION = 3  # passages one follow-up may add, best first, each naming its position
 SHORT_DESIGNATION = (
@@ -570,7 +570,7 @@ def follow_up(  # noqa: PLR0913 - the search tool takes its bounds by keyword
     return done
 
 
-def assemble(  # noqa: PLR0913 - the selected positions and their quotes by keyword
+def assemble(  # noqa: PLR0913 - the selected positions and their passages by keyword
     seeded: Sequence[str],
     follow_ups: Sequence[FollowUp],
     ranking: Sequence[str],
@@ -578,40 +578,70 @@ def assemble(  # noqa: PLR0913 - the selected positions and their quotes by keyw
     *,
     positions: Sequence[Mapping],
     first: Sequence[Sequence[str]] | None = None,
+    validity: Sequence[str | None] = (),
+    continued: Mapping[str, str] | None = None,
 ) -> list[tuple[str, str]]:
     """The initial passages with how each came, ``limit`` in all, filled one position at a time
-    as ``seed`` fills them: in the order selected, each position not yet covered first gets one
-    passage (its best seeded one, else its first follow-up find), then the remaining follow-up
-    finds, then the seed's tail, then the fresh ranking. So follow-up finds never push out a
-    position's only verified passage.
+    as ``seed`` fills them: in the order selected, each position first gets its best seeded passage;
+    then each the passage that dates its change (``validity``, passage_links.validity); then a
+    position without a seeded passage gets its first follow-up find; then come the remaining
+    follow-up finds, the seed's tail and the fresh ranking. So follow-up finds never push out a
+    position's only verified passage or its date.
+
+    A passage that ends its page in an open sentence brings the one that continues it
+    (``continued``, passage_links.continuations), directly after it. Both count; where only one
+    place is left, the next passage takes it.
 
     A seeded passage belongs to a position when ``seed`` took it from that position's ``first``
     passages or the brief's anchors. Listed by origin: the brief's passages in seed order, the
-    follow-ups' finds, then the ranking's."""
+    dates, the follow-ups' finds, then the ranking's."""
+    continued = continued or {}
     found: dict[str, list[str]] = {}
     for done in follow_ups:
         found.setdefault(done.position, []).extend(
             pid for pid in done.added if pid not in seeded
         )
     adds = list(dict.fromkeys(pid for finds in found.values() for pid in finds))
+    dates = list(dict.fromkeys(pid for pid in validity if pid))
     taken: set[str] = set()
+
+    def with_continuation(pid: str) -> list[str]:
+        group = [pid]
+        while (after := continued.get(group[-1])) and after not in group:
+            group.append(after)
+        return group
+
+    def take(pid: str) -> bool:
+        group = {*with_continuation(pid)}
+        if len(taken | group) > limit:
+            return False
+        taken.update(group)
+        return True
+
+    def cover(queue: Sequence[str]) -> None:
+        if not taken & set(queue):
+            any(take(pid) for pid in queue)  # the best one that fits
+
+    anchored = []
     for n, position in enumerate(positions):
         own = {*(first[n] if first else ()), *_anchored(position)}
-        queue = [pid for pid in seeded if pid in own] or found.get(
-            position["bag_code"], []
-        )
-        if queue and len(taken) < limit and not taken & set(queue):
-            taken.add(queue[0])
-    for pid in [*adds, *seeded]:
-        if len(taken) < limit:
-            taken.add(pid)
-    chosen = [(pid, "brief") for pid in seeded if pid in taken]
-    chosen += [(pid, "followup") for pid in adds if pid in taken]
-    for pid in ranking:
-        if len(chosen) >= limit:
-            break
-        if pid not in {c for c, _ in chosen}:
-            chosen.append((pid, "initial"))
+        anchored.append([pid for pid in seeded if pid in own])
+        cover(anchored[-1])
+    for pid in dates:
+        take(pid)
+    for position, queue in zip(positions, anchored, strict=True):
+        if not queue:
+            cover(found.get(position["bag_code"], []))
+    ranked = [pid for pid in dict.fromkeys(ranking) if pid not in {*seeded, *dates, *adds}]
+    for pid in [*adds, *seeded, *ranked]:
+        take(pid)
+    origins = [(seeded, "brief"), (dates, "validity"), (adds, "followup"), (ranked, "initial")]
+    origin = {pid: how for pids, how in reversed(origins) for pid in pids}
+    following = {after for pid in taken for after in with_continuation(pid)[1:]}
+    chosen: list[tuple[str, str]] = []
+    for pid in dict.fromkeys(pid for pids, _ in origins for pid in pids):
+        if pid in taken and pid not in following:
+            chosen += [(p, origin.get(p, "continuation")) for p in with_continuation(pid)]
     return chosen
 
 

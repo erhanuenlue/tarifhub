@@ -78,7 +78,9 @@ STEPS = (
 # 2 (2026-12-03): roles (statement, rationale, background, validity), the designation and the
 # immediate context as links, per-change status with counts, the brief's coverage left as built.
 # 3 (2026-12-04): each edition's own tax-point step from the frozen records (tax_point_steps).
-BRIEF_VERSION = 3
+# 4 (2026-12-15): the product index's own passages (product_passages.py) in a new schema, whose
+# revisions count from 1 again: a comparison of the first index is not served from this one.
+BRIEF_VERSION = 4
 
 
 # --------------------------------------------------------------------------- #
@@ -499,9 +501,9 @@ def affected(comparison) -> list[str]:
 def comparison_key(
     manifest: holdout.Approved, start: date, end: date, revision: int | None, model: str
 ) -> str:
-    """What a stored comparison depends on: both editions' documents, the index revision, the
-    reading model, the prompt version and the brief version. A change to how briefs or reasons
-    are built raises BRIEF_VERSION (or section_reader.PROMPT_VERSION); an edit that changes
+    """What a stored comparison depends on: both editions' documents, the index schema and its
+    revision (each schema counts its own from 1), the reading model, the prompt version and the
+    brief version. A change to how briefs or reasons are built raises BRIEF_VERSION (or section_reader.PROMPT_VERSION); an edit that changes
     neither, such as a comment, keeps the stored comparison. The documents are those of the
     job's approved manifest (holdout.Approved): its one parse, never the file read again."""
     parsed = manifest.manifest
@@ -515,6 +517,7 @@ def comparison_key(
         "from": start.isoformat(),
         "to": end.isoformat(),
         "documents": documents,
+        "index_schema": product_index.SCHEMA,
         "index_revision": revision,
         "model": model,
         "prompt_version": section_reader.PROMPT_VERSION,
@@ -776,30 +779,18 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
             )
         else:
             pdf, document = found
-            passages = [
-                {**p, "passage_id": product_index.passage_id(p["locator"])}
+            indexed_document = any(
+                p["document_sha256"] == document.sha256
                 for p in index.passages(revision, permitted=split_lock.admits)
-                if p["document_sha256"] == document.sha256
-            ]
-            as_corpus = [
-                corpus.Passage(
-                    passage_id=p["passage_id"],
-                    edition=p["edition"],
-                    document_sha256=p["document_sha256"],
-                    source_url=p["source_url"],
-                    page=p["page"],
-                    page_label=p["page_label"],
-                    section=p["section"],
-                    section_title=p["section_title"],
-                    text=p["text"],
-                    text_sha256="",
-                    tokens=0,
-                    split="",
-                )
-                for p in sorted(passages, key=lambda p: _order(p["passage_id"]))
-            ]
-            notes = section_reader.footnotes(_checked(pdf, document.sha256))
-            sections, problems = section_reader.sections(as_corpus, notes)
+            )
+            data = _checked(pdf, document.sha256)
+            # the parser's passages, not the index's: the footnotes are still in them, and the
+            # section reading moves each to its marker's section itself
+            uncut = (
+                index.uncut(edition.isoformat(), document, data) if indexed_document else []
+            )
+            notes = section_reader.footnotes(data)
+            sections, problems = section_reader.sections(uncut, notes)
             offered = section_reader.candidates(sections, groups)
             hits = 0
             for n, section in enumerate(sections, start=1):
@@ -891,6 +882,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
                     "model": model,
                 },
                 "index": {
+                    "schema": product_index.SCHEMA,
                     "revision": revision,
                     "coverage": indexed["coverage"],
                     "not_indexed": indexed["not_indexed"],
@@ -961,9 +953,3 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         report["error"] = {"code": error["code"], "step": current}
         store.update_job(job_id, steps, status="failed", report=report)
         raise
-
-
-def _order(passage_id: str) -> tuple:
-    """Page order of a passage ID (edition/pN/sX/k)."""
-    _, page, _, piece = passage_id.split("/")
-    return int(page[1:]), int(piece)
