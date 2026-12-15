@@ -1205,3 +1205,52 @@ def test_a_date_that_the_brief_or_a_page_break_already_brings_takes_one_place():
         [OPEN, "x/b1"], [], [], positions=[P1, P2], validity=[NEXT, "x/b1"], continued={OPEN: NEXT}
     )
     assert chosen == [(OPEN, "brief"), (NEXT, "validity"), ("x/b1", "brief")]
+
+
+DATE_2, DATE_3 = "x/date2", "x/date3"
+
+
+def test_every_date_has_a_place_where_a_shorter_choice_of_passages_leaves_it_one():
+    """9001.00's best passage needs two places; its second one needs one, and then all fit."""
+    seeded = [OPEN, "x/b1", "x/c1", "x/a2"]
+    chosen = pe.assemble(
+        seeded, [], [], positions=[P1, P2, P3], validity=[DATE, DATE_3], continued={OPEN: NEXT}
+    )
+    assert {pid for pid, _ in chosen} == {"x/a2", "x/b1", "x/c1", DATE, DATE_3}
+    alone = pe.assemble(seeded, [], [], positions=[P1], validity=[DATE], continued={OPEN: NEXT})
+    assert [pid for pid, _ in alone][:2] == [OPEN, NEXT]  # the control: the best one where it fits
+
+
+def test_where_six_places_are_needed_every_position_keeps_a_passage_and_the_last_date_is_left_out():
+    chosen = pe.assemble(
+        SEEDED, [], ["x/r1"], positions=[P1, P2, P3], validity=[DATE, DATE_2, DATE_3]
+    )
+    assert {pid for pid, _ in chosen} == {"x/a1", "x/b1", "x/c1", DATE, DATE_2}
+
+
+def test_a_date_after_a_page_break_brings_the_beginning_of_its_text():
+    """The date of 1368.00 stands on page 7, the sentence it goes on from on page 6."""
+    chosen = pe.assemble(
+        ["x/b1", "x/c1", "x/b2"],
+        [],
+        ["x/r1"],
+        positions=[P2, P3],
+        validity=[DATE, NEXT],
+        continued={OPEN: NEXT},
+    )
+    ids = [pid for pid, _ in chosen]
+    assert set(ids) == {"x/b1", "x/c1", DATE, OPEN, NEXT}
+    assert ids.index(NEXT) == ids.index(OPEN) + 1
+
+
+def test_a_passage_that_links_two_selected_positions_comes_before_the_rest_of_the_seed():
+    """The facts quote the link from a supplied passage, so it must not leave the start."""
+    records = {pid: {"text": "Der Tarif sinkt."} for pid in SEEDED}
+    records["x/b2"] = {"text": "Weil der Tarif von 9001.00 sinkt, steigt jener von 9002.00."}
+    linking = pe.linking([P1, P2], SEEDED, records)
+    assert linking == ["x/b2"]
+    assert pe.linking([P1], SEEDED, records) == []
+    chosen = pe.assemble(
+        SEEDED, [], [], positions=[P1, P2], validity=[DATE, DATE_2], linking=linking
+    )
+    assert {pid for pid, _ in chosen} == {"x/a1", "x/b1", "x/b2", DATE, DATE_2}

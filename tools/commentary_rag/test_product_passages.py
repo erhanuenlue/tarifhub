@@ -265,6 +265,14 @@ def test_a_search_returns_a_continuation_directly_after_its_passage() -> None:
     assert searches(ranked, [], {}) == [["a", "b", "c", "d", "e"]]  # the control
 
 
+def test_a_continuation_found_first_brings_the_passage_it_continues_before_it() -> None:
+    ranked = ["b+", "a", "b", "c", "d", "e"]
+    assert searches(ranked, [], {"b": "b+"}) == [["b", "b+", "a", "c", "d"]]
+    assert searches(["a", "c", "d", "e", "b+", "b", "f"], [], {"b": "b+"}) == [
+        ["a", "c", "d", "e", "f"]  # one place left: neither half alone
+    ]
+
+
 def test_a_search_with_one_place_left_passes_over_an_open_passage() -> None:
     ranked = ["a", "b", "c", "d", "e", "f", "e+"]
     assert searches(ranked, [], {"e": "e+"}) == [["a", "b", "c", "d", "f"]]
@@ -347,3 +355,47 @@ def test_the_settings_of_a_revision_name_the_cut_that_built_it() -> None:
     chunker = product_index.settings(StandInE5()).chunker
     assert "corpus._parse, corpus.py sha256" in chunker
     assert product_passages.source_sha256() in chunker
+
+
+def test_the_date_of_a_section_whose_heading_goes_on_below_its_first_line() -> None:
+    """Section 2.2 of July lists its positions over two lines; the parser's title ends after the
+    first. 1653.00 stands in the second, and section 4.1 corrects only its name in the contents."""
+    title = "Positionen betreffend Immunhämatologie 1012.00, 1288.00,"
+    records = {
+        **written(
+            ("p3/s2.2/1", f"2.2 {title} 1653.00, 1744.00: Aktualisierung des Referenzdokumentes"),
+            ("p4/s2.2/1", "Diese Änderungen treten per 1. Juli 2026 in Kraft."),
+            ("p8/s4.1/1", "Das Verzeichnis nennt 1653.00. Die Änderungen treten per 1. Juli 2026 in Kraft."),
+        )
+    }
+    for pid, r in records.items():
+        r["section_title"] = title if "/s2.2/" in pid else "Diverse Änderungen"
+    in_force = [anchor("p4/s2.2/1", "2.2"), anchor("p8/s4.1/1", "4.1")]
+    position = {
+        "bag_code": "1653.00",
+        "commentary": [anchor("p3/s2.2/1", "2.2"), anchor("p8/s4.1/1", "4.1")],
+        "in_force": in_force,
+    }
+    found = passage_links.validity(position, records)
+    assert (found.passage_id, found.way) == (f"{JUL}/p4/s2.2/1", "own_section")
+    other = passage_links.validity({**position, "bag_code": "1999.00"}, records)
+    assert other.passage_id == f"{JUL}/p8/s4.1/1"  # the control: the heading names others
+
+
+def test_an_anchor_moved_to_a_footnote_carries_the_footnote_s_text_and_title() -> None:
+    records = written(
+        ("p4/s2.4/3", "Die Kumulierbarkeit wird angepasst."), ("p4/s2.3/fn1", "6203.56, 6203.60")
+    )
+    records[f"{JUL}/p4/s2.3/fn1"]["section_title"] = "Genetische Positionen"
+    joined = {
+        **anchor("p4/s2.4/3", "2.4"),
+        "section_title": "Auftragstaxe",
+        "text": "Die Kumulierbarkeit wird von 18 TP auf 13 TP angepasst. 6203.56, 6203.60",
+        "pairs": [["18", "13"]],
+        "shortened": True,
+    }
+    position = {"bag_code": "6203.56", "designation": None, "commentary": [joined], "content": []}
+    ((moved,),) = [p["commentary"] for p in passage_links.resolved([position], records)]
+    assert (moved["section"], moved["section_title"]) == ("2.3", "Genetische Positionen")
+    assert moved["text"] == "6203.56, 6203.60" and not moved["pairs"] and not moved["shortened"]
+    assert joined["text"].startswith("Die Kumulierbarkeit")  # the brief's own anchor stays

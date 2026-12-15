@@ -66,6 +66,15 @@ TRUE_CLAIM = {  # the control: the sentence of the same passage that is the body
 }
 
 
+# The passages of the sentences that the import's section reading linked to each position
+# (product_index.quoted_passages), from the stored comparison of 1 July 2026: where the runs began.
+READING = {
+    "4700.00": ("p6/s2.5/3", "p6/s2.5/4", "p6/s2.5/5"),
+    "1368.00": ("p6/s2.5/2", "p6/s2.5/3", "p6/s2.5/4", "p6/s2.5/5"),
+    "6107.35": ("p8/s4.1/1",),
+}
+# the reading of 13 December linked other sentences to 1368.00: read off the recorded starts
+READING_13 = {**READING, "1368.00": ("p6/s2.5/3", "p6/s2.5/4", "p6/s2.5/5", "p7/s2.5/1")}
 CLAIMS = (FOOTNOTE_CLAIM, PLAIN_CLAIM, TRUE_CLAIM)
 
 
@@ -178,20 +187,27 @@ def console_pages() -> dict:
     }
 
 
-def start(seeded: Sequence[str], codes: Sequence[str] = ("4700.00",)) -> list[tuple[str, str]]:
-    """The starting passages today's selection gives where the run recorded ``seeded``."""
+def start(
+    codes: Sequence[str] = ("4700.00",), reading: Mapping[str, Sequence[str]] = READING
+) -> list[tuple[str, str]]:
+    """The starting passages today's selection gives for a question to the stored comparison."""
     records = inputs()["after"]
+    first = [[f"2026-07-01/{pid}" for pid in reading[c]] for c in codes]
     items = [gate_replay.inputs()["positions"][c]["item"] for c in codes]
     placed = passage_links.resolved(items, records)
     dated = [passage_links.validity(p, records) for p in placed]
+    seeded = product_evidence.seed(
+        placed, records, EDITIONS, product_evidence.CANDIDATES, first=first
+    )
     return product_evidence.assemble(
-        product_evidence.seed(placed, records, EDITIONS, first=[list(seeded)]),
+        seeded,
         [],
         [],
         positions=placed,
-        first=[list(seeded)],
+        first=first,
         validity=[d.passage_id for d in dated if d],
         continued=passage_links.continuations(records),
+        linking=product_evidence.linking(placed, seeded, records),
     )
 
 
@@ -220,7 +236,7 @@ def _released(run: Mapping, records: Mapping[str, Mapping]) -> dict[str, bool]:
 def replay(run: Mapping) -> dict:
     """One recorded run: its start and its gate, before and after."""
     before, after = inputs()["before"], inputs()["after"]
-    chosen = start(run["started"])
+    chosen = start()
     ids = [pid for pid, _ in chosen]
     gates = {name: _released(run, cut) for name, cut in (("before", before), ("after", after))}
     claims = [n for n in gates["before"] if n.startswith("Aussage")]

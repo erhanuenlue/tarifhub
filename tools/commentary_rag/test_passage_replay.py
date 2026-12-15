@@ -19,6 +19,7 @@ import claim_verifier as cv
 import gate_replay
 import generation
 import passage_replay as pr
+import product_evidence
 
 RUNS = pr.recorded_runs()
 
@@ -119,3 +120,42 @@ def test_the_console_s_mock_run_is_what_the_api_sent_live():
     assert {p["passage_id"]: p["text"] for p in sent["passages"]} == {
         p["passage_id"]: after[p["passage_id"]]["text"] for p in sent["passages"]
     }
+
+
+QUESTIONS = {  # docs/evidence/2026-12-13-local-model-comparison
+    "Q1": ("4700.00",),
+    "Q2": ("4700.00", "1368.00"),
+    "Q3": ("4700.00", "1368.00", "6107.35"),
+}
+
+
+def test_the_facts_beside_the_question_are_those_of_every_recorded_run():
+    """The facts quote the sentences that link two selected positions from the passages of the
+    start, so a new selection must keep those passages."""
+    recorded, cuts = gate_replay.inputs(), pr.inputs()
+    asked = json.loads(gate_replay.LABELS.read_text(encoding="utf-8"))["runs"]
+    asked = {r["run_id"]: QUESTIONS[r["question"]] for r in asked}
+
+    def facts(codes, ids, records) -> str:
+        positions = [recorded["positions"][c] for c in codes]
+        excerpts = {
+            c: [tuple(x) for x in p["excerpts"]] for c, p in zip(codes, positions, strict=True)
+        }
+        supplied = [records[pid] for pid in ids]
+        items = [p["item"] for p in positions]
+        return product_evidence.facts(items, excerpts, [], passages=supplied)
+
+    for run_id, supplied in recorded["supplied"].items():
+        codes = asked[run_id]
+        before = facts(codes, supplied[: product_evidence.MAX_INITIAL], cuts["before"])
+        chosen = [pid for pid, _ in pr.start(codes, pr.READING_13)]
+        assert facts(codes, chosen, cuts["after"]) == before, (run_id, chosen)
+    assert len(recorded["supplied"]) == 23
+
+
+@pytest.mark.parametrize("reading", [pr.READING, pr.READING_13], ids=["15 December", "13 December"])
+def test_the_start_of_three_positions_tears_no_page_break_and_holds_every_date(reading):
+    ids = [pid for pid, _ in pr.start(QUESTIONS["Q3"], reading)]
+    open_end = "2026-07-01/p6/s2.5/5"
+    assert ids[ids.index(open_end) + 1] == pr.STARTS  # the date of 1368.00, with its beginning
+    assert {pr.DATE, "2026-07-01/p8/s4.1/1"} <= set(ids) and len(ids) == 5

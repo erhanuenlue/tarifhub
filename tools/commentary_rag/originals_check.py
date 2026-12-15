@@ -339,6 +339,9 @@ def test_a_position_of_the_footnote_is_anchored_to_the_footnote(records, named) 
     assert {a["passage_id"] for a in position["commentary"]} == {"2026-07-01/p4/s2.4/3"}
     (moved,) = passage_links.resolved([position], records)
     assert {a["passage_id"] for a in moved["commentary"]} == {"2026-07-01/p4/s2.3/fn1"}
+    footnote = records["2026-07-01/p4/s2.3/fn1"]
+    for a in moved["commentary"]:  # nothing of section 2.4 or of the second footnote is left
+        assert (a["text"], a["section_title"]) == (footnote["text"], footnote["section_title"])
     assert position["commentary"][0]["passage_id"] == "2026-07-01/p4/s2.4/3"  # the brief stays
 
 
@@ -349,6 +352,7 @@ def test_a_position_of_the_footnote_is_anchored_to_the_footnote(records, named) 
         (JUL, "1006.00", "2026-07-01/p5/s2.4/3"),  # in the table of section 2.4
         (JUL, "6203.56", "2026-07-01/p4/s2.3/2"),  # the footnote's section, not 2.4
         (JUL, "1779.00", "2026-07-01/p3/s2.1/3"),
+        (JUL, "1653.00", "2026-07-01/p4/s2.2/1"),  # the second line of its section's heading
         (JAN, "3489.00", "2026-01-01/p4/s2.3/3"),
         (JAN, "1619.00", "2026-01-01/p3/s2.2/1"),
     ],
@@ -368,7 +372,9 @@ def _start(records, position_briefs, first=None) -> tuple[list[tuple[str, str]],
     """The starting passages as the API selects them without follow-ups, and the brief's (or the
     reading's) passages they have no place for."""
     placed = passage_links.resolved(position_briefs, records)
-    seeded = product_evidence.seed(placed, records, (JAN, JUL), first=first)
+    seeded = product_evidence.seed(
+        placed, records, (JAN, JUL), product_evidence.CANDIDATES, first=first
+    )
     dated = [passage_links.validity(p, records) for p in placed]
     chosen = product_evidence.assemble(
         seeded,
@@ -378,6 +384,7 @@ def _start(records, position_briefs, first=None) -> tuple[list[tuple[str, str]],
         first=first,
         validity=[d.passage_id for d in dated if d],
         continued=passage_links.continuations(records),
+        linking=product_evidence.linking(placed, seeded, records),
     )
     ids = [pid for pid, _ in chosen]
     return chosen, [pid for pid in seeded if pid not in ids]
@@ -397,14 +404,16 @@ def test_the_demo_question_starts_with_the_reasons_after_the_page_break_and_the_
 ) -> None:
     """4700.00, both ways into an agent run: from the brief alone, and with the passages of the
     stored reading first (as the runs of 13 to 15 December recorded them). Eight body passages
-    and two dates belong to the position and the agent takes five, so the two weakest of the
-    former start leave it; they stay in the search."""
+    and two dates belong to the position and the agent takes five, so five of the eight are left
+    out; they stay in the search."""
     position = named[JUL].position(*TAXE)
     chosen, displaced = _start(records, [position])
     assert [pid for pid, _ in chosen] == [
         S25.format(6, 5), S25.format(7, 1), S25.format(6, 2), S24.format(4, 1), S24.format(5, 3),
     ]  # fmt: skip
-    assert displaced == [S24.format(4, 2), S24.format(4, 3)]
+    assert sorted(displaced) == [
+        S24.format(4, 2), S24.format(4, 3), S24.format(5, 2), S25.format(6, 3), S25.format(6, 4),
+    ]  # fmt: skip
 
     reading = [[S25.format(6, n) for n in (3, 4, 5)]]
     chosen, displaced = _start(records, [position], first=reading)
@@ -415,7 +424,9 @@ def test_the_demo_question_starts_with_the_reasons_after_the_page_break_and_the_
         (S25.format(7, 1), "continuation"),
         (S24.format(5, 3), "validity"),
     ]
-    assert displaced == [S25.format(6, 2), S24.format(4, 1)]
+    assert sorted(displaced) == [
+        S24.format(4, 1), S24.format(4, 2), S24.format(4, 3), S24.format(5, 2), S25.format(6, 2),
+    ]  # fmt: skip
 
 
 def test_two_positions_both_start_with_their_passage_and_their_date(
@@ -430,6 +441,25 @@ def test_two_positions_both_start_with_their_passage_and_their_date(
         "2026-07-01/p4/s2.3/fn1", "2026-07-01/p4/s2.3/2", S24.format(5, 1), S24.format(5, 3),
     }  # fmt: skip
     assert displaced == []
+
+
+def test_three_positions_keep_a_passage_each_and_every_date_that_five_places_hold(
+    records, named
+) -> None:
+    """1012.00, 6203.56 and 4700.00 need six places (a passage and a date each): the last date is
+    left out. With 1653.00, which shares the date of 1012.00, five are enough."""
+    brief = named[JUL]
+    chosen, _ = _start(
+        records, [brief.position("1012.00"), brief.position("6203.56"), brief.position(*TAXE)]
+    )
+    ids = {pid for pid, _ in chosen}
+    assert {"2026-07-01/p3/s2.2/1", "2026-07-01/p4/s2.3/fn1"} <= ids
+    assert {"2026-07-01/p4/s2.2/1", "2026-07-01/p4/s2.3/2"} <= ids
+    assert len(ids) == 5 and any("Auftragstaxe" in records[pid]["text"] for pid in ids)
+    chosen, _ = _start(
+        records, [brief.position("1012.00"), brief.position("1653.00"), brief.position(*TAXE)]
+    )
+    assert {"2026-07-01/p4/s2.2/1", S24.format(5, 3)} <= {pid for pid, _ in chosen}
 
 
 def test_the_footnotes_move_once_in_the_section_reading(records, uncut, originals, e5) -> None:

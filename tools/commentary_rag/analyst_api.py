@@ -1825,7 +1825,9 @@ def _agent_run(
         continued = passage_links.continuations(records)
         seeded, dated = [], []
         if body.evidence == "brief":
-            seeded = product_evidence.seed(placed, records, editions, first=first)
+            seeded = product_evidence.seed(
+                placed, records, editions, product_evidence.CANDIDATES, first=first
+            )
             dated = [
                 found
                 for p in placed
@@ -1839,6 +1841,7 @@ def _agent_run(
             first=first,
             validity=[d.passage_id for d in dated],
             continued=continued,
+            linking=product_evidence.linking(placed, seeded, records),
         )
         base = [pid for pid, _ in select([], ranked)]
         with (

@@ -4,9 +4,9 @@ The product's passages are cut at every page end and section (product_passages.p
 anchors a position to the evaluation corpus's passages (ADR-029). Three rules join them again:
 
 * ``continuations``: the last passage of a section on a page that ends in an open sentence ("...
-  nicht zutreffen:") is continued by the section's first passage on the next page. Who gets the
-  first gets the second directly after it (product_evidence.assemble; ``LinkedRetriever`` for the
-  model's own searches).
+  nicht zutreffen:") is continued by the section's first passage on the next page. Who gets one
+  gets both, the second directly after the first (product_evidence.assemble; ``LinkedRetriever``
+  for the model's own searches).
 * ``resolved``: an anchor whose match stands in a footnote points to the footnote's passage. The
   brief's corpus still joins a footnote to the body text above it.
 * ``validity``: the passage that says from when the change of the position's own section applies,
@@ -28,6 +28,7 @@ import retrieval
 
 _FOOTNOTE = re.compile(r"/fn\d+$")
 _ADDRESS = re.compile(r"https?://|\bwww\.")
+_MORE_CODES = re.compile(r"(?:(?:[\s,]|und\b)*\d{4}\.\d{2}\b)*")
 _CLOSED = (".", "?", "!", "»", ")", '"', "“", "”", "’", "'")
 
 
@@ -57,13 +58,13 @@ def addresses(records: Mapping[str, Mapping]) -> set[str]:
 
 
 class LinkedRetriever:
-    """A run's ranking for the model's own searches, in which a passage with an open end is followed
-    by its continuation.
+    """A run's ranking for the model's own searches, in which a passage with an open end and its
+    continuation stand together, in reading order, whichever of them the query finds.
 
     The search tool (evidence_search.search_commentary) returns the first new passages among the top
     of the ranking, at most five a search and ten a question, so what it will return is decided
-    here: a continuation is ranked directly after its passage, and a passage whose continuation no
-    longer fits is ranked last instead of being supplied alone. ``supplied`` is what the question
+    here: both take the rank of the better one, and where only one of them would still fit both are
+    ranked last instead of one being supplied alone. ``supplied`` is what the question
     has at the start; the passages of each search are added as the tool adds them. ``last`` are the
     passages that take no place from another one (``addresses``). One retriever serves one question,
     once."""
@@ -77,31 +78,31 @@ class LinkedRetriever:
     ) -> None:
         self._retriever = retriever
         self._continued = continued
+        self._begun = {after: pid for pid, after in continued.items()}
         self._supplied = set(supplied)
         self._last = last
         self._limits = evidence_search.SearchLimits()  # the search tool's, which no caller widens
 
     def rank(self, query: str, *, method: str, editions) -> list[retrieval.Hit]:
-        """The ranking of the query with each continuation after its passage."""
+        """The ranking of the query with both sides of a page break together, in reading order."""
         hits = self._retriever.rank(query, method=method, editions=editions)
         hits = sorted(hits, key=lambda h: h.passage_id in self._last)  # stable: the rank stays
         by_id = {h.passage_id: h for h in hits}
         left = min(self._limits.per_search, self._limits.max_passages - len(self._supplied))
         first: list[str] = []  # the ranking as far as this search can return it
         late: list[str] = []
-        for hit in hits:
-            if hit.passage_id in first:
+        for pid in by_id:
+            if pid in first or pid in late:
                 continue
-            group = [hit.passage_id]
-            while (after := self._continued.get(group[-1])) in by_id and after not in group:
-                group.append(after)
-            group = [pid for pid in group if pid == hit.passage_id or pid not in first]
-            new = [pid for pid in group if pid not in self._supplied]
-            if len(new) > 1 and len(new) > left:
-                late.append(hit.passage_id)
+            if pid in self._supplied:
+                first.append(pid)
                 continue
-            # a continuation the question already has keeps its own rank
-            first += [pid for pid in group if pid == hit.passage_id or pid in new]
+            # what the question does not have yet of the passage and its other side
+            new = [p for p in self._unit(pid) if p in by_id and p not in self._supplied]
+            if 1 < len(new) and left < len(new):
+                late += new
+                continue
+            first += new
             left -= len(new)
         order = [*first, *late]
         seen = order[: self._limits.window]
@@ -109,11 +110,20 @@ class LinkedRetriever:
         self._supplied.update([pid for pid in seen if pid not in self._supplied][: max(0, room)])
         return [by_id[pid] for pid in order]
 
+    def _unit(self, pid: str) -> list[str]:
+        group = [pid]
+        while (before := self._begun.get(group[0])) and before not in group:
+            group.insert(0, before)
+        while (after := self._continued.get(group[-1])) and after not in group:
+            group.append(after)
+        return group
+
 
 def resolved(positions: Sequence[Mapping], records: Mapping[str, Mapping]) -> list[dict]:
     """The positions with every anchor on the product passage that holds its match. An anchor moves
     only when its passage does not name the position (by number or designation), or holds none of
-    the matched words of a text change, and a footnote printed on that page does."""
+    the matched words of a text change, and a footnote printed on that page does; it then carries
+    the footnote's own text and section title."""
     footnotes: dict[tuple, list[str]] = {}
     for pid, r in records.items():
         if _FOOTNOTE.search(pid):
@@ -130,7 +140,16 @@ def resolved(positions: Sequence[Mapping], records: Mapping[str, Mapping]) -> li
             return anchor
         for pid in footnotes.get((anchor["edition"], anchor["page"]), ()):
             if holds(pid):
-                return {**anchor, "passage_id": pid, "section": records[pid]["section"]}
+                return {
+                    **anchor,
+                    "passage_id": pid,
+                    "section": records[pid]["section"],
+                    "section_title": records[pid]["section_title"],
+                    # the brief's sentence runs from the body text into the footnote
+                    "text": records[pid]["text"],
+                    "shortened": False,
+                    "pairs": [],
+                }
         return anchor
 
     return [
@@ -173,12 +192,13 @@ def validity(position: Mapping, records: Mapping[str, Mapping]) -> Validity | No
             key = (records[pid]["edition"], records[pid]["section"])
             rank = product_evidence._priority(position, anchor, records[pid]["text"])
             best[key] = max(best.get(key, 0), rank)
+    headings = {key: _heading(key, records) for key in best}
 
     def order(pid: str, own: bool) -> tuple[int, int]:
-        record = records[pid]
-        others = set(ev.CODE.findall(record["section_title"] or "")) - {position["bag_code"]}
-        rank = best.get((record["edition"], record["section"]), 0)
-        return (0 if own else 2 if others else 1), -rank
+        key = _section(records[pid])
+        named = headings[key] if key in headings else _heading(key, records)
+        own = own or position["bag_code"] in named
+        return (0 if own else 2 if named else 1), -best.get(key, 0)
 
     found = []
     for n, anchor in enumerate(position.get("in_force") or []):
@@ -196,6 +216,18 @@ def validity(position: Mapping, records: Mapping[str, Mapping]) -> Validity | No
         if _section(r) in best and _dates(r["text"])
     ]
     return Validity(position["bag_code"], min(stated)[-1], "section_sentence") if stated else None
+
+
+def _heading(key: tuple, records: Mapping[str, Mapping]) -> set[str]:
+    """The position numbers in a section's heading. The parser's title is the heading's first line;
+    a list of numbers that goes on below it opens the text of the section's first passage."""
+    named: set[str] = set()
+    for r in records.values():
+        title = r["section_title"] or ""
+        if _section(r) == key and ev.CODE.search(title):
+            _, _, below = r["text"].partition(title)
+            named |= {*ev.CODE.findall(title), *ev.CODE.findall(_MORE_CODES.match(below)[0])}
+    return named
 
 
 def _section(record: Mapping) -> tuple:
