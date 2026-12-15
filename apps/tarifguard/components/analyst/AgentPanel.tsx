@@ -235,6 +235,14 @@ export function AgentPanel({
                 </li>
               ))}
             </ol>
+            {run.evidence?.dates_without_place?.length ? (
+              <p data-testid="agent-dates-without-place">
+                Ohne Platz in der Ausgangsauswahl:{" "}
+                {run.evidence.dates_without_place
+                  .map((d) => `${d.passage_id} (Gültigkeit der Änderung von ${d.position})`)
+                  .join(", ")}
+              </p>
+            ) : null}
             {run.evidence?.follow_ups.length ? (
               <>
                 <p className="mt-2 font-medium" data-testid="agent-follow-ups">

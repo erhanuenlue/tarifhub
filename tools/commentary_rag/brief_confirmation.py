@@ -281,6 +281,17 @@ def officially_confirmed(position: Mapping) -> bool:
     )
 
 
+def fixed_form(position: Mapping) -> str | None:
+    """The position's one officially confirmed tax-point step as a sentence ``confirm`` reads, or
+    None when the brief has none: not confirmed, no value before or after, or several steps."""
+    steps = pe._edition_steps(position)
+    if not officially_confirmed(position) or len(steps) != 1 or None in steps[0][:2]:
+        return None
+    ((before, after, _),) = steps
+    verb = "sinkt" if pe._decimal(after) < pe._decimal(before) else "steigt"
+    return f"Die Position {position['bag_code']} {verb} von {before} TP auf {after} TP."
+
+
 def _anchor(position: Mapping, edition: str, anchors: Sequence[Mapping]) -> Mapping:
     """The place in the amendment of ``edition`` that confirms the position's change."""
     pages = {

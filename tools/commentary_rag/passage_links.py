@@ -10,7 +10,7 @@ anchors a position to the evaluation corpus's passages (ADR-029). Three rules jo
 * ``resolved``: an anchor whose match stands in a footnote points to the footnote's passage. The
   brief's corpus still joins a footnote to the body text above it.
 * ``validity``: the passage that says from when the change of the position's own section applies,
-  from the brief's ``in_force`` anchors.
+  from the brief's ``in_force`` anchors; ``in_force`` quotes the sentence of each one supplied.
 """
 
 from __future__ import annotations
@@ -213,9 +213,45 @@ def validity(position: Mapping, records: Mapping[str, Mapping]) -> Validity | No
     stated = [
         (*order(pid, False), n, pid)
         for n, (pid, r) in enumerate(records.items())
-        if _section(r) in best and _dates(r["text"])
+        if _section(r) in best and _in_force_sentence(r["text"])
     ]
     return Validity(position["bag_code"], min(stated)[-1], "section_sentence") if stated else None
+
+
+def without_place(dated: Iterable[Validity], supplied: Collection[str]) -> list[dict]:
+    """The positions whose dating passage is not among the ``supplied`` ones: the start has five
+    places, and each position's own passage goes before the dates (product_evidence.assemble)."""
+    return [
+        {"position": v.position, "passage_id": v.passage_id, "reason": "no free place"}
+        for v in dated
+        if v.passage_id not in supplied
+    ]
+
+
+@dataclass(frozen=True)
+class InForce:
+    """A supplied passage's own sentence on when a change applies. ``positions`` are those its
+    section's heading names; a passage that dates a whole section names none."""
+
+    passage_id: str
+    section: str
+    sentence: str
+    positions: tuple[str, ...]
+
+
+def in_force(dated: Iterable[Validity], passages: Iterable[Mapping]) -> list[InForce]:
+    """The dates of ``dated`` whose passage is among ``passages``, one for each passage."""
+    supplied = {p["passage_id"]: p for p in passages}
+    ties: dict[str, list[str]] = {}
+    for v in dated:
+        if v.passage_id in supplied:
+            own = ties.setdefault(v.passage_id, [])
+            own += [v.position] if v.way == "own_section" else []
+    return [
+        InForce(pid, supplied[pid]["section"], sentence, tuple(own))
+        for pid, own in ties.items()
+        if (sentence := _in_force_sentence(supplied[pid]["text"]))
+    ]
 
 
 def _heading(key: tuple, records: Mapping[str, Mapping]) -> set[str]:
@@ -234,6 +270,7 @@ def _section(record: Mapping) -> tuple:
     return record["edition"], record["section"]
 
 
-def _dates(text: str) -> bool:
-    """Whether a sentence of the text says from when a change applies, as the brief reads it."""
-    return any(change_brief._IN_FORCE.search(s) for s in corpus._sentences(text))
+def _in_force_sentence(text: str) -> str | None:
+    """The text's first sentence that says from when a change applies, as the brief reads it."""
+    found = (s for s in corpus._sentences(text) if change_brief._IN_FORCE.search(s))
+    return next(found, "").strip() or None

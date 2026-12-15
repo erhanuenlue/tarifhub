@@ -251,28 +251,26 @@ QUESTIONS = {  # docs/evidence/2026-12-13-local-model-comparison
 }
 
 
-def test_the_facts_beside_the_question_are_those_of_every_recorded_run():
+def test_the_links_the_facts_quote_are_those_of_every_recorded_run():
     """The facts quote the sentences that link two selected positions from the passages of the
-    start, so a new selection must keep those passages."""
+    start, so a new selection must keep those passages. A recorded run keeps the facts it was
+    given: only the links are read again, over the passages it had and over the new cut."""
     recorded, cuts = gate_replay.inputs(), pr.inputs()
     asked = json.loads(gate_replay.LABELS.read_text(encoding="utf-8"))["runs"]
     asked = {r["run_id"]: QUESTIONS[r["question"]] for r in asked}
 
-    def facts(codes, ids, records) -> str:
-        positions = [recorded["positions"][c] for c in codes]
-        excerpts = {
-            c: [tuple(x) for x in p["excerpts"]] for c, p in zip(codes, positions, strict=True)
-        }
-        supplied = [records[pid] for pid in ids]
-        items = [p["item"] for p in positions]
-        return product_evidence.facts(items, excerpts, [], passages=supplied)
+    def links(codes, ids, records) -> list[str]:
+        items = [recorded["positions"][c]["item"] for c in codes]
+        return product_evidence._documented_links(items, [records[pid] for pid in ids])
 
+    seen = 0
     for run_id, supplied in recorded["supplied"].items():
         codes = asked[run_id]
-        before = facts(codes, supplied[: product_evidence.MAX_INITIAL], cuts["before"])
+        before = links(codes, supplied[: product_evidence.MAX_INITIAL], cuts["before"])
         chosen = [pid for pid, _ in pr.start(codes, pr.READING_13)]
-        assert facts(codes, chosen, cuts["after"]) == before, (run_id, chosen)
-    assert len(recorded["supplied"]) == 23
+        assert links(codes, chosen, cuts["after"]) == before, (run_id, chosen)
+        seen += bool(before)
+    assert (len(recorded["supplied"]), seen > 10) == (23, True)
 
 
 @pytest.mark.parametrize("reading", [pr.READING, pr.READING_13], ids=["15 December", "13 December"])

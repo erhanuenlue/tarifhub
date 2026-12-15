@@ -1,5 +1,5 @@
-"""The number guard of an answer (issues #182 and #186): a statement is shown only when every number
-in it, dates and position numbers included, is printed where the user is sent to read it.
+"""The number guard of an answer (issues #182, #186 and #189): a statement is shown only when every
+number in it, dates and position numbers included, is printed where the user is sent to read it.
 
 The judges are told that exact figures are checked by other means, and the checks of
 ``product_evidence`` read only tax-point steps, values and dates of the selected positions. So a
@@ -12,6 +12,18 @@ the text stands, not what it says. The judges read them with the text and took t
 the passage's own ("per 1. Juli 2026 ... in der Passage direkt genannt", six live runs of 15 December
 2026). A number the judges' word alone would release must therefore stand in the cited text, even
 when the official line has it too.
+
+One number is an address and no value: the commentary section a statement names ("Abschnitt 2.4",
+#189). It is checked against the cited passages' records, never against their text: the sections
+named must be exactly those of the cited passages, and a sentence that names another document beside
+it ("Ziffer 2.4 der Analysenliste") has no such address. In return no section number, of a reference
+or of a heading, is evidence for a value. The other fields of the header stay refused, because a
+statement passes one off as what the passage says: the title's date as the date of the change, the
+edition as the day a tariff starts ("gilt ab der neuen Ausgabe 2026-07-01"), the page as any small
+number. So a page and an edition must be printed in a cited text like every number, and besides be
+the page of every cited passage and the edition of one. Where a statement names a passage by its ID,
+its numbers must stand in that passage, not in another one cited beside it, and the ID must be
+written as cited.
 
 The guard never confirms anything. It finds a number that is not there; it does not see two numbers
 of the same passage swapped, which only the judges can.
@@ -27,7 +39,7 @@ from decimal import Decimal
 import brief_confirmation
 import product_evidence as pe
 
-VERSION = "number-guard/4"
+VERSION = "number-guard/5"
 
 _MONTH = "|".join(pe.MONTHS)
 # a day with or without its year, a numeric date, an ISO date, a month with its year
@@ -54,6 +66,81 @@ _LIST_DASH = re.compile(r"[-–]\s+")  # "- 4700.00 Auftragstaxe": a mark of a l
 _UNIT_AFTER = re.compile(rf"\s*(?:{pe.UNIT}|CHF|Franken|%|Prozent)\b|\s*%", re.IGNORECASE)
 
 Day = tuple[int | None, int, int | None]  # year, month, day; None where the text gives none
+
+# --- addresses: where a statement says something stands -------------------------------------------
+
+# A section of the commentary as a statement names it: "Abschnitt 2.4", "Abschnitte 2.4 und 2.5".
+# No amount follows ("Abschnitt 2.4 TP") and no noun ("2.4 Millionen"), unless it is another
+# document's name. A single figure after "Ziffer" is a number as any other ("die Ziffer 8 in den
+# Verweisen"): the commentary numbers its sections 1, 2.1, 2.2 ...
+_OTHER_DOCUMENT = (
+    r"(?:(?:AL|AS|SR|KLV|KVG|KVV|GUMV|MedBG)\b|(?i:Anh\.|\w*anh(?:a|ä)ng(?:e|es|en|s)?\b"
+    r"|\w*verordnung(?:en)?\b|\w*gesetz(?:e|es|en|buch\w*)?\b|\w*reglements?\b|\w*listen?\b"
+    r"|\w+dokument(?:e|es|en|s)?\b|briefe?s?\b|\w*handbuch(?:e?s)?\b|\w*mitteilung(?:en)?\b"
+    r"|\w*sammlung\b|\w*erlass(?:es)?\b|\w*bericht(?:e?s)?\b|\w*botschaft\b))"
+)
+_NO_MORE = r"(?![\d.,]*\d)"
+_NO_AMOUNT = (
+    rf"(?!\.\s*(?i:{_MONTH})\b|\s*(?i:(?:{pe.UNIT}|CHF|Franken|Prozent|Mio|Mrd|Mal|fach)\b|%)"
+    rf"|\s+(?!{_OTHER_DOCUMENT})[A-ZÄÖÜ])"
+)
+_AND = r"\s*(?:,|/|-|–|\b(?:und|sowie|bis|oder)\b)\s*"
+SECTION = re.compile(
+    r"(?<!\w)(?i:(?:unter)?abschnitt(?:e?s|en?)?|abschn\.|kapitel[ns]?|kap\."
+    r"|(?:ziffern?|ziff\.)(?=\s*\d{1,2}\.\d))\s*"
+    rf"(\d{{1,2}}(?:\.\d{{1,2}})*{_NO_MORE}(?:{_AND}\d\.\d{{1,2}}{_NO_MORE})*){_NO_AMOUNT}"
+)
+PAGE = re.compile(
+    rf"(?<!\w)(?:S\.|(?i:seiten?)\b)\s*(\d{{1,3}}(?!\d)(?:{_AND}\d{{1,3}}(?![\d.,]*\d))*)"
+)
+_LABEL = re.compile(  # "Ausgabe 2026-01-01", "Kommentar der Ausgabe vom 1. Juli 2026": up to its date
+    r"(?<!\w)(?:(?:[\w-]*ausgaben?|fassung(?:en)?|edition)"
+    r"(?:\s+(?:des|vom|von|per|zum|zur|jahres))*|(?:BAG-)?kommentare?s?(?:\s+vom)?)[\s(:,]+$",
+    re.IGNORECASE,
+)
+_YEAR = re.compile(r"(?<![\d.,'’-])(\d{4})(?![\d-]|[.,'’]\d)")
+PASSAGE = re.compile(
+    r"(?<![\w/-])(?:(\d{4}-\d{2}-\d{2})/)?(p\d+/s[^\s/]+/(?:fn)?\d+)(?![\w/])", re.IGNORECASE
+)
+# "Abschnitt 2.4 des Kommentars" (of no other commentary: "... zur Verordnung")
+_OF = re.compile(r"\s+(?:des|der|dieses|dieser|desselben|derselben|von|vom)\s+(?:[a-zäöüß][\w-]*\s+)*")
+_COMMENTARY = re.compile(r"(?:BAG-)?Kommentars?\b(?!\s+(?:zu|zur|zum|über)\b)")
+_IN_COMMENTARY = re.compile(r"Kommentars?[\s,(]+(?:(?:in|im|unter|dem|den)\s+)*$")
+_OWN = re.compile(r"(?:Dokuments?|Ausgabe|Fassung)\b")
+_BESIDE = re.compile(rf"\s*(?:{_OTHER_DOCUMENT}|(?:von|aus)\s+transAL)")  # "Ziffer 2.4 KLV"
+_CLAUSE_END = re.compile(rf"(?<!\bAnh\.)(?:{pe.SENTENCE_END.pattern})|;")
+
+
+@dataclass(frozen=True)
+class Place:
+    """An address in a statement that is not where its cited passages stand: the ``kind``
+    ("section", "page", "edition", "passage", or "other_document" for a section of one), what the
+    statement ``named`` and what the passages ``cited`` have."""
+
+    kind: str
+    named: tuple[str, ...]
+    cited: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Check:
+    """What the guard holds against a statement, each number as written and in its order: printed
+    in no cited text (``missing``), an address the cited passages do not have (``misplaced``), or
+    given to a passage named in the statement that does not print it (``misattributed``). True
+    when there is anything."""
+
+    missing: tuple[str, ...] = ()
+    misplaced: tuple[Place, ...] = ()
+    misattributed: tuple[str, ...] = ()
+
+    def __bool__(self) -> bool:
+        return bool(self.missing or self.misplaced or self.misattributed)
+
+    @property
+    def numbers(self) -> tuple[str, ...]:
+        """Everything held against the statement, as written; empty when there is nothing."""
+        places = [n for p in self.misplaced for n in p.named]
+        return tuple(dict.fromkeys([*self.missing, *places, *self.misattributed]))
 
 
 @dataclass(frozen=True)
@@ -105,12 +192,29 @@ def numbers(text: str) -> Numbers:
     return found
 
 
+def _blank(m: re.Match) -> str:
+    return " " * len(m[0])
+
+
+def _body(passage: Mapping) -> str:
+    """The text of a passage without its section numbers: a reference to a section ("siehe Abschnitt
+    2.4") and the number of its own heading are addresses, no values."""
+    text, section = passage["text"], passage.get("section") or ""
+    title = (passage.get("section_title") or "")[:20]
+    if title:
+        text = re.sub(rf"(?<![\d.,]){re.escape(section)}\.?\s+(?={re.escape(title)})", _blank, text)
+    chapter, dot, _ = section.partition(".")
+    if dot:  # "2. Inhaltliche Änderungen ... 2.1 Positionen ...": the chapter's heading before it
+        text = re.sub(rf"^\s*{re.escape(chapter)}\.\s+(?=[A-ZÄÖÜ])", _blank, text)
+    return SECTION.sub(_blank, text)
+
+
 def _known(cited: Sequence[Mapping], positions: Sequence[Mapping]) -> Numbers:
     """What a statement's numbers may be: those of the texts it cites and of the verified facts of
     the ``positions`` the code confirmed it for."""
     known = Numbers()
     for passage in cited:
-        read = numbers(passage["text"])
+        read = numbers(_body(passage))
         known.dates.update(read.dates)
         known.codes.update(read.codes)
         known.values.update(read.values)
@@ -144,34 +248,136 @@ def _dated(day: Day, known: Numbers) -> bool:
     )
 
 
-def missing(
+def _unknown(read: Numbers, known: Numbers) -> list[str]:
+    """The numbers of ``read`` that ``known`` does not have, as written."""
+    years = {Decimal(day[0]).normalize() for day in known.dates if day[0]}
+    lost = [written for day, written in read.dates.items() if not _dated(day, known)]
+    lost += [code for code in read.codes if code not in known.codes]
+    return lost + [w for v, w in read.values.items() if v not in known.values and v not in years]
+
+
+def _of_another_document(text: str, m: re.Match) -> bool:
+    """Whether the section at ``m`` is, by the words of its sentence, one of another document. What
+    stands right behind it decides first ("der Analysenliste", "des Kommentars"), then "Kommentar"
+    right before it; else the name of another document anywhere in the sentence is enough."""
+    ends = [e.end() for e in _CLAUSE_END.finditer(text)]
+    before = text[max([0, *(e for e in ends if e <= m.start())]) : m.start()]
+    after = text[m.end() : min([len(text), *(e for e in ends if e > m.end())])]
+    if _BESIDE.match(after):
+        return True
+    if of := _OF.match(after):
+        owner = after[of.end() :]
+        if _COMMENTARY.match(owner):
+            return False
+        if owner[:1].isupper() and not _OWN.match(owner):
+            return True
+    if _IN_COMMENTARY.search(before):
+        return False
+    return bool(re.search(rf"(?<!\w){_OTHER_DOCUMENT}", f"{before} | {after}"))
+
+
+def _sections(text: str, cited: Sequence[Mapping]) -> tuple[str, list[Place]]:
+    """The text without the sections it names, and those that are not the cited passages'."""
+    found = list(SECTION.finditer(text))
+    if not found:
+        return text, []
+    named = [n for m in found for n in re.findall(r"\d+(?:\.\d+)*", m[1])]
+    have = sorted({str(p.get("section")) for p in cited})
+    foreign = [m for m in found if _of_another_document(text, m)]
+    wrong = []
+    if foreign:
+        wrong = [Place("other_document", tuple(m[1] for m in foreign), tuple(have))]
+    elif set(named) != set(have):
+        wrong = [Place("section", tuple(dict.fromkeys(named)), tuple(have))]
+    return SECTION.sub(_blank, text), wrong
+
+
+def _pages(text: str, cited: Sequence[Mapping]) -> list[Place]:
+    """The pages the text names that are not the page of every cited passage."""
+    have = sorted({p["page"] for p in cited})
+    named = [n for m in PAGE.finditer(text) for n in re.findall(r"\d+", m[1])]
+    wrong = [n for n in dict.fromkeys(named) if have != [int(n)]]
+    return [Place("page", tuple(wrong), tuple(map(str, have)))] if wrong else []
+
+
+def _editions(text: str, editions: Collection[str]) -> list[Place]:
+    """The editions the text names by their date, or their year, that are none of ``editions``."""
+    days = [_day(m) for e in editions if (m := DATE.fullmatch(e))]
+    wrong, end = [], None
+    found = [(m, _day(m)) for m in DATE.finditer(text)]
+    found += [(m, (int(m[1]), None, None)) for m in _YEAR.finditer(DATE.sub(_blank, text))]
+    for m, day in sorted(found, key=lambda f: f[0].start()):
+        # labelled itself, or listed after one that is ("Ausgaben 2026-01-01 und 2026-07-01")
+        listed = end is not None and re.fullmatch(_AND, text[end : m.start()])
+        if not listed and not _LABEL.search(text[: m.start()]):
+            continue
+        end = m.end()
+        if not any(
+            all(a in (None, b) for a, b in zip(day, other, strict=True)) for other in days
+        ):
+            wrong.append(m[0])
+    return [Place("edition", tuple(wrong), tuple(sorted(editions)))] if wrong else []
+
+
+def _named_passages(text: str, cited: Sequence[Mapping]) -> tuple[str, list[Mapping], list[Place]]:
+    """The text without the IDs it names, the cited passages so named (also without the edition or
+    in another letter case), and the IDs that are not written as the statement cites them."""
+    named, unknown = [], []
+
+    def take(m: re.Match) -> str:
+        written = m[0].lower()
+        fits = [
+            p for p in cited
+            if written == (pid := p["passage_id"].lower()) or not m[1] and pid.endswith("/" + written)
+        ]  # fmt: skip
+        named.extend(fits)
+        if [p["passage_id"] for p in fits] != [m[0]]:
+            unknown.append(m[0])
+        return _blank(m)
+
+    text = PASSAGE.sub(take, text)
+    places = [Place("passage", tuple(unknown), tuple(p["passage_id"] for p in cited))]
+    return text, named, places if unknown else []
+
+
+def check(
     text: str,
     cited: Sequence[Mapping],
     positions: Sequence[Mapping],
     *,
     confirmed: Collection[str] = (),
     names: Sequence[str] = (),
-) -> tuple[str, ...]:
-    """The numbers of ``text`` without evidence, as written and in their order. ``cited`` are the
-    records of its cited passages, ``positions`` the brief's selected ones; of these only those the
-    code confirmed the statement for count (``confirmed``, empty for a statement left to the
-    judges). ``names`` are the designations the code matched in it ("Vitamin B12"): their own
-    numbers are the brief's."""
+) -> Check:
+    """What ``text`` says without evidence. ``cited`` are the records of its cited passages,
+    ``positions`` the brief's selected ones; of these only those the code confirmed the statement
+    for count (``confirmed``, empty for a statement left to the judges). ``names`` are the
+    designations the code matched in it ("Vitamin B12"): their own numbers are the brief's."""
+    written = text
     for name in names:
         text = text.replace(name, " " * len(name), 1)
-    for passage in cited:  # the ID of a cited passage names that passage, nothing else
-        text = re.sub(rf"(?<!\w){re.escape(passage['passage_id'])}(?![\w/])", " ", text)
-    known = _known(
-        cited,
-        [
-            p
-            for p in positions
-            if p["bag_code"] in confirmed and brief_confirmation.officially_confirmed(p)
-        ],
-    )
-    years = {Decimal(day[0]).normalize() for day in known.dates if day[0]}
+    text, named, unknown = _named_passages(text, cited)
+    text, misplaced = _sections(text, cited)
+    official = [
+        p
+        for p in positions
+        if p["bag_code"] in confirmed and brief_confirmation.officially_confirmed(p)
+    ]
+    editions = {p["edition"] for p in cited}
+    editions |= {e for p in official for *_, e in pe._edition_steps(p) if e}
     read = numbers(text)
-    lost = [written for day, written in read.dates.items() if not _dated(day, known)]
-    lost += [code for code in read.codes if code not in known.codes]
-    lost += [w for v, w in read.values.items() if v not in known.values and v not in years]
-    return tuple(sorted(lost, key=text.index))
+    lost = _unknown(read, _known(cited, official))
+    said = [n for n in _unknown(read, _known(named, official)) if n not in lost] if named else []
+
+    def ordered(found: Sequence[str]) -> tuple[str, ...]:
+        return tuple(sorted(dict.fromkeys(found), key=written.find))
+
+    return Check(
+        ordered(lost),
+        tuple([*unknown, *misplaced, *_pages(text, cited), *_editions(text, editions)]),
+        ordered(said),
+    )
+
+
+def missing(text: str, cited: Sequence[Mapping], positions: Sequence[Mapping], **by) -> tuple:
+    """Every number ``check`` holds against the statement, as written; empty when there is none."""
+    return check(text, cited, positions, **by).numbers

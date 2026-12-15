@@ -232,7 +232,9 @@ def half(run_ids: Sequence[str]) -> dict[str, str]:
 def _outcome(row: Mapping) -> str:
     if row["released"]:
         return f"released_{row['confirmed_by']}"
-    if row["cause"] in ("number_not_in_citation", "missing_evidence"):
+    if row["cause"] in answer_gate.GUARD_CAUSES:
+        return "number_not_in_citation"  # the table's one column for the number guard
+    if row["cause"] == "missing_evidence":
         return row["cause"]
     return row["mark"]
 
@@ -372,7 +374,7 @@ def report() -> dict:
         },
         "guard": {
             "held_back_alone": dict(
-                Counter(r["label"] for r in rows if r["cause"] == "number_not_in_citation")
+                Counter(r["label"] for r in rows if r["outcome"] == "number_not_in_citation")
             ),
             "released_claims": len(released),
             "released_with_an_unaccounted_number": sum(

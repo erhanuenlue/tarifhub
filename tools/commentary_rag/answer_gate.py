@@ -24,7 +24,7 @@ import claim_verifier
 import number_guard
 import product_evidence
 
-VERSION = "answer-gate/1"
+VERSION = "answer-gate/2"
 
 NAMES = {"claims": "Aussage", "missing_evidence": "Fehlende Evidenz"}
 
@@ -45,6 +45,10 @@ REASONS = {
     "says_nothing": "Keine zitierte Passage trägt die Aussage",
     "call_failed": "Ein Prüfmodell hat keine Antwort geliefert",
     "number_not_in_citation": "Eine Zahl der Aussage steht nicht in den zitierten Passagen",
+    "place_not_cited": "Die Aussage nennt eine Stelle, an der die zitierten Passagen nicht stehen",
+    "not_in_named_passage": (
+        "Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht"
+    ),
     "no_key": f"{_OFF} (kein Schlüssel für die Prüfmodelle)",
     "switched_off": f"{_OFF} (ausgeschaltet)",
     "not_configured": f"{_OFF} (keine Prüfmodelle eingerichtet)",
@@ -62,6 +66,7 @@ KINDS = {
     "source_contradicts": "source_contradicts",
     "gap_stated_by_source": "source_contradicts",
 }
+GUARD_CAUSES = ("place_not_cited", "number_not_in_citation", "not_in_named_passage")
 SHOWN_NUMBERS = 3  # numbers a reason names; more are counted
 
 
@@ -86,13 +91,43 @@ def _off_cause(source: Mapping) -> str | None:
     return "switched_off" if reason == f"{claim_verifier.SWITCH}=off" else "not_configured"
 
 
-def _reason(cause: str, numbers: Sequence[str] = ()) -> str:
-    """The plain reason of a cause; a missing number is named, the first ``SHOWN_NUMBERS``."""
-    if not numbers:
-        return REASONS[cause]
+def _listed(numbers: Sequence[str], glue: str) -> str:
+    """The first ``SHOWN_NUMBERS`` of ``numbers``, and how many more there are."""
     more = len(numbers) - SHOWN_NUMBERS
-    named = " · ".join(numbers[:SHOWN_NUMBERS]) + (f" und {more} weitere" if more > 0 else "")
-    return f"{REASONS[cause]}: {named}"
+    return glue.join(numbers[:SHOWN_NUMBERS]) + (f" und {more} weitere" if more > 0 else "")
+
+
+def _misplaced(place: number_guard.Place, citations: int) -> str:
+    """The plain reason of an address that is not that of the cited passages."""
+    named, cited = _listed(place.named, " und "), _listed(place.cited, " und ")
+    passages, stand, come = (
+        ("die zitierte Passage", "steht", "stammt")
+        if citations == 1
+        else ("die zitierten Passagen", "stehen", "stammen")
+    )
+    return {
+        "passage": "Die Aussage nennt eine Passagen-ID, die sie so nicht zitiert",
+        "other_document": (
+            f"Die Aussage nennt Abschnitt {named} eines anderen Dokuments, zitiert ist der "
+            "Kommentar"
+        ),
+        "section": f"Die Aussage nennt Abschnitt {named}, {passages} {stand} in Abschnitt {cited}",
+        "page": f"Die Aussage nennt Seite {named}, {passages} {stand} auf Seite {cited}",
+        "edition": (
+            f"Die Aussage nennt die Ausgabe {named}, {passages} {come} aus der Ausgabe {cited}"
+        ),
+    }[place.kind]
+
+
+def _held_back(found: number_guard.Check, citations: int) -> tuple[str, str] | None:
+    """(cause, plain reason) of what the number guard holds against a statement: a wrong address
+    first, since the user is sent there, then the numbers, each one named."""
+    if not found:
+        return None
+    if found.misplaced:
+        return "place_not_cited", _misplaced(found.misplaced[0], citations)
+    cause = "number_not_in_citation" if found.missing else "not_in_named_passage"
+    return cause, f"{REASONS[cause]}: {_listed(found.missing or found.misattributed, ' · ')}"
 
 
 def _decide(
@@ -177,15 +212,16 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
     for n, c in enumerate(claims):
         mark, by, cause = _decide(("claims", n), checked, bool(read[n]), off)
         citations = list(c.get("citations") or [])
-        numbers = number_guard.missing(
+        guard = number_guard.check(
             c.get("text", ""),
             [records[pid] for pid in citations if pid in records],
             positions,
             confirmed=read[n].positions,
             names=read[n].names,
         )
-        if by and numbers:
-            mark, by, cause = "unconfirmed", None, "number_not_in_citation"
+        reason = cause and REASONS[cause]
+        if by and (held := _held_back(guard, len(citations))):
+            mark, by, (cause, reason) = "unconfirmed", None, held
         row = {"where": "claims", "index": n, "name": f"{NAMES['claims']} {n + 1}", "mark": mark}
         if by:
             shown.append(
@@ -205,9 +241,8 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
                 "released": bool(by),
                 "confirmed_by": by,
                 "cause": cause,
-                "reason": cause
-                and _reason(cause, numbers if cause == "number_not_in_citation" else ()),
-                "numbers": list(numbers),
+                "reason": reason,
+                "numbers": list(guard.numbers),
                 "brief": {
                     "confirmed": bool(read[n]),
                     "positions": list(read[n].positions),

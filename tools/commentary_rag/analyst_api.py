@@ -1864,7 +1864,11 @@ def _agent_run(
         initial = select(follow_ups, ranked)
         supplied = tuple(records[pid] for pid, _ in initial)
         facts = product_evidence.facts(
-            positions, excerpts, follow_ups, passages=supplied
+            positions,
+            excerpts,
+            follow_ups,
+            passages=supplied,
+            in_force=passage_links.in_force(dated, supplied),
         )
         task = evidence_agent.AgentTask(
             case_id=run_id,
@@ -2046,9 +2050,12 @@ def _agent_run(
             "mode": body.evidence,
             "question": question,
             "facts": facts,
+            "facts_version": product_evidence.facts_version(),
             "seeded": seeded,
-            # how the passage that dates each position's change was found
+            # how the passage that dates each position's change was found, and the positions whose
+            # dating passage the five places of the start did not hold
             "validity": [asdict(d) for d in dated],
+            "dates_without_place": passage_links.without_place(dated, given),
             "continued": {
                 pid: after
                 for pid, after in continued.items()

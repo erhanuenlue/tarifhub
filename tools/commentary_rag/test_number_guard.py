@@ -13,6 +13,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import guard_replay
 import number_guard
 from test_brief_confirmation import MICROARRAY, SCREENING, TAXE, _check
 
@@ -205,3 +206,203 @@ def test_a_position_number_is_no_amount_and_an_amount_no_position_number():
 def test_a_passage_id_is_accounted_for_only_where_the_passage_is_cited():
     assert missing("CHF 85 Millionen (2026-07-01/p4/s2.4/3).") == ()
     assert missing("CHF 85 Millionen (2026-07-01/p5/s2.4/3).") != ()
+
+
+# --- addresses: a section, a page, an edition, a passage named in the statement (#189) -----------
+
+RECORDS = guard_replay.passage_replay.inputs()["after"]
+JAN = "2026-01-01"
+S24, S25 = f"{JUL}/p5/s2.4/3", f"{JUL}/p6/s2.5/4"
+IN_FORCE = "Die Änderungen nach {} treten per 1. Juli 2026 in Kraft."
+
+
+def on(text: str, *cited: str) -> number_guard.Check:
+    """The guard on a statement left to the judges, over the real passages."""
+    return number_guard.check(text, [RECORDS[pid] for pid in cited], [])
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"), guard_replay.NEGATIVE.values(), ids=list(guard_replay.NEGATIVE)
+)
+def test_a_wrong_or_unprinted_number_stays_withheld_whatever_the_judges_say(text, cited):
+    assert guard_replay.missing(text, cited) != ()
+    row = guard_replay.supported(text, cited)
+    assert not row["released"] and row["reason"]
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"), guard_replay.KNOWN_GAPS.values(), ids=list(guard_replay.KNOWN_GAPS)
+)
+def test_a_known_gap_is_one_the_guard_does_not_see(text, cited):
+    """Listed on the evidence page: every number is printed, so only the judges can refuse it."""
+    assert guard_replay.missing(text, cited) == ()
+
+
+@pytest.mark.parametrize(
+    "named",
+    [
+        "Abschnitt 2.4",
+        "dem Abschnitt 2.4 des Kommentars",
+        "Abschn. 2.4",
+        "Kapitel 2.4",
+        "Ziffer 2.4",
+        "Ziff. 2.4",
+        "Abschnitt 2.4 (Tarifanpassung)",
+    ],
+)
+def test_the_section_of_every_cited_passage_is_an_address(named):
+    assert not on(IN_FORCE.format(named), S24)
+    other = on(IN_FORCE.format(named.replace("2.4", "2.5")), S24)
+    assert [(p.kind, p.named, p.cited) for p in other.misplaced] == [("section", ("2.5",), ("2.4",))]
+
+
+def test_several_sections_are_named_for_several_passages_and_no_other():
+    both = IN_FORCE.format("den Abschnitten 2.4 und 2.5")
+
+    assert not on(both, S24, S25)
+    assert on(both, S24).misplaced  # nothing of 2.5 is cited
+    assert on(IN_FORCE.format("Abschnitt 2.4"), S24, S25).misplaced  # 2.5 is cited, not named
+    assert on(IN_FORCE.format("den Abschnitten 2.4, 2.5 und 2.6"), S24, S25).misplaced
+    assert on(IN_FORCE.format("Abschnitt 2.4.1"), S24).misplaced
+
+
+def test_the_section_comes_from_the_record_and_not_from_what_a_text_prints():
+    """p6/s2.5/4 prints "(siehe Abschnitt 2.4 dieses Dokuments)": it does not stand there."""
+    text = "Abschnitt 2.4 senkt die Auftragstaxe um 5 TP."
+
+    assert on(text, S25).misplaced
+    assert on("Laut Abschnitt 2.4 um 5 TP.", S25, f"{JUL}/p4/s2.4/1").misplaced
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Die Änderung beträgt 2.4 %, per 1. Juli 2026.",
+        "Ab 1. Juli 2026 sind es 2.4 TP.",
+        "In diesem Abschnitt 2.4 TP ab 1. Juli 2026.",
+        "Der Abschnitt 2.4 Millionen gilt ab 1. Juli 2026.",
+        "Die Position 2.4 gilt ab 1. Juli 2026.",
+    ],
+)
+def test_a_section_number_is_no_value(text):
+    assert on(text, S24).missing == ("2.4",)
+    assert on(text, f"{JUL}/p4/s2.4/1", S24).missing == ("2.4",)  # its heading prints "2.4 Tarif..."
+
+
+@pytest.mark.parametrize(
+    "named",
+    [
+        "Ziffer 2.4 der Analysenliste",
+        "Kapitel 2.4 der geltenden AL",
+        "Ziffer 2.4 KLV",
+        "Anhang 3 KLV, Ziffer 2.4,",
+        "Abschnitt 2.4 der Verordnung",
+        "Abschnitt 2.4 des Anhangs 3",
+        "Abschnitt 2.4 des Änderungsdokuments",
+        "der AS, Abschnitt 2.4,",
+        "dem Brief (Abschnitt 2.4)",
+        "Abschnitt 2.4 des Tarifvertrags",
+        "Abschnitt 2.4 des Kommentars zur Verordnung",
+        "der AL vom 1. Juli 2026, Ziffer 2.4,",
+        "Anh. 3, Ziffer 2.4,",
+        "dem Kommentar, Ziffer 2.4 der Analysenliste,",
+        "dem Kommentar (Ziffer 2.4 AL)",
+        "Abschnitt 2.4 von transAL-2",
+        "Abschnitt 2.4 vom Tarifvertrag",
+    ],
+)
+def test_a_section_of_another_document_is_no_address_in_the_commentary(named):
+    assert [p.kind for p in on(IN_FORCE.format(named), S24).misplaced] == ["other_document"]
+
+
+def test_a_single_figure_after_ziffer_stays_a_number():
+    """Calibration 08891c, released and true: the passage prints "die Ziffer 8"."""
+    text = "In einigen Positionen fehlte die Ziffer 8 in den Verweisen auf das Bundesgesetz."
+
+    assert not on(text, f"{JUL}/p8/s4.1/1")
+    assert on(text.replace("8", "9"), f"{JUL}/p8/s4.1/1").missing == ("9",)
+
+
+def test_a_page_must_be_printed_and_be_the_page_of_every_cited_passage():
+    text = "Auf {} steht die Kürzung um 5 TP."
+    five, six = f"{JUL}/p5/s2.4/2", S25  # both print "5"
+
+    assert not on(text.format("Seite 5"), five)
+    assert not on(text.format("S. 5"), five, S24)
+    for cited in ((six,), (five, six)):
+        (place,) = on(text.format("S. 5"), *cited).misplaced
+        assert (place.kind, place.named) == ("page", ("5",))
+    assert on(text.format("Seite 6"), six).missing == ("6",)  # its page, printed nowhere
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "Ausgabe 2026-01-01",
+        "Ausgabe vom 1. Januar 2026",
+        "Kommentar der Ausgabe vom 1. Januar 2026",
+        "Kommentar-Ausgabe 01.01.2026",
+        "Kommentar vom Januar 2026",
+        "Ausgabe (1. Januar 2026)",
+    ],
+)
+def test_an_edition_must_be_printed_and_be_the_edition_of_a_cited_passage(label):
+    """p8/s4.2/1 of July prints "seit 1. Januar 2026", the date of another act."""
+    cited = f"{JUL}/p8/s4.2/1"
+
+    (place,) = on(f"Laut {label} wurde Artikel 48 aufgehoben.", cited).misplaced
+    assert (place.kind, place.cited) == ("edition", (JUL,))
+    right = label.replace("Januar", "Juli").replace("01-01", "07-01").replace("01.01", "01.07")
+    assert not on(f"Laut {right} wurde Artikel 48 aufgehoben.", cited)  # it prints both dates
+    assert on(f"Laut {right} sinkt der Tarif auf 16.6 TP.", f"{JUL}/p6/s2.5/5").missing
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"),
+    [
+        ("Die Analysen nahmen laut Kommentar von 2019 bis 2023 um 22,0 % zu.", f"{JUL}/p5/s2.4/2"),
+        (
+            "Der laut Kommentar per 1. Juli 2025 in Kraft getretene Tarif beträgt 59.4 TP.",
+            f"{JUL}/p6/s2.5/5",
+        ),
+        ("Diese Änderungen treten laut Kommentar ab 1. Juli 2026 in Kraft.", S24),
+    ],
+)
+def test_a_date_beside_the_word_kommentar_is_no_label_of_an_edition(text, cited):
+    assert not on(text, cited)
+
+
+def test_an_edition_the_code_confirmed_needs_no_citation():
+    text = "Die Auftragstaxe (Position 4700.00) sinkt von 21.6 TP auf 16.6 TP (Ausgabe 2026-07-01)."
+
+    assert number_guard.missing(text, [], [TAXE], confirmed=["4700.00"]) == ()
+
+
+SHORT = ["p6/s2.5/5", f"{JUL}/P6/S2.5/5", "P6/s2.5/5"]  # not as the statement cites it
+
+
+@pytest.mark.parametrize("written", [f"{JUL}/p6/s2.5/5", *SHORT])
+def test_what_is_said_of_a_named_passage_must_stand_in_that_passage(written):
+    text = f"Die Passage {written} nennt {{}}."
+    cited = f"{JUL}/p6/s2.5/5", S24
+
+    found = on(text.format("16.6 TP ab 1. Juli 2026"), *cited)
+    assert (found.missing, found.misattributed) == ((), ("1. Juli 2026",))
+    assert on(text.format("16.6 TP ab 1. Juli 2026"), cited[0]).missing == ("1. Juli 2026",)
+    assert not on("Genannt sind 16.6 TP und der 1. Juli 2026.", *cited)  # the control: none named
+
+
+def test_an_id_must_be_written_as_the_statement_cites_it():
+    cited = f"{JUL}/p6/s2.5/5"
+    text = "Die Passage {} nennt 21.6 TP, 16.6 TP und den 1. Juli 2025."
+
+    assert not on(text.format(cited), cited, S24)
+    for written in [*SHORT, "p5/s2.4/2", f"{JUL}/p5/s2.4/2"]:
+        found = on(text.format(written), cited, S24)
+        assert [(p.kind, p.named) for p in found.misplaced] == [("passage", (written,))]
+
+
+def test_two_named_passages_give_their_numbers_together():
+    text = f"Laut {JUL}/p6/s2.5/5 und {S24} gelten 16.6 TP ab 1. Juli 2026."
+
+    assert not on(text, f"{JUL}/p6/s2.5/5", S24)
