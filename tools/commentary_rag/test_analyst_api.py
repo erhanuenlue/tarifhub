@@ -342,14 +342,13 @@ def test_a_fresh_local_answer_is_booked_in_the_product_books_and_recorded(
     )
     assert response.status_code == 200, response.text
     run = response.json()
-    assert (run["outcome"], run["status"], run["provider"]["route"]) == (
-        "answer",
-        "partial",
-        "local",
-    )
+    assert (run["outcome"], run["provider"]["route"]) == ("answer", "local")
+    assert "status" not in run  # the model's own word is no status of the answer (#182)
     assert run["cost_usd"] == 0.0 and run["brief_run_id"] == brief["run_id"]
     assert run["question"] == brief["brief"]["retrieval"]["question"]
-    cited = run["answer"]["claims"][0]["citations"][0]
+    record = run_record(tmp_path, run)
+    assert (record["status"], run["answer"]["claims"]) == ("partial", [])  # no judge, no claim
+    cited = record["answer"]["claims"][0]["citations"][0]
     (passage,) = [p for p in run["passages"] if p["passage_id"] == cited]
     assert passage["how"] == "brief" and passage["document_sha256"] == sha(
         env_root(tmp_path), "data/raw/bag/al/2026-07-01/Kommentar 2026-07-01.pdf"
@@ -362,9 +361,6 @@ def test_a_fresh_local_answer_is_booked_in_the_product_books_and_recorded(
     ]
     assert ledger[0]["event"] == "books" and ledger[0]["budget_usd"] == 0.0
     assert {e["event"] for e in ledger[1:]} == {"reserve", "settle"}
-    record = json.loads(
-        (tmp_path / "runs" / f"{run['run_id']}.json").read_text(encoding="utf-8")
-    )
     assert record["kind"] == "agent" and record["record"]["outcome"] == "answer"
 
 
@@ -376,6 +372,11 @@ def test_the_claude_route_needs_a_key_and_a_limit(api, monkeypatch):
     )
     assert response.status_code == 503
     assert response.json()["title"] == "Claude nicht freigegeben"
+
+
+def run_record(tmp_path: Path, run: dict) -> dict:
+    """The run's record on disk: the protocol, with the raw answer the response leaves out."""
+    return json.loads((tmp_path / "runs" / f"{run['run_id']}.json").read_text(encoding="utf-8"))
 
 
 def env_root(tmp_path: Path) -> dict:
@@ -483,7 +484,7 @@ def _local(monkeypatch, ollama) -> None:
     )
 
 
-def test_a_search_of_the_agent_is_shown_with_what_it_found(api, monkeypatch):
+def test_a_search_of_the_agent_is_shown_with_what_it_found(api, monkeypatch, tmp_path):
     _local(monkeypatch, SearchingOllama())
     run = api.post(
         "/api/v1/agent-runs", json={"positions": ["1368.00"], "from": JAN, "to": JUL}
@@ -493,7 +494,7 @@ def test_a_search_of_the_agent_is_shown_with_what_it_found(api, monkeypatch):
         run["calls"],
     )
     assert run["searches"][0]["arguments"]["query"] == "Neugeborenen-Screening Tarif"
-    cited = run["answer"]["claims"][0]["citations"][0]
+    cited = run_record(tmp_path, run)["answer"]["claims"][0]["citations"][0]
     assert cited in {
         p["passage_id"] for p in run["passages"]
     }  # given at the start or found
@@ -690,7 +691,8 @@ def test_an_answer_lost_to_thinking_is_asked_again_at_the_lowest_effort(
         "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
     ).json()
     assert run["outcome"] == "answer", run
-    assert run["answer"]["claims"][0]["text"] == "Der Tarif steigt."
+    raw = run_record(tmp_path, run)["answer"]
+    assert raw["claims"][0]["text"] == "Der Tarif steigt."
     assert claude.efforts == ["high", "low"]
     assert [(a["effort"], a["outcome"], a["detail"]) for a in run["attempts"]] == [
         ("high", "incomplete_generation", "stop_max_tokens"),
@@ -820,28 +822,34 @@ def test_the_agent_gets_the_brief_s_evidence_and_a_contradicting_negative_is_wit
     )  # the brief's question, as asked
     verification = run["verification"]
     assert verification["status"] == "contradicted"
-    withheld = {(w["where"], w["index"]): w["kind"] for w in verification["withheld"]}
+    assert run["answer"]["claims"] == []
+    (refused,) = verification["not_released"]
+    assert (refused["name"], refused["mark"], refused["reason"]) == (
+        "Aussage 1", "withheld", "Widerspricht den amtlichen Belegen")
+    assert OLD_ANSWER["claims"][0]["text"] not in json.dumps(run, ensure_ascii=False)
+    record = run_record(tmp_path, run)
+    withheld = {
+        (w["where"], w["index"]): w["kind"] for w in record["verification"]["withheld"]
+    }
     assert withheld[("claims", 0)] == "change"
     assert withheld[("missing_evidence", 0)] == "mention"
-    assert (
-        run["answer"]["claims"][0]["text"] == OLD_ANSWER["claims"][0]["text"]
-    )  # kept as sent
-    record = json.loads(
-        (tmp_path / "runs" / f"{run['run_id']}.json").read_text(encoding="utf-8")
-    )
-    assert record["verification"] == verification
+    assert record["answer"]["claims"][0]["text"] == OLD_ANSWER["claims"][0]["text"]  # as sent
 
 
-def test_without_a_judge_key_the_run_records_that_only_the_code_checks_ran(api, monkeypatch):
+def test_without_a_judge_key_the_run_records_that_only_the_code_checks_ran(
+    api, tmp_path, monkeypatch
+):
     _local(monkeypatch, ReplayingOllama())
     run = api.post(
         "/api/v1/agent-runs",
         json={"positions": ["4700.00", "1368.00"], "from": JAN, "to": JUL},
     ).json()
 
-    assert run["verification"]["source_check"] == {
-        "status": "off", "reason": "no judge key set", "judges": []}
-    assert run["verification"]["unconfirmed"] == []
+    source = run["verification"]["source_check"]
+    assert (source["status"], source["judges"]) == ("off", 0)
+    assert "kein Schlüssel" in source["reason"]
+    recorded = run_record(tmp_path, run)["verification"]["source_check"]
+    assert (recorded["status"], recorded["reason"]) == ("off", "no judge key set")
 
 
 class StandInJudge:
@@ -876,7 +884,8 @@ def test_the_source_check_runs_after_the_code_checks_and_its_verdicts_are_record
         json={"positions": ["4700.00", "1368.00"], "from": JAN, "to": JUL},
     ).json()
 
-    verification = run["verification"]
+    record = run_record(tmp_path, run)
+    verification = record["verification"]
     kinds = {(w["where"], w["index"]): w["kind"] for w in verification["withheld"]}
     assert kinds == {  # the code checks' three first, then the source check's
         ("claims", 0): "change",
@@ -889,8 +898,8 @@ def test_the_source_check_runs_after_the_code_checks_and_its_verdicts_are_record
     source = verification["source_check"]
     assert (source["status"], [j["name"] for j in source["judges"]]) == ("ran", ["stand-in"])
     assert source["skipped"] == 3
-    record = json.loads((tmp_path / "runs" / f"{run['run_id']}.json").read_text("utf-8"))
-    assert record["verification"] == verification
+    assert run["verification"]["source_check"]["judges"] == 1  # a number, no name
+    assert "stand-in" not in json.dumps(run, ensure_ascii=False)
 
 
 def test_an_unknown_judge_in_the_switch_refuses_the_run_before_any_model_call(

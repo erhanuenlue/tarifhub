@@ -1,0 +1,316 @@
+"""Offline tests for answer_gate: which statements of an answer the API may show (#182, part C).
+
+Judges are stand-ins with fixed verdicts; no call leaves the process. Positions are the console
+fixture's real briefs, passages verbatim commentary text (test_number_guard, test_product_evidence).
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import answer_gate
+import claim_verifier as cv
+import product_evidence as pe
+from test_brief_confirmation import ANCHORS, JAN, JUL, RUN2_CLAIM_1, SCREENING, TAXE, _check
+from test_number_guard import SAVINGS
+from test_product_evidence import RECORDS as COMMENTARY
+from test_product_evidence import S25_5
+
+S24_3 = SAVINGS["passage_id"]
+RECORDS = {S25_5: {"context": "", **COMMENTARY[S25_5]}, S24_3: SAVINGS}
+SUPPLIED = (S25_5, S24_3)
+SAYS = {"supports": 1.0, "contradicts": 0.0, "says_nothing": 0.0}
+
+
+class Judge:
+    """A stand-in judge: ``says`` gives (relation, probability) by statement key, else supports
+    with 1.00; a relation of None is a failed call."""
+
+    def __init__(self, name: str, says: dict | None = None, threshold: float = 0.9) -> None:
+        self.name, self.model, self.threshold, self.timeout_s = name, f"stub/{name}", threshold, 5.0
+        self.says, self.seen = says or {}, []
+
+    def judge(self, items, texts):
+        """One reading per statement and group."""
+        self.seen += [i.key for i in items]
+        readings = {}
+        for i in items:
+            relation, p = self.says.get(i.key, ("supports", 1.0))
+            spread = relation and {
+                r: p if r == relation else round((1 - p) / 2, 6) for r in cv.RELATIONS
+            }
+            readings[i.key] = [
+                cv.Reading(g, spread, None if relation else "timeout") for g in i.groups
+            ]
+        failed = int(bool(items) and all(self.says.get(i.key, (1,))[0] is None for i in items))
+        return cv.JudgeRun(self.name, self.model, readings, 0.1, 0.001, calls=1, failed=failed)
+
+
+def judges(luna: dict | None = None, astra: dict | None = None) -> list[Judge]:
+    return [Judge("luna", luna), Judge("astra", astra)]
+
+
+def claim(text: str, *citations: str) -> dict:
+    return {"text": text, "citations": list(citations)}
+
+
+def gate(claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None):
+    return answer_gate.gate(
+        {"status": "answered", "claims": list(claims), "missing_evidence": list(missing)},
+        positions=list(positions),
+        records=RECORDS,
+        supplied=SUPPLIED,
+        excerpts={},
+        anchors=ANCHORS,
+        editions=[JUL],
+        earlier=JAN,
+        judges=judges() if by is None else by,
+        off_reason=off,
+    )
+
+
+def released(gated) -> dict:
+    return {c["name"]: c["confirmed_by"] for c in gated.answer["claims"]}
+
+
+def refused(gated) -> dict:
+    return {n["name"]: (n["mark"], n["cause"]) for n in gated.verification["not_released"]}
+
+
+# --- acceptance check 1: the core fact of live run 2 ---------------------------------------------
+
+LUNA_UNSURE = {"claims:0": ("says_nothing", 0.82)}
+
+
+def test_the_judges_alone_leave_the_true_core_fact_unconfirmed():
+    answer = {"claims": [claim(RUN2_CLAIM_1, S25_5)], "missing_evidence": []}
+    code = pe.verify(answer, [TAXE], RECORDS, SUPPLIED, earlier=JAN)
+    luna = Judge("luna", {"claims:0": ("says_nothing", 0.6)})
+
+    checked = cv.check(
+        answer, code, records=RECORDS, supplied=SUPPLIED, judges=[luna, Judge("astra")]
+    )
+
+    assert [u["cause"] for u in checked["unconfirmed"]] == ["judges_disagree"]
+
+
+def test_the_code_releases_the_core_fact_with_the_amendment_s_page_25():
+    gated = gate([claim(RUN2_CLAIM_1, S25_5)], by=judges(luna=LUNA_UNSURE), positions=[TAXE])
+
+    (shown,) = gated.answer["claims"]
+    assert (shown["index"], shown["name"], shown["text"]) == (0, "Aussage 1", RUN2_CLAIM_1)
+    assert (shown["mark"], shown["confirmed_by"]) == ("confirmed", "brief")
+    assert [(a["page"], a["claim"]) for a in shown["anchors"]] == [(25, "official_amendment")]
+    assert shown["anchors"][0]["document_sha256"].startswith("ea19b151")
+    assert gated.verification["summary"] == "1 von 1 Aussagen des Modells belegt und übernommen"
+
+
+def test_a_code_confirmed_claim_needs_no_citation_and_any_other_uncited_claim_is_withheld():
+    gated = gate(
+        [claim(RUN2_CLAIM_1), claim("Es sollen jährlich CHF 85 Millionen eingespart werden.")]
+    )
+
+    assert released(gated) == {"Aussage 1": "brief"}
+    assert refused(gated) == {"Aussage 2": ("withheld", "uncited")}
+
+
+def test_a_judge_that_contradicts_a_code_confirmed_claim_withholds_it():
+    gated = gate([claim(RUN2_CLAIM_1, S25_5)], by=judges(luna={"claims:0": ("contradicts", 0.95)}))
+
+    assert released(gated) == {}
+    assert refused(gated) == {"Aussage 1": ("withheld", "code_judge_disagree")}
+
+
+def test_a_conflict_with_the_amendment_leaves_the_claim_to_the_judges():
+    disputed = _check(TAXE, "official_amendment", status="conflict")
+
+    gated = gate(
+        [claim(RUN2_CLAIM_1, S25_5)], by=judges(luna=LUNA_UNSURE), positions=[disputed]
+    )
+
+    assert refused(gated) == {"Aussage 1": ("unconfirmed", "judges_disagree")}
+
+
+# --- the judges' outcome, the guard and missing evidence -----------------------------------------
+
+SAVES = "Es sollen jährlich rund CHF 85 Millionen eingespart werden, davon 42,5 Mio. im Halbjahr."
+COSTS = "Die Kosten eines Auftrags liegen bei CHF 8 bis 10."
+SHARE = "Rund 20 % der Aufträge lösen Kosten aus."
+COUNT = "Es gibt 86'000 Aufträge."
+
+
+def test_a_claim_every_judge_supports_keeps_its_number_and_its_citations():
+    gated = gate(
+        [claim(SHARE, S24_3), claim(SAVES, S24_3), claim(COSTS, S24_3)],
+        by=judges(
+            luna={"claims:0": ("says_nothing", 0.95)}, astra={"claims:0": ("says_nothing", 0.95)}
+        ),
+    )
+
+    assert released(gated) == {"Aussage 2": "judges", "Aussage 3": "judges"}
+    assert gated.answer["claims"][0] == {
+        "index": 1,
+        "name": "Aussage 2",
+        "text": SAVES,
+        "citations": [S24_3],
+        "mark": "confirmed",
+        "confirmed_by": "judges",
+        "judged": True,
+        "anchors": [],
+    }
+    assert refused(gated) == {"Aussage 1": ("unconfirmed", "says_nothing")}
+
+
+@pytest.mark.parametrize(
+    ("true", "changed", "numbers"),
+    [
+        (SAVES, SAVES.replace("42,5", "52,5"), "52,5"),
+        (COSTS, COSTS.replace("8 bis 10", "12 bis 15"), "12 · 15"),
+        (SHARE, SHARE.replace("20 %", "25 %"), "25"),
+        (COUNT, COUNT.replace("86'000", "96'000"), "96'000"),
+    ],
+)
+def test_a_changed_number_is_not_released_though_every_judge_supports_it(true, changed, numbers):
+    gated = gate([claim(true, S24_3), claim(changed, S24_3)])
+
+    assert released(gated) == {"Aussage 1": "judges"}
+    (row,) = gated.verification["not_released"]
+    assert (row["mark"], row["cause"]) == ("unconfirmed", "number_not_in_citation")
+    assert row["reason"].endswith(f": {numbers}")
+
+
+def test_missing_evidence_is_counted_and_never_released():
+    gap = "Es fehlt die Liste der 62xx-Positionen, die in Abschnitt 2.4 steht."
+
+    gated = gate([claim(SAVES, S24_3)], [gap, "Es fehlt ein Datum."])
+
+    assert gated.verification["missing_evidence"] == {
+        "count": 2,
+        "note": "2 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen",
+    }
+    assert "missing_evidence" not in gated.answer
+    assert gap[:20] not in json.dumps([gated.answer, gated.verification], ensure_ascii=False)
+    assert {n["where"] for n in gated.verification["not_released"]} <= {"claims"}
+
+
+def test_a_failed_call_of_one_judge_confirms_nothing():
+    gated = gate(
+        [claim(SAVES, S24_3), claim(COSTS, S24_3)], by=judges(luna={"claims:0": (None, None)})
+    )
+
+    assert refused(gated) == {"Aussage 1": ("unconfirmed", "call_failed")}
+
+
+# --- fail closed ---------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("by", "off", "status", "cause", "said"),
+    [
+        ([], "no judge key set", "off", "no_key", "kein Schlüssel für die Prüfmodelle"),
+        ([], "TARIFHUB_ANALYST_VERIFIER=off", "off", "switched_off", "ausgeschaltet"),
+        ([], None, "off", "not_configured", "keine Prüfmodelle eingerichtet"),
+        (
+            [Judge("luna", {f"claims:{n}": (None, None) for n in range(3)})],
+            None, "failed", "no_judge_answered", "kein Prüfmodell hat geantwortet",
+        ),
+    ],
+)  # fmt: skip
+def test_without_a_source_check_only_the_code_confirmed_claim_is_released(
+    by, off, status, cause, said
+):
+    gated = gate([claim(SAVES, S24_3), claim(RUN2_CLAIM_1, S25_5), claim(COSTS, S24_3)], by=by, off=off)
+
+    (shown,) = gated.answer["claims"]
+    assert (shown["name"], shown["confirmed_by"], shown["judged"]) == ("Aussage 2", "brief", False)
+    assert refused(gated) == {"Aussage 1": ("unchecked", cause), "Aussage 3": ("unchecked", cause)}
+    assert all(said in n["reason"] for n in gated.verification["not_released"])
+    assert gated.verification["source_check"]["status"] == status
+    assert said in gated.verification["notice"]
+    assert "2 von 3 Aussagen sind nicht übernommen" in gated.verification["notice"]
+
+
+def test_a_run_without_an_answer_releases_nothing():
+    gated = answer_gate.gate(
+        None, positions=[TAXE], records=RECORDS, supplied=SUPPLIED, excerpts={}, anchors=ANCHORS,
+        editions=[JUL], earlier=JAN, judges=judges(), off_reason=None,
+    )  # fmt: skip
+
+    assert gated.answer is None
+    assert (gated.verification["status"], gated.verification["released"]) == ("not_checked", 0)
+
+
+# --- what leaves the API, and what the run record keeps ------------------------------------------
+
+WRONG = "Die Position 4700.00 wird von 21.6 TP auf 15.6 TP gesenkt, so der Kommentar im Wortlaut."
+REASON = "Sinkende Geburtenzahlen sind laut Kommentar ein Grund für die Anpassung der Auftragstaxe."
+
+
+def _mixed():
+    return gate(
+        [
+            claim(WRONG, S25_5),
+            claim(RUN2_CLAIM_1, S25_5),
+            claim(REASON, S25_5),
+            claim(COSTS.replace("8", "12"), S24_3),
+            claim(SAVES, S24_3),
+        ],
+        ["Eine amtliche Begründung für die Höhe der Senkung wird nirgends angegeben."],
+        by=judges(luna={"claims:2": ("says_nothing", 0.76), "claims:1": ("says_nothing", 0.82)}),
+    )
+
+
+def test_the_response_part_holds_no_wording_no_judge_and_no_probability_of_a_refused_statement():
+    gated = _mixed()
+    public = json.dumps([gated.answer, gated.verification], ensure_ascii=False)
+
+    assert released(gated) == {"Aussage 2": "brief", "Aussage 5": "judges"}
+    assert refused(gated) == {
+        "Aussage 1": ("withheld", "contradicts_brief"),
+        "Aussage 3": ("unconfirmed", "judges_disagree"),
+        "Aussage 4": ("unconfirmed", "number_not_in_citation"),
+    }
+    raw = gated.protocol["answer"]
+    for text in [raw["claims"][n]["text"] for n in (0, 2, 3)] + raw["missing_evidence"]:
+        assert not any(text[i : i + 20] in public for i in range(len(text) - 19))
+    for word in ("luna", "astra", "0.76", "0.82", "threshold", "probability", "answered"):
+        assert word not in public
+
+
+def test_the_protocol_keeps_the_raw_answer_every_verdict_and_each_decision():
+    protocol = _mixed().protocol
+
+    assert protocol["answer"]["claims"][2]["text"] == REASON
+    assert protocol["verification"]["source_check"]["judges"][0]["name"] == "luna"
+    rows = {r["name"]: r for r in protocol["gate"]["statements"]}
+    assert (rows["Aussage 2"]["released"], rows["Aussage 2"]["confirmed_by"]) == (True, "brief")
+    assert rows["Aussage 3"]["brief"]["word"] == "Sinkende"  # where the code stopped reading
+    assert rows["Aussage 4"]["numbers"] == ["12"]
+    assert (rows["Fehlende Evidenz 1"]["released"], rows["Fehlende Evidenz 1"]["cause"]) == (
+        False,
+        "missing_evidence",
+    )
+    assert protocol["gate"]["versions"] == {
+        "gate": answer_gate.VERSION,
+        "brief_confirmation": "brief-confirmation/1",
+        "number_guard": "number-guard/1",
+    }
+
+
+def test_the_position_checks_describe_the_released_claims_only():
+    gated = gate([claim(WRONG, S25_5)], positions=[TAXE])
+
+    assert gated.protocol["verification"]["checks"][0]["commentary"] == "cited"
+    assert gated.verification["checks"][0]["commentary"] == "not_cited"
+
+
+def test_every_cause_has_one_plain_german_reason():
+    assert all(text and text[0].isupper() for text in answer_gate.REASONS.values())
+    assert not any(n in t for t in answer_gate.REASONS.values() for n in ("luna", "astra", "jev"))
+    assert set(answer_gate.KINDS.values()) <= set(answer_gate.REASONS)

@@ -1909,8 +1909,10 @@ def test_a_recorded_answer_whose_run_read_only_permitted_documents_is_replayed(m
     watch_answers(mixed)
     answer, shown = recorded_answer(mixed, capsys)
     assert opened("answer"), "no local answer seen opened: the probe would be blind"
-    replayed = (answer["text_verified"], answer["claims"][0]["text"], answer["cited_passages"])
-    assert replayed == (True, claim, [CITED])
+    # the API serves no wording of an answer that passed no release gate (#182); the command line
+    # prints the recorded answer
+    replayed = (answer["text_verified"], answer["claims"], answer["cited_passages"])
+    assert replayed == (True, None, [CITED])
     assert answer.get("provenance", "permitted") == "permitted"
     assert claim in shown and CITED in shown
 

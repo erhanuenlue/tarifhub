@@ -1108,3 +1108,54 @@ FITTING = {
 def test_follow_ups_that_fit_the_free_slots_leave_the_initial_passages_unchanged(case):
     positions, seeded, follow_ups, ranking, expected = case
     assert pe.assemble(seeded, follow_ups, ranking, positions=positions) == expected
+
+
+# --- the facts block of a change that is not officially confirmed (#182, G-17) -------------------
+
+
+def _uncertain(position: dict, part: str, status: str, detail: str) -> dict:
+    """The position with one official part of its coverage in ``status``."""
+    coverage = [c for c in position["coverage"] if c["part"] != part]
+    checks = [
+        {**c, "status": "conflict" if status == "conflict" else "unreadable"}
+        if c["source"] == "official_amendment"
+        else c
+        for c in position["checks"]
+    ]
+    return {
+        **position,
+        "checks": checks,
+        "coverage": [*coverage, {"part": part, "status": status, "detail": detail}],
+    }
+
+
+@pytest.mark.parametrize(
+    ("status", "detail"),
+    [
+        ("conflict", "Das Änderungsdokument nennt 21.6 -> 17.6."),
+        ("open", "Das Änderungsdokument zur Fassung 2026-07-01 ist nicht lesbar."),
+    ],
+)
+def test_a_change_without_official_confirmation_is_never_called_verified(status, detail):
+    uncertain = _uncertain(AUFTRAGSTAXE, "official_amendment", status, detail)
+
+    alone = pe.facts([uncertain], EXCERPTS, [])
+
+    assert "verifiziert" not in alone.casefold()
+    assert "nicht amtlich bestätigt" in alone.casefold()
+    assert detail in alone
+    assert "Taxpunkte 21.6 → 16.6" in alone  # the frozen records still say so
+
+
+def test_a_verified_change_keeps_its_place_beside_an_unconfirmed_one():
+    uncertain = _uncertain(AUFTRAGSTAXE, "official_amendment", "conflict", "Widerspruch.")
+
+    lines = pe.facts([uncertain, SCREENING], EXCERPTS, []).splitlines()
+
+    verified, stated = (
+        next(n for n, line in enumerate(lines) if line.startswith(head))
+        for head in ("Verifizierte Angaben", "Nicht amtlich bestätigt")
+    )
+    place = {code: next(n for n, line in enumerate(lines) if line.startswith(f"- {code}"))
+             for code in ("4700.00", "1368.00")}
+    assert verified < place["1368.00"] < stated < place["4700.00"]

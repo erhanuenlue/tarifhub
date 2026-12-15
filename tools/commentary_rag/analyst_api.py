@@ -79,6 +79,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyst_store
 import analyst_trace as trace
+import answer_gate
 import change_brief
 import claim_verifier
 import edition_import
@@ -577,6 +578,13 @@ def brief(
                 raise _Refusal(409, "Brief verweigert", str(exc)) from None
             build_ms = round((time.perf_counter() - built_at) * 1000)
             _STATE["briefs"] += 1
+        # an earlier run's answer passed no release gate: its wording stays on disk (#182)
+        built = replace(
+            built,
+            recorded_answers=[
+                {**r, "claims": None, "missing_evidence": None} for r in built.recorded_answers
+            ],
+        )
         with trace.span(
             "analyst.anchors_and_records", "CHAIN", **{"tarifhub.run_id": run_id}
         ):
@@ -1326,6 +1334,8 @@ class Passage(BaseModel):
     section: str | None
     section_title: str | None
     text: str
+    # the table header the model saw with the passage; None for a passage outside a table
+    context: str | None = None
     document_sha256: str | None
     how: str  # brief (anchored by the brief), followup (a follow-up search), initial (the fresh
     # ranking) or search (found by the agent)
@@ -1333,7 +1343,10 @@ class Passage(BaseModel):
 
 
 class AgentRunResponse(BaseModel):
-    """One fresh run of the bounded agent: its outcome, the answer and every tool call."""
+    """One fresh run of the bounded agent: its outcome, what of its answer is confirmed and every
+    tool call. The answer passed the release gate (``answer_gate``, issue #182): a model statement
+    that is not confirmed is named with a mark and a plain reason, and its wording is in no field
+    of this response; the run record on disk keeps it."""
 
     run_id: str
     brief_run_id: str | None
@@ -1344,8 +1357,10 @@ class AgentRunResponse(BaseModel):
     question: str
     editions: list[str]
     outcome: str
-    status: str | None
     detail: str | None
+    # the released claims: index (place in the model's answer, from 0), name ("Aussage 3"), text,
+    # citations, mark, confirmed_by ("judges" or "brief"), judged (whether a judge read it) and
+    # anchors (of a brief-confirmed claim: the amendment's document_sha256, page and find)
     answer: dict | None
     passages: list[Passage]
     searches: list[
@@ -1353,8 +1368,9 @@ class AgentRunResponse(BaseModel):
     ]  # per search: the agent's query and what it brought, by passage ID
     calls: list[dict]  # per generation call: tokens, cost, stop reason
     evidence: dict  # how the initial passages were chosen and the facts stated beside the question
-    # the answer checked against the brief before it is shown, then each statement against the
-    # verbatim passages (source_check, unconfirmed: #176; absent in a run recorded before)
+    # released of statements, summary, notice (why only code-confirmed claims are shown),
+    # not_released (where, index, name, mark, cause and reason: no wording), missing_evidence (a
+    # count), checks per position and source_check (without judge names and probabilities)
     verification: dict
     cost_usd: float
     elapsed_ms: int
@@ -1611,16 +1627,16 @@ def agent_run(body: AgentRunRequest) -> AgentRunResponse:
         "AGENT",
         **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
     ) as root:
-        response = _agent_run(body, run_id, root)
+        response, raw = _agent_run(body, run_id)
         trace.annotate(
             root,
             **{
                 "input.value": response.question,
-                "output.value": response.answer,
+                "output.value": raw.answer,  # the model's own answer, for the developer
                 "tarifhub.provider": response.provider.get("route"),
                 "tarifhub.model": response.provider.get("model"),
                 "tarifhub.outcome": response.outcome,
-                "tarifhub.status": response.status,
+                "tarifhub.status": raw.status,
                 "tarifhub.searches": len(response.searches),
                 "tarifhub.searches.model": response.evidence["searches"]["model"],
                 "tarifhub.searches.service": response.evidence["searches"]["service"],
@@ -1628,7 +1644,8 @@ def agent_run(body: AgentRunRequest) -> AgentRunResponse:
                 "tarifhub.follow_ups": len(response.evidence["follow_ups"]),
                 "tarifhub.verification": response.verification["status"],
                 "tarifhub.stop_condition": _stop_condition(response),
-                "tarifhub.withheld": len(response.verification["withheld"]),
+                "tarifhub.released": response.verification["released"],
+                "tarifhub.statements": response.verification["statements"],
                 "tarifhub.elapsed_ms": response.elapsed_ms,
             },
         )
@@ -1649,7 +1666,10 @@ def _stop_condition(response: AgentRunResponse) -> str:
     )
 
 
-def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
+def _agent_run(
+    body: AgentRunRequest, run_id: str
+) -> tuple[AgentRunResponse, evidence_agent.CaseResult]:
+    """The response behind the release gate, and the loop's own result for the trace."""
     started = time.perf_counter()
     created = datetime.now(UTC).isoformat(timespec="seconds")
     if not 1 <= len(body.positions) <= _MAX_POSITIONS:
@@ -1687,7 +1707,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
     editions = [d for d in dates if body.start.isoformat() < d <= body.end.isoformat()]
     question = change_brief.brief_question(bags, body.end)
     if body.comparison:  # the briefs the import persisted, with their reason status
-        positions, excerpts, revision, quotes = _persisted(
+        positions, excerpts, revision, quotes, places = _persisted(
             body.comparison, bags, body, approved
         )
     else:
@@ -1710,6 +1730,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         except change_brief.BriefRefused as exc:
             raise _Refusal(409, "Brief verweigert", str(exc)) from None
         positions = asdict(built)["positions"]
+        places = [a.model_dump() for a in anchors(built)]
         excerpts = {
             p.bag_code: [
                 change_brief.text_excerpts(t.from_text, t.to_text)
@@ -1878,36 +1899,34 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
     }
     given = dict(initial)
     found = [p for p in result.record.get("supplied", []) if p not in given]
-    verification = product_evidence.verify(
-        result.answer,
-        positions,
-        records,
-        result.record.get("supplied") or list(given),
-        excerpts,
-        earlier=body.start.isoformat(),
-    )
-    # then the source check: each statement the code checks showed, against the verbatim passages
+    # the release gate: the code checks, the judges against the verbatim passages and the number
+    # guard; only what they confirm goes into the response, everything into the run record
     with trace.span(
         "claim_verifier.check",
         "EVALUATOR",
         **{"tarifhub.run_id": run_id, "tarifhub.judges": [j.name for j in judges]},
     ) as checked:
-        verification = claim_verifier.check(
+        gated = answer_gate.gate(
             result.answer,
-            verification,
+            positions=positions,
             records=records,
             supplied=result.record.get("supplied") or list(given),
-            positions=positions,
+            excerpts=excerpts,
+            anchors=places,
+            editions=editions,
+            earlier=body.start.isoformat(),
             judges=judges,
             off_reason=unjudged,
         )
-        source = verification["source_check"]
+        full = gated.protocol["verification"]
+        source = full["source_check"]
         trace.annotate(
             checked,
             **{
                 "tarifhub.source_check": source["status"],
-                "tarifhub.withheld": len(verification["withheld"]),
-                "tarifhub.unconfirmed": len(verification["unconfirmed"]),
+                "tarifhub.withheld": len(full["withheld"]),
+                "tarifhub.unconfirmed": len(full["unconfirmed"]),
+                "tarifhub.released": gated.verification["released"],
                 "tarifhub.latency_s": source.get("latency_s"),
                 "tarifhub.cost_usd": source.get("cost_usd"),
             },
@@ -1922,6 +1941,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             section=p["section"],
             section_title=p["section_title"],
             text=p["text"],
+            context=p.get("context"),
             document_sha256=commentary.get(p["edition"]),
             how=how,
             rank=rank,
@@ -1990,9 +2010,8 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         question=question,
         editions=editions,
         outcome=result.outcome,
-        status=result.status,
         detail=result.detail,
-        answer=result.answer,
+        answer=gated.answer,
         passages=[passage(pid, how, n) for n, (pid, how) in enumerate(initial, start=1)]
         + [passage(pid, "search", None) for pid in found],
         searches=searches,
@@ -2020,7 +2039,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
                 for p in product_evidence.uncovered(positions, list(given), records)
             ],
         },
-        verification=verification,
+        verification=gated.verification,
         cost_usd=round(sum(c.get("cost_usd") or 0.0 for c in calls), 6),
         elapsed_ms=round((time.perf_counter() - started) * 1000),
         books={"ledger": books.ledger.name, "limit_usd": books.limit_usd},
@@ -2040,6 +2059,12 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
             {
                 "kind": "agent",
                 **response.model_dump(mode="json"),
+                # the protocol: the model's own status and raw answer, every verdict with its
+                # judge and probability, and the gate's decision per statement; ``shown`` is
+                # what the response carried in their place
+                "status": result.status,
+                **gated.protocol,
+                "shown": {"answer": gated.answer, "verification": gated.verification},
                 "record": result.record,
                 # the records of earlier attempts whose answer was lost to thinking (#179)
                 "earlier_records": [a.record for _, a in attempts[:-1]],
@@ -2051,7 +2076,7 @@ def _agent_run(body: AgentRunRequest, run_id: str, root) -> AgentRunResponse:
         + "\n",
         encoding="utf-8",
     )
-    return response
+    return response, result
 
 
 # --------------------------------------------------------------------------- #
@@ -2137,9 +2162,10 @@ def _payloads(built: change_brief.Brief, start: date, end: date) -> dict[str, di
 
 def _persisted(
     key: str, bags: list[str], body, approved: holdout.Approved
-) -> tuple[list[dict], dict, int, list[dict]]:
-    """The persisted briefs of ``bags`` in comparison ``key``, their excerpts and the index
-    revision the comparison was built on; refused (409) before any brief of it is read when the
+) -> tuple[list[dict], dict, int, list[list[dict]], list[dict]]:
+    """The persisted briefs of ``bags`` in comparison ``key``, their excerpts, the index revision
+    the comparison was built on, the sentences its section reading linked and the places in the
+    official documents (``anchors``); refused (409) before any brief of it is read when the
     frozen holdout does not let the comparison out (_refuse_locked, under the request's
     ``approved`` manifest), and when the selection does not match."""
     with _store() as store:
@@ -2176,7 +2202,8 @@ def _persisted(
         ]
         for b in bags
     ]
-    return positions, excerpts, found["summary"]["index"]["revision"], quotes
+    places = [a for b in bags for a in payloads[b]["anchors"]]
+    return positions, excerpts, found["summary"]["index"]["revision"], quotes, places
 
 
 class ImportRequest(BaseModel):

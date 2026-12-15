@@ -24,7 +24,7 @@ negation; they are a guard against the contradiction seen on D1, not a judgement
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 from itertools import combinations
@@ -730,6 +730,39 @@ def _documented_links(
     return [*lines, NOT_A_GAP] if lines else []
 
 
+ONLY_PASSAGES = (
+    "Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie "
+    "nicht belegen, nenne in missing_evidence."
+)
+
+
+def _unconfirmed_officially(position: Mapping) -> str | None:
+    """What the brief says about an official source that contradicts the position's change or
+    leaves it open (the amendment, the full lists), or None when neither is the case."""
+    said = [
+        item.get("detail") or ("Widerspruch." if item["status"] == "conflict" else "Offen.")
+        for item in position.get("coverage") or []
+        if item.get("part") in ("official_amendment", "list_pdf")
+        and item.get("status") in ("conflict", "open")
+    ]
+    return " ".join(said) or None
+
+
+def _fact(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
+    """One position's line of the facts: its change, and what the commentary says of it."""
+    designation = short(position.get("designation"))
+    line = f"- {position['bag_code']}" + (f" ({designation})" if designation else "")
+    line += f": {_summary(position, excerpts)}."
+    if not position.get("commentary") and position.get("content"):
+        line += f" Keine Kommentarstelle nennt diese Position; {_carried(position)}."
+    elif not position.get("commentary"):
+        line += " Keine Kommentarstelle nennt diese Position"
+        line += (
+            "; ihre Begründung ist offen." if _coverage(position, "reason") == "open" else "."
+        )
+    return line
+
+
 def facts(
     positions: Sequence[Mapping],
     excerpts: Mapping[str, Sequence],
@@ -738,33 +771,31 @@ def facts(
     passages: Sequence[Mapping] = (),
 ) -> str:
     """The brief's verified official changes, stated beside the question (German); then the
-    links the supplied ``passages`` document between the selected positions."""
-    lines = [
-        "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten "
-        "geprüft; sie sind keine Passagen und werden nicht zitiert):"
-    ]
-    for position in positions:
-        designation = short(position.get("designation"))
-        line = f"- {position['bag_code']}" + (
-            f" ({designation})" if designation else ""
+    links the supplied ``passages`` document between the selected positions. A change whose
+    official confirmation is in conflict or open is stated apart and never called verified: its
+    values come from the frozen records, and the brief's own words say what is unresolved."""
+    doubts = {p["bag_code"]: _unconfirmed_officially(p) for p in positions}
+    verified = [p for p in positions if not doubts[p["bag_code"]]]
+    lines = []
+    if verified:
+        lines.append(
+            "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten "
+            "geprüft; sie sind keine Passagen und werden nicht zitiert):"
         )
-        line += f": {_summary(position, excerpts)}."
-        if not position.get("commentary") and position.get("content"):
-            line += (
-                f" Keine Kommentarstelle nennt diese Position; {_carried(position)}."
-            )
-        elif not position.get("commentary"):
-            line += " Keine Kommentarstelle nennt diese Position"
-            line += (
-                "; ihre Begründung ist offen."
-                if _coverage(position, "reason") == "open"
-                else "."
-            )
-        lines.append(line)
-    lines.append(
-        "Widersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und "
-        "Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence."
-    )
+        lines += [_fact(p, excerpts) for p in verified]
+        lines.append(f"Widersprich diesen Angaben nicht. {ONLY_PASSAGES}")
+    if len(verified) < len(positions):
+        lines.append(
+            "Nicht amtlich bestätigte Angaben des Briefs (aus den eingefrorenen Fassungen; sie sind "
+            "keine Passagen und werden nicht zitiert; stelle sie nicht als gesichert dar):"
+        )
+        lines += [
+            f"{_fact(p, excerpts)} Stand der amtlichen Prüfung: {doubts[p['bag_code']]}"
+            for p in positions
+            if doubts[p["bag_code"]]
+        ]
+        if not verified:
+            lines.append(ONLY_PASSAGES)
     # the service's follow-ups are no verified fact and no evidence: said apart (review S6)
     for done in follow_ups:
         lines.append(
@@ -1162,11 +1193,14 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
     excerpts: Mapping[str, Sequence] | None = None,
     *,
     earlier: str | None = None,
+    confirmed: Collection[int] = (),
 ) -> dict:
     """Check an answer against the brief before it is shown: which statements to withhold and
     why, and per position how the official change, the commentary and an open reason came out.
     ``earlier`` is the earlier compared edition (ISO date): a date before it is about the state
-    before the change ("der seit 1. Juli 2025 geltende Tarif") and is not checked as its date."""
+    before the change ("der seit 1. Juli 2025 geltende Tarif") and is not checked as its date.
+    ``confirmed`` are the claims the code confirmed against the brief (brief_confirmation): their
+    evidence is the amendment, so what they cite, or that they cite nothing, withholds none."""
     if not answer:
         return {"status": "not_checked", "withheld": [], "checks": []}
     statements = [
@@ -1181,10 +1215,11 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
     for where, index, text, citations in statements:
         named = [p for p in positions if names(text, p)]
         words = _words(text)
+        needs_citation = where == "claims" and index not in confirmed
         found = _denied(text, named, supplied, records, excerpts) if named else None
         if found is None:  # a stated step is checked wherever it stands, named or not
             found = _step_check(text, positions, excerpts, earlier=earlier)
-        if found is None and where == "claims" and citations:
+        if found is None and needs_citation and citations:
             for p in named:
                 open_reason = _coverage(p, "reason") == "open"
                 asserts = any(w in REASONS for w in words) and not _negated(
@@ -1206,7 +1241,7 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
             found = _date_check(text, named, positions, earlier)
         if (
             found is None
-            and where == "claims"
+            and needs_citation
             and citations
             and (VALIDITY_CLAIM.search(text) or _effective_dates(text))
         ):
@@ -1223,7 +1258,7 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
             found = _value_check(text, positions, excerpts)
         if found is None:
             found = _status_check(text, positions, excerpts)
-        if found is None and where == "claims" and not citations:
+        if found is None and needs_citation and not citations:
             # a claim rests on the passages it cites; missing evidence cites none by design
             found = ("uncited", "Die Aussage zitiert keine Passage; sie ist nicht belegt.")
         if found:
@@ -1251,6 +1286,21 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
             for p in positions
         ],
     }
+
+
+def position_checks(
+    claims: Sequence[Mapping],
+    positions: Sequence[Mapping],
+    records: Mapping[str, Mapping],
+    supplied: Sequence[str],
+) -> list[dict]:
+    """Per position, what ``claims`` alone say about its official change, its commentary and an
+    open reason: the ``checks`` of verify() for the claims a user is shown."""
+    statements = [
+        ("claims", n, c.get("text", ""), list(c.get("citations") or []))
+        for n, c in enumerate(claims)
+    ]
+    return [_checks(p, statements, records, supplied) for p in positions]
 
 
 def _step_check(
