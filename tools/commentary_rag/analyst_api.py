@@ -1339,8 +1339,10 @@ class Passage(BaseModel):
     # the table header the model saw with the passage; None for a passage outside a table
     context: str | None = None
     document_sha256: str | None
-    how: str  # brief (anchored by the brief), followup (a follow-up search), initial (the fresh
-    # ranking) or search (found by the agent)
+    # brief (anchored by the brief), validity (dates the position's change), continuation (reads on
+    # after the page break of the passage before it), followup (a follow-up search), initial (the
+    # fresh ranking) or search (found by the agent)
+    how: str
     rank: int | None = None
 
 
@@ -1807,7 +1809,8 @@ def _agent_run(
                     "tarifhub.index_revision": searched.get("revision"),
                 },
             )
-        ranked = [h.passage_id for h in ranking]
+        addresses = passage_links.addresses(records)
+        ranked = sorted((h.passage_id for h in ranking), key=addresses.__contains__)
         # per position, the passages of the sentences the import's section reading linked come
         # first (a section that names no position is otherwise found by no search), then the
         # brief's anchors; one position at a time, so each keeps evidence within the budget
@@ -1891,7 +1894,7 @@ def _agent_run(
                         client=client,
                         # a fresh one per attempt: it follows what the question was supplied
                         retriever=passage_links.LinkedRetriever(
-                            retriever, continued, [pid for pid, _ in initial], limits
+                            retriever, continued, [pid for pid, _ in initial], addresses
                         ),
                         passages=records,
                         clock=time.monotonic,

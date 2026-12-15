@@ -1,0 +1,143 @@
+{
+ "_label": "LIVE: one request per judge and passage, development case",
+ "before": {
+  "sent": {
+   "2026-07-01/p4/s2.4/3": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60, 6222.56, 6223.56, 6223.60, 6224.61, 6225.60, 6226.56, 6227.61, 6228.60, 6229.56, 6230.56, 6230.60. 6231.60, 6232.56, 6233.56, 6233.60,"
+  },
+  "verdicts": {
+   "claims:0": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.55,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    }
+   },
+   "claims:1": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.67,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    }
+   },
+   "claims:2": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.66,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    }
+   }
+  },
+  "released": {
+   "Aussage 1": false,
+   "Aussage 2": false,
+   "Aussage 3": false
+  },
+  "cost_usd": {
+   "luna": 0.000103,
+   "astra": 0.01232
+  }
+ },
+ "after": {
+  "sent": {
+   "2026-07-01/p4/s2.4/3": "<passage id=\"2026-07-01/p4/s2.4/3\" ausgabe=\"2026-07-01\" dokument=\"Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)\" seite=\"4\" seitenzahl=\"Seite 4 von 8\" abschnitt=\"2.4\" abschnittstitel=\"Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung\">\nAufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.\n</passage>"
+  },
+  "verdicts": {
+   "claims:0": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.05,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    },
+    "astra": {
+     "relation": "says_nothing",
+     "probability": 0.0,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    }
+   },
+   "claims:1": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.11,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    },
+    "astra": {
+     "relation": "says_nothing",
+     "probability": 0.0,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    }
+   },
+   "claims:2": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.96,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1.0,
+     "passages": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "reason": null
+    }
+   }
+  },
+  "released": {
+   "Aussage 1": false,
+   "Aussage 2": false,
+   "Aussage 3": true
+  },
+  "cost_usd": {
+   "luna": 9e-05,
+   "astra": 0.01176
+  }
+ }
+}

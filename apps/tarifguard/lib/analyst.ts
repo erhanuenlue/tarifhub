@@ -583,12 +583,15 @@ export function stepSummary(step: ImportStep): string {
   }
 }
 
-/** How a passage reached the agent: anchored by the brief, found by the service's follow-up
- * search, from the fresh ranking, or found by the agent's own search. */
-export type PassageHow = "brief" | "followup" | "initial" | "search";
+/** How a passage reached the agent: anchored by the brief, the passage that dates the position's
+ * change, the one that reads on after a page break, found by the service's follow-up search, from
+ * the fresh ranking, or found by the agent's own search. */
+export type PassageHow = "brief" | "validity" | "continuation" | "followup" | "initial" | "search";
 
 export const HOW_LABEL: Record<PassageHow, string> = {
   brief: "vom Brief mitgegeben",
+  validity: "Gültigkeit der Änderung",
+  continuation: "Fortsetzung nach dem Seitenumbruch",
   followup: "Nachsuche des Dienstes",
   initial: "Ranking",
   search: "Suche des Modells",

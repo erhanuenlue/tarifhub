@@ -16,7 +16,7 @@ anchors a position to the evaluation corpus's passages (ADR-029). Three rules jo
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 import change_brief
@@ -27,6 +27,7 @@ import product_evidence
 import retrieval
 
 _FOOTNOTE = re.compile(r"/fn\d+$")
+_ADDRESS = re.compile(r"https?://|\bwww\.")
 _CLOSED = (".", "?", "!", "»", ")", '"', "“", "”", "’", "'")
 
 
@@ -48,6 +49,13 @@ def continuations(records: Mapping[str, Mapping]) -> dict[str, str]:
     return out
 
 
+def addresses(records: Mapping[str, Mapping]) -> set[str]:
+    """The footnotes that give a web address. They say where a document is, not what it says, so a
+    search ranks them after every other passage; until #186 they stood in the body text's passage
+    and took no place of their own."""
+    return {p for p, r in records.items() if _FOOTNOTE.search(p) and _ADDRESS.search(r["text"])}
+
+
 class LinkedRetriever:
     """A run's ranking for the model's own searches, in which a passage with an open end is followed
     by its continuation.
@@ -56,24 +64,27 @@ class LinkedRetriever:
     of the ranking, at most five a search and ten a question, so what it will return is decided
     here: a continuation is ranked directly after its passage, and a passage whose continuation no
     longer fits is ranked last instead of being supplied alone. ``supplied`` is what the question
-    has at the start; the passages of each search are added as the tool adds them. One retriever
-    serves one question, once."""
+    has at the start; the passages of each search are added as the tool adds them. ``last`` are the
+    passages that take no place from another one (``addresses``). One retriever serves one question,
+    once."""
 
     def __init__(
         self,
         retriever,
         continued: Mapping[str, str],
         supplied: Iterable[str],
-        limits: evidence_search.SearchLimits | None = None,
+        last: Collection[str] = (),
     ) -> None:
         self._retriever = retriever
         self._continued = continued
         self._supplied = set(supplied)
-        self._limits = limits or evidence_search.SearchLimits()
+        self._last = last
+        self._limits = evidence_search.SearchLimits()  # the search tool's, which no caller widens
 
     def rank(self, query: str, *, method: str, editions) -> list[retrieval.Hit]:
         """The ranking of the query with each continuation after its passage."""
         hits = self._retriever.rank(query, method=method, editions=editions)
+        hits = sorted(hits, key=lambda h: h.passage_id in self._last)  # stable: the rank stays
         by_id = {h.passage_id: h for h in hits}
         left = min(self._limits.per_search, self._limits.max_passages - len(self._supplied))
         first: list[str] = []  # the ranking as far as this search can return it

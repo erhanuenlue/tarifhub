@@ -241,11 +241,11 @@ class Fixed:
         return [Hit(pid, 1.0 / n) for n, pid in enumerate(self.pids, start=1)]
 
 
-def searches(ranked: list[str], supplied: list[str], continued: dict, rounds: int = 1):
+def searches(ranked: list[str], supplied: list[str], continued: dict, rounds: int = 1, last=()):
     """What the agent's own search tool returns, round by round, over a linked ranking."""
     records = {p: {**record(f"{JUL}/p1/s1/1", "x"), "passage_id": p, "text_sha256": ""} for p in
                {*ranked, *supplied}}
-    linked = passage_links.LinkedRetriever(Fixed(*ranked), continued, supplied)
+    linked = passage_links.LinkedRetriever(Fixed(*ranked), continued, supplied, last)
     limits = evidence_search.SearchLimits()
     state = evidence_search.SearchState(permitted=(JUL,), supplied=tuple(supplied))
     out = []
@@ -280,6 +280,23 @@ def test_the_second_search_knows_what_the_first_returned() -> None:
 def test_a_continuation_supplied_at_the_start_is_not_searched_again() -> None:
     ranked = ["a", "b", "b+", "c"]
     assert searches(ranked, ["b", "b+"], {"b": "b+"}) == [["a", "c"]]
+
+
+def test_a_footnote_that_is_a_web_address_takes_no_place_from_the_text() -> None:
+    """It says where a document is, nothing about the tariff; one that states something ranks as
+    any passage does. Seen live: two addresses filled two of the five places of a search."""
+    texts = {
+        "x/p4/s2.4/1": "Der Tarif sinkt, siehe www.bag.admin.ch.",  # body text keeps its rank
+        "x/p4/s2.4/fn2": "www.bag.admin.ch > Versicherungen > Runder Tisch",
+        "x/p5/s2.4/fn3": "2019 wird als Basisjahr verwendet.",
+        "x/p6/s2.5/fn4": "Medienmitteilung > https://www.bag.admin.ch/de/newnsb/x",
+    }
+    records = {pid: {"text": text} for pid, text in texts.items()}
+    addresses = passage_links.addresses(records)
+    assert addresses == {"x/p4/s2.4/fn2", "x/p6/s2.5/fn4"}
+    ranked = ["x/p4/s2.4/fn2", "x/p6/s2.5/fn4", "a", "b", "c", "d", "e"]
+    assert searches(ranked, [], {}, last=addresses) == [["a", "b", "c", "d", "e"]]
+    assert searches(ranked[:4], [], {}, last=addresses) == [["a", "b", *ranked[:2]]]  # still found
 
 
 # --------------------------------------------------------------------------- #
