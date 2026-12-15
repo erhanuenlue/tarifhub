@@ -41,6 +41,7 @@ EVIDENCE = ROOT / "docs/evidence/2026-12-15-passages"
 INPUTS = EVIDENCE / "replay/inputs.json"
 JUDGED = EVIDENCE / "calibration/results.json"  # the paid judging in the envelope
 LIVE = ROOT / "docs/evidence/2026-12-15-verify-display/live"
+ROUNDS = ("first-round.json", "protocols.json")  # of EVIDENCE/live, in the order they ran
 CONSOLE_PAGES = ROOT / "apps/tarifguard/tests/fixtures/analyst-passages.json"
 EDITIONS = ("2026-01-01", "2026-07-01")
 CONTINUED, STARTS = "2026-07-01/p6/s2.5/5", "2026-07-01/p7/s2.5/1"
@@ -138,6 +139,30 @@ def recorded_runs() -> dict[str, dict]:
             },
         }
     return runs
+
+
+def live_runs() -> dict[str, dict]:
+    """The live runs on the product's own passages, as ``recorded_runs``, each with its route and
+    the statements it released when it ran."""
+    live, runs = EVIDENCE / "live", {}
+    for name in ROUNDS:
+        for run_id, run in json.loads((live / name).read_text(encoding="utf-8"))["runs"].items():
+            runs[run_id] = run
+    sent = json.loads((live / "responses.json").read_text(encoding="utf-8"))["runs"].values()
+    given = {r["run_id"]: r["passages"] for r in sent}
+    return {
+        run_id: {
+            "route": run["route"],
+            "answer": run["answer"],
+            "supplied": [p["passage_id"] for p in run.get("passages") or given[run_id]],
+            "verdicts": {
+                f"{s['where']}:{s['index']}": s["verdicts"]
+                for s in run["source_check"]["statements"]
+            },
+            "released": [s["name"] for s in run["gate"]["statements"] if s["released"]],
+        }
+        for run_id, run in runs.items()
+    }
 
 
 def console_run() -> dict:

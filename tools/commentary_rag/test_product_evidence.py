@@ -22,6 +22,7 @@ import product_evidence as pe
 
 JUL = "2026-07-01"
 S24_1 = f"{JUL}/p4/s2.4/1"
+S24_3 = f"{JUL}/p5/s2.4/3"
 S25_1 = f"{JUL}/p6/s2.5/1"
 S25_5 = f"{JUL}/p6/s2.5/5"
 S25_7 = f"{JUL}/p7/s2.5/1"
@@ -44,6 +45,7 @@ EVALUATION = (
 TEXTS = {
     S24_1: "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der "
     "Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    S24_3: "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
     S25_1: "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
     S25_5: SENTENCE,
     S25_7: EVALUATION + " Diese Änderung tritt per 1. Juli 2026 in Kraft.",

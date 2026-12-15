@@ -128,8 +128,10 @@ model and the network.
 A statement of the model is shown only when it is confirmed (`answer_gate.py`, #182): every judge of the source check
 below finds it in its cited passages, or the code confirms it (`brief_confirmation.py`, mark "bestätigt (Code,
 Änderungsdokument S. N)"): every sentence has one of a few fixed forms, and every position, step and date in it is that
-of the brief, whose step the official amendment confirms. A sentence of any other form is left to the judges. In both cases
-every number in it must stand in its cited passages or in the officially confirmed brief (`number_guard.py`). The rest is
+of the brief, whose step the official amendment confirms. A sentence of any other form is left to the judges, and then every
+number, date and position number in it must be printed in the text of a passage it cites (`number_guard.py`, #186). The
+header the judges read with a passage (edition, document title, page, section, table header) is no evidence, and the
+official line counts only for a statement the code confirmed. The rest is
 "Nicht übernommen": the API and the console give its number, a mark and a plain reason, never its wording. Entries the
 model lists as missing evidence are only counted. The raw answer, every verdict with its judge and probability, and the
 gate's decision per statement stay in the run record (`TARIFHUB_ANALYST_RUNS/<run_id>.json`).

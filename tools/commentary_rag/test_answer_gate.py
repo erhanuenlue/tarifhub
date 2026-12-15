@@ -299,7 +299,7 @@ def test_the_protocol_keeps_the_raw_answer_every_verdict_and_each_decision():
     assert protocol["gate"]["versions"] == {
         "gate": answer_gate.VERSION,
         "brief_confirmation": "brief-confirmation/3",
-        "number_guard": "number-guard/3",
+        "number_guard": "number-guard/4",
     }
 
 
@@ -324,7 +324,8 @@ VIOLATIONS = {  # each part of the console's sentence, with a claim every judge 
         claim(SAVES),
         "uncited",
     ),
-    "ob jede Zahl in den zitierten Passagen oder im amtlich bestätigten Brief steht": (
+    "ob jede Zahl und jedes Datum im Text der zitierten Passagen steht, oder im amtlich bestätigten "
+    "Brief, wenn der Code die Aussage bestätigt": (
         claim(SAVES.replace("42,5", "52,5"), S24_3),
         "number_not_in_citation",
     ),

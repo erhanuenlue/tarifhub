@@ -111,15 +111,126 @@ def test_the_footnote_question_sends_the_old_input_and_the_new_one():
 
 
 def test_the_console_s_mock_run_is_what_the_api_sent_live():
-    """The gate, read back over the committed passages, gives the response of the live run."""
+    """The gate, read back over the committed passages, releases and holds back what the live run
+    did. Its number guard is stricter since: it may name more numbers of a statement held back."""
     live = json.loads((pr.EVIDENCE / "live/responses.json").read_text(encoding="utf-8"))["runs"]
     sent, mock = live[pr.CONSOLE_RUN], pr.console_run()
     assert mock["answer"] == sent["answer"]
+    for run in (mock, sent):
+        del run["verification"]["source_check"]["versions"]
+        for row in run["verification"]["not_released"]:
+            row["reason"] = row["reason"].split(":")[0]
     assert mock["verification"] == sent["verification"]
     after = pr.inputs()["after"]
     assert {p["passage_id"]: p["text"] for p in sent["passages"]} == {
         p["passage_id"]: after[p["passage_id"]]["text"] for p in sent["passages"]
     }
+
+
+# --- a passage's header is no evidence (Erhan's decision of 2026-12-15) ---------------------------
+
+LIVE = pr.live_runs()
+LOCAL = [run_id for run_id, run in LIVE.items() if run["route"].startswith("local")][:6]
+P5 = "2026-07-01/p5/s2.4"
+HEADER_ONLY = {  # fresh development cases: the number stands in no cited text, only in the header
+    "1006.00, the table": (
+        "1006.00",
+        "Vitamin D (Position 1006.00) wird per 1. Juli 2026 um 20 % gekürzt.",
+        [f"{P5}/1"],
+        "1. Juli 2026",
+    ),
+    "1245.00, the reasons": (
+        "1245.00",
+        "Ab 1. Juli 2026 werden die Skaleneffekte bei den umsatzstärksten automatisierten Analysen "
+        "abgebildet.",
+        [f"{P5}/2"],
+        "1. Juli 2026",
+    ),
+    "3489.00, January": (
+        "1006.00",
+        "Die Dermatophyten-PCR liefert seit 1. Januar 2026 Resultate innert 24-48h.",
+        ["2026-01-01/p4/s2.3/1"],
+        "1. Januar 2026",
+    ),
+    "1749.00, a year": (
+        "1749.00",
+        "Laut dem Kommentar von 2026 nahmen die Laboranalysen der Privatlaboratorien von 2019 bis "
+        "2023 um 22,0 % zu.",
+        [f"{P5}/2"],
+        "2026",
+    ),
+    "the title's number": (
+        "1749.00",
+        "Die Skaleneffekte werden gemäss AS 2025 851 bei den umsatzstärksten Analysen abgebildet.",
+        ["2026-01-01/p4/s2.3/1"],
+        "2025 · 851",
+    ),
+}
+IN_THE_BODY = {  # the controls: the same kind of statement, the date printed in a cited text
+    "1006.00, the date's passage cited too": (
+        "1006.00",
+        HEADER_ONLY["1006.00, the table"][1],
+        [f"{P5}/1", f"{P5}/3"],
+        "judges",
+    ),
+    "1619.00, January": (
+        "1006.00",
+        "Der Tarif der Position 1619.00 (Procalcitonin) beträgt ab 1. Januar 2026 neu 63.3 TP.",
+        ["2026-01-01/p3/s2.2/1"],
+        "judges",
+    ),
+    "1006.00, confirmed by the code": (
+        "1006.00",
+        "Der Tarif der Position 1006.00 sinkt per 1. Juli 2026 von 47.7 TP auf 38.2 TP.",
+        [f"{P5}/1"],
+        "brief",
+    ),
+}
+
+
+def _supported(code: str, text: str, cited: list[str]):
+    """The gate on one statement that both judges support with certainty."""
+    yes = {"relation": "supports", "probability": 1.0}
+    return gate_replay.replay(
+        {"claims": [{"text": text, "citations": cited}], "missing_evidence": []},
+        [code],
+        cited,
+        gate_replay.recorded({"claims:0": dict.fromkeys(gate_replay.JUDGES, yes)}),
+        records=pr.inputs()["after"],
+    )
+
+
+@pytest.mark.parametrize("run_id", LOCAL)
+def test_the_date_of_the_title_is_not_released_as_stated_by_the_passage(run_id):
+    """The local model's statement 1: "... per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage
+    mit der ID 2026-07-01/p6/s2.5/5 direkt genannt." Both judges support it; the page does not."""
+    run = LIVE[run_id]
+    assert run["released"] == ["Aussage 1"]  # what the user saw
+    gated = gate_replay.replay(
+        run["answer"],
+        ("4700.00",),
+        run["supplied"],
+        gate_replay.recorded(run["verdicts"]),
+        records=pr.inputs()["after"],
+    )
+    first = gated.protocol["gate"]["statements"][0]
+    assert (first["released"], first["cause"]) == (False, "number_not_in_citation")
+    assert first["numbers"] == ["1. Juli 2026"]
+    assert gated.answer["claims"] == []
+
+
+@pytest.mark.parametrize(("code", "text", "cited", "lost"), HEADER_ONLY.values(), ids=HEADER_ONLY)
+def test_a_number_of_the_header_alone_is_not_released(code, text, cited, lost):
+    gated = _supported(code, text, cited)
+    assert gated.answer["claims"] == []
+    (row,) = gated.verification["not_released"]
+    assert (row["cause"], row["reason"].split(": ")[1]) == ("number_not_in_citation", lost)
+
+
+@pytest.mark.parametrize(("code", "text", "cited", "by"), IN_THE_BODY.values(), ids=IN_THE_BODY)
+def test_a_date_of_a_cited_text_or_of_the_confirmed_official_line_is_released(code, text, cited, by):
+    (shown,) = _supported(code, text, cited).answer["claims"]
+    assert (shown["text"], shown["confirmed_by"]) == (text, by)
 
 
 QUESTIONS = {  # docs/evidence/2026-12-13-local-model-comparison

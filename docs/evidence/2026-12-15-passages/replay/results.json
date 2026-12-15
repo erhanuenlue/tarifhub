@@ -60,7 +60,6 @@
    "claims": 11,
    "released": {
     "before": [
-     "Aussage 1",
      "Aussage 2",
      "Aussage 3",
      "Aussage 4",
@@ -70,7 +69,6 @@
      "Aussage 10"
     ],
     "after": [
-     "Aussage 1",
      "Aussage 2",
      "Aussage 3",
      "Aussage 4",
@@ -1051,12 +1049,12 @@
     "shown_by_174": {
      "T": {
       "n": 75,
-      "released": 38,
-      "released_judges": 24,
+      "released": 34,
+      "released_judges": 20,
       "released_brief": 14,
       "unconfirmed": 20,
       "withheld": 0,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 17
      },
      "D": {
@@ -1083,12 +1081,12 @@
     "all": {
      "T": {
       "n": 78,
-      "released": 39,
-      "released_judges": 24,
+      "released": 35,
+      "released_judges": 20,
       "released_brief": 15,
       "unconfirmed": 20,
       "withheld": 1,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 18
      },
      "D": {
@@ -1117,12 +1115,12 @@
     "shown_by_174": {
      "T": {
       "n": 146,
-      "released": 79,
-      "released_judges": 47,
+      "released": 75,
+      "released_judges": 43,
       "released_brief": 32,
       "unconfirmed": 43,
       "withheld": 0,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 24
      },
      "D": {
@@ -1149,12 +1147,12 @@
     "all": {
      "T": {
       "n": 152,
-      "released": 80,
-      "released_judges": 47,
+      "released": 76,
+      "released_judges": 43,
       "released_brief": 33,
       "unconfirmed": 43,
       "withheld": 2,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 27
      },
      "D": {
@@ -1251,12 +1249,12 @@
     "shown_by_174": {
      "T": {
       "n": 75,
-      "released": 38,
-      "released_judges": 24,
+      "released": 34,
+      "released_judges": 20,
       "released_brief": 14,
       "unconfirmed": 20,
       "withheld": 0,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 17
      },
      "D": {
@@ -1283,12 +1281,12 @@
     "all": {
      "T": {
       "n": 78,
-      "released": 39,
-      "released_judges": 24,
+      "released": 35,
+      "released_judges": 20,
       "released_brief": 15,
       "unconfirmed": 20,
       "withheld": 1,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 18
      },
      "D": {
@@ -1317,12 +1315,12 @@
     "shown_by_174": {
      "T": {
       "n": 146,
-      "released": 79,
-      "released_judges": 47,
+      "released": 75,
+      "released_judges": 43,
       "released_brief": 32,
       "unconfirmed": 43,
       "withheld": 0,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 24
      },
      "D": {
@@ -1349,12 +1347,12 @@
     "all": {
      "T": {
       "n": 152,
-      "released": 80,
-      "released_judges": 47,
+      "released": 76,
+      "released_judges": 43,
       "released_brief": 33,
       "unconfirmed": 43,
       "withheld": 2,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 27
      },
      "D": {
@@ -1385,12 +1383,12 @@
     "shown_by_174": {
      "T": {
       "n": 71,
-      "released": 49,
-      "released_judges": 31,
+      "released": 48,
+      "released_judges": 30,
       "released_brief": 18,
       "unconfirmed": 13,
       "withheld": 1,
-      "number_not_in_citation": 1,
+      "number_not_in_citation": 2,
       "missing_evidence": 7
      },
      "D": {
@@ -1417,12 +1415,12 @@
     "all": {
      "T": {
       "n": 74,
-      "released": 49,
-      "released_judges": 31,
+      "released": 48,
+      "released_judges": 30,
       "released_brief": 18,
       "unconfirmed": 13,
       "withheld": 2,
-      "number_not_in_citation": 1,
+      "number_not_in_citation": 2,
       "missing_evidence": 9
      },
      "D": {
@@ -1451,12 +1449,12 @@
     "shown_by_174": {
      "T": {
       "n": 75,
-      "released": 41,
-      "released_judges": 27,
+      "released": 37,
+      "released_judges": 23,
       "released_brief": 14,
       "unconfirmed": 17,
       "withheld": 0,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 17
      },
      "D": {
@@ -1483,12 +1481,12 @@
     "all": {
      "T": {
       "n": 78,
-      "released": 42,
-      "released_judges": 27,
+      "released": 38,
+      "released_judges": 23,
       "released_brief": 15,
       "unconfirmed": 17,
       "withheld": 1,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 18
      },
      "D": {
@@ -1517,12 +1515,12 @@
     "shown_by_174": {
      "T": {
       "n": 146,
-      "released": 90,
-      "released_judges": 58,
+      "released": 85,
+      "released_judges": 53,
       "released_brief": 32,
       "unconfirmed": 30,
       "withheld": 1,
-      "number_not_in_citation": 1,
+      "number_not_in_citation": 6,
       "missing_evidence": 24
      },
      "D": {
@@ -1549,12 +1547,12 @@
     "all": {
      "T": {
       "n": 152,
-      "released": 91,
-      "released_judges": 58,
+      "released": 86,
+      "released_judges": 53,
       "released_brief": 33,
       "unconfirmed": 30,
       "withheld": 3,
-      "number_not_in_citation": 1,
+      "number_not_in_citation": 6,
       "missing_evidence": 27
      },
      "D": {
@@ -1585,12 +1583,12 @@
     "shown_by_174": {
      "T": {
       "n": 71,
-      "released": 49,
-      "released_judges": 31,
+      "released": 48,
+      "released_judges": 30,
       "released_brief": 18,
       "unconfirmed": 13,
       "withheld": 1,
-      "number_not_in_citation": 1,
+      "number_not_in_citation": 2,
       "missing_evidence": 7
      },
      "D": {
@@ -1617,12 +1615,12 @@
     "all": {
      "T": {
       "n": 74,
-      "released": 49,
-      "released_judges": 31,
+      "released": 48,
+      "released_judges": 30,
       "released_brief": 18,
       "unconfirmed": 13,
       "withheld": 2,
-      "number_not_in_citation": 1,
+      "number_not_in_citation": 2,
       "missing_evidence": 9
      },
      "D": {
@@ -1651,12 +1649,12 @@
     "shown_by_174": {
      "T": {
       "n": 75,
-      "released": 41,
-      "released_judges": 27,
+      "released": 37,
+      "released_judges": 23,
       "released_brief": 14,
       "unconfirmed": 17,
       "withheld": 0,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 17
      },
      "D": {
@@ -1683,12 +1681,12 @@
     "all": {
      "T": {
       "n": 78,
-      "released": 42,
-      "released_judges": 27,
+      "released": 38,
+      "released_judges": 23,
       "released_brief": 15,
       "unconfirmed": 17,
       "withheld": 1,
-      "number_not_in_citation": 0,
+      "number_not_in_citation": 4,
       "missing_evidence": 18
      },
      "D": {
@@ -1717,12 +1715,12 @@
     "shown_by_174": {
      "T": {
       "n": 146,
-      "released": 90,
-      "released_judges": 58,
+      "released": 85,
+      "released_judges": 53,
       "released_brief": 32,
       "unconfirmed": 30,
       "withheld": 1,
-      "number_not_in_citation": 1,
+      "number_not_in_citation": 6,
       "missing_evidence": 24
      },
      "D": {
@@ -1749,12 +1747,12 @@
     "all": {
      "T": {
       "n": 152,
-      "released": 91,
-      "released_judges": 58,
+      "released": 86,
+      "released_judges": 53,
       "released_brief": 33,
       "unconfirmed": 30,
       "withheld": 3,
-      "number_not_in_citation": 1,
+      "number_not_in_citation": 6,
       "missing_evidence": 27
      },
      "D": {
