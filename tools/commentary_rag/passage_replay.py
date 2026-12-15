@@ -2,7 +2,8 @@
 
     python tools/commentary_rag/passage_replay.py inputs   # both cuts, from the checked originals
     python tools/commentary_rag/passage_replay.py report --write docs/evidence/.../results.json
-    python tools/commentary_rag/passage_replay.py footnote --out raw.json   # PAID: two judges
+    python tools/commentary_rag/passage_replay.py console  # the source pages of the console's mock
+    python tools/commentary_rag/passage_replay.py footnote --write raw.json   # PAID: two judges
 
 ``inputs`` writes every passage of the two non-sealed commentaries twice: as the evaluation corpus
 cuts it (what the recorded runs were given) and as the product index cuts it now. ``report`` reads
@@ -40,9 +41,11 @@ EVIDENCE = ROOT / "docs/evidence/2026-12-15-passages"
 INPUTS = EVIDENCE / "replay/inputs.json"
 JUDGED = EVIDENCE / "calibration/results.json"  # the paid judging in the envelope
 LIVE = ROOT / "docs/evidence/2026-12-15-verify-display/live"
+CONSOLE_PAGES = ROOT / "apps/tarifguard/tests/fixtures/analyst-passages.json"
 EDITIONS = ("2026-01-01", "2026-07-01")
 CONTINUED, STARTS = "2026-07-01/p6/s2.5/5", "2026-07-01/p7/s2.5/1"
 DATE = "2026-07-01/p5/s2.4/3"
+CONSOLE_RUN = "claude 2"  # the live run the console's mock serves (gate_replay.CONSOLE)
 S4_RUN, S4_CLAIM = "ca-20261214T232005Z-4275a8a6", 9  # the 25th statement Erhan judged
 _WORD = re.compile(r"\w+(?:[.,'’-]\w+)*")
 FIELDS = ("edition", "page", "page_label", "section", "section_title", "document_title")
@@ -126,6 +129,53 @@ def recorded_runs() -> dict[str, dict]:
             },
         }
     return runs
+
+
+def console_run() -> dict:
+    """One live run on the product's own passages (``CONSOLE_RUN``), read back through the gate
+    for the console's mock: the response as the API sent it, its answer and checks from here."""
+    live = EVIDENCE / "live"
+    sent = json.loads((live / "responses.json").read_text(encoding="utf-8"))["runs"][CONSOLE_RUN]
+    own = json.loads((live / "protocols.json").read_text(encoding="utf-8"))["runs"][sent["run_id"]]
+    verdicts = {f"{s['where']}:{s['index']}": s["verdicts"] for s in own["source_check"]["statements"]}
+    gated = gate_replay.replay(
+        own["answer"],
+        ("4700.00",),
+        [p["passage_id"] for p in sent["passages"]],
+        gate_replay.recorded(verdicts),
+        records=inputs()["after"],
+    )
+    # how long the replay took and what it cost are no facts of the run
+    recorded = {k: sent["verification"]["source_check"][k] for k in ("latency_s", "cost_usd")}
+    source = {**gated.verification["source_check"], **recorded}
+    return {
+        **sent,
+        "answer": gated.answer,
+        "verification": {**gated.verification, "source_check": source},
+    }
+
+
+def console_pages() -> dict:
+    """What the API answers when the console opens each passage of the mock's run in the source
+    viewer: the page of the original with the passage's words marked (``analyst_api.page_view``)."""
+    import analyst_api  # noqa: PLC0415 - only this needs the web framework and the originals
+
+    return {
+        "_provenance": (
+            "Written by tools/commentary_rag/passage_replay.py console from the hash-checked "
+            "commentary: the API's own page views of the passages of the run 'passages' "
+            "(analyst-gate.json). The mock sends one only for exactly that passage's text."
+        ),
+        "pages": [
+            {
+                "find": p["text"],
+                "view": analyst_api.page_view(
+                    p["document_sha256"], p["page"], "text", [p["text"]]
+                ).model_dump(mode="json"),
+            }
+            for p in console_run()["passages"]
+        ],
+    }
 
 
 def start(seeded: Sequence[str], codes: Sequence[str] = ("4700.00",)) -> list[tuple[str, str]]:
@@ -312,13 +362,19 @@ def report() -> dict:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """``inputs``, ``report`` (offline) or ``footnote`` (paid: four requests a cut)."""
+    """``inputs``, ``report`` and ``console`` (offline) or ``footnote`` (paid: two requests a
+    cut)."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("inputs", "report", "footnote"))
+    parser.add_argument("command", choices=("inputs", "report", "console", "footnote"))
     parser.add_argument("--write", type=Path)
     args = parser.parse_args(argv)
     if args.command == "inputs":
         write_inputs()
+        return 0
+    if args.command == "console":
+        CONSOLE_PAGES.write_text(
+            json.dumps(console_pages(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        )
         return 0
     if args.command == "footnote":
         judges, reason = cv.configured(os.environ)

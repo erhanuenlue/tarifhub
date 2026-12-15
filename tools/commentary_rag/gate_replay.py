@@ -163,9 +163,18 @@ def _response(run_id: str, gated: answer_gate.Gated) -> dict:
     ).model_dump(mode="json")
 
 
+def _passages_run() -> dict:
+    """The live run of issue #186 that the console's mock serves: its answer and verdicts through
+    the gate over the product's own passages, in the response the API sent."""
+    import passage_replay  # noqa: PLC0415 - it imports this module
+
+    return passage_replay.console_run()
+
+
 def console_runs() -> dict:
     """The gated answers the console's mock serves (``CONSOLE``): live run 2 with its recorded
-    verdicts, the same run without a judge, and a hand-written answer of which nothing holds."""
+    verdicts, the same run without a judge, a hand-written answer of which nothing holds, and a
+    live run over the product's own passages."""
     frame = inputs()["live_runs"][RUN_2]
     supports = {"relation": "supports", "probability": 1.0}
     keyed = {f"claims:{n}": dict.fromkeys(JUDGES, supports) for n in range(len(REFUSED["claims"]))}
@@ -175,7 +184,8 @@ def console_runs() -> dict:
             "it differs. run_2 and run_2_source_check_off: live run "
             f"{RUN_2} (Claude route) read back through the release gate (answer_gate.gate), with its "
             "recorded verdicts and with no judge. nothing_released: hand-written claims in the same "
-            "frame, both judges made to support them (no model call)."
+            "frame, both judges made to support them (no model call). passages: a live run of "
+            "issue #186 over the passages with each footnote apart (passage_replay.console_run)."
         ),
         "run_2": _response(RUN_2, live(RUN_2)),
         "run_2_source_check_off": _response(RUN_2, live(RUN_2, source_check=False)),
@@ -183,6 +193,7 @@ def console_runs() -> dict:
             "mock-nichts-belegt",
             replay(REFUSED, frame["positions"], frame["supplied"], recorded(keyed)),
         ),
+        "passages": _passages_run(),
     }
 
 

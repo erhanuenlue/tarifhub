@@ -31,6 +31,7 @@ import change_brief
 import corpus
 import holdout
 import passage_links
+import passage_replay
 import product_evidence
 import product_index
 import product_passages
@@ -480,3 +481,27 @@ def test_a_stored_quote_with_a_marker_digit_still_finds_its_passage(records, unc
     assert found[("2.3", "F1")] == "2026-07-01/p4/s2.3/fn1"
     marked = [key for key, pid in found.items() if pid == "2026-07-01/p5/s2.4/2"]
     assert len(marked) == 5  # every sentence of that passage, "Von 2019 3 bis 2023" included
+
+
+def test_the_viewer_marks_every_passage_of_the_console_s_mock_run_in_the_original(originals) -> None:
+    """The mock's page views are the API's own: each passage is found on its page, and no mark of
+    the body text lies on the footnotes below it."""
+    written = json.loads(passage_replay.CONSOLE_PAGES.read_text(encoding="utf-8"))
+    assert written == passage_replay.console_pages()
+    by_text = {p["find"]: p["view"] for p in written["pages"]}
+    after = passage_replay.inputs()["after"]
+    date, cumulation = (by_text[after[S24.format(*at)]["text"]] for at in ((5, 3), (4, 3)))
+    assert (date["page"], date["found"]) == (5, True) and date["boxes"]
+    assert (cumulation["page"], cumulation["found"]) == (4, True)
+    footnote = min(box["y0"] for box in _page_boxes("2026-07-01/p4/s2.3/fn1"))
+    assert max(box["y1"] for box in cumulation["boxes"]) < footnote
+
+
+def _page_boxes(pid: str) -> list[dict]:
+    import analyst_api  # noqa: PLC0415 - the web framework, for this check only
+
+    record = passage_replay.inputs()["after"][pid]
+    sha256 = _commentaries()[record["edition"]][1]
+    view = analyst_api.page_view(sha256, record["page"], "text", [record["text"]])
+    assert view.found
+    return view.model_dump()["boxes"]

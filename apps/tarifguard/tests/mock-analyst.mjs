@@ -32,9 +32,13 @@ const CLAUDE = JSON.parse(readFileSync(new URL("./fixtures/analyst-claude-cases.
 // The gated answers of issue #182, written by the service's own release gate
 // (tools/commentary_rag/gate_replay.py; test_gate_replay.py fails when the file differs): live run
 // ca-20261214T232220Z-a8be2e43 with and without the source check, sent as a stored run (replay),
-// and a hand-written answer of which nothing holds (mock-...), sent with mock: true.
+// and a hand-written answer of which nothing holds (mock-...), sent with mock: true. "passages" is
+// live run ca-20261215T182352Z-a3566dac over the product's own passages (issue #186).
 const GATE = JSON.parse(readFileSync(new URL("./fixtures/analyst-gate.json", import.meta.url), "utf8"));
 const CASES = { ...CLAUDE, ...GATE };
+// The API's own page views of the passages of the run "passages" (GATE), one per passage text
+// (tools/commentary_rag/passage_replay.py console; issue #186).
+const PASSAGE_PAGES = JSON.parse(readFileSync(new URL("./fixtures/analyst-passages.json", import.meta.url), "utf8")).pages;
 const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
@@ -219,7 +223,8 @@ createServer((req, res) => {
     }
     if (sub === "pages" && last === "image") return send(res, 200, pageImage(page), "image/svg+xml");
     if (sub === "pages") {
-      const view = FIXTURE.pages[sha + "/" + page];
+      const own = PASSAGE_PAGES.find((p) => p.view.sha256 === sha && p.view.page === Number(page) && p.find === url.searchParams.get("find"));
+      const view = own?.view ?? FIXTURE.pages[sha + "/" + page];
       if (view) return send(res, 200, view);
       return send(res, 200, {
         sha256: sha, page: Number(page), pages: 999, width: 595, height: 842, mode: "none",

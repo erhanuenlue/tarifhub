@@ -107,3 +107,15 @@ def test_the_footnote_question_sends_the_old_input_and_the_new_one():
     assert old["released"] == new["released"] == dict.fromkeys(
         ("Aussage 1", "Aussage 2", "Aussage 3"), False
     )
+
+
+def test_the_console_s_mock_run_is_what_the_api_sent_live():
+    """The gate, read back over the committed passages, gives the response of the live run."""
+    live = json.loads((pr.EVIDENCE / "live/responses.json").read_text(encoding="utf-8"))["runs"]
+    sent, mock = live[pr.CONSOLE_RUN], pr.console_run()
+    assert mock["answer"] == sent["answer"]
+    assert mock["verification"] == sent["verification"]
+    after = pr.inputs()["after"]
+    assert {p["passage_id"]: p["text"] for p in sent["passages"]} == {
+        p["passage_id"]: after[p["passage_id"]]["text"] for p in sent["passages"]
+    }
