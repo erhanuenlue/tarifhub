@@ -21,10 +21,10 @@ policy and the judges' wording (SHA-256 `700830ab…9ce9`) are unchanged.
   official line shows the fact in every run, and each Claude run released another statement that names the step.
 - **Calibration set, read back offline:** 79 of 146 true statements released (54 %), 0 of 13 false in a detail and 0 of 7
   false. The target of 99 of 146 is **not reached**. 24 of the missing 67 are missing-evidence entries, which are never released.
-- **One live statement is doubtful in my own reading** (Claude run 3, statement 11) although both judges confirm it. The
-  verdict on all 25 statements is Erhan's: [review sheet](2026-12-15-verify-display/s4-pruefblatt.md).
+- **S4, Erhan's blind judgement:** 22 of 25 statements supported, 3 partly, 0 unsupported. Both judges had confirmed the three
+  that say more than the commentary. See [S4](#s4-erhans-blind-judgement).
 - **Independent review:** every P1 of the code confirmation and the number guard is fixed, and the last recheck found no P1.
-  Two P2 on the number guard are open; neither form occurs in the recorded runs. See [Independent review](#independent-review).
+  Two P2 on the number guard are open ([#185](https://github.com/erhanuenlue/tarifhub/issues/185)); neither form occurs in the recorded runs. See [Independent review](#independent-review).
 
 ## What changed
 
@@ -68,6 +68,37 @@ reason (the one of 1368.00) and is withheld.
 What the API sent is in `2026-12-15-verify-display/live/responses.json`. The raw answers, every verdict with its judge and
 probability, and the gate's decisions are in `live/protocols.json` beside it.
 
+## S4: Erhan's blind judgement
+
+On 15 December Erhan judged all 25 statements of the sheet blind: the 24 shown live and statement 10 of run 1 of
+14 December. The files are kept unchanged: the [judged sheet](2026-12-15-verify-display/s4-pruefblatt-bewertet.md)
+and the [comparison with the full BAG commentary](2026-12-15-verify-display/s4-pruefblatt-BAG-Abgleich.md). The verdicts are also in
+the last column of the [review sheet](2026-12-15-verify-display/s4-pruefblatt.md).
+
+| Route | Statements | Supported | Partly | Unsupported |
+| --- | --- | --- | --- | --- |
+| Claude, three runs | 21 | 18 | 3 | 0 |
+| Local, three runs | 3 | 3 | 0 | 0 |
+| Claude, 14 December | 1 | 1 | 0 | 0 |
+| **All** | **25** | **22** | **3** | **0** |
+
+The verdict counts the full commentary. Against the cited passage alone, the three local statements (word for word the same) are
+partly supported too: they cite page 4, which names CHF 10 as an example ("etwa mittels"), and page 6 states it outright. So the
+cited passage alone carries 19 of 25.
+
+**For Z5: the evaluator accepted imprecise statements.** 3 of the 25 statements are only partly supported, and both judges had
+confirmed all three. Each one generalises beyond its passage:
+
+| Statement | What it says too much | Commentary |
+| --- | --- | --- |
+| Claude run 1, Aussage 10 | treats a missing surname and one not yet final as the same | page 6 |
+| Claude run 3, Aussage 3 | drops the restriction to payments in connection with laboratory analyses | page 4 |
+| Claude run 3, Aussage 11 | makes falling birth numbers a reason for more administrative effort; the commentary says they raise the cost per analysis | page 6 |
+
+The numbers in all three are right, so no code check of this ticket can catch them. They are open for the ticket "Prüfer v2"
+([#184](https://github.com/erhanuenlue/tarifhub/issues/184)). The session's [own reading](2026-12-15-verify-display/s4-vorpruefung-session.md)
+had marked only one of the three.
+
 ## The two live runs of 14 December, read back offline
 
 | Run | Released | Not released |
@@ -76,7 +107,7 @@ probability, and the gate's decisions are in `live/protocols.json` beside it.
 | 2, `ca-20261214T232220Z-a8be2e43` | 1 by the brief (page 25); 3, 4, 6, 7, 9 by the judges | 2 (no passage carries it), 5, 8, 10 (judges disagree), 4 missing-evidence entries |
 
 This is what the ticket expected. Statement 10 of run 1 repeats the reasoning with falling birth rates that the judges split
-on in run 2; here both confirm it, so the gate releases it. It is on the review sheet and is not decided here.
+on in run 2; here both confirm it, so the gate releases it. Erhan judged it supported ([S4](#s4-erhans-blind-judgement)).
 
 ## The calibration set, read back offline
 
@@ -162,8 +193,8 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 - True statements that stay out: 43 of 146 that the judges do not all confirm.
 - Footnote 1 of section 2.3 is glued into passage `p4/s2.4/3-5`, and the neighbours `p5/s2.4/3` and `p7/s2.5/1` are not
   supplied: ticket "Passagen".
-- A statement of several sentences is judged once, and a reason joined to the wrong fact can pass both judges: ticket
-  "Prüfer v2".
+- The judges confirm statements that generalise beyond their passage, a statement of several sentences is judged once, and a
+  reason joined to the wrong fact can pass both judges: ticket "Prüfer v2", [#184](https://github.com/erhanuenlue/tarifhub/issues/184).
 - Negations in other words and steps "pro Tag" are not read by the code.
 - README and ADR-036 have sentences that go beyond what Z4 measured.
 - The Z6 notebook prints no wording of a statement that was not released. Its cell 27 reads the model's `status`, which the
@@ -179,7 +210,7 @@ Codex, model `gpt-6.3-astra`, effort `ultra`, read-only, on a clean checkout, no
 | --- | --- | --- |
 | ticket | `6488f1f..d61fae8` | 5 findings: 3 fixed, 2 decided as they are |
 | recheck of the first correction | `d61fae8..1106171` | 8 findings, 4 of them P1: all fixed in the second correction, which Erhan ordered |
-| recheck of the second correction | `1106171..22b81bc` | no P1, 2 P2 open |
+| recheck of the second correction | `1106171..22b81bc` | no P1, 2 P2 open as [#185](https://github.com/erhanuenlue/tarifhub/issues/185) |
 
 **What the second correction changes.** The code used to accept any combination of listed words around true facts. Now each
 sentence of a claim must match one of a few fixed forms from its first word to its last, with slots for position,
@@ -203,7 +234,7 @@ statements, word for word, as the API sent them, so the review sheet is unchange
 sentences joined). The code still confirms 478 of them. By my reading these are all true, most of them spelling variants. This
 was a one-off script of the session and is not in the repository.
 
-**Open, for Erhan to sort (both P2, reproduced on the real module):**
+**Open, sorted by Erhan as one later issue ([#185](https://github.com/erhanuenlue/tarifhub/issues/185); both P2, reproduced on the real module):**
 
 | Finding | Example | Effect |
 | --- | --- | --- |
