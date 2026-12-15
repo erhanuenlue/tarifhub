@@ -26,6 +26,7 @@ import analyst_api
 import analyst_store
 import local_provider
 import product_index
+import run_question
 from test_analyst_api import CitingOllama
 import test_change_brief
 from test_change_brief import JAN, JUL
@@ -387,6 +388,7 @@ def open_end_api(tmp_path, monkeypatch):
     monkeypatch.setattr(analyst_api, "DOCUMENTS", analyst_api._Documents())
     monkeypatch.setattr(analyst_api, "_LOADED", {})
     monkeypatch.setattr(analyst_api, "_reader", Reader)
+    monkeypatch.setattr(run_question, "_e5", test_change_brief.StandInE5)
     original = local_provider.client
     monkeypatch.setattr(
         analyst_api.local_provider,

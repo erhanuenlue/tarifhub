@@ -1,9 +1,13 @@
-"""The product passages against the two BAG commentaries the product reads (issue #186).
+"""The product passages against the two BAG commentaries the product reads (issue #186): a local
+check, not part of the suite.
+
+    python -m pytest tools/commentary_rag/originals_check.py
 
 These tests run the real product path (product_index: open, ingest, records) on the hash-checked
 originals of 1 January and 1 July 2026 and the cached e5 tokenizer, which decide where a section
-is cut into pieces. Originals are never committed, so a checkout without them (CI) skips this file;
-test_product_passages.py holds the same rules on generated PDFs and runs everywhere. Only the
+is cut into pieces. Originals are never committed and CI has neither them nor e5, so CI does not run
+this file (its name keeps it out of the suite, which must run without a skipped test); without them
+it fails. test_product_passages.py holds the same rules on generated PDFs and runs everywhere. Only the
 vectors are stand-ins: no test here ranks by meaning.
 
 Expected values are read off the printed pages: the codes of footnote 1 of section 2.3, the first
@@ -42,6 +46,7 @@ from test_change_brief import StandInE5
 REPO = Path(__file__).resolve().parents[2]
 MANIFEST = REPO / "data/manifests/bag-al.json"
 JAN, JUL = "2026-01-01", "2026-07-01"
+PROVISION = "run analyst_provision.py first (docs/agents/change-analyst.md, Start, step 2)"
 CODE = re.compile(r"\b\d{4}\.\d{2}\b")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -54,10 +59,6 @@ def _commentaries() -> dict[str, tuple[Path, str]]:
         for d in e["documents"]
         if d["kind"] == corpus.COMMENTARY_KIND
     }
-
-
-if not all(path.is_file() for path, _ in _commentaries().values()):
-    pytest.skip("the BAG originals are not in this checkout", allow_module_level=True)
 
 
 class CountingE5(StandInE5):
@@ -77,13 +78,15 @@ def e5() -> CountingE5:
     try:
         return CountingE5(run_question._e5())
     except (run_question._Stop, OSError) as missing:
-        pytest.skip(f"the e5 model is not cached here: {type(missing).__name__}")
+        pytest.fail(f"the e5 model is not cached here ({type(missing).__name__}): {PROVISION}")
 
 
 @pytest.fixture(scope="module")
 def originals() -> dict[str, bytes]:
     out = {}
     for edition, (path, sha256) in _commentaries().items():
+        if not path.is_file():
+            pytest.fail(f"the commentary of {edition} is not in this checkout: {PROVISION}")
         data = path.read_bytes()
         assert hashlib.sha256(data).hexdigest() == sha256
         out[edition] = data

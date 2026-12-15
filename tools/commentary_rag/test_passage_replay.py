@@ -1,7 +1,7 @@
 """Offline tests for passage_replay: the recorded runs over the product's own passages (#186).
 
 The inputs are committed (both cuts of the two non-sealed commentaries), so these run everywhere;
-test_product_originals checks the cut itself against the originals.
+originals_check.py checks the cut itself against the originals.
 """
 
 from __future__ import annotations

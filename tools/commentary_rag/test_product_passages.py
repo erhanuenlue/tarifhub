@@ -1,6 +1,6 @@
 """Offline tests for the product's commentary passages and their links (issue #186), on generated
 PDFs and written records: footnotes cut out under the section of their marker, page breaks, the
-validity sentence, and the product index's own tables. test_product_originals.py holds the same
+validity sentence, and the product index's own tables. originals_check.py holds the same
 rules on the two BAG commentaries. Expected values are the texts written into the inputs."""
 
 from __future__ import annotations
