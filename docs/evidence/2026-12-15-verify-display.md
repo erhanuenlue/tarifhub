@@ -23,10 +23,8 @@ policy and the judges' wording (SHA-256 `700830ab…9ce9`) are unchanged.
   false. The target of 99 of 146 is **not reached**. 24 of the missing 67 are missing-evidence entries, which are never released.
 - **One live statement is doubtful in my own reading** (Claude run 3, statement 11) although both judges confirm it. The
   verdict on all 25 statements is Erhan's: [review sheet](2026-12-15-verify-display/s4-pruefblatt.md).
-
-- **Open, and it blocks the merge:** the independent recheck found four defects with a reproduction (P1). Three made-up sentences
-  with a false relation between true facts are still confirmed by the code. None occurs in the recorded answers. See
-  [Independent review](#independent-review).
+- **Independent review:** every P1 of the code confirmation and the number guard is fixed, and the last recheck found no P1.
+  Two P2 on the number guard are open; neither form occurs in the recorded runs. See [Independent review](#independent-review).
 
 ## What changed
 
@@ -123,7 +121,7 @@ claims confirmed with the right amendment page (4, 7, 20, 24), 40 of 40 changed 
 | --- | --- |
 | New tests on 6488f1f (Python) | 12 failed, as they should |
 | New browser spec on the console of 6488f1f | 4 of 4 failed, as they should |
-| `python -m pytest tools/commentary_rag` | 2593 passed |
+| `python -m pytest tools/commentary_rag` | 2634 passed |
 | Console: `vitest`, `tsc`, lint, build | 124 passed, clean |
 | Playwright, offline | 75 passed, 1 skipped (the arc42 screenshot capture, off by default) |
 | API: no 20 characters in a row of a statement that was not released | passes on the fresh run; the brief, the only route that serves an earlier recorded answer, sends its counts and no wording |
@@ -175,35 +173,52 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 
 ## Independent review
 
-Codex, model `gpt-6.3-astra`, effort `ultra`, read-only, on a clean checkout: the ticket diff
-`6488f1f..d61fae8`, then one recheck of the correction `d61fae8..1106171`. Nothing uncommitted in either run.
+Codex, model `gpt-6.3-astra`, effort `ultra`, read-only, on a clean checkout, nothing uncommitted in any run:
 
-**First run, 5 findings.** Three were reproduced on the real modules and corrected, each with a failing test first: the
-code confirmed "4700.00 wird in Position 1368.00 geändert"; the guard read "−22,0 %" as 22,0 %; a number inside a
-matched designation ("Vitamin B12") held back a claim the code had confirmed. Two were not changed and are for Erhan:
-
-| Finding | Why not changed |
-| --- | --- |
-| P1: "Laut Kommentar der Ausgabe 2026-07-01 ..." is a statement about a source and should stay with the judges | acceptance check 1 of the ticket asks for exactly this claim to be released by the brief; the code also asks that the commentary prints the step |
-| P2: a missing number should be named even when the judges did not confirm the statement | the ticket sets the guard on statements that would be released; the run record holds the number |
-
-**Recheck, 8 findings, all reproduced, all open.** The contract allows one correction round, so nothing was changed for them.
-
-| Finding | Example | Today |
+| Run | Diff | Result |
 | --- | --- | --- |
-| **P1** a relation across two tax-point steps | "4700.00 sinkt von 21,6 TP auf 16,6 TP **und erhöht den Tarif der** Position 1368.00 von 59,4 TP auf 64,4 TP" | released by the code, also without judges |
-| **P1** a position related to itself | "Die Position 1368.00 für die Position 1368.00 wird per 1. Juli 2026 geändert" | released by the code |
-| **P1** designations swapped between commas | "4700.00, das Neugeborenen-Screening, und 1368.00, die Auftragstaxe, werden ... geändert" | released by the code |
-| **P1** a minus directly after the currency | "CHF−5" | read as 5 |
-| P2 a signed amount that looks like a position number | "CHF −4700.00" | read as the position |
-| P2 three true forms are no longer confirmed by the code | "in der Ausgabe 2026-07-01", "von 4700.00 und von 1368.00", "Bei Position 4700.00 wird die Auftragstaxe ..." | left to the judges |
+| ticket | `6488f1f..d61fae8` | 5 findings: 3 fixed, 2 decided as they are |
+| recheck of the first correction | `d61fae8..1106171` | 8 findings, 4 of them P1: all fixed in the second correction, which Erhan ordered |
+| recheck of the second correction | `1106171..22b81bc` | no P1, 2 P2 open |
 
-How often this happens in practice: in 635 recorded claims of 13 to 15 December the code confirms 57, and by my reading all 57
-are true; none has one of these forms. The cause is the design: the code accepts free combinations of listed words.
-Proposed correction: confirm only whole sentences of a few fixed forms, and leave every other sentence to the judges.
+**What the second correction changes.** The code used to accept any combination of listed words around true facts. Now each
+sentence of a claim must match one of a few fixed forms from its first word to its last, with slots for position,
+designation, step, difference, date and edition. Any other sentence is left to the judges. Every reproduction was a failing
+test first (28 tests red before, green after).
 
-**After the recheck's revision** one more change was made, from an automated security check of the commit, and Codex has not
-read it: a spaced or spelled minus ("− 22,0 %", "minus 22,0 %") counts as a minus too. It can only hold back more.
+| Finding of the first recheck | Example | Now |
+| --- | --- | --- |
+| P1 an effect of one step on another | "4700.00 sinkt von 21,6 TP auf 16,6 TP und erhöht den Tarif der Position 1368.00 ..." | not confirmed |
+| P1 a position related to itself | "Die Position 1368.00 für die Position 1368.00 wird ... geändert" | not confirmed |
+| P1 designations swapped between commas | "4700.00, das Neugeborenen-Screening, und 1368.00, die Auftragstaxe, werden ... geändert" | not confirmed |
+| P1 a minus directly after the currency | "CHF−5" | read as minus 5 |
+| P2 a negative amount read as a position number | "CHF −4700.00" | read as an amount |
+| P2 three true forms refused | "in der Ausgabe 2026-07-01", "von 4700.00 und von 1368.00", "Bei Position 4700.00 wird die Auftragstaxe ..." | confirmed again, so they cost no statement |
 
-The live runs used revision `056ee2b`, before these corrections. Read back offline through the corrected gate, all seven
-runs give the same decision for every statement.
+**What it costs: nothing in the recorded data.** Of 635 recorded claims the code confirmed 57 before and confirms the same 57
+now. The calibration set still has 79 of 146 true statements released and no false one. All seven live runs show the same
+statements, word for word, as the API sent them, so the review sheet is unchanged and no new paid run was needed.
+
+**A check beyond the findings:** 52,920 changed versions of the true test sentences (a part left out, doubled, exchanged, or two
+sentences joined). The code still confirms 478 of them. By my reading these are all true, most of them spelling variants. This
+was a one-off script of the session and is not in the repository.
+
+**Open, for Erhan to sort (both P2, reproduced on the real module):**
+
+| Finding | Example | Effect |
+| --- | --- | --- |
+| a range with spaces is read as a minus | passage "8 – 10", statement "−10" | the guard accepts −10; a statement "8 – 10" for a passage "8-10" is held back |
+| a list dash on the line after a currency is read as a minus | "Beträge in CHF", next line "- 4700.00 Auftragstaxe" | the guard accepts "CHF −4700" |
+
+Both come from reading a spaced minus as a minus. The guard alone releases nothing: all judges would have to confirm such a
+statement too. Neither form occurs in the 24 passages and 678 claims of the recorded runs.
+
+**Decided, not changed:**
+
+- "Laut Kommentar der Ausgabe 2026-07-01 ..." is confirmed by the code when the commentary prints the step: acceptance check 1
+  of the ticket asks for it.
+- The number guard applies to statements that would be released. One the judges did not confirm keeps the judges' reason, and the
+  run record holds the missing number.
+
+The live runs used revision `056ee2b`, before both corrections. Read back offline through the corrected gate, all seven runs give
+the same decision for every statement.
