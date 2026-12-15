@@ -106,6 +106,30 @@ key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". Th
 the local model of route A (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the pinned
 model and the network.
 
+### The source check (both routes, off without a key)
+
+After the code checks of `product_evidence.verify`, `claim_verifier.py` (#176) gives each statement the code checks
+left standing to typed decision models, in parallel: a claim with its cited passages taken together, a
+missing-evidence entry with each supplied passage. A statement a judge reads as contradicted is withheld like any other
+(kinds `source_contradicts` and `gap_stated_by_source`, with the passage and the probability); a statement the judges do
+not all confirm is listed as "Nicht durch die Quelle bestätigt" (`unconfirmed`) and not shown as established. A judge
+that fails or answers late confirms nothing. The judges, their thresholds and the default set are in
+`tools/commentary_rag/claim_verifier.json`, chosen by the calibration of
+[2026-12-14](../evidence/2026-12-14-claim-verifier-calibration.md).
+
+- Switch: `TARIFHUB_ANALYST_VERIFIER` in the API's environment: unset or `auto` runs the default judges (`luna`,
+  `astra`) whose key is set; `off` runs none; `luna,jev,astra` or any subset runs those (an unknown name refuses the
+  run with 503 before any model call; a listed judge without its key confirms nothing, and a list none of
+  whose judges has its key leaves the check off).
+- Keys: `OPENAI_API_KEY` (luna through OpenAI Decisions, astra through Chat Completions) and `TYPESAFE_API_KEY` (jev),
+  only from your local, git-ignored env file through `uv run --env-file <file>`. They are never committed.
+- What leaves the machine: each judged statement and the verbatim text of its passages (BAG commentary, public), sent
+  to `api.openai.com` and `api.typesafe.ai`. The question, the brief and the records are not sent. With the local
+  route and no judge key, nothing leaves the machine: set `TARIFHUB_ANALYST_VERIFIER=off` to make that explicit.
+- Cost and time: measured on the development set, per answer about USD 0.02 to 0.05 for astra, under USD 0.001 for luna
+  and jev; astra adds about 3 to 7 s, luna and jev under 2.5 s. The run's verification records the judges that ran,
+  each statement's verdict, the latency and the calculated cost (`source_check`).
+
 ### Route C: the console's mock (stored fixtures, no model)
 
 ```bash
@@ -118,7 +142,8 @@ no Ollama and no key. The Change Analyst API itself has no mock provider:
 in `apps/tarifguard/tests/fixtures/`, two recorded from runs of the real API with the local model on 2 December 2026
 and two hand-written (each file's `_provenance` or `note`, and the `run_id` and `provider` of its runs, say which),
 never a live model answer. While it runs, the console shows a banner that starts with "Mock-Modus:" and marks an agent
-answer it plays back with the chip "gespeicherte Antwort (Wiedergabe)".
+answer it plays back with the chip "gespeicherte Antwort (Wiedergabe)"; such an answer is never shown as checked by the
+source check's judges.
 
 ### The live browser test and the notebook
 
