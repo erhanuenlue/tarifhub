@@ -41,7 +41,8 @@ EVIDENCE = ROOT / "docs/evidence/2026-12-15-passages"
 INPUTS = EVIDENCE / "replay/inputs.json"
 JUDGED = EVIDENCE / "calibration/results.json"  # the paid judging in the envelope
 LIVE = ROOT / "docs/evidence/2026-12-15-verify-display/live"
-ROUNDS = ("first-round.json", "protocols.json")  # of EVIDENCE/live, in the order they ran
+# of EVIDENCE/live, in the order they ran; the last one after the header rule of the number guard
+ROUNDS = ("first-round.json", "protocols.json", "header-rule.json")
 CONSOLE_PAGES = ROOT / "apps/tarifguard/tests/fixtures/analyst-passages.json"
 EDITIONS = ("2026-01-01", "2026-07-01")
 CONTINUED, STARTS = "2026-07-01/p6/s2.5/5", "2026-07-01/p7/s2.5/1"

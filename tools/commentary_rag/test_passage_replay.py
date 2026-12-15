@@ -130,7 +130,8 @@ def test_the_console_s_mock_run_is_what_the_api_sent_live():
 # --- a passage's header is no evidence (Erhan's decision of 2026-12-15) ---------------------------
 
 LIVE = pr.live_runs()
-LOCAL = [run_id for run_id, run in LIVE.items() if run["route"].startswith("local")][:6]
+SINCE = ("ca-20261215T205112Z-b6a6df9b", "ca-20261215T205212Z-bbbc924d")  # run with the rule
+LOCAL = [r for r, run in LIVE.items() if run["route"].startswith("local") and r not in SINCE]
 P5 = "2026-07-01/p5/s2.4"
 HEADER_ONLY = {  # fresh development cases: the number stands in no cited text, only in the header
     "1006.00, the table": (
@@ -200,23 +201,33 @@ def _supported(code: str, text: str, cited: list[str]):
     )
 
 
-@pytest.mark.parametrize("run_id", LOCAL)
-def test_the_date_of_the_title_is_not_released_as_stated_by_the_passage(run_id):
-    """The local model's statement 1: "... per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage
-    mit der ID 2026-07-01/p6/s2.5/5 direkt genannt." Both judges support it; the page does not."""
-    run = LIVE[run_id]
-    assert run["released"] == ["Aussage 1"]  # what the user saw
-    gated = gate_replay.replay(
+def _gated(run):
+    return gate_replay.replay(
         run["answer"],
         ("4700.00",),
         run["supplied"],
         gate_replay.recorded(run["verdicts"]),
         records=pr.inputs()["after"],
     )
+
+
+@pytest.mark.parametrize("run_id", LOCAL)
+def test_the_date_of_the_title_is_not_released_as_stated_by_the_passage(run_id):
+    """The local model's statement 1: "... per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage
+    mit der ID 2026-07-01/p6/s2.5/5 direkt genannt." Both judges support it; the page does not."""
+    run = LIVE[run_id]
+    assert run["released"] == ["Aussage 1"]  # what the user saw
+    gated = _gated(run)
     first = gated.protocol["gate"]["statements"][0]
     assert (first["released"], first["cause"]) == (False, "number_not_in_citation")
     assert first["numbers"] == ["1. Juli 2026"]
     assert gated.answer["claims"] == []
+
+
+@pytest.mark.parametrize("run_id", SINCE)
+def test_the_live_runs_with_the_rule_read_back_as_they_ran(run_id):
+    rows = _gated(LIVE[run_id]).protocol["gate"]["statements"]
+    assert [r["name"] for r in rows if r["released"]] == LIVE[run_id]["released"]
 
 
 @pytest.mark.parametrize(("code", "text", "cited", "lost"), HEADER_ONLY.values(), ids=HEADER_ONLY)
