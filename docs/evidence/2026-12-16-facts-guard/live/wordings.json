@@ -1,0 +1,21 @@
+{
+ "_label": "The constant lines of the facts, by the facts_version of the runs that were given them",
+ "facts/2 31adac3db7ef": {
+  "FIXED_FORM": "Nenne die amtliche Änderung einer Position genau mit ihrem Satz in fester Form, als eigene Aussage und ohne jeden Zusatz: keine Quelle, keine Seite, kein Datum, keine Begründung.",
+  "CITE_THE_DATE": "Zitiere für das Inkrafttreten diese Passage.",
+  "RULES": [
+   "Schreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».",
+   "Gib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.",
+   "Verbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen."
+  ]
+ },
+ "facts/2 12605dce2e53": {
+  "FIXED_FORM": "Nenne die amtliche Änderung einer Position genau mit ihrem Satz in fester Form, als eigene Aussage und ohne jeden Zusatz im Text: keine Quelle, keine Seite, kein Datum, keine Begründung. Zitiere dazu die Passage, die diesen Schritt nennt; nennt ihn keine, lass die Zitierung leer.",
+  "CITE_THE_DATE": "Zitiere für das Inkrafttreten diese Passage.",
+  "RULES": [
+   "Schreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».",
+   "Gib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.",
+   "Verbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine."
+  ]
+ }
+}

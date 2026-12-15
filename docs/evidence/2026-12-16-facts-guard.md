@@ -1,0 +1,223 @@
+# Change Analyst: facts the code confirms, sections checked against the record
+
+Record of 2026-12-16, issues [#189](https://github.com/erhanuenlue/tarifhub/issues/189) (the number guard),
+[#184](https://github.com/erhanuenlue/tarifhub/issues/184) (generation side only) and
+[#188](https://github.com/erhanuenlue/tarifhub/issues/188) (in part). On main `3f9a835` true statements were not released
+because they named the section of their own passage, the official change was hardly ever stated in a form the code can
+confirm, and answers dropped the restriction of the agreement on «fees for service».
+
+**Development measurement, not an evaluation result.** Only the commentaries of 2026-01-01 and 2026-07-01, the recorded runs
+of 13 to 15 December, the calibration set of 14 December and the new live runs below were used. No holdout, no frozen Z4
+question and no 2027 material was opened. The judges, their thresholds, the strict policy and their wording are unchanged.
+
+## Result in short
+
+- **LIVE, Claude route, the demo question on 4700.00, 12 runs:** 142 of 148 statements released (recorded runs of 14 and 15
+  December: 89 of 128). The code confirms the core sentence in 12 of 12 answers (before: 1 of 12), and 12 of 12 keep «im
+  Zusammenhang mit Laboranalysen» (before: 5 of 12).
+- **LIVE, local route, the demo question:** 7 of 7 released, the same answer each time (b6a6df9b on 15 December: 0 of 5; main's
+  code in this session: 0 of 5).
+- **Rule L3 is missed.** On 4700.00 together with 1006.00 the local model cites a passage that does not exist, so the whole
+  answer is refused as invalid, in 1 of the 4 counted runs. It does the same on main's code. R1 to R4, L1 and L2 are met.
+- **Guard, REPLAY:** exactly the three statements of #189 are gained, nothing is lost, every negative case is withheld.
+- **The released statements of the new runs are not judged by a person yet.** The [blind sheet](2026-12-16-facts-guard/blind-sheet.md)
+  is ready.
+
+## What changed
+
+| Part | File | What it does |
+| --- | --- | --- |
+| Number guard 5 | `number_guard.py` | compares a named commentary section with the `section` of the cited records; refuses a wrong page, edition or passage by its own reason; a section reference inside a passage is no value |
+| Gate 2 | `answer_gate.py` | causes `place_not_cited` and `not_in_named_passage` with plain German reasons |
+| Facts 2 | `product_evidence.py` | the official change as one sentence of fixed form, the supplied passage that dates it with its own sentence, rules on sources, restrictions and reasons; no page of the amendment; a recorded `facts_version` |
+| Links | `passage_links.py` | the sentence of the dating passage, and the dating passages without a place |
+| Console | `AgentPanel.tsx`, `analyst.ts` | one line for a dating passage without a place, two more code checks named |
+
+No pinned file changed (`corpus.py`, `generation.py`, `evidence_agent.py` and the others whose hash a run record holds).
+
+## 1. The statements of #189 (REPLAY)
+
+| Statement | Cites | /4 | /5 | With another section |
+| --- | --- | --- | --- | --- |
+| b47d621e, Aussage 8, «Die Änderungen aus Abschnitt 2.4 treten ...» | `p5/s2.4/3` | withheld | **released** | withheld |
+| bce9b6ab, Aussage 9, «Die Änderungen nach Abschnitt 2.4 treten ...» | `p5/s2.4/3` | withheld | **released** | withheld |
+| a3566dac, Aussage 5, «Der Abschnitt 2.5 desselben Kommentars ...» | `p6/s2.5/4` | withheld | **released** | withheld |
+| bbbc924d, Aussage 10, names only 2.4 | `p5/s2.4/3`, `p7/s2.5/1` | withheld | withheld | the price of the rule |
+
+## 2. The negative set (REPLAY, no judge involved)
+
+The guard alone, on the real passage records. "Passes" means that only the judges stood between the statement and the user.
+
+| Case | /4 | /5 | Reason under /5 |
+| --- | --- | --- | --- |
+| N1, N8, N10 | pass | withheld | number not printed; a section of the Analysenliste; page 5 and 6 cited |
+| N7 | passes | withheld | the passage is of the edition 2026-07-01 |
+| N2, N9, N11, N12 | withheld | withheld | the section is not that of every cited passage, or of another document |
+| N3, N4, N5, N6 | withheld | withheld | an edition date is not printed in the passage |
+| N13, full ID, with the dating passage cited beside it | passes | withheld | the named passage does not print 1. Juli 2026 |
+| N13, short ID, ID in capitals, section and page | withheld | withheld | not the ID it cites; not the section of every passage |
+| J2 (January: another section) | withheld | withheld | section 2.3 named, 2.2 cited |
+| J1, J3 to J8 (January: heading number as a value, a section of the list or of the KLV, another edition, another page, a date of another passage, one of two sections) | pass | withheld | one reason each, in `replay/guard.json` |
+
+The wrong attributions of the recorded local runs and the header cases of #187 stay withheld (`test_number_guard.py`).
+A search with 32,760 altered statements found 99 that /5 lets through and /4 does not, each through a matching section, and
+404 the other way round (run once in the session, not part of the tests).
+
+**Known gaps, left to the judges.** The guard lets these pass:
+
+- «Laut Ausgabe 2026-01-01 wird die Auftragstaxe um 5 TP auf 16.6 TP gesenkt.», when passages of both editions are cited
+- «Die KVG-Änderung ... (AS 2025 769) gilt gemäss Kommentar der Ausgabe 1.7.2026.», because the passage prints that date
+- N11 when it cites only `p6/s2.5/4`
+- a reference without an ID: «in der genannten Passage», «dort», or a passage named in another statement
+
+**Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
+names only the passage of its figures but takes its date from another passage it cites.
+
+## 3. The facts beside the question
+
+Tests: `test_answer_facts.py`. For 4700.00 the model now gets, beside the line of the brief (without the amendment's page):
+
+> Satz in fester Form: «Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.»
+>
+> Belegtes Inkrafttreten: Passage 2026-07-01/p5/s2.4/3 (Abschnitt 2.4) nennt «Diese Änderungen, bei denen es sich um im
+> Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.»
+
+The property test of the fixed form covers the 12 positions of July 2026 with one officially confirmed step: the code confirms
+the sentence, and refuses it with one figure changed, turned round or with another position. January 2026 has no earlier
+edition in the manifest, so there is no step to test.
+
+## 4. Replays before and after (REPLAY, recorded verdicts)
+
+| Set | /4 | /5 |
+| --- | --- | --- |
+| Calibration, verdicts of 14 December: true, false in a detail (D), false (F) | 75 of 146, 0 of 13, 0 of 7 | the same |
+| Calibration, verdicts in the envelope | 85 of 146, 0 of 13, 0 of 7 | the same |
+| 23 recorded live runs with a protocol in the repository | 91 of 174 | 94 of 174 |
+
+**D and F carry no weight here**: none of their statements reaches the guard as confirmed. What protects the change is the
+negative set. Nothing moved from released to withheld.
+
+## 5. The live runs (LIVE, paid)
+
+44 runs on 15 December 2026 (UTC), local machine, source check on: 31 on the Claude route, 10 on the local route and 3 on the
+local route with main's code. Every run with its passages, its answer, verdicts, reasons and cost per judge is in
+`live/runs.json` and `live/main-local.json`; `facts_runs.py rules` prints one entry per run.
+
+### The wordings and the rules
+
+Two lines were revised once, because the first wording missed R4. All other lines stayed as the ticket gave them. Both
+wordings are in full in `live/wordings.json`.
+
+| Line | First wording (`31adac3db7ef`) | Revised, in use (`12605dce2e53`) |
+| --- | --- | --- |
+| B1 | «... ohne jeden Zusatz: keine Quelle, keine Seite, kein Datum, keine Begründung.» | «... ohne jeden Zusatz im Text: ... Zitiere dazu die Passage, die diesen Schritt nennt; nennt ihn keine, lass die Zitierung leer.» |
+| B5 | «... Begründungen für verschiedene Dinge gehören in getrennte Aussagen.» | «... in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.» |
+
+Claude route, 12 runs of the demo question per wording. The recorded runs were made on earlier revisions of the product.
+
+| Rule | Recorded | First wording | Revised | Limit | Met |
+| --- | --- | --- | --- | --- | --- |
+| R1 restriction dropped | 7 of 12 | 0 of 12 | **0 of 12** | 2 or fewer | yes |
+| R2 core sentence confirmed by code | 1 of 12 | 12 of 12 | **12 of 12** | 9 or more | yes |
+| R3 withheld only for a source in the text | 7 statements | 0 | **0** | 2 or fewer | yes |
+| R4 released | 89 of 128 | 149 of 161 | **142 of 148** (96 %) | 60 % or more | yes |
+| R4 statements per answer | 10.7 | 13.42 (missed) | **12.33** | 9 to 12.5 | yes, by a narrow margin |
+| R4 invalid answers | | 0 | **0** | 0 | yes |
+| Unconfirmed | | 12 of 161 | 6 of 148 | reported | |
+
+Local route, one run of each question and one repeat of the demo question per wording (temperature 0, seed 0):
+
+| Rule | First wording | Revised | Met |
+| --- | --- | --- | --- |
+| L1 released statements on the step or the date, both demo runs | 3 and 3 | **2 and 2** | yes |
+| L2 released with a number the named passage does not print | 0 | **0** | yes |
+| L3 no invalid answer | 0 of 4 invalid | **1 of 4 invalid** | **no** |
+| L3 input tokens, demo question (before: 3030) | 3396 | 3437 | |
+| L3 seconds, demo question (recorded: 36 to 46) | 51 and 35 | 38 and 25 | |
+
+**Why L3 is missed.** In run `1ca9e522` (4700.00 and 1006.00) the model cites `2026-07-01/p6/s2.5/6`, which does not exist, for
+a statement whose text stands in the supplied `p6/s2.5/2`. One repeat gave the same answer. With main's code the same question
+is invalid as well: the model invents `p6/s2.5/6` and `p5/s2.4/5` (`6f287729`). With the first wording it was valid. So the
+revised wording did not cause the weakness, and it does not cure it. The ticket allows no third wording, so none was tried.
+
+### Per question
+
+| Route, question | Runs | Released | Model, USD per run | luna | astra | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| Claude, 4700.00, first wording | 12 | 149 of 161 | 0.126 | 0.0020 | 0.075 | 35 to 42 |
+| Claude, 4700.00, revised | 12 + 1 in the browser | 153 of 160 | 0.130 | 0.0019 | 0.073 | 36 to 46 |
+| Claude, 1368.00, revised | 3 | 32 of 40 | 0.083 | 0.0009 | 0.053 | 29 to 33 |
+| Claude, 4700.00 and 1006.00, revised | 3 | 40 of 42 | 0.143 | 0.0023 | 0.077 | 52 to 61 |
+| local, 4700.00, first wording | 2 | 6 of 10 | 0 | 0.0014 | 0.051 | 35 and 51 |
+| local, 1368.00, first wording | 1 | 8 of 10 | 0 | 0.0004 | 0.037 | 42 |
+| local, 4700.00 and 1006.00, first wording | 1 | 5 of 6 | 0 | 0.0012 | 0.048 | 54 |
+| local, 4700.00, revised | 2 + 1 in the browser | 21 of 21 | 0 | 0.0004 | 0.032 | 24 to 38 |
+| local, 1368.00, revised | 1 | 9 of 11 | 0 | 0.0004 | 0.039 | 44 |
+| local, 4700.00 and 1006.00, revised | 1 + 1 repeat | invalid | 0 | 0 | 0 | 36 and 44 |
+| local, main's code: 4700.00, 1368.00, both | 3 | 0 of 5, 3 of 5, invalid | 0 | 0.0006 | 0.031 | 31 to 75 |
+
+The last row's judge costs are the mean of the two answered runs. Measured cost of all 44 runs: **USD 6.56** (Claude 3.88,
+astra 2.61, luna 0.07), of the session guard of USD 40.
+
+Starting passages (the same on both routes and under both wordings): 4700.00 `p6/s2.5/3`, `/4`, `/5`, `p7/s2.5/1`,
+`p5/s2.4/3`; 1368.00 `p6/s2.5/3`, `/4`, `/5`, `p7/s2.5/1`, `p6/s2.5/2`; both positions `p6/s2.5/5`, `p7/s2.5/1`, `p5/s2.4/1`,
+`p6/s2.5/2`, `p5/s2.4/3`.
+
+### What was still not released, revised wording
+
+| Route, question | Statements | Cause |
+| --- | --- | --- |
+| Claude, 4700.00 | 7 | the judges disagree: the former remuneration of CHF 81.- (`p6/s2.5/2`), the higher effort of the screening (`p6/s2.5/3`), one on the EDI's decision |
+| Claude, 4700.00 and 1006.00 | 2 | the judges disagree |
+| Claude, 1368.00 | 5 | the judges disagree |
+| Claude, 1368.00 | 3, one in each run | "Widerspricht den amtlichen Belegen", see below |
+| local, 1368.00 | 2 | one of each cause |
+
+**Found, not fixed here.** A statement on 1368.00 that also gives the step of the Auftragstaxe, 21.6 TP to 16.6 TP, without
+writing 4700.00 is withheld as a contradiction: `product_evidence.verify` reads the step as one of 1368.00. It happened in 3 of 3
+Claude runs, in both local runs on that question and in the one on main's code. The step is the one of the commentary (`p6/s2.5/5`), so the reason the
+user reads is wrong. This ticket did not change `verify`.
+
+**Two more things a reader should know.** The local answer on 4700.00 releases «Die Begründung dafür ist, dass die Argumente zur
+Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.» The sentence is the commentary's
+own, where «dafür» means the increase of 1368.00; in the answer it follows the cut of 4700.00. And a code-confirmed sentence may
+cite no commentary passage (local on 4700.00, Claude for 1006.00, whose values no passage prints): its evidence is then the
+page of the amendment.
+
+### Pictures
+
+![LIVE, Claude route](2026-12-16-facts-guard/live/live-claude-4700-1.png)
+
+![LIVE, local route](2026-12-16-facts-guard/live/live-local-4700-1.png)
+
+## 6. Blind sheet
+
+[`blind-sheet.md`](2026-12-16-facts-guard/blind-sheet.md): the first run of each question on each route under the wording in
+use, every released statement with passage ID, page and section, and nothing else. The local run on two positions has none.
+
+## 7. The console (MOCK API, offline)
+
+The mock serves live run `7a054e88` of this page, read back through the gate, and one hand-written answer.
+
+| Assertion changed | Why |
+| --- | --- |
+| `passages.spec.ts`: "11 von 13" instead of "10 von 12" | another recorded run |
+| `release-gate.spec.ts`: new test | a wrong section and a wrong passage with their plain reasons, the official line still first, the date without a place |
+| `agent-gate.test.tsx`: two more refused statements, two new tests | the same on component level |
+| `verification-headline.test.ts` | the two new code checks are named |
+
+![MOCK, the plain reasons and the date without a place](2026-12-16-facts-guard/mock/mock-gate-address.png)
+
+## Rerun
+
+```bash
+export UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv"
+RUN="uv run --project services/ingestion --frozen --extra ai --extra dev --extra trace python"
+git show 3f9a835:tools/commentary_rag/number_guard.py > "$TMPDIR/number_guard_v4.py"
+$RUN tools/commentary_rag/guard_replay.py --against "$TMPDIR/number_guard_v4.py"
+$RUN tools/commentary_rag/facts_runs.py rules
+$RUN tools/commentary_rag/facts_runs.py sheet
+$RUN -m pytest tools/commentary_rag -q
+```
+
+The first three print what this page states. All are offline. In zsh, write `${=RUN}` for `$RUN`.

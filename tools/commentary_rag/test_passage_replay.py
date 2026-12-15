@@ -112,14 +112,9 @@ def test_the_footnote_question_sends_the_old_input_and_the_new_one():
 
 def test_the_console_s_mock_run_is_what_the_api_sent_live():
     """The gate, read back over the committed passages, releases and holds back what the live run
-    did. Its number guard is stricter since: it may name more numbers of a statement held back."""
-    live = json.loads((pr.EVIDENCE / "live/responses.json").read_text(encoding="utf-8"))["runs"]
-    sent, mock = live[pr.CONSOLE_RUN], pr.console_run()
-    assert mock["answer"] == sent["answer"]
-    for run in (mock, sent):
-        del run["verification"]["source_check"]["versions"]
-        for row in run["verification"]["not_released"]:
-            row["reason"] = row["reason"].split(":")[0]
+    did, with the same reasons."""
+    sent, mock = json.loads(pr.CONSOLE_RUN.read_text(encoding="utf-8")), pr.console_run()
+    assert mock["answer"] == sent["answer"] and sent["answer"]["claims"]
     assert mock["verification"] == sent["verification"]
     after = pr.inputs()["after"]
     assert {p["passage_id"]: p["text"] for p in sent["passages"]} == {

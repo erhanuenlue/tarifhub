@@ -33,7 +33,7 @@ const CLAUDE = JSON.parse(readFileSync(new URL("./fixtures/analyst-claude-cases.
 // (tools/commentary_rag/gate_replay.py; test_gate_replay.py fails when the file differs): live run
 // ca-20261214T232220Z-a8be2e43 with and without the source check, sent as a stored run (replay),
 // and a hand-written answer of which nothing holds (mock-...), sent with mock: true. "passages" is
-// live run ca-20261215T182352Z-a3566dac over the product's own passages (issue #186).
+// live run ca-20261215T232404Z-7a054e88 over the product's own passages (issue #189).
 const GATE = JSON.parse(readFileSync(new URL("./fixtures/analyst-gate.json", import.meta.url), "utf8"));
 const CASES = { ...CLAUDE, ...GATE };
 // The API's own page views of the passages of the run "passages" (GATE), one per passage text

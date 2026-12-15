@@ -15,6 +15,8 @@ describe("the headline of the answer check", () => {
     expect(CODE_CHECKS_TEXT).toBe(
       "Der Code prüft bei jeder Aussage, ob sie eine Passage zitiert oder der Code sie am Änderungsdokument bestätigt; " +
         "ob jede Zahl und jedes Datum im Text der zitierten Passagen steht, oder im amtlich bestätigten Brief, wenn der Code die Aussage bestätigt; " +
+        "ob ein genannter Abschnitt der Abschnitt der zitierten Passagen ist; " +
+        "ob eine genannte Passage die Zahlen der Aussage enthält; " +
         "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht; " +
         "ob sie eine Änderung verneint, die der Brief belegt. Alles Weitere entscheiden die Prüfmodelle.",
     );

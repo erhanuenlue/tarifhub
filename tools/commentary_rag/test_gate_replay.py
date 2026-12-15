@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import brief_confirmation
 import claim_calibration
+import facts_runs
 import gate_replay as replay
 import guard_replay
 import number_guard
@@ -83,6 +84,8 @@ def test_the_console_s_mock_answers_are_the_gate_s_own_output():
         "number_not_in_citation",
         "contradicts_brief",
         "uncited",
+        "place_not_cited",
+        "not_in_named_passage",
     ]
 
 
@@ -189,7 +192,8 @@ def _groups(text: str) -> list[str]:
 
 
 def _every_released_claim_with_its_records():
-    """The claims above over the passages of their runs, and those of the live runs of #186."""
+    """The claims above over the passages of their runs, and those of the live runs of #186 and
+    #189."""
     for codes, shown in _every_released_claim():
         yield codes, shown, replay.inputs()["records"]
     cuts = {"before": passage_replay.recorded_runs(), "after": passage_replay.live_runs()}
@@ -201,6 +205,10 @@ def _every_released_claim_with_its_records():
                 run["answer"], ("4700.00",), run["supplied"], judges, records=records
             )
             yield from ((("4700.00",), c, records) for c in gated.answer["claims"])
+    for run in facts_runs.runs():
+        records = passage_replay.inputs()["after"]
+        shown = facts_runs.replayed(run).answer["claims"] if run["answer"] else []
+        yield from ((run["positions"], c, records) for c in shown)
 
 
 SECTION_NAMED = r"\b(?:Abschnitte?n?|Kapitel|Ziffer) (\d\.\d)(?: und (\d\.\d))?"
@@ -238,7 +246,7 @@ def test_every_number_of_every_released_statement_is_accounted_for():
         assert [g for g in groups if g not in known] == [], shown["text"]
         checked += len(groups)
     assert checked > 400
-    assert sections == 3  # b47d621e A8, bce9b6ab A9 and a3566dac A5
+    assert sections == 4  # b47d621e A8, bce9b6ab A9, a3566dac A5 and, of #189, 1687d9df A5
 
 
 # --- a section named as the address of the cited passage (#189) -----------------------------------

@@ -838,7 +838,9 @@ ONLY_PASSAGES = (
 # statement that leaves it out does not say; a reason holds for what the passage ties it to.
 FIXED_FORM = (
     "Nenne die amtliche Änderung einer Position genau mit ihrem Satz in fester Form, als eigene "
-    "Aussage und ohne jeden Zusatz: keine Quelle, keine Seite, kein Datum, keine Begründung."
+    "Aussage und ohne jeden Zusatz im Text: keine Quelle, keine Seite, kein Datum, keine "
+    "Begründung. Zitiere dazu die Passage, die diesen Schritt nennt; nennt ihn keine, lass die "
+    "Zitierung leer."
 )
 CITE_THE_DATE = "Zitiere für das Inkrafttreten diese Passage."
 RULES = (
@@ -849,7 +851,8 @@ RULES = (
     "Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», "
     "«häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.",
     "Verbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie "
-    "bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen.",
+    "bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben "
+    "Gegenstand gehört, in eine.",
 )
 
 

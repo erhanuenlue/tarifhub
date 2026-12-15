@@ -47,7 +47,9 @@ CONSOLE_PAGES = ROOT / "apps/tarifguard/tests/fixtures/analyst-passages.json"
 EDITIONS = ("2026-01-01", "2026-07-01")
 CONTINUED, STARTS = "2026-07-01/p6/s2.5/5", "2026-07-01/p7/s2.5/1"
 DATE = "2026-07-01/p5/s2.4/3"
-CONSOLE_RUN = "claude 2"  # the live run the console's mock serves (gate_replay.CONSOLE)
+# the live run the console's mock serves (gate_replay.CONSOLE): the response as the API sent it and,
+# among the runs of issue #189, its raw answer and verdicts
+CONSOLE_RUN = ROOT / "docs/evidence/2026-12-16-facts-guard/live/console-response.json"
 S4_RUN, S4_CLAIM = "ca-20261214T232005Z-4275a8a6", 9  # the 25th statement Erhan judged
 _WORD = re.compile(r"\w+(?:[.,'’-]\w+)*")
 FIELDS = ("edition", "page", "page_label", "section", "section_title", "document_title")
@@ -169,20 +171,19 @@ def live_runs() -> dict[str, dict]:
 def console_run() -> dict:
     """One live run on the product's own passages (``CONSOLE_RUN``), read back through the gate
     for the console's mock: the response as the API sent it, its answer and checks from here."""
-    live = EVIDENCE / "live"
-    sent = json.loads((live / "responses.json").read_text(encoding="utf-8"))["runs"][CONSOLE_RUN]
-    own = json.loads((live / "protocols.json").read_text(encoding="utf-8"))["runs"][sent["run_id"]]
-    verdicts = {f"{s['where']}:{s['index']}": s["verdicts"] for s in own["source_check"]["statements"]}
+    sent = json.loads(CONSOLE_RUN.read_text(encoding="utf-8"))
+    recorded = json.loads((CONSOLE_RUN.parent / "runs.json").read_text(encoding="utf-8"))["runs"]
+    (own,) = [r for r in recorded if r["run_id"] == sent["run_id"]]
     gated = gate_replay.replay(
         own["answer"],
-        ("4700.00",),
+        own["positions"],
         [p["passage_id"] for p in sent["passages"]],
-        gate_replay.recorded(verdicts),
+        gate_replay.recorded(own["verdicts"]),
         records=inputs()["after"],
     )
     # how long the replay took and what it cost are no facts of the run
-    recorded = {k: sent["verification"]["source_check"][k] for k in ("latency_s", "cost_usd")}
-    source = {**gated.verification["source_check"], **recorded}
+    measured = {k: sent["verification"]["source_check"][k] for k in ("latency_s", "cost_usd")}
+    source = {**gated.verification["source_check"], **measured}
     return {
         **sent,
         "answer": gated.answer,

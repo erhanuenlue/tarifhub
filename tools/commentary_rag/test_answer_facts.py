@@ -192,7 +192,8 @@ RULES = (
     "Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», "
     "«häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.",
     "Verbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie "
-    "bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen.",
+    "bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben "
+    "Gegenstand gehört, in eine.",
 )
 
 
