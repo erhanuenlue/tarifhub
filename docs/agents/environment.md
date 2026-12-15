@@ -48,7 +48,7 @@ are in `change-analyst.md`.
 - The source check of the agent's answer (`tools/commentary_rag/claim_verifier.py`, added 2026-12-14, #176):
   `TARIFHUB_ANALYST_VERIFIER` (`auto` when unset: the calibrated default judges whose key is set; `off`; or a comma
   list of judge names from `claim_verifier.json`), and the judges' keys `OPENAI_API_KEY` (luna, astra) and
-  `TYPESAFE_API_KEY` (jev). Without a key the check is off and the console says so. The commentary test suite deletes
+  `TYPESAFE_API_KEY` (jev). Without a key the check is off, only code-confirmed facts are shown, and the console says so. The commentary test suite deletes
   all three in `tools/commentary_rag/conftest.py`, so a key in the shell never reaches a test.
 - Z4 run command (`tools/commentary_rag/z4/z4_run.py`, added 2026-12-08): `ANTHROPIC_API_KEY` (the generator),
   `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` (the judges, named per judge in

@@ -588,7 +588,7 @@ export function stepSummary(step: ImportStep): string {
 export type PassageHow = "brief" | "followup" | "initial" | "search";
 
 export const HOW_LABEL: Record<PassageHow, string> = {
-  brief: "vom Brief geprüft",
+  brief: "vom Brief mitgegeben",
   followup: "Nachsuche des Dienstes",
   initial: "Ranking",
   search: "Suche des Modells",
@@ -626,62 +626,51 @@ export interface AgentEvidence {
   agent_search_rounds: number;
   uncovered: string[];
   /** Where the agent's searches ran: the passage index revision of a persisted comparison. */
-  search?: { source: "passage_index" | "in_memory_corpus"; schema?: string; revision?: number };
+  search?: { source: "passage_index" | "in_memory_corpus"; schema?: string; revision?: number; database?: string };
   /** Who searched: the model's own searches and the service's follow-ups share one budget
    * (absent in a run recorded before 2026-12-03). */
   searches?: { budget: number; service: number; model: number; left: number };
 }
 
-/** A statement of the answer that the verified evidence contradicts: withheld, never rewritten. */
-export interface AgentWithheld {
-  where: "claims" | "missing_evidence";
+/** What the release gate made of one statement (tools/commentary_rag/answer_gate.py, #182). Only a
+ * confirmed statement is part of the answer. */
+export type StatementMark = "confirmed" | "withheld" | "unconfirmed" | "unchecked";
+
+/** A released statement of the model: confirmed by every judge of the source check, or by the code
+ * against the officially confirmed brief. ``index`` is its place in the model's answer (from 0). */
+export interface AgentClaim {
   index: number;
+  name: string;
   text: string;
-  positions: string[];
-  kind: string;
-  reason: string;
-  /** Set when the source check withheld it (#176): the passage that contradicts the statement
-   * (the first, when the judge read several together: passage_ids names each), the judge's
-   * probability and the judge's name. */
-  passage_id?: string;
-  passage_ids?: string[];
-  probability?: number;
-  judge?: string;
+  citations: string[];
+  mark: "confirmed";
+  confirmed_by: "judges" | "brief";
+  /** Whether a judge read it (a claim the code confirms is released without one too). */
+  judged: boolean;
+  /** The amendment's place of a claim the code confirmed; empty for one the judges confirmed. */
+  anchors: Anchor[];
 }
 
-/** A statement the source check could not confirm against its passages (#176): shown apart,
- * never as established. */
-export interface AgentUnconfirmed {
+/** A statement the gate did not release: its name, mark and plain reason. Its wording is in no
+ * response of the API, only in the run record on disk. */
+export interface AgentNotReleased {
   where: "claims" | "missing_evidence";
   index: number;
-  text: string;
-  positions: string[];
-  kind: "not_confirmed";
+  name: string;
+  mark: StatementMark;
   cause: string;
   reason: string;
 }
 
-/** One judge of the source check as it ran. */
-export interface AgentJudge {
-  name: string;
-  model: string;
-  threshold: number;
-  latency_s: number;
-  cost_usd: number;
-  calls: number;
-  failed: number;
-  error?: string | null;
-}
-
-/** The source check (#176): typed decision models read each statement against the verbatim
- * passages after the code checks. "off" when no judge is configured. */
+/** The source check (#176) as the response names it: how many judges ran, never which, and no
+ * probability (those are in the run record). */
 export interface AgentSourceCheck {
   status: "off" | "ran" | "failed" | "not_checked";
-  reason?: string;
-  policy?: string;
-  judges: AgentJudge[];
-  latency_s?: number;
-  cost_usd?: number;
+  reason: string | null;
+  judges: number;
+  latency_s: number | null;
+  cost_usd: number | null;
+  versions?: Record<string, string>;
 }
 
 /** Per position, how the answer came out against the brief (a deterministic check). */
@@ -697,11 +686,17 @@ export interface AgentCheck {
 
 export interface AgentVerification {
   status: "consistent" | "contradicted" | "not_checked";
-  withheld: AgentWithheld[];
+  /** How many of the model's statements the gate released, of how many, and that as a sentence. */
+  released: number;
+  statements: number;
+  summary: string;
+  /** Why only code-confirmed statements are shown (the source check did not run); else null. */
+  notice: string | null;
+  not_released: AgentNotReleased[];
+  /** The model's hints at missing evidence: counted, never shown (no check reads them as facts). */
+  missing_evidence: { count: number; note: string | null };
   checks: AgentCheck[];
-  /** Absent in a run recorded before the source check (#176): then only the code checks ran. */
-  unconfirmed?: AgentUnconfirmed[];
-  source_check?: AgentSourceCheck;
+  source_check: AgentSourceCheck;
 }
 
 export const CHECK_LABEL: Record<string, string> = {
@@ -755,112 +750,34 @@ export function unrelatedCitationsText(check: { unrelated_citations?: string[] }
   return ids.length ? "Zitate ohne Bezug zur Position: " + ids.join(", ") : "";
 }
 
-/** Withheld kinds no evidence contradicts: the brief cannot check them (the wording leaves open
- * which position a tax-point step belongs to, or the brief names no date from which the change
- * applies). */
-const NOT_CHECKABLE = new Set(["uncheckable", "validity_open"]);
+/** What the code checks on every statement it lets through, beside the judges: each part has a test
+ * that shows the check stop a violation (tools/commentary_rag/test_answer_gate.py reads this text). */
+export const CODE_CHECKS = [
+  "ob sie eine Passage zitiert oder der Code sie am Änderungsdokument bestätigt",
+  "ob jede Zahl in den zitierten Passagen oder im amtlich bestätigten Brief steht",
+  "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht",
+  "ob sie eine Änderung verneint, die der Brief belegt",
+];
+export const CODE_CHECKS_TEXT =
+  "Der Code prüft bei jeder Aussage, " + CODE_CHECKS.join("; ") + ". Alles Weitere entscheiden die Prüfmodelle.";
 
-/** Withheld kinds that no evidence contradicts but that their citations do not carry: a date or a
- * reason resting only on passages of other changes or not naming the position. A denied reason the
- * brief finds ("reason") is contradicted, not unsupported. */
-const UNSUPPORTED = new Set(["validity_citation", "reason_citation"]);
-
-/** Withheld kinds that cite no passage at all: a claim with an empty citation list (#135). Missing
- * evidence cites none by design and is never withheld for that. */
-const UNCITED = new Set(["uncited"]);
-
-/** Withheld kinds of the source check (#176): a judge read a supplied passage as contradicting a
- * claim, or as stating what a missing-evidence entry calls missing. */
-const SOURCE = new Set(["source_contradicts", "gap_stated_by_source"]);
-
-// Every other withheld kind the verified evidence contradicts: a denied change, relationship,
-// reason, validity or mention, a tax-point step ("value"), an effective date ("validity_date"), and
-// since #135 one tax-point value the brief does not have for the position ("single_value") and a
-// changed position called "unverändert" or a kept one called "gestrichen" ("position_status").
-
-/** The headline of the check against the brief: how many statements were withheld, and why, and
- * what the check covers. */
-export function verificationText(v: Pick<AgentVerification, "status" | "withheld">): string {
-  // what the check covers, said with every headline: content of another kind is shown unchecked
-  const CHECK_SCOPE =
-    "Geprüft: ob jede Aussage eine Passage zitiert, Taxpunkt-Schritte und einzelne Taxpunktwerte, " +
-    "«unverändert» und «gestrichen», verneinte Änderungen, Erwähnungen, Zusammenhänge und Begründungen " +
-    "sowie Daten des Inkrafttretens; anderen Inhalt prüft der Brief nicht.";
-  if (v.status === "consistent")
-    return `Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen. ${CHECK_SCOPE}`;
-  const open = v.withheld.filter((w) => NOT_CHECKABLE.has(w.kind)).length;
-  const unsupported = v.withheld.filter((w) => UNSUPPORTED.has(w.kind)).length;
-  const uncited = v.withheld.filter((w) => UNCITED.has(w.kind)).length;
-  const source = v.withheld.filter((w) => SOURCE.has(w.kind)).length;
-  const contradicted = v.withheld.length - open - unsupported - uncited - source;
-  const head = `Gegen den Brief geprüft: ${v.withheld.length} Aussage(n) zurückgehalten`;
-  const all: [number, string, string][] = [
-    [contradicted, "widersprechen den verifizierten Belegen", "weil die verifizierten Belege ihnen widersprechen"],
-    [source, "widersprechen laut Quellenprüfung einer Passage", "weil laut Quellenprüfung eine Passage ihnen widerspricht"],
-    [unsupported, "belegen ihre Zitate nicht", "weil ihre Zitate sie nicht belegen"],
-    [uncited, "zitieren keine Passage", "weil sie keine Passage zitieren"],
-    [open, "kann der Brief nicht prüfen", "weil der Brief sie nicht prüfen kann"],
-  ];
-  const parts = all.filter(([n]) => n > 0);
-  if (parts.length === 1) return `${head}, ${parts[0][2]}. ${CHECK_SCOPE}`;
-  return `${head}: ${parts.map(([n, text]) => `${n} ${text}`).join(", ")}. ${CHECK_SCOPE}`;
+/** The headline of the check against the brief: only when something was released, never a green
+ * sentence over an empty answer. */
+export function verificationText(v: Pick<AgentVerification, "released">): string {
+  return v.released > 0 ? "Keine übernommene Aussage widerspricht den amtlichen Belegen." : "";
 }
 
-/** Which checks ran on an answer, as one line (#176). A replayed answer was not checked now: its
- * line names the judges its record holds as recorded (the verdicts below come from the record).
- * A run recorded before the source check ran the code checks only; a mock run ran nothing. */
+/** Which checks ran on an answer, as one line. A replayed answer was not checked now; a mock run
+ * ran nothing. When the source check did not run, the gate's notice says why and what follows. */
 export function checksRanText(source: AgentSourceCheck | undefined, replay = false, mock = false): string {
   if (mock)
     return "Mock-Antwort aus den Testdaten: kein Modell und keine Prüfung lief; die Markierungen sind die der Testdaten.";
-  const names = (source?.judges ?? []).map((j) => j.name).join(", ");
-  if (replay) {
-    const again = "bei der Wiedergabe nicht neu ausgeführt.";
-    if (source?.status === "ran")
-      return `Gespeicherte Antwort: Code-Prüfungen und Quellenprüfung (${names}) wie aufgezeichnet; ${again}`;
-    if (source?.status === "failed")
-      return `Gespeicherte Antwort: die aufgezeichnete Quellenprüfung (${names}) ist fehlgeschlagen; ${again}`;
-    return "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).";
-  }
-  if (!source || source.status === "not_checked") return "Nur Code-Prüfungen.";
-  if (source.status === "off") {
-    if (source.reason === "no judge key set") return "Nur Code-Prüfungen (Quellenprüfung aus: kein Schlüssel gesetzt).";
-    return "Nur Code-Prüfungen (Quellenprüfung ausgeschaltet).";
-  }
-  if (source.status === "failed")
-    return `Code-Prüfungen; die Quellenprüfung (${names}) ist fehlgeschlagen: keine Aussage gilt als bestätigt.`;
-  const cost = source.cost_usd === undefined ? "" : `, USD ${source.cost_usd.toFixed(4)}`;
-  const took = source.latency_s === undefined ? "" : ` (${source.latency_s.toFixed(1)} s${cost})`;
-  return `Code-Prüfungen und Quellenprüfung: ${names}${took}.`;
-}
-
-/** The statements of an answer that may be shown as they stand: every one the checks did not
- * withhold and the source check did not leave unconfirmed (those are listed apart). */
-export function shownStatements(run: Pick<AgentRunResponse, "answer" | "verification">): {
-  claims: { text: string; citations: string[] }[];
-  missing: string[];
-} {
-  const shown = shownWithIndex(run);
-  return { claims: shown.claims.map((c) => c.claim), missing: shown.missing.map((m) => m.text) };
-}
-
-/** The shown statements with their index in the answer, so the panel numbers them as the marks do. */
-export function shownWithIndex(run: Pick<AgentRunResponse, "answer" | "verification">): {
-  claims: { claim: { text: string; citations: string[] }; index: number }[];
-  missing: { text: string; index: number }[];
-} {
-  const held = new Set(
-    [...(run.verification?.withheld ?? []), ...(run.verification?.unconfirmed ?? [])].map(
-      (w) => w.where + ":" + w.index,
-    ),
-  );
-  return {
-    claims: (run.answer?.claims ?? [])
-      .map((claim, index) => ({ claim, index }))
-      .filter(({ index }) => !held.has("claims:" + index)),
-    missing: (run.answer?.missing_evidence ?? [])
-      .map((text, index) => ({ text, index }))
-      .filter(({ index }) => !held.has("missing_evidence:" + index)),
-  };
+  if (replay)
+    return "Gespeicherte Antwort: die Prüfergebnisse sind die aufgezeichneten; bei der Wiedergabe lief keine Prüfung neu.";
+  if (!source || source.status !== "ran") return "Nur Code-Prüfungen.";
+  const took = source.latency_s === null ? "" : ` (${source.latency_s.toFixed(1)} s`;
+  const cost = source.cost_usd === null ? "" : `, USD ${source.cost_usd.toFixed(4)}`;
+  return `Code-Prüfungen und Quellenprüfung durch ${source.judges} Prüfmodell${source.judges === 1 ? "" : "e"}${took}${took ? cost + ")" : ""}.`;
 }
 
 /** One fresh run of the bounded agent (generated text: shown on the labelled AI surface). */
@@ -872,9 +789,9 @@ export interface AgentRunResponse {
   question: string;
   editions: string[];
   outcome: string;
-  status: string | null;
   detail: string | null;
-  answer: { status: string; claims: { text: string; citations: string[] }[]; missing_evidence: string[] } | null;
+  /** The released statements; null when the run has no accepted answer. */
+  answer: { claims: AgentClaim[] } | null;
   passages: AgentPassage[];
   searches: { record: Record<string, unknown>; arguments: Record<string, unknown> | null }[];
   calls: { call: number; tool_choice: string | null; counted_input_tokens: number; usage: Record<string, number> | null; cost_usd: number; stop_reason: string | null; effort?: string | null }[];
@@ -920,52 +837,76 @@ export function attemptText(a: AgentAttempt, n: number): string {
   return `Versuch ${n}: Effort ${a.effort} · ${attemptOutcomeText(a)} · USD ${a.cost_usd.toFixed(4)}`;
 }
 
-/** What the checks made of one statement: confirmed by the source check, withheld (by a code check
- * or the source check), not confirmed by the source check, or not read by it (it did not run). */
-export type StatementMark = "confirmed" | "withheld" | "unconfirmed" | "unchecked";
-
-export const MARK_LABEL: Record<StatementMark, string> = {
-  confirmed: "bestätigt",
-  withheld: "zurückgehalten",
-  unconfirmed: "nicht bestätigt",
-  unchecked: "nicht von der Quellenprüfung gelesen",
-};
-
-/** What each mark means, in plain words. */
-export const MARK_MEANING: Record<StatementMark, string> = {
-  confirmed: "Die Quellenprüfung hat die Aussage gegen ihre Passagen gelesen, und alle Prüfer finden sie dort belegt.",
-  withheld:
-    "Eine Prüfung hält die Aussage zurück, weil die Belege ihr widersprechen, ihre Zitate sie nicht tragen oder der Brief sie nicht prüfen kann. Sie wird nicht als Antwort gezeigt; der Grund steht bei ihr.",
-  unconfirmed:
-    "Die Quellenprüfung fand in den Passagen keine Bestätigung. Falsch ist die Aussage damit nicht, aber sie gilt nicht als belegt.",
-  unchecked:
-    "Die Quellenprüfung hat diese Aussage nicht gelesen. Die Code-Prüfungen fanden keinen Widerspruch; bestätigt ist sie damit nicht.",
-};
-
-/** A statement's name in the answer: "Aussage 2" or "Fehlende Evidenz 1" (counted from 1). */
-export function statementName(where: "claims" | "missing_evidence", index: number): string {
-  return (where === "claims" ? "Aussage " : "Fehlende Evidenz ") + (index + 1);
+/** The pages of the amendment a code-confirmed statement was checked at: "Änderungsdokument S. 25". */
+export function amendmentPages(anchors: Anchor[]): string {
+  const pages = Array.from(new Set(anchors.map((a) => a.page).filter((p) => p !== null)));
+  return pages.length ? "Änderungsdokument S. " + pages.join(" und S. ") : "Änderungsdokument";
 }
 
-/** Every statement of the answer in its order, with its mark. A statement is confirmed only when
- * the source check ran and neither withheld it nor left it unconfirmed; when it did not run (off,
- * not checked, a run recorded before it), a statement no code check withheld is unchecked. */
-export function statementMarks(
-  run: Pick<AgentRunResponse, "answer" | "verification">,
-): { where: "claims" | "missing_evidence"; index: number; name: string; mark: StatementMark }[] {
-  const v = run.verification;
-  const held = new Set((v?.withheld ?? []).map((w) => w.where + ":" + w.index));
-  const open = new Set((v?.unconfirmed ?? []).map((u) => u.where + ":" + u.index));
-  const ran = v?.source_check?.status === "ran";
-  const mark = (where: "claims" | "missing_evidence", index: number) => {
-    const key = where + ":" + index;
-    const m: StatementMark = held.has(key) ? "withheld" : open.has(key) ? "unconfirmed" : ran ? "confirmed" : "unchecked";
-    return { where, index, name: statementName(where, index), mark: m };
-  };
-  return [
-    ...(run.answer?.claims ?? []).map((_, i) => mark("claims", i)),
-    ...(run.answer?.missing_evidence ?? []).map((_, i) => mark("missing_evidence", i)),
-  ];
+/** Who confirmed a released statement. */
+export function confirmedText(claim: Pick<AgentClaim, "confirmed_by" | "anchors">): string {
+  return claim.confirmed_by === "brief" ? `bestätigt (Code, ${amendmentPages(claim.anchors)})` : "bestätigt (Prüfmodelle)";
+}
+
+export const MARK_LABEL: Record<Exclude<StatementMark, "confirmed">, string> = {
+  withheld: "zurückgehalten",
+  unconfirmed: "nicht bestätigt",
+  unchecked: "nicht geprüft",
+};
+
+/** What each mark means, in plain words: who confirmed a statement, and that one not taken over is
+ * not part of the answer. */
+export const MARK_MEANING: Record<"judges" | "brief" | Exclude<StatementMark, "confirmed">, string> = {
+  judges:
+    "Alle Prüfmodelle finden die Aussage in den zitierten Passagen belegt, und jede ihrer Zahlen steht dort oder im amtlich bestätigten Brief.",
+  brief:
+    "Der Code hat jeden Bestandteil der Aussage mit dem Brief abgeglichen, dessen Werte das amtliche Änderungsdokument auf der genannten Seite bestätigt.",
+  withheld:
+    "Eine Prüfung hält die Aussage zurück: Belege widersprechen ihr, sie zitiert keine passende Passage, oder sie ist nicht eindeutig prüfbar. Sie ist nicht Teil der Antwort.",
+  unconfirmed:
+    "Nicht alle Prüfmodelle finden die Aussage belegt, oder eine ihrer Zahlen ist nicht belegt. Sie ist nicht Teil der Antwort.",
+  unchecked: "Kein Prüfmodell hat die Aussage gelesen, und der Code allein kann sie nicht bestätigen. Sie ist nicht Teil der Antwort.",
+};
+
+/** One position's official change for the first line of an answer, from the brief alone. */
+export interface OfficialLine {
+  position: string;
+  /** The tax-point step, only where the amendment states it and no official source disagrees. */
+  step: Change | null;
+  /** The date the change applies from, only where the brief verified it. */
+  validFrom: string | null;
+  /** What the brief says instead, in plain words, for a position without a confirmed step. */
+  state: string | null;
+  /** The position's place in the amendment, where the amendment confirms the brief. */
+  anchor: Anchor | null;
+}
+
+/** The official line of a position: no model, and no value but the brief's own. */
+export function officialLine(item: PositionBrief, anchors: Anchor[]): OfficialLine {
+  const part = (name: string) => item.coverage.find((c) => c.part === name);
+  const parts = ["values", "official_amendment", "list_pdf"].map(part);
+  const supported = parts.every((c) => c?.status === "supported");
+  const step = item.changes.find((c) => c.field === "tax_points") ?? null;
+  const anchor = supported
+    ? (anchors.find((a) => a.position === item.bag_code && a.claim === "official_amendment" && a.status === "confirmed") ?? null)
+    : null;
+  if (step && anchor) {
+    const validFrom = part("effective_date")?.status === "supported" ? item.valid_from : null;
+    return { position: item.bag_code, step, validFrom, state: null, anchor };
+  }
+  // a position whose value stays may be absent from the amendment (not_applicable): no doubt then
+  const doubt = parts.find((c) => c?.status !== "supported" && (step || c?.status !== "not_applicable"));
+  const columns = item.text_changes.map((t) => t.column).join(", ");
+  const state =
+    step || doubt
+      ? `amtlich nicht bestätigt (${doubt?.detail ?? "keine Stelle im Änderungsdokument"})`
+      : [
+          item.status === "unchanged" || item.status === "changed" ? "Taxpunkte unverändert" : (STATUS_LABELS[item.status] ?? item.status),
+          columns ? `veröffentlichter Text geändert (${columns}), Wortlaut vorher und nachher im Brief oben` : "",
+        ]
+          .filter(Boolean)
+          .join("; ");
+  return { position: item.bag_code, step: null, validFrom: null, state, anchor };
 }
 
 /** An RFC 7807 problem as the API and the BFF return it. */

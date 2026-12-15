@@ -1,0 +1,4039 @@
+{
+ "what": "Inputs of the offline replay of issue #182: the July 2026 briefs as the import of 15 December 2026 stored them (comparison 2026-01-01 to 2026-07-01, read through analyst_api._persisted), the commentary passages the recorded runs were given (index revision 1, text checked equal to each run record) and the two live runs of 14 December 2026 (question 4700.00, Claude route).",
+ "editions": [
+  "2026-07-01"
+ ],
+ "earlier": "2026-01-01",
+ "positions": {
+  "4700.00": {
+   "item": {
+    "requested": "4700.00",
+    "code": "4700",
+    "bag_code": "4700.00",
+    "status": "changed",
+    "designation": "Auftragstaxe",
+    "valid_from": "2026-07-01",
+    "changes": [
+     {
+      "field": "tax_points",
+      "from_value": "21.6",
+      "to_value": "16.6"
+     }
+    ],
+    "tax_point_steps": [
+     {
+      "edition": "2026-07-01",
+      "from_value": "21.6",
+      "to_value": "16.6"
+     }
+    ],
+    "text_changes": [],
+    "checks": [
+     {
+      "source": "commentary",
+      "edition": "2026-07-01",
+      "status": "to_check",
+      "stated": "21.6 -> 16.6",
+      "expected": "21.6 -> 16.6",
+      "page": 6,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "detail": "«von 21.6 auf 16.6» S. 6; «von 59.4 auf 64.4» S. 6"
+     },
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "21.6 -> 16.6",
+      "expected": "21.6 -> 16.6",
+      "page": 25,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "21.6",
+      "expected": "21.6",
+      "page": 1377,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1377",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "16.6",
+      "expected": "16.6",
+      "page": 1384,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1384",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "page": 4,
+      "page_label": "Seite 4 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "designation",
+      "part": "sentence",
+      "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "page": 4,
+      "page_label": "Seite 4 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "designation",
+      "part": "sentence",
+      "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "page": 4,
+      "page_label": "Seite 4 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "designation",
+      "part": "sentence",
+      "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+      "own_section": false,
+      "shortened": true,
+      "pairs": [
+       [
+        "18",
+        "13"
+       ]
+      ],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "designation",
+      "part": "sentence",
+      "text": "Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/2",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "number",
+      "part": "sentence",
+      "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/3",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "designation",
+      "part": "sentence",
+      "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025 4).",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/3",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "designation",
+      "part": "sentence",
+      "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/3",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "designation",
+      "part": "sentence",
+      "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "designation",
+      "part": "sentence",
+      "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "number",
+      "part": "sentence",
+      "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [
+       [
+        "59.4",
+        "64.4"
+       ],
+       [
+        "21.6",
+        "16.6"
+       ]
+      ],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "designation",
+      "part": "sentence",
+      "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: Medienmitteilung Kostendämpfung im Gesundheitswesen: Runder Tisch einigt sich auf Massnahmen > https://www.bag.admin.ch/de/newnsb/RxNnIGfBiQIRMoqCkJP-B 4",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p7/s2.5/1",
+      "page": 7,
+      "page_label": "Seite 7 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+     },
+     {
+      "part": "commentary_values",
+      "status": "to_check",
+      "detail": "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 21.6 auf 16.6» S. 6; «von 59.4 auf 64.4» S. 6; der eingefrorene Schritt von 4700.00 ist 21.6 → 16.6 TP. Ob der Satz diese Position meint, prüft der Leser."
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Sätze in Abschnitten 2.4, 2.5 nennen 4700.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "to_check",
+      "detail": "Inkrafttreten zu prüfen: Die Sätze zum Inkrafttreten stehen in den Abschnitten 2.4, 2.5, die 4700.00 nur erwähnen; ob sie für diese Position gelten, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": [
+     "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 21.6 auf 16.6» S. 6; «von 59.4 auf 64.4» S. 6; der eingefrorene Schritt von 4700.00 ist 21.6 → 16.6 TP. Ob der Satz diese Position meint, prüft der Leser.",
+     "Begründung zu prüfen: Sätze in Abschnitten 2.4, 2.5 nennen 4700.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+     "Inkrafttreten zu prüfen: Die Sätze zum Inkrafttreten stehen in den Abschnitten 2.4, 2.5, die 4700.00 nur erwähnen; ob sie für diese Position gelten, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    ]
+   },
+   "excerpts": [],
+   "anchors": [
+    {
+     "position": "4700.00",
+     "claim": "commentary_value",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+     ],
+     "status": "to_check",
+     "stated": "21.6 -> 16.6",
+     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "4700.00",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 25,
+     "mode": "row",
+     "find": [
+      "4700.00",
+      "21.6",
+      "16.6"
+     ],
+     "status": "confirmed",
+     "stated": "21.6 -> 16.6",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25"
+    },
+    {
+     "position": "4700.00",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 1377,
+     "mode": "row",
+     "find": [
+      "4700.00",
+      "21.6"
+     ],
+     "status": "confirmed",
+     "stated": "21.6",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1377"
+    },
+    {
+     "position": "4700.00",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 1384,
+     "mode": "row",
+     "find": [
+      "4700.00",
+      "16.6"
+     ],
+     "status": "confirmed",
+     "stated": "16.6",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1384"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 4,
+     "mode": "text",
+     "find": [
+      "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 4,
+     "mode": "text",
+     "find": [
+      "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 4,
+     "mode": "text",
+     "find": [
+      "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,"
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025 4)."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025 4).",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments)."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "4700.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: Medienmitteilung Kostendämpfung im Gesundheitswesen: Runder Tisch einigt sich auf Massnahmen > https://www.bag.admin.ch/de/newnsb/RxNnIGfBiQIRMoqCkJP-B 4"
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: Medienmitteilung Kostendämpfung im Gesundheitswesen: Runder Tisch einigt sich auf Massnahmen > https://www.bag.admin.ch/de/newnsb/RxNnIGfBiQIRMoqCkJP-B 4",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "4700.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "4700.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 7,
+     "mode": "text",
+     "find": [
+      "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
+    },
+    {
+     "position": "4700.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+    },
+    {
+     "position": "4700.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+    }
+   ]
+  },
+  "1368.00": {
+   "item": {
+    "requested": "1368.00",
+    "code": "1368",
+    "bag_code": "1368.00",
+    "status": "changed",
+    "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien",
+    "valid_from": "2026-07-01",
+    "changes": [
+     {
+      "field": "tax_points",
+      "from_value": "59.4",
+      "to_value": "64.4"
+     }
+    ],
+    "tax_point_steps": [
+     {
+      "edition": "2026-07-01",
+      "from_value": "59.4",
+      "to_value": "64.4"
+     }
+    ],
+    "text_changes": [],
+    "checks": [
+     {
+      "source": "commentary",
+      "edition": "2026-07-01",
+      "status": "to_check",
+      "stated": "59.4 -> 64.4",
+      "expected": "59.4 -> 64.4",
+      "page": 6,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "detail": "«von 59.4 auf 64.4» S. 6; «von 21.6 auf 16.6» S. 6"
+     },
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "59.4 -> 64.4",
+      "expected": "59.4 -> 64.4",
+      "page": 11,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "59.4",
+      "expected": "59.4",
+      "page": 320,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=320",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "64.4",
+      "expected": "64.4",
+      "page": 320,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=320",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/1",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "number",
+      "part": "heading",
+      "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/2",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "number",
+      "part": "sentence",
+      "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/2",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "number",
+      "part": "sentence",
+      "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/3",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "number",
+      "part": "sentence",
+      "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "page": 6,
+      "page_label": "Seite 6 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "number",
+      "part": "sentence",
+      "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [
+       [
+        "59.4",
+        "64.4"
+       ],
+       [
+        "21.6",
+        "16.6"
+       ]
+      ],
+      "matched": []
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p7/s2.5/1",
+      "page": 7,
+      "page_label": "Seite 7 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "number",
+      "part": "sentence",
+      "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p7/s2.5/1",
+      "page": 7,
+      "page_label": "Seite 7 von 8",
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "notes": [
+     "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+    ],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+     },
+     {
+      "part": "commentary_values",
+      "status": "to_check",
+      "detail": "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 59.4 auf 64.4» S. 6; «von 21.6 auf 16.6» S. 6; der eingefrorene Schritt von 1368.00 ist 59.4 → 64.4 TP. Ob der Satz diese Position meint, prüft der Leser."
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "found",
+      "detail": "wörtlich aus dem eigenen Abschnitt der Position in 2026-07-01 (der Titel nennt die Nummer); ob die Sätze die Änderung begründen, beurteilt der Leser"
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "supported",
+      "detail": "der eigene Abschnitt nennt das Datum der Fassung"
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": [
+     "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 59.4 auf 64.4» S. 6; «von 21.6 auf 16.6» S. 6; der eingefrorene Schritt von 1368.00 ist 59.4 → 64.4 TP. Ob der Satz diese Position meint, prüft der Leser."
+    ]
+   },
+   "excerpts": [],
+   "anchors": [
+    {
+     "position": "1368.00",
+     "claim": "commentary_value",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+     ],
+     "status": "to_check",
+     "stated": "59.4 -> 64.4",
+     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "1368.00",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 11,
+     "mode": "row",
+     "find": [
+      "1368.00",
+      "59.4",
+      "64.4"
+     ],
+     "status": "confirmed",
+     "stated": "59.4 -> 64.4",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11"
+    },
+    {
+     "position": "1368.00",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 320,
+     "mode": "row",
+     "find": [
+      "1368.00",
+      "59.4"
+     ],
+     "status": "confirmed",
+     "stated": "59.4",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=320"
+    },
+    {
+     "position": "1368.00",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 320,
+     "mode": "row",
+     "find": [
+      "1368.00",
+      "64.4"
+     ],
+     "status": "confirmed",
+     "stated": "64.4",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=320"
+    },
+    {
+     "position": "1368.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "1368.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "1368.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "1368.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "1368.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 6,
+     "mode": "text",
+     "find": [
+      "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+    },
+    {
+     "position": "1368.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 7,
+     "mode": "text",
+     "find": [
+      "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
+    },
+    {
+     "position": "1368.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 7,
+     "mode": "text",
+     "find": [
+      "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
+    },
+    {
+     "position": "1368.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+    },
+    {
+     "position": "1368.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+    }
+   ]
+  },
+  "6107.35": {
+   "item": {
+    "requested": "6107.35",
+    "code": "6107.35",
+    "bag_code": "6107.35",
+    "status": "unchanged",
+    "designation": "Chromosomale Microarray-Analyse, konstitutioneller Karyotyp",
+    "valid_from": "2026-07-01",
+    "changes": [],
+    "tax_point_steps": [],
+    "text_changes": [
+     {
+      "column": "Limitationen",
+      "from_cell": "I1033",
+      "to_cell": "I1034",
+      "from_text": "1. Nur bei folgenden Indikationen: \na. Unklare Entwicklungs- und/oder neuropsychiatrische Störung und/oder angeborene Anomalien ohne hinreichend konkreten Verdacht auf eine bestimmte chromosomale oder monogene Krankheit , oder \nb. Auffälliger Befund in der konventionellen Chromosomenanalyse, der einer Klärung bedarf oder \nc. Verdacht auf eine genetische Krankheit , bei der die Deletion oder Duplikation mehrerer, nicht genau vorhersagbarer Gene in Frage kommt, oder \nd. Erhöhte Nackentransparenz (> 95. Perzentile) oder anderweitige fetale Ultraschallanomalien nach Ausschluss der klassischen Trisomien an fetalem Material. \n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11). \n\n\n",
+      "to_text": "1. Nur bei folgenden Indikationen: \na. Unklare Entwicklungs- und/oder neuropsychiatrische Störung und/oder angeborene Anomalien ohne hinreichend konkreten Verdacht auf eine bestimmte chromosomale oder monogene Krankheit , oder \nb. Auffälliger Befund in der konventionellen Chromosomenanalyse, der einer Klärung bedarf oder \nc. Verdacht auf eine genetische Krankheit , bei der die Deletion oder Duplikation mehrerer, nicht genau vorhersagbarer Gene in Frage kommt, oder \nd. Erhöhte Nackentransparenz (> 95. Perzentile) oder anderweitige fetale Ultraschallanomalien nach Ausschluss der klassischen Trisomien an fetalem Material. \n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). \n\n\n"
+     }
+    ],
+    "checks": [
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "1620.0",
+      "expected": "1620",
+      "page": 28,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=28",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "1620.0",
+      "expected": "1620",
+      "page": 653,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=653",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "1620.0",
+      "expected": "1620",
+      "page": 654,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=654",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [],
+    "content": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p8/s4.1/1",
+      "page": 8,
+      "page_label": "Seite 8 von 8",
+      "section": "4.1",
+      "section_title": "Diverse Änderungen",
+      "match": "content",
+      "part": "sentence",
+      "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": [
+       "811.11"
+      ]
+     }
+    ],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p8/s4.1/1",
+      "page": 8,
+      "page_label": "Seite 8 von 8",
+      "section": "4.1",
+      "section_title": "Diverse Änderungen",
+      "match": "section",
+      "part": "sentence",
+      "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Limitationen"
+     },
+     {
+      "part": "commentary_values",
+      "status": "not_applicable",
+      "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Abschnitt 4.1 beschreibt die Änderung über ihren Inhalt («811.11»), ohne 6107.35 zu nennen; ob der Satz die Änderung begründet, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "to_check",
+      "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 4.1, der 6107.35 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": [
+     "Begründung zu prüfen: Abschnitt 4.1 beschreibt die Änderung über ihren Inhalt («811.11»), ohne 6107.35 zu nennen; ob der Satz die Änderung begründet, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+     "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 4.1, der 6107.35 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    ]
+   },
+   "excerpts": [
+    [
+     "…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).",
+     "…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11)."
+    ]
+   ],
+   "anchors": [
+    {
+     "position": "6107.35",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 28,
+     "mode": "row",
+     "find": [
+      "6107.35",
+      "1620.0"
+     ],
+     "status": "confirmed",
+     "stated": "1620.0",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=28"
+    },
+    {
+     "position": "6107.35",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 653,
+     "mode": "row",
+     "find": [
+      "6107.35",
+      "1620.0"
+     ],
+     "status": "confirmed",
+     "stated": "1620.0",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=653"
+    },
+    {
+     "position": "6107.35",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 654,
+     "mode": "row",
+     "find": [
+      "6107.35",
+      "1620.0"
+     ],
+     "status": "confirmed",
+     "stated": "1620.0",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=654"
+    },
+    {
+     "position": "6107.35",
+     "claim": "commentary_content",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 8,
+     "mode": "text",
+     "find": [
+      "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+    },
+    {
+     "position": "6107.35",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 8,
+     "mode": "text",
+     "find": [
+      "Die Änderungen treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+    },
+    {
+     "position": "6107.35",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+    },
+    {
+     "position": "6107.35",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+    }
+   ]
+  },
+  "1006.00": {
+   "item": {
+    "requested": "1006.00",
+    "code": "1006",
+    "bag_code": "1006.00",
+    "status": "changed",
+    "designation": "Vitamin D",
+    "valid_from": "2026-07-01",
+    "changes": [
+     {
+      "field": "tax_points",
+      "from_value": "47.7",
+      "to_value": "38.2"
+     }
+    ],
+    "tax_point_steps": [
+     {
+      "edition": "2026-07-01",
+      "from_value": "47.7",
+      "to_value": "38.2"
+     }
+    ],
+    "text_changes": [],
+    "checks": [
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "47.7 -> 38.2",
+      "expected": "47.7 -> 38.2",
+      "page": 4,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=4",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "47.7",
+      "expected": "47.7",
+      "page": 68,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=68",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "38.2",
+      "expected": "38.2",
+      "page": 68,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=68",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "number",
+      "part": "sentence",
+      "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": true,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+     },
+     {
+      "part": "commentary_values",
+      "status": "open",
+      "detail": "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1006.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten."
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1006.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "to_check",
+      "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1006.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": [
+     "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1006.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten.",
+     "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1006.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+     "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1006.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    ]
+   },
+   "excerpts": [],
+   "anchors": [
+    {
+     "position": "1006.00",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 4,
+     "mode": "row",
+     "find": [
+      "1006.00",
+      "47.7",
+      "38.2"
+     ],
+     "status": "confirmed",
+     "stated": "47.7 -> 38.2",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=4"
+    },
+    {
+     "position": "1006.00",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 68,
+     "mode": "row",
+     "find": [
+      "1006.00",
+      "47.7"
+     ],
+     "status": "confirmed",
+     "stated": "47.7",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=68"
+    },
+    {
+     "position": "1006.00",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 68,
+     "mode": "row",
+     "find": [
+      "1006.00",
+      "38.2"
+     ],
+     "status": "confirmed",
+     "stated": "38.2",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=68"
+    },
+    {
+     "position": "1006.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen"
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "1006.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "1006.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+    },
+    {
+     "position": "1006.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+    }
+   ]
+  },
+  "1245.00": {
+   "item": {
+    "requested": "1245.00",
+    "code": "1245",
+    "bag_code": "1245.00",
+    "status": "changed",
+    "designation": "C-reaktives Protein (CRP)",
+    "valid_from": "2026-07-01",
+    "changes": [
+     {
+      "field": "tax_points",
+      "from_value": "9",
+      "to_value": "8.1"
+     }
+    ],
+    "tax_point_steps": [
+     {
+      "edition": "2026-07-01",
+      "from_value": "9",
+      "to_value": "8.1"
+     }
+    ],
+    "text_changes": [],
+    "checks": [
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "9.0 -> 8.1",
+      "expected": "9 -> 8.1",
+      "page": 7,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=7",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "9.0",
+      "expected": "9",
+      "page": 240,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=240",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "8.1",
+      "expected": "8.1",
+      "page": 240,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=240",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "number",
+      "part": "sentence",
+      "text": "folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG,",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": true,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+     },
+     {
+      "part": "commentary_values",
+      "status": "open",
+      "detail": "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1245.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten."
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1245.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "to_check",
+      "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1245.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": [
+     "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1245.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten.",
+     "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1245.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+     "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1245.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    ]
+   },
+   "excerpts": [],
+   "anchors": [
+    {
+     "position": "1245.00",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 7,
+     "mode": "row",
+     "find": [
+      "1245.00",
+      "9.0",
+      "8.1"
+     ],
+     "status": "confirmed",
+     "stated": "9.0 -> 8.1",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=7"
+    },
+    {
+     "position": "1245.00",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 240,
+     "mode": "row",
+     "find": [
+      "1245.00",
+      "9.0"
+     ],
+     "status": "confirmed",
+     "stated": "9.0",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=240"
+    },
+    {
+     "position": "1245.00",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 240,
+     "mode": "row",
+     "find": [
+      "1245.00",
+      "8.1"
+     ],
+     "status": "confirmed",
+     "stated": "8.1",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=240"
+    },
+    {
+     "position": "1245.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG,"
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG,",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "1245.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "1245.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+    },
+    {
+     "position": "1245.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+    }
+   ]
+  },
+  "1749.00": {
+   "item": {
+    "requested": "1749.00",
+    "code": "1749",
+    "bag_code": "1749.00",
+    "status": "changed",
+    "designation": "Vitamin B12 bzw. Cobalamin",
+    "valid_from": "2026-07-01",
+    "changes": [
+     {
+      "field": "tax_points",
+      "from_value": "22.5",
+      "to_value": "18"
+     }
+    ],
+    "tax_point_steps": [
+     {
+      "edition": "2026-07-01",
+      "from_value": "22.5",
+      "to_value": "18"
+     }
+    ],
+    "text_changes": [],
+    "checks": [
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "22.5 -> 18.0",
+      "expected": "22.5 -> 18",
+      "page": 20,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=20",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "22.5",
+      "expected": "22.5",
+      "page": 597,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=597",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "18.0",
+      "expected": "18",
+      "page": 597,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=597",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "number",
+      "part": "sentence",
+      "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": true,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+     },
+     {
+      "part": "commentary_values",
+      "status": "open",
+      "detail": "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1749.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten."
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1749.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "to_check",
+      "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1749.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": [
+     "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1749.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten.",
+     "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1749.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+     "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1749.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    ]
+   },
+   "excerpts": [],
+   "anchors": [
+    {
+     "position": "1749.00",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 20,
+     "mode": "row",
+     "find": [
+      "1749.00",
+      "22.5",
+      "18.0"
+     ],
+     "status": "confirmed",
+     "stated": "22.5 -> 18.0",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=20"
+    },
+    {
+     "position": "1749.00",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 597,
+     "mode": "row",
+     "find": [
+      "1749.00",
+      "22.5"
+     ],
+     "status": "confirmed",
+     "stated": "22.5",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=597"
+    },
+    {
+     "position": "1749.00",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 597,
+     "mode": "row",
+     "find": [
+      "1749.00",
+      "18.0"
+     ],
+     "status": "confirmed",
+     "stated": "18.0",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=597"
+    },
+    {
+     "position": "1749.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten"
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "1749.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "1749.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+    },
+    {
+     "position": "1749.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+    }
+   ]
+  },
+  "3396.00": {
+   "item": {
+    "requested": "3396.00",
+    "code": "3396",
+    "bag_code": "3396.00",
+    "status": "changed",
+    "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
+    "valid_from": "2026-07-01",
+    "changes": [
+     {
+      "field": "tax_points",
+      "from_value": "47.7",
+      "to_value": "42.9"
+     }
+    ],
+    "tax_point_steps": [
+     {
+      "edition": "2026-07-01",
+      "from_value": "47.7",
+      "to_value": "42.9"
+     }
+    ],
+    "text_changes": [],
+    "checks": [
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "47.7 -> 42.9",
+      "expected": "47.7 -> 42.9",
+      "page": 24,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=24",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "47.7",
+      "expected": "47.7",
+      "page": 1215,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1215",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "42.9",
+      "expected": "42.9",
+      "page": 1222,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1222",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "number",
+      "part": "sentence",
+      "text": "oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": true,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "page": 5,
+      "page_label": "Seite 5 von 8",
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+      "own_section": false,
+      "shortened": false,
+      "pairs": [],
+      "matched": []
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+     },
+     {
+      "part": "commentary_values",
+      "status": "open",
+      "detail": "Der Kommentar zur Fassung 1. Juli 2026 nennt für 3396.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten."
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "to_check",
+      "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 3396.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "to_check",
+      "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 3396.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": [
+     "Der Kommentar zur Fassung 1. Juli 2026 nennt für 3396.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten.",
+     "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 3396.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+     "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 3396.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    ]
+   },
+   "excerpts": [],
+   "anchors": [
+    {
+     "position": "3396.00",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 24,
+     "mode": "row",
+     "find": [
+      "3396.00",
+      "47.7",
+      "42.9"
+     ],
+     "status": "confirmed",
+     "stated": "47.7 -> 42.9",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=24"
+    },
+    {
+     "position": "3396.00",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 1215,
+     "mode": "row",
+     "find": [
+      "3396.00",
+      "47.7"
+     ],
+     "status": "confirmed",
+     "stated": "47.7",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1215"
+    },
+    {
+     "position": "3396.00",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 1222,
+     "mode": "row",
+     "find": [
+      "3396.00",
+      "42.9"
+     ],
+     "status": "confirmed",
+     "stated": "42.9",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1222"
+    },
+    {
+     "position": "3396.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "3396.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 5,
+     "mode": "text",
+     "find": [
+      "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+    },
+    {
+     "position": "3396.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+    },
+    {
+     "position": "3396.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+    }
+   ]
+  }
+ },
+ "passages": {
+  "2026-07-01/p3/s2.1/2": {
+   "id": "2026-07-01/p3/s2.1/2",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+   "context": null,
+   "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen. Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+  },
+  "2026-07-01/p3/s2.1/3": {
+   "id": "2026-07-01/p3/s2.1/3",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+   "context": null,
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden. Diese Änderungen treten per 1. Juli 2026 in Kraft."
+  },
+  "2026-07-01/p4/s2.2/1": {
+   "id": "2026-07-01/p4/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+   "context": null,
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+  },
+  "2026-07-01/p4/s2.3/2": {
+   "id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+   "context": null,
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft."
+  },
+  "2026-07-01/p4/s2.4/1": {
+   "id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "context": null,
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+  },
+  "2026-07-01/p4/s2.4/2": {
+   "id": "2026-07-01/p4/s2.4/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "context": null,
+   "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+  },
+  "2026-07-01/p4/s2.4/3": {
+   "id": "2026-07-01/p4/s2.4/3",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "context": null,
+   "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60, 6222.56, 6223.56, 6223.60, 6224.61, 6225.60, 6226.56, 6227.61, 6228.60, 6229.56, 6230.56, 6230.60. 6231.60, 6232.56, 6233.56, 6233.60,"
+  },
+  "2026-07-01/p4/s2.4/5": {
+   "id": "2026-07-01/p4/s2.4/5",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "context": null,
+   "text": "6268.60, 6269.56, 6269.60, 6270.56, 6270.60, 6271.56, 6271.60, 6272.56, 6272.60, 6273.61, 6273.62, 6277.56, 6277.60, 6278.56, 6278.60, 6279.56, 6279.60, 6280.61, 6280.62, 6283.56, 6283.61, 6283.62, 6284.56, 6284.60, 6285.56, 6285.60, 6286.56, 6286.60, 6287.56, 6287.60, 6288.61, 6288.62, 6299.56, 6299.60, 6299.61, 6299.62, 6500.56, 6501.56, 6501.60 1 www.bag.admin.ch > Versicherungen > Krankenversicherung > Kostendämpfung > Runder Tisch Kostendämpfung 2"
+  },
+  "2026-07-01/p5/s2.4/1": {
+   "id": "2026-07-01/p5/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 5,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "context": null,
+   "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10"
+  },
+  "2026-07-01/p5/s2.4/2": {
+   "id": "2026-07-01/p5/s2.4/2",
+   "edition": "2026-07-01",
+   "page": 5,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "context": null,
+   "text": "Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht. • Von 2019 3 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. • Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+  },
+  "2026-07-01/p6/s2.5/2": {
+   "id": "2026-07-01/p6/s2.5/2",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "context": null,
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei. Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt. Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren. Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+  },
+  "2026-07-01/p6/s2.5/3": {
+   "id": "2026-07-01/p6/s2.5/3",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "context": null,
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025 4). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt."
+  },
+  "2026-07-01/p6/s2.5/4": {
+   "id": "2026-07-01/p6/s2.5/4",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "context": null,
+   "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments)."
+  },
+  "2026-07-01/p6/s2.5/5": {
+   "id": "2026-07-01/p6/s2.5/5",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "context": null,
+   "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: Medienmitteilung Kostendämpfung im Gesundheitswesen: Runder Tisch einigt sich auf Massnahmen > https://www.bag.admin.ch/de/newnsb/RxNnIGfBiQIRMoqCkJP-B 4"
+  },
+  "2026-07-01/p7/s2.5/1": {
+   "id": "2026-07-01/p7/s2.5/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "context": null,
+   "text": "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet. Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft."
+  },
+  "2026-07-01/p8/s4.1/1": {
+   "id": "2026-07-01/p8/s4.1/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.1",
+   "section_title": "Diverse Änderungen",
+   "context": null,
+   "text": "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft."
+  },
+  "2026-07-01/p8/s4.2/1": {
+   "id": "2026-07-01/p8/s4.2/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.2",
+   "section_title": "Artikel 28 Absatz 3 KLV",
+   "context": null,
+   "text": "4.2 Artikel 28 Absatz 3 KLV Die Änderung des KVG betreffend Massnahmen zur Kostendämpfung – Vorgabe von Kosten- und Qualitätszielen (AS 2025 769) ist seit 1. Januar 2026 in Kraft. In diesem Rahmen wurde Artikel 48 KVG aufgehoben. Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden. Diese Änderung tritt per 1. Juli 2026 in Kraft."
+  }
+ },
+ "supplied": {
+  "ca-20261213T213509Z-314e50bb": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p4/s2.4/1"
+  ],
+  "ca-20261213T213538Z-b0ef78b1": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2"
+  ],
+  "ca-20261213T213610Z-c73660cb": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "ca-20261213T213731Z-12b6936e": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p4/s2.4/1"
+  ],
+  "ca-20261213T213854Z-03deab95": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p8/s4.2/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p3/s2.1/3"
+  ],
+  "ca-20261213T214053Z-fd2ff86e": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p3/s2.1/2"
+  ],
+  "ca-20261213T214309Z-c2101eb1": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p8/s4.2/1",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.3/2"
+  ],
+  "ca-20261213T214749Z-82d2d092": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2"
+  ],
+  "ca-20261213T215301Z-4d298086": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p5/s2.4/2"
+  ],
+  "ca-20261213T215859Z-e9482d3f": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p4/s2.4/1"
+  ],
+  "ca-20261213T220043Z-44a66f05": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2"
+  ],
+  "ca-20261213T220241Z-ac0c4486": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "ca-20261213T231921Z-ac02f7db": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2"
+  ],
+  "ca-20261214T000447Z-2b9a1930": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "ca-20261214T001037Z-76ce10ef": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "ca-20261214T001657Z-6f41e2a5": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "ca-20261214T000546Z-2b3f1bb8": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "ca-20261214T001137Z-5de9a4b0": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p3/s2.1/2"
+  ],
+  "ca-20261214T001801Z-7fef42b8": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p3/s2.1/2"
+  ],
+  "ca-20261214T000746Z-01834264": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "ca-20261214T001415Z-27dadbe8": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "ca-20261214T002929Z-75d4d358": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p3/s2.1/2"
+  ],
+  "ca-20261214T003129Z-6c46af22": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p3/s2.1/2"
+  ]
+ },
+ "live_runs": {
+  "ca-20261214T232005Z-4275a8a6": {
+   "positions": [
+    "4700.00"
+   ],
+   "supplied": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p5/s2.4/1",
+    "2026-07-01/p8/s4.2/1"
+   ],
+   "answer": {
+    "status": "partial",
+    "claims": [
+     {
+      "text": "Laut der Kommentar-Ausgabe 2026-07-01 senkte das EDI den Tarif der Auftragstaxe (Position 4700.00) um 5 TP von 21.6 TP auf 16.6 TP. Das stimmt mit dem verifizierten Brief überein (Änderungsdokument S. 25).",
+      "citations": [
+       "2026-07-01/p6/s2.5/5",
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Auslöser: Die Mitglieder des Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben vereinbart, dass Laboratorien ab dem 1. Juli 2026 keine «fees for service» mehr an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen zahlen. Damit sollen mögliche Fehlanreize beseitigt werden.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1"
+      ]
+     },
+     {
+      "text": "Der Runde Tisch empfahl deshalb, die Auftragstaxe zu überprüfen und anzupassen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Angestrebt sind Einsparungen von jährlich rund CHF 85 Millionen.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1",
+       "2026-07-01/p6/s2.5/3"
+      ]
+     },
+     {
+      "text": "Nach Anhörung der EAMGK-AL hat das EDI den Vorschlag aufgenommen, die Umsetzung aber verursachergerechter gestaltet. Die Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einsparen soll. Weitere rund CHF 42,5 Millionen sollen durch Kürzungen bei den Tarifen der 10 umsatzstärksten Analysepositionen eingespart werden.",
+      "citations": [
+       "2026-07-01/p4/s2.4/2",
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Begründung für die Kürzung um CHF 5.-: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit hält der Kommentar eine Kürzung um CHF 5.- für sachgerecht.",
+      "citations": [
+       "2026-07-01/p5/s2.4/2"
+      ]
+     },
+     {
+      "text": "Gleichzeitig gekürzt werden die Tarife dieser Positionen: 1006.00, 1727.10 und 1749.00 um je 20 %; 1245.00, 1314.00, 1374.00, 1446.10, 1718.10, 3333.00 und 3396.00 um je 10 %.",
+      "citations": [
+       "2026-07-01/p5/s2.4/1"
+      ]
+     },
+     {
+      "text": "Folgeänderung: Wegen der Kürzung der Auftragstaxe sinkt die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag.",
+      "citations": [
+       "2026-07-01/p4/s2.4/3"
+      ]
+     },
+     {
+      "text": "Folgeänderung beim Neugeborenen-Screening: Bisher konnte das Neugeborenen-Screening Labor pro Auftrag je einmal 1368.00 zu 59.4 TP und 4700.00 zu 21.6 TP verrechnen. Das entspricht einer Gesamtvergütung von CHF 81.- pro Analyse.",
+      "citations": [
+       "2026-07-01/p6/s2.5/2"
+      ]
+     },
+     {
+      "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, steigt der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP, weil die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP sinkt. Begründet wird dies damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+      "citations": [
+       "2026-07-01/p6/s2.5/3",
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Gültigkeit: Alle Passagen stammen aus dem Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Ausgabe 2026-07-01. Der Runde Tisch nennt als Zeitpunkt für die Reduktion ausdrücklich den 1. Juli 2026.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1",
+       "2026-07-01/p6/s2.5/5"
+      ]
+     }
+    ],
+    "missing_evidence": [
+     "Keine Passage enthält einen eigenen Satz zum Inkrafttreten der Änderung an 4700.00. Belegt ist nur der Dokumenttitel «per 1. Juli 2026» und die Empfehlung des Runden Tisches «per 1. Juli 2026». Ob es eine Befristung oder Übergangsregelung gibt, sagen die Passagen nicht.",
+     "Offener Prüfpunkt: Abschnitt 2.4 nennt die Kürzung als «CHF 5.-», Abschnitt 2.5 als «5 TP». Wie sich TP und CHF zueinander verhalten (Taxpunktwert), steht nicht in den Passagen. Daraus wird hier nichts berechnet.",
+     "Der genaue neue Wortlaut des AL-Eintrags 4700.00 (Bezeichnung, Limitationen) ist in den Passagen nicht wiedergegeben.",
+     "Die Passage zu 1368.00 bricht nach «nicht zutreffen:» ab. Ob die Begründung dort weitergeht, ist aus den vorliegenden Passagen nicht ersichtlich.",
+     "Die Passagen sagen nicht, wie die Kürzung von 4707.10/4707.20 betragsmässig genau umgesetzt wird. Belegt ist nur, dass die maximale Kumulierbarkeit von 18 auf 13 TP pro Tag sinkt."
+    ]
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 2.183,
+     "cost_usd": 0.001987,
+     "calls": 15,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 8.029,
+     "cost_usd": 0.0636,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "statements": [
+    {
+     "where": "claims",
+     "index": 0,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.94,
+       "passages": [
+        "2026-07-01/p6/s2.5/5",
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p4/s2.4/1",
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p4/s2.4/2",
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.4/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 4,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p5/s2.4/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p5/s2.4/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p5/s2.4/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p5/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 6,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.76,
+       "passages": [
+        "2026-07-01/p4/s2.4/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.4/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 7,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.21,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 8,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 9,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.96,
+       "passages": [
+        "2026-07-01/p6/s2.5/3",
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 10,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.75,
+       "passages": [
+        "2026-07-01/p4/s2.4/1",
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.02,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.18000000000000005,
+       "passages": [
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 1,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.5800000000000001,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.88,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 2,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.27,
+       "passages": [
+        "2026-07-01/p4/s2.4/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 3,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.83,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "withheld": [
+    {
+     "where": "missing_evidence",
+     "index": 4,
+     "kind": "uncheckable"
+    }
+   ]
+  },
+  "ca-20261214T232220Z-a8be2e43": {
+   "positions": [
+    "4700.00"
+   ],
+   "supplied": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p5/s2.4/1",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p4/s2.4/5"
+   ],
+   "answer": {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Laut Kommentar der Ausgabe 2026-07-01 wird der Tarif der Auftragstaxe (Position 4700.00) um 5 TP gesenkt, von 21.6 TP auf 16.6 TP.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5",
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Gültigkeit: Die Passagen stammen aus dem «Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)». Damit ist die Änderung der Ausgabe ab 1. Juli 2026 zugeordnet.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1",
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Hintergrund: Der Runde Tisch zur Kostendämpfung und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben vereinbart, dass Laboratorien ab dem 1. Juli 2026 keine «fees for service» mehr an Ärztinnen und Ärzte bezahlen. Damit sollen mögliche Fehlanreize beseitigt werden.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1"
+      ]
+     },
+     {
+      "text": "Der Runde Tisch empfahl, die Auftragstaxe zu überprüfen und zum Beispiel per 1. Juli 2026 um CHF 10.- zu senken. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Die Einsparung wurde auf rund CHF 85 Millionen pro Jahr geschätzt.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1"
+      ]
+     },
+     {
+      "text": "Das EDI hat die Empfehlung nach Anhörung der EAMGK-AL übernommen, aber «verursachergerechter» umgesetzt. Die Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einspart. Weitere rund CHF 42,5 Millionen sollen durch Kürzungen bei den 10 umsatzstärksten Analysepositionen eingespart werden.",
+      "citations": [
+       "2026-07-01/p4/s2.4/2",
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Zur Begründung schreibt der Kommentar: Vorsichtig geschätzt wurde bei etwa der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Mit Blick auf das Gebot der Wirtschaftlichkeit und Billigkeit sei eine Kürzung um CHF 5.- sachgerecht.",
+      "citations": [
+       "2026-07-01/p5/s2.4/2"
+      ]
+     },
+     {
+      "text": "Die gekürzten umsatzstärksten Positionen sind 1006.00, 1727.10 und 1749.00 (je 20 %) sowie 1245.00, 1314.00, 1374.00, 1446.10, 1718.10, 3333.00 und 3396.00 (je 10 %). Begründet wird dies mit der Mengenausweitung (Zunahme der Laboranalysen von 2019 bis 2023 um 22,0 % bei Privat- und 28,5 % bei Spitallaboratorien), mit Skaleneffekten und mit der Automatisierung.",
+      "citations": [
+       "2026-07-01/p5/s2.4/1",
+       "2026-07-01/p5/s2.4/2"
+      ]
+     },
+     {
+      "text": "Als direkte Folge der Kürzung der Auftragstaxe wird die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag gesenkt.",
+      "citations": [
+       "2026-07-01/p4/s2.4/3"
+      ]
+     },
+     {
+      "text": "Ausgleich beim Neugeborenen-Screening: Bisher konnte das Neugeborenen-Screening Labor pro Auftrag einmal 1368.00 zu 59.4 TP und 4700.00 zu 21.6 TP verrechnen, insgesamt CHF 81.- pro Analyse. Damit die Gesamtvergütung gleich bleibt, wird 1368.00 von 59.4 TP auf 64.4 TP erhöht, weil die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP sinkt.",
+      "citations": [
+       "2026-07-01/p6/s2.5/2",
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Laut Kommentar treffen die Argumente für die Kürzung der Auftragstaxe beim Neugeborenen-Screening nicht zu. Ein höherer Aufwand bei der Auftragstaxe scheint plausibel, lässt sich aber nicht beziffern. Gründe sind fehlende Vornamen und teils noch nicht endgültige Nachnamen der Neugeborenen, viele Papierrechnungen und sinkende Geburtenzahlen (rund 86'000 im Jahr 2019, rund 78'000 im Jahr 2024).",
+      "citations": [
+       "2026-07-01/p6/s2.5/3",
+       "2026-07-01/p6/s2.5/4",
+       "2026-07-01/p6/s2.5/5"
+      ]
+     }
+    ],
+    "missing_evidence": [
+     "Die Passagen zu 4700.00 nennen die Kürzung teils in CHF (CHF 5.-) und teils in TP (5 TP). Wie CHF und TP genau umgerechnet werden (Taxpunktwert), sagen sie nicht. Das sollte geprüft werden.",
+     "Das Änderungsdokument (S. 25) liegt nicht als Passage vor. Ob es Übergangsbestimmungen oder ein von der Ausgabe abweichendes Inkrafttreten für 4700.00 gibt, belegen die Passagen nicht.",
+     "In Abschnitt 2.4 folgt nach dem Satz zu 4707.10/4707.20 eine lange Liste von 62xx-Positionen und weiteren Positionen (6500.56, 6501.56, 6501.60). Welche Änderung diese Positionen betrifft und ob sie mit 4700.00 zusammenhängt, lässt sich aus den Passagen nicht erkennen.",
+     "Ob die Kürzung der Auftragstaxe außer beim Neugeborenen-Screening (1368.00) für weitere Labore oder Positionen ausgeglichen wird, sagen die Passagen nicht."
+    ]
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 0.479,
+     "cost_usd": 0.00207,
+     "calls": 16,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 6.808,
+     "cost_usd": 0.063136,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "statements": [
+    {
+     "where": "claims",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.82,
+       "passages": [
+        "2026-07-01/p6/s2.5/5",
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.29,
+       "passages": [
+        "2026-07-01/p4/s2.4/1",
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.005,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 4,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.87,
+       "passages": [
+        "2026-07-01/p4/s2.4/2",
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.4/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.96,
+       "passages": [
+        "2026-07-01/p5/s2.4/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p5/s2.4/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 6,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.94,
+       "passages": [
+        "2026-07-01/p5/s2.4/1",
+        "2026-07-01/p5/s2.4/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p5/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 7,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.88,
+       "passages": [
+        "2026-07-01/p4/s2.4/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.4/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 8,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.94,
+       "passages": [
+        "2026-07-01/p6/s2.5/2",
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 9,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.76,
+       "passages": [
+        "2026-07-01/p6/s2.5/3",
+        "2026-07-01/p6/s2.5/4",
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.74,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.94,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 1,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.27,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 2,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.94,
+       "passages": [
+        "2026-07-01/p4/s2.4/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p4/s2.4/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 3,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.47,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "withheld": [],
+   "response": {
+    "run_id": "ca-20261214T232220Z-a8be2e43",
+    "brief_run_id": null,
+    "created_at": "2026-12-14T23:22:20+00:00",
+    "provider": {
+     "route": "claude",
+     "model": "claude-opus-5-5",
+     "base": "https://api.anthropic.com"
+    },
+    "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+    "editions": [
+     "2026-07-01"
+    ],
+    "outcome": "answer",
+    "detail": null,
+    "searches": [
+     {
+      "record": {
+       "round": 1,
+       "outcome": "passages",
+       "method": "hybrid",
+       "editions": [
+        "2026-07-01"
+       ],
+       "window": 10,
+       "returned": [
+        {
+         "passage_id": "2026-07-01/p4/s2.4/2",
+         "rank": 1,
+         "score": 0.032266458495966696,
+         "edition": "2026-07-01",
+         "page": 4,
+         "section": "2.4",
+         "text_sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+        },
+        {
+         "passage_id": "2026-07-01/p5/s2.4/1",
+         "rank": 3,
+         "score": 0.031054405392392875,
+         "edition": "2026-07-01",
+         "page": 5,
+         "section": "2.4",
+         "text_sha256": "d0c0f2c141585e2d1495be97f96b77c8af59d8944ffef4966f1ff85befc9bb2b"
+        },
+        {
+         "passage_id": "2026-07-01/p4/s2.4/3",
+         "rank": 4,
+         "score": 0.03057889822595705,
+         "edition": "2026-07-01",
+         "page": 4,
+         "section": "2.4",
+         "text_sha256": "949eb415d1f8514f2f425380fc93029395215c376d3c2fbad24b121e9ab2d801"
+        },
+        {
+         "passage_id": "2026-07-01/p5/s2.4/2",
+         "rank": 5,
+         "score": 0.030117753623188408,
+         "edition": "2026-07-01",
+         "page": 5,
+         "section": "2.4",
+         "text_sha256": "e4f096c19c880759bfe9475f3c24fde088c6a00f053d7d3cc7171b747e474e5e"
+        },
+        {
+         "passage_id": "2026-07-01/p4/s2.4/5",
+         "rank": 10,
+         "score": 0.027809742999616416,
+         "edition": "2026-07-01",
+         "page": 4,
+         "section": "2.4",
+         "text_sha256": "cbc211d00d5b0a55b4e31954ded0ba35961a209c0d1fec4959629ffc9fa02a3c"
+        }
+       ],
+       "already_supplied": [
+        "2026-07-01/p6/s2.5/5",
+        "2026-07-01/p4/s2.4/1",
+        "2026-07-01/p6/s2.5/4",
+        "2026-07-01/p6/s2.5/3",
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "rounds_left": 1,
+       "passages_left": 0
+      },
+      "arguments": {
+       "query": "Auftragstaxe 4700.00 Reduktion 5 TP 16.6 Abschnitt 2.4 umsatzstärkste Analysepositionen",
+       "seeking": "Fortsetzung Abschnitt 2.4: Begründung, warum die Auftragstaxe um 5 TP statt CHF 10.- reduziert wird, und Gültigkeit/Inkrafttreten der Änderung von 4700.00",
+       "editions": [
+        "2026-07-01"
+       ]
+      }
+     }
+    ],
+    "calls": [
+     {
+      "call": 1,
+      "tool_choice": "auto",
+      "counted_input_tokens": 4989,
+      "usage": {
+       "input_tokens": 4989,
+       "output_tokens": 524,
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "cache_creation_1h_input_tokens": 0,
+       "thinking_tokens": 286,
+       "us_inference": false
+      },
+      "cost_usd": 0.030436,
+      "stop_reason": "tool_use",
+      "effort": "high"
+     },
+     {
+      "call": 2,
+      "tool_choice": "none",
+      "counted_input_tokens": 8346,
+      "usage": {
+       "input_tokens": 8346,
+       "output_tokens": 2636,
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "cache_creation_1h_input_tokens": 0,
+       "thinking_tokens": 338,
+       "us_inference": false
+      },
+      "cost_usd": 0.086104,
+      "stop_reason": "end_turn",
+      "effort": "high"
+     }
+    ],
+    "evidence": {
+     "mode": "brief",
+     "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+     "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25.\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.",
+     "seeded": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p6/s2.5/4",
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p6/s2.5/2",
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "follow_ups": [],
+     "agent_search_rounds": 2,
+     "searches": {
+      "budget": 2,
+      "service": 0,
+      "model": 1,
+      "left": 1
+     },
+     "search": {
+      "source": "passage_index",
+      "schema": "analyst_index",
+      "revision": 1
+     },
+     "uncovered": []
+    },
+    "cost_usd": 0.11654,
+    "elapsed_ms": 34438,
+    "books": {
+     "ledger": "analyst-claude-ledger.jsonl",
+     "limit_usd": 25.0
+    },
+    "answer_problems": null,
+    "attempts": [
+     {
+      "effort": "high",
+      "case": "ca-20261214T232220Z-a8be2e43",
+      "outcome": "answer",
+      "detail": null,
+      "cost_usd": 0.11654
+     }
+    ],
+    "notice": null,
+    "passages": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/3",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "brief",
+      "rank": 1
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "brief",
+      "rank": 2
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "brief",
+      "rank": 3
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/2",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "brief",
+      "rank": 4
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "brief",
+      "rank": 5
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     },
+     {
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     },
+     {
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/5",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     }
+    ]
+   }
+  }
+ }
+}

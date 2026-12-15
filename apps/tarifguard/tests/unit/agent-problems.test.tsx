@@ -1,36 +1,24 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { screen } from "@testing-library/react";
 
-import { fireEvent, render, screen } from "@testing-library/react";
-
-import { AgentPanel } from "@/components/analyst/AgentPanel";
 import { answerProblemsText } from "@/lib/analyst";
+
+import { answered, fixture } from "./_panel";
 
 /**
  * Issue #163: a refused answer names its failing checks by kind and count under the panel's
  * "no accepted answer" label; an accepted answer, or a run recorded before the kinds, shows none.
  */
-const DATES = JSON.parse(readFileSync(path.join(process.cwd(), "tests/fixtures/analyst-dates.json"), "utf8"));
-const none = () => undefined;
+const DATES = fixture("analyst-dates");
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function answer(run: unknown) {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async () => ({ ok: true, json: async () => run })),
-  );
-  render(<AgentPanel positions={["4700.00"]} from="2026-01-01" to="2026-07-01" recorded={1} onOpen={none} />);
-  fireEvent.click(screen.getByTestId("agent-start"));
-  return screen.findByTestId("agent-run");
-}
+const answer = (run: unknown) => answered(run, { recorded: 1 });
 
 const refused = {
   ...DATES.comparison,
   outcome: "invalid_answer",
-  status: null,
   detail: "schema_invalid",
   answer: null,
   answer_problems: { missing_key: 3, unexpected_key: 4, schema_copied: 1 },

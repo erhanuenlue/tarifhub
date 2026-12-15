@@ -19,7 +19,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import answer_gate
 import product_evidence as pe
+from test_answer_gate import judges
 from test_change_brief import brief, build_three
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
 from test_product_evidence import (
@@ -1000,11 +1002,24 @@ CONSOLE = Path(__file__).resolve().parents[2] / "apps/tarifguard/tests/fixtures/
 
 
 def _synthetic_run(run_id: str, position: Mapping, claims: list, passages: list) -> dict:
-    """An agent run as the API returns it, around hand-written claims (no model call): its
-    verification is what product_evidence.verify, the service's check, says about them."""
-    records = {pid: RECORDS[pid] for pid in passages}
+    """An agent run as the API returns it, around hand-written claims (no model call): the release
+    gate (answer_gate.gate) with two stand-in judges that support everything they read, so what is
+    not released here is what the code checks stop."""
+    records = {pid: {"context": "", **RECORDS[pid]} for pid in passages}
     answer = {"status": "answered", "claims": claims, "missing_evidence": []}
     question = f"Was hat sich zum 1. Juli 2026 bei der Position {position['bag_code']} geändert?"
+    gated = answer_gate.gate(
+        answer,
+        positions=[position],
+        records=records,
+        supplied=list(records),
+        excerpts=EXCERPTS,
+        anchors=[],
+        editions=[JUL],
+        earlier=None,
+        judges=judges(),
+    )
+    gated.verification["source_check"] |= {"latency_s": None, "cost_usd": None}  # nobody ran
     return {
         "run_id": run_id,
         "brief_run_id": None,
@@ -1013,9 +1028,8 @@ def _synthetic_run(run_id: str, position: Mapping, claims: list, passages: list)
         "question": question,
         "editions": [JUL],
         "outcome": "answer",
-        "status": "answered",
         "detail": None,
-        "answer": answer,
+        "answer": gated.answer,
         "passages": [
             {
                 "passage_id": pid,
@@ -1024,6 +1038,7 @@ def _synthetic_run(run_id: str, position: Mapping, claims: list, passages: list)
                 "section": r["section"],
                 "section_title": r["section_title"],
                 "text": r["text"],
+                "context": None,
                 "document_sha256": None,
                 "how": "initial",
                 "rank": n,
@@ -1043,7 +1058,7 @@ def _synthetic_run(run_id: str, position: Mapping, claims: list, passages: list)
             "uncovered": [],
             "searches": {"budget": 2, "service": 0, "model": 0, "left": 2},
         },
-        "verification": pe.verify(answer, [position], records, list(records), EXCERPTS),
+        "verification": gated.verification,
         "cost_usd": 0,
         "elapsed_ms": 0,
         "books": {"ledger": "none", "limit_usd": 0},
@@ -1055,8 +1070,9 @@ def console_fixture() -> dict:
         "_provenance": (
             "Synthetic, 2026-12-03: hand-written claims over the synthetic passages and brief "
             "items of tools/commentary_rag/test_product_evidence.py (no model call, no BAG "
-            "document). Each verification is product_evidence.verify's output; "
-            "test_answer_check.py re-derives this file and fails when it differs."
+            "document). Each answer and verification is the release gate's output (answer_gate.gate, "
+            "issue #182) with two stand-in judges that support every claim; test_answer_check.py "
+            "re-derives this file and fails when it differs."
         ),
         # January to July 2026: 4700.00 changes with the July edition
         "comparison": _synthetic_run(
@@ -1097,10 +1113,14 @@ def console_fixture() -> dict:
 
 def test_the_console_shows_what_the_service_check_says_about_dates():
     fixture = console_fixture()
-    held = {k: [(w["kind"], w["index"]) for w in v["verification"]["withheld"]] for k, v in fixture.items() if k != "_provenance"}
+    held = {
+        k: [(w["cause"], w["index"]) for w in v["verification"]["not_released"]]
+        for k, v in fixture.items()
+        if k != "_provenance"
+    }
     assert held == {
-        "comparison": [("validity_date", 0), ("validity_citation", 2)],
-        "open": [("validity_open", 1)],
+        "comparison": [("contradicts_brief", 0), ("citation_unrelated", 2)],
+        "open": [("number_not_in_citation", 0), ("uncheckable", 1)],
     }
     assert json.loads(CONSOLE.read_text(encoding="utf-8")) == fixture
 

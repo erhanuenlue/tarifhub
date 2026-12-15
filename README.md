@@ -77,8 +77,9 @@ PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the
 2. **Brief.** The change brief joins each change with the official passage that documents it. If no passage gives a reason, the reason stays open. No LLM is involved.
 3. **Search.** Retrieval ranks the commentary passages with BM25 and an e5 embedding, fused by reciprocal rank, strictly within the selected editions.
 4. **Answer.** The evidence agent may search at most twice and call the LLM at most three times. Every call is booked in a ledger with a spending limit before it is sent.
-5. **Check.** The draft is checked against the brief: whether each claim cites a passage, tax-point steps and single tax-point values, a position called unchanged ("unverändert") or struck ("gestrichen"), denied changes, mentions, relationships and reasons, and effective dates. A statement that fails a check is withheld with its reason, never rewritten; other content is shown unchecked.
-6. **Source check.** When a judge key is set, typed decision models read each remaining statement against the verbatim text of its passages, in parallel. A statement a passage contradicts is withheld with the passage and the probability; a statement the judges do not confirm is listed as not confirmed by the source, apart from the answer. Without a key this step is off and the console says "Nur Code-Prüfungen". It never touches a tariff value ([calibration](docs/evidence/2026-12-14-claim-verifier-calibration.md)).
+5. **Check.** Plain code reads each statement against the brief: whether it cites a passage, its tax-point steps, denied changes and effective dates. A statement that only repeats facts the official amendment confirms is confirmed by the code itself, with the amendment's page. A statement that fails a check is held back, never rewritten.
+6. **Source check.** With a judge key, typed decision models read each remaining statement against the verbatim text of its passages, in parallel. They never touch a tariff value ([calibration](docs/evidence/2026-12-14-claim-verifier-calibration.md)).
+7. **Release.** Only confirmed statements leave the API. "Bestätigt" means that every judge found the statement in its passages, or that the code matched every part of it against the officially confirmed brief, and that every number in it is accounted for. Any other statement appears as its number, a mark and a plain reason, without its wording; the wording stays in the run record on disk. Without `OPENAI_API_KEY` only code-confirmed facts are shown. The console shows the official change first, from the brief and not from the model ([evidence](docs/evidence/2026-12-15-verify-display.md)).
 
 ### How the Change Analyst was evaluated (Z4)
 
@@ -165,7 +166,7 @@ Configuration comes from environment variables only: `cp .env.example .env` and 
 |---|---|
 | `ANTHROPIC_API_KEY` | field proposals before the freeze, cited answers and the evidence agent |
 | `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD` | switch the console's agent from the local model to Claude, with a spending limit above 0 |
-| `OPENAI_API_KEY`, `TYPESAFE_API_KEY` | the source check of the agent's answer (on when a key is set), and judges of the evaluation |
+| `OPENAI_API_KEY`, `TYPESAFE_API_KEY` | the source check of the agent's answer (on when a key is set; without `OPENAI_API_KEY` only code-confirmed facts are shown), and judges of the evaluation |
 | `TARIFHUB_ANALYST_VERIFIER` | the source check: unset or `auto` (default judges with a key), `off`, or a list such as `luna,jev,astra` |
 | `GEMINI_API_KEY` | a judge of the evaluation only |
 

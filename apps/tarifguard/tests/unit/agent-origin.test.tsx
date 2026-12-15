@@ -1,30 +1,18 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { screen } from "@testing-library/react";
 
-import { fireEvent, render, screen } from "@testing-library/react";
-
-import { AgentPanel } from "@/components/analyst/AgentPanel";
+import { answered, fixture } from "./_panel";
 
 /**
  * Issue #136: where an agent answer came from. Only the mock's `replay` signal turns the chip into
  * a replay; an answer without it (every answer of the real API) is still one generated now.
  */
-const DATES = JSON.parse(readFileSync(path.join(process.cwd(), "tests/fixtures/analyst-dates.json"), "utf8"));
-const none = () => undefined;
+const DATES = fixture("analyst-dates");
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function answer(run: unknown) {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async () => ({ ok: true, json: async () => run })),
-  );
-  render(<AgentPanel positions={["4700.00"]} from="2026-01-01" to="2026-07-01" recorded={1} onOpen={none} />);
-  fireEvent.click(screen.getByTestId("agent-start"));
-  return screen.findByTestId("agent-run");
-}
+const answer = (run: unknown) => answered(run, { recorded: 1 });
 
 describe("the origin of an agent answer", () => {
   it("is 'neu erzeugt' for an answer that carries no mock signal", async () => {

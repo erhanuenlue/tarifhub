@@ -6,7 +6,7 @@
  * geändert hat"), in a sentence that names the position or points back to it ("dieser Position").
  * A negation followed by a question word ("nennen nicht, welche") is an open question, and a
  * denial about the tariff alone (Taxpunkte, no word about a text) is true for a position whose tax
- * points stayed. Calibrated in CI on the recorded answer of the mocked fixture
+ * points stayed. Calibrated in CI on the claims of a recorded answer
  * (tests/unit/live-denials.test.ts).
  */
 const NEGATIONS = new Set([

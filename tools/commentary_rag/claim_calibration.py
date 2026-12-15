@@ -27,6 +27,9 @@ The rule, fixed before the first paid call (14 December 2026):
 * Default judge set: every non-empty set of the judges, each with its threshold, under the strict
   policy: the fewest errors, then the most true statements confirmed, then fewer judges, then the
   lower p95 latency per answer.
+* ``report --gate`` (issue #182, offline) reads the recorded verdicts of the default set back through
+  the release gate of the API (``gate_replay``): what a user would be shown of the same statements,
+  with the code confirmation and the number guard. It needs no local run record and no readings.
 * The lenient policy (at least one judge supports and none contradicts) is reported beside the
   strict one; the choice between them stays Erhan's.
 """
@@ -472,15 +475,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     """``collect`` (paid, capped) or ``report`` (offline)."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=("collect", "report"))
-    parser.add_argument("--results", type=Path, required=True, help="results.json of PR #174")
-    parser.add_argument("--runs", type=Path, required=True, help="the local run records' root")
-    parser.add_argument("--raw", type=Path, required=True, help="local readings folder")
+    parser.add_argument("--gate", action="store_true", help="report: the release gate (#182)")
+    parser.add_argument("--results", type=Path, help="results.json of PR #174")
+    parser.add_argument("--runs", type=Path, help="the local run records' root")
+    parser.add_argument("--raw", type=Path, help="local readings folder")
     parser.add_argument("--judges", default="luna,jev,astra")
     parser.add_argument("--only", help="comma list of run IDs (collect)")
     parser.add_argument("--ledger", type=Path, help="local ledger (collect)")
     parser.add_argument("--cap", action="append", default=[], help="host=USD (collect)")
     parser.add_argument("--write", type=Path, help="the report file (report)")
     args = parser.parse_args(argv)
+    if args.command == "report" and args.gate:
+        import gate_replay  # noqa: PLC0415 - it reads this module's halves
+
+        return gate_replay.main(["report", *(["--write", str(args.write)] if args.write else [])])
+    if not (args.results and args.runs and args.raw):
+        parser.error("--results, --runs and --raw are needed (or report --gate)")
     runs = load(args.results, args.runs)
     names = [n.strip() for n in args.judges.split(",")]
     folder = args.raw / cv.wording_sha256()[:12]

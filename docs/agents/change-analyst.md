@@ -107,14 +107,33 @@ key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". Th
 the local model of route A (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the pinned
 model and the network.
 
+### What "bestätigt" means, and the release gate (both routes)
+
+A statement of the model is shown only when it is confirmed (`answer_gate.py`, #182): every judge of the source check
+below finds it in its cited passages, or the code confirms it (`brief_confirmation.py`, mark "bestätigt (Code,
+Änderungsdokument S. N)"): every sentence has one of a few fixed forms, and every position, step and date in it is that
+of the brief, whose step the official amendment confirms. A sentence of any other form is left to the judges. In both cases
+every number in it must stand in its cited passages or in the officially confirmed brief (`number_guard.py`). The rest is
+"Nicht übernommen": the API and the console give its number, a mark and a plain reason, never its wording. Entries the
+model lists as missing evidence are only counted. The raw answer, every verdict with its judge and probability, and the
+gate's decision per statement stay in the run record (`TARIFHUB_ANALYST_RUNS/<run_id>.json`).
+
+Without `OPENAI_API_KEY`, with the check switched off, or when every judge fails, only code-confirmed facts are shown, and
+the console says why and how many statements were not taken over. The keys live in the `.env` of the main checkout, which
+Git ignores; they are never committed. The first line of the answer view, "Amtliche Änderung", comes from the brief and
+needs neither a model nor a key.
+
+"Bestätigt" is not a proof: the judges can agree on a wrong statement, and a number that stands in the passages but is
+given to the wrong thing is caught by the judges only. The button beside each statement opens the original page.
+
 ### The source check (both routes, off without a key)
 
 After the code checks of `product_evidence.verify`, `claim_verifier.py` (#176) gives each statement the code checks
 left standing to typed decision models, in parallel: a claim with its cited passages taken together, a
 missing-evidence entry with each supplied passage. A statement a judge reads as contradicted is withheld like any other
-(kinds `source_contradicts` and `gap_stated_by_source`, with the passage and the probability); a statement the judges do
-not all confirm is listed as "Nicht durch die Quelle bestätigt" (`unconfirmed`) and not shown as established. A judge
-that fails or answers late confirms nothing. The judges, their thresholds and the default set are in
+(kinds `source_contradicts` and `gap_stated_by_source`, with the passage and the probability in the run record); a
+statement the judges do not all confirm is `unconfirmed`. Neither is released. A judge that fails or answers late confirms
+nothing. The judges, their thresholds and the default set are in
 `tools/commentary_rag/claim_verifier.json`, chosen by the calibration of
 [2026-12-14](../evidence/2026-12-14-claim-verifier-calibration.md).
 
@@ -130,11 +149,11 @@ that fails or answers late confirms nothing. The judges, their thresholds and th
 - Cost and time: measured on the development set, per answer about USD 0.02 to 0.05 for astra, under USD 0.001 for luna
   and jev; astra adds about 3 to 7 s, luna and jev under 2.5 s. The run's verification records the judges that ran,
   each statement's verdict, the latency and the calculated cost (`source_check`).
-- In the console: one mark per statement of the answer, outside the AI surface: "bestätigt" (the source check ran and
-  every judge confirms it), "zurückgehalten" (a code check or the source check holds it back: the evidence contradicts it, its citations
-  do not carry it, or the brief cannot check it), "nicht
-  bestätigt", or "nicht von der Quellenprüfung gelesen" (the check did not run). Below the marks, the console says in
-  plain words what each mark it used means. On the Claude route the console also lists each attempt (effort, how it
+- In the console: the released statements stand on the AI surface with their original numbers and who confirmed them,
+  "bestätigt (Prüfmodelle)" or "bestätigt (Code, Änderungsdokument S. N)". Below, "Nicht übernommen" lists the others with
+  a mark and a reason: "zurückgehalten" (a check holds it back: evidence contradicts it, or its citations do not carry
+  it), "nicht bestätigt" or "nicht geprüft" (no judge read it). The console says in plain words what each mark it used
+  means; it names no judge and shows no probability. On the Claude route the console also lists each attempt (effort, how it
   ended, cost); a run that ends without an answer shows the API's notice in place of the answer.
 
 ### Route C: the console's mock (stored fixtures, no model)
@@ -146,21 +165,22 @@ that fails or answers late confirms nothing. The judges, their thresholds and th
 Open <http://localhost:3000/change-analyst>. The script starts two mock APIs and the console: no Change Analyst API,
 no Ollama and no key. The Change Analyst API itself has no mock provider:
 `TARIFHUB_ANALYST_PROVIDER` accepts only `local` and `claude`. The mock calls no model: its answers are stored fixtures
-in `apps/tarifguard/tests/fixtures/`, two recorded from runs of the real API with the local model on 2 December 2026
-and three hand-written (each file's `_provenance` or `note`, and the `run_id` and `provider` of its runs, say which),
+in `apps/tarifguard/tests/fixtures/`, recorded from runs of the real API or hand-written, all in the form the release gate
+gives them (each file's `_provenance` or `note`, and the `run_id` and `provider` of its runs, say which),
 never a live model answer. While it runs, the console shows a banner that starts with "Mock-Modus:" and marks an agent
-answer it plays back with the chip "gespeicherte Antwort (Wiedergabe)"; such an answer is never shown as checked by the
-source check's judges. The hand-written Claude-route runs of `analyst-claude-cases.json` (attempts, notices, marks) are
-served only when a test picks one, and carry the chip "Mock-Antwort (Testdaten, nicht erzeugt)".
+answer it plays back with the chip "gespeicherte Antwort (Wiedergabe)"; its check
+results are the recorded ones. The hand-written Claude-route runs of `analyst-claude-cases.json` (attempts, notices, marks)
+and the gated runs of `analyst-gate.json`, which `gate_replay.py fixture` writes, are served only when a test picks one.
+A hand-written run carries the chip "Mock-Antwort (Testdaten, nicht erzeugt)".
 
 ### The live browser test and the notebook
 
 ```bash
 # The live browser test against a running console of step 4:
 (cd apps/tarifguard && ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts)
-# One paid question on route B (API started with TARIFHUB_ANALYST_PROVIDER=claude), with a screenshot:
-(cd apps/tarifguard && ANALYST_E2E_CLAUDE=1 ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/claude \
-  npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts)
+# The demo question on 4700.00 with screenshots, paid (judges, and Claude on route B): ANALYST_E2E_ROUTE=local or claude
+(cd apps/tarifguard && ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS=1 ANALYST_E2E_URL=http://127.0.0.1:3000 \
+  ANALYST_E2E_SHOTS=test-results/claude npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts)
 ```
 
 - The Z6 notebook runs in place: `cd notebooks/z6-change-analyst`, then

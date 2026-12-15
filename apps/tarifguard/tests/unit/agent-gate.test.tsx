@@ -1,0 +1,167 @@
+import { fireEvent, screen, within } from "@testing-library/react";
+
+import { CODE_CHECKS_TEXT, MARK_MEANING, officialLine, type PositionBrief } from "@/lib/analyst";
+
+import { answered, fixture, POSITIONS, texts } from "./_panel";
+
+/**
+ * Issue #182: the console shows the official change first, from the brief, then only the model's
+ * statements the service released. The answers are live run ca-20261214T232220Z-a8be2e43 read back
+ * through the service's release gate (tests/fixtures/analyst-gate.json, written and compared by
+ * tools/commentary_rag/gate_replay.py). Expected texts are written by hand.
+ */
+const GATE = fixture("analyst-gate");
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("the official line", () => {
+  it("comes first, outside the AI surface, and opens the amendment at page 25", async () => {
+    const { run, onOpen } = await answered(GATE.run_2);
+    const official = screen.getByTestId("agent-official");
+    expect(run.firstElementChild).toBe(official);
+    expect(official.closest(".ai-content")).toBeNull();
+    expect(official.textContent).toContain("Amtliche Änderung (aus dem Brief, nicht vom Modell)");
+    expect(screen.getByTestId("official-line-4700.00").textContent).toBe(
+      "Position 4700.00,Taxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026Änderungsdokument S. 25 öffnen",
+    );
+    expect(within(official).getByText("21.6 → 16.6").className).toContain("value-certified");
+    fireEvent.click(within(official).getByRole("button"));
+    expect(onOpen).toHaveBeenCalledWith(
+      expect.objectContaining({ claim: "official_amendment", page: 25, document_sha256: expect.stringMatching(/^ea19b151/) }),
+    );
+  });
+
+  const { item, anchors } = POSITIONS["4700.00"];
+  const covered = (part: string, status: string, detail = "x"): PositionBrief => ({
+    ...item,
+    coverage: item.coverage.map((c) => (c.part === part ? { ...c, status, detail } : c)),
+  });
+
+  it.each(["conflict", "open", "not_applicable", "to_check"])("calls no change official when the amendment is %s", (status) => {
+    const line = officialLine(covered("official_amendment", status, "Änderungsdokument: 21.6 → 17.6"), anchors);
+    expect(line).toMatchObject({ step: null, anchor: null, validFrom: null });
+    expect(line.state).toBe("amtlich nicht bestätigt (Änderungsdokument: 21.6 → 17.6)");
+  });
+
+  it("calls no change official when the official list disagrees or the amendment has no confirmed place", () => {
+    expect(officialLine(covered("list_pdf", "conflict", "Liste: 17"), anchors).step).toBeNull();
+    const line = officialLine(item, anchors.filter((a) => a.claim !== "official_amendment"));
+    expect(line.state).toBe("amtlich nicht bestätigt (keine Stelle im Änderungsdokument)");
+  });
+
+  it("leaves the date out when the brief has not verified one", () => {
+    expect(officialLine(covered("effective_date", "open"), anchors)).toMatchObject({ validFrom: null, step: { to_value: "16.6" } });
+  });
+
+  it("says that the tax points stay where only a published text changed", () => {
+    const text = POSITIONS["6107.35"];
+    expect(officialLine(text.item, text.anchors)).toMatchObject({
+      step: null,
+      state: "Taxpunkte unverändert; veröffentlichter Text geändert (Limitationen), Wortlaut vorher und nachher im Brief oben",
+      anchor: { page: 28 },
+    });
+  });
+});
+
+describe("the gated answer", () => {
+  it("shows the released statements with their own numbers and who confirmed each", async () => {
+    await answered(GATE.run_2);
+    expect(texts("agent-summary")).toEqual(["6 von 10 Aussagen des Modells belegt und übernommen"]);
+    const claims = screen.getAllByTestId("agent-claim");
+    expect(claims.map((c) => c.getAttribute("value"))).toEqual(["1", "3", "4", "6", "7", "9"]);
+    expect(claims.every((c) => c.closest(".ai-content"))).toBe(true);
+    expect(texts("agent-mark")).toEqual(["bestätigt (Code, Änderungsdokument S. 25)", ...Array(5).fill("bestätigt (Prüfmodelle)")]);
+    expect(claims[0].textContent).toContain("von 21.6 TP auf 16.6 TP");
+  });
+
+  it("opens the amendment from the statement the code confirmed, and says «vom Brief geprüft» only there", async () => {
+    const { run, onOpen } = await answered(GATE.run_2);
+    const claims = screen.getAllByTestId("agent-claim");
+    const amendment = within(claims[0]).getByTestId("agent-amendment");
+    expect(amendment.textContent).toBe("Änderungsdokument S. 25vom Brief geprüft");
+    fireEvent.click(amendment);
+    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ page: 25, kind: "amendment_pdf" }));
+    expect(run.textContent?.split("vom Brief geprüft")).toHaveLength(2);
+    fireEvent.click(within(claims[1]).getByTestId("agent-citation"));
+    expect(onOpen).toHaveBeenLastCalledWith(expect.objectContaining({ claim: "commentary", page: 4 }));
+  });
+
+  it("names every other statement with its mark and a plain reason, outside the AI surface", async () => {
+    await answered(GATE.run_2);
+    const block = screen.getByTestId("agent-not-released");
+    expect(block.closest(".ai-content")).toBeNull();
+    expect(block.textContent).toContain("Nicht übernommen (4)");
+    const split = "nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.";
+    expect(texts("agent-refused")).toEqual([
+      "Aussage 2: nicht bestätigt. Keine zitierte Passage trägt die Aussage.",
+      "Aussage 5: " + split,
+      "Aussage 8: " + split,
+      "Aussage 10: " + split,
+    ]);
+    expect(texts("agent-missing-evidence")).toEqual([
+      "4 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen. Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».",
+    ]);
+  });
+
+  it("names no judge, no probability and no status of the model", async () => {
+    const { run } = await answered(GATE.run_2);
+    expect(run.textContent).not.toMatch(/luna|astra|jev|0\.82|Status:|beantwortet/);
+  });
+
+  it("explains each mark used, and only those", async () => {
+    await answered(GATE.run_2);
+    expect(texts("agent-mark-meaning")).toEqual([
+      "bestätigt (Prüfmodelle): " + MARK_MEANING.judges,
+      "bestätigt (Code): " + MARK_MEANING.brief,
+      "nicht bestätigt: " + MARK_MEANING.unconfirmed,
+    ]);
+    for (const mark of ["withheld", "unconfirmed", "unchecked"] as const)
+      expect(MARK_MEANING[mark]).toContain("Sie ist nicht Teil der Antwort.");
+  });
+
+  it("shows without a source check only what the code confirmed, and says so", async () => {
+    await answered(GATE.run_2_source_check_off);
+    expect(screen.getAllByTestId("agent-claim").map((c) => c.getAttribute("value"))).toEqual(["1"]);
+    expect(screen.getByTestId("agent-claim").textContent).toContain("kein Prüfmodell hat sie gelesen");
+    expect(texts("agent-gate-notice")).toEqual([
+      "Die Quellenprüfung lief nicht (kein Schlüssel für die Prüfmodelle). Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt; 9 von 10 Aussagen sind nicht übernommen.",
+    ]);
+    expect(texts("agent-checks-ran")).toEqual(["Nur Code-Prüfungen."]);
+    expect(texts("agent-refused")).toHaveLength(9);
+  });
+
+  it("says in one sentence that nothing is released, without a green headline", async () => {
+    await answered(GATE.nothing_released);
+    const nothing = screen.getByTestId("agent-nothing");
+    expect(nothing.textContent).toBe("Keine Aussage des Modells ist belegt; es ist keine übernommen.");
+    expect(nothing.closest(".ai-content")).not.toBeNull();
+    expect(screen.queryByTestId("agent-headline")).toBeNull();
+    expect(texts("agent-refused")).toEqual([
+      "Aussage 1: nicht bestätigt. Eine Zahl der Aussage steht nicht in den zitierten Passagen: 52,5.",
+      "Aussage 2: zurückgehalten. Widerspricht den amtlichen Belegen.",
+      "Aussage 3: zurückgehalten. Die Aussage zitiert keine Passage.",
+    ]);
+    expect(screen.getByTestId("official-line-4700.00").textContent).toContain("21.6 → 16.6");
+  });
+
+  it("states the headline and what the code checks when something is released", async () => {
+    await answered(GATE.run_2);
+    expect(texts("agent-headline")).toEqual(["Keine übernommene Aussage widerspricht den amtlichen Belegen."]);
+    // each part has a test that shows the check stop a violation: tools/commentary_rag/test_answer_gate.py
+    expect(texts("agent-code-checks")).toEqual([CODE_CHECKS_TEXT]);
+  });
+
+  it("names the database the passage index really lives in", async () => {
+    const search = (database?: string) => ({
+      ...GATE.run_2,
+      evidence: { ...GATE.run_2.evidence, search: { source: "passage_index", schema: "analyst_index", revision: 1, database } },
+    });
+    await answered(search("sqlite"));
+    expect(texts("agent-search-source")[0]).toContain("Passagen-Index (SQLite-Datei), Revision 1;");
+    document.body.innerHTML = "";
+    await answered(search());
+    expect(texts("agent-search-source")[0]).toContain("Passagen-Index, Revision 1;");
+  });
+});

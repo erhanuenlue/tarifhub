@@ -175,6 +175,7 @@ def test_an_import_from_the_browser_persists_briefs_the_agent_then_searches_the_
     body = run.json()
     search = body["evidence"]["search"]
     assert (search["source"], search["revision"]) == ("passage_index", 1)
+    assert search["database"] == "sqlite"  # what the store really is: the console names it
     assert body["outcome"] == "answer"
     assert {p["how"] for p in body["passages"]} >= {"brief"}
 

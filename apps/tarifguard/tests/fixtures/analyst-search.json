@@ -14,7 +14,6 @@
    "2026-07-01"
   ],
   "outcome": "invalid_answer",
-  "status": null,
   "detail": "schema_invalid",
   "answer": null,
   "passages": [
@@ -25,6 +24,7 @@
     "section": "2.4",
     "section_title": "Titel",
     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "context": null,
     "document_sha256": null,
     "how": "initial",
     "rank": 1
@@ -48,8 +48,7 @@
      "passages_left": 9
     },
     "arguments": {
-     "query": "Neugeborenen-Screening Tarif",
-     "seeking": "Begründung der Tarifanpassung"
+     "query": "Neugeborenen-Screening Tarif"
     }
    }
   ],
@@ -101,8 +100,36 @@
   },
   "verification": {
    "status": "not_checked",
-   "withheld": [],
-   "checks": []
+   "released": 0,
+   "statements": 0,
+   "summary": "0 von 0 Aussagen des Modells belegt und übernommen",
+   "notice": null,
+   "not_released": [],
+   "missing_evidence": {
+    "count": 0,
+    "note": null
+   },
+   "source_check": {
+    "status": "off",
+    "reason": "Die Quellenprüfung lief nicht (keine Prüfmodelle eingerichtet)",
+    "judges": 0,
+    "latency_s": null,
+    "cost_usd": null,
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/3"
+    }
+   },
+   "checks": [
+    {
+     "position": "4700.00",
+     "official_change": "not_reported",
+     "commentary": "not_cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
   },
   "cost_usd": 0,
   "elapsed_ms": 0,

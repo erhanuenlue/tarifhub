@@ -1,5 +1,5 @@
 {
- "_provenance": "Built on 2026-12-03 by build_console_fixture.py from the offline replay of the July 2026 import through the current code with the local model's saved readings of 2 December 2026 (no model call; section 2.4 not re-read for 4700.00) and the recorded answer of run ca-20261202T215758Z-a8f4735f with its verification recomputed; editions and the running job are the capture of 2 December 2026.",
+ "_provenance": "Built on 2026-12-03 by build_console_fixture.py from the offline replay of the July 2026 import through the current code with the local model's saved readings of 2 December 2026 (no model call; section 2.4 not re-read for 4700.00) and the recorded answer of run ca-20261202T215758Z-a8f4735f with its verification recomputed; editions and the running job are the capture of 2 December 2026. On 2026-12-15 the recorded answer was read back through the release gate (answer_gate.gate, issue #182) without a judge: the wording of what it does not release is no longer here.",
  "editions_before": {
   "manifest_sha256": "3a3c98567a51dacaae6eef2abe976d789179f297fc3a612a82c6a51622e986b9",
   "editions": [
@@ -6387,35 +6387,9 @@
    "2026-07-01"
   ],
   "outcome": "answer",
-  "status": "insufficient_evidence",
   "detail": null,
   "answer": {
-   "status": "insufficient_evidence",
-   "claims": [
-    {
-     "text": "Es gibt keine Belege dafür, dass sich bei der Position 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp) etwas geändert hat. Die Passagen belegen keine Änderung dieser Position.",
-     "citations": []
-    },
-    {
-     "text": "Die Passagen erwähnen keine Änderung der Texte oder Tarifpunkte für die Position 6107.35. Insbesondere wird keine Änderung der Spalte 'Limitationen' für diese Position dokumentiert.",
-     "citations": []
-    },
-    {
-     "text": "Die Passagen belegen keine Verbindung zwischen der Position 6107.35 und den Änderungen des Runden Tisches zur Kostendämpfung oder der Aktualisierung des Handbuchs zur AL, die ab dem 1. Juli 2026 in Kraft treten.",
-     "citations": []
-    },
-    {
-     "text": "Die Passagen erwähnen eine Änderung der Referenzierung in Positionen zur konstitutionellen genetischen Analyse, aber nur im Zusammenhang mit Hochdurchsatz-Sequenzierung und nicht mit Position 6107.35.",
-     "citations": []
-    }
-   ],
-   "missing_evidence": [
-    "Eine Passage, die die Position 6107.35 explizit nennt und eine Änderung darin beschreibt.",
-    "Eine Passage, die den Text der Spalte 'Limitationen' für die Position 6107.35 vor und nach dem 1. Juli 2026 vergleicht.",
-    "Eine Passage, die den Zusammenhang zwischen der Position 6107.35 und den Empfehlungen des Runden Tisches zur Kostendämpfung oder der Aktualisierung des Handbuchs zur AL erklärt.",
-    "Eine Passage, die den Gültigkeitszeitraum der Änderungen für die Position 6107.35 bestätigt oder widerspricht.",
-    "Eine Passage, die offene Prüfpunkte für die Position 6107.35 dokumentiert."
-   ]
+   "claims": []
   },
   "passages": [
    {
@@ -6425,6 +6399,7 @@
     "section": "2.4",
     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
     "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+    "context": null,
     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 1
@@ -6436,6 +6411,7 @@
     "section": "2.6",
     "section_title": "Handbuch zur Analysenliste: Aktualisierung",
     "text": "2.6 Handbuch zur Analysenliste: Aktualisierung Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+    "context": null,
     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 2
@@ -6447,6 +6423,7 @@
     "section": "2.3",
     "section_title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
     "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "context": null,
     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 3
@@ -6458,6 +6435,7 @@
     "section": "4.1",
     "section_title": "Diverse Änderungen",
     "text": "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+    "context": null,
     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 4
@@ -6469,6 +6447,7 @@
     "section": "2.1",
     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
     "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "context": null,
     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 5
@@ -6591,28 +6570,60 @@
   },
   "verification": {
    "status": "contradicted",
-   "withheld": [
+   "released": 0,
+   "statements": 4,
+   "summary": "0 von 4 Aussagen des Modells belegt und übernommen",
+   "notice": "Die Quellenprüfung lief nicht (kein Schlüssel für die Prüfmodelle). Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt; 4 von 4 Aussagen sind nicht übernommen.",
+   "not_released": [
     {
      "where": "claims",
      "index": 0,
-     "text": "Es gibt keine Belege dafür, dass sich bei der Position 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp) etwas geändert hat. Die Passagen belegen keine Änderung dieser Position.",
-     "positions": [
-      "6107.35"
-     ],
-     "kind": "change",
-     "reason": "Der Brief belegt: 6107.35: Taxpunkte unverändert; Text der Spalte Limitationen geändert: «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» → «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»; Änderungsdokument S. 28."
+     "name": "Aussage 1",
+     "mark": "withheld",
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
     },
     {
      "where": "claims",
      "index": 1,
-     "text": "Die Passagen erwähnen keine Änderung der Texte oder Tarifpunkte für die Position 6107.35. Insbesondere wird keine Änderung der Spalte 'Limitationen' für diese Position dokumentiert.",
-     "positions": [
-      "6107.35"
-     ],
-     "kind": "change",
-     "reason": "Der Brief belegt: 6107.35: Taxpunkte unverändert; Text der Spalte Limitationen geändert: «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» → «…i 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»; Änderungsdokument S. 28."
+     "name": "Aussage 2",
+     "mark": "withheld",
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "name": "Aussage 3",
+     "mark": "withheld",
+     "cause": "uncited",
+     "reason": "Die Aussage zitiert keine Passage"
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "name": "Aussage 4",
+     "mark": "withheld",
+     "cause": "uncited",
+     "reason": "Die Aussage zitiert keine Passage"
     }
    ],
+   "missing_evidence": {
+    "count": 5,
+    "note": "5 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+   },
+   "source_check": {
+    "status": "off",
+    "reason": "Die Quellenprüfung lief nicht (kein Schlüssel für die Prüfmodelle)",
+    "judges": 0,
+    "latency_s": null,
+    "cost_usd": null,
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/3"
+    }
+   },
    "checks": [
     {
      "position": "6107.35",
