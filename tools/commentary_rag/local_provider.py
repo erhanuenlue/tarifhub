@@ -36,7 +36,14 @@ The translation, exactly:
   the message (form, shape, tokens, seconds); the usage counts the prompt once and both outputs.
 * **Decoding.** Temperature 0 and a fixed seed; ``max_tokens`` becomes ``num_predict``, capped at
   ``max_output``. The agent's ``thinking`` and ``effort`` settings have no Ollama counterpart and are
-  not sent.
+  not sent. Ollama's own ``think`` (a switch or a level of a thinking model) is a setting of the
+  transport and is sent only when it is given: without it the request has no such key and the
+  model's own default holds. Temperature, seed and ``max_output`` are settings too; their defaults
+  are the values above.
+* **Timing.** Every /api/chat request of a call (its count, each pass) leaves one entry in
+  ``local_timing`` beside the message: the durations and token counts as Ollama reports them
+  (nanoseconds) and the number of characters the model thought. ``eval_count`` holds thinking and
+  answer together; Ollama reports no separate count of thinking tokens.
 * **Response.** Ollama's message becomes one Anthropic message with the requested model's name:
   text, or one ``tool_use`` block per tool call (several are passed on, and the loop refuses
   them); ``stop_reason`` is ``tool_use``, ``max_tokens`` (Ollama's ``length``) or ``end_turn``;
@@ -61,6 +68,15 @@ MAX_OUTPUT = (
     2_048  # an answer of D1 took 551 tokens; prompt and output must fit num_ctx
 )
 SEED = 0
+AGENT_DEFAULT_MODEL = DEFAULT_MODEL  # the agent's model; the import's section reader keeps DEFAULT_MODEL
+TIMING_KEYS = (  # of an /api/chat response, as Ollama reports them (durations in nanoseconds)
+    "total_duration",
+    "load_duration",
+    "prompt_eval_count",
+    "prompt_eval_duration",
+    "eval_count",
+    "eval_duration",
+)
 
 
 def _error(status: int, kind: str, message: str) -> httpx.Response:
@@ -139,14 +155,18 @@ def off_from_start(prefix: str, schema: dict) -> bool:
     return first is not None and first.group(1) not in (schema.get("properties") or {})
 
 
-def to_ollama(
+def to_ollama(  # noqa: PLR0913 - keyword-only settings of one request
     body: dict,
     *,
     num_ctx: int = NUM_CTX,
     max_output: int = MAX_OUTPUT,
     schema_hint: bool | str = "schema",
+    think: bool | str | None = None,
+    temperature: float = 0,
+    seed: int = SEED,
 ) -> dict:
-    """The Ollama /api/chat request for one Anthropic Messages request."""
+    """The Ollama /api/chat request for one Anthropic Messages request. ``think`` is added only
+    when it is given, after every key of before."""
     choice = (body.get("tool_choice") or {}).get("type")
     offered = bool(body.get("tools")) and choice != "none"
     schema = ((body.get("output_config") or {}).get("format") or {}).get("schema")
@@ -204,8 +224,8 @@ def to_ollama(
         "messages": messages,
         "stream": False,
         "options": {
-            "temperature": 0,
-            "seed": SEED,
+            "temperature": temperature,
+            "seed": seed,
             "num_ctx": num_ctx,
             "num_predict": min(int(body.get("max_tokens") or max_output), max_output),
         },
@@ -224,6 +244,8 @@ def to_ollama(
         ]
     elif schema is not None:
         request["format"] = schema
+    if think is not None:
+        request["think"] = think
     return request
 
 
@@ -292,6 +314,19 @@ def _noted(data: dict, form: str, seconds: float, *, constrained: bool, stopped:
     }
 
 
+def _timed(data: dict, request: str, *, constrained: bool = False, stopped: bool = False) -> dict:
+    """One /api/chat request of a call as ``local_timing`` lists it: what Ollama reports of its
+    time and tokens (None where it reports nothing) and how many characters the model thought."""
+    thinking = (data.get("message") or {}).get("thinking") or ""
+    return {
+        "request": request,  # count (num_predict 0) or generate
+        "format": constrained,
+        "stopped_early": stopped,
+        **{key: data.get(key) for key in TIMING_KEYS},
+        "thinking_chars": len(thinking),
+    }
+
+
 class OllamaTransport(httpx.BaseTransport):
     """The transport of an Anthropic client whose model runs in Ollama at ``ollama_url``."""
 
@@ -305,12 +340,18 @@ class OllamaTransport(httpx.BaseTransport):
         upstream: httpx.BaseTransport | None = None,
         schema_hint: bool | str = "schema",
         ask_again: bool = True,
+        think: bool | str | None = None,
+        temperature: float = 0,
+        seed: int = SEED,
     ) -> None:
         self._client = httpx.Client(
             base_url=ollama_url.rstrip("/"), timeout=timeout_s, transport=upstream
         )
         self._num_ctx, self._max_output, self._hint = num_ctx, max_output, schema_hint
         self._ask_again = ask_again
+        # what every request of this transport carries beside the defaults of before
+        self._sampling = {"think": think, "temperature": temperature, "seed": seed}
+        self._counted: dict | None = None  # the timing of the last count, listed with its call
 
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         """Answer /v1/messages/count_tokens and /v1/messages from Ollama's /api/chat."""
@@ -329,11 +370,12 @@ class OllamaTransport(httpx.BaseTransport):
         return self._client.post("/api/chat", json=payload)
 
     def _count(self, body: dict) -> httpx.Response:
-        payload = to_ollama({**body, "max_tokens": 1}, num_ctx=self._num_ctx)
+        payload = to_ollama({**body, "max_tokens": 1}, num_ctx=self._num_ctx, **self._sampling)
         payload["options"]["num_predict"] = 0
         answer = self._chat(payload)
         if answer.status_code != 200:
             return _error(answer.status_code, "api_error", answer.text[:300])
+        self._counted = _timed(answer.json(), "count")
         counted = int(answer.json().get("prompt_eval_count") or 0)
         if counted + 1 >= self._num_ctx:
             return _error(
@@ -371,6 +413,7 @@ class OllamaTransport(httpx.BaseTransport):
         """The first pass, streamed: stopped as soon as its first key lies outside a closed
         schema (the loop would refuse that answer whatever follows), else read to its end."""
         started, content, calls, last, stopped = time.monotonic(), "", [], {}, False
+        thinking = ""  # a thinking model's chunks before its answer: kept for their length only
         with self._client.stream("POST", "/api/chat", json={**payload, "stream": True}) as answer:
             if answer.status_code != 200:
                 answer.read()
@@ -384,6 +427,7 @@ class OllamaTransport(httpx.BaseTransport):
                 chunks += 1
                 message = last.get("message") or {}
                 content += message.get("content") or ""
+                thinking += message.get("thinking") or ""
                 calls += message.get("tool_calls") or []
                 if last.get("done"):
                     break
@@ -393,6 +437,8 @@ class OllamaTransport(httpx.BaseTransport):
         seconds = round(time.monotonic() - started, 1)
         data = {k: v for k, v in last.items() if k not in ("message", "done")}
         data["message"] = {"role": "assistant", "content": content}
+        if thinking:
+            data["message"]["thinking"] = thinking
         if calls:
             data["message"]["tool_calls"] = calls
         if stopped:  # no final chunk: its output is the chunks read, one token each
@@ -406,16 +452,22 @@ class OllamaTransport(httpx.BaseTransport):
             num_ctx=self._num_ctx,
             max_output=self._max_output,
             schema_hint=self._hint,
+            **self._sampling,
         )
         schema = ((body.get("output_config") or {}).get("format") or {}).get("schema")
+        timing, self._counted = ([self._counted] if self._counted else []), None
         if "tools" not in payload or schema is None or not self._ask_again:
             data, failed, _ = self._pass(payload)
             if failed is not None:
                 return failed
-            return httpx.Response(200, json=from_ollama(body["model"], data))
+            timing.append(_timed(data, "generate", constrained="format" in payload))
+            return httpx.Response(
+                200, json={**from_ollama(body["model"], data), "local_timing": timing}
+            )
         data, failed, seconds, stopped = self._streamed(payload, schema)
         if failed is not None:
             return failed
+        timing.append(_timed(data, "generate", stopped=stopped))
         message = data.get("message") or {}
         passes = []
         if not message.get("tool_calls"):
@@ -425,6 +477,7 @@ class OllamaTransport(httpx.BaseTransport):
                 again, failed, seconds = self._pass({**payload, "format": schema})
                 if failed is not None:
                     return failed
+                timing.append(_timed(again, "generate", constrained=True))
                 form = shape((again.get("message") or {}).get("content") or "", schema)
                 passes.append(_noted(again, form, seconds, constrained=True, stopped=False))
                 data = {
@@ -437,6 +490,7 @@ class OllamaTransport(httpx.BaseTransport):
         answer = from_ollama(body["model"], data)
         if passes:
             answer["local_passes"] = passes
+        answer["local_timing"] = timing
         return httpx.Response(200, json=answer)
 
     def close(self) -> None:

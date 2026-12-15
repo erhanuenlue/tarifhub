@@ -57,6 +57,16 @@ class Reader:
         }
 
 
+REAL_READER = analyst_api._reader  # the fixture below puts the stand-in in its place
+
+
+class NamedReader(Reader):
+    """The stand-in's answers under the model name the API's own reader carries."""
+
+    def __init__(self) -> None:
+        self.model_id = REAL_READER().model_id
+
+
 @pytest.fixture()
 def api(env, tmp_path, monkeypatch):  # noqa: F811 - the fixture imported above
     monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(env["manifest"]))
@@ -87,6 +97,27 @@ def test_editions_say_which_are_imported(api):
         (JUL, True),
     ]
     assert all(e["positions"] > 0 for e in listed)
+
+
+def test_the_reader_and_the_comparison_key_do_not_follow_the_agent_s_model(api, monkeypatch):
+    for name in ("TARIFHUB_ANALYST_AGENT_MODEL", "TARIFHUB_ANALYST_LOCAL_MODEL",
+                 "TARIFHUB_ANALYST_NUM_CTX"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(analyst_api, "_reader", NamedReader)
+    pinned = "ollama/qwen3:4b-instruct-2507-q4_K_M"
+    assert (REAL_READER().model_id, REAL_READER().num_ctx) == (pinned, 16384)
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    first = wait_for_job(api)
+    assert first["status"] == "done", first
+    key = first["report"]["comparison_key"]
+
+    monkeypatch.setenv("TARIFHUB_ANALYST_AGENT_MODEL", "gemma4:12b-it-q4_K_M")
+    assert (REAL_READER().model_id, REAL_READER().num_ctx) == (pinned, 16384)
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    second = wait_for_job(api)
+    assert second["status"] == "done", second
+    assert second["report"]["comparison_key"] == key
+    assert [c["comparison_key"] for c in api.get("/api/v1/comparisons").json()] == [key]
 
 
 def test_only_a_listed_later_edition_can_be_imported(api):

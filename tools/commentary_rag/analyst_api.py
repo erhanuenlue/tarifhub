@@ -1452,10 +1452,15 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
             503, "Provider unbekannt", "TARIFHUB_ANALYST_PROVIDER is local or claude"
         )
     url = os.environ.get("TARIFHUB_ANALYST_OLLAMA", "http://127.0.0.1:11434")
-    model = os.environ.get("TARIFHUB_ANALYST_LOCAL_MODEL", local_provider.DEFAULT_MODEL)
+    # the agent's model: its own setting, then the local model's setting of before, then the default
+    model = os.environ.get(
+        "TARIFHUB_ANALYST_AGENT_MODEL",
+        os.environ.get("TARIFHUB_ANALYST_LOCAL_MODEL", local_provider.AGENT_DEFAULT_MODEL),
+    )
     num_ctx = int(
         os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))
     )
+    sampling = _local_sampling(num_ctx)
     # how the answer's form is stated while a tool is offered: "schema" (default), "example" (an
     # example object instead of the schema; measured on 2026-12-02, see the evidence page) or "0"
     raw = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "schema")
@@ -1479,15 +1484,72 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
     books = evidence_agent.ProductBooks(
         ledger=folder / "analyst-local-ledger.jsonl", limit_usd=0.0, pricing=free
     )
-    client = local_provider.client(url, num_ctx=num_ctx, schema_hint=hint, wrap=wrap)
+    client = local_provider.client(
+        url, num_ctx=num_ctx, schema_hint=hint, wrap=wrap, **sampling
+    )
     provider = {
         "route": "local",
         "model": model,
         "base": url,
         "num_ctx": num_ctx,
         "schema_hint": hint,
+        **sampling,  # think (None: not sent), max_output, temperature and seed, as sent
     }
     return provider, client, config, books
+
+
+# TARIFHUB_ANALYST_THINK: a switch, or a level of the tag (Ollama's /api/show lists its levels)
+_THINK = {"true": True, "false": False} | {level: level for level in ("low", "medium", "high", "max")}
+
+
+def _local_sampling(num_ctx: int) -> dict:
+    """What the local route sends beside the model and the context size, read from the
+    environment of this process for every run: Ollama's ``think`` (unset: the key is not sent),
+    the longest output, temperature and seed (unset: the adapter's pinned values). A value that
+    cannot be read refuses the run before any call."""
+
+    def refuse(name: str, allowed: str) -> _Refusal:
+        return _Refusal(503, "Provider falsch konfiguriert", f"{name} is {allowed}")
+
+    def number(name: str, default: int, kinds: tuple, allowed: str, least: int):
+        raw = os.environ.get(name)
+        if raw is None:
+            return default
+        for kind in kinds:  # a whole number stays one, so "0" is sent as the default is
+            try:
+                value = kind(raw)
+            except ValueError:
+                continue
+            if value == value and least <= value < float("inf"):  # no NaN, no infinity
+                return value
+            break
+        raise refuse(name, allowed)
+
+    raw = os.environ.get("TARIFHUB_ANALYST_THINK")
+    if raw is not None and raw not in _THINK:
+        raise refuse("TARIFHUB_ANALYST_THINK", "true, false, low, medium, high or max")
+    max_output = number(
+        "TARIFHUB_ANALYST_MAX_OUTPUT",
+        local_provider.MAX_OUTPUT,
+        (int,),
+        "a whole number of tokens from 1, below TARIFHUB_ANALYST_NUM_CTX",
+        1,
+    )
+    if max_output >= num_ctx:
+        raise refuse(
+            "TARIFHUB_ANALYST_MAX_OUTPUT",
+            "a whole number of tokens from 1, below TARIFHUB_ANALYST_NUM_CTX",
+        )
+    return {
+        "think": None if raw is None else _THINK[raw],
+        "max_output": max_output,
+        "temperature": number(
+            "TARIFHUB_ANALYST_TEMPERATURE", 0, (int, float), "a number from 0", 0
+        ),
+        "seed": number(
+            "TARIFHUB_ANALYST_SEED", local_provider.SEED, (int,), "a whole number from 0", 0
+        ),
+    }
 
 
 def _loaded(approved: holdout.Approved, permitted: tuple[str, ...]):
@@ -1959,7 +2021,9 @@ def _embedder():
 
 
 def _reader() -> section_reader.OllamaReader:
-    """The local model that reads the commentary sections (the agent's Ollama server)."""
+    """The local model that reads the commentary sections (the agent's Ollama server). Its model
+    is the local model's setting or ``local_provider.DEFAULT_MODEL``, never the agent's own
+    setting or default: a stored comparison's key holds this model's name (ADR-035)."""
     return section_reader.OllamaReader(
         os.environ.get("TARIFHUB_ANALYST_OLLAMA", "http://127.0.0.1:11434"),
         os.environ.get("TARIFHUB_ANALYST_LOCAL_MODEL", local_provider.DEFAULT_MODEL),

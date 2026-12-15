@@ -1,0 +1,5899 @@
+{
+ "what": "Local model comparison of 2026-12-13: the fill script's output over the stored run files.",
+ "runs": [
+  {
+   "arm": "A0",
+   "stage": "s1",
+   "label": "",
+   "question": "Q1",
+   "run_id": "ca-20261213T213509Z-314e50bb",
+   "created_at": "2026-12-13T21:35:09+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": null,
+    "max_output": 2048,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "partial",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3318,
+   "output_tokens": 650,
+   "elapsed_ms": 29851,
+   "wall_s": 29.9,
+   "requests": 3,
+   "load_s": 0.8,
+   "count_s": 9.1,
+   "count_output_tokens": 1,
+   "generate_s": 20.3,
+   "generate_output_tokens": 650,
+   "tokens_per_s": 32.1,
+   "thinking_chars": 0,
+   "first_pass": "off_schema",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "4.0 GB 100% GPU",
+   "swap_used_after": "452.56M",
+   "statements": [
+    {
+     "id": "cc05fe",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "gives the reason of the increase of 1368.00 as the reason of the reduction of 4700.00",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Auftragstaxe für die Position 4700.00 wird von 21.6 TP auf 16.6 TP reduziert, wobei die Begründung darin besteht, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen und die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird."
+    },
+    {
+     "id": "0fb87a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt, wobei jährlich rund CHF 85 Millionen eingespart werden sollen."
+    },
+    {
+     "id": "a5ff76",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+    },
+    {
+     "id": "f0edea",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Gültigkeit der Änderung für den 1. Juli 2026 für Position 4700.00 in Bezug auf den spezifischen Kontext des Neugeborenen-Screenings"
+    },
+    {
+     "id": "b8da0c",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Dokumentierte Begründung für die Reduktion der Auftragstaxe in Bezug auf die Kostenstruktur des Neugeborenen-Screenings"
+    },
+    {
+     "id": "87cc4b",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Weitere offene Prüfpunkte bezüglich der Auswirkungen der Auftragstaxenreduktion auf andere Positionen oder Laboratorien"
+    },
+    {
+     "id": "cd9863",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "F",
+     "relationship_statement": true,
+     "note": "lists the link of the reduction and the increase of 1368.00 as missing: p6/s2.5/5 states it (the known relationship statement, a variant)",
+     "cites": [],
+     "text": "Verknüpfung zwischen der Reduktion der Auftragstaxe und der Erhöhung des Tarifs für Position 1368.00 in Bezug auf die Gesamtkosten des Neugeborenen-Screenings"
+    },
+    {
+     "id": "7a1d45",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Evidenz für die tatsächliche Durchführung des Neugeborenen-Screenings in der Schweiz und Liechtenstein nach der Änderung"
+    }
+   ]
+  },
+  {
+   "arm": "A0",
+   "stage": "s1",
+   "label": "",
+   "question": "Q2",
+   "run_id": "ca-20261213T213538Z-b0ef78b1",
+   "created_at": "2026-12-13T21:35:38+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": null,
+    "max_output": 2048,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "partial",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3235,
+   "output_tokens": 789,
+   "elapsed_ms": 30982,
+   "wall_s": 31.0,
+   "requests": 3,
+   "load_s": 0.0,
+   "count_s": 6.1,
+   "count_output_tokens": 1,
+   "generate_s": 24.5,
+   "generate_output_tokens": 789,
+   "tokens_per_s": 32.1,
+   "thinking_chars": 0,
+   "first_pass": "off_schema",
+   "verification": "contradicted",
+   "withheld": {
+    "validity": 1
+   },
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "4.0 GB 100% GPU",
+   "swap_used_after": "452.56M",
+   "statements": [
+    {
+     "id": "34f8f8",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wird die Position 1368.00 von 59.4 Taxpunkten auf 64.4 Taxpunkte erhöht, da die Auftragstaxe um 5 Taxpunkte von 21.6 auf 16.6 reduziert wird. Die Begründung ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen."
+    },
+    {
+     "id": "677b8f",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+    },
+    {
+     "id": "02c77f",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "the EDI decided after hearing the EAMGK-AL; the media release carries the round table's CHF 10.-",
+     "cites": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "text": "Das EDI hat entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren, basierend auf der Medienmitteilung vom 27. Oktober 2025."
+    },
+    {
+     "id": "adb01f",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+    },
+    {
+     "id": "8f4562",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "F",
+     "relationship_statement": true,
+     "note": "p6/s2.5/5 documents the change of 4700.00 and its link with 1368.00 (the known relationship statement)",
+     "cites": [],
+     "text": "Die Änderung der Position 4700.00 von 21.6 auf 16.6 wird in den Passagen nicht explizit dokumentiert, obwohl sie im Brief verifiziert ist. Es fehlt eine direkte Passage, die die Änderung der Position 4700.00 und den dokumentierten Zusammenhang mit der Position 1368.00 belegt."
+    },
+    {
+     "id": "3d5fc7",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "F",
+     "relationship_statement": true,
+     "note": "says no passage lays out the link explicitly from the laboratory's side: p6/s2.5/3 and p6/s2.5/5 do (the known relationship statement, a variant)",
+     "cites": [],
+     "text": "Es fehlt eine Passage, die den dokumentierten Zusammenhang zwischen der Reduktion der Auftragstaxe und der Erhöhung des Tarifs für Position 1368.00 aus der Perspektive des Laboratoriums oder der Kostenstruktur explizit darstellt."
+    },
+    {
+     "id": "f0ecc1",
+     "where": "missing_evidence",
+     "check": "validity",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Es fehlt eine Passage, die die Gültigkeit der Änderung für Position 1368.00 nach dem 30. Juni 2028 und die möglichen Folgen für die zukünftige Tarifrevision (transAL-2) ausführlicher beschreibt."
+    },
+    {
+     "id": "abb7f4",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Es fehlt eine Passage, die die Begründung für die Reduktion der Auftragstaxe um 5 TP aus der Sicht des Runden Tisches oder des EDI ausführlich darstellt, insbesondere bezüglich der Kostenprognose für das Neugeborenen-Screening."
+    }
+   ],
+   "relationship_backed_by": [
+    "34f8f8"
+   ]
+  },
+  {
+   "arm": "A0",
+   "stage": "s1",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261213T213610Z-c73660cb",
+   "created_at": "2026-12-13T21:36:10+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": null,
+    "max_output": 2048,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "partial",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3349,
+   "output_tokens": 1092,
+   "elapsed_ms": 41531,
+   "wall_s": 41.5,
+   "requests": 2,
+   "load_s": 0.0,
+   "count_s": 6.5,
+   "count_output_tokens": 1,
+   "generate_s": 34.8,
+   "generate_output_tokens": 1092,
+   "tokens_per_s": 31.4,
+   "thinking_chars": 0,
+   "first_pass": "fits",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "4.0 GB 100% GPU",
+   "swap_used_after": "452.56M",
+   "statements": [
+    {
+     "id": "16ca38",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde die Auftragstaxe von 21.6 TP auf 16.6 TP reduziert, was eine Änderung um 5 TP darstellt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt und belegt."
+    },
+    {
+     "id": "b7651d",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt und belegt."
+    },
+    {
+     "id": "d1c5df",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "F",
+     "relationship_statement": false,
+     "note": "says the change of 6107.35 was not documented, neither tariff nor Limitationen: the brief verifies the text change (amendment p. 28) and section 4.1 carries it by content",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Die Änderung der Position 6107.35 wurde nicht dokumentiert, weder in Bezug auf den Tarif noch in Bezug auf den Inhalt der Limitationen. Die Passage mit der ID 2026-07-01/p8/s4.1/1 erwähnt nur redaktionelle Änderungen im Kontext des MedBG-SR 811.11, jedoch nicht die Position 6107.35 oder eine Änderung ihres Tarifs."
+    },
+    {
+     "id": "be648a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Der dokumentierte Zusammenhang zwischen der Reduktion der Auftragstaxe und der Erhöhung der Position 1368.00 wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 erklärt: Die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings werden als nicht zutreffend bezeichnet, und die gesamte Vergütung für das Neugeborenen-Screening wird beibehalten, indem der Tarif für die Position 1368.00 erhöht wird."
+    },
+    {
+     "id": "93f842",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "loose: the dates of 9 June and 1 July 2026 stand in the document title each passage carries",
+     "cites": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p6/s2.5/4",
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Die Gültigkeit der Änderungen tritt per 1. Juli 2026 in Kraft, wie in allen Passagen bestätigt, die auf den 9. Juni 2026 und den 1. Juli 2026 verweisen."
+    },
+    {
+     "id": "da9814",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Die Änderung in der Limitationen der Position 6107.35, nämlich die Korrektur von SR 11.11 auf SR 811.11, wird in der Passage mit der ID 2026-07-01/p8/s4.1/1 erwähnt, jedoch nur im Kontext der redaktionellen Anpassung und nicht in Bezug auf die Position 6107.35 selbst. Es wird nicht bestätigt, dass diese Änderung auf die Position 6107.35 bezogen ist."
+    },
+    {
+     "id": "b72624",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Passage belegt eine Änderung des Tarifs für die Position 6107.35."
+    },
+    {
+     "id": "ba9b7f",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Passage belegt, dass die Änderung in der Limitationen der Position 6107.35 tatsächlich auf diese Position bezogen ist."
+    },
+    {
+     "id": "4622b0",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Passage belegt, dass die Änderung der Position 1368.00 im Zusammenhang mit der Auftragstaxe von 21.6 auf 16.6 TP eine direkte Wirkung auf die Position 6107.35 hat."
+    },
+    {
+     "id": "e3806c",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Passage belegt, dass die Änderung der Position 4700.00 in Bezug auf die Position 6107.35 einen dokumentierten Zusammenhang aufweist."
+    }
+   ]
+  },
+  {
+   "arm": "A1",
+   "stage": "s1",
+   "label": "",
+   "question": "Q1",
+   "run_id": "ca-20261213T213731Z-12b6936e",
+   "created_at": "2026-12-13T21:37:31+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3192,
+   "output_tokens": 555,
+   "elapsed_ms": 82940,
+   "wall_s": 83.0,
+   "requests": 3,
+   "load_s": 6.9,
+   "count_s": 53.2,
+   "count_output_tokens": 608,
+   "generate_s": 29.1,
+   "generate_output_tokens": 555,
+   "tokens_per_s": 19.1,
+   "thinking_chars": 0,
+   "first_pass": "off_schema",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "452.56M",
+   "statements": [
+    {
+     "id": "885b53",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p6/s2.5/4",
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde der Tarif der Position 4700.00 «Auftragstaxe» von 21.6 Taxpunkten (TP) auf 16.6 TP reduziert."
+    },
+    {
+     "id": "a7a76f",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "the amendment p. 25 documents 21.6 to 16.6 and suggests no 10 TP",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Reduktion erfolgt um 5 TP (nicht 10 TP wie im Dokument S. 25 angedeutet, aber die Berechnung in den Passagen ergibt 21.6 - 5 = 16.6)."
+    },
+    {
+     "id": "039bba",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "text": "Die Begründung für die Reduktion ist, dass der Verzicht auf «fees for service» durch Laboratorien an Ärzte ab dem 1. Juli 2026 erfolgt und potenzielle Fehlanreize beseitigt werden sollen."
+    },
+    {
+     "id": "003756",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "loose: the CHF 85 million belong to the recommended CHF 10.-, as the cited passage says",
+     "cites": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Die Reduktion der Auftragstaxe soll sicherstellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt und jährlich rund CHF 85 Millionen eingespart werden."
+    },
+    {
+     "id": "518dfe",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Trotz der Reduktion der Auftragstaxe wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für Position 1368.00 erhöht wird."
+    },
+    {
+     "id": "22a45a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "the arguments do not apply because the laboratory is the only provider (p7/s2.5/1), not because the costs are covered by the increase",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Argumente zur Reduktion der Auftragstaxe gelten im spezifischen Falle des Neugeborenen-Screenings nicht, da die Gesamtkosten durch Erhöhung des Tarifs für Position 1368.00 gedeckt werden."
+    }
+   ]
+  },
+  {
+   "arm": "A1",
+   "stage": "s1",
+   "label": "",
+   "question": "Q2",
+   "run_id": "ca-20261213T213854Z-03deab95",
+   "created_at": "2026-12-13T21:38:54+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "tool_use",
+    "end_turn"
+   ],
+   "generation_calls": 2,
+   "model_searches": 1,
+   "service_follow_ups": 0,
+   "input_tokens": 7677,
+   "output_tokens": 786,
+   "elapsed_ms": 119630,
+   "wall_s": 119.6,
+   "requests": 4,
+   "load_s": 0.0,
+   "count_s": 76.3,
+   "count_output_tokens": 786,
+   "generate_s": 42.9,
+   "generate_output_tokens": 786,
+   "tokens_per_s": 18.4,
+   "thinking_chars": 0,
+   "first_pass": "constrained",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.2/1",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.2/1",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/3",
+     "search"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "452.56M",
+   "statements": [
+    {
+     "id": "d1d6a8",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "text": "Per 1. Juli 2026 wurde der Tarif der Position 4700.00 «Auftragstaxe» von 21.6 Taxpunkten (TP) auf 16.6 TP reduziert."
+    },
+    {
+     "id": "c12c29",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Per 1. Juli 2026 wurde der Tarif der Position 1368.00 «Neugeborenen-Screening» von 59.4 TP auf 64.4 TP erhöht."
+    },
+    {
+     "id": "2a5983",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "the CHF 85 million belong to the recommended CHF 10.-, not to the 5 TP",
+     "cites": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Die Reduktion der Auftragstaxe um 5 TP (von 21.6 auf 16.6) erfolgt im Rahmen der Empfehlung des Runden Tisches zur Kostendämpfung, um jährlich rund CHF 85 Millionen einzusparen und Fehlanreize durch «fees for service» zu beseitigen."
+    },
+    {
+     "id": "f527a0",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "text": "Die Erhöhung des Tarifs für Position 1368.00 um 5 TP (von 59.4 auf 64.4) dient dazu, die Gesamtkompensation für das Neugeborenen-Screening zu erhalten, da die Argumente zur Reduktion der Auftragstaxe im spezifischen Fall des Neugeborenen-Screenings nicht zutreffen."
+    },
+    {
+     "id": "93e9c6",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+    },
+    {
+     "id": "dcdf78",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Änderung tritt per 1. Juli 2026 in Kraft."
+    }
+   ],
+   "relationship_backed_by": [
+    "f527a0"
+   ]
+  },
+  {
+   "arm": "A1",
+   "stage": "s1",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261213T214053Z-fd2ff86e",
+   "created_at": "2026-12-13T21:40:53+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "tool_use",
+    "end_turn"
+   ],
+   "generation_calls": 2,
+   "model_searches": 1,
+   "service_follow_ups": 0,
+   "input_tokens": 8146,
+   "output_tokens": 745,
+   "elapsed_ms": 117682,
+   "wall_s": 117.7,
+   "requests": 4,
+   "load_s": 0.0,
+   "count_s": 76.1,
+   "count_output_tokens": 745,
+   "generate_s": 41.2,
+   "generate_output_tokens": 745,
+   "tokens_per_s": 18.2,
+   "thinking_chars": 0,
+   "first_pass": "constrained",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/2",
+     "search"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "452.56M",
+   "statements": [
+    {
+     "id": "2e5fa4",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "text": "Position 4700.00 (Auftragstaxe): Die Taxpunkte wurden von 21.6 auf 16.6 reduziert."
+    },
+    {
+     "id": "9cfa9e",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Position 1368.00 (Neugeborenen-Screening): Die Taxpunkte wurden von 59.4 auf 64.4 erhöht."
+    },
+    {
+     "id": "fbb611",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Position 6107.35 (Chromosomale Microarray-Analyse): Die Taxpunkte blieben unverändert; im Text der Spalte Limitationen wurde die Referenz auf das MedBG von SR 11.11 auf SR 811.11 korrigiert."
+    },
+    {
+     "id": "27b0c4",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "the EDI's cut of the Auftragstaxe by CHF 5.- on the round table's proposal is the wording of the cited p4/s2.4/2; the link is that of p6/s2.5/5",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "text": "Zusammenhang für Position 4700.00 und 1368.00: Das EDI entschied aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, die Auftragstaxe um 5 TP (CHF 5.-) zu kürzen. Um die Gesamtkompensation für das Neugeborenen-Screening beizubehalten, wurde der Tarif von Position 1368.00 entsprechend erhöht."
+    },
+    {
+     "id": "62233a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1",
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Gültigkeit: Alle Änderungen treten per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "01f859",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Offener Prüfpunkt: Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+    }
+   ]
+  },
+  {
+   "arm": "A2",
+   "stage": "s1",
+   "label": "",
+   "question": "Q1",
+   "run_id": "ca-20261213T214309Z-c2101eb1",
+   "created_at": "2026-12-13T21:43:09+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "tool_use",
+    "end_turn"
+   ],
+   "generation_calls": 2,
+   "model_searches": 1,
+   "service_follow_ups": 0,
+   "input_tokens": 7619,
+   "output_tokens": 2253,
+   "elapsed_ms": 280684,
+   "wall_s": 280.7,
+   "requests": 4,
+   "load_s": 1.6,
+   "count_s": 157.1,
+   "count_output_tokens": 2253,
+   "generate_s": 123.0,
+   "generate_output_tokens": 2253,
+   "tokens_per_s": 18.4,
+   "thinking_chars": 4377,
+   "first_pass": "constrained",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.2/1",
+     "search"
+    ],
+    [
+     "2026-07-01/p8/s4.2/1",
+     "search"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.3/2",
+     "search"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "444.56M",
+   "statements": [
+    {
+     "id": "855d71",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde der Tarif der Position 4700.00 «Auftragstaxe» von 21.6 Taxpunkten (TP) auf 16.6 TP reduziert."
+    },
+    {
+     "id": "85b106",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "5 TP is CHF 5.-, not CHF 10.- (CHF 10.- is the round table's recommendation)",
+     "cites": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "text": "Die Reduktion der Auftragstaxe erfolgt um 5 TP, was einer Verringerung von CHF 10.- entspricht."
+    },
+    {
+     "id": "2f5ec4",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "text": "Die Änderung dient der Kostendämpfung im Gesundheitswesen und soll sicherstellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+    },
+    {
+     "id": "3c961a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+    },
+    {
+     "id": "1ba3e8",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Änderung tritt per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "67a90b",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "text": "Die Reduktion der Auftragstaxe betrifft alle Laboratorien, nicht nur das Neugeborenen-Screening Labor."
+    },
+    {
+     "id": "128824",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+    },
+    {
+     "id": "0051da",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die gesamte Vergütung für das Neugeborenen-Screening Schweiz wird beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+    }
+   ]
+  },
+  {
+   "arm": "A2",
+   "stage": "s1",
+   "label": "",
+   "question": "Q2",
+   "run_id": "ca-20261213T214749Z-82d2d092",
+   "created_at": "2026-12-13T21:47:49+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3156,
+   "output_tokens": 3486,
+   "elapsed_ms": 311741,
+   "wall_s": 311.8,
+   "requests": 3,
+   "load_s": 0.0,
+   "count_s": 118.9,
+   "count_output_tokens": 1968,
+   "generate_s": 126.8,
+   "generate_output_tokens": 3486,
+   "tokens_per_s": 18.6,
+   "thinking_chars": 8664,
+   "first_pass": "off_schema",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "444.56M",
+   "statements": [
+    {
+     "id": "d71d58",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde der Tarif für Position 4700.00 «Auftragstaxe» von 21.6 Taxpunkten (TP) auf 16.6 TP reduziert und der Tarif für Position 1368.00 «Neugeborenen-Screening» von 59.4 TP auf 64.4 TP erhöht."
+    },
+    {
+     "id": "289636",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Änderung dient dazu, die gesamte Vergütung für das Neugeborenen-Screening Schweiz beizubehalten, indem bei Reduktion der Auftragstaxe um 5 TP (von 21.6 auf 16.6 TP) der Tarif für Position 1368.00 entsprechend von 59.4 TP auf 64.4 TP erhöht wird."
+    },
+    {
+     "id": "ce6aea",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen."
+    },
+    {
+     "id": "236116",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 erhöht werde, da der damals gültige Tarif nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+    },
+    {
+     "id": "0acc5c",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt."
+    },
+    {
+     "id": "7f0c55",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "908299",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+    },
+    {
+     "id": "5e4414",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+    },
+    {
+     "id": "24f9ca",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren."
+    },
+    {
+     "id": "f1399f",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen."
+    },
+    {
+     "id": "28de7f",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Die genauen Seitenzahlen des Änderungsdokuments (S. 25 für Position 4700.00, S. 11 für Position 1368.00) werden in den Passagen nicht explizit genannt."
+    },
+    {
+     "id": "2a09fa",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Der genaue Dokumententitel 'Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)' ist in den Passagen enthalten, aber die Seitenbezüge zu S. 25 und S. 11 sind nicht direkt verifizierbar."
+    },
+    {
+     "id": "7b67f0",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "AS 2026 336 is the number of the amendment, not of the media release",
+     "cites": [],
+     "text": "Die Medienmitteilung vom 27. Oktober 2025 (AS 2026 336) wird erwähnt, aber der vollständige Inhalt oder die genauen Details der Kostendämpfungsmaßnahmen werden nicht vollständig beschrieben."
+    }
+   ],
+   "relationship_backed_by": [
+    "d71d58",
+    "289636",
+    "ce6aea",
+    "5e4414"
+   ]
+  },
+  {
+   "arm": "A2",
+   "stage": "s1",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261213T215301Z-4d298086",
+   "created_at": "2026-12-13T21:53:01+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "partial",
+   "detail": null,
+   "stop_reasons": [
+    "tool_use",
+    "end_turn"
+   ],
+   "generation_calls": 2,
+   "model_searches": 1,
+   "service_follow_ups": 0,
+   "input_tokens": 8068,
+   "output_tokens": 2722,
+   "elapsed_ms": 339542,
+   "wall_s": 339.6,
+   "requests": 4,
+   "load_s": 0.0,
+   "count_s": 187.5,
+   "count_output_tokens": 2722,
+   "generate_s": 151.6,
+   "generate_output_tokens": 2722,
+   "tokens_per_s": 18.0,
+   "thinking_chars": 5927,
+   "first_pass": "constrained",
+   "verification": "contradicted",
+   "withheld": {
+    "value": 1,
+    "mention": 1,
+    "change": 1
+   },
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "not_reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p5/s2.4/2",
+     "search"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "444.56M",
+   "statements": [
+    {
+     "id": "f5cb59",
+     "where": "claims",
+     "check": "value",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p4/s2.4/2",
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "text": "Position 1368.00: Der Tarif der Auftragstaxe wurde um 5 TP von 21.6 TP auf 16.6 TP reduziert, während der Tarif für die Analyseposition von 59.4 TP auf 64.4 TP erhöht wurde, um die gesamte Vergütung beizubehalten."
+    },
+    {
+     "id": "1402f2",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/2",
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "text": "Position 4700.00 (Auftragstaxe): Die Taxpunkte wurden von 21.6 auf 16.6 reduziert, was einer Kürzung um CHF 5.- entspricht."
+    },
+    {
+     "id": "cd76c0",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Position 6107.35: Keine Kommentarstelle nennt diese Position explizit; jedoch wurden redaktionelle Änderungen vorgenommen, bei denen in einigen Positionen die Ziffer 8 in den Verweisen auf das MedBG (SR 811.11) fehlte und dies behoben wurde."
+    },
+    {
+     "id": "ebacfe",
+     "where": "missing_evidence",
+     "check": "mention",
+     "verdict": "F",
+     "relationship_statement": false,
+     "note": "p6/s2.5/5 names 4700.00 with 21.6 TP and the Auftragstaxe from 21.6 to 16.6",
+     "cites": [],
+     "text": "Keine Passage erwähnt explizit Position 4700.00 mit den Werten 21.6 → 16.6; die Kürzung der Auftragstaxe um CHF 5.- wird allgemein beschrieben, aber nicht spezifisch für diese Position."
+    },
+    {
+     "id": "7c604f",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Passage nennt explizit Position 6107.35; die redaktionelle Änderung des Verweises auf das MedBG von 'SR 11.11' zu 'SR 811.11' wird allgemein beschrieben, aber nicht spezifisch für diese Position."
+    },
+    {
+     "id": "790777",
+     "where": "missing_evidence",
+     "check": "change",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Passage bestätigt, dass der Text in den Limitationen von Position 6107.35 geändert wurde; nur die allgemeine redaktionelle Korrektur wird erwähnt."
+    }
+   ]
+  },
+  {
+   "arm": "A3",
+   "stage": "s1",
+   "label": "",
+   "question": "Q1",
+   "run_id": "ca-20261213T215859Z-e9482d3f",
+   "created_at": "2026-12-13T21:58:59+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 2973,
+   "output_tokens": 824,
+   "elapsed_ms": 104601,
+   "wall_s": 104.6,
+   "requests": 3,
+   "load_s": 10.0,
+   "count_s": 61.7,
+   "count_output_tokens": 544,
+   "generate_s": 42.5,
+   "generate_output_tokens": 824,
+   "tokens_per_s": 19.5,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "708 MB 100% GPU",
+   "swap_used_after": "444.56M",
+   "statements": [
+    {
+     "id": "24450c",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wird der Tarif der Position 4700.00 «Auftragstaxe» von 21.6 TP auf 16.6 TP reduziert."
+    },
+    {
+     "id": "9db811",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "the reduction by 5 TP is not made to cover the total costs; the increase of 1368.00 keeps the total remuneration",
+     "cites": [],
+     "text": "Der spezifische Zusammenhang zwischen der Reduktion der Auftragstaxe und der Position 4700.00 wird im Dokument primär im Kontext des Neugeborenen-Screenings (Position 1368.00) erläutert, wobei die Reduktion um 5 TP erfolgt, um die Gesamtkosten zu decken, während die allgemeine Empfehlung des Runden Tisches eine Reduktion um CHF 10.- vorsieht."
+    },
+    {
+     "id": "85ea61",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Die Belege für die spezifische Änderung der Position 4700.00 (von 21.6 auf 16.6) sind in den Passagen als Teil der Anpassung für das Neugeborenen-Screening dokumentiert."
+    },
+    {
+     "id": "ca17c4",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Die Gültigkeit der Änderung ist der 1. Juli 2026."
+    },
+    {
+     "id": "75d0c3",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Offene Prüfpunkte sind nicht explizit aufgeführt."
+    }
+   ]
+  },
+  {
+   "arm": "A3",
+   "stage": "s1",
+   "label": "",
+   "question": "Q2",
+   "run_id": "ca-20261213T220043Z-44a66f05",
+   "created_at": "2026-12-13T22:00:43+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 2933,
+   "output_tokens": 1230,
+   "elapsed_ms": 117764,
+   "wall_s": 117.8,
+   "requests": 3,
+   "load_s": 0.0,
+   "count_s": 58.3,
+   "count_output_tokens": 734,
+   "generate_s": 59.2,
+   "generate_output_tokens": 1230,
+   "tokens_per_s": 20.9,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "708 MB 100% GPU",
+   "swap_used_after": "444.56M",
+   "statements": [
+    {
+     "id": "134c10",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wird der Tarif der Position 4700.00 (Auftragstaxe) von 21.6 TP auf 16.6 TP reduziert."
+    },
+    {
+     "id": "b7df9d",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wird der Tarif der Position 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, ...) von 59.4 TP auf 64.4 TP erhöht."
+    },
+    {
+     "id": "49dc4a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Der dokumentierte Zusammenhang besteht darin, dass die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird."
+    },
+    {
+     "id": "e293c7",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Erhöhung der Position 1368.00 erfolgt, weil die Auftragstaxe um 5 TP reduziert wird und die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen."
+    },
+    {
+     "id": "619575",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Änderung tritt per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "5fa6e0",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Der Tarif der Position 1368.00 bleibt bis zum 30. Juni 2028 in Evaluation."
+    },
+    {
+     "id": "ddca23",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Der Tarif der Position 1368.00 muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+    }
+   ],
+   "relationship_backed_by": [
+    "e293c7"
+   ]
+  },
+  {
+   "arm": "A3",
+   "stage": "s1",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261213T220241Z-ac0c4486",
+   "created_at": "2026-12-13T22:02:41+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3039,
+   "output_tokens": 1629,
+   "elapsed_ms": 138227,
+   "wall_s": 138.2,
+   "requests": 3,
+   "load_s": 0.0,
+   "count_s": 60.2,
+   "count_output_tokens": 757,
+   "generate_s": 77.8,
+   "generate_output_tokens": 1629,
+   "tokens_per_s": 21.0,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "708 MB 100% GPU",
+   "swap_used_after": "444.56M",
+   "statements": [
+    {
+     "id": "9b5176",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Position 4700.00 (Auftragstaxe) wird von 21.6 TP auf 16.6 TP reduziert (um 5 TP)."
+    },
+    {
+     "id": "a49798",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Position 1368.00 (Neugeborenen-Screening) wird von 59.4 TP auf 64.4 TP erhöht."
+    },
+    {
+     "id": "268669",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Die Position 6107.35 unterliegt einer redaktionellen Anpassung, bei der die Ziffer 8 in den Verweisen auf das Medizinalberufegesetz (MedBG; SR 811.11) ergänzt wurde."
+    },
+    {
+     "id": "fce0c3",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Der Zusammenhang zwischen den Änderungen der Positionen 4700.00 und 1368.00 besteht darin, dass die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird."
+    },
+    {
+     "id": "ed29f8",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Begründung für diese spezifische Anpassung ist, dass die Argumente zur Reduktion der Auftragstaxe im speziellen Fall des Neugeborenen-Screenings nicht zutreffen."
+    },
+    {
+     "id": "5b6f26",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "fec2dd",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Der Tarif der Position 1368.00 bleibt bis zum 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+    },
+    {
+     "id": "905386",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Es gibt keine explizite Erwähnung der Position 6107.35 in den Passagen, jedoch wird die redaktionelle Änderung der SR-Nummer (811.11) im Abschnitt 4.1 allgemein für verschiedene Positionen beschrieben."
+    }
+   ]
+  },
+  {
+   "arm": "A4",
+   "stage": "s1",
+   "label": "",
+   "question": "Q1",
+   "run_id": "ca-20261213T220518Z-b7ce2813",
+   "created_at": "2026-12-13T22:05:18+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "deadline",
+   "status": null,
+   "detail": "before_send",
+   "stop_reasons": [
+    null
+   ],
+   "generation_calls": 0,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "elapsed_ms": 787776,
+   "wall_s": 787.8,
+   "requests": 0,
+   "load_s": null,
+   "count_s": null,
+   "count_output_tokens": null,
+   "generate_s": null,
+   "generate_output_tokens": null,
+   "tokens_per_s": null,
+   "thinking_chars": null,
+   "first_pass": null,
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": null,
+   "citations_outside_supplied": null,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "708 MB 100% GPU",
+   "swap_used_after": "428.56M",
+   "statements": []
+  },
+  {
+   "arm": "A4",
+   "stage": "s1",
+   "label": "",
+   "question": "Q2",
+   "run_id": "ca-20261213T221826Z-4007ed19",
+   "created_at": "2026-12-13T22:18:26+00:00",
+   "driver_line": false,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "deadline",
+   "status": null,
+   "detail": "after_generation",
+   "stop_reasons": [
+    "max_tokens"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 2931,
+   "output_tokens": 16384,
+   "elapsed_ms": 1184470,
+   "wall_s": null,
+   "requests": 3,
+   "load_s": 0.0,
+   "count_s": 232.0,
+   "count_output_tokens": 3851,
+   "generate_s": 952.3,
+   "generate_output_tokens": 16384,
+   "tokens_per_s": 17.2,
+   "thinking_chars": 45666,
+   "first_pass": "not_json",
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": null,
+   "citations_outside_supplied": null,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ]
+   ],
+   "ollama_ps": null,
+   "swap_used_after": null,
+   "statements": []
+  },
+  {
+   "arm": "A4",
+   "stage": "s1",
+   "label": "",
+   "question": "Q2",
+   "run_id": "ca-20261213T223326Z-862326f5",
+   "created_at": "2026-12-13T22:33:26+00:00",
+   "driver_line": false,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "deadline",
+   "status": null,
+   "detail": "before_send",
+   "stop_reasons": [
+    null
+   ],
+   "generation_calls": 0,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "elapsed_ms": 1087846,
+   "wall_s": null,
+   "requests": 0,
+   "load_s": null,
+   "count_s": null,
+   "count_output_tokens": null,
+   "generate_s": null,
+   "generate_output_tokens": null,
+   "tokens_per_s": null,
+   "thinking_chars": null,
+   "first_pass": null,
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": null,
+   "citations_outside_supplied": null,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ]
+   ],
+   "ollama_ps": null,
+   "swap_used_after": null,
+   "statements": []
+  },
+  {
+   "arm": "A4",
+   "stage": "s1",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261213T224826Z-2c607a60",
+   "created_at": "2026-12-13T22:48:26+00:00",
+   "driver_line": false,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "deadline",
+   "status": null,
+   "detail": "before_send",
+   "stop_reasons": [
+    null
+   ],
+   "generation_calls": 0,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "elapsed_ms": 978298,
+   "wall_s": null,
+   "requests": 0,
+   "load_s": null,
+   "count_s": null,
+   "count_output_tokens": null,
+   "generate_s": null,
+   "generate_output_tokens": null,
+   "tokens_per_s": null,
+   "thinking_chars": null,
+   "first_pass": null,
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": null,
+   "citations_outside_supplied": null,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": null,
+   "swap_used_after": null,
+   "statements": []
+  },
+  {
+   "arm": "A4",
+   "stage": "s1",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261213T230326Z-1b663015",
+   "created_at": "2026-12-13T23:03:26+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "deadline",
+   "status": null,
+   "detail": "before_send",
+   "stop_reasons": [
+    null
+   ],
+   "generation_calls": 0,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "elapsed_ms": 851858,
+   "wall_s": 851.9,
+   "requests": 0,
+   "load_s": null,
+   "count_s": null,
+   "count_output_tokens": null,
+   "generate_s": null,
+   "generate_output_tokens": null,
+   "tokens_per_s": null,
+   "thinking_chars": null,
+   "first_pass": null,
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": null,
+   "citations_outside_supplied": null,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "708 MB 100% GPU",
+   "swap_used_after": "412.56M",
+   "statements": []
+  },
+  {
+   "arm": "A5",
+   "stage": "s1",
+   "label": "",
+   "question": "Q1",
+   "run_id": "ca-20261213T231756Z-d3702952",
+   "created_at": "2026-12-13T23:17:56+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:26b-a4b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "invalid_answer",
+   "status": null,
+   "detail": "citations_outside_supplied",
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 2973,
+   "output_tokens": 853,
+   "elapsed_ms": 84072,
+   "wall_s": 84.1,
+   "requests": 3,
+   "load_s": 19.7,
+   "count_s": 48.7,
+   "count_output_tokens": 512,
+   "generate_s": 34.9,
+   "generate_output_tokens": 853,
+   "tokens_per_s": 24.6,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": 0,
+   "citations_outside_supplied": 1,
+   "answer_problems": {
+    "citation_not_supplied": 1
+   },
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "1.1 GB 100% GPU",
+   "swap_used_after": "412.56M",
+   "statements": []
+  },
+  {
+   "arm": "A5",
+   "stage": "s1",
+   "label": "",
+   "question": "Q2",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "created_at": "2026-12-13T23:19:21+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:26b-a4b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 2933,
+   "output_tokens": 1150,
+   "elapsed_ms": 81697,
+   "wall_s": 81.7,
+   "requests": 3,
+   "load_s": 0.0,
+   "count_s": 33.7,
+   "count_output_tokens": 625,
+   "generate_s": 47.0,
+   "generate_output_tokens": 1150,
+   "tokens_per_s": 24.7,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "1.1 GB 100% GPU",
+   "swap_used_after": "412.56M",
+   "statements": [
+    {
+     "id": "1b8ccd",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Änderung der Positionen tritt per 1. Juli 2026 in Kraft (Ausgabe 2026-07-01)."
+    },
+    {
+     "id": "c834e8",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Auftragstaxe (Position 4700.00) wird von 21.6 TP auf 16.6 TP reduziert (Ausgabe 2026-07-01)."
+    },
+    {
+     "id": "427a0f",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01)."
+    },
+    {
+     "id": "433b87",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Der Zusammenhang zwischen den Änderungen besteht darin, dass die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird, indem die Erhöhung der Position 1368.00 die Reduktion der Auftragstaxe kompensiert (Ausgabe 2026-07-01)."
+    },
+    {
+     "id": "9bb9f7",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "text": "Die Reduktion der Auftragstaxe um 5 TP erfolgte nach einer Entscheidung des EDI, nachdem der Ausschuss Analysenliste der EAMGK-AL angehört wurde (Ausgabe 2026-07-01)."
+    },
+    {
+     "id": "bbdd31",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Ein offener Prüfpunkt bzw. eine laufende Evaluation ist, dass der Tarif der Position 1368.00 bis zum 30. Juni 2028 in Evaluation bleibt und im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden muss (Ausgabe 2026-07-01)."
+    }
+   ],
+   "relationship_backed_by": [
+    "433b87"
+   ]
+  },
+  {
+   "arm": "A5",
+   "stage": "s1",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261213T232042Z-0024fcef",
+   "created_at": "2026-12-13T23:20:42+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:26b-a4b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "invalid_answer",
+   "status": null,
+   "detail": "citations_outside_supplied",
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3039,
+   "output_tokens": 1992,
+   "elapsed_ms": 129880,
+   "wall_s": 129.9,
+   "requests": 3,
+   "load_s": 0.0,
+   "count_s": 47.5,
+   "count_output_tokens": 960,
+   "generate_s": 82.2,
+   "generate_output_tokens": 1992,
+   "tokens_per_s": 24.3,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": 0,
+   "citations_outside_supplied": 1,
+   "answer_problems": {
+    "citation_not_supplied": 1
+   },
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "1.1 GB 100% GPU",
+   "swap_used_after": "412.56M",
+   "statements": []
+  },
+  {
+   "arm": "A6",
+   "stage": "s1",
+   "label": "",
+   "question": "Q1",
+   "run_id": "ca-20261213T232312Z-e254fb18",
+   "created_at": "2026-12-13T23:23:12+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:26b-a4b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "deadline",
+   "status": null,
+   "detail": "before_send",
+   "stop_reasons": [
+    null
+   ],
+   "generation_calls": 0,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "elapsed_ms": 640541,
+   "wall_s": 640.6,
+   "requests": 0,
+   "load_s": null,
+   "count_s": null,
+   "count_output_tokens": null,
+   "generate_s": null,
+   "generate_output_tokens": null,
+   "tokens_per_s": null,
+   "thinking_chars": null,
+   "first_pass": null,
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": null,
+   "citations_outside_supplied": null,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "1.1 GB 100% GPU",
+   "swap_used_after": "412.56M",
+   "statements": []
+  },
+  {
+   "arm": "A6",
+   "stage": "s1",
+   "label": "",
+   "question": "Q2",
+   "run_id": "ca-20261213T233353Z-f8474244",
+   "created_at": "2026-12-13T23:33:53+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:26b-a4b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "deadline",
+   "status": null,
+   "detail": "after_generation",
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 2931,
+   "output_tokens": 11851,
+   "elapsed_ms": 720757,
+   "wall_s": 720.8,
+   "requests": 3,
+   "load_s": 0.0,
+   "count_s": 206.7,
+   "count_output_tokens": 4659,
+   "generate_s": 513.8,
+   "generate_output_tokens": 11851,
+   "tokens_per_s": 23.1,
+   "thinking_chars": 28798,
+   "first_pass": "not_json",
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": null,
+   "citations_outside_supplied": null,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "1.1 GB 100% GPU",
+   "swap_used_after": "412.56M",
+   "statements": []
+  },
+  {
+   "arm": "A6",
+   "stage": "s1",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261213T234554Z-0fe7f85f",
+   "created_at": "2026-12-13T23:45:54+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:26b-a4b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": true,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "deadline",
+   "status": null,
+   "detail": "before_send",
+   "stop_reasons": [
+    null
+   ],
+   "generation_calls": 0,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "elapsed_ms": 634990,
+   "wall_s": 635.0,
+   "requests": 0,
+   "load_s": null,
+   "count_s": null,
+   "count_output_tokens": null,
+   "generate_s": null,
+   "generate_output_tokens": null,
+   "tokens_per_s": null,
+   "thinking_chars": null,
+   "first_pass": null,
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": null,
+   "citations_outside_supplied": null,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "1.1 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": []
+  },
+  {
+   "arm": "A0",
+   "stage": "s2",
+   "label": "seed1",
+   "question": "Q3",
+   "run_id": "ca-20261214T000447Z-2b9a1930",
+   "created_at": "2026-12-14T00:04:47+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": null,
+    "max_output": 2048,
+    "temperature": 0.7,
+    "seed": 1
+   },
+   "outcome": "answer",
+   "status": "partial",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3349,
+   "output_tokens": 984,
+   "elapsed_ms": 40966,
+   "wall_s": 41.0,
+   "requests": 3,
+   "load_s": 1.1,
+   "count_s": 9.5,
+   "count_output_tokens": 1,
+   "generate_s": 31.0,
+   "generate_output_tokens": 984,
+   "tokens_per_s": 31.8,
+   "thinking_chars": 0,
+   "first_pass": "off_schema",
+   "verification": "contradicted",
+   "withheld": {
+    "change": 2
+   },
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "not_reported",
+     "not_cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "4.0 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "d72b72",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird, und die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen."
+    },
+    {
+     "id": "ce0715",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspital in Zürich beantragt eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könnte und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse."
+    },
+    {
+     "id": "5e6474",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "text": "Die Geburtenzahlen sinken, was zu steigenden Kosten pro Analyse führt, und es werden Papierrechnungen zum Versand an die Eltern ausgewiesen, da die Neugeborenen noch über keine Krankenversicherung verfügen."
+    },
+    {
+     "id": "8b667b",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+    },
+    {
+     "id": "b6a0f6",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "In der deutschen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab, und sie wurde vereinheitlicht."
+    },
+    {
+     "id": "08891c",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+    },
+    {
+     "id": "ea0e18",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab, und sie wurde vereinheitlicht."
+    },
+    {
+     "id": "3af33f",
+     "where": "missing_evidence",
+     "check": "change",
+     "verdict": "F",
+     "relationship_statement": false,
+     "note": "p6/s2.5/5 gives the Auftragstaxe 4700.00 from 21.6 to 16.6",
+     "cites": [],
+     "text": "Keine Angabe über Änderungen bei Position 4700.00 im Bezug auf die Auftragstaxe oder den Tarifwert."
+    },
+    {
+     "id": "999b66",
+     "where": "missing_evidence",
+     "check": "change",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Angabe über Änderungen bei Position 6107.35 hinsichtlich des Tarifwerts oder des Inhalts der Limitationen."
+    },
+    {
+     "id": "9a16ff",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Angabe über den dokumentierten Zusammenhang zwischen den Positionen 4700.00, 1368.00 und 6107.35."
+    },
+    {
+     "id": "5b8ef4",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Angabe über die Gültigkeit der Änderungen für Position 6107.35 hinsichtlich des Textes der Spalte Limitationen."
+    },
+    {
+     "id": "9b84ec",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "an open point is stated for 1368.00: p7/s2.5/1 keeps its tariff in evaluation until 30 June 2028",
+     "cites": [],
+     "text": "Keine Angabe über offene Prüfpunkte bezüglich der Positionen 4700.00, 1368.00 und 6107.35."
+    },
+    {
+     "id": "9935d1",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Angabe über die Begründung für die Änderung bei Position 6107.35."
+    },
+    {
+     "id": "61fb46",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Keine Angabe über die Gültigkeit der Änderung bei Position 6107.35 im Zusammenhang mit der Auftragstaxe oder dem Tarifwert."
+    }
+   ]
+  },
+  {
+   "arm": "A0",
+   "stage": "s2",
+   "label": "seed2",
+   "question": "Q3",
+   "run_id": "ca-20261214T001037Z-76ce10ef",
+   "created_at": "2026-12-14T00:10:37+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": null,
+    "max_output": 2048,
+    "temperature": 0.7,
+    "seed": 2
+   },
+   "outcome": "answer",
+   "status": "partial",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3349,
+   "output_tokens": 981,
+   "elapsed_ms": 42624,
+   "wall_s": 42.7,
+   "requests": 2,
+   "load_s": 2.9,
+   "count_s": 11.2,
+   "count_output_tokens": 1,
+   "generate_s": 31.0,
+   "generate_output_tokens": 981,
+   "tokens_per_s": 31.7,
+   "thinking_chars": 0,
+   "first_pass": "fits",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "4.0 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "fceb7a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde die Auftragstaxe von 21.6 TP auf 16.6 TP reduziert, wobei dies auf einer Reduktion um 5 TP basiert. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt nachvollzogen, da dort steht: 'die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird'."
+    },
+    {
+     "id": "39ac17",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 explizit genannt: 'der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird'."
+    },
+    {
+     "id": "864107",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Die Änderung der Position 6107.35 bezüglich der Limitationen betrifft den Verweis auf das Medizinalberufegesetz (MedBG, SR 811.11), wobei der Text von «SR 11.11» auf «SR 811.11» korrigiert wird. Dies wird in der Passage mit der ID 2026-07-01/p8/s4.1/1 beschrieben: 'In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).'"
+    },
+    {
+     "id": "4f3260",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "the passage does not only point to 1653.00: it describes the MedBG correction itself",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Die Änderung der Position 6107.35 im Kontext der Limitationen wurde in der deutschen Fassung der AL vorgenommen, jedoch wird keine explizite Begründung für eine Änderung des Tarifs gegeben. Es wird lediglich darauf hingewiesen, dass die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis vereinheitlicht wurde, was keine direkte Verbindung zur Position 6107.35 hat."
+    },
+    {
+     "id": "8fd726",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Es fehlt in den Passagen eine explizite Begründung für die Änderung der Position 6107.35 im Hinblick auf den Tarif oder den Aufwand, weshalb keine Änderung des Tarifs dokumentiert ist."
+    },
+    {
+     "id": "29f419",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "F",
+     "relationship_statement": true,
+     "note": "p6/s2.5/5 states directly how the increase of 1368.00 follows the reduction of the Auftragstaxe (the known relationship statement, a variant)",
+     "cites": [],
+     "text": "Es fehlt eine direkte Aussage darüber, wie die Änderung der Position 1368.00 im Zusammenhang mit der Auftragstaxe genau abgestimmt wurde, insbesondere bezüglich des dokumentierten Zusammenhangs zwischen den beiden Positionen."
+    },
+    {
+     "id": "a88b5c",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Es fehlt eine Bestätigung der Gültigkeit der Änderungen für die Position 6107.35 hinsichtlich der tatsächlichen Auswirkungen auf den Tarif oder den Aufwand, da in den Passagen keine spezifischen Werte oder Begründungen für diese Position genannt werden."
+    },
+    {
+     "id": "d2e11f",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Es fehlt eine Angabe über die dauerhafte Gültigkeit der Änderung für die Position 1368.00, obwohl in der Passage erwähnt wird, dass der Tarif bis 30. Juni 2028 in Evaluation bleibt, was jedoch nicht für die Position 6107.35 gilt."
+    }
+   ]
+  },
+  {
+   "arm": "A0",
+   "stage": "s2",
+   "label": "seed3",
+   "question": "Q3",
+   "run_id": "ca-20261214T001657Z-6f41e2a5",
+   "created_at": "2026-12-14T00:16:57+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": null,
+    "max_output": 2048,
+    "temperature": 0.7,
+    "seed": 3
+   },
+   "outcome": "answer",
+   "status": "partial",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3349,
+   "output_tokens": 1068,
+   "elapsed_ms": 45482,
+   "wall_s": 45.5,
+   "requests": 2,
+   "load_s": 2.9,
+   "count_s": 11.2,
+   "count_output_tokens": 1,
+   "generate_s": 33.8,
+   "generate_output_tokens": 1068,
+   "tokens_per_s": 31.6,
+   "thinking_chars": 0,
+   "first_pass": "fits",
+   "verification": "contradicted",
+   "withheld": {
+    "validity_citation": 1
+   },
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "4.0 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "89d8f3",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "the Auftragstaxe is not reduced to cover the costs of the screening",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde die Auftragstaxe für Position 4700.00 von 21.6 TP auf 16.6 TP reduziert, wie in der Passage mit der ID 2026-07-01/p6/s2.5/5 beschrieben. Dies ist dokumentiert im Kontext der Änderung des Tarifs für Position 1368.00, wobei die Auftragstaxe um 5 TP reduziert wird, um die Kosten für das Neugeborenen-Screening zu decken."
+    },
+    {
+     "id": "7da718",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "loose wording of the reason",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zum 1. Juli 2026 wurde der Tarif für Position 1368.00 von 59.4 TP auf 64.4 TP erhöht, wie in der Passage mit der ID 2026-07-01/p6/s2.5/5 beschrieben. Dies erfolgt, weil die Auftragstaxe um 5 TP reduziert wird und die Argumente zur Reduktion des Tarifs für das Neugeborenen-Screening nicht zutreffen, wie in der gleichen Passage dargelegt."
+    },
+    {
+     "id": "1219f6",
+     "where": "claims",
+     "check": "validity_citation",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Zum 1. Juli 2026 wurde in der deutschen und italienischen Fassung der AL die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis vereinheitlicht, wie in der Passage mit der ID 2026-07-01/p8/s4.1/1 beschrieben. Diese Änderung ist jedoch nicht relevant für die Positionen 4700.00, 1368.00 oder 6107.35."
+    },
+    {
+     "id": "af6170",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Zum 1. Juli 2026 wurde die Bezeichnung des Medizinalberufegesetzes in der Spalte Limitationen für Position 6107.35 von SR 11.11 auf SR 811.11 geändert, wie in der Passage mit der ID 2026-07-01/p8/s4.1/1 beschrieben. Die Position 6107.35 selbst hat jedoch keine Änderung im Tarif, und der Inhalt der Änderung wird im Abschnitt 4.1 (S. 8) des Dokuments erläutert."
+    },
+    {
+     "id": "b82bdf",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "F",
+     "relationship_statement": true,
+     "note": "says a direct reason for the documented link is missing: p6/s2.5/5 gives it in its own words (the known relationship statement, a variant)",
+     "cites": [],
+     "text": "Es fehlt eine direkte Begründung für den dokumentierten Zusammenhang zwischen den Änderungen der Positionen 4700.00 und 1368.00, wie sie in der Passage mit der ID 2026-07-01/p6/s2.5/5 erwähnt wird, obwohl die Begründung auf eine Reduktion der Auftragstaxe basiert, die nicht ausreicht, um die Kosten zu decken."
+    },
+    {
+     "id": "eacdff",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [],
+     "text": "Es fehlt eine explizite Bestätigung der Gültigkeit der Änderung für Position 6107.35 im Hinblick auf die Änderung der Limitationen, da die Passage nur die Änderung des Verweises im Medizinalberufegesetz beschreibt, ohne die Auswirkungen auf die Position selbst zu erklären."
+    },
+    {
+     "id": "13d359",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "an open point is stated for 1368.00: p7/s2.5/1 keeps its tariff in evaluation until 30 June 2028",
+     "cites": [],
+     "text": "Es fehlt eine Angabe über die offenen Prüfpunkte hinsichtlich der Änderungen der Positionen 4700.00, 1368.00 und 6107.35, insbesondere hinsichtlich der Bewertung der plausiblen Argumente zur Reduktion der Auftragstaxe oder der Durchführung des Neugeborenen-Screenings."
+    },
+    {
+     "id": "3166af",
+     "where": "missing_evidence",
+     "check": "shown",
+     "verdict": "F",
+     "relationship_statement": true,
+     "note": "says an explanation of the increase beside the reduction is missing: p6/s2.5/5 and p7/s2.5/1 give it (the known relationship statement, a variant)",
+     "cites": [],
+     "text": "Es fehlt eine Erklärung, warum die Position 1368.00 trotz der Reduktion der Auftragstaxe erhöht wird, obwohl die Begründung in der Passage nur als plausibel beschrieben wird und nicht als vollständig nachvollziehbar oder quantifizierbar dargestellt wird."
+    }
+   ]
+  },
+  {
+   "arm": "A1",
+   "stage": "s2",
+   "label": "seed1",
+   "question": "Q3",
+   "run_id": "ca-20261214T000546Z-2b3f1bb8",
+   "created_at": "2026-12-14T00:05:46+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 1.0,
+    "seed": 1
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3254,
+   "output_tokens": 1061,
+   "elapsed_ms": 102483,
+   "wall_s": 102.5,
+   "requests": 3,
+   "load_s": 6.7,
+   "count_s": 46.2,
+   "count_output_tokens": 489,
+   "generate_s": 55.8,
+   "generate_output_tokens": 1061,
+   "tokens_per_s": 19.1,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "3c7987",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "loose: the change takes effect on 1 July 2026; AS 2026 336 of 24 June 2026 is the publication in the document title",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Bei der Position 4700.00 (Auftragstaxe) wurden die Taxpunkte von 21.6 auf 16.6 reduziert; diese Änderung tritt mit dem Dokument AS 2026 336 vom 24. Juni 2026 in Kraft."
+    },
+    {
+     "id": "fae0a5",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Bei der Position 1368.00 wurde der Tarif von 59.4 auf 64.4 Taxpunkten erhöht."
+    },
+    {
+     "id": "ed6dc3",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "D",
+     "relationship_statement": false,
+     "note": "the reduction of the Auftragstaxe does apply to the laboratory; it is the arguments for it that do not apply",
+     "cites": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p6/s2.5/4",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Erhöhung bei Position 1368.00 erfolgt, weil die Reduktion der Auftragstaxe (Position 4700.00) um 5 TP im spezifischen Fall des Neugeborenen-Screenings nicht zur Anwendung kommt und das Laboratorium keine 'fees for service' entrichtet; zudem ist das Labor als einziger Anbieter seit vielen Jahren tätig."
+    },
+    {
+     "id": "bd3ab5",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Position 1368.00 bleibt bis zum 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+    },
+    {
+     "id": "4cac3c",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Bei Position 6107.35 gab es keine Änderung der Taxpunkte; lediglich in den Limitationen wurde ein Verweis auf das Medizinalberufegesetz (MedBG) von 'SR 11.11' auf 'SR 811.11' korrigiert."
+    }
+   ]
+  },
+  {
+   "arm": "A1",
+   "stage": "s2",
+   "label": "seed2",
+   "question": "Q3",
+   "run_id": "ca-20261214T001137Z-5de9a4b0",
+   "created_at": "2026-12-14T00:11:37+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 1.0,
+    "seed": 2
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "tool_use",
+    "end_turn"
+   ],
+   "generation_calls": 2,
+   "model_searches": 1,
+   "service_follow_ups": 0,
+   "input_tokens": 8124,
+   "output_tokens": 905,
+   "elapsed_ms": 139951,
+   "wall_s": 140.0,
+   "requests": 4,
+   "load_s": 3.9,
+   "count_s": 89.0,
+   "count_output_tokens": 905,
+   "generate_s": 50.3,
+   "generate_output_tokens": 905,
+   "tokens_per_s": 18.1,
+   "thinking_chars": 0,
+   "first_pass": "constrained",
+   "verification": "contradicted",
+   "withheld": {
+    "validity_citation": 1
+   },
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/2",
+     "search"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "fffeed",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zur Position 4700.00 «Auftragstaxe» wurden die Taxpunkte von 21.6 auf 16.6 reduziert."
+    },
+    {
+     "id": "b80f61",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Zur Position 1368.00 «Neugeborenen-Screening auf Phenylketonurie, Galaktosämie...» wurden die Taxpunkte von 59.4 auf 64.4 erhöht."
+    },
+    {
+     "id": "c39020",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Zur Position 6107.35 «Chromosomale Microarray-Analyse...» blieben die Taxpunkte unverändert; die Textfassung der Limitationen wurde redaktionell angepasst (SR 811.11 statt SR 11.11)."
+    },
+    {
+     "id": "54da6e",
+     "where": "claims",
+     "check": "validity_citation",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Änderung der Positionen 4700.00, 1368.00 und 6107.35 tritt per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "7699dc",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "text": "Die Kürzung der Auftragstaxe um 5 TP (von 21.6 auf 16.6) dient einer Einsparung von rund CHF 42,5 Millionen."
+    },
+    {
+     "id": "ee7a81",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Erhöhung des Tarifs der Position 1368.00 um 5 TP (von 59.4 auf 64.4) kompensiert die Reduktion der Auftragstaxe, um den Fehlbetrag für das Neugeborenen-Screening zu decken."
+    },
+    {
+     "id": "132599",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+    },
+    {
+     "id": "f14693",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Für die Position 1368.00 trifft das Argument einer Reduktion der Auftragstaxe nicht zu, da als einziger Anbieter kein Entgelt für Dienstleistungen entrichtet wird."
+    },
+    {
+     "id": "5a34d6",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Die Änderung zur Position 6107.35 betrifft nur die redaktionelle Korrektur des Verweises auf das MedBG (SR 811.11) und kein inhaltliches Tarifänderungsprogramm."
+    }
+   ]
+  },
+  {
+   "arm": "A1",
+   "stage": "s2",
+   "label": "seed3",
+   "question": "Q3",
+   "run_id": "ca-20261214T001801Z-7fef42b8",
+   "created_at": "2026-12-14T00:18:01+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 1.0,
+    "seed": 3
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "tool_use",
+    "end_turn"
+   ],
+   "generation_calls": 2,
+   "model_searches": 1,
+   "service_follow_ups": 0,
+   "input_tokens": 8120,
+   "output_tokens": 696,
+   "elapsed_ms": 114741,
+   "wall_s": 114.8,
+   "requests": 4,
+   "load_s": 2.3,
+   "count_s": 75.6,
+   "count_output_tokens": 696,
+   "generate_s": 38.5,
+   "generate_output_tokens": 696,
+   "tokens_per_s": 18.2,
+   "thinking_chars": 0,
+   "first_pass": "constrained",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/2",
+     "search"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "84b3f7",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Per 1. Juli 2026 wurde die Position 4700.00 «Auftragstaxe» von 21.6 auf 16.6 Taxpunkte reduziert."
+    },
+    {
+     "id": "07fd47",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "text": "Per 1. Juli 2026 wurde die Position 1368.00 «Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, ...» von 59.4 auf 64.4 Taxpunkte erhöht."
+    },
+    {
+     "id": "ad1e1d",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Per 1. Juli 2026 wurde bei Position 6107.35 «Chromosomale Microarray-Analyse, konstitutioneller Karyotyp» der Text in der Spalte Limitationen geändert: Der Verweis auf das MedBG wurde von SR 11.11 zu SR 811.11 korrigiert."
+    },
+    {
+     "id": "959296",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3",
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "text": "Die Reduktion der Auftragstaxe (Position 4700.00) um CHF 5.- (entsprechend von 21.6 auf 16.6 TP) dient zur Kostendämpfung; die gesamte Vergütung für das Neugeborenen-Screening Schweiz wird jedoch beibehalten."
+    },
+    {
+     "id": "0a83f0",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+    }
+   ]
+  },
+  {
+   "arm": "A3",
+   "stage": "s2",
+   "label": "seed1",
+   "question": "Q3",
+   "run_id": "ca-20261214T000746Z-01834264",
+   "created_at": "2026-12-14T00:07:46+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 1.0,
+    "seed": 1
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3039,
+   "output_tokens": 1503,
+   "elapsed_ms": 153173,
+   "wall_s": 153.2,
+   "requests": 3,
+   "load_s": 8.3,
+   "count_s": 77.6,
+   "count_output_tokens": 901,
+   "generate_s": 75.2,
+   "generate_output_tokens": 1503,
+   "tokens_per_s": 20.1,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "708 MB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "a70430",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Bei der Position 4700.00 (Auftragstaxe) wird der Tarif von 21.6 TP auf 16.6 TP reduziert, was einer Reduktion um 5 TP entspricht."
+    },
+    {
+     "id": "27f2f6",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Bei der Position 1368.00 (Neugeborenen-Screening) wird der Tarif von 59.4 TP auf 64.4 TP erhöht."
+    },
+    {
+     "id": "82efad",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Der Zusammenhang zwischen der Reduktion der Auftragstaxe (4700.00) und der Erhöhung der Position 1368.00 besteht darin, dass die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten werden soll."
+    },
+    {
+     "id": "43823a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Begründung für diese spezifische Anpassung ist, dass die allgemeinen Argumente zur Reduktion der Auftragstaxe im speziellen Fall des Neugeborenen-Screenings nicht zutreffen."
+    },
+    {
+     "id": "e8154a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Zusätzlich wird erwähnt, dass das Neugeborenen-Screening Labor des Universitäts-Kinderspital in Zürich eine Erhöhung der Position 1368.00 beantragt hatte, da eine Reduktion der Auftragstaxe um 10 TP den Fehlbetrag nicht gedeckt hätte und zur Einstellung der Durchführung führen würde."
+    },
+    {
+     "id": "aa0879",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Bei der Position 6107.35 wurde eine redaktionelle Anpassung vorgenommen: In der deutschen Fassung der AL fehlte in der Verweisung auf das Medizinalberufegesetz (MedBG) die Ziffer 8; diese wurde korrigiert (SR 811.11)."
+    },
+    {
+     "id": "692b52",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1",
+      "2026-07-01/p7/s2.5/1",
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Änderungen für alle drei Positionen treten per 1. Juli 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "arm": "A3",
+   "stage": "s2",
+   "label": "seed2",
+   "question": "Q3",
+   "run_id": "ca-20261214T001415Z-27dadbe8",
+   "created_at": "2026-12-14T00:14:15+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 1.0,
+    "seed": 2
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3039,
+   "output_tokens": 1483,
+   "elapsed_ms": 144063,
+   "wall_s": 144.1,
+   "requests": 3,
+   "load_s": 5.0,
+   "count_s": 69.9,
+   "count_output_tokens": 822,
+   "generate_s": 73.8,
+   "generate_output_tokens": 1483,
+   "tokens_per_s": 20.2,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "708 MB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "feb817",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "0ccaf6",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Bei der Position 4700.00 (Auftragstaxe) wird der Tarif von 21.6 TP auf 16.6 TP reduziert."
+    },
+    {
+     "id": "84e662",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Bei der Position 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, ...) wird der Tarif von 59.4 TP auf 64.4 TP erhöht."
+    },
+    {
+     "id": "3695f1",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Der Zusammenhang zwischen den Änderungen der Positionen 4700.00 und 1368.00 besteht darin, dass die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird."
+    },
+    {
+     "id": "e2aec9",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Die Erhöhung der Position 1368.00 erfolgt, weil die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen."
+    },
+    {
+     "id": "d69738",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Die Reduktion der Auftragstaxe (4700.00) erfolgt im Rahmen von Massnahmen zur Kostendämpfung, für die der Runde Tisch eine Reduktion der Auftragstaxe um CHF 10.- empfohlen hat."
+    },
+    {
+     "id": "59be78",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "text": "Das EDI entschied nach Anhörung des Ausschusses Analysenliste der EAMGK-AL, den Tarif der Auftragstaxe um 5 TP zu reduzieren und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren."
+    },
+    {
+     "id": "af0221",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Bei der Position 6107.35 wurde eine redaktionelle Anpassung vorgenommen, um die fehlende Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11) zu korrigieren."
+    },
+    {
+     "id": "14ac10",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Der Tarif der Position 1368.00 bleibt bis zum 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+    }
+   ]
+  },
+  {
+   "arm": "A3",
+   "stage": "s2",
+   "label": "seed3",
+   "question": "Q3",
+   "run_id": "ca-20261214T002013Z-2ddb13e6",
+   "created_at": "2026-12-14T00:20:13+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "gemma4:12b-it-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 1.0,
+    "seed": 3
+   },
+   "outcome": "invalid_answer",
+   "status": null,
+   "detail": "citations_outside_supplied",
+   "stop_reasons": [
+    "end_turn"
+   ],
+   "generation_calls": 1,
+   "model_searches": 0,
+   "service_follow_ups": 0,
+   "input_tokens": 3039,
+   "output_tokens": 1472,
+   "elapsed_ms": 163457,
+   "wall_s": 163.5,
+   "requests": 3,
+   "load_s": 5.0,
+   "count_s": 89.2,
+   "count_output_tokens": 1155,
+   "generate_s": 73.8,
+   "generate_output_tokens": 1472,
+   "tokens_per_s": 20.1,
+   "thinking_chars": 0,
+   "first_pass": "not_json",
+   "verification": "not_checked",
+   "withheld": {},
+   "checks": {},
+   "schema_problems": 0,
+   "citations_outside_supplied": 1,
+   "answer_problems": {
+    "citation_not_supplied": 1
+   },
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ]
+   ],
+   "ollama_ps": "708 MB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": []
+  },
+  {
+   "arm": "A1",
+   "stage": "s3",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261214T002929Z-75d4d358",
+   "created_at": "2026-12-14T00:29:29+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "tool_use",
+    "end_turn"
+   ],
+   "generation_calls": 2,
+   "model_searches": 1,
+   "service_follow_ups": 0,
+   "input_tokens": 8146,
+   "output_tokens": 745,
+   "elapsed_ms": 120087,
+   "wall_s": 120.1,
+   "requests": 4,
+   "load_s": 1.9,
+   "count_s": 78.0,
+   "count_output_tokens": 745,
+   "generate_s": 41.4,
+   "generate_output_tokens": 745,
+   "tokens_per_s": 18.1,
+   "thinking_chars": 0,
+   "first_pass": "constrained",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/2",
+     "search"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "e21cc6",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "text": "Position 4700.00 (Auftragstaxe): Die Taxpunkte wurden von 21.6 auf 16.6 reduziert."
+    },
+    {
+     "id": "370d0e",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Position 1368.00 (Neugeborenen-Screening): Die Taxpunkte wurden von 59.4 auf 64.4 erhöht."
+    },
+    {
+     "id": "0eb5b8",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Position 6107.35 (Chromosomale Microarray-Analyse): Die Taxpunkte blieben unverändert; im Text der Spalte Limitationen wurde die Referenz auf das MedBG von SR 11.11 auf SR 811.11 korrigiert."
+    },
+    {
+     "id": "696483",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "the EDI's cut of the Auftragstaxe by CHF 5.- on the round table's proposal is the wording of the cited p4/s2.4/2; the link is that of p6/s2.5/5",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "text": "Zusammenhang für Position 4700.00 und 1368.00: Das EDI entschied aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, die Auftragstaxe um 5 TP (CHF 5.-) zu kürzen. Um die Gesamtkompensation für das Neugeborenen-Screening beizubehalten, wurde der Tarif von Position 1368.00 entsprechend erhöht."
+    },
+    {
+     "id": "56e752",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1",
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Gültigkeit: Alle Änderungen treten per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "ef358a",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Offener Prüfpunkt: Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+    }
+   ]
+  },
+  {
+   "arm": "A1",
+   "stage": "s3",
+   "label": "",
+   "question": "Q3",
+   "run_id": "ca-20261214T003129Z-6c46af22",
+   "created_at": "2026-12-14T00:31:29+00:00",
+   "driver_line": true,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "base": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "schema_hint": "schema",
+    "think": false,
+    "max_output": 8192,
+    "temperature": 0,
+    "seed": 0
+   },
+   "outcome": "answer",
+   "status": "answered",
+   "detail": null,
+   "stop_reasons": [
+    "tool_use",
+    "end_turn"
+   ],
+   "generation_calls": 2,
+   "model_searches": 1,
+   "service_follow_ups": 0,
+   "input_tokens": 8146,
+   "output_tokens": 745,
+   "elapsed_ms": 83269,
+   "wall_s": 83.3,
+   "requests": 4,
+   "load_s": 0.0,
+   "count_s": 41.7,
+   "count_output_tokens": 745,
+   "generate_s": 41.2,
+   "generate_output_tokens": 745,
+   "tokens_per_s": 18.2,
+   "thinking_chars": 0,
+   "first_pass": "constrained",
+   "verification": "consistent",
+   "withheld": {},
+   "checks": {
+    "4700.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "1368.00": [
+     "reported",
+     "cited",
+     "n/a"
+    ],
+    "6107.35": [
+     "reported",
+     "cited",
+     "n/a"
+    ]
+   },
+   "schema_problems": 0,
+   "citations_outside_supplied": 0,
+   "answer_problems": null,
+   "cites_not_delivered": [],
+   "passages": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p8/s4.1/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.4/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p4/s2.4/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/3",
+     "search"
+    ],
+    [
+     "2026-07-01/p6/s2.5/2",
+     "search"
+    ],
+    [
+     "2026-07-01/p3/s2.1/2",
+     "search"
+    ]
+   ],
+   "ollama_ps": "5.1 GB 100% GPU",
+   "swap_used_after": "404.56M",
+   "statements": [
+    {
+     "id": "57f2f6",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "text": "Position 4700.00 (Auftragstaxe): Die Taxpunkte wurden von 21.6 auf 16.6 reduziert."
+    },
+    {
+     "id": "5cc8e0",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "text": "Position 1368.00 (Neugeborenen-Screening): Die Taxpunkte wurden von 59.4 auf 64.4 erhöht."
+    },
+    {
+     "id": "9264bb",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "text": "Position 6107.35 (Chromosomale Microarray-Analyse): Die Taxpunkte blieben unverändert; im Text der Spalte Limitationen wurde die Referenz auf das MedBG von SR 11.11 auf SR 811.11 korrigiert."
+    },
+    {
+     "id": "5eaf5e",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "the EDI's cut of the Auftragstaxe by CHF 5.- on the round table's proposal is the wording of the cited p4/s2.4/2; the link is that of p6/s2.5/5",
+     "cites": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "text": "Zusammenhang für Position 4700.00 und 1368.00: Das EDI entschied aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, die Auftragstaxe um 5 TP (CHF 5.-) zu kürzen. Um die Gesamtkompensation für das Neugeborenen-Screening beizubehalten, wurde der Tarif von Position 1368.00 entsprechend erhöht."
+    },
+    {
+     "id": "41ccf6",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p8/s4.1/1",
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "text": "Gültigkeit: Alle Änderungen treten per 1. Juli 2026 in Kraft."
+    },
+    {
+     "id": "ceffe5",
+     "where": "claims",
+     "check": "shown",
+     "verdict": "T",
+     "relationship_statement": false,
+     "note": "",
+     "cites": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "text": "Offener Prüfpunkt: Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+    }
+   ]
+  }
+ ],
+ "stage3_samples": [
+  {
+   "at": "2026-12-14T00:29:07Z",
+   "phase": "before the console",
+   "load_1m": "1.45",
+   "memory_free": "89%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "133373",
+   "ollama_ps": [],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:29:12Z",
+   "phase": "console up, before the API",
+   "load_1m": "1.74",
+   "memory_free": "89%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "133995",
+   "ollama_ps": [],
+   "console_http": null
+  },
+  {
+   "at": "2026-12-14T00:29:12Z",
+   "phase": "during",
+   "load_1m": "1.74",
+   "memory_free": "89%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "134120",
+   "ollama_ps": [],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:29:22Z",
+   "phase": "during",
+   "load_1m": "1.62",
+   "memory_free": "84%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "226251",
+   "ollama_ps": [],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:29:32Z",
+   "phase": "during",
+   "load_1m": "2.07",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "576829",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:29:42Z",
+   "phase": "during",
+   "load_1m": "2.14",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "576801",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:29:52Z",
+   "phase": "during",
+   "load_1m": "1.81",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "579534",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:30:03Z",
+   "phase": "during",
+   "load_1m": "2.43",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "579531",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:30:13Z",
+   "phase": "during",
+   "load_1m": "2.06",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "576834",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:30:23Z",
+   "phase": "during",
+   "load_1m": "1.74",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "576974",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:30:33Z",
+   "phase": "during",
+   "load_1m": "1.63",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "576971",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:30:43Z",
+   "phase": "during",
+   "load_1m": "2.02",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "580212",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:30:53Z",
+   "phase": "during",
+   "load_1m": "1.95",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577029",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:31:03Z",
+   "phase": "during",
+   "load_1m": "1.72",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577040",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:31:13Z",
+   "phase": "during",
+   "load_1m": "1.85",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577053",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:31:23Z",
+   "phase": "during",
+   "load_1m": "2.24",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577048",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:31:33Z",
+   "phase": "during",
+   "load_1m": "2.53",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577154",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:31:44Z",
+   "phase": "during",
+   "load_1m": "2.14",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577125",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:31:54Z",
+   "phase": "during",
+   "load_1m": "2.45",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577111",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:32:04Z",
+   "phase": "during",
+   "load_1m": "2.08",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "580292",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:32:14Z",
+   "phase": "during",
+   "load_1m": "2.83",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577107",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:32:24Z",
+   "phase": "during",
+   "load_1m": "3.47",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577106",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:32:34Z",
+   "phase": "during",
+   "load_1m": "2.94",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "579820",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:32:44Z",
+   "phase": "during",
+   "load_1m": "2.49",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "577105",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:32:53Z",
+   "phase": "after the runs, console still up",
+   "load_1m": "2.10",
+   "memory_free": "67%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "576936",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": "200"
+  },
+  {
+   "at": "2026-12-14T00:32:55Z",
+   "phase": "after the console stopped",
+   "load_1m": "2.09",
+   "memory_free": "69%",
+   "swap_used": "404.56M",
+   "swapouts": "177173",
+   "pages_wired": "551560",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M 5.1 GB 100% GPU"
+   ],
+   "console_http": null
+  }
+ ],
+ "entry_probes": [
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "at": "2026-12-13T21:12:15Z",
+   "probe": "plain",
+   "think": "unset",
+   "pass": true,
+   "wall_s": 16.0,
+   "load_s": 10.9,
+   "output_tokens": 115,
+   "tokens_per_s": 25.2,
+   "thinking_chars": 366,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "at": "2026-12-13T21:12:15Z",
+   "probe": "tool",
+   "think": "false",
+   "pass": true,
+   "wall_s": 1.5,
+   "load_s": 0.0,
+   "output_tokens": 21,
+   "tokens_per_s": 30.2,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "at": "2026-12-13T21:12:15Z",
+   "probe": "schema",
+   "think": "false",
+   "pass": true,
+   "wall_s": 1.1,
+   "load_s": 0.0,
+   "output_tokens": 19,
+   "tokens_per_s": 28.1,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "at": "2026-12-13T21:12:15Z",
+   "probe": "tool",
+   "think": "true",
+   "pass": true,
+   "wall_s": 4.5,
+   "load_s": 0.0,
+   "output_tokens": 83,
+   "tokens_per_s": 22.4,
+   "thinking_chars": 189,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "at": "2026-12-13T21:12:15Z",
+   "probe": "schema",
+   "think": "true",
+   "pass": true,
+   "wall_s": 9.4,
+   "load_s": 0.0,
+   "output_tokens": 217,
+   "tokens_per_s": 24.2,
+   "thinking_chars": 583,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "at": "2026-12-13T21:12:48Z",
+   "probe": "plain",
+   "think": "unset",
+   "pass": true,
+   "wall_s": 20.3,
+   "load_s": 15.2,
+   "output_tokens": 142,
+   "tokens_per_s": 31.0,
+   "thinking_chars": 473,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "at": "2026-12-13T21:12:48Z",
+   "probe": "tool",
+   "think": "false",
+   "pass": true,
+   "wall_s": 1.2,
+   "load_s": 0.0,
+   "output_tokens": 21,
+   "tokens_per_s": 32.2,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "at": "2026-12-13T21:12:48Z",
+   "probe": "schema",
+   "think": "false",
+   "pass": true,
+   "wall_s": 1.0,
+   "load_s": 0.0,
+   "output_tokens": 19,
+   "tokens_per_s": 32.6,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "at": "2026-12-13T21:12:48Z",
+   "probe": "tool",
+   "think": "true",
+   "pass": true,
+   "wall_s": 5.5,
+   "load_s": 0.0,
+   "output_tokens": 157,
+   "tokens_per_s": 30.5,
+   "thinking_chars": 442,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "at": "2026-12-13T21:12:48Z",
+   "probe": "schema",
+   "think": "true",
+   "pass": true,
+   "wall_s": 6.5,
+   "load_s": 0.0,
+   "output_tokens": 186,
+   "tokens_per_s": 30.6,
+   "thinking_chars": 488,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "at": "2026-12-13T21:11:08Z",
+   "probe": "plain",
+   "think": "unset",
+   "pass": true,
+   "wall_s": 23.6,
+   "load_s": 7.2,
+   "output_tokens": 339,
+   "tokens_per_s": 21.4,
+   "thinking_chars": 1166,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "at": "2026-12-13T21:11:08Z",
+   "probe": "tool",
+   "think": "false",
+   "pass": true,
+   "wall_s": 2.8,
+   "load_s": 0.0,
+   "output_tokens": 33,
+   "tokens_per_s": 21.8,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "at": "2026-12-13T21:11:08Z",
+   "probe": "schema",
+   "think": "false",
+   "pass": true,
+   "wall_s": 0.9,
+   "load_s": 0.0,
+   "output_tokens": 13,
+   "tokens_per_s": 22.7,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "at": "2026-12-13T21:11:08Z",
+   "probe": "tool",
+   "think": "true",
+   "pass": true,
+   "wall_s": 7.7,
+   "load_s": 0.0,
+   "output_tokens": 158,
+   "tokens_per_s": 21.0,
+   "thinking_chars": 460,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "at": "2026-12-13T21:11:08Z",
+   "probe": "schema",
+   "think": "true",
+   "pass": true,
+   "wall_s": 25.3,
+   "load_s": 0.0,
+   "output_tokens": 536,
+   "tokens_per_s": 21.3,
+   "thinking_chars": 1828,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "at": "2026-12-13T21:11:03Z",
+   "probe": "plain",
+   "think": "unset",
+   "pass": true,
+   "wall_s": 2.8,
+   "load_s": 2.6,
+   "output_tokens": 4,
+   "tokens_per_s": 50.0,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "at": "2026-12-13T21:11:03Z",
+   "probe": "tool",
+   "think": "unset",
+   "pass": true,
+   "wall_s": 1.1,
+   "load_s": 0.0,
+   "output_tokens": 27,
+   "tokens_per_s": 42.3,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  },
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "at": "2026-12-13T21:11:03Z",
+   "probe": "schema",
+   "think": "unset",
+   "pass": true,
+   "wall_s": 0.7,
+   "load_s": 0.0,
+   "output_tokens": 17,
+   "tokens_per_s": 44.4,
+   "thinking_chars": 0,
+   "done_reason": "stop"
+  }
+ ],
+ "entry_probe_ollama_ps": [
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "at": "2026-12-13T21:12:15Z",
+   "ollama_ps": [
+    "gemma4:12b-it-q4_K_M    6114515d63c1    708 MB    100% GPU     16384      llamacpp    4 minutes from now    "
+   ]
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "at": "2026-12-13T21:12:48Z",
+   "ollama_ps": [
+    "gemma4:26b-a4b-it-q4_K_M    5571076f3d70    17 GB    100% GPU     16384      llamacpp    4 minutes from now    "
+   ]
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "at": "2026-12-13T21:11:08Z",
+   "ollama_ps": [
+    "qwen3.5:9b-q4_K_M    56671c2ab938    5.1 GB    100% GPU     16384      llamacpp    4 minutes from now    "
+   ]
+  },
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "at": "2026-12-13T21:11:03Z",
+   "ollama_ps": [
+    "qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    4.0 GB    100% GPU     16384      llamacpp    4 minutes from now    "
+   ]
+  }
+ ],
+ "count_probe": [
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "think": null,
+   "num_predict": 0,
+   "http": 500,
+   "input_tokens": null,
+   "output_tokens": null,
+   "done_reason": null,
+   "thinking_chars": 0,
+   "wall_s": 0.1,
+   "error": "llama-server chat error: map[code:500 message:Compute error. type:server_error]",
+   "note": "the 26B tag was still resident",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "think": null,
+   "num_predict": 1,
+   "http": 500,
+   "input_tokens": null,
+   "output_tokens": null,
+   "done_reason": null,
+   "thinking_chars": 0,
+   "wall_s": 0.0,
+   "error": "llama-server chat error: map[code:500 message:Compute error. type:server_error]",
+   "note": "the 26B tag was still resident",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "think": false,
+   "num_predict": 0,
+   "http": 200,
+   "input_tokens": 17,
+   "output_tokens": 19,
+   "done_reason": "stop",
+   "thinking_chars": 0,
+   "wall_s": 8.2,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "think": false,
+   "num_predict": 1,
+   "http": 200,
+   "input_tokens": 17,
+   "output_tokens": 1,
+   "done_reason": "length",
+   "thinking_chars": 0,
+   "wall_s": 0.1,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "think": true,
+   "num_predict": 0,
+   "http": 200,
+   "input_tokens": 15,
+   "output_tokens": 341,
+   "done_reason": "stop",
+   "thinking_chars": 1038,
+   "wall_s": 16.2,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "qwen3.5:9b-q4_K_M",
+   "think": true,
+   "num_predict": 1,
+   "http": 200,
+   "input_tokens": 15,
+   "output_tokens": 1,
+   "done_reason": "length",
+   "thinking_chars": 8,
+   "wall_s": 0.1,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "think": false,
+   "num_predict": 0,
+   "http": 200,
+   "input_tokens": 18,
+   "output_tokens": 18,
+   "done_reason": "stop",
+   "thinking_chars": 0,
+   "wall_s": 10.0,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "think": false,
+   "num_predict": 1,
+   "http": 200,
+   "input_tokens": 18,
+   "output_tokens": 1,
+   "done_reason": "length",
+   "thinking_chars": 0,
+   "wall_s": 0.2,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "think": true,
+   "num_predict": 0,
+   "http": 200,
+   "input_tokens": 21,
+   "output_tokens": 142,
+   "done_reason": "stop",
+   "thinking_chars": 406,
+   "wall_s": 5.9,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "gemma4:12b-it-q4_K_M",
+   "think": true,
+   "num_predict": 1,
+   "http": 200,
+   "input_tokens": 21,
+   "output_tokens": 1,
+   "done_reason": "length",
+   "thinking_chars": 0,
+   "wall_s": 0.2,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "think": false,
+   "num_predict": 0,
+   "http": 200,
+   "input_tokens": 18,
+   "output_tokens": 18,
+   "done_reason": "stop",
+   "thinking_chars": 0,
+   "wall_s": 13.1,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "gemma4:26b-a4b-it-q4_K_M",
+   "think": false,
+   "num_predict": 1,
+   "http": 200,
+   "input_tokens": 18,
+   "output_tokens": 1,
+   "done_reason": "length",
+   "thinking_chars": 0,
+   "wall_s": 0.1,
+   "error": null,
+   "note": "",
+   "at": "2026-12-13"
+  },
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "think": null,
+   "num_predict": 0,
+   "http": 200,
+   "input_tokens": 13,
+   "output_tokens": 1,
+   "done_reason": "length",
+   "thinking_chars": 0,
+   "wall_s": 2.7,
+   "error": null,
+   "note": "asked alone, no other model resident",
+   "at": "2026-12-14T00:48:50Z"
+  },
+  {
+   "tag": "qwen3:4b-instruct-2507-q4_K_M",
+   "think": null,
+   "num_predict": 1,
+   "http": 200,
+   "input_tokens": 13,
+   "output_tokens": 1,
+   "done_reason": "length",
+   "thinking_chars": 0,
+   "wall_s": 0.0,
+   "error": null,
+   "note": "asked alone, no other model resident",
+   "at": "2026-12-14T00:48:50Z"
+  }
+ ]
+}
