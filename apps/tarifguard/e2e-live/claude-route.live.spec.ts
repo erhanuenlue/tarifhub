@@ -1,33 +1,35 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 /**
- * One REAL question on the Claude route in the console (#175, #179): no mock, no replay. It runs
- * against a console of the native start (docs/agents/change-analyst.md, step 4) whose API was
- * started with route B (TARIFHUB_ANALYST_PROVIDER=claude, a dollar limit, ANTHROPIC_API_KEY) and,
- * for the source check, OPENAI_API_KEY. It asks the agent about 4700.00 in the comparison of July
- * 2026 (imported first where it is not) and checks what the console shows of the run: generated
- * now, by Claude, each attempt with its effort, outcome and cost, and then either the notice and no
- * answer, or one mark per statement with what each mark used means. What the model says is not
- * checked here: that is the evidence page's work. One run costs one agent call or two (each
- * booked) plus the judges'.
+ * The demo question on 4700.00, REAL, through the console (#175, #179, #182): no mock, no replay.
+ * It runs against a console of the native start (docs/agents/change-analyst.md, step 4) whose API
+ * runs route A (the local model) or route B (Claude: TARIFHUB_ANALYST_PROVIDER=claude, a dollar
+ * limit, ANTHROPIC_API_KEY) and, for the source check, has OPENAI_API_KEY. It asks the agent about
+ * 4700.00 in the comparison of July 2026 (imported first where it is not) and checks what the
+ * console shows: the official line first and its button, then only released statements with who
+ * confirmed each, and every other one as a name, a mark and a reason, with no judge's name. Whether
+ * a released statement is right is not checked here: a person reads it against the original.
  *
- * It runs only with ANALYST_E2E_CLAUDE=1, so the live suite on route A neither fails on it nor pays:
+ * Paid (the judges, and Claude on route B), so it runs only with ANALYST_E2E_ROUTE=local or claude
+ * (ANALYST_E2E_CLAUDE=1 still means claude). ANALYST_E2E_RUNS asks that many times; pictures and
+ * records are named live-<route>-4700-<n>:
  *
- *   ANALYST_E2E_CLAUDE=1 ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=<folder> \
- *     ANALYST_E2E_REPORT_CLAUDE=<file> npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts
+ *   ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS=3 ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=<folder> \
+ *     npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts
  */
 const SHOTS = process.env.ANALYST_E2E_SHOTS;
-const REPORT = process.env.ANALYST_E2E_REPORT_CLAUDE;
+const ROUTE = process.env.ANALYST_E2E_ROUTE ?? (process.env.ANALYST_E2E_CLAUDE === "1" ? "claude" : "");
+const RUNS = Number(process.env.ANALYST_E2E_RUNS ?? 1);
 const ATTEMPT = /^Versuch \d: Effort (high|low) · .+ · USD \d+\.\d{4}$/;
-const MARK = /^(Aussage|Fehlende Evidenz) \d+: (bestätigt|zurückgehalten|nicht bestätigt|nicht von der Quellenprüfung gelesen)$/;
+const MARK = /^bestätigt \((Prüfmodelle|Code, Änderungsdokument S\. 25)\)$/;
+const REFUSED = /^Aussage \d+: (zurückgehalten|nicht bestätigt|nicht geprüft)\. .+\.$/;
 
-test.skip(process.env.ANALYST_E2E_CLAUDE !== "1", "a paid run on route B: set ANALYST_E2E_CLAUDE=1");
+test.skip(!["local", "claude"].includes(ROUTE), "a paid run: set ANALYST_E2E_ROUTE=local or claude");
 
-test("a real Claude question about 4700.00: attempts, then the notice or one mark per statement", async ({ page }) => {
-  test.setTimeout(60 * 60_000);
+async function open4700(page: Page) {
   await page.goto("/change-analyst");
   await expect(page.getByTestId("edition-2026-07-01")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId("mock-notice")).toHaveCount(0);
@@ -36,60 +38,75 @@ test("a real Claude question about 4700.00: attempts, then the notice or one mar
   const comparison = page.getByTestId("comparison");
   await comparison.getByLabel("Position suchen").fill("4700.00");
   await comparison.getByTestId("row-4700.00").click();
-  // the API's own answer, as the BFF relays it: the record of what the console was given
-  const answered = page.waitForResponse(
-    (r) => r.url().endsWith("/api/analyst/agent-runs") && r.request().method() === "POST",
-    { timeout: 15 * 60_000 },
-  );
-  await page.getByTestId("agent-start").click();
-  const response = await answered;
-  expect(response.status()).toBe(200);
-  const body = await response.json();
-  expect(body.mock).toBeUndefined();
-  expect(body.replay).toBeUndefined();
-  const run = page.getByTestId("agent-run");
-  await expect(run).toBeVisible({ timeout: 60_000 });
+}
 
-  await expect(run.getByTestId("agent-origin")).toHaveText("neu erzeugt");
-  await expect(run.getByTestId("agent-provider")).toHaveText(/^Claude: /);
-  const attempts = await run.getByTestId("agent-attempt").allTextContents();
-  expect(attempts.length).toBeGreaterThanOrEqual(1);
-  expect(attempts.length).toBeLessThanOrEqual(2);
-  for (const a of attempts) expect(a).toMatch(ATTEMPT);
-
-  const notice = (await run.getByTestId("agent-notice").count()) ? await run.getByTestId("agent-notice").textContent() : null;
-  const marks = await run.getByTestId("agent-mark").allTextContents();
-  if (notice) {
-    expect(notice).toMatch(/^Keine Antwort: /);
-    await expect(run.getByTestId("agent-claim")).toHaveCount(0);
-    expect(marks).toEqual([]);
-  } else {
-    expect(marks.length).toBeGreaterThanOrEqual(1);
-    for (const m of marks) expect(m).toMatch(MARK);
-    const used = new Set(marks.map((m) => m.split(": ")[1]));
-    await expect(run.getByTestId("agent-mark-meaning")).toHaveCount(used.size);
-  }
-
-  if (SHOTS) {
-    fs.mkdirSync(SHOTS, { recursive: true });
-    // LIVE, not mock: the file names say so, beside the mock pictures
-    await page.getByTestId("agent-panel").screenshot({ path: path.join(SHOTS, "live-claude-4700.png") });
-    await run.getByTestId("agent-tools").locator("summary").click();
-    await page.getByTestId("agent-panel").screenshot({ path: path.join(SHOTS, "live-claude-4700-tools.png") });
-  }
-  if (REPORT) {
-    const record = {
-      run_id: (await run.getByTestId("agent-run-id").textContent())?.replace(/^Lauf /, ""),
-      provider: await run.getByTestId("agent-provider").textContent(),
-      cost: await run.getByTestId("agent-cost").textContent(),
-      checks_ran: await run.getByTestId("agent-checks-ran").textContent(),
-      attempts,
-      notice,
-      marks,
-      meanings: await run.getByTestId("agent-mark-meaning").allTextContents(),
-      shown_claims: await run.getByTestId("agent-claim").allTextContents(),
-      api: body,
+for (let n = 1; n <= RUNS; n++) {
+  test(`LIVE ${ROUTE || "(no route)"}, run ${n}: the official line first, then only released statements`, async ({ page }) => {
+    test.setTimeout(60 * 60_000);
+    await open4700(page);
+    // the API's own answer, as the BFF relays it: the record of what the console was given
+    const answered = page.waitForResponse(
+      (r) => r.url().endsWith("/api/analyst/agent-runs") && r.request().method() === "POST",
+      { timeout: 15 * 60_000 },
+    );
+    await page.getByTestId("agent-start").click();
+    const response = await answered;
+    expect(response.status()).toBe(200);
+    const body = await response.json();
+    expect([body.mock, body.replay]).toEqual([undefined, undefined]);
+    const run = page.getByTestId("agent-run");
+    await expect(run).toBeVisible({ timeout: 60_000 });
+    const texts = (id: string) => run.getByTestId(id).allTextContents();
+    const save = async (name: string, data?: object) => {
+      if (!SHOTS) return;
+      fs.mkdirSync(SHOTS, { recursive: true });
+      const file = path.join(SHOTS, `live-${ROUTE}-4700-${n}${name}`);
+      if (data) fs.writeFileSync(file + ".json", JSON.stringify(data, null, 1) + "\n");
+      else await page.getByTestId("agent-panel").screenshot({ path: file + ".png" });
     };
-    fs.writeFileSync(REPORT, JSON.stringify(record, null, 1) + "\n");
-  }
-});
+    await save("");
+    await save("", {
+      run_id: body.run_id,
+      provider: body.provider,
+      cost_usd: body.cost_usd,
+      official: await texts("agent-official"),
+      summary: await texts("agent-summary"),
+      checks_ran: await texts("agent-checks-ran"),
+      notice: [...(await texts("agent-notice")), ...(await texts("agent-gate-notice"))],
+      shown: (await texts("agent-claim-text")).length,
+      marks: await texts("agent-mark"),
+      refused: await texts("agent-refused"),
+      api: body,
+    });
+
+    await expect(run.getByTestId("agent-origin")).toHaveText("neu erzeugt");
+    await expect(run.getByTestId("agent-provider")).toHaveText(ROUTE === "claude" ? /^Claude: / : /^lokal: /);
+    const attempts = await texts("agent-attempt");
+    if (ROUTE === "claude") {
+      expect(attempts.length).toBeGreaterThanOrEqual(1);
+      expect(attempts.length).toBeLessThanOrEqual(2);
+    } else expect(attempts).toEqual([]);
+    for (const a of attempts) expect(a).toMatch(ATTEMPT);
+
+    // the official line is the first thing in the answer view, the brief's own, and opens page 25
+    await expect(run.locator(":scope > *").first()).toHaveAttribute("data-testid", "agent-official");
+    await expect(run.getByTestId("official-line-4700.00")).toContainText("Taxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026");
+    await run.getByTestId("agent-official").getByRole("button").click();
+    await expect(page.getByTestId("viewer").getByTestId("viewer-page")).toHaveText("Seite 25 von 210");
+    await expect(page.getByTestId("viewer").getByTestId("viewer-mark")).toHaveCount(3);
+    await page.getByTestId("viewer").getByRole("button", { name: "Schliessen" }).click();
+
+    if (body.answer) {
+      const marks = await texts("agent-mark");
+      expect(marks).toHaveLength(body.verification.released);
+      for (const m of marks) expect(m).toMatch(MARK);
+      const refused = await texts("agent-refused");
+      expect(marks.length + refused.length).toBe(body.verification.statements);
+      for (const r of refused) expect(r).toMatch(REFUSED);
+    } else await expect(run.getByTestId("agent-claim")).toHaveCount(0);
+
+    await run.getByTestId("agent-tools").locator("summary").click();
+    expect(await page.content()).not.toMatch(/\b(luna|astra|jev)\b/i);
+    await save("-tools");
+  });
+}

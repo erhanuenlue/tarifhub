@@ -206,6 +206,8 @@ export default function ChangeAnalystPage() {
             to={position.to_edition}
             comparison={position.comparison_key}
             recorded={0}
+            items={[position.item]}
+            anchors={position.anchors}
             onOpen={setOpen}
           />
         </div>
@@ -352,6 +354,8 @@ function AdHocBrief({ editions, onOpen }: { editions: string[]; onOpen: (anchor:
             to={result.request.to}
             briefRunId={result.run_id}
             recorded={(result.brief as { recorded_answers?: unknown[] }).recorded_answers?.length ?? 0}
+            items={result.brief.positions}
+            anchors={result.anchors}
             onOpen={onOpen}
           />
           <Sources result={result} />

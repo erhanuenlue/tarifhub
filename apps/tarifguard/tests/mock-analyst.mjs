@@ -29,6 +29,12 @@ const SEARCH = JSON.parse(readFileSync(new URL("./fixtures/analyst-search.json",
 // model or judge call (the fixture's _provenance). A test picks one through PUT /api/v1/mock/
 // agent-case; the next answer for 4700.00 is that run, sent with mock: true.
 const CLAUDE = JSON.parse(readFileSync(new URL("./fixtures/analyst-claude-cases.json", import.meta.url), "utf8"));
+// The gated answers of issue #182, written by the service's own release gate
+// (tools/commentary_rag/gate_replay.py; test_gate_replay.py fails when the file differs): live run
+// ca-20261214T232220Z-a8be2e43 with and without the source check, sent as a stored run (replay),
+// and a hand-written answer of which nothing holds (mock-...), sent with mock: true.
+const GATE = JSON.parse(readFileSync(new URL("./fixtures/analyst-gate.json", import.meta.url), "utf8"));
+const CASES = { ...CLAUDE, ...GATE };
 const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
@@ -109,8 +115,9 @@ createServer((req, res) => {
       // mock: the signal that this answer is one of the mock's own hand-written runs, not one
       // generated now. The real API never sends it; the console labels such an answer as a mock.
       if (state.agentCase && positions.includes("4700.00")) {
-        const run = { ...CLAUDE[state.agentCase], mock: true };
-        return setTimeout(() => send(res, 200, run), 400);
+        const run = CASES[state.agentCase];
+        const stored = run.run_id.startsWith("ca-"); // a real run's ID
+        return setTimeout(() => send(res, 200, { ...run, ...(stored ? { replay: true } : { mock: true }) }), 400);
       }
       const answer = !request.comparison
         ? FIXTURE.agent // captured once
@@ -137,7 +144,7 @@ createServer((req, res) => {
     req.on("data", (c) => (body += c));
     req.on("end", () => {
       const name = JSON.parse(body || "{}").case ?? null;
-      if (name !== null && (name.startsWith("_") || !(name in CLAUDE))) return problem(res, 404, "Kein Mock-Fall", String(name));
+      if (name !== null && (name.startsWith("_") || !(name in CASES))) return problem(res, 404, "Kein Mock-Fall", String(name));
       state.agentCase = name;
       send(res, 204, "");
     });

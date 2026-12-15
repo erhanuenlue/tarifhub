@@ -1,0 +1,401 @@
+"""Offline replay of recorded answers through the release gate (issue #182): no model is called.
+
+Three things are read back through ``answer_gate.gate``, the function the API uses:
+
+* the two live runs of 14 December 2026 (question 4700.00, Claude route);
+* the 174 labelled statements of the calibration set (#176, ``claim_calibration``), with the
+  labels of the local model comparison (#174) and the recorded verdicts of luna and astra;
+* mutations of every released claim: a number changed to one that is in none of its sources
+  (class 1), and a number swapped with another number of the same sources (class 2, an assignment
+  error, which the guard is not expected to see).
+
+``inputs.json`` holds what the replay needs beside the committed labels and verdicts: the briefs
+as the import stored them, the commentary passages the runs were given, and the raw live runs.
+
+    python tools/commentary_rag/gate_replay.py report --write docs/evidence/.../results.json
+    python tools/commentary_rag/gate_replay.py fixture   # the console's mock answers
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from collections.abc import Iterator, Mapping, Sequence
+from functools import cache
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import answer_gate
+import claim_calibration
+import claim_verifier as cv
+import number_guard
+
+ROOT = Path(__file__).resolve().parents[2]
+EVIDENCE = ROOT / "docs/evidence"
+INPUTS = EVIDENCE / "2026-12-15-verify-display/replay/inputs.json"
+LABELS = EVIDENCE / "2026-12-13-local-model-comparison/results.json"
+VERDICTS = EVIDENCE / "2026-12-14-claim-verifier-calibration/results.json"
+CONSOLE = ROOT / "apps/tarifguard/tests/fixtures/analyst-gate.json"
+JUDGES = {"luna": 0.9, "astra": 0.9}  # the product's default set and thresholds
+RUN_2 = "ca-20261214T232220Z-a8be2e43"
+REFUSED = {  # hand-written: a wrong number, a wrong direction and a claim that cites nothing
+    "claims": [
+        {
+            "text": "Die Reduktion spart jährlich rund 52,5 Millionen Franken.",
+            "citations": ["2026-07-01/p4/s2.4/3"],
+        },
+        {
+            "text": "Die Auftragstaxe (Position 4700.00) steigt von 16.6 TP auf 21.6 TP.",
+            "citations": ["2026-07-01/p6/s2.5/5"],
+        },
+        {"text": "Die Laboratorien begrüssen die Anpassung.", "citations": []},
+    ],
+    "missing_evidence": ["Eine Aussage der Laboratorien fehlt."],
+}
+QUESTIONS = {  # the positions each question of the comparison names
+    "Q1": ("4700.00",),
+    "Q2": ("4700.00", "1368.00"),
+    "Q3": ("4700.00", "1368.00", "6107.35"),
+}
+
+
+class RecordedJudge:
+    """A judge that answers as it did in a recorded run: ``rows`` gives its verdict per statement
+    key. A statement without a recorded verdict has no reading, so it confirms nothing."""
+
+    timeout_s = 5.0
+
+    def __init__(self, name: str, threshold: float, rows: Mapping[str, Mapping]) -> None:
+        self.name, self.model, self.threshold, self.rows = name, f"recorded/{name}", threshold, rows
+
+    def judge(self, items: Sequence[cv.Item], texts: Mapping[str, str]) -> cv.JudgeRun:
+        """The recorded verdict as a reading of every group of the statement."""
+        readings = {}
+        for item in items:
+            row = self.rows.get(item.key) or {"relation": None, "reason": "no_answer"}
+            spread = None
+            if row["relation"] == "contradicts":
+                spread = {"supports": 0.0, "contradicts": row["probability"], "says_nothing": 0.0}
+            elif row["relation"]:  # the recorded probability is that of a confirmation
+                spread = {"supports": row["probability"], "contradicts": 0.0, "says_nothing": 0.0}
+            readings[item.key] = [cv.Reading(g, spread, row.get("reason")) for g in item.groups]
+        return cv.JudgeRun(self.name, self.model, readings, calls=1)
+
+
+@cache
+def inputs() -> dict:
+    """The committed inputs, with the passages as the records the agent was given."""
+    read = json.loads(INPUTS.read_text(encoding="utf-8"))
+    read["records"] = {pid: {"passage_id": pid, **p} for pid, p in read["passages"].items()}
+    return read
+
+
+def recorded(verdicts: Mapping[str, Mapping[str, Mapping]]) -> list[RecordedJudge]:
+    """Both judges, from ``{statement key: {judge: verdict}}``."""
+    return [
+        RecordedJudge(name, t, {k: v[name] for k, v in verdicts.items() if name in v})
+        for name, t in JUDGES.items()
+    ]
+
+
+def replay(
+    answer: Mapping,
+    codes: Sequence[str],
+    supplied: Sequence[str],
+    judges: Sequence[cv.Judge],
+    off_reason: str | None = None,
+) -> answer_gate.Gated:
+    """One recorded answer through the product's gate."""
+    data = inputs()
+    chosen = [data["positions"][c] for c in codes]
+    return answer_gate.gate(
+        answer,
+        positions=[p["item"] for p in chosen],
+        records=data["records"],
+        supplied=supplied,
+        excerpts={c: [tuple(x) for x in data["positions"][c]["excerpts"]] for c in codes},
+        anchors=[a for p in chosen for a in p["anchors"]],
+        editions=data["editions"],
+        earlier=data["earlier"],
+        judges=judges,
+        off_reason=off_reason,
+    )
+
+
+def live(run_id: str, *, source_check: bool = True) -> answer_gate.Gated:
+    """A live run of 14 December 2026, with its recorded verdicts or with no judge at all."""
+    run = inputs()["live_runs"][run_id]
+    judges = recorded({f"{s['where']}:{s['index']}": s["verdicts"] for s in run["statements"]})
+    return replay(
+        run["answer"],
+        run["positions"],
+        run["supplied"],
+        judges if source_check else [],
+        None if source_check else "no judge key set",
+    )
+
+
+def _response(run_id: str, gated: answer_gate.Gated) -> dict:
+    """A live run as the API would answer it now, through the API's own response model."""
+    import analyst_api  # noqa: PLC0415 - only the fixture needs the web framework
+
+    data = inputs()
+    frame = data["live_runs"][RUN_2]["response"]
+    passages = [{**data["passages"][p["passage_id"]], **p} for p in frame["passages"]]
+    searches = [
+        {**s, "arguments": analyst_api._search_terms(s["arguments"])} for s in frame["searches"]
+    ]
+    return analyst_api.AgentRunResponse(
+        **{**frame, "passages": passages, "run_id": run_id, "searches": searches},
+        answer=gated.answer,
+        verification=gated.verification,
+    ).model_dump(mode="json")
+
+
+def console_runs() -> dict:
+    """The gated answers the console's mock serves (``CONSOLE``): live run 2 with its recorded
+    verdicts, the same run without a judge, and a hand-written answer of which nothing holds."""
+    frame = inputs()["live_runs"][RUN_2]
+    supports = {"relation": "supports", "probability": 1.0}
+    keyed = {f"claims:{n}": dict.fromkeys(JUDGES, supports) for n in range(len(REFUSED["claims"]))}
+    return {
+        "_provenance": (
+            "Written by tools/commentary_rag/gate_replay.py fixture; test_gate_replay.py fails when "
+            "it differs. run_2 and run_2_source_check_off: live run "
+            f"{RUN_2} (Claude route) read back through the release gate (answer_gate.gate), with its "
+            "recorded verdicts and with no judge. nothing_released: hand-written claims in the same "
+            "frame, both judges made to support them (no model call)."
+        ),
+        "run_2": _response(RUN_2, live(RUN_2)),
+        "run_2_source_check_off": _response(RUN_2, live(RUN_2, source_check=False)),
+        "nothing_released": _response(
+            "mock-nichts-belegt",
+            replay(REFUSED, frame["positions"], frame["supplied"], recorded(keyed)),
+        ),
+    }
+
+
+def calibration() -> Iterator[tuple[dict, answer_gate.Gated]]:
+    """Every labelled run of the comparison with what the gate decides on it. The run's statements
+    carry the label (``verdict``: T, D or F) and whether the code checks of its time showed it."""
+    labels = json.loads(LABELS.read_text(encoding="utf-8"))["runs"]
+    verdicts = json.loads(VERDICTS.read_text(encoding="utf-8"))["per_statement"]
+    for run in labels:
+        if not run["statements"]:
+            continue
+        keyed, answer = {}, {"claims": [], "missing_evidence": []}
+        for s in run["statements"]:
+            entries = answer[s["where"]]
+            keyed[f"{s['where']}:{len(entries)}"] = verdicts[s["id"]]["verdicts"]
+            s["key"] = (s["where"], len(entries))
+            entries.append(
+                {"text": s["text"], "citations": s["cites"]} if s["where"] == "claims" else s["text"]
+            )
+        codes = QUESTIONS[run["question"]]
+        supplied = inputs()["supplied"][run["run_id"]]
+        yield run, replay(answer, codes, supplied, recorded(keyed))
+
+
+def half(run_ids: Sequence[str]) -> dict[str, str]:
+    """The calibration's own halves (``claim_calibration.halves``) by run ID."""
+    parts = claim_calibration.halves([SimpleNamespace(run_id=r) for r in run_ids])
+    return {r.run_id: name for name, part in zip(("first", "second"), parts) for r in part}
+
+
+def _outcome(row: Mapping) -> str:
+    if row["released"]:
+        return f"released_{row['confirmed_by']}"
+    if row["cause"] in ("number_not_in_citation", "missing_evidence"):
+        return row["cause"]
+    return row["mark"]
+
+
+OUTCOMES = (
+    "released_judges",
+    "released_brief",
+    "unconfirmed",
+    "withheld",
+    "number_not_in_citation",
+    "missing_evidence",
+)
+
+
+def confusion(rows: Sequence[Mapping]) -> dict:
+    """Outcomes per label, over the statements the code checks of #174 showed and over all."""
+
+    def table(chosen) -> dict:
+        out = {label: dict.fromkeys(OUTCOMES, 0) for label in "TDF"}
+        for r in chosen:
+            out[r["label"]][r["outcome"]] += 1
+        return {
+            label: {
+                "n": sum(cells.values()),
+                "released": cells["released_judges"] + cells["released_brief"],
+                **cells,
+            }
+            for label, cells in out.items()
+        }
+
+    return {"shown_by_174": table([r for r in rows if r["shown"]]), "all": table(rows)}
+
+
+# --- the mutations of released claims ------------------------------------------------------------
+
+ABSENT = ("7", "13", "37.4", "433", "1729")  # candidates for a number that is in no source
+
+
+def _sources(text: str, citations: Sequence[str], codes: Sequence[str], confirmed) -> tuple:
+    data = inputs()
+    return (
+        [data["records"][pid] for pid in citations],
+        [data["positions"][c]["item"] for c in codes],
+        confirmed,
+    )
+
+
+def mutations(
+    text: str, citations: Sequence[str], codes: Sequence[str], confirmed: Sequence[str]
+) -> Iterator[tuple[int, str, bool]]:
+    """(class, mutated claim, caught by the guard) for each number of a released claim: class 1
+    puts a number in its place that no source holds, class 2 another number of its sources."""
+    cited, positions, by = _sources(text, citations, codes, confirmed)
+
+    def missing(changed: str) -> bool:
+        return bool(number_guard.missing(changed, cited, positions, confirmed=by))
+
+    pool = sorted(
+        {
+            w
+            for p in cited
+            for w in number_guard.numbers(p["text"]).values.values()
+            if re.fullmatch(r"[\d.,'’]+", w)
+        }
+    )
+    blank = number_guard.DATE.sub(lambda m: " " * len(m[0]), text)
+    for m in number_guard.NUMBER.finditer(blank):
+        if number_guard.CODE.fullmatch(m[0]):
+            continue
+        absent = next(
+            a
+            for a in ABSENT
+            if a != m[0] and number_guard.missing(f"{a} TP", cited, positions, confirmed=codes)
+        )
+        yield 1, (one := text[: m.start()] + absent + text[m.end() :]), missing(one)
+        for other in pool:
+            if number_guard.numbers(other).values.keys() != number_guard.numbers(m[0]).values.keys():
+                two = text[: m.start()] + other + text[m.end() :]
+                yield 2, two, missing(two)
+
+
+# --- the report and the console's fixture ---------------------------------------------------------
+
+
+def report() -> dict:
+    """Everything the evidence page states about the replays."""
+    live_runs, released = {}, []
+    for run_id, run in inputs()["live_runs"].items():
+        gated = live(run_id)
+        live_runs[run_id] = {
+            "summary": gated.verification["summary"],
+            "statements": [_line(r) for r in gated.protocol["gate"]["statements"]],
+        }
+        released += [(run["positions"], c) for c in gated.answer["claims"]]
+    rows, splits = [], half(list(inputs()["supplied"]))
+    for run, gated in calibration():
+        decided = {(r["where"], r["index"]): r for r in gated.protocol["gate"]["statements"]}
+        for s in run["statements"]:
+            row = decided[s["key"]]
+            rows.append(
+                {
+                    "id": s["id"],
+                    "half": splits[run["run_id"]],
+                    "question": run["question"],
+                    "label": s["verdict"],
+                    "shown": s["check"] == "shown",
+                    "outcome": _outcome(row),
+                    "cause": row["cause"],
+                    "numbers": row.get("numbers") or [],
+                    "brief_stopped_at": (row.get("brief") or {}).get("word"),
+                }
+            )
+        released += [(QUESTIONS[run["question"]], c) for c in gated.answer["claims"]]
+    caught = Counter()
+    for codes, c in released:
+        confirmed = [a["position"] for a in c["anchors"]]
+        for kind, _, found in mutations(c["text"], c["citations"], codes, confirmed):
+            caught[kind, found] += 1
+    return {
+        "versions": gated.verification["source_check"]["versions"],
+        "judges": JUDGES,
+        "live_runs": live_runs,
+        "calibration": {
+            part: confusion([r for r in rows if part in ("both", r["half"])])
+            for part in ("first", "second", "both")
+        },
+        "guard": {
+            "held_back_alone": dict(
+                Counter(r["label"] for r in rows if r["cause"] == "number_not_in_citation")
+            ),
+            "released_claims": len(released),
+            "released_with_an_unaccounted_number": sum(
+                bool(
+                    number_guard.missing(
+                        c["text"],
+                        [inputs()["records"][p] for p in c["citations"]],
+                        [inputs()["positions"][x]["item"] for x in codes],
+                        confirmed=[a["position"] for a in c["anchors"]],
+                    )
+                )
+                for codes, c in released
+            ),
+            **{
+                f"class_{kind}": {
+                    "mutations": caught[kind, True] + caught[kind, False],
+                    "caught": caught[kind, True],
+                }
+                for kind in (1, 2)
+            },
+        },
+        "per_statement": rows,
+    }
+
+
+def _line(row: Mapping) -> dict:
+    keys = ("name", "released", "confirmed_by", "mark", "cause", "reason")
+    return {k: row[k] for k in keys}
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """``report`` prints or writes the figures; ``fixture`` writes the console's mock answers."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("command", choices=("report", "fixture"))
+    parser.add_argument("--write", type=Path)
+    args = parser.parse_args(argv)
+    if args.command == "fixture":
+        CONSOLE.write_text(
+            json.dumps(console_runs(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        )
+        return 0
+    result = report()
+    if args.write:
+        body = ",\n".join(
+            f' "{k}": '
+            + (
+                "[\n  " + ",\n  ".join(json.dumps(r, ensure_ascii=False) for r in v) + "\n ]"
+                if k == "per_statement"
+                else json.dumps(v, ensure_ascii=False)
+            )
+            for k, v in result.items()
+        )
+        args.write.write_text("{\n" + body + "\n}\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in result.items() if k != "per_statement"}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

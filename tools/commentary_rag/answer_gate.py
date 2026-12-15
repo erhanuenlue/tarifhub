@@ -168,7 +168,11 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
     }
     source["versions"] = versions
     off = _off_cause(source)
-    judged = {(r["where"], r["index"]) for r in source.get("statements") or []} if not off else set()
+    judged = {
+        (r["where"], r["index"])
+        for r in source.get("statements") or []
+        if any(v["relation"] for v in r["verdicts"].values())
+    }
     shown, rows = [], []
     for n, c in enumerate(claims):
         mark, by, cause = _decide(("claims", n), checked, bool(read[n]), off)

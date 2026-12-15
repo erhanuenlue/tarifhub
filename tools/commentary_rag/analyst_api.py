@@ -1365,7 +1365,7 @@ class AgentRunResponse(BaseModel):
     passages: list[Passage]
     searches: list[
         dict
-    ]  # per search: the agent's query and what it brought, by passage ID
+    ]  # per search: the agent's search terms and what it brought, by passage ID
     calls: list[dict]  # per generation call: tokens, cost, stop reason
     evidence: dict  # how the initial passages were chosen and the facts stated beside the question
     # released of statements, summary, notice (why only code-confirmed claims are shown),
@@ -1774,6 +1774,7 @@ def _agent_run(
                     "source": "passage_index",
                     "schema": product_index.SCHEMA,
                     "revision": revision,
+                    "database": _database(),
                 }
             else:
                 # the retriever embeds every passage when it is built: under the lock as well
@@ -2014,7 +2015,7 @@ def _agent_run(
         answer=gated.answer,
         passages=[passage(pid, how, n) for n, (pid, how) in enumerate(initial, start=1)]
         + [passage(pid, "search", None) for pid in found],
-        searches=searches,
+        searches=[{**s, "arguments": _search_terms(s["arguments"])} for s in searches],
         calls=calls,
         evidence={
             "mode": body.evidence,
@@ -2063,6 +2064,7 @@ def _agent_run(
                 # judge and probability, and the gate's decision per statement; ``shown`` is
                 # what the response carried in their place
                 "status": result.status,
+                "searches": searches,
                 **gated.protocol,
                 "shown": {"answer": gated.answer, "verification": gated.verification},
                 "record": result.record,
@@ -2077,6 +2079,14 @@ def _agent_run(
         encoding="utf-8",
     )
     return response, result
+
+
+def _search_terms(arguments: object) -> dict | None:
+    """What a response shows of the model's own search request: its terms and editions. What it says
+    it is seeking is a sentence about the tariff that no check reads, so it is left out."""
+    if not isinstance(arguments, dict):
+        return None
+    return {k: arguments[k] for k in ("query", "editions") if k in arguments}
 
 
 # --------------------------------------------------------------------------- #
@@ -2115,6 +2125,12 @@ def _open_index(e5) -> object:
             503, "Suchindex nicht eingerichtet", "no store database configured"
         )
     return product_index.open_index(url, e5)
+
+
+def _database() -> str:
+    """The kind of database the store (and with it the passage index) lives in, for the console."""
+    url = analyst_store.url_from_environment() or ""
+    return "sqlite" if url.startswith("sqlite:") else "postgres"
 
 
 def _embedder():

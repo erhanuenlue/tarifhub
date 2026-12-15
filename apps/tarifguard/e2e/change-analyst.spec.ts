@@ -182,7 +182,7 @@ test("change analyst (mocked API): import, the reasons on the AI surface, 4700.0
   await viewer.getByRole("button", { name: "Schliessen" }).click();
 });
 
-test("6107.35: the official text change, the sentence that carries it by content, the agent's withheld denials", async ({ page }) => {
+test("6107.35: the official text change, the sentence that carries it by content, the agent's denials not taken over", async ({ page }) => {
   const comparison = await openComparison(page);
   await comparison.getByTestId("example-6107.35").click();
 
@@ -236,22 +236,24 @@ test("6107.35: the official text change, the sentence that carries it by content
   await expect(page.getByTestId("agent-run")).toBeVisible();
   await expect(page.getByTestId("agent-searches")).toBeVisible();
   await expect(page.getByTestId("agent-searches")).toHaveText("Suchen: Modell 0, Dienst 1 von 2");
-  // the mock replays a stored run: never shown as checked by the source check's judges (#176)
+  // the mock replays a stored run: never shown as checked now (#176)
   await expect(page.getByTestId("agent-checks-ran")).toHaveText(
-    "Nur Code-Prüfungen (gespeicherte Antwort: die Quellenprüfung lief bei der Wiedergabe nicht).",
+    "Gespeicherte Antwort: die Prüfergebnisse sind die aufgezeichneten; bei der Wiedergabe lief keine Prüfung neu.",
   );
-  await expect(page.getByTestId("agent-unconfirmed")).toHaveCount(0);
-  const verification = page.getByTestId("agent-verification");
-  await expect(verification).toContainText("2 Aussage(n) zurückgehalten");
-  expect(await verification.evaluate((el) => el.closest(".ai-content"))).toBeNull();
-  const withheld = page.getByTestId("agent-withheld");
-  await expect(withheld).toContainText("Es gibt keine Belege dafür, dass sich bei der Position 6107.35");
-  await expect(withheld).toContainText("Die Passagen erwähnen keine Änderung der Texte oder Tarifpunkte für die Position 6107.35.");
-  const claims = page.getByTestId("agent-claim");
-  await expect(claims).toHaveCount(2);
-  await expect(claims.first()).toContainText("Die Passagen belegen keine Verbindung zwischen der Position 6107.35");
-  await expect(claims.filter({ hasText: "Es gibt keine Belege dafür" })).toHaveCount(0);
-  await expect(claims.filter({ hasText: "Die Passagen erwähnen keine Änderung der Texte" })).toHaveCount(0);
+  // #182: the official state first, then nothing of this answer: its two denials contradict the
+  // brief, its two other statements cite no passage
+  await expect(page.getByTestId("official-line-6107.35")).toContainText("Taxpunkte unverändert; veröffentlichter Text geändert (Limitationen)");
+  await expect(page.getByTestId("agent-summary")).toHaveText("0 von 4 Aussagen des Modells belegt und übernommen");
+  await expect(page.getByTestId("agent-claim")).toHaveCount(0);
+  await expect(page.getByTestId("agent-headline")).toHaveCount(0);
+  await expectAiLabelled(page.getByTestId("agent-nothing"), 1);
+  await expect(page.getByTestId("agent-refused")).toHaveText([
+    "Aussage 1: zurückgehalten. Widerspricht den amtlichen Belegen.",
+    "Aussage 2: zurückgehalten. Widerspricht den amtlichen Belegen.",
+    "Aussage 3: zurückgehalten. Die Aussage zitiert keine Passage.",
+    "Aussage 4: zurückgehalten. Die Aussage zitiert keine Passage.",
+  ]);
+  await expect(page.getByTestId("agent-panel")).not.toContainText("keine Belege dafür");
   await expect(page.getByTestId("agent-unrelated-citations")).toHaveCount(0);
   await page.getByTestId("agent-tools").locator("summary").click();
   await expect(page.getByTestId("agent-follow-ups")).toHaveText("Nachsuche des Dienstes: 1");
@@ -266,23 +268,12 @@ test("4700.00: a claimed effective date is checked against the brief's edition (
   await comparison.getByTestId("row-4700.00").click();
   await page.getByTestId("agent-start").click();
   await expect(page.getByTestId("agent-run-id")).toHaveText("Lauf synthetisch-4700.00");
-  await expect(page.getByTestId("agent-verification")).toContainText(
-    "Gegen den Brief geprüft: 2 Aussage(n) zurückgehalten: 1 widersprechen den verifizierten Belegen, 1 belegen ihre Zitate nicht.",
-  );
-  const withheld = page.getByTestId("agent-withheld").getByRole("listitem");
-  await expect(withheld).toHaveCount(2);
-  await expect(withheld.nth(0).locator(".line-through")).toHaveText(
-    "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Januar 2026.",
-  );
-  await expect(withheld.nth(0)).toContainText(
-    "Grund: Laut Brief gilt die Änderung von 4700.00 ab 1. Juli 2026 (Stichtag der amtlichen Fassung); die Aussage nennt 1. Januar 2026.",
-  );
-  await expect(withheld.nth(1).locator(".line-through")).toHaveText(
-    "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
-  );
-  await expect(withheld.nth(1)).toContainText(
-    "Grund: Die zitierten Passagen gehören zu anderen Änderungen; keine belegt, ab wann die Änderung von 4700.00 gilt.",
-  );
+  await expect(page.getByTestId("agent-summary")).toHaveText("1 von 3 Aussagen des Modells belegt und übernommen");
+  await expect(page.getByTestId("agent-refused")).toHaveText([
+    "Aussage 1: zurückgehalten. Widerspricht den amtlichen Belegen.",
+    "Aussage 3: zurückgehalten. Die zitierten Passagen gehören nicht zur genannten Position.",
+  ]);
+  await expect(page.getByTestId("agent-run")).not.toContainText("1. Januar 2026"); // the wrong date is nowhere
   // the supported date stays shown, on the labelled AI surface
   const claims = page.getByTestId("agent-claim");
   await expect(claims).toHaveCount(1);
@@ -334,66 +325,49 @@ test("the ad-hoc brief: a payload of before 2026-12-03 still renders, an unknown
   await expect(page.getByTestId("adhoc-error")).toContainText("Auswahl nicht möglich");
 });
 
-test("6107.35: a statement the check withheld is shown only on a labelled AI surface", async ({ page }) => {
-  // Issue #102, item 1. The recorded false denial (run ca-20261202T215758Z-a8f4735f): the check
-  // against the brief withholds two statements of the model. They stay visible as withheld, and
-  // they are generated text, so each sits on a labelled AI surface; the reason beside it is the
-  // service's own and stays outside.
+test("6107.35: no wording of a statement that was not taken over is anywhere on the page", async ({ page }) => {
+  // Issue #182 (before it, #102 item 1: such statements were shown, on an AI surface). The recorded
+  // false denial (run ca-20261202T215758Z-a8f4735f): the page names it and says why, without it.
   const comparison = await openComparison(page);
   await comparison.getByTestId("example-6107.35").click();
   await page.getByTestId("agent-start").click();
   const run = page.getByTestId("agent-run");
-  await expect(run.getByTestId("agent-searches")).toHaveText("Suchen: Modell 0, Dienst 1 von 2");
-  const withheld = run.getByTestId("agent-withheld");
-  const statements = [
-    "Es gibt keine Belege dafür, dass sich bei der Position 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp) etwas geändert hat. Die Passagen belegen keine Änderung dieser Position.",
-    "Die Passagen erwähnen keine Änderung der Texte oder Tarifpunkte für die Position 6107.35. Insbesondere wird keine Änderung der Spalte 'Limitationen' für diese Position dokumentiert.",
-  ];
-  for (const statement of statements) {
-    await expectAiLabelled(withheld.getByText(statement, { exact: true }), 1);
+  await expect(run.getByTestId("agent-refused")).toHaveCount(4);
+  const refused = run.getByTestId("agent-not-released");
+  expect(await refused.evaluate((el) => el.closest(".ai-content"))).toBeNull();
+  await run.getByTestId("agent-tools").locator("summary").click();
+  const html = await page.content();
+  for (const words of ["Es gibt keine Belege dafür", "Die Passagen erwähnen keine Änderung", "Die Passagen belegen keine Verbindung"]) {
+    expect(html).not.toContain(words);
   }
-  const outside = await textOutsideAiSurfaces(run);
-  for (const statement of statements) expect(outside).not.toContain(statement);
-  expect(outside).toContain("Grund: Der Brief belegt: 6107.35: Taxpunkte unverändert; Text der Spalte Limitationen geändert");
 });
 
-test("the ad-hoc brief's answer: nothing withheld, its statements and sources on one labelled AI surface", async ({ page }) => {
-  // Control of the test above. The answer recorded for the ad-hoc brief (analyst-brief.json) is
-  // consistent with the brief: it renders as before, one AI surface with the status, the three
-  // statements and their four cited passages, and no box of withheld statements.
+test("the ad-hoc brief's answer without a source check: the official lines of its positions, no statement of the model", async ({ page }) => {
+  // The answer recorded for the ad-hoc brief (analyst-brief.json, 2 December 2026) had no source
+  // check, and the code confirms none of its three long statements: none is shown (#182).
   await openComparison(page);
   await page.getByTestId("adhoc").locator("summary").click();
-  await page.getByLabel("Positionen").fill("6107.35");
+  await page.getByLabel("Positionen").fill("4700.00, 6107.35");
   await page.getByRole("button", { name: "Brief erstellen" }).click();
   await page.getByTestId("agent-start").click();
   const run = page.getByTestId("agent-run");
-  await expect(run.getByTestId("agent-verification")).toContainText(
-    "Gegen den Brief geprüft: keine Aussage widerspricht den verifizierten Belegen.",
+  await expect(run.getByTestId("official-line-4700.00")).toContainText("Taxpunkte 21.6 → 16.6");
+  await expect(run.getByTestId("official-line-6107.35")).toContainText("Taxpunkte unverändert");
+  await expect(run.getByTestId("agent-gate-notice")).toHaveText(
+    "Die Quellenprüfung lief nicht (kein Schlüssel für die Prüfmodelle). Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt; 3 von 3 Aussagen sind nicht übernommen.",
   );
-  await expect(run.getByTestId("agent-withheld")).toHaveCount(0);
   await expect(run.locator(".ai-content")).toHaveCount(1);
-  await expectAiLabelled(run.getByTestId("agent-status"), 1);
-  await expect(run.getByTestId("agent-status")).toHaveText("Status: teilweise beantwortet");
-  const claims = run.getByTestId("agent-claim");
-  await expectAiLabelled(claims, 3);
-  const second = "Die Änderung des Tarifs für die Position 4700.00 (Auftragstaxe) von 21.6 TP auf 16.6 TP erfolgt aufgrund";
-  await expect(claims.nth(1)).toContainText(second);
-  const sources = run.getByTestId("agent-citation");
-  await expectAiLabelled(sources, 4);
-  await expect(sources).toHaveText([
-    /^S\. 6\s*vom Brief geprüft$/,
-    /^S\. 6\s*vom Brief geprüft$/,
-    /^S\. 4\s*vom Brief geprüft$/,
-    /^S\. 6\s*vom Brief geprüft$/,
-  ]);
-  expect(await textOutsideAiSurfaces(run)).not.toContain(second);
+  await expectAiLabelled(run.getByTestId("agent-nothing"), 1);
+  await expect(run.getByTestId("agent-claim")).toHaveCount(0);
+  await expect(run.getByTestId("agent-headline")).toHaveCount(0);
 });
 
 test("1368.00: what the model asked its own search for is shown only on a labelled AI surface", async ({ page }) => {
   // The rule of issue #102, item 1, at another place of the panel. A synthetic run
   // (tests/fixtures/analyst-search.json, no model call): after the service's follow-up the model
-  // asks for one search of its own. What it searched for and what it said it was seeking are the
-  // model's words, generated text, so they sit on a labelled AI surface. The service's follow-up
+  // asks for one search of its own. Its search terms are the model's words, generated text, so they
+  // sit on a labelled AI surface; what it said it was seeking is a sentence no check reads, so the
+  // API leaves it out (#182). The service's follow-up
   // of the same run is its own and stays outside.
   const comparison = await openComparison(page);
   await comparison.getByLabel("Position suchen").fill("1368.00");
@@ -404,13 +378,14 @@ test("1368.00: what the model asked its own search for is shown only on a labell
   await expect(run.getByTestId("agent-searches")).toHaveText("Suchen: Modell 1, Dienst 1 von 2");
   const tools = run.getByTestId("agent-tools");
   await tools.locator("summary").click();
-  const asked = ["Neugeborenen-Screening Tarif", "Begründung der Tarifanpassung"];
+  const asked = ["Neugeborenen-Screening Tarif"];
   for (const words of asked) {
     await expect(tools.getByText(words)).toBeVisible();
     await expectAiLabelled(tools.getByText(words), 1);
   }
   const outside = await textOutsideAiSurfaces(run);
   for (const words of asked) expect(outside).not.toContain(words);
+  await expect(run).not.toContainText("Begründung der Tarifanpassung");
   expect(outside).toContain("1368.00: «1368.00» brachte keine Stelle, die die Position nennt");
 });
 

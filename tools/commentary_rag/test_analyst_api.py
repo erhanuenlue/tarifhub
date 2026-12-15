@@ -493,7 +493,11 @@ def test_a_search_of_the_agent_is_shown_with_what_it_found(api, monkeypatch, tmp
         run["detail"],
         run["calls"],
     )
-    assert run["searches"][0]["arguments"]["query"] == "Neugeborenen-Screening Tarif"
+    # the search terms, and not what the model says it is seeking: that is a sentence about the
+    # tariff no check reads (#182), so it stays in the run record
+    assert run["searches"][0]["arguments"] == {"query": "Neugeborenen-Screening Tarif"}
+    kept = run_record(tmp_path, run)["searches"][0]["arguments"]
+    assert kept == {"query": "Neugeborenen-Screening Tarif", "seeking": "Begründung"}
     cited = run_record(tmp_path, run)["answer"]["claims"][0]["citations"][0]
     assert cited in {
         p["passage_id"] for p in run["passages"]

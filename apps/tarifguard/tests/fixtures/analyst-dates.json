@@ -1,5 +1,5 @@
 {
- "_provenance": "Synthetic, 2026-12-03: hand-written claims over the synthetic passages and brief items of tools/commentary_rag/test_product_evidence.py (no model call, no BAG document). Each verification is product_evidence.verify's output; test_answer_check.py re-derives this file and fails when it differs.",
+ "_provenance": "Synthetic, 2026-12-03: hand-written claims over the synthetic passages and brief items of tools/commentary_rag/test_product_evidence.py (no model call, no BAG document). Each answer and verification is the release gate's output (answer_gate.gate, issue #182) with two stand-in judges that support every claim; test_answer_check.py re-derives this file and fails when it differs.",
  "comparison": {
   "run_id": "synthetisch-4700.00",
   "brief_run_id": null,
@@ -14,31 +14,22 @@
    "2026-07-01"
   ],
   "outcome": "answer",
-  "status": "answered",
   "detail": null,
   "answer": {
-   "status": "answered",
    "claims": [
     {
-     "text": "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Januar 2026.",
-     "citations": [
-      "2026-07-01/p4/s2.4/1"
-     ]
-    },
-    {
+     "index": 1,
+     "name": "Aussage 2",
      "text": "Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.",
      "citations": [
       "2026-07-01/p6/s2.5/5"
-     ]
-    },
-    {
-     "text": "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
-     "citations": [
-      "2026-07-01/p7/s2.5/1"
-     ]
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
     }
-   ],
-   "missing_evidence": []
+   ]
   },
   "passages": [
    {
@@ -48,6 +39,7 @@
     "section": "2.4",
     "section_title": "Titel",
     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "context": null,
     "document_sha256": null,
     "how": "initial",
     "rank": 1
@@ -59,6 +51,7 @@
     "section": "2.5",
     "section_title": "Titel",
     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "context": null,
     "document_sha256": null,
     "how": "initial",
     "rank": 2
@@ -70,6 +63,7 @@
     "section": "2.5",
     "section_title": "Titel",
     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "context": null,
     "document_sha256": null,
     "how": "initial",
     "rank": 3
@@ -99,28 +93,44 @@
   },
   "verification": {
    "status": "contradicted",
-   "withheld": [
+   "released": 1,
+   "statements": 3,
+   "summary": "1 von 3 Aussagen des Modells belegt und übernommen",
+   "notice": null,
+   "not_released": [
     {
      "where": "claims",
      "index": 0,
-     "text": "Die Senkung der Position 4700.00 von 21.6 TP auf 16.6 TP gilt ab 1. Januar 2026.",
-     "positions": [
-      "4700.00"
-     ],
-     "kind": "validity_date",
-     "reason": "Laut Brief gilt die Änderung von 4700.00 ab 1. Juli 2026 (Stichtag der amtlichen Fassung); die Aussage nennt 1. Januar 2026."
+     "name": "Aussage 1",
+     "mark": "withheld",
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
     },
     {
      "where": "claims",
      "index": 2,
-     "text": "Laut Kommentar gilt die Senkung der Position 4700.00 ab 1. Juli 2026.",
-     "positions": [
-      "4700.00"
-     ],
-     "kind": "validity_citation",
-     "reason": "Die zitierten Passagen gehören zu anderen Änderungen; keine belegt, ab wann die Änderung von 4700.00 gilt."
+     "name": "Aussage 3",
+     "mark": "withheld",
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
     }
    ],
+   "missing_evidence": {
+    "count": 0,
+    "note": null
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": null,
+    "cost_usd": null,
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/1",
+     "number_guard": "number-guard/1"
+    }
+   },
    "checks": [
     {
      "position": "4700.00",
@@ -152,25 +162,9 @@
    "2026-07-01"
   ],
   "outcome": "answer",
-  "status": "answered",
   "detail": null,
   "answer": {
-   "status": "answered",
-   "claims": [
-    {
-     "text": "Position 8888.00 ist in der späteren Fassung nicht mehr gelistet.",
-     "citations": [
-      "2026-07-01/p4/s2.2/1"
-     ]
-    },
-    {
-     "text": "Position 8888.00 entfällt per 1. Juli 2026.",
-     "citations": [
-      "2026-07-01/p4/s2.2/1"
-     ]
-    }
-   ],
-   "missing_evidence": []
+   "claims": []
   },
   "passages": [
    {
@@ -180,6 +174,7 @@
     "section": "2.2",
     "section_title": "Titel",
     "text": "Die Positionen 1012.00 und 1013.00 werden angepasst.",
+    "context": null,
     "document_sha256": null,
     "how": "initial",
     "rank": 1
@@ -209,18 +204,44 @@
   },
   "verification": {
    "status": "contradicted",
-   "withheld": [
+   "released": 0,
+   "statements": 2,
+   "summary": "0 von 2 Aussagen des Modells belegt und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 0,
+     "name": "Aussage 1",
+     "mark": "unconfirmed",
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 8888.00"
+    },
     {
      "where": "claims",
      "index": 1,
-     "text": "Position 8888.00 entfällt per 1. Juli 2026.",
-     "positions": [
-      "8888.00"
-     ],
-     "kind": "validity_open",
-     "reason": "Der Brief nennt kein Datum, ab dem die Änderung von 8888.00 gilt; das Datum der Aussage ist nicht geprüft."
+     "name": "Aussage 2",
+     "mark": "withheld",
+     "cause": "uncheckable",
+     "reason": "Die Zahlen oder Daten der Aussage lassen sich nicht eindeutig prüfen"
     }
    ],
+   "missing_evidence": {
+    "count": 0,
+    "note": null
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": null,
+    "cost_usd": null,
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/1",
+     "number_guard": "number-guard/1"
+    }
+   },
    "checks": [
     {
      "position": "8888.00",

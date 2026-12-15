@@ -218,7 +218,7 @@ export function PositionCard({
       </Section>
 
       {item.open_points.length ? (
-        <Section title="Offen" tag="nicht aufgelöst, nicht geglättet">
+        <Section title="Offene Punkte" tag="nicht aufgelöst, nicht geglättet">
           <ul className="list-disc space-y-1 pl-5 text-sm text-body" data-testid="open-points">
             {item.open_points.map((point, i) => (
               <li key={i}>{point}</li>
@@ -270,7 +270,8 @@ function Quote({
   );
 }
 
-function OpenButton({ anchor, onOpen, label }: { anchor: Anchor; onOpen: (a: Anchor) => void; label: string }) {
+/** The button that opens an original at the place of one claim. */
+export function OpenButton({ anchor, onOpen, label }: { anchor: Anchor; onOpen: (a: Anchor) => void; label: string }) {
   return (
     <button
       type="button"

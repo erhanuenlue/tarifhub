@@ -188,9 +188,9 @@ test("Z2: a fresh run of the bounded agent ends in an answer or a named outcome,
   const provider = await page.getByTestId("agent-provider").innerText();
   const cost = await page.getByTestId("agent-cost").innerText();
   // Either an accepted answer on the labelled AI surface or a named outcome: never a silent gap.
-  const accepted = await page.getByTestId("agent-run").locator(".ai-content").count();
+  const accepted = await page.getByTestId("agent-summary").count();
   if (accepted) {
-    const ai = page.getByTestId("agent-run").locator(".ai-content");
+    const ai = page.getByTestId("agent-run").locator(".ai-content").first();
     expect(await ai.evaluate((el) => getComputedStyle(el, "::before").content)).toContain("AI-generated");
     const citations = page.getByTestId("agent-citation");
     const count = await citations.count();
@@ -217,7 +217,7 @@ test("D1: a fresh answer names both official changes, cites the July relationshi
   // their relationship in section 2.5 of the July 2026 commentary. The assertion that the answer
   // keeps 6107.35's reason open (check "open_kept") is superseded by Erhan's decision of 2026-12-03:
   // section 4.1 carries the change by its content. Asserted now: no shown claim denies 6107.35's
-  // change, every denial is withheld (e2e-live/denials.ts mirrors the service's rule; calibrated in
+  // change, every denial is stopped by the release gate (e2e-live/denials.ts mirrors the service's rule; calibrated in
   // tests/unit/live-denials.test.ts).
   test.setTimeout(900_000);
   await page.goto("/change-analyst");
@@ -236,8 +236,7 @@ test("D1: a fresh answer names both official changes, cites the July relationshi
   const run = await (await responded).json();
   await expect(page.getByTestId("agent-run")).toBeVisible();
   expect(run.outcome, run.detail ?? "").toBe("answer");
-  const held = new Set((run.verification?.withheld ?? []).map((w: { where: string; index: number }) => w.where + ":" + w.index));
-  const claims: { text: string; citations: string[] }[] = run.answer.claims.filter((_: unknown, i: number) => !held.has("claims:" + i));
+  const claims: { text: string; citations: string[] }[] = run.answer.claims; // the released ones (#182)
   const has = (text: string, value: string) => new RegExp("(?<![\\d.,])" + value.replace(".", "[.,]") + "(?![\\d])").test(text);
   const auftragstaxe = (text: string) => text.includes("4700.00") || text.includes("Auftragstaxe");
   const passages = new Map<string, { edition: string; section: string | null }>(
@@ -262,7 +261,7 @@ test("D1: a fresh answer names both official changes, cites the July relationshi
   if (process.env.ANALYST_E2E_REPORT_D1) {
     fs.writeFileSync(
       process.env.ANALYST_E2E_REPORT_D1,
-      JSON.stringify({ run_id: run.run_id, provider: run.provider, outcome: run.outcome, verification: run.verification.status, withheld: held.size, agent_seen_ms: Date.now() - started, cost_usd: run.cost_usd }, null, 1),
+      JSON.stringify({ run_id: run.run_id, provider: run.provider, outcome: run.outcome, verification: run.verification.status, released: claims.length, not_released: run.verification.not_released.length, agent_seen_ms: Date.now() - started, cost_usd: run.cost_usd }, null, 1),
     );
   }
 });

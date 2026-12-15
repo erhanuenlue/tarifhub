@@ -1237,6 +1237,8 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
                         "die zitierten Passagen nennen die Position nicht.",
                     )
                     break
+        if found is None and needs_citation:
+            found = _foreign_reason(text, citations, positions, records)
         if found is None:  # a date under missing evidence is shown too, so it is checked
             found = _date_check(text, named, positions, earlier)
         if (
@@ -1286,6 +1288,52 @@ def verify(  # noqa: PLR0913 - one answer and the brief it is checked against
             for p in positions
         ],
     }
+
+
+# The noun of a stated reason, and whose reason its own phrase says it is ("die Begründung für die
+# Erhöhung der Position 1368.00 ist, dass ...").
+REASON_NOUN = re.compile(
+    r"\bBegründung(?:en)?\b(?P<whose>\s+(?:für|der|des|zu|zur|zum)\b[^,;:]*?(?=\s+(?:ist|besteht"
+    r"|lautet|liegt)\b|[,;:]))?",
+    re.IGNORECASE,
+)
+
+
+def _foreign_reason(
+    text: str,
+    citations: Sequence[str],
+    positions: Sequence[Mapping],
+    records: Mapping[str, Mapping],
+) -> tuple[str, str] | None:
+    """A "Begründung" given for one position from passages that all stand in sections devoted to
+    other positions (the section's title names them): the one false statement of the calibration
+    set both judges confirm (cc05fe) takes the reason of 1368.00 for that of 4700.00. Whose reason
+    it can be: the positions its own phrase names, else those its sentence names before it, else
+    those the statement names before it; when a cited section is devoted to one of them, the judges
+    decide. Other words of a reason ("da", "weil", "deshalb") point either way
+    and stay with the judges."""
+    noun = REASON_NOUN.search(text)
+    if not noun or not citations or _negated(_words(text), ("begründ",), 5, 3):
+        return None
+    devoted = [
+        set(CODE.findall((records.get(pid) or {}).get("section_title") or "")) for pid in citations
+    ]
+    if not all(devoted):  # a section of no single position may give any reason
+        return None
+    start = max([m.end() for m in HARD_BOUNDARY.finditer(text) if m.end() <= noun.start()] + [0])
+    named = _subjects(text, positions)
+    whose = (
+        [p for a, _, p in named if noun["whose"] and noun.start("whose") <= a < noun.end("whose")]
+        or [p for a, _, p in named if start <= a < noun.start()]
+        or [p for a, _, p in named if a < noun.start()]
+    )
+    if not whose or any(p["bag_code"] in codes for p in whose for codes in devoted):
+        return None
+    return (
+        "reason_citation",
+        f"Die Begründung für {' und '.join(p['bag_code'] for p in whose)} stützt sich nur auf Abschnitte zu anderen "
+        "Positionen.",
+    )
 
 
 def position_checks(

@@ -314,3 +314,37 @@ def test_every_cause_has_one_plain_german_reason():
     assert all(text and text[0].isupper() for text in answer_gate.REASONS.values())
     assert not any(n in t for t in answer_gate.REASONS.values() for n in ("luna", "astra", "jev"))
     assert set(answer_gate.KINDS.values()) <= set(answer_gate.REASONS)
+
+
+# --- what the console says the code checks -------------------------------------------------------
+
+CONSOLE = Path(__file__).resolve().parents[2] / "apps/tarifguard/lib/analyst.ts"
+VIOLATIONS = {  # each part of the console's sentence, with a claim every judge supports
+    "ob sie eine Passage zitiert oder der Code sie am Änderungsdokument bestätigt": (
+        claim(SAVES),
+        "uncited",
+    ),
+    "ob jede Zahl in den zitierten Passagen oder im amtlich bestätigten Brief steht": (
+        claim(SAVES.replace("42,5", "52,5"), S24_3),
+        "number_not_in_citation",
+    ),
+    "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht": (
+        claim("Die Position 4700.00 sinkt von 59.4 TP auf 16.6 TP.", S25_5),
+        "contradicts_brief",
+    ),
+    "ob sie eine Änderung verneint, die der Brief belegt": (
+        claim("Die Passagen belegen keine Änderung der Position 4700.00.", S25_5),
+        "contradicts_brief",
+    ),
+}
+
+
+@pytest.mark.parametrize(("statement", "cause"), VIOLATIONS.values(), ids=VIOLATIONS)
+def test_each_check_the_console_names_stops_a_violation_the_judges_let_through(statement, cause):
+    assert refused(gate([statement]))["Aussage 1"][1] == cause
+
+
+def test_the_console_names_exactly_the_checks_tested_here():
+    source = CONSOLE.read_text(encoding="utf-8").split("CODE_CHECKS = [")[1].split("];")[0]
+
+    assert [json.loads(line.strip(" ,")) for line in source.strip().splitlines()] == [*VIOLATIONS]
