@@ -763,3 +763,68 @@ def test_p2_a_section_given_to_another_document_is_held_back(text):
 )
 def test_p2_a_document_or_a_page_that_is_only_mentioned_holds_nothing_back(text, cited):
     assert not on(text, cited)
+
+
+# --- the fourth recheck of #189 ------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "rest",
+    [
+        "Seite: 5 (letzter Absatz).",  # P1: the passage stands on page 6
+        "Die KLV wird in Ziffer 5 entsprechend angepasst.",  # P1: a place in another document
+        "Dies sind 5 TP.",  # no address, and printed: still one number too many
+        "Dies steht auf Seite fünf.",
+        "Sie gilt seit Januar.",
+        "Das ist die Hälfte.",
+    ],
+)
+def test_p1_no_number_may_follow_a_sentence_with_the_exception(rest):
+    own = "Abschnitt 2.5 beschreibt die Kürzung der Auftragstaxe um 5 TP."
+
+    assert not on(f"{own} Der Kommentar begründet sie.", S25)
+    assert not on(f"{IN_FORCE.format('Abschnitt 2.4')} Das Projekt transAL-2 läuft weiter.", S24)
+    assert "2.5" in on(f"{own} {rest}", S25).missing
+
+
+@pytest.mark.parametrize(
+    ("text", "cited", "kind"),
+    [
+        (
+            "Die KLV wird angepasst und verlangt in Abschnitt 3.2 einen konsekutiven Master-Abschluss.",
+            f"{JAN}/p5/s3.2/1",
+            "other_document",
+        ),
+        (
+            "Gemäss Ziffer 1 der aktuellen KLV-Fassung ist ein konsekutiver Master-Abschluss nötig.",
+            f"{JAN}/p5/s3.2/1",
+            "other_document",
+        ),
+        ("Seite: 5 (letzter Absatz): Die Auftragstaxe wird um 5 TP gekürzt.", S25, "page"),
+    ],
+)
+def test_p2_an_address_beside_a_mention_or_a_bracket_is_read(text, cited, kind):
+    assert [p.kind for p in on(text, cited).misplaced] == [kind]
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"),
+    [
+        ("Im Kommentar wird die KLV unter Abschnitt 3.2 erwähnt.", f"{JAN}/p5/s3.2/1"),
+        (
+            "Der Kommentar erwähnt in Abschnitt 3.2 die Krankenpflege-Leistungsverordnung (KLV).",
+            f"{JAN}/p5/s3.2/1",
+        ),
+        (
+            "In einigen Positionen fehlte die Ziffer 8 des Verweises auf das Medizinalberufegesetz.",
+            f"{JUL}/p8/s4.1/1",
+        ),
+        (
+            "Laut Kommentar (Abschnitt 2.2 der Januarausgabe 2026) beträgt der Tarif der Position "
+            "1619.00 neu 63.3 TP.",
+            f"{JAN}/p3/s2.2/1",
+        ),
+    ],
+)
+def test_p2_the_commentary_that_mentions_a_document_keeps_its_section(text, cited):
+    assert not on(text, cited)

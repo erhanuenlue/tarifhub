@@ -16,9 +16,9 @@ when the official line has it too.
 One number needs no print: the commentary section in the one form "Abschnitt 2.4" (#189). It is
 checked against the cited passages' records: the sections so named must be exactly those of the cited
 passages. And the statement must begin with one of three fixed sentences (``_OWN_FORMS``) that follow
-those of recorded answers. In a freer sentence another source, an amount or a second section
-can stand beside the number: three reviews of #189 found one each time, behind a list of forbidden
-words and behind one of allowed words. Nothing else releases a number version 4 of this guard held back,
+those of recorded answers, and no other number may follow it, so no second address can. In a freer
+sentence another source, an amount or a second section can stand beside the number: three reviews of
+#189 found one each time, behind a list of forbidden words and behind one of allowed words. Nothing else releases a number version 4 of this guard held back,
 because ``check`` first reads the statement as that version did, with only these section numbers
 taken out. Any other form ("Kapitel 2.4", "Abschnitt «2.4»") is a number like every other.
 
@@ -90,6 +90,12 @@ _OWN_FORMS = [  # whole sentences: the section stands once, and every other numb
         rf"Analysepositionen-Kürzung um {_AMOUNT} %, wie in der Tabelle im {_SECTION}{_OF_IT} beschrieben",
     )
 ]
+# What may not follow it, also in words ("auf Seite fünf", "seit Januar"); "transAL-2" is a name
+_NUMBER_OR_DATE = re.compile(
+    r"(?<!\btransAL-)\d|\b(?:zwei|dritt|drei|vier|fünf|sechs|sieb|acht|neun|zehn|elf|zwölf|hälfte|halb)"
+    rf"|(?:zig|doppel|hundert|tausend|milli)|\b(?:{_MONTH})",
+    re.IGNORECASE,
+)
 
 # --- addresses a statement gives wrongly: what is only held back ----------------------------------
 
@@ -127,31 +133,33 @@ PASSAGE = re.compile(
 # The document of a section. Behind it: "Ziffer 2.4 KLV", "(Ziff. 2.4 im Anhang der KLV)",
 # "(Abschnitt 2.4) von transAL-2", "Abschnitt 2.4 des Kommentars" (of no other one: "zur KLV")
 _OTHER_DOCUMENT = (
-    r"(?:(?:AL|AS|SR|KLV|KVG|KVV|GUMV|MedBG)\b(?!-)|transAL(?:-\d)?|(?i:Anh\.|(?:\w+-)*(?:"
+    r"(?:(?:AL|AS|SR|KLV|KVG|KVV|GUMV|MedBG)\b(?!-(?!Fassung))|transAL(?:-\d)?|(?i:Anh\.|(?:\w+-)*(?:"
     r"\w*anh(?:a|ä)ng(?:e|es|en|s)?|\w*verordnung(?:en)?|\w*gesetz(?:e|es|en|buch\w*)?|\w*reglements?"
     r"|\w*(?<!spezia)listen?|\w+dokument(?:e|es|en|s)?|briefe?s?|\w*handbuch(?:e?s)?"
-    r"|\w*mitteilung(?:en)?|\w*sammlung|\w*erlass(?:es)?|\w*bericht(?:e?s)?|\w*botschaft)\b))"
+    r"|\w*mitteilung(?:en)?|\w*sammlung|\w*erlass(?:es)?|\w*bericht(?:e?s)?|\w*botschaft"
+    r"|\w*programms?|\w*vertrag(?:e?s)?)\b))"
 )
 _ADJECTIVES = r"(?:[a-zäöüß]+e[nrms]?\s+)*"
-_BESIDE = re.compile(
-    r"[\s)»“”\",]*(?:(?:des|der|dieses|dieser|von|vom|im|in|aus|zu|zur|zum|gemäss|laut|nach)\s+)*"
-    rf"{_ADJECTIVES}{_OTHER_DOCUMENT}"
+_BESIDE = re.compile(  # not "in Abschnitt 3.2 die KLV", the object of the sentence
+    r"[\s)»“”\",]*(?:(?:(?:des|der|dieses|dieser|von|vom|im|in|aus|zu|zur|zum|gemäss|laut|nach)\s+)+"
+    rf"(?!die\s|den\s){_ADJECTIVES})?{_OTHER_DOCUMENT}"
 )
 _OF = re.compile(
     r"[»“”\"]?\s+(?:des|der|dieses|dieser|desselben|derselben|von|vom)\s+(?:[a-zäöüß][\w-]*\s+)*"
 )
 _COMMENTARY = re.compile(r"(?:BAG-)?Kommentars?\b(?!\s+(?:zu|zur|zum|über)\b)")
-_OWN = re.compile(r"(?:Dokuments?|Ausgabe|Fassung|BAG)\b(?!-)")
+_OWN = re.compile(r"(?:Dokuments?|\w*(?i:ausgabe|fassung)|BAG)\b(?!-)")
 # Before it: "KLV, Ziffer 2.4", "der AL vom 1. Juli 2026, Ziffer 2.4", "transAL-2 (Abschnitt 2.4)",
 # "in der KLV unter Abschnitt 3.2"; or at the head of the sentence: "Die KLV sieht in Abschnitt 3.2
 # ... vor", but not "Die KLV wird in Abschnitt 3.2 erwähnt"
 _DIRECTLY_BEFORE = re.compile(
-    rf"(?<!\w){_OTHER_DOCUMENT}(?:\s+\d+)?(?:\s+vom\s+[\d.]+\s*\w*\s*\d{{4}})?(?:\s*[,(«]\s*|\s+)(?:unter\s+)?$"
+    rf"(?<!\w){_OTHER_DOCUMENT}(?:\s+\d+)?(?:\s+vom\s+[\d.]+\s*\w*\s*\d{{4}})?(?:\s*[,(«]\s*|\s+)$"
 )
+_UNDER = re.compile(rf"(?<!\w){_OTHER_DOCUMENT}\s+unter\s+$")
 _HEAD = re.compile(
     rf"\s*(?i:(?:(?:in|im|laut|gemäss|nach|aus|die|der|das|dem|den)\s+){{0,2}}){_ADJECTIVES}{_OTHER_DOCUMENT}"
 )
-_MENTIONED = re.compile(r"\s*(?:Die|Der|Das)\s.*\b(?:wird|werden|wurden?|ist|sind)\b")
+_MENTIONED = re.compile(r"\s*(?:erwähnt|genannt|zitiert|aufgeführt|beschrieben|erläutert)\b")
 _CLAUSE_END = re.compile(rf"(?<!\bAnh\.)(?:{pe.SENTENCE_END.pattern})|;\s*")
 _KOMMENTAR_BEFORE = re.compile(r"(?<!\w)Kommentars?[\s,(]+$")
 _IN_IT = re.compile(r"\b(?:dies|jen|selb|gleich)\w*\s+$", re.IGNORECASE)  # "im selben Abschnitt"
@@ -245,8 +253,10 @@ def _blank(m: re.Match) -> str:
 
 def _own_section(text: str, cited: Sequence[Mapping]) -> list[re.Match]:
     """Where ``text``, as the model wrote it, names the section of its cited passages in a form that
-    needs no print; empty unless it begins with such a sentence and all of them stand in that section."""
-    if not any(form.match(text) for form in _OWN_FORMS):
+    needs no print; empty unless it begins with such a sentence, no other number or date follows it,
+    and all of them stand in that section."""
+    sentence = next(filter(None, (form.match(text) for form in _OWN_FORMS)), None)
+    if not sentence or _NUMBER_OR_DATE.search(text, sentence.end()):
         return []
     found = re.search(_SECTION, text)
     return [found] if {found[1]} == {str(p.get("section")) for p in cited} else []
@@ -263,12 +273,10 @@ def _document(text: str, m: re.Match) -> str | None:
         return "commentary"
     if _BESIDE.match(after):
         return "other"
-    # an owner no list has. Behind a single figure "der" may begin a plural: "die Ziffer 8 der Verweise"
-    if owner[:1].isupper() and not _OWN.match(owner) and ("." in m[1] or "der" not in of[0].split()):
+    if "." in m[1] and owner[:1].isupper() and not _OWN.match(owner):  # an owner no list has
         return "other"
-    if _DIRECTLY_BEFORE.search(before):
-        return "other"
-    if _HEAD.match(before) and "Kommentar" not in before and not _MENTIONED.match(before):
+    topic = "Kommentar" in before or _MENTIONED.match(after)
+    if _DIRECTLY_BEFORE.search(before) or not topic and (_UNDER.search(before) or _HEAD.match(before)):
         return "other"
     return "commentary" if _KOMMENTAR_BEFORE.search(before) else None
 
@@ -376,7 +384,7 @@ def _pages(text: str, cited: Sequence[Mapping]) -> list[Place]:
     named = [
         n
         for m in PAGE.finditer(text)
-        if not m["mark"].strip() or re.match(r"\s*(?:[).,;»“”\"]|\([A-ZÄÖÜ]|$)", text[m.end() :])
+        if not m["mark"].strip() or re.match(r"\s*(?:[).,;»“”\"]|\((?!von\s+\d)|$)", text[m.end() :])
         for n in re.findall(r"\d+", m[2])
     ]
     wrong = [n for n in dict.fromkeys(named) if have != [int(n)]]

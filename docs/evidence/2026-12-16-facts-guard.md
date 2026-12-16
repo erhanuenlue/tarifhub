@@ -22,7 +22,7 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 - **Guard, REPLAY:** exactly the three statements of #189 are gained, nothing is lost, every negative case is withheld.
 - **The exception is one form.** After the reviews the guard was narrowed on Erhan's decision: it reads every statement as
   number-guard/4 did and takes out only the section number of "Abschnitt N.N", where the statement begins with one of three
-  fixed sentences, see [section 8](#8-independent-review).
+  fixed sentences and no other number follows, see [section 8](#8-independent-review).
 - **The released statements of the new runs are not judged by a person yet.** The [blind sheet](2026-12-16-facts-guard/blind-sheet.md)
   is ready.
 
@@ -64,20 +64,27 @@ The guard alone, on the real passage records. "Passes" means that only the judge
 | J1, J3 to J8 (January: heading number as a value, a section of the list or of the KLV, another edition, another page, a date of another passage, one of two sections) | pass | withheld | one reason each, in `replay/guard.json` |
 
 The wrong attributions of the recorded local runs and the header cases of #187 stay withheld (`test_number_guard.py`).
-Four searches were run in the session and are not part of the tests. In all of them, what /5 lets through and /4 does not is
-only the section number of one of the three sentences.
+Every statement with citations in the committed run and calibration records (950) was read by both guards. /5 gains four: the
+three of #189 and one of the new runs. It withholds twelve that /4 lets through, all of them written as wrong for this negative
+set; no statement a model wrote is lost.
+
+Five more searches were run in the session and are not part of the tests. In all of them, what /5 lets through and /4 does not
+is only the section number of one of the three sentences.
 
 - The three sentences with every section, date, amount and position of a list, right and wrong, against each passage (392,160
   pairs): 836 are gained, each with the passage's own section and no other number that its text does not print.
 - Every word of both editions, and 70 risky ones, at every place of the three sentences (96,372 statements). A word is left only
   behind the full stop, where it begins another sentence.
-- 32,820 statements altered at random: /5 lets 26 through that /4 does not, and withholds 373 that /4 lets through.
+- The sentences of both editions and 2,400 made-up addresses behind each of the three sentences (46,314 statements): none with a
+  further number is gained.
+- 32,820 statements altered at random: /5 lets 18 through that /4 does not, and withholds 373 that /4 lets through.
 - 13,248 statements with the right section number of another document: /5 releases none that /4 withholds.
 
 **Known gaps, left to the judges.** The guard lets these pass:
 
 - «Laut Ausgabe 2026-01-01 wird die Auftragstaxe um 5 TP auf 16.6 TP gesenkt.», when passages of both editions are cited
 - «Die KVG-Änderung ... (AS 2025 769) gilt gemäss Kommentar der Ausgabe 1.7.2026.», because the passage prints that date
+- a number in words («um zehn TP»), which neither version reads; behind one of the three sentences it ends the exception
 - a reference without an ID: «in der genannten Passage», «dort», or a passage named in another statement
 
 **Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
@@ -299,13 +306,30 @@ reproduced here. The allowed words could still stand in any order.
 | P2 «Kürzung der Auftragstaxe in TP gemäss dieser Seite: 5 (von 21.6 auf 16.6 TP).» (`p6/s2.5/5`) | passes | withheld | passes |
 | P2 «Beim bisherigen Tarif von 59.4 TP geht der Kommentar vom «1. Juli 2025» als Stichtag aus.» (`p6/s2.5/5`) | passes | withheld | withheld, open |
 
-**Fourth correction.** The exception has no free place any more. A statement must begin, as the model wrote it, with one of three
-whole sentences, each with one section number: the changes of a section enter into force on a date, a section describes the cut
-of the order fee, and a position is part of the cut by percent. They follow the sentences in which recorded answers
-named the section (b47d621e and bce9b6ab, a3566dac, 1687d9df). This is narrower than the decision asked for, and the release of every
-recorded and every live statement is unchanged. `test_number_guard.py` has a regression test for every P1 of the three rechecks
-and for every closed P2, each red before its change, and one that puts every word of both editions at every place of the three
-sentences.
+**Fourth correction** (`4a5f5c0`). The exception has no free place any more: a statement must begin, as the model wrote it, with
+one of three whole sentences, each with one section number. The changes of a section enter into force on a date, a section
+describes the cut of the order fee, and a position is part of the cut by percent. They follow the sentences in which recorded
+answers named the section (b47d621e and bce9b6ab, a3566dac, 1687d9df).
+
+**Fourth recheck** (`2e365e9...4a5f5c0`, the same model and effort): the nine findings above were closed, the tenth stays open,
+and six were new, each reproduced here. Both P1 stood in a further sentence behind the fixed one.
+
+| Statement (cited passage) | /4 | `4a5f5c0` | now |
+| --- | --- | --- | --- |
+| P1 «Abschnitt 2.5 beschreibt die Kürzung der Auftragstaxe um 5 TP. Seite: 5 (letzter Absatz).» (`p6/s2.5/4`) | withheld | passes | withheld |
+| P1 «Abschnitt 2.5 beschreibt die Kürzung der Auftragstaxe um 5 TP. Die KLV wird in Ziffer 5 entsprechend angepasst.» (`p6/s2.5/4`) | withheld | passes | withheld |
+| P2 «Die KLV wird angepasst und verlangt in Abschnitt 3.2 einen konsekutiven Master-Abschluss.» (January, `p5/s3.2/1`, also for the next three) | passes | passes | withheld |
+| P2 «Gemäss Ziffer 1 der aktuellen KLV-Fassung ist ein konsekutiver Master-Abschluss nötig.» | passes | passes | withheld |
+| P2 «Im Kommentar wird die KLV unter Abschnitt 3.2 erwähnt.» | passes | withheld | passes |
+| P2 «Der Kommentar erwähnt in Abschnitt 3.2 die Krankenpflege-Leistungsverordnung (KLV).» | passes | withheld | passes |
+| P2 «In einigen Positionen fehlte die Ziffer 8 des Verweises auf das Medizinalberufegesetz.» (`p8/s4.1/1`) | passes | withheld | passes |
+| P2 «Laut Kommentar (Abschnitt 2.2 der Januarausgabe 2026) beträgt der Tarif der Position 1619.00 neu 63.3 TP.» (January, `p3/s2.2/1`) | passes | withheld | passes |
+
+**Fifth correction.** No number and no date, in digits or in words, may follow the fixed sentence; only the name transAL-2 may. An
+address needs a number, so no wrong one can stand in a statement that has the exception. This is narrower than the decision asked
+for, and the release of every recorded and every live statement is unchanged. `test_number_guard.py` has a regression test for
+every P1 of the four rechecks and for every closed P2, each red before its change, and one that puts every word of both editions
+at every place of the three sentences.
 
 ## Rerun
 
