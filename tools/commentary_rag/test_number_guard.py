@@ -406,3 +406,60 @@ def test_two_named_passages_give_their_numbers_together():
     text = f"Laut {JUL}/p6/s2.5/5 und {S24} gelten 16.6 TP ab 1. Juli 2026."
 
     assert not on(text, f"{JUL}/p6/s2.5/5", S24)
+
+
+# --- the Codex review of #189: forms an address is also written in --------------------------------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Laut Kommentar (Ziff. 2.4 im Anhang der KLV) treten die Änderungen per 1. Juli 2026 in Kraft.",
+        "Im Kommentar, Ziffer 2.4, und im Anhang der KLV steht: Sie treten per 1. Juli 2026 in Kraft.",
+        "Laut Kommentar (Abschnitt 2.4) von transAL-2 treten die Änderungen per 1. Juli 2026 in Kraft.",
+        "Im Rahmen von transAL-2, Abschnitt 2.4, treten die Änderungen per 1. Juli 2026 in Kraft.",
+    ],
+)
+def test_the_word_kommentar_before_a_section_does_not_settle_what_follows_it(text):
+    """Number-guard/4 withheld "2.4" here, so nothing but a section of the commentary may pass."""
+    (place,) = on(text, f"{JUL}/p5/s2.4/3").misplaced
+    assert (place.kind, place.named) == ("other_document", ("2.4",))
+
+
+def test_a_section_before_a_noun_is_an_address():
+    """The passage prints "CHF 5.-", which is no reason to accept section 5."""
+    text = "Der Kommentar nennt in Abschnitt {} Gründe für die Tarifsenkungen."
+    assert [p.named for p in on(text.format("5"), f"{JUL}/p5/s2.4/2").misplaced] == [("5",)]
+    assert not on(text.format("2.4"), f"{JUL}/p5/s2.4/2")
+
+
+def test_a_count_in_this_section_is_no_address():
+    text = "Der Kommentar kürzt in diesem Abschnitt {} Analysepositionen."
+    assert not on(text.format("10"), f"{JUL}/p6/s2.5/4")  # printed: "der 10 umsatzstärksten"
+    assert on(text.format("12"), f"{JUL}/p6/s2.5/4").missing == ("12",)
+
+
+@pytest.mark.parametrize("named", ["Ziff. 5 der KLV", "KLV, Ziffer 5,", "Ziffer 5 des Anhangs 3"])
+def test_a_single_figure_of_another_document_s_ziffer_is_a_section_of_it(named):
+    check = on(f"Nach {named} wird die Auftragstaxe um 5 TP gekürzt.", f"{JUL}/p6/s2.5/4")
+    assert [(p.kind, p.named) for p in check.misplaced] == [("other_document", ("5",))]
+    assert not on("Die Auftragstaxe wird um 5 TP gekürzt.", f"{JUL}/p6/s2.5/4")
+
+
+@pytest.mark.parametrize("label", ["Seite: 5", "S.: 5", "Seite «5»"])
+def test_a_page_after_a_mark_is_a_page_too(label):
+    check = on(f"Die Auftragstaxe wird um 5 TP gekürzt ({label}).", f"{JUL}/p6/s2.5/4")
+    assert [(p.kind, p.named) for p in check.misplaced] == [("page", ("5",))]
+
+
+@pytest.mark.parametrize("label", ["Ausgabe «2025-07-01»", 'Ausgabe "2025-07-01"', "Ausgabe „1. Juli 2025“"])
+def test_an_edition_in_quotation_marks_is_an_edition_too(label):
+    """The passage prints "per 1. Juli 2025 in Kraft getretenen", and is of the edition 2026-07-01."""
+    check = on(f"Die Position 1368.00 ist in der {label} mit 59.4 TP aufgeführt.", f"{JUL}/p6/s2.5/5")
+    assert [p.kind for p in check.misplaced] == ["edition"]
+
+
+@pytest.mark.parametrize("named", ["Abschnitt: 2.{}", "Abschnitt «2.{}»"])
+def test_a_section_after_a_mark_is_a_section_too(named):
+    assert not on(IN_FORCE.format(named.format(4)), f"{JUL}/p5/s2.4/3")
+    assert [p.kind for p in on(IN_FORCE.format(named.format(5)), f"{JUL}/p5/s2.4/3").misplaced] == ["section"]

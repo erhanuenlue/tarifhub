@@ -36,6 +36,8 @@ ASIDE = {  # live runs of the session that the rules are not counted on
     "ca-20261215T234119Z-4c3813e4": "repeats the invalid answer of 1ca9e522",
 }
 CORE = "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP."
+STEP = re.compile(r"\b21[.,]6\b.*\b16[.,]6\b")  # of 4700.00, whatever else the statement says
+DATED_BY = "2026-07-01/p5/s2.4/3"  # the passage that dates 4700.00; p7/s2.5/1 dates 1368.00
 IN_FORCE = re.compile(r"\b(?:tritt|treten|in Kraft|Inkrafttreten|per|ab|zum)\b.*1\. Juli 2026")
 AGREED = re.compile(r"vereinbar|geeinigt|einig", re.IGNORECASE)
 PASSAGE_ID = re.compile(r"p\d+/s[\d.]+/(?:fn)?\d+", re.IGNORECASE)
@@ -148,6 +150,11 @@ def foreign_numbers(run: Mapping) -> list[str]:
     return found
 
 
+def on_the_change(text: str, cited: Sequence[str]) -> bool:
+    """The statement gives the step of 4700.00, or its date from the passage that states it."""
+    return bool(STEP.search(text) or DATED_BY in cited and IN_FORCE.search(text))
+
+
 def _local(done: Sequence[Mapping]) -> dict:
     """L1 to L3 over the runs on the local route, under one wording."""
     demo = [r for r in done if tuple(r["positions"]) == DEMO]
@@ -155,8 +162,8 @@ def _local(done: Sequence[Mapping]) -> dict:
         "runs": len(done),
         "L1 released statements on the step or the date, per demo run": [
             sum(
-                row["released"] and (t == CORE or bool(IN_FORCE.search(t)))
-                for t, _, row in statements(run)
+                row["released"] and on_the_change(text, cited)
+                for text, cited, row in statements(run)
             )
             for run in demo
         ],

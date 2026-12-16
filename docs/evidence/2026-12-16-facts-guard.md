@@ -60,8 +60,10 @@ The guard alone, on the real passage records. "Passes" means that only the judge
 | J1, J3 to J8 (January: heading number as a value, a section of the list or of the KLV, another edition, another page, a date of another passage, one of two sections) | pass | withheld | one reason each, in `replay/guard.json` |
 
 The wrong attributions of the recorded local runs and the header cases of #187 stay withheld (`test_number_guard.py`).
-A search with 32,760 altered statements found 99 that /5 lets through and /4 does not, each through a matching section, and
-404 the other way round (run once in the session, not part of the tests).
+Two searches were run in the session and are not part of the tests. Among 32,760 altered statements, /5 lets 104 through that
+/4 does not, each through a matching section, and withholds 428 that /4 lets through. Among 13,248 statements that name the
+right number of a section but of another document (the KLV, its Anhang 3, the Analysenliste, transAL-2 and others, in many
+forms), /5 releases none that /4 withholds.
 
 **Known gaps, left to the judges.** The guard lets these pass:
 
@@ -71,7 +73,9 @@ A search with 32,760 altered statements found 99 that /5 lets through and /4 doe
 - a reference without an ID: «in der genannten Passage», «dort», or a passage named in another statement
 
 **Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
-names only the passage of its figures but takes its date from another passage it cites.
+names only the passage of its figures but takes its date from another passage it cites. The same holds when its sentence names a
+section and, anywhere behind it, another document: «In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.»
+Number-guard/4 withheld these as well.
 
 ## 3. The facts beside the question
 
@@ -129,7 +133,7 @@ Local route, one run of each question and one repeat of the demo question per wo
 
 | Rule | First wording | Revised | Met |
 | --- | --- | --- | --- |
-| L1 released statements on the step or the date, both demo runs | 3 and 3 | **2 and 2** | yes |
+| L1 released statements on the step or the date of 4700.00, both demo runs | 2 and 2 | **3 and 3** | yes |
 | L2 released with a number the named passage does not print | 0 | **0** | yes |
 | L3 no invalid answer | 0 of 4 invalid | **1 of 4 invalid** | **no** |
 | L3 input tokens, demo question (before: 3030) | 3396 | 3437 | |
@@ -146,10 +150,10 @@ revised wording did not cause the weakness, and it does not cure it. The ticket 
 | --- | --- | --- | --- | --- | --- | --- |
 | Claude, 4700.00, first wording | 12 | 149 of 161 | 0.126 | 0.0020 | 0.075 | 35 to 42 |
 | Claude, 4700.00, revised | 12 + 1 in the browser | 153 of 160 | 0.130 | 0.0019 | 0.073 | 36 to 46 |
-| Claude, 1368.00, revised | 3 | 32 of 40 | 0.083 | 0.0009 | 0.053 | 29 to 33 |
+| Claude, 1368.00, revised | 3 | 32 of 40 | 0.083 | 0.0009 | 0.052 | 29 to 33 |
 | Claude, 4700.00 and 1006.00, revised | 3 | 40 of 42 | 0.143 | 0.0023 | 0.077 | 52 to 61 |
 | local, 4700.00, first wording | 2 | 6 of 10 | 0 | 0.0014 | 0.051 | 35 and 51 |
-| local, 1368.00, first wording | 1 | 8 of 10 | 0 | 0.0004 | 0.037 | 42 |
+| local, 1368.00, first wording | 1 | 8 of 10 | 0 | 0.0004 | 0.036 | 42 |
 | local, 4700.00 and 1006.00, first wording | 1 | 5 of 6 | 0 | 0.0012 | 0.048 | 54 |
 | local, 4700.00, revised | 2 + 1 in the browser | 21 of 21 | 0 | 0.0004 | 0.032 | 24 to 38 |
 | local, 1368.00, revised | 1 | 9 of 11 | 0 | 0.0004 | 0.039 | 44 |
@@ -207,6 +211,23 @@ The mock serves live run `7a054e88` of this page, read back through the gate, an
 | `verification-headline.test.ts` | the two new code checks are named |
 
 ![MOCK, the plain reasons and the date without a place](2026-12-16-facts-guard/mock/mock-gate-address.png)
+
+## 8. Independent review
+
+Codex, read-only, on `3f9a835...7b5cabe` against the ticket's acceptance checks and invariants; model `gpt-6.3-astra`, reasoning
+effort `ultra`, as Codex reports them. Seven findings, each reproduced here:
+
+| Finding | What was done |
+| --- | --- |
+| P1: «Laut Kommentar (Ziff. 2.4 im Anhang der KLV) ...» was released, /4 withheld it | corrected: "Kommentar" before a section no longer settles what stands behind it |
+| P2: «in Abschnitt 5 Gründe ...» was no section because of the noun behind it | corrected; a count in «diesem Abschnitt» stays a number |
+| P2: «Ziff. 5 der KLV» was a plain number | corrected where a document stands beside it |
+| P2: «Seite: 5» and «Ausgabe «2025-07-01»» were no labels | corrected |
+| P2: «... (Ausgabe 2026-07-01)» passes on a statement the code confirmed | **not changed**: there the date is a fact the amendment confirms, and the official line counts for such a statement; for Erhan to sort |
+| P2: L1 counted only the exact core sentence, and the date of 1368.00 | corrected, the rule is met under both counts |
+| P3: two means of the judge costs were rounded up wrongly | corrected |
+
+The replay report of section 2 and 4 is the same byte for byte after the correction, and every live run reads back as it ran.
 
 ## Rerun
 

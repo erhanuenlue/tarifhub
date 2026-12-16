@@ -70,9 +70,8 @@ Day = tuple[int | None, int, int | None]  # year, month, day; None where the tex
 # --- addresses: where a statement says something stands -------------------------------------------
 
 # A section of the commentary as a statement names it: "Abschnitt 2.4", "Abschnitte 2.4 und 2.5".
-# No amount follows ("Abschnitt 2.4 TP") and no noun ("2.4 Millionen"), unless it is another
-# document's name. A single figure after "Ziffer" is a number as any other ("die Ziffer 8 in den
-# Verweisen"): the commentary numbers its sections 1, 2.1, 2.2 ...
+# No amount follows ("Abschnitt 2.4 TP", "2.4 Millionen"). ``_named_sections`` takes out what only
+# looks like one.
 _OTHER_DOCUMENT = (
     r"(?:(?:AL|AS|SR|KLV|KVG|KVV|GUMV|MedBG)\b|(?i:Anh\.|\w*anh(?:a|ä)ng(?:e|es|en|s)?\b"
     r"|\w*verordnung(?:en)?\b|\w*gesetz(?:e|es|en|buch\w*)?\b|\w*reglements?\b|\w*listen?\b"
@@ -81,21 +80,21 @@ _OTHER_DOCUMENT = (
 )
 _NO_MORE = r"(?![\d.,]*\d)"
 _NO_AMOUNT = (
-    rf"(?!\.\s*(?i:{_MONTH})\b|\s*(?i:(?:{pe.UNIT}|CHF|Franken|Prozent|Mio|Mrd|Mal|fach)\b|%)"
-    rf"|\s+(?!{_OTHER_DOCUMENT})[A-ZÄÖÜ])"
+    rf"(?!\.\s*(?i:{_MONTH})\b"
+    rf"|\s*(?i:(?:{pe.UNIT}|CHF|Franken|Prozent|Mio|Mrd|Millionen?|Milliarden?|Mal|fach)\b|%))"
 )
+_MARK = r"[\s:(«»„“”\"]*"  # between a label and its number: "Seite: 5", "Ausgabe «2025-07-01»"
 _AND = r"\s*(?:,|/|-|–|\b(?:und|sowie|bis|oder)\b)\s*"
 SECTION = re.compile(
-    r"(?<!\w)(?i:(?:unter)?abschnitt(?:e?s|en?)?|abschn\.|kapitel[ns]?|kap\."
-    r"|(?:ziffern?|ziff\.)(?=\s*\d{1,2}\.\d))\s*"
-    rf"(\d{{1,2}}(?:\.\d{{1,2}})*{_NO_MORE}(?:{_AND}\d\.\d{{1,2}}{_NO_MORE})*){_NO_AMOUNT}"
+    r"(?<!\w)(?i:(?:unter)?abschnitt(?:e?s|en?)?|abschn\.|kapitel[ns]?|kap\.|ziffern?|ziff\.)"
+    rf"{_MARK}(\d{{1,2}}(?:\.\d{{1,2}})*{_NO_MORE}(?:{_AND}\d\.\d{{1,2}}{_NO_MORE})*){_NO_AMOUNT}"
 )
 PAGE = re.compile(
-    rf"(?<!\w)(?:S\.|(?i:seiten?)\b)\s*(\d{{1,3}}(?!\d)(?:{_AND}\d{{1,3}}(?![\d.,]*\d))*)"
+    rf"(?<!\w)(?:S\.|(?i:seiten?)\b){_MARK}(\d{{1,3}}(?!\d)(?:{_AND}\d{{1,3}}(?![\d.,]*\d))*)"
 )
 _LABEL = re.compile(  # "Ausgabe 2026-01-01", "Kommentar der Ausgabe vom 1. Juli 2026": up to its date
     r"(?<!\w)(?:(?:[\w-]*ausgaben?|fassung(?:en)?|edition)"
-    r"(?:\s+(?:des|vom|von|per|zum|zur|jahres))*|(?:BAG-)?kommentare?s?(?:\s+vom)?)[\s(:,]+$",
+    r"(?:\s+(?:des|vom|von|per|zum|zur|jahres))*|(?:BAG-)?kommentare?s?(?:\s+vom)?)[\s(:,«»„“”\"]+$",
     re.IGNORECASE,
 )
 _YEAR = re.compile(r"(?<![\d.,'’-])(\d{4})(?![\d-]|[.,'’]\d)")
@@ -107,7 +106,11 @@ _OF = re.compile(r"\s+(?:des|der|dieses|dieser|desselben|derselben|von|vom)\s+(?
 _COMMENTARY = re.compile(r"(?:BAG-)?Kommentars?\b(?!\s+(?:zu|zur|zum|über)\b)")
 _IN_COMMENTARY = re.compile(r"Kommentars?[\s,(]+(?:(?:in|im|unter|dem|den)\s+)*$")
 _OWN = re.compile(r"(?:Dokuments?|Ausgabe|Fassung)\b")
-_BESIDE = re.compile(rf"\s*(?:{_OTHER_DOCUMENT}|(?:von|aus)\s+transAL)")  # "Ziffer 2.4 KLV"
+# "Ziffer 2.4 KLV", "(Abschnitt 2.4) von transAL-2"; and before: "von transAL-2, Abschnitt 2.4"
+_BESIDE = re.compile(rf"[\s)]*(?:{_OTHER_DOCUMENT}|(?:von|aus)\s+transAL)")
+_OF_PROJECT = re.compile(r"(?:von|aus)\s+transAL(?:-\d)?[\s,(]+$")
+_TIED_BEFORE = re.compile(rf"(?<!\w)(?:{_OTHER_DOCUMENT}(?:\s+\d+)?|Kommentars?)[\s,(]+$")
+_THIS = re.compile(r"\b(?:dies|jen)\w*\s+$", re.IGNORECASE)
 _CLAUSE_END = re.compile(rf"(?<!\bAnh\.)(?:{pe.SENTENCE_END.pattern})|;")
 
 
@@ -196,6 +199,37 @@ def _blank(m: re.Match) -> str:
     return " " * len(m[0])
 
 
+def _named_sections(text: str) -> list[re.Match]:
+    """The sections ``text`` names. The commentary numbers them 1, 2.1, 2.2 ..., so a figure
+    without a point is also a number like any other: after "Ziffer", unless a document stands beside
+    it ("Ziff. 5 der KLV", not "die Ziffer 8 in den Verweisen"), and where it counts what "dieser
+    Abschnitt" holds ("in diesem Abschnitt 10 Positionen")."""
+
+    def is_one(m: re.Match) -> bool:
+        before, after = text[: m.start()], text[m.end() :]
+        if "." in m[1]:
+            return True
+        if m[0].lower().startswith("ziff"):
+            of = _OF.match(after)
+            owner = after[of.end() :] if of else ""
+            return bool(
+                _BESIDE.match(after)
+                or re.match(_OTHER_DOCUMENT, owner)
+                or _COMMENTARY.match(owner)
+                or _TIED_BEFORE.search(before)
+            )
+        return not (_THIS.search(before) and re.match(r"\s+[A-ZÄÖÜ]", after))
+
+    return [m for m in SECTION.finditer(text) if is_one(m)]
+
+
+def _without(text: str, found: Sequence[re.Match]) -> str:
+    """``text`` with blanks where ``found`` stands."""
+    for m in found:
+        text = text[: m.start()] + _blank(m) + text[m.end() :]
+    return text
+
+
 def _body(passage: Mapping) -> str:
     """The text of a passage without its section numbers: a reference to a section ("siehe Abschnitt
     2.4") and the number of its own heading are addresses, no values."""
@@ -206,7 +240,7 @@ def _body(passage: Mapping) -> str:
     chapter, dot, _ = section.partition(".")
     if dot:  # "2. Inhaltliche Änderungen ... 2.1 Positionen ...": the chapter's heading before it
         text = re.sub(rf"^\s*{re.escape(chapter)}\.\s+(?=[A-ZÄÖÜ])", _blank, text)
-    return SECTION.sub(_blank, text)
+    return _without(text, _named_sections(text))
 
 
 def _known(cited: Sequence[Mapping], positions: Sequence[Mapping]) -> Numbers:
@@ -258,12 +292,14 @@ def _unknown(read: Numbers, known: Numbers) -> list[str]:
 
 def _of_another_document(text: str, m: re.Match) -> bool:
     """Whether the section at ``m`` is, by the words of its sentence, one of another document. What
-    stands right behind it decides first ("der Analysenliste", "des Kommentars"), then "Kommentar"
-    right before it; else the name of another document anywhere in the sentence is enough."""
+    stands right behind it decides first ("der Analysenliste", "des Kommentars"); else the name of
+    another document anywhere in the sentence is enough, also where the section stands right behind
+    "Kommentar" and the name behind both ("Kommentar (Ziff. 2.4 im Anhang der KLV)"). Only what
+    stands before "Kommentar" does not count then."""
     ends = [e.end() for e in _CLAUSE_END.finditer(text)]
     before = text[max([0, *(e for e in ends if e <= m.start())]) : m.start()]
-    after = text[m.end() : min([len(text), *(e for e in ends if e > m.end())])]
-    if _BESIDE.match(after):
+    after = text[m.end() : min([len(text), *(e for e in ends if e > m.end())])].lstrip("»“”\"")
+    if _BESIDE.match(after) or _OF_PROJECT.search(before):
         return True
     if of := _OF.match(after):
         owner = after[of.end() :]
@@ -272,13 +308,13 @@ def _of_another_document(text: str, m: re.Match) -> bool:
         if owner[:1].isupper() and not _OWN.match(owner):
             return True
     if _IN_COMMENTARY.search(before):
-        return False
+        before = ""
     return bool(re.search(rf"(?<!\w){_OTHER_DOCUMENT}", f"{before} | {after}"))
 
 
 def _sections(text: str, cited: Sequence[Mapping]) -> tuple[str, list[Place]]:
     """The text without the sections it names, and those that are not the cited passages'."""
-    found = list(SECTION.finditer(text))
+    found = _named_sections(text)
     if not found:
         return text, []
     named = [n for m in found for n in re.findall(r"\d+(?:\.\d+)*", m[1])]
@@ -289,7 +325,7 @@ def _sections(text: str, cited: Sequence[Mapping]) -> tuple[str, list[Place]]:
         wrong = [Place("other_document", tuple(m[1] for m in foreign), tuple(have))]
     elif set(named) != set(have):
         wrong = [Place("section", tuple(dict.fromkeys(named)), tuple(have))]
-    return SECTION.sub(_blank, text), wrong
+    return _without(text, found), wrong
 
 
 def _pages(text: str, cited: Sequence[Mapping]) -> list[Place]:

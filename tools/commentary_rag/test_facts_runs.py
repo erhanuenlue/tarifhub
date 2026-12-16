@@ -50,7 +50,7 @@ def test_the_wording_in_use_meets_every_rule_the_ticket_fixed_but_l3():
     assert released / of >= 0.6
     assert 9 <= claude["R4 statements per answer"] <= 12.5
     assert claude["R4 invalid answers"] == 0
-    assert min(local["L1 released statements on the step or the date, per demo run"]) >= 1
+    assert local["L1 released statements on the step or the date, per demo run"] == [3, 3]
     assert local["L2 released with a number the named passage does not print"] == 0
     assert local["L3 not answered"] == ["ca-20261215T233834Z-1ca9e522"]
     main = json.loads((fr.EVIDENCE / "live/main-local.json").read_text(encoding="utf-8"))["runs"]
@@ -59,6 +59,16 @@ def test_the_wording_in_use_meets_every_rule_the_ticket_fixed_but_l3():
         ("local", "4700.00", "1006.00", "citations_outside_supplied")
     }
     assert [r["run_id"][-8:] for r in invalid] == ["1ca9e522", "4c3813e4", "6f287729"]
+
+
+def test_a_statement_on_the_change_gives_its_step_or_its_date_and_not_that_of_1368():
+    """Read by hand from the local runs 783a302f (Aussage 1, 2, 7) and 66238444 (Aussage 5)."""
+    dated = "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+    reason = "1368.00 wird erhöht, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+    assert fr.on_the_change(fr.CORE, [])
+    assert fr.on_the_change(reason, ["2026-07-01/p6/s2.5/5"])
+    assert fr.on_the_change(dated, ["2026-07-01/p5/s2.4/3"])
+    assert not fr.on_the_change(dated, ["2026-07-01/p7/s2.5/1"])  # the date of 1368.00
 
 
 def _answer(*claims: tuple[str, str | None]) -> dict:
