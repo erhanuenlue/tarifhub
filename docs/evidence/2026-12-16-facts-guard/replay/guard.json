@@ -601,6 +601,19 @@
    ],
    "reason": "Die Aussage nennt Abschnitt 2.5, die zitierten Passagen stehen in Abschnitt 2.4 und 2.5"
   },
+  "N11 with the one passage": {
+   "text": "Abschnitt 2.5 begründet die Kürzung der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 %.",
+   "cites": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "before": [
+    "2.5"
+   ],
+   "after": [
+    "2.5"
+   ],
+   "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 2.5"
+  },
   "N12": {
    "text": "Abschnitt 2.4 begründet die Erhöhung der Position 1368.00 von 59.4 TP auf 64.4 TP.",
    "cites": [
@@ -786,17 +799,6 @@
     "2026-07-01/p8/s4.2/1"
    ],
    "before": [],
-   "after": [],
-   "reason": null
-  },
-  "N11 with the one passage": {
-   "text": "Abschnitt 2.5 begründet die Kürzung der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 %.",
-   "cites": [
-    "2026-07-01/p6/s2.5/4"
-   ],
-   "before": [
-    "2.5"
-   ],
    "after": [],
    "reason": null
   }

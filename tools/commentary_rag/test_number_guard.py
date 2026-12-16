@@ -269,16 +269,9 @@ def test_a_section_in_any_other_form_is_read_as_every_number(named):
     assert on(IN_FORCE.format(named.replace("2.4", "2.5")), S24).misplaced
 
 
-def test_two_sections_are_named_for_two_passages_and_no_other():
-    both = (
-        "Die Änderungen aus Abschnitt {} und die Kürzung der Auftragstaxe um 5 TP in Abschnitt {} "
-        "treten per 1. Juli 2026 in Kraft."
-    )
-
-    assert not on(both.format(2.4, 2.5), S24, S25)
-    assert on(both.format(2.4, 2.5), S24).misplaced  # nothing of 2.5 is cited
-    assert on(both.format(2.4, 2.6), S24, S25).misplaced
+def test_one_section_is_named_for_all_cited_passages():
     assert on(IN_FORCE.format("Abschnitt 2.4"), S24, S25).misplaced  # 2.5 is cited, not named
+    assert on(IN_FORCE.format("Abschnitt 2.4 und in Abschnitt 2.5"), S24, S25).missing == ("2.5",)
     assert on(IN_FORCE.format("den Abschnitten 2.4 und 2.5"), S24, S25).missing == ("2.5",)
     assert on(IN_FORCE.format("Abschnitt 2.4.1"), S24).misplaced
 
@@ -308,29 +301,45 @@ def test_the_exception_frees_the_section_number_and_nothing_else():
     assert on(dated.format("1. August 2026"), S24).missing == ("1. August 2026",)
     assert on(dated.format("1. Juli 2026") + " Es sind 2.4 TP.", S24).missing == ("2.4",)
 
-    cut = "Die Kürzung der Auftragstaxe um {} TP wird in Abschnitt 2.5 begründet."
+    cut = "Der Abschnitt 2.5 beschreibt die Kürzung der Auftragstaxe um {} TP."
     assert not on(cut.format(5), S25)
     assert on(cut.format("2.5"), S25).missing == ("2.5",)
     assert on(cut.format(7), S25).missing == ("7",)
-    coded = "Die Änderung der Position {} wird in Abschnitt 2.4 beschrieben."
-    assert on(coded.format("1619.00"), f"{JUL}/p5/s2.4/1").missing == ("1619.00",)
+    part = OWN_FORMS[2][0]
+    assert on(part.replace("1006.00", "1619.00"), f"{JUL}/p5/s2.4/1").missing == ("1619.00",)
+    assert on(part.replace("20 %", "30 %"), f"{JUL}/p5/s2.4/1").missing == ("30",)
 
 
-def test_only_a_sentence_of_the_closed_vocabulary_has_the_exception():
-    """Each word of both editions put at each place of the sentence: whatever still passes is of the
-    list, so no name of a source, no value and no second section can stand beside the number."""
+OWN_FORMS = [  # the first sentences of bce9b6ab A9, a3566dac A5 and 1687d9df A5, as they ran
+    ("Gültigkeit: Die Änderungen nach Abschnitt 2.4 treten per 1. Juli 2026 in Kraft.", S24),
+    (
+        "Der Abschnitt 2.5 desselben Kommentars beschreibt die Kürzung der Auftragstaxe als 5 TP und "
+        "die Kürzung der 10 umsatzstärksten Analysepositionen als 10 bzw. 20 %.",
+        S25,
+    ),
+    (
+        "Die Änderung der Position 1006.00 ist Teil einer umsatzstärksten Analysepositionen-Kürzung "
+        "um 20 %, wie in der Tabelle im Abschnitt 2.4 beschrieben.",
+        f"{JUL}/p5/s2.4/1",
+    ),
+]
+
+
+@pytest.mark.parametrize(("sentence", "cited"), OWN_FORMS)
+def test_no_word_can_be_added_to_a_sentence_with_the_exception(sentence, cited):
+    """Each word of both editions put at each place: the name of another source, an amount or a
+    second section would be one of them."""
     words = {w for p in RECORDS.values() for w in re.findall(r"[\w.-]*\w", p["text"])}
-    sentence, cited = IN_FORCE.format("Abschnitt 2.4"), [RECORDS[S24]]
-    gaps = [0, *(m.end() for m in re.finditer(" ", sentence))]
-    left = {
+    records = [RECORDS[cited]]
+
+    assert not on(sentence, cited) and number_guard._own_section(sentence, records)
+    assert len(words) > 1200
+    assert not [
         w
         for w in words
-        for g in gaps
-        if number_guard._own_sections(f"{sentence[:g]}{w} {sentence[g:]}", cited)
-    }
-
-    assert len(words) > 1200
-    assert {w.lower() for w in left} <= {w.lower() for w in number_guard.CLOSED_WORDS}
+        for g in [0, *(m.end() for m in re.finditer(" ", sentence))]
+        if number_guard._own_section(f"{sentence[:g]}{w} {sentence[g:]}", records)
+    ]
 
 
 def test_only_the_first_sentence_has_the_exception():
@@ -695,4 +704,62 @@ def test_p2_a_wrong_address_is_held_back_though_its_number_is_printed(text, cite
     ],
 )
 def test_p2_a_document_that_is_the_topic_holds_nothing_back(text, cited):
+    assert not on(text, cited)
+
+
+# --- the third recheck of #189 -------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"),
+    [
+        (  # P1: the date of another edition behind "des Kommentars"
+            "Die Änderungen in Abschnitt 2.4 und in Abschnitt 4.2 des Kommentars per 1. Januar 2026 "
+            "treten per 1. Juli 2026 in Kraft.",
+            [S24, f"{JUL}/p8/s4.2/1"],
+        ),
+        (  # P1: the tariff, and a position, as the source of the section
+            "Der Tarif nennt in Abschnitt 2.5 die Kürzung der Auftragstaxe um 5 TP.",
+            [S25],
+        ),
+        (
+            "Position 1368.00 nennt in Abschnitt 2.5 die Erhöhung von 59.4 TP auf 64.4 TP.",
+            [f"{JUL}/p6/s2.5/5"],
+        ),
+        (  # P1: the ID of one of the passages behind the sentence
+            f"Die Änderungen in Abschnitt 2.4 und in Abschnitt 2.5 treten per 1. Juli 2026 in Kraft {S24}",
+            [S24, f"{JUL}/p7/s2.5/1"],
+        ),
+        (f"Die Änderungen in Abschnitt 2.4 treten per 1. Juli 2026 in Kraft {S24}", [S24]),
+    ],
+)
+def test_p1_only_a_whole_sentence_of_a_fixed_form_has_the_exception(text, cited):
+    assert {"2.4", "2.5"} & set(on(text, *cited).missing)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Die Voraussetzungen stehen in der KLV unter Abschnitt 3.2.",
+        "Gemäss Abschnitt 3.2 im KLV-Anhang ist ein konsekutiver Master-Abschluss erforderlich.",
+        "Gemäss Ziffer 1 des Weiterbildungsprogramms ist ein konsekutiver Master-Abschluss nötig.",
+        "Laut Kommentar (Abschnitt 3.2 des Weiterbildungsprogramms) ist ein Master-Abschluss nötig.",
+        "Laut Kommentar (Abschnitt 3.2 des Tarifvertrags) ist ein Master-Abschluss nötig.",
+    ],
+)
+def test_p2_a_section_given_to_another_document_is_held_back(text):
+    assert [p.kind for p in on(text, f"{JAN}/p5/s3.2/1").misplaced] == ["other_document"]
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"),
+    [
+        ("Die KLV wird in Abschnitt 3.2 erwähnt.", f"{JAN}/p5/s3.2/1"),
+        (
+            "Kürzung der Auftragstaxe in TP gemäss dieser Seite: 5 (von 21.6 auf 16.6 TP).",
+            f"{JUL}/p6/s2.5/5",
+        ),
+    ],
+)
+def test_p2_a_document_or_a_page_that_is_only_mentioned_holds_nothing_back(text, cited):
     assert not on(text, cited)

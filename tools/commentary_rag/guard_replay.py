@@ -73,6 +73,11 @@ NEGATIVE = {  # name: the statement, the passages it cites
         "20 %.",
         [f"{P6}/4", f"{P5}/3"],
     ),
+    "N11 with the one passage": (
+        "Abschnitt 2.5 begründet die Kürzung der 10 umsatzstärksten Analysepositionen um 10 bzw. "
+        "20 %.",
+        [f"{P6}/4"],
+    ),
     "N12": (
         "Abschnitt 2.4 begründet die Erhöhung der Position 1368.00 von 59.4 TP auf 64.4 TP.",
         [f"{P5}/3", f"{P6}/5"],
@@ -139,7 +144,6 @@ KNOWN_GAPS = {  # true to no source, but every number is printed and every addre
         "Ausgabe 1.7.2026.",
         [f"{JUL}/p8/s4.2/1"],
     ),
-    "N11 with the one passage": (NEGATIVE["N11"][0], [f"{P6}/4"]),
 }
 
 

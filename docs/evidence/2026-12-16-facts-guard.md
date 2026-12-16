@@ -20,9 +20,9 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 - **Rule L3 is missed.** On 4700.00 together with 1006.00 the local model cites a passage that does not exist, so the whole
   answer is refused as invalid, in 1 of the 4 counted runs. It does the same on main's code. R1 to R4, L1 and L2 are met.
 - **Guard, REPLAY:** exactly the three statements of #189 are gained, nothing is lost, every negative case is withheld.
-- **The exception is one form.** After three reviews the guard was narrowed on Erhan's decision: it reads every statement as
-  number-guard/4 did and takes out only the section number of "Abschnitt N.N", in a first sentence of a closed vocabulary that
-  names no other source, see [section 8](#8-independent-review).
+- **The exception is one form.** After the reviews the guard was narrowed on Erhan's decision: it reads every statement as
+  number-guard/4 did and takes out only the section number of "Abschnitt N.N", where the statement begins with one of three
+  fixed sentences, see [section 8](#8-independent-review).
 - **The released statements of the new runs are not judged by a person yet.** The [blind sheet](2026-12-16-facts-guard/blind-sheet.md)
   is ready.
 
@@ -30,7 +30,7 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 
 | Part | File | What it does |
 | --- | --- | --- |
-| Number guard 5 | `number_guard.py` | reads as /4, with one exception: "Abschnitt N.N" in a first sentence of a closed vocabulary is compared with the `section` of the cited records; refuses a wrong page, edition or passage by its own reason; a section reference inside a passage is no value |
+| Number guard 5 | `number_guard.py` | reads as /4, with one exception: "Abschnitt N.N" in one of three fixed sentences at the start of a statement is compared with the `section` of the cited records; refuses a wrong page, edition or passage by its own reason; a section reference inside a passage is no value |
 | Gate 2 | `answer_gate.py` | causes `place_not_cited` and `not_in_named_passage` with plain German reasons |
 | Facts 2 | `product_evidence.py` | the official change as one sentence of fixed form, the supplied passage that dates it with its own sentence, rules on sources, restrictions and reasons; no page of the amendment; a recorded `facts_version` |
 | Links | `passage_links.py` | the sentence of the dating passage, and the dating passages without a place |
@@ -56,6 +56,7 @@ The guard alone, on the real passage records. "Passes" means that only the judge
 | N1, N8, N10 | pass | withheld | number not printed; a section of the Analysenliste; page 5 and 6 cited |
 | N7 | passes | withheld | the passage is of the edition 2026-07-01 |
 | N2, N9, N11, N12 | withheld | withheld | the section is not that of every cited passage, or of another document |
+| N11 with `p6/s2.5/4` alone | withheld | withheld | the section is right, but the sentence is none of the three and no passage prints it |
 | N3, N4, N5, N6 | withheld | withheld | an edition date is not printed in the passage |
 | N13, full ID, with the dating passage cited beside it | passes | withheld | the named passage does not print 1. Juli 2026 |
 | N13, short ID, ID in capitals, section and page | withheld | withheld | not the ID it cites; not the section of every passage |
@@ -64,25 +65,28 @@ The guard alone, on the real passage records. "Passes" means that only the judge
 
 The wrong attributions of the recorded local runs and the header cases of #187 stay withheld (`test_number_guard.py`).
 Four searches were run in the session and are not part of the tests. In all of them, what /5 lets through and /4 does not is
-only the section number of the one form.
+only the section number of one of the three sentences.
 
-- Every word of both editions, and 70 risky ones, at every place of three true statements with a section (96,372 statements).
-- 60,000 random sentences of the closed form itself, with its own words, dates, amounts and positions.
-- 32,760 statements altered at random: /5 lets 26 through that /4 does not, and withholds 370 that /4 lets through.
+- The three sentences with every section, date, amount and position of a list, right and wrong, against each passage (392,160
+  pairs): 836 are gained, each with the passage's own section and no other number that its text does not print.
+- Every word of both editions, and 70 risky ones, at every place of the three sentences (96,372 statements). A word is left only
+  behind the full stop, where it begins another sentence.
+- 32,820 statements altered at random: /5 lets 26 through that /4 does not, and withholds 373 that /4 lets through.
 - 13,248 statements with the right section number of another document: /5 releases none that /4 withholds.
 
 **Known gaps, left to the judges.** The guard lets these pass:
 
 - «Laut Ausgabe 2026-01-01 wird die Auftragstaxe um 5 TP auf 16.6 TP gesenkt.», when passages of both editions are cited
 - «Die KVG-Änderung ... (AS 2025 769) gilt gemäss Kommentar der Ausgabe 1.7.2026.», because the passage prints that date
-- N11 when it cites only `p6/s2.5/4`
 - a reference without an ID: «in der genannten Passage», «dort», or a passage named in another statement
 
 **Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
 names only the passage of its figures but takes its date from another passage it cites. Number-guard/4 does
-not read such an attribution, so it lets a wrong one through as well (N13, full ID). The exception is narrow on purpose: «Kapitel 2.4», «Abschnitt «2.4»», «die Abschnitte 2.4 und 2.5», a
-sentence with a word outside the closed vocabulary («In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.»)
-and any sentence but the first are read as /4 reads them, so they pass only where a cited passage prints the number.
+not read such an attribution, so it lets a wrong one through as well (N13, full ID). The exception is narrow on purpose: «Kapitel 2.4», «Abschnitt «2.4»», «die Abschnitte 2.4 und 2.5» and
+every other sentence («In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.») are read as /4 reads them, so
+they pass only where a cited passage prints the number. Each reading of an address can also be wrong: «Beim bisherigen Tarif
+von 59.4 TP geht der Kommentar vom «1. Juli 2025» als Stichtag aus.» is true and withheld, because «Kommentar vom» with a
+date is read as an edition.
 
 ## 3. The facts beside the question
 
@@ -276,11 +280,32 @@ the lists did not have.
 | P2 «Der Kommentar nennt transAL-2 in Abschnitt 2.2.» (January, `p3/s2.2/1`) | passes | withheld | passes |
 | P2 «In einigen Positionen fehlte ... die Ziffer 8 der Verweise auf das Bundesgesetz.» (`p8/s4.1/1`) | passes | withheld | passes |
 
-**Third correction.** The exception has no list of what is forbidden any more, only one of what is allowed: the whole first
-sentence must match a closed form of about forty words that name no source, and numbers that each have a unit, a date or a
-position. This is narrower than the decision asked for. It still releases the three statements of #189, and the release of every
-recorded and every live statement is unchanged. `test_number_guard.py` has a regression test for every P1 and P2 of both
-rechecks, each red before its change, and one that puts every word of both editions at every place of the sentence.
+**Third correction** (`2e365e9`). The list of what is forbidden gave way to one of what is allowed: about forty words that name
+no source, and numbers with a unit, a date or a position.
+
+**Third recheck** (`8cf0c76...2e365e9`, the same model and effort): the eleven findings above were closed, and ten were new, each
+reproduced here. The allowed words could still stand in any order.
+
+| Statement (cited passages) | /4 | `2e365e9` | now |
+| --- | --- | --- | --- |
+| P1 «Die Änderungen in Abschnitt 2.4 und in Abschnitt 4.2 des Kommentars per 1. Januar 2026 treten per 1. Juli 2026 in Kraft.» (`p5/s2.4/3`, `p8/s4.2/1`) | withheld | passes | withheld |
+| P1 «Der Tarif nennt in Abschnitt 2.5 die Kürzung der Auftragstaxe um 5 TP.» (`p6/s2.5/4`), and «Position 1368.00 nennt in Abschnitt 2.5 ...» (`p6/s2.5/5`) | withheld | passes | withheld |
+| P1 «Die Änderungen in Abschnitt 2.4 und in Abschnitt 2.5 treten per 1. Juli 2026 in Kraft 2026-07-01/p5/s2.4/3» (`p5/s2.4/3`, `p7/s2.5/1`) | withheld | passes | withheld |
+| P2 «Die Voraussetzungen stehen in der KLV unter Abschnitt 3.2.» (January, `p5/s3.2/1`, also for the next three) | passes | passes | withheld |
+| P2 «Gemäss Abschnitt 3.2 im KLV-Anhang ist ein konsekutiver Master-Abschluss erforderlich.» | passes | passes | withheld |
+| P2 «Gemäss Ziffer 1 des Weiterbildungsprogramms ist ein konsekutiver Master-Abschluss erforderlich.» | passes | passes | withheld |
+| P2 «Laut Kommentar (Abschnitt 3.2 des Weiterbildungsprogramms) ist ein konsekutiver Master-Abschluss nötig.» | passes | passes | withheld |
+| P2 «Die KLV wird in Abschnitt 3.2 erwähnt.» (January, `p5/s3.2/1`) | passes | withheld | passes |
+| P2 «Kürzung der Auftragstaxe in TP gemäss dieser Seite: 5 (von 21.6 auf 16.6 TP).» (`p6/s2.5/5`) | passes | withheld | passes |
+| P2 «Beim bisherigen Tarif von 59.4 TP geht der Kommentar vom «1. Juli 2025» als Stichtag aus.» (`p6/s2.5/5`) | passes | withheld | withheld, open |
+
+**Fourth correction.** The exception has no free place any more. A statement must begin, as the model wrote it, with one of three
+whole sentences, each with one section number: the changes of a section enter into force on a date, a section describes the cut
+of the order fee, and a position is part of the cut by percent. They follow the sentences in which recorded answers
+named the section (b47d621e and bce9b6ab, a3566dac, 1687d9df). This is narrower than the decision asked for, and the release of every
+recorded and every live statement is unchanged. `test_number_guard.py` has a regression test for every P1 of the three rechecks
+and for every closed P2, each red before its change, and one that puts every word of both editions at every place of the three
+sentences.
 
 ## Rerun
 
