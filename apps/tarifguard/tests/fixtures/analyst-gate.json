@@ -1,5 +1,5 @@
 {
- "_provenance": "Written by tools/commentary_rag/gate_replay.py fixture; test_gate_replay.py fails when it differs. run_2 and run_2_source_check_off: live run ca-20261214T232220Z-a8be2e43 (Claude route) read back through the release gate (answer_gate.gate), with its recorded verdicts and with no judge. nothing_released: hand-written claims and a hand-written date without a place in the same frame, both judges made to support the claims (no model call). passages: a live run of issue #189 over the product's own passages (passage_replay.console_run).",
+ "_provenance": "Written by tools/commentary_rag/gate_replay.py fixture; test_gate_replay.py fails when it differs. run_2 and run_2_source_check_off: live run ca-20261214T232220Z-a8be2e43 (Claude route) read back through the release gate (answer_gate.gate), with its recorded verdicts and with no judge. nothing_released: hand-written claims and a hand-written date without a place in the same frame, both judges made to support the claims (no model call). passages: a live run of issue #189 over the product's own passages (passage_replay.console_run). amendment_only: one sentence on 1006.00 without a citation, as the model wrote it in live run ca-20261215T233231Z-f1a3372b, both judges made to find nothing (issue #194, no model call): its place is the amendment.",
  "run_2": {
   "run_id": "ca-20261214T232220Z-a8be2e43",
   "brief_run_id": null,
@@ -21,10 +21,7 @@
      "index": 0,
      "name": "Aussage 1",
      "text": "Laut Kommentar der Ausgabe 2026-07-01 wird der Tarif der Auftragstaxe (Position 4700.00) um 5 TP gesenkt, von 21.6 TP auf 16.6 TP.",
-     "citations": [
-      "2026-07-01/p6/s2.5/5",
-      "2026-07-01/p6/s2.5/4"
-     ],
+     "citations": [],
      "mark": "confirmed",
      "confirmed_by": "brief",
      "judged": true,
@@ -424,7 +421,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/2",
+     "gate": "answer-gate/3",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
@@ -478,10 +475,7 @@
      "index": 0,
      "name": "Aussage 1",
      "text": "Laut Kommentar der Ausgabe 2026-07-01 wird der Tarif der Auftragstaxe (Position 4700.00) um 5 TP gesenkt, von 21.6 TP auf 16.6 TP.",
-     "citations": [
-      "2026-07-01/p6/s2.5/5",
-      "2026-07-01/p6/s2.5/4"
-     ],
+     "citations": [],
      "mark": "confirmed",
      "confirmed_by": "brief",
      "judged": false,
@@ -859,7 +853,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/2",
+     "gate": "answer-gate/3",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
@@ -868,7 +862,7 @@
     {
      "position": "4700.00",
      "official_change": "reported",
-     "commentary": "cited",
+     "commentary": "not_cited",
      "reason": "n/a",
      "unrelated_citations": []
     }
@@ -1235,7 +1229,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/2",
+     "gate": "answer-gate/3",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
@@ -1757,7 +1751,7 @@
     "latency_s": 7.525,
     "cost_usd": 0.071896,
     "versions": {
-     "gate": "answer-gate/2",
+     "gate": "answer-gate/3",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
@@ -1788,6 +1782,136 @@
     "cost_usd": 0.132916
    }
   ],
+  "notice": null
+ },
+ "amendment_only": {
+  "run_id": "mock-nur-aenderungsdokument",
+  "brief_run_id": null,
+  "created_at": "2026-12-14T23:22:20+00:00",
+  "provider": {
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "base": "https://api.anthropic.com"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 1006.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "answer": {
+   "claims": [
+    {
+     "index": 0,
+     "name": "Aussage 1",
+     "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.",
+     "citations": [],
+     "mark": "confirmed",
+     "confirmed_by": "brief",
+     "judged": true,
+     "anchors": [
+      {
+       "position": "1006.00",
+       "claim": "official_amendment",
+       "role": "official_amendment",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "kind": "amendment_pdf",
+       "page": 4,
+       "mode": "row",
+       "find": [
+        "1006.00",
+        "47.7",
+        "38.2"
+       ],
+       "status": "confirmed",
+       "stated": "47.7 -> 38.2",
+       "text": null,
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  },
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p5/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 5,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "brief",
+    "rank": 1
+   }
+  ],
+  "searches": [],
+  "calls": [],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 1006.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+   "facts": "Testdaten: keine Fakten gesendet.",
+   "seeded": [
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "follow_ups": [],
+   "agent_search_rounds": 2,
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   },
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 1
+   },
+   "uncovered": []
+  },
+  "verification": {
+   "status": "consistent",
+   "released": 1,
+   "statements": 1,
+   "summary": "1 von 1 Aussagen des Modells belegt und übernommen",
+   "notice": null,
+   "not_released": [],
+   "missing_evidence": {
+    "count": 0,
+    "note": null
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 0.0,
+    "cost_usd": 0.0,
+    "versions": {
+     "gate": "answer-gate/3",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "checks": [
+    {
+     "position": "1006.00",
+     "official_change": "reported",
+     "commentary": "not_cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  },
+  "cost_usd": 0.0,
+  "elapsed_ms": 0,
+  "books": {
+   "ledger": "analyst-claude-ledger.jsonl",
+   "limit_usd": 25.0
+  },
+  "answer_problems": null,
+  "attempts": [],
   "notice": null
  }
 }

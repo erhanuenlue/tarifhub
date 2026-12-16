@@ -3,7 +3,8 @@ decision rules the ticket fixed before the first run, and Erhan's blind sheet.
 
     python tools/commentary_rag/facts_runs.py export <runs folder> --write .../live/runs.json
     python tools/commentary_rag/facts_runs.py rules        # offline, from the committed runs
-    python tools/commentary_rag/facts_runs.py sheet --write .../blind-sheet.md
+    python tools/commentary_rag/facts_runs.py sheet        # the sheet as it was judged
+    python tools/commentary_rag/facts_runs.py places --write .../blind-sheet.md   # with every place
 
 ``export`` copies the run records of the API (``TARIFHUB_ANALYST_RUNS``) without the passages'
 texts, which are committed once (``passage_replay.inputs``). ``rules`` reads no verdict of a person:
@@ -210,49 +211,107 @@ def per_run(done: Sequence[Mapping]) -> Iterator[dict]:
         }
 
 
-def sheet(done: Sequence[Mapping]) -> str:
-    """The first run of each question on each route under the wording in use: every released
-    statement with the place of its citations and room for a person's judgement. No mark, no score
-    and no name of a judge."""
-    records = passage_replay.inputs()["after"]
+def _first(done: Sequence[Mapping]) -> dict[tuple, Mapping]:
+    """The first run of each question on each route under the wording in use."""
     first: dict[tuple, Mapping] = {}
     for run in done:
         if run["facts_version"] == product_evidence.facts_version():
             first.setdefault((run["route"], tuple(run["positions"])), run)
-    lines = [
+    return first
+
+
+def _sheet(head: Sequence[str], column: str, rows: Mapping[tuple, Sequence[tuple[str, str]]],
+           runs: Mapping[tuple, Mapping]) -> str:  # fmt: skip
+    """A sheet of released statements: per run its (statement, place) rows with room for a person's
+    judgement. No mark, no score and no name of a judge."""
+    lines = list(head)
+    for number, ((route, positions), shown) in enumerate(rows.items(), start=1):
+        lines += [
+            "",
+            f"## {number}. {' und '.join(positions)}, Route {'Claude' if route == 'claude' else 'lokal'}",
+            "",
+            f"Lauf `{runs[route, positions]['run_id']}`."
+            + ("" if shown else " Keine freigegebene Aussage."),
+        ]
+        if not shown:
+            continue
+        lines += ["", f"| Nr. | Aussage | {column} | Urteil |", "| --- | --- | --- | --- |"]
+        lines += [
+            f"| {number}.{n} | {text.replace('|', '/')} | {place} | |"
+            for n, (text, place) in enumerate(shown, start=1)
+        ]
+    return "\n".join(lines) + "\n"
+
+
+def _passage(pid: str, records: Mapping[str, Mapping]) -> str:
+    return f"`{pid}` (S. {records[pid]['page']}, Abschnitt {records[pid]['section']})"
+
+
+def shown_places(claim: Mapping, records: Mapping[str, Mapping]) -> list[str]:
+    """Every place a shown statement (``answer_gate``) stands at, for a person who judges it: the
+    rows of the official amendment, each a link to its page where the manifest has the URL, and the
+    cited commentary passages."""
+    rows = []
+    for a in claim["anchors"]:
+        name = (
+            f"Änderungsdokument, Ausgabe {a['edition']}, S. {a['page']}, Zeile der Position "
+            f"{a['position']}"
+        )
+        rows.append(f"[{name}]({a['bag_url']})" if a.get("bag_url") else name)
+    return rows + [_passage(pid, records) for pid in claim["citations"]]
+
+
+def sheet(done: Sequence[Mapping]) -> str:
+    """The sheet of 16 December 2026 as Erhan judged it: the cited passages alone, and «keine»
+    where the model cited none (issue #194: ``sheet_with_places`` names the amendment too). Its
+    SHA-256 is in the key of the second judge's set S2, so this rendering stays."""
+    records, first = passage_replay.inputs()["after"], _first(done)
+    rows = {
+        key: [
+            (text, "<br>".join(_passage(pid, records) for pid in cited) or "keine")
+            for text, cited, row in statements(run)
+            if row["released"]
+        ]
+        for key, run in first.items()
+    }
+    head = [
         "# Blindbogen: freigegebene Aussagen der neuen Live-Läufe",
         "",
         "Erster Lauf jeder Frage auf jeder Route mit den endgültigen Fakten (LIVE). Bitte jede Aussage am Original der zitierten "
         "Passagen prüfen und eintragen: wahr, teilweise oder falsch, mit dem Wort, an dem es liegt.",
     ]
-    for number, ((route, positions), run) in enumerate(first.items(), start=1):
-        shown = [(t, c) for t, c, row in statements(run) if row["released"]]
-        lines += [
-            "",
-            f"## {number}. {' und '.join(positions)}, Route {'Claude' if route == 'claude' else 'lokal'}",
-            "",
-            f"Lauf `{run['run_id']}`." + ("" if shown else " Keine freigegebene Aussage."),
+    return _sheet(head, "Zitierte Passagen (Seite, Abschnitt)", rows, first)
+
+
+def sheet_with_places(done: Sequence[Mapping]) -> str:
+    """The same runs through this checkout's gate, every released statement with all the places it
+    is shown with."""
+    records, first = passage_replay.inputs()["after"], _first(done)
+    rows = {
+        key: [
+            (c["text"], "<br>".join(shown_places(c, records)))
+            for c in (replayed(run).answer or {"claims": []})["claims"]
         ]
-        if not shown:
-            continue
-        lines += [
-            "",
-            "| Nr. | Aussage | Zitierte Passagen (Seite, Abschnitt) | Urteil |",
-            "| --- | --- | --- | --- |",
-        ]
-        for n, (text, cited) in enumerate(shown, start=1):
-            places = "<br>".join(
-                f"`{pid}` (S. {records[pid]['page']}, Abschnitt {records[pid]['section']})"
-                for pid in cited
-            )
-            lines.append(f"| {number}.{n} | {text.replace('|', '/')} | {places or 'keine'} | |")
-    return "\n".join(lines) + "\n"
+        for key, run in first.items()
+    }
+    head = [
+        "# Blindbogen: freigegebene Aussagen mit ihren Quellenorten",
+        "",
+        "Erster Lauf jeder Frage auf jeder Route mit den endgültigen Fakten: aufgezeichnete Live-Läufe, mit der heutigen Freigabe "
+        "noch einmal gelesen (Wiedergabe, kein neuer Aufruf).",
+        "",
+        "Bitte jede Aussage an den Quellenorten ihrer eigenen Zeile prüfen: an den genannten Passagen des Kommentars und, wo es "
+        "steht, an der genannten Zeile des amtlichen Änderungsdokuments. Das Änderungsdokument zählt als Quelle wie eine Passage. "
+        "Eintragen: belegt, teilweise oder unbelegt, mit dem Wort, an dem es liegt.",
+    ]
+    return _sheet(head, "Quellenorte", rows, first)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """``export`` writes the committed runs, ``rules`` prints the counts, ``sheet`` the sheet."""
+    """``export`` writes the committed runs, ``rules`` prints the counts, ``sheet`` the sheet as it
+    was judged and ``places`` the one that names every place."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("export", "rules", "sheet"))
+    parser.add_argument("command", choices=("export", "rules", "sheet", "places"))
     parser.add_argument("folder", type=Path, nargs="?")
     parser.add_argument("--write", type=Path)
     args = parser.parse_args(argv)
@@ -266,8 +325,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             + "\n ]\n}\n"
         )
-    elif args.command == "sheet":
-        text = sheet(runs())
+    elif args.command in ("sheet", "places"):
+        text = (sheet if args.command == "sheet" else sheet_with_places)(runs())
     else:
         text = json.dumps(
             {"rules": rules(runs()), "per_run": list(per_run(runs()))}, ensure_ascii=False, indent=1

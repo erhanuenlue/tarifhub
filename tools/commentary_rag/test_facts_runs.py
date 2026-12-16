@@ -23,7 +23,22 @@ WORDINGS = json.loads((fr.EVIDENCE / "live/wordings.json").read_text(encoding="u
 
 @pytest.mark.parametrize("run", ANSWERED, ids=[r["run_id"][-8:] for r in ANSWERED])
 def test_a_live_run_reads_back_as_it_ran(run):
-    assert fr.replayed(run).protocol["gate"] == run["gate"]
+    """Every field the record carries. Issue #194 adds two things the record of answer-gate/2 cannot
+    have: the gate's version, and per claim the citations no longer shown (``dropped_citations``)."""
+    ran, now = run["gate"], fr.replayed(run).protocol["gate"]
+
+    assert ran["versions"] == {
+        "gate": "answer-gate/2",
+        "brief_confirmation": "brief-confirmation/3",
+        "number_guard": "number-guard/5",
+    }
+    assert now["versions"] == {**ran["versions"], "gate": "answer-gate/3"}
+    rows = list(zip(ran["statements"], now["statements"], strict=True))
+    assert [{k: new[k] for k in old} for old, new in rows] == ran["statements"]
+    assert all(
+        new.keys() - old.keys() == ({"dropped_citations"} if old["where"] == "claims" else set())
+        for old, new in rows
+    )
 
 
 def test_the_wording_in_use_is_one_that_was_measured():

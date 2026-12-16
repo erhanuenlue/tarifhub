@@ -64,6 +64,7 @@ GROUPS = {
         "uncited",
         "citation_unrelated",
         "place_not_cited",
+        "no_checked_place",
         "judge_quote_invalid",
     ),
     "numeric_mismatch": ("number_not_in_citation", "uncheckable", "not_in_named_passage"),

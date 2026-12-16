@@ -23,11 +23,13 @@ import {
   attemptText,
   checksRanText,
   confirmedText,
+  hasPlace,
   longDate,
   officialLine,
   searchesText,
   unrelatedCitationsText,
   verificationText,
+  withoutPlace,
 } from "@/lib/analyst";
 
 /**
@@ -37,7 +39,9 @@ import {
  * with the button that opens the amendment at its page. Below it, on the labelled AI surface
  * (.ai-content), stand only the model's statements the service released (the release gate, #182):
  * confirmed by every judge of the source check or by the code against the officially confirmed
- * brief, each with its number in the model's answer and who confirmed it. Every other statement is
+ * brief, each with its number in the model's answer, who confirmed it and the place it rests on,
+ * which the reader can open (#194: one that reaches the console without is not shown as confirmed).
+ * Every other statement is
  * a name, a mark and a plain reason under "Nicht übernommen": its wording is in no response, so the
  * console has none to show. Outside the AI surface too: how many statements were taken over, what
  * the code checks, what each mark used means, and everything the run did (provider and model, who
@@ -340,7 +344,7 @@ function OfficialLines({ items, anchors, onOpen }: { items: PositionBrief[]; anc
 function Answer({
   run,
   answer,
-  verification: v,
+  verification,
   byId,
   onPassage,
   onOpen,
@@ -352,10 +356,21 @@ function Answer({
   onPassage: (p: AgentPassage) => void;
   onOpen: (a: Anchor) => void;
 }) {
+  const claims = answer.claims.filter((c) => hasPlace(c, byId));
+  const unplaced = answer.claims.filter((c) => !hasPlace(c, byId));
+  const v = unplaced.length
+    ? { ...verification, released: claims.length, not_released: [...verification.not_released, ...unplaced.map(withoutPlace)] }
+    : verification;
   return (
     <>
       <div className="space-y-0.5">
         <p className="text-sm font-medium text-navy" data-testid="agent-summary">{v.summary}</p>
+        {unplaced.length ? (
+          <p className="text-sm font-medium text-warning" role="status" data-testid="agent-without-place">
+            {unplaced.length} davon {unplaced.length === 1 ? "hat" : "haben"} keinen prüfbaren Quellenort und{" "}
+            {unplaced.length === 1 ? "ist" : "sind"} hier nicht gezeigt.
+          </p>
+        ) : null}
         <p className="text-xs text-muted" data-testid="agent-checks-ran">{checksRanText(v.source_check, run.replay, run.mock)}</p>
       </div>
       {v.notice ? (
@@ -364,9 +379,9 @@ function Answer({
         </p>
       ) : null}
       <AiContent className="space-y-2 text-sm">
-        {answer.claims.length ? (
+        {claims.length ? (
           <ol className="list-decimal space-y-2 pl-6">
-            {answer.claims.map((claim) => (
+            {claims.map((claim) => (
               <li key={claim.index} value={claim.index + 1} data-testid="agent-claim">
                 <span data-testid="agent-claim-text">{claim.text}</span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-1 text-xs">
@@ -385,9 +400,7 @@ function Answer({
                     const p = byId.get(id);
                     return p ? (
                       <SourceButton key={id} title={id} label={"Kommentar S. " + p.page} onClick={() => onPassage(p)} testId="agent-citation" />
-                    ) : (
-                      <span key={id}>[{id}]</span>
-                    );
+                    ) : null; // an ID the run holds no passage for is no place to open
                   })}
                 </span>
               </li>
@@ -415,7 +428,7 @@ function Answer({
             </li>
           ))}
         </ul>
-        <Legend claims={answer.claims} verification={v} />
+        <Legend claims={claims} verification={v} />
       </div>
     </>
   );

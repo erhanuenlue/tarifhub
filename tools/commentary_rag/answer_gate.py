@@ -3,7 +3,10 @@
 A model statement leaves the API only when it is confirmed: by every judge of the source check
 (``claim_verifier``, the strict policy) or by the code against the officially confirmed brief
 (``brief_confirmation``); and only when every number in it has a place it comes from
-(``number_guard``). Everything else is named with a mark and a plain reason, without its wording.
+(``number_guard``). It also needs a source place that code has checked and the reader can open
+(``_placed``, issue #194): the passages it cites, or the amendment rows the code confirmed it by.
+Beside those rows a cited passage is shown only when it prints every number of the statement
+(``_beside``). Everything else is named with a mark and a plain reason, without its wording.
 Missing-evidence entries carry facts that no check reads as facts, so they are only counted.
 
 The gate fails closed: with the source check off, failed or not run, only what the code confirmed
@@ -24,7 +27,7 @@ import claim_verifier
 import number_guard
 import product_evidence
 
-VERSION = "answer-gate/2"
+VERSION = "answer-gate/3"
 
 NAMES = {"claims": "Aussage", "missing_evidence": "Fehlende Evidenz"}
 
@@ -53,6 +56,7 @@ REASONS = {
     "switched_off": f"{_OFF} (ausgeschaltet)",
     "not_configured": f"{_OFF} (keine Prüfmodelle eingerichtet)",
     "no_judge_answered": f"{_OFF} (kein Prüfmodell hat geantwortet)",
+    "no_checked_place": "Die Aussage hat keinen prüfbaren Quellenort",
     "missing_evidence": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
 }
 # The kinds of product_evidence.verify and claim_verifier.check, by cause. A kind that is not
@@ -130,6 +134,60 @@ def _held_back(found: number_guard.Check, citations: int) -> tuple[str, str] | N
     return cause, f"{REASONS[cause]}: {_listed(found.missing or found.misattributed, ' · ')}"
 
 
+def _placed(
+    by: str, citations: Sequence[str], anchors: Sequence[Mapping], passages: Mapping[str, Mapping]
+) -> bool:
+    """The release condition (#194): a shown statement has a checked place the reader can open. By
+    the judges: it cites, and only passages the model was given, each with its record. By the code:
+    rows of the official amendment, each with the document's hash, its edition and its page."""
+    if by == "judges":
+        return bool(citations) and all(pid in passages for pid in citations)
+    return bool(anchors) and all(
+        a.get("claim") == "official_amendment"
+        and a.get("document_sha256")
+        and a.get("edition")
+        and a.get("page")
+        for a in anchors
+    )
+
+
+def _readable(answer: Mapping | None, passages: Mapping[str, Mapping]) -> Mapping | None:
+    """The answer as the judges read it: an ID that is no supplied passage has no text to read."""
+    if not answer:
+        return answer
+    claims = [
+        {**c, "citations": [pid for pid in c.get("citations") or [] if pid in passages]}
+        for c in answer.get("claims") or []
+    ]
+    return {**answer, "claims": claims}
+
+
+def _beside(
+    text: str,
+    citations: Sequence[str],
+    passages: Mapping[str, Mapping],
+    positions: Sequence[Mapping],
+) -> tuple[list[str], list[dict]]:
+    """The citations shown beside the amendment of a code-confirmed statement, and the dropped ones
+    with their reason: the code never read them, so each passage must print every number of the
+    statement itself. The guard reads it alone and without the official line."""
+    shown, dropped = [], []
+    for pid in citations:
+        if pid not in passages:
+            found, reason = number_guard.Check(), "Die Passage lag dem Modell nicht vor"
+        elif found := number_guard.check(text, [passages[pid]], positions):
+            reason = (
+                _misplaced(found.misplaced[0], 1)
+                if found.misplaced
+                else f"Die Passage nennt nicht jede Zahl der Aussage: {' · '.join(found.numbers)}"
+            )
+        else:
+            shown.append(pid)
+            continue
+        dropped.append({"passage_id": pid, "numbers": list(found.numbers), "reason": reason})
+    return shown, dropped
+
+
 def _decide(
     key: tuple[str, int], checked: Mapping, confirmed: bool, off: str | None
 ) -> tuple[str, str | None, str | None]:
@@ -177,8 +235,9 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
         )
         for c in claims
     ]
+    passages = {pid: records[pid] for pid in supplied if pid in records}
     checked = claim_verifier.check(
-        answer,
+        _readable(answer, passages),
         product_evidence.verify(
             answer,
             positions,
@@ -219,10 +278,15 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
             confirmed=read[n].positions,
             names=read[n].names,
         )
+        if by and not _placed(by, citations, read[n].anchors, passages):
+            mark, by, cause = "withheld", None, "no_checked_place"
         reason = cause and REASONS[cause]
         if by and (held := _held_back(guard, len(citations))):
             mark, by, (cause, reason) = "unconfirmed", None, held
         row = {"where": "claims", "index": n, "name": f"{NAMES['claims']} {n + 1}", "mark": mark}
+        dropped = []
+        if by == "brief":
+            citations, dropped = _beside(c["text"], citations, passages, positions)
         if by:
             shown.append(
                 {
@@ -243,6 +307,7 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
                 "cause": cause,
                 "reason": reason,
                 "numbers": list(guard.numbers),
+                "dropped_citations": dropped,
                 "brief": {
                     "confirmed": bool(read[n]),
                     "positions": list(read[n].positions),

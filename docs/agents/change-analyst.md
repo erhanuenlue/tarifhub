@@ -133,6 +133,14 @@ number, date and position number in it must be printed in the text of a passage 
 header the judges read with a passage (edition, document title, page, section, table header) is no evidence, and the
 official line counts only for a statement the code confirmed.
 
+Every shown statement also has a place that code has checked and the reader can open (`answer_gate._placed`, #194). One the
+judges confirm cites at least one passage, and only passages the model was given. One the code confirms stands on the row of
+the amendment, with the document's hash, its edition and its page; it needs no passage. A passage it cites beside that row is
+shown only when the passage's own text prints every number, date and position number of the statement; otherwise the run
+record keeps it under `dropped_citations` with the reason, and the statement stays. Anything without a place is withheld with
+"Die Aussage hat keinen prüfbaren Quellenort". The sheet a person judges released statements on names the same places
+(`facts_runs.py places`), and `place_replay.py` counts them over every recorded run.
+
 One number needs no print (#189): the commentary section in the one form "Abschnitt 2.4", in a sentence that names no
 other source. It is compared with the `section` of the cited passages' records, and every one of them must stand in that
 section. Every other form ("Kapitel 2.4", "Abschnitt «2.4»", "die Abschnitte 2.4 und 2.5") is a number like any other.
