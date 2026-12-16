@@ -1,0 +1,434 @@
+"""The measurement run of the second judge (#184): every statement of a set through every variant,
+three independent passes, each raw answer stored once.
+
+    python tools/commentary_rag/judge_runs.py smoke --limit openai=20 google=10       # PAID
+    python tools/commentary_rag/judge_runs.py project --sets s1 s2 --rows s3=95       # offline
+    python tools/commentary_rag/judge_runs.py freeze                                  # offline
+    python tools/commentary_rag/judge_runs.py run s1 --limit openai=180 google=66     # PAID
+    python tools/commentary_rag/judge_runs.py state                                   # offline
+
+``raw/<set>.jsonl`` holds one line per attempt, appended and never rewritten. A stored final answer
+for (variant, pass, statement, hashes of its text and passages) is never asked for again, so a run
+that stopped goes on where it was; every decision rule is computed offline from this log
+(``judge_eval.py``). A provider that runs out of credit, stays over its rate limit or reaches the
+``--limit`` of this session stops alone, and the calls it did not answer stay open.
+
+The sets are read from files without a label: the statements of the bundle, the rows of the two
+sheets as data, and the passages' envelopes. A measured run starts only from a committed tree and
+under the committed freeze record.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import threading
+import uuid
+from collections import Counter, defaultdict
+from collections.abc import Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
+import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import judge_v2 as jv
+
+ROOT = jv.ROOT
+EVIDENCE = ROOT / "docs/evidence/2026-12-16-judge-v2"
+BUNDLE = EVIDENCE / "bundle"
+RAW = EVIDENCE / "raw"
+FREEZE = EVIDENCE / "freeze.json"
+PLAN = EVIDENCE / "measurement-plan.md"
+STORE = EVIDENCE / "store/passages.json"  # the envelopes of the session's own store
+SETS = {  # the files a set is read from; the first holds the passages
+    "smoke": (BUNDLE / "devset/passages.json", BUNDLE / "devset/statements.jsonl"),
+    "s1": (
+        BUNDLE / "devset/passages.json",
+        BUNDLE / "devset/statements.jsonl",
+        BUNDLE / "devset/pair_texts.jsonl",
+    ),
+    "s2": (STORE, BUNDLE / "sheets/facts-guard-mixed-statements.jsonl"),
+    "s3": (STORE, EVIDENCE / "new-questions-statements.jsonl"),
+}
+SMOKE = 10  # the first lines of the development set
+PASSES = (1, 2, 3)
+
+
+@dataclass(frozen=True)
+class Case:
+    """One statement to judge, with the route that wrote it where its file names one."""
+
+    call: jv.Call
+    route: str | None
+
+
+@dataclass(frozen=True)
+class Set:
+    """A statement set: the statements that cite a passage, and the envelopes they cite."""
+
+    name: str
+    cases: Sequence[Case]
+    envelopes: Mapping[str, str]
+
+
+def load_set(name: str) -> Set:
+    """The statements of a set. One without a citation has nothing to be judged against and is
+    not asked."""
+    passages, *files = SETS[name]
+    rows = [
+        json.loads(line) for file in files for line in file.read_text(encoding="utf-8").splitlines()
+    ]
+    cases = [
+        Case(
+            jv.Call(r.get("id") or f"r{r['nr']:03d}", r["text"], tuple(r["citations"])),
+            r.get("route"),
+        )
+        for r in rows
+        if r["citations"]
+    ]
+    held = json.loads(passages.read_text(encoding="utf-8"))
+    return Set(name, cases[:SMOKE] if name == "smoke" else cases, held)
+
+
+# --- the raw log ------------------------------------------------------------------------------------
+
+
+def entries(name: str) -> list[dict]:
+    """Every logged attempt of a set, in the order it was written."""
+    file = RAW / f"{name}.jsonl"
+    if not file.exists():
+        return []
+    return [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines()]
+
+
+def _key(variant: str, number: int, case: Case, envelopes: Mapping[str, str]) -> tuple:
+    return (
+        variant,
+        number,
+        case.call.id,
+        jv.sha256(case.call.text),
+        *_hashes(case, envelopes).items(),
+    )
+
+
+def _hashes(case: Case, envelopes: Mapping[str, str]) -> dict[str, str]:
+    return {pid: jv.sha256(envelopes[pid]) for pid in dict.fromkeys(case.call.citations)}
+
+
+def _stored(name: str) -> set[tuple]:
+    return {
+        (e["variant"], e["pass"], e["statement"], e["text_sha256"], *e["passages"].items())
+        for e in entries(name)
+        if e["final"]
+    }
+
+
+def missing(name: str, names: Sequence[str], passes: Sequence[int]) -> list[tuple[str, int, Case]]:
+    """The calls of a set that have no final entry yet, pass by pass."""
+    chosen, stored = load_set(name), _stored(name)
+    return [
+        (variant, number, case)
+        for number in passes
+        for case in chosen.cases
+        for variant in names
+        if _key(variant, number, case, chosen.envelopes) not in stored
+    ]
+
+
+def spent() -> dict[str, float]:
+    """The calculated cost per provider over every log of this ticket, today's check included."""
+    total: dict[str, float] = defaultdict(float)
+    for file in sorted(RAW.glob("*.jsonl")):
+        for line in file.read_text(encoding="utf-8").splitlines():
+            entry = json.loads(line)
+            total[entry.get("provider", "openai")] += entry["cost_usd"]
+    return {name: round(total[name], 4) for name in jv.load()["providers"]}
+
+
+# --- the run ----------------------------------------------------------------------------------------
+
+
+def code_commit() -> str:
+    """The commit the calls are made from; refused while anything but the raw logs differs."""
+    raw = RAW.relative_to(ROOT).as_posix()
+    dirty = _git("status", "--porcelain", "--", ".", f":(exclude){raw}")
+    if dirty:
+        raise SystemExit(f"the tree is not committed:\n{dirty}")
+    return _git("rev-parse", "HEAD")
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(
+        ["git", *args], cwd=ROOT, check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+
+def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keyword
+    name: str,
+    *,
+    names: Sequence[str],
+    passes: Sequence[int],
+    limits: Mapping[str, float],
+    env: Mapping[str, str],
+    client: httpx.Client,
+    workers: int | None = None,
+    simulated: bool = False,
+) -> dict:
+    """Ask every open call of a set and log each attempt; both providers at the same time, each
+    with its own number of calls in parallel."""
+    commit = code_commit()
+    freeze = None if name == "smoke" else check_freeze()
+    chosen, every = load_set(name), jv.variants()
+    run_id = f"jr-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
+    lock, stopped, asked = threading.Lock(), {}, Counter()
+    total = Counter(spent())
+    RAW.mkdir(parents=True, exist_ok=True)
+
+    def one(job: tuple[str, int, Case]) -> None:
+        variant, number, case = every[job[0]], job[1], job[2]
+        with lock:
+            if total[variant.provider] >= limits[variant.provider]:
+                stopped.setdefault(variant.provider, "limit")
+            if variant.provider in stopped:
+                return
+        attempts = jv.ask(variant, env[variant.key], client, case.call, chosen.envelopes)
+        shared = {
+            "run_id": run_id,
+            "set": name,
+            "pass": number,
+            **_question(variant, case, chosen.envelopes),
+            "commit": commit,
+            "freeze_sha256": freeze,
+            "simulated": simulated,
+        }
+        with lock, (RAW / f"{name}.jsonl").open("a", encoding="utf-8") as log:
+            for attempt in attempts:
+                log.write(json.dumps(shared | _came_back(attempt), ensure_ascii=False) + "\n")
+                total[variant.provider] += attempt.cost_usd
+            asked[variant.provider] += 1
+            if attempts[-1].halts:
+                stopped.setdefault(variant.provider, attempts[-1].error)
+
+    jobs = defaultdict(list)
+    for job in missing(name, names, passes):
+        jobs[every[job[0]].provider].append(job)
+    pools = [
+        (ThreadPoolExecutor(workers or jv.load()["providers"][provider]["workers"]), todo)
+        for provider, todo in jobs.items()
+    ]
+    futures = [pool.submit(one, job) for pool, todo in pools for job in todo]
+    for pool, _ in pools:
+        pool.shutdown(wait=True)
+    for future in futures:
+        future.result()  # an error in this code is raised, never logged as a verdict
+    return {
+        "run_id": run_id,
+        "asked": sum(asked.values()),
+        "stopped": stopped,
+        "spent": dict(total),
+    }
+
+
+def _question(variant: jv.Variant, case: Case, envelopes: Mapping[str, str]) -> dict:
+    """What was asked, by hash: no statement, no passage."""
+    return {
+        "variant": variant.name,
+        "provider": variant.provider,
+        "requested_model": variant.model,
+        "api": variant.api,
+        "level": variant.level,
+        "form": variant.form,
+        "system_sha256": jv.sha256(jv.system_text(variant.form)),
+        "schema_sha256": jv.sha256(jv.schema(variant.form)),
+        "statement": case.call.id,
+        "text_sha256": jv.sha256(case.call.text),
+        "route": case.route,
+        "passages": _hashes(case, envelopes),
+    }
+
+
+def _came_back(attempt: jv.Attempt) -> dict:
+    """What came back, and what the code made of it."""
+    verdict = attempt.verdict
+    return {
+        "at": datetime.now(UTC).isoformat(timespec="milliseconds"),
+        "attempt": attempt.number,
+        "final": attempt.final,
+        "halts": attempt.halts,
+        "error": attempt.error,
+        "detail": attempt.detail,
+        "http_status": attempt.status,
+        "model": attempt.model,
+        "reply_id": attempt.reply_id,
+        "answer": verdict.answer if verdict else None,
+        "quotes": list(verdict.quotes) if verdict else [],
+        "released": verdict.released if verdict else False,
+        "cause": verdict.cause if verdict else None,
+        "tokens": attempt.tokens,
+        "cost_usd": attempt.cost_usd,
+        "latency_s": attempt.latency_s,
+    }
+
+
+# --- the freeze ---------------------------------------------------------------------------------------
+
+
+def frozen() -> dict:
+    """What is fixed before the first measured call."""
+    config = jv.load()
+    return {
+        "format": "tarifhub-judge-v2-freeze/1",
+        "system_sha256": {f: jv.sha256(jv.system_text(f)) for f in jv.FORMS},
+        "schema_sha256": {f: jv.sha256(jv.schema(f)) for f in jv.FORMS},
+        "user_message": jv.USER_MESSAGE,
+        "user_message_sha256": jv.sha256(jv.USER_MESSAGE),
+        "providers": {
+            name: {
+                k: p[k]
+                for k in (
+                    "model",
+                    "level",
+                    "api",
+                    "max_output_tokens",
+                    "timeout_s",
+                    "input",
+                    "output",
+                )
+            }
+            for name, p in config["providers"].items()
+        },
+        "variants": config["variants"],
+        "passes": list(PASSES),
+        "store": False,
+        "temperature": "the provider's default, not sent",
+        "retry": config["retry"],
+        "release_rule": "released only if urteil is «belegt», belege has at least one entry, every "
+        "entry names a cited passage and its quote is non-empty and stands in that passage's text "
+        "(verbatim or after corpus.normalize on both sides, as text or in the escaped form of the "
+        "envelope), and no technical error occurred; the same for both forms",
+        "plan": PLAN.name,
+        "plan_sha256": jv.sha256(PLAN.read_text(encoding="utf-8")),
+    }
+
+
+def check_freeze() -> str:
+    """The SHA-256 of the committed freeze record; refused when what is in force differs."""
+    text = FREEZE.read_text(encoding="utf-8")
+    stored, now = json.loads(text), frozen()
+    changed = [k for k in {**stored, **now} if stored.get(k) != now.get(k)]
+    if changed:
+        raise SystemExit(f"changed since the freeze: {', '.join(changed)}")
+    return jv.sha256(text)
+
+
+# --- what the log says about the calls, never about the statements --------------------------------------
+
+
+def state(name: str) -> dict:
+    """Calls, technical errors, quotes' outcomes aside, cost and latency per variant: what may be
+    said of a sealed set too. No verdict is read."""
+    out = {}
+    for variant in jv.variants():
+        logged = [e for e in entries(name) if e["variant"] == variant]
+        finals = [e for e in logged if e["final"]]
+        seconds = [e["latency_s"] for e in finals]
+        out[variant] = {
+            "final": len(finals),
+            "attempts": len(logged),
+            "technical_errors": dict(Counter(e["error"] for e in finals if e["error"])),
+            "retried": dict(Counter(e["error"] for e in logged if not e["final"])),
+            "models": sorted({e["model"] for e in finals if e["model"]}),
+            "cost_usd": round(sum(e["cost_usd"] for e in logged), 4),
+            "cost_per_call": _mean([e["cost_usd"] for e in finals]),
+            "seconds_mean": _mean(seconds),
+            "seconds_max": max(seconds, default=None),
+            "output_tokens_max": max(
+                (e["tokens"].get("output") or 0 for e in finals), default=None
+            ),
+        }
+    return out
+
+
+def _mean(values: Sequence[float]) -> float | None:
+    return round(sum(values) / len(values), 4) if values else None
+
+
+def project(rows: Mapping[str, int]) -> dict:
+    """The cost of the matrix per provider, from the mean cost of a smoke call per variant and the
+    number of statements per set, and the same at the dearest smoke call."""
+    out = {}
+    for provider in jv.load()["providers"]:
+        of = [v for v in jv.variants().values() if v.provider == provider]
+        costs = {
+            v.name: [
+                e["cost_usd"] for e in entries("smoke") if e["variant"] == v.name and e["final"]
+            ]
+            for v in of
+        }
+        calls = {name: number * len(PASSES) for name, number in rows.items()}
+        out[provider] = {
+            "calls": {name: n * len(of) for name, n in calls.items()},
+            "usd": {
+                name: round(sum(n * sum(c) / len(c) for c in costs.values()), 2)
+                for name, n in calls.items()
+            },
+            "usd_at_the_dearest_call": round(
+                sum(n * max(c) for n in calls.values() for c in costs.values()), 2
+            ),
+        }
+        out[provider]["total_usd"] = round(sum(out[provider]["usd"].values()), 2)
+    return out
+
+
+def _pairs(values: Sequence[str], kind: type) -> dict:
+    return {name: kind(value) for name, _, value in (v.partition("=") for v in values)}
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """The paid commands need ``--limit`` per provider; the others read files."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    for command in ("smoke", "run"):
+        paid = commands.add_parser(command)
+        if command == "run":
+            paid.add_argument("set", choices=("s1", "s2", "s3"))
+            paid.add_argument("--passes", type=int, nargs="+", default=list(PASSES))
+            paid.add_argument("--variants", nargs="+", default=list(jv.variants()))
+        paid.add_argument("--limit", nargs="+", required=True, metavar="PROVIDER=USD")
+    projected = commands.add_parser("project")
+    projected.add_argument("--sets", nargs="+", default=["s1"])
+    projected.add_argument("--rows", nargs="*", default=[], metavar="SET=ROWS")
+    commands.add_parser("freeze")
+    commands.add_parser("state")
+    args = parser.parse_args(argv)
+    if args.command in ("smoke", "run"):
+        with httpx.Client(limits=httpx.Limits(max_connections=64)) as client:
+            result = run(
+                args.set if args.command == "run" else "smoke",
+                names=args.variants if args.command == "run" else list(jv.variants()),
+                passes=args.passes if args.command == "run" else (1,),
+                limits=_pairs(args.limit, float),
+                env=os.environ,
+                client=client,
+            )
+    elif args.command == "project":
+        counted = {name: len(load_set(name).cases) for name in args.sets}
+        result = project(counted | _pairs(args.rows, int))
+    elif args.command == "freeze":
+        result = frozen()
+        FREEZE.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    else:
+        result = {"spent": spent()} | {name: state(name) for name in SETS if entries(name)}
+    print(json.dumps(result, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

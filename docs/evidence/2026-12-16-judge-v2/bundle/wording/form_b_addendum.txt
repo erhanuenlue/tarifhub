@@ -1,0 +1,31 @@
+Work in this order and fill the output fields in this order.
+
+1. `belege`: for each supplied passage the statement relies on, copy
+   verbatim the sentence or sentences that the statement restates,
+   with the passage ID. Leave the list empty only when no supplied
+   passage restates any part of the statement.
+
+2. `einschraenkungen`: now read only the sentences you copied, not
+   the statement. List every phrase in them, verbatim, that limits or
+   qualifies what the sentence says:
+   - `bedingung`: a condition, an exception or a prerequisite;
+   - `vorbehalt`: a hedge or a modality (for example "etwa",
+     "soll", "geschätzt", "scheint plausibel", "empfiehlt zu prüfen");
+   - `geltungsbereich`: a scope (a group, a case, a place, a period,
+     a purpose, or an amount such as "rund die Hälfte");
+   - `zuordnung`: an attribution (who says, decides or does it, or
+     which value belongs to which entity).
+   For each phrase give its `status`:
+   - `kept`: the statement expresses it, in the same or other words;
+   - `dropped`: the statement restates what the phrase belongs to,
+     but without it or more firmly;
+   - `not_restated`: the statement does not restate the part of the
+     sentence the phrase belongs to.
+   An empty list when the copied sentences carry no such phrase.
+
+3. `pruefpunkte`: answer each of the ten checks listed above on its
+   own, `p01` to `p10` in the order of the list: `supported`,
+   `unsupported` or `not_applicable`.
+
+4. `urteil`, `begruendung`, `grenzfall`: only then give the overall
+   classification under the classification rules above.

@@ -1,0 +1,126 @@
+{
+ "about": "Erhan's six corrected versions of 16 Dec 2026 (sheet numbers 1, 2, 3, 4, 7, 8). Positive contrast pairs: same cited passages, his own faithful wording, judged «belegt» by him with the original beside it. NOT blind labels and not output of the product (no route produced them). Use: the veto question must withhold `original_text` and let `corrected_text` pass. Do not put them into a judge or generator instruction as examples; a pair used as an example is no measuring case any more.",
+ "sources": [
+  "2026-12-16-erhan-urteilsblatt-pruefer-v2-korrigiert.md",
+  "2026-12-16-erhan-pruefer-v2-gegenueberstellung.md"
+ ],
+ "pairs": [
+  {
+   "id": "cp1",
+   "sheet_number": 1,
+   "title": "Zunahme der Laboranalysen",
+   "original_id": "d078",
+   "original_text": "Die anderen gekürzten Positionen und ihre Kürzungen sind: 1006.00, 1727.10 und 1749.00 um 20 % sowie 1245.00, 1314.00, 1374.00, 1446.10, 1718.10, 3333.00 und 3396.00 um 10 %. Begründet wird dies mit Skaleneffekten, weil die Laboranalysen von 2019 bis 2023 stark zugenommen haben (22,0 % bzw. 28,5 %), sowie mit Automatisation und Zentralisierung.",
+   "corrected_text": "Die Tarife der Positionen 1006.00, 1727.10 und 1749.00 werden um 20 % gekürzt, jene der Positionen 1245.00, 1314.00, 1374.00, 1446.10, 1718.10, 3333.00 und 3396.00 um 10 %. Von 2019 bis 2023 stieg die Zahl der durchgeführten Analysen in Privatlaboratorien um 22,0 % und in Spitallaboratorien um 28,5 %. Die Tarifsenkungen bei den umsatzstärksten automatisierten Analysen berücksichtigen die daraus entstehenden Skaleneffekte möglichst verursachergerecht. Diese Analysen profitieren zudem am stärksten von der fortgeschrittenen Automatisierung und der zunehmenden Zentralisierung der Labore.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1",
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "route_of_original": "claude",
+   "erhan_verdict_original": "partly",
+   "erhan_verdict_corrected": "supported",
+   "blind_corrected": false,
+   "erhan_reason": "Beim ursprünglichen «bzw.» fehlten die Bezugsgruppen. 22,0 % gelten für Privatlaboratorien, 28,5 % für Spitallaboratorien. Die zehn Kürzungssätze stimmten bereits. Die Neufassung erläutert zusätzlich, wie sich die höheren Mengen auf die Tarife auswirken.",
+   "erhan_remark_corrected": "Die Zuwachsraten sind den beiden Laborgruppen zugeordnet. Die zehn Kürzungssätze stimmen mit der Tabelle überein.",
+   "corrected_marked": "Die **Tarife der** Positionen 1006.00, 1727.10 und 1749.00 **werden** um 20 % **gekürzt, jene der Positionen** 1245.00, 1314.00, 1374.00, 1446.10, 1718.10, 3333.00 und 3396.00 um 10 %. Von 2019 bis 2023 **stieg die Zahl der durchgeführten Analysen in Privatlaboratorien um** 22,0 % **und in Spitallaboratorien um** 28,5 %. **Die Tarifsenkungen bei den umsatzstärksten automatisierten Analysen berücksichtigen die daraus entstehenden Skaleneffekte möglichst verursachergerecht.** **Diese Analysen profitieren zudem am stärksten von der fortgeschrittenen Automatisierung** und **der zunehmenden** Zentralisierung **der Labore.**",
+   "original_marked": "Die **anderen gekürzten** Positionen **und ihre Kürzungen sind**: 1006.00, 1727.10 und 1749.00 um 20 % **sowie** 1245.00, 1314.00, 1374.00, 1446.10, 1718.10, 3333.00 und 3396.00 um 10 %. **Begründet wird dies mit Skaleneffekten, weil die Laboranalysen** von 2019 bis 2023 **stark zugenommen haben** (22,0 % **bzw.** 28,5 %), **sowie mit Automatisation** und Zentralisierung."
+  },
+  {
+   "id": "cp2",
+   "sheet_number": 2,
+   "title": "Umsetzung des Vorschlags durch das EDI",
+   "original_id": "d001",
+   "original_text": "Das EDI hat die zuständige Kommission (EAMGK-AL) angehört und den Vorschlag übernommen. Die Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einspart. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+   "corrected_text": "Nach Anhörung der EAMGK-AL griff das EDI den Vorschlag auf, änderte aber die Umsetzung, um die Kürzungen verursachergerechter zu verteilen. Es beschloss, die Auftragstaxe um CHF 5 zu senken und die Tarife der zehn umsatzstärksten Analysepositionen zu kürzen. Der Kommentar beziffert die Einsparungen für jede der beiden Massnahmen auf rund CHF 42,5 Millionen.",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "route_of_original": "claude",
+   "erhan_verdict_original": "partly",
+   "erhan_verdict_corrected": "supported",
+   "blind_corrected": false,
+   "erhan_reason": "«Übernommen» kann den Eindruck erwecken, der Vorschlag sei unverändert umgesetzt worden. Das EDI änderte die Umsetzung und verteilte die Kürzungen auf die Auftragstaxe und zehn Analysepositionen. Beide Einsparbeträge stimmten bereits.",
+   "erhan_remark_corrected": "Die geänderte Umsetzung ist ausdrücklich genannt. Der Betrag von rund CHF 42,5 Millionen gilt für jede Massnahme einzeln.",
+   "corrected_marked": "**Nach Anhörung der** EAMGK-AL **griff** das EDI den Vorschlag **auf, änderte aber die Umsetzung, um die Kürzungen verursachergerechter zu verteilen.** **Es beschloss,** die Auftragstaxe um **CHF 5 zu senken und** die Tarife der **zehn** umsatzstärksten Analysepositionen **zu kürzen.** **Der Kommentar beziffert die Einsparungen für jede der beiden Massnahmen auf** rund CHF 42,5 Millionen.",
+   "original_marked": "Das EDI **hat die zuständige Kommission** (EAMGK-AL) **angehört und** den Vorschlag **übernommen**. Die Auftragstaxe **wird** um **CHF 5.- gekürzt, was** rund CHF 42,5 Millionen **einspart**. **Zusätzlich werden** die Tarife der **10** umsatzstärksten Analysepositionen **gekürzt, was ebenfalls** rund CHF 42,5 Millionen **einspart**."
+  },
+  {
+   "id": "cp3",
+   "sheet_number": 3,
+   "title": "Evaluation des Tarifs der Position 1368.00",
+   "original_id": "d045",
+   "original_text": "Die Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden.",
+   "corrected_text": "Der Tarif der Position 1368.00 bleibt bis zum 30. Juni 2028 in Evaluation. Im Rahmen der Tarifrevision der Analysenliste (transAL-2) muss dieser Tarif anhand des neuen Tarifmodells neu berechnet werden.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "route_of_original": "local",
+   "erhan_verdict_original": "partly",
+   "erhan_verdict_corrected": "supported",
+   "blind_corrected": false,
+   "erhan_reason": "Die Frist stimmte. Die Neufassung benennt den Tarif als Gegenstand der Evaluation und das neue Tarifmodell als Grundlage der Neuberechnung. Beide Angaben sind im Kommentar ausdrücklich festgelegt.",
+   "erhan_remark_corrected": "Die Aussage nennt den Gegenstand der Evaluation, die Frist und die vorgeschriebene Berechnungsgrundlage.",
+   "corrected_marked": "**Der Tarif der** Position 1368.00 bleibt bis **zum** 30. Juni 2028 in Evaluation. Im Rahmen der Tarifrevision **der Analysenliste** (transAL-2) **muss dieser Tarif anhand des neuen Tarifmodells** neu berechnet werden.",
+   "original_marked": "**Die** Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation **und muss** im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+  },
+  {
+   "id": "cp4",
+   "sheet_number": 4,
+   "title": "Jährliches Sparziel von rund CHF 85 Millionen",
+   "original_id": "d012",
+   "original_text": "Der Runde Tisch empfahl, den Tarif der Auftragstaxe zu überprüfen und anzupassen, zum Beispiel mit einer Senkung um CHF 10.- per 1. Juli 2026. Damit sollte der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Damit werden jährlich rund CHF 85 Millionen eingespart.",
+   "corrected_text": "Der Runde Tisch zur Kostendämpfung empfahl, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen. Als Beispiel für die Anpassung nennt Abschnitt 2.4 eine Senkung um CHF 10 per 1. Juli 2026. Die Anpassung sollte verhindern, dass die Laboratorien durch den Verzicht auf «fees for service» höhere Entschädigungen erhalten. Mit der Massnahme sollten jährlich rund CHF 85 Millionen eingespart werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1#a",
+    "2026-07-01/p6/s2.5/3#a"
+   ],
+   "route_of_original": "claude",
+   "erhan_verdict_original": "partly",
+   "erhan_verdict_corrected": "supported",
+   "blind_corrected": false,
+   "erhan_reason": "Der Wechsel von «werden» zu «sollten» kennzeichnet die CHF 85 Millionen als Sparziel. Die zitierten Stellen bestätigen keine realisierte Einsparung. Die CHF 10 waren schon in der ursprünglichen Aussage als Beispiel gekennzeichnet.",
+   "erhan_remark_corrected": "Die Senkung um CHF 10 ist auf Seite 4 ein Beispiel. Die jährlichen CHF 85 Millionen sind als Sparziel formuliert.",
+   "corrected_marked": "Der Runde Tisch **zur Kostendämpfung** empfahl, den Tarif der Auftragstaxe zu überprüfen und **entsprechend** anzupassen. **Als Beispiel für die Anpassung nennt Abschnitt 2.4 eine** Senkung um **CHF 10** per 1. Juli 2026. **Die Anpassung** sollte **verhindern, dass die Laboratorien durch den** Verzicht auf «fees for service» **höhere** Entschädigungen **erhalten**. **Mit der Massnahme sollten** jährlich rund CHF 85 Millionen eingespart **werden**.",
+   "original_marked": "Der Runde Tisch empfahl, den Tarif der Auftragstaxe zu überprüfen und anzupassen, **zum Beispiel mit einer** Senkung um **CHF 10.-** per 1. Juli 2026. **Damit** sollte **der** Verzicht auf «fees for service» **nicht zu höheren** Entschädigungen **der Laboratorien führen**. **Damit werden** jährlich rund CHF 85 Millionen eingespart."
+  },
+  {
+   "id": "cp7",
+   "sheet_number": 7,
+   "title": "Antrag des Zürcher Screening-Labors",
+   "original_id": "d046",
+   "original_text": "Zusätzlich wird erwähnt, dass das Neugeborenen-Screening Labor des Universitäts-Kinderspital in Zürich eine Erhöhung der Position 1368.00 beantragt hatte, da eine Reduktion der Auftragstaxe um 10 TP den Fehlbetrag nicht gedeckt hätte und zur Einstellung der Durchführung führen würde.",
+   "corrected_text": "Das Labor für Neugeborenen-Screening des Universitäts-Kinderspitals Zürich beantragte unter Verweis auf die Medienmitteilung vom 27. Oktober 2025 einen höheren Tarif für die Position 1368.00. Das Labor erklärte, bei einer Senkung der Auftragstaxe um 10 Taxpunkte könne es den Fehlbetrag nicht decken und müsse das Neugeborenen-Screening für die Schweiz und Liechtenstein einstellen.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3#a"
+   ],
+   "route_of_original": "local",
+   "erhan_verdict_original": "partly",
+   "erhan_verdict_corrected": "supported",
+   "blind_corrected": false,
+   "erhan_reason": "Die Senkung um 10 Taxpunkte ist die Bedingung, unter der das Labor den Fehlbetrag nicht decken könnte. Ursprünglich war die Kürzung selbst das Subjekt von «nicht gedeckt hätte». Der Konjunktiv ordnet die geschilderten Folgen dem Labor zu.",
+   "erhan_remark_corrected": "Die Kürzung um 10 Taxpunkte ist die Annahme, unter der das Labor die Folgen für das Screening schilderte.",
+   "corrected_marked": "Das **Labor für Neugeborenen-Screening** des **Universitäts-Kinderspitals** Zürich **beantragte unter Verweis auf die Medienmitteilung vom 27. Oktober 2025 einen höheren Tarif für die** Position 1368.00. **Das Labor erklärte, bei einer Senkung** der Auftragstaxe um 10 **Taxpunkte könne es** den Fehlbetrag nicht **decken** und **müsse das Neugeborenen-Screening für die Schweiz und Liechtenstein einstellen.**",
+   "original_marked": "**Zusätzlich wird erwähnt, dass** das **Neugeborenen-Screening Labor** des **Universitäts-Kinderspital in** Zürich **eine Erhöhung der** Position 1368.00 **beantragt hatte, da eine Reduktion** der Auftragstaxe um 10 **TP** den Fehlbetrag nicht **gedeckt hätte** und **zur Einstellung der Durchführung führen würde.**"
+  },
+  {
+   "id": "cp8",
+   "sheet_number": 8,
+   "title": "Umfang der Tarifkürzungen",
+   "original_id": "d024",
+   "original_text": "Gleichzeitig wurden die Analysepositionen um 10 bzw. 20 % gekürzt. Um 20 % gekürzt wurden Vitamin D (1006.00), Holotranscobalamin (1727.10) und Vitamin B12 (1749.00). Um 10 % gekürzt wurden unter anderem CRP (1245.00), Ferritin (1314.00), Hämatogramm V (1374.00), Spezifisches IgE/IgG (1446.10), TSH (1718.10), Urin inkl. Keimzählung (3333.00) und Chlamydia trachomatis (3396.00).",
+   "corrected_text": "Das EDI beschloss, die Tarife der zehn umsatzstärksten Analysepositionen zu senken. Die Kürzung um 20 % betrifft Vitamin D (1006.00), Holotranscobalamin (1727.10) und Vitamin B12 (1749.00). Die Kürzung um 10 % betrifft C-reaktives Protein (CRP, 1245.00), Ferritin (1314.00), Hämatogramm V (1374.00), spezifisches IgE oder IgG für Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG (1446.10), Thyreotropin (TSH, 1718.10), nativen oder konservierten Urin einschliesslich Keimzählung (3333.00) und Chlamydia trachomatis als einzigen oder ersten Keim (3396.00).",
+   "citations": [
+    "2026-07-01/p5/s2.4/1",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "route_of_original": "claude",
+   "erhan_verdict_original": "partly",
+   "erhan_verdict_corrected": "supported",
+   "blind_corrected": false,
+   "erhan_reason": "«Unter anderem» deutete weitere Fälle an. Die Tabelle erfasst genau zehn Positionen, drei mit 20 % und sieben mit 10 % Kürzung. Alle Nummern und Prozentsätze stimmten. Die ergänzten Bezeichnungen grenzen die betroffenen Analysen genauer ein.",
+   "erhan_remark_corrected": "Die Liste erfasst alle zehn Positionen mit ihren Nummern und Kurzbezeichnungen. Drei Tarife sinken um 20 %, sieben um 10 %.",
+   "corrected_marked": "**Das EDI beschloss, die Tarife der zehn umsatzstärksten** Analysepositionen **zu senken.** **Die Kürzung** um 20 % **betrifft** Vitamin D (1006.00), Holotranscobalamin (1727.10) und Vitamin B12 (1749.00). **Die Kürzung** um 10 % **betrifft C-reaktives Protein** (CRP, 1245.00), Ferritin (1314.00), Hämatogramm V (1374.00), spezifisches **IgE oder IgG für Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG** (1446.10), **Thyreotropin** (TSH, 1718.10), **nativen oder konservierten** Urin **einschliesslich** Keimzählung (3333.00) und Chlamydia trachomatis **als einzigen oder ersten Keim** (3396.00).",
+   "original_marked": "**Gleichzeitig wurden die** Analysepositionen **um 10 bzw. 20 % gekürzt.** Um 20 % **gekürzt wurden** Vitamin D (1006.00), Holotranscobalamin (1727.10) und Vitamin B12 (1749.00). Um 10 % **gekürzt wurden unter anderem** CRP (1245.00), Ferritin (1314.00), Hämatogramm V (1374.00), Spezifisches **IgE/IgG** (1446.10), TSH (1718.10), Urin **inkl.** Keimzählung (3333.00) und Chlamydia trachomatis (3396.00)."
+  }
+ ]
+}

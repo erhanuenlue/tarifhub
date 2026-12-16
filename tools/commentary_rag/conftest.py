@@ -95,7 +95,12 @@ def _block_network() -> Iterator[None]:
 def _no_judge_keys(monkeypatch) -> None:
     """No judge key and no verifier switch from the shell: the source check stays off unless a
     test configures it, so no test can reach a judge's provider."""
-    for name in ("OPENAI_API_KEY", "TYPESAFE_API_KEY", "TARIFHUB_ANALYST_VERIFIER"):
+    for name in (
+        "OPENAI_API_KEY",
+        "TYPESAFE_API_KEY",
+        "GEMINI_API_KEY",
+        "TARIFHUB_ANALYST_VERIFIER",
+    ):
         monkeypatch.delenv(name, raising=False)
 
 
