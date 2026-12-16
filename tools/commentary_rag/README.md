@@ -739,10 +739,16 @@ beside it, the plan and the evidence in `docs/evidence/2026-12-16-judge-v2/`:
 ```bash
 python tools/commentary_rag/judge_runs.py state                                  # calls, errors, cost, latency; no verdict
 python tools/commentary_rag/judge_runs.py run s1 --limit openai=180 google=600   # PAID, resumes where it stopped
+python tools/commentary_rag/judge_runs.py run s1 --variants V2a V2b --limit google=534 --google-workers 20  # PAID, Google side by side
 python tools/commentary_rag/judge_v0.py run s1 --limit 180                       # PAID, today's check for comparison
 python tools/commentary_rag/judge_eval.py labels s2 --belegt 1 2 5-9 --teilweise 3 --unbelegt 4
 python tools/commentary_rag/judge_eval.py tables s1                              # every table, offline
+python tools/commentary_rag/judge_effort.py                                      # tokens, cut-off answers, runs side by side, offline
 ```
+
+While `.scratch/judge-v2/pause` exists, no new call starts and calls in flight are stored. With `--google-workers` a run
+also stops at the first call lost to the line or the provider, and holds new calls back after a failed attempt;
+`raw/runs.json` keeps the settings and the outcome of each such run.
 
 Raw answers are stored once in `raw/`; every table is computed from them. A measured run needs a committed tree and the
 committed freeze record. `s2` and `s3` are sealed: `tables` refuses them until `labels` has written Erhan's verdicts.
