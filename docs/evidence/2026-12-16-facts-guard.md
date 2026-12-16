@@ -86,16 +86,15 @@ is only the section number of one of the three sentences.
 - «Die KVG-Änderung ... (AS 2025 769) gilt gemäss Kommentar der Ausgabe 1.7.2026.», because the passage prints that date
 - a number in words («um zehn TP»), which neither version reads; behind one of the three sentences it ends the exception
 - an address in a wording the second reading does not know: it reads «Abschnitt», «Kapitel», «Ziffer», «Seite», «Ausgabe» and
-  the document beside them by patterns, and no pattern covers every sentence
+  the document beside them by patterns, and no pattern covers every sentence (four examples in [section 8](#8-independent-review))
 - a reference without an ID: «in der genannten Passage», «dort», or a passage named in another statement
 
 **Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
 names only the passage of its figures but takes its date from another passage it cites. Number-guard/4 does
 not read such an attribution, so it lets a wrong one through as well (N13, full ID). The exception is narrow on purpose: «Kapitel 2.4», «Abschnitt «2.4»», «die Abschnitte 2.4 und 2.5» and
 every other sentence («In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.») are read as /4 reads them, so
-they pass only where a cited passage prints the number. Each reading of an address can also be wrong: «Beim bisherigen Tarif
-von 59.4 TP geht der Kommentar vom «1. Juli 2025» als Stichtag aus.» is true and withheld, because «Kommentar vom» with a
-date is read as an edition.
+they pass only where a cited passage prints the number. Each reading of an address can also be wrong: five true wordings that
+/4 lets through are withheld, see the open findings in [section 8](#8-independent-review). None is in the 950 recorded statements.
 
 ## 3. The facts beside the question
 
@@ -351,6 +350,23 @@ its passages must print, and nothing else to check. This is narrower than the de
 recorded and every live statement is unchanged. `test_number_guard.py` has a regression test for every P1 of the five rechecks and
 for every closed P2, each red before its change, and one each that puts every word of both editions at every place of the three
 sentences and behind them.
+
+**Sixth recheck** (`8bc17f7...7301638`, the same model and effort): no P1. The ten findings above are closed or the accepted cost,
+and eight P2 are new, each reproduced here. All are in the second reading, which only holds back: the first four let a wrong
+address pass exactly as number-guard/4 does, and the others withhold a true statement that /4 lets through. No code changed after
+this recheck. With the one left from the third recheck these are open, for Erhan to sort:
+
+| Open P2 (cited passage) | /4 | /5 | Should be |
+| --- | --- | --- | --- |
+| «Die neue Version des Referenzdokuments für die Positionen 1012.00 und 1013.00 gilt laut Juliausgabe 2026.» (`p3/s2.2/1`) | passes | passes | withheld |
+| «Seite: 5 (Position 1368.00). Der Tarif steigt von 59.4 auf 64.4 TP.» (`p6/s2.5/5`) | passes | passes | withheld |
+| «Siehe KLV unter Abschnitt 3.2.» (January, `p5/s3.2/1`) | passes | passes | withheld |
+| «Die KLV hat die Anforderungen in Abschnitt 3.2 ausdrücklich genannt.» (January, `p5/s3.2/1`) | passes | passes | withheld |
+| «Neues Höchstalter für die Darmkrebsvorsorge gemäss dieser Seite: 74 (von 69 auf 74 Jahre).» (January, `p3/s2.1/1`) | passes | withheld | passes |
+| «Der Kommentar erläutert in Abschnitt 3.2 zu Artikel 42 der KLV die Anforderungen an die Hochschulausbildung.» (January, `p5/s3.2/1`) | passes | withheld | passes |
+| «Der Kommentar erwähnt in Abschnitt 3.2 dieser Ausgabe KLV und KVV.» (January, `p5/s3.2/1`) | passes | withheld | passes |
+| «Der Kommentar führt die Anforderungen aus der KLV unter Abschnitt 3.2 auf.» (January, `p5/s3.2/1`) | passes | withheld | passes |
+| «Beim bisherigen Tarif von 59.4 TP geht der Kommentar vom «1. Juli 2025» als Stichtag aus.» (`p6/s2.5/5`) | passes | withheld | passes |
 
 ## Rerun
 
