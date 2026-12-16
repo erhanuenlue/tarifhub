@@ -7,6 +7,7 @@ import json
 import sys
 from contextlib import nullcontext
 from pathlib import Path
+from threading import Event
 from time import monotonic, sleep
 
 import httpx
@@ -439,7 +440,7 @@ def test_no_new_job_starts_between_a_failed_attempt_and_the_end_of_the_hold(benc
         seen.append((sent["input"], clock.now()))
         return overloaded() if number == 1 else None
 
-    config = dict(names=["V2a"], passes=(1,), workers=3, google_start_gap_s=10)
+    config = dict(names=["V2a"], passes=(1,), workers=3, google_start_gap_s=40)
     done = bench(Provider(fails_once), **config, hold_after_failed_attempt_s=90)
 
     (failing, failed_at), (retried, retried_at), *others = seen
@@ -503,7 +504,7 @@ def test_a_pause_during_a_hold_ends_it_and_starts_nothing(bench, monkeypatch):
         jr.PAUSE.touch()
 
     provider, began = Provider(pauses_on_the_retry), clock.now()
-    config = dict(names=["V2a"], passes=(1,), workers=2, google_start_gap_s=10)
+    config = dict(names=["V2a"], passes=(1,), workers=2, google_start_gap_s=40)
     done = bench(provider, **config, hold_after_failed_attempt_s=90)
 
     assert done["stopped"] == {"google": "paused"} and done["asked"] == 1
@@ -544,3 +545,54 @@ def test_the_hold_is_set_on_the_command_line_of_a_google_run(monkeypatch, tmp_pa
 def test_the_hold_is_no_part_of_the_freeze():
     frozen = "90d92e1d574a56fd3113f84b8fbb3cfcc8d8f312a6d849873a023690fbaae8a9"
     assert jr.check_freeze() == frozen  # what the first 96 stored answers of Google carry
+
+
+def test_a_failure_that_comes_back_while_a_job_is_being_admitted_holds_that_job(bench, monkeypatch):
+    few(monkeypatch, 2)
+    now, seen = [10.0], []  # a clock that only the held job's own waits move
+    sent, gap_over, looked, retrying = Event(), Event(), Event(), Event()
+
+    def waits(seconds):
+        if seconds == 5:
+            retrying.set()  # the failed attempt has said so, and waits for its retry
+        else:
+            sent.wait(10)
+            now[0] += seconds
+            gap_over.set()
+
+    class Pause:
+        """No pause; but the first attempt fails just while the next job takes its last look."""
+
+        def exists(self) -> bool:
+            if gap_over.is_set() and not looked.is_set():
+                looked.set()
+                retrying.wait(1)
+            return False
+
+    def fails_during_that_look(body, number):
+        seen.append((body["input"], now[0]))
+        if number == 1:
+            sent.set()
+            looked.wait(10)
+            return overloaded()
+
+    monkeypatch.setattr(jr, "monotonic", lambda: now[0])
+    monkeypatch.setattr(jr, "sleep", waits)
+    monkeypatch.setattr(jr, "PAUSE", Pause())
+    config = dict(names=["V2a"], passes=(1,), workers=2, google_start_gap_s=0.5)
+    done = bench(Provider(fails_during_that_look), **config, hold_after_failed_attempt_s=90)
+
+    (held,) = [at for job, at in seen if job != seen[0][0]]
+    assert held >= 10.5 + 5 + 90  # the failure came back at 10.5
+    assert done["asked"] == 2 and len(seen) == 3 and done["holds"] == {"google": 1}
+
+
+def test_without_the_hold_a_run_names_the_same_reason_for_its_stop_as_before(bench, monkeypatch):
+    few(monkeypatch, 2)
+    monkeypatch.setattr(jr, "sleep", lambda _: jr.PAUSE.touch())
+    limits = {"google": jr.dearest(jv.variants()["V2a"])}  # enough for one call
+
+    config = dict(names=["V2a"], passes=(1,), workers=1, google_start_gap_s=2)
+    done = bench(Provider(), **config, limits=limits)
+
+    assert done["asked"] == 1 and done["stopped"] == {"google": "limit"}

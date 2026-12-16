@@ -247,18 +247,17 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
     chosen, every = load_set(name), jv.variants()
     run_id = f"jr-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
     lock, stopped, asked, lost = threading.Lock(), {}, Counter(), Counter()
-    holds: Counter = Counter()
     total = Counter(spent(at_most=True))  # with the dearest of every call still in flight
     RAW.mkdir(parents=True, exist_ok=True)
 
     google_lane = threading.Lock()
-    next_start = held_until = 0.0  # no new Google job starts before either moment
+    next_start = 0.0
+    held_until: list[float] = []  # one moment per hold; no new Google job starts before the last
 
     def wait_and_hold(seconds: float) -> None:
-        nonlocal held_until
-        with lock:
-            held_until = max(held_until, monotonic() + seconds + hold_after_failed_attempt_s)
-            holds["google"] += 1
+        # Without the lock: a job being admitted may hold it, and must see this failure. The list
+        # only grows, and an append is atomic.
+        held_until.append(monotonic() + seconds + hold_after_failed_attempt_s)
         sleep(seconds)
 
     def one(job: tuple[str, int, Case]) -> None:
@@ -275,12 +274,13 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
                             stopped.setdefault(variant.provider, "paused")
                         if variant.provider in stopped:
                             return
-                        # Both moments together: a hold may begin while a job waits out the gap.
-                        wait = max(held_until, next_start) - monotonic()
-                        if wait <= 0:
-                            next_start = monotonic() + google_start_gap_s
-                            break
-                    sleep(min(wait, LOOK_S) if hold_after_failed_attempt_s else wait)
+                    # The last look before a start: a hold may begin while a job waits out the gap.
+                    wait = max([next_start, *held_until]) - monotonic()
+                    if wait > 0:
+                        sleep(min(wait, LOOK_S) if hold_after_failed_attempt_s else wait)
+                    if wait <= 0 or not hold_after_failed_attempt_s:
+                        break
+                next_start = monotonic() + google_start_gap_s
         with lock:
             if total[variant.provider] + dearest(variant) > limits[variant.provider]:
                 stopped.setdefault(variant.provider, "limit")
@@ -340,13 +340,14 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
         pool.shutdown(wait=True)
     for future in futures:
         future.result()  # an error in this code is raised, never logged as a verdict
-    counts = {"asked": dict(asked), "lost": dict(lost), "holds": dict(holds), "stopped": stopped}
+    holds = {"google": len(held_until)} if held_until else {}
+    counts = {"asked": dict(asked), "lost": dict(lost), "holds": holds, "stopped": stopped}
     _record(run_id, {"to": _now()} | counts)
     return {
         "run_id": run_id,
         "asked": sum(asked.values()),
         "lost": dict(lost),
-        "holds": dict(holds),
+        "holds": holds,
         "stopped": stopped,
         "spent": spent(),
         "spent_at_most": spent(at_most=True),
