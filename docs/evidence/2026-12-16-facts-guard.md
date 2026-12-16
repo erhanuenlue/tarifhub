@@ -20,6 +20,9 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 - **Rule L3 is missed.** On 4700.00 together with 1006.00 the local model cites a passage that does not exist, so the whole
   answer is refused as invalid, in 1 of the 4 counted runs. It does the same on main's code. R1 to R4, L1 and L2 are met.
 - **Guard, REPLAY:** exactly the three statements of #189 are gained, nothing is lost, every negative case is withheld.
+- **The guard is not ready to land.** The recheck of the independent review found three forms of a false statement that
+  number-guard/4 withholds and /5 lets through to the judges, see [section 8](#8-independent-review). None of them occurs in a
+  recorded or a new run.
 - **The released statements of the new runs are not judged by a person yet.** The [blind sheet](2026-12-16-facts-guard/blind-sheet.md)
   is ready.
 
@@ -63,7 +66,8 @@ The wrong attributions of the recorded local runs and the header cases of #187 s
 Two searches were run in the session and are not part of the tests. Among 32,760 altered statements, /5 lets 104 through that
 /4 does not, each through a matching section, and withholds 428 that /4 lets through. Among 13,248 statements that name the
 right number of a section but of another document (the KLV, its Anhang 3, the Analysenliste, transAL-2 and others, in many
-forms), /5 releases none that /4 withholds.
+forms), /5 releases none that /4 withholds. The recheck then found forms that neither search had tried
+([section 8](#8-independent-review)).
 
 **Known gaps, left to the judges.** The guard lets these pass:
 
@@ -75,7 +79,8 @@ forms), /5 releases none that /4 withholds.
 **Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
 names only the passage of its figures but takes its date from another passage it cites. The same holds when its sentence names a
 section and, anywhere behind it, another document: «In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.»
-Number-guard/4 withheld these as well.
+Number-guard/4 lets some of these through: the last one where the cited passage prints its heading (`p4/s2.4/1`), and the
+attribution to a named passage (N13, full ID).
 
 ## 3. The facts beside the question
 
@@ -228,6 +233,25 @@ effort `ultra`, as Codex reports them. Seven findings, each reproduced here:
 | P3: two means of the judge costs were rounded up wrongly | corrected |
 
 The replay report of section 2 and 4 is the same byte for byte after the correction, and every live run reads back as it ran.
+
+**Recheck of the correction only** (`7b5cabe...1f1a6df`, the same model and effort): the six corrected cases are closed, and
+eight findings are new, each reproduced here. The contract allows one correction round, so the code was **not changed again**;
+Erhan sorts them.
+
+| Statement (cited passage) | /4 | `7b5cabe` | `1f1a6df` |
+| --- | --- | --- | --- |
+| P1 «Die Kürzung der Auftragstaxe beträgt laut diesem Abschnitt 2.4 Fr.» (`p5/s2.4/2`) | withheld | withheld | **passes** |
+| P1 «Die Abschnitte «2.4» und «1» nennen für Vitamin D eine Kürzung um 20 %.» (`p5/s2.4/1`) | withheld | withheld | **passes** |
+| P1 «Gemäss transAL-2 (Abschnitt «2.4») treten die Änderungen per 1. Juli 2026 in Kraft.» (`p5/s2.4/3`) | withheld | withheld; passes without the quotation marks | **passes** |
+| P2 «Der Kommentar (Abschnitt 3.2) erwähnt die Ausbildung zum Spezialisten für Labormedizin.» (January, `p5/s3.2/1`) | passes | passes | withheld |
+| P2 «Der Kommentar erwähnt im selben Abschnitt 10 Analysepositionen.» (`p6/s2.5/4`) | passes | passes | withheld |
+| P2 «Der bisherige Tarif laut dieser Seite: 59.4 TP für die Position 1368.00.» (`p6/s2.5/5`) | passes | passes | withheld |
+| P2 «Als Datum für den bisherigen Tarif von 59.4 TP nennt der Kommentar «1. Juli 2025».» (`p6/s2.5/5`) | passes | passes | withheld |
+
+The eighth (P3) was a wrong sentence about number-guard/4 in section 2 of this page; it is corrected. "Passes" is the guard
+alone: a false statement reaches the user only when both judges confirm it too. The four P2 withhold statements whose numbers
+the passage prints. So the rule "nothing /4 withholds is released except through a matching section" holds for every recorded
+statement and the negative set, and **not** for every German sentence.
 
 ## Rerun
 
