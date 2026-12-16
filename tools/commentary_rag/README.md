@@ -704,8 +704,9 @@ of its own clause, and a sign before an amount is part of it), and per position 
 was named, the commentary cited and an open reason kept open. Since 2026-12-15 (#182) a statement leaves the API only
 through `answer_gate.py`: confirmed by every judge of the source check or by the code against the officially confirmed
 brief (`brief_confirmation.py`), and with every number accounted for (`number_guard.py`: in the text of a passage it cites,
-never in the passage's header, or in the official line the code confirmed it by); any other is a name, a mark and
-a reason, its wording only in the run record. `gate_replay.py report` reads recorded runs and the calibration set back
+never in the passage's header, or in the official line the code confirmed it by), and since #194 with a checked place:
+supplied passages, or the amendment's row for a statement the code confirmed, beside which a passage is shown only when it
+prints every number itself; any other is a name, a mark and a reason, its wording only in the run record. `gate_replay.py report` reads recorded runs and the calibration set back
 through the gate, offline. `"evidence": "search_only"` starts
 from the fresh ranking alone, with the follow-up search (the comparison of goal Z2). The provider is set on the server:
 `TARIFHUB_ANALYST_PROVIDER=local` (default; `local_provider.py` translates the agent's two Anthropic

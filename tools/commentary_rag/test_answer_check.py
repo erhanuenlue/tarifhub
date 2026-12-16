@@ -1000,6 +1000,7 @@ def test_every_signed_notation_that_was_right_stays():
 # --- the console's date check ---------------------------------------------------------------------
 
 CONSOLE = Path(__file__).resolve().parents[2] / "apps/tarifguard/tests/fixtures/analyst-dates.json"
+COMMENTARY = "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"  # of 1 July 2026
 
 
 def _synthetic_run(run_id: str, position: Mapping, claims: list, passages: list) -> dict:
@@ -1040,7 +1041,7 @@ def _synthetic_run(run_id: str, position: Mapping, claims: list, passages: list)
                 "section_title": r["section_title"],
                 "text": r["text"],
                 "context": None,
-                "document_sha256": None,
+                "document_sha256": COMMENTARY,  # a place the console can open (#194)
                 "how": "initial",
                 "rank": n,
             }

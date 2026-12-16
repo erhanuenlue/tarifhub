@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -135,6 +136,118 @@ def test_a_conflict_with_the_amendment_leaves_the_claim_to_the_judges():
     )
 
     assert refused(gated) == {"Aussage 1": ("unconfirmed", "judges_disagree")}
+
+
+# --- the source place of a shown statement (issue #194) ------------------------------------------
+
+CORE = "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP."  # the sentence the facts give the model
+SILENT = {"claims:0": ("says_nothing", 0.95)}
+
+
+def test_a_passage_without_the_statement_s_numbers_is_no_source_beside_a_code_confirmed_one():
+    """The passage on the yearly savings prints no step: both judges say so, the code confirms."""
+    gated = gate([claim(CORE, S24_3)], by=judges(luna=SILENT, astra=SILENT))
+
+    (shown,) = gated.answer["claims"]
+    assert (shown["text"], shown["confirmed_by"]) == (CORE, "brief")
+    assert shown["citations"] == []
+    assert [a["page"] for a in shown["anchors"]] == [25]
+    (row,) = gated.protocol["gate"]["statements"]
+    assert row["dropped_citations"] == [
+        {
+            "passage_id": S24_3,
+            "numbers": ["4700.00", "21.6", "16.6"],
+            "reason": "Die Passage nennt nicht jede Zahl der Aussage: 4700.00 · 21.6 · 16.6",
+        }
+    ]
+    assert gated.protocol["answer"]["claims"][0]["citations"] == [S24_3]  # as the model gave it
+
+
+def test_each_citation_beside_a_code_confirmed_statement_is_read_alone():
+    gated = gate([claim(CORE, S24_3, S25_5)])
+
+    (shown,) = gated.answer["claims"]
+    assert shown["citations"] == [S25_5]  # prints the position and its step itself
+    (row,) = gated.protocol["gate"]["statements"]
+    assert [d["passage_id"] for d in row["dropped_citations"]] == [S24_3]
+
+
+NOT_SUPPLIED, NO_RECORD = "2026-07-01/p5/s2.4/2", "2026-07-01/p9/s9.9/9"
+PLAIN = "Die Laboratorien tragen die Massnahme mit."  # no number: only the judges could hold it
+
+
+@pytest.mark.parametrize(
+    "cited",
+    [(NOT_SUPPLIED,), (NO_RECORD,), (S24_3, NOT_SUPPLIED), (S24_3, NO_RECORD)],
+    ids=["not supplied", "no record", "one of two not supplied", "one of two without a record"],
+)
+def test_what_every_judge_supports_is_withheld_without_a_checkable_place(cited, monkeypatch):
+    """Built at the gate: the agent refuses such an answer before it gets here."""
+    monkeypatch.setitem(RECORDS, NOT_SUPPLIED, {**SAVINGS, "passage_id": NOT_SUPPLIED})
+
+    gated = gate([claim(PLAIN, *cited), claim(PLAIN, S24_3)])
+
+    assert released(gated) == {"Aussage 2": "judges"}
+    (row,) = gated.verification["not_released"]
+    assert (row["mark"], row["cause"]) == ("withheld", "no_checked_place")
+    assert row["reason"] == "Die Aussage hat keinen prüfbaren Quellenort"
+
+
+def test_no_place_at_all_is_the_reason_without_a_judge_too(monkeypatch):
+    monkeypatch.setitem(RECORDS, NOT_SUPPLIED, {**SAVINGS, "passage_id": NOT_SUPPLIED})
+
+    gated = gate([claim(PLAIN, NOT_SUPPLIED), claim(PLAIN, S24_3)], by=[], off="no judge key set")
+
+    assert refused(gated) == {
+        "Aussage 1": ("withheld", "no_checked_place"),
+        "Aussage 2": ("unchecked", "no_key"),
+    }
+
+
+def test_a_supplied_passage_without_a_record_is_no_place(monkeypatch):
+    """It is withheld, and the statement beside it is read as before."""
+    assert S24_3 in SUPPLIED
+    monkeypatch.delitem(RECORDS, S24_3)
+
+    gated = gate([claim(PLAIN, S24_3), claim(CORE, S25_5)])
+
+    assert released(gated) == {"Aussage 2": "brief"}
+    assert refused(gated) == {"Aussage 1": ("withheld", "no_checked_place")}
+
+
+def test_a_code_confirmed_statement_stays_released_without_the_passage_that_was_not_supplied():
+    gated = gate([claim(CORE, NO_RECORD, S25_5)])
+
+    (shown,) = gated.answer["claims"]
+    assert (shown["confirmed_by"], shown["citations"]) == ("brief", [S25_5])
+    (row,) = gated.protocol["gate"]["statements"]
+    assert row["dropped_citations"] == [
+        {
+            "passage_id": NO_RECORD,
+            "numbers": [],
+            "reason": "Die Passage lag dem Modell nicht vor",
+        }
+    ]
+
+
+@pytest.mark.parametrize("lost", ["document_sha256", "edition", "page", "claim", "every place"])
+def test_the_gate_itself_shows_no_code_confirmed_statement_without_a_whole_amendment_place(
+    lost, monkeypatch
+):
+    """``brief_confirmation`` refuses these already; the release point does not rely on it."""
+    confirm = answer_gate.brief_confirmation.confirm
+
+    def without(*args, **by):
+        found = confirm(*args, **by)
+        cut = [{**a, lost: None} for a in found.anchors] if lost != "every place" else []
+        return replace(found, anchors=tuple(cut))
+
+    monkeypatch.setattr(answer_gate.brief_confirmation, "confirm", without)
+
+    gated = gate([claim(CORE, S25_5)])
+
+    assert released(gated) == {}
+    assert refused(gated) == {"Aussage 1": ("withheld", "no_checked_place")}
 
 
 # --- the judges' outcome, the guard and missing evidence -----------------------------------------

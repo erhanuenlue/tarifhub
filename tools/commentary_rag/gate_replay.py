@@ -68,6 +68,13 @@ REFUSED = {  # hand-written: a wrong number, a wrong direction, no citation, a w
 WITHOUT_PLACE = [  # hand-written beside it: a date the five starting passages did not hold
     {"position": "4700.00", "passage_id": "2026-07-01/p5/s2.4/3", "reason": "no free place"}
 ]
+AMENDMENT_ONLY = {  # a sentence the model wrote live without a citation (issue #194, sheet row 3.2)
+    "claims": [
+        {"text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.", "citations": []},
+    ],
+    "missing_evidence": [],
+}
+TABLE = "2026-07-01/p5/s2.4/1"  # the commentary's table that names 1006.00 without its step
 QUESTIONS = {  # the positions each question of the comparison names
     "Q1": ("4700.00",),
     "Q2": ("4700.00", "1368.00"),
@@ -189,10 +196,45 @@ def _passages_run() -> dict:
     return passage_replay.console_run()
 
 
+def _amendment_run() -> dict:
+    """The console's case of a place that is the amendment alone: ``AMENDMENT_ONLY`` through the
+    gate with two judges made to find nothing in the one passage, in the frame of run 2 without
+    what that run did."""
+    import passage_replay  # noqa: PLC0415 - it imports this module
+
+    record = passage_replay.inputs()["after"][TABLE]
+    silent = dict.fromkeys(JUDGES, {"relation": "says_nothing", "probability": 0.0})
+    gated = replay(
+        AMENDMENT_ONLY, ("1006.00",), [TABLE], recorded({"claims:0": silent}), records={TABLE: record}
+    )
+    made = _response("mock-nur-aenderungsdokument", gated)
+    commentary = made["passages"][0]["document_sha256"]
+    question = made["question"].replace("4700.00", "1006.00")
+    keys = ("passage_id", "edition", "page", "section", "section_title", "text", "context")
+    passage = {k: record[k] for k in keys}
+    return {
+        **made,
+        "question": question,
+        "passages": [{**passage, "document_sha256": commentary, "how": "brief", "rank": 1}],
+        "searches": [],
+        "calls": [],
+        "attempts": [],
+        "cost_usd": 0.0,
+        "elapsed_ms": 0,
+        "evidence": {
+            **made["evidence"],
+            "question": question,
+            "facts": "Testdaten: keine Fakten gesendet.",
+            "seeded": [TABLE],
+            "searches": {"budget": 2, "service": 0, "model": 0, "left": 2},
+        },
+    }
+
+
 def console_runs() -> dict:
     """The gated answers the console's mock serves (``CONSOLE``): live run 2 with its recorded
-    verdicts, the same run without a judge, a hand-written answer of which nothing holds, and a
-    live run over the product's own passages."""
+    verdicts, the same run without a judge, a hand-written answer of which nothing holds, a live
+    run over the product's own passages, and a sentence whose only place is the amendment."""
     frame = inputs()["live_runs"][RUN_2]
     supports = {"relation": "supports", "probability": 1.0}
     keyed = {f"claims:{n}": dict.fromkeys(JUDGES, supports) for n in range(len(REFUSED["claims"]))}
@@ -204,7 +246,10 @@ def console_runs() -> dict:
             "recorded verdicts and with no judge. nothing_released: hand-written claims and a "
             "hand-written date without a place in the same frame, both judges made to support the "
             "claims (no model call). passages: a live run of "
-            "issue #189 over the product's own passages (passage_replay.console_run)."
+            "issue #189 over the product's own passages (passage_replay.console_run). "
+            "amendment_only: one sentence on 1006.00 without a citation, as the model wrote it in live "
+            "run ca-20261215T233231Z-f1a3372b, both judges made to find nothing (issue #194, no model "
+            "call): its place is the amendment."
         ),
         "run_2": _response(RUN_2, live(RUN_2)),
         "run_2_source_check_off": _response(RUN_2, live(RUN_2, source_check=False)),
@@ -214,6 +259,7 @@ def console_runs() -> dict:
             {"dates_without_place": WITHOUT_PLACE},
         ),
         "passages": _passages_run(),
+        "amendment_only": _amendment_run(),
     }
 
 

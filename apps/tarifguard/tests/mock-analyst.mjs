@@ -27,7 +27,7 @@ const DATES = JSON.parse(readFileSync(new URL("./fixtures/analyst-dates.json", i
 const SEARCH = JSON.parse(readFileSync(new URL("./fixtures/analyst-search.json", import.meta.url), "utf8"));
 // MOCK runs of the Claude route (attempts, notice, one mark per statement), hand-written with no
 // model or judge call (the fixture's _provenance). A test picks one through PUT /api/v1/mock/
-// agent-case; the next answer for 4700.00 is that run, sent with mock: true.
+// agent-case; the next answer for that run's position is that run, sent with mock: true.
 const CLAUDE = JSON.parse(readFileSync(new URL("./fixtures/analyst-claude-cases.json", import.meta.url), "utf8"));
 // The gated answers of issue #182, written by the service's own release gate
 // (tools/commentary_rag/gate_replay.py; test_gate_replay.py fails when the file differs): live run
@@ -39,6 +39,12 @@ const CASES = { ...CLAUDE, ...GATE };
 // The API's own page views of the passages of the run "passages" (GATE), one per passage text
 // (tools/commentary_rag/passage_replay.py console; issue #186).
 const PASSAGE_PAGES = JSON.parse(readFileSync(new URL("./fixtures/analyst-passages.json", import.meta.url), "utf8")).pages;
+// The stored brief of 1006.00 and the API's page view of the amendment's row of it (page 4), both
+// captured from the real API: the position of the case "amendment_only" (GATE, issue #194), whose one
+// statement has no other place than that row.
+const AMENDMENT = JSON.parse(readFileSync(new URL("./fixtures/analyst-amendment.json", import.meta.url), "utf8"));
+const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position };
+const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.page]: AMENDMENT.page };
 const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
@@ -118,8 +124,8 @@ createServer((req, res) => {
       const positions = request.positions ?? [];
       // mock: the signal that this answer is one of the mock's own hand-written runs, not one
       // generated now. The real API never sends it; the console labels such an answer as a mock.
-      if (state.agentCase && positions.includes("4700.00")) {
-        const run = CASES[state.agentCase];
+      const run = CASES[state.agentCase];
+      if (run && positions.some((p) => run.question.includes(p))) {
         const stored = run.run_id.startsWith("ca-"); // a real run's ID
         return setTimeout(() => send(res, 200, { ...run, ...(stored ? { replay: true } : { mock: true }) }), 400);
       }
@@ -142,7 +148,7 @@ createServer((req, res) => {
     return send(res, 202, job("running"));
   }
   // Not a call of the real API, and one the console does not forward: the MOCK run of the Claude
-  // route the next answer for 4700.00 is ({"case": null} goes back to the stored runs).
+  // route the next answer for its position is ({"case": null} goes back to the stored runs).
   if (req.method === "PUT" && url.pathname === "/api/v1/mock/agent-case") {
     let body = "";
     req.on("data", (c) => (body += c));
@@ -192,7 +198,7 @@ createServer((req, res) => {
       if (isNew) return send(res, 200, { ...NEW_VIEW, comparison: NEW() });
       return send(res, 200, { ...IMPORT.view, comparison: rebuilt() ? { ...FIRST(), current: false } : FIRST() });
     }
-    const found = IMPORT.positions[parts[3]];
+    const found = POSITIONS[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {
       return problem(res, 404, "Position unbekannt", parts[3] + " is not in the comparison");
     }
@@ -224,7 +230,7 @@ createServer((req, res) => {
     if (sub === "pages" && last === "image") return send(res, 200, pageImage(page), "image/svg+xml");
     if (sub === "pages") {
       const own = PASSAGE_PAGES.find((p) => p.view.sha256 === sha && p.view.page === Number(page) && p.find === url.searchParams.get("find"));
-      const view = own?.view ?? FIXTURE.pages[sha + "/" + page];
+      const view = own?.view ?? PAGES[sha + "/" + page];
       if (view) return send(res, 200, view);
       return send(res, 200, {
         sha256: sha, page: Number(page), pages: 999, width: 595, height: 842, mode: "none",

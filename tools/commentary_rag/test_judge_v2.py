@@ -228,6 +228,7 @@ def test_every_cause_has_exactly_one_group_or_its_own_name():
         "uncited": "citation_mismatch",
         "citation_unrelated": "citation_mismatch",
         "place_not_cited": "citation_mismatch",
+        "no_checked_place": "citation_mismatch",
         "judge_quote_invalid": "citation_mismatch",
         "number_not_in_citation": "numeric_mismatch",
         "uncheckable": "numeric_mismatch",

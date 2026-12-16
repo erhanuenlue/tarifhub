@@ -852,6 +852,25 @@ export function amendmentPages(anchors: Anchor[]): string {
   return pages.length ? "Änderungsdokument S. " + pages.join(" und S. ") : "Änderungsdokument";
 }
 
+/** Whether the reader can open the place a released statement rests on: the amendment's row for one
+ * the code confirmed, a passage of this run for one the judges confirmed. The service releases no
+ * other (answer_gate.py, #194); the console shows none as confirmed either. */
+export function hasPlace(claim: Pick<AgentClaim, "confirmed_by" | "anchors" | "citations">, passages: Map<string, AgentPassage>): boolean {
+  if (claim.confirmed_by === "brief")
+    return claim.anchors.some((a) => a.claim === "official_amendment" && a.document_sha256 && a.page);
+  return claim.citations.some((id) => passages.get(id)?.document_sha256);
+}
+
+/** A statement that reached the console without such a place, as one that is not taken over. */
+export const withoutPlace = (claim: AgentClaim): AgentNotReleased => ({
+  where: "claims",
+  index: claim.index,
+  name: claim.name,
+  mark: "withheld",
+  cause: "no_checked_place",
+  reason: "Die Aussage hat keinen prüfbaren Quellenort",
+});
+
 /** Who confirmed a released statement. */
 export function confirmedText(claim: Pick<AgentClaim, "confirmed_by" | "anchors">): string {
   return claim.confirmed_by === "brief" ? `bestätigt (Code, ${amendmentPages(claim.anchors)})` : "bestätigt (Prüfmodelle)";

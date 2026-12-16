@@ -15,15 +15,17 @@ const MOCK_API = `http://127.0.0.1:${process.env.PLAYWRIGHT_MOCK_ANALYST_PORT ??
 const RECORD = path.join(__dirname, "../../../docs/evidence/2026-12-15-verify-display/replay/inputs.json");
 const RAW = JSON.parse(readFileSync(RECORD, "utf8")).live_runs["ca-20261214T232220Z-a8be2e43"].answer;
 
-async function ask(page: Page, name: string | null): Promise<Locator> {
+async function ask(page: Page, name: string | null, position = "4700.00"): Promise<Locator> {
   const res = await page.request.put(`${MOCK_API}/api/v1/mock/agent-case`, { data: { case: name } });
   expect(res.ok()).toBe(true);
   await page.goto("/change-analyst");
-  if (await page.getByTestId("import-start").isVisible()) await page.getByTestId("import-start").click();
+  const start = page.getByTestId("import-start");
+  await expect(start.or(page.getByTestId("comparison")).first()).toBeVisible(); // alone, or after another spec
+  if (await start.isVisible()) await start.click();
   await expect(page.getByTestId("import-status")).toHaveText("erledigt", { timeout: 15_000 });
   const comparison = page.getByTestId("comparison");
-  await comparison.getByLabel("Position suchen").fill("4700.00");
-  await comparison.getByTestId("row-4700.00").click();
+  await comparison.getByLabel("Position suchen").fill(position);
+  await comparison.getByTestId("row-" + position).click();
   await page.getByTestId("agent-start").click();
   const run = page.getByTestId("agent-run");
   await expect(run).toBeVisible();
@@ -104,8 +106,30 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     await run.getByTestId("agent-amendment").click();
     await expect(viewer.getByTestId("viewer-page")).toHaveText("Seite 25 von 210");
     await viewer.getByRole("button", { name: "Schliessen" }).click();
+    // the statement names the edition; no cited passage prints that date, so none stands beside it (#194)
+    await expect(run.getByTestId("agent-claim").first().getByTestId("agent-citation")).toHaveCount(0);
     await run.getByTestId("agent-citation").first().click();
-    await expect(viewer.getByTestId("viewer-page")).toHaveText(/^Seite 6 von \d+$/);
+    await expect(viewer.getByTestId("viewer-page")).toHaveText(/^Seite 4 von \d+$/);
+  });
+
+  test("a statement whose only place is the amendment shows it, and it opens on page 4 with the row marked (#194)", async ({ page }) => {
+    const run = await ask(page, "amendment_only", "1006.00");
+    await expect(run.getByTestId("agent-origin")).toHaveText("Mock-Antwort (Testdaten, nicht erzeugt)");
+    await expect(run.getByTestId("agent-summary")).toHaveText("1 von 1 Aussagen des Modells belegt und übernommen");
+    const claim = run.getByTestId("agent-claim");
+    await expect(claim).toHaveCount(1);
+    await expect(claim.getByTestId("agent-claim-text")).toHaveText("Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.");
+    await expect(claim.getByTestId("agent-mark")).toHaveText("bestätigt (Code, Änderungsdokument S. 4)");
+    await expect(claim.getByTestId("agent-citation")).toHaveCount(0);
+    await expect(claim.getByRole("button")).toHaveCount(1);
+    await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-place-1006.png") });
+
+    await claim.getByTestId("agent-amendment").click();
+    const viewer = page.getByTestId("viewer");
+    await expect(viewer.getByTestId("viewer-page")).toHaveText("Seite 4 von 210");
+    await expect(viewer.getByTestId("viewer-mark")).toHaveCount(3); // 1006.00, 47.7 and 38.2
+    await expect(viewer.getByTestId("viewer-not-found")).toHaveCount(0);
+    await page.screenshot({ path: test.info().outputPath("mock-place-1006-amendment-p4.png") });
   });
 
   test("without a source check only the code-confirmed statement is shown, and the notice counts the others", async ({ page }) => {

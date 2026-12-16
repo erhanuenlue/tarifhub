@@ -41,7 +41,7 @@
     "section_title": "Titel",
     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 1
    },
@@ -53,7 +53,7 @@
     "section_title": "Titel",
     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 2
    },
@@ -65,7 +65,7 @@
     "section_title": "Titel",
     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 3
    },
@@ -77,7 +77,7 @@
     "section_title": "Titel",
     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 4
    }
@@ -139,7 +139,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/2",
+     "gate": "answer-gate/3",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
@@ -190,7 +190,7 @@
     "section_title": "Titel",
     "text": "Die Positionen 1012.00 und 1013.00 werden angepasst.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 1
    }
@@ -252,7 +252,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/2",
+     "gate": "answer-gate/3",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }

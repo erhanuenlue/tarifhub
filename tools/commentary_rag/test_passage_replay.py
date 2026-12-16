@@ -115,6 +115,9 @@ def test_the_console_s_mock_run_is_what_the_api_sent_live():
     did, with the same reasons."""
     sent, mock = json.loads(pr.CONSOLE_RUN.read_text(encoding="utf-8")), pr.console_run()
     assert mock["answer"] == sent["answer"] and sent["answer"]["claims"]
+    ran = sent["verification"]["source_check"]
+    assert ran["versions"]["gate"] == "answer-gate/2"  # as it ran; #194 raised the version
+    ran["versions"]["gate"] = "answer-gate/3"
     assert mock["verification"] == sent["verification"]
     after = pr.inputs()["after"]
     assert {p["passage_id"]: p["text"] for p in sent["passages"]} == {

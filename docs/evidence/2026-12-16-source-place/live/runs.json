@@ -1,0 +1,718 @@
+{
+ "_label": "LIVE, 2026-12-16: four runs through the product API (POST /api/v1/agent-runs) on this ticket's own store. Places, counts and costs only; no wording. 'opened' is the API's page view of the amendment's row: its page and how many of the row's three terms it marks.",
+ "revision": "04a5001baaccd86d52fe37e8c7b3f7850f2012cc",
+ "runs": [
+  {
+   "run_id": "ca-20261216T202535Z-9789927d",
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "positions": [
+    "4700.00"
+   ],
+   "outcome": "answer",
+   "facts_version": "facts/2 12605dce2e53",
+   "versions": {
+    "gate": "answer-gate/3",
+    "brief_confirmation": "brief-confirmation/3",
+    "number_guard": "number-guard/5"
+   },
+   "cost_usd": {
+    "answer": 0.0,
+    "luna": 0.000428,
+    "astra": 0.031864
+   },
+   "statements": 7,
+   "released": 7,
+   "by_judges": 6,
+   "by_code": 1,
+   "released_without_a_place": 0,
+   "places": 7,
+   "rows": [
+    {
+     "statement": 1,
+     "released": true,
+     "confirmed_by": "brief",
+     "cause": null,
+     "passages": [],
+     "amendment": [
+      {
+       "position": "4700.00",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "opened": {
+        "page": 25,
+        "of": 210,
+        "found": true,
+        "marked": 3
+       }
+      }
+     ],
+     "dropped_citations": []
+    },
+    {
+     "statement": 2,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 3,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/5",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 4,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p7/s2.5/1",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 5,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p7/s2.5/1",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 6,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p7/s2.5/1",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 7,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/5",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    }
+   ]
+  },
+  {
+   "run_id": "ca-20261216T202616Z-3a447164",
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "outcome": "answer",
+   "facts_version": "facts/2 12605dce2e53",
+   "versions": {
+    "gate": "answer-gate/3",
+    "brief_confirmation": "brief-confirmation/3",
+    "number_guard": "number-guard/5"
+   },
+   "cost_usd": {
+    "answer": 0.0,
+    "luna": 0.001641,
+    "astra": 0.051624
+   },
+   "statements": 3,
+   "released": 3,
+   "by_judges": 1,
+   "by_code": 2,
+   "released_without_a_place": 0,
+   "places": 3,
+   "rows": [
+    {
+     "statement": 1,
+     "released": true,
+     "confirmed_by": "brief",
+     "cause": null,
+     "passages": [],
+     "amendment": [
+      {
+       "position": "4700.00",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "opened": {
+        "page": 25,
+        "of": 210,
+        "found": true,
+        "marked": 3
+       }
+      }
+     ],
+     "dropped_citations": [
+      {
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "numbers": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ],
+       "reason": "Die Passage nennt nicht jede Zahl der Aussage: 4700.00 · 21.6 · 16.6"
+      }
+     ]
+    },
+    {
+     "statement": 2,
+     "released": true,
+     "confirmed_by": "brief",
+     "cause": null,
+     "passages": [],
+     "amendment": [
+      {
+       "position": "1006.00",
+       "edition": "2026-07-01",
+       "page": 4,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "opened": {
+        "page": 4,
+        "of": 210,
+        "found": true,
+        "marked": 3
+       }
+      }
+     ],
+     "dropped_citations": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/4",
+       "numbers": [
+        "1006.00",
+        "47.7",
+        "38.2"
+       ],
+       "reason": "Die Passage nennt nicht jede Zahl der Aussage: 1006.00 · 47.7 · 38.2"
+      }
+     ]
+    },
+    {
+     "statement": 3,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    }
+   ]
+  },
+  {
+   "run_id": "ca-20261216T202810Z-3314eb03",
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "positions": [
+    "4700.00"
+   ],
+   "outcome": "answer",
+   "facts_version": "facts/2 12605dce2e53",
+   "versions": {
+    "gate": "answer-gate/3",
+    "brief_confirmation": "brief-confirmation/3",
+    "number_guard": "number-guard/5"
+   },
+   "cost_usd": {
+    "answer": 0.1348,
+    "luna": 0.001732,
+    "astra": 0.06936
+   },
+   "statements": 12,
+   "released": 12,
+   "by_judges": 11,
+   "by_code": 1,
+   "released_without_a_place": 0,
+   "places": 16,
+   "rows": [
+    {
+     "statement": 1,
+     "released": true,
+     "confirmed_by": "brief",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/5",
+       "supplied": true
+      }
+     ],
+     "amendment": [
+      {
+       "position": "4700.00",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "opened": {
+        "page": 25,
+        "of": 210,
+        "found": true,
+        "marked": 3
+       }
+      }
+     ],
+     "dropped_citations": []
+    },
+    {
+     "statement": 2,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 3,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 4,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "supplied": true
+      },
+      {
+       "passage_id": "2026-07-01/p6/s2.5/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 5,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p4/s2.4/2",
+       "supplied": true
+      },
+      {
+       "passage_id": "2026-07-01/p6/s2.5/4",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 6,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/2",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 7,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p4/s2.4/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 8,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 9,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/5",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 10,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/5",
+       "supplied": true
+      },
+      {
+       "passage_id": "2026-07-01/p7/s2.5/1",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 11,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p7/s2.5/1",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 12,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    }
+   ]
+  },
+  {
+   "run_id": "ca-20261216T202904Z-429c4730",
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "outcome": "answer",
+   "facts_version": "facts/2 12605dce2e53",
+   "versions": {
+    "gate": "answer-gate/3",
+    "brief_confirmation": "brief-confirmation/3",
+    "number_guard": "number-guard/5"
+   },
+   "cost_usd": {
+    "answer": 0.149416,
+    "luna": 0.002239,
+    "astra": 0.079816
+   },
+   "statements": 13,
+   "released": 13,
+   "by_judges": 11,
+   "by_code": 2,
+   "released_without_a_place": 0,
+   "places": 14,
+   "rows": [
+    {
+     "statement": 1,
+     "released": true,
+     "confirmed_by": "brief",
+     "cause": null,
+     "passages": [],
+     "amendment": [
+      {
+       "position": "4700.00",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "opened": {
+        "page": 25,
+        "of": 210,
+        "found": true,
+        "marked": 3
+       }
+      }
+     ],
+     "dropped_citations": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/4",
+       "numbers": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ],
+       "reason": "Die Passage nennt nicht jede Zahl der Aussage: 4700.00 · 21.6 · 16.6"
+      }
+     ]
+    },
+    {
+     "statement": 2,
+     "released": true,
+     "confirmed_by": "brief",
+     "cause": null,
+     "passages": [],
+     "amendment": [
+      {
+       "position": "1006.00",
+       "edition": "2026-07-01",
+       "page": 4,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "opened": {
+        "page": 4,
+        "of": 210,
+        "found": true,
+        "marked": 3
+       }
+      }
+     ],
+     "dropped_citations": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "numbers": [
+        "47.7",
+        "38.2"
+       ],
+       "reason": "Die Passage nennt nicht jede Zahl der Aussage: 47.7 · 38.2"
+      }
+     ]
+    },
+    {
+     "statement": 3,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 4,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "supplied": true
+      },
+      {
+       "passage_id": "2026-07-01/p6/s2.5/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 5,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p4/s2.4/2",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 6,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/4",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 7,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/2",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 8,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/2",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 9,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 10,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 11,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 12,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    },
+    {
+     "statement": 13,
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "passages": [
+      {
+       "passage_id": "2026-07-01/p6/s2.5/3",
+       "supplied": true
+      }
+     ],
+     "amendment": [],
+     "dropped_citations": []
+    }
+   ]
+  }
+ ]
+}

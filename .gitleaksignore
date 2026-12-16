@@ -30,6 +30,8 @@ apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:683
 apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:747
 apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:779
 apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:880
+# 2026-12-16: the captured brief of 1006.00 carries the same comparison_key as the fixture above (#194).
+apps/tarifguard/tests/fixtures/analyst-amendment.json:generic-api-key:4
 notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:236
 notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:252
 notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:3

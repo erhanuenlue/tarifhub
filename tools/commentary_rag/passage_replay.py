@@ -116,7 +116,7 @@ def write_inputs() -> None:
 
 def recorded_runs() -> dict[str, dict]:
     """The two live runs of 14 December and the seven of 15 December: the raw answer, what the run
-    was given and each judge's verdict per statement."""
+    was given, each judge's verdict per statement and, for a run without judges, why (``off``)."""
     runs = {}
     for run_id, run in gate_replay.inputs()["live_runs"].items():
         given = run.get("response", {}).get("passages") or []
@@ -140,6 +140,7 @@ def recorded_runs() -> dict[str, dict]:
                 f"{s['where']}:{s['index']}": s["verdicts"]
                 for s in own["source_check"].get("statements") or []
             },
+            "off": own["source_check"]["reason"] if own["source_check"]["status"] == "off" else None,
         }
     return runs
 

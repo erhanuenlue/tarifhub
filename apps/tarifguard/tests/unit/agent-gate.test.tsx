@@ -11,6 +11,8 @@ import { answered, fixture, POSITIONS, texts } from "./_panel";
  * tools/commentary_rag/gate_replay.py). Expected texts are written by hand.
  */
 const GATE = fixture("analyst-gate");
+/** The brief of 1006.00 and page 4 of the amendment, as the real API gave them (its _provenance). */
+const VITAMIN_D = fixture("analyst-amendment");
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -179,5 +181,61 @@ describe("the gated answer", () => {
     document.body.innerHTML = "";
     await answered(search());
     expect(texts("agent-search-source")[0]).toContain("Passagen-Index, Revision 1;");
+  });
+});
+
+describe("the source place of a shown statement (#194)", () => {
+  it("shows a statement whose only place is the amendment with that place and no citation button", async () => {
+    const { onOpen } = await answered(GATE.amendment_only, { code: "1006.00", stored: VITAMIN_D.position });
+    const claim = screen.getByTestId("agent-claim");
+    expect(within(claim).getByTestId("agent-claim-text").textContent).toBe("Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.");
+    expect(texts("agent-mark")).toEqual(["bestätigt (Code, Änderungsdokument S. 4)"]);
+    expect(within(claim).queryByTestId("agent-citation")).toBeNull();
+    const amendment = within(claim).getByTestId("agent-amendment");
+    expect(amendment.textContent).toBe("Änderungsdokument S. 4vom Brief geprüft");
+    fireEvent.click(amendment);
+    expect(onOpen).toHaveBeenCalledWith(
+      expect.objectContaining({ claim: "official_amendment", page: 4, mode: "row", find: ["1006.00", "47.7", "38.2"], document_sha256: expect.stringMatching(/^ea19b151/) }),
+    );
+  });
+
+  const [byCode, byJudges] = GATE.run_2.answer.claims;
+  const reached = (...claims: unknown[]) => ({ ...GATE.run_2, answer: { claims } });
+  const cut = (field: string, value: null | undefined) => ({ ...byCode, anchors: byCode.anchors.map((a: object) => ({ ...a, [field]: value })) });
+
+  it.each([
+    ["by the judges with an unknown citation", { ...byJudges, citations: ["2026-07-01/p9/s9.9/9"] }],
+    ["by the judges without a citation", { ...byJudges, citations: [] }],
+    ["by the code without an anchor", { ...byCode, anchors: [] }],
+    ["by the code with an anchor without a page", cut("page", null)],
+    ["by the code with an anchor whose page is not even named", cut("page", undefined)],
+    ["by the code with an anchor without a document", cut("document_sha256", null)],
+    ["by the code with a passage in the place of its anchor", { ...byCode, anchors: [], citations: byJudges.citations }],
+  ])("never shows a claim %s as confirmed", async (_, claim) => {
+    const { run } = await answered(reached(claim));
+    expect(screen.queryByTestId("agent-claim")).toBeNull();
+    expect(screen.queryByTestId("agent-mark")).toBeNull();
+    expect(run.textContent).not.toContain(claim.text);
+    expect(run.textContent).not.toContain("[2026-07-01/p9/s9.9/9]");
+    expect(texts("agent-refused")).toContain(claim.name + ": zurückgehalten. Die Aussage hat keinen prüfbaren Quellenort.");
+    expect(texts("agent-nothing")).toEqual(["Keine Aussage des Modells ist belegt; es ist keine übernommen."]);
+  });
+
+  it("keeps the statements beside it and says that the count holds one that is not shown", async () => {
+    await answered(reached(byCode, { ...byJudges, citations: ["2026-07-01/p9/s9.9/9"] }));
+    expect(screen.getAllByTestId("agent-claim").map((c) => c.getAttribute("value"))).toEqual(["1"]);
+    expect(screen.getByTestId("agent-not-released").textContent).toContain("Nicht übernommen (5)");
+    expect(texts("agent-without-place")).toEqual(["1 davon hat keinen prüfbaren Quellenort und ist hier nicht gezeigt."]);
+  });
+
+  it("prints no ID of a passage the run does not hold beside one it does", async () => {
+    const { run } = await answered(reached({ ...byJudges, citations: [...byJudges.citations, "2026-07-01/p9/s9.9/9"] }));
+    expect(screen.getAllByTestId("agent-citation")).toHaveLength(1);
+    expect(run.textContent).not.toContain("p9/s9.9/9");
+  });
+
+  it("says nothing of it when every statement has its place", async () => {
+    await answered(GATE.run_2);
+    expect(screen.queryByTestId("agent-without-place")).toBeNull();
   });
 });

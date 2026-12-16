@@ -1,5 +1,5 @@
 {
- "_provenance": "MOCK. Hand-written runs of the Claude route for the console's tests (e2e/claude-route.spec.ts, tests/unit/agent-claude-route.test.tsx); no model call, no judge call. Built from the synthetic 4700.00 run of analyst-dates.json (its passages, its code-check withholdings of claims 0 and 2); the attempts, costs, notices and the source check's verdicts are invented; on 2026-12-15 each answer was read back through the release gate (answer_gate.gate, issue #182), so it holds released statements only. tests/mock-analyst.mjs serves them with mock: true, which the real API never sends.",
+ "_provenance": "MOCK. Hand-written runs of the Claude route for the console's tests (e2e/claude-route.spec.ts, tests/unit/agent-claude-route.test.tsx); no model call, no judge call. Built from the synthetic 4700.00 run of analyst-dates.json (its passages, its code-check withholdings of claims 0 and 2); the attempts, costs, notices and the source check's verdicts are invented; on 2026-12-15 each answer was read back through the release gate (answer_gate.gate, issue #182), so it holds released statements only; on 2026-12-16 its passages got the commentary's SHA-256 (issue #194: a place the console can open). tests/mock-analyst.mjs serves them with mock: true, which the real API never sends.",
  "answered": {
   "run_id": "mock-claude-answered",
   "brief_run_id": null,
@@ -40,7 +40,7 @@
     "section_title": "Titel",
     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 1
    },
@@ -52,7 +52,7 @@
     "section_title": "Titel",
     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 2
    },
@@ -64,7 +64,7 @@
     "section_title": "Titel",
     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 3
    }
@@ -194,7 +194,7 @@
     "section_title": "Titel",
     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 1
    },
@@ -206,7 +206,7 @@
     "section_title": "Titel",
     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 2
    },
@@ -218,7 +218,7 @@
     "section_title": "Titel",
     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 3
    }
@@ -352,7 +352,7 @@
     "section_title": "Titel",
     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 1
    },
@@ -364,7 +364,7 @@
     "section_title": "Titel",
     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 2
    },
@@ -376,7 +376,7 @@
     "section_title": "Titel",
     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 3
    }
@@ -510,7 +510,7 @@
     "section_title": "Titel",
     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 1
    },
@@ -522,7 +522,7 @@
     "section_title": "Titel",
     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 2
    },
@@ -534,7 +534,7 @@
     "section_title": "Titel",
     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 3
    }
@@ -683,7 +683,7 @@
     "section_title": "Titel",
     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 1
    },
@@ -695,7 +695,7 @@
     "section_title": "Titel",
     "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 2
    },
@@ -707,7 +707,7 @@
     "section_title": "Titel",
     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
     "context": null,
-    "document_sha256": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
     "how": "initial",
     "rank": 3
    }
