@@ -133,10 +133,12 @@ number, date and position number in it must be printed in the text of a passage 
 header the judges read with a passage (edition, document title, page, section, table header) is no evidence, and the
 official line counts only for a statement the code confirmed.
 
-One field of the header is read as an address (#189): a commentary section named in a statement ("Abschnitt 2.4") is
-compared with the `section` of the cited passages' records, and every one of them must stand in a named section. A
-section's number is never a value, also not where a passage refers to another section, and a section of another document
-("Ziffer 2.4 der Analysenliste") is refused. The edition, the page and the document title stay refused, because a true
+One number needs no print (#189): the commentary section in the one form "Abschnitt 2.4", in a sentence that names no
+other source. It is compared with the `section` of the cited passages' records, and every one of them must stand in a
+named section. Every other form ("Kapitel 2.4", "Abschnitt «2.4»", "die Abschnitte 2.4 und 2.5") is a number like any other.
+A noun that no cited passage prints ends the exception, because it could be the name of another source. A section's number
+is never a value, also not where a passage refers to another section, and a section of another document ("Ziffer 2.4 der
+Analysenliste") is refused. The edition, the page and the document title stay refused, because a true
 label and a false claim look the same there ("gilt ab der neuen Ausgabe 2026-07-01"): a page or an edition must be printed
 in a cited text like any number and, besides, be that of the cited passages. A statement that names a passage by its ID
 must find its numbers in that passage.

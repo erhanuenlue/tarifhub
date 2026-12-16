@@ -6,6 +6,7 @@ cite them; the positions are the console fixture's real briefs (test_brief_confi
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -213,6 +214,7 @@ def test_a_passage_id_is_accounted_for_only_where_the_passage_is_cited():
 RECORDS = guard_replay.passage_replay.inputs()["after"]
 JAN = "2026-01-01"
 S24, S25 = f"{JUL}/p5/s2.4/3", f"{JUL}/p6/s2.5/4"
+HEADING = f"{JUL}/p4/s2.4/1"  # its text prints the heading "2.4 Tarifanpassung ..."
 IN_FORCE = "Die Änderungen nach {} treten per 1. Juli 2026 in Kraft."
 
 
@@ -238,32 +240,71 @@ def test_a_known_gap_is_one_the_guard_does_not_see(text, cited):
     assert guard_replay.missing(text, cited) == ()
 
 
-@pytest.mark.parametrize(
-    "named",
-    [
-        "Abschnitt 2.4",
-        "dem Abschnitt 2.4 des Kommentars",
-        "Abschn. 2.4",
-        "Kapitel 2.4",
-        "Ziffer 2.4",
-        "Ziff. 2.4",
-        "Abschnitt 2.4 (Tarifanpassung)",
-    ],
-)
+@pytest.mark.parametrize("named", ["Abschnitt 2.4", "dem Abschnitt 2.4 des Kommentars"])
 def test_the_section_of_every_cited_passage_is_an_address(named):
     assert not on(IN_FORCE.format(named), S24)
     other = on(IN_FORCE.format(named.replace("2.4", "2.5")), S24)
     assert [(p.kind, p.named, p.cited) for p in other.misplaced] == [("section", ("2.5",), ("2.4",))]
 
 
-def test_several_sections_are_named_for_several_passages_and_no_other():
-    both = IN_FORCE.format("den Abschnitten 2.4 und 2.5")
+OTHER_FORMS = [
+    "Abschn. 2.4",
+    "Kapitel 2.4",
+    "Ziffer 2.4",
+    "Ziff. 2.4",
+    "den Abschnitten 2.4",
+    "Abschnitt: 2.4",
+    "Abschnitt «2.4»",
+    "Abschnitt 2.4 (Tarifanpassung)",
+    "dem gleichen Abschnitt 2.4",
+    "diesem Abschnitt 2.4",
+]
 
-    assert not on(both, S24, S25)
-    assert on(both, S24).misplaced  # nothing of 2.5 is cited
+
+@pytest.mark.parametrize("named", OTHER_FORMS)
+def test_a_section_in_any_other_form_is_read_as_every_number(named):
+    """As number-guard/4 read it: printed in a cited text, here in the heading of p4/s2.4/1, or not."""
+    assert on(IN_FORCE.format(named), S24).missing == ("2.4",)
+    assert not on(IN_FORCE.format(named), S24, HEADING)
+    assert on(IN_FORCE.format(named.replace("2.4", "2.5")), S24).misplaced
+
+
+def test_two_sections_are_named_for_two_passages_and_no_other():
+    both = "Der Abschnitt {} nennt den 1. Juli 2026, und der Abschnitt {} beschreibt die Kürzung."
+
+    assert not on(both.format(2.4, 2.5), S24, S25)
+    assert on(both.format(2.4, 2.5), S24).misplaced  # nothing of 2.5 is cited
+    assert on(both.format(2.4, 2.6), S24, S25).misplaced
     assert on(IN_FORCE.format("Abschnitt 2.4"), S24, S25).misplaced  # 2.5 is cited, not named
-    assert on(IN_FORCE.format("den Abschnitten 2.4, 2.5 und 2.6"), S24, S25).misplaced
+    assert on(IN_FORCE.format("den Abschnitten 2.4 und 2.5"), S24, S25).missing == ("2.5",)
     assert on(IN_FORCE.format("Abschnitt 2.4.1"), S24).misplaced
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Die Änderungen aus Abschnitt 2.4, 5 und 6 treten per 1. Juli 2026 in Kraft.",
+        "Die Änderungen aus Abschnitt 2.4 bis 2.6 treten per 1. Juli 2026 in Kraft.",
+        "Die Änderungen aus Abschnitt 2.4 ff. treten per 1. Juli 2026 in Kraft.",
+        "Die Kürzung beträgt ab 1. Juli 2026 laut Abschnitt 2.4.",
+        "Die Kürzung ab 1. Juli 2026 beträgt im Abschnitt 2.4 pro Auftrag.",
+        "Ab 1. Juli 2026 sind es laut Abschnitt 2.4 Punkte.",
+        "Ab 1. Juli 2026 sind es laut Abschnitt 2.4 mal weniger.",
+    ],
+)
+def test_a_section_number_that_could_be_a_value_or_a_list_is_none_of_the_form(text):
+    assert "2.4" in on(text, S24).numbers
+
+
+def test_the_exception_frees_the_section_number_and_nothing_else():
+    """Every other number of the sentence, also the same figure, must be printed."""
+    text = "Die Änderungen nach Abschnitt 2.4 treten per {} in Kraft{}."
+
+    assert not on(text.format("1. Juli 2026", ""), S24)
+    assert on(text.format("1. August 2026", ""), S24).missing == ("1. August 2026",)
+    assert on(text.format("1. Juli 2026", " und senken die Taxe um 2.4 TP"), S24).missing == ("2.4",)
+    assert on(text.format("1. Juli 2026", " (S. 5)"), S24).missing
+    assert on(text.format("1. Juli 2026", " (Ausgabe 2026-01-01)"), S24).misplaced
 
 
 def test_the_section_comes_from_the_record_and_not_from_what_a_text_prints():
@@ -313,6 +354,64 @@ def test_a_section_number_is_no_value(text):
 )
 def test_a_section_of_another_document_is_no_address_in_the_commentary(named):
     assert [p.kind for p in on(IN_FORCE.format(named), S24).misplaced] == ["other_document"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Im Rahmen der KLV treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+        "Die Änderungen nach Abschnitt 2.4 treten per 1. Juli 2026 in Kraft, so die Verordnung.",
+        "Laut Bundesamt treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+        "Im Faktenblatt treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+        "Im Projekt treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+        "Im Januar-Kommentar treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+        "Im früheren Kommentar treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+        "Im Kommentar zur AL treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+        "In «massnahmen» treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+        "Die Änderungen nach Abschnitt 2.4 der neuen Ausgabe treten per 1. Juli 2026 in Kraft.",
+        "Auf bag.admin.ch treten die Änderungen nach Abschnitt 2.4 per 1. Juli 2026 in Kraft.",
+    ],
+)
+def test_another_source_in_the_sentence_leaves_every_number_to_be_printed(text):
+    assert "2.4" in on(text, S24).numbers
+
+
+@pytest.mark.parametrize("source", ["Krankenpfl.-Verordn.", "Anh. KLV Fr.", "Reg. KLV Dok."])
+def test_an_unknown_abbreviation_ends_no_sentence(source):
+    text = f"Gemäss {source} Abschnitt 2.4 treten die Änderungen per 1. Juli 2026 in Kraft."
+
+    assert on(text, S24).missing == ("2.4",)
+
+
+def test_another_source_in_the_next_sentence_is_not_the_section_s():
+    after = " Sie sind gegenüber transAL-2 vorgezogene Massnahmen."
+
+    assert not on(IN_FORCE.format("Abschnitt 2.4") + after, S24)
+    joined = IN_FORCE.format("Abschnitt 2.4").rstrip(".") + ";" + after
+    assert on(joined, S24).missing == ("2.4",)
+
+
+def test_every_word_of_the_passages_that_names_a_source_is_known():
+    """Read by hand from all 659 capitalised words of both editions: a noun no cited passage prints
+    ends the exception anyway, so only these must be told apart."""
+    words = {
+        part
+        for p in RECORDS.values()
+        for word in re.findall(r"[\w-]*[A-ZÄÖÜ][\w-]*", p["text"])
+        for part in word.split("-")
+        if part != part.lower()
+    }
+    assert {w for w in words if number_guard.OTHER_SOURCE.fullmatch(w)} == set(
+        "AL AS Abs Absatz Absatzes Abschnitte Analysenliste Anhangs Anhänge Anmerkungen Antrag "
+        "Anträge Art Artikel Berichtsformate Bst Buchstabe Bundesgesetz Bundesgesetzes "
+        "Datenschutzgesetze Dokument Dokumentationspflichten Dokuments Empfehlung Empfehlungen "
+        "Erläuterungen Fassung GUMV Guideline Guidelines Handbuch Inhaltsverzeichnis "
+        "Inhaltsverzeichnisses KLV KVG KVV Leistungsverordnung Links MedBG Medienmitteilung "
+        "Medizinalberufegesetz MiGeL Nr PDF Programme Projekt Projekts Punkt Referenzdokument "
+        "Referenzdokumenten Referenzdokumentes Reglement SR Standards Statements Statistik "
+        "Studie Titel Verfügung Verordnung Version Verweis Verweisen Vorschlag Weiterbildungsprogramm "
+        "Weiterbildungsreglement Ziffer transAL".split()
+    )
 
 
 def test_a_single_figure_after_ziffer_stays_a_number():
@@ -422,15 +521,14 @@ def test_two_named_passages_give_their_numbers_together():
 )
 def test_the_word_kommentar_before_a_section_does_not_settle_what_follows_it(text):
     """Number-guard/4 withheld "2.4" here, so nothing but a section of the commentary may pass."""
-    (place,) = on(text, f"{JUL}/p5/s2.4/3").misplaced
-    assert (place.kind, place.named) == ("other_document", ("2.4",))
+    assert on(text, S24).missing == ("2.4",)
 
 
 def test_a_section_before_a_noun_is_an_address():
     """The passage prints "CHF 5.-", which is no reason to accept section 5."""
     text = "Der Kommentar nennt in Abschnitt {} Gründe für die Tarifsenkungen."
     assert [p.named for p in on(text.format("5"), f"{JUL}/p5/s2.4/2").misplaced] == [("5",)]
-    assert not on(text.format("2.4"), f"{JUL}/p5/s2.4/2")
+    assert not on(text.format("2.4"), f"{JUL}/p5/s2.4/2", HEADING)
 
 
 def test_a_count_in_this_section_is_no_address():
@@ -459,7 +557,55 @@ def test_an_edition_in_quotation_marks_is_an_edition_too(label):
     assert [p.kind for p in check.misplaced] == ["edition"]
 
 
-@pytest.mark.parametrize("named", ["Abschnitt: 2.{}", "Abschnitt «2.{}»"])
-def test_a_section_after_a_mark_is_a_section_too(named):
-    assert not on(IN_FORCE.format(named.format(4)), f"{JUL}/p5/s2.4/3")
-    assert [p.kind for p in on(IN_FORCE.format(named.format(5)), f"{JUL}/p5/s2.4/3").misplaced] == ["section"]
+# --- the recheck of #189: one test for each P1, one for the P2 -----------------------------------
+
+
+def test_p1_an_amount_after_this_section_is_an_amount():
+    """The passage prints CHF 5 and no 2.4."""
+    text = "Die Kürzung der Auftragstaxe beträgt laut diesem Abschnitt {} Fr."
+
+    assert on(text.format("2.4"), f"{JUL}/p5/s2.4/2").missing == ("2.4",)
+    assert not on(text.format("5"), f"{JUL}/p5/s2.4/2")
+
+
+def test_p1_every_section_of_a_list_is_read():
+    """The passage prints "1" as a count of germs; nothing of section 1 is cited."""
+    text = "Die Abschnitte «2.4» und «1» nennen für Vitamin D eine Kürzung um 20 %."
+
+    assert "2.4" in on(text, f"{JUL}/p5/s2.4/1").numbers
+    assert "2.4" in on(text.replace("«", "").replace("»", ""), f"{JUL}/p5/s2.4/1").numbers
+
+
+@pytest.mark.parametrize("named", ["(Abschnitt 2.4)", "(Abschnitt «2.4»)", ", Abschnitt 2.4,"])
+@pytest.mark.parametrize("source", ["Gemäss transAL-2", "Nach transAL-2", "In transAL-2"])
+def test_p1_a_section_of_the_project_is_none_of_the_commentary(source, named):
+    """The passage prints "transAL-2" itself."""
+    text = f"{source} {named} treten die Änderungen per 1. Juli 2026 in Kraft."
+
+    assert on(text, S24).missing == ("2.4",)
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"),
+    [  # every number is printed and every address holds
+        (
+            "Der Kommentar (Abschnitt 3.2) erwähnt die Ausbildung zum Spezialisten für Labormedizin.",
+            f"{JAN}/p5/s3.2/1",
+        ),
+        (
+            "Der Kommentar regelt die Ausbildung zum Spezialisten (Abschnitt 3.2) für Labormedizin.",
+            f"{JAN}/p5/s3.2/1",
+        ),
+        ("Der Kommentar (Abschnitt 2.4) erläutert die Tarifanpassung der Analysenliste.", HEADING),
+        ("In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.", HEADING),
+        ("Der Kommentar erwähnt im selben Abschnitt 10 Analysepositionen.", S25),
+        ("Der Kommentar erwähnt im Abschnitt 10 Analysepositionen.", S25),
+        ("Der bisherige Tarif laut dieser Seite: 59.4 TP für die Position 1368.00.", f"{JUL}/p6/s2.5/5"),
+        (
+            "Als Datum für den bisherigen Tarif von 59.4 TP nennt der Kommentar «1. Juli 2025».",
+            f"{JUL}/p6/s2.5/5",
+        ),
+    ],
+)
+def test_p2_a_word_like_an_address_holds_nothing_back(text, cited):
+    assert not on(text, cited)

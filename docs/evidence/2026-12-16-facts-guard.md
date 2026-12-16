@@ -20,9 +20,9 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 - **Rule L3 is missed.** On 4700.00 together with 1006.00 the local model cites a passage that does not exist, so the whole
   answer is refused as invalid, in 1 of the 4 counted runs. It does the same on main's code. R1 to R4, L1 and L2 are met.
 - **Guard, REPLAY:** exactly the three statements of #189 are gained, nothing is lost, every negative case is withheld.
-- **The guard is not ready to land.** The recheck of the independent review found three forms of a false statement that
-  number-guard/4 withholds and /5 lets through to the judges, see [section 8](#8-independent-review). None of them occurs in a
-  recorded or a new run.
+- **The exception is one form.** After two reviews the guard was narrowed on Erhan's decision: it reads every statement as
+  number-guard/4 did and takes out only the section number of "Abschnitt N.N" in a sentence without another source, see
+  [section 8](#8-independent-review).
 - **The released statements of the new runs are not judged by a person yet.** The [blind sheet](2026-12-16-facts-guard/blind-sheet.md)
   is ready.
 
@@ -30,7 +30,7 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 
 | Part | File | What it does |
 | --- | --- | --- |
-| Number guard 5 | `number_guard.py` | compares a named commentary section with the `section` of the cited records; refuses a wrong page, edition or passage by its own reason; a section reference inside a passage is no value |
+| Number guard 5 | `number_guard.py` | reads as /4, with one exception: "Abschnitt N.N" in a sentence without another source is compared with the `section` of the cited records; refuses a wrong page, edition or passage by its own reason; a section reference inside a passage is no value |
 | Gate 2 | `answer_gate.py` | causes `place_not_cited` and `not_in_named_passage` with plain German reasons |
 | Facts 2 | `product_evidence.py` | the official change as one sentence of fixed form, the supplied passage that dates it with its own sentence, rules on sources, restrictions and reasons; no page of the amendment; a recorded `facts_version` |
 | Links | `passage_links.py` | the sentence of the dating passage, and the dating passages without a place |
@@ -63,11 +63,14 @@ The guard alone, on the real passage records. "Passes" means that only the judge
 | J1, J3 to J8 (January: heading number as a value, a section of the list or of the KLV, another edition, another page, a date of another passage, one of two sections) | pass | withheld | one reason each, in `replay/guard.json` |
 
 The wrong attributions of the recorded local runs and the header cases of #187 stay withheld (`test_number_guard.py`).
-Two searches were run in the session and are not part of the tests. Among 32,760 altered statements, /5 lets 104 through that
-/4 does not, each through a matching section, and withholds 428 that /4 lets through. Among 13,248 statements that name the
-right number of a section but of another document (the KLV, its Anhang 3, the Analysenliste, transAL-2 and others, in many
-forms), /5 releases none that /4 withholds. The recheck then found forms that neither search had tried
-([section 8](#8-independent-review)).
+Three searches were run in the session and are not part of the tests:
+
+- Every word of both editions, and 70 risky ones, was put at every place of the three true statements with a section (96,372
+  statements). What /5 lets through and /4 does not is always the section number of the one form, and no word that may stand
+  beside it or in its sentence names a source.
+- Among 32,760 statements altered at random, /5 lets 46 through that /4 does not, each by that form, and withholds 363 that
+  /4 lets through.
+- Among 13,248 statements with the right section number of another document, /5 releases none that /4 withholds.
 
 **Known gaps, left to the judges.** The guard lets these pass:
 
@@ -77,10 +80,10 @@ forms), /5 releases none that /4 withholds. The recheck then found forms that ne
 - a reference without an ID: «in der genannten Passage», «dort», or a passage named in another statement
 
 **Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
-names only the passage of its figures but takes its date from another passage it cites. The same holds when its sentence names a
-section and, anywhere behind it, another document: «In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.»
-Number-guard/4 lets some of these through: the last one where the cited passage prints its heading (`p4/s2.4/1`), and the
-attribution to a named passage (N13, full ID).
+names only the passage of its figures but takes its date from another passage it cites. Number-guard/4 does
+not read such an attribution, so it lets a wrong one through as well (N13, full ID). The exception is narrow on purpose: «Kapitel 2.4», «Abschnitt «2.4»», «die Abschnitte 2.4 und 2.5», or a
+sentence that also names another document («In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.») are read as
+/4 reads them, so they pass only where a cited passage prints the number.
 
 ## 3. The facts beside the question
 
@@ -148,6 +151,7 @@ Local route, one run of each question and one repeat of the demo question per wo
 a statement whose text stands in the supplied `p6/s2.5/2`. One repeat gave the same answer. With main's code the same question
 is invalid as well: the model invents `p6/s2.5/6` and `p5/s2.4/5` (`6f287729`). With the first wording it was valid. So the
 revised wording did not cause the weakness, and it does not cure it. The ticket allows no third wording, so none was tried.
+Erhan accepted this on 16 December as a documented limit: the answer is refused as a whole, and nothing wrong is shown.
 
 ### Per question
 
@@ -228,30 +232,33 @@ effort `ultra`, as Codex reports them. Seven findings, each reproduced here:
 | P2: «in Abschnitt 5 Gründe ...» was no section because of the noun behind it | corrected; a count in «diesem Abschnitt» stays a number |
 | P2: «Ziff. 5 der KLV» was a plain number | corrected where a document stands beside it |
 | P2: «Seite: 5» and «Ausgabe «2025-07-01»» were no labels | corrected |
-| P2: «... (Ausgabe 2026-07-01)» passes on a statement the code confirmed | **not changed**: there the date is a fact the amendment confirms, and the official line counts for such a statement; for Erhan to sort |
+| P2: «... (Ausgabe 2026-07-01)» passes on a statement the code confirmed | **not changed**: there the date is a fact the amendment confirms, and the official line counts for such a statement; a documented limit by Erhan's decision of 16 December |
 | P2: L1 counted only the exact core sentence, and the date of 1368.00 | corrected, the rule is met under both counts |
 | P3: two means of the judge costs were rounded up wrongly | corrected |
 
 The replay report of section 2 and 4 is the same byte for byte after the correction, and every live run reads back as it ran.
 
-**Recheck of the correction only** (`7b5cabe...1f1a6df`, the same model and effort): the six corrected cases are closed, and
-eight findings are new, each reproduced here. The contract allows one correction round, so the code was **not changed again**;
-Erhan sorts them.
+**First recheck** (`7b5cabe...1f1a6df`, the same model and effort): the six corrected cases were closed, and eight findings were
+new, each reproduced here. All came from patterns that had been widened to close the first ones.
 
-| Statement (cited passage) | /4 | `7b5cabe` | `1f1a6df` |
-| --- | --- | --- | --- |
-| P1 «Die Kürzung der Auftragstaxe beträgt laut diesem Abschnitt 2.4 Fr.» (`p5/s2.4/2`) | withheld | withheld | **passes** |
-| P1 «Die Abschnitte «2.4» und «1» nennen für Vitamin D eine Kürzung um 20 %.» (`p5/s2.4/1`) | withheld | withheld | **passes** |
-| P1 «Gemäss transAL-2 (Abschnitt «2.4») treten die Änderungen per 1. Juli 2026 in Kraft.» (`p5/s2.4/3`) | withheld | withheld; passes without the quotation marks | **passes** |
-| P2 «Der Kommentar (Abschnitt 3.2) erwähnt die Ausbildung zum Spezialisten für Labormedizin.» (January, `p5/s3.2/1`) | passes | passes | withheld |
-| P2 «Der Kommentar erwähnt im selben Abschnitt 10 Analysepositionen.» (`p6/s2.5/4`) | passes | passes | withheld |
-| P2 «Der bisherige Tarif laut dieser Seite: 59.4 TP für die Position 1368.00.» (`p6/s2.5/5`) | passes | passes | withheld |
-| P2 «Als Datum für den bisherigen Tarif von 59.4 TP nennt der Kommentar «1. Juli 2025».» (`p6/s2.5/5`) | passes | passes | withheld |
+| Statement (cited passage) | /4 | `7b5cabe` | `1f1a6df` | now |
+| --- | --- | --- | --- | --- |
+| P1 «Die Kürzung der Auftragstaxe beträgt laut diesem Abschnitt 2.4 Fr.» (`p5/s2.4/2`) | withheld | withheld | passes | withheld |
+| P1 «Die Abschnitte «2.4» und «1» nennen für Vitamin D eine Kürzung um 20 %.» (`p5/s2.4/1`) | withheld | withheld | passes | withheld |
+| P1 «Gemäss transAL-2 (Abschnitt «2.4») treten die Änderungen per 1. Juli 2026 in Kraft.» (`p5/s2.4/3`) | withheld | withheld; passes without the quotation marks | passes | withheld |
+| P2 «Der Kommentar (Abschnitt 3.2) erwähnt die Ausbildung zum Spezialisten für Labormedizin.» (January, `p5/s3.2/1`) | passes | passes | withheld | passes |
+| P2 «Der Kommentar erwähnt im selben Abschnitt 10 Analysepositionen.» (`p6/s2.5/4`) | passes | passes | withheld | passes |
+| P2 «Der bisherige Tarif laut dieser Seite: 59.4 TP für die Position 1368.00.» (`p6/s2.5/5`) | passes | passes | withheld | passes |
+| P2 «Als Datum für den bisherigen Tarif von 59.4 TP nennt der Kommentar «1. Juli 2025».» (`p6/s2.5/5`) | passes | passes | withheld | passes |
 
 The eighth (P3) was a wrong sentence about number-guard/4 in section 2 of this page; it is corrected. "Passes" is the guard
-alone: a false statement reaches the user only when both judges confirm it too. The four P2 withhold statements whose numbers
-the passage prints. So the rule "nothing /4 withholds is released except through a matching section" holds for every recorded
-statement and the negative set, and **not** for every German sentence.
+alone: a false statement reaches the user only when both judges confirm it too.
+
+**Second correction, on Erhan's decision of 16 December.** The exception is limited to the form "Abschnitt N.N" without another
+source in its sentence, and only that number is exempt. `check` now reads each statement twice: once as /4 did, with only the
+number of that form taken out, and once for what is only held back. So a pattern that is too wide can withhold a statement and no
+longer release one. `test_number_guard.py` has one regression test per P1 (`test_p1_...`), each red before the change, and one
+for the P2 forms. The release of every recorded and every live statement is unchanged.
 
 ## Rerun
 
