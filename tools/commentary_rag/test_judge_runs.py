@@ -204,3 +204,14 @@ def test_building_every_request_opens_no_file_with_a_label(monkeypatch):
     bundle = [o for o in opened if "2026-12-16-judge-v2" in o]
     assert any(o.endswith("statements.jsonl") for o in bundle)  # the control: the hook sees reads
     assert not [o for o in bundle if "labels" in o or "contrast" in o or o.endswith("key.json")]
+
+
+def test_a_measured_run_needs_the_committed_freeze(tmp_path, monkeypatch):
+    stored = json.loads(jr.FREEZE.read_text(encoding="utf-8"))
+    assert stored == jr.frozen()  # what is in force is what was frozen
+    changed = tmp_path / "freeze.json"
+    changed.write_text(json.dumps(stored | {"user_message": "other"}), encoding="utf-8")
+    monkeypatch.setattr(jr, "FREEZE", changed)
+
+    with pytest.raises(SystemExit, match="user_message"):
+        jr.check_freeze()
