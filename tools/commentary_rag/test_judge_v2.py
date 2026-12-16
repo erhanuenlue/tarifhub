@@ -549,3 +549,27 @@ def test_the_module_that_builds_a_call_knows_no_labels():
             for alias in node.names
         }
         assert not {n for n in imported if n.startswith(("judge_eval", "judge_v0", "judge_sheet"))}
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        httpx.Response(
+            401,
+            json={"error": {"code": "invalid_api_key", "message": "Incorrect key: sk-pr*****kEy1"}},
+        ),
+        httpx.Response(
+            403, json={"error": {"message": "no access: secret-key in org-Ab12 proj_9z"}}
+        ),
+        httpx.Response(403, json=[{"error": {"message": "API key AIzaSyX-1_y of projects/12345"}}]),
+        httpx.Response(500, text="<html>secret-key and sk-proj-abc_DEF</html>"),
+    ],
+    ids=str,
+)
+def test_a_logged_problem_names_no_key_and_no_account(reply):
+    attempts, _ = asked("V1a", [reply, reply, reply])
+
+    logged = " ".join(a.detail for a in attempts)
+    assert "[redacted]" in logged
+    for secret in ("secret-key", "sk-", "AIza", "org-Ab12", "proj_9z", "12345", "kEy1"):
+        assert secret not in logged

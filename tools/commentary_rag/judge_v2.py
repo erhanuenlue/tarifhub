@@ -412,6 +412,7 @@ def _google(reply: Mapping) -> tuple[str | None, str | None, dict]:
 
 
 _READ = {"openai": _openai, "google": _google}
+_IDENTIFIERS = re.compile(r"(?:sk-|AIza|org-|proj_|projects/)[\w*.-]+")
 _NO_CREDIT = re.compile(r"credit|insufficient_quota|spend_limit|prepa(?:y|id)|billing", re.I)
 
 
@@ -432,7 +433,7 @@ def ask(  # noqa: PLR0913 - one call: who, with what key and client, about what
     waits = load()["retry"]["wait_s"]
     attempts = []
     for number in range(1, len(waits) + 2):
-        attempt, again = _once(variant, client, headers | _authorized(variant, key), sent, cited)
+        attempt, again = _once(variant, client, headers, key, sent, cited)
         last = number > len(waits)
         out_of_credit = attempt["error"] == "no_credit"
         halts = out_of_credit or (last and attempt["status"] == 429)
@@ -446,10 +447,13 @@ def ask(  # noqa: PLR0913 - one call: who, with what key and client, about what
     return attempts
 
 
-def _once(variant, client, headers, sent, cited) -> tuple[dict, bool]:
+def _once(  # noqa: PLR0913 - the parts of one request
+    variant, client, headers, secret, sent, cited
+) -> tuple[dict, bool]:
     """One request: the fields of its attempt, and whether it may be sent again."""
     started = time.monotonic()
     row = {"status": None, "model": None, "reply_id": None, "error": None}
+    headers = headers | _authorized(variant, secret)
 
     def done(**more) -> dict:
         return row | {"latency_s": round(time.monotonic() - started, 3)} | more
@@ -463,7 +467,7 @@ def _once(variant, client, headers, sent, cited) -> tuple[dict, bool]:
         return done(error="connection", detail=type(error).__name__), True
     row["status"] = response.status_code
     if response.status_code != 200:
-        detail = _problem(response)
+        detail = _problem(response, secret)
         if response.status_code == 402 or (
             response.status_code == 429 and _NO_CREDIT.search(detail)
         ):
@@ -485,16 +489,22 @@ def _once(variant, client, headers, sent, cited) -> tuple[dict, bool]:
     )
 
 
-def _problem(response: httpx.Response) -> str:
-    """The provider's own words on a refused request (code, type, status, message)."""
+def _problem(response: httpx.Response, secret: str) -> str:
+    """The provider's own words on a refused request (code, type, status, message), without the
+    key, a masked key or an account's ID: the log is committed."""
+    said = _IDENTIFIERS.sub("[redacted]", _words(response).replace(secret, "[redacted]"))
+    return said[:500]
+
+
+def _words(response: httpx.Response) -> str:
     try:
         said = response.json()
         said = said[0] if isinstance(said, list) else said
         said = said.get("error") or said
         parts = [str(said[k]) for k in ("code", "type", "status", "message") if said.get(k)]
-        return " | ".join(parts)[:500]
+        return " | ".join(parts)
     except (ValueError, AttributeError, KeyError, IndexError):
-        return response.text[:500]
+        return response.text
 
 
 def cost(variant: Variant, tokens: Mapping) -> float:

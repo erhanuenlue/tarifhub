@@ -1,15 +1,20 @@
 """The five new development questions of the second judge's measurement (#184): the session's own
-store and the candidates with their protection check.
+store, the candidates with their protection check, and the blind sheet of the live runs.
 
     python tools/commentary_rag/judge_questions.py store <comparison>       # from the own store
     python tools/commentary_rag/judge_questions.py candidates <comparison>  # pass or fail, no more
+    python tools/commentary_rag/facts_runs.py export <runs folder> --write <new-questions-runs.json>
+    python tools/commentary_rag/judge_questions.py sheet                    # the sheet and its key
 
 A question is a selection of positions for the comparison of 1 January with 1 July 2026, asked as
 the console asks it. ``store`` writes every passage of both editions as the judges read it, with
 the briefs the gate needs to read a run back offline. ``candidates`` checks each selection with the
 repository's own readers of the frozen split: both editions are permitted, and no passage the
 question is supplied with, nor any its search could reach, lies in a locked part. It prints pass or
-fail and never a family, a case or a record.
+fail and never a family, a case or a record. ``sheet`` puts every statement of the first run of
+each question and route on one shuffled sheet, released or not, with nothing that tells where it
+came from; its rows as data are what a judge call is built from, and the key lies in a file of its
+own.
 """
 
 from __future__ import annotations
@@ -17,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import random
 import sys
 from collections.abc import Mapping, Sequence
 from datetime import date
@@ -27,11 +33,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "z4"))
 
 import generation
 import judge_runs as jr
+import judge_v0
 import judge_v2 as jv
+import passage_replay
 
 EDITIONS = ("2026-01-01", "2026-07-01")
-BRIEFS = jr.EVIDENCE / "store/briefs.json"
 ABOUT = jr.EVIDENCE / "store/about.json"
+SHEET = jr.EVIDENCE / "blind-sheet-new-questions.md"
+SEED = 20261216
 CANDIDATES = {  # the positions of each candidate question, and the fields it serves
     "K1": (("1779.00",), "Voraussetzung, Einschränkung, mehrere Passagen"),
     "K2": (("1474.10",), "Ausnahme, Einschränkung"),
@@ -162,9 +171,83 @@ def write_store(comparison: str) -> dict:
     }
     jr.STORE.parent.mkdir(parents=True, exist_ok=True)
     _write(jr.STORE, sent)
-    _write(BRIEFS, briefs)
+    _write(judge_v0.BRIEFS, briefs)
     _write(ABOUT, about)
     return {k: about[k] for k in ("passages", "same_as_bundle", "in_the_bundle_in_another_cut")}
+
+
+def first_runs(runs: Sequence[Mapping]) -> list[Mapping]:
+    """The first run of each question on each route, whatever came of it."""
+    first: dict[tuple, Mapping] = {}
+    for run in sorted(runs, key=lambda r: r["created_at"]):
+        first.setdefault((run["route"], tuple(run["positions"])), run)
+    return list(first.values())
+
+
+def rows(runs: Sequence[Mapping]) -> list[dict]:
+    """Every generated statement of the runs, the same wording with the same citations once, in an
+    order that says nothing: ``{nr, text, citations, members}``."""
+    found: dict[tuple, list[dict]] = {}
+    for run in first_runs(runs):
+        for index, claim in enumerate((run["answer"] or {"claims": []})["claims"]):
+            key = (claim["text"], tuple(claim["citations"]))
+            found.setdefault(key, []).append({"run": run["run_id"], "index": index})
+    shuffled = sorted(found.items())
+    random.Random(SEED).shuffle(shuffled)
+    return [
+        {"nr": n, "text": text, "citations": list(citations), "members": members}
+        for n, ((text, citations), members) in enumerate(shuffled, start=1)
+    ]
+
+
+def sheet(made: Sequence[Mapping], records: Mapping[str, Mapping]) -> str:
+    """The blind sheet: the statements, the places they cite and room for a verdict."""
+    low, high = round(len(made) * 2 / 5) * 5, round(len(made) * 3 / 5) * 5
+    lines = [
+        "# Blindblatt «Neue Fragen», gemischt und ohne Route",
+        "",
+        f"{len(made)} Zeilen. Geschätzter Aufwand: {low} bis {high} Minuten (2 bis 3 Minuten je Zeile).",
+        "",
+        "Alle Aussagen, die in den ersten Läufen der fünf neuen Fragen entstanden sind, ob freigegeben oder nicht.",
+        "Wortgleiche Aussagen mit denselben Zitaten stehen einmal hier. Modell, Route, Frage, Lauf und jedes Prüfergebnis",
+        "sind ausgeblendet, die Reihenfolge ist gemischt (fester Zufallswert).",
+        "",
+        "**Auftrag.** Beurteile jede Aussage nur gegen die zitierten Passagen im Original, nach deiner Linie vom 16.12.:",
+        "",
+        "- **belegt**: Jede wesentliche Angabe und ihre Verknüpfung steht in den zitierten Passagen.",
+        "- **teilweise**: Der Kern ist gestützt, aber mindestens ein wesentliches Detail fehlt, ist verschärft, falsch zugeordnet oder anders verknüpft.",
+        "- **unbelegt**: Die zentrale Behauptung steht nicht in den zitierten Passagen.",
+        "",
+        "Bei «teilweise» und «unbelegt» bitte das Wort oder den Satzteil nennen, an dem es liegt.",
+        "Du kannst die Tabelle ausfüllen oder mir die Nummern je Urteil als Nachricht schicken.",
+        "",
+        "| Nr. | Aussage | Zitierte Passagen (Seite, Abschnitt) | Urteil | Woran es liegt |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for row in made:
+        places = "<br>".join(_place(pid, records) for pid in row["citations"])
+        text = " ".join(row["text"].replace("|", "/").split())
+        lines.append(f"| {row['nr']} | {text} | {places or 'keine Passage zitiert'} | | |")
+    return "\n".join(lines) + "\n"
+
+
+def _place(pid: str, records: Mapping[str, Mapping]) -> str:
+    if pid not in records:
+        return f"`{pid}` (diese Passage gibt es nicht)"
+    return f"`{pid}` (S. {records[pid]['page']}, Abschnitt {records[pid]['section']})"
+
+
+def write_sheet() -> dict:
+    """The sheet, its rows as data without anything else, and the key."""
+    made = rows(json.loads(judge_v0.NEW_RUNS.read_text(encoding="utf-8"))["runs"])
+    records = passage_replay.inputs()["after"]
+    SHEET.write_text(sheet(made, records), encoding="utf-8")
+    plain = [{k: row[k] for k in ("nr", "text", "citations")} for row in made]
+    jr.SETS["s3"][1].write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in plain), encoding="utf-8"
+    )
+    _write(judge_v0.KEYS["s3"], {"source": judge_v0.NEW_RUNS.name, "seed": SEED, "rows": made})
+    return {"rows": len(made), "cited": sum(bool(r["citations"]) for r in made)}
 
 
 def _write(path: Path, value: object) -> None:
@@ -177,10 +260,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     for command in ("store", "candidates"):
         commands.add_parser(command).add_argument("comparison")
+    commands.add_parser("sheet")
     args = parser.parse_args(argv)
     os.environ["TARIFHUB_ANALYST_VERIFIER"] = "off"  # these commands ask no model
     if args.command == "store":
         result = write_store(args.comparison)
+    elif args.command == "sheet":
+        result = write_sheet()
     else:
         result = candidates(args.comparison)
     print(json.dumps(result, ensure_ascii=False, indent=1))
