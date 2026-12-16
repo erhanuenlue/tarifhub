@@ -624,7 +624,11 @@ export interface AgentEvidence {
   mode: "brief" | "search_only";
   question: string;
   facts: string;
+  /** The version of the facts' constant wording (absent in a run recorded before 2026-12-16). */
+  facts_version?: string;
   seeded: string[];
+  /** The positions whose dating passage found no place among the five (absent before 2026-12-16). */
+  dates_without_place?: { position: string; passage_id: string; reason: string }[];
   follow_ups: AgentFollowUp[];
   agent_search_rounds: number;
   uncovered: string[];
@@ -758,6 +762,8 @@ export function unrelatedCitationsText(check: { unrelated_citations?: string[] }
 export const CODE_CHECKS = [
   "ob sie eine Passage zitiert oder der Code sie am Änderungsdokument bestätigt",
   "ob jede Zahl und jedes Datum im Text der zitierten Passagen steht, oder im amtlich bestätigten Brief, wenn der Code die Aussage bestätigt",
+  "ob ein genannter Abschnitt der Abschnitt der zitierten Passagen ist",
+  "ob eine genannte Passage die Zahlen der Aussage enthält",
   "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht",
   "ob sie eine Änderung verneint, die der Brief belegt",
 ];

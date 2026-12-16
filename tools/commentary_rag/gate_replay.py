@@ -43,7 +43,7 @@ VERDICTS = EVIDENCE / "2026-12-14-claim-verifier-calibration/results.json"
 CONSOLE = ROOT / "apps/tarifguard/tests/fixtures/analyst-gate.json"
 JUDGES = {"luna": 0.9, "astra": 0.9}  # the product's default set and thresholds
 RUN_2 = "ca-20261214T232220Z-a8be2e43"
-REFUSED = {  # hand-written: a wrong number, a wrong direction and a claim that cites nothing
+REFUSED = {  # hand-written: a wrong number, a wrong direction, no citation, a wrong address (#189)
     "claims": [
         {
             "text": "Die Reduktion spart jährlich rund 52,5 Millionen Franken.",
@@ -54,9 +54,20 @@ REFUSED = {  # hand-written: a wrong number, a wrong direction and a claim that 
             "citations": ["2026-07-01/p6/s2.5/5"],
         },
         {"text": "Die Laboratorien begrüssen die Anpassung.", "citations": []},
+        {
+            "text": "Abschnitt 2.5 nennt Einsparungen von jährlich rund 85 Millionen Franken.",
+            "citations": ["2026-07-01/p4/s2.4/1"],
+        },
+        {
+            "text": "Die Passage 2026-07-01/p6/s2.5/5 nennt jährlich rund 85 Millionen Franken.",
+            "citations": ["2026-07-01/p6/s2.5/5", "2026-07-01/p4/s2.4/1"],
+        },
     ],
     "missing_evidence": ["Eine Aussage der Laboratorien fehlt."],
 }
+WITHOUT_PLACE = [  # hand-written beside it: a date the five starting passages did not hold
+    {"position": "4700.00", "passage_id": "2026-07-01/p5/s2.4/3", "reason": "no free place"}
+]
 QUESTIONS = {  # the positions each question of the comparison names
     "Q1": ("4700.00",),
     "Q2": ("4700.00", "1368.00"),
@@ -143,8 +154,9 @@ def live(run_id: str, *, source_check: bool = True) -> answer_gate.Gated:
     )
 
 
-def _response(run_id: str, gated: answer_gate.Gated) -> dict:
-    """A live run as the API would answer it now, through the API's own response model."""
+def _response(run_id: str, gated: answer_gate.Gated, evidence: Mapping | None = None) -> dict:
+    """A live run as the API would answer it now, through the API's own response model, with more
+    ``evidence`` for a hand-written one."""
     import analyst_api  # noqa: PLC0415 - only the fixture needs the web framework
 
     data = inputs()
@@ -157,14 +169,20 @@ def _response(run_id: str, gated: answer_gate.Gated) -> dict:
     if source["latency_s"] is not None:  # how long the replay took is no fact of the run
         source = {**source, "latency_s": 0.0}
     return analyst_api.AgentRunResponse(
-        **{**frame, "passages": passages, "run_id": run_id, "searches": searches},
+        **{
+            **frame,
+            "passages": passages,
+            "run_id": run_id,
+            "searches": searches,
+            "evidence": {**frame["evidence"], **(evidence or {})},
+        },
         answer=gated.answer,
         verification={**gated.verification, "source_check": source},
     ).model_dump(mode="json")
 
 
 def _passages_run() -> dict:
-    """The live run of issue #186 that the console's mock serves: its answer and verdicts through
+    """The live run of issue #189 that the console's mock serves: its answer and verdicts through
     the gate over the product's own passages, in the response the API sent."""
     import passage_replay  # noqa: PLC0415 - it imports this module
 
@@ -183,15 +201,17 @@ def console_runs() -> dict:
             "Written by tools/commentary_rag/gate_replay.py fixture; test_gate_replay.py fails when "
             "it differs. run_2 and run_2_source_check_off: live run "
             f"{RUN_2} (Claude route) read back through the release gate (answer_gate.gate), with its "
-            "recorded verdicts and with no judge. nothing_released: hand-written claims in the same "
-            "frame, both judges made to support them (no model call). passages: a live run of "
-            "issue #186 over the passages with each footnote apart (passage_replay.console_run)."
+            "recorded verdicts and with no judge. nothing_released: hand-written claims and a "
+            "hand-written date without a place in the same frame, both judges made to support the "
+            "claims (no model call). passages: a live run of "
+            "issue #189 over the product's own passages (passage_replay.console_run)."
         ),
         "run_2": _response(RUN_2, live(RUN_2)),
         "run_2_source_check_off": _response(RUN_2, live(RUN_2, source_check=False)),
         "nothing_released": _response(
             "mock-nichts-belegt",
             replay(REFUSED, frame["positions"], frame["supplied"], recorded(keyed)),
+            {"dates_without_place": WITHOUT_PLACE},
         ),
         "passages": _passages_run(),
     }
@@ -232,7 +252,9 @@ def half(run_ids: Sequence[str]) -> dict[str, str]:
 def _outcome(row: Mapping) -> str:
     if row["released"]:
         return f"released_{row['confirmed_by']}"
-    if row["cause"] in ("number_not_in_citation", "missing_evidence"):
+    if row["cause"] in answer_gate.GUARD_CAUSES:
+        return "number_not_in_citation"  # the table's one column for the number guard
+    if row["cause"] == "missing_evidence":
         return row["cause"]
     return row["mark"]
 
@@ -372,7 +394,7 @@ def report() -> dict:
         },
         "guard": {
             "held_back_alone": dict(
-                Counter(r["label"] for r in rows if r["cause"] == "number_not_in_citation")
+                Counter(r["label"] for r in rows if r["outcome"] == "number_not_in_citation")
             ),
             "released_claims": len(released),
             "released_with_an_unaccounted_number": sum(

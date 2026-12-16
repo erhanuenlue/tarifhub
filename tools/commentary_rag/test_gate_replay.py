@@ -17,8 +17,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import brief_confirmation
 import claim_calibration
+import facts_runs
 import gate_replay as replay
+import guard_replay
 import number_guard
+import passage_replay
 import product_evidence as pe
 
 RUN_1, RUN_2 = "ca-20261214T232005Z-4275a8a6", replay.RUN_2
@@ -81,6 +84,8 @@ def test_the_console_s_mock_answers_are_the_gate_s_own_output():
         "number_not_in_citation",
         "contradicts_brief",
         "uncited",
+        "place_not_cited",
+        "not_in_named_passage",
     ]
 
 
@@ -186,17 +191,46 @@ def _groups(text: str) -> list[str]:
     return [g.replace(",", ".") for g in re.findall(r"\d+(?:[.,]\d+)*", joined)]
 
 
+def _every_released_claim_with_its_records():
+    """The claims above over the passages of their runs, and those of the live runs of #186 and
+    #189."""
+    for codes, shown in _every_released_claim():
+        yield codes, shown, replay.inputs()["records"]
+    cuts = {"before": passage_replay.recorded_runs(), "after": passage_replay.live_runs()}
+    for cut, runs in cuts.items():
+        records = passage_replay.inputs()[cut]
+        for run in runs.values():
+            judges = replay.recorded(run["verdicts"])
+            gated = replay.replay(
+                run["answer"], ("4700.00",), run["supplied"], judges, records=records
+            )
+            yield from ((("4700.00",), c, records) for c in gated.answer["claims"])
+    for run in facts_runs.runs():
+        records = passage_replay.inputs()["after"]
+        shown = facts_runs.replayed(run).answer["claims"] if run["answer"] else []
+        yield from ((run["positions"], c, records) for c in shown)
+
+
+SECTION_NAMED = r"\b(?:Abschnitte?n?|Kapitel|Ziffer) (\d\.\d)(?: und (\d\.\d))?"
+
+
 def test_every_number_of_every_released_statement_is_accounted_for():
     """S3 over the whole set: an independent reading, digit group by digit group. The passage's ID
-    in a statement is its address; nothing else of its header counts, and the official line only
-    where the code confirmed the statement (#186)."""
+    in a statement is its address, and so is a section it names: exactly those of the cited
+    records (#189). A section a text refers to is no value. Nothing else of the header counts, and
+    the official line only where the code confirmed the statement (#186)."""
     data = replay.inputs()
-    checked = 0
-    for codes, shown in _every_released_claim():
-        cited = [data["records"][pid] for pid in shown["citations"]]
-        source, text = " ".join(p["text"] for p in cited), shown["text"]
+    checked = sections = 0
+    for codes, shown, records in _every_released_claim_with_its_records():
+        cited = [records[pid] for pid in shown["citations"]]
+        source = " ".join(re.sub(SECTION_NAMED, "", p["text"]) for p in cited)
+        text = shown["text"]
         for p in cited:
             text = text.replace(p["passage_id"], "")
+        if named := {n for pair in re.findall(SECTION_NAMED, text) for n in pair if n}:
+            assert named == {p["section"] for p in cited}, shown["text"]
+            text = re.sub(SECTION_NAMED, "", text)
+            sections += 1
         for code in codes:
             item = data["positions"][code]["item"]
             if code in {a["position"] for a in shown["anchors"]}:
@@ -211,7 +245,64 @@ def test_every_number_of_every_released_statement_is_accounted_for():
         groups = _groups(text)
         assert [g for g in groups if g not in known] == [], shown["text"]
         checked += len(groups)
-    assert checked > 200
+    assert checked > 400
+    assert sections == 4  # b47d621e A8, bce9b6ab A9, a3566dac A5 and, of #189, 1687d9df A5
+
+
+# --- a section named as the address of the cited passage (#189) -----------------------------------
+
+ADDRESSED = {  # recorded statements withheld only for the number of their own passage's section
+    "ca-20261215T181828Z-b47d621e": (7, "2.4", "2.5"),
+    "ca-20261215T182314Z-bce9b6ab": (8, "2.4", "2.3"),
+    "ca-20261215T182352Z-a3566dac": (4, "2.5", "2.4"),
+}
+
+
+@pytest.mark.parametrize("run_id", ADDRESSED)
+def test_a_statement_that_names_the_section_of_its_passage_is_released(run_id):
+    index, own, other = ADDRESSED[run_id]
+    run = passage_replay.live_runs()[run_id]
+
+    def decided(text: str) -> dict:
+        claims = [dict(c) for c in run["answer"]["claims"]]
+        claims[index]["text"] = text
+        gated = replay.replay(
+            {"claims": claims, "missing_evidence": []},
+            ("4700.00",),
+            run["supplied"],
+            replay.recorded(run["verdicts"]),
+            records=passage_replay.inputs()["after"],
+        )
+        return gated.protocol["gate"]["statements"][index]
+
+    text = run["answer"]["claims"][index]["text"]
+    assert f"Aussage {index + 1}" not in run["released"]  # withheld when it ran
+    assert f"Abschnitt {own}" in text and decided(text)["confirmed_by"] == "judges"
+    row = decided(text.replace(f"Abschnitt {own}", f"Abschnitt {other}"))
+    assert (row["released"], row["cause"]) == (False, "place_not_cited")
+
+
+def test_a_statement_that_names_one_of_its_two_sections_stays_withheld():
+    """bbbc924d, statement 10: true, cites 2.4 and 2.5 and names only 2.4. The price of the rule."""
+    rows = {r["statement"]: r for _, r in guard_replay.decided()}
+    row = rows["ca-20261215T205212Z-bbbc924d Aussage 10"]
+
+    assert (row["released"], row["cause"]) == (False, "place_not_cited")
+
+
+def test_the_recorded_answers_keep_every_release_and_gain_three():
+    """Under number-guard/4: 75 and 85 of the 146 true statements and 91 of 174 in the live runs."""
+    sets: dict[str, list] = {}
+    for name, row in guard_replay.decided():
+        sets.setdefault(name, []).append(row)
+    counts = {name: guard_replay.counts(rows) for name, rows in sets.items()}
+
+    nothing = {"D": {"released": 0, "of": 13}, "F": {"released": 0, "of": 7}}
+    assert counts == {
+        "calibration, 14 December": {"T": {"released": 75, "of": 146}, **nothing},
+        "calibration, envelope": {"T": {"released": 85, "of": 146}, **nothing},
+        "live runs": {"released": 94, "of": 174},
+    }
 
 
 # --- a reason taken from the section of another position (cc05fe) --------------------------------
@@ -359,4 +450,4 @@ def test_the_guard_sees_a_foreign_number_and_the_code_never_confirms_a_mutated_c
 
     assert seen[1][0] == seen[1][1] > 100  # every number that is in no source
     assert seen[2][0] > 500  # swapped numbers: reported, covered by the judges, no target
-    assert number_guard.VERSION == "number-guard/4"
+    assert number_guard.VERSION == "number-guard/5"

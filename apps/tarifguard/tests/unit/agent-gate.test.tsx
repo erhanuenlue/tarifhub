@@ -16,6 +16,20 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("a date without a place among the starting passages (#189)", () => {
+  it("lists the passage that dates a position's change where the five places did not hold it", async () => {
+    await answered(GATE.nothing_released);
+    expect(texts("agent-dates-without-place")).toEqual([
+      "Ohne Platz in der Ausgangsauswahl: 2026-07-01/p5/s2.4/3 (Gültigkeit der Änderung von 4700.00)",
+    ]);
+  });
+
+  it("says nothing of it for a run that recorded none", async () => {
+    await answered(GATE.run_2);
+    expect(screen.queryByTestId("agent-dates-without-place")).toBeNull();
+  });
+});
+
 describe("the official line", () => {
   it("comes first, outside the AI surface, and opens the amendment at page 25", async () => {
     const { run, onOpen } = await answered(GATE.run_2);
@@ -142,6 +156,8 @@ describe("the gated answer", () => {
       "Aussage 1: nicht bestätigt. Eine Zahl der Aussage steht nicht in den zitierten Passagen: 52,5.",
       "Aussage 2: zurückgehalten. Widerspricht den amtlichen Belegen.",
       "Aussage 3: zurückgehalten. Die Aussage zitiert keine Passage.",
+      "Aussage 4: nicht bestätigt. Die Aussage nennt Abschnitt 2.5, die zitierte Passage steht in Abschnitt 2.4.",
+      "Aussage 5: nicht bestätigt. Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht: 85.",
     ]);
     expect(screen.getByTestId("official-line-4700.00").textContent).toContain("21.6 → 16.6");
   });

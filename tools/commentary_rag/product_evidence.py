@@ -23,14 +23,19 @@ negation; they are a guard against the contradiction seen on D1, not a judgement
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 from itertools import combinations
+from typing import TYPE_CHECKING
 
 import change_evidence as ev
 import evidence_search
+
+if TYPE_CHECKING:
+    from passage_links import InForce
 
 # the agent condition's initial passages (evidence_agent.CONDITIONS["agent"]): run_case refuses more,
 # so a continuation and the date of a change take places among the five
@@ -652,6 +657,8 @@ def assemble(  # noqa: PLR0913 - the selected positions and their passages by ke
         take(pid)
     origins = [(seeded, "brief"), (dates, "validity"), (adds, "followup"), (ranked, "initial")]
     origin = {pid: how for pids, how in reversed(origins) for pid in pids}
+    # a passage of the brief that dates a change stays in its place and is named for the date
+    origin |= dict.fromkeys(dates, "validity")
     chosen: dict[str, str] = {}
     for pid in dict.fromkeys(pid for pids, _ in origins for pid in pids):
         if pid in taken and pid not in chosen:
@@ -713,6 +720,13 @@ def _coverage(position: Mapping, part: str) -> str | None:
 
 
 def _summary(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
+    """The position's official change and the amendment's page, as the checks' reasons give it."""
+    page = _amendment_page(position)
+    return _changes(position, excerpts) + (f"; Änderungsdokument S. {page}" if page else "")
+
+
+def _changes(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
+    """The position's change as the brief has it, without its source."""
     parts = [
         f"Taxpunkte {a if a is not None else 'neu'} → {b if b is not None else 'entfällt'}"
         for a, b in _steps(position)
@@ -734,8 +748,7 @@ def _summary(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
         )
     if not parts:
         parts.append(f"Status {position.get('status')}")
-    page = _amendment_page(position)
-    return "; ".join(parts) + (f"; Änderungsdokument S. {page}" if page else "")
+    return "; ".join(parts)
 
 
 # a sentence ends at . ! or ? before a capital, never at the period of a day ("per 1. Juli 2025")
@@ -820,6 +833,34 @@ ONLY_PASSAGES = (
     "Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie "
     "nicht belegen, nenne in missing_evidence."
 )
+# How a statement is written (issues #184 and #189): the release gate reads each statement against
+# its citations, so a source belongs in them and not in the text; what the passage restricts, a
+# statement that leaves it out does not say; a reason holds for what the passage ties it to.
+FIXED_FORM = (
+    "Nenne die amtliche Änderung einer Position genau mit ihrem Satz in fester Form, als eigene "
+    "Aussage und ohne jeden Zusatz im Text: keine Quelle, keine Seite, kein Datum, keine "
+    "Begründung. Zitiere dazu die Passage, die diesen Schritt nennt; nennt ihn keine, lass die "
+    "Zitierung leer."
+)
+CITE_THE_DATE = "Zitiere für das Inkrafttreten diese Passage."
+RULES = (
+    "Schreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, "
+    "keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt "
+    "die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».",
+    "Gib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im "
+    "Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», "
+    "«häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.",
+    "Verbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie "
+    "bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben "
+    "Gegenstand gehört, in eine.",
+)
+
+
+def facts_version() -> str:
+    """The version of the facts' constant texts, recorded with every run: the number of their
+    layout and a hash of their wording."""
+    said = "\n".join([ONLY_PASSAGES, NOT_A_GAP, FIXED_FORM, CITE_THE_DATE, *RULES])
+    return f"facts/2 {hashlib.sha256(said.encode()).hexdigest()[:12]}"
 
 
 def _unconfirmed_officially(position: Mapping) -> str | None:
@@ -838,7 +879,7 @@ def _fact(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
     """One position's line of the facts: its change, and what the commentary says of it."""
     designation = short(position.get("designation"))
     line = f"- {position['bag_code']}" + (f" ({designation})" if designation else "")
-    line += f": {_summary(position, excerpts)}."
+    line += f": {_changes(position, excerpts)}."
     if not position.get("commentary") and position.get("content"):
         line += f" Keine Kommentarstelle nennt diese Position; {_carried(position)}."
     elif not position.get("commentary"):
@@ -849,17 +890,41 @@ def _fact(position: Mapping, excerpts: Mapping[str, Sequence]) -> str:
     return line
 
 
+def _forms(positions: Sequence[Mapping]) -> list[str]:
+    """Each officially confirmed step as the one sentence the code confirms in an answer."""
+    import brief_confirmation  # noqa: PLC0415 - it reads this module's steps
+
+    forms = [form for p in positions if (form := brief_confirmation.fixed_form(p))]
+    return [*(f"Satz in fester Form: «{form}»" for form in forms), FIXED_FORM] if forms else []
+
+
+def _date_line(date: InForce) -> str:
+    """Where a supplied passage says from when a change applies, in its own words."""
+    of = "der Position" if len(date.positions) == 1 else "der Positionen"
+    tied = f" {of} {' und '.join(date.positions)}" if date.positions else ""
+    return (
+        f"Belegtes Inkrafttreten{tied}: Passage {date.passage_id} (Abschnitt {date.section}) nennt "
+        f"«{date.sentence}» {CITE_THE_DATE}"
+    )
+
+
 def facts(
     positions: Sequence[Mapping],
     excerpts: Mapping[str, Sequence],
     follow_ups: Sequence[FollowUp],
     *,
     passages: Sequence[Mapping] = (),
+    in_force: Sequence[InForce] = (),
 ) -> str:
-    """The brief's verified official changes, stated beside the question (German); then the
-    links the supplied ``passages`` document between the selected positions. A change whose
-    official confirmation is in conflict or open is stated apart and never called verified: its
-    values come from the frozen records, and the brief's own words say what is unresolved."""
+    """The brief's verified official changes, stated beside the question (German), each confirmed
+    step also as the sentence the code confirms (``brief_confirmation.fixed_form``); then when the
+    changes apply by the supplied passages (``in_force``, passage_links), how a statement is
+    written (``RULES``) and the links the supplied ``passages`` document between the selected
+    positions. Nothing for no position. A change whose official confirmation is in conflict or open
+    is stated apart and never called verified: its values come from the frozen records, and the
+    brief's own words say what is unresolved."""
+    if not positions:
+        return ""
     doubts = {p["bag_code"]: _unconfirmed_officially(p) for p in positions}
     verified = [p for p in positions if not doubts[p["bag_code"]]]
     lines = []
@@ -869,6 +934,7 @@ def facts(
             "geprüft; sie sind keine Passagen und werden nicht zitiert):"
         )
         lines += [_fact(p, excerpts) for p in verified]
+        lines += _forms(verified)
         lines.append(f"Widersprich diesen Angaben nicht. {ONLY_PASSAGES}")
     if len(verified) < len(positions):
         lines.append(
@@ -882,6 +948,7 @@ def facts(
         ]
         if not verified:
             lines.append(ONLY_PASSAGES)
+    lines += [*map(_date_line, in_force), *RULES]
     # the service's follow-ups are no verified fact and no evidence: said apart (review S6)
     for done in follow_ups:
         lines.append(

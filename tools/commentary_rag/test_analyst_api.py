@@ -34,6 +34,7 @@ import analyst_trace
 import claim_verifier
 import generation
 import local_provider
+import product_evidence
 from test_change_brief import JAN, JUL, _tree
 from test_change_brief import brief as cli_brief
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
@@ -920,6 +921,34 @@ def test_an_unknown_judge_in_the_switch_refuses_the_run_before_any_model_call(
     assert response.status_code == 503
     assert "oracle" in response.json()["detail"]
     assert ollama.requests == []
+
+
+def test_a_run_records_the_version_of_its_facts_and_the_dates_that_found_no_place(
+    api, monkeypatch
+):
+    _local(monkeypatch, CitingOllama())
+    body = {"positions": ["4700.00", "1368.00"], "from": JAN, "to": JUL}
+    runs = [api.post("/api/v1/agent-runs", json=body).json()]
+    # the control above has a place for every date; with one place in all there is none
+    full = product_evidence.assemble
+    monkeypatch.setattr(
+        product_evidence, "assemble", lambda *a, **by: full(*a, **{**by, "limit": 1})
+    )
+    runs.append(api.post("/api/v1/agent-runs", json=body).json())
+
+    for run in runs:
+        evidence = run["evidence"]
+        stored = json.loads((analyst_api.runs_dir() / f"{run['run_id']}.json").read_text())
+        assert stored["evidence"] == evidence
+        assert evidence["facts_version"] == product_evidence.facts_version()
+        assert evidence["validity"]
+        given = {p["passage_id"] for p in run["passages"] if p["how"] != "search"}
+        assert evidence["dates_without_place"] == [
+            {"position": v["position"], "passage_id": v["passage_id"], "reason": "no free place"}
+            for v in evidence["validity"]
+            if v["passage_id"] not in given
+        ]
+    assert [bool(r["evidence"]["dates_without_place"]) for r in runs] == [False, True]
 
 
 def test_a_position_no_passage_names_gets_a_follow_up_within_the_loop_s_two_searches(

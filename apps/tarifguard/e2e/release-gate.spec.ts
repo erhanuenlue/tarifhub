@@ -128,4 +128,20 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     );
     await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-gate-nothing.png") });
   });
+
+  test("a wrong section and a wrong passage are refused with their plain reason, and a date without a place is listed (#189)", async ({ page }) => {
+    const run = await ask(page, "nothing_released");
+    await expect(run.locator(":scope > *").first()).toHaveAttribute("data-testid", "agent-official");
+    await expect(run.getByTestId("agent-refused").nth(3)).toHaveText(
+      "Aussage 4: nicht bestätigt. Die Aussage nennt Abschnitt 2.5, die zitierte Passage steht in Abschnitt 2.4.",
+    );
+    await expect(run.getByTestId("agent-refused").nth(4)).toHaveText(
+      "Aussage 5: nicht bestätigt. Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht: 85.",
+    );
+    await run.getByTestId("agent-tools").locator("summary").click();
+    await expect(run.getByTestId("agent-dates-without-place")).toHaveText(
+      "Ohne Platz in der Ausgangsauswahl: 2026-07-01/p5/s2.4/3 (Gültigkeit der Änderung von 4700.00)",
+    );
+    await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-gate-address.png") });
+  });
 });

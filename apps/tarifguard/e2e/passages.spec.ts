@@ -1,8 +1,8 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 /**
- * MOCK API, real journey (issue #186): the demo question on 4700.00 with the answer of live run
- * ca-20261215T182352Z-a3566dac (Claude route) over the product's own passages. The answer and its
+ * MOCK API, real journey (issues #186, #189): the demo question on 4700.00 with the answer of live run
+ * ca-20261215T232404Z-7a054e88 (Claude route) over the product's own passages. The answer and its
  * checks are written by the release gate (tools/commentary_rag/gate_replay.py fixture), the source
  * pages by the API's own page view (passage_replay.py console); both are compared with the code in
  * the Python tests. The mock sends a passage's page only for exactly that passage's text.
@@ -36,7 +36,7 @@ test.describe("passages that match the original (MOCK API, gated live run)", () 
     const run = await ask(page);
     await expect(run.locator(":scope > *").first()).toHaveAttribute("data-testid", "agent-official");
     await expect(run.getByTestId("official-line-4700.00")).toContainText("Taxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026");
-    await expect(run.getByTestId("agent-summary")).toHaveText("10 von 12 Aussagen des Modells belegt und übernommen");
+    await expect(run.getByTestId("agent-summary")).toHaveText("11 von 13 Aussagen des Modells belegt und übernommen");
     await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-passages-4700.png") });
 
     await run.getByTestId("agent-tools").locator("summary").click();

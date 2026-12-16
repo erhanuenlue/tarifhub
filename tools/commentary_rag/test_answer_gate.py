@@ -185,6 +185,68 @@ def test_a_changed_number_is_not_released_though_every_judge_supports_it(true, c
     assert row["reason"].endswith(f": {numbers}")
 
 
+@pytest.mark.parametrize(
+    ("text", "cited", "cause", "reason"),
+    [
+        (
+            "Abschnitt 2.5 nennt CHF 8 bis 10.",
+            [S24_3],
+            "place_not_cited",
+            "Die Aussage nennt Abschnitt 2.5, die zitierte Passage steht in Abschnitt 2.4",
+        ),
+        (
+            "Abschnitt 2.4 nennt CHF 8 bis 10.",
+            [S24_3, S25_5],
+            "place_not_cited",
+            "Die Aussage nennt Abschnitt 2.4, die zitierten Passagen stehen in Abschnitt 2.4 und 2.5",
+        ),
+        (
+            "Abschnitt 2.5 nennt CHF 12.",  # the place is named before the number
+            [S24_3],
+            "place_not_cited",
+            "Die Aussage nennt Abschnitt 2.5, die zitierte Passage steht in Abschnitt 2.4",
+        ),
+        (
+            "Ziffer 2.4 der Analysenliste nennt CHF 8 bis 10.",
+            [S24_3],
+            "place_not_cited",
+            "Die Aussage nennt Abschnitt 2.4 eines anderen Dokuments, zitiert ist der Kommentar",
+        ),
+        (
+            "Seite 10 nennt CHF 8.",
+            [S24_3],
+            "place_not_cited",
+            "Die Aussage nennt Seite 10, die zitierte Passage steht auf Seite 4",
+        ),
+        (
+            "Laut Ausgabe 2026-01-01 sind es CHF 8 bis 10.",
+            [S24_3],
+            "place_not_cited",
+            "Die Aussage nennt die Ausgabe 2026-01-01, die zitierte Passage stammt aus der Ausgabe "
+            "2026-07-01",
+        ),
+        (
+            f"Die Kosten von CHF 8 bis 10 stehen in der Passage {S25_5}.",
+            [S24_3],
+            "place_not_cited",
+            "Die Aussage nennt eine Passagen-ID, die sie so nicht zitiert",
+        ),
+        (
+            f"Die Passage {S25_5} nennt CHF 85 Millionen und 16.6 TP.",
+            [S24_3, S25_5],
+            "not_in_named_passage",
+            "Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht: 85",
+        ),
+    ],
+)
+def test_a_wrong_address_is_withheld_with_its_plain_reason(text, cited, cause, reason):
+    gated = gate([claim(COSTS, S24_3), claim(text, *cited)])
+
+    assert released(gated) == {"Aussage 1": "judges"}
+    (row,) = gated.verification["not_released"]
+    assert (row["mark"], row["cause"], row["reason"]) == ("unconfirmed", cause, reason)
+
+
 def test_missing_evidence_is_counted_and_never_released():
     gap = "Es fehlt die Liste der 62xx-Positionen, die in Abschnitt 2.4 steht."
 
@@ -299,7 +361,7 @@ def test_the_protocol_keeps_the_raw_answer_every_verdict_and_each_decision():
     assert protocol["gate"]["versions"] == {
         "gate": answer_gate.VERSION,
         "brief_confirmation": "brief-confirmation/3",
-        "number_guard": "number-guard/4",
+        "number_guard": "number-guard/5",
     }
 
 
@@ -328,6 +390,14 @@ VIOLATIONS = {  # each part of the console's sentence, with a claim every judge 
     "Brief, wenn der Code die Aussage bestätigt": (
         claim(SAVES.replace("42,5", "52,5"), S24_3),
         "number_not_in_citation",
+    ),
+    "ob ein genannter Abschnitt der Abschnitt der zitierten Passagen ist": (
+        claim(f"Abschnitt 2.5: {SAVES}", S24_3),
+        "place_not_cited",
+    ),
+    "ob eine genannte Passage die Zahlen der Aussage enthält": (
+        claim(f"Die Passage {S25_5} nennt 20 %.", S25_5, S24_3),
+        "not_in_named_passage",
     ),
     "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht": (
         claim("Die Position 4700.00 sinkt von 59.4 TP auf 16.6 TP.", S25_5),

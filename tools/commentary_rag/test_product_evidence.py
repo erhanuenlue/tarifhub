@@ -299,18 +299,18 @@ def test_follow_ups_stop_at_the_two_search_rounds_of_the_loop():
 def test_the_facts_state_the_verified_changes_and_what_stays_open():
     text = pe.facts([AUFTRAGSTAXE, SCREENING, MICROARRAY], EXCERPTS, [])
     assert (
-        "- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25."
+        "- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6.\n"
         in text
     )
     assert (
         "- 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, …): "
-        "Taxpunkte 59.4 → 64.4; Änderungsdokument S. 11."
+        "Taxpunkte 59.4 → 64.4.\n"
     ) in text
     assert (
         "- 6107.35 (Chromosomale Microarray-Analyse, konstitutioneller Karyotyp): Taxpunkte "
         "unverändert; Text der Spalte Limitationen geändert: «MedBG, SR 11.11).» → "
-        "«MedBG, SR 811.11).»; Änderungsdokument S. 28. Keine Kommentarstelle nennt diese "
-        "Position; ihre Begründung ist offen."
+        "«MedBG, SR 811.11).». Keine Kommentarstelle nennt diese Position; ihre Begründung ist "
+        "offen."
     ) in text
 
 
@@ -1203,10 +1203,12 @@ def test_the_date_of_the_change_keeps_its_place_against_follow_ups_and_ranking()
 
 
 def test_a_date_that_the_brief_or_a_page_break_already_brings_takes_one_place():
+    """A passage of the brief that also dates a change keeps the brief's place in the list and is
+    named for the date."""
     chosen = pe.assemble(
         [OPEN, "x/b1"], [], [], positions=[P1, P2], validity=[NEXT, "x/b1"], continued={OPEN: NEXT}
     )
-    assert chosen == [(OPEN, "brief"), (NEXT, "validity"), ("x/b1", "brief")]
+    assert chosen == [(OPEN, "brief"), (NEXT, "validity"), ("x/b1", "validity")]
 
 
 DATE_2, DATE_3 = "x/date2", "x/date3"

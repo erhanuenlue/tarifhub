@@ -1,0 +1,151 @@
+{
+ "_source": "The brief of 1012.00 from the import of 2026-07-01 against 2026-01-01 (offline, 15 December 2026), as stored.",
+ "item": {
+  "requested": "1012.00",
+  "code": "1012",
+  "bag_code": "1012.00",
+  "status": "unchanged",
+  "designation": "ABO/RH1 (D)-Antigen, Kontrolle",
+  "valid_from": "2026-07-01",
+  "changes": [],
+  "tax_point_steps": [],
+  "text_changes": [
+   {
+    "column": "Bemerkungen",
+    "from_cell": "J8",
+    "to_cell": "J8",
+    "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+    "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+   }
+  ],
+  "checks": [
+   {
+    "source": "official_amendment",
+    "edition": "2026-07-01",
+    "status": "confirmed",
+    "stated": "15.4",
+    "expected": "15.4",
+    "page": 5,
+    "text": null,
+    "detail": null
+   },
+   {
+    "source": "list_pdf_from",
+    "edition": "2026-01-01",
+    "status": "confirmed",
+    "stated": "15.4",
+    "expected": "15.4",
+    "page": 71,
+    "text": null,
+    "detail": null
+   },
+   {
+    "source": "list_pdf_to",
+    "edition": "2026-07-01",
+    "status": "confirmed",
+    "stated": "15.4",
+    "expected": "15.4",
+    "page": 71,
+    "text": null,
+    "detail": null
+   }
+  ],
+  "commentary": [
+   {
+    "edition": "2026-07-01",
+    "passage_id": "2026-07-01/p3/s2.2/1",
+    "page": 3,
+    "page_label": "Seite 3 von 8",
+    "section": "2.2",
+    "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+    "match": "number",
+    "part": "heading",
+    "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+    "page_verified": true,
+    "own_section": true,
+    "shortened": false,
+    "pairs": [],
+    "matched": []
+   },
+   {
+    "edition": "2026-07-01",
+    "passage_id": "2026-07-01/p3/s2.2/1",
+    "page": 3,
+    "page_label": "Seite 3 von 8",
+    "section": "2.2",
+    "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+    "match": "number",
+    "part": "sentence",
+    "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+    "page_verified": true,
+    "own_section": true,
+    "shortened": false,
+    "pairs": [],
+    "matched": []
+   }
+  ],
+  "content": [],
+  "in_force": [
+   {
+    "edition": "2026-07-01",
+    "passage_id": "2026-07-01/p4/s2.2/1",
+    "page": 4,
+    "page_label": "Seite 4 von 8",
+    "section": "2.2",
+    "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+    "match": "section",
+    "part": "sentence",
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "page_verified": true,
+    "own_section": true,
+    "shortened": false,
+    "pairs": [],
+    "matched": []
+   }
+  ],
+  "notes": [],
+  "coverage": [
+   {
+    "part": "values",
+    "status": "supported",
+    "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Bemerkungen"
+   },
+   {
+    "part": "commentary_values",
+    "status": "not_applicable",
+    "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+   },
+   {
+    "part": "official_amendment",
+    "status": "supported",
+    "detail": "zeigt dieselben Taxpunkte"
+   },
+   {
+    "part": "list_pdf",
+    "status": "supported",
+    "detail": "zeigt dieselben Taxpunkte"
+   },
+   {
+    "part": "reason",
+    "status": "found",
+    "detail": "wörtlich aus dem eigenen Abschnitt der Position in 2026-07-01 (der Titel nennt die Nummer); ob die Sätze die Änderung begründen, beurteilt der Leser"
+   },
+   {
+    "part": "effective_date",
+    "status": "supported",
+    "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+   },
+   {
+    "part": "in_force",
+    "status": "supported",
+    "detail": "der eigene Abschnitt nennt das Datum der Fassung"
+   },
+   {
+    "part": "pages",
+    "status": "supported",
+    "detail": "jeder zitierte Text steht auf seiner Seite"
+   }
+  ],
+  "open_points": []
+ }
+}
