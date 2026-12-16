@@ -360,6 +360,7 @@ def request(variant: Variant, message: str) -> tuple[dict, dict]:
             "schema": schema(variant.form),
         },
         "store": False,
+        "stream": True,  # the output limit of an unstreamed answer is lower (judge_v2.json)
     }
 
 
@@ -411,9 +412,37 @@ def _google(reply: Mapping) -> tuple[str | None, str | None, dict]:
     return text, error, tokens
 
 
+def _joined(response: httpx.Response, until: float) -> dict:
+    """The interaction a stream of events adds up to, in the shape of an unstreamed one: its
+    model_output steps from their pieces, the rest from the last event; or the provider's
+    ``error``. A stream that ends before its answer is a broken connection, and one that is not
+    through at ``until`` is a timeout."""
+    steps: dict[int, dict] = {}
+    for line in response.iter_lines():
+        if time.monotonic() > until:
+            raise httpx.ReadTimeout("the whole call took longer than its limit")
+        if not line.startswith("data:") or line.endswith("[DONE]"):
+            continue
+        event = json.loads(line.removeprefix("data:"))
+        kind = event.get("event_type")
+        if kind == "error":
+            return {"error": event["error"]}
+        if kind == "interaction.completed":
+            return event["interaction"] | {"steps": [steps[i] for i in sorted(steps)]}
+        if kind == "step.start":
+            begun = event["step"]
+            steps[event["index"]] = {"type": begun["type"], "content": begun.get("content") or []}
+        elif kind == "step.delta" and event["delta"]["type"] == "text":
+            steps[event["index"]]["content"].append(event["delta"])
+    raise httpx.RemoteProtocolError("the stream ended before the answer")
+
+
 _READ = {"openai": _openai, "google": _google}
 _IDENTIFIERS = re.compile(r"(?:sk-|AIza|org-|proj_|projects/)[\w*.-]+")
 _NO_CREDIT = re.compile(r"credit|insufficient_quota|spend_limit|prepa(?:y|id)|billing", re.I)
+# The codes of an error event inside a stream, whose HTTP status is 200 all the same.
+_QUOTA = re.compile(r"\b(?:402|429)\b|exhausted|rate_limit|too_many|quota", re.I)
+_SERVER = re.compile(r"\b5\d\d\b|unavailable|internal|overloaded|deadline", re.I)
 
 
 def ask(  # noqa: PLR0913 - one call: who, with what key and client, about what
@@ -436,7 +465,7 @@ def ask(  # noqa: PLR0913 - one call: who, with what key and client, about what
         attempt, again = _once(variant, client, headers, key, sent, cited)
         last = number > len(waits)
         out_of_credit = attempt["error"] == "no_credit"
-        halts = out_of_credit or (last and attempt["status"] == 429)
+        halts = out_of_credit or (last and attempt["error"] == "rate_limited")
         final = not halts and (not again or last)
         if final and attempt.get("verdict") is None:
             attempt["verdict"] = read(None, attempt["error"], variant.form, cited)
@@ -458,24 +487,30 @@ def _once(  # noqa: PLR0913 - the parts of one request
     def done(**more) -> dict:
         return row | {"latency_s": round(time.monotonic() - started, 3)} | more
 
+    options = {"json": sent, "headers": headers, "timeout": variant.timeout_s}
+    reply: object = None
     try:
-        response = client.post(variant.url, json=sent, headers=headers, timeout=variant.timeout_s)
+        if sent.get("stream"):
+            with client.stream("POST", variant.url, **options) as response:
+                if response.status_code == 200:
+                    reply = _joined(response, started + variant.timeout_s)
+                else:
+                    response.read()
+        else:
+            response = client.post(variant.url, **options)
     except httpx.TimeoutException as error:
         connecting = isinstance(error, (httpx.ConnectTimeout, httpx.PoolTimeout))
         return done(error="connection" if connecting else "timeout"), connecting
     except httpx.TransportError as error:
         return done(error="connection", detail=type(error).__name__), True
+    except (ValueError, AttributeError, TypeError, KeyError):
+        return done(error="invalid_output", status=200), False
     row["status"] = response.status_code
-    if response.status_code != 200:
-        detail = _problem(response, secret)
-        if response.status_code == 402 or (
-            response.status_code == 429 and _NO_CREDIT.search(detail)
-        ):
-            return done(error="no_credit", detail=detail), False
-        busy = response.status_code == 429 or response.status_code >= 500
-        return done(error="busy" if busy else "call_failed", detail=detail), busy
+    if response.status_code != 200 or (sent.get("stream") and "error" in reply):
+        error, detail = _refusal(response, reply, secret)
+        return done(error=error, detail=detail), error in ("rate_limited", "busy")
     try:
-        reply = response.json()
+        reply = response.json() if reply is None else reply
         text, error, tokens = _READ[variant.provider](reply)
     except (ValueError, AttributeError, TypeError, IndexError):
         return done(error="invalid_output"), False
@@ -489,22 +524,32 @@ def _once(  # noqa: PLR0913 - the parts of one request
     )
 
 
-def _problem(response: httpx.Response, secret: str) -> str:
-    """The provider's own words on a refused request (code, type, status, message), without the
-    key, a masked key or an account's ID: the log is committed."""
-    said = _IDENTIFIERS.sub("[redacted]", _words(response).replace(secret, "[redacted]"))
-    return said[:500]
+def _refusal(response: httpx.Response, reply: Mapping | None, secret: str) -> tuple[str, str]:
+    """(technical error, the provider's own words) of a refused request or of an error event."""
+    if reply is not None:
+        detail = _problem(reply, secret)
+        code = str(reply["error"].get("code") if isinstance(reply["error"], dict) else "")
+        quota, busy = bool(_QUOTA.search(code)), bool(_SERVER.search(code))
+    else:
+        try:
+            detail = _problem(response.json(), secret)
+        except ValueError:
+            detail = _problem(response.text, secret)
+        quota, busy = response.status_code in (402, 429), response.status_code >= 500
+    if response.status_code == 402 or (quota and _NO_CREDIT.search(detail)):
+        return "no_credit", detail
+    return "rate_limited" if quota else "busy" if busy else "call_failed", detail
 
 
-def _words(response: httpx.Response) -> str:
-    try:
-        said = response.json()
-        said = said[0] if isinstance(said, list) else said
-        said = said.get("error") or said
-        parts = [str(said[k]) for k in ("code", "type", "status", "message") if said.get(k)]
-        return " | ".join(parts)
-    except (ValueError, AttributeError, KeyError, IndexError):
-        return response.text
+def _problem(said: object, secret: str) -> str:
+    """The provider's own words (code, type, status, message), without the key, a masked key or an
+    account's ID: the log is committed."""
+    said = said[0] if isinstance(said, list) and said else said
+    said = (said.get("error") or said) if isinstance(said, dict) else said
+    if isinstance(said, dict):
+        parts = (str(said[k]) for k in ("code", "type", "status", "message") if said.get(k))
+        said = " | ".join(parts)
+    return _IDENTIFIERS.sub("[redacted]", str(said).replace(secret, "[redacted]"))[:500]
 
 
 def cost(variant: Variant, tokens: Mapping) -> float:

@@ -16,7 +16,7 @@ import judge_runs as jr
 import judge_v2 as jv
 from test_judge_v2 import answer, chat, interaction
 
-LIMITS = {"openai": 10.0, "google": 10.0}
+LIMITS = {"openai": 100.0, "google": 100.0}
 
 
 class Provider:
@@ -132,12 +132,40 @@ def test_a_provider_without_credit_stops_alone_and_is_asked_again_later(bench, m
 
 def test_a_provider_at_its_limit_is_asked_no_further(bench, monkeypatch):
     few(monkeypatch)
-    provider = Provider()
+    provider, dearest = Provider(), jr.dearest(jv.variants()["V1a"])
 
-    done = bench(provider, passes=(1,), workers=1, limits={"openai": 0.03, "google": 10.0})
+    done = bench(provider, passes=(1,), workers=1, limits=LIMITS | {"openai": dearest + 0.03})
 
     assert done["stopped"] == {"openai": "limit"}  # each simulated call costs USD 0.028
     assert sum("messages" in b for b in provider.bodies) == 2
+
+
+def test_calls_in_flight_count_at_the_dearest_a_call_can_be(bench, monkeypatch):
+    few(monkeypatch)
+    provider, dearest = Provider(), jr.dearest(jv.variants()["V2a"])
+
+    done = bench(provider, passes=(1,), workers=8, limits=LIMITS | {"google": dearest * 0.9})
+
+    assert dearest > 65_536 * 20 / 1e6
+    assert done["stopped"] == {"google": "limit"}
+    assert not [b for b in provider.bodies if "input" in b]
+
+
+def test_a_call_whose_cost_never_came_back_counts_at_the_dearest(bench, monkeypatch):
+    few(monkeypatch, 1)
+
+    def late(sent, number):
+        if "input" in sent:
+            raise httpx.ReadTimeout("late")
+
+    bench(Provider(late), names=["V2a"], passes=(1,))
+
+    assert jr.spent()["google"] == 0
+    assert jr.spent(at_most=True)["google"] == round(jr.dearest(jv.variants()["V2a"]), 4)
+
+
+def test_the_check_of_the_streamed_path_asks_google_alone(bench, monkeypatch):
+    assert [c.call.id for c in jr.load_set("smoke_stream").cases] == ["d001", "d003"]
 
 
 def test_an_entry_names_everything_the_log_must_keep_and_no_label_or_passage(bench, monkeypatch):

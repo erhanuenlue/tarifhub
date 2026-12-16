@@ -49,6 +49,7 @@ PLAN = EVIDENCE / "measurement-plan.md"
 STORE = EVIDENCE / "store/passages.json"  # the envelopes of the session's own store
 SETS = {  # the files a set is read from; the first holds the passages
     "smoke": (BUNDLE / "devset/passages.json", BUNDLE / "devset/statements.jsonl"),
+    "smoke_stream": (BUNDLE / "devset/passages.json", BUNDLE / "devset/statements.jsonl"),
     "s1": (
         BUNDLE / "devset/passages.json",
         BUNDLE / "devset/statements.jsonl",
@@ -57,7 +58,10 @@ SETS = {  # the files a set is read from; the first holds the passages
     "s2": (STORE, BUNDLE / "sheets/facts-guard-mixed-statements.jsonl"),
     "s3": (STORE, EVIDENCE / "new-questions-statements.jsonl"),
 }
-SMOKE = 10  # the first lines of the development set
+SMOKE = {  # checks of the calls, no pass of a measurement
+    "smoke": tuple(f"d{n:03d}" for n in range(1, 11)),
+    "smoke_stream": ("d001", "d003"),  # Google's streamed answers; d003 was cut off at 32,000
+}
 PASSES = (1, 2, 3)
 
 
@@ -94,7 +98,9 @@ def load_set(name: str) -> Set:
         if r["citations"]
     ]
     held = json.loads(passages.read_text(encoding="utf-8"))
-    return Set(name, cases[:SMOKE] if name == "smoke" else cases, held)
+    if name in SMOKE:
+        cases = [c for c in cases if c.call.id in SMOKE[name]]
+    return Set(name, cases, held)
 
 
 # --- the raw log ------------------------------------------------------------------------------------
@@ -142,14 +148,29 @@ def missing(name: str, names: Sequence[str], passes: Sequence[int]) -> list[tupl
     ]
 
 
-def spent() -> dict[str, float]:
-    """The calculated cost per provider over every log of this ticket, today's check included."""
+def spent(*, at_most: bool = False) -> dict[str, float]:
+    """The calculated cost per provider over every log of this ticket, today's check included;
+    with ``at_most``, a call that broke off without its tokens counts at the dearest it can be."""
     total: dict[str, float] = defaultdict(float)
+    every = jv.variants()
     for file in sorted(RAW.glob("*.jsonl")):
         for line in file.read_text(encoding="utf-8").splitlines():
             entry = json.loads(line)
             total[entry.get("provider", "openai")] += entry["cost_usd"]
+            if at_most and entry["variant"] in every and _unknown(entry["error"], entry["tokens"]):
+                total[entry["provider"]] += dearest(every[entry["variant"]])
     return {name: round(total[name], 4) for name in jv.load()["providers"]}
+
+
+def _unknown(error: str | None, tokens: Mapping) -> bool:
+    """Whether a call may have been charged without saying how much."""
+    refused = ("rate_limited", "busy", "no_credit", "call_failed")
+    return tokens.get("output") is None and error not in refused
+
+
+def dearest(variant: jv.Variant) -> float:
+    """The most one call can cost: the whole output limit, and more input than any call sends."""
+    return jv.cost(variant, {"input": 20_000, "output": variant.max_output_tokens})
 
 
 # --- the run ----------------------------------------------------------------------------------------
@@ -184,20 +205,21 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
     """Ask every open call of a set and log each attempt; both providers at the same time, each
     with its own number of calls in parallel."""
     commit = code_commit()
-    freeze = None if name == "smoke" else check_freeze()
+    freeze = None if name in SMOKE else check_freeze()
     chosen, every = load_set(name), jv.variants()
     run_id = f"jr-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
     lock, stopped, asked = threading.Lock(), {}, Counter()
-    total = Counter(spent())
+    total = Counter(spent(at_most=True))  # with the dearest of every call still in flight
     RAW.mkdir(parents=True, exist_ok=True)
 
     def one(job: tuple[str, int, Case]) -> None:
         variant, number, case = every[job[0]], job[1], job[2]
         with lock:
-            if total[variant.provider] >= limits[variant.provider]:
+            if total[variant.provider] + dearest(variant) > limits[variant.provider]:
                 stopped.setdefault(variant.provider, "limit")
             if variant.provider in stopped:
                 return
+            total[variant.provider] += dearest(variant)
         attempts = jv.ask(variant, env[variant.key], client, case.call, chosen.envelopes)
         shared = {
             "run_id": run_id,
@@ -211,7 +233,9 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
         with lock, (RAW / f"{name}.jsonl").open("a", encoding="utf-8") as log:
             for attempt in attempts:
                 log.write(json.dumps(shared | _came_back(attempt), ensure_ascii=False) + "\n")
-                total[variant.provider] += attempt.cost_usd
+                unknown = _unknown(attempt.error, attempt.tokens)
+                total[variant.provider] += dearest(variant) if unknown else attempt.cost_usd
+            total[variant.provider] -= dearest(variant)
             asked[variant.provider] += 1
             if attempts[-1].halts:
                 stopped.setdefault(variant.provider, attempts[-1].error)
@@ -232,7 +256,8 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
         "run_id": run_id,
         "asked": sum(asked.values()),
         "stopped": stopped,
-        "spent": dict(total),
+        "spent": spent(),
+        "spent_at_most": spent(at_most=True),
     }
 
 
@@ -360,18 +385,20 @@ def _mean(values: Sequence[float]) -> float | None:
     return round(sum(values) / len(values), 4) if values else None
 
 
+def _checked(variant: str) -> dict[str, float]:
+    """What a variant's call cost per statement of the checks, the latest one where it was asked
+    again."""
+    logged = [e for name in SMOKE for e in entries(name) if e["variant"] == variant and e["final"]]
+    return {e["statement"]: e["cost_usd"] for e in logged}
+
+
 def project(rows: Mapping[str, int]) -> dict:
     """The cost of the matrix per provider, from the mean cost of a smoke call per variant and the
     number of statements per set, and the same at the dearest smoke call."""
     out = {}
     for provider in jv.load()["providers"]:
         of = [v for v in jv.variants().values() if v.provider == provider]
-        costs = {
-            v.name: [
-                e["cost_usd"] for e in entries("smoke") if e["variant"] == v.name and e["final"]
-            ]
-            for v in of
-        }
+        costs = {v.name: list(_checked(v.name).values()) for v in of}
         calls = {name: number * len(PASSES) for name, number in rows.items()}
         out[provider] = {
             "calls": {name: n * len(of) for name, n in calls.items()},
@@ -400,7 +427,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         if command == "run":
             paid.add_argument("set", choices=("s1", "s2", "s3"))
             paid.add_argument("--passes", type=int, nargs="+", default=list(PASSES))
-            paid.add_argument("--variants", nargs="+", default=list(jv.variants()))
+        else:
+            paid.add_argument("set", choices=tuple(SMOKE), nargs="?", default="smoke")
+            paid.set_defaults(passes=[1])
+        paid.add_argument("--variants", nargs="+", default=list(jv.variants()))
         paid.add_argument("--limit", nargs="+", required=True, metavar="PROVIDER=USD")
     projected = commands.add_parser("project")
     projected.add_argument("--sets", nargs="+", default=["s1"])
@@ -411,9 +441,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command in ("smoke", "run"):
         with httpx.Client(limits=httpx.Limits(max_connections=64)) as client:
             result = run(
-                args.set if args.command == "run" else "smoke",
-                names=args.variants if args.command == "run" else list(jv.variants()),
-                passes=args.passes if args.command == "run" else (1,),
+                args.set,
+                names=args.variants,
+                passes=args.passes,
                 limits=_pairs(args.limit, float),
                 env=os.environ,
                 client=client,

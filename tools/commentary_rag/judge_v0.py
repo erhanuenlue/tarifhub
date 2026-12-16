@@ -324,7 +324,8 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limit, by keywor
     stored = {
         (e["answer"], e["pass"], e["answer_sha256"]) for e in jr.entries(f"v0-{name}") if e["final"]
     }
-    lock, state = threading.Lock(), {"spent": jr.spent()["openai"], "asked": 0, "stopped": None}
+    lock, state = threading.Lock(), {"asked": 0, "stopped": None}
+    state["spent"] = jr.spent(at_most=True)["openai"]
 
     def one(job: tuple[Answer, int]) -> None:
         answer, number = job

@@ -370,24 +370,37 @@ def chat(given, finish: str = "stop", model: str = "gpt-6.3-astra", refusal=None
 
 
 def interaction(given, status: str = "completed", model: str = "gemini-4-carbon") -> httpx.Response:
+    """A streamed reply as the Interactions API sends it: the text in pieces, the tokens at the
+    end."""
     text = given if isinstance(given, str) else json.dumps(given)
-    steps = [{"type": "thought", "signature": "x"}]
-    if text:
-        steps.append({"type": "model_output", "content": [{"type": "text", "text": text}]})
-    return httpx.Response(
-        200,
-        json={
-            "id": "int-1",
-            "model": model,
-            "status": status,
-            "steps": steps,
-            "usage": {
-                "total_input_tokens": 1000,
-                "total_output_tokens": 100,
-                "total_thought_tokens": 400,
-            },
+    head = {"id": "int-1", "model": model}
+    events = [
+        {"event_type": "interaction.created", "interaction": head | {"status": "in_progress"}},
+        {"event_type": "step.start", "index": 0, "step": {"type": "thought"}},
+        {
+            "event_type": "step.delta",
+            "index": 0,
+            "delta": {"type": "thought_summary", "content": {"type": "text", "text": "Ich denke."}},
         },
-    )
+        {"event_type": "step.stop", "index": 0},
+    ]
+    if text:
+        begun = {"type": "model_output", "content": [{"type": "text", "text": text[:3]}]}
+        events.append({"event_type": "step.start", "index": 1, "step": begun})
+        events += [
+            {"event_type": "step.delta", "index": 1, "delta": {"type": "text", "text": piece}}
+            for piece in (text[3:20], text[20:])
+        ]
+        events.append({"event_type": "step.stop", "index": 1})
+    usage = {"total_input_tokens": 1000, "total_output_tokens": 100, "total_thought_tokens": 400}
+    ended = head | {"status": status, "usage": usage}
+    return stream([*events, {"event_type": "interaction.completed", "interaction": ended}])
+
+
+def stream(events: list[dict]) -> httpx.Response:
+    """Server-sent events, closed by the ``done`` the API ends with."""
+    lines = [f"event: {e['event_type']}\ndata: {json.dumps(e)}\n\n" for e in events]
+    return httpx.Response(200, text="".join(lines) + "event: done\ndata: [DONE]\n\n")
 
 
 REPLY = {"openai": chat, "google": interaction}
@@ -431,9 +444,12 @@ def test_a_call_holds_the_statement_its_passages_and_the_form_and_nothing_else(n
         assert body["system_instruction"] == jv.system_text(variant.form)
         assert json.loads(body["input"]) == user
         assert body["generation_config"]["thinking_level"] == "high"
+        assert body["generation_config"]["max_output_tokens"] == 65_536
+        assert body["stream"] is True  # the limit of an unstreamed answer is 32,768
         assert body["response_format"]["schema"] == jv.schema(variant.form)
         assert set(body) == {
             "model", "system_instruction", "input", "generation_config", "response_format", "store",
+            "stream",
         }  # fmt: skip
     written = json.dumps(body, ensure_ascii=False)
     for word in ("d001", "claude", "local", "ca-2026", "supported_by", name, "secret-key"):
@@ -524,6 +540,53 @@ def test_a_limit_that_outlasts_the_retries_stops_the_provider():
 
     assert [a.halts for a in attempts] == [False, False, True]
     assert not attempts[-1].final
+
+
+CREATED = {"event_type": "interaction.created", "interaction": {"id": "int-1"}}
+
+
+def broken_stream(error: dict | None = None) -> httpx.Response:
+    """A stream that ends before its answer, with an error event or without a word."""
+    return stream([CREATED] + [{"event_type": "error", "error": error}] * bool(error))
+
+
+def test_a_stream_that_breaks_off_is_a_connection_error():
+    attempts, sent = asked("V2a", [broken_stream(), interaction(answer("a"))])
+
+    assert [(a.error, a.final) for a in attempts] == [("connection", False), (None, True)]
+    assert len(sent) == 2 and attempts[-1].verdict.released
+
+
+@pytest.mark.parametrize(
+    "error, expected",
+    [
+        ({"code": "unavailable", "message": "overloaded"}, ["busy", "busy", "busy"]),
+        ({"code": "invalid_request", "message": "bad schema"}, ["call_failed"]),
+        ({"code": "resource_exhausted", "message": "check your billing"}, ["no_credit"]),
+    ],
+    ids=str,
+)
+def test_an_error_inside_a_stream_is_read_like_a_refused_request(error, expected):
+    attempts, _ = asked("V2a", [broken_stream(error) for _ in range(3)])
+
+    assert [a.error for a in attempts] == expected
+    assert attempts[-1].halts is (expected == ["no_credit"])
+    assert error["message"] in attempts[-1].detail
+
+
+def test_a_rate_limit_inside_a_stream_that_outlasts_the_retries_stops_the_provider():
+    attempts, _ = asked("V2a", [broken_stream({"code": "resource_exhausted"}) for _ in range(3)])
+
+    assert [(a.halts, a.final) for a in attempts] == [(False, False), (False, False), (True, False)]
+
+
+def test_a_stream_has_the_time_limit_of_the_whole_call(monkeypatch):
+    clock = iter(range(0, 10_000, 1_000))
+    monkeypatch.setattr(jv.time, "monotonic", lambda: next(clock))
+
+    attempts, sent = asked("V2a", [interaction(answer("a"))])
+
+    assert [(a.error, a.final) for a in attempts] == [("timeout", True)] and len(sent) == 1
 
 
 def test_tokens_and_cost_count_what_the_model_thought():

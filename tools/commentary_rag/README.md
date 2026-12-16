@@ -738,7 +738,7 @@ beside it, the plan and the evidence in `docs/evidence/2026-12-16-judge-v2/`:
 
 ```bash
 python tools/commentary_rag/judge_runs.py state                                  # calls, errors, cost, latency; no verdict
-python tools/commentary_rag/judge_runs.py run s1 --limit openai=180 google=66    # PAID, resumes where it stopped
+python tools/commentary_rag/judge_runs.py run s1 --limit openai=180 google=600   # PAID, resumes where it stopped
 python tools/commentary_rag/judge_v0.py run s1 --limit 180                       # PAID, today's check for comparison
 python tools/commentary_rag/judge_eval.py labels s2 --belegt 1 2 5-9 --teilweise 3 --unbelegt 4
 python tools/commentary_rag/judge_eval.py tables s1                              # every table, offline
