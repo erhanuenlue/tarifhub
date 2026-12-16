@@ -138,7 +138,8 @@ other source. It is compared with the `section` of the cited passages' records, 
 section. Every other form ("Kapitel 2.4", "Abschnitt «2.4»", "die Abschnitte 2.4 und 2.5") is a number like any other.
 The statement must begin with one of three fixed sentences (`number_guard._OWN_FORMS`), for example "Die Änderungen aus
 Abschnitt 2.4 treten per 1. Juli 2026 in Kraft." One other word in it ends the exception, because it could name another
-source, an amount or a further section, and so does any number or date behind it. A new wording needs a new form and its tests. A section's number is never a value, also not
+source, an amount or a further section. Behind it only the words of `MAY_FOLLOW` may stand, none a number, a date or an
+address. A new wording needs a new form or word, and its tests. A section's number is never a value, also not
 where a passage refers to another section, and a section of another document ("Ziffer 2.4 der Analysenliste") is refused.
 The edition, the page and the document title stay refused, because a true label and a false claim look the same there ("gilt
 ab der neuen Ausgabe 2026-07-01"): a page or an edition must be printed in a cited text like any number and, besides, be

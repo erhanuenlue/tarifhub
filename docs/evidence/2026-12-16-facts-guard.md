@@ -22,7 +22,7 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 - **Guard, REPLAY:** exactly the three statements of #189 are gained, nothing is lost, every negative case is withheld.
 - **The exception is one form.** After the reviews the guard was narrowed on Erhan's decision: it reads every statement as
   number-guard/4 did and takes out only the section number of "Abschnitt N.N", where the statement begins with one of three
-  fixed sentences and no other number follows, see [section 8](#8-independent-review).
+  fixed sentences and only listed words follow, see [section 8](#8-independent-review).
 - **The released statements of the new runs are not judged by a person yet.** The [blind sheet](2026-12-16-facts-guard/blind-sheet.md)
   is ready.
 
@@ -73,10 +73,10 @@ is only the section number of one of the three sentences.
 
 - The three sentences with every section, date, amount and position of a list, right and wrong, against each passage (392,160
   pairs): 836 are gained, each with the passage's own section and no other number that its text does not print.
-- Every word of both editions, and 70 risky ones, at every place of the three sentences (96,372 statements). A word is left only
-  behind the full stop, where it begins another sentence.
-- The sentences of both editions and 2,400 made-up addresses behind each of the three sentences (46,314 statements): none with a
-  further number is gained.
+- Every word of both editions, and 70 risky ones, at every place of the three sentences (96,372 statements). Only listed
+  words are left, and only behind the full stop.
+- The sentences of both editions and 2,400 made-up addresses behind each of the three sentences (46,314 statements): none is
+  gained.
 - 32,820 statements altered at random: /5 lets 18 through that /4 does not, and withholds 373 that /4 lets through.
 - 13,248 statements with the right section number of another document: /5 releases none that /4 withholds.
 
@@ -85,6 +85,8 @@ is only the section number of one of the three sentences.
 - «Laut Ausgabe 2026-01-01 wird die Auftragstaxe um 5 TP auf 16.6 TP gesenkt.», when passages of both editions are cited
 - «Die KVG-Änderung ... (AS 2025 769) gilt gemäss Kommentar der Ausgabe 1.7.2026.», because the passage prints that date
 - a number in words («um zehn TP»), which neither version reads; behind one of the three sentences it ends the exception
+- an address in a wording the second reading does not know: it reads «Abschnitt», «Kapitel», «Ziffer», «Seite», «Ausgabe» and
+  the document beside them by patterns, and no pattern covers every sentence
 - a reference without an ID: «in der genannten Passage», «dort», or a passage named in another statement
 
 **Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
@@ -325,11 +327,30 @@ and six were new, each reproduced here. Both P1 stood in a further sentence behi
 | P2 «In einigen Positionen fehlte die Ziffer 8 des Verweises auf das Medizinalberufegesetz.» (`p8/s4.1/1`) | passes | withheld | passes |
 | P2 «Laut Kommentar (Abschnitt 2.2 der Januarausgabe 2026) beträgt der Tarif der Position 1619.00 neu 63.3 TP.» (January, `p3/s2.2/1`) | passes | withheld | passes |
 
-**Fifth correction.** No number and no date, in digits or in words, may follow the fixed sentence; only the name transAL-2 may. An
-address needs a number, so no wrong one can stand in a statement that has the exception. This is narrower than the decision asked
-for, and the release of every recorded and every live statement is unchanged. `test_number_guard.py` has a regression test for
-every P1 of the four rechecks and for every closed P2, each red before its change, and one that puts every word of both editions
-at every place of the three sentences.
+**Fifth correction** (`8bc17f7`). Any number or date behind the fixed sentence, in digits or in words, ended the exception.
+
+**Fifth recheck** (`4a5f5c0...8bc17f7`, the same model and effort): the six findings above were closed, and ten were new, each
+reproduced here. The P1 was again a gap in a list of what is forbidden, the number words.
+
+| Statement (cited passage) | /4 | `8bc17f7` | now |
+| --- | --- | --- | --- |
+| P1 «Abschnitt 2.5 beschreibt die Kürzung der Auftragstaxe um 5 TP. Das steht auf Seite eins.», also «... Die neue Taxe beträgt null TP.» (`p6/s2.5/4`) | withheld | passes | withheld |
+| P2 «Abschnitt 2.5 beschreibt ... um 5 TP. Das Projekt heisst transAL-5.» (`p6/s2.5/4`, `p7/s2.5/1`) | withheld | passes | withheld |
+| P2 «Die Änderungen nach Abschnitt 2.4 treten per 1. Juli 2026 in Kraft. Achtung: Das Projekt transAL-2 läuft planmässig weiter.» (`p5/s2.4/3`) | withheld | withheld | withheld, the accepted cost of the narrow form |
+| P2 «Laut Kommentar (Abschnitt 2.2 der Juliausgabe 2026) beträgt der Tarif der Position 1619.00 neu 63.3 TP.» (January, `p3/s2.2/1`) | passes | passes | withheld |
+| P2 «Gemäss Abschnitt 3.2 der Originalfassung der KLV ...», «... in den Anhängen der KLV ...», «Gemäss Ziffer 2 des Artikels 42 der KLV ...» (January, `p5/s3.2/1`) | passes | passes | withheld |
+| P2 «Die Anforderungen sind in der KLV unter Abschnitt 3.2 aufgeführt.», «Laut Kommentar stehen die Voraussetzungen in der KLV unter Abschnitt 3.2.» (January, `p5/s3.2/1`) | passes | passes | withheld |
+| P2 «Die KLV wird in Abschnitt 3.2 ausdrücklich erwähnt.» (January, `p5/s3.2/1`) | passes | withheld | passes |
+| P2 «Kürzung der Auftragstaxe in TP gemäss dieser Seite: 5 (bisher 21.6, neu 16.6).» (`p6/s2.5/5`) | passes | withheld | passes |
+| P2 «Seite: 5 (von 10).» (`p6/s2.5/4`) | passes | passes | withheld |
+
+**Sixth correction.** Nothing is listed as forbidden any more. Behind the fixed sentence only the words may stand that the two
+recorded answers with more text wrote there (`MAY_FOLLOW`); none is a number, a date or an address, and transAL-2 is the only name
+with a figure. So a statement that has the exception holds the section of its passages, the numbers of the fixed sentence, which
+its passages must print, and nothing else to check. This is narrower than the decision asked for, and the release of every
+recorded and every live statement is unchanged. `test_number_guard.py` has a regression test for every P1 of the five rechecks and
+for every closed P2, each red before its change, and one each that puts every word of both editions at every place of the three
+sentences and behind them.
 
 ## Rerun
 

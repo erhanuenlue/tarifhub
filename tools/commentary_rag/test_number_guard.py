@@ -346,8 +346,8 @@ def test_only_the_first_sentence_has_the_exception():
     """What ends a sentence before it is not read: "insbes." would end one too."""
     own = IN_FORCE.format("Abschnitt 2.4")
 
-    assert not on(f"{own} Die Auftragstaxe sinkt.", S24)
-    assert on(f"Die Auftragstaxe sinkt. {own}", S24).missing == ("2.4",)
+    assert not on(f"{own} Die Einsparungen werden künftig überwacht.", S24)
+    assert on(f"Die Einsparungen werden künftig überwacht. {own}", S24).missing == ("2.4",)
 
 
 def test_the_section_comes_from_the_record_and_not_from_what_a_text_prints():
@@ -777,12 +777,15 @@ def test_p2_a_document_or_a_page_that_is_only_mentioned_holds_nothing_back(text,
         "Dies steht auf Seite fünf.",
         "Sie gilt seit Januar.",
         "Das ist die Hälfte.",
+        "Das steht auf Seite eins.",  # P1 of the fifth recheck, as the next one
+        "Die neue Taxe beträgt null TP.",
+        "Das Projekt transAL-5 läuft weiter.",
     ],
 )
 def test_p1_no_number_may_follow_a_sentence_with_the_exception(rest):
     own = "Abschnitt 2.5 beschreibt die Kürzung der Auftragstaxe um 5 TP."
 
-    assert not on(f"{own} Der Kommentar begründet sie.", S25)
+    assert not on(f"{own} Die Einsparungen werden künftig überwacht.", S25)
     assert not on(f"{IN_FORCE.format('Abschnitt 2.4')} Das Projekt transAL-2 läuft weiter.", S24)
     assert "2.5" in on(f"{own} {rest}", S25).missing
 
@@ -827,4 +830,73 @@ def test_p2_an_address_beside_a_mention_or_a_bracket_is_read(text, cited, kind):
     ],
 )
 def test_p2_the_commentary_that_mentions_a_document_keeps_its_section(text, cited):
+    assert not on(text, cited)
+
+
+def test_only_words_of_recorded_answers_may_follow_a_sentence_with_the_exception():
+    """No list of number words is complete, so the words that may follow are listed: each word of
+    both editions besides them ends the exception."""
+    own = IN_FORCE.format("Abschnitt 2.4")
+    words = {w for p in RECORDS.values() for w in re.findall(r"[\w.-]*\w", p["text"])}
+    left = {w for w in words if number_guard._own_section(f"{own} Das {w} läuft.", [RECORDS[S24]])}
+
+    assert left <= set(number_guard.MAY_FOLLOW)
+    assert not [w for w in number_guard.MAY_FOLLOW if re.search(r"\d", w) and w != "transAL-2"]
+
+
+# --- the fifth recheck of #189: the addresses ----------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "cited", "kind"),
+    [
+        (
+            "Laut Kommentar (Abschnitt 2.2 der Juliausgabe 2026) beträgt der Tarif der Position "
+            "1619.00 neu 63.3 TP.",
+            f"{JAN}/p3/s2.2/1",
+            "edition",
+        ),
+        (
+            "Gemäss Abschnitt 3.2 der Originalfassung der KLV ist ein Master-Abschluss nötig.",
+            f"{JAN}/p5/s3.2/1",
+            "other_document",
+        ),
+        (
+            "Gemäss Abschnitt 3.2 in den Anhängen der KLV ist ein Master-Abschluss nötig.",
+            f"{JAN}/p5/s3.2/1",
+            "other_document",
+        ),
+        (
+            "Gemäss Ziffer 2 des Artikels 42 der KLV ist ein Master-Abschluss nötig.",
+            f"{JAN}/p5/s3.2/1",
+            "other_document",
+        ),
+        (
+            "Die Anforderungen sind in der KLV unter Abschnitt 3.2 aufgeführt.",
+            f"{JAN}/p5/s3.2/1",
+            "other_document",
+        ),
+        (
+            "Laut Kommentar stehen die Voraussetzungen in der KLV unter Abschnitt 3.2.",
+            f"{JAN}/p5/s3.2/1",
+            "other_document",
+        ),
+        ("Seite: 5 (von 10). Die Auftragstaxe wird um 5 TP gekürzt.", S25, "page"),
+    ],
+)
+def test_p2_the_words_that_give_an_address_to_its_document_are_read(text, cited, kind):
+    assert kind in [p.kind for p in on(text, cited).misplaced]
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"),
+    [
+        ("Die KLV wird in Abschnitt 3.2 ausdrücklich erwähnt.", f"{JAN}/p5/s3.2/1"),
+        (
+            "Kürzung der Auftragstaxe in TP gemäss dieser Seite: 5 (bisher 21.6, neu 16.6).",
+            f"{JUL}/p6/s2.5/5",
+        ),
+    ],
+)
+def test_p2_a_mention_with_an_adverb_and_an_amount_before_a_bracket_pass(text, cited):
     assert not on(text, cited)
