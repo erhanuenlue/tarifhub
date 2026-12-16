@@ -27,6 +27,7 @@ import sys
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 from functools import cached_property
 from pathlib import Path
 
@@ -316,12 +317,12 @@ def decided(  # noqa: PLR0913 - the cell of a table and the statements it is rea
     return [(u, d) for u, d in out if d is not None]
 
 
-def statement_level(m: Measured) -> dict:
+def statement_level(m: Measured, names: Sequence[str] = NAMES) -> dict:
     """M3: per route, group, variant and reading the figures of every pass, and the stability."""
     out: dict = {}
     for route in ROUTES:
         for part, chosen in parts(m).items():
-            for variant in NAMES:
+            for variant in names:
                 for reading in READINGS[: 2 if variant == "V0" else 3]:
                     runs = [decided(m, variant, reading, p, route, chosen) for p in m.passes]
                     cell = {"passes": [figures(r) for r in runs], "stability": _stable(runs)}
@@ -566,9 +567,12 @@ def costs(name: str) -> dict:
             for answer in places[e["statement"]]:
                 per[(answer, e["pass"])].append(e)
         out[variant] = _cost(
-            [(e["cost_usd"], e["latency_s"]) for e in finals],
+            [(e["cost_usd"], None if _held(e) else e["latency_s"]) for e in finals],
             [
-                (sum(e["cost_usd"] for e in es), max(e["latency_s"] for e in es))
+                (
+                    sum(e["cost_usd"] for e in es),
+                    None if any(map(_held, es)) else max(e["latency_s"] for e in es),
+                )
                 for es in per.values()
             ],
         )
@@ -577,15 +581,31 @@ def costs(name: str) -> dict:
     return out
 
 
+def _held(entry: Mapping) -> bool:
+    """Whether the process was paused while this call ran: its seconds are no latency then."""
+    file = jr.RAW / "pauses.json"
+    pauses = json.loads(file.read_text(encoding="utf-8")) if file.exists() else []
+    end = datetime.fromisoformat(entry["at"])
+    start = end - timedelta(seconds=entry["latency_s"])
+    return any(
+        entry["provider"] == p["provider"]
+        and start < datetime.fromisoformat(p["to"])
+        and end > datetime.fromisoformat(p["from"])
+        for p in pauses
+    )
+
+
 def _cost(calls: Sequence[tuple[float, float]], answers: Sequence[tuple[float, float]]) -> dict:
     def spread(rows) -> dict | None:
         if not rows:
             return None
-        usd, seconds = zip(*rows, strict=True)
+        usd, timed = zip(*rows, strict=True)
+        seconds = [s for s in timed if s is not None]
         return {
             "n": len(rows),
             "usd_mean": round(sum(usd) / len(usd), 4),
             "usd_max": round(max(usd), 4),
+            "timed": len(seconds),
             "seconds_mean": round(sum(seconds) / len(seconds), 1),
             "seconds_max": round(max(seconds), 1),
         }
@@ -596,28 +616,41 @@ def _cost(calls: Sequence[tuple[float, float]], answers: Sequence[tuple[float, f
 # --- the report ---------------------------------------------------------------------------------------
 
 
+def complete(name: str) -> list[str]:
+    """V0 and the variants with a final answer to every call of the set. A figure over a part of
+    the statements is no figure of the set, so the tables leave the others out and name them."""
+    return [v for v in NAMES if v == "V0" or not jr.missing(name, [v], jr.PASSES)]
+
+
 def report(name: str) -> dict:
-    """Every table of a set that has its labels."""
-    m = Measured(name, units(name))
-    made = [v for v in NAMES if v != "V0"]
+    """Every table of a set that has its labels, over the variants that are complete."""
+    m, names = Measured(name, units(name)), complete(name)
+    made = [v for v in names if v != "V0"]
+    pairs = [p for p in PAIRS if set(p) <= set(names)]
     out = {
         "set": name,
         "passes": m.passes,
         "statements": {part: len(chosen) for part, chosen in parts(m).items()},
-        "statement_level": statement_level(m),
+        "not_complete": [v for v in NAMES if v not in names],
+        "statement_level": statement_level(m, names),
         "diagnosis": {
             v: {r: [diagnosis(m, v, p, r, _measured(m)) for p in m.passes] for r in ROUTES}
             for v in made
         },
         "technical": {v: [technical(m, v, p) for p in m.passes] for v in made},
-        "contradictions": {v: [contradictions(m, v, p) for p in m.passes] for v in ("V1b", "V2b")},
+        "contradictions": {
+            v: [contradictions(m, v, p) for p in m.passes] for v in made if v in ("V1b", "V2b")
+        },
         "objections_to_code": {v: [objections_to_code(m, v, p) for p in m.passes] for v in made},
         "pairs": {
             f"{a}-{b}": {r: [four_fields(m, a, b, p, r) for p in m.passes] for r in ROUTES}
-            for a, b in PAIRS
+            for a, b in pairs
         },
-        "h5": [form_b_catches_more(m, p) for p in m.passes],
-        "costs": costs(name),
+        "h5": [
+            {k: v for k, v in form_b_catches_more(m, p).items() if set(k.split("-")) <= set(names)}
+            for p in m.passes
+        ],
+        "costs": {v: c for v, c in costs(name).items() if v in names},
     }
     checked = rules if name == "s1" else sheet_rules
     out["rules"] = {
@@ -625,7 +658,7 @@ def report(name: str) -> dict:
             reading: [checked(m, v, reading, p) for p in m.passes]
             for reading in READINGS[: 2 if v == "V0" else 3]
         }
-        for v in NAMES
+        for v in names
     }
     if name == "s3":
         out["answer_level"] = {
@@ -633,7 +666,7 @@ def report(name: str) -> dict:
                 reading: [answer_level(m, v, reading, p) for p in m.passes]
                 for reading in READINGS[1 : 2 if v == "V0" else 3]
             }
-            for v in NAMES
+            for v in names
         }
         out["outcomes"] = outcomes(v0.new_runs())
     return out

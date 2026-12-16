@@ -60,7 +60,10 @@ def markdown(report: Mapping) -> str:
         for reading, cell in of_variant.items()
         if any(c["n"] for c in (cell["passes"][0]["false_releases"], cell["stability"]))
     ]
-    out = []
+    waiting = report["not_complete"]
+    out = [
+        f"Not in the tables, because not every call has an answer yet: {', '.join(waiting)}.\n"
+    ] * bool(waiting)
 
     def add(title: str, head: Sequence[str], rows: Iterable[Sequence[object]]) -> None:
         out.append(f"### {title}\n\n{table(head, rows)}\n")

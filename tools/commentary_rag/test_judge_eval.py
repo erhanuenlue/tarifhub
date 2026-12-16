@@ -272,6 +272,45 @@ def test_a_simulated_run_fills_every_table_without_another_call(tmp_path, monkey
     assert "Rules 1 to 3" in text and "| V2b | call | 321 |" in text
 
 
+def test_a_variant_that_is_not_complete_is_named_and_left_out(tmp_path, monkeypatch):
+    monkeypatch.setattr(jr, "RAW", tmp_path)
+    monkeypatch.setattr(jr, "code_commit", lambda: "c0ffee")
+    monkeypatch.setattr(jr, "check_freeze", lambda: "f" * 64)
+    ask = {
+        "limits": {k: 1e6 for k in LIMITS},
+        "env": {"OPENAI_API_KEY": "1", "GEMINI_API_KEY": "2"},
+    }
+    client = Provider().client
+    jr.run("s1", names=["V1a", "V1b"], passes=jr.PASSES, client=client, simulated=True, **ask)
+    jr.run("s1", names=["V2a", "V2b"], passes=(1,), client=client, simulated=True, **ask)
+    v0.run(
+        "s1", judges=[Judge("luna"), Judge("astra")], passes=jr.PASSES, limit=1e6, simulated=True
+    )
+
+    made = je.report("s1")
+    text = judge_tables.markdown(made)
+
+    assert made["not_complete"] == ["V2a", "V2b"]
+    assert "not every call has an answer yet: V2a, V2b." in text
+    assert text.count("V2a") == text.count("V2b") == 1
+
+
+def test_the_seconds_of_a_paused_call_are_no_latency(tmp_path, monkeypatch):
+    monkeypatch.setattr(jr, "RAW", tmp_path)
+    (tmp_path / "pauses.json").write_text(
+        '[{"provider": "google", "from": "2026-12-16T11:09:11+00:00", "to": "2026-12-16T11:20:22+00:00"}]'
+    )
+    entry = {"provider": "google", "at": "2026-12-16T11:20:22.2+00:00", "latency_s": 700.0}
+
+    assert je._held(entry)
+    assert not je._held(entry | {"provider": "openai"})
+    assert not je._held(entry | {"at": "2026-12-16T11:09:05+00:00", "latency_s": 60.0})
+    assert not je._held(entry | {"at": "2026-12-16T11:30:00+00:00", "latency_s": 60.0})
+    assert je._cost([(1.0, None), (3.0, 10.0)], [])["per_call"] == {
+        "n": 2, "usd_mean": 2.0, "usd_max": 3.0, "timed": 1, "seconds_mean": 10.0, "seconds_max": 10.0,
+    }  # fmt: skip
+
+
 def test_the_tables_of_a_sheet_need_nothing_but_its_labels(tmp_path, monkeypatch):
     """The command Erhan's verdicts are read with, on MADE-UP labels and simulated answers."""
     monkeypatch.setattr(jr, "RAW", tmp_path)
@@ -287,6 +326,14 @@ def test_the_tables_of_a_sheet_need_nothing_but_its_labels(tmp_path, monkeypatch
     text = judge_tables.markdown(je.report("s2"))
 
     assert "Rules 4 and 5" in text and "| V2b | on top | Local |" in text
+
+
+def test_the_evidence_page_holds_what_the_stored_answers_say():
+    made, page = je.report("s1"), je.PAGE.read_text(encoding="utf-8")
+
+    stored = json.loads((jr.EVIDENCE / "tables-s1.json").read_text(encoding="utf-8"))
+    assert stored == json.loads(json.dumps(made))
+    assert judge_tables.placed(page, "s1", judge_tables.markdown(made)) == page
 
 
 def test_the_tables_replace_what_stood_between_their_marks():

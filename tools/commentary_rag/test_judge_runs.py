@@ -43,6 +43,7 @@ class Provider:
 def bench(tmp_path, monkeypatch):
     """A run in a folder of its own, with keys that are none and a commit that is named."""
     monkeypatch.setattr(jr, "RAW", tmp_path)
+    monkeypatch.setattr(jr, "PAUSE", tmp_path / "pause")
     monkeypatch.setattr(jr, "code_commit", lambda: "c0ffee")
     monkeypatch.setattr(jr, "check_freeze", lambda: "f" * 64)
     env = {"OPENAI_API_KEY": "k1", "GEMINI_API_KEY": "k2"}
@@ -138,6 +139,24 @@ def test_a_provider_at_its_limit_is_asked_no_further(bench, monkeypatch):
 
     assert done["stopped"] == {"openai": "limit"}  # each simulated call costs USD 0.028
     assert sum("messages" in b for b in provider.bodies) == 2
+
+
+def test_a_pause_lets_the_call_in_flight_finish_and_starts_no_other(bench, monkeypatch):
+    few(monkeypatch)
+
+    def pause_during_the_second(sent, number):
+        if number == 2:
+            jr.PAUSE.touch()
+
+    provider = Provider(pause_during_the_second)
+    done = bench(provider, names=["V2a"], passes=(1,), workers=1)
+
+    assert done["stopped"] == {"google": "paused"}
+    assert len(provider.bodies) == 2 == len([e for e in jr.entries("s1") if e["final"]])
+    jr.PAUSE.unlink()
+    later = Provider()
+    bench(later, names=["V2a"], passes=(1,))
+    assert len(later.bodies) == 1 and jr.missing("s1", ["V2a"], (1,)) == []
 
 
 def test_calls_in_flight_count_at_the_dearest_a_call_can_be(bench, monkeypatch):

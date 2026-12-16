@@ -11,7 +11,8 @@ three independent passes, each raw answer stored once.
 for (variant, pass, statement, hashes of its text and passages) is never asked for again, so a run
 that stopped goes on where it was; every decision rule is computed offline from this log
 (``judge_eval.py``). A provider that runs out of credit, stays over its rate limit or reaches the
-``--limit`` of this session stops alone, and the calls it did not answer stay open.
+``--limit`` of this session stops alone, and the calls it did not answer stay open. So does every
+provider once the file ``PAUSE`` exists: calls in flight finish and are stored, no new one starts.
 
 The sets are read from files without a label: the statements of the bundle, the rows of the two
 sheets as data, and the passages' envelopes. A measured run starts only from a committed tree and
@@ -46,6 +47,7 @@ BUNDLE = EVIDENCE / "bundle"
 RAW = EVIDENCE / "raw"
 FREEZE = EVIDENCE / "freeze.json"
 PLAN = EVIDENCE / "measurement-plan.md"
+PAUSE = ROOT / ".scratch/judge-v2/pause"  # while this file exists, no new call starts
 STORE = EVIDENCE / "store/passages.json"  # the envelopes of the session's own store
 SETS = {  # the files a set is read from; the first holds the passages
     "smoke": (BUNDLE / "devset/passages.json", BUNDLE / "devset/statements.jsonl"),
@@ -217,6 +219,8 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
         with lock:
             if total[variant.provider] + dearest(variant) > limits[variant.provider]:
                 stopped.setdefault(variant.provider, "limit")
+            if PAUSE.exists():
+                stopped.setdefault(variant.provider, "paused")
             if variant.provider in stopped:
                 return
             total[variant.provider] += dearest(variant)
