@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import judge_eval as je
 import judge_runs as jr
+import judge_tables
 import judge_v0 as v0
 import judge_v2 as jv
 from test_judge_runs import LIMITS, Provider
@@ -265,7 +266,38 @@ def test_a_simulated_run_fills_every_table_without_another_call(tmp_path, monkey
     assert made["rules"]["V1a"]["own"][0]["1"]["holds"] is False
     for variant in made["costs"].values():
         assert variant["per_answer"]["n"] == 75 * 3
-    json.dumps(made)
+    text = judge_tables.markdown(json.loads(json.dumps(made)))
+    assert "| Claude | all | V1a | 38 of 38 (91 to 100 %) | 0 of 29 (0 to 12 %) |" in text
+    assert "| Local | altered |" not in text  # no altered statement stands in the local route
+    assert "Rules 1 to 3" in text and "| V2b | call | 321 |" in text
+
+
+def test_the_tables_of_a_sheet_need_nothing_but_its_labels(tmp_path, monkeypatch):
+    """The command Erhan's verdicts are read with, on MADE-UP labels and simulated answers."""
+    monkeypatch.setattr(jr, "RAW", tmp_path)
+    monkeypatch.setattr(jr, "code_commit", lambda: "c0ffee")
+    monkeypatch.setattr(jr, "check_freeze", lambda: "f" * 64)
+    monkeypatch.setattr(je, "label_file", lambda n: tmp_path / f"labels-{n}.json")
+    jr.run("s2", names=list(jv.variants()), passes=jr.PASSES, limits={k: 1e6 for k in LIMITS},
+           env={"OPENAI_API_KEY": "k1", "GEMINI_API_KEY": "k2"}, client=Provider().client,
+           simulated=True)  # fmt: skip
+    v0.run("s2", judges=[Judge("luna"), Judge("astra")], passes=(2, 3), limit=1e6, simulated=True)
+    je.import_labels("s2", {"belegt": range(1, 31), "teilweise": range(31, 46)}, "made up")
+
+    text = judge_tables.markdown(je.report("s2"))
+
+    assert "Rules 4 and 5" in text and "| V2b | on top | Local |" in text
+
+
+def test_three_passes_stand_in_one_cell():
+    few, many = {"k": 2, "n": 9}, {"k": 5, "n": 20, "wilson": (0.1, 0.4)}
+    assert judge_tables.counts([few] * 3) == "2 of 9"
+    assert judge_tables.counts([few, few | {"k": 3}, few]) == "2 / 3 / 2 of 9"
+    assert judge_tables.counts([many] * 2) == "5 of 20 (10 to 40 %)"
+    assert judge_tables.counts([many, many | {"k": 6, "wilson": (0.2, 0.5)}]) == (
+        "5 / 6 of 20 (10 to 40 / 20 to 50 %)"
+    )
+    assert judge_tables.counts([few, {"k": 1, "n": 8}]) == "2 of 9 / 1 of 8"
 
 
 # --- the sealed sets and their labels --------------------------------------------------------------------

@@ -33,6 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import judge_runs as jr
+import judge_tables
 import judge_v0 as v0
 import judge_v2 as jv
 
@@ -638,7 +639,7 @@ def report(name: str) -> dict:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """``tables`` writes ``tables-<set>.json``; ``labels`` writes ``labels-<set>.json``."""
+    """``tables`` writes ``tables-<set>.json`` and the same as Markdown; ``labels`` writes ``labels-<set>.json``."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
     tables = commands.add_parser("tables")
@@ -653,7 +654,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         made = report(args.set)
         target = jr.EVIDENCE / f"tables-{args.set}.json"
         target.write_text(json.dumps(made, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"wrote {target.relative_to(jr.ROOT)}")
+        page = target.with_suffix(".md")
+        page.write_text(
+            f"# Tables of set {args.set.upper()}\n\n{judge_tables.markdown(made)}", encoding="utf-8"
+        )
+        print(f"wrote {target.relative_to(jr.ROOT)} and {page.name}")
         return 0
     if args.sheet:
         given, source = read_sheet(args.sheet.read_text(encoding="utf-8")), args.sheet.name
