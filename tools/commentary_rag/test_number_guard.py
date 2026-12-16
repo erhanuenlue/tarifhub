@@ -240,7 +240,7 @@ def test_a_known_gap_is_one_the_guard_does_not_see(text, cited):
     assert guard_replay.missing(text, cited) == ()
 
 
-@pytest.mark.parametrize("named", ["Abschnitt 2.4", "dem Abschnitt 2.4 des Kommentars"])
+@pytest.mark.parametrize("named", ["Abschnitt 2.4", "Abschnitt 2.4 des Kommentars"])
 def test_the_section_of_every_cited_passage_is_an_address(named):
     assert not on(IN_FORCE.format(named), S24)
     other = on(IN_FORCE.format(named.replace("2.4", "2.5")), S24)
@@ -270,7 +270,10 @@ def test_a_section_in_any_other_form_is_read_as_every_number(named):
 
 
 def test_two_sections_are_named_for_two_passages_and_no_other():
-    both = "Der Abschnitt {} nennt den 1. Juli 2026, und der Abschnitt {} beschreibt die Kürzung."
+    both = (
+        "Die Änderungen aus Abschnitt {} und die Kürzung der Auftragstaxe um 5 TP in Abschnitt {} "
+        "treten per 1. Juli 2026 in Kraft."
+    )
 
     assert not on(both.format(2.4, 2.5), S24, S25)
     assert on(both.format(2.4, 2.5), S24).misplaced  # nothing of 2.5 is cited
@@ -286,6 +289,8 @@ def test_two_sections_are_named_for_two_passages_and_no_other():
         "Die Änderungen aus Abschnitt 2.4, 5 und 6 treten per 1. Juli 2026 in Kraft.",
         "Die Änderungen aus Abschnitt 2.4 bis 2.6 treten per 1. Juli 2026 in Kraft.",
         "Die Änderungen aus Abschnitt 2.4 ff. treten per 1. Juli 2026 in Kraft.",
+        "Die Änderungen in Abschnitt 2.4 Analysepositionen treten per 1. Juli 2026 in Kraft.",
+        "Die Änderungen in Abschnitt 2.4 umsatzstärksten Tarife treten per 1. Juli 2026 in Kraft.",
         "Die Kürzung beträgt ab 1. Juli 2026 laut Abschnitt 2.4.",
         "Die Kürzung ab 1. Juli 2026 beträgt im Abschnitt 2.4 pro Auftrag.",
         "Ab 1. Juli 2026 sind es laut Abschnitt 2.4 Punkte.",
@@ -298,13 +303,42 @@ def test_a_section_number_that_could_be_a_value_or_a_list_is_none_of_the_form(te
 
 def test_the_exception_frees_the_section_number_and_nothing_else():
     """Every other number of the sentence, also the same figure, must be printed."""
-    text = "Die Änderungen nach Abschnitt 2.4 treten per {} in Kraft{}."
+    dated = "Die Änderungen nach Abschnitt 2.4 treten per {} in Kraft."
+    assert not on(dated.format("1. Juli 2026"), S24)
+    assert on(dated.format("1. August 2026"), S24).missing == ("1. August 2026",)
+    assert on(dated.format("1. Juli 2026") + " Es sind 2.4 TP.", S24).missing == ("2.4",)
 
-    assert not on(text.format("1. Juli 2026", ""), S24)
-    assert on(text.format("1. August 2026", ""), S24).missing == ("1. August 2026",)
-    assert on(text.format("1. Juli 2026", " und senken die Taxe um 2.4 TP"), S24).missing == ("2.4",)
-    assert on(text.format("1. Juli 2026", " (S. 5)"), S24).missing
-    assert on(text.format("1. Juli 2026", " (Ausgabe 2026-01-01)"), S24).misplaced
+    cut = "Die Kürzung der Auftragstaxe um {} TP wird in Abschnitt 2.5 begründet."
+    assert not on(cut.format(5), S25)
+    assert on(cut.format("2.5"), S25).missing == ("2.5",)
+    assert on(cut.format(7), S25).missing == ("7",)
+    coded = "Die Änderung der Position {} wird in Abschnitt 2.4 beschrieben."
+    assert on(coded.format("1619.00"), f"{JUL}/p5/s2.4/1").missing == ("1619.00",)
+
+
+def test_only_a_sentence_of_the_closed_vocabulary_has_the_exception():
+    """Each word of both editions put at each place of the sentence: whatever still passes is of the
+    list, so no name of a source, no value and no second section can stand beside the number."""
+    words = {w for p in RECORDS.values() for w in re.findall(r"[\w.-]*\w", p["text"])}
+    sentence, cited = IN_FORCE.format("Abschnitt 2.4"), [RECORDS[S24]]
+    gaps = [0, *(m.end() for m in re.finditer(" ", sentence))]
+    left = {
+        w
+        for w in words
+        for g in gaps
+        if number_guard._own_sections(f"{sentence[:g]}{w} {sentence[g:]}", cited)
+    }
+
+    assert len(words) > 1200
+    assert {w.lower() for w in left} <= {w.lower() for w in number_guard.CLOSED_WORDS}
+
+
+def test_only_the_first_sentence_has_the_exception():
+    """What ends a sentence before it is not read: "insbes." would end one too."""
+    own = IN_FORCE.format("Abschnitt 2.4")
+
+    assert not on(f"{own} Die Auftragstaxe sinkt.", S24)
+    assert on(f"Die Auftragstaxe sinkt. {own}", S24).missing == ("2.4",)
 
 
 def test_the_section_comes_from_the_record_and_not_from_what_a_text_prints():
@@ -389,29 +423,6 @@ def test_another_source_in_the_next_sentence_is_not_the_section_s():
     assert not on(IN_FORCE.format("Abschnitt 2.4") + after, S24)
     joined = IN_FORCE.format("Abschnitt 2.4").rstrip(".") + ";" + after
     assert on(joined, S24).missing == ("2.4",)
-
-
-def test_every_word_of_the_passages_that_names_a_source_is_known():
-    """Read by hand from all 659 capitalised words of both editions: a noun no cited passage prints
-    ends the exception anyway, so only these must be told apart."""
-    words = {
-        part
-        for p in RECORDS.values()
-        for word in re.findall(r"[\w-]*[A-ZÄÖÜ][\w-]*", p["text"])
-        for part in word.split("-")
-        if part != part.lower()
-    }
-    assert {w for w in words if number_guard.OTHER_SOURCE.fullmatch(w)} == set(
-        "AL AS Abs Absatz Absatzes Abschnitte Analysenliste Anhangs Anhänge Anmerkungen Antrag "
-        "Anträge Art Artikel Berichtsformate Bst Buchstabe Bundesgesetz Bundesgesetzes "
-        "Datenschutzgesetze Dokument Dokumentationspflichten Dokuments Empfehlung Empfehlungen "
-        "Erläuterungen Fassung GUMV Guideline Guidelines Handbuch Inhaltsverzeichnis "
-        "Inhaltsverzeichnisses KLV KVG KVV Leistungsverordnung Links MedBG Medienmitteilung "
-        "Medizinalberufegesetz MiGeL Nr PDF Programme Projekt Projekts Punkt Referenzdokument "
-        "Referenzdokumenten Referenzdokumentes Reglement SR Standards Statements Statistik "
-        "Studie Titel Verfügung Verordnung Version Verweis Verweisen Vorschlag Weiterbildungsprogramm "
-        "Weiterbildungsreglement Ziffer transAL".split()
-    )
 
 
 def test_a_single_figure_after_ziffer_stays_a_number():
@@ -608,4 +619,80 @@ def test_p1_a_section_of_the_project_is_none_of_the_commentary(source, named):
     ],
 )
 def test_p2_a_word_like_an_address_holds_nothing_back(text, cited):
+    assert not on(text, cited)
+
+
+# --- the second recheck of #189: one test for each P1, one for the P2 ----------------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"),
+    [
+        (  # P1: a source in small letters
+            "In analysenliste.pdf steht in Abschnitt 2.4: Die Auftragstaxe wird um CHF 5 gekürzt.",
+            f"{JUL}/p5/s2.4/2",
+        ),
+        (  # P1: an abbreviation is no end of a sentence
+            "Gemäss der KLV, insbes. Abschnitt 2.4, treten die Änderungen per 1. Juli 2026 in Kraft.",
+            S24,
+        ),
+        (  # P1: a source whose name the passage prints
+            "In Abschnitt 2.5 wird die Auftragstaxe um 5 TP gekürzt, so das Bundesamt.",
+            S25,
+        ),
+        (  # P1: a place in another source
+            "In Tabelle 5 und in Abschnitt 2.4 steht, dass die Auftragstaxe um CHF 5 gekürzt wird.",
+            f"{JUL}/p5/s2.4/2",
+        ),
+        (  # P1: the section number is the amount
+            "Die Kürzung der Auftragstaxe in CHF: statt 5 sind es laut Abschnitt 2.4.",
+            f"{JUL}/p5/s2.4/2",
+        ),
+        (  # P1: a second section, printed only as an amount
+            "Abschnitt 2.4 nennt die Kürzung um CHF 5, die bereits in jenem Abschnitt 5 des Kommentars "
+            "begründet wird.",
+            f"{JUL}/p5/s2.4/2",
+        ),
+        (  # P1: a list of sections that goes on
+            "In Abschnitt 2.4, aber auch in 1, wird für Vitamin D eine Kürzung um 20 % genannt.",
+            f"{JUL}/p5/s2.4/1",
+        ),
+    ],
+)
+def test_p1_a_section_number_in_an_open_sentence_must_be_printed(text, cited):
+    assert {"2.4", "2.5"} & set(on(text, cited).missing)
+
+
+@pytest.mark.parametrize(
+    ("text", "cited", "kind"),
+    [
+        (
+            "Die KLV sieht in Abschnitt 3.2 einen konsekutiven Master-Abschluss vor.",
+            f"{JAN}/p5/s3.2/1",
+            "other_document",
+        ),
+        ("Seite: 5 (Kommentar): Die Auftragstaxe wird um 5 TP gekürzt.", S25, "page"),
+        (
+            "Der Kommentar vom «1. Juli 2025» nennt für die Position 1368.00 einen Tarif von 59.4 TP.",
+            f"{JUL}/p6/s2.5/5",
+            "edition",
+        ),
+    ],
+)
+def test_p2_a_wrong_address_is_held_back_though_its_number_is_printed(text, cited, kind):
+    assert [p.kind for p in on(text, cited).misplaced] == [kind]
+
+
+@pytest.mark.parametrize(
+    ("text", "cited"),
+    [
+        ("Der Kommentar nennt transAL-2 in Abschnitt 2.2.", f"{JAN}/p3/s2.2/1"),
+        (
+            "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 der Verweise auf das "
+            "Bundesgesetz.",
+            f"{JUL}/p8/s4.1/1",
+        ),
+    ],
+)
+def test_p2_a_document_that_is_the_topic_holds_nothing_back(text, cited):
     assert not on(text, cited)

@@ -20,9 +20,9 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 - **Rule L3 is missed.** On 4700.00 together with 1006.00 the local model cites a passage that does not exist, so the whole
   answer is refused as invalid, in 1 of the 4 counted runs. It does the same on main's code. R1 to R4, L1 and L2 are met.
 - **Guard, REPLAY:** exactly the three statements of #189 are gained, nothing is lost, every negative case is withheld.
-- **The exception is one form.** After two reviews the guard was narrowed on Erhan's decision: it reads every statement as
-  number-guard/4 did and takes out only the section number of "Abschnitt N.N" in a sentence without another source, see
-  [section 8](#8-independent-review).
+- **The exception is one form.** After three reviews the guard was narrowed on Erhan's decision: it reads every statement as
+  number-guard/4 did and takes out only the section number of "Abschnitt N.N", in a first sentence of a closed vocabulary that
+  names no other source, see [section 8](#8-independent-review).
 - **The released statements of the new runs are not judged by a person yet.** The [blind sheet](2026-12-16-facts-guard/blind-sheet.md)
   is ready.
 
@@ -30,7 +30,7 @@ question and no 2027 material was opened. The judges, their thresholds, the stri
 
 | Part | File | What it does |
 | --- | --- | --- |
-| Number guard 5 | `number_guard.py` | reads as /4, with one exception: "Abschnitt N.N" in a sentence without another source is compared with the `section` of the cited records; refuses a wrong page, edition or passage by its own reason; a section reference inside a passage is no value |
+| Number guard 5 | `number_guard.py` | reads as /4, with one exception: "Abschnitt N.N" in a first sentence of a closed vocabulary is compared with the `section` of the cited records; refuses a wrong page, edition or passage by its own reason; a section reference inside a passage is no value |
 | Gate 2 | `answer_gate.py` | causes `place_not_cited` and `not_in_named_passage` with plain German reasons |
 | Facts 2 | `product_evidence.py` | the official change as one sentence of fixed form, the supplied passage that dates it with its own sentence, rules on sources, restrictions and reasons; no page of the amendment; a recorded `facts_version` |
 | Links | `passage_links.py` | the sentence of the dating passage, and the dating passages without a place |
@@ -63,14 +63,13 @@ The guard alone, on the real passage records. "Passes" means that only the judge
 | J1, J3 to J8 (January: heading number as a value, a section of the list or of the KLV, another edition, another page, a date of another passage, one of two sections) | pass | withheld | one reason each, in `replay/guard.json` |
 
 The wrong attributions of the recorded local runs and the header cases of #187 stay withheld (`test_number_guard.py`).
-Three searches were run in the session and are not part of the tests:
+Four searches were run in the session and are not part of the tests. In all of them, what /5 lets through and /4 does not is
+only the section number of the one form.
 
-- Every word of both editions, and 70 risky ones, was put at every place of the three true statements with a section (96,372
-  statements). What /5 lets through and /4 does not is always the section number of the one form, and no word that may stand
-  beside it or in its sentence names a source.
-- Among 32,760 statements altered at random, /5 lets 46 through that /4 does not, each by that form, and withholds 363 that
-  /4 lets through.
-- Among 13,248 statements with the right section number of another document, /5 releases none that /4 withholds.
+- Every word of both editions, and 70 risky ones, at every place of three true statements with a section (96,372 statements).
+- 60,000 random sentences of the closed form itself, with its own words, dates, amounts and positions.
+- 32,760 statements altered at random: /5 lets 26 through that /4 does not, and withholds 370 that /4 lets through.
+- 13,248 statements with the right section number of another document: /5 releases none that /4 withholds.
 
 **Known gaps, left to the judges.** The guard lets these pass:
 
@@ -81,9 +80,9 @@ Three searches were run in the session and are not part of the tests:
 
 **Accepted costs.** A true statement stays withheld when it names one section and cites two (bbbc924d, Aussage 10), and when it
 names only the passage of its figures but takes its date from another passage it cites. Number-guard/4 does
-not read such an attribution, so it lets a wrong one through as well (N13, full ID). The exception is narrow on purpose: «Kapitel 2.4», «Abschnitt «2.4»», «die Abschnitte 2.4 und 2.5», or a
-sentence that also names another document («In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.») are read as
-/4 reads them, so they pass only where a cited passage prints the number.
+not read such an attribution, so it lets a wrong one through as well (N13, full ID). The exception is narrow on purpose: «Kapitel 2.4», «Abschnitt «2.4»», «die Abschnitte 2.4 und 2.5», a
+sentence with a word outside the closed vocabulary («In Abschnitt 2.4 wird die Tarifanpassung der Analysenliste erläutert.»)
+and any sentence but the first are read as /4 reads them, so they pass only where a cited passage prints the number.
 
 ## 3. The facts beside the question
 
@@ -254,11 +253,34 @@ new, each reproduced here. All came from patterns that had been widened to close
 The eighth (P3) was a wrong sentence about number-guard/4 in section 2 of this page; it is corrected. "Passes" is the guard
 alone: a false statement reaches the user only when both judges confirm it too.
 
-**Second correction, on Erhan's decision of 16 December.** The exception is limited to the form "Abschnitt N.N" without another
-source in its sentence, and only that number is exempt. `check` now reads each statement twice: once as /4 did, with only the
-number of that form taken out, and once for what is only held back. So a pattern that is too wide can withhold a statement and no
-longer release one. `test_number_guard.py` has one regression test per P1 (`test_p1_...`), each red before the change, and one
-for the P2 forms. The release of every recorded and every live statement is unchanged.
+**Second correction, on Erhan's decision of 16 December** (`8cf0c76`). The exception was limited to the form "Abschnitt N.N" without
+another source in its sentence, and only that number is exempt. `check` reads each statement twice since: once as /4 did, with
+only the number of that form taken out, and once for what is only held back. So a pattern of the second reading can withhold a
+statement and never release one.
+
+**Second recheck** (`2809997...8cf0c76`, the same model and effort): the seven cases above were closed, and eleven findings were
+new, each reproduced here. Other sources, amounts and further sections were still told apart by lists, and each P1 was a wording
+the lists did not have.
+
+| Statement (cited passage) | /4 | `8cf0c76` | now |
+| --- | --- | --- | --- |
+| P1 «In analysenliste.pdf steht in Abschnitt 2.4: Die Auftragstaxe wird um CHF 5 gekürzt.» (`p5/s2.4/2`) | withheld | passes | withheld |
+| P1 «Gemäss der KLV, insbes. Abschnitt 2.4, treten die Änderungen per 1. Juli 2026 in Kraft.» (`p5/s2.4/3`) | withheld | passes | withheld |
+| P1 «In Abschnitt 2.5 wird die Auftragstaxe um 5 TP gekürzt, so das Bundesamt.» (`p6/s2.5/4`), and «In Tabelle 5 und in Abschnitt 2.4 steht, ...» (`p5/s2.4/2`) | withheld | passes | withheld |
+| P1 «Die Kürzung der Auftragstaxe in CHF: statt 5 sind es laut Abschnitt 2.4.» (`p5/s2.4/2`) | withheld | passes | withheld |
+| P1 «Abschnitt 2.4 nennt die Kürzung um CHF 5, die bereits in jenem Abschnitt 5 des Kommentars begründet wird.» (`p5/s2.4/2`) | withheld | passes | withheld |
+| P1 «In Abschnitt 2.4, aber auch in 1, wird für Vitamin D eine Kürzung um 20 % genannt.» (`p5/s2.4/1`) | withheld | passes | withheld |
+| P2 «Die KLV sieht in Abschnitt 3.2 einen konsekutiven Master-Abschluss vor.» (January, `p5/s3.2/1`) | passes | passes | withheld |
+| P2 «Seite: 5 (Kommentar): Die Auftragstaxe wird um 5 TP gekürzt.» (`p6/s2.5/4`) | passes | passes | withheld |
+| P2 «Der Kommentar vom «1. Juli 2025» nennt für die Position 1368.00 einen Tarif von 59.4 TP.» (`p6/s2.5/5`) | passes | passes | withheld |
+| P2 «Der Kommentar nennt transAL-2 in Abschnitt 2.2.» (January, `p3/s2.2/1`) | passes | withheld | passes |
+| P2 «In einigen Positionen fehlte ... die Ziffer 8 der Verweise auf das Bundesgesetz.» (`p8/s4.1/1`) | passes | withheld | passes |
+
+**Third correction.** The exception has no list of what is forbidden any more, only one of what is allowed: the whole first
+sentence must match a closed form of about forty words that name no source, and numbers that each have a unit, a date or a
+position. This is narrower than the decision asked for. It still releases the three statements of #189, and the release of every
+recorded and every live statement is unchanged. `test_number_guard.py` has a regression test for every P1 and P2 of both
+rechecks, each red before its change, and one that puts every word of both editions at every place of the sentence.
 
 ## Rerun
 

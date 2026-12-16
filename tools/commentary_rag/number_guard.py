@@ -13,12 +13,14 @@ the passage's own ("per 1. Juli 2026 ... in der Passage direkt genannt", six liv
 2026). A number the judges' word alone would release must therefore stand in the cited text, even
 when the official line has it too.
 
-One number needs no print: the commentary section in the one form "Abschnitt 2.4" (#189), in a
-sentence that names no other source. It is checked against the cited passages' records: the sections
-so named must be exactly those of the cited passages. ``_own_sections`` finds this form, and nothing
-else releases a number version 4 of this guard held back, because ``check`` first reads the statement
-as that version did, with only these section numbers taken out. Any other form ("Kapitel 2.4",
-"Abschnitt «2.4»", "die Abschnitte 2.4 und 2.5") is a number like every other.
+One number needs no print: the commentary section in the one form "Abschnitt 2.4" (#189). It is
+checked against the cited passages' records: the sections so named must be exactly those of the cited
+passages. And its sentence, the first of the statement, must be of a closed form (``_CLOSED``): a few
+words that name no source, and numbers that each have a unit, a date or a position. In an open
+sentence no list of forbidden words is complete: two reviews of #189 found another source, an amount
+or a second section each time. Nothing else releases a number version 4 of this guard held back,
+because ``check`` first reads the statement as that version did, with only these section numbers
+taken out. Any other form ("Kapitel 2.4", "Abschnitt «2.4»") is a number like every other.
 
 A second reading only holds back. No section number, of a reference or of a heading, is evidence for
 a value. A section in any form must be one of the cited passages and not one of another document
@@ -73,52 +75,32 @@ Day = tuple[int | None, int, int | None]  # year, month, day; None where the tex
 
 # --- the exception: "Abschnitt 2.4", the section of the cited passages ----------------------------
 
-_OTHER_DOCUMENT = (
-    r"(?:(?:AL|AS|SR|KLV|KVG|KVV|GUMV|MedBG)\b|(?i:Anh\.|\w*anh(?:a|ä)ng(?:e|es|en|s)?\b"
-    r"|\w*verordnung(?:en)?\b|\w*gesetz(?:e|es|en|buch\w*)?\b|\w*reglements?\b|\w*(?<!spezia)listen?\b"
-    r"|\w+dokument(?:e|es|en|s)?\b|briefe?s?\b|\w*handbuch(?:e?s)?\b|\w*mitteilung(?:en)?\b"
-    r"|\w*sammlung\b|\w*erlass(?:es)?\b|\w*bericht(?:e?s)?\b|\w*botschaft\b))"
+# All words a sentence with the exception may have besides its numbers: none names a source, points
+# elsewhere ("dort", "jener") or leaves a number without its unit ("sind es", "auch in").
+CLOSED_WORDS = (
+    "die der den einer eine und wie ist wird werden treten tritt gekürzt gesenkt erhöht beschreibt "
+    "nennt erläutert begründet beschrieben genannt umsatzstärksten Teil Auftragstaxe Tarif Tarife "
+    "Tarifs Änderung Änderungen Kürzung Kürzungen Senkung Senkungen Erhöhung Erhöhungen Reduktion "
+    "Massnahme Massnahmen Analyseposition Analysepositionen Analysepositionen-Kürzung"
+).split()
+# no further digit and nothing it could count right behind it: "Abschnitt 2.4 Analysepositionen"
+_SECTION = r"Abschnitt \d\.\d{1,2}(?![\d.,]*\d)(?: des(?:selben)? Kommentars)?(?! (?:[A-ZÄÖÜ]|umsatz))"
+_AMOUNT = r"\d+(?:[.,]\d+)?(?: %)?(?: (?:bzw\.|und|bis) \d+(?:[.,]\d+)?)?"
+_PIECE = "|".join(
+    [
+        rf"(?i:aus|nach|in|gemäss|(?:in der Tabelle )?im) {_SECTION}",
+        rf"(?:per|ab|am) \d{{1,2}}\. (?:{'|'.join(m.capitalize() for m in pe.MONTHS)}) \d{{4}}",
+        r"in Kraft",
+        rf"(?:um|als|auf|von) {_AMOUNT} (?:TP|%)",
+        rf"(?:Position|Positionen) {pe.CODE.pattern}",
+        r"der \d+ umsatzstärksten Analysepositionen",
+        *(f"(?i:{re.escape(w)})" for w in CLOSED_WORDS),
+    ]
 )
-# A word of a cited passage that names a source or a place in one, and may do so in a statement.
-OTHER_SOURCE = re.compile(
-    rf"{_OTHER_DOCUMENT}|transAL|MiGeL|PDF|(?i:Abs|Art|Bst|Ziff(?:er)?n?|Punkte?s?|Buchstaben?"
-    r"|Nr|Abs(?:atz|ätze)\w*|Artikel\w*|Abschnitte\w*|Anmerkung\w*|Antrag(?:e?s)?|Anträgen?|\w*dokument\w*"
-    r"|Berichts\w*|Empfehlung\w*|Erläuterung\w*|Fassung\w*|Guidelines?|Inhalts\w*|Links?|Projekt\w*"
-    r"|\w*programme?s?|Standards?|Statements?|Statistik\w*|Studien?|Titels?|Verfügung\w*|Version\w*"
-    r"|Verweis\w*|Vorschl\w*)"
+_CLOSED = re.compile(
+    rf"(?:Gültigkeit: )?(?:(?:Der )?{_SECTION}|{_PIECE})(?:,? (?:{_PIECE}))*(?:\.(?=\s+[A-ZÄÖÜ])|\.?\s*$)"
 )
-# Words no cited passage needs to print: they name no source.
-_PLAIN = frozenset(
-    "der die das dem den des diese dieser dieses diesen im in an am auf aus bei mit nach laut gemäss "
-    "für seit ab per zu zum zur und auch sie es er ein eine einer wie tp chf abschnitt änderung "
-    "änderungen kürzung kürzungen senkung senkungen erhöhung erhöhungen reduktion anpassung "
-    "anpassungen massnahme massnahmen position positionen analyseposition analysepositionen "
-    "auftragstaxe tarif tarife tabelle teil gültigkeit kraft grund gründe begründung".split()
-) | frozenset(m.lower() for m in pe.MONTHS)
-_OWN_FORM = re.compile(r"(?<![\w-])Abschnitt (\d\.\d{1,2})(?![\d.,]*\d)")
-_LEADS = re.compile(r"(?:^|:\s+|(?<![\w-])(?i:aus|nach|in|im|laut|gemäss|der|dem)\s)$")
-# a mark, "des Kommentars" or a verb: no unit, no noun and no further number
-_FOLLOWS = re.compile(
-    rf"$|\.(?!\s*(?i:{_MONTH})\b)|[,;:)](?!\s*(?:(?:und|bis|oder|sowie)\s+)?\d)| des(?:selben)? Kommentars\b"
-    r"| (?:treten|tritt|traten|trat|nenn(?:t|en)|genannt|beschreib(?:t|en)|beschrieben|erläutert"
-    r"|begründet|erklärt|enthält|steht|stehen|gelten|gilt|betrifft|betreffen|wird|werden|wurden?"
-    r"|sind|ist|zeigt|aufgeführt|erwähnt|festgehalten|dargelegt)\b"
-)
-_AMOUNTS_TO = re.compile(r"\b(?:betr[aäu]g\w*|bel(?:äuft|aufen|ief)\w*|lieg(?:t|en)|kostet?\w*)\b")
-_THE_COMMENTARY = re.compile(
-    r"\b(?i:(?:laut|gemäss|nach)(?:\s+dem)?|der|dem|im|des|desselben)\s+Kommentars?\b"
-    r"(?!\s+(?:zu|zur|zum|über|vom|von|der|des|aus|\d))"
-)
-# "laut ...", a quoted title or a web address: a source whatever its name
-_ASCRIBED = re.compile(
-    r"\b(?i:laut|gemäss|gemäß|zufolge|siehe|vgl|vergleiche|nachzulesen|quelle)\b(?!\s+(?:dem\s+)?Abschnitt)"
-    r"|[«»„“”\"‹›]|://|www\.|\.ch\b"
-)
-# A sentence ends behind a word of five letters or more with a vowel near its end, not behind what
-# may be an abbreviation ("Verordn.", "Fr."): a sentence read too long only loses the exception.
-_SENTENCE = re.compile(
-    r"\w{2,}(?:[aeiouyäöü]\w\w|\w[aeiouyäöü]\w|\w\w[aeiouyäöü])[.!?]\s+(?=[A-ZÄÖÜ])"
-)
+_OWN_SECTION = re.compile(r"Abschnitt (\d\.\d{1,2})")
 
 # --- addresses a statement gives wrongly: what is only held back ----------------------------------
 
@@ -145,29 +127,40 @@ PAGE = re.compile(
 _LABEL = re.compile(  # "Ausgabe 2026-01-01", "Kommentar der Ausgabe vom 1. Juli 2026": up to its date
     r"(?<!\w)(?:(?:[\w-]*ausgaben?|fassung(?:en)?|edition)"
     r"(?:\s+(?:des|vom|von|per|zum|zur|jahres))*[\s(:,«»„“”\"]+"
-    r"|(?:BAG-)?kommentare?s?(?:\s+vom)?[\s(:,]+)$",
+    r"|(?:BAG-)?kommentare?s?(?:\s+vom[\s(:,«»„“”\"]+|[\s(:,]+))$",
     re.IGNORECASE,
 )
 _YEAR = re.compile(r"(?<![\d.,'’-])(\d{4})(?![\d-]|[.,'’]\d)")
 PASSAGE = re.compile(
     r"(?<![\w/-])(?:(\d{4}-\d{2}-\d{2})/)?(p\d+/s[^\s/]+/(?:fn)?\d+)(?![\w/])", re.IGNORECASE
 )
-# The document a section is tied to. Behind it: "Ziffer 2.4 KLV", "(Ziff. 2.4 im Anhang der KLV)",
-# "(Abschnitt 2.4) von transAL-2", "Abschnitt 2.4 des Tarifvertrags", but "... des Kommentars".
+# The document of a section. Behind it: "Ziffer 2.4 KLV", "(Ziff. 2.4 im Anhang der KLV)",
+# "(Abschnitt 2.4) von transAL-2", "Abschnitt 2.4 des Kommentars" (of no other one: "zur KLV")
+_OTHER_DOCUMENT = (
+    r"(?:(?:AL|AS|SR|KLV|KVG|KVV|GUMV|MedBG)\b(?!-)|transAL(?:-\d)?|(?i:Anh\.|\w*anh(?:a|ä)ng(?:e|es|en|s)?\b"
+    r"|\w*verordnung(?:en)?\b|\w*gesetz(?:e|es|en|buch\w*)?\b|\w*reglements?\b"
+    r"|\w*(?<!spezia)listen?\b|\w+dokument(?:e|es|en|s)?\b|briefe?s?\b|\w*handbuch(?:e?s)?\b"
+    r"|\w*mitteilung(?:en)?\b|\w*sammlung\b|\w*erlass(?:es)?\b|\w*bericht(?:e?s)?\b|\w*botschaft\b))"
+)
+_ADJECTIVES = r"(?:[a-zäöüß]+e[nrms]?\s+)*"
 _BESIDE = re.compile(
     r"[\s)»“”\",]*(?:(?:des|der|dieses|dieser|von|vom|im|in|aus|zu|zur|zum|gemäss|laut|nach)\s+)*"
-    rf"(?:[a-zäöüß]+e[nrms]?\s+)*(?:{_OTHER_DOCUMENT}|transAL)"
+    rf"{_ADJECTIVES}{_OTHER_DOCUMENT}"
 )
 _OF = re.compile(
     r"[»“”\"]?\s+(?:des|der|dieses|dieser|desselben|derselben|von|vom)\s+(?:[a-zäöüß][\w-]*\s+)*"
 )
 _COMMENTARY = re.compile(r"(?:BAG-)?Kommentars?\b(?!\s+(?:zu|zur|zum|über)\b)")
 _OWN = re.compile(r"(?:Dokuments?|Ausgabe|Fassung)\b")
-# Before it: "KLV, Ziffer 2.4", "der AL vom 1. Juli 2026, Ziffer 2.4", "transAL-2 (Abschnitt 2.4)"
-_TIED_BEFORE = re.compile(
-    rf"(?<!\w)(?:{_OTHER_DOCUMENT}(?:\s+\d+)?|transAL(?:-\d)?)(?:\s+vom\s+[\d.]+\s*\w*\s*\d{{4}})?"
-    r"[\s,(«]+(?:(?:in|im|unter|nach|gemäss|laut|dem|den)\s+)*$"
+# Before it: "KLV, Ziffer 2.4", "der AL vom 1. Juli 2026, Ziffer 2.4", "transAL-2 (Abschnitt 2.4)";
+# or at the head of the sentence: "Die KLV sieht in Abschnitt 3.2 ... vor"
+_DIRECTLY_BEFORE = re.compile(
+    rf"(?<!\w){_OTHER_DOCUMENT}(?:\s+\d+)?(?:\s+vom\s+[\d.]+\s*\w*\s*\d{{4}})?(?:\s*[,(«]\s*|\s+)$"
 )
+_HEAD = re.compile(
+    rf"\s*(?i:(?:(?:in|im|laut|gemäss|nach|aus|die|der|das|dem|den)\s+){{0,2}}){_ADJECTIVES}{_OTHER_DOCUMENT}"
+)
+_CLAUSE_END = re.compile(rf"(?<!\bAnh\.)(?:{pe.SENTENCE_END.pattern})|;\s*")
 _KOMMENTAR_BEFORE = re.compile(r"(?<!\w)Kommentars?[\s,(]+$")
 _IN_IT = re.compile(r"\b(?:dies|jen|selb|gleich)\w*\s+$", re.IGNORECASE)  # "im selben Abschnitt"
 _ARTICLE = re.compile(r"\b(?:im|der|dem|den)\s+$", re.IGNORECASE)
@@ -260,66 +253,50 @@ def _blank(m: re.Match) -> str:
 
 def _own_sections(text: str, cited: Sequence[Mapping]) -> list[re.Match]:
     """Where ``text`` names the section of its cited passages in the one form that needs no print:
-    "Abschnitt 2.4", right behind "nach", "im", "Der" and the like, right before a mark, a verb or
-    "des Kommentars", in a sentence that names no other source. Empty unless the sections so named
-    are exactly those of the cited passages. The places are those of ``text``."""
-    printed = {part for p in cited for part in re.findall(r"\w+", p["text"])}
-    found, start = [], 0
-    for end in [*(m.end() for m in _SENTENCE.finditer(text)), len(text)]:
-        for m in _OWN_FORM.finditer(text, start, end):
-            before, after = text[start : m.start()].lstrip(), text[m.end() : end].rstrip()
-            if (
-                _LEADS.search(before)
-                and _FOLLOWS.match(after)
-                and not _AMOUNTS_TO.search(before)
-                and not _names_a_source(f"{before}{m[0]}{after}", printed)
-            ):
-                found.append(m)
-        start = end
-    named = {m[1] for m in found}
-    return found if named == {str(p.get("section")) for p in cited} else []
+    "Abschnitt 2.4" in a first sentence of the closed form. Empty unless the sections so named are
+    exactly those of the cited passages."""
+    sentence = _CLOSED.match(text)
+    found = list(_OWN_SECTION.finditer(text, 0, sentence.end())) if sentence else []
+    return found if {m[1] for m in found} == {str(p.get("section")) for p in cited} else []
 
 
-def _names_a_source(sentence: str, printed: Collection[str]) -> bool:
-    """Whether a sentence names a source beside "der Kommentar", or may do so: a noun that stands in
-    no cited passage (``printed``) and is none of the ``_PLAIN`` ones could be the name of one."""
-    rest = _THE_COMMENTARY.sub(" ", sentence)
-    if _ASCRIBED.search(rest):
-        return True
-    nouns = {w for w in re.findall(r"\w+", rest) if w != w.lower()}
-    return any(
-        OTHER_SOURCE.fullmatch(w) or w not in printed and w.lower() not in _PLAIN for w in nouns
-    )
-
-
-def _tied(text: str, m: re.Match) -> str | None:
-    """The document the words right beside the section at ``m`` give it to: "other", "commentary" or,
-    where they name none, None."""
-    before, after = text[: m.start()], text[m.end() :]
-    if of := _OF.match(after):
-        owner = after[of.end() :]
-        if _COMMENTARY.match(owner):
-            return "commentary"
-        if owner[:1].isupper() and not _OWN.match(owner):
-            return "other"
-    if _BESIDE.match(after) or _TIED_BEFORE.search(before):
+def _document(text: str, m: re.Match) -> str | None:
+    """The document its sentence gives the section at ``m`` to: "commentary", "other" by a name right
+    beside it or at the head of the sentence, or None."""
+    starts = [e.end() for e in _CLAUSE_END.finditer(text, 0, m.start())]
+    before, after = text[max([0, *starts]) : m.start()], text[m.end() :]
+    if (of := _OF.match(after)) and _COMMENTARY.match(after, of.end()):
+        return "commentary"
+    if _BESIDE.match(after) or _DIRECTLY_BEFORE.search(before):
+        return "other"
+    if _HEAD.match(before) and "Kommentar" not in before:
         return "other"
     return "commentary" if _KOMMENTAR_BEFORE.search(before) else None
 
 
+def _foreign(text: str, m: re.Match) -> bool:
+    """Whether the section at ``m`` is another document's, also one no list has ("Abschnitt 2.4 des
+    Tarifvertrags")."""
+    document, of = _document(text, m), _OF.match(text, m.end())
+    owner = text[of.end() :] if of and "." in m[1] and document is None else ""
+    return document == "other" or owner[:1].isupper() and not _OWN.match(owner)
+
+
 def _named_sections(text: str) -> list[re.Match]:
     """The sections ``text`` names in any form. The commentary numbers them 1, 2.1, 2.2 ..., so a
-    figure without a point is also a number like any other: after "Ziffer", unless a document stands
-    beside it ("Ziff. 5 der KLV", not "die Ziffer 8 in den Verweisen"), and where it counts what the
-    section holds ("im selben Abschnitt 10 Positionen", not "in Abschnitt 5 Gründe")."""
+    figure without a point is also a number like any other, unless its sentence gives it to a document
+    ("Ziff. 5 der KLV"): after "Ziffer" ("die Ziffer 8 in den Verweisen"), and where it counts what
+    the section holds ("im selben Abschnitt 10 Positionen", not "in Abschnitt 5 Gründe")."""
 
     def is_one(m: re.Match) -> bool:
         before = text[: m.start()]
         counts = re.match(r"\s+[A-ZÄÖÜ]", text[m.end() :])
         if "." in m[1]:
             return not (counts and _IN_IT.search(before))
+        if _document(text, m):
+            return True
         if m[0].lower().startswith("ziff"):
-            return _tied(text, m) is not None
+            return False
         return not (_IN_IT.search(before) or counts and _ARTICLE.search(before))
 
     return [m for m in SECTION.finditer(text) if is_one(m)]
@@ -395,7 +372,7 @@ def _unknown(read: Numbers, known: Numbers) -> list[str]:
 def _sections(text: str, found: Sequence[re.Match], cited: Sequence[Mapping]) -> list[Place]:
     """The sections ``found`` in ``text`` that are another document's or not the cited passages'."""
     have = tuple(sorted({str(p.get("section")) for p in cited}))
-    foreign = tuple(m[1] for m in found if _tied(text, m) == "other")
+    foreign = tuple(m[1] for m in found if _foreign(text, m))
     if foreign:
         return [Place("other_document", foreign, have)]
     named = tuple(dict.fromkeys(n for m in found for n in re.findall(r"\d+(?:\.\d+)*", m[1])))
@@ -408,7 +385,7 @@ def _pages(text: str, cited: Sequence[Mapping]) -> list[Place]:
     named = [
         n
         for m in PAGE.finditer(text)
-        if not m["mark"].strip() or re.match(r"\s*(?:[).,;»“”\"]|$)", text[m.end() :])
+        if not m["mark"].strip() or re.match(r"\s*(?:[().,;»“”\"]|$)", text[m.end() :])
         for n in re.findall(r"\d+", m[2])
     ]
     wrong = [n for n in dict.fromkeys(named) if have != [int(n)]]
