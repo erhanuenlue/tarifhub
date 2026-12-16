@@ -19,7 +19,8 @@ is asked or how an answer is read. ``--google-workers`` sets it for a run of Goo
 with a least gap between two starts; ``raw/runs.json`` keeps each run's settings by its ID. Such a
 run stops Google once a call is lost (``LOST``: the line, the servers, a refused request, another
 model): that call stays the final technical error the retry rule makes it, and no further call is
-started into the same failure.
+started into the same failure. It also holds new calls back while a failed attempt waits for its
+retry and 90 s beyond (``--hold-after-failed-attempt-s``).
 
 The sets are read from files without a label: the statements of the bundle, the rows of the two
 sheets as data, and the passages' envelopes. A measured run starts only from a committed tree and
@@ -79,6 +80,7 @@ PASSES = (1, 2, 3)
 # Final errors that say nothing about the statement: the line, the provider's servers, a refused
 # request, an answer of another model. Under ``--google-workers`` the first one stops the provider.
 LOST = ("busy", "connection", "timeout", "call_failed", "model_mismatch")
+LOOK_S = 0.5  # how often a held job looks at ``PAUSE`` and at what stopped the provider
 
 
 def _lost(attempt: jv.Attempt) -> bool:
@@ -228,37 +230,57 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
     workers: int | None = None,
     google_start_gap_s: float = 0.0,
     stop_after_lost: int | None = None,
+    hold_after_failed_attempt_s: float = 0.0,
     simulated: bool = False,
 ) -> dict:
     """Ask every open call of a set and log each attempt; both providers at the same time, each
-    with its own number of calls in parallel."""
+    with its own number of calls in parallel.
+
+    With ``hold_after_failed_attempt_s`` no new Google job starts from a failed attempt that will be
+    retried (HTTP 429, 5xx, a connection error) until that many seconds after its wait. The retry
+    itself comes when the frozen rule says. The hold is a moment in time, so nothing has to release
+    it. It cannot protect a call in flight, and a job admitted before the first failure came back is
+    in flight too: an outage reaches up to ``workers`` calls. A read timeout, a refused request and
+    another model are final at once and start no hold; ``stop_after_lost`` covers them."""
     commit = code_commit()
     freeze = None if name in SMOKE else check_freeze()
     chosen, every = load_set(name), jv.variants()
     run_id = f"jr-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
     lock, stopped, asked, lost = threading.Lock(), {}, Counter(), Counter()
+    holds: Counter = Counter()
     total = Counter(spent(at_most=True))  # with the dearest of every call still in flight
     RAW.mkdir(parents=True, exist_ok=True)
 
     google_lane = threading.Lock()
-    next_start = 0.0
+    next_start = held_until = 0.0  # no new Google job starts before either moment
+
+    def wait_and_hold(seconds: float) -> None:
+        nonlocal held_until
+        with lock:
+            held_until = max(held_until, monotonic() + seconds + hold_after_failed_attempt_s)
+            holds["google"] += 1
+        sleep(seconds)
 
     def one(job: tuple[str, int, Case]) -> None:
         nonlocal next_start
         variant, number, case = every[job[0]], job[1], job[2]
-        if google_start_gap_s and variant.provider == "google":
-            # Pace new jobs only. The original retry policy stays inside jv.ask.
+        google = variant.provider == "google"
+        if google and (google_start_gap_s or hold_after_failed_attempt_s):
+            # Pace and hold new jobs only. The original retry policy stays inside jv.ask.
             # Never hold the budget/log lock while waiting for admission.
             with google_lane:
-                with lock:
-                    if PAUSE.exists():
-                        stopped.setdefault(variant.provider, "paused")
-                    if variant.provider in stopped:
-                        return
-                wait = next_start - monotonic()
-                if wait > 0:
-                    sleep(wait)
-                next_start = monotonic() + google_start_gap_s
+                while True:
+                    with lock:
+                        if PAUSE.exists():
+                            stopped.setdefault(variant.provider, "paused")
+                        if variant.provider in stopped:
+                            return
+                        # Both moments together: a hold may begin while a job waits out the gap.
+                        wait = max(held_until, next_start) - monotonic()
+                        if wait <= 0:
+                            next_start = monotonic() + google_start_gap_s
+                            break
+                    sleep(min(wait, LOOK_S) if hold_after_failed_attempt_s else wait)
         with lock:
             if total[variant.provider] + dearest(variant) > limits[variant.provider]:
                 stopped.setdefault(variant.provider, "limit")
@@ -267,7 +289,10 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
             if variant.provider in stopped:
                 return
             total[variant.provider] += dearest(variant)
-        attempts = jv.ask(variant, env[variant.key], client, case.call, chosen.envelopes)
+        between = wait_and_hold if google and hold_after_failed_attempt_s else sleep
+        attempts = jv.ask(
+            variant, env[variant.key], client, case.call, chosen.envelopes, sleep=between
+        )
         shared = {
             "run_id": run_id,
             "set": name,
@@ -302,6 +327,7 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
         "workers": side_by_side,
         "google_start_gap_s": google_start_gap_s,
         "stop_after_lost": stop_after_lost,
+        "hold_after_failed_attempt_s": hold_after_failed_attempt_s,
         "commit": commit,
         "freeze_sha256": freeze,
         "simulated": simulated,
@@ -314,12 +340,13 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limits, by keywo
         pool.shutdown(wait=True)
     for future in futures:
         future.result()  # an error in this code is raised, never logged as a verdict
-    ended = {"to": _now(), "asked": dict(asked), "lost": dict(lost), "stopped": stopped}
-    _record(run_id, ended)
+    counts = {"asked": dict(asked), "lost": dict(lost), "holds": dict(holds), "stopped": stopped}
+    _record(run_id, {"to": _now()} | counts)
     return {
         "run_id": run_id,
         "asked": sum(asked.values()),
         "lost": dict(lost),
+        "holds": dict(holds),
         "stopped": stopped,
         "spent": spent(),
         "spent_at_most": spent(at_most=True),
@@ -532,6 +559,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 help="Stop Google after this many lost calls, see _lost (defaults to 1 with "
                 "--google-workers)",
             )
+            paid.add_argument(
+                "--hold-after-failed-attempt-s",
+                type=float,
+                help="Start no new Google job until this long after a failed attempt's wait "
+                "(defaults to 90 s with --google-workers, 0 switches it off)",
+            )
         else:
             paid.add_argument("set", choices=tuple(SMOKE), nargs="?", default="smoke")
             paid.set_defaults(passes=[1])
@@ -547,10 +580,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         workers = getattr(args, "google_workers", None)
         gap = getattr(args, "google_start_gap_s", None)
         lost = getattr(args, "stop_after_lost", None)
+        hold = getattr(args, "hold_after_failed_attempt_s", None)
         if workers is None:
-            if gap is not None or lost is not None:
-                parser.error("--google-start-gap-s and --stop-after-lost require --google-workers")
-            gap = 0.0
+            if gap is not None or lost is not None or hold is not None:
+                parser.error(
+                    "--google-start-gap-s, --stop-after-lost and --hold-after-failed-attempt-s "
+                    "require --google-workers"
+                )
+            gap = hold = 0.0
         else:
             if not 1 <= workers <= 32 or not set(args.variants) <= {"V2a", "V2b"}:
                 parser.error("Use 1 to 32 workers and only --variants V2a and/or V2b")
@@ -566,6 +603,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             lost = 1 if lost is None else lost
             if lost < 1:
                 parser.error("--stop-after-lost needs at least 1")
+            hold = 90.0 if hold is None else hold
+            if not math.isfinite(hold) or hold < 0:
+                parser.error("--hold-after-failed-attempt-s must be finite and not negative")
         with _exclusive_cli(), httpx.Client(limits=httpx.Limits(max_connections=64)) as client:
             result = run(
                 args.set,
@@ -577,6 +617,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 workers=workers,
                 google_start_gap_s=gap,
                 stop_after_lost=lost,
+                hold_after_failed_attempt_s=hold,
             )
     elif args.command == "project":
         counted = {name: len(load_set(name).cases) for name in args.sets}

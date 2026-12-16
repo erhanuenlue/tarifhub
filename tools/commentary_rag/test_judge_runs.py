@@ -7,6 +7,7 @@ import json
 import sys
 from contextlib import nullcontext
 from pathlib import Path
+from time import monotonic, sleep
 
 import httpx
 import pytest
@@ -406,3 +407,140 @@ def test_a_run_records_its_settings_beside_the_log(bench, monkeypatch):
     assert kept[1]["commit"] == "c0ffee" and kept[1]["asked"] == {"google": 1}
     assert kept[1]["from"] <= kept[1]["to"] and kept[1]["stopped"] == {}
     assert jr.spent()["google"] > 0  # the record is no log: the cost is read from the log alone
+
+
+class FastClock:
+    """The runner's clock, a hundred times as fast as the wall: its seconds stay the real ones."""
+
+    def __init__(self, monkeypatch) -> None:
+        self.waits: list[float] = []
+        monkeypatch.setattr(jr, "monotonic", self.now)
+        monkeypatch.setattr(jr, "sleep", self.sleep)
+
+    def now(self) -> float:
+        """The moment, in the runner's seconds."""
+        return monotonic() * 100
+
+    def sleep(self, seconds: float) -> None:
+        """Wait, and keep what was asked for."""
+        self.waits.append(seconds)
+        sleep(seconds / 100)
+
+
+def overloaded() -> httpx.Response:
+    return httpx.Response(503, json={"error": {"code": 503, "status": "UNAVAILABLE"}})
+
+
+def test_no_new_job_starts_between_a_failed_attempt_and_the_end_of_the_hold(bench, monkeypatch):
+    few(monkeypatch, 4)
+    clock, seen = FastClock(monkeypatch), []
+
+    def fails_once(sent, number):
+        seen.append((sent["input"], clock.now()))
+        return overloaded() if number == 1 else None
+
+    config = dict(names=["V2a"], passes=(1,), workers=3, google_start_gap_s=10)
+    done = bench(Provider(fails_once), **config, hold_after_failed_attempt_s=90)
+
+    (failing, failed_at), (retried, retried_at), *others = seen
+    assert retried == failing and 5 <= retried_at - failed_at < 90  # the frozen wait, not the hold
+    assert len(others) == 3 and failing not in [job for job, _ in others]
+    assert min(at for _, at in others) >= failed_at + 5 + 90
+    assert done["asked"] == 4 and not done["stopped"] and done["holds"] == {"google": 1}
+    finals = [e["statement"] for e in jr.entries("s1") if e["final"]]
+    assert len(finals) == len(set(finals)) == 4 and jr.missing("s1", ["V2a"], (1,)) == []
+
+
+def test_a_provider_that_refuses_new_requests_costs_one_call_under_the_hold(bench, monkeypatch):
+    few(monkeypatch, 12)
+    clock = FastClock(monkeypatch)
+    config = dict(names=["V2a"], passes=(1,), workers=4, google_start_gap_s=1, stop_after_lost=1)
+
+    def refuses_from_the_fourth_on():
+        def reply(sent, number):
+            if number > 3:
+                return overloaded()
+            clock.sleep(15)  # in flight when the refusals begin, and comes back whole
+
+        return Provider(reply)
+
+    provider, began = refuses_from_the_fourth_on(), clock.now()
+    held = bench(provider, **config, hold_after_failed_attempt_s=90)
+
+    assert held["lost"] == {"google": 1} and held["stopped"] == {"google": "calls_lost"}
+    after = [sent["input"] for sent in provider.bodies[3:]]
+    assert len(after) == 3 and len(set(after)) == 1  # the lost call's attempts and nothing else
+    assert held["asked"] == 4 and held["holds"] == {"google": 2}
+    assert clock.now() - began < 90  # the stop ended the hold
+
+    (jr.RAW / "s1.jsonl").unlink()
+    unheld = bench(refuses_from_the_fourth_on(), **config)
+    assert unheld["lost"]["google"] > 1 and unheld["holds"] == {}
+
+
+@pytest.mark.parametrize("hold", [0, 90])
+def test_the_hold_leaves_the_frozen_waits_and_the_three_attempts(bench, monkeypatch, hold):
+    few(monkeypatch, 1)
+    clock, provider = FastClock(monkeypatch), Provider(lambda sent, number: overloaded())
+
+    bench(provider, names=["V2a"], passes=(1,), workers=1, hold_after_failed_attempt_s=hold)
+
+    assert clock.waits == [5, 20] and len(provider.bodies) == 3
+    assert [(e["attempt"], e["final"]) for e in jr.entries("s1")] == [
+        (1, False),
+        (2, False),
+        (3, True),
+    ]
+
+
+def test_a_pause_during_a_hold_ends_it_and_starts_nothing(bench, monkeypatch):
+    few(monkeypatch)
+    clock = FastClock(monkeypatch)
+
+    def pauses_on_the_retry(sent, number):
+        if number == 1:
+            return overloaded()
+        jr.PAUSE.touch()
+
+    provider, began = Provider(pauses_on_the_retry), clock.now()
+    config = dict(names=["V2a"], passes=(1,), workers=2, google_start_gap_s=10)
+    done = bench(provider, **config, hold_after_failed_attempt_s=90)
+
+    assert done["stopped"] == {"google": "paused"} and done["asked"] == 1
+    assert len({sent["input"] for sent in provider.bodies}) == 1 and len(provider.bodies) == 2
+    assert clock.now() - began < 90  # the pause ended the hold
+    assert [wait for wait in clock.waits if wait > 0.5] == [5]  # a held job looks twice a second
+    assert len(jr.missing("s1", ["V2a"], (1,))) == 2
+
+
+def test_a_run_records_its_hold_and_how_often_it_began(bench, monkeypatch):
+    few(monkeypatch, 1)
+    FastClock(monkeypatch)
+    provider = Provider(lambda sent, number: overloaded() if number < 3 else None)
+
+    bench(provider, names=["V2a"], passes=(1,), workers=1, hold_after_failed_attempt_s=90)
+
+    (kept,) = json.loads((jr.RAW / "runs.json").read_text(encoding="utf-8")).values()
+    assert kept["hold_after_failed_attempt_s"] == 90 and kept["holds"] == {"google": 2}
+
+
+def test_the_hold_is_set_on_the_command_line_of_a_google_run(monkeypatch, tmp_path):
+    monkeypatch.setattr(jr, "RAW", tmp_path)
+    monkeypatch.setattr(jr.httpx, "Client", lambda **kwargs: nullcontext(None))
+    calls = []
+    monkeypatch.setattr(jr, "run", lambda *a, **kw: calls.append(kw))
+    google = ["run", "s1", "--limit", "google=534", "--variants", "V2a", "V2b"]
+    parallel, hold = [*google, "--google-workers", "20"], "--hold-after-failed-attempt-s"
+
+    for invalid in [[*google, hold, "90"], *([*parallel, hold, v] for v in ("-1", "nan", "inf"))]:
+        with pytest.raises(SystemExit):
+            jr.main(invalid)
+    assert not calls
+    for given in [google, parallel, [*parallel, hold, "0"], [*parallel, hold, "30.5"]]:
+        jr.main(given)
+    assert [c["hold_after_failed_attempt_s"] for c in calls] == [0, 90, 0, 30.5]
+
+
+def test_the_hold_is_no_part_of_the_freeze():
+    frozen = "90d92e1d574a56fd3113f84b8fbb3cfcc8d8f312a6d849873a023690fbaae8a9"
+    assert jr.check_freeze() == frozen  # what the first 96 stored answers of Google carry
