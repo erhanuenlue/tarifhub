@@ -3,8 +3,10 @@ it came from, the batch is the product's, and the gate is read back from the log
 
 from __future__ import annotations
 
+import contextlib
 import json
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -19,6 +21,7 @@ import judge_v0 as v0
 import judge_v2 as jv
 
 ANSWERS = v0.development()
+V0_LOG = (jr.RAW / "v0-s1.jsonl").read_text(encoding="utf-8")
 
 
 class Judge:
@@ -142,20 +145,79 @@ def test_a_failed_judge_confirms_nothing_and_is_not_asked_again(bench):
 
 def test_a_refusal_for_credit_or_rate_stops_the_replay(bench):
     refused = {"status": 429}
+    judges = [Judge("luna"), Judge("astra", fails=True)]
 
-    done = bench(
-        ANSWERS[:3], [Judge("luna"), Judge("astra")], passes=(1,), refused=refused, workers=1
-    )
+    done = bench(ANSWERS[:3], judges, passes=(1,), refused=refused, workers=1)
 
     assert done["stopped"] == "HTTP 429"
-    assert all(not e["final"] for e in jr.entries("v0-s1"))
-    assert len(jr.entries("v0-s1")) == 1
+    assert [e["final"] for e in jr.entries("v0-s1")] == [False]
 
 
-def test_the_limit_stops_the_replay(bench):
-    done = bench(ANSWERS[:5], [Judge("luna"), Judge("astra")], passes=(1,), limit=0.03, workers=1)
+def test_a_refusal_of_another_answer_leaves_a_whole_one_final(bench):
+    bench(
+        ANSWERS[:1], [Judge("luna"), Judge("astra")], passes=(1,), refused={"status": 429}
+    )  # the answer itself came back whole
+    again = [Judge("luna"), Judge("astra")]
 
-    assert done["stopped"] == "limit" and len(jr.entries("v0-s1")) == 2
+    bench(ANSWERS[:1], again, passes=(1,))
+
+    assert [e["final"] for e in jr.entries("v0-s1")] == [True] and not again[0].seen
+
+
+def test_the_limit_holds_for_the_dearest_an_answer_can_cost(bench):
+    judges, most = [Judge("luna"), Judge("astra")], v0.dearest()
+    logged = [e["cost_usd"] for e in json.loads(f"[{','.join(V0_LOG.splitlines())}]")]
+    assert most > 5 * max(logged)
+
+    none = bench(ANSWERS[:5], judges, passes=(1,), limit=most - 0.01, workers=1)
+    assert none["stopped"] == "limit" and not jr.entries("v0-s1")
+
+    two = bench(ANSWERS[:5], judges, passes=(1,), limit=most + 0.03, workers=1)  # each costs 0.02
+    assert two["stopped"] == "limit" and len(jr.entries("v0-s1")) == 2
+    assert two["spent"] == pytest.approx(0.04)
+
+
+def test_answers_in_flight_count_at_their_dearest(bench):
+    gate = threading.Barrier(2, timeout=0.5)
+
+    class Waiting(Judge):
+        def judge(self, items, texts):
+            with contextlib.suppress(threading.BrokenBarrierError):
+                gate.wait()  # only a second answer in flight would open it
+            return super().judge(items, texts)
+
+    limit = 1.5 * v0.dearest()
+    bench(ANSWERS[:2], [Judge("luna"), Waiting("astra")], passes=(1,), limit=limit, workers=2)
+
+    assert gate.broken and len(jr.entries("v0-s1")) == 1
+
+
+def test_a_failed_judge_stays_at_the_dearest(bench):
+    judges = [Judge("luna"), Judge("astra", fails=True)]
+
+    done = bench(ANSWERS[:3], judges, passes=(1,), limit=1.5 * v0.dearest(), workers=1)
+
+    assert done["stopped"] == "limit" and len(jr.entries("v0-s1")) == 1
+
+
+def test_the_places_are_the_bundle_s_and_preparing_s1_opens_no_label():
+    rows = json.loads((jr.BUNDLE / "devset/labels.json").read_text(encoding="utf-8"))
+    held = json.loads(v0.PLACES.read_text(encoding="utf-8"))["places"]
+    assert held == {
+        sid: {
+            "run": r["origin"]["run_id"],
+            "index": r["origin"]["index"],
+            "altered": "mutation" in r["origin"],
+        }
+        for sid, r in rows.items()
+    }
+    opened = []
+    sys.addaudithook(lambda event, args: event == "open" and opened.append(str(args[0])))
+
+    v0.development()
+
+    assert any(o.endswith("s1-places.json") for o in opened)  # the control: the hook sees reads
+    assert not [o for o in opened if o.endswith("labels.json")]
 
 
 def test_the_live_verdicts_are_pass_one_of_the_first_sheet():

@@ -13,8 +13,8 @@ its label is ``partly`` or ``false``. Every decision is read three ways:
 * ``on_top``: the whole gate of today with the variant on top (for V0, the gate as it is);
 * ``in_place``: the gate's code checks with the variant in the place of today's two judges.
 
-The sets of the two sheets are sealed: without its label file a set has no table, and the command
-says so instead of summarising what a judge said.
+The sets of the two sheets are sealed: until every row has its label a set has no table, and the
+command says so instead of summarising what a judge said.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ import math
 import re
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from functools import cached_property
@@ -33,11 +33,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gate_replay
 import judge_runs as jr
 import judge_tables
 import judge_v0 as v0
 import judge_v2 as jv
 
+LABELS = jr.BUNDLE / "devset/labels.json"
 ROUTES = ("claude", "local")
 READINGS = ("own", "on_top", "in_place")
 NAMES = ("V0", "V1a", "V1b", "V2a", "V2b")
@@ -100,12 +102,25 @@ def label_file(name: str) -> Path:
     return jr.EVIDENCE / f"labels-{name}.json"
 
 
+def sealed(name: str) -> bool:
+    """Whether a set still waits for Erhan's labels: until every row of its sheet has one."""
+    if name == "s1":
+        return False
+    if not label_file(name).exists():
+        return True
+    labels = json.loads(label_file(name).read_text(encoding="utf-8")).get("labels", {})
+    rows = {
+        f"r{r['nr']:03d}" for r in json.loads(v0.KEYS[name].read_text(encoding="utf-8"))["rows"]
+    }
+    return set(labels) != rows or not set(labels.values()) <= set(VERDICTS.values())
+
+
 def units(name: str) -> list[Unit]:
-    """The labelled statements of a set; a sheet without labels is sealed."""
+    """The labelled statements of a set; a sheet without all its labels is sealed."""
     if name == "s1":
         return _development()
-    if not label_file(name).exists():
-        raise SystemExit(f"{name} is sealed: no labels in {label_file(name).name}")
+    if sealed(name):
+        raise SystemExit(f"{name} is sealed: not every row has a label in {label_file(name).name}")
     labels = json.loads(label_file(name).read_text(encoding="utf-8"))["labels"]
     texts = {
         f"r{r['nr']:03d}": r["text"]
@@ -125,7 +140,7 @@ def units(name: str) -> list[Unit]:
 
 
 def _development() -> list[Unit]:
-    labels = json.loads(v0.LABELS.read_text(encoding="utf-8"))
+    labels = json.loads(LABELS.read_text(encoding="utf-8"))
     where = {sid: (a.id, n) for a in v0.development() for sid, n in a.judged.items()}
     out = []
     for case in jr.load_set("s1").cases:
@@ -353,9 +368,10 @@ def diagnosis(m: Measured, variant: str, number: int, route: str, chosen: Sequen
     return out
 
 
-def technical(m: Measured, variant: str, number: int) -> dict:
+def technical(m: Measured, variant: str, number: int, route: str, chosen: Sequence[Unit]) -> dict:
     """Calls without a usable verdict by error, and every quote by outcome and form."""
-    of = [pair for (v, p, _), pair in m.entries.items() if (v, p) == (variant, number)]
+    asked = ((variant, number, u.id) for u in _in(route, chosen))
+    of = [m.entries[key] for key in asked if key in m.entries]
     return {
         "calls": len(of),
         "no_usable_verdict": dict(Counter(e["error"] for e, _ in of if e["error"])),
@@ -364,31 +380,35 @@ def technical(m: Measured, variant: str, number: int) -> dict:
     }
 
 
+def _in(route: str, chosen: Iterable[Unit]) -> list[Unit]:
+    """The statements with a place in a route."""
+    return [u for u in chosen if any(p.route == route for p in u.places)]
+
+
 def _outcome(quote: Mapping) -> str:
     return quote["outcome"] + (" (escaped)" if quote["form"] == "escaped" else "")
 
 
-def contradictions(m: Measured, variant: str, number: int) -> dict:
+def contradictions(
+    m: Measured, variant: str, number: int, route: str, chosen: Sequence[Unit]
+) -> dict:
     """Form b: overall «belegt» though one of its own checks objects, and what the stricter reading
     (released only without an objection) would release and withhold."""
-    asked = [(u, v) for u in _measured(m) if (v := m.verdict(variant, number, u.id)) is not None]
+    asked = [(u, v) for u in _in(route, chosen) if (v := m.verdict(variant, number, u.id))]
     held = [(u, v) for u, v in asked if v.answer and v.answer["urteil"] == "belegt"]
     found = [(u, jv.deviations(v.answer)) for u, v in held]
-    strict = {}
-    for route in ROUTES:
-        rows = [
+    strict = figures(
+        [
             (u, Decision(v.released and not (v.answer and jv.deviations(v.answer)), "judge_partly"))
             for u, v in asked
-            if any(p.route == route for p in u.places)
         ]
-        read = figures(rows)
-        strict[route] = {k: read[k] for k in ("false_releases", "false_withholdings")}
+    )
     return {
         "belegt": len(held),
         "contradicted": [
             {"id": u.id, "label": u.label, "checks": checks} for u, checks in found if checks
         ],
-        "stricter_reading": strict,
+        "stricter_reading": {k: strict[k] for k in ("false_releases", "false_withholdings")},
     }
 
 
@@ -396,18 +416,13 @@ def _measured(m: Measured) -> list[Unit]:
     return [u for u in m.units if u.part != "corrected"]
 
 
-def objections_to_code(m: Measured, variant: str, number: int) -> dict:
+def objections_to_code(
+    m: Measured, variant: str, number: int, route: str, chosen: Sequence[Unit]
+) -> dict:
     """How often a variant's own verdict withholds a statement the code confirmed from the brief."""
-    out = {}
-    for route in ROUTES:
-        rows = [
-            m.verdict(variant, number, u.id)
-            for u in _measured(m)
-            if any(p.route == route for p in u.places) and m.confirmed_by_code(u, route)
-        ]
-        asked = [v for v in rows if v is not None]
-        out[route] = {"withheld": sum(not v.released for v in asked), "code_confirmed": len(asked)}
-    return out
+    confirmed = (u for u in _in(route, chosen) if m.confirmed_by_code(u, route))
+    asked = [v for u in confirmed if (v := m.verdict(variant, number, u.id)) is not None]
+    return {"withheld": sum(not v.released for v in asked), "code_confirmed": len(asked)}
 
 
 def four_fields(m: Measured, left: str, right: str, number: int, route: str) -> dict:
@@ -451,16 +466,17 @@ def rules(m: Measured, variant: str, reading: str, number: int) -> dict:
 
 
 def sheet_rules(m: Measured, variant: str, reading: str, number: int) -> dict:
-    """M5, rules 4 and 5 on a labelled sheet, per route: what is released of the «teilweise»
-    statements, and what is withheld of the «belegt» ones (read from 20 of them on)."""
+    """M5 on a labelled sheet, per route: rule 4, what is released of the «teilweise» statements
+    (the plan reads it on S2 alone), and rule 5, what is withheld of the «belegt» ones (from 20 of
+    them on)."""
     out = {}
     for route, most in (("claude", 0.10), ("local", 0.05)):
         rows = decided(m, variant, reading, number, route, m.units)
         partly = [d for u, d in rows if u.label == "partly"]
         good = [d for u, d in rows if u.label == "supported"]
         through, lost = sum(d.released for d in partly), sum(not d.released for d in good)
-        out[route] = {
-            "4": {"released": [through, len(partly)], "holds": through * 4 <= len(partly)},
+        fourth = {"released": [through, len(partly)], "holds": through * 4 <= len(partly)}
+        out[route] = ({"4": fourth} if m.name == "s2" else {}) | {
             "5": {
                 "withheld": [lost, len(good)],
                 "holds": lost <= most * len(good) if len(good) >= ONLY_FEW else None,
@@ -553,15 +569,20 @@ def outcomes(runs: Sequence[Mapping]) -> dict:
 
 def costs(name: str) -> dict:
     """M7: per variant the calls, their cost and latency, and the same summed per answer, with the
-    calls of one answer side by side (the slowest decides how long it takes)."""
-    answers = v0.SETS[name]()
+    calls of one answer side by side (the slowest decides how long it takes). The corrected
+    statements of S1 stand outside, as in every other figure."""
+    answers = [a for a in v0.SETS[name]() if not _corrected(name, a.id)]
     places: dict[str, list[str]] = defaultdict(list)
     for answer in answers:
         for sid in answer.judged:
             places[sid if name == "s1" else sid.partition(".")[0]].append(answer.id)
     out = {}
     for variant in jv.variants():
-        finals = [e for e in jr.entries(name) if e["final"] and e["variant"] == variant]
+        finals = [
+            e
+            for e in jr.entries(name)
+            if e["final"] and e["variant"] == variant and not _corrected(name, e["statement"])
+        ]
         per = defaultdict(list)
         for e in finals:
             for answer in places[e["statement"]]:
@@ -576,9 +597,27 @@ def costs(name: str) -> dict:
                 for es in per.values()
             ],
         )
-    whole = [(e["cost_usd"], e["latency_s"]) for e in jr.entries(f"v0-{name}") if e["final"]]
-    out["V0"] = _cost([], whole)
+    whole = [
+        e for e in jr.entries(f"v0-{name}") if e["final"] and not _corrected(name, e["answer"])
+    ]
+    out["V0"] = _cost([], [(e["cost_usd"], e["latency_s"]) for e in whole])
+    out["V0"]["per_call_of"] = {j: _calls_of(j, whole) for j in gate_replay.JUDGES if whole}
     return out
+
+
+def _corrected(name: str, of: str) -> bool:
+    return name == "s1" and of in v0.PAIRS
+
+
+def _calls_of(judge: str, entries: Sequence[Mapping]) -> dict:
+    """What one call of a judge of today's check cost. The log sums a judge over the answer, so the
+    dearest and the slowest call are known only where it asked once per answer."""
+    of = [e["judges"][judge] for e in entries]
+    if all(j["calls"] == 1 for j in of):
+        return _cost([(j["cost_usd"], j["latency_s"]) for j in of], [])["per_call"]
+    n = sum(j["calls"] for j in of)
+    unknown = dict.fromkeys(("usd_max", "seconds_mean", "seconds_max"))
+    return {"n": n, "usd_mean": round(sum(j["cost_usd"] for j in of) / n, 6), "timed": 0} | unknown
 
 
 def _held(entry: Mapping) -> bool:
@@ -627,31 +666,43 @@ def report(name: str) -> dict:
     m, names = Measured(name, units(name)), complete(name)
     made = [v for v in names if v != "V0"]
     pairs = [p for p in PAIRS if set(p) <= set(names)]
+
+    def each(of: Callable, variants: Iterable[str]) -> dict:
+        """A figure per variant, route, group of statements and pass; a group with no statement in
+        the route is left out."""
+        return {
+            v: {
+                r: {
+                    part: [of(m, v, p, r, chosen) for p in m.passes]
+                    for part, chosen in parts(m).items()
+                    if _in(r, chosen)
+                }
+                for r in ROUTES
+            }
+            for v in variants
+        }
+
     out = {
         "set": name,
         "passes": m.passes,
         "statements": {part: len(chosen) for part, chosen in parts(m).items()},
         "not_complete": [v for v in NAMES if v not in names],
         "statement_level": statement_level(m, names),
-        "diagnosis": {
-            v: {r: [diagnosis(m, v, p, r, _measured(m)) for p in m.passes] for r in ROUTES}
-            for v in made
-        },
-        "technical": {v: [technical(m, v, p) for p in m.passes] for v in made},
-        "contradictions": {
-            v: [contradictions(m, v, p) for p in m.passes] for v in made if v in ("V1b", "V2b")
-        },
-        "objections_to_code": {v: [objections_to_code(m, v, p) for p in m.passes] for v in made},
+        "diagnosis": each(diagnosis, made),
+        "technical": each(technical, made),
+        "contradictions": each(contradictions, [v for v in made if v in ("V1b", "V2b")]),
+        "objections_to_code": each(objections_to_code, made),
         "pairs": {
             f"{a}-{b}": {r: [four_fields(m, a, b, p, r) for p in m.passes] for r in ROUTES}
             for a, b in pairs
         },
-        "h5": [
-            {k: v for k, v in form_b_catches_more(m, p).items() if set(k.split("-")) <= set(names)}
-            for p in m.passes
-        ],
         "costs": {v: c for v, c in costs(name).items() if v in names},
     }
+    if name == "s1":  # the plan reads H5 on S1 alone
+        out["h5"] = [
+            {k: v for k, v in form_b_catches_more(m, p).items() if set(k.split("-")) <= set(names)}
+            for p in m.passes
+        ]
     checked = rules if name == "s1" else sheet_rules
     out["rules"] = {
         v: {
@@ -682,7 +733,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     labels.add_argument("set", choices=("s2", "s3"))
     labels.add_argument("--sheet", type=Path)
     for verdict in VERDICTS:
-        labels.add_argument(f"--{verdict}", nargs="*", default=[])
+        labels.add_argument(f"--{verdict}", nargs="*", action="extend", default=[])
     args = parser.parse_args(argv)
     if args.command == "tables":
         made = report(args.set)
@@ -700,6 +751,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         print(f"wrote {target.relative_to(jr.ROOT)} and its tables as Markdown")
         return 0
+    if args.sheet and any(getattr(args, v) for v in VERDICTS):
+        parser.error("Give a filled-in sheet or row numbers, not both")
     if args.sheet:
         given, source = read_sheet(args.sheet.read_text(encoding="utf-8")), args.sheet.name
     else:

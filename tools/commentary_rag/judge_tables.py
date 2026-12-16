@@ -122,10 +122,20 @@ def markdown(report: Mapping) -> str:
     )
     add(
         "Diagnosis: Erhan's label against the judge's verdict",
-        ("Route", "Variant", "Label", "belegt", "teilweise", "unbelegt", "no verdict"),
+        (
+            "Route",
+            "Statements",
+            "Variant",
+            "Label",
+            "belegt",
+            "teilweise",
+            "unbelegt",
+            "no verdict",
+        ),
         [
             (
                 ROUTE[r],
+                PART[part],
                 v,
                 label,
                 *(
@@ -133,64 +143,73 @@ def markdown(report: Mapping) -> str:
                     for c in ("belegt", "teilweise", "unbelegt", "none")
                 ),
             )
-            for v, routes in report["diagnosis"].items()
-            for r, runs in routes.items()
+            for v, r, part, runs in _cells(report["diagnosis"])
             for label in runs[0]
         ],
     )
     add(
         "Technical errors and quotes",
-        ("Variant", "Calls", "No usable verdict", "Quotes", "Withheld for a quote"),
+        (
+            "Route",
+            "Statements",
+            "Variant",
+            "Calls",
+            "No usable verdict",
+            "Quotes",
+            "Withheld for a quote",
+        ),
         [
             (
+                ROUTE[r],
+                PART[part],
                 v,
                 passes([c["calls"] for c in runs]),
                 _merged([c["no_usable_verdict"] for c in runs]),
                 _merged([c["quotes"] for c in runs]),
                 passes([c["withheld_for_a_quote"] for c in runs]),
             )
-            for v, runs in report["technical"].items()
+            for v, r, part, runs in _cells(report["technical"])
         ],
     )
     add(
         "Form b: overall «belegt» against its own checks",
         (
+            "Route",
+            "Statements",
             "Variant",
             "Overall «belegt»",
             "Of these contradicted",
             "Contradicted and insufficiently supported",
-            "Stricter reading, Claude: false releases, false withholdings",
-            "Stricter reading, Local: false releases, false withholdings",
+            "Stricter reading: false releases",
+            "Stricter reading: false withholdings",
         ),
         [
             (
+                ROUTE[r],
+                PART[part],
                 v,
                 passes([c["belegt"] for c in runs]),
                 passes([len(c["contradicted"]) for c in runs]),
                 passes([sum(x["label"] != "supported" for x in c["contradicted"]) for c in runs]),
                 *(
-                    ", ".join(
-                        counts([c["stricter_reading"][r][k] for c in runs])
-                        for k in ("false_releases", "false_withholdings")
-                    )
-                    for r in ROUTE
+                    counts([c["stricter_reading"][k] for c in runs])
+                    for k in ("false_releases", "false_withholdings")
                 ),
             )
-            for v, runs in report["contradictions"].items()
+            for v, r, part, runs in _cells(report["contradictions"])
         ],
     )
     add(
         "Objections to statements the code confirmed from the brief",
-        ("Variant", "Claude", "Local"),
+        ("Route", "Statements", "Variant", "Withheld"),
         [
             (
+                ROUTE[r],
+                PART[part],
                 v,
-                *(
-                    f"{passes([c[r]['withheld'] for c in runs])} of {runs[0][r]['code_confirmed']}"
-                    for r in ROUTE
-                ),
+                f"{passes([c['withheld'] for c in runs])} of {runs[0]['code_confirmed']}",
             )
-            for v, runs in report["objections_to_code"].items()
+            for v, r, part, runs in _cells(report["objections_to_code"])
         ],
     )
     fields = ("both", "only_left", "only_right", "neither")
@@ -213,28 +232,39 @@ def markdown(report: Mapping) -> str:
         ],
     )
     out.append(_rules(report))
-    add(
-        "H5: «teilweise» statements only one form withholds",
-        ("Forms", "Claude: only a, only b", "Local: only a, only b", "Holds in the pass"),
-        [
-            (
-                pair.replace("-", ", "),
-                *(
-                    ", ".join(passes([p[pair][r][k] for p in report["h5"]]) for k in _ONLY)
-                    for r in ROUTE
-                ),
-                passes([_said(p[pair]["holds"]) for p in report["h5"]]),
-            )
-            for pair in report["h5"][0]
-        ],
-    )
+    if "h5" in report:
+        add(
+            "H5: «teilweise» statements only one form withholds",
+            ("Forms", "Claude: only a, only b", "Local: only a, only b", "Holds in the pass"),
+            [
+                (
+                    pair.replace("-", ", "),
+                    *(
+                        ", ".join(passes([p[pair][r][k] for p in report["h5"]]) for k in _ONLY)
+                        for r in ROUTE
+                    ),
+                    passes([_said(p[pair]["holds"]) for p in report["h5"]]),
+                )
+                for pair in report["h5"][0]
+            ],
+        )
     add(
         "Cost and latency",
         ("Variant", "Unit", "Number", "USD mean", "USD max", "Seconds mean", "Seconds max"),
         [
-            (v, unit, c["n"], c["usd_mean"], c["usd_max"], c["seconds_mean"], c["seconds_max"])
+            (
+                v,
+                unit,
+                c["n"],
+                c["usd_mean"],
+                *(_stored(c[k]) for k in ("usd_max", "seconds_mean", "seconds_max")),
+            )
             for v, of in report["costs"].items()
-            for unit, c in (("call", of["per_call"]), ("answer", of["per_answer"]))
+            for unit, c in (
+                ("call", of["per_call"]),
+                *((f"call, {judge}", c) for judge, c in of.get("per_call_of", {}).items()),
+                ("answer", of["per_answer"]),
+            )
             if c
         ],
     )
@@ -254,6 +284,17 @@ def placed(page: str, name: str, text: str) -> str:
 
 
 _ONLY = ("only_a", "only_b")
+
+
+def _cells(of: Mapping) -> list[tuple]:
+    """Variant, route, group of statements and the passes, in the order of the statement tables."""
+    return [
+        (v, r, part, of[v][r][part]) for r in ROUTE for part in PART for v in of if part in of[v][r]
+    ]
+
+
+def _stored(value: float | None) -> object:
+    return "not stored" if value is None else value
 
 
 def _said(holds: bool | None) -> str:
@@ -300,15 +341,21 @@ def _rules(report: Mapping) -> str:
                 continue
             for route in runs[0]:
                 of = [r[route] for r in runs]
+                fourth = ("4", "released") if "4" in of[0] else ()
+                read = [k for k in (fourth, ("5", "withheld")) if k]
                 rows.append(
                     (
                         variant,
                         READING[reading],
                         ROUTE[route],
-                        _of([r["4"]["released"] for r in of]),
-                        _every([r["4"]["holds"] for r in of]),
-                        _of([r["5"]["withheld"] for r in of]),
-                        _every([r["5"]["holds"] for r in of]),
+                        *(
+                            cell
+                            for rule, counted in read
+                            for cell in (
+                                _of([r[rule][counted] for r in of]),
+                                _every([r[rule]["holds"] for r in of]),
+                            )
+                        ),
                     )
                 )
     if report["set"] == "s1":
@@ -318,11 +365,9 @@ def _rules(report: Mapping) -> str:
             "2 met", "3: withheld", "3 met",
         )  # fmt: skip
     else:
-        title = "Rules 4 and 5"
-        head = (
-            "Variant", "Reading", "Route", "4: «teilweise» released", "4 met",
-            "5: «belegt» withheld", "5 met",
-        )  # fmt: skip
+        fourth = ("4: «teilweise» released", "4 met") if report["set"] == "s2" else ()
+        title = "Rules 4 and 5" if fourth else "Rule 5"
+        head = ("Variant", "Reading", "Route", *fourth, "5: «belegt» withheld", "5 met")
     return f"### {title}\n\n{table(head, rows)}\n"
 
 

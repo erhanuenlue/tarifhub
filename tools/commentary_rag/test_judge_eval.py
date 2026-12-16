@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -72,7 +73,7 @@ def example() -> je.Measured:
             self.answer = {"claims": [claim] * n, "missing_evidence": []}
 
     m = object.__new__(je.Measured)
-    m.name, m.passes = "made-up", [1, 2]
+    m.name, m.passes = "s2", [1, 2]  # read as a sheet; nothing of S2 is in it
     m.answers = {"C": Given("C", 4), "L": Given("L", 3)}
     m.units = [
         je.Unit(
@@ -154,9 +155,10 @@ def test_precision_defects_stability_and_diagnosis_by_hand(example):
         "partly": dict.fromkeys(je.CLASSES, 0),
         "false": {"belegt": 0, "teilweise": 0, "unbelegt": 1, "none": 0},
     }
-    read = je.technical(example, "V1a", 2)
-    assert (read["calls"], read["no_usable_verdict"]) == (7, {"timeout": 1})
-    assert read["quotes"] == {"verbatim": 6}
+    read = je.technical(example, "V1a", 2, "local", example.units)
+    assert (read["calls"], read["no_usable_verdict"]) == (3, {"timeout": 1})
+    assert read["quotes"] == {"verbatim": 2}
+    assert je.technical(example, "V1a", 2, "claude", example.units[:2])["calls"] == 2
 
 
 def test_pairs_contradictions_and_code_confirmed_by_hand(example):
@@ -164,14 +166,13 @@ def test_pairs_contradictions_and_code_confirmed_by_hand(example):
         "caught": {"both": 1, "only_left": 0, "only_right": 1, "neither": 0},  # c2; c1
         "lost": {"both": 0, "only_left": 1, "only_right": 1, "neither": 0},  # c3; c0
     }
-    found = je.contradictions(example, "V1b", 1)
-    assert found["belegt"] == 4
+    found = je.contradictions(example, "V1b", 1, "local", example.units)
+    assert found["belegt"] == 3
     assert found["contradicted"] == [{"id": "l0", "label": "false", "checks": [CHECKS[0]]}]
-    assert found["stricter_reading"]["local"]["false_releases"] == {"k": 0, "n": 1}
-    assert je.objections_to_code(example, "V1a", 1)["claude"] == {
-        "withheld": 1,
-        "code_confirmed": 1,
-    }
+    assert found["stricter_reading"]["false_releases"] == {"k": 0, "n": 1}
+    assert je.contradictions(example, "V1b", 1, "claude", example.units)["belegt"] == 1  # c3
+    objected = je.objections_to_code(example, "V1a", 1, "claude", example.units)
+    assert objected == {"withheld": 1, "code_confirmed": 1}
     first, second = (je.form_b_catches_more(example, p)["V1a-V1b"] for p in (1, 2))
     assert first["claude"] == {"only_a": 0, "only_b": 1} and first["holds"]
     assert not second["holds"]  # both forms catch the same two
@@ -182,6 +183,8 @@ def test_the_sheet_rules_by_hand(example):
     assert read["claude"]["4"] == {"released": [1, 2], "holds": False}
     assert je.sheet_rules(example, "V1a", "own", 2)["claude"]["4"]["holds"]
     assert read["claude"]["5"] == {"withheld": [1, 2], "holds": None}  # fewer than 20
+    example.name = "s3"
+    assert set(je.sheet_rules(example, "V1a", "own", 1)["claude"]) == {"5"}  # rule 4 is S2's
 
 
 def test_the_answer_level_by_hand(example):
@@ -264,12 +267,21 @@ def test_a_simulated_run_fills_every_table_without_another_call(tmp_path, monkey
     cell = made["statement_level"]["claude"]["all"]["V1a"]["own"]["passes"][0]
     assert cell["false_releases"]["k"] == cell["false_releases"]["n"] == 38
     assert made["rules"]["V1a"]["own"][0]["1"]["holds"] is False
-    for variant in made["costs"].values():
-        assert variant["per_answer"]["n"] == 75 * 3
+    for variant in made["costs"].values():  # 33 origin answers and 36 altered statements
+        assert variant["per_answer"]["n"] == 69 * 3
+    assert made["costs"]["V0"]["per_call_of"]["astra"]["n"] == 69 * 3
+    parts = made["technical"]["V1a"]
+    assert {r: {p: c[0]["calls"] for p, c in of.items()} for r, of in parts.items()} == {
+        "claude": {"written": 31, "altered": 36, "all": 67},
+        "local": {"written": 34, "all": 34},
+    }
+    said = made["diagnosis"]["V1a"]["claude"]
+    assert [said[p][0]["partly"]["belegt"] for p in ("written", "altered", "all")] == [10, 28, 38]
     text = judge_tables.markdown(json.loads(json.dumps(made)))
     assert "| Claude | all | V1a | 38 of 38 (91 to 100 %) | 0 of 29 (0 to 12 %) |" in text
     assert "| Local | altered |" not in text  # no altered statement stands in the local route
-    assert "Rules 1 to 3" in text and "| V2b | call | 321 |" in text
+    assert "Rules 1 to 3" in text and "| V2b | call | 303 |" in text
+    assert "### H5" in text and "| V0 | call, luna | " in text
 
 
 def test_a_variant_that_is_not_complete_is_named_and_left_out(tmp_path, monkeypatch):
@@ -311,21 +323,42 @@ def test_the_seconds_of_a_paused_call_are_no_latency(tmp_path, monkeypatch):
     }  # fmt: skip
 
 
-def test_the_tables_of_a_sheet_need_nothing_but_its_labels(tmp_path, monkeypatch):
-    """The command Erhan's verdicts are read with, on MADE-UP labels and simulated answers."""
+def test_one_call_of_today_s_judges_is_named_where_the_log_knows_it():
+    luna = {"calls": 4, "cost_usd": 0.02, "latency_s": 2.0}
+    astra = {"calls": 1, "cost_usd": 0.5, "latency_s": 6.0}
+    log = [{"judges": {"luna": luna, "astra": astra}}] * 2
+
+    assert je._calls_of("luna", log) == {
+        "n": 8, "usd_mean": 0.005, "usd_max": None, "timed": 0, "seconds_mean": None,
+        "seconds_max": None,
+    }  # fmt: skip
+    assert je._calls_of("astra", log)["usd_max"] == 0.5 and je._calls_of("astra", log)["n"] == 2
+
+
+@pytest.mark.parametrize(
+    ("name", "rows", "rule"), [("s2", 45, "Rules 4 and 5"), ("s3", 60, "Rule 5")]
+)
+def test_the_tables_of_a_sheet_need_nothing_but_its_labels(name, rows, rule, tmp_path, monkeypatch):
+    """The command Erhan's verdicts are read with, on MADE-UP labels and simulated answers: today's
+    check is simulated in every pass, so no recorded verdict on a sealed statement is read."""
+    answers = [replace(a, verdicts=None) for a in v0.SETS[name]()]
+    monkeypatch.setitem(v0.SETS, name, lambda: answers)
     monkeypatch.setattr(jr, "RAW", tmp_path)
     monkeypatch.setattr(jr, "code_commit", lambda: "c0ffee")
     monkeypatch.setattr(jr, "check_freeze", lambda: "f" * 64)
     monkeypatch.setattr(je, "label_file", lambda n: tmp_path / f"labels-{n}.json")
-    jr.run("s2", names=list(jv.variants()), passes=jr.PASSES, limits={k: 1e6 for k in LIMITS},
+    jr.run(name, names=list(jv.variants()), passes=jr.PASSES, limits={k: 1e6 for k in LIMITS},
            env={"OPENAI_API_KEY": "k1", "GEMINI_API_KEY": "k2"}, client=Provider().client,
            simulated=True)  # fmt: skip
-    v0.run("s2", judges=[Judge("luna"), Judge("astra")], passes=(2, 3), limit=1e6, simulated=True)
-    je.import_labels("s2", {"belegt": range(1, 31), "teilweise": range(31, 46)}, "made up")
+    v0.run(
+        name, judges=[Judge("luna"), Judge("astra")], passes=jr.PASSES, limit=1e6, simulated=True
+    )
+    je.import_labels(name, {"belegt": range(1, 31), "teilweise": range(31, rows + 1)}, "made up")
 
-    text = judge_tables.markdown(je.report("s2"))
+    text = judge_tables.markdown(je.report(name))
 
-    assert "Rules 4 and 5" in text and "| V2b | on top | Local |" in text
+    assert f"### {rule}\n" in text and "| V2b | on top | Local |" in text
+    assert ("«teilweise» released" in text) is (name == "s2") and "### H5" not in text
 
 
 def test_the_evidence_page_holds_what_the_stored_answers_say():
@@ -413,6 +446,25 @@ def test_every_row_has_one_verdict_or_nothing_is_written(given, tmp_path, monkey
         je.import_labels("s2", given, "made up")
 
     assert not je.label_file("s2").exists()
+
+
+@pytest.mark.parametrize(
+    "given",
+    [
+        ["--belegt", "1", "--belegt", "2-45", "--unbelegt", "1"],
+        ["--belegt", "1-45", "--sheet", "filled.md"],
+    ],
+    ids=["an option twice", "a sheet and numbers"],
+)
+def test_no_typed_verdict_is_lost(given, tmp_path, monkeypatch):
+    monkeypatch.setattr(je, "label_file", lambda n: tmp_path / f"made-up-labels-{n}.json")
+
+    with pytest.raises(SystemExit):
+        je.main(["labels", "s2", *given])
+    assert not je.label_file("s2").exists()
+
+    je.main(["labels", "s2", "--belegt", "1", "--belegt", "2-45"])
+    assert len(json.loads(je.label_file("s2").read_text(encoding="utf-8"))["labels"]) == 45
 
 
 def test_every_row_of_the_first_sheet_has_its_places():

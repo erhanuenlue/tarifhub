@@ -70,19 +70,15 @@ def _seconds(entries: Sequence[Mapping]) -> list[float]:
 # --- tokens and answers cut off -----------------------------------------------------------------------
 
 
-def sealed(name: str) -> bool:
-    """Whether a set still waits for Erhan's labels."""
-    return name != "s1" and not je.label_file(name).exists()
-
-
 def effort(name: str) -> dict:
     """Per variant the tokens, seconds and cut-off answers of an open set; V2a against V2b on the
-    same statement and pass; every pass of the statements that were cut off."""
-    if sealed(name):
+    same statement and pass; every pass of the statements that were cut off. The corrected
+    statements of S1 stand outside, as the plan says."""
+    if je.sealed(name):
         raise SystemExit(f"{name} is sealed until its labels exist")
     of: dict[str, list[dict]] = defaultdict(list)
     for e in calls(name):
-        if e["tokens"].get("output") is not None:
+        if e["tokens"].get("output") is not None and not je._corrected(name, e["statement"]):
             of[e["variant"]].append(e)
     cut = {e["statement"] for es in of.values() for e in es if e["error"] == "truncated"}
     return {
@@ -151,10 +147,12 @@ def _traces(name: str, statements: set[str]) -> dict:
 
 
 def stages() -> dict:
-    """The recorded runs, the Google arm's latency by how many calls ran side by side, and the
-    technical error of every lost call."""
+    """The recorded runs that asked Google, the Google arm's latency by how many calls ran side by
+    side, and the technical error of every lost call. They describe the runs, so every call counts,
+    those on the corrected statements of S1 too."""
     file = jr.RAW / "runs.json"
-    runs = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    recorded = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    runs = {run: r for run, r in recorded.items() if r.get("asked", {}).get("google")}
     before = jv.load()["providers"]["google"]["workers"]  # the runs before the record
     by: dict = defaultdict(lambda: defaultdict(list))
     lost: dict[str, list[str]] = {run: [] for run in runs}
@@ -199,7 +197,7 @@ def _n(value: float | None) -> str:
 
 def effort_text() -> str:
     """The tables of every open set; a sealed one is named and has none."""
-    opened = [effort(name) for name in SETS if not sealed(name)]
+    opened = [effort(name) for name in SETS if not je.sealed(name)]
     every = [(made["set"].upper(), v, of) for made in opened for v, of in made["variants"].items()]
     parts = [
         judge_tables.table(
@@ -243,7 +241,7 @@ def effort_text() -> str:
     closed = [
         f"{name.upper()} is sealed: no figure of this section until Erhan's verdicts on it exist."
         for name in SETS
-        if sealed(name)
+        if je.sealed(name)
     ]
     return "\n\n".join([*parts, *closed]) + "\n"
 

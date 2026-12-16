@@ -214,6 +214,16 @@ def test_an_entry_names_everything_the_log_must_keep_and_no_label_or_passage(ben
         assert "k1" not in json.dumps(entry["detail"]) and '"k2"' not in written
 
 
+def test_the_state_of_a_set_names_calls_errors_cost_and_latency_alone(bench, monkeypatch):
+    few(monkeypatch, 1)
+    bench(Provider(), passes=(1,))
+
+    assert set(jr.state("s1")["V2a"]) == {
+        "final", "attempts", "technical_errors", "retried", "models", "cost_usd", "cost_per_call",
+        "seconds_mean", "seconds_max",
+    }  # fmt: skip
+
+
 def test_building_every_request_opens_no_file_with_a_label(monkeypatch):
     opened = []
     sys.addaudithook(lambda event, args: event == "open" and opened.append(str(args[0])))
@@ -296,6 +306,10 @@ def test_google_cli_is_opt_in_and_validated(monkeypatch, tmp_path):
         [*google, "--google-workers", "20", "--google-start-gap-s", "nan"],
         [*google, "--stop-after-lost", "1"],
         [*google, "--google-workers", "20", "--stop-after-lost", "0"],
+        [*base, "--variants", "V1a", "--passes", "1", "1"],
+        [*base, "--variants", "V1a", "V1a"],
+        [*base, "--variants", "V1a", "--passes", "4"],
+        [*base, "--variants", "V3"],
     ]:
         with pytest.raises(SystemExit):
             jr.main(invalid)

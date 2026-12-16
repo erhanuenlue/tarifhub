@@ -45,7 +45,7 @@ import judge_runs as jr
 import judge_v2 as jv
 import passage_replay
 
-LABELS = jr.BUNDLE / "devset/labels.json"
+PLACES = jr.EVIDENCE / "s1-places.json"  # where each statement of S1 stands, without its label
 PAIRS = {  # each corrected statement and the original whose place it takes
     "cp1c": "d078",
     "cp2c": "d001",
@@ -118,25 +118,24 @@ def _origins() -> dict[str, tuple]:
 def development() -> list[Answer]:
     """The answers of S1: each origin answer once for the statements written in it, and one answer
     more for every altered or corrected statement."""
-    labels = json.loads(LABELS.read_text(encoding="utf-8"))
-    places = {sid: row["origin"] for sid, row in labels.items()}
-    places |= {sid: {**places[of], "mutation": sid} for sid, of in PAIRS.items()}
+    places = json.loads(PLACES.read_text(encoding="utf-8"))["places"]
+    places |= {sid: {**places[of], "altered": True} for sid, of in PAIRS.items()}
     whole: dict[str, dict[str, int]] = {}
     for sid, place in places.items():
-        if "mutation" not in place:
-            whole.setdefault(place["run_id"], {})[sid] = place["index"]
+        if not place["altered"]:
+            whole.setdefault(place["run"], {})[sid] = place["index"]
     out = [_old(run_id, *_origins()[run_id], judged=judged) for run_id, judged in whole.items()]
     for case in jr.load_set("s1").cases:
         place = places[case.call.id]
-        if "mutation" in place:
-            answer, *given = _origins()[place["run_id"]]
+        if place["altered"]:
+            answer, *given = _origins()[place["run"]]
             answer = copy.deepcopy(answer)
             answer["claims"][place["index"]] = {
                 "text": case.call.text,
                 "citations": [pid.partition("#")[0] for pid in case.call.citations],
             }
             judged = {case.call.id: place["index"]}
-            out.append(_old(place["run_id"], answer, *given, judged=judged, id=case.call.id))
+            out.append(_old(place["run"], answer, *given, judged=judged, id=case.call.id))
     return out
 
 
@@ -304,6 +303,15 @@ def passes(name: str) -> list[dict]:
     return first + [e for e in jr.entries(f"v0-{name}") if e["final"]]
 
 
+def dearest() -> float:
+    """The most today's check can cost for one answer: the whole output limit where output is
+    charged, and more input than any answer sends, in as many requests as a judge sends at most."""
+    of = {j["name"]: j for j in cv.load()["judges"]}
+    luna, astra = of["luna"], of["astra"]
+    once = 40_000 * float(astra["input"]) + astra["max_output_tokens"] * float(astra["output"])
+    return (once + 40 * 20_000 * float(luna["input"])) / 1_000_000
+
+
 def run(  # noqa: PLR0913 - what to ask, whom, and within which limit, by keyword
     name: str,
     *,
@@ -314,9 +322,10 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limit, by keywor
     workers: int = WORKERS,
     simulated: bool = False,
 ) -> dict:
-    """Judge every answer of a set that is open and log it. ``refused`` is filled by the HTTP
-    client when a provider answers 402 or 429: the replay then stops, and what was in flight stays
-    open."""
+    """Judge every answer of a set that is open and log it. An answer starts only while the dearest
+    it can cost still fits the limit, beside the dearest of every answer in flight. ``refused`` is
+    filled by the HTTP client when a provider answers 402 or 429: the replay then stops, and an
+    answer in flight stays open only if one of its own judges failed."""
     commit, freeze = jr.code_commit(), jr.check_freeze()
     run_id = f"v0-{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
     refused = {} if refused is None else refused
@@ -330,12 +339,14 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limit, by keywor
     def one(job: tuple[Answer, int]) -> None:
         answer, number = job
         with lock:
-            if state["spent"] >= limit:
+            if state["spent"] + dearest() > limit:
                 state["stopped"] = state["stopped"] or "limit"
             if state["stopped"]:
                 return
+            state["spent"] += dearest()
         started = time.monotonic()
         verdicts, ran = judge(answer, judges)
+        failed = any(r.failed or not r.calls for r in ran)
         entry = {
             "run_id": run_id,
             "at": datetime.now(UTC).isoformat(timespec="milliseconds"),
@@ -360,7 +371,7 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limit, by keywor
                 for r in ran
             },
             "verdicts": verdicts,
-            "final": not refused,
+            "final": not (refused and failed),
             "cost_usd": round(sum(r.cost_usd for r in ran), 6),
             "latency_s": round(time.monotonic() - started, 3),
             "commit": commit,
@@ -371,7 +382,8 @@ def run(  # noqa: PLR0913 - what to ask, whom, and within which limit, by keywor
             jr.RAW.mkdir(parents=True, exist_ok=True)
             with log.open("a", encoding="utf-8") as file:
                 file.write(json.dumps(entry, ensure_ascii=False) + "\n")
-            state["spent"] += entry["cost_usd"]
+            # a failed judge may have been charged without saying how much: it stays at the dearest
+            state["spent"] += entry["cost_usd"] - (0 if failed else dearest())
             state["asked"] += 1
             if refused:
                 state["stopped"] = f"HTTP {refused['status']}"

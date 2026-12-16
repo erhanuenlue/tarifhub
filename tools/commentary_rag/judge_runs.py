@@ -480,9 +480,6 @@ def state(name: str) -> dict:
             "cost_per_call": _mean([e["cost_usd"] for e in finals]),
             "seconds_mean": _mean(seconds),
             "seconds_max": max(seconds, default=None),
-            "output_tokens_max": max(
-                (e["tokens"].get("output") or 0 for e in finals), default=None
-            ),
         }
     return out
 
@@ -582,6 +579,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         gap = getattr(args, "google_start_gap_s", None)
         lost = getattr(args, "stop_after_lost", None)
         hold = getattr(args, "hold_after_failed_attempt_s", None)
+        if len(args.variants) != len(set(args.variants)) or len(args.passes) != len(
+            set(args.passes)
+        ):
+            parser.error("Duplicate variants or passes would submit duplicate jobs")
+        if not set(args.variants) <= set(jv.variants()) or not set(args.passes) <= set(PASSES):
+            parser.error("Unknown variant or pass number")
         if workers is None:
             if gap is not None or lost is not None or hold is not None:
                 parser.error(
@@ -592,12 +595,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             if not 1 <= workers <= 32 or not set(args.variants) <= {"V2a", "V2b"}:
                 parser.error("Use 1 to 32 workers and only --variants V2a and/or V2b")
-            if len(args.variants) != len(set(args.variants)) or len(args.passes) != len(
-                set(args.passes)
-            ):
-                parser.error("Duplicate variants or passes would submit duplicate jobs")
-            if not set(args.passes) <= set(PASSES):
-                parser.error("Unknown pass number")
             gap = 2.0 if gap is None else gap
             if not math.isfinite(gap) or gap <= 0:
                 parser.error("The Google start gap must be finite and positive")

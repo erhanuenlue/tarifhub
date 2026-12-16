@@ -224,20 +224,29 @@ def test_every_cause_has_exactly_one_group_or_its_own_name():
 
     assert len(grouped) == len(set(grouped))
     assert set(grouped) == set(answer_gate.REASONS) | set(jv.CAUSES)
-    assert set(jv.GROUPS) == {
-        "citation_mismatch",
-        "numeric_mismatch",
-        "semantic_unsupported",
-        "semantic_partial",
-        "technical_error",
-        "contradicts_brief",
-        "code_judge_disagree",
-        "judges_disagree",
-        "missing_evidence",
+    assert {cause: jv.group(cause) for cause in grouped} == {
+        "uncited": "citation_mismatch",
+        "citation_unrelated": "citation_mismatch",
+        "place_not_cited": "citation_mismatch",
+        "judge_quote_invalid": "citation_mismatch",
+        "number_not_in_citation": "numeric_mismatch",
+        "uncheckable": "numeric_mismatch",
+        "not_in_named_passage": "numeric_mismatch",
+        "says_nothing": "semantic_unsupported",
+        "source_contradicts": "semantic_unsupported",
+        "judge_unsupported": "semantic_unsupported",
+        "judge_partly": "semantic_partial",
+        "call_failed": "technical_error",
+        "no_judge_answered": "technical_error",
+        "no_key": "technical_error",
+        "switched_off": "technical_error",
+        "not_configured": "technical_error",
+        "judge_no_verdict": "technical_error",
+        "contradicts_brief": "contradicts_brief",
+        "code_judge_disagree": "code_judge_disagree",
+        "judges_disagree": "judges_disagree",
+        "missing_evidence": "missing_evidence",
     }
-    assert jv.group("place_not_cited") == "citation_mismatch"
-    assert jv.group("not_in_named_passage") == "numeric_mismatch"
-    assert jv.group("judge_partly") == "semantic_partial"
     with pytest.raises(KeyError):
         jv.group("a new cause")
 

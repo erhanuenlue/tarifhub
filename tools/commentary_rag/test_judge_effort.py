@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import judge_effort as jf
 import judge_eval as je
 import judge_runs as jr
+import judge_v0 as v0
 
 
 def call(variant: str, statement: str, number: int, reasoning: int, seconds: float, **more) -> dict:
@@ -114,8 +115,25 @@ def test_a_sealed_set_has_no_figure_and_is_named(log, name):
     text = jf.effort_text()
     assert f"{name.upper()} is sealed" in text and f"| {name.upper()} |" not in text
 
-    je.label_file(name).write_text("{}", encoding="utf-8")
+    rows = [r["nr"] for r in json.loads(v0.KEYS[name].read_text(encoding="utf-8"))["rows"]]
+    for part in ([], rows[:-1]):  # made-up labels of no row, and of every row but one
+        held = {"labels": {f"r{n:03d}": "supported" for n in part}}
+        je.label_file(name).write_text(json.dumps(held), encoding="utf-8")
+        assert f"{name.upper()} is sealed" in jf.effort_text()
+        with pytest.raises(SystemExit, match="sealed"):
+            je.units(name)
+
+    je.import_labels(name, {"belegt": rows}, "made up")
     assert f"| {name.upper()} | V2b |" in jf.effort_text()
+
+
+def test_the_corrected_statements_of_s1_stand_outside(log):
+    log("s1", [*MADE_UP, call("V2a", "cp1c", 1, 9, 1.0), call("V2b", "cp1c", 1, 9, 1.0)])
+
+    made = jf.effort("s1")
+
+    assert made["variants"]["V2a"]["output"]["n"] == 4 and made["pairs"][0]["n"] == 4
+    assert jf.stages()["latency"]["5"]["V2a"]["seconds"]["n"] == 5  # a run's latency has them
 
 
 RUNS = {
@@ -144,6 +162,14 @@ def test_the_stages_of_concurrency_by_hand(log):
     text = jf.stages_text()
     assert "| r1 | S1 | 1 | 10 | 2 | 90 |" in text and "| calls_lost |" in text
     assert "| r1 | busy |" in text
+
+
+def test_a_run_that_asked_google_nothing_is_no_row(log):
+    nothing = {"workers": {}, "asked": {}}
+    openai = {"workers": {"openai": 4}, "asked": {"openai": 9}}
+    log("s1", MADE_UP, RUNS | {"r2": nothing, "r3": openai, "r4": {"workers": {"google": 10}}})
+
+    assert list(jf.stages()["runs"]) == ["r1"] and "| r2 |" not in jf.stages_text()
 
 
 def test_a_paused_call_has_tokens_but_no_seconds(log, tmp_path):
