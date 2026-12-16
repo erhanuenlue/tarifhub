@@ -138,7 +138,7 @@ judges confirm cites at least one passage, and only passages the model was given
 the amendment, with the document's hash, its edition and its page; it needs no passage. A passage it cites beside that row is
 shown only when the passage's own text prints every number, date and position number of the statement; otherwise the run
 record keeps it under `dropped_citations` with the reason, and the statement stays. Anything without a place is withheld with
-"Die Aussage hat keinen prüfbaren Quellenort". The sheet a person judges released statements on names the same places
+"Die Aussage hat keinen prüfbaren Quellenort"; a statement that cites nothing at all keeps its own reason. The sheet a person judges released statements on names the same places
 (`facts_runs.py places`), and `place_replay.py` counts them over every recorded run.
 
 One number needs no print (#189): the commentary section in the one form "Abschnitt 2.4", in a sentence that names no

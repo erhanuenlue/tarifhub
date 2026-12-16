@@ -193,6 +193,28 @@ def test_what_every_judge_supports_is_withheld_without_a_checkable_place(cited, 
     assert row["reason"] == "Die Aussage hat keinen prüfbaren Quellenort"
 
 
+def test_no_place_at_all_is_the_reason_without_a_judge_too(monkeypatch):
+    monkeypatch.setitem(RECORDS, NOT_SUPPLIED, {**SAVINGS, "passage_id": NOT_SUPPLIED})
+
+    gated = gate([claim(PLAIN, NOT_SUPPLIED), claim(PLAIN, S24_3)], by=[], off="no judge key set")
+
+    assert refused(gated) == {
+        "Aussage 1": ("withheld", "no_checked_place"),
+        "Aussage 2": ("unchecked", "no_key"),
+    }
+
+
+def test_a_supplied_passage_without_a_record_is_no_place(monkeypatch):
+    """It is withheld, and the statement beside it is read as before."""
+    assert S24_3 in SUPPLIED
+    monkeypatch.delitem(RECORDS, S24_3)
+
+    gated = gate([claim(PLAIN, S24_3), claim(CORE, S25_5)])
+
+    assert released(gated) == {"Aussage 2": "brief"}
+    assert refused(gated) == {"Aussage 1": ("withheld", "no_checked_place")}
+
+
 def test_a_code_confirmed_statement_stays_released_without_the_passage_that_was_not_supplied():
     gated = gate([claim(CORE, NO_RECORD, S25_5)])
 

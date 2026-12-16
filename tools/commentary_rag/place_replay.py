@@ -70,12 +70,14 @@ def recorded() -> Iterator[Recorded]:
         ("after", passage_replay.live_runs()),
     ):
         for run_id, run in runs.items():
+            off = run.get("off")
             again = partial(
                 gate_replay.replay,
                 run["answer"],
                 ("4700.00",),
                 run["supplied"],
-                gate_replay.recorded(run["verdicts"]),
+                [] if off else gate_replay.recorded(run["verdicts"]),
+                off,
                 records=cuts[cut],
             )
             yield Recorded("passage_replay", run_id, run["supplied"], cuts[cut], again)

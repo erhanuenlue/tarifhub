@@ -236,6 +236,7 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
         for c in claims
     ]
     passages = {pid: records[pid] for pid in supplied if pid in records}
+    supplied = list(passages)  # what has no record is no passage to any check
     checked = claim_verifier.check(
         _readable(answer, passages),
         product_evidence.verify(
@@ -278,7 +279,9 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
             confirmed=read[n].positions,
             names=read[n].names,
         )
-        if by and not _placed(by, citations, read[n].anchors, passages):
+        # a citation, but none of a passage the model was given: no place, whatever else is held
+        nowhere = bool(citations) and not read[n] and passages.keys().isdisjoint(citations)
+        if nowhere or (by and not _placed(by, citations, read[n].anchors, passages)):
             mark, by, cause = "withheld", None, "no_checked_place"
         reason = cause and REASONS[cause]
         if by and (held := _held_back(guard, len(citations))):

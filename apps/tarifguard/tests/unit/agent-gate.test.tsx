@@ -201,14 +201,15 @@ describe("the source place of a shown statement (#194)", () => {
 
   const [byCode, byJudges] = GATE.run_2.answer.claims;
   const reached = (...claims: unknown[]) => ({ ...GATE.run_2, answer: { claims } });
-  const cut = (field: string) => ({ ...byCode, anchors: byCode.anchors.map((a: object) => ({ ...a, [field]: null })) });
+  const cut = (field: string, value: null | undefined) => ({ ...byCode, anchors: byCode.anchors.map((a: object) => ({ ...a, [field]: value })) });
 
   it.each([
     ["by the judges with an unknown citation", { ...byJudges, citations: ["2026-07-01/p9/s9.9/9"] }],
     ["by the judges without a citation", { ...byJudges, citations: [] }],
     ["by the code without an anchor", { ...byCode, anchors: [] }],
-    ["by the code with an anchor without a page", cut("page")],
-    ["by the code with an anchor without a document", cut("document_sha256")],
+    ["by the code with an anchor without a page", cut("page", null)],
+    ["by the code with an anchor whose page is not even named", cut("page", undefined)],
+    ["by the code with an anchor without a document", cut("document_sha256", null)],
     ["by the code with a passage in the place of its anchor", { ...byCode, anchors: [], citations: byJudges.citations }],
   ])("never shows a claim %s as confirmed", async (_, claim) => {
     const { run } = await answered(reached(claim));

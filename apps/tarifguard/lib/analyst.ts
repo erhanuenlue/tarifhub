@@ -857,7 +857,7 @@ export function amendmentPages(anchors: Anchor[]): string {
  * other (answer_gate.py, #194); the console shows none as confirmed either. */
 export function hasPlace(claim: Pick<AgentClaim, "confirmed_by" | "anchors" | "citations">, passages: Map<string, AgentPassage>): boolean {
   if (claim.confirmed_by === "brief")
-    return claim.anchors.some((a) => a.claim === "official_amendment" && a.document_sha256 && a.page !== null);
+    return claim.anchors.some((a) => a.claim === "official_amendment" && a.document_sha256 && a.page);
   return claim.citations.some((id) => passages.get(id)?.document_sha256);
 }
 

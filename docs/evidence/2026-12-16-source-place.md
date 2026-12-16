@@ -52,7 +52,7 @@ code confirms and the facts sent to the answering model are unchanged.
 | New questions | 63 | 38 | 4 | 4 → 0 | 4 |
 | Calibration answers | 135 | 76 | 33 | 33 → 20 | 29 |
 | Passage replay, two rounds | 174 | 94 | 1 | 1 → 0 | 2 |
-| Gate replay, with and without judges | 21 | 13 | 1 | 1 → 0 | 2 |
+| Gate replay, the two live runs of 14 December | 21 | 13 | 1 | 1 → 0 | 2 |
 
 The last two sets read the same live run `ca-20261214T232220Z-a8be2e43`. On the new questions the dropped citations are in
 `ca-20261216T103604Z-e19167ce` (2) and `ca-20261216T103939Z-140b31a2` (2).
@@ -103,6 +103,23 @@ Measured cost: USD 0.284 for the Claude answers, USD 0.239 for the two judges (O
   although a passage with its numbers exists.
 - `judge_questions.sheet` still prints «keine Passage zitiert» for a statement without a citation. It belongs to the running
   evaluation of the second judge and stays until that is finished.
+
+## Independent review
+
+One read-only Codex review (`gpt-6.3-astra`, effort `ultra`) of `eba9c3c..24fd935` on a clean clone, the raw logs of the two
+sealed sets removed from it. No P0 or P1, four P2 and one P3; no recorded decision, count or judge-v2 figure was disputed. Each
+was reproduced, the first three only with an altered input:
+
+| Finding | Outcome |
+| --- | --- |
+| P2: a statement that cites only a passage the model was not given could be withheld for another reason | corrected: no checkable place is the reason, with or without judges. Without its amendment row a statement that cites nothing stays `uncited`, as the ticket asks |
+| P2: a supplied ID without a record stopped the gate with a `KeyError` | corrected: it is no passage to any check |
+| P2: the console took an anchor whose page field is absent for a place | corrected |
+| P2: the replay read run `15b72af2`, which ran without judges, as if its judges had failed | corrected: all seven live runs of 15 December decide as they did when they ran; the counts above did not change |
+| P3: the table called the gate replay "with and without judges" | corrected: both live runs are read with their verdicts |
+
+The four live runs ran before this correction. Their records read with the corrected gate give the same decisions, citations
+and places for every statement.
 
 ## Rerun
 

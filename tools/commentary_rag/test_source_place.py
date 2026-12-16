@@ -24,6 +24,7 @@ import answer_gate
 import facts_runs as fr
 import gate_replay
 import judge_v2
+import passage_replay
 import place_replay
 import product_evidence
 
@@ -95,6 +96,19 @@ GROUPS = re.compile(r"\d+(?:[.,]\d+)*")
 EDITION = "2026-07-01", "1. Juli 2026"  # the one date a statement writes otherwise than a passage
 
 
+def test_a_recorded_statement_that_cites_only_a_passage_the_run_was_not_given_has_no_place():
+    """The code check holds this one back already, for a passage of another change."""
+    run = copy.deepcopy(fr.runs()[4])
+    other = "2026-07-01/p3/s1/1"
+    assert other not in [*(pid for pid, _ in run["start"]), *run["found"]]
+    run["answer"]["claims"][2]["citations"] = [other]
+
+    row, shown = decided(fr.replayed(run), 2)
+
+    assert shown is None
+    assert (row["mark"], row["cause"]) == ("withheld", "no_checked_place")
+
+
 def test_every_recorded_run_is_read():
     assert Counter(r.family for r in RECORDED) == {
         "gate_replay": 2,
@@ -120,6 +134,19 @@ def test_every_shown_statement_has_a_checked_place_and_no_other(run):
             printed = set(GROUPS.findall(run.records[pid]["text"]))
             assert pid in run.supplied
             assert set(GROUPS.findall(c["text"].replace(*EDITION))) <= printed
+
+
+def test_the_live_runs_of_15_december_are_read_as_they_ran():
+    """One of them ran without a judge: it is read without one too."""
+    ran = json.loads((passage_replay.LIVE / "protocols.json").read_text(encoding="utf-8"))["runs"]
+    read = {r.run_id: r for r in RECORDED if r.run_id in ran}
+    assert len(read) == len(ran) == 7
+    for run_id, run in read.items():
+        again = run.gated().protocol
+        assert again["verification"]["source_check"]["status"] == ran[run_id]["source_check"]["status"]
+        assert [[s[k] for k in place_replay.DECISION] for s in again["gate"]["statements"]] == [
+            [s[k] for k in place_replay.DECISION] for s in ran[run_id]["gate"]["statements"]
+        ]
 
 
 def test_what_the_replay_counts():
