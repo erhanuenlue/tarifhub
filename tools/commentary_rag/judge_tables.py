@@ -240,6 +240,16 @@ def markdown(report: Mapping) -> str:
     return "\n".join(out)
 
 
+def placed(page: str, name: str, text: str) -> str:
+    """The page with the tables of a set between its two marks."""
+    start, end = f"<!-- tables {name} -->\n", "<!-- end -->"
+    before, _, rest = page.partition(start)
+    _, found, after = rest.partition(end)
+    if not found:
+        raise ValueError(f"the page has no place for the tables of {name}")
+    return f"{before}{start}\n{text}\n{end}{after}"
+
+
 _ONLY = ("only_a", "only_b")
 
 

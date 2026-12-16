@@ -52,6 +52,7 @@ VERDICTS = {"belegt": "supported", "teilweise": "partly", "unbelegt": "false"}
 CLASSES = ("belegt", "teilweise", "unbelegt", "none")
 ONLY_FEW = 20  # below this many statements a figure is a count, without a share
 OMISSION = ("d003", "d042", "d048", "d065", "d073", "d075", "d085")  # rule 2
+PAGE = jr.EVIDENCE.with_suffix(".md")  # the evidence page, which holds the tables of S1
 ONE_SENTENCE = ("d025", "d058", "d071")  # rule 3: the local sentence that stands in three runs
 
 
@@ -639,7 +640,7 @@ def report(name: str) -> dict:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """``tables`` writes ``tables-<set>.json`` and the same as Markdown; ``labels`` writes ``labels-<set>.json``."""
+    """``tables`` writes ``tables-<set>.json`` and the same as Markdown (S1 into the evidence page); ``labels`` writes ``labels-<set>.json``."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
     tables = commands.add_parser("tables")
@@ -654,11 +655,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         made = report(args.set)
         target = jr.EVIDENCE / f"tables-{args.set}.json"
         target.write_text(json.dumps(made, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        page = target.with_suffix(".md")
-        page.write_text(
-            f"# Tables of set {args.set.upper()}\n\n{judge_tables.markdown(made)}", encoding="utf-8"
-        )
-        print(f"wrote {target.relative_to(jr.ROOT)} and {page.name}")
+        text = judge_tables.markdown(made)
+        if args.set == "s1":
+            PAGE.write_text(
+                judge_tables.placed(PAGE.read_text(encoding="utf-8"), args.set, text),
+                encoding="utf-8",
+            )
+        else:
+            target.with_suffix(".md").write_text(
+                f"# Set {args.set.upper()}\n\n{text}", encoding="utf-8"
+            )
+        print(f"wrote {target.relative_to(jr.ROOT)} and its tables as Markdown")
         return 0
     if args.sheet:
         given, source = read_sheet(args.sheet.read_text(encoding="utf-8")), args.sheet.name

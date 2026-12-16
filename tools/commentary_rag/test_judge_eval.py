@@ -289,6 +289,17 @@ def test_the_tables_of_a_sheet_need_nothing_but_its_labels(tmp_path, monkeypatch
     assert "Rules 4 and 5" in text and "| V2b | on top | Local |" in text
 
 
+def test_the_tables_replace_what_stood_between_their_marks():
+    page = "before\n<!-- tables s1 -->\nold\n<!-- end -->\nafter\n"
+
+    once = judge_tables.placed(page, "s1", "new")
+
+    assert once == "before\n<!-- tables s1 -->\n\nnew\n<!-- end -->\nafter\n"
+    assert judge_tables.placed(once, "s1", "new") == once
+    with pytest.raises(ValueError):
+        judge_tables.placed("no marks", "s1", "new")
+
+
 def test_three_passes_stand_in_one_cell():
     few, many = {"k": 2, "n": 9}, {"k": 5, "n": 20, "wilson": (0.1, 0.4)}
     assert judge_tables.counts([few] * 3) == "2 of 9"
