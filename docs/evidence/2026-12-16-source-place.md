@@ -112,14 +112,16 @@ was reproduced, the first three only with an altered input:
 
 | Finding | Outcome |
 | --- | --- |
-| P2: a statement that cites only a passage the model was not given could be withheld for another reason | corrected: no checkable place is the reason, with or without judges. Without its amendment row a statement that cites nothing stays `uncited`, as the ticket asks |
+| P2: a statement that cites only a passage the model was not given could be withheld for another reason | corrected: no checkable place is the reason, with or without judges. Without its amendment row a statement that cites nothing is withheld as `uncited`: Erhan's brief for this ticket says so, the issue does not |
 | P2: a supplied ID without a record stopped the gate with a `KeyError` | corrected: it is no passage to any check |
 | P2: the console took an anchor whose page field is absent for a place | corrected |
 | P2: the replay read run `15b72af2`, which ran without judges, as if its judges had failed | corrected: all seven live runs of 15 December decide as they did when they ran; the counts above did not change |
 | P3: the table called the gate replay "with and without judges" | corrected: both live runs are read with their verdicts |
 
-The four live runs ran before this correction. Their records read with the corrected gate give the same decisions, citations
-and places for every statement.
+The one recheck of the correction (`24fd935..37767da`, same model and effort) has no finding.
+
+The four live runs ran before this correction. Read with the corrected gate in the session, their local records gave the same
+decisions, citations and places for every statement. The repository cannot show this: it holds only the summary without wording.
 
 ## Rerun
 
