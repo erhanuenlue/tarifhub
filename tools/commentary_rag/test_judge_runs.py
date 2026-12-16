@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 import httpx
@@ -234,3 +235,174 @@ def test_a_measured_run_needs_the_committed_freeze(tmp_path, monkeypatch):
 
     with pytest.raises(SystemExit, match="user_message"):
         jr.check_freeze()
+
+
+def test_google_pacing_preserves_requests_and_resume(bench, monkeypatch):
+    few(monkeypatch, 3)
+    clock = [10.0]
+    waits = []
+
+    def advance(delay):
+        waits.append(delay)
+        clock[0] += delay
+
+    monkeypatch.setattr(jr, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(jr, "sleep", advance)
+    config = dict(names=["V2a", "V2b"], passes=(1,), workers=3, google_start_gap_s=2)
+    provider = Provider()
+    result = bench(provider, **config)
+    assert waits == [2.0] * 5
+    assert len(provider.bodies) == result["asked"] == 6
+    assert all(x["stream"] and x["model"] == "gemini-4-carbon" for x in provider.bodies)
+    assert len(jr.entries("s1")) == sum(e["final"] for e in jr.entries("s1")) == 6
+    assert not bench(Provider(), **config)["asked"]
+
+
+def test_google_pause_during_pacing_starts_no_more_jobs(bench, monkeypatch):
+    few(monkeypatch)
+    monkeypatch.setattr(jr, "sleep", lambda _: jr.PAUSE.touch())
+    result = bench(Provider(), names=["V2a"], passes=(1,), workers=1, google_start_gap_s=2)
+    assert result["asked"] == 1
+    assert result["stopped"] == {"google": "paused"}
+
+
+def test_paid_cli_has_an_exclusive_process_lock(bench):
+    with jr._exclusive_cli():
+        with pytest.raises(SystemExit, match="already"):
+            with jr._exclusive_cli():
+                pytest.fail("overlapping runs")
+    with jr._exclusive_cli():
+        pass
+
+
+def test_google_cli_is_opt_in_and_validated(monkeypatch, tmp_path):
+    monkeypatch.setattr(jr, "RAW", tmp_path)
+    calls = []
+
+    monkeypatch.setattr(jr.httpx, "Client", lambda **kwargs: nullcontext(None))
+    monkeypatch.setattr(jr, "run", lambda *a, **kw: calls.append(kw))
+    base = ["run", "s1", "--limit", "google=600"]
+    google = [*base, "--variants", "V2a", "V2b"]
+    for invalid in [
+        [*base, "--google-workers", "20"],
+        [*google, "--google-workers", "0"],
+        [*google, "--google-workers", "33"],
+        [*google, "--google-start-gap-s", "2"],
+        [*google, "--google-workers", "20", "--passes", "1", "1"],
+        [*google, "--google-workers", "20", "--passes", "4"],
+        [*google, "--google-workers", "20", "--google-start-gap-s", "0"],
+        [*google, "--google-workers", "20", "--google-start-gap-s", "nan"],
+        [*google, "--stop-after-lost", "1"],
+        [*google, "--google-workers", "20", "--stop-after-lost", "0"],
+    ]:
+        with pytest.raises(SystemExit):
+            jr.main(invalid)
+    assert not calls
+    jr.main(google)
+    jr.main([*google, "--google-workers", "20"])
+    jr.main(
+        [*google, "--google-workers", "32", "--google-start-gap-s", "3", "--stop-after-lost", "2"]
+    )
+    assert [(c["workers"], c["google_start_gap_s"], c["stop_after_lost"]) for c in calls] == [
+        (None, 0, None),
+        (20, 2, 1),
+        (32, 3, 2),
+    ]
+
+
+def test_a_call_lost_to_the_transport_stops_the_provider_and_stays_final(bench, monkeypatch):
+    few(monkeypatch)
+    monkeypatch.setitem(jv.load()["retry"], "wait_s", [0, 0])
+
+    def overloaded(sent, number):
+        if number > 1:
+            return httpx.Response(503, json={"error": {"code": 503, "status": "UNAVAILABLE"}})
+
+    config = dict(names=["V2a", "V2b"], passes=(1,), workers=1, google_start_gap_s=0.001)
+    unguarded = bench(Provider(overloaded), **config)
+    assert unguarded["lost"] == {"google": 5} and not unguarded["stopped"]  # as before: all burned
+    (jr.RAW / "s1.jsonl").unlink()
+
+    provider = Provider(overloaded)
+    done = bench(provider, **config, stop_after_lost=1)
+
+    assert done["stopped"] == {"google": "calls_lost"} and done["lost"] == {"google": 1}
+    assert len(provider.bodies) == 1 + 3  # the lost call's three attempts, and none after it
+    finals = [e for e in jr.entries("s1") if e["final"]]
+    assert [e["error"] for e in finals] == [None, "busy"]  # the frozen retry rule is unchanged
+    later = Provider()
+    bench(later, **config, stop_after_lost=1)
+    assert len(later.bodies) == 4 and jr.missing("s1", ["V2a", "V2b"], (1,)) == []
+
+
+@pytest.mark.parametrize(
+    ("reply", "error"),
+    [
+        (
+            lambda: httpx.Response(403, json={"error": {"status": "PERMISSION_DENIED"}}),
+            "call_failed",
+        ),
+        (lambda: interaction(answer("a"), model="gemini-5-other"), "model_mismatch"),
+    ],
+)
+def test_a_refused_request_or_another_model_stops_the_provider_too(
+    bench, monkeypatch, reply, error
+):
+    few(monkeypatch)
+    provider = Provider(lambda sent, number: reply())
+
+    done = bench(provider, names=["V2a"], passes=(1,), workers=1, stop_after_lost=1)
+
+    assert done["stopped"] == {"google": "calls_lost"} and len(provider.bodies) == 1
+    assert [e["error"] for e in jr.entries("s1")] == [error]
+
+
+def test_a_stream_that_broke_inside_an_event_stops_the_provider_too(bench, monkeypatch):
+    few(monkeypatch)
+
+    def half_an_event(sent, number):
+        return httpx.Response(200, text='event: step.start\ndata: {"event_type": "step.st')
+
+    provider = Provider(half_an_event)
+    config = dict(names=["V2a", "V2b"], passes=(1,), workers=1, google_start_gap_s=0.001)
+
+    done = bench(provider, **config, stop_after_lost=1)
+
+    assert done["stopped"] == {"google": "calls_lost"} and done["lost"] == {"google": 1}
+    assert len(provider.bodies) == 1  # as frozen: an answer that came back is not asked again
+    (kept,) = jr.entries("s1")
+    assert (kept["error"], kept["final"], kept["tokens"]) == ("invalid_output", True, {})
+
+
+@pytest.mark.parametrize(
+    ("reply", "error"),
+    [
+        (lambda: interaction(answer("a"), status="incomplete"), "truncated"),
+        (lambda: interaction("kein JSON"), "invalid_output"),
+        (lambda: interaction(""), "no_answer"),
+    ],
+)
+def test_an_answer_that_came_back_never_counts_as_lost(bench, monkeypatch, reply, error):
+    few(monkeypatch, 1)
+
+    done = bench(
+        Provider(lambda sent, number: reply()), names=["V2a"], passes=(1,), stop_after_lost=1
+    )
+
+    assert not done["lost"] and not done["stopped"]
+    (kept,) = jr.entries("s1")
+    assert kept["error"] == error and kept["tokens"]["output"] == 500  # counted, so it came back
+
+
+def test_a_run_records_its_settings_beside_the_log(bench, monkeypatch):
+    few(monkeypatch, 1)
+    config = dict(names=["V2a"], passes=(1,), workers=7, google_start_gap_s=2, stop_after_lost=1)
+
+    done = bench(Provider(), **config)
+
+    (kept,) = json.loads((jr.RAW / "runs.json").read_text(encoding="utf-8")).items()
+    assert kept[0] == done["run_id"] == jr.entries("s1")[0]["run_id"]
+    assert kept[1]["workers"] == {"google": 7} and kept[1]["google_start_gap_s"] == 2
+    assert kept[1]["commit"] == "c0ffee" and kept[1]["asked"] == {"google": 1}
+    assert kept[1]["from"] <= kept[1]["to"] and kept[1]["stopped"] == {}
+    assert jr.spent()["google"] > 0  # the record is no log: the cost is read from the log alone
