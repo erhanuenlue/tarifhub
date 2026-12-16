@@ -1,0 +1,54 @@
+{
+ "title": "VerdictWithChecks",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "belege": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id": {"type": "string"}, "zitat": {"type": "string"}},
+    "required": ["id", "zitat"]
+   }
+  },
+  "einschraenkungen": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "zitat": {"type": "string"},
+     "art": {"type": "string", "enum": ["bedingung", "vorbehalt", "geltungsbereich", "zuordnung"]},
+     "status": {"type": "string", "enum": ["kept", "dropped", "not_restated"]}
+    },
+    "required": ["zitat", "art", "status"]
+   }
+  },
+  "pruefpunkte": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "p01_numbers_units_dates_amounts": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p02_attribution_of_values": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p03_conditions_limitations_exceptions": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p04_recommendation_vs_decision": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p05_example_vs_recommendation": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p06_intended_vs_achieved": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p07_causality_and_subject": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p08_scope_and_enumeration": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p09_actor": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]},
+    "p10_omission_and_strengthening": {"type": "string", "enum": ["supported", "unsupported", "not_applicable"]}
+   },
+   "required": [
+    "p01_numbers_units_dates_amounts", "p02_attribution_of_values", "p03_conditions_limitations_exceptions",
+    "p04_recommendation_vs_decision", "p05_example_vs_recommendation", "p06_intended_vs_achieved",
+    "p07_causality_and_subject", "p08_scope_and_enumeration", "p09_actor", "p10_omission_and_strengthening"
+   ]
+  },
+  "urteil": {"type": "string", "enum": ["belegt", "teilweise", "unbelegt"]},
+  "begruendung": {"type": "string"},
+  "grenzfall": {"type": "boolean"}
+ },
+ "required": ["belege", "einschraenkungen", "pruefpunkte", "urteil", "begruendung", "grenzfall"]
+}

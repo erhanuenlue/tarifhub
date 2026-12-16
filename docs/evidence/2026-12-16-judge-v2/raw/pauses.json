@@ -1,0 +1,9 @@
+[
+ {
+  "set": "s1",
+  "provider": "google",
+  "from": "2026-12-16T11:09:11+00:00",
+  "to": "2026-12-16T11:20:22+00:00",
+  "reason": "Erhan paused Google. The process was held, the five calls in flight finished at the provider and were stored when it was released: their seconds hold the pause and are no latency. Their answers, tokens and cost are whole. Up to four calls had begun within the last quarter of a second; they were cut off and are asked again."
+ }
+]

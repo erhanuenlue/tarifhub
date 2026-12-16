@@ -1,0 +1,42 @@
+{
+ "format": "tarifhub-judge-v2/1",
+ "read_on": "2026-12-16",
+ "currency": "USD",
+ "unit": "per million tokens",
+ "providers": {
+  "openai": {
+   "model": "gpt-6.3-astra",
+   "level": "high",
+   "key": "OPENAI_API_KEY",
+   "url": "https://api.openai.com/v1/chat/completions",
+   "api": "Chat Completions v1",
+   "input": "8",
+   "output": "40",
+   "max_output_tokens": 32000,
+   "timeout_s": 600,
+   "workers": 8,
+   "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra (standard, up to 272,000 input tokens: input USD 8, output USD 40 per million tokens; reasoning effort low to max; structured outputs) and https://developers.openai.com/api/reference/resources/chat/ (store, reasoning_effort, max_completion_tokens, response_format), read on 2026-12-16"
+  },
+  "google": {
+   "model": "gemini-4-carbon",
+   "level": "high",
+   "key": "GEMINI_API_KEY",
+   "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+   "api": "Interactions v1beta, Api-Revision 2026-05-20, streamed",
+   "input": "4",
+   "output": "20",
+   "max_output_tokens": 65536,
+   "timeout_s": 1800,
+   "workers": 5,
+   "source": "https://aistudio.google.com/docs/pricing (standard: input USD 4, output with thinking tokens USD 20 per million tokens), https://aistudio.google.com/docs/models/gemini-4-carbon (thinking levels low, medium, high) and https://aistudio.google.com/api-reference/interactions-api/create-interaction (system_instruction, generation_config, response_format, store, stream) and https://aistudio.google.com/docs/thinking (the output limit with the thinking tokens is 65,536 streamed and 32,768 unstreamed), read on 2026-12-16"
+  }
+ },
+ "variants": {
+  "V1a": {"provider": "openai", "form": "a"},
+  "V1b": {"provider": "openai", "form": "b"},
+  "V2a": {"provider": "google", "form": "a"},
+  "V2b": {"provider": "google", "form": "b"}
+ },
+ "retry": {"on": "HTTP 429, HTTP 5xx and connection errors, also inside a stream", "at_most": 2, "wait_s": [5, 20]},
+ "notes": "Prices as read on the date above, standard tier, no cache discount: a cost computed from them is a calculated cost, not an invoice. No variant is switched on in the product (#184)."
+}

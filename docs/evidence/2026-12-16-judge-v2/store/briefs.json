@@ -1,0 +1,4133 @@
+{
+ "1779.00": {
+  "item": {
+   "requested": "1779.00",
+   "code": "1779",
+   "bag_code": "1779.00",
+   "status": "added",
+   "designation": "Placental Growth Factor (PlGF)",
+   "valid_from": "2026-07-01",
+   "changes": [
+    {
+     "field": "category",
+     "from_value": null,
+     "to_value": "Chemie"
+    },
+    {
+     "field": "designation.de",
+     "from_value": null,
+     "to_value": "Placental Growth Factor (PlGF)"
+    },
+    {
+     "field": "designation.fr",
+     "from_value": null,
+     "to_value": "Placental Growth Factor (PlGF)"
+    },
+    {
+     "field": "designation.it",
+     "from_value": null,
+     "to_value": "Fattore di crescita placentare (placental growth factor, PlGF)"
+    },
+    {
+     "field": "tax_points",
+     "from_value": null,
+     "to_value": "73.3"
+    },
+    {
+     "field": "unit",
+     "from_value": null,
+     "to_value": "point"
+    }
+   ],
+   "tax_point_steps": [],
+   "text_changes": [],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "73.3",
+     "expected": "73.3",
+     "page": 22,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=22",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "73.3",
+     "expected": "73.3",
+     "page": 622,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=622",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.1",
+     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "match": "number",
+     "part": "sentence",
+     "text": "2. Inhaltliche Änderungen des Anhangs 3 der KLV 2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": true,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.1",
+     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "match": "number",
+     "part": "sentence",
+     "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": true,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.1",
+     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "match": "number",
+     "part": "sentence",
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": true,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.1",
+     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "match": "number",
+     "part": "sentence",
+     "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": true,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.1/3",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.1",
+     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": true,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+    },
+    {
+     "part": "commentary_values",
+     "status": "not_applicable",
+     "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "found",
+     "detail": "wörtlich aus dem eigenen Abschnitt der Position in 2026-07-01 (der Titel nennt die Nummer); ob die Sätze die Änderung begründen, beurteilt der Leser"
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "supported",
+     "detail": "der eigene Abschnitt nennt das Datum der Fassung"
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": []
+  },
+  "excerpts": [],
+  "anchors": [
+   {
+    "position": "1779.00",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 22,
+    "mode": "row",
+    "find": [
+     "1779.00",
+     "73.3"
+    ],
+    "status": "confirmed",
+    "stated": "73.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=22"
+   },
+   {
+    "position": "1779.00",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 622,
+    "mode": "row",
+    "find": [
+     "1779.00",
+     "73.3"
+    ],
+    "status": "confirmed",
+    "stated": "73.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=622"
+   },
+   {
+    "position": "1779.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "2. Inhaltliche Änderungen des Anhangs 3 der KLV 2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "2. Inhaltliche Änderungen des Anhangs 3 der KLV 2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1779.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1779.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1779.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1779.00",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1779.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1779.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "1474.10": {
+  "item": {
+   "requested": "1474.10",
+   "code": "1474.1",
+   "bag_code": "1474.10",
+   "status": "unchanged",
+   "designation": "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Limitationen",
+     "from_cell": "I313",
+     "to_cell": "I313",
+     "from_text": null,
+     "to_text": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren."
+    },
+    {
+     "column": "Kumulierbarkeit",
+     "from_cell": "K313",
+     "to_cell": "K313",
+     "from_text": "Nicht kumulierbar mit 1525.00 und 1526.00",
+     "to_text": "Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00"
+    }
+   ],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "78.3",
+     "expected": "78.3",
+     "page": 14,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=14",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "78.3",
+     "expected": "78.3",
+     "page": 380,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=380",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "78.3",
+     "expected": "78.3",
+     "page": 380,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=380",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.1",
+     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "match": "number",
+     "part": "sentence",
+     "text": "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.1/3",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.1",
+     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "match": "number",
+     "part": "sentence",
+     "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.1/3",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.1",
+     "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Limitationen, Kumulierbarkeit"
+    },
+    {
+     "part": "commentary_values",
+     "status": "not_applicable",
+     "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.1 nennen 1474.10 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.1, der 1474.10 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Begründung zu prüfen: Sätze in Abschnitt 2.1 nennen 1474.10 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.1, der 1474.10 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [
+   [
+    "",
+    "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren."
+   ],
+   [
+    "Nicht kumulierbar mit 1525.00 und 1526.00",
+    "Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00"
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "1474.10",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 14,
+    "mode": "row",
+    "find": [
+     "1474.10",
+     "78.3"
+    ],
+    "status": "confirmed",
+    "stated": "78.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=14"
+   },
+   {
+    "position": "1474.10",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 380,
+    "mode": "row",
+    "find": [
+     "1474.10",
+     "78.3"
+    ],
+    "status": "confirmed",
+    "stated": "78.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=380"
+   },
+   {
+    "position": "1474.10",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 380,
+    "mode": "row",
+    "find": [
+     "1474.10",
+     "78.3"
+    ],
+    "status": "confirmed",
+    "stated": "78.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=380"
+   },
+   {
+    "position": "1474.10",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1474.10",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1474.10",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1474.10",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1474.10",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "4707.10": {
+  "item": {
+   "requested": "4707.10",
+   "code": "4707.1",
+   "bag_code": "4707.10",
+   "status": "unchanged",
+   "designation": "Zuschlag für jede Analyse, die das Suffix C aufweist",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Kumulierbarkeit",
+     "from_cell": "K1012",
+     "to_cell": "K1013",
+     "from_text": "Kumulierbar mit 4707.20 bis maximal 18 Taxpunkte pro Tag",
+     "to_text": "Kumulierbar mit 4707.20 bis maximal 13 Taxpunkte pro Tag"
+    }
+   ],
+   "checks": [
+    {
+     "source": "commentary",
+     "edition": "2026-07-01",
+     "status": "to_check",
+     "stated": "18 -> 13",
+     "expected": "1.8 -> 1.8",
+     "page": 4,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+     "detail": "«von 18 auf 13» S. 4"
+    },
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "1.8",
+     "expected": "1.8",
+     "page": 26,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=26",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "1.8",
+     "expected": "1.8",
+     "page": 1383,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1383",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "1.8",
+     "expected": "1.8",
+     "page": 1390,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1390",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p4/s2.4/3",
+     "page": 4,
+     "page_label": "Seite 4 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "number",
+     "part": "sentence",
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "own_section": false,
+     "shortened": true,
+     "pairs": [
+      [
+       "18",
+       "13"
+      ]
+     ],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Kumulierbarkeit"
+    },
+    {
+     "part": "commentary_values",
+     "status": "to_check",
+     "detail": "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 18 auf 13» S. 4; der eingefrorene Schritt von 4707.10 ist 1.8 → 1.8 TP. Ob der Satz diese Position meint, prüft der Leser."
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 4707.10 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 4707.10 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 18 auf 13» S. 4; der eingefrorene Schritt von 4707.10 ist 1.8 → 1.8 TP. Ob der Satz diese Position meint, prüft der Leser.",
+    "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 4707.10 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 4707.10 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [
+   [
+    "Kumulierbar mit 4707.20 bis maximal 18 Taxpunkte pro Tag",
+    "Kumulierbar mit 4707.20 bis maximal 13 Taxpunkte pro Tag"
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "4707.10",
+    "claim": "commentary_value",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,"
+    ],
+    "status": "to_check",
+    "stated": "18 -> 13",
+    "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "4707.10",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 26,
+    "mode": "row",
+    "find": [
+     "4707.10",
+     "1.8"
+    ],
+    "status": "confirmed",
+    "stated": "1.8",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=26"
+   },
+   {
+    "position": "4707.10",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 1383,
+    "mode": "row",
+    "find": [
+     "4707.10",
+     "1.8"
+    ],
+    "status": "confirmed",
+    "stated": "1.8",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1383"
+   },
+   {
+    "position": "4707.10",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 1390,
+    "mode": "row",
+    "find": [
+     "4707.10",
+     "1.8"
+    ],
+    "status": "confirmed",
+    "stated": "1.8",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1390"
+   },
+   {
+    "position": "4707.10",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,"
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "4707.10",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "4707.10",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "4707.10",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "4707.20": {
+  "item": {
+   "requested": "4707.20",
+   "code": "4707.2",
+   "bag_code": "4707.20",
+   "status": "unchanged",
+   "designation": "Zuschlag für jede Analyse, die kein Suffix C aufweist",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Kumulierbarkeit",
+     "from_cell": "K1013",
+     "to_cell": "K1014",
+     "from_text": "Kumulierbar mit 4707.10 bis maximal 18 Taxpunkte pro Tag",
+     "to_text": "Kumulierbar mit 4707.10 bis maximal 13 Taxpunkte pro Tag"
+    }
+   ],
+   "checks": [
+    {
+     "source": "commentary",
+     "edition": "2026-07-01",
+     "status": "to_check",
+     "stated": "18 -> 13",
+     "expected": "0.9 -> 0.9",
+     "page": 4,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+     "detail": "«von 18 auf 13» S. 4"
+    },
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "0.9",
+     "expected": "0.9",
+     "page": 27,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=27",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "0.9",
+     "expected": "0.9",
+     "page": 1384,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1384",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "0.9",
+     "expected": "0.9",
+     "page": 1391,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1391",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p4/s2.4/3",
+     "page": 4,
+     "page_label": "Seite 4 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "number",
+     "part": "sentence",
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "own_section": false,
+     "shortened": true,
+     "pairs": [
+      [
+       "18",
+       "13"
+      ]
+     ],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Kumulierbarkeit"
+    },
+    {
+     "part": "commentary_values",
+     "status": "to_check",
+     "detail": "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 18 auf 13» S. 4; der eingefrorene Schritt von 4707.20 ist 0.9 → 0.9 TP. Ob der Satz diese Position meint, prüft der Leser."
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 4707.20 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 4707.20 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 18 auf 13» S. 4; der eingefrorene Schritt von 4707.20 ist 0.9 → 0.9 TP. Ob der Satz diese Position meint, prüft der Leser.",
+    "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 4707.20 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 4707.20 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [
+   [
+    "Kumulierbar mit 4707.10 bis maximal 18 Taxpunkte pro Tag",
+    "Kumulierbar mit 4707.10 bis maximal 13 Taxpunkte pro Tag"
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "4707.20",
+    "claim": "commentary_value",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,"
+    ],
+    "status": "to_check",
+    "stated": "18 -> 13",
+    "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "4707.20",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 27,
+    "mode": "row",
+    "find": [
+     "4707.20",
+     "0.9"
+    ],
+    "status": "confirmed",
+    "stated": "0.9",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=27"
+   },
+   {
+    "position": "4707.20",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 1384,
+    "mode": "row",
+    "find": [
+     "4707.20",
+     "0.9"
+    ],
+    "status": "confirmed",
+    "stated": "0.9",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1384"
+   },
+   {
+    "position": "4707.20",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 1391,
+    "mode": "row",
+    "find": [
+     "4707.20",
+     "0.9"
+    ],
+    "status": "confirmed",
+    "stated": "0.9",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1391"
+   },
+   {
+    "position": "4707.20",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,"
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56,",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "4707.20",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "4707.20",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "4707.20",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "1727.10": {
+  "item": {
+   "requested": "1727.10",
+   "code": "1727.1",
+   "bag_code": "1727.10",
+   "status": "changed",
+   "designation": "Holotranscobalamin (Holo TC)",
+   "valid_from": "2026-07-01",
+   "changes": [
+    {
+     "field": "tax_points",
+     "from_value": "54.9",
+     "to_value": "43.9"
+    }
+   ],
+   "tax_point_steps": [
+    {
+     "edition": "2026-07-01",
+     "from_value": "54.9",
+     "to_value": "43.9"
+    }
+   ],
+   "text_changes": [],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "54.9 -> 43.9",
+     "expected": "54.9 -> 43.9",
+     "page": 17,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=17",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "54.9",
+     "expected": "54.9",
+     "page": 576,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=576",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "43.9",
+     "expected": "43.9",
+     "page": 576,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=576",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/1",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "number",
+     "part": "sentence",
+     "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": true,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+    },
+    {
+     "part": "commentary_values",
+     "status": "open",
+     "detail": "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1727.10 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten."
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1727.10 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1727.10 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1727.10 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten.",
+    "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1727.10 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1727.10 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [],
+  "anchors": [
+   {
+    "position": "1727.10",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 17,
+    "mode": "row",
+    "find": [
+     "1727.10",
+     "54.9",
+     "43.9"
+    ],
+    "status": "confirmed",
+    "stated": "54.9 -> 43.9",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=17"
+   },
+   {
+    "position": "1727.10",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 576,
+    "mode": "row",
+    "find": [
+     "1727.10",
+     "54.9"
+    ],
+    "status": "confirmed",
+    "stated": "54.9",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=576"
+   },
+   {
+    "position": "1727.10",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 576,
+    "mode": "row",
+    "find": [
+     "1727.10",
+     "43.9"
+    ],
+    "status": "confirmed",
+    "stated": "43.9",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=576"
+   },
+   {
+    "position": "1727.10",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung"
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "1727.10",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "1727.10",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1727.10",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "1749.00": {
+  "item": {
+   "requested": "1749.00",
+   "code": "1749",
+   "bag_code": "1749.00",
+   "status": "changed",
+   "designation": "Vitamin B12 bzw. Cobalamin",
+   "valid_from": "2026-07-01",
+   "changes": [
+    {
+     "field": "tax_points",
+     "from_value": "22.5",
+     "to_value": "18"
+    }
+   ],
+   "tax_point_steps": [
+    {
+     "edition": "2026-07-01",
+     "from_value": "22.5",
+     "to_value": "18"
+    }
+   ],
+   "text_changes": [],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "22.5 -> 18.0",
+     "expected": "22.5 -> 18",
+     "page": 20,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=20",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "22.5",
+     "expected": "22.5",
+     "page": 597,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=597",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "18.0",
+     "expected": "18",
+     "page": 597,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=597",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/1",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "number",
+     "part": "sentence",
+     "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": true,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+    },
+    {
+     "part": "commentary_values",
+     "status": "open",
+     "detail": "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1749.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten."
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1749.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1749.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1749.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten.",
+    "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1749.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1749.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [],
+  "anchors": [
+   {
+    "position": "1749.00",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 20,
+    "mode": "row",
+    "find": [
+     "1749.00",
+     "22.5",
+     "18.0"
+    ],
+    "status": "confirmed",
+    "stated": "22.5 -> 18.0",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=20"
+   },
+   {
+    "position": "1749.00",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 597,
+    "mode": "row",
+    "find": [
+     "1749.00",
+     "22.5"
+    ],
+    "status": "confirmed",
+    "stated": "22.5",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=597"
+   },
+   {
+    "position": "1749.00",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 597,
+    "mode": "row",
+    "find": [
+     "1749.00",
+     "18.0"
+    ],
+    "status": "confirmed",
+    "stated": "18.0",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=597"
+   },
+   {
+    "position": "1749.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten"
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "1749.00",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "1749.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1749.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "1374.00": {
+  "item": {
+   "requested": "1374.00",
+   "code": "1374",
+   "bag_code": "1374.00",
+   "status": "changed",
+   "designation": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten",
+   "valid_from": "2026-07-01",
+   "changes": [
+    {
+     "field": "tax_points",
+     "from_value": "13.1",
+     "to_value": "11.8"
+    }
+   ],
+   "tax_point_steps": [
+    {
+     "edition": "2026-07-01",
+     "from_value": "13.1",
+     "to_value": "11.8"
+    }
+   ],
+   "text_changes": [],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "13.1 -> 11.8",
+     "expected": "13.1 -> 11.8",
+     "page": 12,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=12",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "13.1",
+     "expected": "13.1",
+     "page": 325,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=325",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "11.8",
+     "expected": "11.8",
+     "page": 325,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=325",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/1",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "number",
+     "part": "sentence",
+     "text": "C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis,",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": true,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+    },
+    {
+     "part": "commentary_values",
+     "status": "open",
+     "detail": "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1374.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten."
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1374.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1374.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Der Kommentar zur Fassung 1. Juli 2026 nennt für 1374.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten.",
+    "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 1374.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 1374.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [],
+  "anchors": [
+   {
+    "position": "1374.00",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 12,
+    "mode": "row",
+    "find": [
+     "1374.00",
+     "13.1",
+     "11.8"
+    ],
+    "status": "confirmed",
+    "stated": "13.1 -> 11.8",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=12"
+   },
+   {
+    "position": "1374.00",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 325,
+    "mode": "row",
+    "find": [
+     "1374.00",
+     "13.1"
+    ],
+    "status": "confirmed",
+    "stated": "13.1",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=325"
+   },
+   {
+    "position": "1374.00",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 325,
+    "mode": "row",
+    "find": [
+     "1374.00",
+     "11.8"
+    ],
+    "status": "confirmed",
+    "stated": "11.8",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=325"
+   },
+   {
+    "position": "1374.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis,"
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis,",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "1374.00",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "1374.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1374.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "3396.00": {
+  "item": {
+   "requested": "3396.00",
+   "code": "3396",
+   "bag_code": "3396.00",
+   "status": "changed",
+   "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
+   "valid_from": "2026-07-01",
+   "changes": [
+    {
+     "field": "tax_points",
+     "from_value": "47.7",
+     "to_value": "42.9"
+    }
+   ],
+   "tax_point_steps": [
+    {
+     "edition": "2026-07-01",
+     "from_value": "47.7",
+     "to_value": "42.9"
+    }
+   ],
+   "text_changes": [],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "47.7 -> 42.9",
+     "expected": "47.7 -> 42.9",
+     "page": 24,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=24",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "47.7",
+     "expected": "47.7",
+     "page": 1215,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1215",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "42.9",
+     "expected": "42.9",
+     "page": 1222,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1222",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/1",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "number",
+     "part": "sentence",
+     "text": "oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": true,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "aus den eingefrorenen Records beider Fassungen berechnet"
+    },
+    {
+     "part": "commentary_values",
+     "status": "open",
+     "detail": "Der Kommentar zur Fassung 1. Juli 2026 nennt für 3396.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten."
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 3396.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 3396.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Der Kommentar zur Fassung 1. Juli 2026 nennt für 3396.00 in der Fassung 2026-07-01 keine Taxpunkte «von … auf …»; sie stammen allein aus den amtlichen Dokumenten.",
+    "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 3396.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.4, der 3396.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [],
+  "anchors": [
+   {
+    "position": "3396.00",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 24,
+    "mode": "row",
+    "find": [
+     "3396.00",
+     "47.7",
+     "42.9"
+    ],
+    "status": "confirmed",
+    "stated": "47.7 -> 42.9",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=24"
+   },
+   {
+    "position": "3396.00",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 1215,
+    "mode": "row",
+    "find": [
+     "3396.00",
+     "47.7"
+    ],
+    "status": "confirmed",
+    "stated": "47.7",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1215"
+   },
+   {
+    "position": "3396.00",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 1222,
+    "mode": "row",
+    "find": [
+     "3396.00",
+     "42.9"
+    ],
+    "status": "confirmed",
+    "stated": "42.9",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1222"
+   },
+   {
+    "position": "3396.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "3396.00",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "3396.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "3396.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "1012.00": {
+  "item": {
+   "requested": "1012.00",
+   "code": "1012",
+   "bag_code": "1012.00",
+   "status": "unchanged",
+   "designation": "ABO/RH1 (D)-Antigen, Kontrolle",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Bemerkungen",
+     "from_cell": "J8",
+     "to_cell": "J8",
+     "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+     "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+    }
+   ],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "15.4",
+     "expected": "15.4",
+     "page": 5,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "15.4",
+     "expected": "15.4",
+     "page": 71,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=71",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "15.4",
+     "expected": "15.4",
+     "page": 71,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "number",
+     "part": "heading",
+     "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": true,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "number",
+     "part": "sentence",
+     "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": true,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "page": 4,
+     "page_label": "Seite 4 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "own_section": true,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Bemerkungen"
+    },
+    {
+     "part": "commentary_values",
+     "status": "not_applicable",
+     "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "found",
+     "detail": "wörtlich aus dem eigenen Abschnitt der Position in 2026-07-01 (der Titel nennt die Nummer); ob die Sätze die Änderung begründen, beurteilt der Leser"
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "supported",
+     "detail": "der eigene Abschnitt nennt das Datum der Fassung"
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": []
+  },
+  "excerpts": [
+   [
+    "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+    "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "1012.00",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 5,
+    "mode": "row",
+    "find": [
+     "1012.00",
+     "15.4"
+    ],
+    "status": "confirmed",
+    "stated": "15.4",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+   },
+   {
+    "position": "1012.00",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 71,
+    "mode": "row",
+    "find": [
+     "1012.00",
+     "15.4"
+    ],
+    "status": "confirmed",
+    "stated": "15.4",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=71"
+   },
+   {
+    "position": "1012.00",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 71,
+    "mode": "row",
+    "find": [
+     "1012.00",
+     "15.4"
+    ],
+    "status": "confirmed",
+    "stated": "15.4",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71"
+   },
+   {
+    "position": "1012.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,"
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1012.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1012.00",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "1012.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1012.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "1745.00": {
+  "item": {
+   "requested": "1745.00",
+   "code": "1745",
+   "bag_code": "1745.00",
+   "status": "unchanged",
+   "designation": "Verträglichkeitsprobe nach Type and Screen, ABO/ \nRH1 (D)-Antigenkontrolle des Erythozytenkonzentrats",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Bemerkungen",
+     "from_cell": "J526",
+     "to_cell": "J526",
+     "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+     "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+    }
+   ],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "6.5",
+     "expected": "6.5",
+     "page": 19,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "6.5",
+     "expected": "6.5",
+     "page": 593,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=593",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "6.5",
+     "expected": "6.5",
+     "page": 593,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "number",
+     "part": "sentence",
+     "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "number",
+     "part": "sentence",
+     "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "page": 4,
+     "page_label": "Seite 4 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Bemerkungen"
+    },
+    {
+     "part": "commentary_values",
+     "status": "not_applicable",
+     "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.2 nennen 1745.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.2, der 1745.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Begründung zu prüfen: Sätze in Abschnitt 2.2 nennen 1745.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 2.2, der 1745.00 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [
+   [
+    "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+    "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "1745.00",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 19,
+    "mode": "row",
+    "find": [
+     "1745.00",
+     "6.5"
+    ],
+    "status": "confirmed",
+    "stated": "6.5",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19"
+   },
+   {
+    "position": "1745.00",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 593,
+    "mode": "row",
+    "find": [
+     "1745.00",
+     "6.5"
+    ],
+    "status": "confirmed",
+    "stated": "6.5",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=593"
+   },
+   {
+    "position": "1745.00",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 593,
+    "mode": "row",
+    "find": [
+     "1745.00",
+     "6.5"
+    ],
+    "status": "confirmed",
+    "stated": "6.5",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593"
+   },
+   {
+    "position": "1745.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1745.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1745.00",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "1745.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1745.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "6203.56": {
+  "item": {
+   "requested": "6203.56",
+   "code": "6203.56",
+   "bag_code": "6203.56",
+   "status": "unchanged",
+   "designation": "Hämoglobinopathien",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Bemerkungen",
+     "from_cell": "J1042",
+     "to_cell": "J1043",
+     "from_text": "1. z. B Thalassämien, Sichelzellanämie\n2. Bei Durchführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.",
+     "to_text": "1. z. B Thalassämien, Sichelzellanämie\n2. Bei Durchführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref."
+    }
+   ],
+   "checks": [
+    {
+     "source": "commentary",
+     "edition": "2026-07-01",
+     "status": "to_check",
+     "stated": "18 -> 13",
+     "expected": "193.5 -> 193.5",
+     "page": 4,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60,",
+     "detail": "«von 18 auf 13» S. 4"
+    },
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "193.5",
+     "expected": "193.5",
+     "page": 29,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=29",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "193.5",
+     "expected": "193.5",
+     "page": 662,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=662",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "193.5",
+     "expected": "193.5",
+     "page": 663,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=663",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p4/s2.3/fn1",
+     "page": 4,
+     "page_label": "Seite 4 von 8",
+     "section": "2.3",
+     "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung:",
+     "match": "number",
+     "part": "sentence",
+     "text": "6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60, 6222.56, 6223.56, 6223.60, 6224.61, 6225.60, 6226.56, 6227.61, 6228.60, 6229.56, 6230.56, 6230.60. 6231.60, 6232.56, 6233.56, 6233.60, 6234.56, 6234.60, 6235.56, 6235.61, 6236.56, 6236.60, 6237.56, 6237.60, 6238.61, 6238.62, 6241.56, 6241.60, 6242.56, 6242.60, 6243.56, 6243.60, 6244.56, 6244.60, 6245.56, 6245.60, 6246.56, 6246.60, 6247.56, 6247.60, 6248.61, 6248.62, 6252.56, 6252.60, 6253.56, 6253.61, 6255.56, 6255.60, 6256.56, 6256.60, 6258.56, 6258.60, 6259.56, 6259.60, 6260.56, 6260.61, 6261.62, 6262.56, 6262.60, 6263.56, 6263.60, 6264.56, 6264.60, 6265.61, 6265.62, 6268.56, 6268.60, 6269.56, 6269.60, 6270.56, 6270.60, 6271.56, 6271.60, 6272.56, 6272.60, 6273.61, 6273.62, 6277.56, 6277.60, 6278.56, 6278.60, 6279.56, 6279.60, 6280.61, 6280.62, 6283.56, 6283.61, 6283.62, 6284.56, 6284.60, 6285.56, 6285.60, 6286.56, 6286.60, 6287.56, 6287.60, 6288.61, 6288.62, 6299.56, 6299.60, 6299.61, 6299.62, 6500.56, 6501.56, 6501.60",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p4/s2.3/1",
+     "page": 4,
+     "page_label": "Seite 4 von 8",
+     "section": "2.3",
+     "section_title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+     "match": "content",
+     "part": "sentence",
+     "text": "Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": [
+      "bonnes",
+      "genetik",
+      "gesellschaft",
+      "medizinische",
+      "pratiques",
+      "schweizerischen",
+      "sgmg"
+     ]
+    }
+   ],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p4/s2.3/2",
+     "page": 4,
+     "page_label": "Seite 4 von 8",
+     "section": "2.3",
+     "section_title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "page": 5,
+     "page_label": "Seite 5 von 8",
+     "section": "2.4",
+     "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Bemerkungen"
+    },
+    {
+     "part": "commentary_values",
+     "status": "to_check",
+     "detail": "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 18 auf 13» S. 4; der eingefrorene Schritt von 6203.56 ist 193.5 → 193.5 TP. Ob der Satz diese Position meint, prüft der Leser."
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 6203.56 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Die Sätze zum Inkrafttreten stehen in den Abschnitten 2.3, 2.4, die 6203.56 nur erwähnen; ob sie für diese Position gelten, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Zahl aus dem Kommentar zur Fassung 2026-07-01, nicht gewertet: «von 18 auf 13» S. 4; der eingefrorene Schritt von 6203.56 ist 193.5 → 193.5 TP. Ob der Satz diese Position meint, prüft der Leser.",
+    "Begründung zu prüfen: Sätze in Abschnitt 2.4 nennen 6203.56 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Die Sätze zum Inkrafttreten stehen in den Abschnitten 2.3, 2.4, die 6203.56 nur erwähnen; ob sie für diese Position gelten, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [
+   [
+    "…chführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.",
+    "…chführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref."
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "6203.56",
+    "claim": "commentary_value",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60,"
+    ],
+    "status": "to_check",
+    "stated": "18 -> 13",
+    "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60,",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "6203.56",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 29,
+    "mode": "row",
+    "find": [
+     "6203.56",
+     "193.5"
+    ],
+    "status": "confirmed",
+    "stated": "193.5",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=29"
+   },
+   {
+    "position": "6203.56",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 662,
+    "mode": "row",
+    "find": [
+     "6203.56",
+     "193.5"
+    ],
+    "status": "confirmed",
+    "stated": "193.5",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=662"
+   },
+   {
+    "position": "6203.56",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 663,
+    "mode": "row",
+    "find": [
+     "6203.56",
+     "193.5"
+    ],
+    "status": "confirmed",
+    "stated": "193.5",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=663"
+   },
+   {
+    "position": "6203.56",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60,"
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst. 6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60,",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "6203.56",
+    "claim": "commentary_content",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "6203.56",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "6203.56",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 5,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+   },
+   {
+    "position": "6203.56",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "6203.56",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "1653.00": {
+  "item": {
+   "requested": "1653.00",
+   "code": "1653",
+   "bag_code": "1653.00",
+   "status": "unchanged",
+   "designation": "RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 (c), RH5 (e) und KEL1 (K) Antigene",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Bemerkungen",
+     "from_cell": "J446",
+     "to_cell": "J446",
+     "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+     "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+    }
+   ],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "24.3",
+     "expected": "24.3",
+     "page": 15,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=15",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "24.3",
+     "expected": "24.3",
+     "page": 513,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=513",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "24.3",
+     "expected": "24.3",
+     "page": 513,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=513",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "number",
+     "part": "sentence",
+     "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "page": 3,
+     "page_label": "Seite 3 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "number",
+     "part": "sentence",
+     "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "page": 8,
+     "page_label": "Seite 8 von 8",
+     "section": "4.1",
+     "section_title": "Diverse Änderungen",
+     "match": "number",
+     "part": "sentence",
+     "text": "• In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "page": 4,
+     "page_label": "Seite 4 von 8",
+     "section": "2.2",
+     "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "match": "section",
+     "part": "sentence",
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    },
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "page": 8,
+     "page_label": "Seite 8 von 8",
+     "section": "4.1",
+     "section_title": "Diverse Änderungen",
+     "match": "section",
+     "part": "sentence",
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Bemerkungen"
+    },
+    {
+     "part": "commentary_values",
+     "status": "not_applicable",
+     "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitten 2.2, 4.1 nennen 1653.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Die Sätze zum Inkrafttreten stehen in den Abschnitten 2.2, 4.1, die 1653.00 nur erwähnen; ob sie für diese Position gelten, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Begründung zu prüfen: Sätze in Abschnitten 2.2, 4.1 nennen 1653.00 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Die Sätze zum Inkrafttreten stehen in den Abschnitten 2.2, 4.1, die 1653.00 nur erwähnen; ob sie für diese Position gelten, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [
+   [
+    "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+    "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "1653.00",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 15,
+    "mode": "row",
+    "find": [
+     "1653.00",
+     "24.3"
+    ],
+    "status": "confirmed",
+    "stated": "24.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=15"
+   },
+   {
+    "position": "1653.00",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 513,
+    "mode": "row",
+    "find": [
+     "1653.00",
+     "24.3"
+    ],
+    "status": "confirmed",
+    "stated": "24.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=513"
+   },
+   {
+    "position": "1653.00",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 513,
+    "mode": "row",
+    "find": [
+     "1653.00",
+     "24.3"
+    ],
+    "status": "confirmed",
+    "stated": "24.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=513"
+   },
+   {
+    "position": "1653.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1653.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 3,
+    "mode": "text",
+    "find": [
+     "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+   },
+   {
+    "position": "1653.00",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 8,
+    "mode": "text",
+    "find": [
+     "• In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "• In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+   },
+   {
+    "position": "1653.00",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 4,
+    "mode": "text",
+    "find": [
+     "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+   },
+   {
+    "position": "1653.00",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 8,
+    "mode": "text",
+    "find": [
+     "Die Änderungen treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+   },
+   {
+    "position": "1653.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1653.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "6500.50": {
+  "item": {
+   "requested": "6500.50",
+   "code": "6500.5",
+   "bag_code": "6500.50",
+   "status": "unchanged",
+   "designation": "Pharmakogenetische Analyse",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Limitationen",
+     "from_cell": "I1264",
+     "to_cell": "I1265",
+     "from_text": "1. Nur bei Indikation zur Verabreichung eines Medikaments oder bei Auftreten einer medikamentösen Nebenwirkung oder einer verminderten oder ausbleibenden therapeutischen Wirksamkeit bei der Behandlung mit einem Medikament, bei dem ein wissenschaftlich nachgewiesener Zusammenhang besteht zwischen signifikanten medikamentösen Nebenwirkungen (inkl. toxische Wirkungen) oder einer verminderten oder ausbleibenden therapeutischen Wirksamkeit und den untersuchten Genmutationen.\n2. Nur, wenn die gesuchten Genmutationen nicht dazu dienen, eine Diagnose zu stellen, nach einer Veranlagung für eine genetische Krankheit zu suchen oder eine HLA-Gewebetypisierung, ohne Zusammenhang mit der Verabreichung des Medikaments durchzuführen.\n3. Verordnung der Analyse durch alle Ärzte und Ärztinnen unabhängig vom Weiterbildungstitel gemäss der «Liste der Schweizerischen Gesellschaft für Klinische Pharmakologie und Toxikologie (SGKPT) der gängigen pharmakogenetischen Tests, die durch jeden Arzt oder jede Ärztin unabhängig vom Facharzttitel verordnet werden können», Version 3.0 vom 11.07.2019 (www.bag.admin.ch/ref).\n4. Für Medikamente, die nicht auf der Liste der SGKPT stehen, Verordnung der Analyse nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und und Toxikologie gemäss Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+     "to_text": "1. Nur bei Indikation zur Verabreichung eines Medikaments oder bei Auftreten einer medikamentösen Nebenwirkung oder einer verminderten oder ausbleibenden therapeutischen Wirksamkeit bei der Behandlung mit einem Medikament, bei dem ein wissenschaftlich nachgewiesener Zusammenhang besteht zwischen signifikanten medikamentösen Nebenwirkungen (inkl. toxische Wirkungen) oder einer verminderten oder ausbleibenden therapeutischen Wirksamkeit und den untersuchten Genmutationen.\n2. Nur, wenn die gesuchten Genmutationen nicht dazu dienen, eine Diagnose zu stellen, nach einer Veranlagung für eine genetische Krankheit zu suchen oder eine HLA-Gewebetypisierung, ohne Zusammenhang mit der Verabreichung des Medikaments durchzuführen.\n3. Verordnung der Analyse durch alle Ärzte und Ärztinnen unabhängig vom Weiterbildungstitel gemäss der «Liste der Schweizerischen Gesellschaft für Klinische Pharmakologie und Toxikologie (SGKPT) der gängigen pharmakogenetischen Tests, die durch jeden Arzt oder jede Ärztin unabhängig vom Facharzttitel verordnet werden können», Version 3.0 vom 11.07.2019 (www.bag.admin.ch/ref).\n4. Für Medikamente, die nicht auf der Liste der SGKPT stehen, Verordnung der Analyse nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und Toxikologie gemäss Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+    }
+   ],
+   "checks": [
+    {
+     "source": "official_amendment",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "83.7",
+     "expected": "83.7",
+     "page": 205,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=205",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "83.7",
+     "expected": "83.7",
+     "page": 920,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=920",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "83.7",
+     "expected": "83.7",
+     "page": 927,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=927",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "page": 8,
+     "page_label": "Seite 8 von 8",
+     "section": "4.1",
+     "section_title": "Diverse Änderungen",
+     "match": "number",
+     "part": "sentence",
+     "text": "• In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "content": [],
+   "in_force": [
+    {
+     "edition": "2026-07-01",
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "page": 8,
+     "page_label": "Seite 8 von 8",
+     "section": "4.1",
+     "section_title": "Diverse Änderungen",
+     "match": "section",
+     "part": "sentence",
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+     "page_verified": true,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8",
+     "own_section": false,
+     "shortened": false,
+     "pairs": [],
+     "matched": []
+    }
+   ],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Limitationen"
+    },
+    {
+     "part": "commentary_values",
+     "status": "not_applicable",
+     "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+    },
+    {
+     "part": "official_amendment",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "to_check",
+     "detail": "Begründung zu prüfen: Sätze in Abschnitt 4.1 nennen 6500.50 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "to_check",
+     "detail": "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 4.1, der 6500.50 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "supported",
+     "detail": "jeder zitierte Text steht auf seiner Seite"
+    }
+   ],
+   "open_points": [
+    "Begründung zu prüfen: Sätze in Abschnitt 4.1 nennen 6500.50 (Nummer oder Bezeichnung), aber kein Abschnitt ist der Position gewidmet; ob sie die Änderung begründen, prüft der Brief nicht. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten zu prüfen: Der Satz zum Inkrafttreten steht in Abschnitt 4.1, der 6500.50 nur erwähnt; ob er für diese Position gilt, prüft der Brief nicht. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [
+   [
+    "…ztinnen mit eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und und Toxikologie gemäss Bundesgesetz vom 23. Juni 2006 über die universitären Medizin…",
+    "…ztinnen mit eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und Toxikologie gemäss Bundesgesetz vom 23. Juni 2006 über die universitären Medizin…"
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "6500.50",
+    "claim": "official_amendment",
+    "role": "official_amendment",
+    "edition": "2026-07-01",
+    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "kind": "amendment_pdf",
+    "page": 205,
+    "mode": "row",
+    "find": [
+     "6500.50",
+     "83.7"
+    ],
+    "status": "confirmed",
+    "stated": "83.7",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=205"
+   },
+   {
+    "position": "6500.50",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 920,
+    "mode": "row",
+    "find": [
+     "6500.50",
+     "83.7"
+    ],
+    "status": "confirmed",
+    "stated": "83.7",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=920"
+   },
+   {
+    "position": "6500.50",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 927,
+    "mode": "row",
+    "find": [
+     "6500.50",
+     "83.7"
+    ],
+    "status": "confirmed",
+    "stated": "83.7",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=927"
+   },
+   {
+    "position": "6500.50",
+    "claim": "commentary",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 8,
+    "mode": "text",
+    "find": [
+     "• In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "• In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+   },
+   {
+    "position": "6500.50",
+    "claim": "in_force",
+    "role": "commentary",
+    "edition": "2026-07-01",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "kind": "commentary_pdf",
+    "page": 8,
+    "mode": "text",
+    "find": [
+     "Die Änderungen treten per 1. Juli 2026 in Kraft."
+    ],
+    "status": "verified_on_page",
+    "stated": null,
+    "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+   },
+   {
+    "position": "6500.50",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "6500.50",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ },
+ "1762.00": {
+  "item": {
+   "requested": "1762.00",
+   "code": "1762",
+   "bag_code": "1762.00",
+   "status": "unchanged",
+   "designation": "Zell-/Zellbestandteil- Separation (Percoll-Test)",
+   "valid_from": "2026-07-01",
+   "changes": [],
+   "tax_point_steps": [],
+   "text_changes": [
+    {
+     "column": "Gynäkologie und Geburtshilfe",
+     "from_cell": "AG541",
+     "to_cell": "AG541",
+     "from_text": "Oui",
+     "to_text": "Ja"
+    }
+   ],
+   "checks": [
+    {
+     "source": "list_pdf_from",
+     "edition": "2026-01-01",
+     "status": "confirmed",
+     "stated": "60.3",
+     "expected": "60.3",
+     "page": 608,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=608",
+     "text": null,
+     "detail": null
+    },
+    {
+     "source": "list_pdf_to",
+     "edition": "2026-07-01",
+     "status": "confirmed",
+     "stated": "60.3",
+     "expected": "60.3",
+     "page": 608,
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=608",
+     "text": null,
+     "detail": null
+    }
+   ],
+   "commentary": [],
+   "content": [],
+   "in_force": [],
+   "notes": [],
+   "coverage": [
+    {
+     "part": "values",
+     "status": "supported",
+     "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Gynäkologie und Geburtshilfe"
+    },
+    {
+     "part": "commentary_values",
+     "status": "not_applicable",
+     "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+    },
+    {
+     "part": "official_amendment",
+     "status": "not_applicable",
+     "detail": "nennt die Position nicht; dort keine Taxpunkt-Änderung erwartet"
+    },
+    {
+     "part": "list_pdf",
+     "status": "supported",
+     "detail": "zeigt dieselben Taxpunkte"
+    },
+    {
+     "part": "reason",
+     "status": "open",
+     "detail": "Begründung offen: Kein Satz des Kommentars zur Fassung 1. Juli 2026 nennt 1762.00 mit Nummer oder Bezeichnung. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "effective_date",
+     "status": "supported",
+     "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+    },
+    {
+     "part": "in_force",
+     "status": "open",
+     "detail": "Inkrafttreten im Kommentar offen: Kein zugeordneter Abschnitt sagt, ab wann die Änderung von 1762.00 gilt; gültig ab 1. Juli 2026 nur laut Stichtag der Fassung und Titel des Dokuments. Betrifft die Fassung 2026-07-01."
+    },
+    {
+     "part": "pages",
+     "status": "not_applicable",
+     "detail": "kein Kommentartext zugeordnet"
+    }
+   ],
+   "open_points": [
+    "Begründung offen: Kein Satz des Kommentars zur Fassung 1. Juli 2026 nennt 1762.00 mit Nummer oder Bezeichnung. Betrifft die Fassung 2026-07-01.",
+    "Inkrafttreten im Kommentar offen: Kein zugeordneter Abschnitt sagt, ab wann die Änderung von 1762.00 gilt; gültig ab 1. Juli 2026 nur laut Stichtag der Fassung und Titel des Dokuments. Betrifft die Fassung 2026-07-01."
+   ]
+  },
+  "excerpts": [
+   [
+    "Oui",
+    "Ja"
+   ]
+  ],
+  "anchors": [
+   {
+    "position": "1762.00",
+    "claim": "list_pdf_from",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "kind": "full_list_pdf",
+    "page": 608,
+    "mode": "row",
+    "find": [
+     "1762.00",
+     "60.3"
+    ],
+    "status": "confirmed",
+    "stated": "60.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=608"
+   },
+   {
+    "position": "1762.00",
+    "claim": "list_pdf_to",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "kind": "full_list_pdf",
+    "page": 608,
+    "mode": "row",
+    "find": [
+     "1762.00",
+     "60.3"
+    ],
+    "status": "confirmed",
+    "stated": "60.3",
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=608"
+   },
+   {
+    "position": "1762.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "position": "1762.00",
+    "claim": "workbook",
+    "role": "official_list",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "kind": "full_list_xlsx",
+    "page": null,
+    "mode": "cells",
+    "find": [],
+    "status": null,
+    "stated": null,
+    "text": null,
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ }
+}

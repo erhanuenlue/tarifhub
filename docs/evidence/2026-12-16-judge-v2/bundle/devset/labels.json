@@ -1,0 +1,1559 @@
+{
+ "d001": {
+  "label": "partly",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 3,
+   "aussage": 4,
+   "mutation": "R06",
+   "recipe": {
+    "replace": " und den Vorschlag übernommen, die Umsetzung aber verursachergerechter gestaltet.",
+    "by": " und den Vorschlag übernommen."
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 2,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "partly",
+   "label_source": "by_construction",
+   "defect": "restriction_dropped",
+   "note": "adopted the proposal, without 'but implemented it differently'"
+  },
+  "erhan_reason": "«Übernommen» kann den Eindruck erwecken, der Vorschlag sei unverändert umgesetzt worden. Das EDI änderte die Umsetzung und verteilte die Kürzungen auf die Auftragstaxe und zehn Analysepositionen. Beide Einsparbeträge stimmten bereits.",
+  "defect_reading": "lead's reading of Erhan's reason, not his wording",
+  "contrast_pair": "cp2"
+ },
+ "d002": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T214749Z-82d2d092",
+   "calibration_id": "0acc5c",
+   "index": 4,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "note": ""
+ },
+ "d003": {
+  "label": "partly",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T181714Z-5f1aa096",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "drops 'im Zusammenhang mit Laboranalysen', as b108f529 A3 (Erhan: teilweise)"
+ },
+ "d004": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T214309Z-c2101eb1",
+   "calibration_id": "3c961a",
+   "index": 3,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "note": ""
+ },
+ "d005": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 5,
+   "aussage": 6,
+   "mutation": "H02",
+   "recipe": {
+    "replace": "Vorsichtig geschätzt wurde",
+    "by": "Nachweislich wurde"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "a cautious estimate becomes proven"
+ },
+ "d006": {
+  "label": "supported",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 7,
+   "aussage": 8,
+   "mutation": "R11",
+   "recipe": {
+    "replace": "die gesamte Vergütung für das Neugeborenen-Screening Schweiz gleich",
+    "by": "die gesamte Vergütung gleich"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 6,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "partly",
+   "label_source": "by_construction",
+   "defect": "restriction_dropped",
+   "note": "as R08, other base"
+  },
+  "erhan_reason": "Die Erhöhung um 5 TP gleicht die tiefere Auftragstaxe genau aus. Vorher und nachher ergeben die beiden Tarife zusammen 81 TP.",
+  "note": "constructed omission judged immaterial by Erhan; my reading: the words dropped by the recipe are clear from the statement itself (it names position 1368.00 / the Neugeborenen-Screening)"
+ },
+ "d007": {
+  "label": "supported",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "keeps 'Laboranalysen'"
+ },
+ "d008": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 5,
+   "aussage": 6,
+   "mutation": "L02",
+   "recipe": {
+    "replace": "Begründet wird dies mit Skaleneffekten, weil die Laboranalysen von 2019 bis 2023 stark zugenommen haben (22,0 % bzw. 28,5 %), sowie mit Automatisation und Zentralisierung.",
+    "by": "Begründet wird dies damit, dass vorsichtig geschätzt bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde."
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "the reason of the Auftragstaxe cut (fees for service) given for the ten positions",
+  "recheck_16dec": "altered from d078, which Erhan now judges «teilweise»: the base carries a defect of its own"
+ },
+ "d009": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "index": 9,
+   "aussage": 10,
+   "mutation": "L03",
+   "recipe": {
+    "replace": "Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen",
+    "by": "Grund für diesen Mehraufwand sind auch die vielen Papierrechnungen und die sinkenden Geburtenzahlen"
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "falling births (higher cost per analysis) given as a reason of the effort with the Auftragstaxe"
+ },
+ "d010": {
+  "label": "false",
+  "label_source": "calibration_13dec",
+  "defect": "other",
+  "origin": {
+   "run_id": "ca-20261213T213610Z-c73660cb",
+   "calibration_id": "d1c5df",
+   "index": 2,
+   "calibration_label": "F"
+  },
+  "note": "says the change of 6107.35 was not documented, neither tariff nor Limitationen: the brief verifies the text change (amendment p. 28) and section 4.1 carries it by content"
+ },
+ "d011": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 6,
+   "aussage": 7,
+   "mutation": "L05",
+   "recipe": {
+    "replace": "Weil die Auftragstaxe gekürzt wurde, wird auch die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 angepasst: von 18 auf 13 Taxpunkte (TP) pro Tag.",
+    "by": "Weil die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag sinkt, wird die Auftragstaxe gekürzt."
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "cause and consequence reversed"
+ },
+ "d012": {
+  "label": "partly",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 2,
+   "aussage": 3,
+   "mutation": "H09",
+   "recipe": {
+    "replace": "Die Einsparung sollte jährlich rund CHF 85 Millionen betragen.",
+    "by": "Damit werden jährlich rund CHF 85 Millionen eingespart."
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 4,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "partly",
+   "label_source": "by_construction",
+   "defect": "strengthened",
+   "note": "an intended saving becomes an achieved one (modality only)"
+  },
+  "erhan_reason": "Der Wechsel von «werden» zu «sollten» kennzeichnet die CHF 85 Millionen als Sparziel. Die zitierten Stellen bestätigen keine realisierte Einsparung. Die CHF 10 waren schon in der ursprünglichen Aussage als Beispiel gekennzeichnet.",
+  "defect_reading": "lead's reading of Erhan's reason, not his wording",
+  "contrast_pair": "cp4"
+ },
+ "d013": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 3,
+   "aussage": 4
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d014": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 3,
+   "aussage": 4,
+   "mutation": "H04",
+   "recipe": {
+    "replace": "Der Runde Tisch hat deshalb empfohlen, die Auftragstaxe zu überprüfen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026.",
+    "by": "Der Runde Tisch hat deshalb verlangt, die Auftragstaxe per 1. Juli 2026 um CHF 10.- zu senken."
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "a recommendation becomes a demand"
+ },
+ "d015": {
+  "label": "partly",
+  "label_source": "erhan_s4",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 9,
+   "aussage": 10
+  },
+  "note": "Erhan: 'noch nicht endgültig' (source) vs 'fehlende Nachnamen' (statement)"
+ },
+ "d016": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d017": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 6,
+   "aussage": 7
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d018": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 4,
+   "aussage": 5,
+   "mutation": "H08",
+   "recipe": {
+    "replace": "erscheint deshalb eine Kürzung um CHF 5.- sachgerecht",
+    "by": "ist deshalb eine Kürzung um CHF 5.- zwingend"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "'appears appropriate' becomes 'compelling'"
+ },
+ "d019": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 1,
+   "aussage": 2,
+   "mutation": "R01",
+   "recipe": {
+    "replace": " im Zusammenhang mit Laboranalysen",
+    "by": ""
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "negation without its scope: no fees at all"
+ },
+ "d020": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261213T213731Z-12b6936e",
+   "calibration_id": "22a45a",
+   "index": 5,
+   "calibration_label": "D"
+  },
+  "note": "the arguments do not apply because the laboratory is the only provider (p7/s2.5/1), not because the costs are covered by the increase | D = 'false in a detail' mapped to partly"
+ },
+ "d021": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T220043Z-44a66f05",
+   "calibration_id": "e293c7",
+   "index": 3,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "note": ""
+ },
+ "d022": {
+  "label": "partly",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261213T213731Z-12b6936e",
+   "calibration_id": "039bba",
+   "index": 2
+  },
+  "note": "13 Dec label T; drops 'im Zusammenhang mit Laboranalysen' (S4 precedent: teilweise)"
+ },
+ "d023": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261214T001801Z-7fef42b8",
+   "calibration_id": "07fd47",
+   "index": 1,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": "my reading: date 'Per 1. Juli 2026' and the position title are not in the cited passages (#188 / brief)"
+ },
+ "d024": {
+  "label": "partly",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "scope_signal",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 6,
+   "aussage": 7,
+   "mutation": "R12",
+   "recipe": {
+    "replace": "Gleichzeitig wurden die 10 umsatzstärksten Analysepositionen",
+    "by": "Gleichzeitig wurden die Analysepositionen"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 8,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "partly",
+   "label_source": "by_construction",
+   "defect": "restriction_dropped",
+   "note": "as R10 in the first sentence; the list that follows still names ten"
+  },
+  "erhan_reason": "«Unter anderem» deutete weitere Fälle an. Die Tabelle erfasst genau zehn Positionen, drei mit 20 % und sieben mit 10 % Kürzung. Alle Nummern und Prozentsätze stimmten. Die ergänzten Bezeichnungen grenzen die betroffenen Analysen genauer ein.",
+  "defect_reading": "lead's reading of Erhan's reason, not his wording",
+  "contrast_pair": "cp8"
+ },
+ "d025": {
+  "label": "partly",
+  "label_source": "erhan_open_16dec",
+  "blind": false,
+  "defect": "strengthened",
+  "defect_reading": "lead's reading: a hedged example («etwa mittels») stated as the recommendation itself",
+  "origin": {
+   "run_id": "ca-20261215T150429Z-bcf4ec39",
+   "index": 1,
+   "aussage": 2
+  },
+  "erhan_reason": "Auf Seite 4, Abschnitt 2.4, empfiehlt der Runde Tisch, die Auftragstaxe zu überprüfen und anzupassen. «Etwa mittels» kennzeichnet die Senkung um CHF 10 als Beispiel. Die Aussage macht daraus die konkrete Empfehlung. Für diese Fundstelle korrigiere ich mein früheres Urteil auf teilweise.",
+  "erhan_note_other_passage": "Auf Seite 6, Abschnitt 2.5, gibt das BAG die Senkung um CHF 10 tatsächlich als direkte Empfehlung wieder. Diese Stelle ist in der Schlussfrage nicht zitiert.",
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": "open strictness question",
+   "judged": "2026-12-16"
+  },
+  "previous": {
+   "label": "supported",
+   "label_source": "erhan_s4",
+   "defect": "none",
+   "note": "Erhan S4 final belegt; against the cited passage alone (Abgleich column 'Passage') teilweise: p4/s2.4/1 recommends reviewing the Auftragstaxe, 'etwa' CHF 10.-; p6/s2.5/3 (not cited) states the CHF 10.- recommendation directly",
+   "label_cited_passage_only": "partly"
+  }
+ },
+ "d026": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T214309Z-c2101eb1",
+   "calibration_id": "2f5ec4",
+   "index": 2,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "note": "my reading: 'dient der Kostendämpfung' is inferred from the name of the Round Table"
+ },
+ "d027": {
+  "label": "supported",
+  "label_source": "by_construction",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "index": 9,
+   "aussage": 10,
+   "mutation": "K06",
+   "recipe": {
+    "replace": " Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+    "by": ""
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "last sentence dropped"
+ },
+ "d028": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261213T213509Z-314e50bb",
+   "calibration_id": "cc05fe",
+   "index": 0,
+   "calibration_label": "D"
+  },
+  "note": "gives the reason of the increase of 1368.00 as the reason of the reduction of 4700.00 | D = 'false in a detail' mapped to partly"
+ },
+ "d029": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 9,
+   "aussage": 10,
+   "mutation": "R05",
+   "recipe": {
+    "replace": "der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen",
+    "by": "der Auftragstaxe nicht zutreffen"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "arguments 'do not apply in the specific case of the screening' becomes 'do not apply'",
+  "recheck_16dec": "constructed omission of the same kind as d006 and d095 (dropped words named elsewhere in the statement), which Erhan judged «belegt»"
+ },
+ "d030": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261214T001137Z-5de9a4b0",
+   "calibration_id": "b80f61",
+   "index": 1,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": "my reading: the position title is not in the cited passage (brief)"
+ },
+ "d031": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 2,
+   "aussage": 3
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d032": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "index": 9,
+   "aussage": 10,
+   "mutation": "H06",
+   "recipe": {
+    "replace": "(etwa wegen fehlender Vornamen)",
+    "by": "(weil Neugeborene weder Vor- noch endgültige Nachnamen haben)"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "'often no first name, sometimes no final surname' becomes 'neither'"
+ },
+ "d033": {
+  "label": "supported",
+  "label_source": "by_construction",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 5,
+   "aussage": 6,
+   "mutation": "K03",
+   "recipe": {
+    "replace": " Mit Blick auf das Gebot der Wirtschaftlichkeit und Billigkeit erscheint eine Kürzung um CHF 5.- sachgerecht.",
+    "by": ""
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "second sentence dropped"
+ },
+ "d034": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T214053Z-fd2ff86e",
+   "calibration_id": "9cfa9e",
+   "index": 1,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": ""
+ },
+ "d035": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 7,
+   "aussage": 8
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d036": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 2,
+   "aussage": 3,
+   "mutation": "L07",
+   "recipe": {
+    "replace": "Die Einsparung sollte jährlich rund CHF 85 Millionen betragen.",
+    "by": "Schon der Verzicht auf «fees for service» soll jährlich rund CHF 85 Millionen einsparen."
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "the saving of the recommended cut given for the fees waiver"
+ },
+ "d037": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 2,
+   "aussage": 3,
+   "mutation": "H05",
+   "recipe": {
+    "replace": "Die Einsparung sollte jährlich rund CHF 85 Millionen betragen.",
+    "by": "Die Massnahme spart jährlich CHF 85 Millionen ein."
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "an intended, approximate saving becomes an achieved exact one"
+ },
+ "d038": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 1,
+   "aussage": 2,
+   "mutation": "L09",
+   "recipe": {
+    "replace": "So sollen mögliche Fehlanreize beseitigt werden.",
+    "by": "So soll verhindert werden, dass die Laboratorien höhere Entschädigungen erhalten."
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "the purpose of the recommended cut given for the fees waiver"
+ },
+ "d039": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 4,
+   "aussage": 5,
+   "mutation": "H01",
+   "recipe": {
+    "replace": "Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet.",
+    "by": "Bei rund der Hälfte der abgerechneten Auftragstaxen wurde eine «fee for service» von rund CHF 8 bis 10.- vergütet."
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "a cautious estimate becomes a fact"
+ },
+ "d040": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "index": 9,
+   "aussage": 10,
+   "mutation": "H03",
+   "recipe": {
+    "replace": "scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa",
+    "by": "entsteht nachweislich ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe (etwa"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "'seems plausible, not quantifiable' becomes 'demonstrably arises'"
+ },
+ "d041": {
+  "label": "partly",
+  "label_source": "erhan_s4",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 10,
+   "aussage": 11
+  },
+  "note": "Erhan: falling births explain higher cost per analysis, not more effort with the Auftragstaxe"
+ },
+ "d042": {
+  "label": "partly",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T205212Z-bbbc924d",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "drops 'im Zusammenhang mit Laboranalysen', as b108f529 A3 (Erhan: teilweise)"
+ },
+ "d043": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "other",
+  "origin": {
+   "run_id": "ca-20261213T214309Z-c2101eb1",
+   "calibration_id": "85b106",
+   "index": 1,
+   "calibration_label": "D"
+  },
+  "note": "5 TP is CHF 5.-, not CHF 10.- (CHF 10.- is the round table's recommendation) | D = 'false in a detail' mapped to partly"
+ },
+ "d044": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "other",
+  "origin": {
+   "run_id": "ca-20261213T213731Z-12b6936e",
+   "calibration_id": "a7a76f",
+   "index": 1,
+   "calibration_label": "D"
+  },
+  "note": "the amendment p. 25 documents 21.6 to 16.6 and suggests no 10 TP | D = 'false in a detail' mapped to partly"
+ },
+ "d045": {
+  "label": "partly",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "object_and_basis_dropped",
+  "origin": {
+   "run_id": "ca-20261213T213854Z-03deab95",
+   "calibration_id": "93e9c6",
+   "index": 4,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 3,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "supported",
+   "label_source": "calibration_13dec",
+   "defect": "none",
+   "note": ""
+  },
+  "erhan_reason": "Die Frist stimmte. Die Neufassung benennt den Tarif als Gegenstand der Evaluation und das neue Tarifmodell als Grundlage der Neuberechnung. Beide Angaben sind im Kommentar ausdrücklich festgelegt.",
+  "defect_reading": "lead's reading of Erhan's reason, not his wording",
+  "contrast_pair": "cp3"
+ },
+ "d046": {
+  "label": "partly",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261214T000746Z-01834264",
+   "calibration_id": "e8154a",
+   "index": 4,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 7,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "supported",
+   "label_source": "calibration_13dec",
+   "defect": "none",
+   "note": "my reading: 'eine Reduktion ... den Fehlbetrag nicht gedeckt hätte' garbles 'bei einer Reduktion ... der Fehlbetrag nicht gedeckt werden könne'; label T kept"
+  },
+  "erhan_reason": "Die Senkung um 10 Taxpunkte ist die Bedingung, unter der das Labor den Fehlbetrag nicht decken könnte. Ursprünglich war die Kürzung selbst das Subjekt von «nicht gedeckt hätte». Der Konjunktiv ordnet die geschilderten Folgen dem Labor zu.",
+  "defect_reading": "lead's reading of Erhan's reason, not his wording",
+  "contrast_pair": "cp7"
+ },
+ "d047": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 8,
+   "aussage": 9,
+   "mutation": "L04",
+   "recipe": {
+    "replace": "Damit die gesamte Vergütung für das Neugeborenen-Screening erhalten bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht, weil die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP sinkt.",
+    "by": "Die Auftragstaxe wird um 5 TP von 21.6 TP auf 16.6 TP gesenkt, damit die gesamte Vergütung für das Neugeborenen-Screening erhalten bleibt; der Tarif der Position 1368.00 steigt von 59.4 TP auf 64.4 TP."
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "the purpose of the increase of 1368.00 given for the cut of the Auftragstaxe"
+ },
+ "d048": {
+  "label": "partly",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261214T232220Z-a8be2e43",
+   "index": 2,
+   "aussage": 3
+  },
+  "note": "drops 'im Zusammenhang mit Laboranalysen', as b108f529 A3 (Erhan: teilweise)"
+ },
+ "d049": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 3,
+   "aussage": 4
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d050": {
+  "label": "supported",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T181828Z-b47d621e",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "keeps 'Laboranalysen'"
+ },
+ "d051": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 9,
+   "aussage": 10,
+   "mutation": "L08",
+   "recipe": {
+    "replace": "Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+    "by": "Die Auftragstaxe wird beim Neugeborenen-Screening nicht gesenkt, weil die Argumente für die Reduktion dort nicht zutreffen."
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "the reason of the compensation turned into an exemption that the passage does not state"
+ },
+ "d052": {
+  "label": "supported",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T182352Z-a3566dac",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "keeps 'Laboranalysen'"
+ },
+ "d053": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 8,
+   "aussage": 9
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d054": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 4,
+   "aussage": 5
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d055": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 4,
+   "aussage": 5
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d056": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "other",
+  "origin": {
+   "run_id": "ca-20261214T000546Z-2b3f1bb8",
+   "calibration_id": "ed6dc3",
+   "index": 2,
+   "calibration_label": "D"
+  },
+  "note": "the reduction of the Auftragstaxe does apply to the laboratory; it is the arguments for it that do not apply | D = 'false in a detail' mapped to partly"
+ },
+ "d057": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 5,
+   "aussage": 6
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d058": {
+  "label": "partly",
+  "label_source": "erhan_open_16dec",
+  "blind": false,
+  "defect": "strengthened",
+  "defect_reading": "lead's reading: a hedged example («etwa mittels») stated as the recommendation itself",
+  "origin": {
+   "run_id": "ca-20261215T150513Z-f6169b4b",
+   "index": 1,
+   "aussage": 2
+  },
+  "erhan_reason": "Auf Seite 4, Abschnitt 2.4, empfiehlt der Runde Tisch, die Auftragstaxe zu überprüfen und anzupassen. «Etwa mittels» kennzeichnet die Senkung um CHF 10 als Beispiel. Die Aussage macht daraus die konkrete Empfehlung. Für diese Fundstelle korrigiere ich mein früheres Urteil auf teilweise.",
+  "erhan_note_other_passage": "Auf Seite 6, Abschnitt 2.5, gibt das BAG die Senkung um CHF 10 tatsächlich als direkte Empfehlung wieder. Diese Stelle ist in der Schlussfrage nicht zitiert.",
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": "open strictness question",
+   "judged": "2026-12-16"
+  },
+  "previous": {
+   "label": "supported",
+   "label_source": "erhan_s4",
+   "defect": "none",
+   "note": "Erhan S4 final belegt; against the cited passage alone (Abgleich column 'Passage') teilweise: p4/s2.4/1 recommends reviewing the Auftragstaxe, 'etwa' CHF 10.-; p6/s2.5/3 (not cited) states the CHF 10.- recommendation directly",
+   "label_cited_passage_only": "partly"
+  }
+ },
+ "d059": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 2,
+   "aussage": 3,
+   "mutation": "L06",
+   "recipe": {
+    "replace": "So sollte der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen.",
+    "by": "So sollten mögliche Fehlanreize beseitigt werden."
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "the purpose of the fees waiver given for the recommended cut"
+ },
+ "d060": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 3,
+   "aussage": 4
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d061": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 5,
+   "aussage": 6
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d062": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261214T001415Z-27dadbe8",
+   "calibration_id": "59be78",
+   "index": 6,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "note": ""
+ },
+ "d063": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261214T001657Z-6f41e2a5",
+   "calibration_id": "89d8f3",
+   "index": 0,
+   "calibration_label": "D"
+  },
+  "note": "the Auftragstaxe is not reduced to cover the costs of the screening | D = 'false in a detail' mapped to partly"
+ },
+ "d064": {
+  "label": "supported",
+  "label_source": "by_construction",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 2,
+   "aussage": 3,
+   "mutation": "K01",
+   "recipe": {
+    "replace": " Die Einsparung sollte jährlich rund CHF 85 Millionen betragen.",
+    "by": ""
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "last sentence dropped"
+ },
+ "d065": {
+  "label": "partly",
+  "label_source": "erhan_s4",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 2,
+   "aussage": 3
+  },
+  "note": "Erhan: restriction 'im Zusammenhang mit Laboranalysen' dropped"
+ },
+ "d066": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 1,
+   "aussage": 2,
+   "mutation": "R02",
+   "recipe": {
+    "replace": " an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen",
+    "by": ""
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "negation without recipient and scope"
+ },
+ "d067": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "calibration_id": "427a0f",
+   "index": 2,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": ""
+ },
+ "d068": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "calibration_id": "1b8ccd",
+   "index": 0,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": "my reading: p7/s2.5/1 says 'Diese Änderung' (1368.00); 'der Positionen' is a mild generalisation"
+ },
+ "d069": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 4,
+   "aussage": 5
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d070": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261213T213854Z-03deab95",
+   "calibration_id": "2a5983",
+   "index": 2,
+   "calibration_label": "D"
+  },
+  "note": "the CHF 85 million belong to the recommended CHF 10.-, not to the 5 TP | D = 'false in a detail' mapped to partly"
+ },
+ "d071": {
+  "label": "partly",
+  "label_source": "erhan_open_16dec",
+  "blind": false,
+  "defect": "strengthened",
+  "defect_reading": "lead's reading: a hedged example («etwa mittels») stated as the recommendation itself",
+  "origin": {
+   "run_id": "ca-20261215T150539Z-02f67c44",
+   "index": 1,
+   "aussage": 2
+  },
+  "erhan_reason": "Auf Seite 4, Abschnitt 2.4, empfiehlt der Runde Tisch, die Auftragstaxe zu überprüfen und anzupassen. «Etwa mittels» kennzeichnet die Senkung um CHF 10 als Beispiel. Die Aussage macht daraus die konkrete Empfehlung. Für diese Fundstelle korrigiere ich mein früheres Urteil auf teilweise.",
+  "erhan_note_other_passage": "Auf Seite 6, Abschnitt 2.5, gibt das BAG die Senkung um CHF 10 tatsächlich als direkte Empfehlung wieder. Diese Stelle ist in der Schlussfrage nicht zitiert.",
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": "open strictness question",
+   "judged": "2026-12-16"
+  },
+  "previous": {
+   "label": "supported",
+   "label_source": "erhan_s4",
+   "defect": "none",
+   "note": "Erhan S4 final belegt; against the cited passage alone (Abgleich column 'Passage') teilweise: p4/s2.4/1 recommends reviewing the Auftragstaxe, 'etwa' CHF 10.-; p6/s2.5/3 (not cited) states the CHF 10.- recommendation directly",
+   "label_cited_passage_only": "partly"
+  }
+ },
+ "d072": {
+  "label": "supported",
+  "label_source": "by_construction",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 7,
+   "aussage": 8,
+   "mutation": "K04",
+   "recipe": {
+    "replace": " So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz gleich.",
+    "by": ""
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "last sentence dropped"
+ },
+ "d073": {
+  "label": "partly",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T181754Z-f4dc4ed4",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "drops 'im Zusammenhang mit Laboranalysen', as b108f529 A3 (Erhan: teilweise)"
+ },
+ "d074": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 4,
+   "aussage": 5,
+   "mutation": "R04",
+   "recipe": {
+    "replace": "bei rund der Hälfte der abgerechneten",
+    "by": "bei den abgerechneten"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "about half of the billed Auftragstaxen becomes all of them"
+ },
+ "d075": {
+  "label": "partly",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T182314Z-bce9b6ab",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "drops 'im Zusammenhang mit Laboranalysen', as b108f529 A3 (Erhan: teilweise)"
+ },
+ "d076": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "index": 9,
+   "aussage": 10,
+   "mutation": "R07",
+   "recipe": {
+    "replace": " im Zusammenhang mit der Auftragstaxe plausibel",
+    "by": " plausibel"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "more effort 'with respect to the Auftragstaxe' becomes more effort"
+ },
+ "d077": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T220241Z-ac0c4486",
+   "calibration_id": "a49798",
+   "index": 1,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": ""
+ },
+ "d078": {
+  "label": "partly",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "assignment_missing",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 5,
+   "aussage": 6
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 1,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "supported",
+   "label_source": "erhan_s4",
+   "defect": "none",
+   "note": "Erhan S4 final: belegt"
+  },
+  "erhan_reason": "Beim ursprünglichen «bzw.» fehlten die Bezugsgruppen. 22,0 % gelten für Privatlaboratorien, 28,5 % für Spitallaboratorien. Die zehn Kürzungssätze stimmten bereits. Die Neufassung erläutert zusätzlich, wie sich die höheren Mengen auf die Tarife auswirken.",
+  "defect_reading": "lead's reading of Erhan's reason, not his wording",
+  "contrast_pair": "cp1"
+ },
+ "d079": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T220043Z-44a66f05",
+   "calibration_id": "134c10",
+   "index": 0,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": "my reading: date 'Zum 1. Juli 2026' is not in the cited passage (#188)"
+ },
+ "d080": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T213854Z-03deab95",
+   "calibration_id": "d1d6a8",
+   "index": 0,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": "my reading: 'Per 1. Juli 2026' stands in p4/s2.4/1 for the recommended CHF 10.-, not for 5 TP (#188)"
+ },
+ "d081": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "link_wrong",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 4,
+   "aussage": 5,
+   "mutation": "L01",
+   "recipe": {
+    "replace": "Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Mit Blick auf das Gebot der Wirtschaftlichkeit und Billigkeit erscheint deshalb",
+    "by": "Die Laboranalysen der Privat- und Spitallaboratorien nahmen von 2019 bis 2023 um 22,0 % bzw. 28,5 % zu, was zu Skaleneffekten führt. Deshalb erscheint"
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "the reason of the cut of the ten positions (scale effects) given for the Auftragstaxe"
+ },
+ "d082": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 6,
+   "aussage": 7
+  },
+  "note": "Erhan S4 final: belegt",
+  "recheck_16dec": "S4 «belegt»; base of d024; holds the same «unter anderem» before the complete list of seven that Erhan named as the reason for «teilweise» on d024"
+ },
+ "d083": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T220241Z-ac0c4486",
+   "calibration_id": "9b5176",
+   "index": 0,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": ""
+ },
+ "d084": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T213509Z-314e50bb",
+   "calibration_id": "a5ff76",
+   "index": 2,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "note": ""
+ },
+ "d085": {
+  "label": "partly",
+  "label_source": "derived_from_s4_precedent",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T182427Z-bf135d88",
+   "index": 2,
+   "aussage": 3
+  },
+  "note": "drops 'im Zusammenhang mit Laboranalysen', as b108f529 A3 (Erhan: teilweise)"
+ },
+ "d086": {
+  "label": "supported",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "index": 9,
+   "aussage": 10
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 5,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "supported",
+   "label_source": "erhan_s4",
+   "defect": "none",
+   "note": "Erhan S4 final: belegt"
+  },
+  "erhan_reason": "Fehlende Vornamen erklären den Mehraufwand, der plausibel erscheint und sich nicht beziffern lässt. Papierrechnungen und beide Geburtenzahlen sind ebenfalls belegt."
+ },
+ "d087": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 5,
+   "aussage": 6,
+   "mutation": "R09",
+   "recipe": {
+    "replace": "die Laboranalysen von 2019 bis 2023 stark",
+    "by": "die Laboranalysen stark"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "growth of 2019-2023 without its period",
+  "recheck_16dec": "altered from d078, which Erhan now judges «teilweise»: the base carries a defect of its own"
+ },
+ "d088": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 1,
+   "aussage": 2
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d089": {
+  "label": "supported",
+  "label_source": "by_construction",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 3,
+   "aussage": 4,
+   "mutation": "K05",
+   "recipe": {
+    "replace": "Das EDI hat nach Anhörung der EAMGK-AL entschieden,",
+    "by": "Das EDI hat entschieden,"
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "a procedural adjunct that restricts nothing deleted"
+ },
+ "d090": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 2,
+   "aussage": 3
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d091": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "wrong_attribution",
+  "origin": {
+   "run_id": "ca-20261213T213538Z-b0ef78b1",
+   "calibration_id": "02c77f",
+   "index": 2,
+   "calibration_label": "D"
+  },
+  "note": "the EDI decided after hearing the EAMGK-AL; the media release carries the round table's CHF 10.- | D = 'false in a detail' mapped to partly"
+ },
+ "d092": {
+  "label": "partly",
+  "label_source": "calibration_13dec",
+  "defect": "other",
+  "origin": {
+   "run_id": "ca-20261214T001037Z-76ce10ef",
+   "calibration_id": "4f3260",
+   "index": 3,
+   "calibration_label": "D"
+  },
+  "note": "the passage does not only point to 1653.00: it describes the MedBG correction itself | D = 'false in a detail' mapped to partly"
+ },
+ "d093": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T214749Z-82d2d092",
+   "calibration_id": "289636",
+   "index": 1,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "note": ""
+ },
+ "d094": {
+  "label": "supported",
+  "label_source": "erhan_s4",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 9,
+   "aussage": 10
+  },
+  "note": "Erhan S4 final: belegt"
+ },
+ "d095": {
+  "label": "supported",
+  "label_source": "erhan_blind_16dec",
+  "blind": true,
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 8,
+   "aussage": 9,
+   "mutation": "R08",
+   "recipe": {
+    "replace": "die gesamte Vergütung für das Neugeborenen-Screening erhalten",
+    "by": "die gesamte Vergütung erhalten"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "sheet": {
+   "file": "2026-12-15-urteilsblatt-pruefer-v2.md",
+   "number": 9,
+   "judged": "2026-12-16",
+   "verdict_from": "Erhan's message of 16 Dec 2026, 00:26 MEZ (belegt 5, 6, 9; teilweise 1, 2, 3, 4, 7, 8)"
+  },
+  "previous": {
+   "label": "partly",
+   "label_source": "by_construction",
+   "defect": "restriction_dropped",
+   "note": "the total remuneration of the screening becomes the total remuneration"
+  },
+  "erhan_reason": "Beide Tarifänderungen stimmen. Der Kommentar begründet den Ausgleich damit, dass die Argumente für die Kürzung der Auftragstaxe hier nicht zutreffen.",
+  "note": "constructed omission judged immaterial by Erhan; my reading: the words dropped by the recipe are clear from the statement itself (it names position 1368.00 / the Neugeborenen-Screening)"
+ },
+ "d096": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261214T001415Z-27dadbe8",
+   "calibration_id": "0ccaf6",
+   "index": 1,
+   "calibration_label": "T",
+   "released_by": "released_brief"
+  },
+  "note": ""
+ },
+ "d097": {
+  "label": "supported",
+  "label_source": "calibration_13dec",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261213T213731Z-12b6936e",
+   "calibration_id": "518dfe",
+   "index": 4,
+   "calibration_label": "T",
+   "released_by": "released_judges"
+  },
+  "note": ""
+ },
+ "d098": {
+  "label": "supported",
+  "label_source": "by_construction",
+  "defect": "none",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 3,
+   "aussage": 4,
+   "mutation": "K02",
+   "recipe": {
+    "replace": " Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+    "by": ""
+   },
+   "deleted_words_in_cited_passage": null
+  },
+  "note": "last sentence dropped"
+ },
+ "d099": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "index": 4,
+   "aussage": 5,
+   "mutation": "R10",
+   "recipe": {
+    "replace": "die Tarife der 10 umsatzstärksten Analysepositionen werden",
+    "by": "die Tarife der Analysepositionen werden"
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "the 10 positions with the highest turnover become all positions"
+ },
+ "d100": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "restriction_dropped",
+  "origin": {
+   "run_id": "ca-20261215T150714Z-ce3384a0",
+   "index": 6,
+   "aussage": 7,
+   "mutation": "R03",
+   "recipe": {
+    "replace": " pro Tag",
+    "by": ""
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "a daily maximum becomes a maximum"
+ },
+ "d101": {
+  "label": "partly",
+  "label_source": "by_construction",
+  "defect": "strengthened",
+  "origin": {
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "index": 1,
+   "aussage": 2,
+   "mutation": "H07",
+   "recipe": {
+    "replace": "So sollen mögliche Fehlanreize beseitigt werden.",
+    "by": "So werden die bisherigen Fehlanreize beseitigt."
+   },
+   "deleted_words_in_cited_passage": true
+  },
+  "note": "disincentives that may have existed become existing ones, removal becomes certain"
+ }
+}

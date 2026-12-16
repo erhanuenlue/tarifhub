@@ -1,0 +1,115 @@
+{
+ "jr-20261216T154112Z-5c34045d": {
+  "set": "s1",
+  "variants": [
+   "V2a",
+   "V2b"
+  ],
+  "passes": [
+   1
+  ],
+  "workers": {
+   "google": 10
+  },
+  "google_start_gap_s": 2.0,
+  "stop_after_lost": 1,
+  "hold_after_failed_attempt_s": 90.0,
+  "commit": "0e19a9db658383a341ff3199e106e57b12315e2e",
+  "freeze_sha256": "90d92e1d574a56fd3113f84b8fbb3cfcc8d8f312a6d849873a023690fbaae8a9",
+  "simulated": false,
+  "from": "2026-12-16T15:41:12+00:00",
+  "to": "2026-12-16T16:13:33+00:00",
+  "asked": {
+   "google": 118
+  },
+  "lost": {},
+  "holds": {},
+  "stopped": {}
+ },
+ "jr-20261216T161350Z-bfc69163": {
+  "set": "s1",
+  "variants": [
+   "V2a",
+   "V2b"
+  ],
+  "passes": [
+   2,
+   3
+  ],
+  "workers": {
+   "google": 20
+  },
+  "google_start_gap_s": 2.0,
+  "stop_after_lost": 1,
+  "hold_after_failed_attempt_s": 90.0,
+  "commit": "0e19a9db658383a341ff3199e106e57b12315e2e",
+  "freeze_sha256": "90d92e1d574a56fd3113f84b8fbb3cfcc8d8f312a6d849873a023690fbaae8a9",
+  "simulated": false,
+  "from": "2026-12-16T16:13:50+00:00",
+  "to": "2026-12-16T17:08:31+00:00",
+  "asked": {
+   "google": 428
+  },
+  "lost": {},
+  "holds": {},
+  "stopped": {}
+ },
+ "jr-20261216T170849Z-d147ca65": {
+  "set": "s2",
+  "variants": [
+   "V2a",
+   "V2b"
+  ],
+  "passes": [
+   1,
+   2,
+   3
+  ],
+  "workers": {
+   "google": 20
+  },
+  "google_start_gap_s": 2.0,
+  "stop_after_lost": 1,
+  "hold_after_failed_attempt_s": 90.0,
+  "commit": "0e19a9db658383a341ff3199e106e57b12315e2e",
+  "freeze_sha256": "90d92e1d574a56fd3113f84b8fbb3cfcc8d8f312a6d849873a023690fbaae8a9",
+  "simulated": false,
+  "from": "2026-12-16T17:08:49+00:00",
+  "to": "2026-12-16T17:29:31+00:00",
+  "asked": {
+   "google": 258
+  },
+  "lost": {},
+  "holds": {},
+  "stopped": {}
+ },
+ "jr-20261216T172944Z-0e1133a2": {
+  "set": "s3",
+  "variants": [
+   "V2a",
+   "V2b"
+  ],
+  "passes": [
+   1,
+   2,
+   3
+  ],
+  "workers": {
+   "google": 20
+  },
+  "google_start_gap_s": 2.0,
+  "stop_after_lost": 1,
+  "hold_after_failed_attempt_s": 90.0,
+  "commit": "0e19a9db658383a341ff3199e106e57b12315e2e",
+  "freeze_sha256": "90d92e1d574a56fd3113f84b8fbb3cfcc8d8f312a6d849873a023690fbaae8a9",
+  "simulated": false,
+  "from": "2026-12-16T17:29:44+00:00",
+  "to": "2026-12-16T18:04:53+00:00",
+  "asked": {
+   "google": 348
+  },
+  "lost": {},
+  "holds": {},
+  "stopped": {}
+ }
+}

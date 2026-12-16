@@ -1,0 +1,20 @@
+{
+ "title": "Verdict",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "urteil": {"type": "string", "enum": ["belegt", "teilweise", "unbelegt"]},
+  "begruendung": {"type": "string"},
+  "belege": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"id": {"type": "string"}, "zitat": {"type": "string"}},
+    "required": ["id", "zitat"]
+   }
+  },
+  "grenzfall": {"type": "boolean"}
+ },
+ "required": ["urteil", "begruendung", "belege", "grenzfall"]
+}

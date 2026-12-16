@@ -1,0 +1,69 @@
+{
+ "format": "tarifhub-judge-v2-freeze/1",
+ "system_sha256": {
+  "a": "bc9db2c2dd7c4fb1e6b9ff19e02ccabb651dae521615a9410c0477b3eb76db6b",
+  "b": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a"
+ },
+ "schema_sha256": {
+  "a": "5ccf1a4da30f0edffda41b096821657d806ad72e708731c206b91da20a02fcf7",
+  "b": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927"
+ },
+ "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+ "user_message_sha256": "a8050c2e629f8a6ace6c6520e7e4e242c3df020e27ba9bcccf9e66bf7e2d96e7",
+ "providers": {
+  "openai": {
+   "model": "gpt-6.3-astra",
+   "level": "high",
+   "api": "Chat Completions v1",
+   "max_output_tokens": 32000,
+   "timeout_s": 600,
+   "input": "8",
+   "output": "40"
+  },
+  "google": {
+   "model": "gemini-4-carbon",
+   "level": "high",
+   "api": "Interactions v1beta, Api-Revision 2026-05-20, streamed",
+   "max_output_tokens": 65536,
+   "timeout_s": 1800,
+   "input": "4",
+   "output": "20"
+  }
+ },
+ "variants": {
+  "V1a": {
+   "provider": "openai",
+   "form": "a"
+  },
+  "V1b": {
+   "provider": "openai",
+   "form": "b"
+  },
+  "V2a": {
+   "provider": "google",
+   "form": "a"
+  },
+  "V2b": {
+   "provider": "google",
+   "form": "b"
+  }
+ },
+ "passes": [
+  1,
+  2,
+  3
+ ],
+ "store": false,
+ "temperature": "the provider's default, not sent",
+ "retry": {
+  "on": "HTTP 429, HTTP 5xx and connection errors, also inside a stream",
+  "at_most": 2,
+  "wait_s": [
+   5,
+   20
+  ]
+ },
+ "release_rule": "released only if urteil is «belegt», belege has at least one entry, every entry names a cited passage and its quote is non-empty and stands in that passage's text (verbatim or after corpus.normalize on both sides, as text or in the escaped form of the envelope), and no technical error occurred; the same for both forms",
+ "plan": "measurement-plan.md",
+ "plan_sha256": "ee6b0cb3a8fea9a010a9921887e873a8d62ab31722fe6373209140d0c118ce4e"
+}
