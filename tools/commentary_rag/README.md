@@ -730,6 +730,23 @@ listed there with the same documents, each supporting document listed there), ot
 is fetched, opened or imported; `--manifest-sha256` (with `--import-only`) refuses other manifest bytes than the caller
 approved before any document is read.
 
+## Second judge, measured only (#184)
+
+`judge_v2.py` asks one stronger model per statement whether the cited passages support it (two models, two question
+forms) and compares its quotes with the passages. It can only withhold, and no product code calls it. The measurement lives
+beside it, the plan and the evidence in `docs/evidence/2026-12-16-judge-v2/`:
+
+```bash
+python tools/commentary_rag/judge_runs.py state                                  # calls, errors, cost, latency; no verdict
+python tools/commentary_rag/judge_runs.py run s1 --limit openai=180 google=66    # PAID, resumes where it stopped
+python tools/commentary_rag/judge_v0.py run s1 --limit 180                       # PAID, today's check for comparison
+python tools/commentary_rag/judge_eval.py labels s2 --belegt 1 2 5-9 --teilweise 3 --unbelegt 4
+python tools/commentary_rag/judge_eval.py tables s1                              # every table, offline
+```
+
+Raw answers are stored once in `raw/`; every table is computed from them. A measured run needs a committed tree and the
+committed freeze record. `s2` and `s3` are sealed: `tables` refuses them until `labels` has written Erhan's verdicts.
+
 ## Edition import (ADR-035): one click from January to the whole July edition
 
 A native installation starts with the January 2026 edition (its commentary is admitted by a verified

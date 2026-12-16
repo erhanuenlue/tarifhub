@@ -49,11 +49,13 @@ are in `change-analyst.md`.
   `TARIFHUB_ANALYST_VERIFIER` (`auto` when unset: the calibrated default judges whose key is set; `off`; or a comma
   list of judge names from `claim_verifier.json`), and the judges' keys `OPENAI_API_KEY` (luna, astra) and
   `TYPESAFE_API_KEY` (jev). Without a key the check is off, only code-confirmed facts are shown, and the console says so. The commentary test suite deletes
-  all three in `tools/commentary_rag/conftest.py`, so a key in the shell never reaches a test.
+  all three and `GEMINI_API_KEY` in `tools/commentary_rag/conftest.py`, so a key in the shell never reaches a test.
 - Z4 run command (`tools/commentary_rag/z4/z4_run.py`, added 2026-12-08): `ANTHROPIC_API_KEY` (the generator),
   `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` (the judges, named per judge in
   `tools/commentary_rag/z4/judges.json`), optional `ANTHROPIC_WORKSPACE_ID`, and `OTEL_EXPORTER_OTLP_ENDPOINT` for
   traces. A missing key is named and nothing is sent.
+- Second judge, measurement only (`tools/commentary_rag/judge_runs.py`, `judge_v0.py`, added 2026-12-16): `OPENAI_API_KEY` and
+  `GEMINI_API_KEY`, named in `tools/commentary_rag/judge_v2.json`. The product reads neither for it.
 - Tests only: `PLAYWRIGHT_MOCK_ANALYST_PORT` (`apps/tarifguard/playwright.config.ts`), the `ANALYST_E2E_*` names
   (`apps/tarifguard/playwright.analyst.config.ts` and `apps/tarifguard/e2e-live/`) and the `HOLDOUT_TEST_*` names
   (`tools/commentary_rag/conftest.py`).
