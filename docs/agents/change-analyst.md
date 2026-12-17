@@ -167,6 +167,17 @@ the console says why and how many statements were not taken over. The keys live 
 Git ignores; they are never committed. The first line of the answer view, "Amtliche Änderung", comes from the brief and
 needs neither a model nor a key.
 
+That line (`officialLine` in `apps/tarifguard/lib/analyst.ts`, #199) reads the brief and its anchors, nothing of the run:
+
+- A tax-point step the amendment confirms: "Taxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026".
+- A changed published text with unchanged tax points: where the wording stands in the brief, and "gültig ab 1. Juli 2026 (Stichtag
+  der Fassung)". Both dates are the later edition's (`valid_from`). They do not say when one position's change enters into force,
+  nor that the amendment confirms the new wording: the brief compares the tax points the amendment prints, not a text.
+- No date, with one plain reason, where a text change is shown and the amendment does not list the position or the brief has no
+  confirmed place in it, the brief supports no edition date, or the commentary's own section states another date (coverage part
+  `in_force` in conflict). A step line shows no date in that last case either. A position without a change and a removed one show
+  neither date nor reason.
+
 After all of that comes the second check (section "The second check" below): in its committed mode a statement of the judges' path is shown
 only when a second, stronger judge finds it fully supported too.
 
