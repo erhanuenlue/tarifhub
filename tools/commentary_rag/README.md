@@ -745,6 +745,7 @@ python tools/commentary_rag/judge_v0.py run s1 --limit 180                      
 python tools/commentary_rag/judge_eval.py labels s2 --belegt 1 2 5-9 --teilweise 3 --unbelegt 4
 python tools/commentary_rag/judge_eval.py tables s1                              # every table, offline
 python tools/commentary_rag/judge_effort.py                                      # tokens, cut-off answers, runs side by side, offline
+python tools/commentary_rag/judge_decision.py                                    # the rules per variant and the decision input of the evaluation page, offline
 ```
 
 While `.scratch/judge-v2/pause` exists, no new call starts and calls in flight are stored. With `--google-workers` a run
@@ -752,7 +753,8 @@ also stops at the first call lost to the line or the provider, and holds new cal
 `raw/runs.json` keeps the settings and the outcome of each such run.
 
 Raw answers are stored once in `raw/`; every table is computed from them. A measured run needs a committed tree and the
-committed freeze record. `s2` and `s3` are sealed: `tables` refuses them until `labels` has written Erhan's verdicts.
+committed freeze record. `tables` refuses a sheet without Erhan's verdicts; `labels` wrote those on `s2` and `s3` on
+17 December 2026, and what they say stands in `docs/evidence/2026-12-17-judge-v2-evaluation.md`.
 
 ## Edition import (ADR-035): one click from January to the whole July edition
 
