@@ -67,7 +67,6 @@ TRUE_FACTS = [  # every one states only what the briefs verify
     "Der Tarif der Position 4700.00 sinkt von 21,6 TP auf 16,6 TP, der Tarif der Position 1368.00 "
     "steigt von 59.4 TP auf 64.4 TP.",
     "4700.00: 21.6 → 16.6 TP.",
-    "Die Änderung der Positionen 4700.00, 1368.00 und 6107.35 tritt per 1. Juli 2026 in Kraft.",
     "Die Taxpunkte der Position 6107.35 bleiben unverändert.",
     "Die Positionen 4700.00 und 1368.00 werden per 1. Juli 2026 geändert.",
     "Zur Position 4700.00 «Auftragstaxe» wurden die Taxpunkte von 21.6 auf 16.6 reduziert.",  # fffeed
@@ -342,11 +341,20 @@ def test_a_step_is_laid_at_the_commentary_s_door_only_where_the_commentary_state
     assert confirm("Der Tarif der Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.", [silent])
 
 
-def test_a_claim_that_names_no_position_is_about_every_selected_one():
-    dated = "Die Änderung tritt per 1. Juli 2026 in Kraft."
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Die Änderung der Positionen 4700.00, 1368.00 und 6107.35 tritt per 1. Juli 2026 in Kraft.",
+        "Die Änderung tritt per 1. Juli 2026 in Kraft.",  # about every selected position
+    ],
+)
+def test_a_true_entry_into_force_is_not_the_code_s_to_confirm(text):
+    """Both were confirmed until brief-confirmation/3: the commentary states the entry into force,
+    and the amendment page the code could show does not (#204)."""
+    found = confirm(text, ALL)
 
-    assert confirm(dated, ALL).positions == ("4700.00", "1368.00", "6107.35")
-    assert not confirm(dated, [TAXE, _coverage(SCREENING, "in_force", "conflict")])
+    assert not found
+    assert "no verified source for an entry into force" in found.why
 
 
 THREE = _with(  # a synthetic brief over three editions: 21.6 -> 19 in April, 19 -> 16.6 in July

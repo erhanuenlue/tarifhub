@@ -5,7 +5,7 @@ edition the sentence names (G1, G7), the amendment page of that edition prints t
 sentence speaks of (G6), no stored sentence of that edition's commentary on an entry into force is
 anything but plainly affirmative (G2), and, where the sentence names the commentary as its source,
 the stored commentary sentence states the step affirmatively (G9). The commentary's silence does not
-block a date (G3).
+block a date (G3). Since stage B the code confirms no entry into force at all (G8).
 
 The positions are deep copies of the 19 stored development positions (``store/briefs.json`` of the
 second judge and the inputs of the gate's replay), or come from the real builder over synthetic
@@ -764,3 +764,40 @@ def test_the_gate_does_not_release_what_the_code_no_longer_confirms(text, code, 
     assert (row["brief"]["confirmed"], row["released"], row["confirmed_by"]) == (False, False, None)
     assert row["brief"]["word"] and row["brief"]["why"]
     assert gated.answer["claims"] == []
+
+
+# --- G8: the code confirms no entry into force ------------------------------------------------------
+
+IN_FORCE = {  # every spelling of the two forms, with one, two and no named position
+    "one": ("Die Änderung der Position {a} tritt per 1. Juli 2026 in Kraft.", 1),
+    "one, von": ("Die Änderungen von Position {a} treten per 1. Juli 2026 in Kraft.", 1),
+    "two": ("Die Änderungen der Positionen {a} und {b} treten per 1. Juli 2026 in Kraft.", 2),
+    "none": ("Die Änderung tritt per 1. Juli 2026 in Kraft.", 1),
+    "none, plural": ("Die Änderungen treten ab dem 01.07.2026 in Kraft.", 2),
+    "none, of the positions": ("Die Änderungen der Positionen treten zum 2026-07-01 in Kraft.", 2),
+    "none, edition": ("Die Änderung tritt am 1. Juli 2026 in Kraft (Ausgabe 2026-07-01).", 1),
+    "another date": ("Die Änderung der Position {a} tritt per 1. August 2026 in Kraft.", 1),
+}
+
+
+@pytest.mark.parametrize(("text", "count"), IN_FORCE.values(), ids=IN_FORCE)
+@pytest.mark.parametrize(
+    ("a", "b", "status"),
+    [("1012.00", "1779.00", "supported"), ("1745.00", "4700.00", "to_check")],
+    ids=["supported", "to_check"],
+)
+def test_the_code_confirms_no_entry_into_force(text, count, a, b, status):
+    positions = [stored(c) for c in (a, b)[:count]]
+    for p in positions:
+        assert {c["part"]: c["status"] for c in p["coverage"]}["in_force"] == status
+
+    found = confirm(text.format(a=a, b=b), *positions)
+
+    refuses(found, "the code has no verified source for an entry into force")
+
+
+def test_the_gate_never_marks_an_entry_into_force_as_the_code_s():
+    for text, _ in IN_FORCE.values():
+        gated = through_the_gate(text.format(a="1745.00", b="1012.00"), stored("1745.00"), stored("1012.00"))
+        (row,) = gated.protocol["gate"]["statements"]
+        assert (row["released"], row["confirmed_by"], row["cause"]) == (False, None, "uncited")

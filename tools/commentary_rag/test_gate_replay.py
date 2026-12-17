@@ -401,8 +401,8 @@ FRESH = {  # position: designation, old value, new value, amendment page (read i
 TRUE_FORMS = (
     "Zum 1. Juli 2026 wird der Tarif der Position {code} «{name}» von {a} TP auf {b} TP reduziert.",
     "Position {code} ({name}): {a} → {b} TP.",
-    "Die Änderung der Position {code} tritt per 1. Juli 2026 in Kraft.",
 )
+IN_FORCE = "Die Änderung der Position {code} tritt per 1. Juli 2026 in Kraft."
 FALSE_FORMS = {
     "direction": "Der Tarif der Position {code} wird von {a} TP auf {b} TP erhöht.",
     "new value": "Der Tarif der Position {code} wird von {a} TP auf {b}5 TP reduziert.",
@@ -438,6 +438,17 @@ def test_a_true_fact_of_another_position_is_confirmed_at_its_amendment_page(code
 
     assert found, found
     assert [a["page"] for a in found.anchors] == [FRESH[code][3]]
+
+
+@pytest.mark.parametrize("code", FRESH)
+def test_a_true_entry_into_force_is_not_released_on_the_code_s_word(code):
+    """Confirmed at the amendment page until brief-confirmation/3 (#204)."""
+    claim = {"text": IN_FORCE.format(code=code), "citations": []}
+    gated = replay.replay({"claims": [claim]}, [code], [], [])
+
+    assert "no verified source for an entry into force" in _confirm(code, IN_FORCE).why
+    (row,) = gated.protocol["gate"]["statements"]
+    assert (row["released"], row["confirmed_by"], row["cause"]) == (False, None, "uncited")
 
 
 @pytest.mark.parametrize("code", FRESH)
