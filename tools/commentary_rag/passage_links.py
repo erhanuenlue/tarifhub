@@ -11,6 +11,8 @@ anchors a position to the evaluation corpus's passages (ADR-029). Three rules jo
   brief's corpus still joins a footnote to the body text above it.
 * ``validity``: the passage that says from when the change of the position's own section applies,
   from the brief's ``in_force`` anchors; ``in_force`` quotes the sentence of each one supplied.
+
+``owners`` answers for any passage which positions its section's heading names (issue #192).
 """
 
 from __future__ import annotations
@@ -29,6 +31,11 @@ import retrieval
 _FOOTNOTE = re.compile(r"/fn\d+$")
 _ADDRESS = re.compile(r"https?://|\bwww\.")
 _MORE_CODES = re.compile(r"(?:(?:[\s,]|und\b)*\d{4}\.\d{2}\b)*")
+# a list of numbers that only starts below a heading's first line, and what makes it a sentence of
+# the section's text instead ("Position 4707.10 wird angepasst")
+_LIST_BELOW = re.compile(r"\s*(?:Position(?:en)?\s+)?(?=\d{4}\.\d{2}\b)")
+_SENTENCE_GOES_ON = re.compile(r"[\s,]*[a-zäöü]")
+_OPEN_LIST = re.compile(r"\d{4}\.\d{2}\s*(?:,|und)?\s*$")  # the first line ends among the numbers
 _CLOSED = (".", "?", "!", "»", ")", '"', "“", "”", "’", "'")
 
 
@@ -192,11 +199,11 @@ def validity(position: Mapping, records: Mapping[str, Mapping]) -> Validity | No
             key = (records[pid]["edition"], records[pid]["section"])
             rank = product_evidence._priority(position, anchor, records[pid]["text"])
             best[key] = max(best.get(key, 0), rank)
-    headings = {key: _heading(key, records) for key in best}
+    headings = {key: _heading(key, records)[0] for key in best}
 
     def order(pid: str, own: bool) -> tuple[int, int]:
         key = _section(records[pid])
-        named = headings[key] if key in headings else _heading(key, records)
+        named = headings[key] if key in headings else _heading(key, records)[0]
         own = own or position["bag_code"] in named
         return (0 if own else 2 if named else 1), -best.get(key, 0)
 
@@ -254,16 +261,41 @@ def in_force(dated: Iterable[Validity], passages: Iterable[Mapping]) -> list[InF
     ]
 
 
-def _heading(key: tuple, records: Mapping[str, Mapping]) -> set[str]:
-    """The position numbers in a section's heading. The parser's title is the heading's first line;
-    a list of numbers that goes on below it opens the text of the section's first passage."""
-    named: set[str] = set()
-    for r in records.values():
-        title = r["section_title"] or ""
-        if _section(r) == key and ev.CODE.search(title):
-            _, _, below = r["text"].partition(title)
-            named |= {*ev.CODE.findall(title), *ev.CODE.findall(_MORE_CODES.match(below)[0])}
-    return named
+def owners(passage_id: str, records: Mapping[str, Mapping]) -> frozenset[str] | None:
+    """The positions a passage's section is about: those its heading names, none when it names none
+    (any position may take its reason from there), and None when that cannot be told: a passage
+    without a record or a section, a heading whose end is not among ``records``, or numbers below
+    its first line that may be the section's first sentence."""
+    record = records.get(passage_id)
+    if record is None or record["section"] is None:
+        return None
+    named, whole = _heading(_section(record), records)
+    return frozenset(named) if whole else None
+
+
+def _heading(key: tuple, records: Mapping[str, Mapping]) -> tuple[set[str], bool]:
+    """The position numbers in a section's heading, and whether the heading was read to its end. The
+    parser's title is the heading's first line; a list of numbers that goes on or starts below it
+    opens the text of the section's first passage."""
+    own = [r for r in records.values() if _section(r) == key]
+    title = next((r["section_title"] for r in own if r["section_title"]), None)
+    if title is None or key[1] is None:
+        return set(), False
+    named = set(ev.CODE.findall(title))
+    first_line = re.compile(rf"(?:^|\s){re.escape(key[1])}\.?\s+{re.escape(title)}")
+    below = next((r["text"][m.end() :] for r in own if (m := first_line.search(r["text"]))), None)
+    if below is None:
+        return named, bool(named) and not _OPEN_LIST.search(title)
+    start = 0
+    if not named:
+        listed = _LIST_BELOW.match(below)
+        if listed is None:
+            return named, True
+        start = listed.end()
+    more = _MORE_CODES.match(below, start)
+    if not named and _SENTENCE_GOES_ON.match(below, more.end()):
+        return named, False
+    return named | set(ev.CODE.findall(more[0])), True
 
 
 def _section(record: Mapping) -> tuple:

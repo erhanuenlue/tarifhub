@@ -313,14 +313,14 @@ def test_positions_explained_together_are_one_subject_of_their_section():
 
 
 def test_a_withheld_statement_lends_no_subject_whatever_withheld_it():
-    """«Die Position 1368.00 wird gestrichen.» cites nothing, so no reader sees it."""
+    """«Die Position 1368.00 wird gestrichen.» cites nothing and the brief says otherwise."""
     gated = ask(
         ("Die Position 1368.00 wird gestrichen.",),
         (REASON, RISE),
         selected=("4700.00", "1368.00"),
     )
 
-    assert held(gated) == {0: ("withheld", "uncited"), 1: UNCLEAR}
+    assert held(gated) == {0: ("withheld", "contradicts_brief"), 1: UNCLEAR}
 
 
 def test_a_statement_the_second_check_withholds_lends_no_subject():
@@ -365,6 +365,32 @@ def test_an_explanation_lends_what_it_explains_and_not_what_it_explains_it_with(
 
     assert shown(ask((CORE,), (rise, RISE), (NO_FEES, ONLY), (CENTRAL, ONLY))) == [0, 1, 2, 3]
 
+    led_up_to = "Die Auftragstaxe sinkt um 5 TP. Deshalb steigt die Position 1368.00 entsprechend."
+    assert shown(ask((CORE,), (led_up_to, RISE), (REASON, RISE))) == [0, 1, 2]
+
+
+@pytest.mark.parametrize(
+    ("run_id", "index"), [("b108f529", 9), ("4275a8a6", 9), ("39b2b1c7", 9), ("f1a3372b", 10)]
+)
+def test_where_another_position_could_be_meant_the_reason_shown_says_unclear(run_id, index):
+    """Each explains 1368.00 and names the Auftragstaxe closer to its reason. It goes, as nothing
+    here tells the two apart, but its passages may well be about the position it means."""
+    assert held(recorded(run_id))[index] == UNCLEAR
+
+
+def test_what_is_named_after_an_explanation_is_lent_as_well():
+    """The next statement's «dafür» may mean the last thing said: nobody can tell, so it goes."""
+    both = "Die Position 1368.00 steigt, weil das Labor allein ist. Die Auftragstaxe sinkt um 5 TP."
+
+    assert shown(ask((CORE,), (both, RISE), (REASON, RISE))) == [0, 1]
+
+
+def test_a_plain_statement_may_continue_either_position_named_before_it():
+    both = "Die Kürzung der Auftragstaxe hängt mit der Position 1368.00 zusammen."
+    plain = "Das Laboratorium entrichtet keine «fees for service»."
+
+    assert shown(ask((CORE,), (both, RISE), (plain, ONLY))) == [0, 1, 2]
+
 
 def test_of_several_positions_named_before_it_the_one_asked_about_is_meant():
     """Live run 905ac164 on 1368.00: the statement before names the screening and the Auftragstaxe."""
@@ -372,7 +398,7 @@ def test_of_several_positions_named_before_it_the_one_asked_about_is_meant():
     why = "Papierrechnungen sind häufig, weil die Neugeborenen noch keine Krankenversicherung haben."
 
     assert shown(ask((before, SCREENING), (why, SCREENING), selected=("1368.00",))) == [0, 1]
-    assert held(ask((before, SCREENING), (why, SCREENING))) == {1: FOREIGN_REASON}
+    assert held(ask((before, SCREENING), (why, SCREENING))) == {1: UNCLEAR}  # on 4700.00
 
 
 def test_a_position_the_question_does_not_select_is_known_by_the_commentary_s_name_for_it():
@@ -444,6 +470,11 @@ EXPLAINS = (
     "Wegen der Papierrechnungen zahlt das Laboratorium nichts.",
     "Aufgrund der Papierrechnungen zahlt das Laboratorium nichts.",
     "Infolge der Papierrechnungen zahlt das Laboratorium nichts.",
+    "Auf Grund der Papierrechnungen zahlt das Laboratorium nichts.",
+    "Die Ursache ist das einzige Laboratorium.",
+    "Dies ist auf das einzige Laboratorium zurückzuführen.",
+    "Das Laboratorium ist allein, weswegen es nichts zahlt.",
+    "Folglich zahlt das Laboratorium nichts.",
 )
 EXPLAINS_NOTHING = (
     "Damit soll das Laboratorium entlastet werden.",
@@ -535,6 +566,9 @@ def recorded(run_id: str):
         ("512d3f94", (10, 11)),  # the rise with its reason, then the rest of the reason
         ("6f4e5564", (9, 10)),  # «Begründet wird diese Erhöhung von 1368.00 damit, dass ...»
         ("ae6cf2f1", (10,)),  # «... 21.6 TP für 4700.00. Weil die Auftragstaxe ..., wird ...»
+        ("5f1aa096", (5, 6)),  # «... steigt 1368.00 ..., weil ...», then «begründet diesen Ausgleich»
+        ("32ec8af2", (6, 7)),  # «Deshalb wird der Tarif der Position 1368.00 ... erhöht»
+        ("cbed29ef", (9, 11)),  # both positions named, then a statement that explains nothing
     ],
 )
 def test_precision_controls_of_the_recorded_runs(run_id, kept):
