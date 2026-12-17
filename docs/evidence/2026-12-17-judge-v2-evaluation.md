@@ -564,9 +564,26 @@ met a rule.
 
 ## Product decision
 
-Open. Erhan decides per route between three modes of the second check: «baseline» (today's gate alone), «shadow» (the second judge is
-asked, its decision goes to the run record only) and «enforced» (a statement of the judges' path is shown only when the second judge
-found it fully supported). The committed state is «baseline» on both routes: no product code calls the second judge.
+Erhan decided on 17 December 2026, about 03:10 CET, after the two sections above were put to him with the figures, the open points and a
+proposal per route (the proposal for the local route was «shadow»).
+
+| Route | Mode | What it rests on |
+| --- | --- | --- |
+| Claude | **enforced** | V1b is the one variant that passed all five rules on this route. |
+| Local | **enforced** | **His documented product decision under scientific uncertainty.** Rules 4 and 5 are not readable on the local route, so no rule carries this decision and V1b is not called passed there. |
+
+- **The frozen rules are unchanged** by the decision: no threshold, denominator or reading moved, and «not readable» stays the result of
+  rules 4 and 5 on the local route.
+- **The figures that stand beside the local decision** are counts, not a rule: on S3 the pair blocks 6 of the 6 insufficiently
+  supported statements it is asked about and loses none of 3 «belegt»; on S2 it loses none of 11. The second judge can only withhold.
+- **A supplementary blind sheet for the local route is scheduled** as a follow-up
+  ([#202](https://github.com/erhanuenlue/tarifhub/issues/202)), so that rules 4 and 5 become readable. If V1b fails one of them there,
+  the mode of the local route is decided again.
+- **The three fresh questions for the live runs** (1474.10; 1727.10 with 1749.00; 6500.50): Erhan confirmed that none touches his frozen
+  Z4 questions.
+
+The three modes: «baseline» (today's gate alone), «shadow» (the second judge is asked, its decision goes to the run record only) and
+«enforced» (a statement of the judges' path is shown only when the second judge found it fully supported).
 
 ## Limits
 
@@ -576,6 +593,16 @@ found it fully supported). The committed state is «baseline» on both routes: n
 - **S2 is a selection:** only statements today's gate had released.
 - **One human reference.** Erhan alone judged both sheets.
 - **The rules leave a gap** ([above](#beyond-the-rules-these-are-no-rules)), and nobody has judged the completeness of an answer.
+- **V1b withholds two true statements on the Claude route in every pass**, and what they say stands nowhere else in the answer: the date
+  the change takes effect for 1012.00 and 1745.00 (S3, row 4) and the qualifier on newborn screening for 4700.00 (S2, row 11).
+  Proposed fix: render date and value statements from the deterministic confirmation against the brief instead of free model text
+  ([#199](https://github.com/erhanuenlue/tarifhub/issues/199)). That reaches the date; the qualifier is no value of the brief and needs
+  an answer of its own.
+- **Rows 6 and 33 of S3 (the FAMH and the members of the round table) are accepted by every tested variant** and by today's judges. That is a
+  shared weakness in checking relations between actors ([#200](https://github.com/erhanuenlue/tarifhub/issues/200)).
+- **How the answer is generated was not varied.** Evidence-first generation with atomic claims is a separate experiment with four arms
+  (current or evidence-first, each with V0 and with V0 and V1b), not part of this ticket
+  ([#201](https://github.com/erhanuenlue/tarifhub/issues/201)).
 - **gemini-4-carbon was cut off at its output limit** on d057 (V2b) and d061 (V2a) of S1, once each. This stays open: neither variant can
   be chosen under the rules, so this ticket does not repair it.
 - **The raw logs of the first ticket repeat whole quoted texts.** Erhan's decision of 16 December: a documented limit.
