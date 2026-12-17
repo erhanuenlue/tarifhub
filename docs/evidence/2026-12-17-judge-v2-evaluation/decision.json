@@ -10736,6 +10736,117 @@
    ]
   }
  },
+ "v0_cited": {
+  "s2": {
+   "claude": {
+    "false_releases": [
+     {
+      "k": 3,
+      "n": 3
+     },
+     {
+      "k": 3,
+      "n": 3
+     },
+     {
+      "k": 3,
+      "n": 3
+     }
+    ],
+    "stability": {
+     "k": 34,
+     "n": 34,
+     "share": 1.0,
+     "wilson": [
+      0.8985,
+      1.0
+     ]
+    }
+   },
+   "local": {
+    "false_releases": [
+     {
+      "k": 0,
+      "n": 0
+     },
+     {
+      "k": 0,
+      "n": 0
+     },
+     {
+      "k": 0,
+      "n": 0
+     }
+    ],
+    "stability": {
+     "k": 11,
+     "n": 11
+    }
+   }
+  },
+  "s3": {
+   "claude": {
+    "false_releases": [
+     {
+      "k": 2,
+      "n": 5
+     },
+     {
+      "k": 2,
+      "n": 7
+     },
+     {
+      "k": 2,
+      "n": 7
+     }
+    ],
+    "stability": {
+     "k": 32,
+     "n": 32,
+     "share": 1.0,
+     "wilson": [
+      0.8928,
+      1.0
+     ]
+    }
+   },
+   "local": {
+    "false_releases": [
+     {
+      "k": 6,
+      "n": 17
+     },
+     {
+      "k": 7,
+      "n": 21,
+      "share": 0.3333,
+      "wilson": [
+       0.1719,
+       0.5463
+      ]
+     },
+     {
+      "k": 7,
+      "n": 21,
+      "share": 0.3333,
+      "wilson": [
+       0.1719,
+       0.5463
+      ]
+     }
+    ],
+    "stability": {
+     "k": 20,
+     "n": 20,
+     "share": 1.0,
+     "wilson": [
+      0.8389,
+      1.0
+     ]
+    }
+   }
+  }
+ },
  "in_place": {
   "never_more_false_releases": true,
   "cells": [

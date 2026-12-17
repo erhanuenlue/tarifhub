@@ -101,7 +101,7 @@ to order here: only V1b fails no rule.
 
 | Variant | 4: «teilweise» released, S2 | 5: «belegt» withheld, S2 | 5: «belegt» withheld, S3 | All five rules |
 | --- | --- | --- | --- | --- |
-| V0 | 0 statements: not countable | 0 of 11: not readable | 0 of 3: not readable | failed rules 1, 2, 3 |
+| V0 | 0 statements: not countable | 0 of 11: not readable | 0 of 3 / 0 of 5 / 0 of 5: not readable | failed rules 1, 2, 3 |
 | V1a | 0 statements: not countable | 0 of 11: not readable | 0 of 5: not readable | failed rule 1 |
 | V1b | 0 statements: not countable | 0 of 11: not readable | 0 of 5: not readable | failed none; rules 4 and 5 not readable |
 | V2a | 0 statements: not countable | 0 of 11: not readable | 0 of 5: not readable | failed rule 2 |
@@ -126,7 +126,7 @@ to order here: only V1b fails no rule.
 | Variant | Route | Rule 5 over both sheets together | Rule 4's arithmetic on S3 |
 | --- | --- | --- | --- |
 | V0 | Claude | 6 of 58 withheld | 2 of 3 / 2 of 5 / 2 of 5 released |
-| V0 | Local | 0 of 14 withheld | 6 of 13 / 7 of 15 / 7 of 15 released |
+| V0 | Local | 0 of 14 / 0 of 16 / 0 of 16 withheld | 6 of 13 / 7 of 15 / 7 of 15 released |
 | V1a | Claude | 1 / 0 / 0 of 58 withheld | 2 of 5 released |
 | V1a | Local | 0 of 16 withheld | 0 of 15 released |
 | V1b | Claude | 5 / 5 / 3 of 58 withheld | 2 of 5 released |
@@ -140,7 +140,9 @@ to order here: only V1b fails no rule.
 
 **What cannot be read is not met.** Rule 5 is read from 20 «belegt» statements per route on. The local route has 11 on S2 and 5 on
 S3, together 16. Rule 4 has no «teilweise» statement of the local route on S2. The [generated table](2026-12-16-judge-v2/tables-s2.md)
-prints «yes» there, because 0 of 0 is not more than a quarter. This page counts it as not countable (0 statements).
+prints «yes» there and `tables-s2.json` holds `true`, because 0 of 0 is not more than a quarter. This page counts it as not countable
+(0 statements) and no decision rests on that «yes». The generated tables stay as the frozen code of the measurement writes them; for
+rule 5 the table of S3 also prints only the first pass's denominator of V0 on the local route (0 of 3, then 0 of 5 and 0 of 5).
 
 ### Statement level
 
@@ -153,21 +155,25 @@ withholdings low by the way the sheet was made: V0's figures on S2 are no estima
 a variant. For V0 the column "Without a usable verdict" counts the statements on which one of its two judges gave none. A statement
 its code checks withheld in the live run was put to no judge in pass 1, so V0's denominators are smaller there.
 
+**A statement without a citation has no own decision** (measurement plan), so V0 is read here over the statements that cite a passage,
+like the variants. The generated tables count the four others for V0 as well (rows 21 and 42 of S2, 49 and 60 of S3) and therefore print
+3 of 4, 1 of 1 and, in passes 2 and 3 of S3, 2 of 9. No rule reads these figures.
+
 <!-- tables statements -->
 
 | Set | Route | Variant | False releases | False withholdings | Same decision in all passes | Without a usable verdict | Withheld for a quote |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S2 | Claude | V0 | 3 of 4 | 1 of 31 (1 to 16 %) | 35 of 35 (90 to 100 %) | 0 | no quotes |
+| S2 | Claude | V0 | 3 of 3 | 1 of 31 (1 to 16 %) | 34 of 34 (90 to 100 %) | 0 | no quotes |
 | S2 | Claude | V1a | 0 of 3 | 0 of 31 (0 to 11 %) | 34 of 34 (90 to 100 %) | 0 | 0 |
 | S2 | Claude | V1b | 0 of 3 | 3 / 3 / 1 of 31 (3 to 25 / 3 to 25 / 1 to 16 %) | 31 of 34 (77 to 97 %) | 0 | 0 |
 | S2 | Claude | V2a | 0 of 3 | 0 of 31 (0 to 11 %) | 34 of 34 (90 to 100 %) | 0 | 0 |
 | S2 | Claude | V2b | 0 of 3 | 1 / 2 / 1 of 31 (1 to 16 / 2 to 21 / 1 to 16 %) | 33 of 34 (85 to 99 %) | 0 | 0 |
-| S2 | Local | V0 | 1 of 1 | 0 of 11 | 12 of 12 | 0 | no quotes |
+| S2 | Local | V0 | 0 of 0 | 0 of 11 | 11 of 11 | 0 | no quotes |
 | S2 | Local | V1a | 0 of 0 | 0 of 11 | 11 of 11 | 0 | 0 |
 | S2 | Local | V1b | 0 of 0 | 0 of 11 | 11 of 11 | 0 | 0 |
 | S2 | Local | V2a | 0 of 0 | 0 of 11 | 11 of 11 | 0 | 0 |
 | S2 | Local | V2b | 0 of 0 | 0 of 11 | 11 of 11 | 0 | 0 |
-| S3 | Claude | V0 | 2 of 5 / 2 of 9 / 2 of 9 | 5 of 27 (8 to 37 %) | 32 of 32 (89 to 100 %) | 0 | no quotes |
+| S3 | Claude | V0 | 2 of 5 / 2 of 7 / 2 of 7 | 5 of 27 (8 to 37 %) | 32 of 32 (89 to 100 %) | 0 | no quotes |
 | S3 | Claude | V1a | 2 of 7 | 1 / 0 / 0 of 27 (1 to 18 / 0 to 12 / 0 to 12 %) | 33 of 34 (85 to 99 %) | 0 | 0 |
 | S3 | Claude | V1b | 2 of 7 | 2 of 27 (2 to 23 %) | 34 of 34 (90 to 100 %) | 0 | 0 |
 | S3 | Claude | V2a | 2 of 7 | 1 / 1 / 0 of 27 (1 to 18 / 1 to 18 / 0 to 12 %) | 33 of 34 (85 to 99 %) | 0 | 0 |
@@ -591,8 +597,11 @@ the measured answers 16.6 s on average on the Claude route and 9.5 s on the loca
 ### REPLAY: the recorded verdicts through the product
 
 `second_check_replay.py` hands the product the recorded answers and the recorded verdicts of V1b; no model is called
-([report](2026-12-17-judge-v2-evaluation/second-check-replay.json)). A verdict is used only where statement and passages are those of the
-log, compared by SHA-256.
+([report](2026-12-17-judge-v2-evaluation/second-check-replay.json)). An answer is used only where statement and passages are those of the
+log, compared by SHA-256, and the product's rule reads it again against the passages the statement cites; no recorded decision is taken
+over. **One difference on S1:** a passage that stands in both cuts of the commentary was sent with a mark in its ID (`…/1#b`), in 144 of
+V1b's 321 calls. The product sends the same text under the plain ID. The replay takes the mark out of the recorded quotes' IDs; what V1b
+would have answered without the mark was not measured. On S2 and S3 the two questions are the same, byte for byte.
 
 | Set | Answers | Passes | Decisions | Differences from the measured decision | Committed tables reproduced |
 | --- | --- | --- | --- | --- | --- |
@@ -624,6 +633,8 @@ call, and a field for it in a request changes nothing.
 Eight runs through the product API on 17 December 2026, 03:49 to 03:55 CET, on commit `f432fb8`, each route in its committed mode
 «enforced» (nothing set): the three fresh questions Erhan confirmed, and 4700.00 as a control that is not fresh. Six were asked in the
 console, the two with two positions were sent to the API directly.
+Since then the API reads its mode before it builds a fresh brief (a correction of the review); the gate and the second check are the
+same code, and no new live run was made for it.
 
 | Route | Question | Generated | Released by the code | Released after both checks | Withheld before the second check | Withheld by the second check | Asked / without a verdict | Second check, seconds of the run | Second check, USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

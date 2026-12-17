@@ -12,7 +12,10 @@ under recorded verdicts of the chosen variant:
   the judges' path that has no recorded verdict.
 
 A recorded reply is handed over only when the product asked the question the log holds: the same
-statement and the same passages, by SHA-256.
+statement and the same passages, by SHA-256. The one difference is on S1, where the ID of a passage
+that stands in both cuts of the commentary was sent with a mark (``_as_sent``). The reply is then
+read again by ``judge_v2.read`` against the passages the product cites; no recorded decision is
+taken over.
 
 ``report`` writes ``REPORT``, which the evaluation page cites: REPLAY, no acceptance of a live call.
 """
@@ -63,12 +66,12 @@ def recorded(
             found = m.entries.get((VARIANT, number, units.get(int(call.id.partition(":")[2]))))
             if found is None:
                 continue
-            entry, verdict = found
+            entry, _ = found
             sent = {pid: _as_sent(m.name, entry, pid, envelopes[pid]) for pid in call.citations}
             same = all(jv.body(a) == jv.body(b) if text_only else a == b for a, b in sent.values())
             if not same or entry["text_sha256"] != jv.sha256(call.text):
                 raise ValueError(f"{entry['statement']}: the product asks something else")
-            out[call.id] = sc.Asked(verdict)
+            out[call.id] = sc.Asked(read_again(entry, {p: envelopes[p] for p in call.citations}))
         return out
 
     return sc.SecondCheck(mode, ask)
@@ -88,6 +91,26 @@ def _as_sent(name: str, entry: Mapping, pid: str, envelope: str) -> tuple[str, s
     if jv.sha256(sent) != entry["passages"][logged]:
         raise ValueError(f"{logged}: not the passage of the log")
     return envelope.replace(f'id="{pid}"', f'id="{logged}"', 1), sent
+
+
+def read_again(entry: Mapping, envelopes: Mapping[str, str]) -> jv.Verdict:
+    """The recorded answer under the release rule, against the passages of the product: a quote's ID
+    loses the mark of the cut the log's call was sent with, and no other ID is touched."""
+    answer = entry["answer"]
+    if answer is None:
+        return jv.read(None, entry["error"], entry["form"], envelopes)
+    quotes = [
+        {**q, "id": q["id"].partition("#")[0] if q["id"] in entry["passages"] else q["id"]}
+        for q in answer["belege"]
+    ]
+    text = json.dumps({**answer, "belege": quotes})
+    return jv.read(text, entry["error"], entry["form"], envelopes)
+
+
+def marked(name: str) -> int:
+    """How many calls of the variant were sent a passage whose ID carries the mark of its cut."""
+    calls = [e for (variant, _, _), (e, _) in measured(name).entries.items() if variant == VARIANT]
+    return sum(any("#" in pid for pid in e["passages"]) for e in calls)
 
 
 # --- does the product decide what was measured ----------------------------------------------------
@@ -187,6 +210,7 @@ def reproduced() -> dict:
             "answers": len(measured(name).answers),
             "passes": len(measured(name).passes),
             "decisions": len(rows),
+            "sent with a marked passage ID": marked(name),
             "differences": differ,
             "tables reproduced": of_product == committed_tables(name),
         }

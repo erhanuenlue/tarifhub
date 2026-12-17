@@ -48,10 +48,43 @@ def test_the_product_decides_what_was_measured(name):
     )
 
 
+def test_a_recorded_quote_is_compared_with_the_passage_the_product_cites():
+    """On S1 a passage that stands in both cuts was sent with a mark in its ID (``…/1#b``), and the
+    recorded quotes name it so; the product's passage carries no mark."""
+    m, marked = replay.measured("s1"), 0
+    for unit in m.units:
+        for place in unit.places:
+            entry, _ = m.entries[(replay.VARIANT, 1, unit.id)]
+            gated = replay.enforced(m, 1, place.answer)
+            rows = gated.protocol["second_check"]["statements"]
+            (kept,) = [r for r in rows if (r["where"], r["index"]) == ("claims", place.index)]
+            if kept["state"] != "answered" or not any("#" in pid for pid in entry["passages"]):
+                continue
+            marked += 1
+            cited = m.answers[place.answer].answer["claims"][place.index]["citations"]
+            assert {q["id"] for q in kept["quotes"]} <= set(cited), unit.id
+            assert {b["id"] for b in kept["answer"]["belege"]} <= set(cited), unit.id
+    assert marked > 0
+
+
+def test_a_recorded_quote_that_is_not_in_the_product_s_passage_releases_nothing():
+    """The control: the recorded answer is read again, its recorded decision is not taken over."""
+    m = replay.measured("s1")
+    entry, _ = m.entries[(replay.VARIANT, 1, "d050")]
+    (pid,) = {key.partition("#")[0] for key in entry["passages"]}
+
+    held = replay.read_again(entry, {pid: '<passage id="x">\nEtwas anderes.\n</passage>'})
+
+    assert entry["released"] and (held.released, held.cause) == (False, "judge_quote_invalid")
+
+
 def test_the_committed_report_is_what_the_replay_gives():
     stored = json.loads(replay.REPORT.read_text(encoding="utf-8"))
 
     assert stored == replay.report()
+    assert {n: of["sent with a marked passage ID"] for n, of in stored["reproduced"].items()} == {
+        "s1": 144, "s2": 0, "s3": 0,
+    }  # fmt: skip
     modes = stored["over every recorded run"]
     assert modes["baseline"]["released"] * 3 == modes["shadow"]["released"]
     assert modes["shadow"]["responses that differ from baseline"] == 0

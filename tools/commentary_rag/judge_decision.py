@@ -210,6 +210,18 @@ def unanswered(name: str, route: str) -> list[int]:
     return out
 
 
+def v0_cited(name: str, route: str) -> dict:
+    """Today's own decision over the statements that cite a passage. The plan gives one without a
+    citation no own decision; ``judge_eval`` counts it for today's check, whose judges read it."""
+    m = measured(name)
+    chosen = [u for u in m.units if u.id in cited(name)]
+    runs = [je.decided(m, "V0", "own", n, route, chosen) for n in m.passes]
+    return {
+        "false_releases": [je.figures(r)["false_releases"] for r in runs],
+        "stability": je._stable(runs),
+    }
+
+
 def false_releases(variant: str, route: str) -> dict:
     """What a variant's own decision releases on S3, over three denominators kept apart: the
     «teilweise» statements, every insufficiently supported one with a citation, and those of them
@@ -395,6 +407,7 @@ def report() -> dict:
             for v, of in readings.items()
         },
         "unanswered": {n: {r: unanswered(n, r) for r in je.ROUTES} for n in SHEETS},
+        "v0_cited": {n: {r: v0_cited(n, r) for r in je.ROUTES} for n in SHEETS},
         "in_place": in_place(),
     }
 
@@ -426,8 +439,15 @@ def counted(rows: Mapping) -> str:
     return f"{number} ({'row' if one else 'rows'} {said(rows)})"
 
 
+def _of(cells: Sequence[Sequence[int]]) -> str:
+    """``k of n`` per pass; the denominator of today's live run may differ from the later passes."""
+    if len({n for _, n in cells}) == 1:
+        return jt._of(cells)
+    return " / ".join(f"{k} of {n}" for k, n in cells)
+
+
 def _cell(of: Mapping) -> str:
-    counts = " and ".join(jt._of(v) for k, v in of.items() if k != "ruling")
+    counts = " and ".join(_of(v) for k, v in of.items() if k != "ruling")
     if not (of.get("released") or of.get("withheld") or [[0, 1]])[0][1]:
         return "0 statements: not countable"
     return f"{counts}: {of['ruling']}"
@@ -502,8 +522,8 @@ def rules_text(made: Mapping) -> str:
                 (
                     v,
                     jt.ROUTE[route],
-                    f"{jt._of(of[route]['5 over both sheets'])} withheld",
-                    _released(of[route]["4 on s3"]),
+                    f"{_of(of[route]['5 over both sheets'])} withheld",
+                    f"{_of(of[route]['4 on s3'])} released",
                 )
                 for v, of in made["supplement"].items()
                 for route in je.ROUTES
@@ -513,29 +533,31 @@ def rules_text(made: Mapping) -> str:
     return "\n\n".join(parts) + "\n"
 
 
-def _released(cells: Sequence[Sequence[int]]) -> str:
-    """Released counts whose denominator may differ between the passes (today's live run)."""
-    if len({n for _, n in cells}) == 1:
-        return f"{jt._of(cells)} released"
-    return " / ".join(f"{k} of {n}" for k, n in cells) + " released"
-
-
 def statements_text(made: Mapping) -> str:
-    """S2 and S3 by each variant's own decision, in short; the files hold every reading."""
+    """S2 and S3 by each variant's own decision, in short; the files hold every reading. Today's
+    check is read over the statements that cite a passage, as a variant is (``v0_cited``)."""
     rows = []
     for name in SHEETS:
         of = tables(name)
         for route in je.ROUTES:
             for v, cell in of["statement_level"][route]["sheet"].items():
                 technical = of["technical"].get(v, {}).get(route, {}).get("sheet", [])
+                own = (
+                    made["v0_cited"][name][route]
+                    if v == "V0"
+                    else {
+                        "false_releases": [c["false_releases"] for c in cell["own"]["passes"]],
+                        "stability": cell["own"]["stability"],
+                    }
+                )
                 rows.append(
                     (
                         name.upper(),
                         jt.ROUTE[route],
                         v,
-                        jt.counts([c["false_releases"] for c in cell["own"]["passes"]]),
+                        jt.counts(own["false_releases"]),
                         jt.counts([c["false_withholdings"] for c in cell["own"]["passes"]]),
-                        jt.counts([cell["own"]["stability"]]),
+                        jt.counts([own["stability"]]),
                         jt.passes(
                             [sum(c["no_usable_verdict"].values()) for c in technical]
                             or made["unanswered"][name][route]

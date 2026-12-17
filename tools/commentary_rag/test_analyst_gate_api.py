@@ -217,12 +217,16 @@ def test_an_unknown_mode_refuses_the_run_before_any_model_call(api, monkeypatch)
     ollama = WordyOllama()
     _local(monkeypatch, ollama)
     monkeypatch.setenv(second_check.SWITCH, "off")
+    built = []  # a fresh brief embeds the question with the local e5 model
+    monkeypatch.setattr(
+        analyst_api.change_brief, "build", lambda *a, **k: built.append(a) or pytest.fail("built")
+    )
 
     response = api.post("/api/v1/agent-runs", json=BODY)
 
     assert response.status_code == 503
     assert "unknown mode off" in response.json()["detail"]
-    assert ollama.requests == []
+    assert (ollama.requests, built) == ([], [])
 
 
 def test_in_shadow_the_response_is_baseline_s_and_the_record_holds_the_rest(

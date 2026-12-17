@@ -1453,6 +1453,22 @@ def answer_problems(outcome: str, responses: list, supplied: list) -> dict[str, 
     return kinds or {"other": 1}
 
 
+def _configured() -> tuple[tuple, tuple, second_check.SecondCheck]:
+    """The provider, the source check's judges (#176) and the second check (#184) in the mode the
+    server sets for the provider's route; no request can set it. A wrong switch is refused here,
+    before any model call."""
+    provider = _provider()
+    try:
+        judges = claim_verifier.configured(os.environ)
+    except ValueError as exc:
+        raise _Refusal(503, "Quellenprüfung falsch eingestellt", str(exc)) from None
+    try:
+        second = second_check.configured(os.environ, provider[0]["route"])
+    except ValueError as exc:
+        raise _Refusal(503, "Zweite Prüfung falsch eingestellt", str(exc)) from None
+    return provider, judges, second
+
+
 def _provider() -> tuple[dict, object, generation.Config, evidence_agent.ProductBooks]:
     """The configured provider, its client, settings and the product books of that route.
 
@@ -1716,7 +1732,9 @@ def _agent_run(
         positions, excerpts, revision, quotes, places = _persisted(
             body.comparison, bags, body, approved
         )
+        configured = _configured()
     else:
+        configured = _configured()  # a fresh brief runs the e5 model: a wrong switch is refused first
         quotes = []
         try:
             with (
@@ -1744,17 +1762,7 @@ def _agent_run(
             ]
             for p in built.positions
         }
-    provider, client, config, books = _provider()
-    # the source check's judges (#176), chosen before any model call: a wrong switch costs nothing
-    try:
-        judges, unjudged = claim_verifier.configured(os.environ)
-    except ValueError as exc:
-        raise _Refusal(503, "Quellenprüfung falsch eingestellt", str(exc)) from None
-    # the second check (#184) in the mode the server sets for this route; no request can set it
-    try:
-        second = second_check.configured(os.environ, provider["route"])
-    except ValueError as exc:
-        raise _Refusal(503, "Zweite Prüfung falsch eingestellt", str(exc)) from None
+    (provider, client, config, books), (judges, unjudged), second = configured
     index = None
     with _AGENT_LOCK:
         with _E5_LOCK:

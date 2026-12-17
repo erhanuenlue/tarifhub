@@ -33,6 +33,31 @@ def test_a_rule_over_no_statement_or_without_a_reading_is_never_passed():
     assert jd._ruling([True, True, True], 31) == jd.PASSED
 
 
+def test_a_denominator_that_differs_between_the_passes_is_shown_for_each():
+    """Today's live run put fewer statements to its judges than the two passes after it."""
+    differ, same = [[0, 3], [0, 5], [0, 5]], [[3, 31], [3, 31], [1, 31]]
+    assert jd._cell({"withheld": differ, "ruling": jd.UNREAD}) == (
+        f"0 of 3 / 0 of 5 / 0 of 5: {jd.UNREAD}"
+    )
+    assert jd._cell({"withheld": same, "ruling": jd.PASSED}) == f"3 / 3 / 1 of 31: {jd.PASSED}"
+
+
+def test_a_statement_without_a_citation_has_no_own_decision_of_today_s_check_either(made):
+    """measurement-plan.md, "Decisions and readings"; on S3 the live run asked two fewer."""
+    counted = {
+        (name, route): [(c["k"], c["n"]) for c in of["false_releases"]]
+        for name, routes in made["v0_cited"].items()
+        for route, of in routes.items()
+    }
+    assert counted == {
+        ("s2", "claude"): [(3, 3)] * 3,
+        ("s2", "local"): [(0, 0)] * 3,
+        ("s3", "claude"): [(2, 5), (2, 7), (2, 7)],
+        ("s3", "local"): [(6, 17), (7, 21), (7, 21)],
+    }
+    assert "| S2 | Local | V0 | 0 of 0 |" in jd.statements_text(made)
+
+
 def test_only_one_variant_fails_no_rule_and_nothing_is_passed_on_the_local_route(made):
     of = made["conclusion"]
     assert [v for v in of if not of[v]["claude"]["failed"]] == ["V1b"]
