@@ -704,7 +704,8 @@ of its own clause, and a sign before an amount is part of it), and per position 
 was named, the commentary cited and an open reason kept open. Since 2026-12-15 (#182) a statement leaves the API only
 through `answer_gate.py`: confirmed by every judge of the source check or by the code against the officially confirmed
 brief (`brief_confirmation.py`), and with every number accounted for (`number_guard.py`: in the text of a passage it cites,
-never in the passage's header, or in the official line the code confirmed it by), and since #194 with a checked place:
+never in the passage's header, or in the official line the code confirmed it by; since #204 the code confirms a change only where the brief shows it and no
+entry into force at all), and since #194 with a checked place:
 supplied passages, or the amendment's row for a statement the code confirmed, beside which a passage is shown only when it
 prints every number itself, and since #184 (2026-12-17) with a second, stronger judge's «belegt» for every statement the judges
 released (`second_check.py`, modes `enforced`, `shadow` and `baseline` per route, set on the server by
@@ -746,12 +747,35 @@ python tools/commentary_rag/judge_runs.py run s1 --limit openai=180 google=600  
 python tools/commentary_rag/judge_runs.py run s1 --variants V2a V2b --limit google=534 --google-workers 20  # PAID, Google side by side
 python tools/commentary_rag/judge_v0.py run s1 --limit 180                       # PAID, today's check for comparison
 python tools/commentary_rag/judge_eval.py labels s2 --belegt 1 2 5-9 --teilweise 3 --unbelegt 4
-python tools/commentary_rag/judge_eval.py tables s1                              # every table, offline
-python tools/commentary_rag/judge_effort.py                                      # tokens, cut-off answers, runs side by side, offline
-python tools/commentary_rag/judge_decision.py                                    # the rules per variant and the decision input of the evaluation page, offline
-python tools/commentary_rag/second_check_replay.py                               # does the product decide what was measured; every mode over every recorded run, offline
 python tools/commentary_rag/second_check_runs.py export <runs folder> <run ID>   # the live runs of the acceptance; then `counts` and `sheet`
 ```
+
+### Rerun of every report (offline, no model)
+
+Each report command writes where `--write` says. It refuses every file and folder of an earlier measurement
+(`docs/evidence/2026-12-17-confirm-strict/measurement/pins.json`), also with the same bytes; those stay as they were measured. Without a
+target `judge_eval.py tables` and `judge_effort.py` print, `judge_decision.py` and `second_check_replay.py` stop. The order matters: the
+last two read the tables the first three commands wrote into the same folder, and stop when one is missing.
+
+```bash
+NEW="${TMPDIR:-/tmp}/measurement"
+git show eba9c3c:tools/commentary_rag/answer_gate.py > "${TMPDIR:-/tmp}/answer_gate_v2.py"
+git show 3f9a835:tools/commentary_rag/number_guard.py > "${TMPDIR:-/tmp}/number_guard_v4.py"
+python tools/commentary_rag/judge_eval.py tables s1 --write "$NEW"
+python tools/commentary_rag/judge_eval.py tables s2 --write "$NEW"
+python tools/commentary_rag/judge_eval.py tables s3 --write "$NEW"
+python tools/commentary_rag/judge_decision.py --write "$NEW"
+python tools/commentary_rag/second_check_replay.py --write "$NEW"
+python tools/commentary_rag/judge_effort.py --write "$NEW"
+python tools/commentary_rag/place_replay.py --against "${TMPDIR:-/tmp}/answer_gate_v2.py" --write "$NEW/2026-12-16-source-place/places.json"
+python tools/commentary_rag/claim_calibration.py report --gate --write "$NEW/2026-12-15-verify-display/results.json"
+python tools/commentary_rag/passage_replay.py report --write "$NEW/2026-12-15-passages/results.json"
+python tools/commentary_rag/guard_replay.py --against "${TMPDIR:-/tmp}/number_guard_v4.py" --write "$NEW/2026-12-16-facts-guard/guard.json"
+diff -r "$NEW" docs/evidence/2026-12-17-confirm-strict/measurement/new
+```
+
+The last line prints nothing when the committed measurement is what the code gives. `python tools/commentary_rag/test_measurement.py`
+writes `differences.json` from the three committed states (archive, base rerun, new).
 
 While `.scratch/judge-v2/pause` exists, no new call starts and calls in flight are stored. With `--google-workers` a run
 also stops at the first call lost to the line or the provider, and holds new calls back after a failed attempt;

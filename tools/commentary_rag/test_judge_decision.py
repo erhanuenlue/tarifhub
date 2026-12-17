@@ -11,6 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gate_replay
 import judge_decision as jd
 
 
@@ -20,10 +21,11 @@ def made() -> dict:
     return jd.report()
 
 
-def test_the_committed_report_and_page_are_what_the_stored_files_say(made):
-    assert json.loads(jd.REPORT.read_text(encoding="utf-8")) == json.loads(json.dumps(made))
-    page = jd.PAGE.read_text(encoding="utf-8")
-    assert jd.written(page, made) == page
+def test_the_committed_report_and_blocks_are_what_the_stored_files_say(made):
+    stored = jd.report_file(gate_replay.MEASURED)
+
+    assert json.loads(stored.read_text(encoding="utf-8")) == json.loads(json.dumps(made))
+    assert stored.with_suffix(".md").read_text(encoding="utf-8") == jd.text(made)
 
 
 def test_a_rule_over_no_statement_or_without_a_reading_is_never_passed():

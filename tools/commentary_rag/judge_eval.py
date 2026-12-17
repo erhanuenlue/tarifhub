@@ -1,10 +1,10 @@
 """Every table of the second judge's measurement (#184), computed offline from the raw logs and the
 label files. Nothing is asked here, and no judge sees what this module reads.
 
-    python tools/commentary_rag/judge_eval.py tables s1
+    python tools/commentary_rag/judge_eval.py tables s1 --write <folder of the measurement>
     python tools/commentary_rag/judge_eval.py labels s2 --belegt 1 2 5-9 --teilweise 3 --unbelegt 4
     python tools/commentary_rag/judge_eval.py labels s3 --sheet filled-in.md
-    python tools/commentary_rag/judge_eval.py tables s2
+    python tools/commentary_rag/judge_eval.py tables s2 --write <folder of the measurement>
 
 The plan is fixed in ``measurement-plan.md``. A statement counts as insufficiently supported when
 its label is ``partly`` or ``false``. Every decision is read three ways:
@@ -55,7 +55,7 @@ VERDICTS = {"belegt": "supported", "teilweise": "partly", "unbelegt": "false"}
 CLASSES = ("belegt", "teilweise", "unbelegt", "none")
 ONLY_FEW = 20  # below this many statements a figure is a count, without a share
 OMISSION = ("d003", "d042", "d048", "d065", "d073", "d075", "d085")  # rule 2
-PAGE = jr.EVIDENCE.with_suffix(".md")  # the evidence page, which holds the tables of S1
+PAGE = jr.EVIDENCE.with_suffix(".md")  # the page of 16 December, with the tables of S1 as measured
 ONE_SENTENCE = ("d025", "d058", "d071")  # rule 3: the local sentence that stands in three runs
 
 
@@ -92,6 +92,32 @@ class Decision:
 
     released: bool
     cause: str | None
+
+
+# --- where a report stands --------------------------------------------------------------------------
+
+
+def tables_file(folder: Path, name: str) -> Path:
+    """The tables of a set in a measurement's folder, which has one subfolder per evidence page."""
+    return folder / jr.EVIDENCE.name / f"tables-{name}.json"
+
+
+def tables_in(folder: Path, name: str) -> dict:
+    """The tables of a set as ``tables`` wrote them into ``folder``, never those of an earlier
+    measurement, also where the folder leads to them."""
+    file = tables_file(folder, name)
+    gate_replay.allow(file)
+    if not file.is_file():
+        raise SystemExit(f"{file} is missing: run judge_eval.py tables {name} --write {folder} first")
+    return json.loads(file.read_text(encoding="utf-8"))
+
+
+def blocks(title: str, texts: Mapping[str, str]) -> str:
+    """Generated tables as a Markdown file, each between the marks it had in an evidence page."""
+    page = f"# {title}\n" + "".join(f"\n<!-- tables {n} -->\n<!-- end -->\n" for n in texts)
+    for name, text in texts.items():
+        page = judge_tables.placed(page, name, text)
+    return page
 
 
 # --- the labels -----------------------------------------------------------------------------------
@@ -724,11 +750,13 @@ def report(name: str) -> dict:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """``tables`` writes ``tables-<set>.json`` and the same as Markdown (S1 into the evidence page); ``labels`` writes ``labels-<set>.json``."""
+    """``tables`` prints a set's tables, or writes ``tables-<set>.json`` and the same as Markdown into
+    a measurement's folder; ``labels`` writes ``labels-<set>.json``."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
     tables = commands.add_parser("tables")
     tables.add_argument("set", choices=("s1", "s2", "s3"))
+    tables.add_argument("--write", type=Path, metavar="FOLDER", help="the measurement's folder")
     labels = commands.add_parser("labels")
     labels.add_argument("set", choices=("s2", "s3"))
     labels.add_argument("--sheet", type=Path)
@@ -736,20 +764,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         labels.add_argument(f"--{verdict}", nargs="*", action="extend", default=[])
     args = parser.parse_args(argv)
     if args.command == "tables":
+        target = args.write and tables_file(args.write, args.set)
+        markdown = target and target.with_suffix(".md")
+        gate_replay.allow(*filter(None, [target, markdown]))
         made = report(args.set)
-        target = jr.EVIDENCE / f"tables-{args.set}.json"
-        target.write_text(json.dumps(made, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        text = judge_tables.markdown(made)
-        if args.set == "s1":
-            PAGE.write_text(
-                judge_tables.placed(PAGE.read_text(encoding="utf-8"), args.set, text),
-                encoding="utf-8",
-            )
-        else:
-            target.with_suffix(".md").write_text(
-                f"# Set {args.set.upper()}\n\n{text}", encoding="utf-8"
-            )
-        print(f"wrote {target.relative_to(jr.ROOT)} and its tables as Markdown")
+        text = f"# Set {args.set.upper()}\n\n{judge_tables.markdown(made)}"
+        if not target:
+            print(text, end="")
+            return 0
+        tables = json.dumps(made, ensure_ascii=False, indent=1) + "\n"
+        gate_replay.write({target: tables, markdown: text})
+        print(f"wrote {target} and its tables as Markdown")
         return 0
     if args.sheet and any(getattr(args, v) for v in VERDICTS):
         parser.error("Give a filled-in sheet or row numbers, not both")

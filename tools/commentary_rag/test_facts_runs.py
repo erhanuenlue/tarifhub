@@ -25,7 +25,8 @@ WORDINGS = json.loads((fr.EVIDENCE / "live/wordings.json").read_text(encoding="u
 def test_a_live_run_reads_back_as_it_ran(run):
     """Every field the record carries. The record of answer-gate/2 cannot have the gate's version of
     today, per claim the citations no longer shown (``dropped_citations``, issue #194) and the mode of
-    the second check, which is «baseline»: none of these runs had one (#184)."""
+    the second check, which is «baseline»: none of these runs had one (#184). The code's confirmation
+    has another version too (#204): its rules of today decide all of these statements as it did."""
     gated = fr.replayed(run)
     ran, now = run["gate"], gated.protocol["gate"]
 
@@ -36,7 +37,8 @@ def test_a_live_run_reads_back_as_it_ran(run):
         "brief_confirmation": "brief-confirmation/3",
         "number_guard": "number-guard/5",
     }
-    assert now["versions"] == {**ran["versions"], "gate": "answer-gate/4"}
+    raised = {"gate": "answer-gate/4", "brief_confirmation": "brief-confirmation/4"}
+    assert now["versions"] == {**ran["versions"], **raised}
     rows = list(zip(ran["statements"], now["statements"], strict=True))
     assert [{k: new[k] for k in old} for old, new in rows] == ran["statements"]
     assert all(

@@ -412,6 +412,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("command", choices=("inputs", "report", "console", "footnote"))
     parser.add_argument("--write", type=Path)
     args = parser.parse_args(argv)
+    gate_replay.allow(*filter(None, [args.write]))
     if args.command == "inputs":
         write_inputs()
         return 0
@@ -433,8 +434,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = report()
     text = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
     if args.write:
-        args.write.parent.mkdir(parents=True, exist_ok=True)
-        args.write.write_text(text, encoding="utf-8")
+        gate_replay.write({args.write: text})
     print(text if args.command == "footnote" else json.dumps(list(result)))
     return 0
 

@@ -15,14 +15,37 @@ compared with the brief: a designation must be that of its own number, a step, i
 difference and every date must be those of the position. A sentence of any other form is left to the
 judges, also when it is true.
 
-Every position involved needs an officially confirmed change: each official check of the brief
-(amendment and lists) confirmed, its coverage without a conflict or an open point, and an amendment
-page to open. A refusal is no verdict on the claim: it only means the code does not confirm it, and
-the judges decide as before.
+Every position involved needs each official check of the brief (amendment and lists) confirmed, its
+coverage without a conflict or an open point, and an amendment page to open. On top of that (issue
+#204), each time against what the brief stores:
 
-Not confirmed by design: a change of a position's text. The brief's official check compares the tax
-points the amendment prints, not its wording, so the code has nothing official to hold a text
-against.
+* A sentence that says a position changed needs a change the brief shows: a published text or a
+  compared field with two different values, the step its amendment prints, or a new admission. That
+  the amendment lists the position is not a change.
+* A sentence about a step or a change of the tariff needs the amendment of that very edition to print
+  two different values. A step only the brief computes is not enough; a new position, one listed
+  again and a removed one have none.
+* Only a printed step carries its edition. The other differences are those between the first and the
+  last compared edition: where more than one edition could have made them, they confirm nothing.
+* A date is the reference date of the edition whose amendment lists the position (the brief's
+  ``valid_from``). That the change applies from it is the product's assumption: the code reads no
+  effective date of a single position from an official document. It is not confirmed while a stored
+  sentence of that edition's commentary says of an entry into force anything but exactly this date,
+  in one of a few affirmative wordings (``AFFIRMED_ENTRY``). The commentary's silence does not block.
+* A step is laid at the commentary's door ("Laut Kommentar ...") only where the stored commentary
+  sentence states it: the pair, its direction in the same statement, no word of ``UNAFFIRMED``.
+
+A refusal is no verdict on the claim: it only means the code does not confirm it, and the judges
+decide as before.
+
+Not confirmed by design:
+
+* An entry into force ("Die Änderung tritt per 1. Juli 2026 in Kraft."). Only the commentary states
+  one, and the place the code could show is the amendment's page, which does not. The two forms are
+  read in order to refuse them with that reason (``IN_FORCE``).
+* What a position's text says. The code confirms that a position changed and from which edition; the
+  brief's official check compares the tax points the amendment prints, not its wording, so the code
+  has nothing official to hold a text against.
 """
 
 from __future__ import annotations
@@ -30,10 +53,11 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from decimal import Decimal
 
 import product_evidence as pe
 
-VERSION = "brief-confirmation/3"  # recorded with every source check
+VERSION = "brief-confirmation/4"  # recorded with every source check
 
 DIRECTION = {
     **dict.fromkeys("reduziert gesenkt gekürzt verringert sinkt sinken sank sanken".split(), -1),
@@ -75,17 +99,19 @@ PAIR = (  # two tariffs side by side, each with its own step: "der Tarif" is no 
     rf"und der tarif {_OF} STEP {_TURNED}",
     rf"{_ITS_TARIFF} {_TURNS} STEP (?:,|und) der tarif {_OF} {_TURNS} STEP",
 )
-CHANGES = (  # the positions changed, and when
-    rf"die (?:änderung|änderungen) (?:der|von) (?:position|positionen) {_LIST} (?:tritt|treten) DATE in kraft",
-    r"die (?:änderung|änderungen)(?: der positionen)? (?:tritt|treten) DATE in kraft(?: \( EDITION \))?",
+CHANGES = (  # the positions changed, and by which edition
     rf"die position NUMBER{_LABEL} {_IS} {_WHEN} geändert",
     rf"die positionen {_LIST} {_IS} {_WHEN} geändert",
     rf"{_ITS_TARIFF} {_IS} {_WHEN} geändert",
     rf"die tarife von {_CODE} und von {_CODE} {_IS} {_WHEN} geändert",
     rf"für {_CODE} und für {_CODE} {_IS} {_WHEN} der tarif geändert",
 )
+IN_FORCE = (  # read in order to refuse them: the code has no source for an entry into force
+    rf"die (?:änderung|änderungen) (?:der|von) (?:position|positionen) {_LIST} (?:tritt|treten) DATE in kraft",
+    r"die (?:änderung|änderungen)(?: der positionen)? (?:tritt|treten) DATE in kraft(?: \( EDITION \))?",
+)
 KEPT = (rf"{_ITS_TARIFF} (?:bleibt|bleiben|blieb|blieben) unverändert",)
-VOCABULARY = frozenset(re.findall("[a-zäöü]+", " ".join(STEPS + PAIR + CHANGES + KEPT)))
+VOCABULARY = frozenset(re.findall("[a-zäöü]+", " ".join(STEPS + PAIR + CHANGES + IN_FORCE + KEPT)))
 
 _N = r"(?<![\d.,])\d+(?:[.,]\d+)?(?![\d]|[.,]\d)"
 _TP = rf"(?:\s*{pe.UNIT}(?:\s*\(TP\))?(?!\w))"
@@ -113,6 +139,48 @@ CUT = re.compile(r"(?:\s*,)?\s*(?:\.\.\.|…)")  # how a claim marks a shortened
 MARKS = frozenset(",:()")
 QUOTES = frozenset("«»„“”\"")
 SENTENCE_MARKS = frozenset(".;")
+
+# A stored sentence on an entry into force: these two verb forms and "in Kraft", in any order. The
+# detector is this narrow on purpose; "in Kraft getretenen", "Inkrafttreten" or "gilt ab" are not
+# read. Such a sentence lets a date pass only in one of AFFIRMED_ENTRY's wordings, as a whole.
+ENTERS = (_rule(r"\b(?:tritt|treten)\b"), _rule(r"\bin\s+Kraft\b"))
+AFFIRMED_ENTRY = _rule(
+    r"(?:(?:Die|Diese) (?:Änderung|Änderungen) (?:tritt|treten)"
+    r"|Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen "
+    rf"handelt, treten) per {_DAY} in Kraft\."
+)
+
+# What keeps a commentary sentence from stating a step: a closed list ("*" is any ending), pinned in
+# test_confirm_strict. A heuristic: a denial in other words passes it.
+UNAFFIRMED = (
+    "nicht* nichts nie niemals niemand mitnichten kein* weder ohne statt* anstatt anstelle entgegen "
+    "gegen "  # negation
+    "nur erst lediglich bloss einzig ausschliesslich ausser ausgenommen höchstens maximal teilweise "
+    "versuchsweise vorübergehend* vorläufig* provisorisch* befristet* bis "  # restriction
+    "wenn falls sofern soweit ob eventuell allenfalls vorbehältlich vorbehalt* soll sollen sollte* "
+    "kann könne* könnte* darf dürfe* dürfte* muss müsse* müsste* möchte* würde* wäre* hätte* "
+    "möglicherweise vielleicht vermutlich voraussichtlich theoretisch hypothetisch "  # condition
+    "werde sei seien habe angeblich* vermeintlich* "  # reported speech
+    "antrag* beantragt* vorschlag* vorschläg* schlägt vorgeschlagen* empfiehlt empfohlen* empfehl* "
+    "geplant* plant gefordert* fordert* verlangt* erwogen* geprüft* prüft "  # proposal
+    "abgelehnt* ablehn* abzulehnen lehnt* verworfen* verzicht* zurückgewiesen* zurückgezogen* "
+    "aufgehoben* widerrufen* rückgängig hinfällig gestrichen* ausgesetzt* unterbleibt unterlassen* "
+    "gescheitert* scheitert* entfäll* entfall* entfiel* "  # rejection
+    "bestritten* bestreitet strittig* umstritten* fraglich* ungeklärt* unzutreffend* unrichtig* "
+    "unwahr* falsch* fälschlich* fehler* irrig* irrtum* irrtümlich*"  # doubt and error
+).split()
+NOT_AFFIRMED = _rule(
+    r"\b(?:" + "|".join(w.replace("*", r"[^\W\d_]*") for w in UNAFFIRMED) + r")\b|\?"
+)
+CLAUSE_MARK = re.compile(r"[,;](?!\d)|(?<!\d)[,;]")  # not the comma of "21,6"
+# Where another statement can begin as well: the direction must stand with the pair between two of
+# these. A full stop ends a sentence, not the day of a date.
+STATEMENT_MARK = _rule(
+    CLAUSE_MARK.pattern
+    + r"|[:()\[\]!?…«»„“”\"]|\s[-–—]\s|—"
+    + rf"|\.(?=\s)(?!\s+(?:{_MONTH})\b)"
+    + r"|\b(?:und|oder|aber|doch|jedoch|sondern|denn|während|wogegen|sowie)\b"
+)
 
 
 @dataclass(frozen=True)
@@ -283,7 +351,9 @@ def officially_confirmed(position: Mapping) -> bool:
 
 def fixed_form(position: Mapping) -> str | None:
     """The position's one officially confirmed tax-point step as a sentence ``confirm`` reads, or
-    None when the brief has none: not confirmed, no value before or after, or several steps."""
+    None when the brief has none: not confirmed, no value before or after, or several steps. It is
+    part of the facts sent to the model; whether ``confirm`` confirms it is decided there (a step
+    the amendment does not print is not)."""
     steps = pe._edition_steps(position)
     if not officially_confirmed(position) or len(steps) != 1 or None in steps[0][:2]:
         return None
@@ -292,12 +362,49 @@ def fixed_form(position: Mapping) -> str | None:
     return f"Die Position {position['bag_code']} {verb} von {before} TP auf {after} TP."
 
 
-def _anchor(position: Mapping, edition: str, anchors: Sequence[Mapping]) -> Mapping:
-    """The place in the amendment of ``edition`` that confirms the position's change."""
+def _amendment(position: Mapping, edition: str) -> list[Mapping]:
+    """The brief's confirmed checks of the position's sheet in the amendment of ``edition``."""
+    return [
+        c
+        for c in position.get("checks") or []
+        if c.get("source") == "official_amendment"
+        and c.get("edition") == edition
+        and c.get("status") == "confirmed"
+    ]
+
+
+def _printed(check: Mapping) -> tuple[Decimal, Decimal] | None:
+    """The step an amendment check reads on its page: two present values that differ as numbers."""
+    m = pe._EXPECTED_STEP.match(str(check.get("stated") or ""))
+    a, b = (pe._decimal(m[1]), pe._decimal(m[2])) if m else (None, None)
+    return (a, b) if None not in (a, b) and a != b else None
+
+
+def _step_of(position: Mapping, edition: str) -> tuple[Decimal, Decimal] | None:
+    """The one step the amendment of ``edition`` prints for ``position``. Steps the brief holds
+    itself must include it; a step only the brief holds, or the net change between the first and
+    the last compared edition, is none."""
+    printed = {step for c in _amendment(position, edition) if (step := _printed(c))}
+    held = position.get("tax_point_steps") or []
+    own = {
+        (pe._decimal(s["from_value"]), pe._decimal(s["to_value"]))
+        for s in held
+        if s["edition"] == edition
+    }
+    if len(printed) != 1 or (held and own != printed):
+        return None
+    return next(iter(printed))
+
+
+def _anchor(
+    position: Mapping, edition: str, anchors: Sequence[Mapping], *, step: bool = False
+) -> Mapping:
+    """The place in the amendment of ``edition`` that lists the position, and with ``step`` the one
+    that prints its step."""
     pages = {
-        c.get("page")
-        for c in position["checks"]
-        if c["source"] == "official_amendment" and c.get("edition") == edition and c.get("page")
+        c["page"]
+        for c in _amendment(position, edition)
+        if c.get("page") and (_printed(c) or not step)
     }
     for a in anchors:
         if (
@@ -311,13 +418,48 @@ def _anchor(position: Mapping, edition: str, anchors: Sequence[Mapping]) -> Mapp
     raise _Refused(position["bag_code"], f"no amendment page for the edition of {edition}")
 
 
+def _affirms_step(text: str, step: tuple[Decimal, Decimal]) -> bool:
+    """A commentary sentence states ``step``: it prints the pair as "von X auf Y", each time with a
+    word of direction beside it in the same statement and none the other way in the whole clause,
+    and no word of UNAFFIRMED stands anywhere in it."""
+    turn = 1 if step[1] > step[0] else -1
+
+    def stating(mark: re.Pattern) -> list[set[int]]:
+        """The directions of each part between two marks that prints the pair."""
+        return [
+            {DIRECTION[w.lower()] for w in WORD.findall(part) if w.lower() in DIRECTION}
+            for part in _parts(text, mark)
+            if step in [(pe._decimal(m[1]), pe._decimal(m[2])) for m in STEP[0].finditer(part)]
+        ]
+
+    statements = stating(STATEMENT_MARK)
+    return (
+        bool(statements)
+        and not NOT_AFFIRMED.search(text)
+        and all(ways == {turn} for ways in (*statements, *stating(CLAUSE_MARK)))
+    )
+
+
+def _parts(text: str, mark: re.Pattern) -> list[str]:
+    """``text`` cut at every ``mark``."""
+    cuts = [m.span() for m in mark.finditer(text)]
+    starts, ends = [0, *(b for _, b in cuts)], [*(a for a, _ in cuts), len(text)]
+    return [text[a:b] for a, b in zip(starts, ends, strict=True)]
+
+
 def _commentary_states(position: Mapping, edition: str) -> bool:
-    """The commentary of ``edition`` prints the position's own step."""
+    """The commentary of ``edition`` prints the position's own step, in a stored sentence that
+    states it. A shortened sentence does not show whether it does."""
+    step = _step_of(position, edition)
+    cut = {e.get("text") for e in position.get("commentary") or [] if e.get("shortened")}
     return any(
         c.get("source") == "commentary"
         and c.get("edition") == edition
         and c.get("stated")
         and c.get("stated") == c.get("expected")
+        and c.get("text") not in cut
+        and step
+        and _affirms_step(c.get("text") or "", step)
         for c in position["checks"]
     )
 
@@ -326,13 +468,12 @@ def _step_edition(clause: Sequence[_Token], position: Mapping) -> str:
     """The edition whose amendment prints the one step of ``clause`` for ``position``."""
     step = next(t for t in clause if t.kind == "STEP")
     a, b = step.value
-    found = [
-        e
-        for x, y, e in pe._edition_steps(position)
-        if e and a != b and (pe._decimal(x), pe._decimal(y)) == (a, b)
-    ]
+    editions = {c.get("edition") for c in position["checks"] if c["source"] == "official_amendment"}
+    found = [e for e in editions if _step_of(position, e) == (a, b)]
     if len(found) != 1:
-        raise _Refused(step.text, f"not a step of one edition for {position['bag_code']}")
+        raise _Refused(
+            step.text, f"the amendment prints no such step of {position['bag_code']}"
+        )
     for t in clause:
         turn = DIRECTION.get(t.text.lower()) if t.kind == "word" else None
         if turn and (b > a) != (turn > 0):
@@ -342,16 +483,50 @@ def _step_edition(clause: Sequence[_Token], position: Mapping) -> str:
     return found[0]
 
 
-def _changed_edition(position: Mapping, *, tariff: bool, kept: bool) -> str:
+def _differ(before: str | None, after: str | None) -> bool:
+    """Two present values that are not the same text, nor the same number."""
+    a, b = (" ".join((v or "").split()) for v in (before, after))
+    numbers = pe._decimal(a), pe._decimal(b)
+    return bool(a and b) and a != b and (None in numbers or numbers[0] != numbers[1])
+
+
+def _shown(position: Mapping, edition: str, editions: Sequence[str]) -> None:
+    """Refuse unless the brief shows a change of ``position`` and ties it to ``edition``: the step
+    its amendment prints, or a difference between the first and the last compared edition (a text,
+    a field, an admission) where no other edition could have made it."""
+    code = position["bag_code"]
+    if _step_of(position, edition):
+        return
+    if not (
+        position.get("status") == "added"
+        or any(_differ(t["from_text"], t["to_text"]) for t in position.get("text_changes") or [])
+        or any(_differ(c["from_value"], c["to_value"]) for c in position.get("changes") or [])
+    ):
+        raise _Refused(code, f"the brief shows no change of {code}")
+    named = {c.get("edition") for c in position["checks"]}
+    named |= {s["edition"] for s in position.get("tax_point_steps") or []}
+    if len(named) > 2 or len(set(editions)) > 1:
+        raise _Refused(code, f"which edition changed {code} is open")
+
+
+def _changed_edition(
+    position: Mapping, *, tariff: bool, kept: bool, editions: Sequence[str]
+) -> str:
     """The one edition that changes ``position``: its tax points (``tariff``) or, with ``kept``,
     anything but its tax points."""
     code, dated = position["bag_code"], pe._dated_editions(position)
     if len(dated) != 1:
         raise _Refused(code, "changed by several editions or by none")
-    if kept and (not pe._tariff_kept(position) or pe._edition_steps(position)):
-        raise _Refused(code, f"the brief changes the tax points of {code}")
-    if tariff and not pe._edition_steps(position):
-        raise _Refused(code, f"the brief keeps the tax points of {code}")
+    if kept:
+        if not pe._tariff_kept(position) or pe._edition_steps(position):
+            raise _Refused(code, f"the brief changes the tax points of {code}")
+    elif position.get("status") == "removed" or not position.get("valid_from"):
+        raise _Refused(code, f"the brief shows no change of {code} into a later edition")
+    elif tariff:
+        if not _step_of(position, dated[0]):
+            raise _Refused(code, f"the amendment prints no such step of {code}")
+    else:
+        _shown(position, dated[0], editions)
     return dated[0]
 
 
@@ -359,12 +534,29 @@ def _has(forms: Sequence[str], shape: str) -> bool:
     return any(re.fullmatch(form, shape) for form in forms)
 
 
+@dataclass(frozen=True)
+class _Fact:
+    """A position, the edition that changes it, and whether the sentence speaks of its step."""
+
+    code: str
+    edition: str
+    step: bool = False
+
+
 def _stated(
-    sentence: list[_Token], selected: Mapping[str, Mapping], everyone: Sequence[str]
-) -> list[tuple[str, str]]:
-    """The (position, edition) pairs a sentence of a fixed form states."""
+    sentence: list[_Token],
+    selected: Mapping[str, Mapping],
+    everyone: Sequence[str],
+    editions: Sequence[str],
+) -> list[_Fact]:
+    """What a sentence of a fixed form states of the positions it names."""
     shape = " ".join(t.symbol for t in sentence)
     clauses = [sentence]
+    if _has(IN_FORCE, shape):
+        raise _Refused(
+            "in Kraft",
+            "the code has no verified source for an entry into force: the commentary states it",
+        )
     if _has(PAIR, shape):
         step = next(n for n, t in enumerate(sentence) if t.kind == "STEP")
         joint = next(n for n in range(step, len(sentence)) if sentence[n].symbol in (",", "und"))
@@ -379,8 +571,13 @@ def _stated(
                 raise _Refused(sentence[0].text, "which position it is about is open")
             codes = list(everyone)
         tariff = not kept and any(t.symbol in ("tarif", "tarife", "taxpunkte") for t in sentence)
-        return [(c, _changed_edition(selected[c], tariff=tariff, kept=kept)) for c in codes]
-    return [(c, _step_edition(clause, selected[c])) for clause in clauses for c in _named(clause)]
+        changed = {"tariff": tariff, "kept": kept, "editions": editions}
+        return [_Fact(c, _changed_edition(selected[c], **changed), tariff) for c in codes]
+    return [
+        _Fact(c, _step_edition(clause, selected[c]), True)
+        for clause in clauses
+        for c in _named(clause)
+    ]
 
 
 def _sentence(
@@ -388,19 +585,26 @@ def _sentence(
     selected: Mapping[str, Mapping],
     everyone: Sequence[str],
     editions: Sequence[str],
-) -> list[tuple[str, str]]:
-    """The (position, edition) pairs whose amendments make the sentence true."""
-    facts = _stated(sentence, selected, everyone)
-    for code, edition in facts:
+) -> list[_Fact]:
+    """The positions and editions whose amendments make the sentence true."""
+    facts = _stated(sentence, selected, everyone, editions)
+    for code, edition in ((f.code, f.edition) for f in facts):
+        position = selected[code]
         if edition not in editions:
             raise _Refused(edition, "not an edition of this question")
         for t in sentence:
             if t.kind in ("EDITION", "SOURCE") and t.value and t.value != edition:
                 raise _Refused(t.text, f"not the edition that changes {code}")
-            if t.kind == "SOURCE" and not _commentary_states(selected[code], edition):
+            if t.kind == "SOURCE" and not _commentary_states(position, edition):
                 raise _Refused(t.text, f"the commentary does not state the step of {code}")
-            if t.kind == "DATE" and (t.value != edition or not _date_verified(selected[code])):
+            if t.kind == "DATE" and (t.value != edition or not _date_verified(position)):
                 raise _Refused(t.text, f"not a verified effective date of {code}")
+    for t in sentence:  # only now: a conflict the brief found at any of the positions comes first
+        for f in facts:
+            if t.kind == "DATE" and not _entry_affirmed(selected[f.code], f.edition):
+                raise _Refused(
+                    t.text, f"the commentary may state another entry into force for {f.code}"
+                )
     return facts
 
 
@@ -409,6 +613,34 @@ def _date_verified(position: Mapping) -> bool:
         pe._coverage(position, "effective_date") == "supported"
         and pe._coverage(position, "in_force") != "conflict"
     )
+
+
+def _on_entry_into_force(text: str) -> bool:
+    """A stored text says of something that it enters into force (ENTERS)."""
+    return all(rule.search(text) for rule in ENTERS)
+
+
+def _affirms_entry(entry: Mapping, edition: str) -> bool:
+    """The stored sentence says, as a whole, that the changes enter into force on the date of
+    ``edition``, in one of AFFIRMED_ENTRY's wordings and with that one date."""
+    m = AFFIRMED_ENTRY.fullmatch(" ".join((entry.get("text") or "").split()))
+    return bool(m) and not entry.get("shortened") and _iso(m.groups()) == edition
+
+
+def _entry_affirmed(position: Mapping, edition: str) -> bool:
+    """No sentence on an entry into force that the brief stored for the position from the
+    commentary of ``edition`` leaves the date open. Without such a sentence nothing speaks against
+    the edition's date: the commentary's silence does not block it."""
+    stored = [
+        *(position.get("in_force") or []),
+        *(
+            e
+            for part in ("commentary", "content")
+            for e in position.get(part) or []
+            if _on_entry_into_force(e.get("text") or "")
+        ),
+    ]
+    return all(_affirms_entry(e, edition) for e in stored if e.get("edition", edition) == edition)
 
 
 def confirm(
@@ -434,16 +666,18 @@ def confirm(
         ]
         if not facts:
             raise _Refused(text[:20], "states no fact of the brief")
-        for code in dict.fromkeys(code for code, _ in facts):
+        codes = tuple(dict.fromkeys(f.code for f in facts))
+        for code in codes:
             if not officially_confirmed(selected[code]):
                 raise _Refused(code, "its change is not officially confirmed")
         found = [
-            _anchor(selected[code], edition, anchors) for code, edition in dict.fromkeys(facts)
+            _anchor(selected[f.code], f.edition, anchors, step=f.step)
+            for f in dict.fromkeys(facts)
         ]
     except _Refused as refused:
         return Confirmation(word=refused.word, why=refused.why)
     return Confirmation(
-        tuple(dict.fromkeys(code for code, _ in facts)),
-        tuple(found),
+        codes,
+        tuple({id(a): a for a in found}.values()),
         tuple(t.text for t in tokens if t.kind == "NAME"),
     )

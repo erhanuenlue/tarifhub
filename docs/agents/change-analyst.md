@@ -128,10 +128,25 @@ model and the network.
 A statement of the model is shown only when it is confirmed (`answer_gate.py`, #182): every judge of the source check
 below finds it in its cited passages, or the code confirms it (`brief_confirmation.py`, mark "bestätigt (Code,
 Änderungsdokument S. N)"): every sentence has one of a few fixed forms, and every position, step and date in it is that
-of the brief, whose step the official amendment confirms. A sentence of any other form is left to the judges, and then every
+of the brief, as the next paragraph says. A sentence of any other form is left to the judges, and then every
 number, date and position number in it must be printed in the text of a passage it cites (`number_guard.py`, #186). The
 header the judges read with a passage (edition, document title, page, section, table header) is no evidence, and the
 official line counts only for a statement the code confirmed.
+
+What the code confirms (`brief-confirmation/4`, #204), each time against the brief:
+
+- **A change**, where the brief shows one: a published text with other words before and after, a compared field with two different
+  values, the step the amendment prints, or a new admission. That the amendment lists the position is no change.
+- **A step or a change of the tariff**, where the amendment of that very edition prints two different values for the position.
+- **A date** beside such a change: the reference date of the edition whose amendment document lists the position. It is not confirmed
+  when a stored sentence of that edition's commentary says of an entry into force anything but exactly this date in a few affirmative
+  wordings; the commentary's silence does not block. The code reads no effective date of a single position from an official document.
+- **A step "Laut Kommentar"**, where the stored commentary sentence states the pair and its direction, without a word of a closed list
+  that denies, restricts or only proposes it. That list is a heuristic.
+- **Never an entry into force** ("tritt per 1. Juli 2026 in Kraft"). Only the commentary states one, and the amendment's page the code
+  could show does not. Such a statement takes the normal course: a cited passage, the source check and the second check.
+
+A refusal only ends the code's confirmation; the statement then goes to the judges like any other.
 
 Every shown statement also has a place that code has checked and the reader can open (`answer_gate._placed`, #194). One the
 judges confirm cites at least one passage, and only passages the model was given. One the code confirms stands on the row of
@@ -244,7 +259,9 @@ confirmed, one already withheld, one without a citation, or an entry on missing 
   judge's answer with its reason and quotes, how each quote compared, tokens, cost, latency and the decision with its cause. The
   response carries the mode, counts, causes and fixed German reasons, never a word of the judge. "bestätigt (Prüfmodelle)" in the
   console stands for both checks only in `enforced`, and the legend says so.
-- `second_check_replay.py` reads the measured answers back through the product (offline), `second_check_runs.py` exports and counts live runs.
+- `second_check_replay.py --write <folder>` reads the measured answers back through the product (offline), against the tables in the same
+  folder; `second_check_runs.py` exports and counts live runs. The order of all report commands is in
+  [the tool's README](https://github.com/erhanuenlue/tarifhub/blob/main/tools/commentary_rag/README.md).
 
 ### Route C: the console's mock (stored fixtures, no model)
 

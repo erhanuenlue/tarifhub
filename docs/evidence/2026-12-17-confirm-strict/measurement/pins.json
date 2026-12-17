@@ -1,0 +1,42 @@
+{
+ "archive": {
+  "2026-12-13-local-model-comparison/results.json": "6dc923be1a16a1fd6dfacfefbbb6ef757d7509ecfa6c53353f4ce66a92139ecc",
+  "2026-12-14-claim-verifier-calibration/results.json": "9e7b70996b7b231f26738d8b5d9a2154cb18716e922c408eefa075b6d61690c5",
+  "2026-12-15-passages/replay/body-rule.json": "6c5a8593d8cd408022d2d495c7ad7c0f3c6bdcabf057758dd4d46ac6075d3a9f",
+  "2026-12-15-passages/replay/results.json": "18a3ca43d302c93f15ee82a4af7741659514669451cb72606733ad0cb43db091",
+  "2026-12-15-verify-display/replay/results.json": "90b79ea1db61c5fc958ea73bbb6cf0aa88fbbbcd6b2388357cb19028b3d73998",
+  "2026-12-16-facts-guard/replay/guard.json": "f5dc0dd244b9e57d2b1cbe1205e491fc552a0202b893d3f1135e0e3ef256014f",
+  "2026-12-16-judge-v2/tables-s1.json": "8a063a0879cb87b066f54175061cc8304833a7cdf01de833b49bbf6821daddb1",
+  "2026-12-16-judge-v2/tables-s2.json": "4a7e766fb6fe826a9972a533dbbd862675e742a034b340198653bb60aa3fa3cf",
+  "2026-12-16-judge-v2/tables-s2.md": "3eea3a9434b75a240cb24881b4ca92080db4d79939a4f0d703922e2e55dc78ce",
+  "2026-12-16-judge-v2/tables-s3.json": "2384e8b1b4899c5f4cd3abfd374e74fdac8b62878ab3b5ef0360275577cd45a3",
+  "2026-12-16-judge-v2/tables-s3.md": "6b77c386386374d9e8ca69392c7b9cb450d4fee234e5d2592b2d515d739ad601",
+  "2026-12-16-source-place/replay/places.json": "a4e146aca32752db616e3dd85a289e660ebc3a81df9c47fc56804fa368800117",
+  "2026-12-17-judge-v2-evaluation/decision.json": "cb7b58b3d5fa7a0360d2bad5e3b7e958fbabfa298efb170ed363a11c6c678a67",
+  "2026-12-17-judge-v2-evaluation/second-check-replay.json": "22e178a11625c3ab30ba75b980fa65247ca8069f981d302abc5cc12f6b49debc"
+ },
+ "pages": {
+  "2026-12-15-passages.md": "18e64bf3f2f4cfa2305f8dd277ebe1f9389ad421e4e3a4464a9532352ea68763",
+  "2026-12-15-verify-display.md": "7ee23ff75164a8d85fccff66d877012d3046625aa71d3619640546f4ea05ddca",
+  "2026-12-16-facts-guard.md": "014e78e5e337f1e28a2271dca27de6fb689b4a9bb8ea4fa5dea32e7b5c08b50b",
+  "2026-12-16-judge-v2.md": "579ed7329cc74482a5c329f1a4951a1fa441ff788a1bde4da727617168bf0901",
+  "2026-12-16-source-place.md": "e2e7d5ae5504509e5d706ea97252c78abd56a5d488cfec942fdd78ad65851646",
+  "2026-12-17-judge-v2-evaluation.md": "11aff017a015563aaf4c1068bc64f85ab91887e567fdc687bfc2cd27fc77bf67"
+ },
+ "base": {
+  "2026-12-17-confirm-strict/measurement/base/2026-12-15-passages/results.json": "18a3ca43d302c93f15ee82a4af7741659514669451cb72606733ad0cb43db091",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-15-verify-display/results.json": "99d562fe5ba073aa035bc89101b53838412a974910b0f6d41d3331b6b2dcaced",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-facts-guard/guard.json": "f5dc0dd244b9e57d2b1cbe1205e491fc552a0202b893d3f1135e0e3ef256014f",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-judge-v2/effort.md": "08f25cf77e17241662e9f39af869faa4b98797d26bd569bcb8422dba258f14f9",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-judge-v2/tables-s1.json": "8a063a0879cb87b066f54175061cc8304833a7cdf01de833b49bbf6821daddb1",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-judge-v2/tables-s1.md": "6e69b3f48d5754f79aaea1c81c6d91251a46b9a65774e1e568bb91b323b2f3ea",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-judge-v2/tables-s2.json": "4a7e766fb6fe826a9972a533dbbd862675e742a034b340198653bb60aa3fa3cf",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-judge-v2/tables-s2.md": "3eea3a9434b75a240cb24881b4ca92080db4d79939a4f0d703922e2e55dc78ce",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-judge-v2/tables-s3.json": "2384e8b1b4899c5f4cd3abfd374e74fdac8b62878ab3b5ef0360275577cd45a3",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-judge-v2/tables-s3.md": "6b77c386386374d9e8ca69392c7b9cb450d4fee234e5d2592b2d515d739ad601",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-16-source-place/places.json": "2d60319a8a3fc5e24122256289826c6503d89ea88af3ae945f70d3a71b84c0c7",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-17-judge-v2-evaluation/decision.json": "cb7b58b3d5fa7a0360d2bad5e3b7e958fbabfa298efb170ed363a11c6c678a67",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-17-judge-v2-evaluation/decision.md": "f2d38dd9b5be0e1807f3beda38baf3098b0b6e82c46c5326c588d6b7d6604a8e",
+  "2026-12-17-confirm-strict/measurement/base/2026-12-17-judge-v2-evaluation/second-check-replay.json": "22e178a11625c3ab30ba75b980fa65247ca8069f981d302abc5cc12f6b49debc"
+ }
+}

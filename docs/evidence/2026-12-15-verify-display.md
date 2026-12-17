@@ -1,5 +1,12 @@
 # Change Analyst: only confirmed statements reach the user
 
+> **Note of 17 December 2026 (#204).** This page and its report files were measured with `brief-confirmation/3` and stay as they were. Since
+> `brief-confirmation/4` the code confirms no entry into force, so a rerun gives other figures: they stand, with each difference, in
+> [2026-12-17-confirm-strict](2026-12-17-confirm-strict.md). `claim_calibration.py report --gate` now writes into the folder or file
+> given with `--write` and refuses the files of this page; the commands that work are in that page's rerun section.
+
+<!-- end of the note of #204 -->
+
 Record of 2026-12-15, issue #182. Before this change, an answer of the Change Analyst reached the API and the console
 with every statement the checks had not withheld, and the withheld ones could be read there too. In live run 2 of
 14 December, 8 of 14 statements were shown struck through or as "not confirmed", one of them misleading. Without a judge

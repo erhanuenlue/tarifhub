@@ -13,6 +13,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gate_replay
 import judge_eval as je
 import judge_runs as jr
 import judge_tables
@@ -361,12 +362,12 @@ def test_the_tables_of_a_sheet_need_nothing_but_its_labels(name, rows, rule, tmp
     assert ("«teilweise» released" in text) is (name == "s2") and "### H5" not in text
 
 
-def test_the_evidence_page_holds_what_the_stored_answers_say():
-    made, page = je.report("s1"), je.PAGE.read_text(encoding="utf-8")
+def test_the_committed_tables_hold_what_the_stored_answers_say():
+    made, stored = je.report("s1"), je.tables_file(gate_replay.MEASURED, "s1")
 
-    stored = json.loads((jr.EVIDENCE / "tables-s1.json").read_text(encoding="utf-8"))
-    assert stored == json.loads(json.dumps(made))
-    assert judge_tables.placed(page, "s1", judge_tables.markdown(made)) == page
+    assert je.tables_in(gate_replay.MEASURED, "s1") == json.loads(json.dumps(made))
+    text = stored.with_suffix(".md").read_text(encoding="utf-8")
+    assert text == f"# Set S1\n\n{judge_tables.markdown(made)}"
 
 
 def test_the_tables_replace_what_stood_between_their_marks():

@@ -1,7 +1,10 @@
 """What the five rules say about each variant of the second judge, and what no rule asks (#184):
-computed offline from ``tables-*.json``, the raw logs and Erhan's labels into the evaluation page.
+computed offline from ``tables-*.json``, the raw logs and Erhan's labels, as JSON and as the blocks of
+Markdown of the evaluation page.
 
-    python tools/commentary_rag/judge_decision.py
+    python tools/commentary_rag/judge_decision.py --write <folder of the measurement>
+
+The tables are those ``judge_eval.py tables`` wrote into the same folder.
 
 The rules are read from the tables as ``judge_eval`` computed them. Everything else here is input
 for a decision and no rule: it was added on 17 December 2026, after the results of S1 were known
@@ -20,6 +23,7 @@ A row of a sheet counts once per route, as in ``judge_eval``.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from collections import Counter, defaultdict
@@ -29,13 +33,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gate_replay
 import judge_eval as je
 import judge_runs as jr
 import judge_tables as jt
 import judge_v0 as v0
 
 PAGE = jr.ROOT / "docs/evidence/2026-12-17-judge-v2-evaluation.md"
-REPORT = PAGE.with_suffix("") / "decision.json"
+DERIVED = gate_replay.MEASURED  # the measurement whose tables are read: the command's target
 FILLED = {  # the sheets as Erhan judged them: his reason stands in the last column
     "s2": jr.EVIDENCE / "erhan/facts-guard-mixed-erhan-final.md",
     "s3": jr.EVIDENCE / "erhan/blind-sheet-new-questions-erhan-v1.md",
@@ -55,10 +60,12 @@ NO_CITATION, CODE_CONFIRMED = ("r049", "r060"), ("r032", "r051")
 PASSED, FAILED, UNREAD = "passed", "failed", "not readable"
 
 
-@cache
+_tables = cache(je.tables_in)
+
+
 def tables(name: str) -> dict:
-    """The committed tables of a set."""
-    return json.loads((jr.EVIDENCE / f"tables-{name}.json").read_text(encoding="utf-8"))
+    """The tables of a set in the measurement DERIVED names."""
+    return _tables(DERIVED, name)
 
 
 @cache
@@ -847,20 +854,34 @@ BLOCKS: dict[str, Callable[[Mapping], str]] = {
 }
 
 
-def written(page: str, made: Mapping) -> str:
-    """The evaluation page with every block as the files give it."""
-    for name, text in BLOCKS.items():
-        page = jt.placed(page, name, text(made))
-    return page
+def text(made: Mapping) -> str:
+    """Every block of the evaluation page as the files give it."""
+    return je.blocks("Decision input", {name: block(made) for name, block in BLOCKS.items()})
 
 
-def main() -> int:
-    """Write ``decision.json`` and the blocks of the page."""
+def report_file(folder: Path) -> Path:
+    """Where a measurement's folder holds this report; its blocks stand beside it."""
+    return folder / PAGE.stem / "decision.json"
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Write ``decision.json`` and its blocks beside the tables they are read from."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--write", type=Path, metavar="FOLDER", required=True,
+        help="the measurement's folder, with the tables of the three sets",
+    )  # fmt: skip
+    args = parser.parse_args(argv)
+    target = report_file(args.write)
+    gate_replay.allow(target, target.with_suffix(".md"))
+    for name in ("s1", *SHEETS):
+        je.tables_in(args.write, name)  # all three, before anything is computed
+    global DERIVED
+    DERIVED = args.write
     made = report()
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(made, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    PAGE.write_text(written(PAGE.read_text(encoding="utf-8"), made), encoding="utf-8")
-    print(f"wrote {REPORT.relative_to(jr.ROOT)} and {PAGE.relative_to(jr.ROOT)}")
+    decision = json.dumps(made, ensure_ascii=False, indent=1) + "\n"
+    gate_replay.write({target: decision, target.with_suffix(".md"): text(made)})
+    print(f"wrote {target} and its blocks as Markdown")
     return 0
 
 

@@ -140,7 +140,7 @@
     "cost_usd": null,
     "versions": {
      "gate": "answer-gate/4",
-     "brief_confirmation": "brief-confirmation/3",
+     "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
    },
@@ -261,7 +261,7 @@
     "cost_usd": null,
     "versions": {
      "gate": "answer-gate/4",
-     "brief_confirmation": "brief-confirmation/3",
+     "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
    },

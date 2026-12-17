@@ -118,6 +118,8 @@ def test_the_console_s_mock_run_is_what_the_api_sent_live():
     ran = sent["verification"]["source_check"]
     assert ran["versions"]["gate"] == "answer-gate/2"  # as it ran; #194 and #184 raised it
     ran["versions"]["gate"] = "answer-gate/4"
+    assert ran["versions"]["brief_confirmation"] == "brief-confirmation/3"  # #204 raised it
+    ran["versions"]["brief_confirmation"] = "brief-confirmation/4"
     silent = dict.fromkeys(("status", "asked", "withheld", "latency_s", "cost_usd"))
     assert mock["verification"].pop("second_check") == {"mode": "baseline", **silent}
     assert mock["verification"] == sent["verification"]
@@ -279,3 +281,12 @@ def test_the_start_of_three_positions_tears_no_page_break_and_holds_every_date(r
     open_end = "2026-07-01/p6/s2.5/5"
     assert ids[ids.index(open_end) + 1] == pr.STARTS  # the date of 1368.00, with its beginning
     assert {pr.DATE, "2026-07-01/p8/s4.1/1"} <= set(ids) and len(ids) == 5
+
+
+def test_the_committed_report_is_what_the_command_writes(tmp_path, capsys):
+    written = tmp_path / "results.json"
+
+    assert pr.main(["report", "--write", str(written)]) == 0
+
+    stored = gate_replay.MEASURED / "2026-12-15-passages/results.json"
+    assert written.read_bytes() == stored.read_bytes()

@@ -546,8 +546,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     raw = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in folder.glob("*.json")}
     result = report([r for r in runs if r.run_id in raw], raw, names)
     if args.write:
-        args.write.parent.mkdir(parents=True, exist_ok=True)
-        args.write.write_text(compact(result), encoding="utf-8")
+        import gate_replay  # noqa: PLC0415 - as above
+
+        gate_replay.write({args.write: compact(result)})
     print(json.dumps({k: result[k] for k in ("thresholds", "default", "wording_sha256")}))
     return 0
 

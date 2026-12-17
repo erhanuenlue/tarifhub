@@ -1,5 +1,12 @@
 # Change Analyst: the second judge on Erhan's two sheets
 
+> **Note of 17 December 2026 (#204).** This page and its report files were measured with `brief-confirmation/3` and stay as they were. Since
+> `brief-confirmation/4` the code confirms no entry into force, so a rerun gives other figures: they stand, with each difference, in
+> [2026-12-17-confirm-strict](2026-12-17-confirm-strict.md). `judge_eval.py tables`, `judge_effort.py`, `judge_decision.py` and `second_check_replay.py` now write into the folder or file
+> given with `--write` and refuse the files of this page; the commands that work are in that page's rerun section.
+
+<!-- end of the note of #204 -->
+
 Record of 2026-12-17, issue [#184](https://github.com/erhanuenlue/tarifhub/issues/184), second ticket, on main `19a7038`. The
 [first ticket](2026-12-16-judge-v2.md) measured four variants of a second, semantic judge and sealed two sheets of statements
 until Erhan had judged them. This page opens them.

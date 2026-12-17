@@ -1,0 +1,1782 @@
+{
+ "_label": "REPLAY: recorded answers and verdicts, no model called",
+ "passages": {
+  "before": 40,
+  "after": 43
+ },
+ "runs": {
+  "ca-20261214T232005Z-4275a8a6": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [
+     "2026-07-01/p4/s2.4/3"
+    ],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 11,
+   "released": {
+    "before": [
+     "Aussage 2",
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 5",
+     "Aussage 6",
+     "Aussage 9",
+     "Aussage 10"
+    ],
+    "after": [
+     "Aussage 2",
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 5",
+     "Aussage 6",
+     "Aussage 9",
+     "Aussage 10"
+    ]
+   },
+   "no_longer_a_passage": []
+  },
+  "ca-20261214T232220Z-a8be2e43": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [
+     "2026-07-01/p4/s2.4/3",
+     "2026-07-01/p4/s2.4/5"
+    ],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 10,
+   "released": {
+    "before": [
+     "Aussage 1",
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 6",
+     "Aussage 7",
+     "Aussage 9"
+    ],
+    "after": [
+     "Aussage 1",
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 6",
+     "Aussage 7",
+     "Aussage 9"
+    ]
+   },
+   "no_longer_a_passage": [
+    "2026-07-01/p4/s2.4/5"
+   ]
+  },
+  "ca-20261215T150631Z-39b2b1c7": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [
+     "2026-07-01/p4/s2.4/3"
+    ],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 11,
+   "released": {
+    "before": [
+     "Aussage 2",
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 5",
+     "Aussage 6",
+     "Aussage 9",
+     "Aussage 10"
+    ],
+    "after": [
+     "Aussage 2",
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 5",
+     "Aussage 6",
+     "Aussage 9",
+     "Aussage 10"
+    ]
+   },
+   "no_longer_a_passage": []
+  },
+  "ca-20261215T150714Z-ce3384a0": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [
+     "2026-07-01/p4/s2.4/3",
+     "2026-07-01/p4/s2.4/5"
+    ],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 10,
+   "released": {
+    "before": [
+     "Aussage 2",
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 5",
+     "Aussage 6",
+     "Aussage 7",
+     "Aussage 8"
+    ],
+    "after": [
+     "Aussage 2",
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 5",
+     "Aussage 6",
+     "Aussage 7",
+     "Aussage 8"
+    ]
+   },
+   "no_longer_a_passage": [
+    "2026-07-01/p4/s2.4/5"
+   ]
+  },
+  "ca-20261215T150753Z-b108f529": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [
+     "2026-07-01/p4/s2.4/3",
+     "2026-07-01/p4/s2.4/5"
+    ],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 11,
+   "released": {
+    "before": [
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 5",
+     "Aussage 6",
+     "Aussage 7",
+     "Aussage 10",
+     "Aussage 11"
+    ],
+    "after": [
+     "Aussage 3",
+     "Aussage 4",
+     "Aussage 5",
+     "Aussage 6",
+     "Aussage 7",
+     "Aussage 10",
+     "Aussage 11"
+    ]
+   },
+   "no_longer_a_passage": [
+    "2026-07-01/p4/s2.4/5"
+   ]
+  },
+  "ca-20261215T150429Z-bcf4ec39": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 3,
+   "released": {
+    "before": [
+     "Aussage 2"
+    ],
+    "after": [
+     "Aussage 2"
+    ]
+   },
+   "no_longer_a_passage": []
+  },
+  "ca-20261215T150513Z-f6169b4b": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 3,
+   "released": {
+    "before": [
+     "Aussage 2"
+    ],
+    "after": [
+     "Aussage 2"
+    ]
+   },
+   "no_longer_a_passage": []
+  },
+  "ca-20261215T150539Z-02f67c44": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 3,
+   "released": {
+    "before": [
+     "Aussage 2"
+    ],
+    "after": [
+     "Aussage 2"
+    ]
+   },
+   "no_longer_a_passage": []
+  },
+  "ca-20261215T150903Z-15b72af2": {
+   "start_before": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "start_after": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "date_supplied": [
+    false,
+    true
+   ],
+   "continuation_supplied": [
+    false,
+    true
+   ],
+   "62xx_in_2.4": [
+    [],
+    []
+   ],
+   "e5_tokens": [
+    1098,
+    875
+   ],
+   "envelope_characters": [
+    6129,
+    5341
+   ],
+   "claims": 3,
+   "released": {
+    "before": [],
+    "after": []
+   },
+   "no_longer_a_passage": []
+  }
+ },
+ "judged_by_erhan": {
+  "statements": 25,
+  "cite_a_changed_text": 20,
+  "words_lost": [
+   "2",
+   "3",
+   "4"
+  ],
+  "rows": [
+   {
+    "run_id": "ca-20261214T232005Z-4275a8a6",
+    "claim": 10,
+    "cites": [
+     "2026-07-01/p6/s2.5/3",
+     "2026-07-01/p6/s2.5/4"
+    ],
+    "changed": [
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "words_lost": [
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150631Z-39b2b1c7",
+    "claim": 2,
+    "cites": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "words_lost": [
+     "2"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150631Z-39b2b1c7",
+    "claim": 3,
+    "cites": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "words_lost": [
+     "2",
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150631Z-39b2b1c7",
+    "claim": 4,
+    "cites": [
+     "2026-07-01/p4/s2.4/2"
+    ],
+    "changed": [],
+    "words_lost": []
+   },
+   {
+    "run_id": "ca-20261215T150631Z-39b2b1c7",
+    "claim": 5,
+    "cites": [
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "changed": [
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "words_lost": [
+     "3"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150631Z-39b2b1c7",
+    "claim": 6,
+    "cites": [
+     "2026-07-01/p5/s2.4/1"
+    ],
+    "changed": [],
+    "words_lost": []
+   },
+   {
+    "run_id": "ca-20261215T150631Z-39b2b1c7",
+    "claim": 9,
+    "cites": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "changed": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "words_lost": [
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150631Z-39b2b1c7",
+    "claim": 10,
+    "cites": [
+     "2026-07-01/p6/s2.5/3",
+     "2026-07-01/p6/s2.5/4"
+    ],
+    "changed": [
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "words_lost": [
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150714Z-ce3384a0",
+    "claim": 2,
+    "cites": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "words_lost": [
+     "2"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150714Z-ce3384a0",
+    "claim": 3,
+    "cites": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "words_lost": [
+     "2",
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150714Z-ce3384a0",
+    "claim": 4,
+    "cites": [
+     "2026-07-01/p4/s2.4/2"
+    ],
+    "changed": [],
+    "words_lost": []
+   },
+   {
+    "run_id": "ca-20261215T150714Z-ce3384a0",
+    "claim": 5,
+    "cites": [
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "changed": [
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "words_lost": [
+     "3"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150714Z-ce3384a0",
+    "claim": 6,
+    "cites": [
+     "2026-07-01/p5/s2.4/1",
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "changed": [
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "words_lost": [
+     "3"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150714Z-ce3384a0",
+    "claim": 7,
+    "cites": [
+     "2026-07-01/p4/s2.4/3"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/3"
+    ],
+    "words_lost": []
+   },
+   {
+    "run_id": "ca-20261215T150714Z-ce3384a0",
+    "claim": 8,
+    "cites": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "changed": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "words_lost": [
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150753Z-b108f529",
+    "claim": 3,
+    "cites": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "words_lost": [
+     "2"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150753Z-b108f529",
+    "claim": 4,
+    "cites": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "words_lost": [
+     "2",
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150753Z-b108f529",
+    "claim": 5,
+    "cites": [
+     "2026-07-01/p4/s2.4/2"
+    ],
+    "changed": [],
+    "words_lost": []
+   },
+   {
+    "run_id": "ca-20261215T150753Z-b108f529",
+    "claim": 6,
+    "cites": [
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "changed": [
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "words_lost": [
+     "3"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150753Z-b108f529",
+    "claim": 7,
+    "cites": [
+     "2026-07-01/p5/s2.4/1",
+     "2026-07-01/p6/s2.5/4"
+    ],
+    "changed": [],
+    "words_lost": []
+   },
+   {
+    "run_id": "ca-20261215T150753Z-b108f529",
+    "claim": 10,
+    "cites": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "changed": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "words_lost": [
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150753Z-b108f529",
+    "claim": 11,
+    "cites": [
+     "2026-07-01/p6/s2.5/3",
+     "2026-07-01/p6/s2.5/4"
+    ],
+    "changed": [
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "words_lost": [
+     "4"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150429Z-bcf4ec39",
+    "claim": 2,
+    "cites": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "words_lost": [
+     "2"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150513Z-f6169b4b",
+    "claim": 2,
+    "cites": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "words_lost": [
+     "2"
+    ]
+   },
+   {
+    "run_id": "ca-20261215T150539Z-02f67c44",
+    "claim": 2,
+    "cites": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "changed": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "words_lost": [
+     "2"
+    ]
+   }
+  ]
+ },
+ "footnote_claim_guard": {
+  "before": {
+   "In Abschnitt 2.4 folgt nach dem Satz zu 4707.10 und 4707.20 eine Liste von 62xx-Positionen, darunter 6203.56.": [
+    "2.4",
+    "62"
+   ],
+   "Nach dem Satz zu 4707.10 und 4707.20 folgt eine Liste von Positionen, darunter 6203.56.": [],
+   "Aufgrund der Tarifkürzung der Auftragstaxe wird die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag angepasst.": []
+  },
+  "after": {
+   "In Abschnitt 2.4 folgt nach dem Satz zu 4707.10 und 4707.20 eine Liste von 62xx-Positionen, darunter 6203.56.": [
+    "2.4",
+    "62",
+    "6203.56"
+   ],
+   "Nach dem Satz zu 4707.10 und 4707.20 folgt eine Liste von Positionen, darunter 6203.56.": [
+    "6203.56"
+   ],
+   "Aufgrund der Tarifkürzung der Auftragstaxe wird die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag angepasst.": []
+  }
+ },
+ "calibration": {
+  "recorded verdicts, recorded texts": {
+   "first": {
+    "shown_by_174": {
+     "T": {
+      "n": 71,
+      "released": 38,
+      "released_judges": 23,
+      "released_brief": 15,
+      "unconfirmed": 26,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 7
+     },
+     "D": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 4,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 2,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 0,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     }
+    },
+    "all": {
+     "T": {
+      "n": 74,
+      "released": 38,
+      "released_judges": 23,
+      "released_brief": 15,
+      "unconfirmed": 26,
+      "withheld": 1,
+      "number_not_in_citation": 0,
+      "missing_evidence": 9
+     },
+     "D": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 4,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 3,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 0,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 3
+     }
+    }
+   },
+   "second": {
+    "shown_by_174": {
+     "T": {
+      "n": 75,
+      "released": 31,
+      "released_judges": 20,
+      "released_brief": 11,
+      "unconfirmed": 23,
+      "withheld": 0,
+      "number_not_in_citation": 4,
+      "missing_evidence": 17
+     },
+     "D": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 3,
+      "withheld": 2,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 5,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     }
+    },
+    "all": {
+     "T": {
+      "n": 78,
+      "released": 31,
+      "released_judges": 20,
+      "released_brief": 11,
+      "unconfirmed": 23,
+      "withheld": 2,
+      "number_not_in_citation": 4,
+      "missing_evidence": 18
+     },
+     "D": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 3,
+      "withheld": 2,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 5
+     }
+    }
+   },
+   "both": {
+    "shown_by_174": {
+     "T": {
+      "n": 146,
+      "released": 69,
+      "released_judges": 43,
+      "released_brief": 26,
+      "unconfirmed": 49,
+      "withheld": 0,
+      "number_not_in_citation": 4,
+      "missing_evidence": 24
+     },
+     "D": {
+      "n": 13,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 7,
+      "withheld": 2,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     },
+     "F": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 6
+     }
+    },
+    "all": {
+     "T": {
+      "n": 152,
+      "released": 69,
+      "released_judges": 43,
+      "released_brief": 26,
+      "unconfirmed": 49,
+      "withheld": 3,
+      "number_not_in_citation": 4,
+      "missing_evidence": 27
+     },
+     "D": {
+      "n": 13,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 7,
+      "withheld": 2,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     },
+     "F": {
+      "n": 9,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 8
+     }
+    }
+   }
+  },
+  "recorded verdicts, texts cut again": {
+   "first": {
+    "shown_by_174": {
+     "T": {
+      "n": 71,
+      "released": 38,
+      "released_judges": 23,
+      "released_brief": 15,
+      "unconfirmed": 26,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 7
+     },
+     "D": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 4,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 2,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 0,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     }
+    },
+    "all": {
+     "T": {
+      "n": 74,
+      "released": 38,
+      "released_judges": 23,
+      "released_brief": 15,
+      "unconfirmed": 26,
+      "withheld": 1,
+      "number_not_in_citation": 0,
+      "missing_evidence": 9
+     },
+     "D": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 4,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 3,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 0,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 3
+     }
+    }
+   },
+   "second": {
+    "shown_by_174": {
+     "T": {
+      "n": 75,
+      "released": 31,
+      "released_judges": 20,
+      "released_brief": 11,
+      "unconfirmed": 23,
+      "withheld": 0,
+      "number_not_in_citation": 4,
+      "missing_evidence": 17
+     },
+     "D": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 3,
+      "withheld": 2,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 5,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     }
+    },
+    "all": {
+     "T": {
+      "n": 78,
+      "released": 31,
+      "released_judges": 20,
+      "released_brief": 11,
+      "unconfirmed": 23,
+      "withheld": 2,
+      "number_not_in_citation": 4,
+      "missing_evidence": 18
+     },
+     "D": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 3,
+      "withheld": 2,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 5
+     }
+    }
+   },
+   "both": {
+    "shown_by_174": {
+     "T": {
+      "n": 146,
+      "released": 69,
+      "released_judges": 43,
+      "released_brief": 26,
+      "unconfirmed": 49,
+      "withheld": 0,
+      "number_not_in_citation": 4,
+      "missing_evidence": 24
+     },
+     "D": {
+      "n": 13,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 7,
+      "withheld": 2,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     },
+     "F": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 6
+     }
+    },
+    "all": {
+     "T": {
+      "n": 152,
+      "released": 69,
+      "released_judges": 43,
+      "released_brief": 26,
+      "unconfirmed": 49,
+      "withheld": 3,
+      "number_not_in_citation": 4,
+      "missing_evidence": 27
+     },
+     "D": {
+      "n": 13,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 7,
+      "withheld": 2,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     },
+     "F": {
+      "n": 9,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 8
+     }
+    }
+   }
+  },
+  "judged in the envelope, recorded texts": {
+   "first": {
+    "shown_by_174": {
+     "T": {
+      "n": 71,
+      "released": 46,
+      "released_judges": 31,
+      "released_brief": 15,
+      "unconfirmed": 15,
+      "withheld": 1,
+      "number_not_in_citation": 2,
+      "missing_evidence": 7
+     },
+     "D": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 3,
+      "withheld": 1,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 2,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 0,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     }
+    },
+    "all": {
+     "T": {
+      "n": 74,
+      "released": 46,
+      "released_judges": 31,
+      "released_brief": 15,
+      "unconfirmed": 15,
+      "withheld": 2,
+      "number_not_in_citation": 2,
+      "missing_evidence": 9
+     },
+     "D": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 3,
+      "withheld": 1,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 3,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 0,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 3
+     }
+    }
+   },
+   "second": {
+    "shown_by_174": {
+     "T": {
+      "n": 75,
+      "released": 34,
+      "released_judges": 23,
+      "released_brief": 11,
+      "unconfirmed": 20,
+      "withheld": 0,
+      "number_not_in_citation": 4,
+      "missing_evidence": 17
+     },
+     "D": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 2,
+      "withheld": 3,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 5,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     }
+    },
+    "all": {
+     "T": {
+      "n": 78,
+      "released": 34,
+      "released_judges": 23,
+      "released_brief": 11,
+      "unconfirmed": 20,
+      "withheld": 2,
+      "number_not_in_citation": 4,
+      "missing_evidence": 18
+     },
+     "D": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 2,
+      "withheld": 3,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 5
+     }
+    }
+   },
+   "both": {
+    "shown_by_174": {
+     "T": {
+      "n": 146,
+      "released": 80,
+      "released_judges": 54,
+      "released_brief": 26,
+      "unconfirmed": 35,
+      "withheld": 1,
+      "number_not_in_citation": 6,
+      "missing_evidence": 24
+     },
+     "D": {
+      "n": 13,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 5,
+      "withheld": 4,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     },
+     "F": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 6
+     }
+    },
+    "all": {
+     "T": {
+      "n": 152,
+      "released": 80,
+      "released_judges": 54,
+      "released_brief": 26,
+      "unconfirmed": 35,
+      "withheld": 4,
+      "number_not_in_citation": 6,
+      "missing_evidence": 27
+     },
+     "D": {
+      "n": 13,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 5,
+      "withheld": 4,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     },
+     "F": {
+      "n": 9,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 8
+     }
+    }
+   }
+  },
+  "judged in the envelope, texts cut again": {
+   "first": {
+    "shown_by_174": {
+     "T": {
+      "n": 71,
+      "released": 46,
+      "released_judges": 31,
+      "released_brief": 15,
+      "unconfirmed": 15,
+      "withheld": 1,
+      "number_not_in_citation": 2,
+      "missing_evidence": 7
+     },
+     "D": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 3,
+      "withheld": 1,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 2,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 0,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     }
+    },
+    "all": {
+     "T": {
+      "n": 74,
+      "released": 46,
+      "released_judges": 31,
+      "released_brief": 15,
+      "unconfirmed": 15,
+      "withheld": 2,
+      "number_not_in_citation": 2,
+      "missing_evidence": 9
+     },
+     "D": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 3,
+      "withheld": 1,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 3,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 0,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 3
+     }
+    }
+   },
+   "second": {
+    "shown_by_174": {
+     "T": {
+      "n": 75,
+      "released": 34,
+      "released_judges": 23,
+      "released_brief": 11,
+      "unconfirmed": 20,
+      "withheld": 0,
+      "number_not_in_citation": 4,
+      "missing_evidence": 17
+     },
+     "D": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 2,
+      "withheld": 3,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 5,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     }
+    },
+    "all": {
+     "T": {
+      "n": 78,
+      "released": 34,
+      "released_judges": 23,
+      "released_brief": 11,
+      "unconfirmed": 20,
+      "withheld": 2,
+      "number_not_in_citation": 4,
+      "missing_evidence": 18
+     },
+     "D": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 2,
+      "withheld": 3,
+      "number_not_in_citation": 0,
+      "missing_evidence": 2
+     },
+     "F": {
+      "n": 6,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 5
+     }
+    }
+   },
+   "both": {
+    "shown_by_174": {
+     "T": {
+      "n": 146,
+      "released": 80,
+      "released_judges": 54,
+      "released_brief": 26,
+      "unconfirmed": 35,
+      "withheld": 1,
+      "number_not_in_citation": 6,
+      "missing_evidence": 24
+     },
+     "D": {
+      "n": 13,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 5,
+      "withheld": 4,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     },
+     "F": {
+      "n": 7,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 6
+     }
+    },
+    "all": {
+     "T": {
+      "n": 152,
+      "released": 80,
+      "released_judges": 54,
+      "released_brief": 26,
+      "unconfirmed": 35,
+      "withheld": 4,
+      "number_not_in_citation": 6,
+      "missing_evidence": 27
+     },
+     "D": {
+      "n": 13,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 5,
+      "withheld": 4,
+      "number_not_in_citation": 0,
+      "missing_evidence": 4
+     },
+     "F": {
+      "n": 9,
+      "released": 0,
+      "released_judges": 0,
+      "released_brief": 0,
+      "unconfirmed": 1,
+      "withheld": 0,
+      "number_not_in_citation": 0,
+      "missing_evidence": 8
+     }
+    }
+   }
+  }
+ }
+}
