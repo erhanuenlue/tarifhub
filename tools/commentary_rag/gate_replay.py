@@ -110,7 +110,6 @@ class RecordedJudge:
         return cv.JudgeRun(self.name, self.model, readings, calls=1)
 
 
-@cache
 def allow(*targets: Path) -> None:
     """Refuse a report's target in an earlier measurement: its files (PINS) and the folders that
     hold them stay as they were measured, under any name that leads there."""
@@ -134,6 +133,7 @@ def write(files: Mapping[Path, str]) -> None:
         target.write_text(text, encoding="utf-8")
 
 
+@cache
 def inputs() -> dict:
     """The committed inputs, with the passages as the records the agent was given."""
     read = json.loads(INPUTS.read_text(encoding="utf-8"))

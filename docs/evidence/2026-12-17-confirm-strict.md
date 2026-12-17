@@ -26,7 +26,7 @@ console's code are unchanged. No holdout, no frozen Z4 question and no 2027 mate
 | Tariff step | a pair the amendment of that very edition prints as two different values, in agreement with the brief's own step | a step only the brief computes, a new position, one listed again, one printed value |
 | Edition of a change | a printed step, which carries its edition; another difference only when one edition can have made it | a difference between the first and the last edition when several are compared |
 | Date | the reference date of the edition whose amendment lists the position | the same date while a stored sentence of that edition's commentary says of an entry into force anything but exactly this date, in one of a few affirmative wordings |
-| "Laut Kommentar" | a step the stored commentary sentence states, with its direction in the same clause | the same step where that sentence denies, restricts or only proposes it (a closed list of words) |
+| "Laut Kommentar" | a step the stored commentary sentence states, with its direction beside the pair in the same statement | the same step where that sentence denies, restricts or only proposes it (a closed list of words) |
 | Entry into force | nothing | every sentence "Die Änderung ... tritt per ... in Kraft", with or without positions |
 
 A refusal only ends the code's confirmation. The statement then needs a cited passage, every judge of the source check and the second
@@ -159,6 +159,22 @@ read them from that target. Run before and after that change with the same input
 
 Not run yet.
 
+## Independent review
+
+One read-only Codex review (gpt-6.3-astra, effort ultra) of `4fa8eb1..9219ec0` against the acceptance criteria. It reproduced the hashes of
+both stages, the seven decisions, the comparison with the LIVE runs and the differences. No P1; five findings, each with a reproduction,
+each corrected with a test that failed first:
+
+| Finding | Correction |
+| --- | --- |
+| P2: «Die Senkung der Auftragstaxe 4700.00 von 21.6 TP auf 16.6 TP entfällt: Der Tarif der Position 1006.00 sinkt.» let "Laut Kommentar" pass, because only commas and semicolons ended a clause | the direction must stand beside the pair before the next colon, full stop, dash, bracket, quotation mark or conjunction; "entfällt" is on the list |
+| P2: two earlier reports that the replay reads as its labels and verdicts were no refused targets | both are pinned and refused |
+| P2: the check of a target was kept in memory, so a relative path passed once passed again in another folder | it is made at every write |
+| P2: a target folder that leads to the archive made two commands read the archived tables | such tables are refused |
+| P3: with two positions the reason of a refusal depended on their order | a conflict the brief found at any named position is reported first |
+
+None of the corrections moves a recorded decision or a figure of the new measurement.
+
 ## Limits
 
 - **One real pair of editions.** The stored positions compare 1 January with 1 July 2026. The cases with three editions are built.
@@ -176,7 +192,8 @@ Not run yet.
 - **The commentary's silence does not block** the other dated forms, by decision.
 - **The positive list of wordings fails closed.** A sentence on an entry into force in a new wording ends the confirmation, also a
   harmless one. Only stored sentences with "tritt" or "treten" and "in Kraft" are read: a denial in other words is not seen.
-- **The words that deny or restrict a step are a closed list**, a heuristic. A restriction in other words passes.
+- **What denies or restricts a step is a closed list of words**, and where a statement ends a closed list of marks and conjunctions.
+  Both are heuristics: a restriction in other words passes.
 - **A statement "Laut Kommentar" is shown without a place in the commentary.** The recorded one (`ca-20261214T232220Z-a8be2e43`, 0) cites
   two commentary passages. The gate drops both, because neither prints every number of the statement, and shows the amendment, page 25.
   The code did compare the step with the stored commentary sentence, but the reader is not led to it.
@@ -240,6 +257,8 @@ between the marks of the two pages as `tables-s1.md`, `effort.md` and `decision.
 
 | Commit on main | Files |
 | --- | --- |
+| `1cb264d` (#174) | `2026-12-13-local-model-comparison/results.json` (read as the labels of the calibration set) |
+| `0f1c84d` (#177) | `2026-12-14-claim-verifier-calibration/results.json` (read as the recorded verdicts) |
 | `32b36b6` (#182) | `2026-12-15-verify-display/replay/results.json` |
 | `3f9a835` (#187) | `2026-12-15-passages/replay/results.json`, `body-rule.json` |
 | `a6d4878` (#190) | `2026-12-16-facts-guard/replay/guard.json` |

@@ -33,7 +33,7 @@ coverage without a conflict or an open point, and an amendment page to open. On 
   sentence of that edition's commentary says of an entry into force anything but exactly this date,
   in one of a few affirmative wordings (``AFFIRMED_ENTRY``). The commentary's silence does not block.
 * A step is laid at the commentary's door ("Laut Kommentar ...") only where the stored commentary
-  sentence states it: the pair, its direction in the same clause, no word of ``UNAFFIRMED``.
+  sentence states it: the pair, its direction in the same statement, no word of ``UNAFFIRMED``.
 
 A refusal is no verdict on the claim: it only means the code does not confirm it, and the judges
 decide as before.
@@ -165,7 +165,7 @@ UNAFFIRMED = (
     "geplant* plant gefordert* fordert* verlangt* erwogen* geprüft* prüft "  # proposal
     "abgelehnt* ablehn* abzulehnen lehnt* verworfen* verzicht* zurückgewiesen* zurückgezogen* "
     "aufgehoben* widerrufen* rückgängig hinfällig gestrichen* ausgesetzt* unterbleibt unterlassen* "
-    "gescheitert* scheitert* "  # rejection
+    "gescheitert* scheitert* entfäll* entfall* entfiel* "  # rejection
     "bestritten* bestreitet strittig* umstritten* fraglich* ungeklärt* unzutreffend* unrichtig* "
     "unwahr* falsch* fälschlich* fehler* irrig* irrtum* irrtümlich*"  # doubt and error
 ).split()
@@ -173,6 +173,14 @@ NOT_AFFIRMED = _rule(
     r"\b(?:" + "|".join(w.replace("*", r"[^\W\d_]*") for w in UNAFFIRMED) + r")\b|\?"
 )
 CLAUSE_MARK = re.compile(r"[,;](?!\d)|(?<!\d)[,;]")  # not the comma of "21,6"
+# Where another statement can begin as well: the direction must stand with the pair between two of
+# these. A full stop ends a sentence, not the day of a date.
+STATEMENT_MARK = _rule(
+    CLAUSE_MARK.pattern
+    + r"|[:()\[\]!?…«»„“”\"]|\s[-–—]\s|—"
+    + rf"|\.(?=\s)(?!\s+(?:{_MONTH})\b)"
+    + r"|\b(?:und|oder|aber|doch|jedoch|sondern|denn|während|wogegen|sowie)\b"
+)
 
 
 @dataclass(frozen=True)
@@ -411,27 +419,32 @@ def _anchor(
 
 
 def _affirms_step(text: str, step: tuple[Decimal, Decimal]) -> bool:
-    """A commentary sentence states ``step``: it prints the pair as "von X auf Y", each time in a
-    clause whose words of direction all go the step's way, and no word of UNAFFIRMED stands
-    anywhere in it."""
+    """A commentary sentence states ``step``: it prints the pair as "von X auf Y", each time with a
+    word of direction beside it in the same statement and none the other way in the whole clause,
+    and no word of UNAFFIRMED stands anywhere in it."""
     turn = 1 if step[1] > step[0] else -1
-    clauses, at = [], 0
-    for m in (*CLAUSE_MARK.finditer(text), None):
-        clauses.append(text[at : m.start() if m else len(text)])
-        at = m.end() if m else at
-    stating = [
-        clause
-        for clause in clauses
-        if step in [(pe._decimal(m[1]), pe._decimal(m[2])) for m in STEP[0].finditer(clause)]
-    ]
+
+    def stating(mark: re.Pattern) -> list[set[int]]:
+        """The directions of each part between two marks that prints the pair."""
+        return [
+            {DIRECTION[w.lower()] for w in WORD.findall(part) if w.lower() in DIRECTION}
+            for part in _parts(text, mark)
+            if step in [(pe._decimal(m[1]), pe._decimal(m[2])) for m in STEP[0].finditer(part)]
+        ]
+
+    statements = stating(STATEMENT_MARK)
     return (
-        bool(stating)
+        bool(statements)
         and not NOT_AFFIRMED.search(text)
-        and all(
-            {DIRECTION[w.lower()] for w in WORD.findall(clause) if w.lower() in DIRECTION} == {turn}
-            for clause in stating
-        )
+        and all(ways == {turn} for ways in (*statements, *stating(CLAUSE_MARK)))
     )
+
+
+def _parts(text: str, mark: re.Pattern) -> list[str]:
+    """``text`` cut at every ``mark``."""
+    cuts = [m.span() for m in mark.finditer(text)]
+    starts, ends = [0, *(b for _, b in cuts)], [*(a for a, _ in cuts), len(text)]
+    return [text[a:b] for a, b in zip(starts, ends, strict=True)]
 
 
 def _commentary_states(position: Mapping, edition: str) -> bool:
@@ -586,9 +599,11 @@ def _sentence(
                 raise _Refused(t.text, f"the commentary does not state the step of {code}")
             if t.kind == "DATE" and (t.value != edition or not _date_verified(position)):
                 raise _Refused(t.text, f"not a verified effective date of {code}")
-            if t.kind == "DATE" and not _entry_affirmed(position, edition):
+    for t in sentence:  # only now: a conflict the brief found at any of the positions comes first
+        for f in facts:
+            if t.kind == "DATE" and not _entry_affirmed(selected[f.code], f.edition):
                 raise _Refused(
-                    t.text, f"the commentary may state another entry into force for {code}"
+                    t.text, f"the commentary may state another entry into force for {f.code}"
                 )
     return facts
 

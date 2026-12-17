@@ -1,5 +1,7 @@
 {
  "archive": {
+  "2026-12-13-local-model-comparison/results.json": "6dc923be1a16a1fd6dfacfefbbb6ef757d7509ecfa6c53353f4ce66a92139ecc",
+  "2026-12-14-claim-verifier-calibration/results.json": "9e7b70996b7b231f26738d8b5d9a2154cb18716e922c408eefa075b6d61690c5",
   "2026-12-15-passages/replay/body-rule.json": "6c5a8593d8cd408022d2d495c7ad7c0f3c6bdcabf057758dd4d46ac6075d3a9f",
   "2026-12-15-passages/replay/results.json": "18a3ca43d302c93f15ee82a4af7741659514669451cb72606733ad0cb43db091",
   "2026-12-15-verify-display/replay/results.json": "90b79ea1db61c5fc958ea73bbb6cf0aa88fbbbcd6b2388357cb19028b3d73998",

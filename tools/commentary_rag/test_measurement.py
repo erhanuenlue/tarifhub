@@ -36,6 +36,18 @@ PINS = json.loads(gate_replay.PINS.read_text(encoding="utf-8"))
 NOTE_ENDS = "<!-- end of the note of #204 -->\n\n"
 
 
+@pytest.fixture(autouse=True)
+def only_scratch_is_written(tmp_path, monkeypatch):
+    """A command that should have refused its target fails the test and not the archive."""
+    write = Path.write_text
+
+    def write_text(file: Path, *args, **kwargs):
+        assert file.resolve().is_relative_to(tmp_path.resolve()), f"{file} would be written"
+        return write(file, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", write_text)
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -163,6 +175,41 @@ def test_another_way_to_the_same_file_is_refused_as_well(tmp_path, monkeypatch):
     assert not (tmp_path / "other.json").exists()  # all of a command's files or none
     hard.unlink(missing_ok=True)
     assert state() == before
+
+
+@pytest.mark.parametrize("report", [gate_replay.INPUTS, gate_replay.LABELS, gate_replay.VERDICTS])
+def test_a_replay_s_own_input_is_no_target(report, capsys):
+    before = state()
+
+    with pytest.raises(SystemExit, match="stays as it was measured"):
+        gate_replay.main(["report", "--write", str(report)])
+
+    assert state() == before
+
+
+def test_a_relative_target_is_judged_anew_in_every_folder(tmp_path, monkeypatch):
+    before = state()
+    monkeypatch.chdir(tmp_path)
+    gate_replay.write({Path("results.json"): "{}"})
+
+    monkeypatch.chdir(EVIDENCE / "2026-12-15-verify-display/replay")
+    with pytest.raises(SystemExit, match="stays as it was measured"):
+        gate_replay.write({Path("results.json"): "{}"})
+
+    assert state() == before
+
+
+@pytest.mark.parametrize("module", [judge_decision, second_check_replay])
+@pytest.mark.parametrize("earlier", [EVIDENCE, gate_replay.MEASUREMENT / "base"])
+def test_derived_tables_of_an_earlier_measurement_are_not_read(module, earlier, tmp_path):
+    """Not even where the target's folder leads there."""
+    tables = judge_eval.tables_file(tmp_path, "s1").parent
+    tables.symlink_to(earlier / tables.name)
+
+    with pytest.raises(SystemExit, match="stays as it was measured"):
+        module.main(["--write", str(tmp_path)])
+
+    assert [p.name for p in tmp_path.iterdir()] == [tables.name]
 
 
 def test_a_fresh_target_is_written_with_its_folders(tmp_path):

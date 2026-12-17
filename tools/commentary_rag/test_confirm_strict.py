@@ -132,6 +132,10 @@ def _entry(text: str, among: str = "in_force", at: int | None = 0, **fields):
     return change
 
 
+def _conflict(item: dict) -> None:
+    next(c for c in item["coverage"] if c["part"] == "in_force").update(status="conflict")
+
+
 def _all(*changes):
     def change(item: dict) -> None:
         for one in changes:
@@ -349,11 +353,23 @@ def test_a_designation_without_a_number_is_read_the_same_way():
     refuses(confirm(text, item), ENTRY)
 
 
-def test_the_conflict_the_brief_found_is_refused_first():
-    def conflict(item: dict) -> None:
-        next(c for c in item["coverage"] if c["part"] == "in_force").update(status="conflict")
+@pytest.mark.parametrize("order", [("1012.00", "1745.00"), ("1745.00", "1012.00")])
+def test_a_conflict_of_any_named_position_comes_before_the_commentary_of_another(order):
+    altered = {
+        "1012.00": stored("1012.00", _entry("Diese Änderungen treten am 1. Juli 2026 in Kraft.")),
+        "1745.00": stored("1745.00", _conflict),
+    }
 
-    refuses(confirm(DATED, stored("1745.00", conflict)), "not a verified effective date")
+    found = confirm(
+        f"Die Positionen {order[0]} und {order[1]} werden per 1. Juli 2026 geändert.",
+        *(altered[code] for code in order),
+    )
+
+    refuses(found, "not a verified effective date of 1745.00")
+
+
+def test_the_conflict_the_brief_found_is_refused_first():
+    refuses(confirm(DATED, stored("1745.00", _conflict)), "not a verified effective date")
 
 
 def test_every_stored_in_force_sentence_is_plainly_affirmative():
@@ -642,6 +658,17 @@ COUNTER = {  # S5a(k): the pair stands there, the sentence does not state the st
     "erhöht.",
     "the direction in another clause": "Die Auftragstaxe 4700.00 von 21.6 TP auf 16.6 TP, die "
     "reduziert wird.",
+    **{
+        f"the direction of another position, {name}": "Die Senkung der Auftragstaxe 4700.00 von "
+        f"21.6 TP auf 16.6 TP unterliegt der Prüfung{mark} Der Tarif der Position 1006.00 sinkt."
+        for name, mark in (
+            ("colon", ":"), ("dash", " –"), ("bracket", " ("), ("sentence", "."), ("and", " und"),
+        )
+    },
+    "a step that falls away": "Die Senkung der Auftragstaxe 4700.00 von 21.6 TP auf 16.6 TP "
+    "entfällt: Der Tarif der Position 1006.00 sinkt.",
+    "reduced and raised again": "Die Auftragstaxe 4700.00 wird von 21.6 TP auf 16.6 TP reduziert und "
+    "danach erhöht.",
     "another pair": "Die Auftragstaxe 4700.00 wird von 21.6 TP auf 17.6 TP reduziert.",
     "a question": "Wird die Auftragstaxe 4700.00 von 21.6 TP auf 16.6 TP reduziert?",
     "no text": None,
@@ -674,7 +701,7 @@ MARKERS = (  # the closed list, a star for any ending; a word of it anywhere ref
     "geplant* plant gefordert* fordert* verlangt* erwogen* geprüft* prüft "  # proposal
     "abgelehnt* ablehn* abzulehnen lehnt* verworfen* verzicht* zurückgewiesen* zurückgezogen* "
     "aufgehoben* widerrufen* rückgängig hinfällig gestrichen* ausgesetzt* unterbleibt unterlassen* "
-    "gescheitert* scheitert* "  # rejection
+    "gescheitert* scheitert* entfäll* entfall* entfiel* "  # rejection
     "bestritten* bestreitet strittig* umstritten* fraglich* ungeklärt* unzutreffend* unrichtig* "
     "unwahr* falsch* fälschlich* fehler* irrig* irrtum* irrtümlich*"  # doubt and error
 ).split()

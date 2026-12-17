@@ -103,8 +103,10 @@ def tables_file(folder: Path, name: str) -> Path:
 
 
 def tables_in(folder: Path, name: str) -> dict:
-    """The tables of a set as ``tables`` wrote them into ``folder``."""
+    """The tables of a set as ``tables`` wrote them into ``folder``, never those of an earlier
+    measurement, also where the folder leads to them."""
     file = tables_file(folder, name)
+    gate_replay.allow(file)
     if not file.is_file():
         raise SystemExit(f"{file} is missing: run judge_eval.py tables {name} --write {folder} first")
     return json.loads(file.read_text(encoding="utf-8"))
