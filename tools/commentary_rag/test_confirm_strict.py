@@ -29,6 +29,7 @@ import answer_gate
 import brief_confirmation as bc
 import gate_replay
 import second_check
+import second_check_runs
 import test_change_brief as tcb
 from test_change_brief import APR, JAN, JUL, brief
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
@@ -102,6 +103,7 @@ NO_STEP = "the amendment prints no such step of"
 OPEN_EDITION = "which edition changed"
 ENTRY = "another entry into force"
 NOT_AFFIRMED = "the commentary does not state the step of"
+NO_ENTRY = "the code has no verified source for an entry into force: the commentary states it"
 
 
 def check(item: dict, source: str) -> dict:
@@ -793,7 +795,7 @@ def test_the_code_confirms_no_entry_into_force(text, count, a, b, status):
 
     found = confirm(text.format(a=a, b=b), *positions)
 
-    refuses(found, "the code has no verified source for an entry into force")
+    refuses(found, NO_ENTRY)
 
 
 @pytest.mark.parametrize("name", IN_FORCE)
@@ -805,3 +807,22 @@ def test_the_gate_never_releases_an_entry_into_force_on_the_code_s_word(name):
 
     cause = "contradicts_brief" if name == "another date" else "uncited"
     assert (row["released"], row["confirmed_by"], row["cause"]) == (False, None, cause)
+
+
+# --- the eight LIVE runs of 17 December -----------------------------------------------------------
+
+
+def test_the_code_confirms_in_the_live_runs_what_it_did_except_the_entry_into_force():
+    """The briefs of the runs' positions are stored; the records themselves stay as they ran."""
+    made, recorded = {}, {}
+    for run in second_check_runs.runs():
+        positions = [stored(code) for code in run["positions"]]
+        by = {r["index"]: r for r in run["gate"]["statements"] if r["where"] == "claims"}
+        for at, claim in enumerate((run["answer"] or {"claims": []})["claims"]):
+            made[run["run_id"], at] = confirm(claim["text"], *positions)
+            recorded[run["run_id"], at] = by[at]["confirmed_by"] == "brief"
+
+    assert (len(second_check_runs.runs()), len(made), sum(recorded.values())) == (8, 51, 7)
+    ((key, found),) = [(k, c) for k, c in made.items() if bool(c) != recorded[k]]
+    assert key == ("ca-20261217T025037Z-7b281ee0", 3)
+    assert recorded[key] and found.word == "in Kraft" and found.why == NO_ENTRY

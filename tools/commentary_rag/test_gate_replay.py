@@ -144,7 +144,9 @@ def test_no_false_statement_of_the_calibration_set_is_released():
     }
 
     assert [i for i, label in released.items() if label != "T"] == []
-    assert len(released) == 76  # 75 that the code checks of #174 showed, and one it withheld
+    # 76 until brief-confirmation/3 (docs/evidence/2026-12-16-source-place/replay/places.json): the
+    # seven statements on an entry into force were the code's alone (#204)
+    assert len(released) == 69
 
 
 def test_the_calibration_s_report_command_states_the_gate_s_figures(tmp_path, capsys):
@@ -159,8 +161,10 @@ def test_the_calibration_s_report_command_states_the_gate_s_figures(tmp_path, ca
         "first": [71, 6, 2], "second": [75, 7, 5], "both": [146, 13, 7],
     }  # fmt: skip
     assert {k: [t[label]["released"] for label in "TDF"] for k, t in tables.items()} == {
-        "first": [41, 0, 0], "second": [34, 0, 0], "both": [75, 0, 0],
+        "first": [38, 0, 0], "second": [31, 0, 0], "both": [69, 0, 0],
     }  # fmt: skip
+    # 41, 34 and 75 until brief-confirmation/3: docs/evidence/2026-12-15-passages/replay/results.json,
+    # "recorded verdicts, recorded texts" (verify-display's own report counts 38 and 79, before #186)
     assert len(result["per_statement"]) == 174
     assert json.loads(capsys.readouterr().out)["guard"] == result["guard"]
 
@@ -309,7 +313,9 @@ def test_a_statement_that_names_one_of_its_two_sections_stays_withheld():
 
 
 def test_the_recorded_answers_keep_every_release_and_gain_three():
-    """Under number-guard/4: 75 and 85 of the 146 true statements and 91 of 174 in the live runs."""
+    """Under number-guard/4 as under /5, until brief-confirmation/3: 75 and 85 of the 146 true
+    statements; in the live runs 91 of 174, then 94 (docs/evidence/2026-12-16-facts-guard/replay/
+    guard.json). Since #204 the code confirms no entry into force, which the live runs do not move."""
     sets: dict[str, list] = {}
     for name, row in guard_replay.decided():
         sets.setdefault(name, []).append(row)
@@ -317,8 +323,8 @@ def test_the_recorded_answers_keep_every_release_and_gain_three():
 
     nothing = {"D": {"released": 0, "of": 13}, "F": {"released": 0, "of": 7}}
     assert counts == {
-        "calibration, 14 December": {"T": {"released": 75, "of": 146}, **nothing},
-        "calibration, envelope": {"T": {"released": 85, "of": 146}, **nothing},
+        "calibration, 14 December": {"T": {"released": 69, "of": 146}, **nothing},
+        "calibration, envelope": {"T": {"released": 80, "of": 146}, **nothing},
         "live runs": {"released": 94, "of": 174},
     }
 

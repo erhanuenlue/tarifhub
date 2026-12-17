@@ -1,11 +1,18 @@
 """Offline tests of the measurements' places (#204): the earlier ones stay as they were committed, no
-report command writes there, and the derived tables are read from where they were written."""
+report command writes there, and the derived tables are read from where they were written.
+
+Run as a script this file writes ``differences.json``, the three committed states of every report leaf
+by leaf, and prints its counts:
+
+    python tools/commentary_rag/test_measurement.py
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -187,3 +194,197 @@ def test_without_a_target_a_command_prints_and_writes_nothing(capsys):
     assert judge_effort.main([]) == 0
     assert "<!-- tables effort -->" in capsys.readouterr().out
     assert state() == before
+
+
+# --- what moved, in the three committed states ------------------------------------------------------
+
+DIFFERENCES = gate_replay.MEASUREMENT / "differences.json"
+REPORTS = {  # each report by its place in base/ and new/, and where the archive holds it
+    str(Path(name).relative_to("2026-12-17-confirm-strict/measurement/base")): EVIDENCE / name
+    for name in PINS["base"]
+    if name.endswith(".json")
+}
+ARCHIVED = {
+    name: next(
+        a for a in PINS["archive"] if (Path(a).parts[0], Path(a).name) == tuple(Path(name).parts)
+    )
+    for name in REPORTS
+}
+BEFORE, WITH = "before this ticket", "with this ticket"
+SEVEN = {"dcdf78", "1ba3e8", "619575", "5b6f26", "1b8ccd", "54da6e", "feb817"}  # labelled true
+
+
+def leaves(value, at: str = "") -> dict[str, object]:
+    """Every value of a report by its path; an empty list or object is a value of its own."""
+    if not (isinstance(value, dict | list) and value):
+        return {at: value}
+    items = value.items() if isinstance(value, dict) else enumerate(value)
+    return {p: v for k, of in items for p, v in leaves(of, f"{at}/{k}").items()}
+
+
+def states(name: str) -> dict[str, dict]:
+    """One report as archived, as the base commit gives it and as it is now."""
+    files = {
+        "archive": EVIDENCE / ARCHIVED[name],
+        "base": gate_replay.MEASUREMENT / "base" / name,
+        "new": gate_replay.MEASUREMENT / "new" / name,
+    }
+    return {k: leaves(json.loads(f.read_text(encoding="utf-8"))) for k, f in files.items()}
+
+
+def same(one: dict, other: dict, path: str) -> bool:
+    """Whether two states agree at ``path``: a leaf only one of them has is a difference."""
+    if path not in one or path not in other:
+        return path not in one and path not in other
+    return json.dumps(one[path]) == json.dumps(other[path])  # 1, 1.0 and true are three values
+
+
+def compared(name: str) -> list[dict]:
+    """Every leaf of one report that is not the same in the three states, over all their paths."""
+    by = states(name)
+    rows = []
+    for path in dict.fromkeys(p for of in by.values() for p in of):
+        moved = {
+            BEFORE: not same(by["archive"], by["base"], path),
+            WITH: not same(by["base"], by["new"], path),
+        }
+        if any(moved.values()):
+            values = {k: of[path] for k, of in by.items() if path in of}
+            absent = [k for k in by if k not in values]
+            rows.append(
+                {"path": path, **values, **({"missing in": absent} if absent else {})}
+                | {"moved": [k for k, is_so in moved.items() if is_so]}
+            )
+    return rows
+
+
+def differences() -> dict:
+    """The comparison of every report, with its counts."""
+    reports = {}
+    for name in sorted(REPORTS):
+        rows = compared(name)
+        counts = {when: sum(when in r["moved"] for r in rows) for when in (BEFORE, WITH)}
+        reports[name] = {"archive": ARCHIVED[name], **counts, "leaves": rows}
+    return {
+        "states": {
+            "archive": "the report as committed with its evidence page",
+            "base": "the same command on 4fa8eb1, before this ticket (measurement/base)",
+            "new": "the same command under brief-confirmation/4 (measurement/new)",
+        },
+        "reports": reports,
+    }
+
+
+def rendered(made: dict) -> str:
+    """The comparison as JSON, one leaf per line."""
+    rows = {}
+    for number, report in enumerate(made["reports"].values()):
+        rows[f'"@{number}"'] = ",\n".join(
+            f"    {json.dumps(r, ensure_ascii=False)}" for r in report["leaves"]
+        )
+    shell = {
+        name: {**report, "leaves": f"@{number}"}
+        for number, (name, report) in enumerate(made["reports"].items())
+    }
+    text = json.dumps({**made, "reports": shell}, ensure_ascii=False, indent=1)
+    for mark, body in rows.items():
+        text = text.replace(mark, f"[\n{body}\n   ]" if body else "[]")
+    return text + "\n"
+
+
+def test_the_differences_are_those_of_the_three_committed_states():
+    made, text = differences(), DIFFERENCES.read_text(encoding="utf-8")
+
+    assert text == rendered(made)
+    assert json.loads(text) == made
+
+
+def test_a_leaf_one_state_lacks_is_shown_as_missing_and_not_as_null(monkeypatch):
+    three = {"archive": {"/a": None}, "base": {}, "new": {"/a": None, "/b": 1}}
+    monkeypatch.setattr(sys.modules[__name__], "states", lambda _: three)
+
+    assert compared("any") == [
+        {"path": "/a", "archive": None, "new": None, "missing in": ["base"], "moved": [BEFORE, WITH]},
+        {"path": "/b", "new": 1, "missing in": ["archive", "base"], "moved": [WITH]},
+    ]
+
+
+MOVED = {  # report: its leaves that moved before this ticket and with it, of the latter empty ones
+    "2026-12-15-passages/results.json": (0, 88, 0),
+    "2026-12-15-verify-display/results.json": (114, 46, 1),
+    "2026-12-16-facts-guard/guard.json": (0, 4, 0),
+    "2026-12-16-judge-v2/tables-s1.json": (0, 312, 30),
+    "2026-12-16-judge-v2/tables-s2.json": (0, 0, 0),
+    "2026-12-16-judge-v2/tables-s3.json": (0, 0, 0),
+    "2026-12-16-source-place/places.json": (1, 7, 0),
+    "2026-12-17-judge-v2-evaluation/decision.json": (0, 24, 0),
+    "2026-12-17-judge-v2-evaluation/second-check-replay.json": (0, 6, 0),
+}
+
+
+def test_so_many_leaves_moved_before_this_ticket_and_with_it():
+    found = {}
+    for name, report in differences()["reports"].items():
+        ours = [r for r in report["leaves"] if WITH in r["moved"]]
+        empty = [r for r in ours if [] in r.values() or {} in r.values()]
+        found[name] = (report[BEFORE], report[WITH], len(empty))
+
+    assert found == MOVED
+
+
+_HALVES = r"(first|second|both)/(all|shown_by_174)"
+_OUTCOMES = r"(released|released_judges|released_brief|unconfirmed|withheld)"
+ALLOWED = {  # report: where a leaf may move with this ticket, a whole path
+    "2026-12-15-passages/results.json": rf"/calibration/[^/]+/{_HALVES}/T/{_OUTCOMES}",
+    "2026-12-15-verify-display/results.json": (
+        rf"/versions/brief_confirmation|/calibration/{_HALVES}/T/{_OUTCOMES}"
+        r"|/guard/released_claims|/per_statement/(?P<row>\d+)/.+"
+    ),
+    "2026-12-16-facts-guard/guard.json": r"/released/calibration, [^/]+/(before|after)/T/released",
+    "2026-12-16-judge-v2/tables-s1.json": (
+        r"/statement_level/local/.+|/objections_to_code/(V1a|V1b|V2a|V2b)/local/.+"
+    ),
+    "2026-12-16-source-place/places.json": r"/sets/calibration/.+",
+    "2026-12-17-judge-v2-evaluation/decision.json": (
+        r"/in_place/cells/(?P<cell>\d+)/supported_shown/(on_top|in_place)/[012]"
+    ),
+    "2026-12-17-judge-v2-evaluation/second-check-replay.json": (
+        r"/over every recorded run/(baseline|shadow|enforced)/released( by the code)?"
+    ),
+}
+
+
+def test_every_leaf_that_moved_with_this_ticket_lies_where_the_seven_count():
+    """Each of the seven is labelled true, so only counts of true statements may move, and the rows
+    of the seven themselves."""
+    moved = {
+        name: [re.fullmatch(ALLOWED[name], r["path"]) or r for r in report["leaves"] if WITH in r["moved"]]
+        for name, report in differences()["reports"].items()
+        if report[WITH]
+    }
+
+    assert [r for rows in moved.values() for r in rows if isinstance(r, dict)] == []
+    verify = "2026-12-15-verify-display/results.json"
+    decision = "2026-12-17-judge-v2-evaluation/decision.json"
+    new = {
+        name: json.loads((gate_replay.MEASUREMENT / "new" / name).read_text(encoding="utf-8"))
+        for name in (verify, decision)
+    }
+    rows = {int(m["row"]) for m in moved[verify] if m["row"]}
+    assert {new[verify]["per_statement"][n]["id"] for n in rows} == SEVEN
+    cells = [new[decision]["in_place"]["cells"][int(m["cell"])] for m in moved[decision]]
+    assert {(c["set"], c["route"]) for c in cells} == {("s1", "local")}
+
+
+def test_the_tables_of_s2_and_s3_did_not_move():
+    for name in ("tables-s2", "tables-s3"):
+        for end in (".json", ".md"):
+            file = f"2026-12-16-judge-v2/{name}{end}"
+            base, new = (gate_replay.MEASUREMENT / s / file for s in ("base", "new"))
+            assert base.read_bytes() == new.read_bytes() == (EVIDENCE / file).read_bytes()
+
+
+if __name__ == "__main__":
+    gate_replay.write({DIFFERENCES: rendered(differences())})
+    for name, report in differences()["reports"].items():
+        print(f"{report[BEFORE]:4} before, {report[WITH]:4} with this ticket  {name}")

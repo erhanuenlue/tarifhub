@@ -23,20 +23,46 @@ import judge_v0 as v0
 import place_replay
 import second_check_replay as replay
 
-# Every decision over the 97 recorded runs as the gate of commit e471730 (answer-gate/3) made it:
-# family, run, statement, mark, released, who confirmed it, cause and reason.
+# Every decision over the 97 recorded runs: family, run, statement, mark, released, who confirmed it,
+# cause and reason. BEFORE is what the gate made until brief-confirmation/3 (first pinned for commit
+# e471730, answer-gate/3). TODAY differs in SEVEN alone: statements on an entry into force that only
+# the code had confirmed, and confirms no longer (#204). OTHERS is the other 1170 rows.
 BEFORE = "db273c4e874bce07bba8e3973d30d18d60644a7a9ff226294c687c80607eb9e9"
+TODAY = "b8ace1f992a96a413b43051fe95423980adc93097471b360139c280a19373005"
+OTHERS = "5e85831e44a81078d7c18f7f84f7ad6419f077366d8c59a7a3aa1695398ef073"
+SEVEN = {  # (run, claim): mark, released, who confirmed it, cause
+    ("ca-20261213T213854Z-03deab95", 5): ("unconfirmed", False, None, "says_nothing"),
+    ("ca-20261213T214309Z-c2101eb1", 4): ("unconfirmed", False, None, "judges_disagree"),
+    ("ca-20261213T220043Z-44a66f05", 4): ("unconfirmed", False, None, "judges_disagree"),
+    ("ca-20261213T220241Z-ac0c4486", 5): ("unconfirmed", False, None, "judges_disagree"),
+    ("ca-20261213T231921Z-ac02f7db", 0): ("unconfirmed", False, None, "judges_disagree"),
+    ("ca-20261214T001137Z-5de9a4b0", 3): ("withheld", False, None, "citation_unrelated"),
+    ("ca-20261214T001415Z-27dadbe8", 0): ("unconfirmed", False, None, "judges_disagree"),
+}
 
 
-def test_without_a_second_check_every_recorded_decision_is_the_one_of_before():
+def digest(rows: list) -> str:
+    text = json.dumps(rows, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def test_without_a_second_check_only_the_seven_of_204_are_decided_anew():
     rows = [
         [run.family, run.run_id, r["where"], r["index"], *(r[k] for k in place_replay.DECISION)]
         for run in place_replay.recorded()
         for r in run.gated().protocol["gate"]["statements"]
     ]
+    others = [r for r in rows if (r[1], r[3]) not in SEVEN or r[2] != "claims"]
+    moved = {(r[1], r[3]): tuple(r[4:8]) for r in rows if r not in others}
 
-    text = json.dumps(rows, ensure_ascii=False, sort_keys=True)
-    assert (len(rows), hashlib.sha256(text.encode()).hexdigest()) == (1177, BEFORE)
+    assert (len(others), digest(others)) == (1170, OTHERS)  # as under brief-confirmation/3
+    assert moved == SEVEN
+    assert (len(rows), digest(rows)) == (1177, TODAY)
+
+    before = [  # the seven as they were: released on the code's word alone
+        r if r in others else [*r[:4], "confirmed", True, "brief", None, None] for r in rows
+    ]
+    assert digest(before) == BEFORE
 
 
 @pytest.mark.parametrize("name", replay.SETS)
