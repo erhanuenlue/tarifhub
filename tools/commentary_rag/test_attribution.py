@@ -65,9 +65,13 @@ LOST = {
     ("ca-20261215T150753Z-b108f529", 10): "unclear_reason",
     ("ca-20261215T231142Z-1687d9df", 3): "unclear_reason",
     ("ca-20261215T231624Z-512d3f94", 9): "unclear_reason",
+    ("ca-20261215T232022Z-cbed29ef", 7): "unclear_reason",
     ("ca-20261215T232022Z-cbed29ef", 10): "unclear_reason",
+    ("ca-20261215T233050Z-905ac164", 7): "unclear_reason",
     ("ca-20261215T233050Z-905ac164", 11): "foreign_reason",
+    ("ca-20261215T233120Z-4e4373c9", 10): "unclear_reason",
     ("ca-20261215T233120Z-4e4373c9", 13): "foreign_reason",
+    ("ca-20261215T233153Z-ee9e92a4", 7): "unclear_reason",
     ("ca-20261215T233153Z-ee9e92a4", 10): "foreign_reason",
     ("ca-20261215T233231Z-f1a3372b", 10): "unclear_reason",
     ("ca-20261215T233703Z-783a302f", 2): "foreign_reason",
@@ -79,6 +83,9 @@ LOST = {
     ("ca-20261215T233946Z-53e22f6e", 2): "foreign_reason",
     ("ca-20261215T233946Z-53e22f6e", 3): "foreign_section",
     ("ca-20261215T233946Z-53e22f6e", 4): "foreign_reason",
+    ("ca-20261216T103852Z-f69c8cdd", 5): "unclear_reason",
+    ("ca-20261216T103939Z-140b31a2", 4): "unclear_reason",
+    ("ca-20261216T103939Z-140b31a2", 5): "unclear_reason",
 }
 
 FOREIGN_REASON = ("withheld", "foreign_reason")
@@ -316,6 +323,23 @@ def test_a_position_named_only_in_the_explanation_is_not_the_subject(text):
 
 
 @pytest.mark.parametrize(
+    ("text", "kept"),
+    [
+        ("Die Kürzung der Auftragstaxe begründet das EDI unter Verweis auf das Neugeborenen-Screening.", []),
+        ("Das EDI begründet die Kürzung der Auftragstaxe mit dem Neugeborenen-Screening.", []),
+        ("Die Erhöhung der Position 1368.00 begründet das EDI unter Verweis auf die Auftragstaxe.", [1]),
+    ],
+)
+def test_what_stands_before_the_verb_is_what_it_gives_a_reason_for(text, kept):
+    """«begründet»: a position named before the verb is the one explained; one named behind it only
+    when nothing stands before it."""
+    gated = ask((CORE,), (text, RISE), selected=("4700.00", "1368.00"))
+
+    assert shown(gated) == [0, *kept]
+    assert held(gated) == ({} if kept else {1: FOREIGN_REASON})
+
+
+@pytest.mark.parametrize(
     "text",
     [
         f"Die Position 1368.00 und die Auftragstaxe ändern sich. Begründet wird dies damit, dass "
@@ -423,13 +447,30 @@ def test_a_plain_statement_may_continue_either_position_named_before_it():
     assert shown(ask((CORE,), (both, RISE), (plain, ONLY))) == [0, 1, 2]
 
 
-def test_of_several_positions_named_before_it_the_one_asked_about_is_meant():
-    """Live run 905ac164 on 1368.00: the statement before names the screening and the Auftragstaxe."""
+def test_of_several_positions_named_before_it_none_is_meant_for_being_asked_about():
+    """Run 905ac164 on 1368.00: the statement before names the screening and the Auftragstaxe, and
+    the question decides only where nothing before it names a position."""
     before = "Beim Neugeborenen-Screening ist die Auftragstaxe mit mehr Aufwand verbunden."
     why = "Papierrechnungen sind häufig, weil die Neugeborenen noch keine Krankenversicherung haben."
 
-    assert shown(ask((before, SCREENING), (why, SCREENING), selected=("1368.00",))) == [0, 1]
-    assert held(ask((before, SCREENING), (why, SCREENING))) == {1: UNCLEAR}  # on 4700.00
+    for selected in (("1368.00",), ("4700.00",), ("4700.00", "1368.00")):
+        assert held(ask((before, SCREENING), (why, SCREENING), selected=selected)) == {1: UNCLEAR}
+    assert held(recorded("905ac164"))[7] == UNCLEAR
+
+
+def test_of_several_positions_asked_about_none_is_meant_even_where_every_passage_may_explain_it():
+    """The wording of run 12b6936e, statement 2, first in an answer on two cut positions: its
+    passage of section 2.4 names no position, but which reduction it explains nobody can tell."""
+    why = (
+        "Die Begründung für die Reduktion ist, dass der Verzicht auf «fees for service» durch "
+        "Laboratorien an Ärzte ab dem 1. Juli 2026 erfolgt und potenzielle Fehlanreize beseitigt "
+        "werden sollen."
+    )
+    cited = f"{JUL}/p4/s2.4/1"
+
+    assert held(ask((why, cited), selected=("4700.00", "1006.00"))) == {0: UNCLEAR}
+    assert shown(ask((why, cited))) == [0]
+    assert shown(ask((CORE,), (why, cited), selected=("4700.00", "1006.00"))) == [0, 1]
 
 
 def test_a_position_the_question_does_not_select_is_known_by_the_commentary_s_name_for_it():
