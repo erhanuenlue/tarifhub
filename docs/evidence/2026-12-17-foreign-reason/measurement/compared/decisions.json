@@ -1,0 +1,1371 @@
+{
+ "statements": 1351,
+ "released": {
+  "before": 717,
+  "after": 682
+ },
+ "causes_after": {
+  "missing_evidence": 362,
+  "judges_disagree": 134,
+  "says_nothing": 74,
+  "unclear_reason": 20,
+  "number_not_in_citation": 19,
+  "citation_unrelated": 13,
+  "contradicts_brief": 13,
+  "foreign_reason": 12,
+  "source_contradicts": 12,
+  "place_not_cited": 3,
+  "foreign_section": 3,
+  "no_key": 2,
+  "uncited": 2
+ },
+ "lost": [
+  {
+   "family": "gate_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Der Runde Tisch empfahl deshalb, die Auftragstaxe zu überprüfen und anzupassen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Angestrebt sind Einsparungen von jährlich rund CHF 85 Millionen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p4/s2.4/1": [],
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "gate_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration",
+   "run_id": "ca-20261213T213610Z-c73660cb",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Der dokumentierte Zusammenhang zwischen der Reduktion der Auftragstaxe und der Erhöhung der Position 1368.00 wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 erklärt: Die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings werden als nicht zutreffend bezeichnet, und die gesamte Vergütung für das Neugeborenen-Screening wird beibehalten, indem der Tarif für die Position 1368.00 erhöht wird.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration",
+   "run_id": "ca-20261213T214749Z-82d2d092",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration",
+   "run_id": "ca-20261213T220241Z-ac0c4486",
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung für diese spezifische Anpassung ist, dass die Argumente zur Reduktion der Auftragstaxe im speziellen Fall des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration",
+   "run_id": "ca-20261214T000746Z-01834264",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung für diese spezifische Anpassung ist, dass die allgemeinen Argumente zur Reduktion der Auftragstaxe im speziellen Fall des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Der Runde Tisch empfahl deshalb, die Auftragstaxe zu überprüfen und anzupassen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Angestrebt sind Einsparungen von jährlich rund CHF 85 Millionen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p4/s2.4/1": [],
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Zum Mehraufwand beim Neugeborenen-Screening hält der Kommentar fest: Ein erhöhter Aufwand bei der Auftragstaxe erscheint plausibel, lässt sich aber nicht quantifizieren. Gründe sind Rückfragen wegen fehlender Vor- oder Nachnamen der Neugeborenen und ein hoher Anteil an Papierrechnungen an die Eltern. Ausserdem steigen bei sinkenden Geburtenzahlen die Kosten pro Analyse.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Der Runde Tisch hat deshalb empfohlen, die Auftragstaxe zu überprüfen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Erwartet wurden jährliche Einsparungen von rund CHF 85 Millionen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p4/s2.4/1": [],
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Beim Neugeborenen-Screening wird zudem ein höherer Aufwand für die Auftragstaxe als plausibel, aber nicht quantifizierbar beurteilt. Gründe sind Rückfragen bei der Erfassung von Neugeborenen ohne Vornamen oder ohne endgültigen Nachnamen, viele Papierrechnungen an die Eltern und sinkende Geburtenzahlen: rund 86'000 Lebendgeburten im Jahr 2019 gegenüber rund 78'000 im Jahr 2024.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T231142Z-1687d9df",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Die Reduktion der Auftragstaxe für die Position 4700.00 wird im Zusammenhang mit dem Neugeborenen-Screening betrachtet, da das Laboratorium als einziger Anbieter keine «fees for service» entrichtet und die Zentralisierung der Laborlandschaft nicht zutrifft.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T231624Z-512d3f94",
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening in Bezug auf die Auftragstaxe scheint plausibel, ist aber nicht quantifizierbar. Ein Grund: Neugeborene haben häufig noch keine Vor- und manchmal keine endgültigen Nachnamen, was zu Rückfragen führt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T232022Z-cbed29ef",
+   "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist aber nicht quantifizierbar. Ein Grund ist, dass Neugeborene häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen haben, was zu Rückfragen führt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 11,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233120Z-4e4373c9",
+   "where": "claims",
+   "index": 13,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Die Argumente für die Reduktion der Auftragstaxe treffen laut Kommentar im spezifischen Fall des Neugeborenen-Screenings nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium voraussichtlich keine «fees for service». Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, das die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233153Z-ee9e92a4",
+   "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Begründet wird dies damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Laboratorium voraussichtlich keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_section",
+   "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233918Z-5fe20c23",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233918Z-5fe20c23",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_section",
+   "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233918Z-5fe20c23",
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233946Z-53e22f6e",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233946Z-53e22f6e",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_section",
+   "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233946Z-53e22f6e",
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261213T213610Z-c73660cb",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Der dokumentierte Zusammenhang zwischen der Reduktion der Auftragstaxe und der Erhöhung der Position 1368.00 wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 erklärt: Die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings werden als nicht zutreffend bezeichnet, und die gesamte Vergütung für das Neugeborenen-Screening wird beibehalten, indem der Tarif für die Position 1368.00 erhöht wird.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261213T214053Z-fd2ff86e",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "text": "Zusammenhang für Position 4700.00 und 1368.00: Das EDI entschied aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, die Auftragstaxe um 5 TP (CHF 5.-) zu kürzen. Um die Gesamtkompensation für das Neugeborenen-Screening beizubehalten, wurde der Tarif von Position 1368.00 entsprechend erhöht.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p4/s2.4/2": []
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261213T214749Z-82d2d092",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261213T220241Z-ac0c4486",
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung für diese spezifische Anpassung ist, dass die Argumente zur Reduktion der Auftragstaxe im speziellen Fall des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261214T000746Z-01834264",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung für diese spezifische Anpassung ist, dass die allgemeinen Argumente zur Reduktion der Auftragstaxe im speziellen Fall des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261214T002929Z-75d4d358",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "text": "Zusammenhang für Position 4700.00 und 1368.00: Das EDI entschied aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, die Auftragstaxe um 5 TP (CHF 5.-) zu kürzen. Um die Gesamtkompensation für das Neugeborenen-Screening beizubehalten, wurde der Tarif von Position 1368.00 entsprechend erhöht.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p4/s2.4/2": []
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261214T003129Z-6c46af22",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "text": "Zusammenhang für Position 4700.00 und 1368.00: Das EDI entschied aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, die Auftragstaxe um 5 TP (CHF 5.-) zu kürzen. Um die Gesamtkompensation für das Neugeborenen-Screening beizubehalten, wurde der Tarif von Position 1368.00 entsprechend erhöht.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p4/s2.4/2": []
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  }
+ ],
+ "gained": [],
+ "changed_cause": []
+}

@@ -3,6 +3,7 @@ is called.
 
     python tools/commentary_rag/decision_export.py export --write <folder>
     python tools/commentary_rag/decision_export.py compare <folder before> <folder after> --write <folder>
+    python tools/commentary_rag/decision_export.py labelled <folder of the comparison> --write <folder>
 
 ``export`` reads every recorded run the repository can replay back through ``answer_gate.gate`` and
 writes what it decides:
@@ -21,6 +22,10 @@ how both sides of the comparison are made.
 
 ``compare`` sets two exports against each other, occurrence by occurrence. A wording that stands in
 two runs is two rows, whatever it says.
+
+``labelled`` lists every release a comparison lost in the recorded and the live runs with the label
+the repository holds for it and where that label comes from (``lost.json``), and for Erhan to
+confirm, beside each blind label unchanged, the context it was shown in (``context.json``).
 """
 
 from __future__ import annotations
@@ -239,6 +244,95 @@ def listed(found: Sequence[Mapping]) -> str:
     return "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in found) + "\n]\n"
 
 
+# --- the labels -------------------------------------------------------------------------------------
+
+SHEETS = {  # the sheets with Erhan's labels: key, labels
+    "S2": (judge_v0.KEYS["s2"], judge_v0.jr.EVIDENCE / "labels-s2.json"),
+    "S3": (judge_v0.KEYS["s3"], judge_v0.jr.EVIDENCE / "labels-s3.json"),
+}
+DEVSET = judge_v0.jr.BUNDLE / "devset/labels.json"
+
+
+def labels(claims: Mapping[tuple[str, int], Mapping]) -> dict[tuple[str, int], tuple[str, str]]:
+    """The label of each recorded claim (run, index) that has one, and its source: Erhan's sheets
+    S2 and S3 (each row at every place it stands in), the development set S1 (its own labels say by
+    whom; an altered statement is no recorded claim), and the calibration of the model comparison."""
+    out = {}
+    for name, (key, given) in SHEETS.items():
+        said = json.loads(given.read_text(encoding="utf-8"))["labels"]
+        for row in json.loads(key.read_text(encoding="utf-8"))["rows"]:
+            for run_id in {m["run"] for m in row["members"]}:
+                for (run, index), c in claims.items():
+                    if run == run_id and (c["text"], c["citations"]) == (row["text"], row["citations"]):
+                        out[run, index] = (said[f"r{row['nr']:03d}"], f"{name} r{row['nr']:03d}")
+    for sid, row in json.loads(DEVSET.read_text(encoding="utf-8")).items():
+        origin = row["origin"]
+        if origin and "mutation" not in origin and not sid.endswith("c"):
+            place = (origin["run_id"], origin["index"])
+            out.setdefault(place, (row["label"], f"S1 {sid}, {row['label_source']}"))
+    for run, _ in gate_replay.calibration():
+        for s in run["statements"]:
+            if s["where"] == "claims":
+                place = (run["run_id"], s["key"][1])
+                out.setdefault(place, (s["verdict"], f"calibration {s['id']} (#174)"))
+    return out
+
+
+def labelled(compared: Path) -> tuple[list[dict], list[dict]]:
+    """Every lost release of the recorded and the live runs with its label, and with its context."""
+    rows = [
+        r
+        for name in ("decisions.json", "live.json")
+        for r in json.loads((compared / name).read_text(encoding="utf-8"))["lost"]
+    ]
+    claims = {
+        (r["run_id"], r["index"]): r
+        for name in ("decisions.json", "live.json")
+        for r in EXPORTS[name]()
+        if r["where"] == "claims"
+    }
+    known = labels(claims)
+    same: dict[tuple, list] = {}  # labelled claims by their wording, in an answer on what
+    for place, c in claims.items():
+        if place in known:
+            same.setdefault((c["text"], tuple(c["citations"])), []).append(place)
+    lost, context = [], []
+    for r in rows:
+        place = (r["run_id"], r["index"])
+        label, source = known.get(place, (None, None))
+        if label is None and (r["text"], tuple(r["citations"])) in same:
+            found = same[r["text"], tuple(r["citations"])]
+            asked = [p for p in found if claims[p]["positions"] == r["positions"]]
+            other = (asked or found)[0]
+            label, of = known[other]
+            source = f"transferred from {other[0]} claim {other[1]} ({of}), same text and citations"
+        sections = r["attribution"]["sections"]
+        about = sorted({code for of in sections.values() for code in of or ()})
+        lost.append(
+            {
+                **{k: r[k] for k in (*KEY, "positions", "citations", "text")},
+                "cause": r["cause"],
+                "subject": r["attribution"]["subject"],
+                "sections": sections,
+                "label": label,
+                "label_source": source or "none",
+            }
+        )
+        context.append(
+            {
+                **{k: r[k] for k in ("family", "run_id", "index", "text")},
+                "blind_label": label,
+                "label_source": source or "none",
+                "context": (
+                    f"shown in an answer about {', '.join(r['positions'])}, explains "
+                    f"{', '.join(about) or 'no position'} (the section of its passages)"
+                ),
+                "confirmed_by_erhan": None,
+            }
+        )
+    return lost, context
+
+
 # --- the comparison ------------------------------------------------------------------------------
 
 
@@ -284,9 +378,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     two = todo.add_parser("compare")
     two.add_argument("before", type=Path)
     two.add_argument("after", type=Path)
-    for p in (one, two):
+    three = todo.add_parser("labelled")
+    three.add_argument("compared", type=Path)
+    for p in (one, two, three):
         p.add_argument("--write", type=Path, metavar="FOLDER", required=True)
     args = parser.parse_args(argv)
+    if args.todo == "labelled":
+        lost, context = labelled(args.compared)
+        gate_replay.write(
+            {args.write / "lost.json": listed(lost), args.write / "context.json": listed(context)}
+        )
+        print(f"{len(lost)} lost, {sum(r['label'] is None for r in lost)} without a label")
+        return 0
     gate_replay.allow(*(args.write / name for name in EXPORTS))
     files = {}
     for name, made in EXPORTS.items():

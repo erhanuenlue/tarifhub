@@ -263,6 +263,31 @@ confirmed, one already withheld, one without a citation, or an entry on missing 
   folder; `second_check_runs.py` exports and counts live runs. The order of all report commands is in
   [the tool's README](https://github.com/erhanuenlue/tarifhub/blob/main/tools/commentary_rag/README.md).
 
+### The attribution (both routes, every mode)
+
+Last in the gate, after the second check and over what every other check left, `attribution.py` (#192) reads the shown
+statements in the order a reader sees them. Each judge reads one statement alone, so a sentence of the commentary that is
+literally in its passage can still stand beside the wrong position («Die Begründung dafür ist, ...» right after the cut of
+4700.00, from the section on 1368.00). It can only withhold; what it withholds lends no position to the statements after it.
+
+- **An explanation** (one word of a closed list: Begründung, begründet, Grund, Gründe, Ursache, weil, da or denn as a
+  conjunction, deshalb, daher, darum, deswegen, weshalb, weswegen, folglich, wegen, aufgrund, infolge, dafür, Argument, «Dies
+  geschieht», «zurückzuführen»; «damit soll» is no reason) is shown only when every passage it cites is from a section whose
+  heading names its subject, or names no position. Its subject is what it names itself outside its reason, else what the
+  nearest statement before it that is still shown names, else the positions asked about. A citation of another position's
+  section withholds it (`foreign_reason`), also beside a citation of its own; one the rule cannot place, or a subject it cannot
+  tell from another, withholds it too (`unclear_reason`).
+- **A statement that names no position** goes when every passage it cites is from a section about other positions than its
+  subject (`foreign_section`). A section that is the only one of its edition to treat the subject counts as its own (1474.10 in
+  2.1, headed 1779.00).
+- **A statement that names its position** and explains nothing is left to the other checks. A code-confirmed statement is never
+  touched and lends its positions.
+- Which positions a section is about says its heading, read over every line (`passage_links.owners`): 2.2 names seven
+  positions below its first line. Both lists are heuristics over German words and their places, not over meaning.
+
+The run record keeps, per statement it withheld, who had released it, the subject it read and the owners of each cited section
+(`gate.statements[].attribution`). Version `answer-gate/5`. Evidence: [2026-12-17](../evidence/2026-12-17-foreign-reason.md).
+
 ### Route C: the console's mock (stored fixtures, no model)
 
 ```bash

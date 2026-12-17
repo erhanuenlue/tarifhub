@@ -753,7 +753,8 @@ python tools/commentary_rag/second_check_runs.py export <runs folder> <run ID>  
 ### Rerun of every report (offline, no model)
 
 Each report command writes where `--write` says. It refuses every file and folder of an earlier measurement
-(`docs/evidence/2026-12-17-confirm-strict/measurement/pins.json`), also with the same bytes; those stay as they were measured. Without a
+(`docs/evidence/2026-12-17-confirm-strict/measurement/pins.json`, and that whole measurement by
+`docs/evidence/2026-12-17-foreign-reason/measurement/pins.json`), also with the same bytes; those stay as they were measured. Without a
 target `judge_eval.py tables` and `judge_effort.py` print, `judge_decision.py` and `second_check_replay.py` stop. The order matters: the
 last two read the tables the first three commands wrote into the same folder, and stop when one is missing.
 
@@ -771,11 +772,20 @@ python tools/commentary_rag/place_replay.py --against "${TMPDIR:-/tmp}/answer_ga
 python tools/commentary_rag/claim_calibration.py report --gate --write "$NEW/2026-12-15-verify-display/results.json"
 python tools/commentary_rag/passage_replay.py report --write "$NEW/2026-12-15-passages/results.json"
 python tools/commentary_rag/guard_replay.py --against "${TMPDIR:-/tmp}/number_guard_v4.py" --write "$NEW/2026-12-16-facts-guard/guard.json"
-diff -r "$NEW" docs/evidence/2026-12-17-confirm-strict/measurement/new
+diff -r "$NEW" docs/evidence/2026-12-17-foreign-reason/measurement/new
 ```
 
-The last line prints nothing when the committed measurement is what the code gives. `python tools/commentary_rag/test_measurement.py`
-writes `differences.json` from the three committed states (archive, base rerun, new).
+The last line prints nothing when the committed measurement is what the code gives.
+
+Every recorded decision, one row per statement, and the comparison of two checkouts (#192), also offline:
+
+```bash
+python tools/commentary_rag/decision_export.py export --write "$NEW/decisions"
+python tools/commentary_rag/decision_export.py compare <export before> <export after> --write "$NEW/compared"
+python tools/commentary_rag/decision_export.py labelled "$NEW/compared" --write "$NEW/compared"
+```
+
+`decision_export.py` imports nothing of #192, so the same file exports a checkout from before it.
 
 While `.scratch/judge-v2/pause` exists, no new call starts and calls in flight are stored. With `--google-workers` a run
 also stops at the first call lost to the line or the provider, and holds new calls back after a failed attempt;

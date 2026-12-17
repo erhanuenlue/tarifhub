@@ -1,0 +1,796 @@
+{
+ "statements": 3531,
+ "released": {
+  "before": 509,
+  "after": 483
+ },
+ "causes_after": {
+  "judge_no_verdict": 1305,
+  "missing_evidence": 969,
+  "judges_disagree": 354,
+  "says_nothing": 147,
+  "judge_partly": 97,
+  "number_not_in_citation": 39,
+  "contradicts_brief": 36,
+  "citation_unrelated": 30,
+  "source_contradicts": 24,
+  "foreign_reason": 13,
+  "unclear_reason": 10,
+  "place_not_cited": 9,
+  "no_key": 6,
+  "uncited": 6,
+  "foreign_section": 3
+ },
+ "lost": [
+  {
+   "family": "gate_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "pass": 1,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "gate_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "pass": 2,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "gate_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "pass": 3,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "pass": 1,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "pass": 2,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "pass": 3,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ],
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "pass": 1,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "pass": 2,
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p4/s2.4/1": [],
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "pass": 2,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "pass": 3,
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p4/s2.4/1": [],
+     "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "pass": 3,
+   "where": "claims",
+   "index": 9,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "pass": 1,
+   "where": "claims",
+   "index": 11,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "pass": 2,
+   "where": "claims",
+   "index": 11,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "pass": 3,
+   "where": "claims",
+   "index": 11,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "pass": 1,
+   "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4707.10",
+     "4707.20"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "pass": 2,
+   "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4707.10",
+     "4707.20"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "pass": 3,
+   "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 1,
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 1,
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_section",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 1,
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 2,
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 2,
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_section",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 2,
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 3,
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 3,
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_section",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "pass": 3,
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  }
+ ],
+ "gained": [],
+ "changed_cause": []
+}

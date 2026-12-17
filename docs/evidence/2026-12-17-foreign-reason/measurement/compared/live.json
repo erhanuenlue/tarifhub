@@ -1,0 +1,274 @@
+{
+ "statements": 130,
+ "released": {
+  "before": 61,
+  "after": 54
+ },
+ "causes_after": {
+  "missing_evidence": 45,
+  "judges_disagree": 14,
+  "foreign_reason": 5,
+  "says_nothing": 3,
+  "judge_partly": 3,
+  "contradicts_brief": 2,
+  "foreign_section": 2,
+  "number_not_in_citation": 1,
+  "source_contradicts": 1
+ },
+ "lost": [
+  {
+   "family": "live",
+   "run_id": "ca-20261217T024907Z-51512cc9",
+   "where": "claims",
+   "index": 0,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "1474.10"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ],
+   "text": "Hintergrund: Laut Kommentar ist die Präeklampsie eine häufige Schwangerschaftskomplikation, die zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft. Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1474.10"
+    ],
+    "sections": {
+     "2026-07-01/p3/s2.1/1": [
+      "1779.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025505Z-f95281d4",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025505Z-f95281d4",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_section",
+   "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025505Z-f95281d4",
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T180009Z-c7ebd8e6",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T180009Z-c7ebd8e6",
+   "where": "claims",
+   "index": 3,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_section",
+   "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T180009Z-c7ebd8e6",
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  }
+ ],
+ "gained": [],
+ "changed_cause": []
+}
