@@ -1,0 +1,220 @@
+{
+ "_label": "LIVE: counted from the run records in runs.json, no model called",
+ "runs": [
+  {
+   "run_id": "ca-20261217T024907Z-51512cc9",
+   "route": "claude",
+   "positions": [
+    "1474.10"
+   ],
+   "mode": "enforced",
+   "outcome": "answer",
+   "generated": 7,
+   "released by the code": 0,
+   "released after both checks": 3,
+   "withheld before the second check": {
+    "judges_disagree": 4
+   },
+   "withheld by the second check": {},
+   "second judge asked": 3,
+   "of them without a verdict": 0,
+   "requests sent": 3,
+   "added seconds": 10.141,
+   "added USD": 0.112888,
+   "whole run seconds": 41.6,
+   "answering model and today's judges USD": 0.1701,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "shown, but withheld in the record": 0
+  },
+  {
+   "run_id": "ca-20261217T024949Z-9f9a94d9",
+   "route": "claude",
+   "positions": [
+    "1727.10",
+    "1749.00"
+   ],
+   "mode": "enforced",
+   "outcome": "answer",
+   "generated": 9,
+   "released by the code": 2,
+   "released after both checks": 7,
+   "withheld before the second check": {},
+   "withheld by the second check": {},
+   "second judge asked": 7,
+   "of them without a verdict": 0,
+   "requests sent": 7,
+   "added seconds": 14.013,
+   "added USD": 0.278544,
+   "whole run seconds": 46.7,
+   "answering model and today's judges USD": 0.189436,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "shown, but withheld in the record": 0
+  },
+  {
+   "run_id": "ca-20261217T025037Z-7b281ee0",
+   "route": "claude",
+   "positions": [
+    "6500.50"
+   ],
+   "mode": "enforced",
+   "outcome": "answer",
+   "generated": 4,
+   "released by the code": 1,
+   "released after both checks": 2,
+   "withheld before the second check": {
+    "judges_disagree": 1
+   },
+   "withheld by the second check": {},
+   "second judge asked": 2,
+   "of them without a verdict": 0,
+   "requests sent": 2,
+   "added seconds": 17.794,
+   "added USD": 0.086016,
+   "whole run seconds": 34.0,
+   "answering model and today's judges USD": 0.073092,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "shown, but withheld in the record": 0
+  },
+  {
+   "run_id": "ca-20261217T025113Z-c9403eaf",
+   "route": "claude",
+   "positions": [
+    "4700.00"
+   ],
+   "mode": "enforced",
+   "outcome": "answer",
+   "generated": 12,
+   "released by the code": 1,
+   "released after both checks": 10,
+   "withheld before the second check": {},
+   "withheld by the second check": {
+    "semantic_partial": 1
+   },
+   "second judge asked": 11,
+   "of them without a verdict": 0,
+   "requests sent": 11,
+   "added seconds": 18.414,
+   "added USD": 0.467264,
+   "whole run seconds": 58.8,
+   "answering model and today's judges USD": 0.20805,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "shown, but withheld in the record": 0
+  },
+  {
+   "run_id": "ca-20261217T025230Z-e832c607",
+   "route": "local",
+   "positions": [
+    "1474.10"
+   ],
+   "mode": "enforced",
+   "outcome": "answer",
+   "generated": 3,
+   "released by the code": 0,
+   "released after both checks": 0,
+   "withheld before the second check": {
+    "judges_disagree": 2,
+    "semantic_unsupported": 1
+   },
+   "withheld by the second check": {},
+   "second judge asked": 0,
+   "of them without a verdict": 0,
+   "requests sent": 0,
+   "added seconds": 0.0,
+   "added USD": 0.0,
+   "whole run seconds": 46.6,
+   "answering model and today's judges USD": 0.039594,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "shown, but withheld in the record": 0
+  },
+  {
+   "run_id": "ca-20261217T025317Z-4843c00a",
+   "route": "local",
+   "positions": [
+    "1727.10",
+    "1749.00"
+   ],
+   "mode": "enforced",
+   "outcome": "answer",
+   "generated": 5,
+   "released by the code": 2,
+   "released after both checks": 3,
+   "withheld before the second check": {},
+   "withheld by the second check": {},
+   "second judge asked": 3,
+   "of them without a verdict": 0,
+   "requests sent": 3,
+   "added seconds": 13.3,
+   "added USD": 0.122728,
+   "whole run seconds": 61.2,
+   "answering model and today's judges USD": 0.046313,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "shown, but withheld in the record": 0
+  },
+  {
+   "run_id": "ca-20261217T025419Z-63f4456d",
+   "route": "local",
+   "positions": [
+    "6500.50"
+   ],
+   "mode": "enforced",
+   "outcome": "answer",
+   "generated": 4,
+   "released by the code": 0,
+   "released after both checks": 1,
+   "withheld before the second check": {
+    "judges_disagree": 2
+   },
+   "withheld by the second check": {
+    "semantic_partial": 1
+   },
+   "second judge asked": 2,
+   "of them without a verdict": 0,
+   "requests sent": 2,
+   "added seconds": 10.595,
+   "added USD": 0.061488,
+   "whole run seconds": 44.4,
+   "answering model and today's judges USD": 0.037243,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "shown, but withheld in the record": 0
+  },
+  {
+   "run_id": "ca-20261217T025505Z-f95281d4",
+   "route": "local",
+   "positions": [
+    "4700.00"
+   ],
+   "mode": "enforced",
+   "outcome": "answer",
+   "generated": 7,
+   "released by the code": 1,
+   "released after both checks": 6,
+   "withheld before the second check": {},
+   "withheld by the second check": {},
+   "second judge asked": 6,
+   "of them without a verdict": 0,
+   "requests sent": 6,
+   "added seconds": 9.741,
+   "added USD": 0.17368,
+   "whole run seconds": 40.0,
+   "answering model and today's judges USD": 0.032852,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "shown, but withheld in the record": 0
+  }
+ ],
+ "fresh runs": {
+  "claude": {
+   "generated": 20,
+   "released by today's gate": 15,
+   "of them confirmed by the code": 3,
+   "judged by the second judge": 12,
+   "of them released": 12
+  },
+  "local": {
+   "generated": 12,
+   "released by today's gate": 7,
+   "of them confirmed by the code": 2,
+   "judged by the second judge": 5,
+   "of them released": 4
+  }
+ }
+}

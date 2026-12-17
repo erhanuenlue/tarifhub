@@ -12,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import httpx
+import second_check as sc
 import second_check_runs as runs
 from test_answer_gate import COSTS, RECORDS, S24_3, SAVES, claim
 from test_brief_confirmation import RUN2_CLAIM_1
@@ -19,7 +20,6 @@ from test_product_evidence import S25_5
 from test_second_check import SAID, Provider, check, gate
 
 UNCITED = "Es sollen jährlich CHF 85 Millionen eingespart werden."
-WORDS = "jährlich rund CHF 85 Millionen eingespart"
 
 
 def record(says: dict, positions: str = "1474.10") -> dict:
@@ -53,7 +53,9 @@ def test_an_export_holds_the_answer_and_no_words_of_a_passage():
     for passage in RECORDS.values():  # no passage, and none of the words the judge quoted from it
         assert passage["text"][:60] not in text
     assert "zitat" not in text and "ZITAT-DES" not in text
-    quote = made["second_check"]["statements"][0]["quotes"][0]
+    quotes = [q for s in made["second_check"]["statements"] for q in s.get("quotes") or []]
+    assert quotes and all(set(q) == {"id", "outcome", "form", "characters"} for q in quotes)
+    quote = quotes[0]
     assert (quote["id"], quote["outcome"], quote["characters"] > 0) == (S24_3, "verbatim", True)
 
 
@@ -130,3 +132,29 @@ def test_the_sheet_names_no_route_no_run_and_no_verdict_and_the_key_does():
 
 def test_the_control_question_is_in_no_sheet():
     assert runs.rows([runs.exported(record({}, positions="4700.00"))]) == []
+
+
+# --- the committed live runs ----------------------------------------------------------------------
+
+
+def test_the_committed_counts_and_sheet_are_those_of_the_committed_runs():
+    done = runs.runs()
+
+    assert json.loads(runs.COUNTS.read_text(encoding="utf-8")) == runs.counts(done)
+    assert runs.SHEET.read_text(encoding="utf-8") == runs.sheet(runs.rows(done))
+
+
+def test_the_live_runs_asked_the_measured_question_and_released_nothing_without_a_usable_verdict():
+    """LIVE records of 17 December 2026, read offline: each route in «enforced» with real answers."""
+    chosen = sc.variant()
+    system = runs.jv.sha256(runs.jv.system_text(chosen.form))
+    schema = runs.jv.sha256(runs.jv.schema(chosen.form))
+    routes = {"claude": 0, "local": 0}
+    for run in runs.runs():
+        second, counted = run["second_check"], runs.counted(run)
+        assert (second["mode"], second["variant"]) == ("enforced", chosen.name)
+        assert (second["system_sha256"], second["schema_sha256"]) == (system, schema)
+        assert counted["released on the judges' word without «belegt» and valid quotes"] == 0
+        assert counted["shown, but withheld in the record"] == 0
+        routes[run["route"]] += sum(s["state"] == "answered" for s in second["statements"])
+    assert routes == {"claude": 23, "local": 11}

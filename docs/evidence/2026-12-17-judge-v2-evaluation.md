@@ -25,6 +25,12 @@ reproduces the measured decisions ([technical acceptance](#technical-acceptance)
 - **As built, on top of today's gate, more «belegt» is missing than the rule reads:** on S3 today's gate already withholds 5 of the 27
   on the Claude route, with V1b it is 6. The rule reads the variant's own decision (2 of 27), as the plan fixed it.
 
+The two other results, under their own headings:
+
+- **Technical acceptance:** the product reproduces all 666 measured decisions of V1b (REPLAY), withholds on every error tried (MOCK), and in
+  eight runs (LIVE) asked the second judge 34 times on both routes without a failed call.
+- **Product decision:** «enforced» on both routes, on the local route as Erhan's decision under scientific uncertainty.
+
 ## What was judged
 
 | Set | Rows | belegt | teilweise | unbelegt | Put to a variant |
@@ -613,9 +619,51 @@ passage, a quote that stands only in the passage's header, and a quote from a pa
 withholds the statement with its cause; in «shadow» the response stays that of «baseline». An unknown mode is refused before any model
 call, and a field for it in a request changes nothing.
 
-### LIVE
+### LIVE: eight runs in «enforced»
 
-Not run yet.
+Eight runs through the product API on 17 December 2026, 03:49 to 03:55 CET, on commit `f432fb8`, each route in its committed mode
+«enforced» (nothing set): the three fresh questions Erhan confirmed, and 4700.00 as a control that is not fresh. Six were asked in the
+console, the two with two positions were sent to the API directly.
+
+| Route | Question | Generated | Released by the code | Released after both checks | Withheld before the second check | Withheld by the second check | Asked / without a verdict | Second check, seconds of the run | Second check, USD |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude | 1474.10 | 7 | 0 | 3 | 4 (today's judges disagree) | 0 | 3 / 0 | 10.1 of 41.6 | 0.1129 |
+| Claude | 1727.10 and 1749.00 | 9 | 2 | 7 | 0 | 0 | 7 / 0 | 14.0 of 46.7 | 0.2785 |
+| Claude | 6500.50 | 4 | 1 | 2 | 1 (today's judges disagree) | 0 | 2 / 0 | 17.8 of 34.0 | 0.0860 |
+| Claude | 4700.00 (control) | 12 | 1 | 10 | 0 | 1 (only partly supported) | 11 / 0 | 18.4 of 58.8 | 0.4673 |
+| Local | 1474.10 | 3 | 0 | 0 | 2 (today's judges disagree), 1 (unsupported for a judge of today) | 0 | 0 / 0 | 0.0 of 46.6 | 0.0000 |
+| Local | 1727.10 and 1749.00 | 5 | 2 | 3 | 0 | 0 | 3 / 0 | 13.3 of 61.2 | 0.1227 |
+| Local | 6500.50 | 4 | 0 | 1 | 2 (today's judges disagree) | 1 (only partly supported) | 2 / 0 | 10.6 of 44.4 | 0.0615 |
+| Local | 4700.00 (control) | 7 | 1 | 6 | 0 | 0 | 6 / 0 | 9.7 of 40.0 | 0.1737 |
+
+- **The path works on both routes.** 23 questions on the Claude route and 11 on the local route were real calls; all 34 answers fitted
+  the schema, their quotes were compared with the cited passages, and the decision took effect. No call failed or was repeated.
+- **The mode is visible:** on each route one statement today's gate would have shown is withheld with its reason,
+  [Claude, 4700.00](2026-12-17-judge-v2-evaluation/console/live-claude-second-check-4700.png) and
+  [local, 6500.50](2026-12-17-judge-v2-evaluation/console/live-local-second-check-6500-50.png). Both pictures are LIVE.
+- **0 statements of the judges' path were released without «belegt» and valid quotes**, recomputed from the run records
+  ([counts](2026-12-17-judge-v2-evaluation/live/counts.json)).
+- **The local run on 1474.10 shows nothing:** today's gate withheld all three statements, so the second judge was not asked.
+- **It costs time and money.** On the Claude route 10 to 18 s and USD 0.09 to 0.47 per answer, in every run more than the answering model
+  itself; on the local route, where it was asked, 10 to 13 s and USD 0.06 to 0.17.
+- **The control run shows again a relation of the kind of [#200](https://github.com/erhanuenlue/tarifhub/issues/200)** (the FAMH and the
+  members of the round table, statement 2 in the picture), released by both checks.
+
+Three sets of the six fresh runs, kept apart:
+
+| Route | Generated | Released by today's gate | Judged by V1b | Of them released |
+| --- | --- | --- | --- | --- |
+| Claude | 20 | 15 (3 by the code) | 12 | 12 |
+| Local | 12 | 7 (2 by the code) | 5 | 4 |
+
+**Nobody has judged these statements yet.** Whether a released one is true is not known. They stand on a
+[blind sheet](2026-12-17-judge-v2-evaluation/live/blind-sheet.md) with 30 rows (32 statements, two of them word for word on both
+routes), released or not, without any verdict; the decisions stand in a
+[key of its own](2026-12-17-judge-v2-evaluation/live/blind-sheet-key.json), which also says whether today's gate had released the
+statement and whether V1b was asked. A clean live sample proves no future error absent.
+
+The [run records](2026-12-17-judge-v2-evaluation/live/runs.json) keep the answers' wording, every verdict and the reasons of V1b, without
+the passages' texts. Cost of the eight runs: OpenAI USD 1.70 (1.30 for the second check, 0.40 for today's judges), Anthropic USD 0.40.
 
 ## Product decision
 
@@ -658,6 +706,8 @@ The three modes: «baseline» (today's gate alone), «shadow» (the second judge
 - **How the answer is generated was not varied.** Evidence-first generation with atomic claims is a separate experiment with four arms
   (current or evidence-first, each with V0 and with V0 and V1b), not part of this ticket
   ([#201](https://github.com/erhanuenlue/tarifhub/issues/201)).
+- **The fresh live statements are unjudged.** The second check reads whether the cited passages support a statement, not whether the
+  statement answers the question, and not what the answer leaves out.
 - **gemini-4-carbon was cut off at its output limit** on d057 (V2b) and d061 (V2a) of S1, once each. This stays open: neither variant can
   be chosen under the rules, so this ticket does not repair it.
 - **The raw logs of the first ticket repeat whole quoted texts.** Erhan's decision of 16 December: a documented limit.

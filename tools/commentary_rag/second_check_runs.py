@@ -63,7 +63,7 @@ def _without_passage_words(kept: Mapping) -> dict:
     answer = {k: v for k, v in kept["answer"].items() if k != "belege"}
     limits = [{k: v for k, v in e.items() if k != "zitat"} for e in answer["einschraenkungen"]]
     quotes = [
-        {k: v for k, v in q.items() if k != "quote"} | {"characters": len(q["quote"])}
+        {k: q[k] for k in ("id", "outcome", "form")} | {"characters": len(q["quote"])}
         for q in kept["quotes"]
     ]
     return {**kept, "answer": {**answer, "einschraenkungen": limits}, "quotes": quotes}
