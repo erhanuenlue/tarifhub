@@ -9,6 +9,7 @@ judges support everything, so nothing but the rule under test can withhold. No m
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -658,3 +659,17 @@ def test_precision_control_the_live_runs_of_204_on_the_claude_route_are_decided_
     was = [r["index"] for r in run["gate"]["statements"] if r["released"]]
 
     assert shown(de.replayed_live(run)) == was
+
+
+def test_the_live_runs_of_192_are_decided_again_as_they_ran():
+    """LIVE, 17 December 2026 at 37c7e36: on the local route the three statements of the incident came
+    again and went; on the Claude route the attribution withheld nothing."""
+    path = de.EVIDENCE / "2026-12-17-foreign-reason/live/runs.json"
+    runs = json.loads(path.read_text(encoding="utf-8"))["runs"]
+    for run in runs:
+        was = [r["index"] for r in run["gate"]["statements"] if r["released"] and r["where"] == "claims"]
+        assert shown(de.replayed_live(run)) == was, run["run_id"]
+    by_attribution = [
+        {r["index"]: r["cause"] for r in run["gate"]["statements"] if r.get("attribution")} for run in runs
+    ]
+    assert by_attribution == [{2: "foreign_reason", 3: "foreign_section", 4: "foreign_reason"}, {}]

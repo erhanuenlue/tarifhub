@@ -3,7 +3,10 @@
 **Outcome.** The release gate no longer shows a statement as the reason or explanation of a position whose section it does not come
 from. In the LIVE run `ca-20261217T180009Z-c7ebd8e6` (local route, question 4700.00) three statements were shown after the cut of
 4700.00 that the commentary gives, in section 2.5, as the reasons for the increase of 1368.00. Read back through today's gate they are
-withheld, each with a plain German reason; the same sentences stay shown where an answer attributes them to 1368.00.
+withheld, each with a plain German reason; the same sentences stay shown where an answer attributes them to 1368.00. LIVE after the
+change, the local model wrote them again and the gate withheld them; the Claude route showed its reason for 1368.00 right after the rise
+of 1368.00, where it belongs. Over the recorded runs and the earlier LIVE runs 43 statements lose their release (42 and 7
+occurrences) and none gains one; 24 of the 43 are conservative losses, listed below for Erhan.
 
 Labels on this page: **REPLAY** is a recorded answer read back through the gate offline, with the verdicts recorded when it ran; no
 model is called. **LIVE** is a paid run of this session. Erhan decided (option A) that attribution takes precedence over keeping a
@@ -227,11 +230,67 @@ The correction withholds 7 recorded statements more (the list above), no LIVE st
 «several candidates always withhold» was measured as well and not taken: it withholds 41 statements more, among them `7f5821b4` 5, a
 precision control of the ticket, where two positions the statement names itself are one subject explained together.
 
-Recheck of the correction: pending.
+**Recheck** of the correction only (`git diff 0a1de4a 37c7e36 -- tools/commentary_rag/attribution.py`, same model, effort and sandbox,
+in a clean clone of `37c7e36`): the three examples are decided as asked. One P2 remains, **open for Erhan**: the precedence before
+«begründet» reads from the start of the part, not of the clause. In «Während die Vergütung für das Neugeborenen-Screening steigt,
+begründet das EDI die Kürzung der Auftragstaxe damit, dass die Neugeborenen noch keine Krankenversicherung haben.» it takes 1368.00
+from the fronted clause, and the explanation citing 2.5 is shown in an answer on 4700.00 (reproduced through the whole gate on this
+constructed sentence; before the correction it was withheld). No recorded statement has this form. By the review rules there is no
+further round.
 
 ## LIVE
 
-Pending.
+Two runs through the console of a native installation of this session, on 17 December 2026 at revision `37c7e36`, after the review and
+its recheck. Fresh database files, an own run, ledger and cache folder per attempt; the Anthropic key went only to the API process of the
+Claude route. Each route ran at its first attempt: two of the four attempts allowed.
+
+| | Local, 4700.00 | Claude, 4700.00 |
+| --- | --- | --- |
+| Run | `ca-20261217T224538Z-b9ad2258` | `ca-20261217T225156Z-5575d4ba` |
+| Answering model | qwen3:4b-instruct-2507-q4_K_M | claude-opus-5-5 |
+| Versions | `answer-gate/5`, `brief-confirmation/4`, `number-guard/5` | the same |
+| Source check, rule strict: calls to luna, astra | 4, 1 | 13, 1 |
+| Second check V1b, enforced: asked, withheld | 6, 0 | 10, 0 |
+| Statements generated | 7 | 13 |
+| released by the code | 1 | 1 |
+| released by the judges and the second check | 6 | 10 |
+| withheld by the attribution | 3 (statements 2, 3, 4) | 0 |
+| withheld by the judges | 0 | 2 (they disagree) |
+| shown | 4 | 11 |
+| Seconds | 44.9 | 54.9 |
+| Generation, USD | 0 (local) | 0.1377 (Anthropic) |
+| Source check, USD (OpenAI) | 0.0329 | 0.0808 |
+| Second check, USD (OpenAI) | 0.1778 | 0.3874 |
+| Sum, USD | 0.2107 | 0.6059 |
+
+Calculated cost: Anthropic USD 0.1377, OpenAI USD 0.6789, together USD 0.8166 of the safeguard of USD 100. The generation agrees with
+each run's ledger; the two checks stand in the run record. In both runs every check ran and none failed, the console test passed, and
+the shown texts, marks and reasons are those of the record. Both records read back through the gate decide as they ran
+(`test_the_live_runs_of_192_are_decided_again_as_they_ran`).
+
+**Local route: the target exercised LIVE.** The local model wrote the three statements of the incident again, in the same place, after
+the entry into force. The judges and the second check released all three; the attribution withheld them: «Die Begründung dafür ist, ...»
+(`p6/s2.5/5`) and «Das Argument der Zentralisierung ...» (`p7/s2.5/1`) as `foreign_reason`, «Als einziger Anbieter ...» (`p7/s2.5/1`) as
+`foreign_section`, each with its plain reason. The reader sees the official line, the entry into force (2.4) and two statements that name
+1368.00 themselves: that its tariff stays in evaluation until 2028, and that it rises because the Auftragstaxe falls (2.5). The reasons
+for the cut itself are missing from this answer, because its start set lacks them (#208).
+
+**Claude route: nothing withheld that stands where it belongs.** The reader sees the official line, the entry into force, the background
+and the recommendation of the Runder Tisch, the EDI's decision, «Begründung für die Kürzung der Auftragstaxe: ...» citing the cut's own
+reasons (`p5/s2.4/2`), the surcharges 4707.10 and 4707.20, then the rise of 1368.00 (2.5) and right after it «Begründet wird dies damit,
+dass die Argumente für die Reduktion der Auftragstaxe im spezifischen Fall des Neugeborenen-Screenings nicht zutreffen: ...» (2.5), the
+reason the commentary gives for that rise, followed by the evaluation of 1368.00 and the monitoring.
+
+Every shown explanation was read against its passages: each stands beside the position its section explains. No misattributed
+explanation was shown.
+
+![LIVE, local route, 4700.00](2026-12-17-foreign-reason/live/1-local-4700/live-local-4700-1.png)
+
+![LIVE, Claude route, 4700.00](2026-12-17-foreign-reason/live/2-claude-4700/live-claude-4700-1.png)
+
+The tool panels: [local](2026-12-17-foreign-reason/live/1-local-4700/live-local-4700-1-tools.png),
+[Claude](2026-12-17-foreign-reason/live/2-claude-4700/live-claude-4700-1-tools.png). The records without the passages' words:
+[runs.json](2026-12-17-foreign-reason/live/runs.json).
 
 ## Limits
 
@@ -245,6 +304,10 @@ Pending.
   (the calibration rows); an explanation on a position treated only in another position's section goes (`51512cc9` 0).
 - **Replays of the enforced mode** withhold a statement whose predecessor has no recorded verdict of the second check; an explanation
   after it then reads the positions asked about.
+- **Several positions as a lent subject.** An explanation whose subject comes from the statement before, or from the question, and holds
+  several positions goes as unclear even where its passages fit every one of them (4 recorded statements, and 3 on new questions).
+- **A fronted clause before «begründet»** (the recheck's open P2): a position named in a clause before the one with the verb is read as
+  the thing explained. No recorded statement has this form.
 - **Open:** the start set (#208) and Observation 1 of confirm-strict (#209).
 
 ## Rerun
@@ -285,3 +348,13 @@ git worktree remove "$OLD/base"
 ```
 
 `$RUN -m pytest tools/commentary_rag -q` runs every test above, the pins included.
+
+**LIVE**, paid, against a native start ([commands](../agents/change-analyst.md)) with fresh database files; `ANALYST_E2E_ROUTE` is the
+route the API runs:
+
+```bash
+(cd apps/tarifguard && ANALYST_E2E_ROUTE=local ANALYST_E2E_RUNS=1 ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/4700 \
+  npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts)
+(cd apps/tarifguard && ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS=1 ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/4700 \
+  npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts)
+```
