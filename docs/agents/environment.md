@@ -54,8 +54,12 @@ are in `change-analyst.md`.
   `OPENAI_API_KEY`, `GEMINI_API_KEY` and `TYPESAFE_API_KEY` (the judges, named per judge in
   `tools/commentary_rag/z4/judges.json`), optional `ANTHROPIC_WORKSPACE_ID`, and `OTEL_EXPORTER_OTLP_ENDPOINT` for
   traces. A missing key is named and nothing is sent.
-- Second judge, measurement only (`tools/commentary_rag/judge_runs.py`, `judge_v0.py`, added 2026-12-16): `OPENAI_API_KEY` and
-  `GEMINI_API_KEY`, named in `tools/commentary_rag/judge_v2.json`. The product reads neither for it.
+- The second check of the agent's answer (`tools/commentary_rag/second_check.py`, added 2026-12-17, #184):
+  `TARIFHUB_ANALYST_SECOND_CHECK` (`enforced`, `shadow` or `baseline`; unset, the route's mode in `second_check.json`, which is
+  `enforced` for both routes; any other value refuses the run), and the key `OPENAI_API_KEY`. Without the key the check stays in
+  force and only code-confirmed facts are shown. The commentary test suite deletes the variable too.
+- Second judge, the measurement (`tools/commentary_rag/judge_runs.py`, `judge_v0.py`, added 2026-12-16): `OPENAI_API_KEY` and
+  `GEMINI_API_KEY`, named in `tools/commentary_rag/judge_v2.json`. The product never calls the Google variants.
 - Tests only: `PLAYWRIGHT_MOCK_ANALYST_PORT` (`apps/tarifguard/playwright.config.ts`), the `ANALYST_E2E_*` names
   (`apps/tarifguard/playwright.analyst.config.ts` and `apps/tarifguard/e2e-live/`) and the `HOLDOUT_TEST_*` names
   (`tools/commentary_rag/conftest.py`).

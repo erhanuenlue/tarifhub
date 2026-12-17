@@ -559,8 +559,63 @@ No more false releases in place than on top, in every set, route, group and pass
 
 ## Technical acceptance
 
-Not run yet. It asks whether the product reproduces the measured decisions and fails closed, and does not depend on whether a variant
-met a rule.
+It asks whether the product decides what was measured and fails closed. It does not depend on whether a variant met a rule, and it
+says nothing about whether a released statement is true.
+
+### What was built
+
+`second_check.py` stands behind today's whole release gate and can only withhold. It asks V1b about every statement the gate would show
+on the judges' word. Never asked are a statement the code confirmed, one already withheld, one without a citation and the entries on
+missing evidence; the run record keeps «not asked» apart from «asked and failed». A statement stays released only with the overall
+verdict «belegt», at least one quote, every quote found in the cited passage it names, and no technical error. The mode is set on the
+server per route ([commands](../agents/change-analyst.md)); no request can set it.
+
+The product asks the measured question: the same model, effort, system text and schema, pinned by the same hashes
+([freeze.json](2026-12-16-judge-v2/freeze.json)). Three settings differ from the measurement:
+
+| Setting | Measured | Product | Why |
+| --- | --- | --- | --- |
+| Timeout per call | 600 s | 77 s | A person waits. Three times the slowest of V1b's 624 final calls (25.7 s, d080 of S1, pass 2). |
+| Calls side by side | 8 | up to 16 | All statements of one answer are asked at once. |
+| When it is asked | about every cited statement | only about those today's gate would show | It can only withhold. |
+
+In «shadow» the response waits for the second judge like in «enforced», because the run record is written before the response is sent: on
+the measured answers 16.6 s on average on the Claude route and 9.5 s on the local route on S2, 13.7 s and 12.2 s on S3.
+
+### REPLAY: the recorded verdicts through the product
+
+`second_check_replay.py` hands the product the recorded answers and the recorded verdicts of V1b; no model is called
+([report](2026-12-17-judge-v2-evaluation/second-check-replay.json)). A verdict is used only where statement and passages are those of the
+log, compared by SHA-256.
+
+| Set | Answers | Passes | Decisions | Differences from the measured decision | Committed tables reproduced |
+| --- | --- | --- | --- | --- | --- |
+| S1 | 75 | 3 | 321 | 0 | yes |
+| S2 | 5 | 3 | 156 | 0 | yes |
+| S3 | 10 | 3 | 189 | 0 | yes |
+
+Over all 97 recorded answers with their 854 statements, three passes for the two modes that ask:
+
+| Mode | Released | Newly released | Released on the judges' word without «belegt» and valid quotes | Responses that differ from «baseline» |
+| --- | --- | --- | --- | --- |
+| baseline | 644 of 854 | 0 | (not asked) | 0 |
+| shadow | 1932 of 2562 (3 × 644) | 0 | (released as in baseline) | 0, apart from the mode's name |
+| enforced | 530 of 2562, 246 of them confirmed by the code | 0 | 0 | 228 of 291 |
+
+The figure for «enforced» is no forecast: 1305 of its 1686 questions concern statements V1b was never measured on. They have no recorded
+verdict and are therefore withheld, which is what fail closed means.
+
+### Fail closed
+
+Table-driven tests (MOCK, no network) put each of these to the gate in «enforced» and in «shadow»: no key, HTTP 500, HTTP 429, no
+connection, a timeout, an answer cut off, an answer outside the schema, an answer of another model, no quote, a quote that is not in the
+passage, a quote that stands only in the passage's header, and a quote from a passage the statement does not cite. In «enforced» each
+withholds the statement with its cause; in «shadow» the response stays that of «baseline». An unknown mode is refused before any model
+call, and a field for it in a request changes nothing.
+
+### LIVE
+
+Not run yet.
 
 ## Product decision
 
@@ -622,6 +677,9 @@ $RUN tools/commentary_rag/judge_eval.py tables s2
 $RUN tools/commentary_rag/judge_eval.py tables s3
 $RUN tools/commentary_rag/judge_effort.py
 $RUN tools/commentary_rag/judge_decision.py
+$RUN tools/commentary_rag/second_check_replay.py
+$RUN tools/commentary_rag/second_check_runs.py counts
+$RUN tools/commentary_rag/second_check_runs.py sheet
 $RUN -m pytest tools/commentary_rag -q
 ```
 
