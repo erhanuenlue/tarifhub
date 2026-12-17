@@ -342,6 +342,28 @@ test("6107.35: no wording of a statement that was not taken over is anywhere on 
   }
 });
 
+test("6107.35: the official line of a text change shows the edition's date and asks for its amendment page", async ({ page }) => {
+  // Issue #199, MOCK API: the mock answers "found" for every page it does not know, so this proves
+  // which document and page the button asks for, not that the position stands there (e2e-live/ does).
+  const comparison = await openComparison(page);
+  await comparison.getByTestId("example-6107.35").click();
+  await page.getByTestId("agent-start").click();
+  const run = page.getByTestId("agent-run");
+  await expect(run.getByTestId("agent-claim")).toHaveCount(0); // the run releases no statement
+  await expect(run.locator(":scope > *").first()).toHaveAttribute("data-testid", "agent-official");
+  const line = run.getByTestId("official-line-6107.35");
+  await expect(line).toHaveText(
+    "Position 6107.35:Taxpunkte unverändert; veröffentlichter Text geändert (Limitationen), Wortlaut vorher und nachher im Brief oben; gültig ab 1. Juli 2026 (Stichtag der Fassung)Änderungsdokument S. 28 öffnen",
+  );
+  await expect(line).not.toContainText("in Kraft");
+  await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-official-date-6107.35.png") });
+
+  const asked = page.waitForRequest((r) => /\/api\/analyst\/sources\/[0-9a-f]{64}\/pages\/\d+(\?|$)/.test(r.url()));
+  await line.getByRole("button", { name: "Änderungsdokument S. 28 öffnen" }).click();
+  expect(new URL((await asked).url()).pathname).toMatch(/\/sources\/ea19b151[0-9a-f]{56}\/pages\/28$/);
+  await expect(page.getByTestId("viewer").getByTestId("viewer-page")).toHaveText(/^Seite 28 von \d+$/);
+});
+
 test("the ad-hoc brief's answer without a source check: the official lines of its positions, no statement of the model", async ({ page }) => {
   // The answer recorded for the ad-hoc brief (analyst-brief.json, 2 December 2026) had no source
   // check, and the code confirms none of its three long statements: none is shown (#182).

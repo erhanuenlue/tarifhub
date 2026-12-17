@@ -330,7 +330,11 @@ function OfficialLines({ items, anchors, onOpen }: { items: PositionBrief[]; anc
                 {line.validFrom ? `, gültig ab ${longDate(line.validFrom)}` : ""}
               </span>
             ) : (
-              <span>{line.state}</span>
+              <span>
+                {line.state}
+                {line.validFrom ? `; gültig ab ${longDate(line.validFrom)} (Stichtag der Fassung)` : ""}
+                {line.noDate ? `; ${line.noDate}` : ""}
+              </span>
             )}
             {line.anchor ? <OpenButton anchor={line.anchor} onOpen={onOpen} label={amendmentPages([line.anchor]) + " öffnen"} /> : null}
           </p>

@@ -948,29 +948,41 @@ export interface OfficialLine {
   position: string;
   /** The tax-point step, only where the amendment states it and no official source disagrees. */
   step: Change | null;
-  /** The date the change applies from, only where the brief verified it. */
+  /** The date of the later edition, the one that carries the step or the changed text, only where
+   * the brief supports it. Never a statement on when one position's change enters into force. */
   validFrom: string | null;
+  /** Why a line that shows a text change has no date, one of NO_DATE. */
+  noDate: string | null;
   /** What the brief says instead, in plain words, for a position without a confirmed step. */
   state: string | null;
   /** The position's place in the amendment, where the amendment confirms the brief. */
   anchor: Anchor | null;
 }
 
+/** The reasons a text change is shown without a date. */
+const NO_DATE = {
+  contradicted: "kein Datum, weil der Kommentar ein anderes Datum nennt als die Fassung (siehe «Abdeckung»)",
+  edition: "kein Datum, weil der Brief kein Datum der Fassung belegt",
+  notListed: "kein Datum, weil das Änderungsdokument die Position nicht aufführt",
+  noPlace: "kein Datum, weil der Brief keine bestätigte Stelle im Änderungsdokument hat",
+};
+
 /** The official line of a position: no model, and no value but the brief's own. */
 export function officialLine(item: PositionBrief, anchors: Anchor[]): OfficialLine {
   const part = (name: string) => item.coverage.find((c) => c.part === name);
   const parts = ["values", "official_amendment", "list_pdf"].map(part);
-  const supported = parts.every((c) => c?.status === "supported");
   const step = item.changes.find((c) => c.field === "tax_points") ?? null;
-  const anchor = supported
+  // a position whose value stays may be absent from the amendment (not_applicable): no doubt then
+  const clear = (c?: Coverage) => c?.status === "supported" || (!step && c?.status === "not_applicable");
+  const doubt = parts.find((c) => !clear(c));
+  const anchor = parts.every(clear)
     ? (anchors.find((a) => a.position === item.bag_code && a.claim === "official_amendment" && a.status === "confirmed") ?? null)
     : null;
+  const contradicted = part("in_force")?.status === "conflict";
+  const edition = part("effective_date")?.status === "supported" ? item.valid_from : null;
   if (step && anchor) {
-    const validFrom = part("effective_date")?.status === "supported" ? item.valid_from : null;
-    return { position: item.bag_code, step, validFrom, state: null, anchor };
+    return { position: item.bag_code, step, validFrom: contradicted ? null : edition, noDate: null, state: null, anchor };
   }
-  // a position whose value stays may be absent from the amendment (not_applicable): no doubt then
-  const doubt = parts.find((c) => c?.status !== "supported" && (step || c?.status !== "not_applicable"));
   const columns = item.text_changes.map((t) => t.column).join(", ");
   const state =
     step || doubt
@@ -981,7 +993,15 @@ export function officialLine(item: PositionBrief, anchors: Anchor[]): OfficialLi
         ]
           .filter(Boolean)
           .join("; ");
-  return { position: item.bag_code, step: null, validFrom: null, state, anchor };
+  const line = { position: item.bag_code, step: null, validFrom: null, noDate: null, state, anchor };
+  // only a line that shows a text change of a position still listed has a date, or a reason for none
+  if (step || doubt || !columns || item.status === "removed") return line;
+  if (contradicted) return { ...line, noDate: NO_DATE.contradicted };
+  if (!edition) return { ...line, noDate: NO_DATE.edition };
+  if (anchor) return { ...line, validFrom: edition };
+  // the brief's own words where it read the amendment and the position is not in it (change_brief.py)
+  const notListed = part("official_amendment")?.detail.startsWith("nennt die Position nicht");
+  return { ...line, noDate: notListed ? NO_DATE.notListed : NO_DATE.noPlace };
 }
 
 /** An RFC 7807 problem as the API and the BFF return it. */
