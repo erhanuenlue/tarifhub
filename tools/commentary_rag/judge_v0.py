@@ -44,6 +44,7 @@ import generation
 import judge_runs as jr
 import judge_v2 as jv
 import passage_replay
+import second_check
 
 PLACES = jr.EVIDENCE / "s1-places.json"  # where each statement of S1 stands, without its label
 PAIRS = {  # each corrected statement and the original whose place it takes
@@ -73,7 +74,7 @@ class Answer:
     judged: Mapping[str, int]  # statement ID -> index of the claim
     supplied: Sequence[str]
     records: Mapping[str, Mapping]
-    gate: Callable[[Sequence[cv.Judge]], answer_gate.Gated]
+    gate: Callable[..., answer_gate.Gated]  # under judges; V0 is today's gate, no second check
     verdicts: Mapping | None = None  # the live run's own, where it was judged live
 
     def held(self) -> set[tuple[str, int]]:
@@ -85,8 +86,8 @@ class Answer:
 def _old(run_id: str, answer: dict, codes, supplied, records, **more) -> Answer:
     """An answer about the positions ``gate_replay`` holds the briefs of."""
 
-    def gate(judges):
-        return gate_replay.replay(answer, codes, supplied, judges, records=records)
+    def gate(judges, second=second_check.BASELINE):
+        return gate_replay.replay(answer, codes, supplied, judges, records=records, second=second)
 
     return Answer(
         more.pop("id", run_id), run_id, answer, more.pop("judged"), supplied, records, gate, **more
@@ -205,7 +206,13 @@ def new_questions() -> list[Answer]:
         answer, supplied = run["answer"], _given(run)
         chosen = {code: briefs[code] for code in run["positions"]}
 
-        def gate(judges, answer=answer, supplied=supplied, chosen=chosen):
+        def gate(
+            judges,
+            second=second_check.BASELINE,
+            answer=answer,
+            supplied=supplied,
+            chosen=chosen,
+        ):
             return answer_gate.gate(
                 answer,
                 positions=[b["item"] for b in chosen.values()],
@@ -216,6 +223,7 @@ def new_questions() -> list[Answer]:
                 editions=gate_replay.inputs()["editions"],
                 earlier=gate_replay.inputs()["earlier"],
                 judges=judges,
+                second=second,
             )
 
         run_id, own = run["run_id"], judged.get(run["run_id"], {})

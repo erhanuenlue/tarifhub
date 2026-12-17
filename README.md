@@ -168,9 +168,10 @@ Configuration comes from environment variables only: `cp .env.example .env` and 
 | `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD` | switch the console's agent from the local model to Claude, with a spending limit above 0 |
 | `OPENAI_API_KEY`, `TYPESAFE_API_KEY` | the source check of the agent's answer (on when a key is set; without `OPENAI_API_KEY` only code-confirmed facts are shown), and judges of the evaluation |
 | `TARIFHUB_ANALYST_VERIFIER` | the source check: unset or `auto` (default judges with a key), `off`, or a list such as `luna,jev,astra` |
+| `TARIFHUB_ANALYST_SECOND_CHECK` | the second check of the agent's answer, which needs `OPENAI_API_KEY`: unset is `enforced` on both routes; `shadow` only records it, `baseline` switches it off |
 | `GEMINI_API_KEY` | a judge of the evaluation only |
 
-With a judge key the statements of an agent answer and the text of their passages (public BAG commentary) go to OpenAI or TypeSafe; with the local model and no judge key nothing leaves the machine. Details in [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "The source check".
+With a judge key the statements of an agent answer and the text of their passages (public BAG commentary) go to OpenAI or TypeSafe; with the local model and no judge key nothing leaves the machine. Details in [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), sections "The source check" and "The second check".
 
 Paid runs are guarded: each component books its cost in its own ledger with a limit and refuses a run that would exceed it. `prepare` is offline, only `run` calls a model. One cited answer:
 

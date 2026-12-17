@@ -139,10 +139,18 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/3",
+     "gate": "answer-gate/4",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
+   },
+   "second_check": {
+    "mode": "baseline",
+    "status": null,
+    "asked": null,
+    "withheld": null,
+    "latency_s": null,
+    "cost_usd": null
    },
    "checks": [
     {
@@ -252,10 +260,18 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/3",
+     "gate": "answer-gate/4",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
+   },
+   "second_check": {
+    "mode": "baseline",
+    "status": null,
+    "asked": null,
+    "withheld": null,
+    "latency_s": null,
+    "cost_usd": null
    },
    "checks": [
     {

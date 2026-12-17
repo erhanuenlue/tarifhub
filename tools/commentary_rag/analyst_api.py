@@ -94,6 +94,7 @@ import product_evidence
 import product_index
 import retrieval
 import run_question
+import second_check
 import section_reader
 from tarifhub_ingest.adapters import bag_eal
 from tarifhub_ingest.config import get_settings
@@ -1374,7 +1375,8 @@ class AgentRunResponse(BaseModel):
     evidence: dict  # how the initial passages were chosen and the facts stated beside the question
     # released of statements, summary, notice (why only code-confirmed claims are shown),
     # not_released (where, index, name, mark, cause and reason: no wording), missing_evidence (a
-    # count), checks per position and source_check (without judge names and probabilities)
+    # count), checks per position, source_check (without judge names and probabilities) and
+    # second_check (its mode; when enforced also how many statements were asked and withheld)
     verification: dict
     cost_usd: float
     elapsed_ms: int
@@ -1449,6 +1451,22 @@ def answer_problems(outcome: str, responses: list, supplied: list) -> dict[str, 
     if isinstance(data, dict) and {"type", "properties"} <= set(data):
         kinds["schema_copied"] = 1
     return kinds or {"other": 1}
+
+
+def _configured() -> tuple[tuple, tuple, second_check.SecondCheck]:
+    """The provider, the source check's judges (#176) and the second check (#184) in the mode the
+    server sets for the provider's route; no request can set it. A wrong switch is refused here,
+    before any model call."""
+    provider = _provider()
+    try:
+        judges = claim_verifier.configured(os.environ)
+    except ValueError as exc:
+        raise _Refusal(503, "Quellenprüfung falsch eingestellt", str(exc)) from None
+    try:
+        second = second_check.configured(os.environ, provider[0]["route"])
+    except ValueError as exc:
+        raise _Refusal(503, "Zweite Prüfung falsch eingestellt", str(exc)) from None
+    return provider, judges, second
 
 
 def _provider() -> tuple[dict, object, generation.Config, evidence_agent.ProductBooks]:
@@ -1714,7 +1732,9 @@ def _agent_run(
         positions, excerpts, revision, quotes, places = _persisted(
             body.comparison, bags, body, approved
         )
+        configured = _configured()
     else:
+        configured = _configured()  # a fresh brief runs the e5 model: a wrong switch is refused first
         quotes = []
         try:
             with (
@@ -1742,12 +1762,7 @@ def _agent_run(
             ]
             for p in built.positions
         }
-    provider, client, config, books = _provider()
-    # the source check's judges (#176), chosen before any model call: a wrong switch costs nothing
-    try:
-        judges, unjudged = claim_verifier.configured(os.environ)
-    except ValueError as exc:
-        raise _Refusal(503, "Quellenprüfung falsch eingestellt", str(exc)) from None
+    (provider, client, config, books), (judges, unjudged), second = configured
     index = None
     with _AGENT_LOCK:
         with _E5_LOCK:
@@ -1929,8 +1944,9 @@ def _agent_run(
     }
     given = dict(initial)
     found = [p for p in result.record.get("supplied", []) if p not in given]
-    # the release gate: the code checks, the judges against the verbatim passages and the number
-    # guard; only what they confirm goes into the response, everything into the run record
+    # the release gate: the code checks, the judges against the verbatim passages, the number guard
+    # and the second check; only what they confirm goes into the response, everything into the run
+    # record
     with trace.span(
         "claim_verifier.check",
         "EVALUATOR",
@@ -1947,8 +1963,10 @@ def _agent_run(
             earlier=body.start.isoformat(),
             judges=judges,
             off_reason=unjudged,
+            second=second,
         )
         full = gated.protocol["verification"]
+        again = gated.protocol["second_check"]
         source = full["source_check"]
         trace.annotate(
             checked,
@@ -1957,6 +1975,11 @@ def _agent_run(
                 "tarifhub.withheld": len(full["withheld"]),
                 "tarifhub.unconfirmed": len(full["unconfirmed"]),
                 "tarifhub.released": gated.verification["released"],
+                "tarifhub.second_check": second.mode,
+                "tarifhub.second_check_asked": again.get("asked"),
+                "tarifhub.second_check_withheld": again.get("withheld"),
+                "tarifhub.second_check_latency_s": again.get("latency_s"),
+                "tarifhub.second_check_cost_usd": again.get("cost_usd"),
                 "tarifhub.latency_s": source.get("latency_s"),
                 "tarifhub.cost_usd": source.get("cost_usd"),
             },
@@ -2102,8 +2125,8 @@ def _agent_run(
                 "kind": "agent",
                 **response.model_dump(mode="json"),
                 # the protocol: the model's own status and raw answer, every verdict with its
-                # judge and probability, and the gate's decision per statement; ``shown`` is
-                # what the response carried in their place
+                # judge and probability, the gate's decision per statement and what the second
+                # judge said; ``shown`` is what the response carried in their place
                 "status": result.status,
                 "searches": searches,
                 **gated.protocol,

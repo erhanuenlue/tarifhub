@@ -27,6 +27,7 @@ import answer_gate
 import gate_replay
 import passage_replay
 import product_evidence
+import second_check
 
 EVIDENCE = gate_replay.EVIDENCE / "2026-12-16-facts-guard"
 RUNS = EVIDENCE / "live/runs.json"
@@ -89,15 +90,18 @@ def statements(run: Mapping) -> list[tuple[str, list[str], dict]]:
     return [(c["text"], c["citations"], rows[n]) for n, c in enumerate(claims)]
 
 
-def replayed(run: Mapping) -> answer_gate.Gated:
+def replayed(
+    run: Mapping, second: second_check.SecondCheck = second_check.BASELINE
+) -> answer_gate.Gated:
     """The run's recorded answer and verdicts through this checkout's gate (none for a run whose
-    answer was refused as invalid)."""
+    answer was refused as invalid). These runs had no second check."""
     return gate_replay.replay(
         run["answer"],
         run["positions"],
         [*(pid for pid, _ in run["start"]), *run["found"]],
         gate_replay.recorded(run["verdicts"]),
         records=passage_replay.inputs()["after"],
+        second=second,
     )
 
 

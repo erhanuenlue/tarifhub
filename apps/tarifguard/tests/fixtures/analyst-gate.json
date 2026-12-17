@@ -1,5 +1,5 @@
 {
- "_provenance": "Written by tools/commentary_rag/gate_replay.py fixture; test_gate_replay.py fails when it differs. run_2 and run_2_source_check_off: live run ca-20261214T232220Z-a8be2e43 (Claude route) read back through the release gate (answer_gate.gate), with its recorded verdicts and with no judge. nothing_released: hand-written claims and a hand-written date without a place in the same frame, both judges made to support the claims (no model call). passages: a live run of issue #189 over the product's own passages (passage_replay.console_run). amendment_only: one sentence on 1006.00 without a citation, as the model wrote it in live run ca-20261215T233231Z-f1a3372b, both judges made to find nothing (issue #194, no model call): its place is the amendment.",
+ "_provenance": "Written by tools/commentary_rag/gate_replay.py fixture; test_gate_replay.py fails when it differs. run_2 and run_2_source_check_off: live run ca-20261214T232220Z-a8be2e43 (Claude route) read back through the release gate (answer_gate.gate), with its recorded verdicts and with no judge. nothing_released: hand-written claims and a hand-written date without a place in the same frame, both judges made to support the claims (no model call). passages: a live run of issue #189 over the product's own passages (passage_replay.console_run). amendment_only: one sentence on 1006.00 without a citation, as the model wrote it in live run ca-20261215T233231Z-f1a3372b, both judges made to find nothing (issue #194, no model call): its place is the amendment. second_check: live run ca-20261215T233050Z-905ac164 (Claude route) with its recorded verdicts, read back in the mode «enforced» with the verdicts the second judge gave on these statements a day later in pass 1 of S2 (issue #184). Verdicts of the second judge: second_check recorded; every other run absent (mode «baseline», as they ran). None of these runs is a live run in the mode «enforced».",
  "run_2": {
   "run_id": "ca-20261214T232220Z-a8be2e43",
   "brief_run_id": null,
@@ -421,10 +421,18 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/3",
+     "gate": "answer-gate/4",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
+   },
+   "second_check": {
+    "mode": "baseline",
+    "status": null,
+    "asked": null,
+    "withheld": null,
+    "latency_s": null,
+    "cost_usd": null
    },
    "checks": [
     {
@@ -853,10 +861,18 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/3",
+     "gate": "answer-gate/4",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
+   },
+   "second_check": {
+    "mode": "baseline",
+    "status": null,
+    "asked": null,
+    "withheld": null,
+    "latency_s": null,
+    "cost_usd": null
    },
    "checks": [
     {
@@ -1229,10 +1245,18 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/3",
+     "gate": "answer-gate/4",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
+   },
+   "second_check": {
+    "mode": "baseline",
+    "status": null,
+    "asked": null,
+    "withheld": null,
+    "latency_s": null,
+    "cost_usd": null
    },
    "checks": [
     {
@@ -1751,10 +1775,18 @@
     "latency_s": 7.525,
     "cost_usd": 0.071896,
     "versions": {
-     "gate": "answer-gate/3",
+     "gate": "answer-gate/4",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
+   },
+   "second_check": {
+    "mode": "baseline",
+    "status": null,
+    "asked": null,
+    "withheld": null,
+    "latency_s": null,
+    "cost_usd": null
    },
    "checks": [
     {
@@ -1889,10 +1921,18 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/3",
+     "gate": "answer-gate/4",
      "brief_confirmation": "brief-confirmation/3",
      "number_guard": "number-guard/5"
     }
+   },
+   "second_check": {
+    "mode": "baseline",
+    "status": null,
+    "asked": null,
+    "withheld": null,
+    "latency_s": null,
+    "cost_usd": null
    },
    "checks": [
     {
@@ -1912,6 +1952,335 @@
   },
   "answer_problems": null,
   "attempts": [],
+  "notice": null
+ },
+ "second_check": {
+  "run_id": "ca-20261215T233050Z-905ac164",
+  "brief_run_id": null,
+  "created_at": "2026-12-15T23:30:50+00:00",
+  "provider": {
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "base": "https://api.anthropic.com"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "answer": {
+   "claims": [
+    {
+     "index": 0,
+     "name": "Aussage 1",
+     "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "brief",
+     "judged": true,
+     "anchors": [
+      {
+       "position": "1368.00",
+       "claim": "official_amendment",
+       "role": "official_amendment",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "kind": "amendment_pdf",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ],
+       "status": "confirmed",
+       "stated": "59.4 -> 64.4",
+       "text": null,
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11"
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "name": "Aussage 2",
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 4,
+     "name": "Aussage 5",
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen empfahl, die Auftragstaxe um CHF 10.- zu senken und so jährlich CHF 85 Millionen einzusparen. Daraufhin beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich, den Tarif der Position 1368.00 zu erhöhen. Als Grund nannte es: Werde die Auftragstaxe um 10 TP gesenkt, sei der Fehlbetrag nicht gedeckt, und man müsse das Neugeborenen-Screening für die Schweiz und Liechtenstein einstellen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 6,
+     "name": "Aussage 7",
+     "text": "Ein höherer Aufwand beim Neugeborenen-Screening im Zusammenhang mit der Auftragstaxe scheint laut Kommentar plausibel, lässt sich aber nicht beziffern. Neugeborene müssen für eine einmalige Analyse erfasst werden. Sie haben häufig noch keine Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 7,
+     "name": "Aussage 8",
+     "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 8,
+     "name": "Aussage 9",
+     "text": "Laut Bundesamt für Statistik gab es 2019 rund 86'000 und 2024 rund 78'000 Lebendgeburten. Wenn die Geburtenzahlen sinken, steigen für das Neugeborenen-Screening Labor die Kosten pro Analyse.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 9,
+     "name": "Aussage 10",
+     "text": "Nach Anhörung des Ausschusses Analysenliste der EAMGK (EAMGK-AL) entschied das EDI, die Auftragstaxe um 5 TP zu senken und die Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20% zu reduzieren.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 11,
+     "name": "Aussage 12",
+     "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 12,
+     "name": "Aussage 13",
+     "text": "Offener Prüfpunkt: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Grundlage des neuen Tarifmodells neu berechnet werden.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    }
+   ]
+  },
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p6/s2.5/3",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "brief",
+    "rank": 1
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/4",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "brief",
+    "rank": 2
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "brief",
+    "rank": 3
+   },
+   {
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "edition": "2026-07-01",
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "text": "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet. Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "validity",
+    "rank": 4
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/2",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+    "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei. Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt. Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren. Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "brief",
+    "rank": 5
+   }
+  ],
+  "searches": [],
+  "calls": [],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+   "facts": "Nicht aufgezeichnet.",
+   "seeded": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "follow_ups": [],
+   "agent_search_rounds": 2,
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 0,
+    "left": 2
+   },
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 1
+   },
+   "uncovered": []
+  },
+  "verification": {
+   "status": "contradicted",
+   "released": 9,
+   "statements": 13,
+   "summary": "9 von 13 Aussagen des Modells belegt und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 2,
+     "name": "Aussage 3",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "name": "Aussage 4",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "name": "Aussage 6",
+     "mark": "unconfirmed",
+     "cause": "judge_partly",
+     "reason": "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt"
+    },
+    {
+     "where": "claims",
+     "index": 10,
+     "name": "Aussage 11",
+     "mark": "withheld",
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    }
+   ],
+   "missing_evidence": {
+    "count": 2,
+    "note": "2 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 0.0,
+    "cost_usd": 0.0,
+    "versions": {
+     "gate": "answer-gate/4",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "second_check": {
+    "mode": "enforced",
+    "status": "ran",
+    "asked": 9,
+    "withheld": 1,
+    "latency_s": 0.0,
+    "cost_usd": 0.0
+   },
+   "checks": [
+    {
+     "position": "1368.00",
+     "official_change": "reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  },
+  "cost_usd": 0.080756,
+  "elapsed_ms": 30000,
+  "books": {
+   "ledger": "analyst-claude-ledger.jsonl",
+   "limit_usd": 25.0
+  },
+  "answer_problems": null,
+  "attempts": [
+   {
+    "effort": "high",
+    "case": "ca-20261215T233050Z-905ac164",
+    "outcome": "answer",
+    "detail": null,
+    "cost_usd": 0.080756
+   }
+  ],
   "notice": null
  }
 }

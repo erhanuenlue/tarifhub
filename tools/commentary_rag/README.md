@@ -706,7 +706,9 @@ through `answer_gate.py`: confirmed by every judge of the source check or by the
 brief (`brief_confirmation.py`), and with every number accounted for (`number_guard.py`: in the text of a passage it cites,
 never in the passage's header, or in the official line the code confirmed it by), and since #194 with a checked place:
 supplied passages, or the amendment's row for a statement the code confirmed, beside which a passage is shown only when it
-prints every number itself; any other is a name, a mark and a reason, its wording only in the run record. `gate_replay.py report` reads recorded runs and the calibration set back
+prints every number itself, and since #184 (2026-12-17) with a second, stronger judge's «belegt» for every statement the judges
+released (`second_check.py`, modes `enforced`, `shadow` and `baseline` per route, set on the server by
+`TARIFHUB_ANALYST_SECOND_CHECK`); any other is a name, a mark and a reason, its wording only in the run record. `gate_replay.py report` reads recorded runs and the calibration set back
 through the gate, offline. `"evidence": "search_only"` starts
 from the fresh ranking alone, with the follow-up search (the comparison of goal Z2). The provider is set on the server:
 `TARIFHUB_ANALYST_PROVIDER=local` (default; `local_provider.py` translates the agent's two Anthropic
@@ -731,10 +733,11 @@ listed there with the same documents, each supporting document listed there), ot
 is fetched, opened or imported; `--manifest-sha256` (with `--import-only`) refuses other manifest bytes than the caller
 approved before any document is read.
 
-## Second judge, measured only (#184)
+## Second judge, measured and in the product (#184)
 
 `judge_v2.py` asks one stronger model per statement whether the cited passages support it (two models, two question
-forms) and compares its quotes with the passages. It can only withhold, and no product code calls it. The measurement lives
+forms) and compares its quotes with the passages. It can only withhold. The product asks one of the four variants, V1b, on top of
+its release gate (`second_check.py`, settings in `second_check.json`); the others run in the measurement only. The measurement lives
 beside it, the plan and the evidence in `docs/evidence/2026-12-16-judge-v2/`:
 
 ```bash
@@ -745,6 +748,9 @@ python tools/commentary_rag/judge_v0.py run s1 --limit 180                      
 python tools/commentary_rag/judge_eval.py labels s2 --belegt 1 2 5-9 --teilweise 3 --unbelegt 4
 python tools/commentary_rag/judge_eval.py tables s1                              # every table, offline
 python tools/commentary_rag/judge_effort.py                                      # tokens, cut-off answers, runs side by side, offline
+python tools/commentary_rag/judge_decision.py                                    # the rules per variant and the decision input of the evaluation page, offline
+python tools/commentary_rag/second_check_replay.py                               # does the product decide what was measured; every mode over every recorded run, offline
+python tools/commentary_rag/second_check_runs.py export <runs folder> <run ID>   # the live runs of the acceptance; then `counts` and `sheet`
 ```
 
 While `.scratch/judge-v2/pause` exists, no new call starts and calls in flight are stored. With `--google-workers` a run
@@ -752,7 +758,8 @@ also stops at the first call lost to the line or the provider, and holds new cal
 `raw/runs.json` keeps the settings and the outcome of each such run.
 
 Raw answers are stored once in `raw/`; every table is computed from them. A measured run needs a committed tree and the
-committed freeze record. `s2` and `s3` are sealed: `tables` refuses them until `labels` has written Erhan's verdicts.
+committed freeze record. `tables` refuses a sheet without Erhan's verdicts; `labels` wrote those on `s2` and `s3` on
+17 December 2026, and what they say stands in `docs/evidence/2026-12-17-judge-v2-evaluation.md`.
 
 ## Edition import (ADR-035): one click from January to the whole July edition
 

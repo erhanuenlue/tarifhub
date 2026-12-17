@@ -1,6 +1,6 @@
 """The release gate through the real API (issue #182, acceptance check 10): no wording of a
 statement that was not released is in any response, whatever the model wrote, and the run record on
-disk keeps it.
+disk keeps it. The same holds for what the second check (#184) withholds and for its judge's words.
 
 Same in-process setup as test_analyst_api (fixture repository, scripted Ollama, no network). The
 answer is written here: one claim the code confirms, one every judge supports, one the code
@@ -21,11 +21,13 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyst_api
+import second_check
 from test_analyst_api import CitingOllama, _local
 from test_analyst_api import api  # noqa: F401 - the shared API fixture
 from test_answer_gate import Judge
 from test_change_brief import JAN, JUL, D1_QUESTION, recorded_run
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
+from test_second_check import SAID, Provider
 
 CONTRADICTED = "Wundersam klettert 4700.00 angeblich von 16.6 TP auf 21.6 TP empor."
 CORE = "Zum 1. Juli 2026 wird der Tarif der Position 4700.00 von 21.6 TP auf 16.6 TP reduziert."
@@ -67,13 +69,20 @@ class WordyOllama(CitingOllama):
         )
 
 
-def _ask(api, monkeypatch, judges) -> tuple[dict, str]:  # noqa: F811
+def _ask(api, monkeypatch, judges, second=None, body=BODY) -> tuple[dict, str]:  # noqa: F811
+    """One run; ``second`` is the provider behind the second check in its committed mode (None: the
+    server's environment turned it to «baseline»)."""
     _local(monkeypatch, WordyOllama())
+    if second is None:
+        monkeypatch.setenv(second_check.SWITCH, "baseline")
+    else:
+        monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-a-key")
+        monkeypatch.setattr(second_check.cv, "shared_client", lambda: second.client)
     if judges is not None:
         monkeypatch.setattr(
             analyst_api.claim_verifier, "configured", lambda environ: (judges, None)
         )
-    response = api.post("/api/v1/agent-runs", json=BODY)
+    response = api.post("/api/v1/agent-runs", json=body)
     assert response.status_code == 200, response.text
     run = response.json()
     assert run["outcome"] == "answer", run["detail"]
@@ -136,6 +145,110 @@ def test_without_the_source_check_only_the_code_confirmed_claim_is_released(
     assert "4 von 5 Aussagen sind nicht übernommen" in run["verification"]["notice"]
     for refused in [*REFUSED, SUPPORTED]:
         assert [w for w in _windows(refused) if w in text] == []
+
+
+def _record(tmp_path, run: dict) -> dict:
+    return json.loads((tmp_path / "runs" / f"{run['run_id']}.json").read_text("utf-8"))
+
+
+def both() -> list[Judge]:
+    """Today's two judges, supporting every statement."""
+    return [Judge("luna"), Judge("astra")]
+
+
+def test_what_the_second_check_withholds_has_no_wording_in_the_response(
+    api, monkeypatch, tmp_path  # noqa: F811
+):
+    second = Provider({SUPPORTED: {**SAID, "urteil": "teilweise"}, OPEN: SAID})
+
+    run, text = _ask(api, monkeypatch, both(), second)
+
+    assert [(c["name"], c["confirmed_by"]) for c in run["answer"]["claims"]] == [
+        ("Aussage 2", "brief"),
+        ("Aussage 3", "judges"),
+    ]
+    refused = {n["name"]: n["cause"] for n in run["verification"]["not_released"]}
+    assert refused["Aussage 5"] == "judge_partly"
+    for withheld in (SUPPORTED, CONTRADICTED, MISCOUNTED, *GAPS):
+        assert [w for w in _windows(withheld) if w in text] == []
+    for word in ("WORTLAUT", "ZITAT-DES", "V1b", "gpt-6.3"):
+        assert word not in text
+    assert run["verification"]["second_check"]["mode"] == "enforced"
+    assert run["verification"]["second_check"]["asked"] == 2
+
+    record = _record(tmp_path, run)
+    assert record["second_check"]["mode"] == "enforced"
+    kept = {s["index"]: s for s in record["second_check"]["statements"] if s["where"] == "claims"}
+    assert kept[4]["answer"]["begruendung"] == SAID["begruendung"]
+    assert [c["text"] for c in record["answer"]["claims"]] == CLAIMS
+    told = {c["told"]["aussage"]: c["told"]["passagen"] for c in second.sent}
+    assert set(told) == {OPEN, SUPPORTED}
+
+
+def test_without_a_key_for_the_second_judge_the_judges_path_shows_nothing(
+    api, monkeypatch  # noqa: F811
+):
+    _local(monkeypatch, WordyOllama())
+    monkeypatch.setattr(
+        analyst_api.claim_verifier, "configured", lambda environ: (both(), None)
+    )
+
+    run = api.post("/api/v1/agent-runs", json=BODY).json()
+
+    assert [c["confirmed_by"] for c in run["answer"]["claims"]] == ["brief"]
+    assert run["verification"]["notice"].startswith(
+        "Die zweite Prüfung lief nicht (kein Schlüssel für das Prüfmodell)."
+    )
+    assert run["verification"]["second_check"]["mode"] == "enforced"
+
+
+@pytest.mark.parametrize("route", ["second_check", "mode", "verifier", second_check.SWITCH])
+def test_a_request_cannot_set_the_mode(api, monkeypatch, route):  # noqa: F811
+    """A field the API does not know is ignored, as before; the server's mode stays in force."""
+    second = Provider({SUPPORTED: {"urteil": "unbelegt"}})
+
+    run, _ = _ask(api, monkeypatch, both(), second, {**BODY, route: "baseline"})
+
+    assert run["verification"]["second_check"]["mode"] == "enforced"
+    assert "Aussage 5" in {n["name"] for n in run["verification"]["not_released"]}
+
+
+def test_an_unknown_mode_refuses_the_run_before_any_model_call(api, monkeypatch):  # noqa: F811
+    ollama = WordyOllama()
+    _local(monkeypatch, ollama)
+    monkeypatch.setenv(second_check.SWITCH, "off")
+    built = []  # a fresh brief embeds the question with the local e5 model
+    monkeypatch.setattr(
+        analyst_api.change_brief, "build", lambda *a, **k: built.append(a) or pytest.fail("built")
+    )
+
+    response = api.post("/api/v1/agent-runs", json=BODY)
+
+    assert response.status_code == 503
+    assert "unknown mode off" in response.json()["detail"]
+    assert (ollama.requests, built) == ([], [])
+
+
+def test_in_shadow_the_response_is_baseline_s_and_the_record_holds_the_rest(
+    api, monkeypatch, tmp_path  # noqa: F811
+):
+    before, _ = _ask(api, monkeypatch, both())
+    second = Provider({SUPPORTED: {"urteil": "unbelegt"}})
+    monkeypatch.setattr(second_check.cv, "shared_client", lambda: second.client)
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-a-key")
+    monkeypatch.setenv(second_check.SWITCH, "shadow")
+
+    run = api.post("/api/v1/agent-runs", json=BODY).json()
+
+    assert run["verification"]["second_check"] == {
+        **before["verification"]["second_check"], "mode": "shadow",
+    }  # fmt: skip
+    for shown in (before, run):
+        shown["verification"].pop("second_check")
+        shown["verification"]["source_check"].pop("latency_s")
+    assert (run["answer"], run["verification"]) == (before["answer"], before["verification"])
+    record = _record(tmp_path, run)["second_check"]
+    assert (record["mode"], record["asked"], record["withheld"]) == ("shadow", 2, 1)
 
 
 def test_the_passages_carry_the_table_header_the_model_saw(api, monkeypatch):  # noqa: F811

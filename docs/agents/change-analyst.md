@@ -167,6 +167,9 @@ the console says why and how many statements were not taken over. The keys live 
 Git ignores; they are never committed. The first line of the answer view, "Amtliche Änderung", comes from the brief and
 needs neither a model nor a key.
 
+After all of that comes the second check (section "The second check" below): in its committed mode a statement of the judges' path is shown
+only when a second, stronger judge finds it fully supported too.
+
 "Bestätigt" is not a proof: the judges can agree on a wrong statement, and a number that stands in the passages but is
 given to the wrong thing is caught by the judges only. The button beside each statement opens the original page.
 
@@ -200,6 +203,37 @@ nothing. The judges, their thresholds and the default set are in
   it), "nicht bestätigt" or "nicht geprüft" (no judge read it). The console says in plain words what each mark it used
   means; it names no judge and shows no probability. On the Claude route the console also lists each attempt (effort, how it
   ended, cost); a run that ends without an answer shows the API's notice in place of the answer.
+
+### The second check (both routes, enforced)
+
+After the release gate's own checks, `second_check.py` (#184) asks one stronger model, the variant V1b of the second judge
+(`judge_v2.py`: gpt-6.3-astra, effort high, the question form with check points), about every statement the gate would show on the
+judges' word, with the passages it cites as the answering model read them. It can only withhold. It never reads a statement the code
+confirmed, one already withheld, one without a citation, or an entry on missing evidence. Three modes, set on the server per route:
+
+| Mode | What it does |
+| --- | --- |
+| `enforced` | the committed mode of both routes: such a statement is shown only with the overall verdict «belegt» and at least one quote, every quote found in the cited passage it names. No key, an HTTP error after the retries, a timeout, an answer cut off or outside the schema, a quote that is not there: the statement is withheld with its cause, and the notice says that the check did not run |
+| `shadow` | it is asked, the run record keeps what it would have done, and the response is that of `baseline` apart from the mode's name |
+| `baseline` | it is not called: today's gate alone |
+
+- Switch: `TARIFHUB_ANALYST_SECOND_CHECK` in the API's environment sets the mode for the route the API runs; unset, the route's mode
+  in `tools/commentary_rag/second_check.json` holds. An unknown value refuses the run with 503 before any model call. No field of a
+  request, no value of `TARIFHUB_ANALYST_VERIFIER` and no missing key changes the mode: without `OPENAI_API_KEY` only
+  code-confirmed statements are shown.
+- Why the two routes are `enforced`, and what the measurement says and cannot say about each:
+  [2026-12-17](../evidence/2026-12-17-judge-v2-evaluation.md), section "Product decision". On the local route it is Erhan's product decision
+  under scientific uncertainty, not a passed measurement.
+- What leaves the machine: each asked statement and its cited passages (public BAG commentary), to `api.openai.com`. With the local
+  route and `baseline` and the source check `off`, nothing does.
+- Cost and time, measured per answer on two blind sheets, calls side by side: USD 0.23 to 0.41 and 14 to 17 s on the Claude route, USD
+  0.14 to 0.21 and 10 to 12 s on the local route. In `shadow` the response waits for it as well, because the run record is written
+  before the response is sent.
+- The run record keeps, under `second_check`, the mode, the hashes of the question, and for every statement whether it was asked, the
+  judge's answer with its reason and quotes, how each quote compared, tokens, cost, latency and the decision with its cause. The
+  response carries the mode, counts, causes and fixed German reasons, never a word of the judge. "bestätigt (Prüfmodelle)" in the
+  console stands for both checks only in `enforced`, and the legend says so.
+- `second_check_replay.py` reads the measured answers back through the product (offline), `second_check_runs.py` exports and counts live runs.
 
 ### Route C: the console's mock (stored fixtures, no model)
 

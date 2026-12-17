@@ -1,5 +1,6 @@
 """The second judge (#184): one statement against the passages it cites, by a model that gives an
-overall verdict and quotes its evidence. It is measured here and switched on nowhere.
+overall verdict and quotes its evidence. Here it is measured; the product puts one variant of it on
+top of its release gate (``second_check``), and asks it what was measured.
 
 The judge only judges. A statement is released when the overall verdict is ``belegt``, every quote
 stands in the passage it names and no technical error occurred (``read``); everything else is

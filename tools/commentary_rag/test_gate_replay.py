@@ -89,6 +89,21 @@ def test_the_console_s_mock_answers_are_the_gate_s_own_output():
     ]
 
 
+def test_the_console_s_second_check_run_withholds_one_statement_on_a_recorded_verdict():
+    runs = replay.console_runs()
+    run, others = runs["second_check"], [r for k, r in runs.items() if k not in ("_provenance", "second_check")]
+
+    assert run["verification"]["second_check"] | {"latency_s": 0, "cost_usd": 0} == {
+        "mode": "enforced", "status": "ran", "asked": 9, "withheld": 1,
+        "latency_s": 0, "cost_usd": 0,
+    }  # fmt: skip
+    assert [r["name"] for r in run["verification"]["not_released"] if r["cause"] == "judge_partly"] == [
+        "Aussage 6"
+    ]
+    assert {r["verification"]["second_check"]["mode"] for r in others} == {"baseline"}
+    assert "second_check recorded" in runs["_provenance"]
+
+
 def _runs(value):
     """Every agent answer in a console fixture."""
     if isinstance(value, dict):
@@ -108,10 +123,13 @@ def test_every_mock_answer_of_the_console_has_the_shape_the_gate_returns():
         for run in _runs(json.loads(path.read_text(encoding="utf-8")))
     ]
 
-    assert len(runs) >= 12
+    assert len(runs) >= 13
     for run in runs:
         assert "status" not in run
-        assert run["verification"].keys() == wanted.verification.keys(), run["run_id"]
+        # a record from before the second check (#184) names no mode; the console reads it as baseline
+        older = run["verification"]["source_check"]["versions"]["gate"] == "answer-gate/1"
+        keys = wanted.verification.keys() - ({"second_check"} if older else set())
+        assert run["verification"].keys() == keys, run["run_id"]
         assert (run["answer"] or {"claims": []}).keys() == {"claims"}
         assert all(c.keys() == claim.keys() for c in (run["answer"] or {"claims": []})["claims"])
         assert all(r.keys() == refused.keys() for r in run["verification"]["not_released"])

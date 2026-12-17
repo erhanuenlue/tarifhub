@@ -14,6 +14,10 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 const MOCK_API = `http://127.0.0.1:${process.env.PLAYWRIGHT_MOCK_ANALYST_PORT ?? 8798}`;
 const RECORD = path.join(__dirname, "../../../docs/evidence/2026-12-15-verify-display/replay/inputs.json");
 const RAW = JSON.parse(readFileSync(RECORD, "utf8")).live_runs["ca-20261214T232220Z-a8be2e43"].answer;
+/** The raw answer behind the case "second_check" (gate_replay.SECOND_CHECK_RUN). */
+const SECOND_CHECK = JSON.parse(
+  readFileSync(path.join(__dirname, "../../../docs/evidence/2026-12-16-facts-guard/live/runs.json"), "utf8"),
+).runs.find((r: { run_id: string }) => r.run_id === "ca-20261215T233050Z-905ac164").answer;
 
 async function ask(page: Page, name: string | null, position = "4700.00"): Promise<Locator> {
   const res = await page.request.put(`${MOCK_API}/api/v1/mock/agent-case`, { data: { case: name } });
@@ -130,6 +134,32 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     await expect(viewer.getByTestId("viewer-mark")).toHaveCount(3); // 1006.00, 47.7 and 38.2
     await expect(viewer.getByTestId("viewer-not-found")).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath("mock-place-1006-amendment-p4.png") });
+  });
+
+  test("a statement the second check withholds is named with its plain reason, and its wording is nowhere (#184)", async ({ page }) => {
+    const run = await ask(page, "second_check", "1368.00");
+    await expect(run.getByTestId("agent-origin")).toHaveText("gespeicherte Antwort (Wiedergabe)");
+    await expect(run.getByTestId("agent-summary")).toHaveText("9 von 13 Aussagen des Modells belegt und übernommen");
+    await expect(run.getByTestId("agent-claim")).toHaveCount(9);
+    await expect(run.getByTestId("agent-refused")).toHaveText([
+      "Aussage 3: nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.",
+      "Aussage 4: nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.",
+      "Aussage 6: nicht bestätigt. Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt.",
+      "Aussage 11: zurückgehalten. Widerspricht den amtlichen Belegen.",
+    ]);
+    await expect(run.getByTestId("agent-mark-meaning").first()).toContainText("Danach hat die zweite Prüfung sie vollständig belegt gefunden");
+    await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-second-check-1368.png") });
+
+    await run.getByTestId("agent-tools").locator("summary").click();
+    const seen = ((await page.locator("body").textContent()) ?? "") + (await page.content());
+    expect(seen).not.toMatch(/\b(luna|astra|jev|V1b)\b|gpt-|judge_partly/i);
+    const withheld: string = SECOND_CHECK.claims[5].text;
+    expect(withheld.length).toBeGreaterThan(60);
+    const allowed = [
+      (await page.getByTestId("position-1368.00").textContent()) ?? "",
+      (await page.getByTestId("reason-panel").textContent()) ?? "", // the brief quotes the commentary's own words
+    ].join("\n");
+    await expectNoWordingOf(page, [withheld], allowed);
   });
 
   test("without a source check only the code-confirmed statement is shown, and the notice counts the others", async ({ page }) => {

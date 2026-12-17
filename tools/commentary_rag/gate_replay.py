@@ -34,6 +34,7 @@ import answer_gate
 import claim_calibration
 import claim_verifier as cv
 import number_guard
+import second_check
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "docs/evidence"
@@ -65,6 +66,7 @@ REFUSED = {  # hand-written: a wrong number, a wrong direction, no citation, a w
     ],
     "missing_evidence": ["Eine Aussage der Laboratorien fehlt."],
 }
+SECOND_CHECK_RUN = "ca-20261215T233050Z-905ac164"  # S2: one statement the second judge withholds
 WITHOUT_PLACE = [  # hand-written beside it: a date the five starting passages did not hold
     {"position": "4700.00", "passage_id": "2026-07-01/p5/s2.4/3", "reason": "no free place"}
 ]
@@ -129,9 +131,11 @@ def replay(  # noqa: PLR0913 - one recorded run: its answer, what it was given, 
     off_reason: str | None = None,
     *,
     records: Mapping[str, Mapping] | None = None,
+    second: second_check.SecondCheck = second_check.BASELINE,
 ) -> answer_gate.Gated:
     """One recorded answer through the product's gate, over the passages the runs were given or
-    over ``records`` (passage_replay: the same commentary cut again)."""
+    over ``records`` (passage_replay: the same commentary cut again). The recorded runs had no
+    second check, so they are read back without one unless ``second`` names it."""
     data = inputs()
     chosen = [data["positions"][c] for c in codes]
     return answer_gate.gate(
@@ -145,11 +149,18 @@ def replay(  # noqa: PLR0913 - one recorded run: its answer, what it was given, 
         earlier=data["earlier"],
         judges=judges,
         off_reason=off_reason,
+        second=second,
     )
 
 
-def live(run_id: str, *, source_check: bool = True) -> answer_gate.Gated:
-    """A live run of 14 December 2026, with its recorded verdicts or with no judge at all."""
+def live(
+    run_id: str,
+    *,
+    source_check: bool = True,
+    second: second_check.SecondCheck = second_check.BASELINE,
+) -> answer_gate.Gated:
+    """A live run of 14 December 2026, with its recorded verdicts or with no judge at all; it had no
+    second check."""
     run = inputs()["live_runs"][run_id]
     judges = recorded({f"{s['where']}:{s['index']}": s["verdicts"] for s in run["statements"]})
     return replay(
@@ -158,6 +169,7 @@ def live(run_id: str, *, source_check: bool = True) -> answer_gate.Gated:
         run["supplied"],
         judges if source_check else [],
         None if source_check else "no judge key set",
+        second=second,
     )
 
 
@@ -172,9 +184,11 @@ def _response(run_id: str, gated: answer_gate.Gated, evidence: Mapping | None = 
     searches = [
         {**s, "arguments": analyst_api._search_terms(s["arguments"])} for s in frame["searches"]
     ]
-    source = gated.verification["source_check"]
+    source, again = (gated.verification[k] for k in ("source_check", "second_check"))
     if source["latency_s"] is not None:  # how long the replay took is no fact of the run
         source = {**source, "latency_s": 0.0}
+    if again["latency_s"] is not None:
+        again = {**again, "latency_s": 0.0}
     return analyst_api.AgentRunResponse(
         **{
             **frame,
@@ -184,7 +198,7 @@ def _response(run_id: str, gated: answer_gate.Gated, evidence: Mapping | None = 
             "evidence": {**frame["evidence"], **(evidence or {})},
         },
         answer=gated.answer,
-        verification={**gated.verification, "source_check": source},
+        verification={**gated.verification, "source_check": source, "second_check": again},
     ).model_dump(mode="json")
 
 
@@ -231,10 +245,57 @@ def _amendment_run() -> dict:
     }
 
 
+def _second_check_run() -> dict:
+    """The console's case of a statement the second check withholds: a live run about 1368.00 with
+    the verdicts recorded for it (today's judges live, the second judge in pass 1 of S2), in the
+    frame of run 2 without what that run did."""
+    import facts_runs  # noqa: PLC0415 - these import this module
+    import passage_replay  # noqa: PLC0415
+    import second_check_replay  # noqa: PLC0415
+
+    m, (run,) = (
+        second_check_replay.measured("s2"),
+        [r for r in facts_runs.runs() if r["run_id"] == SECOND_CHECK_RUN],
+    )
+    gated = facts_runs.replayed(
+        run, second_check_replay.recorded("enforced", m, 1, SECOND_CHECK_RUN)
+    )
+    made, records = _response(SECOND_CHECK_RUN, gated), passage_replay.inputs()["after"]
+    commentary = made["passages"][0]["document_sha256"]
+    (code,) = run["positions"]
+    question = made["question"].replace("4700.00", code)
+    keys = ("passage_id", "edition", "page", "section", "section_title", "text", "context")
+    supplied = [*run["start"], *([pid, "search"] for pid in run["found"])]
+    return {
+        **made,
+        "created_at": run["created_at"],
+        "question": question,
+        "passages": [
+            {k: records[pid].get(k) for k in keys}
+            | {"document_sha256": commentary, "how": how, "rank": n if how != "search" else None}
+            for n, (pid, how) in enumerate(supplied, start=1)
+        ],
+        "searches": [],
+        "calls": [],
+        "attempts": run["attempts"],
+        "cost_usd": run["cost_usd"]["model"],
+        "elapsed_ms": round(run["seconds"] * 1000),
+        "evidence": {
+            **made["evidence"],
+            "question": question,
+            "facts": "Nicht aufgezeichnet.",
+            "seeded": [pid for pid, how in run["start"] if how == "brief"],
+            "follow_ups": [],
+            "searches": {"budget": 2, "service": 0, "model": 0, "left": 2},
+        },
+    }
+
+
 def console_runs() -> dict:
     """The gated answers the console's mock serves (``CONSOLE``): live run 2 with its recorded
     verdicts, the same run without a judge, a hand-written answer of which nothing holds, a live
-    run over the product's own passages, and a sentence whose only place is the amendment."""
+    run over the product's own passages, a sentence whose only place is the amendment, and a live
+    run with a statement the second check withholds."""
     frame = inputs()["live_runs"][RUN_2]
     supports = {"relation": "supports", "probability": 1.0}
     keyed = {f"claims:{n}": dict.fromkeys(JUDGES, supports) for n in range(len(REFUSED["claims"]))}
@@ -249,7 +310,12 @@ def console_runs() -> dict:
             "issue #189 over the product's own passages (passage_replay.console_run). "
             "amendment_only: one sentence on 1006.00 without a citation, as the model wrote it in live "
             "run ca-20261215T233231Z-f1a3372b, both judges made to find nothing (issue #194, no model "
-            "call): its place is the amendment."
+            "call): its place is the amendment. second_check: live run "
+            f"{SECOND_CHECK_RUN} (Claude route) with its recorded verdicts, read back in the mode "
+            "«enforced» with the verdicts the second judge gave on these statements a day later in "
+            "pass 1 of S2 (issue #184). Verdicts of the second judge: second_check recorded; every "
+            "other run absent (mode «baseline», as they ran). None of these runs is a live run in "
+            "the mode «enforced»."
         ),
         "run_2": _response(RUN_2, live(RUN_2)),
         "run_2_source_check_off": _response(RUN_2, live(RUN_2, source_check=False)),
@@ -260,6 +326,7 @@ def console_runs() -> dict:
         ),
         "passages": _passages_run(),
         "amendment_only": _amendment_run(),
+        "second_check": _second_check_run(),
     }
 
 
