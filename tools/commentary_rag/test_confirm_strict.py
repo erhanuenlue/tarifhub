@@ -660,17 +660,21 @@ def test_the_commentary_is_no_source_of_a_step_it_does_not_affirm(text):
 
 
 MARKERS = (  # the closed list, a star for any ending; a word of it anywhere refuses the attribution
-    "nicht* nie niemals niemand kein* weder ohne statt* anstatt anstelle entgegen "  # negation
-    "nur erst lediglich bloss ausser ausgenommen teilweise versuchsweise vorübergehend* vorläufig* "
-    "provisorisch* befristet* "  # restriction
-    "wenn falls sofern soweit ob vorbehältlich vorbehalt* soll sollen sollte* kann könne* könnte* "
-    "darf dürfe* dürfte* muss müsse* müsste* möchte* würde* wäre* hätte* werde sei seien habe "
-    # condition, obligation and reported speech, above; proposal and rejection, below
+    "nicht* nichts nie niemals niemand mitnichten kein* weder ohne statt* anstatt anstelle entgegen "
+    "gegen "  # negation
+    "nur erst lediglich bloss einzig ausschliesslich ausser ausgenommen höchstens maximal teilweise "
+    "versuchsweise vorübergehend* vorläufig* provisorisch* befristet* bis "  # restriction
+    "wenn falls sofern soweit ob eventuell allenfalls vorbehältlich vorbehalt* soll sollen sollte* "
+    "kann könne* könnte* darf dürfe* dürfte* muss müsse* müsste* möchte* würde* wäre* hätte* "
+    "möglicherweise vielleicht vermutlich voraussichtlich theoretisch hypothetisch "  # condition
+    "werde sei seien habe angeblich* vermeintlich* "  # reported speech
     "antrag* beantragt* vorschlag* vorschläg* schlägt vorgeschlagen* empfiehlt empfohlen* empfehl* "
-    "geplant* plant gefordert* fordert* verlangt* erwogen* geprüft* prüft abgelehnt* ablehn* "
-    "abzulehnen lehnt* verworfen* verzicht* zurückgewiesen* zurückgezogen* aufgehoben* widerrufen* "
-    "rückgängig bestritten* bestreitet unzutreffend* falsch* fälschlich* irrtümlich* angeblich* "
-    "vermeintlich*"
+    "geplant* plant gefordert* fordert* verlangt* erwogen* geprüft* prüft "  # proposal
+    "abgelehnt* ablehn* abzulehnen lehnt* verworfen* verzicht* zurückgewiesen* zurückgezogen* "
+    "aufgehoben* widerrufen* rückgängig hinfällig gestrichen* ausgesetzt* unterbleibt unterlassen* "
+    "gescheitert* scheitert* "  # rejection
+    "bestritten* bestreitet strittig* umstritten* fraglich* ungeklärt* unzutreffend* unrichtig* "
+    "unwahr* falsch* fälschlich* fehler* irrig* irrtum* irrtümlich*"  # doubt and error
 ).split()
 
 
