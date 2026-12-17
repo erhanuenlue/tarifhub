@@ -2,13 +2,13 @@
  "statements": 1351,
  "released": {
   "before": 717,
-  "after": 682
+  "after": 675
  },
  "causes_after": {
   "missing_evidence": 362,
   "judges_disagree": 134,
   "says_nothing": 74,
-  "unclear_reason": 20,
+  "unclear_reason": 27,
   "number_not_in_citation": 19,
   "citation_unrelated": 13,
   "contradicts_brief": 13,
@@ -569,6 +569,41 @@
    "family": "facts_runs",
    "run_id": "ca-20261215T232022Z-cbed29ef",
    "where": "claims",
+   "index": 7,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Die Kürzung der umsatzstärksten Analysen wird anders begründet: mit Skaleneffekten aus der Mengenausweitung, mit der fortgeschrittenen Automatisation und mit der zunehmenden Zentralisierung der Laborlandschaft. Von 2019 bis 2023 nahmen die Laboranalysen von Privat- und Spitallaboratorien um 22,0 % respektive 28,5 % zu.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4707.10",
+     "4707.20"
+    ],
+    "sections": {
+     "2026-07-01/p5/s2.4/2": []
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T232022Z-cbed29ef",
+   "where": "claims",
    "index": 10,
    "mark": "withheld",
    "released": false,
@@ -590,6 +625,43 @@
     ],
     "sections": {
      "2026-07-01/p6/s2.5/3": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/4": [
       "1368.00"
      ]
     }
@@ -646,6 +718,43 @@
    "family": "facts_runs",
    "run_id": "ca-20261215T233120Z-4e4373c9",
    "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233120Z-4e4373c9",
+   "where": "claims",
    "index": 13,
    "mark": "withheld",
    "released": false,
@@ -670,6 +779,43 @@
       "1368.00"
      ],
      "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233153Z-ee9e92a4",
+   "where": "claims",
+   "index": 7,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Die Antragstellenden weisen einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben. Zudem sanken die Geburtenzahlen laut Bundesamt für Statistik von rund 86'000 Lebendgeburten im Jahr 2019 auf rund 78'000 im Jahr 2024. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Labor.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/4": [
       "1368.00"
      ]
     }
@@ -744,6 +890,7 @@
    "attribution": {
     "released_before": "judges",
     "subject": [
+     "1368.00",
      "4700.00"
     ],
     "sections": {
@@ -1077,6 +1224,114 @@
      "2026-07-01/p7/s2.5/1": [
       "1368.00"
      ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "new_questions",
+   "run_id": "ca-20261216T103852Z-f69c8cdd",
+   "where": "claims",
+   "index": 5,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Die Gründe für die Tarifsenkungen umfassen die Beobachtung, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde, und dass eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4707.10",
+     "4707.20"
+    ],
+    "sections": {
+     "2026-07-01/p5/s2.4/2": []
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "new_questions",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 4,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Die Gründe für die Tarifsenkungen sind, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde und unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1374.00",
+     "3396.00"
+    ],
+    "sections": {
+     "2026-07-01/p5/s2.4/2": []
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null
+   }
+  },
+  {
+   "family": "new_questions",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 5,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1374.00",
+     "3396.00"
+    ],
+    "sections": {
+     "2026-07-01/p4/s2.4/1": []
     }
    },
    "before": {

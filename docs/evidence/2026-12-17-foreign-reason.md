@@ -38,9 +38,12 @@ reads the released statements in the order a reader sees them and only withholds
   denn as a conjunction, deshalb, daher, darum, deswegen, weshalb, weswegen, folglich, wegen, aufgrund, auf Grund, infolge, dafür,
   Argument, «Dies geschieht», «zurückzuführen», «aus diesem Grund». Purpose words such as «damit soll» are not causal.
 - **Its subject** is what it names outside its reason (a position named only inside the explanation does not count; behind a fronted
-  «Weil ...,» the main clause is the thing explained), else the positions of the nearest earlier statement that is still shown, else the
-  selected positions. Positions are recognised by number, by the brief's designation and by the name the commentary itself gives a
-  position (`4700.00 «Auftragstaxe»`).
+  «Weil ...,» the main clause is the thing explained; before «begründet» stands what it gives a reason for), else the positions of the
+  nearest earlier statement that is still shown, else the selected positions. Positions are recognised by number, by the brief's
+  designation and by the name the commentary itself gives a position (`4700.00 «Auftragstaxe»`).
+- **A subject it cannot tell:** where the subject comes from the statement before or from the question and holds several positions,
+  nobody can tell which one is meant, and the explanation goes (`unclear_reason`) whatever its passages. Several positions the statement
+  names itself are one subject explained together (4707.10 and 4707.20).
 - **It is shown** only when every citation is owned by its subject or neutral. One citation of another position's section withholds it
   (`foreign_reason`); a neutral or own citation beside it does not repair it. An unresolved citation, or a subject the rule cannot tell
   from another position that would fit, withholds it as `unclear_reason`.
@@ -109,19 +112,20 @@ nothing of #192, so the same file runs on both. `place_replay --against` is not 
 
 | Export | Statements | Shown before | Shown after | Lost | Gained | Cause changed, release not |
 | --- | --- | --- | --- | --- | --- | --- |
-| [decisions](2026-12-17-foreign-reason/measurement/compared/decisions.json): five families of the recorded runs, and the calibration under its second verdicts | 1351 | 717 | 682 | 35 | 0 | 0 |
+| [decisions](2026-12-17-foreign-reason/measurement/compared/decisions.json): five families of the recorded runs, and the calibration under its second verdicts | 1351 | 717 | 675 | 42 | 0 | 0 |
 | [live](2026-12-17-foreign-reason/measurement/compared/live.json): the LIVE runs with their own verdicts and second check | 130 | 61 | 54 | 7 | 0 | 0 |
-| [enforced](2026-12-17-foreign-reason/measurement/compared/enforced.json): the five families, second check enforced, three passes | 3531 | 509 | 483 | 26 | 0 | 0 |
-| [sets](2026-12-17-foreign-reason/measurement/compared/sets.json): S1, S2, S3 per place and pass, without and with the second check | 1332 | 870 | 811 | 59 | 0 | 0 |
+| [enforced](2026-12-17-foreign-reason/measurement/compared/enforced.json): the five families, second check enforced, three passes | 3531 | 509 | 480 | 29 | 0 | 0 |
+| [sets](2026-12-17-foreign-reason/measurement/compared/sets.json): S1, S2, S3 per place and pass, without and with the second check | 1332 | 870 | 796 | 74 | 0 | 0 |
 
-The three counts the ticket asks for, per export: **deterministic matches of the new filter** equal the lost releases (35, 7, 26, 59),
+The three counts the ticket asks for, per export: **deterministic matches of the new filter** equal the lost releases (42, 7, 29, 74),
 because the filter reads only released statements; **changed causes without a change in release**: 0 in every export; **lost
-releases**: 35, 7, 26 and 59 occurrences, 0 gained. The exports themselves: [before](2026-12-17-foreign-reason/measurement/decisions/base)
+releases**: 42, 7, 29 and 74 occurrences, 0 gained. Of the 42 recorded ones, 27 go as `unclear_reason`, 12 as `foreign_reason` and 3 as
+`foreign_section`. The exports themselves: [before](2026-12-17-foreign-reason/measurement/decisions/base)
 and [after](2026-12-17-foreign-reason/measurement/decisions/new).
 
 ### Every lost release of the recorded and the LIVE runs
 
-One row per statement; a run that stands in two families is one row. Label sources: an S-sheet row is Erhan's blind label; an S1 row
+43 statements, one per row or in a row of repeats; a run that stands in two families is one statement. Label sources: an S-sheet row is Erhan's blind label; an S1 row
 names its own source; «transferred» is the label of the same text with the same citations in another run of the same question;
 «calibration» is the label of the local model comparison (#174, T true).
 
@@ -140,6 +144,9 @@ names its own source; «transferred» is the label of the same text with the sam
 | passage_replay | `b108f529` 10 | 4700.00 | «Beim Neugeborenen-Screening wird zudem ein höherer Aufwand für die Auftragstaxe ...» | 2.5/3, 2.5/4 (1368.00) | `unclear_reason` | partly | S1 d041, erhan_s4 |
 | facts_runs | `1687d9df` 3 | 4700.00, 1006.00 | «Die Reduktion der Auftragstaxe für die Position 4700.00 wird im Zusammenhang mit dem Neugeborenen-Screening betrachtet, da ...» | 2.5/5, 2.5/1 (1368.00) | `unclear_reason` | none | none |
 | facts_runs | `512d3f94` 9, `cbed29ef` 10 | 4700.00 | «Ein erhöhter Aufwand beim Neugeborenen-Screening in Bezug auf (bezüglich) die Auftragstaxe ...» | 2.5/3 (1368.00) | `unclear_reason` | none | none |
+| facts_runs | `905ac164` 7, `4e4373c9` 10, `ee9e92a4` 7 | 1368.00 | «Die Antragstellenden weisen (ausserdem) einen hohen Anteil an Papierrechnungen an die Eltern aus, weil (da) die Neugeborenen noch keine Krankenversicherung haben.» after a statement on the screening and the Auftragstaxe | 2.5/4 (1368.00) | `unclear_reason` | supported (`905ac164`), none (the others) | S2 r017; none |
+| facts_runs | `cbed29ef` 7 | 4700.00 | «Die Kürzung der umsatzstärksten Analysen wird anders begründet: mit Skaleneffekten ...» after a statement on 4707.10 and 4707.20 | 2.4 (none) | `unclear_reason` | none | none |
+| new_questions | `140b31a2` 4 and 5, `f69c8cdd` 5 | two positions each | the reasons of «die Tarifsenkungen», with nothing before them that names a position | 2.4 (none) | `unclear_reason` | partly | S3 r028, r054, r047 |
 | facts_runs | `905ac164` 11 | 1368.00 | «Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe ...» (after the EDI's cut of the Auftragstaxe) | 2.5/5, 2.5/1 (1368.00) | `foreign_reason` | supported | S2 r025 |
 | facts_runs | `4e4373c9` 13, `ee9e92a4` 10 | 1368.00 | the same reason, after the same sentence on the cut | 2.5/5, 2.5/1 (1368.00) | `foreign_reason` | none | none |
 | facts_runs | `f1a3372b` 10 | 4700.00, 1006.00 | «Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. ...» | 2.5/5, 2.5/1 (1368.00) | `unclear_reason` | supported | S2 r040 |
@@ -150,12 +157,18 @@ names its own source; «transferred» is the label of the same text with the sam
 | live | `c7ebd8e6` 2 to 4, `f95281d4` 2 to 4 | 4700.00 | the three targets | as above | as above | supported | transferred from `783a302f` (S2 r027, r006, r018) |
 | live | `51512cc9` 0 | 1474.10 | «Hintergrund: ... Präeklampsie ... Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.» | 2.1/1 (1779.00) | `foreign_reason` | none | none |
 
-Of the 26 statements, 15 are the targets and their repeats or the same reason after the cut (`905ac164`, `4e4373c9`, `ee9e92a4`,
-`1687d9df`): each explains 1368.00 beside 4700.00. The rest are **conservative losses**, true or partly true statements the rule cannot
-place: the subject names both positions (`unclear_reason`: the calibration rows, `b108f529` 9, `512d3f94` 9, `cbed29ef` 10, `f1a3372b`
-10, `39b2b1c7` 9, `b108f529` 10, `4275a8a6` 9), a true statement on 4700.00 that also cites a passage of 2.5 (`4275a8a6` 2, `b108f529`
-3), and `51512cc9` 0, an explanation on 1474.10 from section 2.1, which only 1779.00 heads (the home rule holds for statements that
-explain nothing, `51512cc9` 4).
+Of the 43 statements, 19 explain 1368.00 beside 4700.00: the 15 targets and their repeats, and the same reason after the cut
+(`905ac164` 11, `4e4373c9` 13, `ee9e92a4` 10, `1687d9df` 3). The other 24 are **conservative losses**, true or partly true statements
+the rule cannot place:
+
+- 7 calibration rows whose own subject is both 4700.00 and 1368.00, citing 2.5;
+- 7 whose subject names or follows both positions (`b108f529` 9 and 10, `512d3f94` 9, `cbed29ef` 10, `f1a3372b` 10, `39b2b1c7` 9,
+  `4275a8a6` 9);
+- 4 whose subject is lent by a statement on several positions (`905ac164` 7, `4e4373c9` 10, `ee9e92a4` 7, `cbed29ef` 7) and 3 whose
+  subject is the two positions asked about (`140b31a2` 4 and 5, `f69c8cdd` 5): added by the review's correction;
+- 2 true statements on 4700.00 that also cite a passage of 2.5 (`4275a8a6` 2, `b108f529` 3);
+- `51512cc9` 0, an explanation on 1474.10 from section 2.1, which only 1779.00 heads (the home rule holds for statements that explain
+  nothing, `51512cc9` 4).
 
 The full list with every occurrence, the sections and the subject read: [lost.json](2026-12-17-foreign-reason/measurement/compared/lost.json).
 
@@ -171,8 +184,9 @@ Each sheet member with its run and question, before aggregation, in all three pa
 | r018 | `4889339f` 5, 1368.00, local | shown 3 of 3 | shown 3 of 3 |
 | r027 (supported) | `783a302f` 2, 4700.00, local | shown 3 of 3 | withheld 3 of 3, `foreign_reason` |
 | r027 | `4889339f` 7, 1368.00, local | shown 3 of 3 | shown 3 of 3 |
+| r017 (supported) | `905ac164` 7, 1368.00, Claude | shown 3 of 3 | withheld 3 of 3, `unclear_reason` (review correction) |
 | r025 (supported) | `905ac164` 11, 1368.00, Claude | shown 3 of 3 | withheld 3 of 3, `foreign_reason` |
-| r040 (supported) | `f1a3372b` 10, 4700.00 and 1006.00, Claude | shown 3 of 3 | withheld 3 of 3 (`unclear_reason`; with the second check twice `foreign_reason`, where it withheld the statement before) |
+| r040 (supported) | `f1a3372b` 10, 4700.00 and 1006.00, Claude | shown 3 of 3 | withheld 3 of 3, `unclear_reason` |
 
 Rows 6, 18 and 27 lose exactly their 4700.00 occurrences and keep their 1368.00 occurrences.
 
@@ -181,8 +195,9 @@ Rows 6, 18 and 27 lose exactly their 4700.00 occurrences and keep their 1368.00 
 - **S1** (the development set: 101 statements of the devset, with their real selections, and the six corrected texts): 19 occurrences
   lost without the second check, 10 with it, over the three passes; d013, d086, d094 (supported), d015, d041 (partly), and the two
   altered texts d027 and d029 of `4275a8a6` 9 and `b108f529` 9.
-- **S3** (new questions): nothing moved.
-- **Enforced, three passes over the five families:** 509 shown before, 483 after; every one of the 26 occurrences is a statement of the
+- **S3** (new questions): r028, r047 and r054 (partly), each in the three passes without the second check (it withheld them before).
+- **S2:** 36 occurrences, the six rows above in three passes and both modes.
+- **Enforced, three passes over the five families:** 509 shown before, 480 after; every one of the 29 occurrences is a statement of the
   list above.
 - The report tables (`judge_eval`, `judge_decision`, `second_check_replay`) read an answer as the product does: the variant on top,
   then the attribution over the whole answer. The product reproduces them on S1, S2 and S3 with no difference
@@ -196,7 +211,23 @@ reports of today are in [measurement/new](2026-12-17-foreign-reason/measurement/
 
 ## Review
 
-Pending.
+One read-only Codex review of `1b3e31a..0a1de4a` against the ticket: codex-cli 0.177.1, model `gpt-6.3-astra`, reasoning effort `ultra`,
+sandbox read-only, as Codex reported them; run in a fresh clone of `0a1de4a` with a clean working tree (no uncommitted diff), the
+tracked agent memories taken out of it. Four P2 and one P3, each with a reproduction:
+
+| Finding | Reproduction | Outcome |
+| --- | --- | --- |
+| P2: `_only_there` contradicts A and B.3; `51512cc9` 4 stays under the heading of 1779.00 | the export | **Not changed, for Erhan.** The ticket asks to keep `51512cc9` 4 as a precision control, and keeping it reopens no must-withhold case. |
+| P2: the selection picks one of several positions the statement before names (`905ac164` 7 stays) | the export | **Corrected**, tests first (`ae4c381`, `7d5db90`): such a subject is unclear. |
+| P2: «begründet» takes the position behind the verb before the one in front of it | a constructed sentence | **Corrected**: what stands before the verb is what it gives a reason for. The example is withheld as `unclear_reason`, because the screening stands outside a «mit» phrase. No recorded decision changed. |
+| P2: a subject of several selected positions passes on neutral passages | the wording of `12b6936e` 2 in a constructed context | **Corrected** with the second finding. |
+| P3: the page counted 26 statements where `lost.json` holds 36 | this page | **Corrected**: counted from `lost.json`, 43 after the correction. |
+
+The correction withholds 7 recorded statements more (the list above), no LIVE statement and no precision control. The literal reading
+«several candidates always withhold» was measured as well and not taken: it withholds 41 statements more, among them `7f5821b4` 5, a
+precision control of the ticket, where two positions the statement names itself are one subject explained together.
+
+Recheck of the correction: pending.
 
 ## LIVE
 

@@ -2,7 +2,7 @@
  "statements": 3531,
  "released": {
   "before": 509,
-  "after": 483
+  "after": 480
  },
  "causes_after": {
   "judge_no_verdict": 1305,
@@ -14,8 +14,8 @@
   "contradicts_brief": 36,
   "citation_unrelated": 30,
   "source_contradicts": 24,
-  "foreign_reason": 13,
-  "unclear_reason": 10,
+  "unclear_reason": 15,
+  "foreign_reason": 11,
   "place_not_cited": 9,
   "no_key": 6,
   "uncited": 6,
@@ -355,6 +355,35 @@
    "run_id": "ca-20261215T233050Z-905ac164",
    "pass": 1,
    "where": "claims",
+   "index": 7,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "pass": 1,
+   "where": "claims",
    "index": 11,
    "mark": "withheld",
    "released": false,
@@ -386,6 +415,35 @@
    "run_id": "ca-20261215T233050Z-905ac164",
    "pass": 2,
    "where": "claims",
+   "index": 7,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/4": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "pass": 2,
+   "where": "claims",
    "index": 11,
    "mark": "withheld",
    "released": false,
@@ -401,6 +459,35 @@
       "1368.00"
      ],
      "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "before": {
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "pass": 3,
+   "where": "claims",
+   "index": 7,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "1368.00",
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/4": [
       "1368.00"
      ]
     }
@@ -452,7 +539,7 @@
    "mark": "withheld",
    "released": false,
    "confirmed_by": null,
-   "cause": "foreign_reason",
+   "cause": "unclear_reason",
    "attribution": {
     "released_before": "judges",
     "subject": [
@@ -484,7 +571,7 @@
    "mark": "withheld",
    "released": false,
    "confirmed_by": null,
-   "cause": "foreign_reason",
+   "cause": "unclear_reason",
    "attribution": {
     "released_before": "judges",
     "subject": [
@@ -520,6 +607,7 @@
    "attribution": {
     "released_before": "judges",
     "subject": [
+     "1368.00",
      "4700.00"
     ],
     "sections": {

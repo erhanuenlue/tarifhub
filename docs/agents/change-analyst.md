@@ -274,9 +274,10 @@ literally in its passage can still stand beside the wrong position («Die Begrü
   conjunction, deshalb, daher, darum, deswegen, weshalb, weswegen, folglich, wegen, aufgrund, infolge, dafür, Argument, «Dies
   geschieht», «zurückzuführen»; «damit soll» is no reason) is shown only when every passage it cites is from a section whose
   heading names its subject, or names no position. Its subject is what it names itself outside its reason, else what the
-  nearest statement before it that is still shown names, else the positions asked about. A citation of another position's
-  section withholds it (`foreign_reason`), also beside a citation of its own; one the rule cannot place, or a subject it cannot
-  tell from another, withholds it too (`unclear_reason`).
+  nearest statement before it that is still shown names, else the positions asked about; before «begründet» stands what it
+  gives a reason for. A citation of another position's section withholds it (`foreign_reason`), also beside a citation of its
+  own; one the rule cannot place, or a subject it cannot tell from another, withholds it too (`unclear_reason`). A subject taken
+  from the statement before or from the question that holds several positions is such a subject, whatever the passages.
 - **A statement that names no position** goes when every passage it cites is from a section about other positions than its
   subject (`foreign_section`). A section that is the only one of its edition to treat the subject counts as its own (1474.10 in
   2.1, headed 1779.00).

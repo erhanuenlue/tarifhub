@@ -19,11 +19,11 @@
 
 | Route | Statements | Variant | False releases | False withholdings | Precision of the releases | Same decision in all passes |
 | --- | --- | --- | --- | --- | --- | --- |
-| Claude | sheet | V0 | 4 of 4 | 2 of 31 (2 to 21 %) | 29 of 33 (73 to 95 %) | 35 of 35 (90 to 100 %) |
-| Claude | sheet | V1a | 1 of 4 | 2 of 31 (2 to 21 %) | 29 of 30 (83 to 99 %) | 35 of 35 (90 to 100 %) |
-| Claude | sheet | V1b | 1 of 4 | 5 / 5 / 3 of 31 (7 to 33 / 7 to 33 / 3 to 25 %) | 26 of 27 (82 to 99 %) / 26 of 27 (82 to 99 %) / 28 of 29 (83 to 99 %) | 32 of 35 (78 to 97 %) |
-| Claude | sheet | V2a | 1 of 4 | 2 of 31 (2 to 21 %) | 29 of 30 (83 to 99 %) | 35 of 35 (90 to 100 %) |
-| Claude | sheet | V2b | 1 of 4 | 2 / 3 / 2 of 31 (2 to 21 / 3 to 25 / 2 to 21 %) | 29 of 30 (83 to 99 %) / 28 of 29 (83 to 99 %) / 29 of 30 (83 to 99 %) | 34 of 35 (85 to 99 %) |
+| Claude | sheet | V0 | 4 of 4 | 3 of 31 (3 to 25 %) | 28 of 32 (72 to 95 %) | 35 of 35 (90 to 100 %) |
+| Claude | sheet | V1a | 1 of 4 | 3 of 31 (3 to 25 %) | 28 of 29 (83 to 99 %) | 35 of 35 (90 to 100 %) |
+| Claude | sheet | V1b | 1 of 4 | 6 / 6 / 4 of 31 (9 to 36 / 9 to 36 / 5 to 29 %) | 25 of 26 (81 to 99 %) / 25 of 26 (81 to 99 %) / 27 of 28 (82 to 99 %) | 32 of 35 (78 to 97 %) |
+| Claude | sheet | V2a | 1 of 4 | 3 of 31 (3 to 25 %) | 28 of 29 (83 to 99 %) | 35 of 35 (90 to 100 %) |
+| Claude | sheet | V2b | 1 of 4 | 3 / 4 / 3 of 31 (3 to 25 / 5 to 29 / 3 to 25 %) | 28 of 29 (83 to 99 %) / 27 of 28 (82 to 99 %) / 28 of 29 (83 to 99 %) | 34 of 35 (85 to 99 %) |
 | Local | sheet | V0 | 1 of 1 | 0 of 11 | 11 of 12 | 12 of 12 |
 | Local | sheet | V1a | 1 of 1 | 0 of 11 | 11 of 12 | 12 of 12 |
 | Local | sheet | V1b | 1 of 1 | 0 of 11 | 11 of 12 | 12 of 12 |
@@ -34,10 +34,10 @@
 
 | Route | Statements | Variant | False releases | False withholdings | Precision of the releases | Same decision in all passes |
 | --- | --- | --- | --- | --- | --- | --- |
-| Claude | sheet | V1a | 1 of 4 | 2 of 31 (2 to 21 %) | 29 of 30 (83 to 99 %) | 35 of 35 (90 to 100 %) |
-| Claude | sheet | V1b | 1 of 4 | 5 / 5 / 3 of 31 (7 to 33 / 7 to 33 / 3 to 25 %) | 26 of 27 (82 to 99 %) / 26 of 27 (82 to 99 %) / 28 of 29 (83 to 99 %) | 32 of 35 (78 to 97 %) |
-| Claude | sheet | V2a | 1 of 4 | 2 of 31 (2 to 21 %) | 29 of 30 (83 to 99 %) | 35 of 35 (90 to 100 %) |
-| Claude | sheet | V2b | 1 of 4 | 2 / 3 / 2 of 31 (2 to 21 / 3 to 25 / 2 to 21 %) | 29 of 30 (83 to 99 %) / 28 of 29 (83 to 99 %) / 29 of 30 (83 to 99 %) | 34 of 35 (85 to 99 %) |
+| Claude | sheet | V1a | 1 of 4 | 3 of 31 (3 to 25 %) | 28 of 29 (83 to 99 %) | 35 of 35 (90 to 100 %) |
+| Claude | sheet | V1b | 1 of 4 | 6 / 6 / 4 of 31 (9 to 36 / 9 to 36 / 5 to 29 %) | 25 of 26 (81 to 99 %) / 25 of 26 (81 to 99 %) / 27 of 28 (82 to 99 %) | 32 of 35 (78 to 97 %) |
+| Claude | sheet | V2a | 1 of 4 | 3 of 31 (3 to 25 %) | 28 of 29 (83 to 99 %) | 35 of 35 (90 to 100 %) |
+| Claude | sheet | V2b | 1 of 4 | 3 / 4 / 3 of 31 (3 to 25 / 5 to 29 / 3 to 25 %) | 28 of 29 (83 to 99 %) / 27 of 28 (82 to 99 %) / 28 of 29 (83 to 99 %) | 34 of 35 (85 to 99 %) |
 | Local | sheet | V1a | 1 of 1 | 0 of 11 | 11 of 12 | 12 of 12 |
 | Local | sheet | V1b | 1 of 1 | 0 of 11 | 11 of 12 | 12 of 12 |
 | Local | sheet | V2a | 1 of 1 | 0 of 11 | 11 of 12 | 12 of 12 |
@@ -179,31 +179,31 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | V0 | own | Claude | 3 of 3 | no | 1 of 31 | yes |
 | V0 | own | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V0 | on top | Claude | 3 of 3 | no | 2 of 31 | yes |
+| V0 | on top | Claude | 3 of 3 | no | 3 of 31 | yes |
 | V0 | on top | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
 | V1a | own | Claude | 0 of 3 | yes | 0 of 31 | yes |
 | V1a | own | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V1a | on top | Claude | 0 of 3 | yes | 2 of 31 | yes |
+| V1a | on top | Claude | 0 of 3 | yes | 3 of 31 | yes |
 | V1a | on top | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V1a | in place | Claude | 0 of 3 | yes | 2 of 31 | yes |
+| V1a | in place | Claude | 0 of 3 | yes | 3 of 31 | yes |
 | V1a | in place | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
 | V1b | own | Claude | 0 of 3 | yes | 3 / 3 / 1 of 31 | yes |
 | V1b | own | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V1b | on top | Claude | 0 of 3 | yes | 5 / 5 / 3 of 31 | no |
+| V1b | on top | Claude | 0 of 3 | yes | 6 / 6 / 4 of 31 | no |
 | V1b | on top | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V1b | in place | Claude | 0 of 3 | yes | 5 / 5 / 3 of 31 | no |
+| V1b | in place | Claude | 0 of 3 | yes | 6 / 6 / 4 of 31 | no |
 | V1b | in place | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
 | V2a | own | Claude | 0 of 3 | yes | 0 of 31 | yes |
 | V2a | own | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V2a | on top | Claude | 0 of 3 | yes | 2 of 31 | yes |
+| V2a | on top | Claude | 0 of 3 | yes | 3 of 31 | yes |
 | V2a | on top | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V2a | in place | Claude | 0 of 3 | yes | 2 of 31 | yes |
+| V2a | in place | Claude | 0 of 3 | yes | 3 of 31 | yes |
 | V2a | in place | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
 | V2b | own | Claude | 0 of 3 | yes | 1 / 2 / 1 of 31 | yes |
 | V2b | own | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V2b | on top | Claude | 0 of 3 | yes | 2 / 3 / 2 of 31 | yes |
+| V2b | on top | Claude | 0 of 3 | yes | 3 / 4 / 3 of 31 | no |
 | V2b | on top | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
-| V2b | in place | Claude | 0 of 3 | yes | 2 / 3 / 2 of 31 | yes |
+| V2b | in place | Claude | 0 of 3 | yes | 3 / 4 / 3 of 31 | no |
 | V2b | in place | Local | 0 of 0 | yes | 0 of 11 | not read (fewer than 20) |
 
 ### Cost and latency

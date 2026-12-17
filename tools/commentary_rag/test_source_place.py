@@ -157,15 +157,15 @@ def test_the_live_runs_of_15_december_are_read_as_they_ran():
 def test_what_the_replay_counts():
     """Before: what the model cited. The 41 facts-guard runs and the ten on new questions were
     counted on eba9c3c; of the latter only numbers and run IDs may be stated. Until #192 the first
-    released 16 more on the judges' word (test_attribution.LOST)."""
+    released 20 more on the judges' word, the second 3 (test_attribution.LOST)."""
     made = place_replay.report()["sets"]
 
     assert made["facts_runs"] == {
         "runs": 39,
         "statements": 461,
-        "released": 407,
+        "released": 403,
         "released without a place": 0,
-        "by the judges": 364,
+        "by the judges": 360,
         "by the code": 43,
         "by the code, with a cited passage": {"as cited": 32, "as shown": 31},
         "citations dropped": {"ca-20261215T231142Z-1687d9df": 1},
@@ -173,9 +173,9 @@ def test_what_the_replay_counts():
     assert made["new_questions"] == {
         "runs": 10,
         "statements": 63,
-        "released": 38,
+        "released": 35,
         "released without a place": 0,
-        "by the judges": 34,
+        "by the judges": 31,
         "by the code": 4,
         "by the code, with a cited passage": {"as cited": 4, "as shown": 0},
         "citations dropped": {
@@ -271,4 +271,4 @@ def test_the_committed_report_is_what_the_replay_gives():
     assert stored["sets"] == place_replay.report()["sets"]
     moved = stored["against answer-gate/2"]["moved"]
     assert {tuple(m["statement"][1::2]): m["after"]["cause"] for m in moved} == LOST
-    assert len(moved) == 28  # one run with two of them is in two families
+    assert len(moved) == 35  # one run with two of them is in two families

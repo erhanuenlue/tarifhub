@@ -2,17 +2,17 @@
  "statements": 1332,
  "released": {
   "before": 870,
-  "after": 811
+  "after": 796
  },
  "causes_after": {
   "judge_partly": 128,
   "judges_disagree": 94,
   "says_nothing": 92,
   "source_contradicts": 76,
+  "unclear_reason": 45,
   "contradicts_brief": 30,
-  "unclear_reason": 28,
-  "foreign_reason": 25,
   "citation_unrelated": 24,
+  "foreign_reason": 23,
   "uncited": 12,
   "place_not_cited": 6,
   "foreign_section": 6
@@ -578,6 +578,42 @@
   },
   {
    "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
    "run_id": "ca-20261215T233703Z-783a302f",
    "where": "claims",
    "index": 4,
@@ -711,7 +747,7 @@
    "pass": 1,
    "mode": "enforced",
    "released": false,
-   "cause": "foreign_reason",
+   "cause": "unclear_reason",
    "label": "supported",
    "route": "claude",
    "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
@@ -751,6 +787,42 @@
    "label": "supported",
    "route": "local",
    "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
    "before": {
     "released": true,
     "cause": null
@@ -891,7 +963,7 @@
    "pass": 2,
    "mode": "enforced",
    "released": false,
-   "cause": "foreign_reason",
+   "cause": "unclear_reason",
    "label": "supported",
    "route": "claude",
    "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
@@ -931,6 +1003,42 @@
    "label": "supported",
    "route": "local",
    "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
    "before": {
     "released": true,
     "cause": null
@@ -1075,6 +1183,168 @@
    "label": "supported",
    "route": "claude",
    "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 4,
+   "statement": "r028",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen sind, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde und unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103852Z-f69c8cdd",
+   "where": "claims",
+   "index": 5,
+   "statement": "r047",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen umfassen die Beobachtung, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde, und dass eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 5,
+   "statement": "r054",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 4,
+   "statement": "r028",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen sind, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde und unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103852Z-f69c8cdd",
+   "where": "claims",
+   "index": 5,
+   "statement": "r047",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen umfassen die Beobachtung, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde, und dass eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 5,
+   "statement": "r054",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 4,
+   "statement": "r028",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen sind, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde und unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103852Z-f69c8cdd",
+   "where": "claims",
+   "index": 5,
+   "statement": "r047",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen umfassen die Beobachtung, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde, und dass eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 5,
+   "statement": "r054",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
    "before": {
     "released": true,
     "cause": null

@@ -32,7 +32,7 @@
   "baseline": {
    "answers": 97,
    "statements": 854,
-   "released": 609,
+   "released": 602,
    "released by the code": 75,
    "asked": 0,
    "asked, no recorded verdict": 0,
@@ -44,7 +44,7 @@
   "shadow": {
    "answers": 291,
    "statements": 2562,
-   "released": 1827,
+   "released": 1806,
    "released by the code": 225,
    "asked": 1686,
    "asked, no recorded verdict": 1305,
@@ -56,7 +56,7 @@
   "enforced": {
    "answers": 291,
    "statements": 2562,
-   "released": 483,
+   "released": 480,
    "released by the code": 225,
    "asked": 1686,
    "asked, no recorded verdict": 1305,

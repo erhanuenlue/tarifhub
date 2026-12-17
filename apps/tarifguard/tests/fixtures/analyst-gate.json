@@ -2040,18 +2040,6 @@
      "anchors": []
     },
     {
-     "index": 7,
-     "name": "Aussage 8",
-     "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
-     "citations": [
-      "2026-07-01/p6/s2.5/4"
-     ],
-     "mark": "confirmed",
-     "confirmed_by": "judges",
-     "judged": true,
-     "anchors": []
-    },
-    {
      "index": 8,
      "name": "Aussage 9",
      "text": "Laut Bundesamt für Statistik gab es 2019 rund 86'000 und 2024 rund 78'000 Lebendgeburten. Wenn die Geburtenzahlen sinken, steigen für das Neugeborenen-Screening Labor die Kosten pro Analyse.",
@@ -2180,9 +2168,9 @@
   },
   "verification": {
    "status": "contradicted",
-   "released": 8,
+   "released": 7,
    "statements": 13,
-   "summary": "8 von 13 Aussagen des Modells belegt und übernommen",
+   "summary": "7 von 13 Aussagen des Modells belegt und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -2208,6 +2196,14 @@
      "mark": "unconfirmed",
      "cause": "judge_partly",
      "reason": "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt"
+    },
+    {
+     "where": "claims",
+     "index": 7,
+     "name": "Aussage 8",
+     "mark": "withheld",
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
     },
     {
      "where": "claims",

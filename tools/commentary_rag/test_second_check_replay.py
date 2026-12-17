@@ -58,7 +58,7 @@ def test_without_a_second_check_only_the_lost_of_192_and_the_seven_of_204_are_de
     gone = [r for r in now if (r[1], r[3]) in LOST and r[2] == "claims"]
     assert {(r[1], r[3]): r[7] for r in gone} == LOST
     assert {tuple(r[4:7]) for r in gone} == {("withheld", False, None)}
-    assert len(gone) == 28  # one run with two of them is in two families
+    assert len(gone) == 35  # one run with two of them is in two families
 
     rows = [[*r[:4], "confirmed", True, "judges", None, None] if r in gone else r for r in now]
     others = [r for r in rows if (r[1], r[3]) not in SEVEN or r[2] != "claims"]
