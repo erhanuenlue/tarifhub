@@ -22,6 +22,7 @@ import judge_eval as je
 import judge_v0 as v0
 import place_replay
 import second_check_replay as replay
+from test_attribution import LOST
 
 # Every decision over the 97 recorded runs: family, run, statement, mark, released, who confirmed it,
 # cause and reason. BEFORE is what the gate made until brief-confirmation/3 (first pinned for commit
@@ -30,6 +31,8 @@ import second_check_replay as replay
 BEFORE = "db273c4e874bce07bba8e3973d30d18d60644a7a9ff226294c687c80607eb9e9"
 TODAY = "b8ace1f992a96a413b43051fe95423980adc93097471b360139c280a19373005"
 OTHERS = "5e85831e44a81078d7c18f7f84f7ad6419f077366d8c59a7a3aa1695398ef073"
+# Since #192 the statements of test_attribution.LOST are withheld: with them put back as they were,
+# the rows are still those of TODAY.
 SEVEN = {  # (run, claim): mark, released, who confirmed it, cause
     ("ca-20261213T213854Z-03deab95", 5): ("unconfirmed", False, None, "says_nothing"),
     ("ca-20261213T214309Z-c2101eb1", 4): ("unconfirmed", False, None, "judges_disagree"),
@@ -46,12 +49,18 @@ def digest(rows: list) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def test_without_a_second_check_only_the_seven_of_204_are_decided_anew():
-    rows = [
+def test_without_a_second_check_only_the_lost_of_192_and_the_seven_of_204_are_decided_anew():
+    now = [
         [run.family, run.run_id, r["where"], r["index"], *(r[k] for k in place_replay.DECISION)]
         for run in place_replay.recorded()
         for r in run.gated().protocol["gate"]["statements"]
     ]
+    gone = [r for r in now if (r[1], r[3]) in LOST and r[2] == "claims"]
+    assert {(r[1], r[3]): r[7] for r in gone} == LOST
+    assert {tuple(r[4:7]) for r in gone} == {("withheld", False, None)}
+    assert len(gone) == 28  # one run with two of them is in two families
+
+    rows = [[*r[:4], "confirmed", True, "judges", None, None] if r in gone else r for r in now]
     others = [r for r in rows if (r[1], r[3]) not in SEVEN or r[2] != "claims"]
     moved = {(r[1], r[3]): tuple(r[4:8]) for r in rows if r not in others}
 

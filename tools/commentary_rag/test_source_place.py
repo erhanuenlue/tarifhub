@@ -27,6 +27,7 @@ import judge_v2
 import passage_replay
 import place_replay
 import product_evidence
+from test_attribution import LOST
 
 RUNS = {r["run_id"]: r for r in fr.runs()}
 ROW_3_2 = ("ca-20261215T233231Z-f1a3372b", 1, "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.", 4)
@@ -137,29 +138,34 @@ def test_every_shown_statement_has_a_checked_place_and_no_other(run):
 
 
 def test_the_live_runs_of_15_december_are_read_as_they_ran():
-    """One of them ran without a judge: it is read without one too."""
+    """One of them ran without a judge: it is read without one too. Since #192 two runs lose four
+    statements of the judges' path (test_attribution.LOST)."""
     ran = json.loads((passage_replay.LIVE / "protocols.json").read_text(encoding="utf-8"))["runs"]
     read = {r.run_id: r for r in RECORDED if r.run_id in ran}
     assert len(read) == len(ran) == 7
     for run_id, run in read.items():
         again = run.gated().protocol
         assert again["verification"]["source_check"]["status"] == ran[run_id]["source_check"]["status"]
-        assert [[s[k] for k in place_replay.DECISION] for s in again["gate"]["statements"]] == [
-            [s[k] for k in place_replay.DECISION] for s in ran[run_id]["gate"]["statements"]
-        ]
+        now, then = (
+            [[s[k] for k in place_replay.DECISION] for s in of["gate"]["statements"]]
+            for of in (again, ran[run_id])
+        )
+        moved = {(run_id, n) for n, (one, two) in enumerate(zip(now, then, strict=True)) if one != two}
+        assert moved == {of for of in LOST if of[0] == run_id}
 
 
 def test_what_the_replay_counts():
     """Before: what the model cited. The 41 facts-guard runs and the ten on new questions were
-    counted on eba9c3c; of the latter only numbers and run IDs may be stated."""
+    counted on eba9c3c; of the latter only numbers and run IDs may be stated. Until #192 the first
+    released 16 more on the judges' word (test_attribution.LOST)."""
     made = place_replay.report()["sets"]
 
     assert made["facts_runs"] == {
         "runs": 39,
         "statements": 461,
-        "released": 423,
+        "released": 407,
         "released without a place": 0,
-        "by the judges": 380,
+        "by the judges": 364,
         "by the code": 43,
         "by the code, with a cited passage": {"as cited": 32, "as shown": 31},
         "citations dropped": {"ca-20261215T231142Z-1687d9df": 1},
@@ -204,7 +210,9 @@ def _rows(sheet: str) -> dict[str, list[str]]:
     return {c[0].lstrip("| "): c[1:] for c in cells if re.match(r"\| \d+\.\d+$", c[0])}
 
 
-def test_the_new_sheet_names_a_place_for_every_released_statement():
+def test_the_new_sheet_names_a_place_for_every_statement_released_when_it_was_made(monkeypatch):
+    """It was made before the attribution (#192), whose losses it still holds."""
+    monkeypatch.setattr(answer_gate.attribution, "withheld", lambda *_: {})
     sheet = fr.sheet_with_places(list(RUNS.values()))
     rows, judged = _rows(sheet), _rows(fr.sheet(list(RUNS.values())))
 
@@ -261,4 +269,6 @@ def test_the_committed_report_is_what_the_replay_gives():
     stored = json.loads(place_replay.REPORT.read_text(encoding="utf-8"))
 
     assert stored["sets"] == place_replay.report()["sets"]
-    assert stored["against answer-gate/2"]["moved"] == []
+    moved = stored["against answer-gate/2"]["moved"]
+    assert {tuple(m["statement"][1::2]): m["after"]["cause"] for m in moved} == LOST
+    assert len(moved) == 28  # one run with two of them is in two families

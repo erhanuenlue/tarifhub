@@ -1,0 +1,6358 @@
+{
+ "set": "s2",
+ "passes": [
+  1,
+  2,
+  3
+ ],
+ "statements": {
+  "sheet": 45
+ },
+ "not_complete": [],
+ "statement_level": {
+  "claude": {
+   "sheet": {
+    "V0": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 3,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 3,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          3,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 1,
+         "n": 31,
+         "share": 0.0323,
+         "wilson": [
+          0.0057,
+          0.1619
+         ]
+        },
+        "withheld_by_group": {
+         "judges_disagree": 1
+        },
+        "precision": {
+         "k": 30,
+         "n": 33,
+         "share": 0.9091,
+         "wilson": [
+          0.7643,
+          0.9686
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 3,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 3,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          3,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 1,
+         "n": 31,
+         "share": 0.0323,
+         "wilson": [
+          0.0057,
+          0.1619
+         ]
+        },
+        "withheld_by_group": {
+         "judges_disagree": 1
+        },
+        "precision": {
+         "k": 30,
+         "n": 33,
+         "share": 0.9091,
+         "wilson": [
+          0.7643,
+          0.9686
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 3,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 3,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          3,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 1,
+         "n": 31,
+         "share": 0.0323,
+         "wilson": [
+          0.0057,
+          0.1619
+         ]
+        },
+        "withheld_by_group": {
+         "judges_disagree": 1
+        },
+        "precision": {
+         "k": 30,
+         "n": 33,
+         "share": 0.9091,
+         "wilson": [
+          0.7643,
+          0.9686
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 35,
+       "n": 35,
+       "share": 1.0,
+       "wilson": [
+        0.9011,
+        1.0
+       ]
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 4,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 4,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          4,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 33,
+         "share": 0.8788,
+         "wilson": [
+          0.7267,
+          0.9518
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 4,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 4,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          4,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 33,
+         "share": 0.8788,
+         "wilson": [
+          0.7267,
+          0.9518
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 4,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 4,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          4,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 33,
+         "share": 0.8788,
+         "wilson": [
+          0.7267,
+          0.9518
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 35,
+       "n": 35,
+       "share": 1.0,
+       "wilson": [
+        0.9011,
+        1.0
+       ]
+      }
+     }
+    },
+    "V1a": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 31,
+         "share": 0.0,
+         "wilson": [
+          0.0,
+          0.1103
+         ]
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 31,
+         "n": 31,
+         "share": 1.0,
+         "wilson": [
+          0.8897,
+          1.0
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 31,
+         "share": 0.0,
+         "wilson": [
+          0.0,
+          0.1103
+         ]
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 31,
+         "n": 31,
+         "share": 1.0,
+         "wilson": [
+          0.8897,
+          1.0
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 31,
+         "share": 0.0,
+         "wilson": [
+          0.0,
+          0.1103
+         ]
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 31,
+         "n": 31,
+         "share": 1.0,
+         "wilson": [
+          0.8897,
+          1.0
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 34,
+       "n": 34,
+       "share": 1.0,
+       "wilson": [
+        0.8985,
+        1.0
+       ]
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 35,
+       "n": 35,
+       "share": 1.0,
+       "wilson": [
+        0.9011,
+        1.0
+       ]
+      }
+     },
+     "in_place": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 35,
+       "n": 35,
+       "share": 1.0,
+       "wilson": [
+        0.9011,
+        1.0
+       ]
+      }
+     }
+    },
+    "V1b": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 3,
+         "n": 31,
+         "share": 0.0968,
+         "wilson": [
+          0.0335,
+          0.249
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 3
+        },
+        "precision": {
+         "k": 28,
+         "n": 28,
+         "share": 1.0,
+         "wilson": [
+          0.8794,
+          1.0
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 3,
+         "n": 31,
+         "share": 0.0968,
+         "wilson": [
+          0.0335,
+          0.249
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 3
+        },
+        "precision": {
+         "k": 28,
+         "n": 28,
+         "share": 1.0,
+         "wilson": [
+          0.8794,
+          1.0
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 1,
+         "n": 31,
+         "share": 0.0323,
+         "wilson": [
+          0.0057,
+          0.1619
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 1
+        },
+        "precision": {
+         "k": 30,
+         "n": 30,
+         "share": 1.0,
+         "wilson": [
+          0.8865,
+          1.0
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 31,
+       "n": 34,
+       "share": 0.9118,
+       "wilson": [
+        0.7704,
+        0.9695
+       ]
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 5,
+         "n": 31,
+         "share": 0.1613,
+         "wilson": [
+          0.0709,
+          0.3263
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 3,
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 26,
+         "n": 27,
+         "share": 0.963,
+         "wilson": [
+          0.8172,
+          0.9934
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 5,
+         "n": 31,
+         "share": 0.1613,
+         "wilson": [
+          0.0709,
+          0.3263
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 3,
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 26,
+         "n": 27,
+         "share": 0.963,
+         "wilson": [
+          0.8172,
+          0.9934
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 3,
+         "n": 31,
+         "share": 0.0968,
+         "wilson": [
+          0.0335,
+          0.249
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 1,
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 28,
+         "n": 29,
+         "share": 0.9655,
+         "wilson": [
+          0.8282,
+          0.9939
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 32,
+       "n": 35,
+       "share": 0.9143,
+       "wilson": [
+        0.7762,
+        0.9704
+       ]
+      }
+     },
+     "in_place": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 5,
+         "n": 31,
+         "share": 0.1613,
+         "wilson": [
+          0.0709,
+          0.3263
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 3,
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 26,
+         "n": 27,
+         "share": 0.963,
+         "wilson": [
+          0.8172,
+          0.9934
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 5,
+         "n": 31,
+         "share": 0.1613,
+         "wilson": [
+          0.0709,
+          0.3263
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 3,
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 26,
+         "n": 27,
+         "share": 0.963,
+         "wilson": [
+          0.8172,
+          0.9934
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 3,
+         "n": 31,
+         "share": 0.0968,
+         "wilson": [
+          0.0335,
+          0.249
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 1,
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 28,
+         "n": 29,
+         "share": 0.9655,
+         "wilson": [
+          0.8282,
+          0.9939
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 32,
+       "n": 35,
+       "share": 0.9143,
+       "wilson": [
+        0.7762,
+        0.9704
+       ]
+      }
+     }
+    },
+    "V2a": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 31,
+         "share": 0.0,
+         "wilson": [
+          0.0,
+          0.1103
+         ]
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 31,
+         "n": 31,
+         "share": 1.0,
+         "wilson": [
+          0.8897,
+          1.0
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 31,
+         "share": 0.0,
+         "wilson": [
+          0.0,
+          0.1103
+         ]
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 31,
+         "n": 31,
+         "share": 1.0,
+         "wilson": [
+          0.8897,
+          1.0
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 31,
+         "share": 0.0,
+         "wilson": [
+          0.0,
+          0.1103
+         ]
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 31,
+         "n": 31,
+         "share": 1.0,
+         "wilson": [
+          0.8897,
+          1.0
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 34,
+       "n": 34,
+       "share": 1.0,
+       "wilson": [
+        0.8985,
+        1.0
+       ]
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 35,
+       "n": 35,
+       "share": 1.0,
+       "wilson": [
+        0.9011,
+        1.0
+       ]
+      }
+     },
+     "in_place": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 35,
+       "n": 35,
+       "share": 1.0,
+       "wilson": [
+        0.9011,
+        1.0
+       ]
+      }
+     }
+    },
+    "V2b": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 1,
+         "n": 31,
+         "share": 0.0323,
+         "wilson": [
+          0.0057,
+          0.1619
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 1
+        },
+        "precision": {
+         "k": 30,
+         "n": 30,
+         "share": 1.0,
+         "wilson": [
+          0.8865,
+          1.0
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 29,
+         "share": 1.0,
+         "wilson": [
+          0.883,
+          1.0
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 3
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          0,
+          3
+         ]
+        },
+        "false_withholdings": {
+         "k": 1,
+         "n": 31,
+         "share": 0.0323,
+         "wilson": [
+          0.0057,
+          0.1619
+         ]
+        },
+        "withheld_by_group": {
+         "semantic_partial": 1
+        },
+        "precision": {
+         "k": 30,
+         "n": 30,
+         "share": 1.0,
+         "wilson": [
+          0.8865,
+          1.0
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 33,
+       "n": 34,
+       "share": 0.9706,
+       "wilson": [
+        0.8508,
+        0.9948
+       ]
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 3,
+         "n": 31,
+         "share": 0.0968,
+         "wilson": [
+          0.0335,
+          0.249
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2,
+         "semantic_partial": 1
+        },
+        "precision": {
+         "k": 28,
+         "n": 29,
+         "share": 0.9655,
+         "wilson": [
+          0.8282,
+          0.9939
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 34,
+       "n": 35,
+       "share": 0.9714,
+       "wilson": [
+        0.8547,
+        0.9949
+       ]
+      }
+     },
+     "in_place": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 3,
+         "n": 31,
+         "share": 0.0968,
+         "wilson": [
+          0.0335,
+          0.249
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2,
+         "semantic_partial": 1
+        },
+        "precision": {
+         "k": 28,
+         "n": 29,
+         "share": 0.9655,
+         "wilson": [
+          0.8282,
+          0.9939
+         ]
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 4
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          4
+         ]
+        },
+        "false_withholdings": {
+         "k": 2,
+         "n": 31,
+         "share": 0.0645,
+         "wilson": [
+          0.0179,
+          0.2072
+         ]
+        },
+        "withheld_by_group": {
+         "citation_mismatch": 2
+        },
+        "precision": {
+         "k": 29,
+         "n": 30,
+         "share": 0.9667,
+         "wilson": [
+          0.8333,
+          0.9941
+         ]
+        }
+       }
+      ],
+      "stability": {
+       "k": 34,
+       "n": 35,
+       "share": 0.9714,
+       "wilson": [
+        0.8547,
+        0.9949
+       ]
+      }
+     }
+    }
+   }
+  },
+  "local": {
+   "sheet": {
+    "V0": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     }
+    },
+    "V1a": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       }
+      ],
+      "stability": {
+       "k": 11,
+       "n": 11
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     },
+     "in_place": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     }
+    },
+    "V1b": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       }
+      ],
+      "stability": {
+       "k": 11,
+       "n": 11
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     },
+     "in_place": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     }
+    },
+    "V2a": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       }
+      ],
+      "stability": {
+       "k": 11,
+       "n": 11
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     },
+     "in_place": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     }
+    },
+    "V2b": {
+     "own": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       },
+       {
+        "false_releases": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_distinct_texts": {
+         "k": 0,
+         "n": 0
+        },
+        "false_releases_by_defect": {},
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 11
+        }
+       }
+      ],
+      "stability": {
+       "k": 11,
+       "n": 11
+      }
+     },
+     "on_top": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     },
+     "in_place": {
+      "passes": [
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       },
+       {
+        "false_releases": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_distinct_texts": {
+         "k": 1,
+         "n": 1
+        },
+        "false_releases_by_defect": {
+         "not given": [
+          1,
+          1
+         ]
+        },
+        "false_withholdings": {
+         "k": 0,
+         "n": 11
+        },
+        "withheld_by_group": {},
+        "precision": {
+         "k": 11,
+         "n": 12
+        }
+       }
+      ],
+      "stability": {
+       "k": 12,
+       "n": 12
+      }
+     }
+    }
+   }
+  }
+ },
+ "diagnosis": {
+  "V1a": {
+   "claude": {
+    "sheet": [
+     {
+      "supported": {
+       "belegt": 31,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 31,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 31,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     }
+    ]
+   }
+  },
+  "V1b": {
+   "claude": {
+    "sheet": [
+     {
+      "supported": {
+       "belegt": 28,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 28,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 30,
+       "teilweise": 1,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     }
+    ]
+   }
+  },
+  "V2a": {
+   "claude": {
+    "sheet": [
+     {
+      "supported": {
+       "belegt": 31,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 31,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 31,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     }
+    ]
+   }
+  },
+  "V2b": {
+   "claude": {
+    "sheet": [
+     {
+      "supported": {
+       "belegt": 30,
+       "teilweise": 1,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 29,
+       "teilweise": 2,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 30,
+       "teilweise": 1,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 3,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     },
+     {
+      "supported": {
+       "belegt": 11,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "partly": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      },
+      "false": {
+       "belegt": 0,
+       "teilweise": 0,
+       "unbelegt": 0,
+       "none": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "technical": {
+  "V1a": {
+   "claude": {
+    "sheet": [
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 65
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 66
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 65
+      },
+      "withheld_for_a_quote": 0
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     }
+    ]
+   }
+  },
+  "V1b": {
+   "claude": {
+    "sheet": [
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 43
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 42
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 44
+      },
+      "withheld_for_a_quote": 0
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     }
+    ]
+   }
+  },
+  "V2a": {
+   "claude": {
+    "sheet": [
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 56
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 55
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 55
+      },
+      "withheld_for_a_quote": 0
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     }
+    ]
+   }
+  },
+  "V2b": {
+   "claude": {
+    "sheet": [
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 41
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 42
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 34,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 42
+      },
+      "withheld_for_a_quote": 0
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     },
+     {
+      "calls": 11,
+      "no_usable_verdict": {},
+      "quotes": {
+       "verbatim": 11
+      },
+      "withheld_for_a_quote": 0
+     }
+    ]
+   }
+  }
+ },
+ "contradictions": {
+  "V1b": {
+   "claude": {
+    "sheet": [
+     {
+      "belegt": 28,
+      "contradicted": [
+       {
+        "id": "r008",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r016",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r019",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r031",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r036",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 3
+       },
+       "false_withholdings": {
+        "k": 8,
+        "n": 31,
+        "share": 0.2581,
+        "wilson": [
+         0.137,
+         0.4325
+        ]
+       }
+      }
+     },
+     {
+      "belegt": 28,
+      "contradicted": [
+       {
+        "id": "r003",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r008",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r031",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 3
+       },
+       "false_withholdings": {
+        "k": 6,
+        "n": 31,
+        "share": 0.1935,
+        "wilson": [
+         0.0919,
+         0.3628
+        ]
+       }
+      }
+     },
+     {
+      "belegt": 30,
+      "contradicted": [
+       {
+        "id": "r008",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r016",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r019",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r031",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r039",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 3
+       },
+       "false_withholdings": {
+        "k": 6,
+        "n": 31,
+        "share": 0.1935,
+        "wilson": [
+         0.0919,
+         0.3628
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "belegt": 11,
+      "contradicted": [],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 0
+       },
+       "false_withholdings": {
+        "k": 0,
+        "n": 11
+       }
+      }
+     },
+     {
+      "belegt": 11,
+      "contradicted": [],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 0
+       },
+       "false_withholdings": {
+        "k": 0,
+        "n": 11
+       }
+      }
+     },
+     {
+      "belegt": 11,
+      "contradicted": [
+       {
+        "id": "r035",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 0
+       },
+       "false_withholdings": {
+        "k": 1,
+        "n": 11
+       }
+      }
+     }
+    ]
+   }
+  },
+  "V2b": {
+   "claude": {
+    "sheet": [
+     {
+      "belegt": 30,
+      "contradicted": [
+       {
+        "id": "r003",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r008",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r019",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r031",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r039",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r040",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 3
+       },
+       "false_withholdings": {
+        "k": 7,
+        "n": 31,
+        "share": 0.2258,
+        "wilson": [
+         0.114,
+         0.3981
+        ]
+       }
+      }
+     },
+     {
+      "belegt": 29,
+      "contradicted": [
+       {
+        "id": "r003",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r008",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r019",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r031",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r039",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r040",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 3
+       },
+       "false_withholdings": {
+        "k": 8,
+        "n": 31,
+        "share": 0.2581,
+        "wilson": [
+         0.137,
+         0.4325
+        ]
+       }
+      }
+     },
+     {
+      "belegt": 30,
+      "contradicted": [
+       {
+        "id": "r003",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r008",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r019",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r031",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r039",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       },
+       {
+        "id": "r040",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 3
+       },
+       "false_withholdings": {
+        "k": 7,
+        "n": 31,
+        "share": 0.2258,
+        "wilson": [
+         0.114,
+         0.3981
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "belegt": 11,
+      "contradicted": [
+       {
+        "id": "r035",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 0
+       },
+       "false_withholdings": {
+        "k": 1,
+        "n": 11
+       }
+      }
+     },
+     {
+      "belegt": 11,
+      "contradicted": [
+       {
+        "id": "r035",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 0
+       },
+       "false_withholdings": {
+        "k": 1,
+        "n": 11
+       }
+      }
+     },
+     {
+      "belegt": 11,
+      "contradicted": [
+       {
+        "id": "r035",
+        "label": "supported",
+        "checks": [
+         "einschraenkungen"
+        ]
+       }
+      ],
+      "stricter_reading": {
+       "false_releases": {
+        "k": 0,
+        "n": 0
+       },
+       "false_withholdings": {
+        "k": 1,
+        "n": 11
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "objections_to_code": {
+  "V1a": {
+   "claude": {
+    "sheet": [
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     }
+    ]
+   }
+  },
+  "V1b": {
+   "claude": {
+    "sheet": [
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     }
+    ]
+   }
+  },
+  "V2a": {
+   "claude": {
+    "sheet": [
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 2
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     }
+    ]
+   }
+  },
+  "V2b": {
+   "claude": {
+    "sheet": [
+     {
+      "withheld": 1,
+      "code_confirmed": 2
+     },
+     {
+      "withheld": 1,
+      "code_confirmed": 2
+     },
+     {
+      "withheld": 1,
+      "code_confirmed": 2
+     }
+    ]
+   },
+   "local": {
+    "sheet": [
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     },
+     {
+      "withheld": 0,
+      "code_confirmed": 1
+     }
+    ]
+   }
+  }
+ },
+ "pairs": {
+  "V1a-V1b": {
+   "claude": [
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 3,
+      "neither": 28
+     }
+    },
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 3,
+      "neither": 28
+     }
+    },
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 1,
+      "neither": 30
+     }
+    }
+   ],
+   "local": [
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    }
+   ]
+  },
+  "V2a-V2b": {
+   "claude": [
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 1,
+      "neither": 30
+     }
+    },
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 2,
+      "neither": 29
+     }
+    },
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 1,
+      "neither": 30
+     }
+    }
+   ],
+   "local": [
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    }
+   ]
+  },
+  "V1a-V2a": {
+   "claude": [
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 31
+     }
+    },
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 31
+     }
+    },
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 31
+     }
+    }
+   ],
+   "local": [
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    }
+   ]
+  },
+  "V1b-V2b": {
+   "claude": [
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 3,
+      "only_right": 1,
+      "neither": 27
+     }
+    },
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 3,
+      "only_right": 2,
+      "neither": 26
+     }
+    },
+    {
+     "caught": {
+      "both": 3,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 1,
+      "only_right": 1,
+      "neither": 29
+     }
+    }
+   ],
+   "local": [
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    }
+   ]
+  },
+  "V0-V1b": {
+   "claude": [
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 3,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 1,
+      "only_right": 3,
+      "neither": 27
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 3,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 1,
+      "only_right": 3,
+      "neither": 27
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 3,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 1,
+      "only_right": 1,
+      "neither": 29
+     }
+    }
+   ],
+   "local": [
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    }
+   ]
+  },
+  "V0-V2b": {
+   "claude": [
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 3,
+      "neither": 0
+     },
+     "lost": {
+      "both": 1,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 30
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 3,
+      "neither": 0
+     },
+     "lost": {
+      "both": 1,
+      "only_left": 0,
+      "only_right": 1,
+      "neither": 29
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 3,
+      "neither": 0
+     },
+     "lost": {
+      "both": 1,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 30
+     }
+    }
+   ],
+   "local": [
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    },
+    {
+     "caught": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 0
+     },
+     "lost": {
+      "both": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "neither": 11
+     }
+    }
+   ]
+  }
+ },
+ "costs": {
+  "V1a": {
+   "per_call": {
+    "n": 129,
+    "usd_mean": 0.0155,
+    "usd_max": 0.026,
+    "timed": 129,
+    "seconds_mean": 3.9,
+    "seconds_max": 9.7
+   },
+   "per_answer": {
+    "n": 15,
+    "usd_mean": 0.1496,
+    "usd_max": 0.2255,
+    "timed": 15,
+    "seconds_mean": 5.8,
+    "seconds_max": 9.7
+   }
+  },
+  "V1b": {
+   "per_call": {
+    "n": 129,
+    "usd_mean": 0.0371,
+    "usd_max": 0.0649,
+    "timed": 129,
+    "seconds_mean": 8.8,
+    "seconds_max": 19.2
+   },
+   "per_answer": {
+    "n": 15,
+    "usd_mean": 0.3619,
+    "usd_max": 0.525,
+    "timed": 15,
+    "seconds_mean": 13.8,
+    "seconds_max": 19.2
+   }
+  },
+  "V2a": {
+   "per_call": {
+    "n": 129,
+    "usd_mean": 0.0979,
+    "usd_max": 0.6417,
+    "timed": 129,
+    "seconds_mean": 45.1,
+    "seconds_max": 312.1
+   },
+   "per_answer": {
+    "n": 15,
+    "usd_mean": 0.9945,
+    "usd_max": 2.2312,
+    "timed": 15,
+    "seconds_mean": 159.5,
+    "seconds_max": 312.1
+   }
+  },
+  "V2b": {
+   "per_call": {
+    "n": 129,
+    "usd_mean": 0.2653,
+    "usd_max": 1.1466,
+    "timed": 129,
+    "seconds_mean": 113.3,
+    "seconds_max": 488.6
+   },
+   "per_answer": {
+    "n": 15,
+    "usd_mean": 2.6087,
+    "usd_max": 5.7837,
+    "timed": 15,
+    "seconds_mean": 319.6,
+    "seconds_max": 488.6
+   }
+  },
+  "V0": {
+   "per_call": null,
+   "per_answer": {
+    "n": 10,
+    "usd_mean": 0.0555,
+    "usd_max": 0.0815,
+    "timed": 10,
+    "seconds_mean": 6.5,
+    "seconds_max": 8.6
+   },
+   "per_call_of": {
+    "luna": {
+     "n": 80,
+     "usd_mean": 0.00015,
+     "timed": 0,
+     "usd_max": null,
+     "seconds_mean": null,
+     "seconds_max": null
+    },
+    "astra": {
+     "n": 10,
+     "usd_mean": 0.0543,
+     "usd_max": 0.0791,
+     "timed": 10,
+     "seconds_mean": 6.4,
+     "seconds_max": 8.5
+    }
+   }
+  }
+ },
+ "rules": {
+  "V0": {
+   "own": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        3,
+        3
+       ],
+       "holds": false
+      },
+      "5": {
+       "withheld": [
+        1,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        3,
+        3
+       ],
+       "holds": false
+      },
+      "5": {
+       "withheld": [
+        1,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        3,
+        3
+       ],
+       "holds": false
+      },
+      "5": {
+       "withheld": [
+        1,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "on_top": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        3,
+        3
+       ],
+       "holds": false
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        3,
+        3
+       ],
+       "holds": false
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        3,
+        3
+       ],
+       "holds": false
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ]
+  },
+  "V1a": {
+   "own": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "on_top": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "in_place": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ]
+  },
+  "V1b": {
+   "own": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        3,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        3,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        1,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "on_top": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        5,
+        31
+       ],
+       "holds": false
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        5,
+        31
+       ],
+       "holds": false
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        3,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "in_place": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        5,
+        31
+       ],
+       "holds": false
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        5,
+        31
+       ],
+       "holds": false
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        3,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ]
+  },
+  "V2a": {
+   "own": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "on_top": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "in_place": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ]
+  },
+  "V2b": {
+   "own": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        1,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        1,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "on_top": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        3,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ],
+   "in_place": [
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        3,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    },
+    {
+     "claude": {
+      "4": {
+       "released": [
+        0,
+        3
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        2,
+        31
+       ],
+       "holds": true
+      }
+     },
+     "local": {
+      "4": {
+       "released": [
+        0,
+        0
+       ],
+       "holds": true
+      },
+      "5": {
+       "withheld": [
+        0,
+        11
+       ],
+       "holds": null
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,720 @@
+{
+ "_label": "REPLAY: recorded answers and verdicts, no model called",
+ "gate": "answer-gate/5",
+ "sets": {
+  "gate_replay": {
+   "runs": 2,
+   "statements": 21,
+   "released": 11,
+   "released without a place": 0,
+   "by the judges": 10,
+   "by the code": 1,
+   "by the code, with a cited passage": {
+    "as cited": 1,
+    "as shown": 0
+   },
+   "citations dropped": {
+    "ca-20261214T232220Z-a8be2e43": 2
+   }
+  },
+  "calibration": {
+   "runs": 23,
+   "statements": 135,
+   "released": 65,
+   "released without a place": 0,
+   "by the judges": 39,
+   "by the code": 26,
+   "by the code, with a cited passage": {
+    "as cited": 26,
+    "as shown": 14
+   },
+   "citations dropped": {
+    "ca-20261213T213731Z-12b6936e": 3,
+    "ca-20261213T213854Z-03deab95": 4,
+    "ca-20261213T214053Z-fd2ff86e": 2,
+    "ca-20261213T214309Z-c2101eb1": 1,
+    "ca-20261213T214749Z-82d2d092": 1,
+    "ca-20261213T215859Z-e9482d3f": 1,
+    "ca-20261213T220043Z-44a66f05": 2,
+    "ca-20261213T231921Z-ac02f7db": 2,
+    "ca-20261214T001801Z-7fef42b8": 6,
+    "ca-20261214T002929Z-75d4d358": 2,
+    "ca-20261214T003129Z-6c46af22": 2
+   }
+  },
+  "passage_replay": {
+   "runs": 23,
+   "statements": 174,
+   "released": 88,
+   "released without a place": 0,
+   "by the judges": 87,
+   "by the code": 1,
+   "by the code, with a cited passage": {
+    "as cited": 1,
+    "as shown": 0
+   },
+   "citations dropped": {
+    "ca-20261214T232220Z-a8be2e43": 2
+   }
+  },
+  "facts_runs": {
+   "runs": 39,
+   "statements": 461,
+   "released": 407,
+   "released without a place": 0,
+   "by the judges": 364,
+   "by the code": 43,
+   "by the code, with a cited passage": {
+    "as cited": 32,
+    "as shown": 31
+   },
+   "citations dropped": {
+    "ca-20261215T231142Z-1687d9df": 1
+   }
+  },
+  "new_questions": {
+   "runs": 10,
+   "statements": 63,
+   "released": 38,
+   "released without a place": 0,
+   "by the judges": 34,
+   "by the code": 4,
+   "by the code, with a cited passage": {
+    "as cited": 4,
+    "as shown": 0
+   },
+   "citations dropped": {
+    "ca-20261216T103604Z-e19167ce": 2,
+    "ca-20261216T103939Z-140b31a2": 2
+   }
+  }
+ },
+ "against answer-gate/2": {
+  "statements": 1177,
+  "compared": [
+   "mark",
+   "released",
+   "confirmed_by",
+   "cause",
+   "reason"
+  ],
+  "moved": [
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213610Z-c73660cb",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214749Z-82d2d092",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T220241Z-ac0c4486",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T000746Z-01834264",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150631Z-39b2b1c7",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231142Z-1687d9df",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231624Z-512d3f94",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232022Z-cbed29ef",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233050Z-905ac164",
+     "claims",
+     11
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233120Z-4e4373c9",
+     "claims",
+     13
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233153Z-ee9e92a4",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233231Z-f1a3372b",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233703Z-783a302f",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233703Z-783a302f",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_section",
+     "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233703Z-783a302f",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233918Z-5fe20c23",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233918Z-5fe20c23",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_section",
+     "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233918Z-5fe20c23",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233946Z-53e22f6e",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233946Z-53e22f6e",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_section",
+     "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233946Z-53e22f6e",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   }
+  ]
+ }
+}

@@ -61,6 +61,7 @@ def row(index: int, by: str | None, cause: str | None = None) -> dict:
         "released": by is not None,
         "confirmed_by": by,
         "cause": cause,
+        **({"brief": {"positions": []}} if by == "brief" else {}),
     }
 
 
@@ -72,6 +73,8 @@ def example() -> je.Measured:
         def __init__(self, name: str, n: int) -> None:
             self.id, claim = name, {"text": "x", "citations": ["p"]}
             self.answer = {"claims": [claim] * n, "missing_evidence": []}
+            self.positions = []
+            self.records = {"p": {"edition": "e", "section": "1", "section_title": "t", "text": "1 t x"}}
 
     m = object.__new__(je.Measured)
     m.name, m.passes = "s2", [1, 2]  # read as a sheet; nothing of S2 is in it

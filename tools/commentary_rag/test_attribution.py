@@ -50,6 +50,37 @@ CENTRAL = (
 )
 TARGETS = ((REASON, RISE), (NO_FEES, ONLY), (CENTRAL, ONLY))
 
+# Of the 1177 recorded statements these were shown on the judges' word until #192 and go now, by run
+# and claim. Other tests read it too: what they hold of the gate before it is meant without these.
+LOST = {
+    ("ca-20261213T213610Z-c73660cb", 3): "unclear_reason",
+    ("ca-20261213T214749Z-82d2d092", 2): "unclear_reason",
+    ("ca-20261213T220241Z-ac0c4486", 4): "unclear_reason",
+    ("ca-20261214T000746Z-01834264", 3): "unclear_reason",
+    ("ca-20261214T232005Z-4275a8a6", 2): "foreign_reason",  # this run is in two families
+    ("ca-20261214T232005Z-4275a8a6", 9): "unclear_reason",
+    ("ca-20261215T150631Z-39b2b1c7", 9): "unclear_reason",
+    ("ca-20261215T150753Z-b108f529", 3): "foreign_reason",
+    ("ca-20261215T150753Z-b108f529", 9): "unclear_reason",
+    ("ca-20261215T150753Z-b108f529", 10): "unclear_reason",
+    ("ca-20261215T231142Z-1687d9df", 3): "unclear_reason",
+    ("ca-20261215T231624Z-512d3f94", 9): "unclear_reason",
+    ("ca-20261215T232022Z-cbed29ef", 10): "unclear_reason",
+    ("ca-20261215T233050Z-905ac164", 11): "foreign_reason",
+    ("ca-20261215T233120Z-4e4373c9", 13): "foreign_reason",
+    ("ca-20261215T233153Z-ee9e92a4", 10): "foreign_reason",
+    ("ca-20261215T233231Z-f1a3372b", 10): "unclear_reason",
+    ("ca-20261215T233703Z-783a302f", 2): "foreign_reason",
+    ("ca-20261215T233703Z-783a302f", 3): "foreign_section",
+    ("ca-20261215T233703Z-783a302f", 4): "foreign_reason",
+    ("ca-20261215T233918Z-5fe20c23", 2): "foreign_reason",
+    ("ca-20261215T233918Z-5fe20c23", 3): "foreign_section",
+    ("ca-20261215T233918Z-5fe20c23", 4): "foreign_reason",
+    ("ca-20261215T233946Z-53e22f6e", 2): "foreign_reason",
+    ("ca-20261215T233946Z-53e22f6e", 3): "foreign_section",
+    ("ca-20261215T233946Z-53e22f6e", 4): "foreign_reason",
+}
+
 FOREIGN_REASON = ("withheld", "foreign_reason")
 UNCLEAR = ("withheld", "unclear_reason")
 FOREIGN_SECTION = ("withheld", "foreign_section")

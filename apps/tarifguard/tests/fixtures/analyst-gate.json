@@ -421,7 +421,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -861,7 +861,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1245,7 +1245,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1775,7 +1775,7 @@
     "latency_s": 7.525,
     "cost_usd": 0.071896,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1921,7 +1921,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -2076,19 +2076,6 @@
      "anchors": []
     },
     {
-     "index": 11,
-     "name": "Aussage 12",
-     "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
-     "citations": [
-      "2026-07-01/p6/s2.5/5",
-      "2026-07-01/p7/s2.5/1"
-     ],
-     "mark": "confirmed",
-     "confirmed_by": "judges",
-     "judged": true,
-     "anchors": []
-    },
-    {
      "index": 12,
      "name": "Aussage 13",
      "text": "Offener Prüfpunkt: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Grundlage des neuen Tarifmodells neu berechnet werden.",
@@ -2193,9 +2180,9 @@
   },
   "verification": {
    "status": "contradicted",
-   "released": 9,
+   "released": 8,
    "statements": 13,
-   "summary": "9 von 13 Aussagen des Modells belegt und übernommen",
+   "summary": "8 von 13 Aussagen des Modells belegt und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -2229,6 +2216,14 @@
      "mark": "withheld",
      "cause": "contradicts_brief",
      "reason": "Widerspricht den amtlichen Belegen"
+    },
+    {
+     "where": "claims",
+     "index": 11,
+     "name": "Aussage 12",
+     "mark": "withheld",
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
     }
    ],
    "missing_evidence": {
@@ -2242,7 +2237,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }

@@ -5,11 +5,19 @@ is called.
     python tools/commentary_rag/decision_export.py compare <folder before> <folder after> --write <folder>
 
 ``export`` reads every recorded run the repository can replay back through ``answer_gate.gate`` and
-writes what it decides: the five families of ``place_replay`` as they ran (``decisions.json``), the
-live runs whose record holds their verdicts with their own second check (``live.json``), and the five
-families once more in the mode ``enforced`` under the recorded verdicts of each of the three passes
-(``enforced.json``). It imports nothing that came with #192, so the same file runs in a checkout from
-before it: that is how both sides of the comparison are made.
+writes what it decides:
+
+* ``decisions.json``: the five families of ``place_replay`` as they ran, and the calibration answers
+  under the verdicts of 15 December (passages in the envelope) as well;
+* ``live.json``: the live runs whose record holds their verdicts, with their own second check;
+* ``enforced.json``: the five families in the mode ``enforced``, under the recorded verdicts of each
+  of the three passes;
+* ``sets.json``: the labelled statements of S1 (the development set, over the answers and questions
+  they come from), S2 and S3 at every place they stand in, per pass, without and with the second
+  check.
+
+It imports nothing that came with #192, so the same file runs in a checkout from before it: that is
+how both sides of the comparison are made.
 
 ``compare`` sets two exports against each other, occurrence by occurrence. A wording that stands in
 two runs is two rows, whatever it says.
@@ -43,6 +51,7 @@ LIVE = (  # the committed live runs whose record holds the verdicts they were de
     EVIDENCE / "2026-12-17-confirm-strict/live/runs.json",
 )
 KEY = ("family", "run_id", "where", "index")
+MORE = ("pass", "mode", "statement")  # of the rows that have them
 FIELDS = ("mark", "released", "confirmed_by", "cause", "reason")
 
 
@@ -156,12 +165,18 @@ def rows(gated: answer_gate.Gated, positions: Sequence[str], **key) -> Iterator[
 
 
 def decisions() -> list[dict]:
-    """Every statement of the five families, decided as the runs ran: without a second check."""
-    return [
+    """Every statement of the five families, decided as the runs ran: without a second check. The
+    family «calibration» holds the verdicts of 14 December; those of 15 December are one more."""
+    found = [
         row
         for run in place_replay.recorded()
         for row in rows(run.gated(), asked_about(run), family=run.family, run_id=run.run_id)
     ]
+    again = gate_replay.calibration(passage_replay.JUDGED, passage_replay.inputs()["after"])
+    for run, gated in again:
+        key = {"family": "calibration, envelope", "run_id": run["run_id"]}
+        found += rows(gated, gate_replay.QUESTIONS[run["question"]], **key)
+    return found
 
 
 def live_decisions() -> list[dict]:
@@ -184,10 +199,38 @@ def enforced_decisions() -> list[dict]:
     ]
 
 
+def set_decisions() -> list[dict]:
+    """Every labelled statement of S1, S2 and S3 at each of its places, per pass: what today's gate
+    decides without a second check, and the product with it."""
+    out = []
+    for name in second_check_replay.SETS:
+        today, product = second_check_replay.measured(name), second_check_replay.as_product(name)
+        for number, unit, place, _, with_it in second_check_replay.decisions(name):
+            key = {"family": name, "run_id": place.answer, "where": "claims", "index": place.index}
+            without = today._at("V0", "on_top", number, unit, place)
+            said = product.answers[place.answer].answer["claims"][place.index]
+            for mode, decided in (("baseline", without), ("enforced", with_it)):
+                out.append(
+                    {
+                        **key,
+                        "statement": unit.id,
+                        "pass": number,
+                        "mode": mode,
+                        "released": decided.released,
+                        "cause": decided.cause,
+                        "label": unit.label,
+                        "route": place.route,
+                        "text": said["text"],
+                    }
+                )
+    return out
+
+
 EXPORTS = {
     "decisions.json": decisions,
     "live.json": live_decisions,
     "enforced.json": enforced_decisions,
+    "sets.json": set_decisions,
 }
 
 
@@ -201,7 +244,7 @@ def listed(found: Sequence[Mapping]) -> str:
 
 def keyed(found: Sequence[Mapping]) -> dict[tuple, Mapping]:
     """The rows of an export by their key; two rows under one key are an error."""
-    out = {(*(r[k] for k in KEY), r.get("pass")): r for r in found}
+    out = {(*(r[k] for k in KEY), *(r.get(k) for k in MORE)): r for r in found}
     if len(out) != len(found):
         raise ValueError("two rows of an export have one key")
     return out

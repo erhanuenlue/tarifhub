@@ -229,7 +229,7 @@ def test_the_live_verdicts_are_pass_one_of_the_first_sheet():
         entry = v0.live(answer)
         assert entry["pass"] == 1 and entry["verdicts"] == recorded[answer.run_id]["verdicts"]
         again = v0.rows(answer, entry["verdicts"])
-        assert [r["released"] for r in again] == [
+        assert [r["released"] or "attribution" in r for r in again] == [  # as it ran, before #192
             r["released"] for r in recorded[answer.run_id]["gate"]["statements"]
         ]
 

@@ -1,0 +1,69 @@
+{
+ "_label": "REPLAY: recorded answers and verdicts through the product's gate, no model called",
+ "gate": "answer-gate/5",
+ "variant": "V1b",
+ "reproduced": {
+  "s1": {
+   "answers": 75,
+   "passes": 3,
+   "decisions": 321,
+   "sent with a marked passage ID": 144,
+   "differences": [],
+   "tables reproduced": true
+  },
+  "s2": {
+   "answers": 5,
+   "passes": 3,
+   "decisions": 156,
+   "sent with a marked passage ID": 0,
+   "differences": [],
+   "tables reproduced": true
+  },
+  "s3": {
+   "answers": 10,
+   "passes": 3,
+   "decisions": 189,
+   "sent with a marked passage ID": 0,
+   "differences": [],
+   "tables reproduced": true
+  }
+ },
+ "over every recorded run": {
+  "baseline": {
+   "answers": 97,
+   "statements": 854,
+   "released": 609,
+   "released by the code": 75,
+   "asked": 0,
+   "asked, no recorded verdict": 0,
+   "withheld by the second check (in shadow: would be)": 0,
+   "released, but not by today's gate": 0,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "responses that differ from baseline": 0
+  },
+  "shadow": {
+   "answers": 291,
+   "statements": 2562,
+   "released": 1827,
+   "released by the code": 225,
+   "asked": 1686,
+   "asked, no recorded verdict": 1305,
+   "withheld by the second check (in shadow: would be)": 1402,
+   "released, but not by today's gate": 0,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "responses that differ from baseline": 0
+  },
+  "enforced": {
+   "answers": 291,
+   "statements": 2562,
+   "released": 483,
+   "released by the code": 225,
+   "asked": 1686,
+   "asked, no recorded verdict": 1305,
+   "withheld by the second check (in shadow: would be)": 1402,
+   "released, but not by today's gate": 0,
+   "released on the judges' word without «belegt» and valid quotes": 0,
+   "responses that differ from baseline": 228
+  }
+ }
+}

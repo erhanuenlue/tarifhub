@@ -86,7 +86,9 @@ def test_the_pair_starts_from_what_today_shows_and_each_statement_has_one_outcom
         r: [len(of[k]["shown_today"]["every"]) for k in ("supported", "insufficient")]
         for r, of in made["pair"]["V1b"]["s2"].items()
     }
-    assert start == {"claude": [31, 4], "local": [11, 1]}
+    # 31 on the Claude route until #192: r025 and r040 have no other place (the local statements of
+    # run 783a302f stand a second time, in an answer on 1368.00)
+    assert start == {"claude": [29, 4], "local": [11, 1]}
 
 
 def test_code_confirmed_and_uncited_rows_are_never_asked(made):

@@ -116,8 +116,8 @@ def test_the_console_s_mock_run_is_what_the_api_sent_live():
     sent, mock = json.loads(pr.CONSOLE_RUN.read_text(encoding="utf-8")), pr.console_run()
     assert mock["answer"] == sent["answer"] and sent["answer"]["claims"]
     ran = sent["verification"]["source_check"]
-    assert ran["versions"]["gate"] == "answer-gate/2"  # as it ran; #194 and #184 raised it
-    ran["versions"]["gate"] = "answer-gate/4"
+    assert ran["versions"]["gate"] == "answer-gate/2"  # as it ran; #194, #184 and #192 raised it
+    ran["versions"]["gate"] = "answer-gate/5"
     assert ran["versions"]["brief_confirmation"] == "brief-confirmation/3"  # #204 raised it
     ran["versions"]["brief_confirmation"] = "brief-confirmation/4"
     silent = dict.fromkeys(("status", "asked", "withheld", "latency_s", "cost_usd"))

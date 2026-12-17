@@ -250,7 +250,10 @@ def _genetic(pids: Sequence[str], records: Mapping[str, Mapping]) -> list[str]:
     ]
 
 
-def _released(run: Mapping, records: Mapping[str, Mapping]) -> dict[str, bool]:
+def _released(
+    run: Mapping, records: Mapping[str, Mapping], *, with_taken: bool = False
+) -> dict[str, bool]:
+    """What the gate releases of a run, ``with_taken`` what its attribution took away as well."""
     gated = gate_replay.replay(
         run["answer"],
         ("4700.00",),
@@ -258,7 +261,10 @@ def _released(run: Mapping, records: Mapping[str, Mapping]) -> dict[str, bool]:
         gate_replay.recorded(run["verdicts"]),
         records=records,
     )
-    return {r["name"]: r["released"] for r in gated.protocol["gate"]["statements"]}
+    return {
+        r["name"]: r["released"] or (with_taken and "attribution" in r)
+        for r in gated.protocol["gate"]["statements"]
+    }
 
 
 def replay(run: Mapping) -> dict:
@@ -297,7 +303,7 @@ def judged_alone(runs: Mapping[str, Mapping]) -> dict:
     notes = {w for p, r in after.items() if "/fn" in p for w in _WORD.findall(r["text"])}
     rows = []
     for run_id, run in runs.items():
-        released = _released(run, before)
+        released = _released(run, before, with_taken=True)  # he judged them before #192
         for n, claim in enumerate(run["answer"]["claims"]):
             live = run_id not in gate_replay.inputs()["live_runs"]
             if not (live and released[f"Aussage {n + 1}"]) and (run_id, n) != (S4_RUN, S4_CLAIM):
