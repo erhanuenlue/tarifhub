@@ -1,0 +1,3675 @@
+{
+ "_label": "LIVE, 17 December 2026, revision f9c76ae: run records cut to decisions, costs and what was shown; no passage words",
+ "runs": [
+  {
+   "attempt": "1-claude-4700",
+   "run_id": "ca-20261217T175706Z-7f5821b4",
+   "created_at": "2026-12-17T17:57:06+00:00",
+   "route": "claude",
+   "positions": [
+    "4700.00"
+   ],
+   "facts_version": "facts/2 12605dce2e53",
+   "outcome": "answer",
+   "detail": null,
+   "answer_problems": null,
+   "start": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "found": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "dates_without_place": [],
+   "answer": {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben sich darauf geeinigt, dass ab dem 1. Juli 2026 die Laboratorien Ärztinnen und Ärzten im Zusammenhang mit Laboranalysen keine «fees for service» mehr bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1"
+      ]
+     },
+     {
+      "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. Damit soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+      "citations": [
+       "2026-07-01/p4/s2.4/1",
+       "2026-07-01/p6/s2.5/3"
+      ]
+     },
+     {
+      "text": "Nach Anhören der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung aber verursachergerechter zu gestalten. Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einsparen soll.",
+      "citations": [
+       "2026-07-01/p4/s2.4/2",
+       "2026-07-01/p6/s2.5/4"
+      ]
+     },
+     {
+      "text": "Begründung für die Kürzung der Auftragstaxe: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+      "citations": [
+       "2026-07-01/p5/s2.4/2"
+      ]
+     },
+     {
+      "text": "Weil die Auftragstaxe gekürzt wird, wird die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag angepasst.",
+      "citations": [
+       "2026-07-01/p4/s2.4/3"
+      ]
+     },
+     {
+      "text": "Beim Neugeborenen-Screening bleibt die gesamte Vergütung erhalten: Weil die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Diesen Ausgleich bei Position 1368.00 begründet der Kommentar damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz diese Analyse anbietet.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5",
+       "2026-07-01/p7/s2.5/1"
+      ]
+     },
+     {
+      "text": "Das Labor hatte zudem geltend gemacht, beim Neugeborenen-Screening sei der Aufwand bei der Auftragstaxe höher. Das scheint dem Kommentar plausibel, aber nicht quantifizierbar: Neugeborene werden für eine einmalige Analyse erfasst und haben häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+      "citations": [
+       "2026-07-01/p6/s2.5/3"
+      ]
+     },
+     {
+      "text": "Diese Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft.",
+      "citations": [
+       "2026-07-01/p5/s2.4/3"
+      ]
+     },
+     {
+      "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen künftig überwacht werden. Gleichzeitig läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste (ausser den Schnellen Analysen) neu tarifiert werden.",
+      "citations": [
+       "2026-07-01/p5/s2.4/3"
+      ]
+     },
+     {
+      "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen von transAL-2 auf Basis des neuen Tarifmodells neu berechnet werden.",
+      "citations": [
+       "2026-07-01/p7/s2.5/1"
+      ]
+     }
+    ],
+    "missing_evidence": [
+     "Die Passagen setzen die Kürzung um CHF 5.- nicht ausdrücklich mit der Senkung um 5 TP gleich. Ein Taxpunktwert wird nicht genannt.",
+     "Die Passagen enthalten weder den Wortlaut der Position 4700.00 in der Analysenliste noch allfällige Limitationen oder geänderte Bezeichnungen.",
+     "Übergangsbestimmungen oder eine befristete Gültigkeit der neuen Auftragstaxe nennen die Passagen nicht. Eine Evaluation bis 30. Juni 2028 ist nur für Position 1368.00 belegt.",
+     "Die Passagen sagen nicht, ob für die Auftragstaxe 4700.00 selbst eine Neuberechnung im Rahmen von transAL-2 ausdrücklich vorgesehen ist. Belegt ist nur, dass transAL-2 sämtliche Positionen ausser den Schnellen Analysen neu tarifiert."
+    ]
+   },
+   "verdicts": {
+    "claims:0": {
+     "luna": {
+      "relation": "says_nothing",
+      "probability": 0.87,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     }
+    },
+    "claims:1": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p4/s2.4/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p4/s2.4/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:2": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.96,
+      "passages": [
+       "2026-07-01/p4/s2.4/1",
+       "2026-07-01/p6/s2.5/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p4/s2.4/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:3": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.97,
+      "passages": [
+       "2026-07-01/p4/s2.4/2",
+       "2026-07-01/p6/s2.5/4"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p4/s2.4/2"
+      ],
+      "reason": null
+     }
+    },
+    "claims:4": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.97,
+      "passages": [
+       "2026-07-01/p5/s2.4/2"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p5/s2.4/2"
+      ],
+      "reason": null
+     }
+    },
+    "claims:5": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p4/s2.4/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p4/s2.4/3"
+      ],
+      "reason": null
+     }
+    },
+    "claims:6": {
+     "luna": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     }
+    },
+    "claims:7": {
+     "luna": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p6/s2.5/5",
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:8": {
+     "luna": {
+      "relation": "says_nothing",
+      "probability": 0.79,
+      "passages": [
+       "2026-07-01/p6/s2.5/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.94,
+      "passages": [
+       "2026-07-01/p6/s2.5/3"
+      ],
+      "reason": null
+     }
+    },
+    "claims:9": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.98,
+      "passages": [
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     }
+    },
+    "claims:10": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     }
+    },
+    "claims:11": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     }
+    },
+    "missing_evidence:0": {
+     "luna": {
+      "relation": "says_nothing",
+      "probability": 0.77,
+      "passages": [
+       "2026-07-01/p6/s2.5/4"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.96,
+      "passages": [
+       "2026-07-01/p6/s2.5/4"
+      ],
+      "reason": null
+     }
+    },
+    "missing_evidence:1": {
+     "luna": {
+      "relation": "says_nothing",
+      "probability": 0.72,
+      "passages": [
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     }
+    },
+    "missing_evidence:3": {
+     "luna": {
+      "relation": "says_nothing",
+      "probability": 0.7,
+      "passages": [
+       "2026-07-01/p4/s2.4/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.98,
+      "passages": [
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     }
+    }
+   },
+   "gate": {
+    "versions": {
+     "gate": "answer-gate/4",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    },
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "name": "Aussage 1",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "brief",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": true,
+       "positions": [
+        "4700.00"
+       ],
+       "word": null,
+       "why": null
+      }
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "name": "Aussage 2",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Hintergrund",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "name": "Aussage 3",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "10.-",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "name": "Aussage 4",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "5.-",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "name": "Aussage 5",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "8",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 5,
+      "name": "Aussage 6",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "4707.10",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 6,
+      "name": "Aussage 7",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 7,
+      "name": "Aussage 8",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 8,
+      "name": "Aussage 9",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "judges_disagree",
+      "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Labor",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 9,
+      "name": "Aussage 10",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "-2",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 10,
+      "name": "Aussage 11",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "-2",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 11,
+      "name": "Aussage 12",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "name": "Fehlende Evidenz 1",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "name": "Fehlende Evidenz 2",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "name": "Fehlende Evidenz 3",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 3,
+      "name": "Fehlende Evidenz 4",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "effort": "high",
+     "case": "ca-20261217T175706Z-7f5821b4",
+     "outcome": "answer",
+     "detail": null,
+     "cost_usd": 0.128992
+    }
+   ],
+   "input_tokens": 13608,
+   "seconds": 63.6,
+   "cost_usd": {
+    "model": 0.128992,
+    "luna": 0.001731,
+    "astra": 0.068992
+   },
+   "shown": [
+    {
+     "index": 0,
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "confirmed_by": "brief",
+     "anchors": [
+      {
+       "position": "4700.00",
+       "claim": "official_amendment",
+       "role": "official_amendment",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "kind": "amendment_pdf",
+       "page": 25,
+       "mode": "row",
+       "find": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ],
+       "status": "confirmed",
+       "stated": "21.6 -> 16.6",
+       "text": null,
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25"
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben sich darauf geeinigt, dass ab dem 1. Juli 2026 die Laboratorien Ärztinnen und Ärzten im Zusammenhang mit Laboranalysen keine «fees for service» mehr bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 2,
+     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. Damit soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 3,
+     "text": "Nach Anhören der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung aber verursachergerechter zu gestalten. Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einsparen soll.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2",
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 4,
+     "text": "Begründung für die Kürzung der Auftragstaxe: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 5,
+     "text": "Weil die Auftragstaxe gekürzt wird, wird die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag angepasst.",
+     "citations": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 6,
+     "text": "Beim Neugeborenen-Screening bleibt die gesamte Vergütung erhalten: Weil die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 7,
+     "text": "Diesen Ausgleich bei Position 1368.00 begründet der Kommentar damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz diese Analyse anbietet.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 9,
+     "text": "Diese Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 10,
+     "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen künftig überwacht werden. Gleichzeitig läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste (ausser den Schnellen Analysen) neu tarifiert werden.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 11,
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen von transAL-2 auf Basis des neuen Tarifmodells neu berechnet werden.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    }
+   ],
+   "notice": null,
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "timeout_s": 77.0,
+    "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+    "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+    "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+    "status": "ran",
+    "asked": 10,
+    "withheld": 0,
+    "latency_s": 13.007,
+    "cost_usd": 0.394744,
+    "unusable": 0,
+    "failed": 0,
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "not_asked",
+      "why": "confirmed_by_code"
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "geltungsbereich",
+         "status": "dropped"
+        },
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "supported",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "supported",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "supported",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Passage bestätigt die Einigung der genannten Akteure, den Zahlungsstopp ab dem 1. Juli 2026 sowie den Zusammenhang mit Laboranalysen. Die Beseitigung möglicher Fehlanreize wird zutreffend als Ziel und deren bisheriges Bestehen als Möglichkeit dargestellt. Die ausgelassenen Hintergrundangaben zur gesetzlichen Motivation und zur Initiative für den Runden Tisch verändern die Aussage nicht materiell.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p4/s2.4/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 604
+       }
+      ],
+      "objections": [
+       "einschraenkungen"
+      ],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 9.656,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1lxVei7Dm5ZdkGuetKylJb0MIG",
+        "tokens": {
+         "input": 1746,
+         "output": 692,
+         "reasoning": 41,
+         "cached": 0
+        },
+        "cost_usd": 0.041648,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "supported",
+        "p05_example_vs_recommendation": "supported",
+        "p06_intended_vs_achieved": "supported",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "supported",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die erste Passage belegt die Aussage vollständig. Die Empfehlung des Runden Tisches, die beispielhafte Reduktion um CHF 10.- per 1. Juli 2026, deren Zweck und das angestrebte jährliche Einsparvolumen von rund CHF 85 Millionen sind korrekt wiedergegeben. Die zweite Passage bestätigt zusätzlich die Empfehlung und die Beträge. Es wird weder eine verbindliche Entscheidung noch eine bereits erzielte Einsparung behauptet.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p4/s2.4/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 389
+       },
+       {
+        "id": "2026-07-01/p6/s2.5/3",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 198
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 10.993,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1leUx9kUcmgmAmv2QR3tfdmKKg",
+        "tokens": {
+         "input": 2121,
+         "output": 872,
+         "reasoning": 24,
+         "cached": 1242
+        },
+        "cost_usd": 0.051848,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "bedingung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "bedingung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "dropped"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "dropped"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "supported",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "supported",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "supported",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die erste Passage belegt sämtliche Aussagen einschliesslich des EDI-Entscheids nach Anhörung der EAMGK-AL, der verursachergerechteren Umsetzung, der Kürzung um CHF 5.- und der beiden Einsparbeträge von jeweils rund CHF 42,5 Millionen. «Einsparen soll» formuliert die zweite Einsparwirkung lediglich vorsichtiger als die Quelle. Die zusätzlichen Angaben zu Taxpunkten und Prozentsätzen in der zweiten Passage ändern die behauptete Bedeutung nicht.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p4/s2.4/2",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 433
+       },
+       {
+        "id": "2026-07-01/p6/s2.5/4",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 308
+       }
+      ],
+      "objections": [
+       "einschraenkungen"
+      ],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 13.005,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1lpg1tssNFeAlyf3e6oUfdADAQ",
+        "tokens": {
+         "input": 1950,
+         "output": 956,
+         "reasoning": 112,
+         "cached": 1242
+        },
+        "cost_usd": 0.05384,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "bedingung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "supported",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Aussage gibt die vorsichtige Schätzung, den Anteil der abgerechneten Auftragstaxen, die Höhe der vergüteten «fee for service» und die als sachgerecht erscheinende Kürzung um CHF 5.- korrekt wieder. Der Begründungszusammenhang sowie der Vorbehalt der Wirtschaftlichkeit und Billigkeit bleiben erhalten.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p5/s2.4/2",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 307
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 7.871,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1lT78v24rl98gC1vmKyGUw2lVo",
+        "tokens": {
+         "input": 1694,
+         "output": 535,
+         "reasoning": 23,
+         "cached": 1242
+        },
+        "cost_usd": 0.034952,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 5,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "bedingung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Passage bestätigt ausdrücklich den kausalen Zusammenhang mit der Kürzung der Auftragstaxe sowie die Anpassung der maximalen Kumulierbarkeit beider genannten Zuschläge von 18 auf 13 Taxpunkte pro Tag. Alle wesentlichen Angaben sind vollständig und korrekt wiedergegeben.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p4/s2.4/3",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 164
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 7.094,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1lRpcaZhFiUtSOzfB8c9IGDglv",
+        "tokens": {
+         "input": 1494,
+         "output": 454,
+         "reasoning": 72,
+         "cached": 1242
+        },
+        "cost_usd": 0.030112,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 6,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "supported",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Passage bestätigt ausdrücklich die Beibehaltung der gesamten Vergütung, sämtliche Tarifwerte und den kausalen Zusammenhang zwischen der Reduktion der Auftragstaxe und der Erhöhung des Tarifs der Position 1368.00. Die ausgelassenen Hintergrundangaben ändern die Aussage nicht.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p6/s2.5/5",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 396
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 8.521,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1lKUW4gMW5TP1o894UjClh1lZC",
+        "tokens": {
+         "input": 1636,
+         "output": 626,
+         "reasoning": 48,
+         "cached": 1242
+        },
+        "cost_usd": 0.038128,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 7,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "bedingung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "not_applicable",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "supported",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Beide Passagen belegen den Ausgleich bei Position 1368.00 und die beiden angeführten Begründungen. «Vermutlich» gibt den Vorbehalt «ist davon auszugehen» sinngemäss wieder. Die langjährige Alleinstellung des Laboratoriums in der Schweiz und der Zusammenhang mit dem Zentralisierungsargument sind korrekt wiedergegeben. Die ausgelassenen Tarifbeträge ändern die Aussage nicht.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p6/s2.5/5",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 539
+       },
+       {
+        "id": "2026-07-01/p7/s2.5/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 289
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 11.57,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1lXfmpQgtIUo8rTuJzczPETBCS",
+        "tokens": {
+         "input": 1943,
+         "output": 915,
+         "reasoning": 62,
+         "cached": 1242
+        },
+        "cost_usd": 0.052144,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 8,
+      "released_before": false,
+      "released": false,
+      "cause": "judges_disagree",
+      "state": "not_asked",
+      "why": "withheld_before"
+     },
+     {
+      "where": "claims",
+      "index": 9,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Passage bestätigt ausdrücklich sowohl die Einordnung der Änderungen als im Verhältnis zu transAL-2 vorgezogene Massnahmen als auch deren Inkrafttreten per 1. Juli 2026. Die Aussage gibt beide Sachverhalte vollständig und sinngemäss korrekt wieder.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p5/s2.4/3",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 131
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 6.946,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1lSHFb8bdcUSikBUcp9Ts9fFPc",
+        "tokens": {
+         "input": 1625,
+         "output": 375,
+         "reasoning": 47,
+         "cached": 1242
+        },
+        "cost_usd": 0.028,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 10,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "dropped"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "bedingung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "not_applicable",
+        "p02_attribution_of_values": "not_applicable",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "supported",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "supported",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "supported",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Passage bestätigt die künftige Überwachung der Kosteneinsparungen sowie die gleichzeitige planmässige Fortführung von transAL-2 und die Neutarifierung sämtlicher Positionen ausser den Schnellen Analysen. Das weggelassene «ebenfalls» verändert den Aussagegehalt nicht wesentlich.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p5/s2.4/3",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 105
+       },
+       {
+        "id": "2026-07-01/p5/s2.4/3",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 168
+       }
+      ],
+      "objections": [
+       "einschraenkungen"
+      ],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 8.425,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1lIcKREzZOvVhCfySnQjlLouLY",
+        "tokens": {
+         "input": 1650,
+         "output": 544,
+         "reasoning": 65,
+         "cached": 1242
+        },
+        "cost_usd": 0.03496,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 11,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "bedingung",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Passage bestätigt ausdrücklich die Evaluation des Tarifs der Position 1368.00 bis 30. Juni 2028 sowie die verpflichtende Neuberechnung im Rahmen von transAL-2 auf Grundlage des neuen Tarifmodells. Alle wesentlichen Angaben und Zusammenhänge sind vollständig wiedergegeben.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p7/s2.5/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 194
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 6.601,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA1l9WDDiC4mEdlkrCg9t1XUwFhG",
+        "tokens": {
+         "input": 1579,
+         "output": 412,
+         "reasoning": 11,
+         "cached": 1242
+        },
+        "cost_usd": 0.029112,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 3,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     }
+    ]
+   },
+   "validity": [
+    {
+     "position": "4700.00",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "way": "position_section"
+    }
+   ],
+   "cost_parts_usd": {
+    "generation": 0.128992,
+    "source check": 0.070723,
+    "second check": 0.394744
+   },
+   "counted": {
+    "run_id": "ca-20261217T175706Z-7f5821b4",
+    "route": "claude",
+    "positions": [
+     "4700.00"
+    ],
+    "mode": "enforced",
+    "outcome": "answer",
+    "generated": 12,
+    "released by the code": 1,
+    "released after both checks": 10,
+    "withheld before the second check": {
+     "judges_disagree": 1
+    },
+    "withheld by the second check": {},
+    "second judge asked": 10,
+    "of them without a verdict": 0,
+    "requests sent": 10,
+    "added seconds": 13.007,
+    "added USD": 0.394744,
+    "whole run seconds": 63.6,
+    "answering model and today's judges USD": 0.199715,
+    "released on the judges' word without «belegt» and valid quotes": 0,
+    "shown, but withheld in the record": 0
+   }
+  },
+  {
+   "attempt": "2-claude-1012-1745",
+   "run_id": "ca-20261217T175859Z-ac1ebe75",
+   "created_at": "2026-12-17T17:58:59+00:00",
+   "route": "claude",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "facts_version": "facts/2 12605dce2e53",
+   "outcome": "answer",
+   "detail": null,
+   "answer_problems": null,
+   "start": [
+    [
+     "2026-07-01/p3/s2.2/1",
+     "brief"
+    ],
+    [
+     "2026-07-01/p4/s2.2/1",
+     "validity"
+    ],
+    [
+     "2026-07-01/p4/s2.3/2",
+     "initial"
+    ],
+    [
+     "2026-07-01/p7/s2.6/1",
+     "initial"
+    ],
+    [
+     "2026-07-01/p4/s2.4/1",
+     "initial"
+    ]
+   ],
+   "found": [
+    "2026-07-01/p5/s2.4/1",
+    "2026-07-01/p8/s4.1/1",
+    "2026-07-01/p4/s2.3/1",
+    "2026-07-01/p3/s2.1/2",
+    "2026-07-01/p3/s2.1/1"
+   ],
+   "dates_without_place": [],
+   "answer": {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Die Positionen 1012.00 und 1745.00 gehören zu einer Gruppe immunhämatologischer Positionen. Für alle diese Positionen wird dasselbe Referenzdokument aktualisiert. Zur Gruppe gehören auch 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00.",
+      "citations": [
+       "2026-07-01/p3/s2.2/1"
+      ]
+     },
+     {
+      "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+      "citations": [
+       "2026-07-01/p3/s2.2/1"
+      ]
+     },
+     {
+      "text": "Damit hängt die Änderung in der Spalte Bemerkungen von 1012.00 und 1745.00 zusammen: Der Verweis zeigt neu auf die Version mit Gültigkeit ab 01.02.2026. Zuvor nannte er die Version mit Gültigkeit ab 01.02.2022. Laut Kommentar handelt es sich um die Aktualisierung des Referenzdokuments für diese immunhämatologischen Positionen.",
+      "citations": [
+       "2026-07-01/p3/s2.2/1"
+      ]
+     },
+     {
+      "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "citations": [
+       "2026-07-01/p4/s2.2/1"
+      ]
+     },
+     {
+      "text": "Das Datum 01.02.2026 gibt an, seit wann die neue Version des Referenzdokuments gültig ist. In der Analysenliste gilt die angepasste Referenzierung erst ab dem 1. Juli 2026.",
+      "citations": [
+       "2026-07-01/p3/s2.2/1",
+       "2026-07-01/p4/s2.2/1"
+      ]
+     }
+    ],
+    "missing_evidence": [
+     "Die Passagen sagen nicht, was sich inhaltlich in der neuen Version des SVMT/B-CH SRK-Referenzdokuments geändert hat.",
+     "Die Passagen begründen die Aktualisierung des immunhämatologischen Referenzdokuments nicht. Begründet wird nur die Aktualisierung eines anderen Referenzdokuments, der «Bonnes Pratiques» zur Hochdurchsatz-Sequenzierung.",
+     "Die Passagen sagen nichts zu Folgen für Abrechnung, Leistungserbringung oder Laborpraxis bei 1012.00 und 1745.00.",
+     "Dass die Taxpunkte unverändert bleiben, steht nur in den verifizierten Angaben des Briefs. Die Passagen erwähnen die Taxpunkte dieser Positionen nicht.",
+     "Die Passagen sagen nicht, ob es zwischen dem 01.02.2026 und dem 1. Juli 2026 eine Übergangsregelung gibt."
+    ]
+   },
+   "verdicts": {
+    "claims:0": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p3/s2.2/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p3/s2.2/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:1": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.96,
+      "passages": [
+       "2026-07-01/p3/s2.2/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p3/s2.2/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:3": {
+     "luna": {
+      "relation": "says_nothing",
+      "probability": 0.79,
+      "passages": [
+       "2026-07-01/p4/s2.2/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p4/s2.2/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:4": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.95,
+      "passages": [
+       "2026-07-01/p3/s2.2/1",
+       "2026-07-01/p4/s2.2/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.999,
+      "passages": [
+       "2026-07-01/p4/s2.2/1"
+      ],
+      "reason": null
+     }
+    },
+    "missing_evidence:0": {
+     "luna": {
+      "relation": "contradicts",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p3/s2.2/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p3/s2.2/1"
+      ],
+      "reason": null
+     }
+    },
+    "missing_evidence:1": {
+     "luna": {
+      "relation": "contradicts",
+      "probability": 0.97,
+      "passages": [
+       "2026-07-01/p4/s2.3/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.999,
+      "passages": [
+       "2026-07-01/p4/s2.3/1"
+      ],
+      "reason": null
+     }
+    },
+    "missing_evidence:2": {
+     "luna": {
+      "relation": "says_nothing",
+      "probability": 0.18999999999999995,
+      "passages": [
+       "2026-07-01/p8/s4.1/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.999,
+      "passages": [
+       "2026-07-01/p3/s2.2/1"
+      ],
+      "reason": null
+     }
+    },
+    "missing_evidence:3": {
+     "luna": {
+      "relation": "contradicts",
+      "probability": 0.96,
+      "passages": [
+       "2026-07-01/p3/s2.1/2"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p5/s2.4/1"
+      ],
+      "reason": null
+     }
+    },
+    "missing_evidence:4": {
+     "luna": {
+      "relation": "says_nothing",
+      "probability": 0.81,
+      "passages": [
+       "2026-07-01/p4/s2.4/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p4/s2.2/1"
+      ],
+      "reason": null
+     }
+    }
+   },
+   "gate": {
+    "versions": {
+     "gate": "answer-gate/4",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    },
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "name": "Aussage 1",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1013.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "name": "Aussage 2",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Referenzdokument",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "name": "Aussage 3",
+      "mark": "withheld",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "contradicts_brief",
+      "reason": "Widerspricht den amtlichen Belegen",
+      "numbers": [
+       "01.02.2022"
+      ],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Damit",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "name": "Aussage 4",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "judges_disagree",
+      "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Diese",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "name": "Aussage 5",
+      "mark": "unconfirmed",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "judge_partly",
+      "reason": "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt",
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "01.02.2026",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "name": "Fehlende Evidenz 1",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "name": "Fehlende Evidenz 2",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "name": "Fehlende Evidenz 3",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 3,
+      "name": "Fehlende Evidenz 4",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 4,
+      "name": "Fehlende Evidenz 5",
+      "mark": "unchecked",
+      "released": false,
+      "confirmed_by": null,
+      "cause": "missing_evidence",
+      "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "effort": "high",
+     "case": "ca-20261217T175859Z-ac1ebe75",
+     "outcome": "answer",
+     "detail": null,
+     "cost_usd": 0.08618
+    }
+   ],
+   "input_tokens": 13305,
+   "seconds": 48.0,
+   "cost_usd": {
+    "model": 0.08618,
+    "luna": 0.001937,
+    "astra": 0.056656
+   },
+   "shown": [
+    {
+     "index": 0,
+     "text": "Die Positionen 1012.00 und 1745.00 gehören zu einer Gruppe immunhämatologischer Positionen. Für alle diese Positionen wird dasselbe Referenzdokument aktualisiert. Zur Gruppe gehören auch 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00.",
+     "citations": [
+      "2026-07-01/p3/s2.2/1"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 1,
+     "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+     "citations": [
+      "2026-07-01/p3/s2.2/1"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    }
+   ],
+   "notice": null,
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "timeout_s": 77.0,
+    "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+    "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+    "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+    "status": "ran",
+    "asked": 3,
+    "withheld": 1,
+    "latency_s": 15.31,
+    "cost_usd": 0.127688,
+    "unusable": 0,
+    "failed": 0,
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Passage nennt exakt alle sieben Positionen als immunhämatologische Positionen und ordnet ihnen ein gemeinsames Referenzdokument zu, das aktualisiert wird. Die Aufteilung der vollständigen Aufzählung auf zwei Sätze sowie das Weglassen des Dokumenttitels und des Gültigkeitsdatums der neuen Version ändern den Aussagegehalt nicht.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p3/s2.2/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 434
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 9.09,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA3Ig3jErtUvoAMh0FbhbAkVBhKa",
+        "tokens": {
+         "input": 1688,
+         "output": 618,
+         "reasoning": 53,
+         "cached": 1242
+        },
+        "cost_usd": 0.038224,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "dropped"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "supported",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Der vollständige Dokumenttitel, die Aktualisierung auf die neue Version und deren Gültigkeit seit 01.02.2026 sind ausdrücklich belegt. Die ausgelassene Aufzählung der betroffenen Tarifpositionen verändert die Aussage über Titel und Aktualisierung des Referenzdokuments nicht.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p3/s2.2/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 434
+       }
+      ],
+      "objections": [
+       "einschraenkungen"
+      ],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 7.52,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA3IGrprPKiabjy357dINar7vjwH",
+        "tokens": {
+         "input": 1700,
+         "output": 594,
+         "reasoning": 33,
+         "cached": 1242
+        },
+        "cost_usd": 0.03736,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "released_before": false,
+      "released": false,
+      "cause": "contradicts_brief",
+      "state": "not_asked",
+      "why": "withheld_before"
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "released_before": false,
+      "released": false,
+      "cause": "judges_disagree",
+      "state": "not_asked",
+      "why": "withheld_before"
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "released_before": true,
+      "released": false,
+      "cause": "judge_partly",
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "dropped"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "unsupported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "unsupported"
+       },
+       "urteil": "teilweise",
+       "begruendung": "Beide Daten und ihre unterschiedliche Bedeutung sind belegt: Die neue Dokumentversion ist seit 01.02.2026 gültig, die Änderungen treten am 1. Juli 2026 in Kraft. Die Zuordnung zur Analysenliste ist in den gelieferten Passagen jedoch nicht ausdrücklich belegt. Genannt werden lediglich die betroffenen immunhämatologischen Positionen und im Dokumenttitel Anhang 3 KLV.",
+       "grenzfall": true
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p3/s2.2/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 434
+       },
+       {
+        "id": "2026-07-01/p4/s2.2/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 50
+       }
+      ],
+      "objections": [
+       "p08_scope_and_enumeration",
+       "p10_omission_and_strengthening",
+       "einschraenkungen"
+      ],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 15.308,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA3IZD0pkyfJamY8mVkIdctwhhzf",
+        "tokens": {
+         "input": 1838,
+         "output": 935,
+         "reasoning": 286,
+         "cached": 1242
+        },
+        "cost_usd": 0.052104,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 3,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     },
+     {
+      "where": "missing_evidence",
+      "index": 4,
+      "released_before": false,
+      "released": false,
+      "cause": "missing_evidence",
+      "state": "not_asked",
+      "why": "missing_evidence"
+     }
+    ]
+   },
+   "validity": [
+    {
+     "position": "1012.00",
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "way": "own_section"
+    },
+    {
+     "position": "1745.00",
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "way": "own_section"
+    }
+   ],
+   "cost_parts_usd": {
+    "generation": 0.08618,
+    "source check": 0.058593,
+    "second check": 0.127688
+   },
+   "counted": {
+    "run_id": "ca-20261217T175859Z-ac1ebe75",
+    "route": "claude",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "mode": "enforced",
+    "outcome": "answer",
+    "generated": 5,
+    "released by the code": 0,
+    "released after both checks": 2,
+    "withheld before the second check": {
+     "contradicts_brief": 1,
+     "judges_disagree": 1
+    },
+    "withheld by the second check": {
+     "semantic_partial": 1
+    },
+    "second judge asked": 3,
+    "of them without a verdict": 0,
+    "requests sent": 3,
+    "added seconds": 15.31,
+    "added USD": 0.127688,
+    "whole run seconds": 48.0,
+    "answering model and today's judges USD": 0.144773,
+    "released on the judges' word without «belegt» and valid quotes": 0,
+    "shown, but withheld in the record": 0
+   }
+  },
+  {
+   "attempt": "3-local-4700",
+   "run_id": "ca-20261217T180009Z-c7ebd8e6",
+   "created_at": "2026-12-17T18:00:09+00:00",
+   "route": "local",
+   "positions": [
+    "4700.00"
+   ],
+   "facts_version": "facts/2 12605dce2e53",
+   "outcome": "answer",
+   "detail": null,
+   "answer_problems": null,
+   "start": [
+    [
+     "2026-07-01/p6/s2.5/3",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/4",
+     "brief"
+    ],
+    [
+     "2026-07-01/p6/s2.5/5",
+     "brief"
+    ],
+    [
+     "2026-07-01/p7/s2.5/1",
+     "continuation"
+    ],
+    [
+     "2026-07-01/p5/s2.4/3",
+     "validity"
+    ]
+   ],
+   "found": [],
+   "dates_without_place": [],
+   "answer": {
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+      "citations": []
+     },
+     {
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "citations": [
+       "2026-07-01/p5/s2.4/3"
+      ]
+     },
+     {
+      "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     },
+     {
+      "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+      "citations": [
+       "2026-07-01/p7/s2.5/1"
+      ]
+     },
+     {
+      "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+      "citations": [
+       "2026-07-01/p7/s2.5/1"
+      ]
+     },
+     {
+      "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
+      "citations": [
+       "2026-07-01/p7/s2.5/1"
+      ]
+     },
+     {
+      "text": "Die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "citations": [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     }
+    ],
+    "missing_evidence": []
+   },
+   "verdicts": {
+    "claims:0": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.94,
+      "passages": [
+       "2026-07-01/p6/s2.5/3",
+       "2026-07-01/p6/s2.5/4",
+       "2026-07-01/p6/s2.5/5",
+       "2026-07-01/p7/s2.5/1",
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 0.999,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     }
+    },
+    "claims:1": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.96,
+      "passages": [
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p5/s2.4/3"
+      ],
+      "reason": null
+     }
+    },
+    "claims:2": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.96,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     }
+    },
+    "claims:3": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.97,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:4": {
+     "luna": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:5": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.95,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p7/s2.5/1"
+      ],
+      "reason": null
+     }
+    },
+    "claims:6": {
+     "luna": {
+      "relation": "supports",
+      "probability": 0.99,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     },
+     "astra": {
+      "relation": "supports",
+      "probability": 1.0,
+      "passages": [
+       "2026-07-01/p6/s2.5/5"
+      ],
+      "reason": null
+     }
+    }
+   },
+   "gate": {
+    "versions": {
+     "gate": "answer-gate/4",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    },
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "name": "Aussage 1",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "brief",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": true,
+       "positions": [
+        "4700.00"
+       ],
+       "word": null,
+       "why": null
+      }
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "name": "Aussage 2",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "-2",
+       "why": "not a fact of the brief"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "name": "Aussage 3",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Begründung",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "name": "Aussage 4",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Als",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "name": "Aussage 5",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "Argument",
+       "why": "not a word of the fixed forms"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 5,
+      "name": "Aussage 6",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     },
+     {
+      "where": "claims",
+      "index": 6,
+      "name": "Aussage 7",
+      "mark": "confirmed",
+      "released": true,
+      "confirmed_by": "judges",
+      "cause": null,
+      "reason": null,
+      "numbers": [],
+      "dropped_citations": [],
+      "brief": {
+       "confirmed": false,
+       "positions": [],
+       "word": "1368.00",
+       "why": "not a selected position"
+      }
+     }
+    ]
+   },
+   "attempts": [],
+   "input_tokens": 3437,
+   "seconds": 48.0,
+   "cost_usd": {
+    "model": 0.0,
+    "luna": 0.000428,
+    "astra": 0.032424
+   },
+   "shown": [
+    {
+     "index": 0,
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "confirmed_by": "brief",
+     "anchors": [
+      {
+       "position": "4700.00",
+       "claim": "official_amendment",
+       "role": "official_amendment",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "kind": "amendment_pdf",
+       "page": 25,
+       "mode": "row",
+       "find": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ],
+       "status": "confirmed",
+       "stated": "21.6 -> 16.6",
+       "text": null,
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25"
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 2,
+     "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 3,
+     "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 4,
+     "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 5,
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    },
+    {
+     "index": 6,
+     "text": "Die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "confirmed_by": "judges",
+     "anchors": []
+    }
+   ],
+   "notice": null,
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "timeout_s": 77.0,
+    "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+    "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+    "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+    "status": "ran",
+    "asked": 6,
+    "withheld": 0,
+    "latency_s": 7.737,
+    "cost_usd": 0.17364,
+    "unusable": 0,
+    "failed": 0,
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "not_asked",
+      "why": "confirmed_by_code"
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Aussage stimmt wortwörtlich mit der Quelle überein. Sowohl die Einordnung als gegenüber transAL-2 vorgezogene Massnahmen als auch das Inkrafttreten per 1. Juli 2026 sind ausdrücklich belegt.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p5/s2.4/3",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 131
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 6.086,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA4ZU0ZZk6NdCsqZQiBP50Nh9QHH",
+        "tokens": {
+         "input": 1631,
+         "output": 341,
+         "reasoning": 13,
+         "cached": 1242
+        },
+        "cost_usd": 0.026688,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "not_applicable",
+        "p02_attribution_of_values": "not_applicable",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Aussage entspricht dem Wortlaut der Quelle. Sowohl die Begründung als auch die Einschränkung auf den spezifischen Fall des Neugeborenen-Screenings sind vollständig wiedergegeben.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p6/s2.5/5",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 142
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 6.08,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA4ZnghuqKC6HIi88pIgB8rb0aL5",
+        "tokens": {
+         "input": 1608,
+         "output": 359,
+         "reasoning": 53,
+         "cached": 1242
+        },
+        "cost_usd": 0.027224,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "bedingung",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "not_applicable",
+        "p02_attribution_of_values": "not_applicable",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "supported",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Aussage stimmt wortwörtlich mit der Quelle überein. Sowohl die Stellung als einziger Anbieter der Analyse als auch der Vorbehalt «ist davon auszugehen» und die Zuordnung zum Laboratorium sind vollständig übernommen.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p7/s2.5/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 114
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 5.25,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA4YJSnbYXQPXEnmEH8v3Z55ozQ8",
+        "tokens": {
+         "input": 1562,
+         "output": 360,
+         "reasoning": 30,
+         "cached": 1242
+        },
+        "cost_usd": 0.026896,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 4,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "not_applicable",
+        "p02_attribution_of_values": "not_applicable",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "not_applicable",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "supported",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Aussage stimmt wörtlich mit der Passage überein. Die Zurückweisung des Zentralisierungsarguments und ihre Begründung durch die langjährige Alleinanbieterstellung des Laboratoriums in der Schweiz sind vollständig belegt.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p7/s2.5/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 170
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 6.061,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA4YX9CTEVjCbhSkWBfiyFlaXKqx",
+        "tokens": {
+         "input": 1571,
+         "output": 373,
+         "reasoning": 37,
+         "cached": 1242
+        },
+        "cost_usd": 0.027488,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 5,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "vorbehalt",
+         "status": "kept"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "bedingung",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "supported",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Aussage stimmt wortwörtlich mit der Passage überein. Positionsnummer, Evaluationsfrist, Verpflichtung zur Neuberechnung, Revisionsrahmen und Berechnungsgrundlage sind vollständig belegt.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p7/s2.5/1",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 194
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 6.574,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA4ZG318kSwiW3cVxF9wtH9Wzk2w",
+        "tokens": {
+         "input": 1587,
+         "output": 403,
+         "reasoning": 20,
+         "cached": 1242
+        },
+        "cost_usd": 0.028816,
+        "detail": null
+       }
+      ]
+     },
+     {
+      "where": "claims",
+      "index": 6,
+      "released_before": true,
+      "released": true,
+      "cause": null,
+      "state": "answered",
+      "error": null,
+      "answer": {
+       "einschraenkungen": [
+        {
+         "art": "geltungsbereich",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "not_restated"
+        },
+        {
+         "art": "geltungsbereich",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        },
+        {
+         "art": "zuordnung",
+         "status": "kept"
+        }
+       ],
+       "pruefpunkte": {
+        "p01_numbers_units_dates_amounts": "supported",
+        "p02_attribution_of_values": "supported",
+        "p03_conditions_limitations_exceptions": "supported",
+        "p04_recommendation_vs_decision": "not_applicable",
+        "p05_example_vs_recommendation": "not_applicable",
+        "p06_intended_vs_achieved": "supported",
+        "p07_causality_and_subject": "supported",
+        "p08_scope_and_enumeration": "supported",
+        "p09_actor": "not_applicable",
+        "p10_omission_and_strengthening": "supported"
+       },
+       "urteil": "belegt",
+       "begruendung": "Die Passage bestätigt die Beibehaltung der gesamten Vergütung, die Erhöhung des Tarifs der Position 1368.00 und die ursächliche Reduktion der Auftragstaxe mit sämtlichen genannten TP-Werten. Die ausgelassenen Hintergrundangaben zu den bisherigen Tarifen verändern die Aussage nicht.",
+       "grenzfall": false
+      },
+      "quotes": [
+       {
+        "id": "2026-07-01/p6/s2.5/5",
+        "outcome": "verbatim",
+        "form": "text",
+        "characters": 396
+       }
+      ],
+      "objections": [],
+      "attempts": [
+       {
+        "number": 1,
+        "error": null,
+        "status": 200,
+        "final": true,
+        "halts": false,
+        "latency_s": 7.733,
+        "model": "gpt-6.3-astra",
+        "reply_id": "chatcmpl-EwA4YS2hGN2N86wBK68xblZSP6WEc",
+        "tokens": {
+         "input": 1641,
+         "output": 585,
+         "reasoning": 19,
+         "cached": 1242
+        },
+        "cost_usd": 0.036528,
+        "detail": null
+       }
+      ]
+     }
+    ]
+   },
+   "validity": [
+    {
+     "position": "4700.00",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "way": "position_section"
+    }
+   ],
+   "cost_parts_usd": {
+    "generation": 0.0,
+    "source check": 0.032852,
+    "second check": 0.17364
+   },
+   "counted": {
+    "run_id": "ca-20261217T180009Z-c7ebd8e6",
+    "route": "local",
+    "positions": [
+     "4700.00"
+    ],
+    "mode": "enforced",
+    "outcome": "answer",
+    "generated": 7,
+    "released by the code": 1,
+    "released after both checks": 6,
+    "withheld before the second check": {},
+    "withheld by the second check": {},
+    "second judge asked": 6,
+    "of them without a verdict": 0,
+    "requests sent": 6,
+    "added seconds": 7.737,
+    "added USD": 0.17364,
+    "whole run seconds": 48.0,
+    "answering model and today's judges USD": 0.032852,
+    "released on the judges' word without «belegt» and valid quotes": 0,
+    "shown, but withheld in the record": 0
+   }
+  }
+ ]
+}

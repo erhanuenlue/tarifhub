@@ -16,7 +16,9 @@ console's code are unchanged. No holdout, no frozen Z4 question and no 2027 mate
   Nothing is newly released.
 - **REPLAY, three states side by side:** the earlier reports stay byte for byte. What the same commands gave just before this ticket and
   what they give now stand beside them, with every differing figure.
-- **LIVE:** not run yet.
+- **LIVE, three runs, each at its first attempt, USD 1.07:** the code confirmed no "in Kraft". On 4700.00 both routes showed the sentence
+  with the passage that dates the change (page 5), on the judges' and the second check's word. On 1012.00 and 1745.00 it was withheld,
+  although it cited the right passage.
 
 ## What the code confirms now
 
@@ -157,7 +159,59 @@ read them from that target. Run before and after that change with the same input
 
 ## LIVE
 
-Not run yet.
+Three runs through the console of a native installation of this session, on 17 December 2026 at revision `f9c76ae`, after the review and
+its recheck. Fresh database files, an own run and ledger folder per attempt. No attempt was repeated.
+
+| | Claude, 4700.00 | Claude, 1012.00 and 1745.00 | Local, 4700.00 |
+| --- | --- | --- | --- |
+| Run | `ca-20261217T175706Z-7f5821b4` | `ca-20261217T175859Z-ac1ebe75` | `ca-20261217T180009Z-c7ebd8e6` |
+| Answering model | claude-opus-5-5 | claude-opus-5-5 | qwen3:4b-instruct-2507-q4_K_M |
+| Versions | `answer-gate/4`, `brief-confirmation/4` | the same | the same |
+| Source check, rule strict: calls to luna, astra | 13, 1 | 11, 1 | 4, 1 |
+| Second check V1b, enforced: asked, withheld | 10, 0 | 3, 1 | 6, 0 |
+| Statements generated | 12 | 5 | 7 |
+| released by the code | 1 | 0 | 1 |
+| released by the judges and the second check | 10 | 2 | 6 |
+| withheld | 1 | 3 | 0 |
+| Seconds | 63.6 | 48.0 | 48.0 |
+| Generation, USD | 0.1290 (Anthropic) | 0.0862 (Anthropic) | 0 (local) |
+| Source check, USD (OpenAI) | 0.0707 | 0.0586 | 0.0329 |
+| Second check, USD (OpenAI) | 0.3947 | 0.1277 | 0.1736 |
+| Sum, USD | 0.5945 | 0.2725 | 0.2065 |
+
+Calculated cost: Anthropic USD 0.2152, OpenAI USD 0.8582, together USD 1.0734 of the safeguard of USD 100. The generation agrees with the
+run's ledger, the two checks stand in the run record only. The configured limits alone would allow a single run to cost far more (40
+statements at the second check's output limit are about USD 51); the measured runs are far from that.
+
+In every run no check failed, the released texts in the browser are those of the record, the marks and the reasons of the withheld ones
+are the gate's, and the official line opened its page (25; 5 and 19).
+
+**Every "in Kraft" statement:**
+
+| Run, statement | Text | Cites | Passage that dates the change (`validity`) | Decision |
+| --- | --- | --- | --- | --- |
+| Claude, 4700.00, 9 | «Diese Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft.» | p. 5, section 2.4 (`p5/s2.4/3`) | the same | shown, "bestätigt (Prüfmodelle)"; both judges and the second check |
+| Claude, 1012.00 and 1745.00, 3 | «Diese Änderungen treten per 1. Juli 2026 in Kraft.» | p. 4, section 2.2 (`p4/s2.2/1`) | the same, for both positions | withheld: luna finds that the passage says nothing of it (0.79), astra that it supports it (1.0) |
+| Local, 4700.00, 1 | «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.» | p. 5, section 2.4 (`p5/s2.4/3`) | the same | shown, "bestätigt (Prüfmodelle)"; both judges and the second check |
+
+None was confirmed by the code, and neither of the two shown has a foreign source. The withheld one is a true statement with the right
+passage: the reader still gets the date from the official line. None of the three has one of the two fixed forms, so the rule itself
+was not exercised live; that it refuses them is shown by the tests and the replay.
+
+Found while reading, outside this ticket: the local answer shows «Die Begründung dafür ist, dass die Argumente zur Reduktion der
+Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.» right after the sentence on the entry into force. The cited
+passage gives that as the reason for raising 1368.00, not for lowering 4700.00. Read alone each judge finds it supported; "dafür" points
+at the wrong change.
+
+![LIVE, Claude route, 4700.00](2026-12-17-confirm-strict/live/1-claude-4700/live-claude-4700-1.png)
+
+![LIVE, Claude route, 1012.00 and 1745.00](2026-12-17-confirm-strict/live/2-claude-1012-1745/live-claude-1012-1745.png)
+
+![LIVE, local route, 4700.00](2026-12-17-confirm-strict/live/3-local-4700/live-local-4700-1.png)
+
+The opened pages: [page 5](2026-12-17-confirm-strict/live/2-claude-1012-1745/live-claude-1012-1745-page-5.png) and
+[page 19](2026-12-17-confirm-strict/live/2-claude-1012-1745/live-claude-1012-1745-page-19.png) of the amendment. The records without the passages'
+words: [runs.json](2026-12-17-confirm-strict/live/runs.json).
 
 ## Independent review
 
@@ -173,7 +227,9 @@ each corrected with a test that failed first:
 | P2: a target folder that leads to the archive made two commands read the archived tables | such tables are refused |
 | P3: with two positions the reason of a refusal depended on their order | a conflict the brief found at any named position is reported first |
 
-None of the corrections moves a recorded decision or a figure of the new measurement.
+None of the corrections moves a recorded decision or a figure of the new measurement. One recheck of the correction alone
+(`9219ec0..f9c76ae`, same model and effort) has no finding; 101 tests that write temporary files did not run in its read-only sandbox. They
+pass in the full suite (3822 passed, 0 skipped).
 
 ## Limits
 
@@ -188,7 +244,7 @@ None of the corrections moves a recorded decision or a figure of the new measure
   code, with the commentary's own sentence as its source, is the outlook.
 - **Whether the judges source an entry into force rightly is not established.** In a constructed case (4700.00 alone, the passages of
   pages 5 and 7 supplied) the judges released a sentence that cited only page 7, which dates 1368.00. In the seven recorded statements
-  the passage for 4700.00 was not supplied, so they say nothing about it.
+  the passage for 4700.00 was not supplied, so they say nothing about it. The two LIVE statements shown cite the right passage: two cases.
 - **The commentary's silence does not block** the other dated forms, by decision.
 - **The positive list of wordings fails closed.** A sentence on an entry into force in a new wording ends the confirmation, also a
   harmless one. Only stored sentences with "tritt" or "treten" and "in Kraft" are read: a denial in other words is not seen.
@@ -230,6 +286,16 @@ $RUN -m pytest tools/commentary_rag -q
 ```
 
 `test_measurement.py` as a script writes `differences.json`; as a test it checks that file, the pins and the refusals.
+
+**LIVE**, paid, against a native start ([commands](../agents/change-analyst.md)) with July 2026 imported; `ANALYST_E2E_ROUTE` is the route the API
+runs (`local` for the third run):
+
+```bash
+(cd apps/tarifguard && ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS=1 ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/4700 \
+  npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts)
+(cd apps/tarifguard && ANALYST_E2E_ROUTE=claude ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/official-date \
+  npx playwright test -c playwright.analyst.config.ts e2e-live/official-date.live.spec.ts)
+```
 
 **Base rerun**, in a throwaway copy, because these commands still write into their own pages there:
 
