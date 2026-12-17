@@ -38,9 +38,14 @@ coverage without a conflict or an open point, and an amendment page to open. On 
 A refusal is no verdict on the claim: it only means the code does not confirm it, and the judges
 decide as before.
 
-Not confirmed by design: what a position's text says. The code confirms that a position changed and
-from which edition; the brief's official check compares the tax points the amendment prints, not its
-wording, so the code has nothing official to hold a text against.
+Not confirmed by design:
+
+* An entry into force ("Die Änderung tritt per 1. Juli 2026 in Kraft."). Only the commentary states
+  one, and the place the code could show is the amendment's page, which does not. The two forms are
+  read in order to refuse them with that reason (``IN_FORCE``).
+* What a position's text says. The code confirms that a position changed and from which edition; the
+  brief's official check compares the tax points the amendment prints, not its wording, so the code
+  has nothing official to hold a text against.
 """
 
 from __future__ import annotations
@@ -94,17 +99,19 @@ PAIR = (  # two tariffs side by side, each with its own step: "der Tarif" is no 
     rf"und der tarif {_OF} STEP {_TURNED}",
     rf"{_ITS_TARIFF} {_TURNS} STEP (?:,|und) der tarif {_OF} {_TURNS} STEP",
 )
-CHANGES = (  # the positions changed, and when
-    rf"die (?:änderung|änderungen) (?:der|von) (?:position|positionen) {_LIST} (?:tritt|treten) DATE in kraft",
-    r"die (?:änderung|änderungen)(?: der positionen)? (?:tritt|treten) DATE in kraft(?: \( EDITION \))?",
+CHANGES = (  # the positions changed, and by which edition
     rf"die position NUMBER{_LABEL} {_IS} {_WHEN} geändert",
     rf"die positionen {_LIST} {_IS} {_WHEN} geändert",
     rf"{_ITS_TARIFF} {_IS} {_WHEN} geändert",
     rf"die tarife von {_CODE} und von {_CODE} {_IS} {_WHEN} geändert",
     rf"für {_CODE} und für {_CODE} {_IS} {_WHEN} der tarif geändert",
 )
+IN_FORCE = (  # read in order to refuse them: the code has no source for an entry into force
+    rf"die (?:änderung|änderungen) (?:der|von) (?:position|positionen) {_LIST} (?:tritt|treten) DATE in kraft",
+    r"die (?:änderung|änderungen)(?: der positionen)? (?:tritt|treten) DATE in kraft(?: \( EDITION \))?",
+)
 KEPT = (rf"{_ITS_TARIFF} (?:bleibt|bleiben|blieb|blieben) unverändert",)
-VOCABULARY = frozenset(re.findall("[a-zäöü]+", " ".join(STEPS + PAIR + CHANGES + KEPT)))
+VOCABULARY = frozenset(re.findall("[a-zäöü]+", " ".join(STEPS + PAIR + CHANGES + IN_FORCE + KEPT)))
 
 _N = r"(?<![\d.,])\d+(?:[.,]\d+)?(?![\d]|[.,]\d)"
 _TP = rf"(?:\s*{pe.UNIT}(?:\s*\(TP\))?(?!\w))"
@@ -532,6 +539,11 @@ def _stated(
     """What a sentence of a fixed form states of the positions it names."""
     shape = " ".join(t.symbol for t in sentence)
     clauses = [sentence]
+    if _has(IN_FORCE, shape):
+        raise _Refused(
+            "in Kraft",
+            "the code has no verified source for an entry into force: the commentary states it",
+        )
     if _has(PAIR, shape):
         step = next(n for n, t in enumerate(sentence) if t.kind == "STEP")
         joint = next(n for n in range(step, len(sentence)) if sentence[n].symbol in (",", "und"))

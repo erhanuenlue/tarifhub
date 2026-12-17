@@ -796,8 +796,12 @@ def test_the_code_confirms_no_entry_into_force(text, count, a, b, status):
     refuses(found, "the code has no verified source for an entry into force")
 
 
-def test_the_gate_never_marks_an_entry_into_force_as_the_code_s():
-    for text, _ in IN_FORCE.values():
-        gated = through_the_gate(text.format(a="1745.00", b="1012.00"), stored("1745.00"), stored("1012.00"))
-        (row,) = gated.protocol["gate"]["statements"]
-        assert (row["released"], row["confirmed_by"], row["cause"]) == (False, None, "uncited")
+@pytest.mark.parametrize("name", IN_FORCE)
+def test_the_gate_never_releases_an_entry_into_force_on_the_code_s_word(name):
+    text = IN_FORCE[name][0].format(a="1745.00", b="1012.00")
+    (row,) = through_the_gate(text, stored("1745.00"), stored("1012.00")).protocol["gate"][
+        "statements"
+    ]
+
+    cause = "contradicts_brief" if name == "another date" else "uncited"
+    assert (row["released"], row["confirmed_by"], row["cause"]) == (False, None, cause)
