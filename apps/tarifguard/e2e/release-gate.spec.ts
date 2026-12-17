@@ -139,13 +139,14 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
   test("a statement the second check withholds is named with its plain reason, and its wording is nowhere (#184)", async ({ page }) => {
     const run = await ask(page, "second_check", "1368.00");
     await expect(run.getByTestId("agent-origin")).toHaveText("gespeicherte Antwort (Wiedergabe)");
-    await expect(run.getByTestId("agent-summary")).toHaveText("9 von 13 Aussagen des Modells belegt und übernommen");
-    await expect(run.getByTestId("agent-claim")).toHaveCount(9);
+    await expect(run.getByTestId("agent-summary")).toHaveText("8 von 13 Aussagen des Modells belegt und übernommen");
+    await expect(run.getByTestId("agent-claim")).toHaveCount(8);
     await expect(run.getByTestId("agent-refused")).toHaveText([
       "Aussage 3: nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.",
       "Aussage 4: nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.",
       "Aussage 6: nicht bestätigt. Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt.",
       "Aussage 11: zurückgehalten. Widerspricht den amtlichen Belegen.",
+      "Aussage 12: zurückgehalten. Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht.",
     ]);
     await expect(run.getByTestId("agent-mark-meaning").first()).toContainText("Danach hat die zweite Prüfung sie vollständig belegt gefunden");
     await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-second-check-1368.png") });
