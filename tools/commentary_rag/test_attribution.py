@@ -323,20 +323,18 @@ def test_a_position_named_only_in_the_explanation_is_not_the_subject(text):
 
 
 @pytest.mark.parametrize(
-    ("text", "kept"),
+    ("text", "withheld"),
     [
-        ("Die Kürzung der Auftragstaxe begründet das EDI unter Verweis auf das Neugeborenen-Screening.", []),
-        ("Das EDI begründet die Kürzung der Auftragstaxe mit dem Neugeborenen-Screening.", []),
-        ("Die Erhöhung der Position 1368.00 begründet das EDI unter Verweis auf die Auftragstaxe.", [1]),
+        # the screening stands outside a «mit» phrase, so 1368.00 cannot be ruled out: unclear
+        ("Die Kürzung der Auftragstaxe begründet das EDI unter Verweis auf das Neugeborenen-Screening.", {1: UNCLEAR}),
+        ("Das EDI begründet die Kürzung der Auftragstaxe mit dem Neugeborenen-Screening.", {1: FOREIGN_REASON}),
+        ("Die Erhöhung der Position 1368.00 begründet das EDI unter Verweis auf die Auftragstaxe.", {}),
     ],
 )
-def test_what_stands_before_the_verb_is_what_it_gives_a_reason_for(text, kept):
+def test_what_stands_before_the_verb_is_what_it_gives_a_reason_for(text, withheld):
     """«begründet»: a position named before the verb is the one explained; one named behind it only
     when nothing stands before it."""
-    gated = ask((CORE,), (text, RISE), selected=("4700.00", "1368.00"))
-
-    assert shown(gated) == [0, *kept]
-    assert held(gated) == ({} if kept else {1: FOREIGN_REASON})
+    assert held(ask((CORE,), (text, RISE), selected=("4700.00", "1368.00"))) == withheld
 
 
 @pytest.mark.parametrize(
@@ -484,7 +482,7 @@ def test_a_position_the_question_does_not_select_is_known_by_the_commentary_s_na
     gated = facts_runs.replayed(run)
 
     assert held(gated)[11] == FOREIGN_REASON
-    assert {7, 9, 12} <= set(shown(gated))
+    assert {9, 12} <= set(shown(gated))
 
 
 # --- statements that explain nothing ---------------------------------------------------------------

@@ -15,9 +15,11 @@ takes away what would stand beside the wrong position. It never releases anythin
 * A statement that explains nothing and names its position is left to the other checks.
 
 The subject is what the statement itself names as the thing explained, else the positions of the
-nearest statement before it that is still shown, else the positions asked about. Which positions a
-section is about says its heading (``passage_links.owners``). Both are heuristics over German text:
-they read words and their places in the sentence, not its meaning.
+nearest statement before it that is still shown, else the positions asked about. Where the subject
+comes from the statement before or from the question and holds more than one position, nobody can
+tell which is meant: the explanation goes, whatever its passages. Which positions a section is about
+says its heading (``passage_links.owners``). Both are heuristics over German text: they read words
+and their places in the sentence, not its meaning.
 """
 
 from __future__ import annotations
@@ -170,6 +172,8 @@ def read(text: str, selected: Sequence[Mapping], known: Mapping[str, str]) -> Re
     def whose(mark: re.Match, phrase: Span | None) -> frozenset[str]:
         part, end = _around(parts, mark.start()), _around(sentences, mark.start())[1]
         looked = [phrase] if phrase else []
+        if mark["argues"]:  # «X begründet das EDI mit ...»: what stands before the verb is explained
+            looked.insert(0, (part[0], mark.start()))
         if mark["therefore"]:  # the consequence is the thing explained, and it stands behind it
             clause = max(text.rfind(c, part[0], mark.start()) for c in ",;:") + 1
             looked.append((max(clause, part[0]), end))
@@ -248,8 +252,9 @@ def _judged(  # noqa: PLR0913 - one statement, its subject and what its passages
         ):
             return None
         return Held(FOREIGN_SECTION, tuple(sorted(lent)), shown) if sections else None
-    meant = lent & frozenset(p["bag_code"] for p in positions) or lent  # of several, those asked about
-    subjects = [own or meant for own in one.own]
+    subjects = [own or lent for own in one.own]
+    if len(lent) > 1 and not all(one.own):  # lent or asked about: which one nobody can tell
+        return Held(UNCLEAR_REASON, tuple(sorted(frozenset().union(*subjects))), shown)
     # each position explained, and whether every section cited may explain it
     fits = [{code: _all_about(code, sections.values()) for code in of} for of in subjects]
     if None not in sections.values() and all(all(of.values()) for of in fits):
