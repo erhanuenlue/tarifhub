@@ -154,6 +154,8 @@ def test_the_calibration_s_report_command_states_the_gate_s_figures(tmp_path, ca
 
     assert claim_calibration.main(["report", "--gate", "--write", str(written)]) == 0
 
+    stored = replay.MEASURED / "2026-12-15-verify-display/results.json"
+    assert written.read_bytes() == stored.read_bytes()
     result = json.loads(written.read_text(encoding="utf-8"))
     tables = {k: v["shown_by_174"] for k, v in result["calibration"].items()}
     # the labelled statements #174 showed, in the halves of #177, and what is released of them
@@ -327,6 +329,9 @@ def test_the_recorded_answers_keep_every_release_and_gain_three():
         "calibration, envelope": {"T": {"released": 80, "of": 146}, **nothing},
         "live runs": {"released": 94, "of": 174},
     }
+    stored = replay.MEASURED / "2026-12-16-facts-guard/guard.json"
+    released = json.loads(stored.read_text(encoding="utf-8"))["released"]
+    assert {name: of["after"] for name, of in released.items()} == counts
 
 
 # --- a reason taken from the section of another position (cc05fe) --------------------------------

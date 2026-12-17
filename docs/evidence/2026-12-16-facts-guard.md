@@ -1,5 +1,12 @@
 # Change Analyst: facts the code confirms, sections checked against the record
 
+> **Note of 17 December 2026 (#204).** This page and its report files were measured with `brief-confirmation/3` and stay as they were. Since
+> `brief-confirmation/4` the code confirms no entry into force, so a rerun gives other figures: they stand, with each difference, in
+> [2026-12-17-confirm-strict](2026-12-17-confirm-strict.md). `guard_replay.py` now writes into the folder or file
+> given with `--write` and refuses the files of this page; the commands that work are in that page's rerun section.
+
+<!-- end of the note of #204 -->
+
 Record of 2026-12-16, issues [#189](https://github.com/erhanuenlue/tarifhub/issues/189) (the number guard),
 [#184](https://github.com/erhanuenlue/tarifhub/issues/184) (generation side only) and
 [#188](https://github.com/erhanuenlue/tarifhub/issues/188) (in part). On main `3f9a835` true statements were not released
