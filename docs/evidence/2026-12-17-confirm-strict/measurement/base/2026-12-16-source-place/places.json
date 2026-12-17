@@ -1,0 +1,104 @@
+{
+ "_label": "REPLAY: recorded answers and verdicts, no model called",
+ "gate": "answer-gate/4",
+ "sets": {
+  "gate_replay": {
+   "runs": 2,
+   "statements": 21,
+   "released": 13,
+   "released without a place": 0,
+   "by the judges": 12,
+   "by the code": 1,
+   "by the code, with a cited passage": {
+    "as cited": 1,
+    "as shown": 0
+   },
+   "citations dropped": {
+    "ca-20261214T232220Z-a8be2e43": 2
+   }
+  },
+  "calibration": {
+   "runs": 23,
+   "statements": 135,
+   "released": 76,
+   "released without a place": 0,
+   "by the judges": 43,
+   "by the code": 33,
+   "by the code, with a cited passage": {
+    "as cited": 33,
+    "as shown": 20
+   },
+   "citations dropped": {
+    "ca-20261213T213731Z-12b6936e": 3,
+    "ca-20261213T213854Z-03deab95": 5,
+    "ca-20261213T214053Z-fd2ff86e": 2,
+    "ca-20261213T214309Z-c2101eb1": 2,
+    "ca-20261213T214749Z-82d2d092": 1,
+    "ca-20261213T215859Z-e9482d3f": 1,
+    "ca-20261213T220043Z-44a66f05": 2,
+    "ca-20261213T231921Z-ac02f7db": 2,
+    "ca-20261214T001137Z-5de9a4b0": 1,
+    "ca-20261214T001801Z-7fef42b8": 6,
+    "ca-20261214T002929Z-75d4d358": 2,
+    "ca-20261214T003129Z-6c46af22": 2
+   }
+  },
+  "passage_replay": {
+   "runs": 23,
+   "statements": 174,
+   "released": 94,
+   "released without a place": 0,
+   "by the judges": 93,
+   "by the code": 1,
+   "by the code, with a cited passage": {
+    "as cited": 1,
+    "as shown": 0
+   },
+   "citations dropped": {
+    "ca-20261214T232220Z-a8be2e43": 2
+   }
+  },
+  "facts_runs": {
+   "runs": 39,
+   "statements": 461,
+   "released": 423,
+   "released without a place": 0,
+   "by the judges": 380,
+   "by the code": 43,
+   "by the code, with a cited passage": {
+    "as cited": 32,
+    "as shown": 31
+   },
+   "citations dropped": {
+    "ca-20261215T231142Z-1687d9df": 1
+   }
+  },
+  "new_questions": {
+   "runs": 10,
+   "statements": 63,
+   "released": 38,
+   "released without a place": 0,
+   "by the judges": 34,
+   "by the code": 4,
+   "by the code, with a cited passage": {
+    "as cited": 4,
+    "as shown": 0
+   },
+   "citations dropped": {
+    "ca-20261216T103604Z-e19167ce": 2,
+    "ca-20261216T103939Z-140b31a2": 2
+   }
+  }
+ },
+ "against answer-gate/2": {
+  "statements": 1177,
+  "compared": [
+   "mark",
+   "released",
+   "confirmed_by",
+   "cause",
+   "reason"
+  ],
+  "moved": []
+ }
+}
