@@ -287,12 +287,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--against", type=Path, required=True, help="the other number_guard.py")
     parser.add_argument("--write", type=Path)
     args = parser.parse_args(argv)
+    gate_replay.allow(*filter(None, [args.write]))
     result = report(load(args.against))
     if args.write:
-        args.write.parent.mkdir(parents=True, exist_ok=True)
-        args.write.write_text(
-            json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-        )
+        gate_replay.write({args.write: json.dumps(result, ensure_ascii=False, indent=1) + "\n"})
     print(json.dumps({k: result[k] for k in ("versions", "released")}, ensure_ascii=False))
     return 0
 

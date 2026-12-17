@@ -1,8 +1,8 @@
 """What the calls of the second judge took (#184): reasoning and output tokens, seconds, answers cut
 off at the limit, and the runs of the Google arm by how many calls ran side by side. Computed
-offline from the raw logs into the evidence page. No decision rule stands here.
+offline from the raw logs as two blocks of Markdown. No decision rule stands here.
 
-    python tools/commentary_rag/judge_effort.py
+    python tools/commentary_rag/judge_effort.py --write <folder of the measurement>
 
 Tokens and cut-off answers of a sheet are read only once its labels exist. The stages of
 concurrency cover every set: of a sealed one they read times, tokens and technical errors alone.
@@ -10,6 +10,7 @@ concurrency cover every set: of a sealed one they read times, tokens and technic
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import sys
@@ -21,6 +22,7 @@ from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gate_replay
 import judge_eval as je
 import judge_runs as jr
 import judge_tables
@@ -305,16 +307,24 @@ def _run_row(run: str, r: Mapping) -> tuple:
     )
 
 
-def written(page: str) -> str:
-    """The evidence page with both blocks as the logs give them."""
-    page = judge_tables.placed(page, "concurrency", stages_text())
-    return judge_tables.placed(page, "effort", effort_text())
+def text() -> str:
+    """Both blocks as the logs give them."""
+    made = {"concurrency": stages_text(), "effort": effort_text()}
+    return je.blocks("Calls, tokens and runs", made)
 
 
-def main() -> int:
-    """Write both blocks into the evidence page."""
-    je.PAGE.write_text(written(je.PAGE.read_text(encoding="utf-8")), encoding="utf-8")
-    print(f"wrote {je.PAGE.relative_to(jr.ROOT)}")
+def main(argv: Sequence[str] | None = None) -> int:
+    """Print both blocks, or write them into a measurement's folder."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--write", type=Path, metavar="FOLDER", help="the measurement's folder")
+    args = parser.parse_args(argv)
+    if not args.write:
+        print(text(), end="")
+        return 0
+    target = args.write / jr.EVIDENCE.name / "effort.md"
+    gate_replay.allow(target)
+    gate_replay.write({target: text()})
+    print(f"wrote {target}")
     return 0
 
 

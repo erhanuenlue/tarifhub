@@ -11,9 +11,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gate_replay
 import judge_effort as jf
 import judge_eval as je
 import judge_runs as jr
+import judge_tables
 import judge_v0 as v0
 
 
@@ -196,6 +198,10 @@ def test_the_stages_read_no_verdict_of_a_sealed_set(log):
     assert not {"answer", "released", "quotes", "cause", "text_sha256"} & set(kept)
 
 
-def test_the_evidence_page_holds_what_the_logs_say():
-    page = je.PAGE.read_text(encoding="utf-8")
-    assert jf.written(page) == page
+def test_the_committed_blocks_hold_what_the_logs_say():
+    stored = gate_replay.MEASURED / jr.EVIDENCE.name / "effort.md"
+    assert jf.text() == stored.read_text(encoding="utf-8")
+
+    page = je.PAGE.read_text(encoding="utf-8")  # the page of before holds the same two blocks
+    for name, text in (("concurrency", jf.stages_text()), ("effort", jf.effort_text())):
+        assert judge_tables.placed(page, name, text) == page

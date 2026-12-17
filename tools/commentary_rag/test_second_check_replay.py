@@ -17,6 +17,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gate_replay
 import judge_eval as je
 import judge_v0 as v0
 import place_replay
@@ -44,7 +45,7 @@ def test_the_product_decides_what_was_measured(name):
 
     assert [(n, u.id, p) for n, u, p, table, product in rows if table != product] == []
     assert json.loads(json.dumps(replay.tables_of_the_product(name))) == (
-        replay.committed_tables(name)
+        replay.written_tables(name, gate_replay.MEASURED)
     )
 
 
@@ -79,9 +80,10 @@ def test_a_recorded_quote_that_is_not_in_the_product_s_passage_releases_nothing(
 
 
 def test_the_committed_report_is_what_the_replay_gives():
-    stored = json.loads(replay.REPORT.read_text(encoding="utf-8"))
+    file = replay.report_file(gate_replay.MEASURED)
+    stored = json.loads(file.read_text(encoding="utf-8"))
 
-    assert stored == replay.report()
+    assert stored == replay.report(gate_replay.MEASURED)
     assert {n: of["sent with a marked passage ID"] for n, of in stored["reproduced"].items()} == {
         "s1": 144, "s2": 0, "s3": 0,
     }  # fmt: skip

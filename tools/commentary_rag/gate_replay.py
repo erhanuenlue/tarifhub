@@ -12,7 +12,7 @@ Three things are read back through ``answer_gate.gate``, the function the API us
 ``inputs.json`` holds what the replay needs beside the committed labels and verdicts: the briefs
 as the import stored them, the commentary passages the runs were given, and the raw live runs.
 
-    python tools/commentary_rag/gate_replay.py report --write docs/evidence/.../results.json
+    python tools/commentary_rag/gate_replay.py report --write <new file>
     python tools/commentary_rag/gate_replay.py fixture   # the console's mock answers
 """
 
@@ -41,6 +41,9 @@ EVIDENCE = ROOT / "docs/evidence"
 INPUTS = EVIDENCE / "2026-12-15-verify-display/replay/inputs.json"
 LABELS = EVIDENCE / "2026-12-13-local-model-comparison/results.json"
 VERDICTS = EVIDENCE / "2026-12-14-claim-verifier-calibration/results.json"
+MEASUREMENT = EVIDENCE / "2026-12-17-confirm-strict/measurement"
+PINS = MEASUREMENT / "pins.json"  # SHA-256 of each file of an earlier measurement, by path
+MEASURED = MEASUREMENT / "base"  # today's figures: a folder with one subfolder per evidence page
 CONSOLE = ROOT / "apps/tarifguard/tests/fixtures/analyst-gate.json"
 JUDGES = {"luna": 0.9, "astra": 0.9}  # the product's default set and thresholds
 RUN_2 = "ca-20261214T232220Z-a8be2e43"
@@ -108,6 +111,29 @@ class RecordedJudge:
 
 
 @cache
+def allow(*targets: Path) -> None:
+    """Refuse a report's target in an earlier measurement: its files (PINS) and the folders that
+    hold them stay as they were measured, under any name that leads there."""
+    pinned = json.loads(PINS.read_text(encoding="utf-8"))
+    closed = {PINS, MEASUREMENT / "base"}
+    closed |= {EVIDENCE / name for group in pinned.values() for name in group}
+    closed |= {EVIDENCE / Path(name).parts[0] for name in pinned["archive"]}
+    for target in targets:
+        for place in (target.resolve(), *target.resolve().parents):
+            if place in closed or (place.exists() and any(place.samefile(c) for c in closed)):
+                raise SystemExit(
+                    f"{target}: an earlier measurement stays as it was measured; give another target"
+                )
+
+
+def write(files: Mapping[Path, str]) -> None:
+    """Write all files of a report, or none when one of them is refused (``allow``)."""
+    allow(*files)
+    for target, text in files.items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+
+
 def inputs() -> dict:
     """The committed inputs, with the passages as the records the agent was given."""
     read = json.loads(INPUTS.read_text(encoding="utf-8"))
@@ -549,6 +575,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             json.dumps(console_runs(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
         return 0
+    allow(*filter(None, [args.write]))
     result = report()
     if args.write:
         body = ",\n".join(
@@ -560,7 +587,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             for k, v in result.items()
         )
-        args.write.write_text("{\n" + body + "\n}\n", encoding="utf-8")
+        write({args.write: "{\n" + body + "\n}\n"})
     print(json.dumps({k: v for k, v in result.items() if k != "per_statement"}, ensure_ascii=False))
     return 0
 

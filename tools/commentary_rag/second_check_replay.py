@@ -6,7 +6,7 @@ under recorded verdicts of the chosen variant:
 * **Does the product decide what was measured?** (``reproduced``) Every answer of S1, S2 and S3, in
   each of the three passes, with that pass's verdicts of today's judges and of the second one. The
   decisions and causes must be those of the tables' «on top» reading, and the tables recomputed from
-  the product's decisions must be the committed ones.
+  the product's decisions must be those ``judge_eval.py tables`` wrote into the same folder.
 * **What does each mode do to every recorded run?** (``over_every_run``) ``baseline`` and ``shadow``
   must show what today's gate shows; ``enforced`` may only take away, and takes away a statement of
   the judges' path that has no recorded verdict.
@@ -17,7 +17,9 @@ that stands in both cuts of the commentary was sent with a mark (``_as_sent``). 
 read again by ``judge_v2.read`` against the passages the product cites; no recorded decision is
 taken over.
 
-``report`` writes ``REPORT``, which the evaluation page cites: REPLAY, no acceptance of a live call.
+    python tools/commentary_rag/second_check_replay.py --write <folder of the measurement>
+
+REPLAY, no acceptance of a live call.
 """
 
 from __future__ import annotations
@@ -40,8 +42,6 @@ import judge_v2 as jv
 import place_replay
 import second_check as sc
 
-ROOT = Path(__file__).resolve().parents[2]
-REPORT = ROOT / "docs/evidence/2026-12-17-judge-v2-evaluation/second-check-replay.json"
 SETS = ("s1", "s2", "s3")
 VARIANT = sc.load()["variant"]
 
@@ -174,9 +174,9 @@ def tables_of_the_product(name: str) -> dict:
     return out
 
 
-def committed_tables(name: str) -> dict:
-    """The same cells as committed with the evaluation."""
-    stored = json.loads((jr.EVIDENCE / f"tables-{name}.json").read_text(encoding="utf-8"))
+def written_tables(name: str, folder: Path) -> dict:
+    """The same cells as ``judge_eval.py tables`` wrote them into the measurement ``folder``."""
+    stored = je.tables_in(folder, name)
     out = {
         "statement_level": {
             route: {part: cell[VARIANT]["on_top"] for part, cell in of.items()}
@@ -189,8 +189,9 @@ def committed_tables(name: str) -> dict:
     return out
 
 
-def reproduced() -> dict:
-    """Per set: how many decisions the product makes, and those that differ from the tables."""
+def reproduced(folder: Path) -> dict:
+    """Per set: how many decisions the product makes, and those that differ from the tables of the
+    measurement ``folder``."""
     out = {}
     for name in SETS:
         rows = list(decisions(name))
@@ -212,7 +213,7 @@ def reproduced() -> dict:
             "decisions": len(rows),
             "sent with a marked passage ID": marked(name),
             "differences": differ,
-            "tables reproduced": of_product == committed_tables(name),
+            "tables reproduced": of_product == written_tables(name, folder),
         }
     return out
 
@@ -283,22 +284,36 @@ def counted() -> dict:
     return {mode: dict(n) for mode, n in out.items()}
 
 
-def report() -> dict:
-    """Both answers in one record."""
+def report(folder: Path) -> dict:
+    """Both answers in one record, against the tables of the measurement ``folder``."""
     return {
         "_label": "REPLAY: recorded answers and verdicts through the product's gate, no model called",
         "gate": answer_gate.VERSION,
         "variant": VARIANT,
-        "reproduced": reproduced(),
+        "reproduced": reproduced(folder),
         "over every recorded run": counted(),
     }
 
 
+def report_file(folder: Path) -> Path:
+    """Where a measurement's folder holds this report."""
+    return folder / "2026-12-17-judge-v2-evaluation/second-check-replay.json"
+
+
 def main(argv: list[str] | None = None) -> None:
-    """Write the report."""
-    argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args(argv)
-    text = json.dumps(report(), ensure_ascii=False, indent=1) + "\n"
-    REPORT.write_text(text, encoding="utf-8")
+    """Write the report beside the tables it is compared with, and print it."""
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument(
+        "--write", type=Path, metavar="FOLDER", required=True,
+        help="the measurement's folder, with the tables of the three sets",
+    )  # fmt: skip
+    args = parser.parse_args(argv)
+    target = report_file(args.write)
+    gate_replay.allow(target)
+    for name in SETS:
+        je.tables_in(args.write, name)
+    text = json.dumps(report(args.write), ensure_ascii=False, indent=1) + "\n"
+    gate_replay.write({target: text})
     print(text, end="")
 
 

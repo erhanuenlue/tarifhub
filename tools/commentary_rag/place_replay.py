@@ -33,7 +33,7 @@ import judge_v0
 import passage_replay
 
 EVIDENCE = gate_replay.EVIDENCE / "2026-12-16-source-place"
-REPORT = EVIDENCE / "replay/places.json"
+REPORT = gate_replay.MEASURED / EVIDENCE.name / "places.json"
 SHEET = EVIDENCE / "blind-sheet.md"
 DECISION = ("mark", "released", "confirmed_by", "cause", "reason")
 
@@ -192,14 +192,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--against", type=Path, help="the other answer_gate.py")
     parser.add_argument("--write", type=Path)
     args = parser.parse_args(argv)
+    gate_replay.allow(*filter(None, [args.write]))
     result = report()
     if args.against:
         other = load(args.against)
         result[f"against {other.VERSION}"] = compared(other.gate)
     text = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
     if args.write:
-        args.write.parent.mkdir(parents=True, exist_ok=True)
-        args.write.write_text(text, encoding="utf-8")
+        gate_replay.write({args.write: text})
     print(text, end="")
     return 0
 
