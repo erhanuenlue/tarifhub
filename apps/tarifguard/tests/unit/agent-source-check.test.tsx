@@ -5,6 +5,7 @@ import { answered, fixture, texts } from "./_panel";
  * judges ran, never which. Expected texts are written by hand.
  */
 const GATE = fixture("analyst-gate");
+const SECOND = GATE.second_check;
 const DATES = fixture("analyst-dates");
 const ran = (source: object) => ({
   ...GATE.run_2,
@@ -24,6 +25,44 @@ describe("the source check in the agent panel", () => {
   it("says that only the code checks ran when no judge read the answer", async () => {
     await answered(GATE.run_2_source_check_off);
     expect(texts("agent-checks-ran")).toEqual(["Nur Code-Prüfungen."]);
+  });
+
+  /** The run with a second check, its figures and its mode as given here. */
+  const second = (check: object) => ({
+    ...SECOND,
+    verification: {
+      ...SECOND.verification,
+      source_check: { ...SECOND.verification.source_check, latency_s: 6.2, cost_usd: 0.0351 },
+      second_check: { ...SECOND.verification.second_check, latency_s: 16.2, cost_usd: 0.4113, ...check },
+    },
+  });
+  const TODAY = "Code-Prüfungen und Quellenprüfung durch 2 Prüfmodelle (6.2 s, USD 0.0351).";
+
+  it("says how many statements the second check read when it decides (#184)", async () => {
+    await answered(second({}));
+    expect(texts("agent-checks-ran")).toEqual([TODAY + " Zweite Prüfung von 9 Aussagen (16.2 s, USD 0.4113)."]);
+  });
+
+  it("says that an enforced second check did not run, or had nothing to read", async () => {
+    await answered(second({ status: "failed" }));
+    expect(texts("agent-checks-ran")).toEqual([TODAY + " Die zweite Prüfung lief nicht."]);
+    document.body.innerHTML = "";
+    await answered(second({ status: "not_asked", asked: 0 }));
+    expect(texts("agent-checks-ran").slice(-1)).toEqual([TODAY + " Für die zweite Prüfung blieb keine Aussage."]);
+  });
+
+  it("claims no second check where it decides nothing: in shadow, in baseline and in an older record", async () => {
+    const silent = { status: null, asked: null, withheld: null, latency_s: null, cost_usd: null };
+    await answered(second({ mode: "shadow", ...silent }));
+    expect(texts("agent-checks-ran")).toEqual([TODAY + " Eine zweite Prüfung läuft zur Beobachtung mit und entscheidet hier nichts."]);
+    document.body.innerHTML = "";
+    await answered(second({ mode: "baseline", ...silent }));
+    expect(texts("agent-checks-ran").slice(-1)).toEqual([TODAY]);
+    document.body.innerHTML = "";
+    const older = second({});
+    const { second_check: _, ...verification } = older.verification;
+    await answered({ ...older, verification });
+    expect(texts("agent-checks-ran").slice(-1)).toEqual([TODAY]);
   });
 
   it("never shows a replayed answer as checked now", async () => {

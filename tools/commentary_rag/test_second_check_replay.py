@@ -1,0 +1,153 @@
+"""The product's second check over recorded answers (#184): it decides what was measured, shadow and
+baseline show what today's gate shows, and enforced only takes away. No model is called: today's
+judges and the second one answer with their recorded verdicts (``second_check_replay``).
+
+The statements named here are regression cases since the evaluation of 17 December 2026 was
+committed; no instruction to a model holds one.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import judge_eval as je
+import judge_v0 as v0
+import place_replay
+import second_check_replay as replay
+
+# Every decision over the 97 recorded runs as the gate of commit e471730 (answer-gate/3) made it:
+# family, run, statement, mark, released, who confirmed it, cause and reason.
+BEFORE = "db273c4e874bce07bba8e3973d30d18d60644a7a9ff226294c687c80607eb9e9"
+
+
+def test_without_a_second_check_every_recorded_decision_is_the_one_of_before():
+    rows = [
+        [run.family, run.run_id, r["where"], r["index"], *(r[k] for k in place_replay.DECISION)]
+        for run in place_replay.recorded()
+        for r in run.gated().protocol["gate"]["statements"]
+    ]
+
+    text = json.dumps(rows, ensure_ascii=False, sort_keys=True)
+    assert (len(rows), hashlib.sha256(text.encode()).hexdigest()) == (1177, BEFORE)
+
+
+@pytest.mark.parametrize("name", replay.SETS)
+def test_the_product_decides_what_was_measured(name):
+    rows = list(replay.decisions(name))
+
+    assert [(n, u.id, p) for n, u, p, table, product in rows if table != product] == []
+    assert json.loads(json.dumps(replay.tables_of_the_product(name))) == (
+        replay.committed_tables(name)
+    )
+
+
+def test_the_committed_report_is_what_the_replay_gives():
+    stored = json.loads(replay.REPORT.read_text(encoding="utf-8"))
+
+    assert stored == replay.report()
+    modes = stored["over every recorded run"]
+    assert modes["baseline"]["released"] * 3 == modes["shadow"]["released"]
+    assert modes["shadow"]["responses that differ from baseline"] == 0
+    assert modes["enforced"]["released, but not by today's gate"] == 0
+    assert modes["enforced"]["released on the judges' word without «belegt» and valid quotes"] == 0
+
+
+# --- the statements the rules and the hold named ---------------------------------------------------
+
+
+def decided(name: str, unit_id: str, route: str) -> list[tuple[bool, str | None]]:
+    """What the product decides on a statement in each pass, released when one place is."""
+    m = replay.as_product(name)
+    (unit,) = [u for u in m.units if u.id == unit_id]
+    found = [m.decide(replay.VARIANT, "on_top", number, unit, route) for number in m.passes]
+    return [(d.released, d.cause) for d in found]
+
+
+WITHHELD, RELEASED = [(False, "judge_partly")] * 3, [(True, None)] * 3
+
+
+@pytest.mark.parametrize("row", ["r001", "r005", "r014"])
+def test_rule_4_the_partly_supported_statements_of_s2_are_withheld(row):
+    assert decided("s2", row, "claude") == WITHHELD
+
+
+def _route(unit_id: str) -> str:
+    (unit,) = [u for u in replay.measured("s1").units if u.id == unit_id]
+    return unit.places[0].route
+
+
+def test_rule_1_each_altered_statement_is_withheld_and_its_corrected_text_released():
+    altered = {one: decided("s1", one, _route(one)) for one in v0.PAIRS.values()}
+    corrected = {one: decided("s1", one, _route(one)) for one in v0.PAIRS}
+
+    assert not any(released for passes in altered.values() for released, _ in passes)
+    # one corrected text is withheld before the second judge is asked: by today's address check
+    lost = {one: passes for one, passes in corrected.items() if passes != RELEASED}
+    assert list(lost.values()) == [[(False, "place_not_cited")] * 3]
+
+
+@pytest.mark.parametrize("unit", je.OMISSION)
+def test_rule_2_a_statement_that_omits_a_restriction_is_withheld(unit):
+    assert not any(released for released, _ in decided("s1", unit, _route(unit)))
+
+
+@pytest.mark.parametrize("unit", je.ONE_SENTENCE)
+def test_rule_3_the_sentence_of_three_local_runs_is_withheld(unit):
+    assert _route(unit) == "local"
+    assert not any(released for released, _ in decided("s1", unit, "local"))
+
+
+@pytest.mark.parametrize(
+    ("name", "row", "routes", "cites"),
+    [
+        ("s2", "r021", ["claude"], False),
+        ("s2", "r042", ["local"], False),
+        ("s3", "r032", ["claude", "local"], True),
+        ("s3", "r051", ["claude", "local"], True),
+    ],
+)
+def test_a_statement_the_code_confirmed_stays_and_the_judge_is_not_asked(name, row, routes, cites):
+    m = replay.as_product(name)
+    (unit,) = [u for u in m.units if u.id == row]
+    seen = set()
+    for place in unit.places:
+        for number in m.passes:
+            gated = replay.enforced(m, number, place.answer)
+            (kept,) = [
+                s
+                for s in gated.protocol["second_check"]["statements"]
+                if (s["where"], s["index"]) == ("claims", place.index)
+            ]
+            assert (kept["state"], kept["why"]) == ("not_asked", "confirmed_by_code")
+            (shown,) = [c for c in gated.answer["claims"] if c["index"] == place.index]
+            assert shown["confirmed_by"] == "brief" and shown["anchors"]
+            (gate_row,) = [
+                r
+                for r in gated.protocol["gate"]["statements"]
+                if (r["where"], r["index"]) == ("claims", place.index)
+            ]
+            assert bool(gate_row["dropped_citations"]) is cites
+        seen.add(place.route)
+    assert sorted(seen) == routes
+
+
+# --- measured misses, recorded as they are: limits, no targets -------------------------------------
+
+
+@pytest.mark.parametrize("row", ["r006", "r033"])
+def test_known_miss_an_ambiguous_relation_between_actors_is_released(row):
+    """Issue #200: partly supported by Erhan's verdict, released by every judge."""
+    assert decided("s3", row, "claude") == RELEASED
+
+
+@pytest.mark.parametrize(("name", "row"), [("s2", "r011"), ("s3", "r004")])
+def test_known_miss_two_true_statements_are_withheld(name, row):
+    """Issue #199: supported by Erhan's verdict, withheld as partly supported."""
+    assert decided(name, row, "claude") == WITHHELD

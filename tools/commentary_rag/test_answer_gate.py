@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import answer_gate
 import claim_verifier as cv
 import product_evidence as pe
+import second_check
 from test_brief_confirmation import ANCHORS, JAN, JUL, RUN2_CLAIM_1, SCREENING, TAXE, _check
 from test_number_guard import SAVINGS
 from test_product_evidence import RECORDS as COMMENTARY
@@ -62,6 +63,7 @@ def claim(text: str, *citations: str) -> dict:
 
 
 def gate(claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None):
+    """The gate without its second check, which test_second_check.py holds."""
     return answer_gate.gate(
         {"status": "answered", "claims": list(claims), "missing_evidence": list(missing)},
         positions=list(positions),
@@ -73,6 +75,7 @@ def gate(claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None):
         earlier=JAN,
         judges=judges() if by is None else by,
         off_reason=off,
+        second=second_check.BASELINE,
     )
 
 
@@ -415,6 +418,7 @@ def test_a_run_without_an_answer_releases_nothing():
     gated = answer_gate.gate(
         None, positions=[TAXE], records=RECORDS, supplied=SUPPLIED, excerpts={}, anchors=ANCHORS,
         editions=[JUL], earlier=JAN, judges=judges(), off_reason=None,
+        second=second_check.BASELINE,
     )  # fmt: skip
 
     assert gated.answer is None

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import inspect
 import json
 import sys
 from collections import Counter
@@ -45,7 +46,7 @@ class Recorded:
     run_id: str
     supplied: Sequence[str]
     records: Mapping[str, Mapping]
-    gated: Callable[[], answer_gate.Gated]
+    gated: Callable[..., answer_gate.Gated]  # as it ran; ``second`` puts a second check on top
 
 
 def recorded() -> Iterator[Recorded]:
@@ -148,7 +149,7 @@ def compared(other: Callable[..., answer_gate.Gated]) -> dict:
         }
 
     own, after = answer_gate.gate, decisions()
-    answer_gate.gate = other
+    answer_gate.gate = _without_second(other)
     try:
         before = decisions()
     finally:
@@ -159,6 +160,21 @@ def compared(other: Callable[..., answer_gate.Gated]) -> dict:
         if before[key] != after[key]
     ]
     return {"statements": len(after), "compared": list(DECISION), "moved": moved}
+
+
+def _without_second(gate: Callable[..., answer_gate.Gated]) -> Callable[..., answer_gate.Gated]:
+    """A gate from before the second check under this checkout's calls, which all name it: the
+    recorded runs are read back in the mode ``baseline``, which that gate is."""
+    takes = inspect.signature(gate).parameters.values()
+    if any(p.name == "second" or p.kind is p.VAR_KEYWORD for p in takes):
+        return gate
+
+    def older(answer, *, second, **by):
+        if second.mode != "baseline":
+            raise ValueError("the other gate knows no second check")
+        return gate(answer, **by)
+
+    return older
 
 
 def load(path: Path):

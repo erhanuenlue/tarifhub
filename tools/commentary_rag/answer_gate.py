@@ -9,12 +9,17 @@ Beside those rows a cited passage is shown only when it prints every number of t
 (``_beside``). Everything else is named with a mark and a plain reason, without its wording.
 Missing-evidence entries carry facts that no check reads as facts, so they are only counted.
 
+After all of that comes the second check (``second_check``, issue #184), in the mode the caller
+names: ``enforced`` shows a statement of the judges' path only with a usable «belegt» of the second
+judge. It can only withhold. ``gate`` has no default for it: a caller that names no mode gets no
+answer.
+
 The gate fails closed: with the source check off, failed or not run, only what the code confirmed
-is released, and the result says so.
+is released, and the result says so; the same holds for an enforced second check.
 
 ``gate`` returns both sides: ``answer`` and ``verification`` for the response, and ``protocol``
-(the raw answer, each verdict with its judge and probability, and the decision per statement) for
-the run record on disk.
+(the raw answer, each verdict with its judge and probability, what the second judge said, and the
+decision per statement) for the run record on disk.
 """
 
 from __future__ import annotations
@@ -26,8 +31,9 @@ import brief_confirmation
 import claim_verifier
 import number_guard
 import product_evidence
+import second_check
 
-VERSION = "answer-gate/3"
+VERSION = "answer-gate/4"
 
 NAMES = {"claims": "Aussage", "missing_evidence": "Fehlende Evidenz"}
 
@@ -57,6 +63,16 @@ REASONS = {
     "not_configured": f"{_OFF} (keine Prüfmodelle eingerichtet)",
     "no_judge_answered": f"{_OFF} (kein Prüfmodell hat geantwortet)",
     "no_checked_place": "Die Aussage hat keinen prüfbaren Quellenort",
+    "judge_partly": (
+        "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt"
+    ),
+    "judge_unsupported": (
+        "Die zweite Prüfung findet die Aussage in den zitierten Passagen nicht belegt"
+    ),
+    "judge_quote_invalid": (
+        "Die zweite Prüfung nennt keinen Beleg, der so in den zitierten Passagen steht"
+    ),
+    "judge_no_verdict": "Die zweite Prüfung hat kein Urteil geliefert",
     "missing_evidence": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
 }
 # The kinds of product_evidence.verify and claim_verifier.check, by cause. A kind that is not
@@ -222,12 +238,14 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
     anchors: Sequence[Mapping],
     editions: Sequence[str],
     earlier: str | None,
+    second: second_check.SecondCheck,
     judges: Sequence[claim_verifier.Judge] = (),
     off_reason: str | None = None,
     policy: str = "strict",
 ) -> Gated:
     """Run every check on ``answer`` and release only its confirmed claims. ``anchors`` are the
-    positions' places in the official documents, ``editions`` the ones the question is about."""
+    positions' places in the official documents, ``editions`` the ones the question is about, and
+    ``second`` is the second check in its mode (``second_check.BASELINE``: none)."""
     claims = list((answer or {}).get("claims") or [])
     read = [
         brief_confirmation.confirm(
@@ -332,7 +350,10 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
         }
         for n in range(len((answer or {}).get("missing_evidence") or []))
     ]
-    public = _public(checked, rows, len(gaps), off)
+    again = second.read(answer, [*rows, *gaps], passages)
+    rows = [_after(row, again) for row in rows]
+    shown = [c for c in shown if rows[c["index"]]["released"]]
+    public = _public(checked, rows, len(gaps), off, again)
     public["checks"] = product_evidence.position_checks(shown, positions, records, supplied)
     return Gated(
         answer=None if answer is None else {"claims": shown},
@@ -341,27 +362,69 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
             "answer": answer,
             "verification": checked,
             "gate": {"versions": versions, "statements": [*rows, *gaps]},
+            "second_check": again.protocol,
         },
     )
 
 
-def _public(checked: Mapping, rows: Sequence[Mapping], gaps: int, off: str | None) -> dict:
+def _after(row: dict, again: second_check.Outcome) -> dict:
+    """A row of the gate with the second check's decision on it: only a released one can change,
+    and only to one that is not."""
+    decision = again.decisions.get((row["where"], row["index"]))
+    if decision is None or not row["released"] or decision["released"]:
+        return row
+    cause = decision["cause"]
+    reason = REASONS[cause]
+    if cause == "judge_no_verdict":
+        reason += f" ({again.unusable[row['where'], row['index']]})"
+    return row | {
+        "mark": "unconfirmed",
+        "released": False,
+        "confirmed_by": None,
+        "cause": cause,
+        "reason": reason,
+    }
+
+
+def _notice(
+    rows: Sequence[Mapping], released: int, off: str | None, again: second_check.Outcome
+) -> str | None:
+    """Why the answer is shorter than its checks would make it: the source check or an enforced
+    second check that did not run, or single statements the second one has no usable verdict on."""
+    only = (
+        "Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt; "
+        f"{len(rows) - released} von {len(rows)} Aussagen sind nicht übernommen."
+    )
+    if off and rows:
+        return f"{REASONS[off]}. {only}"
+    if not again.unusable:
+        return None
+    why = " · ".join(dict.fromkeys(again.unusable.values()))
+    if again.public["status"] == "failed":
+        return f"Die zweite Prüfung lief nicht ({why}). {only}"
+    return (
+        f"Die zweite Prüfung lief für {len(again.unusable)} von {again.public['asked']} Aussagen "
+        f"nicht ({why}); sie sind nicht übernommen."
+    )
+
+
+def _public(
+    checked: Mapping,
+    rows: Sequence[Mapping],
+    gaps: int,
+    off: str | None,
+    again: second_check.Outcome,
+) -> dict:
     """The verification as the response carries it: counts, names, marks and plain reasons."""
     source = checked["source_check"]
     released = sum(r["released"] for r in rows)
-    notice = None
-    if off and rows:
-        notice = (
-            f"{REASONS[off]}. Übernommen ist nur, was der Code am amtlichen Änderungsdokument "
-            f"bestätigt; {len(rows) - released} von {len(rows)} Aussagen sind nicht übernommen."
-        )
     plural = "Hinweis" if gaps == 1 else "Hinweise"
     return {
         "status": checked["status"],
         "released": released,
         "statements": len(rows),
         "summary": f"{released} von {len(rows)} Aussagen des Modells belegt und übernommen",
-        "notice": notice,
+        "notice": _notice(rows, released, off, again),
         "not_released": [
             {k: r[k] for k in ("where", "index", "name", "mark", "cause", "reason")}
             for r in rows
@@ -382,4 +445,5 @@ def _public(checked: Mapping, rows: Sequence[Mapping], gaps: int, off: str | Non
             "cost_usd": source.get("cost_usd"),
             "versions": source["versions"],
         },
+        "second_check": again.public,
     }

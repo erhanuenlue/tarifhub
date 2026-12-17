@@ -93,13 +93,15 @@ def _block_network() -> Iterator[None]:
 
 @pytest.fixture(autouse=True)
 def _no_judge_keys(monkeypatch) -> None:
-    """No judge key and no verifier switch from the shell: the source check stays off unless a
-    test configures it, so no test can reach a judge's provider."""
+    """No judge key and no switch of a check from the shell: the source check stays off unless a
+    test configures it and the second check is in its committed mode without a key, so no test can
+    reach a judge's provider."""
     for name in (
         "OPENAI_API_KEY",
         "TYPESAFE_API_KEY",
         "GEMINI_API_KEY",
         "TARIFHUB_ANALYST_VERIFIER",
+        "TARIFHUB_ANALYST_SECOND_CHECK",
     ):
         monkeypatch.delenv(name, raising=False)
 

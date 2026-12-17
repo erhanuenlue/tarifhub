@@ -1,0 +1,10 @@
+{
+ "format": "tarifhub-second-check/1",
+ "variant": "V1b",
+ "modes": {"claude": "enforced", "local": "enforced"},
+ "decision": "Erhan, 17 December 2026: docs/evidence/2026-12-17-judge-v2-evaluation.md, Product decision",
+ "timeout_s": 77,
+ "workers": 16,
+ "measured": {"slowest_call_s": 25.674, "set": "s1", "statement": "d080", "pass": 2, "calls": 624, "log": "docs/evidence/2026-12-16-judge-v2/raw"},
+ "notes": "The question is the measured one: model, effort, system text and schema of the variant stand in judge_v2.json and the wording files it reads, pinned by docs/evidence/2026-12-16-judge-v2/freeze.json. Two settings differ from the measurement: the timeout is three times the slowest of the variant's 624 final calls on S1 to S3 (measured with 600 s), and up to 16 calls of one answer run side by side (measured with 8). The retry rule is the measured one."
+}

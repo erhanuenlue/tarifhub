@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import answer_gate
 import product_evidence as pe
+import second_check
 from test_answer_gate import judges
 from test_change_brief import brief, build_three
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
@@ -1020,6 +1021,7 @@ def _synthetic_run(run_id: str, position: Mapping, claims: list, passages: list)
         editions=[JUL],
         earlier=None,
         judges=judges(),
+        second=second_check.BASELINE,
     )
     gated.verification["source_check"] |= {"latency_s": None, "cost_usd": None}  # nobody ran
     return {

@@ -1,6 +1,6 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 
-import { CODE_CHECKS_TEXT, MARK_MEANING, officialLine, type PositionBrief } from "@/lib/analyst";
+import { CODE_CHECKS_TEXT, MARK_MEANING, markMeaning, officialLine, type PositionBrief } from "@/lib/analyst";
 
 import { answered, fixture, POSITIONS, texts } from "./_panel";
 
@@ -135,6 +135,31 @@ describe("the gated answer", () => {
     ]);
     for (const mark of ["withheld", "unconfirmed", "unchecked"] as const)
       expect(MARK_MEANING[mark]).toContain("Sie ist nicht Teil der Antwort.");
+  });
+
+  it("names a statement the second check withholds with its plain reason, and no wording of it (#184)", async () => {
+    const { run } = await answered(GATE.second_check, { code: "1368.00" });
+    expect(texts("agent-summary")).toEqual(["9 von 13 Aussagen des Modells belegt und übernommen"]);
+    expect(texts("agent-refused")).toContain(
+      "Aussage 6: nicht bestätigt. Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt.",
+    );
+    expect(screen.getAllByTestId("agent-claim").map((c) => c.getAttribute("value"))).not.toContain("6");
+    expect(run.textContent).not.toMatch(/luna|astra|jev|V1b|gpt|judge_/);
+  });
+
+  it("says in the legend that a confirmed statement passed both checks only where the second one decides", async () => {
+    await answered(GATE.second_check, { code: "1368.00" });
+    expect(texts("agent-mark-meaning")).toContain(
+      "bestätigt (Prüfmodelle): Alle Prüfmodelle finden die Aussage in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen. " +
+        "Danach hat die zweite Prüfung sie vollständig belegt gefunden und ihre Belege wörtlich aus diesen Passagen zitiert.",
+    );
+    expect(texts("agent-mark-meaning")).toContain(
+      "nicht bestätigt: Nicht alle Prüfmodelle finden die Aussage belegt, oder eine ihrer Zahlen ist nicht belegt, " +
+        "oder die zweite Prüfung findet sie nicht vollständig belegt oder hat kein brauchbares Urteil geliefert. Sie ist nicht Teil der Antwort.",
+    );
+    for (const mode of [undefined, "baseline", "shadow"] as const)
+      for (const mark of ["judges", "brief", "withheld", "unconfirmed", "unchecked"] as const)
+        expect(markMeaning(mark, mode)).toBe(MARK_MEANING[mark]);
   });
 
   it("shows without a source check only what the code confirmed, and says so", async () => {

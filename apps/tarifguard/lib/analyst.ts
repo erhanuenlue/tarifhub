@@ -680,6 +680,18 @@ export interface AgentSourceCheck {
   versions?: Record<string, string>;
 }
 
+/** The second check (#184) in the mode the server set for its route: «baseline» (none), «shadow» (it
+ * runs and only the run record sees it) or «enforced» (a statement of the judges is shown only when
+ * it finds it fully supported). The counts stand there only when it decides what is shown. */
+export interface AgentSecondCheck {
+  mode: "baseline" | "shadow" | "enforced";
+  status: "ran" | "failed" | "not_asked" | null;
+  asked: number | null;
+  withheld: number | null;
+  latency_s: number | null;
+  cost_usd: number | null;
+}
+
 /** Per position, how the answer came out against the brief (a deterministic check). */
 export interface AgentCheck {
   position: string;
@@ -704,6 +716,8 @@ export interface AgentVerification {
   missing_evidence: { count: number; note: string | null };
   checks: AgentCheck[];
   source_check: AgentSourceCheck;
+  /** Absent in a run recorded before it existed: read as «baseline». */
+  second_check?: AgentSecondCheck;
 }
 
 export const CHECK_LABEL: Record<string, string> = {
@@ -778,15 +792,33 @@ export function verificationText(v: Pick<AgentVerification, "released">): string
 
 /** Which checks ran on an answer, as one line. A replayed answer was not checked now; a mock run
  * ran nothing. When the source check did not run, the gate's notice says why and what follows. */
-export function checksRanText(source: AgentSourceCheck | undefined, replay = false, mock = false): string {
+export function checksRanText(
+  source: AgentSourceCheck | undefined,
+  replay = false,
+  mock = false,
+  second?: AgentSecondCheck,
+): string {
   if (mock)
     return "Mock-Antwort aus den Testdaten: kein Modell und keine Prüfung lief; die Markierungen sind die der Testdaten.";
   if (replay)
     return "Gespeicherte Antwort: die Prüfergebnisse sind die aufgezeichneten; bei der Wiedergabe lief keine Prüfung neu.";
   if (!source || source.status !== "ran") return "Nur Code-Prüfungen.";
-  const took = source.latency_s === null ? "" : ` (${source.latency_s.toFixed(1)} s`;
-  const cost = source.cost_usd === null ? "" : `, USD ${source.cost_usd.toFixed(4)}`;
-  return `Code-Prüfungen und Quellenprüfung durch ${source.judges} Prüfmodell${source.judges === 1 ? "" : "e"}${took}${took ? cost + ")" : ""}.`;
+  return `Code-Prüfungen und Quellenprüfung durch ${source.judges} Prüfmodell${source.judges === 1 ? "" : "e"}${spentText(source)}.${secondCheckText(second)}`;
+}
+
+/** How long a check took and what it cost, in brackets; "" when nobody measured it. */
+function spentText({ latency_s, cost_usd }: Pick<AgentSourceCheck, "latency_s" | "cost_usd">): string {
+  if (latency_s === null) return "";
+  return ` (${latency_s.toFixed(1)} s${cost_usd === null ? "" : `, USD ${cost_usd.toFixed(4)}`})`;
+}
+
+/** What the second check did for what is shown, as the sentence after the source check's. */
+function secondCheckText(second: AgentSecondCheck | undefined): string {
+  if (second?.mode === "shadow") return " Eine zweite Prüfung läuft zur Beobachtung mit und entscheidet hier nichts.";
+  if (second?.mode !== "enforced") return "";
+  if (second.status === "failed") return " Die zweite Prüfung lief nicht.";
+  if (!second.asked) return " Für die zweite Prüfung blieb keine Aussage.";
+  return ` Zweite Prüfung von ${second.asked} Aussage${second.asked === 1 ? "" : "n"}${spentText(second)}.`;
 }
 
 /** One fresh run of the bounded agent (generated text: shown on the labelled AI surface). */
@@ -895,6 +927,21 @@ export const MARK_MEANING: Record<"judges" | "brief" | Exclude<StatementMark, "c
     "Nicht alle Prüfmodelle finden die Aussage belegt, oder eine ihrer Zahlen ist nicht belegt. Sie ist nicht Teil der Antwort.",
   unchecked: "Kein Prüfmodell hat die Aussage gelesen, und der Code allein kann sie nicht bestätigen. Sie ist nicht Teil der Antwort.",
 };
+
+/** What a mark means in an answer: where the second check decides (#184), the judges' mark stands
+ * for both checks, and a statement can be missing for the second one's sake. */
+export function markMeaning(mark: keyof typeof MARK_MEANING, mode?: AgentSecondCheck["mode"]): string {
+  const meaning = MARK_MEANING[mark];
+  if (mode !== "enforced") return meaning;
+  if (mark === "judges")
+    return meaning + " Danach hat die zweite Prüfung sie vollständig belegt gefunden und ihre Belege wörtlich aus diesen Passagen zitiert.";
+  if (mark === "unconfirmed")
+    return meaning.replace(
+      ". Sie ist",
+      ", oder die zweite Prüfung findet sie nicht vollständig belegt oder hat kein brauchbares Urteil geliefert. Sie ist",
+    );
+  return meaning;
+}
 
 /** One position's official change for the first line of an answer, from the brief alone. */
 export interface OfficialLine {
