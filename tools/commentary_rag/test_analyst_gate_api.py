@@ -5,7 +5,8 @@ disk keeps it. The same holds for what the second check (#184) withholds and for
 Same in-process setup as test_analyst_api (fixture repository, scripted Ollama, no network). The
 answer is written here: one claim the code confirms, one every judge supports, one the code
 contradicts, one the judges leave open, one with a number no cited passage holds, and two
-missing-evidence entries. The generated amendment prints 4700.00 on its page 4.
+missing-evidence entries. The generated amendment prints 4700.00 on its page 4. The first passage is
+from the section on 1368.00, which the statements left to the judges therefore name (#192).
 """
 
 from __future__ import annotations
@@ -31,9 +32,9 @@ from test_second_check import SAID, Provider
 
 CONTRADICTED = "Wundersam klettert 4700.00 angeblich von 16.6 TP auf 21.6 TP empor."
 CORE = "Zum 1. Juli 2026 wird der Tarif der Position 4700.00 von 21.6 TP auf 16.6 TP reduziert."
-OPEN = "Zauberhafte Einsparungen beflügeln angeblich die ganze Laborlandschaft der Schweiz."
+OPEN = "Zauberhafte Einsparungen bei 1368.00 beflügeln angeblich die ganze Laborlandschaft."
 MISCOUNTED = "Insgesamt 98765 fiktive Laboratorien feiern diese Anpassung ausgelassen."
-SUPPORTED = "Unterm Strich soll der Ausgleich beider Beträge die Kasse gleich dastehen lassen."
+SUPPORTED = "Unterm Strich soll der Ausgleich bei 1368.00 die Kasse gleich dastehen lassen."
 GAPS = [
     "Ein märchenhafter Anhang mit sämtlichen Berechnungen liegt leider nirgends bei.",
     "Unbekannt bleibt, welche Kobolde den Tarif ursprünglich ausgehandelt haben.",

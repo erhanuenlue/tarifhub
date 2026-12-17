@@ -74,6 +74,7 @@ class Answer:
     judged: Mapping[str, int]  # statement ID -> index of the claim
     supplied: Sequence[str]
     records: Mapping[str, Mapping]
+    positions: Sequence[Mapping]  # what the answer was asked about
     gate: Callable[..., answer_gate.Gated]  # under judges; V0 is today's gate, no second check
     verdicts: Mapping | None = None  # the live run's own, where it was judged live
 
@@ -89,9 +90,9 @@ def _old(run_id: str, answer: dict, codes, supplied, records, **more) -> Answer:
     def gate(judges, second=second_check.BASELINE):
         return gate_replay.replay(answer, codes, supplied, judges, records=records, second=second)
 
-    return Answer(
-        more.pop("id", run_id), run_id, answer, more.pop("judged"), supplied, records, gate, **more
-    )
+    items = [gate_replay.inputs()["positions"][c]["item"] for c in codes]
+    own, judged = more.pop("id", run_id), more.pop("judged")
+    return Answer(own, run_id, answer, judged, supplied, records, items, gate, **more)
 
 
 @cache
@@ -227,7 +228,8 @@ def new_questions() -> list[Answer]:
             )
 
         run_id, own = run["run_id"], judged.get(run["run_id"], {})
-        out.append(Answer(run_id, run_id, answer, own, supplied, records, gate, run["verdicts"]))
+        given = (supplied, records, [b["item"] for b in chosen.values()])
+        out.append(Answer(run_id, run_id, answer, own, *given, gate, run["verdicts"]))
     return out
 
 

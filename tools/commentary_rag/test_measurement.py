@@ -1,10 +1,6 @@
-"""Offline tests of the measurements' places (#204): the earlier ones stay as they were committed, no
-report command writes there, and the derived tables are read from where they were written.
-
-Run as a script this file writes ``differences.json``, the three committed states of every report leaf
-by leaf, and prints its counts:
-
-    python tools/commentary_rag/test_measurement.py
+"""Offline tests of the measurements' places (#204, #192): the earlier ones stay as they were committed,
+no report command writes there, and the derived tables are read from where they were written. What
+moved with #204 is held leaf by leaf, over its three committed states (``differences.json``).
 """
 
 from __future__ import annotations
@@ -33,6 +29,7 @@ import second_check_replay
 
 EVIDENCE = gate_replay.EVIDENCE
 PINS = json.loads(gate_replay.PINS.read_text(encoding="utf-8"))
+LAST = json.loads(gate_replay.LAST_PINS.read_text(encoding="utf-8"))
 NOTE_ENDS = "<!-- end of the note of #204 -->\n\n"
 
 
@@ -77,6 +74,18 @@ def test_every_base_rerun_file_is_pinned():
     )
 
 
+@pytest.mark.parametrize("name", LAST)
+def test_the_measurement_of_204_is_as_it_was_committed(name):
+    assert sha256((EVIDENCE / name).read_bytes()) == LAST[name]
+
+
+def test_every_file_of_the_measurement_of_204_is_pinned():
+    files = {p for p in gate_replay.MEASUREMENT.rglob("*") if p.is_file()}
+
+    assert {str(p.relative_to(EVIDENCE)) for p in files} == set(LAST)
+    assert str(gate_replay.PINS.relative_to(EVIDENCE)) in LAST  # and so the archive's pins
+
+
 # --- no command writes there ----------------------------------------------------------------------
 
 AGAINST = ["--against", str(Path(__file__))]  # never loaded: the target is refused first
@@ -112,6 +121,13 @@ PLACES = {
         "passages": gate_replay.MEASUREMENT / "base/2026-12-15-passages/results.json",
         "guard": gate_replay.MEASUREMENT / "base/2026-12-16-facts-guard/guard.json",
     },
+    "with #204": {
+        "folder": gate_replay.MEASUREMENT / "new",
+        "places": gate_replay.MEASUREMENT / "new/2026-12-16-source-place/places.json",
+        "results": gate_replay.MEASUREMENT / "new/2026-12-15-verify-display/results.json",
+        "passages": gate_replay.MEASUREMENT / "new/2026-12-15-passages/results.json",
+        "guard": gate_replay.MEASUREMENT / "new/2026-12-16-facts-guard/guard.json",
+    },
 }
 
 
@@ -137,7 +153,7 @@ def test_no_report_command_writes_into_an_earlier_measurement(command, capsys):
     assert state() == before
 
 
-@pytest.mark.parametrize("name", [n for group in PINS.values() for n in group])
+@pytest.mark.parametrize("name", [*(n for group in PINS.values() for n in group), *LAST])
 def test_not_even_the_same_bytes_are_written_again(name):
     file = EVIDENCE / name
     before = file.stat().st_mtime_ns
@@ -161,6 +177,7 @@ def test_another_way_to_the_same_file_is_refused_as_well(tmp_path, monkeypatch):
         archived.parent / "new.json",  # a file the folder does not hold
         archived.parent / "raw/new.json",
         gate_replay.PINS,
+        gate_replay.LAST_PINS,
     ]
     try:
         os.link(archived, hard)
@@ -200,7 +217,9 @@ def test_a_relative_target_is_judged_anew_in_every_folder(tmp_path, monkeypatch)
 
 
 @pytest.mark.parametrize("module", [judge_decision, second_check_replay])
-@pytest.mark.parametrize("earlier", [EVIDENCE, gate_replay.MEASUREMENT / "base"])
+@pytest.mark.parametrize(
+    "earlier", [EVIDENCE, gate_replay.MEASUREMENT / "base", gate_replay.MEASUREMENT / "new"]
+)
 def test_derived_tables_of_an_earlier_measurement_are_not_read(module, earlier, tmp_path):
     """Not even where the target's folder leads there."""
     tables = judge_eval.tables_file(tmp_path, "s1").parent
@@ -429,9 +448,3 @@ def test_the_tables_of_s2_and_s3_did_not_move():
             file = f"2026-12-16-judge-v2/{name}{end}"
             base, new = (gate_replay.MEASUREMENT / s / file for s in ("base", "new"))
             assert base.read_bytes() == new.read_bytes() == (EVIDENCE / file).read_bytes()
-
-
-if __name__ == "__main__":
-    gate_replay.write({DIFFERENCES: rendered(differences())})
-    for name, report in differences()["reports"].items():
-        print(f"{report[BEFORE]:4} before, {report[WITH]:4} with this ticket  {name}")

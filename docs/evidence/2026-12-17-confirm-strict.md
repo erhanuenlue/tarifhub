@@ -254,6 +254,8 @@ pass in the full suite (3822 passed, 0 skipped).
   two commentary passages. The gate drops both, because neither prints every number of the statement, and shows the amendment, page 25.
   The code did compare the step with the stored commentary sentence, but the reader is not led to it.
 - **The replays cover** 97 recorded runs and the 51 statements of the eight LIVE runs, on 19 development positions.
+- **Since #192 an explanation from another position's section is withheld** («Die Begründung dafür» of the local run above), and this
+  measurement is closed to every report command; its commands ran on `1b3e31a`: [2026-12-17, attribution](2026-12-17-foreign-reason.md).
 
 ## Rerun
 

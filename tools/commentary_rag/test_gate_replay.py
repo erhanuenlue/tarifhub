@@ -37,8 +37,8 @@ def _released(gated) -> dict[int, str]:
 def test_live_run_1_releases_the_expected_claims():
     gated = replay.live(RUN_1)
 
-    # claim 10 repeats the birth-rate reasoning; every judge supports it, so it is on Erhan's sheet
-    assert _released(gated) == dict.fromkeys((2, 3, 4, 5, 6, 9, 10), "judges")
+    # 3 («deshalb») and 10 (the birth rates) explain 4700.00 with passages of 2.5, on 1368.00: #192
+    assert _released(gated) == dict.fromkeys((2, 4, 5, 6, 9), "judges")
     # claim 1 names the edition and the amendment's page: neither stands in a text it cites (#186)
     assert gated.protocol["gate"]["statements"][0]["numbers"] == ["2026-07-01", "25"]
     assert gated.verification["missing_evidence"]["count"] == 5
@@ -145,8 +145,9 @@ def test_no_false_statement_of_the_calibration_set_is_released():
 
     assert [i for i, label in released.items() if label != "T"] == []
     # 76 until brief-confirmation/3 (docs/evidence/2026-12-16-source-place/replay/places.json): the
-    # seven statements on an entry into force were the code's alone (#204)
-    assert len(released) == 69
+    # seven statements on an entry into force were the code's alone (#204); 69 until #192, which
+    # cannot tell for four more which of two positions their reason is about
+    assert len(released) == 65
 
 
 def test_the_calibration_s_report_command_states_the_gate_s_figures(tmp_path, capsys):
@@ -163,9 +164,9 @@ def test_the_calibration_s_report_command_states_the_gate_s_figures(tmp_path, ca
         "first": [71, 6, 2], "second": [75, 7, 5], "both": [146, 13, 7],
     }  # fmt: skip
     assert {k: [t[label]["released"] for label in "TDF"] for k, t in tables.items()} == {
-        "first": [38, 0, 0], "second": [31, 0, 0], "both": [69, 0, 0],
+        "first": [36, 0, 0], "second": [29, 0, 0], "both": [65, 0, 0],
     }  # fmt: skip
-    # 41, 34 and 75 until brief-confirmation/3: docs/evidence/2026-12-15-passages/replay/results.json,
+    # 38, 31 and 69 until #192; 41, 34 and 75 until brief-confirmation/3: docs/evidence/2026-12-15-passages/replay/results.json,
     # "recorded verdicts, recorded texts" (verify-display's own report counts 38 and 79, before #186)
     assert len(result["per_statement"]) == 174
     assert json.loads(capsys.readouterr().out)["guard"] == result["guard"]
@@ -314,10 +315,11 @@ def test_a_statement_that_names_one_of_its_two_sections_stays_withheld():
     assert (row["released"], row["cause"]) == (False, "place_not_cited")
 
 
-def test_the_recorded_answers_keep_every_release_and_gain_three():
+def test_so_many_of_the_recorded_answers_are_released_under_today_s_number_guard():
     """Under number-guard/4 as under /5, until brief-confirmation/3: 75 and 85 of the 146 true
     statements; in the live runs 91 of 174, then 94 (docs/evidence/2026-12-16-facts-guard/replay/
-    guard.json). Since #204 the code confirms no entry into force, which the live runs do not move."""
+    guard.json). Since #204 the code confirms no entry into force, which the live runs do not move:
+    69, 80 and 94. The attribution (#192) takes 4, 7 and 6 of them."""
     sets: dict[str, list] = {}
     for name, row in guard_replay.decided():
         sets.setdefault(name, []).append(row)
@@ -325,9 +327,9 @@ def test_the_recorded_answers_keep_every_release_and_gain_three():
 
     nothing = {"D": {"released": 0, "of": 13}, "F": {"released": 0, "of": 7}}
     assert counts == {
-        "calibration, 14 December": {"T": {"released": 69, "of": 146}, **nothing},
-        "calibration, envelope": {"T": {"released": 80, "of": 146}, **nothing},
-        "live runs": {"released": 94, "of": 174},
+        "calibration, 14 December": {"T": {"released": 65, "of": 146}, **nothing},
+        "calibration, envelope": {"T": {"released": 73, "of": 146}, **nothing},
+        "live runs": {"released": 88, "of": 174},
     }
     stored = replay.MEASURED / "2026-12-16-facts-guard/guard.json"
     released = json.loads(stored.read_text(encoding="utf-8"))["released"]

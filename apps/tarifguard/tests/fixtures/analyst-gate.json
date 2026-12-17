@@ -421,7 +421,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -861,7 +861,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1245,7 +1245,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1775,7 +1775,7 @@
     "latency_s": 7.525,
     "cost_usd": 0.071896,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1921,7 +1921,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -2040,18 +2040,6 @@
      "anchors": []
     },
     {
-     "index": 7,
-     "name": "Aussage 8",
-     "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
-     "citations": [
-      "2026-07-01/p6/s2.5/4"
-     ],
-     "mark": "confirmed",
-     "confirmed_by": "judges",
-     "judged": true,
-     "anchors": []
-    },
-    {
      "index": 8,
      "name": "Aussage 9",
      "text": "Laut Bundesamt für Statistik gab es 2019 rund 86'000 und 2024 rund 78'000 Lebendgeburten. Wenn die Geburtenzahlen sinken, steigen für das Neugeborenen-Screening Labor die Kosten pro Analyse.",
@@ -2069,19 +2057,6 @@
      "text": "Nach Anhörung des Ausschusses Analysenliste der EAMGK (EAMGK-AL) entschied das EDI, die Auftragstaxe um 5 TP zu senken und die Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20% zu reduzieren.",
      "citations": [
       "2026-07-01/p6/s2.5/4"
-     ],
-     "mark": "confirmed",
-     "confirmed_by": "judges",
-     "judged": true,
-     "anchors": []
-    },
-    {
-     "index": 11,
-     "name": "Aussage 12",
-     "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
-     "citations": [
-      "2026-07-01/p6/s2.5/5",
-      "2026-07-01/p7/s2.5/1"
      ],
      "mark": "confirmed",
      "confirmed_by": "judges",
@@ -2193,9 +2168,9 @@
   },
   "verification": {
    "status": "contradicted",
-   "released": 9,
+   "released": 7,
    "statements": 13,
-   "summary": "9 von 13 Aussagen des Modells belegt und übernommen",
+   "summary": "7 von 13 Aussagen des Modells belegt und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -2224,11 +2199,27 @@
     },
     {
      "where": "claims",
+     "index": 7,
+     "name": "Aussage 8",
+     "mark": "withheld",
+     "cause": "unclear_reason",
+     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    },
+    {
+     "where": "claims",
      "index": 10,
      "name": "Aussage 11",
      "mark": "withheld",
      "cause": "contradicts_brief",
      "reason": "Widerspricht den amtlichen Belegen"
+    },
+    {
+     "where": "claims",
+     "index": 11,
+     "name": "Aussage 12",
+     "mark": "withheld",
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
     }
    ],
    "missing_evidence": {
@@ -2242,7 +2233,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/4",
+     "gate": "answer-gate/5",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }

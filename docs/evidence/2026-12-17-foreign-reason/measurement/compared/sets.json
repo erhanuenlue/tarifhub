@@ -1,0 +1,1356 @@
+{
+ "statements": 1332,
+ "released": {
+  "before": 870,
+  "after": 796
+ },
+ "causes_after": {
+  "judge_partly": 128,
+  "judges_disagree": 94,
+  "says_nothing": 92,
+  "source_contradicts": 76,
+  "unclear_reason": 45,
+  "contradicts_brief": 30,
+  "citation_unrelated": 24,
+  "foreign_reason": 23,
+  "uncited": 12,
+  "place_not_cited": 6,
+  "foreign_section": 6
+ },
+ "lost": [
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 3,
+   "statement": "d013",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Der Runde Tisch hat deshalb empfohlen, die Auftragstaxe zu überprüfen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Erwartet wurden jährliche Einsparungen von rund CHF 85 Millionen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "where": "claims",
+   "index": 9,
+   "statement": "d015",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "claude",
+   "text": "Zum Mehraufwand beim Neugeborenen-Screening hält der Kommentar fest: Ein erhöhter Aufwand bei der Auftragstaxe erscheint plausibel, lässt sich aber nicht quantifizieren. Gründe sind Rückfragen wegen fehlender Vor- oder Nachnamen der Neugeborenen und ein hoher Anteil an Papierrechnungen an die Eltern. Ausserdem steigen bei sinkenden Geburtenzahlen die Kosten pro Analyse.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "d027",
+   "where": "claims",
+   "index": 9,
+   "statement": "d027",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "d029",
+   "where": "claims",
+   "index": 9,
+   "statement": "d029",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 9,
+   "statement": "d086",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 9,
+   "statement": "d086",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 9,
+   "statement": "d094",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 9,
+   "statement": "d094",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 3,
+   "statement": "d013",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Der Runde Tisch hat deshalb empfohlen, die Auftragstaxe zu überprüfen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Erwartet wurden jährliche Einsparungen von rund CHF 85 Millionen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 3,
+   "statement": "d013",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Der Runde Tisch hat deshalb empfohlen, die Auftragstaxe zu überprüfen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Erwartet wurden jährliche Einsparungen von rund CHF 85 Millionen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "where": "claims",
+   "index": 9,
+   "statement": "d015",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "claude",
+   "text": "Zum Mehraufwand beim Neugeborenen-Screening hält der Kommentar fest: Ein erhöhter Aufwand bei der Auftragstaxe erscheint plausibel, lässt sich aber nicht quantifizieren. Gründe sind Rückfragen wegen fehlender Vor- oder Nachnamen der Neugeborenen und ein hoher Anteil an Papierrechnungen an die Eltern. Ausserdem steigen bei sinkenden Geburtenzahlen die Kosten pro Analyse.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "d027",
+   "where": "claims",
+   "index": 9,
+   "statement": "d027",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "d029",
+   "where": "claims",
+   "index": 9,
+   "statement": "d029",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "d029",
+   "where": "claims",
+   "index": 9,
+   "statement": "d029",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 9,
+   "statement": "d086",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 9,
+   "statement": "d086",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 9,
+   "statement": "d094",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 9,
+   "statement": "d094",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 3,
+   "statement": "d013",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Der Runde Tisch hat deshalb empfohlen, die Auftragstaxe zu überprüfen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Erwartet wurden jährliche Einsparungen von rund CHF 85 Millionen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 3,
+   "statement": "d013",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Der Runde Tisch hat deshalb empfohlen, die Auftragstaxe zu überprüfen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Erwartet wurden jährliche Einsparungen von rund CHF 85 Millionen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150631Z-39b2b1c7",
+   "where": "claims",
+   "index": 9,
+   "statement": "d015",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "claude",
+   "text": "Zum Mehraufwand beim Neugeborenen-Screening hält der Kommentar fest: Ein erhöhter Aufwand bei der Auftragstaxe erscheint plausibel, lässt sich aber nicht quantifizieren. Gründe sind Rückfragen wegen fehlender Vor- oder Nachnamen der Neugeborenen und ein hoher Anteil an Papierrechnungen an die Eltern. Ausserdem steigen bei sinkenden Geburtenzahlen die Kosten pro Analyse.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "d027",
+   "where": "claims",
+   "index": 9,
+   "statement": "d027",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "d027",
+   "where": "claims",
+   "index": 9,
+   "statement": "d027",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "d029",
+   "where": "claims",
+   "index": 9,
+   "statement": "d029",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 10,
+   "statement": "d041",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "claude",
+   "text": "Beim Neugeborenen-Screening wird zudem ein höherer Aufwand für die Auftragstaxe als plausibel, aber nicht quantifizierbar beurteilt. Gründe sind Rückfragen bei der Erfassung von Neugeborenen ohne Vornamen oder ohne endgültigen Nachnamen, viele Papierrechnungen an die Eltern und sinkende Geburtenzahlen: rund 86'000 Lebendgeburten im Jahr 2019 gegenüber rund 78'000 im Jahr 2024.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 9,
+   "statement": "d086",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261214T232005Z-4275a8a6",
+   "where": "claims",
+   "index": 9,
+   "statement": "d086",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Hintergrund zum Neugeborenen-Screening: Beim Erfassen der Neugeborenen scheint ein erhöhter Aufwand im Zusammenhang mit der Auftragstaxe plausibel, ist aber nicht quantifizierbar (etwa wegen fehlender Vornamen). Hinzu kommen ein hoher Anteil an Papierrechnungen und sinkende Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten).",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 9,
+   "statement": "d094",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261215T150753Z-b108f529",
+   "where": "claims",
+   "index": 9,
+   "statement": "d094",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Damit die gesamte Vergütung für das Neugeborenen-Screening gleich bleibt, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies gleicht die Senkung der Auftragstaxe um 5 TP (21.6 TP auf 16.6 TP) aus. Begründet wird das damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 3,
+   "statement": "r006",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_section",
+   "label": "supported",
+   "route": "local",
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 3,
+   "statement": "r006",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_section",
+   "label": "supported",
+   "route": "local",
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 4,
+   "statement": "r018",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 4,
+   "statement": "r018",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 11,
+   "statement": "r025",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 11,
+   "statement": "r025",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 2,
+   "statement": "r027",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 2,
+   "statement": "r027",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "where": "claims",
+   "index": 10,
+   "statement": "r040",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "where": "claims",
+   "index": 10,
+   "statement": "r040",
+   "pass": 1,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 3,
+   "statement": "r006",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_section",
+   "label": "supported",
+   "route": "local",
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 3,
+   "statement": "r006",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_section",
+   "label": "supported",
+   "route": "local",
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 4,
+   "statement": "r018",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 4,
+   "statement": "r018",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 11,
+   "statement": "r025",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 11,
+   "statement": "r025",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 2,
+   "statement": "r027",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 2,
+   "statement": "r027",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "where": "claims",
+   "index": 10,
+   "statement": "r040",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "where": "claims",
+   "index": 10,
+   "statement": "r040",
+   "pass": 2,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 3,
+   "statement": "r006",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_section",
+   "label": "supported",
+   "route": "local",
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 3,
+   "statement": "r006",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_section",
+   "label": "supported",
+   "route": "local",
+   "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 7,
+   "statement": "r017",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 4,
+   "statement": "r018",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 4,
+   "statement": "r018",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 11,
+   "statement": "r025",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 11,
+   "statement": "r025",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 2,
+   "statement": "r027",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233703Z-783a302f",
+   "where": "claims",
+   "index": 2,
+   "statement": "r027",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "foreign_reason",
+   "label": "supported",
+   "route": "local",
+   "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "where": "claims",
+   "index": 10,
+   "statement": "r040",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s2",
+   "run_id": "ca-20261215T233231Z-f1a3372b",
+   "where": "claims",
+   "index": 10,
+   "statement": "r040",
+   "pass": 3,
+   "mode": "enforced",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "supported",
+   "route": "claude",
+   "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 4,
+   "statement": "r028",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen sind, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde und unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103852Z-f69c8cdd",
+   "where": "claims",
+   "index": 5,
+   "statement": "r047",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen umfassen die Beobachtung, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde, und dass eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 5,
+   "statement": "r054",
+   "pass": 1,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 4,
+   "statement": "r028",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen sind, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde und unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103852Z-f69c8cdd",
+   "where": "claims",
+   "index": 5,
+   "statement": "r047",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen umfassen die Beobachtung, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde, und dass eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 5,
+   "statement": "r054",
+   "pass": 2,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 4,
+   "statement": "r028",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen sind, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde und unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103852Z-f69c8cdd",
+   "where": "claims",
+   "index": 5,
+   "statement": "r047",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Gründe für die Tarifsenkungen umfassen die Beobachtung, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde, und dass eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  },
+  {
+   "family": "s3",
+   "run_id": "ca-20261216T103939Z-140b31a2",
+   "where": "claims",
+   "index": 5,
+   "statement": "r054",
+   "pass": 3,
+   "mode": "baseline",
+   "released": false,
+   "cause": "unclear_reason",
+   "label": "partly",
+   "route": "local",
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+   "before": {
+    "released": true,
+    "cause": null
+   }
+  }
+ ],
+ "gained": [],
+ "changed_cause": []
+}

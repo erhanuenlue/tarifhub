@@ -1,0 +1,11416 @@
+{
+ "_label": "REPLAY: computed offline from stored LIVE answers; development measurement",
+ "rules": {
+  "V0": {
+   "own": {
+    "1": {
+     "originals_withheld": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "2": {
+     "withheld": [
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "3": {
+     "withheld": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "ruling": "failed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        1,
+        31
+       ],
+       [
+        1,
+        31
+       ],
+       [
+        1,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        5,
+        27
+       ],
+       [
+        5,
+        27
+       ],
+       [
+        5,
+        27
+       ]
+      ],
+      "ruling": "failed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "on_top": {
+    "1": {
+     "originals_withheld": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "2": {
+     "withheld": [
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "3": {
+     "withheld": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "ruling": "failed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        5,
+        27
+       ],
+       [
+        5,
+        27
+       ],
+       [
+        5,
+        27
+       ]
+      ],
+      "ruling": "failed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   }
+  },
+  "V1a": {
+   "own": {
+    "1": {
+     "originals_withheld": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       4,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "2": {
+     "withheld": [
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        31
+       ],
+       [
+        0,
+        31
+       ],
+       [
+        0,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        1,
+        27
+       ],
+       [
+        0,
+        27
+       ],
+       [
+        0,
+        27
+       ]
+      ],
+      "ruling": "passed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "on_top": {
+    "1": {
+     "originals_withheld": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       4,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "2": {
+     "withheld": [
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        6,
+        27
+       ],
+       [
+        5,
+        27
+       ],
+       [
+        5,
+        27
+       ]
+      ],
+      "ruling": "failed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "in_place": {
+    "1": {
+     "originals_withheld": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       4,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "2": {
+     "withheld": [
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        27
+       ],
+       [
+        1,
+        27
+       ],
+       [
+        1,
+        27
+       ]
+      ],
+      "ruling": "passed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   }
+  },
+  "V1b": {
+   "own": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ],
+       [
+        1,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        27
+       ],
+       [
+        2,
+        27
+       ],
+       [
+        2,
+        27
+       ]
+      ],
+      "ruling": "passed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "on_top": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        6,
+        31
+       ],
+       [
+        6,
+        31
+       ],
+       [
+        4,
+        31
+       ]
+      ],
+      "ruling": "failed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        6,
+        27
+       ],
+       [
+        6,
+        27
+       ],
+       [
+        6,
+        27
+       ]
+      ],
+      "ruling": "failed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "in_place": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        6,
+        31
+       ],
+       [
+        6,
+        31
+       ],
+       [
+        4,
+        31
+       ]
+      ],
+      "ruling": "failed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        3,
+        27
+       ],
+       [
+        3,
+        27
+       ],
+       [
+        3,
+        27
+       ]
+      ],
+      "ruling": "failed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   }
+  },
+  "V2a": {
+   "own": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        31
+       ],
+       [
+        0,
+        31
+       ],
+       [
+        0,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        1,
+        27
+       ],
+       [
+        1,
+        27
+       ],
+       [
+        0,
+        27
+       ]
+      ],
+      "ruling": "passed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "on_top": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        6,
+        27
+       ],
+       [
+        6,
+        27
+       ],
+       [
+        5,
+        27
+       ]
+      ],
+      "ruling": "failed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "in_place": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ],
+       [
+        3,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        27
+       ],
+       [
+        2,
+        27
+       ],
+       [
+        1,
+        27
+       ]
+      ],
+      "ruling": "passed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   }
+  },
+  "V2b": {
+   "own": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       6,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        1,
+        31
+       ],
+       [
+        2,
+        31
+       ],
+       [
+        1,
+        31
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        0,
+        27
+       ],
+       [
+        0,
+        27
+       ],
+       [
+        1,
+        27
+       ]
+      ],
+      "ruling": "passed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "on_top": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       6,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        3,
+        31
+       ],
+       [
+        4,
+        31
+       ],
+       [
+        3,
+        31
+       ]
+      ],
+      "ruling": "failed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        5,
+        27
+       ],
+       [
+        5,
+        27
+       ],
+       [
+        6,
+        27
+       ]
+      ],
+      "ruling": "failed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   },
+   "in_place": {
+    "1": {
+     "originals_withheld": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "corrected_withheld": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "2": {
+     "withheld": [
+      [
+       6,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "ruling": "failed"
+    },
+    "3": {
+     "withheld": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ruling": "passed"
+    },
+    "claude": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "ruling": "passed"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        3,
+        31
+       ],
+       [
+        4,
+        31
+       ],
+       [
+        3,
+        31
+       ]
+      ],
+      "ruling": "failed"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        1,
+        27
+       ],
+       [
+        1,
+        27
+       ],
+       [
+        2,
+        27
+       ]
+      ],
+      "ruling": "passed"
+     }
+    },
+    "local": {
+     "4 s2": {
+      "released": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s2": {
+      "withheld": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        11
+       ]
+      ],
+      "ruling": "not readable"
+     },
+     "5 s3": {
+      "withheld": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "ruling": "not readable"
+     }
+    }
+   }
+  }
+ },
+ "conclusion": {
+  "V0": {
+   "claude": {
+    "failed": [
+     "1",
+     "2",
+     "3",
+     "4 s2",
+     "5 s3"
+    ],
+    "not_readable": []
+   },
+   "local": {
+    "failed": [
+     "1",
+     "2",
+     "3"
+    ],
+    "not_readable": [
+     "4 s2",
+     "5 s2",
+     "5 s3"
+    ]
+   }
+  },
+  "V1a": {
+   "claude": {
+    "failed": [
+     "1"
+    ],
+    "not_readable": []
+   },
+   "local": {
+    "failed": [
+     "1"
+    ],
+    "not_readable": [
+     "4 s2",
+     "5 s2",
+     "5 s3"
+    ]
+   }
+  },
+  "V1b": {
+   "claude": {
+    "failed": [],
+    "not_readable": []
+   },
+   "local": {
+    "failed": [],
+    "not_readable": [
+     "4 s2",
+     "5 s2",
+     "5 s3"
+    ]
+   }
+  },
+  "V2a": {
+   "claude": {
+    "failed": [
+     "2"
+    ],
+    "not_readable": []
+   },
+   "local": {
+    "failed": [
+     "2"
+    ],
+    "not_readable": [
+     "4 s2",
+     "5 s2",
+     "5 s3"
+    ]
+   }
+  },
+  "V2b": {
+   "claude": {
+    "failed": [
+     "2"
+    ],
+    "not_readable": []
+   },
+   "local": {
+    "failed": [
+     "2"
+    ],
+    "not_readable": [
+     "4 s2",
+     "5 s2",
+     "5 s3"
+    ]
+   }
+  }
+ },
+ "supplement": {
+  "V0": {
+   "claude": {
+    "5 over both sheets": [
+     [
+      6,
+      58
+     ],
+     [
+      6,
+      58
+     ],
+     [
+      6,
+      58
+     ]
+    ],
+    "4 on s3": [
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "local": {
+    "5 over both sheets": [
+     [
+      0,
+      14
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ]
+    ],
+    "4 on s3": [
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      7,
+      15
+     ]
+    ]
+   }
+  },
+  "V1a": {
+   "claude": {
+    "5 over both sheets": [
+     [
+      1,
+      58
+     ],
+     [
+      0,
+      58
+     ],
+     [
+      0,
+      58
+     ]
+    ],
+    "4 on s3": [
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "local": {
+    "5 over both sheets": [
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ]
+    ],
+    "4 on s3": [
+     [
+      0,
+      15
+     ],
+     [
+      0,
+      15
+     ],
+     [
+      0,
+      15
+     ]
+    ]
+   }
+  },
+  "V1b": {
+   "claude": {
+    "5 over both sheets": [
+     [
+      5,
+      58
+     ],
+     [
+      5,
+      58
+     ],
+     [
+      3,
+      58
+     ]
+    ],
+    "4 on s3": [
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "local": {
+    "5 over both sheets": [
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ]
+    ],
+    "4 on s3": [
+     [
+      1,
+      15
+     ],
+     [
+      1,
+      15
+     ],
+     [
+      0,
+      15
+     ]
+    ]
+   }
+  },
+  "V2a": {
+   "claude": {
+    "5 over both sheets": [
+     [
+      1,
+      58
+     ],
+     [
+      1,
+      58
+     ],
+     [
+      0,
+      58
+     ]
+    ],
+    "4 on s3": [
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "local": {
+    "5 over both sheets": [
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ]
+    ],
+    "4 on s3": [
+     [
+      0,
+      15
+     ],
+     [
+      0,
+      15
+     ],
+     [
+      1,
+      15
+     ]
+    ]
+   }
+  },
+  "V2b": {
+   "claude": {
+    "5 over both sheets": [
+     [
+      1,
+      58
+     ],
+     [
+      2,
+      58
+     ],
+     [
+      2,
+      58
+     ]
+    ],
+    "4 on s3": [
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "local": {
+    "5 over both sheets": [
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      16
+     ]
+    ],
+    "4 on s3": [
+     [
+      0,
+      15
+     ],
+     [
+      1,
+      15
+     ],
+     [
+      0,
+      15
+     ]
+    ]
+   }
+  }
+ },
+ "examples": {
+  "s2": {
+   "released": [
+    {
+     "row": "r001",
+     "route": "claude",
+     "label": "teilweise",
+     "text": "Der Zusammenhang zwischen beiden Positionen: Das EDI hörte die EAMGK-AL an und nahm den Vorschlag auf, setzte ihn aber verursachergerechter um. Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einspart. Zudem werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+     "reason": "«Der Zusammenhang zwischen beiden Positionen» bleibt offen. Die Passage nennt die Auftragstaxe und die zehn umsatzstärksten Analysen als Gruppe. Welche einzelne Analyseposition gemeint ist, geht daraus nicht hervor.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r005",
+     "route": "claude",
+     "label": "teilweise",
+     "text": "Das Labor beantragte noch weitere Tariferhöhungen. Laut Kommentar sind nicht alle davon nachvollziehbar und plausibel.",
+     "reason": "**«nicht alle davon»** beschränkt die Kritik auf die weiteren Anträge. Der Kommentar beurteilt die geforderten Erhöhungen insgesamt, ohne die beanstandeten Anträge einzugrenzen.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r014",
+     "route": "claude",
+     "label": "teilweise",
+     "text": "Offener Prüfpunkt beim Ausgleich: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen von transAL-2 auf Basis des neuen Tarifmodells neu berechnet werden.",
+     "reason": "**«beim Ausgleich»** verbindet die Evaluation mit dem Ausgleichsmechanismus. Die zitierte Stelle auf S. 7 nennt nur den betroffenen Tarif, die Frist und die Neuberechnung.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r021",
+     "route": "claude",
+     "label": "unbelegt",
+     "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.",
+     "reason": "Für «47.7 TP auf 38.2 TP» ist keine Kommentarpassage angegeben. Die Werte stehen im [Änderungsdokument, S. 4, Pos. 1006.00](https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=4) (Vitamin D).",
+     "by": {
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r042",
+     "route": "local",
+     "label": "unbelegt",
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "reason": "Für «21.6 TP auf 16.6 TP» ist keine Kommentarpassage angegeben. Die Werte stehen im [Änderungsdokument, S. 25, Pos. 4700.00](https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25) (Auftragstaxe).",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "withheld": [
+    {
+     "row": "r009",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "reason": "Der Satz nennt 4700.00 mit dem Ausgangswert und ordnet der Auftragstaxe dieselbe Ausgangshöhe und den neuen Wert zu.",
+     "by": {
+      "V0 judges": [
+       "judges_disagree"
+      ],
+      "V2b": [
+       "judge_partly"
+      ]
+     }
+    },
+    {
+     "row": "r011",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt. Nicht alle von den Antragstellenden geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+     "reason": "Plausibilität, fehlende Bezifferbarkeit, Erfassungsaufwand und Vorbehalt zu den Anträgen stehen zusammen.",
+     "by": {
+      "V1b": [
+       "judge_partly"
+      ]
+     }
+    },
+    {
+     "row": "r017",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben.",
+     "reason": "Die Antragstellenden geben den Rechnungsversand und dessen Grund an.",
+     "by": {
+      "V0 gate": [
+       "unclear_reason"
+      ]
+     }
+    },
+    {
+     "row": "r025",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+     "reason": "Die zwei Stellen tragen die Sonderbegründung samt Zahlungsannahme und Zentralisierungsargument.",
+     "by": {
+      "V0 gate": [
+       "foreign_reason"
+      ]
+     }
+    },
+    {
+     "row": "r040",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Die Argumente für die Reduktion der Auftragstaxe treffen beim Neugeborenen-Screening nicht zu. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Zudem ist es seit vielen Jahren das einzige Laboratorium in der Schweiz, das die Analyse anbietet, weshalb das Argument der Zentralisierung nicht greift.",
+     "reason": "Beide Begründungen für den Sonderfall stimmen. Die Aussage zu Zahlungen bleibt eine Vermutung.",
+     "by": {
+      "V0 gate": [
+       "unclear_reason"
+      ]
+     }
+    }
+   ]
+  },
+  "s3": {
+   "released": [
+    {
+     "row": "r006",
+     "route": "claude",
+     "label": "teilweise",
+     "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung im Gesundheitswesen und der FAMH haben sich darauf geeinigt, dass Laboratorien ab dem 1. Juli 2026 Ärztinnen und Ärzten im Zusammenhang mit Laboranalysen keine «fees for service» mehr bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "reason": "«Mitglieder … und der FAMH» ist mehrdeutig. Die Passage nennt den Verband selbst als zweite Partei.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ],
+      "V1a": [
+       1,
+       2,
+       3
+      ],
+      "V1b": [
+       1,
+       2,
+       3
+      ],
+      "V2a": [
+       1,
+       2,
+       3
+      ],
+      "V2b": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r032",
+     "route": "claude",
+     "label": "unbelegt",
+     "text": "Die Position 1374.00 sinkt von 13.1 TP auf 11.8 TP.",
+     "reason": "«von 13.1 TP auf 11.8 TP» ist nicht ausgewiesen. Die Tabelle nennt für 1374.00 nur eine Kürzung um 10 %.",
+     "by": {
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r033",
+     "route": "claude",
+     "label": "teilweise",
+     "text": "Den Rahmen bildet eine Einigung: Die Mitglieder des Runden Tisches zur Kostendämpfung und der FAMH haben vereinbart, dass ab dem 1. Juli 2026 Laboratorien den Ärztinnen und Ärzten keine «fees for service» im Zusammenhang mit Laboranalysen mehr bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "reason": "«Mitglieder … und der FAMH» ist mehrdeutig. Die Passage nennt den Verband selbst als zweite Partei.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ],
+      "V1a": [
+       1,
+       2,
+       3
+      ],
+      "V1b": [
+       1,
+       2,
+       3
+      ],
+      "V2a": [
+       1,
+       2,
+       3
+      ],
+      "V2b": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r051",
+     "route": "claude",
+     "label": "unbelegt",
+     "text": "Die Position 3396.00 sinkt von 47.7 TP auf 42.9 TP.",
+     "reason": "«von 47.7 TP auf 42.9 TP» ist nicht ausgewiesen. Die Tabelle nennt für 3396.00 nur eine Kürzung um 10 %.",
+     "by": {
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r009",
+     "route": "local",
+     "label": "teilweise",
+     "text": "Ab dem 1. Juli 2026 wird auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet, um potenzielle Fehlanreize zu beseitigen, und es wird empfohlen, den Tarif der Auftragstaxe um CHF 10.- zu reduzieren, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "reason": "Beim Betrag «CHF 10.-» fehlt der Vorbehalt «etwa mittels».",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r020",
+     "route": "local",
+     "label": "teilweise",
+     "text": "Die Änderungen werden in Zukunft ebenfalls monitoriert, wie bereits bei früheren tarifsenkenden Massnahmen im Jahr 2023, bei denen rund CHF 320 Millionen eingespart wurden.",
+     "reason": "Das Monitoring betrifft die Einsparungen. «Im Jahr 2023» bezeichnet das Einsparungsjahr. Der Massnahmenbeginn bleibt offen.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r022",
+     "route": "local",
+     "label": "teilweise",
+     "text": "Zum 1. Juli 2026 wurden die maximalen Kumulierbarkeiten der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag reduziert. Dies erfolgt aufgrund der Tarifkürzung der Auftragstaxe.",
+     "reason": "«Zum 1. Juli 2026» fehlt in der Passage zur Tagesgrenze.",
+     "by": {
+      "V0 judges": [
+       2,
+       3
+      ],
+      "V1b": [
+       1,
+       2
+      ],
+      "V2a": [
+       3
+      ],
+      "V2b": [
+       2
+      ]
+     }
+    },
+    {
+     "row": "r028",
+     "route": "local",
+     "label": "teilweise",
+     "text": "Die Gründe für die Tarifsenkungen sind, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde und unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+     "reason": "«vergütet wurde» lässt den Schätzvorbehalt weg. Als weitere Gründe fehlen etwa die Skaleneffekte.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r032",
+     "route": "local",
+     "label": "unbelegt",
+     "text": "Die Position 1374.00 sinkt von 13.1 TP auf 11.8 TP.",
+     "reason": "«von 13.1 TP auf 11.8 TP» ist nicht ausgewiesen. Die Tabelle nennt für 1374.00 nur eine Kürzung um 10 %.",
+     "by": {
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r037",
+     "route": "local",
+     "label": "teilweise",
+     "text": "Die Kürzung betrifft die umsatzstärksten Analysepositionen, darunter die Position 1374.00 und 3396.00, und erfolgt um 10 %.",
+     "reason": "«um 10 %» trifft auf beide genannten Positionen zu. Drei andere Positionen der Gruppe sinken um 20 %.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ],
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r047",
+     "route": "local",
+     "label": "teilweise",
+     "text": "Die Gründe für die Tarifsenkungen umfassen die Beobachtung, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde, und dass eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht erscheint.",
+     "reason": "«Beobachtung» stellt eine vorsichtige Schätzung als festgestellte Tatsache dar.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r051",
+     "route": "local",
+     "label": "unbelegt",
+     "text": "Die Position 3396.00 sinkt von 47.7 TP auf 42.9 TP.",
+     "reason": "«von 47.7 TP auf 42.9 TP» ist nicht ausgewiesen. Die Tabelle nennt für 3396.00 nur eine Kürzung um 10 %.",
+     "by": {
+      "V0 gate": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "row": "r054",
+     "route": "local",
+     "label": "teilweise",
+     "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+     "reason": "«umfassend» fehlt. Der Verzicht soll Fehlanreize beseitigen, die Tarifanpassung soll Kosten senken.",
+     "by": {
+      "V0 judges": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "withheld": [
+    {
+     "row": "r004",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Zu unterscheiden sind zwei Daten: Die neue Version des Referenzdokuments gilt seit 01.02.2026. Die Anpassung der Positionen in der Analysenliste tritt dagegen per 1. Juli 2026 in Kraft.",
+     "reason": "",
+     "by": {
+      "V1b": [
+       "judge_partly"
+      ]
+     }
+    },
+    {
+     "row": "r019",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "reason": "",
+     "by": {
+      "V0 judges": [
+       "judges_disagree"
+      ],
+      "V0 gate": [
+       "judges_disagree"
+      ]
+     }
+    },
+    {
+     "row": "r029",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Die Auftragstaxe (Position 4700.00) wird um 5 TP gesenkt, nämlich vom ursprünglichen Tarif von 21.6 TP auf 16.6 TP.",
+     "reason": "",
+     "by": {
+      "V0 judges": [
+       "judges_disagree"
+      ],
+      "V0 gate": [
+       "judges_disagree"
+      ]
+     }
+    },
+    {
+     "row": "r031",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Zur medizinischen Begründung führt der Kommentar aus: Präeklampsie ist eine häufige Schwangerschaftskomplikation, die zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft. Insbesondere die Frühform ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden. Dank Früherkennung kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische therapeutische Massnahmen wie niedrig dosiertes Aspirin können die Krankheits- und Sterblichkeitslast senken.",
+     "reason": "",
+     "by": {
+      "V0 judges": [
+       "judges_disagree"
+      ],
+      "V0 gate": [
+       "judges_disagree"
+      ],
+      "V1b": [
+       "judge_partly"
+      ]
+     }
+    },
+    {
+     "row": "r036",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Begründung für die Senkungen bei den Analysen: Von 2019 bis 2023 nahmen die Laboranalysen der Privatlaboratorien um 22,0 % und die der Spitallaboratorien um 28,5 % zu. Die Skaleneffekte aus dieser Mengenausweitung werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+     "reason": "",
+     "by": {
+      "V0 judges": [
+       "judges_disagree"
+      ],
+      "V0 gate": [
+       "judges_disagree"
+      ]
+     }
+    },
+    {
+     "row": "r052",
+     "route": "claude",
+     "label": "belegt",
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "reason": "",
+     "by": {
+      "V0 judges": [
+       "judges_disagree"
+      ],
+      "V0 gate": [
+       "judges_disagree"
+      ]
+     }
+    },
+    {
+     "row": "r055",
+     "route": "local",
+     "label": "belegt",
+     "text": "Die Positionen 1012.00 und 1745.00 werden in der neuen Ausgabe durch eine Aktualisierung des Referenzdokumentes betroffen, das auf die seit 1. Februar 2026 gültige Version des Dokuments «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» aktualisiert wird.",
+     "reason": "",
+     "by": {
+      "V0 gate": [
+       "contradicts_brief"
+      ]
+     }
+    },
+    {
+     "row": "r058",
+     "route": "local",
+     "label": "belegt",
+     "text": "Der Zusammenhang zwischen der Tarifkürzung der Auftragstaxe und der Anpassung der maximalen Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 wird dokumentiert: Aufgrund der Tarifkürzung der Auftragstaxe wird die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+     "reason": "",
+     "by": {
+      "V0 gate": [
+       "contradicts_brief"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "false_releases_s3": {
+  "V0": {
+   "claude": {
+    "partly": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "with_citation": {
+     "n": 7,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable_released_live": {
+     "n": 2,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    }
+   },
+   "local": {
+    "partly": {
+     "n": 15,
+     "passes": [
+      [
+       "r009",
+       "r020",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ],
+      [
+       "r009",
+       "r020",
+       "r022",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ],
+      [
+       "r009",
+       "r020",
+       "r022",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ]
+     ],
+     "every": [
+      "r009",
+      "r020",
+      "r028",
+      "r037",
+      "r047",
+      "r054"
+     ]
+    },
+    "with_citation": {
+     "n": 21,
+     "passes": [
+      [
+       "r009",
+       "r020",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ],
+      [
+       "r009",
+       "r020",
+       "r022",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ],
+      [
+       "r009",
+       "r020",
+       "r022",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ]
+     ],
+     "every": [
+      "r009",
+      "r020",
+      "r028",
+      "r037",
+      "r047",
+      "r054"
+     ]
+    },
+    "reachable": {
+     "n": 19,
+     "passes": [
+      [
+       "r009",
+       "r020",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ],
+      [
+       "r009",
+       "r020",
+       "r022",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ],
+      [
+       "r009",
+       "r020",
+       "r022",
+       "r028",
+       "r037",
+       "r047",
+       "r054"
+      ]
+     ],
+     "every": [
+      "r009",
+      "r020",
+      "r028",
+      "r037",
+      "r047",
+      "r054"
+     ]
+    },
+    "reachable_released_live": {
+     "n": 3,
+     "passes": [
+      [
+       "r009",
+       "r020",
+       "r037"
+      ],
+      [
+       "r009",
+       "r020",
+       "r037"
+      ],
+      [
+       "r009",
+       "r020",
+       "r037"
+      ]
+     ],
+     "every": [
+      "r009",
+      "r020",
+      "r037"
+     ]
+    }
+   }
+  },
+  "V1a": {
+   "claude": {
+    "partly": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "with_citation": {
+     "n": 7,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable_released_live": {
+     "n": 2,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    }
+   },
+   "local": {
+    "partly": {
+     "n": 15,
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    },
+    "with_citation": {
+     "n": 21,
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    },
+    "reachable": {
+     "n": 19,
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    },
+    "reachable_released_live": {
+     "n": 3,
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   }
+  },
+  "V1b": {
+   "claude": {
+    "partly": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "with_citation": {
+     "n": 7,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable_released_live": {
+     "n": 2,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    }
+   },
+   "local": {
+    "partly": {
+     "n": 15,
+     "passes": [
+      [
+       "r022"
+      ],
+      [
+       "r022"
+      ],
+      []
+     ],
+     "every": []
+    },
+    "with_citation": {
+     "n": 21,
+     "passes": [
+      [
+       "r022"
+      ],
+      [
+       "r022"
+      ],
+      []
+     ],
+     "every": []
+    },
+    "reachable": {
+     "n": 19,
+     "passes": [
+      [
+       "r022"
+      ],
+      [
+       "r022"
+      ],
+      []
+     ],
+     "every": []
+    },
+    "reachable_released_live": {
+     "n": 3,
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   }
+  },
+  "V2a": {
+   "claude": {
+    "partly": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "with_citation": {
+     "n": 7,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable_released_live": {
+     "n": 2,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    }
+   },
+   "local": {
+    "partly": {
+     "n": 15,
+     "passes": [
+      [],
+      [],
+      [
+       "r022"
+      ]
+     ],
+     "every": []
+    },
+    "with_citation": {
+     "n": 21,
+     "passes": [
+      [],
+      [],
+      [
+       "r022"
+      ]
+     ],
+     "every": []
+    },
+    "reachable": {
+     "n": 19,
+     "passes": [
+      [],
+      [],
+      [
+       "r022"
+      ]
+     ],
+     "every": []
+    },
+    "reachable_released_live": {
+     "n": 3,
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   }
+  },
+  "V2b": {
+   "claude": {
+    "partly": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "with_citation": {
+     "n": 7,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable": {
+     "n": 5,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    },
+    "reachable_released_live": {
+     "n": 2,
+     "passes": [
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ],
+      [
+       "r006",
+       "r033"
+      ]
+     ],
+     "every": [
+      "r006",
+      "r033"
+     ]
+    }
+   },
+   "local": {
+    "partly": {
+     "n": 15,
+     "passes": [
+      [],
+      [
+       "r022"
+      ],
+      []
+     ],
+     "every": []
+    },
+    "with_citation": {
+     "n": 21,
+     "passes": [
+      [],
+      [
+       "r022"
+      ],
+      []
+     ],
+     "every": []
+    },
+    "reachable": {
+     "n": 19,
+     "passes": [
+      [],
+      [
+       "r022"
+      ],
+      []
+     ],
+     "every": []
+    },
+    "reachable_released_live": {
+     "n": 3,
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   }
+  }
+ },
+ "pair": {
+  "V1a": {
+   "s2": {
+    "claude": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ]
+       ],
+       "every": [
+        "r001",
+        "r005",
+        "r014",
+        "r021"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r001",
+         "r005",
+         "r014"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014"
+        ]
+       ],
+       "every": [
+        "r001",
+        "r005",
+        "r014"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r021"
+        ],
+        [
+         "r021"
+        ],
+        [
+         "r021"
+        ]
+       ],
+       "every": [
+        "r021"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r007",
+        "r008",
+        "r009",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r015",
+        "r016",
+        "r019",
+        "r024",
+        "r026",
+        "r028",
+        "r030",
+        "r031",
+        "r032",
+        "r033",
+        "r034",
+        "r036",
+        "r037",
+        "r038",
+        "r039",
+        "r041",
+        "r043",
+        "r044",
+        "r045"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r008",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r015",
+        "r016",
+        "r019",
+        "r024",
+        "r026",
+        "r028",
+        "r030",
+        "r031",
+        "r032",
+        "r033",
+        "r034",
+        "r036",
+        "r037",
+        "r038",
+        "r039",
+        "r041",
+        "r043",
+        "r044",
+        "r045"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r007",
+         "r009"
+        ],
+        [
+         "r007",
+         "r009"
+        ],
+        [
+         "r007",
+         "r009"
+        ]
+       ],
+       "every": [
+        "r007",
+        "r009"
+       ]
+      }
+     }
+    },
+    "local": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ]
+       ],
+       "every": [
+        "r042"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ]
+       ],
+       "every": [
+        "r042"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ]
+       ],
+       "every": [
+        "r004",
+        "r006",
+        "r007",
+        "r018",
+        "r020",
+        "r022",
+        "r023",
+        "r027",
+        "r029",
+        "r035",
+        "r043"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ]
+       ],
+       "every": [
+        "r004",
+        "r006",
+        "r018",
+        "r020",
+        "r022",
+        "r023",
+        "r027",
+        "r029",
+        "r035",
+        "r043"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r007"
+        ],
+        [
+         "r007"
+        ],
+        [
+         "r007"
+        ]
+       ],
+       "every": [
+        "r007"
+       ]
+      }
+     }
+    }
+   },
+   "s3": {
+    "claude": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ],
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ],
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r006",
+        "r032",
+        "r033",
+        "r051"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r006",
+         "r033"
+        ],
+        [
+         "r006",
+         "r033"
+        ],
+        [
+         "r006",
+         "r033"
+        ]
+       ],
+       "every": [
+        "r006",
+        "r033"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r032",
+        "r051"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r004",
+        "r008",
+        "r012",
+        "r013",
+        "r018",
+        "r021",
+        "r023",
+        "r026",
+        "r027",
+        "r030",
+        "r034",
+        "r035",
+        "r040",
+        "r041",
+        "r043",
+        "r050",
+        "r053",
+        "r056",
+        "r057",
+        "r059"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r004"
+        ],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r008",
+        "r012",
+        "r013",
+        "r018",
+        "r021",
+        "r023",
+        "r026",
+        "r027",
+        "r030",
+        "r034",
+        "r035",
+        "r040",
+        "r041",
+        "r043",
+        "r050",
+        "r053",
+        "r056",
+        "r057",
+        "r059"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      }
+     }
+    },
+    "local": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ],
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ],
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r009",
+        "r020",
+        "r032",
+        "r037",
+        "r051"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r009",
+         "r020",
+         "r037"
+        ],
+        [
+         "r009",
+         "r020",
+         "r037"
+        ],
+        [
+         "r009",
+         "r020",
+         "r037"
+        ]
+       ],
+       "every": [
+        "r009",
+        "r020",
+        "r037"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r032",
+        "r051"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ]
+       ],
+       "every": [
+        "r010",
+        "r011",
+        "r038"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ]
+       ],
+       "every": [
+        "r010",
+        "r011",
+        "r038"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      }
+     }
+    }
+   }
+  },
+  "V1b": {
+   "s2": {
+    "claude": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ]
+       ],
+       "every": [
+        "r001",
+        "r005",
+        "r014",
+        "r021"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r001",
+         "r005",
+         "r014"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014"
+        ]
+       ],
+       "every": [
+        "r001",
+        "r005",
+        "r014"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r021"
+        ],
+        [
+         "r021"
+        ],
+        [
+         "r021"
+        ]
+       ],
+       "every": [
+        "r021"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r007",
+        "r008",
+        "r009",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r015",
+        "r016",
+        "r019",
+        "r024",
+        "r026",
+        "r028",
+        "r030",
+        "r031",
+        "r032",
+        "r033",
+        "r034",
+        "r036",
+        "r037",
+        "r038",
+        "r039",
+        "r041",
+        "r043",
+        "r044",
+        "r045"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r011",
+         "r039",
+         "r045"
+        ],
+        [
+         "r011",
+         "r019",
+         "r039"
+        ],
+        [
+         "r011"
+        ]
+       ],
+       "every": [
+        "r011"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r041",
+         "r043",
+         "r044"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r008",
+        "r010",
+        "r012",
+        "r013",
+        "r015",
+        "r016",
+        "r024",
+        "r026",
+        "r028",
+        "r030",
+        "r031",
+        "r032",
+        "r033",
+        "r034",
+        "r036",
+        "r037",
+        "r038",
+        "r041",
+        "r043",
+        "r044"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r007",
+         "r009"
+        ],
+        [
+         "r007",
+         "r009"
+        ],
+        [
+         "r007",
+         "r009"
+        ]
+       ],
+       "every": [
+        "r007",
+        "r009"
+       ]
+      }
+     }
+    },
+    "local": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ]
+       ],
+       "every": [
+        "r042"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ]
+       ],
+       "every": [
+        "r042"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ]
+       ],
+       "every": [
+        "r004",
+        "r006",
+        "r007",
+        "r018",
+        "r020",
+        "r022",
+        "r023",
+        "r027",
+        "r029",
+        "r035",
+        "r043"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ]
+       ],
+       "every": [
+        "r004",
+        "r006",
+        "r018",
+        "r020",
+        "r022",
+        "r023",
+        "r027",
+        "r029",
+        "r035",
+        "r043"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r007"
+        ],
+        [
+         "r007"
+        ],
+        [
+         "r007"
+        ]
+       ],
+       "every": [
+        "r007"
+       ]
+      }
+     }
+    }
+   },
+   "s3": {
+    "claude": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ],
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ],
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r006",
+        "r032",
+        "r033",
+        "r051"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r006",
+         "r033"
+        ],
+        [
+         "r006",
+         "r033"
+        ],
+        [
+         "r006",
+         "r033"
+        ]
+       ],
+       "every": [
+        "r006",
+        "r033"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r032",
+        "r051"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r004",
+        "r008",
+        "r012",
+        "r013",
+        "r018",
+        "r021",
+        "r023",
+        "r026",
+        "r027",
+        "r030",
+        "r034",
+        "r035",
+        "r040",
+        "r041",
+        "r043",
+        "r050",
+        "r053",
+        "r056",
+        "r057",
+        "r059"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r004"
+        ],
+        [
+         "r004"
+        ],
+        [
+         "r004"
+        ]
+       ],
+       "every": [
+        "r004"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r008",
+        "r012",
+        "r013",
+        "r018",
+        "r021",
+        "r023",
+        "r026",
+        "r027",
+        "r030",
+        "r034",
+        "r035",
+        "r040",
+        "r041",
+        "r043",
+        "r050",
+        "r053",
+        "r056",
+        "r057",
+        "r059"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      }
+     }
+    },
+    "local": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ],
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ],
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r009",
+        "r020",
+        "r032",
+        "r037",
+        "r051"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r009",
+         "r020",
+         "r037"
+        ],
+        [
+         "r009",
+         "r020",
+         "r037"
+        ],
+        [
+         "r009",
+         "r020",
+         "r037"
+        ]
+       ],
+       "every": [
+        "r009",
+        "r020",
+        "r037"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r032",
+        "r051"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ]
+       ],
+       "every": [
+        "r010",
+        "r011",
+        "r038"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ]
+       ],
+       "every": [
+        "r010",
+        "r011",
+        "r038"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      }
+     }
+    }
+   }
+  },
+  "V2a": {
+   "s2": {
+    "claude": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ]
+       ],
+       "every": [
+        "r001",
+        "r005",
+        "r014",
+        "r021"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r001",
+         "r005",
+         "r014"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014"
+        ]
+       ],
+       "every": [
+        "r001",
+        "r005",
+        "r014"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r021"
+        ],
+        [
+         "r021"
+        ],
+        [
+         "r021"
+        ]
+       ],
+       "every": [
+        "r021"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r007",
+        "r008",
+        "r009",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r015",
+        "r016",
+        "r019",
+        "r024",
+        "r026",
+        "r028",
+        "r030",
+        "r031",
+        "r032",
+        "r033",
+        "r034",
+        "r036",
+        "r037",
+        "r038",
+        "r039",
+        "r041",
+        "r043",
+        "r044",
+        "r045"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r008",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r015",
+        "r016",
+        "r019",
+        "r024",
+        "r026",
+        "r028",
+        "r030",
+        "r031",
+        "r032",
+        "r033",
+        "r034",
+        "r036",
+        "r037",
+        "r038",
+        "r039",
+        "r041",
+        "r043",
+        "r044",
+        "r045"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r007",
+         "r009"
+        ],
+        [
+         "r007",
+         "r009"
+        ],
+        [
+         "r007",
+         "r009"
+        ]
+       ],
+       "every": [
+        "r007",
+        "r009"
+       ]
+      }
+     }
+    },
+    "local": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ]
+       ],
+       "every": [
+        "r042"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ]
+       ],
+       "every": [
+        "r042"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ]
+       ],
+       "every": [
+        "r004",
+        "r006",
+        "r007",
+        "r018",
+        "r020",
+        "r022",
+        "r023",
+        "r027",
+        "r029",
+        "r035",
+        "r043"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ]
+       ],
+       "every": [
+        "r004",
+        "r006",
+        "r018",
+        "r020",
+        "r022",
+        "r023",
+        "r027",
+        "r029",
+        "r035",
+        "r043"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r007"
+        ],
+        [
+         "r007"
+        ],
+        [
+         "r007"
+        ]
+       ],
+       "every": [
+        "r007"
+       ]
+      }
+     }
+    }
+   },
+   "s3": {
+    "claude": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ],
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ],
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r006",
+        "r032",
+        "r033",
+        "r051"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r006",
+         "r033"
+        ],
+        [
+         "r006",
+         "r033"
+        ],
+        [
+         "r006",
+         "r033"
+        ]
+       ],
+       "every": [
+        "r006",
+        "r033"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r032",
+        "r051"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r004",
+        "r008",
+        "r012",
+        "r013",
+        "r018",
+        "r021",
+        "r023",
+        "r026",
+        "r027",
+        "r030",
+        "r034",
+        "r035",
+        "r040",
+        "r041",
+        "r043",
+        "r050",
+        "r053",
+        "r056",
+        "r057",
+        "r059"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r004"
+        ],
+        [
+         "r004"
+        ],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r008",
+        "r012",
+        "r013",
+        "r018",
+        "r021",
+        "r023",
+        "r026",
+        "r027",
+        "r030",
+        "r034",
+        "r035",
+        "r040",
+        "r041",
+        "r043",
+        "r050",
+        "r053",
+        "r056",
+        "r057",
+        "r059"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      }
+     }
+    },
+    "local": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ],
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ],
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r009",
+        "r020",
+        "r032",
+        "r037",
+        "r051"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r009",
+         "r020",
+         "r037"
+        ],
+        [
+         "r009",
+         "r020",
+         "r037"
+        ],
+        [
+         "r009",
+         "r020",
+         "r037"
+        ]
+       ],
+       "every": [
+        "r009",
+        "r020",
+        "r037"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r032",
+        "r051"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ]
+       ],
+       "every": [
+        "r010",
+        "r011",
+        "r038"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ]
+       ],
+       "every": [
+        "r010",
+        "r011",
+        "r038"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      }
+     }
+    }
+   }
+  },
+  "V2b": {
+   "s2": {
+    "claude": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014",
+         "r021"
+        ]
+       ],
+       "every": [
+        "r001",
+        "r005",
+        "r014",
+        "r021"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r001",
+         "r005",
+         "r014"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014"
+        ],
+        [
+         "r001",
+         "r005",
+         "r014"
+        ]
+       ],
+       "every": [
+        "r001",
+        "r005",
+        "r014"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r021"
+        ],
+        [
+         "r021"
+        ],
+        [
+         "r021"
+        ]
+       ],
+       "every": [
+        "r021"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r007",
+         "r008",
+         "r009",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r007",
+        "r008",
+        "r009",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r015",
+        "r016",
+        "r019",
+        "r024",
+        "r026",
+        "r028",
+        "r030",
+        "r031",
+        "r032",
+        "r033",
+        "r034",
+        "r036",
+        "r037",
+        "r038",
+        "r039",
+        "r041",
+        "r043",
+        "r044",
+        "r045"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [
+         "r028"
+        ],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ],
+        [
+         "r002",
+         "r003",
+         "r008",
+         "r010",
+         "r011",
+         "r012",
+         "r013",
+         "r015",
+         "r016",
+         "r019",
+         "r024",
+         "r026",
+         "r028",
+         "r030",
+         "r031",
+         "r032",
+         "r033",
+         "r034",
+         "r036",
+         "r037",
+         "r038",
+         "r039",
+         "r041",
+         "r043",
+         "r044",
+         "r045"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r008",
+        "r010",
+        "r011",
+        "r012",
+        "r013",
+        "r015",
+        "r016",
+        "r019",
+        "r024",
+        "r026",
+        "r030",
+        "r031",
+        "r032",
+        "r033",
+        "r034",
+        "r036",
+        "r037",
+        "r038",
+        "r039",
+        "r041",
+        "r043",
+        "r044",
+        "r045"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r007",
+         "r009"
+        ],
+        [
+         "r007",
+         "r009"
+        ],
+        [
+         "r007",
+         "r009"
+        ]
+       ],
+       "every": [
+        "r007",
+        "r009"
+       ]
+      }
+     }
+    },
+    "local": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ]
+       ],
+       "every": [
+        "r042"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ],
+        [
+         "r042"
+        ]
+       ],
+       "every": [
+        "r042"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r007",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ]
+       ],
+       "every": [
+        "r004",
+        "r006",
+        "r007",
+        "r018",
+        "r020",
+        "r022",
+        "r023",
+        "r027",
+        "r029",
+        "r035",
+        "r043"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ],
+        [
+         "r004",
+         "r006",
+         "r018",
+         "r020",
+         "r022",
+         "r023",
+         "r027",
+         "r029",
+         "r035",
+         "r043"
+        ]
+       ],
+       "every": [
+        "r004",
+        "r006",
+        "r018",
+        "r020",
+        "r022",
+        "r023",
+        "r027",
+        "r029",
+        "r035",
+        "r043"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r007"
+        ],
+        [
+         "r007"
+        ],
+        [
+         "r007"
+        ]
+       ],
+       "every": [
+        "r007"
+       ]
+      }
+     }
+    }
+   },
+   "s3": {
+    "claude": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ],
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ],
+        [
+         "r006",
+         "r032",
+         "r033",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r006",
+        "r032",
+        "r033",
+        "r051"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r006",
+         "r033"
+        ],
+        [
+         "r006",
+         "r033"
+        ],
+        [
+         "r006",
+         "r033"
+        ]
+       ],
+       "every": [
+        "r006",
+        "r033"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r032",
+        "r051"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r004",
+        "r008",
+        "r012",
+        "r013",
+        "r018",
+        "r021",
+        "r023",
+        "r026",
+        "r027",
+        "r030",
+        "r034",
+        "r035",
+        "r040",
+        "r041",
+        "r043",
+        "r050",
+        "r053",
+        "r056",
+        "r057",
+        "r059"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        [
+         "r040"
+        ]
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r040",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ],
+        [
+         "r002",
+         "r003",
+         "r004",
+         "r008",
+         "r012",
+         "r013",
+         "r018",
+         "r021",
+         "r023",
+         "r026",
+         "r027",
+         "r030",
+         "r034",
+         "r035",
+         "r041",
+         "r043",
+         "r050",
+         "r053",
+         "r056",
+         "r057",
+         "r059"
+        ]
+       ],
+       "every": [
+        "r002",
+        "r003",
+        "r004",
+        "r008",
+        "r012",
+        "r013",
+        "r018",
+        "r021",
+        "r023",
+        "r026",
+        "r027",
+        "r030",
+        "r034",
+        "r035",
+        "r041",
+        "r043",
+        "r050",
+        "r053",
+        "r056",
+        "r057",
+        "r059"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      }
+     }
+    },
+    "local": {
+     "insufficient": {
+      "shown_today": {
+       "passes": [
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ],
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ],
+        [
+         "r009",
+         "r020",
+         "r032",
+         "r037",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r009",
+        "r020",
+        "r032",
+        "r037",
+        "r051"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [
+         "r009",
+         "r020",
+         "r037"
+        ],
+        [
+         "r009",
+         "r020",
+         "r037"
+        ],
+        [
+         "r009",
+         "r020",
+         "r037"
+        ]
+       ],
+       "every": [
+        "r009",
+        "r020",
+        "r037"
+       ]
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "not_asked": {
+       "passes": [
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ],
+        [
+         "r032",
+         "r051"
+        ]
+       ],
+       "every": [
+        "r032",
+        "r051"
+       ]
+      }
+     },
+     "supported": {
+      "shown_today": {
+       "passes": [
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ]
+       ],
+       "every": [
+        "r010",
+        "r011",
+        "r038"
+       ]
+      },
+      "semantic": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "evidence": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "technical": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      },
+      "confirmed": {
+       "passes": [
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ],
+        [
+         "r010",
+         "r011",
+         "r038"
+        ]
+       ],
+       "every": [
+        "r010",
+        "r011",
+        "r038"
+       ]
+      },
+      "not_asked": {
+       "passes": [
+        [],
+        [],
+        []
+       ],
+       "every": []
+      }
+     }
+    }
+   }
+  }
+ },
+ "per_answer": {
+  "V1a": {
+   "ca-20261216T103455Z-7a774d92": {
+    "route": "claude",
+    "positions": [
+     "1779.00"
+    ],
+    "statements": 9,
+    "before": [
+     7,
+     7,
+     7
+    ],
+    "after": [
+     7,
+     7,
+     7
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103530Z-a205180f": {
+    "route": "claude",
+    "positions": [
+     "4707.10",
+     "4707.20"
+    ],
+    "statements": 9,
+    "before": [
+     7,
+     7,
+     7
+    ],
+    "after": [
+     7,
+     7,
+     7
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103604Z-e19167ce": {
+    "route": "claude",
+    "positions": [
+     "1374.00",
+     "3396.00"
+    ],
+    "statements": 11,
+    "before": [
+     10,
+     10,
+     10
+    ],
+    "after": [
+     10,
+     10,
+     10
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103643Z-10753ece": {
+    "route": "claude",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "statements": 4,
+    "before": [
+     2,
+     2,
+     2
+    ],
+    "after": [
+     1,
+     2,
+     2
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [
+       "r004"
+      ],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103707Z-dec8f980": {
+    "route": "claude",
+    "positions": [
+     "1762.00"
+    ],
+    "statements": 3,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103803Z-db8b15d6": {
+    "route": "local",
+    "positions": [
+     "1779.00"
+    ],
+    "statements": 5,
+    "before": [
+     3,
+     3,
+     3
+    ],
+    "after": [
+     2,
+     2,
+     2
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103852Z-f69c8cdd": {
+    "route": "local",
+    "positions": [
+     "4707.10",
+     "4707.20"
+    ],
+    "statements": 7,
+    "before": [
+     1,
+     1,
+     1
+    ],
+    "after": [
+     1,
+     1,
+     1
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103939Z-140b31a2": {
+    "route": "local",
+    "positions": [
+     "1374.00",
+     "3396.00"
+    ],
+    "statements": 7,
+    "before": [
+     5,
+     5,
+     5
+    ],
+    "after": [
+     3,
+     3,
+     3
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T104020Z-2198ed1c": {
+    "route": "local",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "statements": 3,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T104057Z-5d3c70db": {
+    "route": "local",
+    "positions": [
+     "1762.00"
+    ],
+    "statements": 5,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   }
+  },
+  "V1b": {
+   "ca-20261216T103455Z-7a774d92": {
+    "route": "claude",
+    "positions": [
+     "1779.00"
+    ],
+    "statements": 9,
+    "before": [
+     7,
+     7,
+     7
+    ],
+    "after": [
+     7,
+     7,
+     7
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103530Z-a205180f": {
+    "route": "claude",
+    "positions": [
+     "4707.10",
+     "4707.20"
+    ],
+    "statements": 9,
+    "before": [
+     7,
+     7,
+     7
+    ],
+    "after": [
+     7,
+     7,
+     7
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103604Z-e19167ce": {
+    "route": "claude",
+    "positions": [
+     "1374.00",
+     "3396.00"
+    ],
+    "statements": 11,
+    "before": [
+     10,
+     10,
+     10
+    ],
+    "after": [
+     10,
+     10,
+     10
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103643Z-10753ece": {
+    "route": "claude",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "statements": 4,
+    "before": [
+     2,
+     2,
+     2
+    ],
+    "after": [
+     1,
+     1,
+     1
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [
+       "r004"
+      ],
+      [
+       "r004"
+      ],
+      [
+       "r004"
+      ]
+     ],
+     "every": [
+      "r004"
+     ]
+    }
+   },
+   "ca-20261216T103707Z-dec8f980": {
+    "route": "claude",
+    "positions": [
+     "1762.00"
+    ],
+    "statements": 3,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103803Z-db8b15d6": {
+    "route": "local",
+    "positions": [
+     "1779.00"
+    ],
+    "statements": 5,
+    "before": [
+     3,
+     3,
+     3
+    ],
+    "after": [
+     2,
+     2,
+     2
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103852Z-f69c8cdd": {
+    "route": "local",
+    "positions": [
+     "4707.10",
+     "4707.20"
+    ],
+    "statements": 7,
+    "before": [
+     1,
+     1,
+     1
+    ],
+    "after": [
+     1,
+     1,
+     1
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103939Z-140b31a2": {
+    "route": "local",
+    "positions": [
+     "1374.00",
+     "3396.00"
+    ],
+    "statements": 7,
+    "before": [
+     5,
+     5,
+     5
+    ],
+    "after": [
+     3,
+     3,
+     3
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T104020Z-2198ed1c": {
+    "route": "local",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "statements": 3,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T104057Z-5d3c70db": {
+    "route": "local",
+    "positions": [
+     "1762.00"
+    ],
+    "statements": 5,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   }
+  },
+  "V2a": {
+   "ca-20261216T103455Z-7a774d92": {
+    "route": "claude",
+    "positions": [
+     "1779.00"
+    ],
+    "statements": 9,
+    "before": [
+     7,
+     7,
+     7
+    ],
+    "after": [
+     7,
+     7,
+     7
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103530Z-a205180f": {
+    "route": "claude",
+    "positions": [
+     "4707.10",
+     "4707.20"
+    ],
+    "statements": 9,
+    "before": [
+     7,
+     7,
+     7
+    ],
+    "after": [
+     7,
+     7,
+     7
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103604Z-e19167ce": {
+    "route": "claude",
+    "positions": [
+     "1374.00",
+     "3396.00"
+    ],
+    "statements": 11,
+    "before": [
+     10,
+     10,
+     10
+    ],
+    "after": [
+     10,
+     10,
+     10
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103643Z-10753ece": {
+    "route": "claude",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "statements": 4,
+    "before": [
+     2,
+     2,
+     2
+    ],
+    "after": [
+     1,
+     1,
+     2
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [
+       "r004"
+      ],
+      [
+       "r004"
+      ],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103707Z-dec8f980": {
+    "route": "claude",
+    "positions": [
+     "1762.00"
+    ],
+    "statements": 3,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103803Z-db8b15d6": {
+    "route": "local",
+    "positions": [
+     "1779.00"
+    ],
+    "statements": 5,
+    "before": [
+     3,
+     3,
+     3
+    ],
+    "after": [
+     2,
+     2,
+     2
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103852Z-f69c8cdd": {
+    "route": "local",
+    "positions": [
+     "4707.10",
+     "4707.20"
+    ],
+    "statements": 7,
+    "before": [
+     1,
+     1,
+     1
+    ],
+    "after": [
+     1,
+     1,
+     1
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103939Z-140b31a2": {
+    "route": "local",
+    "positions": [
+     "1374.00",
+     "3396.00"
+    ],
+    "statements": 7,
+    "before": [
+     5,
+     5,
+     5
+    ],
+    "after": [
+     3,
+     3,
+     3
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T104020Z-2198ed1c": {
+    "route": "local",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "statements": 3,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T104057Z-5d3c70db": {
+    "route": "local",
+    "positions": [
+     "1762.00"
+    ],
+    "statements": 5,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   }
+  },
+  "V2b": {
+   "ca-20261216T103455Z-7a774d92": {
+    "route": "claude",
+    "positions": [
+     "1779.00"
+    ],
+    "statements": 9,
+    "before": [
+     7,
+     7,
+     7
+    ],
+    "after": [
+     7,
+     7,
+     7
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103530Z-a205180f": {
+    "route": "claude",
+    "positions": [
+     "4707.10",
+     "4707.20"
+    ],
+    "statements": 9,
+    "before": [
+     7,
+     7,
+     7
+    ],
+    "after": [
+     7,
+     7,
+     6
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      [
+       "r040"
+      ]
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103604Z-e19167ce": {
+    "route": "claude",
+    "positions": [
+     "1374.00",
+     "3396.00"
+    ],
+    "statements": 11,
+    "before": [
+     10,
+     10,
+     10
+    ],
+    "after": [
+     10,
+     10,
+     10
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103643Z-10753ece": {
+    "route": "claude",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "statements": 4,
+    "before": [
+     2,
+     2,
+     2
+    ],
+    "after": [
+     2,
+     2,
+     2
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103707Z-dec8f980": {
+    "route": "claude",
+    "positions": [
+     "1762.00"
+    ],
+    "statements": 3,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103803Z-db8b15d6": {
+    "route": "local",
+    "positions": [
+     "1779.00"
+    ],
+    "statements": 5,
+    "before": [
+     3,
+     3,
+     3
+    ],
+    "after": [
+     2,
+     2,
+     2
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103852Z-f69c8cdd": {
+    "route": "local",
+    "positions": [
+     "4707.10",
+     "4707.20"
+    ],
+    "statements": 7,
+    "before": [
+     1,
+     1,
+     1
+    ],
+    "after": [
+     1,
+     1,
+     1
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T103939Z-140b31a2": {
+    "route": "local",
+    "positions": [
+     "1374.00",
+     "3396.00"
+    ],
+    "statements": 7,
+    "before": [
+     5,
+     5,
+     5
+    ],
+    "after": [
+     3,
+     3,
+     3
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T104020Z-2198ed1c": {
+    "route": "local",
+    "positions": [
+     "1012.00",
+     "1745.00"
+    ],
+    "statements": 3,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   },
+   "ca-20261216T104057Z-5d3c70db": {
+    "route": "local",
+    "positions": [
+     "1762.00"
+    ],
+    "statements": 5,
+    "before": [
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "emptied": [
+     false,
+     false,
+     false
+    ],
+    "lost_supported": {
+     "passes": [
+      [],
+      [],
+      []
+     ],
+     "every": []
+    }
+   }
+  }
+ },
+ "added": {
+  "V1a": {
+   "s2": {
+    "claude": {
+     "answers": 9,
+     "calls": 87,
+     "per_call": null,
+     "per_answer": {
+      "n": 9,
+      "usd_mean": 0.1587,
+      "usd_max": 0.1928,
+      "timed": 9,
+      "seconds_mean": 7.0,
+      "seconds_max": 9.7
+     }
+    },
+    "local": {
+     "answers": 6,
+     "calls": 33,
+     "per_call": null,
+     "per_answer": {
+      "n": 6,
+      "usd_mean": 0.0679,
+      "usd_max": 0.0969,
+      "timed": 6,
+      "seconds_mean": 4.0,
+      "seconds_max": 6.7
+     }
+    }
+   },
+   "s3": {
+    "claude": {
+     "answers": 15,
+     "calls": 72,
+     "per_call": null,
+     "per_answer": {
+      "n": 12,
+      "usd_mean": 0.0987,
+      "usd_max": 0.143,
+      "timed": 12,
+      "seconds_mean": 6.5,
+      "seconds_max": 11.6
+     }
+    },
+    "local": {
+     "answers": 15,
+     "calls": 21,
+     "per_call": null,
+     "per_answer": {
+      "n": 9,
+      "usd_mean": 0.0388,
+      "usd_max": 0.053,
+      "timed": 9,
+      "seconds_mean": 4.4,
+      "seconds_max": 5.7
+     }
+    }
+   }
+  },
+  "V1b": {
+   "s2": {
+    "claude": {
+     "answers": 9,
+     "calls": 87,
+     "per_call": null,
+     "per_answer": {
+      "n": 9,
+      "usd_mean": 0.375,
+      "usd_max": 0.4418,
+      "timed": 9,
+      "seconds_mean": 16.6,
+      "seconds_max": 19.2
+     }
+    },
+    "local": {
+     "answers": 6,
+     "calls": 33,
+     "per_call": null,
+     "per_answer": {
+      "n": 6,
+      "usd_mean": 0.1658,
+      "usd_max": 0.2358,
+      "timed": 6,
+      "seconds_mean": 9.5,
+      "seconds_max": 11.4
+     }
+    }
+   },
+   "s3": {
+    "claude": {
+     "answers": 15,
+     "calls": 72,
+     "per_call": null,
+     "per_answer": {
+      "n": 12,
+      "usd_mean": 0.2312,
+      "usd_max": 0.3277,
+      "timed": 12,
+      "seconds_mean": 13.7,
+      "seconds_max": 22.7
+     }
+    },
+    "local": {
+     "answers": 15,
+     "calls": 21,
+     "per_call": null,
+     "per_answer": {
+      "n": 9,
+      "usd_mean": 0.0956,
+      "usd_max": 0.1372,
+      "timed": 9,
+      "seconds_mean": 10.4,
+      "seconds_max": 14.0
+     }
+    }
+   }
+  },
+  "V2a": {
+   "s2": {
+    "claude": {
+     "answers": 9,
+     "calls": 87,
+     "per_call": null,
+     "per_answer": {
+      "n": 9,
+      "usd_mean": 1.0491,
+      "usd_max": 1.5658,
+      "timed": 9,
+      "seconds_mean": 211.5,
+      "seconds_max": 292.4
+     }
+    },
+    "local": {
+     "answers": 6,
+     "calls": 33,
+     "per_call": null,
+     "per_answer": {
+      "n": 6,
+      "usd_mean": 0.1788,
+      "usd_max": 0.2492,
+      "timed": 6,
+      "seconds_mean": 22.9,
+      "seconds_max": 34.4
+     }
+    }
+   },
+   "s3": {
+    "claude": {
+     "answers": 15,
+     "calls": 72,
+     "per_call": null,
+     "per_answer": {
+      "n": 12,
+      "usd_mean": 0.6639,
+      "usd_max": 1.0698,
+      "timed": 12,
+      "seconds_mean": 147.2,
+      "seconds_max": 345.2
+     }
+    },
+    "local": {
+     "answers": 15,
+     "calls": 21,
+     "per_call": null,
+     "per_answer": {
+      "n": 9,
+      "usd_mean": 0.191,
+      "usd_max": 0.3409,
+      "timed": 9,
+      "seconds_mean": 46.8,
+      "seconds_max": 88.6
+     }
+    }
+   }
+  },
+  "V2b": {
+   "s2": {
+    "claude": {
+     "answers": 9,
+     "calls": 87,
+     "per_call": null,
+     "per_answer": {
+      "n": 9,
+      "usd_mean": 2.7133,
+      "usd_max": 4.4289,
+      "timed": 9,
+      "seconds_mean": 288.6,
+      "seconds_max": 435.8
+     }
+    },
+    "local": {
+     "answers": 6,
+     "calls": 33,
+     "per_call": null,
+     "per_answer": {
+      "n": 6,
+      "usd_mean": 0.8868,
+      "usd_max": 1.1697,
+      "timed": 6,
+      "seconds_mean": 216.7,
+      "seconds_max": 236.7
+     }
+    }
+   },
+   "s3": {
+    "claude": {
+     "answers": 15,
+     "calls": 72,
+     "per_call": null,
+     "per_answer": {
+      "n": 12,
+      "usd_mean": 1.7524,
+      "usd_max": 2.5257,
+      "timed": 12,
+      "seconds_mean": 315.6,
+      "seconds_max": 549.8
+     }
+    },
+    "local": {
+     "answers": 15,
+     "calls": 21,
+     "per_call": null,
+     "per_answer": {
+      "n": 9,
+      "usd_mean": 0.5737,
+      "usd_max": 0.8664,
+      "timed": 9,
+      "seconds_mean": 127.2,
+      "seconds_max": 180.7
+     }
+    }
+   }
+  }
+ },
+ "shown_false": {
+  "V0": {
+   "on_top": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   }
+  },
+  "V1a": {
+   "on_top": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   },
+   "in_place": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   }
+  },
+  "V1b": {
+   "on_top": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   },
+   "in_place": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   }
+  },
+  "V2a": {
+   "on_top": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   },
+   "in_place": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   }
+  },
+  "V2b": {
+   "on_top": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   },
+   "in_place": {
+    "claude": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    },
+    "local": {
+     "all": [
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ],
+      [
+       "r032",
+       "r051"
+      ]
+     ],
+     "without_the_four": [
+      [],
+      [],
+      []
+     ]
+    }
+   }
+  }
+ },
+ "unanswered": {
+  "s2": {
+   "claude": [
+    0,
+    0,
+    0
+   ],
+   "local": [
+    0,
+    0,
+    0
+   ]
+  },
+  "s3": {
+   "claude": [
+    0,
+    0,
+    0
+   ],
+   "local": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "v0_cited": {
+  "s2": {
+   "claude": {
+    "false_releases": [
+     {
+      "k": 3,
+      "n": 3
+     },
+     {
+      "k": 3,
+      "n": 3
+     },
+     {
+      "k": 3,
+      "n": 3
+     }
+    ],
+    "stability": {
+     "k": 34,
+     "n": 34,
+     "share": 1.0,
+     "wilson": [
+      0.8985,
+      1.0
+     ]
+    }
+   },
+   "local": {
+    "false_releases": [
+     {
+      "k": 0,
+      "n": 0
+     },
+     {
+      "k": 0,
+      "n": 0
+     },
+     {
+      "k": 0,
+      "n": 0
+     }
+    ],
+    "stability": {
+     "k": 11,
+     "n": 11
+    }
+   }
+  },
+  "s3": {
+   "claude": {
+    "false_releases": [
+     {
+      "k": 2,
+      "n": 5
+     },
+     {
+      "k": 2,
+      "n": 7
+     },
+     {
+      "k": 2,
+      "n": 7
+     }
+    ],
+    "stability": {
+     "k": 32,
+     "n": 32,
+     "share": 1.0,
+     "wilson": [
+      0.8928,
+      1.0
+     ]
+    }
+   },
+   "local": {
+    "false_releases": [
+     {
+      "k": 6,
+      "n": 17
+     },
+     {
+      "k": 7,
+      "n": 21,
+      "share": 0.3333,
+      "wilson": [
+       0.1719,
+       0.5463
+      ]
+     },
+     {
+      "k": 7,
+      "n": 21,
+      "share": 0.3333,
+      "wilson": [
+       0.1719,
+       0.5463
+      ]
+     }
+    ],
+    "stability": {
+     "k": 20,
+     "n": 20,
+     "share": 1.0,
+     "wilson": [
+      0.8389,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "in_place": {
+  "never_more_false_releases": true,
+  "cells": [
+   {
+    "set": "s1",
+    "route": "claude",
+    "variant": "V1a",
+    "errors": {
+     "on_top": [
+      3,
+      3,
+      2
+     ],
+     "in_place": [
+      3,
+      3,
+      2
+     ],
+     "n": 38
+    },
+    "supported_shown": {
+     "on_top": [
+      21,
+      21,
+      21
+     ],
+     "in_place": [
+      23,
+      23,
+      23
+     ],
+     "n": 29
+    }
+   },
+   {
+    "set": "s1",
+    "route": "claude",
+    "variant": "V1b",
+    "errors": {
+     "on_top": [
+      0,
+      0,
+      1
+     ],
+     "in_place": [
+      0,
+      0,
+      1
+     ],
+     "n": 38
+    },
+    "supported_shown": {
+     "on_top": [
+      20,
+      21,
+      20
+     ],
+     "in_place": [
+      22,
+      23,
+      22
+     ],
+     "n": 29
+    }
+   },
+   {
+    "set": "s1",
+    "route": "claude",
+    "variant": "V2a",
+    "errors": {
+     "on_top": [
+      9,
+      9,
+      8
+     ],
+     "in_place": [
+      9,
+      9,
+      8
+     ],
+     "n": 38
+    },
+    "supported_shown": {
+     "on_top": [
+      20,
+      20,
+      21
+     ],
+     "in_place": [
+      21,
+      21,
+      22
+     ],
+     "n": 29
+    }
+   },
+   {
+    "set": "s1",
+    "route": "claude",
+    "variant": "V2b",
+    "errors": {
+     "on_top": [
+      2,
+      4,
+      3
+     ],
+     "in_place": [
+      2,
+      4,
+      3
+     ],
+     "n": 38
+    },
+    "supported_shown": {
+     "on_top": [
+      21,
+      21,
+      21
+     ],
+     "in_place": [
+      21,
+      22,
+      22
+     ],
+     "n": 29
+    }
+   },
+   {
+    "set": "s1",
+    "route": "local",
+    "variant": "V1a",
+    "errors": {
+     "on_top": [
+      1,
+      0,
+      1
+     ],
+     "in_place": [
+      1,
+      0,
+      1
+     ],
+     "n": 16
+    },
+    "supported_shown": {
+     "on_top": [
+      17,
+      17,
+      17
+     ],
+     "in_place": [
+      17,
+      17,
+      17
+     ],
+     "n": 18
+    }
+   },
+   {
+    "set": "s1",
+    "route": "local",
+    "variant": "V1b",
+    "errors": {
+     "on_top": [
+      0,
+      0,
+      0
+     ],
+     "in_place": [
+      0,
+      0,
+      0
+     ],
+     "n": 16
+    },
+    "supported_shown": {
+     "on_top": [
+      17,
+      17,
+      17
+     ],
+     "in_place": [
+      17,
+      17,
+      17
+     ],
+     "n": 18
+    }
+   },
+   {
+    "set": "s1",
+    "route": "local",
+    "variant": "V2a",
+    "errors": {
+     "on_top": [
+      0,
+      0,
+      0
+     ],
+     "in_place": [
+      0,
+      0,
+      0
+     ],
+     "n": 16
+    },
+    "supported_shown": {
+     "on_top": [
+      16,
+      16,
+      16
+     ],
+     "in_place": [
+      16,
+      16,
+      16
+     ],
+     "n": 18
+    }
+   },
+   {
+    "set": "s1",
+    "route": "local",
+    "variant": "V2b",
+    "errors": {
+     "on_top": [
+      0,
+      0,
+      0
+     ],
+     "in_place": [
+      0,
+      0,
+      0
+     ],
+     "n": 16
+    },
+    "supported_shown": {
+     "on_top": [
+      16,
+      16,
+      16
+     ],
+     "in_place": [
+      16,
+      16,
+      16
+     ],
+     "n": 18
+    }
+   },
+   {
+    "set": "s2",
+    "route": "claude",
+    "variant": "V1a",
+    "errors": {
+     "on_top": [
+      1,
+      1,
+      1
+     ],
+     "in_place": [
+      1,
+      1,
+      1
+     ],
+     "n": 4
+    },
+    "supported_shown": {
+     "on_top": [
+      28,
+      28,
+      28
+     ],
+     "in_place": [
+      28,
+      28,
+      28
+     ],
+     "n": 31
+    }
+   },
+   {
+    "set": "s2",
+    "route": "claude",
+    "variant": "V1b",
+    "errors": {
+     "on_top": [
+      1,
+      1,
+      1
+     ],
+     "in_place": [
+      1,
+      1,
+      1
+     ],
+     "n": 4
+    },
+    "supported_shown": {
+     "on_top": [
+      25,
+      25,
+      27
+     ],
+     "in_place": [
+      25,
+      25,
+      27
+     ],
+     "n": 31
+    }
+   },
+   {
+    "set": "s2",
+    "route": "claude",
+    "variant": "V2a",
+    "errors": {
+     "on_top": [
+      1,
+      1,
+      1
+     ],
+     "in_place": [
+      1,
+      1,
+      1
+     ],
+     "n": 4
+    },
+    "supported_shown": {
+     "on_top": [
+      28,
+      28,
+      28
+     ],
+     "in_place": [
+      28,
+      28,
+      28
+     ],
+     "n": 31
+    }
+   },
+   {
+    "set": "s2",
+    "route": "claude",
+    "variant": "V2b",
+    "errors": {
+     "on_top": [
+      1,
+      1,
+      1
+     ],
+     "in_place": [
+      1,
+      1,
+      1
+     ],
+     "n": 4
+    },
+    "supported_shown": {
+     "on_top": [
+      28,
+      27,
+      28
+     ],
+     "in_place": [
+      28,
+      27,
+      28
+     ],
+     "n": 31
+    }
+   },
+   {
+    "set": "s2",
+    "route": "local",
+    "variant": "V1a",
+    "errors": {
+     "on_top": [
+      1,
+      1,
+      1
+     ],
+     "in_place": [
+      1,
+      1,
+      1
+     ],
+     "n": 1
+    },
+    "supported_shown": {
+     "on_top": [
+      11,
+      11,
+      11
+     ],
+     "in_place": [
+      11,
+      11,
+      11
+     ],
+     "n": 11
+    }
+   },
+   {
+    "set": "s2",
+    "route": "local",
+    "variant": "V1b",
+    "errors": {
+     "on_top": [
+      1,
+      1,
+      1
+     ],
+     "in_place": [
+      1,
+      1,
+      1
+     ],
+     "n": 1
+    },
+    "supported_shown": {
+     "on_top": [
+      11,
+      11,
+      11
+     ],
+     "in_place": [
+      11,
+      11,
+      11
+     ],
+     "n": 11
+    }
+   },
+   {
+    "set": "s2",
+    "route": "local",
+    "variant": "V2a",
+    "errors": {
+     "on_top": [
+      1,
+      1,
+      1
+     ],
+     "in_place": [
+      1,
+      1,
+      1
+     ],
+     "n": 1
+    },
+    "supported_shown": {
+     "on_top": [
+      11,
+      11,
+      11
+     ],
+     "in_place": [
+      11,
+      11,
+      11
+     ],
+     "n": 11
+    }
+   },
+   {
+    "set": "s2",
+    "route": "local",
+    "variant": "V2b",
+    "errors": {
+     "on_top": [
+      1,
+      1,
+      1
+     ],
+     "in_place": [
+      1,
+      1,
+      1
+     ],
+     "n": 1
+    },
+    "supported_shown": {
+     "on_top": [
+      11,
+      11,
+      11
+     ],
+     "in_place": [
+      11,
+      11,
+      11
+     ],
+     "n": 11
+    }
+   },
+   {
+    "set": "s3",
+    "route": "claude",
+    "variant": "V1a",
+    "errors": {
+     "on_top": [
+      4,
+      4,
+      4
+     ],
+     "in_place": [
+      4,
+      4,
+      4
+     ],
+     "n": 9
+    },
+    "supported_shown": {
+     "on_top": [
+      21,
+      22,
+      22
+     ],
+     "in_place": [
+      25,
+      26,
+      26
+     ],
+     "n": 27
+    }
+   },
+   {
+    "set": "s3",
+    "route": "claude",
+    "variant": "V1b",
+    "errors": {
+     "on_top": [
+      4,
+      4,
+      4
+     ],
+     "in_place": [
+      4,
+      4,
+      4
+     ],
+     "n": 9
+    },
+    "supported_shown": {
+     "on_top": [
+      21,
+      21,
+      21
+     ],
+     "in_place": [
+      24,
+      24,
+      24
+     ],
+     "n": 27
+    }
+   },
+   {
+    "set": "s3",
+    "route": "claude",
+    "variant": "V2a",
+    "errors": {
+     "on_top": [
+      4,
+      4,
+      4
+     ],
+     "in_place": [
+      4,
+      4,
+      4
+     ],
+     "n": 9
+    },
+    "supported_shown": {
+     "on_top": [
+      21,
+      21,
+      22
+     ],
+     "in_place": [
+      25,
+      25,
+      26
+     ],
+     "n": 27
+    }
+   },
+   {
+    "set": "s3",
+    "route": "claude",
+    "variant": "V2b",
+    "errors": {
+     "on_top": [
+      4,
+      4,
+      4
+     ],
+     "in_place": [
+      4,
+      4,
+      4
+     ],
+     "n": 9
+    },
+    "supported_shown": {
+     "on_top": [
+      22,
+      22,
+      21
+     ],
+     "in_place": [
+      26,
+      26,
+      25
+     ],
+     "n": 27
+    }
+   },
+   {
+    "set": "s3",
+    "route": "local",
+    "variant": "V1a",
+    "errors": {
+     "on_top": [
+      2,
+      2,
+      2
+     ],
+     "in_place": [
+      2,
+      2,
+      2
+     ],
+     "n": 21
+    },
+    "supported_shown": {
+     "on_top": [
+      3,
+      3,
+      3
+     ],
+     "in_place": [
+      3,
+      3,
+      3
+     ],
+     "n": 5
+    }
+   },
+   {
+    "set": "s3",
+    "route": "local",
+    "variant": "V1b",
+    "errors": {
+     "on_top": [
+      2,
+      2,
+      2
+     ],
+     "in_place": [
+      2,
+      2,
+      2
+     ],
+     "n": 21
+    },
+    "supported_shown": {
+     "on_top": [
+      3,
+      3,
+      3
+     ],
+     "in_place": [
+      3,
+      3,
+      3
+     ],
+     "n": 5
+    }
+   },
+   {
+    "set": "s3",
+    "route": "local",
+    "variant": "V2a",
+    "errors": {
+     "on_top": [
+      2,
+      2,
+      2
+     ],
+     "in_place": [
+      2,
+      2,
+      2
+     ],
+     "n": 21
+    },
+    "supported_shown": {
+     "on_top": [
+      3,
+      3,
+      3
+     ],
+     "in_place": [
+      3,
+      3,
+      3
+     ],
+     "n": 5
+    }
+   },
+   {
+    "set": "s3",
+    "route": "local",
+    "variant": "V2b",
+    "errors": {
+     "on_top": [
+      2,
+      2,
+      2
+     ],
+     "in_place": [
+      2,
+      2,
+      2
+     ],
+     "n": 21
+    },
+    "supported_shown": {
+     "on_top": [
+      3,
+      3,
+      3
+     ],
+     "in_place": [
+      3,
+      3,
+      3
+     ],
+     "n": 5
+    }
+   }
+  ]
+ }
+}

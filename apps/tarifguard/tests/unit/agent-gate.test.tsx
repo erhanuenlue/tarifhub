@@ -139,12 +139,25 @@ describe("the gated answer", () => {
 
   it("names a statement the second check withholds with its plain reason, and no wording of it (#184)", async () => {
     const { run } = await answered(GATE.second_check, { code: "1368.00" });
-    expect(texts("agent-summary")).toEqual(["9 von 13 Aussagen des Modells belegt und übernommen"]);
+    expect(texts("agent-summary")).toEqual(["7 von 13 Aussagen des Modells belegt und übernommen"]);
     expect(texts("agent-refused")).toContain(
       "Aussage 6: nicht bestätigt. Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt.",
     );
     expect(screen.getAllByTestId("agent-claim").map((c) => c.getAttribute("value"))).not.toContain("6");
     expect(run.textContent).not.toMatch(/luna|astra|jev|V1b|gpt|judge_/);
+  });
+
+  it("names an explanation that stands beside the wrong position, or beside no clear one, with the gate's plain reason (#192)", async () => {
+    await answered(GATE.second_check, { code: "1368.00" });
+    expect(texts("agent-refused")).toContain(
+      "Aussage 8: zurückgehalten. Es ist nicht eindeutig, zu welcher Position diese Begründung gehört.",
+    );
+    expect(texts("agent-refused")).toContain(
+      "Aussage 12: zurückgehalten. Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht.",
+    );
+    const shown = screen.getAllByTestId("agent-claim").map((c) => c.getAttribute("value"));
+    expect(shown).not.toContain("8");
+    expect(shown).not.toContain("12");
   });
 
   it("says in the legend that a confirmed statement passed both checks only where the second one decides", async () => {

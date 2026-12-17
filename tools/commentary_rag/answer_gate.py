@@ -14,6 +14,9 @@ names: ``enforced`` shows a statement of the judges' path only with a usable «b
 judge. It can only withhold. ``gate`` has no default for it: a caller that names no mode gets no
 answer.
 
+Last, over what is left and in the order a reader sees it, the attribution (``attribution``, issue
+#192): an explanation stands only beside the position its section is about. It runs in every mode.
+
 The gate fails closed: with the source check off, failed or not run, only what the code confirmed
 is released, and the result says so; the same holds for an enforced second check.
 
@@ -27,13 +30,14 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+import attribution
 import brief_confirmation
 import claim_verifier
 import number_guard
 import product_evidence
 import second_check
 
-VERSION = "answer-gate/4"
+VERSION = "answer-gate/5"
 
 NAMES = {"claims": "Aussage", "missing_evidence": "Fehlende Evidenz"}
 
@@ -73,6 +77,16 @@ REASONS = {
         "Die zweite Prüfung nennt keinen Beleg, der so in den zitierten Passagen steht"
     ),
     "judge_no_verdict": "Die zweite Prüfung hat kein Urteil geliefert",
+    attribution.FOREIGN_REASON: (
+        "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die "
+        "Aussage steht"
+    ),
+    attribution.UNCLEAR_REASON: (
+        "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+    ),
+    attribution.FOREIGN_SECTION: (
+        "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
+    ),
     "missing_evidence": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
 }
 # The kinds of product_evidence.verify and claim_verifier.check, by cause. A kind that is not
@@ -352,6 +366,8 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
     ]
     again = second.read(answer, [*rows, *gaps], passages)
     rows = [_after(row, again) for row in rows]
+    foreign = attribution.withheld(claims, rows, positions, records)
+    rows = [_attributed(row, foreign.get(row["index"])) for row in rows]
     shown = [c for c in shown if rows[c["index"]]["released"]]
     public = _public(checked, rows, len(gaps), off, again)
     public["checks"] = product_evidence.position_checks(shown, positions, records, supplied)
@@ -383,6 +399,25 @@ def _after(row: dict, again: second_check.Outcome) -> dict:
         "confirmed_by": None,
         "cause": cause,
         "reason": reason,
+    }
+
+
+def _attributed(row: dict, held: attribution.Held | None) -> dict:
+    """A row with the attribution's decision on it, and for the run record who had released it and
+    what the decision was read from."""
+    if held is None:
+        return row
+    return row | {
+        "mark": "withheld",
+        "released": False,
+        "confirmed_by": None,
+        "cause": held.cause,
+        "reason": REASONS[held.cause],
+        "attribution": {
+            "released_before": row["confirmed_by"],
+            "subject": list(held.subject),
+            "sections": dict(held.sections),
+        },
     }
 
 

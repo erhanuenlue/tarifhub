@@ -13,6 +13,9 @@ its label is ``partly`` or ``false``. Every decision is read three ways:
 * ``on_top``: the whole gate of today with the variant on top (for V0, the gate as it is);
 * ``in_place``: the gate's code checks with the variant in the place of today's two judges.
 
+In the last two the attribution (``attribution``, #192) comes after the variant, as in the product:
+it reads an answer as a whole, and what the variant withholds lends no position to what follows.
+
 The sets of the two sheets are sealed: until every row has its label a set has no table, and the
 command says so instead of summarising what a judge said.
 """
@@ -28,11 +31,12 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from functools import cached_property
+from functools import cache, cached_property
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import attribution
 import gate_replay
 import judge_runs as jr
 import judge_tables
@@ -224,6 +228,14 @@ def numbers(values: Sequence[str]) -> list[int]:
 # --- the decisions ----------------------------------------------------------------------------------
 
 
+def _before_attribution(row: Mapping) -> dict:
+    """A row of the gate as it stood before the attribution read the answer."""
+    held = row.get("attribution")
+    if held is None:
+        return dict(row)
+    return {**row, "released": True, "confirmed_by": held["released_before"], "cause": None}
+
+
 class Measured:
     """A set with its raw answers: every decision of every variant, pass and reading."""
 
@@ -283,13 +295,27 @@ class Measured:
                 judged = self.v0[(place.answer, number)]["verdicts"].get(key)
                 return Decision(*v0.decided(judged)) if judged else None
             return Decision(verdict.released, verdict.cause) if verdict else None
-        rows = self._rows[place.answer if reading == "in_place" else (place.answer, number)]
-        row = next(r for r in rows if (r["where"], r["index"]) == ("claims", place.index))
-        if variant == "V0":
-            return Decision(row["released"], row["cause"])
-        given = {("claims", place.index): verdict} if verdict else {}
-        (after,) = jv.on_top(self.answers[place.answer].answer, [row], given)
-        return Decision(after["released"], after["cause"])
+        return self._whole(variant, reading, number, place.answer)[place.index]
+
+    @cache
+    def _whole(self, variant: str, reading: str, number: int, name: str) -> dict[int, Decision]:
+        """Every claim of one answer under a variant, in the product's order: the gate's decision,
+        the variant on top, and last the attribution over what is left."""
+        answer = self.answers[name]
+        rows = self._rows[name if reading == "in_place" else (name, number)]
+        rows = [r for r in rows if r["where"] == "claims"]
+        if variant != "V0":
+            judged = {p.index: u.id for u in self.units for p in u.places if p.answer == name}
+            read = {("claims", n): self.verdict(variant, number, u) for n, u in judged.items()}
+            rows = [_before_attribution(r) for r in rows]
+            after = jv.on_top(answer.answer, rows, {k: v for k, v in read.items() if v})
+            rows = [{**r, **a} for r, a in zip(rows, after, strict=True)]
+            claims = answer.answer["claims"]
+            held = attribution.withheld(claims, rows, answer.positions, answer.records)
+            for row in rows:
+                if row["index"] in held:
+                    row |= {"released": False, "cause": held[row["index"]].cause}
+        return {r["index"]: Decision(r["released"], r["cause"]) for r in rows}
 
     def confirmed_by_code(self, unit: Unit, route: str) -> bool:
         """Whether the code confirmed the statement from the brief at one of its places."""

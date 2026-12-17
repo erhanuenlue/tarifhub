@@ -70,7 +70,7 @@ def test_only_one_variant_fails_no_rule_and_nothing_is_passed_on_the_local_route
 def test_the_denominators_beyond_the_rules_are_kept_apart(made):
     for variant, routes in made["false_releases_s3"].items():
         counted = {r: [of[k]["n"] for k in of] for r, of in routes.items()}
-        assert counted == {"claude": [5, 7, 5, 2], "local": [15, 21, 19, 6]}, variant
+        assert counted == {"claude": [5, 7, 5, 2], "local": [15, 21, 19, 3]}, variant
 
 
 def test_the_pair_starts_from_what_today_shows_and_each_statement_has_one_outcome(made):
@@ -86,7 +86,9 @@ def test_the_pair_starts_from_what_today_shows_and_each_statement_has_one_outcom
         r: [len(of[k]["shown_today"]["every"]) for k in ("supported", "insufficient")]
         for r, of in made["pair"]["V1b"]["s2"].items()
     }
-    assert start == {"claude": [31, 4], "local": [11, 1]}
+    # 31 on the Claude route until #192: r017, r025 and r040 have no other place (the local statements
+    # of run 783a302f stand a second time, in an answer on 1368.00)
+    assert start == {"claude": [28, 4], "local": [11, 1]}
 
 
 def test_code_confirmed_and_uncited_rows_are_never_asked(made):
