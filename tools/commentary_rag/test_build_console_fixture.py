@@ -238,6 +238,19 @@ def test_the_committed_demo_fixture_is_what_its_api_answered() -> None:
                 == (a["document_sha256"], a["page"], a["mode"], a["find"], a.get("occurrence"))
                 for e in fixture["pages"]
             ), (code, a["claim"], a["page"])
+    # every passage a statement of a LIVE run cites, released or withheld, has the API's view as a
+    # citation opens it (its text, no occurrence): the mark the strict check compares (S)
+    for path in records:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        cut = {p["passage_id"]: p for p in raw["passages"]}
+        for claim in raw["answer"]["claims"]:
+            for pid in claim["citations"]:
+                p = cut[pid]
+                assert any(
+                    (e["sha256"], e["page"], e["mode"], e["find"], e["occurrence"])
+                    == (p["document_sha256"], p["page"], "text", [p["text"]], None)
+                    for e in fixture["pages"]
+                ), (path.name, pid)
     assert all(e["view"]["found"] and e["view"]["boxes"] for e in fixture["pages"])
     generated = fixture["_generated"]
     assert generated["command"].endswith(

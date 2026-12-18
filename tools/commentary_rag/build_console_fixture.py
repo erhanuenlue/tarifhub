@@ -46,8 +46,9 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from datetime import UTC, datetime
+from itertools import chain
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ beside the tool, as in its other scripts
@@ -388,51 +389,60 @@ def _places(response: dict) -> list[tuple[str, dict, int | None]]:
     return out
 
 
-def demo_pages(get: Get, served: Callable[[str], bool], runs: dict[str, dict]) -> list[dict]:
-    """The API's page view of every place of ``runs``; a place the API does not mark, or a
-    document it does not serve, refuses the fixture."""
+Place = tuple[str, dict, int | None]
+
+
+def _viewed(get: Get, served: Callable[[str], bool], places: Iterable[Place]) -> list[dict]:
+    """The API's page view of each place (``what`` names it), once per place, as the console asks
+    for it; a place the API does not mark, or a document it does not serve, refuses the fixture."""
     pages, seen = [], set()
-    for name, run in runs.items():
-        for what, place, occurrence in _places(run["response"]):
-            sha, page = place["document_sha256"], place["page"]
-            if not served(sha):
-                raise FixtureError(f"{name}, {what}: the API does not serve {sha[:12]}")
-            at = (sha, page, place["mode"], tuple(place["find"]), occurrence)
-            if at in seen:
-                continue
-            seen.add(at)
-            view = get(f"sources/{sha}/pages/{page}", page_query(place, occurrence))
-            if not view["found"] or not view["boxes"]:
-                raise FixtureError(f"{name}, {what}: page {page} does not mark it")
-            pages.append(_entry(place, occurrence, view))
+    for what, place, occurrence in places:
+        sha, page = place["document_sha256"], place["page"]
+        if not served(sha):
+            raise FixtureError(f"{what}: the API does not serve {sha[:12]}")
+        at = (sha, page, place["mode"], tuple(place["find"]), occurrence)
+        if at in seen:
+            continue
+        seen.add(at)
+        view = get(f"sources/{sha}/pages/{page}", page_query(place, occurrence))
+        if not view["found"] or not view["boxes"]:
+            raise FixtureError(f"{what}: page {page} does not mark it")
+        pages.append(_entry(place, occurrence, view))
     return pages
 
 
-def brief_pages(
-    get: Get, served: Callable[[str], bool], positions: dict[str, dict], pages: list[dict]
-) -> list[dict]:
-    """The API's page view of every place of ``positions``' briefs that the console opens beside an
-    answer (BRIEF_CLAIMS), each text at the occurrence its brief counted, after ``pages`` (one view
-    per place); a place the API does not mark, or a document it does not serve, refuses the
-    fixture."""
-    seen = {(e["sha256"], e["page"], e["mode"], tuple(e["find"]), e["occurrence"]) for e in pages}
-    out = []
+def released_places(runs: dict[str, dict]) -> Iterator[Place]:
+    """Every place a released statement of ``runs`` opens (_places)."""
+    for name, run in runs.items():
+        for what, place, occurrence in _places(run["response"]):
+            yield f"{name}, {what}", place, occurrence
+
+
+def brief_places(positions: dict[str, dict]) -> Iterator[Place]:
+    """Every place of ``positions``' briefs the console opens beside an answer (BRIEF_CLAIMS), each
+    text at the occurrence its brief counted."""
     for code in sorted(positions):
         for anchor in positions[code]["anchors"]:
-            if anchor["claim"] not in BRIEF_CLAIMS:
-                continue
-            sha, page, occurrence = anchor["document_sha256"], anchor["page"], anchor.get("occurrence")
-            if not served(sha):
-                raise FixtureError(f"{code}, {anchor['claim']}: the API does not serve {sha[:12]}")
-            at = (sha, page, anchor["mode"], tuple(anchor["find"]), occurrence)
-            if at in seen:
-                continue
-            seen.add(at)
-            view = get(f"sources/{sha}/pages/{page}", page_query(anchor, occurrence))
-            if not view["found"] or not view["boxes"]:
-                raise FixtureError(f"{code}, {anchor['claim']}: page {page} does not mark it")
-            out.append(_entry(anchor, occurrence, view))
-    return out
+            if anchor["claim"] in BRIEF_CLAIMS:
+                yield f"{code}, {anchor['claim']}", anchor, anchor.get("occurrence")
+
+
+def cited_places(records: Sequence[Path]) -> Iterator[Place]:
+    """Every passage a statement of the API run records cites, released or withheld, as a citation
+    opens it (its text, no occurrence): the mark the strict check compares (e2e/strict-check.ts)."""
+    for path in records:
+        record = json.loads(path.read_text(encoding="utf-8"))
+        cut = {p["passage_id"]: p for p in record["passages"]}
+        for i, claim in enumerate(record["answer"]["claims"]):
+            for pid in claim["citations"]:
+                p = cut[pid]
+                place = {
+                    "document_sha256": p["document_sha256"],
+                    "page": p["page"],
+                    "mode": "text",
+                    "find": [p["text"]],
+                }
+                yield f"{path.name}, claim {i + 1}: {pid}", place, None
 
 
 def api_serves(api: str) -> Callable[[str], bool]:
@@ -505,8 +515,11 @@ def demo_fixture(
         },
         "runs": runs,
         "positions": positions,
-        "pages": (released := demo_pages(get, served, runs))
-        + brief_pages(get, served, positions, released),
+        "pages": _viewed(
+            get,
+            served,
+            chain(released_places(runs), brief_places(positions), cited_places(records)),
+        ),
     }
 
 
