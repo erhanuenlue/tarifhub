@@ -291,11 +291,105 @@ statement before an explanation with the reading of answer-gate/5. The review ga
 the list for Erhan. The correction changed the measurement only in bucket (iii), by eleven `foreign_reason` occurrences that now
 show the neutral reason (above); nothing was lost or gained, and every precision control holds.
 
-Recheck of the correction only: pending.
+**Recheck of the correction only.** One read-only Codex run (codex-cli 0.177.1, `gpt-6.3-astra`, `ultra`) of `e23d288..ed743a7`
+in a fresh clone at `ed743a7`, with the ticket, the review rules and the list of corrections above. It reported 11 P1 and 3 P2.
+Each was reproduced offline on the pinned passages (after the cut, citing `p6/s2.5/5`, alone and with `p5/s2.4/3`, without and with
+an enforced second check that accepts everything, unless the row says otherwise). AGENTS.md allows no further round: they are open,
+for Erhan.
+
+| Finding | `5f8424f` | `e23d288` | `ed743a7` |
+| --- | --- | --- | --- |
+| P1 «Mit den Kosten eines Neugeborenen-Screenings begründet das EDI diese Kürzung.» (a genitive read as the explained object) | shown | withheld | shown |
+| P1 «Obwohl 1368.00 steigt, begründet das EDI diese Kürzung so und hält an der Erhöhung von 1368.00 fest.» (the object looked for behind a later predicate) | shown | withheld | shown |
+| P1 the chain the rise / «Weil (Da) die Auftragstaxe sinkt, wird dies damit begründet, dass ...» / «Die Begründung dafür ist, dass ...», both selected, enforced | [0, 1, 2] | [0, 1, 2] | [0, 2] |
+| P1 «Das EDI erklärt, dass 1368.00 wegen des Mehraufwands steigt und die Auftragstaxe wegen des fehlenden Versicherungsschutzes sinkt.» | shown | shown | shown |
+| P1 «Die Erhöhung von 1368.00 hat einen Grund, und dafür kürzt das EDI die Auftragstaxe.» and «1368.00 steigt wegen des Mehraufwands und diese Kürzung erfolgt wegen des fehlenden Versicherungsschutzes.» | shown | shown | shown |
+| P1 «Die Erhöhung von 1368.00 begründet das EDI damit und die Kürzung der Auftragstaxe mit dem fehlenden Versicherungsschutz.» | shown | shown | shown |
+| P1 «Das EDI, das Position 1368.00 nennt, begründet diese Kürzung mit dem Mehraufwand.» | shown | shown | shown |
+| P1 «Während der Aufwand steigt und 1368.00 erhöht wird, begründet das EDI diese Kürzung mit dem Mehraufwand.» | shown | shown | shown |
+| P1 «1368.00 steigt wegen des Mehraufwands und die Auftragstaxe verringert sich wegen der Einsparungen.» and «Das EDI hebt 1368.00 an und es begründet diese Kürzung mit dem Mehraufwand.» | shown | shown | shown |
+| P1 «Das EDI begründet mit dem Mehraufwand auch eine Kürzung der Auftragstaxe.» after the rise, both selected | shown | shown | shown |
+| P1 «Die Begründung für die Änderung von 1474.10 ist die Aufnahme der neuen PlGF-Position.» citing `p3/s2.1/3`, 1474.10 selected | `citation_unrelated`, «Die zitierten Passagen gehören nicht zur genannten Position» | `citation_unrelated`, «Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen» | as `e23d288` |
+| P2 the cut / «Die Position 1368.00 steigt.» citing `p5/s2.4/3` (withheld) / «Sie steigt um 5 TP.», both selected | `foreign_section`, its specific reason | the same | the same |
+| P2 the set export's baseline mode reads the kind only from the row | 666 baseline rows without a kind | | 499, of them 30 with a kind in the enforced mode |
+| P2 the set export's baseline mode reads `judged` from the archive of today's verdicts, not from what the gate asked | rows an early veto kept from the judges are marked judged (23 by the reviewer's count, among them S1 d028 and S3 r049) | | the same |
+
+The first two are shown again by the correction (they were shown on `5f8424f` too, so they are no new release against the base of
+this ticket); the other P1 sentences are shown on every revision. The reason of the 1474.10 row is the one the check gives since
+`fec89b3`: it says what the check could not do, so it is not counted here as a false reason; Erhan sorts it. The two P2 of the export
+change no release: the comparison of releases reads `released` on both sides.
 
 ## LIVE
 
-Pending: (a) Claude route, 1012.00 and 1745.00; (b) Claude route, 4700.00; (c) local route, 4700.00.
+Three runs through the console of a native installation of this session, on 18 December 2026 at revision `ed743a7`, after the
+review and the correction. Fresh database files and an own run, ledger and cache folder per attempt; the Anthropic key went only to
+the API process of the Claude route. Each run passed at its first attempt: three of the four attempts allowed.
+
+| | (a) Claude, 1012.00 and 1745.00 | (b) Claude, 4700.00 | (c) Local, 4700.00 |
+| --- | --- | --- | --- |
+| Run | `ca-20261218T021307Z-04be5a97` | `ca-20261218T021555Z-ea92cb47` | `ca-20261218T021905Z-1daa69fb` |
+| Answering model | claude-opus-5-5 | claude-opus-5-5 | qwen3:4b-instruct-2507-q4_K_M |
+| Console test | `official-date.live.spec.ts`, passed | `claude-route.live.spec.ts`, passed | `claude-route.live.spec.ts`, passed |
+| Versions | `answer-gate/6`, `brief-confirmation/4`, `number-guard/5` | the same | the same |
+| Statements generated (hints on missing evidence) | 4 (3) | 12 (4) | 7 (0) |
+| Source check: calls to luna, astra; failed | 10, 1; 0 | 13, 1; 0 | 4, 1; 0 |
+| Second check V1b, enforced: asked, withheld, unusable, failed | 1, 0, 0, 0 | 11, 1, 0, 0 | 6, 0, 0, 0 |
+| released by the code | 0 | 1 | 1 |
+| released by the judges and the second check | 1 | 10 | 3 |
+| withheld by the judges | 3 (`says_nothing` 2, `judges_disagree` 1) | 0 | 0 |
+| withheld by the second check | 0 | 1 (`judge_partly`) | 0 |
+| withheld by the attribution | 0 | 0 | 3 (`foreign_reason` 2, `foreign_section` 1) |
+| Seconds | 37.0 | 63.0 | 40.5 |
+| Generation, USD | 0.0767 (Anthropic) | 0.1303 (Anthropic) | 0 (local) |
+| Source check, USD (OpenAI) | 0.0512 | 0.0737 | 0.0323 |
+| Second check, USD (OpenAI) | 0.0367 | 0.4669 | 0.1764 |
+| Sum, USD | 0.1646 | 0.6709 | 0.2087 |
+
+Calculated cost: Anthropic USD 0.2070, OpenAI USD 0.8371, together USD 1.0441 of the safeguard of USD 100, no failed attempt. The
+generation agrees with each run's ledger; the two checks stand in the run record. In every run each judge answered for every
+statement asked (claims and hints), the second check asked every statement released before it that the code did not confirm, and no
+verdict failed or was unusable. Read back through the gate with their recorded verdicts, all three records decide as they ran
+(`test_the_live_runs_of_this_ticket_are_decided_again_as_they_ran`). Each released statement was read against its cited passages,
+and the code-confirmed one against page 25 of the amendment: each is supported. Each withheld statement's reason was read against
+the statement, its verdicts and the original passages: each is true.
+
+**(a) Claude route, 1012.00 and 1745.00.** The reader sees both official lines with the edition's date and the button to pages 5
+and 19 of the amendment, then one statement: that both belong to the group of section 2.2 whose reference document is updated
+(confirmed by the judges and the second check). Three statements are withheld as judgments: the one that names the reference
+document's dates and says they explain the change in the remarks («Kein Prüfmodell ...», both judges `says_nothing`), «Diese
+Änderungen treten per 1. Juli 2026 in Kraft.» («Nicht alle Prüfmodelle ...»: luna `says_nothing`, astra `supports`), and one on what
+the update concerns (both `says_nothing`). **Target not exercised LIVE** for #207: the code read no referenced date as the change's
+date in this run, so no kind of the code withheld a statement; REPLAY of `ac1ebe75` is the evidence.
+
+**(b) Claude route, 4700.00.** The reader sees the official line, the cut of 4700.00 (the code, page 25), the entry into force, the
+background and the recommendation of the Runder Tisch, the EDI's decision, «Begründet wird die Kürzung der Auftragstaxe so: ...»
+(2.4), the surcharges 4707.10 and 4707.20, then the rise of 1368.00 «Weil die Auftragstaxe ... reduziert wird» and «Den Ausgleich
+bei 1368.00 begründet der Kommentar damit, dass ...» (both 2.5), the evaluation of 1368.00 and the monitoring. Every shown
+explanation stands beside the position its section explains. One statement on the application of the screening laboratory is
+withheld: «Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt» (its verdict
+`teilweise`). **Target not exercised LIVE** for #211: no explanation stood beside a position it does not explain.
+
+**(c) Local route, 4700.00.** The local model wrote three statements of 2.5 about 1368.00 right after the entry into force of 2.4,
+as in #192. The judges and the second check released all three; the attribution withheld them: «Die Begründung dafür ist, dass die
+Argumente ... nicht zutreffen.» (`p6/s2.5/5`) and «Das Argument der Zentralisierung ... trifft nicht zu, da ...» (`p7/s2.5/1`) with
+«Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht», «Als einziger Anbieter ...»
+(`p7/s2.5/1`) with «Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen». Each is true: the
+statements stand for 4700.00, their passages are in the section on 1368.00. The attribution target is exercised LIVE, by the
+reading of answer-gate/5; the forms of #211 (a fronted clause, a relative clause, a preposed reason phrase) were not produced, and
+the constructed regressions are their evidence. The reader sees the official line, the cut, the entry into force, the evaluation
+of 1368.00 and its rise «da die Auftragstaxe ... reduziert wird» (2.5).
+
+![LIVE, Claude route, 1012.00 and 1745.00](2026-12-18-true-reason/live/1-claude-1012-1745/live-claude-1012-1745.png)
+
+![LIVE, Claude route, 4700.00](2026-12-18-true-reason/live/2-claude-4700/live-claude-4700-1.png)
+
+![LIVE, local route, 4700.00](2026-12-18-true-reason/live/3-local-4700/live-local-4700-1.png)
+
+The amendment pages of (a): [page 5](2026-12-18-true-reason/live/1-claude-1012-1745/live-claude-1012-1745-page-5.png),
+[page 19](2026-12-18-true-reason/live/1-claude-1012-1745/live-claude-1012-1745-page-19.png). The tool panels:
+[(b)](2026-12-18-true-reason/live/2-claude-4700/live-claude-4700-1-tools.png),
+[(c)](2026-12-18-true-reason/live/3-local-4700/live-local-4700-1-tools.png). The records without the passages' words:
+[runs.json](2026-12-18-true-reason/live/runs.json).
 
 ## Limits
 
@@ -312,8 +406,10 @@ Pending: (a) Claude route, 1012.00 and 1745.00; (b) Claude route, 4700.00; (c) l
 - **The reporting group keeps the name `contradicts_brief`** for `brief_unconfirmed`, so that the reports stay comparable with
   the committed earlier ones.
 - **LIVE samples are small**, and a target that a LIVE run does not produce is evidenced by the replay only.
+- **The clause reading has known gaps**: the sentences of the recheck's P1 rows above are shown, two of them again since the
+  correction. They are constructed; over every recorded and LIVE answer the replay changes no release against `5f8424f`.
 - **The product freezes** only after every demonstrated unsupported release is fixed or accepted by Erhan: the date ownership
-  (#212) and the causal support (#214).
+  (#212), the causal support (#214) and the open findings of the recheck.
 
 ## Rerun
 
@@ -352,4 +448,4 @@ diff -r "$OUT/compared" docs/evidence/2026-12-18-true-reason/measurement/compare
 git worktree remove "$BASE"
 ```
 
-The tests of this ticket: `python -m pytest tools/commentary_rag/test_true_reason.py -q` with `$RUN` (85 tests).
+The tests of this ticket: `python -m pytest tools/commentary_rag/test_true_reason.py -q` with `$RUN` (146 tests).

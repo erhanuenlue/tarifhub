@@ -738,3 +738,31 @@ def test_known_limit_a_reason_the_cited_passages_do_not_give_for_that_change_is_
     gated = ask((CORE,), (text, *cited), selected=BOTH)
 
     assert 1 in shown(gated)
+
+
+# --- LIVE ------------------------------------------------------------------------------------------
+
+LIVE_RUNS = de.EVIDENCE / "2026-12-18-true-reason/live/runs.json"
+
+
+def test_the_live_runs_of_this_ticket_are_decided_again_as_they_ran():
+    """LIVE, 18 December 2026 at ed743a7: read back through the gate with the verdicts and the second
+    check they recorded, every statement gets the decision, cause and reason it got when it ran, and
+    only the local run produced an explanation that stands beside another position."""
+    runs = json.loads(LIVE_RUNS.read_text(encoding="utf-8"))["runs"]
+    assert [(r["route"], r["positions"]) for r in runs] == [
+        ("claude", ["1012.00", "1745.00"]),
+        ("claude", ["4700.00"]),
+        ("local", ["4700.00"]),
+    ]
+    for run in runs:
+        decided = de.replayed_live(run).protocol["gate"]["statements"]
+        as_run = run["gate"]["statements"]
+        assert [(r["where"], r["index"], r["released"], r["cause"], r["reason"]) for r in decided] == [
+            (r["where"], r["index"], r["released"], r["cause"], r["reason"]) for r in as_run
+        ], run["run_id"]
+    by_attribution = [
+        {r["index"]: r["cause"] for r in run["gate"]["statements"] if r.get("attribution")}
+        for run in runs
+    ]
+    assert by_attribution == [{}, {}, {2: "foreign_reason", 3: "foreign_section", 4: "foreign_reason"}]
