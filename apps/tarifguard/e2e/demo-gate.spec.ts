@@ -43,7 +43,11 @@ async function answered(page: import("@playwright/test").Page, name: string, cod
   return { request: JSON.parse(response.request().postData() ?? "{}"), body, run };
 }
 
-for (const [name, recorded] of Object.entries(DEMO.runs)) {
+// the runs of pair A, whose official line of 4700.00 opens page 25; pair B's LIVE run released
+// nothing and fails the gate (below)
+const PAIR_A = Object.entries(DEMO.runs).filter(([, r]) => r.positions[0] === "4700.00");
+
+for (const [name, recorded] of PAIR_A) {
   test(`the demo gate passes the recorded run ${name} (${recorded.positions.join(" + ")}) in the stored comparison`, async ({ page }) => {
     const { request, body, run } = await answered(page, name, recorded.positions);
     expect(request.positions).toEqual(recorded.positions);
@@ -55,6 +59,13 @@ for (const [name, recorded] of Object.entries(DEMO.runs)) {
     expect(verified.every((v) => v.served && v.found && v.boxes > 0)).toBe(true);
   });
 }
+
+test("the demo gate fails pair B's recorded LIVE run, which released none of its statements", async ({ page }) => {
+  const recorded = DEMO.runs["live_1012.00_1745.00"];
+  const { body, run } = await answered(page, "live_1012.00_1745.00", recorded.positions);
+  expect(body.answer?.claims ?? []).toEqual([]);
+  await expect(checkGate(page, run, body, recorded.record)).rejects.toThrow(/released no statement/);
+});
 
 test("the demo gate fails a run whose rendered statements are not the record's released set", async ({ page }) => {
   const [name, recorded] = Object.entries(DEMO.runs)[0];

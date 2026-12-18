@@ -71,6 +71,9 @@ DEMO_CODE = tuple(
     Path(__file__).resolve().parent / name
     for name in ("answer_gate.py", "gate_replay.py", "analyst_api.py", "change_brief.py")
 )
+# the claims of a brief's places the console opens beside an answer (QuestionEvidence.tsx, the
+# official line of AgentPanel.tsx): the amendment's row, the commentary's sentences, the in-force one
+BRIEF_CLAIMS = ("official_amendment", "commentary", "in_force")
 # F05: page 4 of July 2026 prints their in-force sentence in 2.2 (1012.00) and in 2.3 (6203.56)
 OCCURRENCE_POSITIONS = ("1012.00", "6203.56")
 SPAN = ("2026-01-01", "2026-07-01")
@@ -405,6 +408,33 @@ def demo_pages(get: Get, served: Callable[[str], bool], runs: dict[str, dict]) -
     return pages
 
 
+def brief_pages(
+    get: Get, served: Callable[[str], bool], positions: dict[str, dict], pages: list[dict]
+) -> list[dict]:
+    """The API's page view of every place of ``positions``' briefs that the console opens beside an
+    answer (BRIEF_CLAIMS), each text at the occurrence its brief counted, after ``pages`` (one view
+    per place); a place the API does not mark, or a document it does not serve, refuses the
+    fixture."""
+    seen = {(e["sha256"], e["page"], e["mode"], tuple(e["find"]), e["occurrence"]) for e in pages}
+    out = []
+    for code in sorted(positions):
+        for anchor in positions[code]["anchors"]:
+            if anchor["claim"] not in BRIEF_CLAIMS:
+                continue
+            sha, page, occurrence = anchor["document_sha256"], anchor["page"], anchor.get("occurrence")
+            if not served(sha):
+                raise FixtureError(f"{code}, {anchor['claim']}: the API does not serve {sha[:12]}")
+            at = (sha, page, anchor["mode"], tuple(anchor["find"]), occurrence)
+            if at in seen:
+                continue
+            seen.add(at)
+            view = get(f"sources/{sha}/pages/{page}", page_query(anchor, occurrence))
+            if not view["found"] or not view["boxes"]:
+                raise FixtureError(f"{code}, {anchor['claim']}: page {page} does not mark it")
+            out.append(_entry(anchor, occurrence, view))
+    return out
+
+
 def api_serves(api: str) -> Callable[[str], bool]:
     """Whether the API at ``api`` serves the document ``sha`` as the bytes of that SHA-256."""
 
@@ -433,7 +463,7 @@ def demo_fixture(
     """The runs the offline gate replays, their places' page views and the current stored brief of
     every position they ask about, also of one another fixture holds in an earlier form: the
     drawer shows the brief the run's own comparison holds (the mock serves these while a demo run
-    is its case)."""
+    is its case); with the page views of the briefs' places the console opens beside an answer."""
     runs = {"run_2": recorded_run_2()}
     for path in records:
         run = api_record(path)
@@ -475,7 +505,8 @@ def demo_fixture(
         },
         "runs": runs,
         "positions": positions,
-        "pages": demo_pages(get, served, runs),
+        "pages": (released := demo_pages(get, served, runs))
+        + brief_pages(get, served, positions, released),
     }
 
 

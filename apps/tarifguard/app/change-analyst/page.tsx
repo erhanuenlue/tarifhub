@@ -7,6 +7,7 @@ import { AskWith } from "@/components/analyst/AskWith";
 import { ComparisonOverview } from "@/components/analyst/ComparisonOverview";
 import { ImportPanel } from "@/components/analyst/ImportPanel";
 import { PositionCard } from "@/components/analyst/PositionCard";
+import { QuestionEvidence } from "@/components/analyst/QuestionEvidence";
 import { ReasonPanel } from "@/components/analyst/ReasonPanel";
 import { SourceViewer } from "@/components/analyst/SourceViewer";
 import {
@@ -242,6 +243,15 @@ export default function ChangeAnalystPage() {
             loaded={pair ? pair.code : null}
             problem={partnerProblem}
           />
+          {pair ? (
+            <QuestionEvidence
+              items={[position.item, pair.item]}
+              anchors={[...position.anchors, ...pair.anchors]}
+              from={position.from_edition}
+              to={position.to_edition}
+              onOpen={setOpen}
+            />
+          ) : null}
           <AgentPanel
             key={position.code + (pair ? "+" + pair.code : "")}
             positions={pair ? [position.code, pair.code] : [position.code]}
@@ -253,6 +263,7 @@ export default function ChangeAnalystPage() {
             anchors={pair ? [...position.anchors, ...pair.anchors] : position.anchors}
             onOpen={setOpen}
             waiting={waiting}
+            wordingInQuestion={pair !== null}
           />
         </div>
       ) : null}

@@ -989,8 +989,13 @@ const NO_DATE = {
   noPlace: "kein Datum, weil der Brief keine bestätigte Stelle im Änderungsdokument hat",
 };
 
+/** Where the reader finds the wording of a text change: the brief's card above the answer, or, for
+ * a position of a pair whose card the drawer does not show, the question's evidence above it. */
+export const WORDING_IN_BRIEF = "im Brief oben";
+export const WORDING_IN_QUESTION = "oben unter «Belege der Frage»";
+
 /** The official line of a position: no model, and no value but the brief's own. */
-export function officialLine(item: PositionBrief, anchors: Anchor[]): OfficialLine {
+export function officialLine(item: PositionBrief, anchors: Anchor[], wording: string = WORDING_IN_BRIEF): OfficialLine {
   const part = (name: string) => item.coverage.find((c) => c.part === name);
   const parts = ["values", "official_amendment", "list_pdf"].map(part);
   const step = item.changes.find((c) => c.field === "tax_points") ?? null;
@@ -1011,7 +1016,7 @@ export function officialLine(item: PositionBrief, anchors: Anchor[]): OfficialLi
       ? `amtlich nicht bestätigt (${doubt?.detail ?? "keine Stelle im Änderungsdokument"})`
       : [
           item.status === "unchanged" || item.status === "changed" ? "Taxpunkte unverändert" : (STATUS_LABELS[item.status] ?? item.status),
-          columns ? `veröffentlichter Text geändert (${columns}), Wortlaut vorher und nachher im Brief oben` : "",
+          columns ? `veröffentlichter Text geändert (${columns}), Wortlaut vorher und nachher ${wording}` : "",
         ]
           .filter(Boolean)
           .join("; ");
@@ -1024,6 +1029,24 @@ export function officialLine(item: PositionBrief, anchors: Anchor[]): OfficialLi
   // the brief's own words where it read the amendment and the position is not in it (change_brief.py)
   const notListed = part("official_amendment")?.detail.startsWith("nennt die Position nicht");
   return { ...line, noDate: notListed ? NO_DATE.notListed : NO_DATE.noPlace };
+}
+
+/** A position whose change the question's evidence shows (QuestionEvidence.tsx): a published text
+ * changed and no tax-point step, which the answer's official line shows with its amendment place. */
+export function showsTextChange(item: PositionBrief): boolean {
+  return item.text_changes.length > 0 && !item.changes.some((c) => c.field === "tax_points");
+}
+
+// a remark that names a referenced document's version: «Gemäss Referenzdokument "…", gültig ab
+// 01.02.2026» (the analysis list's remarks, pair B of the demo); a closed form, nothing else matches
+const REFERENCE_VERSION = /^Gemäss Referenzdokument\s+"[^"]+",\s+gültig ab (\d{2}\.\d{2}\.\d{4}),/;
+
+/** What a remark's «gültig ab» date names, where the remark is the closed form of a referenced
+ * document's version: never the date from which the position's change applies. */
+export function remarkDateNote(text: string | null): string | null {
+  const found = text ? REFERENCE_VERSION.exec(text) : null;
+  if (!found) return null;
+  return `«gültig ab ${found[1]}» in der Bemerkung: Version des Referenzdokuments, nicht der Beginn der Gültigkeit der Position`;
 }
 
 /** An RFC 7807 problem as the API and the BFF return it. */

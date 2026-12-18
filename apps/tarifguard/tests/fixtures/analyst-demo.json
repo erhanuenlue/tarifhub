@@ -1,9 +1,9 @@
 {
  "_generated": {
   "by": "tools/commentary_rag/build_console_fixture.py",
-  "command": "uv run --project services/ingestion --no-sync python tools/commentary_rag/build_console_fixture.py demo --api http://127.0.0.1:8091 --record docs/evidence/2026-12-18-demo-core/live-demo/runs/ca-20261218T185954Z-03754955.json",
+  "command": "uv run --project services/ingestion --no-sync python tools/commentary_rag/build_console_fixture.py demo --api http://127.0.0.1:8091 --record docs/evidence/2026-12-18-demo-core/live-demo/runs/ca-20261218T185954Z-03754955.json --record docs/evidence/2026-12-18-demo-core/live-demo/runs/ca-20261218T190112Z-2a5f44e0.json",
   "date": "2026-12-18",
-  "revision": "806596d72fa060c86bb4b2760cd40263753c21f8",
+  "revision": "3c38128b3cdb7c35d164e8ddfe8672bdf9464bde",
   "code_sha256": {
    "tools/commentary_rag/answer_gate.py": "df26e7048aaf919be9920ee7e17f28c087750a07f0637085d1e63df35eccf7af",
    "tools/commentary_rag/gate_replay.py": "4dd6bbb5ebd8226dee7bf2267140a010684410cf8a696e9d28cfcb9148aaa797",
@@ -11,7 +11,7 @@
    "tools/commentary_rag/change_brief.py": "df94af70f324fd92a2b2e6d61b450ace0d76b6b93a3a7980d9561796ec481fcc"
   },
   "api": {
-   "url": "http://127.0.0.1:8091",
+   "url": "http://127.0.0.1:8095",
    "api_version": "1",
    "manifest_sha256": "7d483197eee97a18c9a6889cd07d254ed1a7ae6674efcf83d78b36b6f14ddfba",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
@@ -1390,9 +1390,913 @@
      }
     ]
    }
+  },
+  "live_1012.00_1745.00": {
+   "source": "API run record ca-20261218T190112Z-2a5f44e0.json, as the LIVE gate's run wrote it",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "response": {
+    "run_id": "ca-20261218T190112Z-2a5f44e0",
+    "brief_run_id": null,
+    "created_at": "2026-12-18T19:01:12+00:00",
+    "provider": {
+     "route": "claude",
+     "model": "claude-opus-5-5",
+     "base": "https://api.anthropic.com"
+    },
+    "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1012.00 und 1745.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+    "editions": [
+     "2026-07-01"
+    ],
+    "outcome": "answer",
+    "detail": null,
+    "answer": {
+     "claims": []
+    },
+    "passages": [
+     {
+      "passage_id": "2026-07-01/p3/s2.2/1",
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.2",
+      "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "brief",
+      "rank": 1
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.2/1",
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.2",
+      "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "validity",
+      "rank": 2
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.3/2",
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.3",
+      "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+      "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "initial",
+      "rank": 3
+     },
+     {
+      "passage_id": "2026-07-01/p7/s2.6/1",
+      "edition": "2026-07-01",
+      "page": 7,
+      "section": "2.6",
+      "section_title": "Handbuch zur Analysenliste: Aktualisierung",
+      "text": "2.6 Handbuch zur Analysenliste: Aktualisierung Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "initial",
+      "rank": 4
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "initial",
+      "rank": 5
+     },
+     {
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "edition": "2026-07-01",
+      "page": 5,
+      "section": "2.4",
+      "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+      "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.3/1",
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.3",
+      "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+      "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt. Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden. Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung. Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz. Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     },
+     {
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.1",
+      "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+      "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen. Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     },
+     {
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.1",
+      "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+      "text": "2. Inhaltliche Änderungen des Anhangs 3 der KLV 2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft. Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden. Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken. Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist.",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "edition": "2026-07-01",
+      "page": 6,
+      "section": "2.5",
+      "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+      "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+      "context": null,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "how": "search",
+      "rank": null
+     }
+    ],
+    "searches": [
+     {
+      "record": {
+       "round": 1,
+       "outcome": "passages",
+       "method": "hybrid",
+       "editions": [
+        "2026-07-01"
+       ],
+       "window": 10,
+       "returned": [
+        {
+         "passage_id": "2026-07-01/p5/s2.4/1",
+         "rank": 2,
+         "score": 0.0315136476426799,
+         "edition": "2026-07-01",
+         "page": 5,
+         "section": "2.4",
+         "text_sha256": "d0c0f2c141585e2d1495be97f96b77c8af59d8944ffef4966f1ff85befc9bb2b"
+        },
+        {
+         "passage_id": "2026-07-01/p4/s2.3/1",
+         "rank": 3,
+         "score": 0.02946912242686891,
+         "edition": "2026-07-01",
+         "page": 4,
+         "section": "2.3",
+         "text_sha256": "e93b4707c5f37776ed4375527d6cde2e55e9a404a7a2e8879f0ed971ab32eeeb"
+        },
+        {
+         "passage_id": "2026-07-01/p3/s2.1/2",
+         "rank": 6,
+         "score": 0.028991596638655463,
+         "edition": "2026-07-01",
+         "page": 3,
+         "section": "2.1",
+         "text_sha256": "d117ae8d98df017f732d7bc4bf5da7c161a50d2f667126aeec5f1ec9cd42c643"
+        },
+        {
+         "passage_id": "2026-07-01/p3/s2.1/1",
+         "rank": 8,
+         "score": 0.02782608695652174,
+         "edition": "2026-07-01",
+         "page": 3,
+         "section": "2.1",
+         "text_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163"
+        },
+        {
+         "passage_id": "2026-07-01/p6/s2.5/4",
+         "rank": 10,
+         "score": 0.027425373134328357,
+         "edition": "2026-07-01",
+         "page": 6,
+         "section": "2.5",
+         "text_sha256": "671a583d3e67eeb5f8699c0469472dcba1fcb87e4e261a11722d44f686f62d17"
+        }
+       ],
+       "already_supplied": [
+        "2026-07-01/p3/s2.2/1",
+        "2026-07-01/p4/s2.3/2",
+        "2026-07-01/p4/s2.4/1",
+        "2026-07-01/p4/s2.2/1",
+        "2026-07-01/p7/s2.6/1"
+       ],
+       "rounds_left": 1,
+       "passages_left": 0
+      },
+      "arguments": {
+       "query": "Transfusionsmedizinische Laboruntersuchungen an Patientenproben SVMT B-CH SRK Version 01.02.2026 1012.00 1745.00",
+       "editions": [
+        "2026-07-01"
+       ]
+      }
+     }
+    ],
+    "calls": [
+     {
+      "call": 1,
+      "tool_choice": "auto",
+      "counted_input_tokens": 4920,
+      "usage": {
+       "input_tokens": 4920,
+       "output_tokens": 383,
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "cache_creation_1h_input_tokens": 0,
+       "thinking_tokens": 177,
+       "us_inference": false
+      },
+      "cost_usd": 0.02734,
+      "stop_reason": "tool_use",
+      "effort": "high"
+     },
+     {
+      "call": 2,
+      "tool_choice": "none",
+      "counted_input_tokens": 8836,
+      "usage": {
+       "input_tokens": 8836,
+       "output_tokens": 1786,
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "cache_creation_1h_input_tokens": 0,
+       "thinking_tokens": 805,
+       "us_inference": false
+      },
+      "cost_usd": 0.071064,
+      "stop_reason": "end_turn",
+      "effort": "high"
+     }
+    ],
+    "evidence": {
+     "mode": "brief",
+     "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1012.00 und 1745.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+     "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 1012.00 (ABO/RH1 (D)-Antigen, Kontrolle): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\n- 1745.00 (Verträglichkeitsprobe nach Type and Screen, ABO/ \nRH1 …): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten der Positionen 1012.00 und 1745.00: Passage 2026-07-01/p4/s2.2/1 (Abschnitt 2.2) nennt «Diese Änderungen treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.",
+     "facts_version": "facts/2 12605dce2e53",
+     "seeded": [
+      "2026-07-01/p3/s2.2/1"
+     ],
+     "validity": [
+      {
+       "position": "1012.00",
+       "passage_id": "2026-07-01/p4/s2.2/1",
+       "way": "own_section"
+      },
+      {
+       "position": "1745.00",
+       "passage_id": "2026-07-01/p4/s2.2/1",
+       "way": "own_section"
+      }
+     ],
+     "dates_without_place": [],
+     "continued": {},
+     "displaced": [],
+     "follow_ups": [],
+     "agent_search_rounds": 2,
+     "searches": {
+      "budget": 2,
+      "service": 0,
+      "model": 1,
+      "left": 1
+     },
+     "search": {
+      "source": "passage_index",
+      "schema": "analyst_index_v3",
+      "revision": 1,
+      "database": "sqlite"
+     },
+     "uncovered": []
+    },
+    "verification": {
+     "status": "contradicted",
+     "released": 0,
+     "statements": 4,
+     "summary": "0 von 4 Aussagen des Modells geprüft und übernommen",
+     "notice": null,
+     "not_released": [
+      {
+       "where": "claims",
+       "index": 0,
+       "name": "Aussage 1",
+       "mark": "withheld",
+       "cause": "brief_unconfirmed",
+       "reason": "Das Datum 01.02.2022 steht in keiner der zitierten Passagen"
+      },
+      {
+       "where": "claims",
+       "index": 1,
+       "name": "Aussage 2",
+       "mark": "unconfirmed",
+       "cause": "judge_partly",
+       "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+      },
+      {
+       "where": "claims",
+       "index": 2,
+       "name": "Aussage 3",
+       "mark": "unconfirmed",
+       "cause": "judges_disagree",
+       "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+      },
+      {
+       "where": "claims",
+       "index": 3,
+       "name": "Aussage 4",
+       "mark": "unconfirmed",
+       "cause": "judges_disagree",
+       "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+      }
+     ],
+     "missing_evidence": {
+      "count": 5,
+      "note": "5 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+     },
+     "source_check": {
+      "status": "ran",
+      "reason": null,
+      "judges": 2,
+      "latency_s": 4.39,
+      "cost_usd": 0.05722,
+      "versions": {
+       "gate": "answer-gate/7",
+       "brief_confirmation": "brief-confirmation/4",
+       "number_guard": "number-guard/5"
+      }
+     },
+     "second_check": {
+      "mode": "enforced",
+      "status": "ran",
+      "asked": 1,
+      "withheld": 1,
+      "latency_s": 11.928,
+      "cost_usd": 0.040608
+     },
+     "checks": [
+      {
+       "position": "1012.00",
+       "official_change": "not_reported",
+       "commentary": "not_cited",
+       "reason": "n/a",
+       "unrelated_citations": []
+      },
+      {
+       "position": "1745.00",
+       "official_change": "not_reported",
+       "commentary": "not_cited",
+       "reason": "n/a",
+       "unrelated_citations": []
+      }
+     ]
+    },
+    "cost_usd": 0.098404,
+    "elapsed_ms": 37112,
+    "books": {
+     "ledger": "analyst-claude-ledger.jsonl",
+     "limit_usd": 10.0
+    },
+    "answer_problems": null,
+    "attempts": [
+     {
+      "effort": "high",
+      "case": "ca-20261218T190112Z-2a5f44e0",
+      "outcome": "answer",
+      "detail": null,
+      "cost_usd": 0.098404
+     }
+    ],
+    "notice": null
+   },
+   "record": {
+    "statements": [
+     {
+      "where": "claims",
+      "index": 0,
+      "released": false
+     },
+     {
+      "where": "claims",
+      "index": 1,
+      "released": false
+     },
+     {
+      "where": "claims",
+      "index": 2,
+      "released": false
+     },
+     {
+      "where": "claims",
+      "index": 3,
+      "released": false
+     },
+     {
+      "where": "missing_evidence",
+      "index": 0,
+      "released": false
+     },
+     {
+      "where": "missing_evidence",
+      "index": 1,
+      "released": false
+     },
+     {
+      "where": "missing_evidence",
+      "index": 2,
+      "released": false
+     },
+     {
+      "where": "missing_evidence",
+      "index": 3,
+      "released": false
+     },
+     {
+      "where": "missing_evidence",
+      "index": 4,
+      "released": false
+     }
+    ],
+    "passages": [
+     {
+      "passage_id": "2026-07-01/p3/s2.2/1",
+      "edition": "2026-07-01",
+      "page": 3,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.2/1",
+      "edition": "2026-07-01",
+      "page": 4,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.3/2",
+      "edition": "2026-07-01",
+      "page": 4,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft."
+     },
+     {
+      "passage_id": "2026-07-01/p7/s2.6/1",
+      "edition": "2026-07-01",
+      "page": 7,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "2.6 Handbuch zur Analysenliste: Aktualisierung Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft."
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "edition": "2026-07-01",
+      "page": 4,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+     },
+     {
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "edition": "2026-07-01",
+      "page": 5,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.3/1",
+      "edition": "2026-07-01",
+      "page": 4,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt. Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden. Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung. Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz. Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     },
+     {
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "edition": "2026-07-01",
+      "page": 3,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen. Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+     },
+     {
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "edition": "2026-07-01",
+      "page": 3,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "2. Inhaltliche Änderungen des Anhangs 3 der KLV 2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft. Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden. Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken. Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist."
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "edition": "2026-07-01",
+      "page": 6,
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments)."
+     }
+    ]
+   }
   }
  },
  "positions": {
+  "1012.00": {
+   "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
+   "code": "1012.00",
+   "item": {
+    "requested": "1012.00",
+    "code": "1012",
+    "bag_code": "1012.00",
+    "status": "unchanged",
+    "designation": "ABO/RH1 (D)-Antigen, Kontrolle",
+    "valid_from": "2026-07-01",
+    "changes": [],
+    "tax_point_steps": [],
+    "text_changes": [
+     {
+      "column": "Bemerkungen",
+      "from_cell": "J8",
+      "to_cell": "J8",
+      "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+      "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+     }
+    ],
+    "checks": [
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "15.4",
+      "expected": "15.4",
+      "page": 5,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "15.4",
+      "expected": "15.4",
+      "page": 71,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=71",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "15.4",
+      "expected": "15.4",
+      "page": 71,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p3/s2.2/1",
+      "page": 3,
+      "page_label": "Seite 3 von 8",
+      "section": "2.2",
+      "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "match": "number",
+      "part": "heading",
+      "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": [],
+      "continued": null,
+      "occurrence": 0
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p3/s2.2/1",
+      "page": 3,
+      "page_label": "Seite 3 von 8",
+      "section": "2.2",
+      "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "match": "number",
+      "part": "sentence",
+      "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": [],
+      "continued": null,
+      "occurrence": 0
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p4/s2.2/1",
+      "page": 4,
+      "page_label": "Seite 4 von 8",
+      "section": "2.2",
+      "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": [],
+      "continued": null,
+      "occurrence": 0
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Bemerkungen"
+     },
+     {
+      "part": "commentary_values",
+      "status": "not_applicable",
+      "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "found",
+      "detail": "wörtlich aus dem eigenen Abschnitt der Position in 2026-07-01 (der Titel nennt die Nummer); ob die Sätze die Änderung begründen, beurteilt der Leser"
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "supported",
+      "detail": "der eigene Abschnitt nennt das Datum der Fassung"
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": []
+   },
+   "anchors": [
+    {
+     "position": "1012.00",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 5,
+     "mode": "row",
+     "find": [
+      "1012.00",
+      "15.4"
+     ],
+     "status": "confirmed",
+     "stated": "15.4",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5",
+     "occurrence": null
+    },
+    {
+     "position": "1012.00",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 71,
+     "mode": "row",
+     "find": [
+      "1012.00",
+      "15.4"
+     ],
+     "status": "confirmed",
+     "stated": "15.4",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=71",
+     "occurrence": null
+    },
+    {
+     "position": "1012.00",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 71,
+     "mode": "row",
+     "find": [
+      "1012.00",
+      "15.4"
+     ],
+     "status": "confirmed",
+     "stated": "15.4",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71",
+     "occurrence": null
+    },
+    {
+     "position": "1012.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 3,
+     "mode": "text",
+     "find": [
+      "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "occurrence": 0
+    },
+    {
+     "position": "1012.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 3,
+     "mode": "text",
+     "find": [
+      "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "occurrence": 0
+    },
+    {
+     "position": "1012.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 4,
+     "mode": "text",
+     "find": [
+      "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "occurrence": 0
+    },
+    {
+     "position": "1012.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx",
+     "occurrence": null
+    },
+    {
+     "position": "1012.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx",
+     "occurrence": null
+    }
+   ],
+   "records": [
+    {
+     "edition": "2026-01-01",
+     "version": 1,
+     "record_hash": "2777db5c6091298a0933d10d5f1fd71564af9ca103151a72bd6be4a712c6c9ee",
+     "tax_points": "15.4"
+    },
+    {
+     "edition": "2026-07-01",
+     "version": 2,
+     "record_hash": "89fb3a6027af9c5817875ec48932735c4713d913de8b5b44328f86cde375ae60",
+     "tax_points": "15.4"
+    }
+   ],
+   "excerpts": [
+    [
+     "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+     "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+    ]
+   ],
+   "reason": {
+    "status": "described",
+    "counts": {
+     "described": 1
+    },
+    "changes": [
+     {
+      "gid": "G15",
+      "kind": "text",
+      "label": "Spalte Bemerkungen: entfernt «01.02.2022», eingefügt «01.02.2026» (vorher «…molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» nachher «…molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.»)",
+      "status": "described",
+      "reasons": [],
+      "statements": [
+       {
+        "section": "2.2",
+        "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+        "sid": "S2",
+        "page": 3,
+        "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": true,
+        "rule": "beschreibt die Änderung",
+        "link": "content"
+       }
+      ],
+      "background": [],
+      "validity": [
+       {
+        "section": "2.2",
+        "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+        "sid": "S3",
+        "page": 4,
+        "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "sagt, ab wann die Änderung gilt",
+        "link": "content"
+       }
+      ],
+      "linked_by": "content",
+      "matched": [
+       "01.02.2026"
+      ],
+      "detail": "der Kommentar beschreibt die Änderung, nennt aber keinen Grund; der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung («01.02.2026»); Zuordnung verworfen: Abschnitt 4.1: kein verknüpfter Satz enthält genug Wörter der Änderung (01.02.2022, 01.02.2026)",
+      "dropped": [
+       "Zuordnung verworfen: Abschnitt 4.1: kein verknüpfter Satz enthält genug Wörter der Änderung (01.02.2022, 01.02.2026)"
+      ]
+     }
+    ],
+    "brief_version": 5
+   },
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "current": true
+  },
   "1368.00": {
    "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
    "code": "1368.00",
@@ -2037,6 +2941,393 @@
       "matched": [],
       "detail": "der Kommentar nennt einen Grund; der Abschnitt nennt die Position",
       "dropped": []
+     }
+    ],
+    "brief_version": 5
+   },
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "current": true
+  },
+  "1745.00": {
+   "comparison_key": "2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b",
+   "code": "1745.00",
+   "item": {
+    "requested": "1745.00",
+    "code": "1745",
+    "bag_code": "1745.00",
+    "status": "unchanged",
+    "designation": "Verträglichkeitsprobe nach Type and Screen, ABO/ \nRH1 (D)-Antigenkontrolle des Erythozytenkonzentrats",
+    "valid_from": "2026-07-01",
+    "changes": [],
+    "tax_point_steps": [],
+    "text_changes": [
+     {
+      "column": "Bemerkungen",
+      "from_cell": "J526",
+      "to_cell": "J526",
+      "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+      "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+     }
+    ],
+    "checks": [
+     {
+      "source": "official_amendment",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "6.5",
+      "expected": "6.5",
+      "page": 19,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_from",
+      "edition": "2026-01-01",
+      "status": "confirmed",
+      "stated": "6.5",
+      "expected": "6.5",
+      "page": 593,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=593",
+      "text": null,
+      "detail": null
+     },
+     {
+      "source": "list_pdf_to",
+      "edition": "2026-07-01",
+      "status": "confirmed",
+      "stated": "6.5",
+      "expected": "6.5",
+      "page": 593,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593",
+      "text": null,
+      "detail": null
+     }
+    ],
+    "commentary": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p3/s2.2/1",
+      "page": 3,
+      "page_label": "Seite 3 von 8",
+      "section": "2.2",
+      "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "match": "number",
+      "part": "heading",
+      "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": [],
+      "continued": null,
+      "occurrence": 0
+     },
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p3/s2.2/1",
+      "page": 3,
+      "page_label": "Seite 3 von 8",
+      "section": "2.2",
+      "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "match": "number",
+      "part": "sentence",
+      "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": [],
+      "continued": null,
+      "occurrence": 0
+     }
+    ],
+    "content": [],
+    "in_force": [
+     {
+      "edition": "2026-07-01",
+      "passage_id": "2026-07-01/p4/s2.2/1",
+      "page": 4,
+      "page_label": "Seite 4 von 8",
+      "section": "2.2",
+      "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+      "match": "section",
+      "part": "sentence",
+      "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "page_verified": true,
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+      "own_section": true,
+      "shortened": false,
+      "pairs": [],
+      "matched": [],
+      "continued": null,
+      "occurrence": 0
+     }
+    ],
+    "notes": [],
+    "coverage": [
+     {
+      "part": "values",
+      "status": "supported",
+      "detail": "keine Änderung in den verglichenen Feldern; Text geändert in: Bemerkungen"
+     },
+     {
+      "part": "commentary_values",
+      "status": "not_applicable",
+      "detail": "keine Taxpunkte im Kommentar und keine Taxpunkt-Änderung in den Fassungen mit Kommentar"
+     },
+     {
+      "part": "official_amendment",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "list_pdf",
+      "status": "supported",
+      "detail": "zeigt dieselben Taxpunkte"
+     },
+     {
+      "part": "reason",
+      "status": "found",
+      "detail": "wörtlich aus dem eigenen Abschnitt der Position in 2026-07-01 (der Titel nennt die Nummer); ob die Sätze die Änderung begründen, beurteilt der Leser"
+     },
+     {
+      "part": "effective_date",
+      "status": "supported",
+      "detail": "gültig ab 1. Juli 2026 (Stichtag der Fassung)"
+     },
+     {
+      "part": "in_force",
+      "status": "supported",
+      "detail": "der eigene Abschnitt nennt das Datum der Fassung"
+     },
+     {
+      "part": "pages",
+      "status": "supported",
+      "detail": "jeder zitierte Text steht auf seiner Seite"
+     }
+    ],
+    "open_points": []
+   },
+   "anchors": [
+    {
+     "position": "1745.00",
+     "claim": "official_amendment",
+     "role": "official_amendment",
+     "edition": "2026-07-01",
+     "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "kind": "amendment_pdf",
+     "page": 19,
+     "mode": "row",
+     "find": [
+      "1745.00",
+      "6.5"
+     ],
+     "status": "confirmed",
+     "stated": "6.5",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19",
+     "occurrence": null
+    },
+    {
+     "position": "1745.00",
+     "claim": "list_pdf_from",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+     "kind": "full_list_pdf",
+     "page": 593,
+     "mode": "row",
+     "find": [
+      "1745.00",
+      "6.5"
+     ],
+     "status": "confirmed",
+     "stated": "6.5",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=593",
+     "occurrence": null
+    },
+    {
+     "position": "1745.00",
+     "claim": "list_pdf_to",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+     "kind": "full_list_pdf",
+     "page": 593,
+     "mode": "row",
+     "find": [
+      "1745.00",
+      "6.5"
+     ],
+     "status": "confirmed",
+     "stated": "6.5",
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593",
+     "occurrence": null
+    },
+    {
+     "position": "1745.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 3,
+     "mode": "text",
+     "find": [
+      "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "occurrence": 0
+    },
+    {
+     "position": "1745.00",
+     "claim": "commentary",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 3,
+     "mode": "text",
+     "find": [
+      "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3",
+     "occurrence": 0
+    },
+    {
+     "position": "1745.00",
+     "claim": "in_force",
+     "role": "commentary",
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "kind": "commentary_pdf",
+     "page": 4,
+     "mode": "text",
+     "find": [
+      "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+     ],
+     "status": "verified_on_page",
+     "stated": null,
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4",
+     "occurrence": 0
+    },
+    {
+     "position": "1745.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-01-01",
+     "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx",
+     "occurrence": null
+    },
+    {
+     "position": "1745.00",
+     "claim": "workbook",
+     "role": "official_list",
+     "edition": "2026-07-01",
+     "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+     "kind": "full_list_xlsx",
+     "page": null,
+     "mode": "cells",
+     "find": [],
+     "status": null,
+     "stated": null,
+     "text": null,
+     "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx",
+     "occurrence": null
+    }
+   ],
+   "records": [
+    {
+     "edition": "2026-01-01",
+     "version": 1,
+     "record_hash": "b68ca66c0d0f47f7d13320f4d9ae521f7e395f25f72c86d42c8d8b194fb08899",
+     "tax_points": "6.5"
+    },
+    {
+     "edition": "2026-07-01",
+     "version": 2,
+     "record_hash": "8ac0f90eede86a7840b9a67336b60d189761783cb27ee5d8cb6f9dc2033214b0",
+     "tax_points": "6.5"
+    }
+   ],
+   "excerpts": [
+    [
+     "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+     "…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref."
+    ]
+   ],
+   "reason": {
+    "status": "described",
+    "counts": {
+     "described": 1
+    },
+    "changes": [
+     {
+      "gid": "G15",
+      "kind": "text",
+      "label": "Spalte Bemerkungen: entfernt «01.02.2022», eingefügt «01.02.2026» (vorher «…molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» nachher «…molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.»)",
+      "status": "described",
+      "reasons": [],
+      "statements": [
+       {
+        "section": "2.2",
+        "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+        "sid": "S2",
+        "page": 3,
+        "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": true,
+        "rule": "beschreibt die Änderung",
+        "link": "content"
+       }
+      ],
+      "background": [],
+      "validity": [
+       {
+        "section": "2.2",
+        "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+        "sid": "S3",
+        "page": 4,
+        "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "names_position": false,
+        "rule": "sagt, ab wann die Änderung gilt",
+        "link": "content"
+       }
+      ],
+      "linked_by": "content",
+      "matched": [
+       "01.02.2026"
+      ],
+      "detail": "der Kommentar beschreibt die Änderung, nennt aber keinen Grund; der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung («01.02.2026»); Zuordnung verworfen: Abschnitt 4.1: kein verknüpfter Satz enthält genug Wörter der Änderung (01.02.2022, 01.02.2026)",
+      "dropped": [
+       "Zuordnung verworfen: Abschnitt 4.1: kein verknüpfter Satz enthält genug Wörter der Änderung (01.02.2022, 01.02.2026)"
+      ]
      }
     ],
     "brief_version": 5
@@ -10141,6 +11432,4562 @@
      }
     ],
     "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "page": 5,
+   "mode": "row",
+   "find": [
+    "1012.00",
+    "15.4"
+   ],
+   "occurrence": null,
+   "view": {
+    "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "page": 5,
+    "pages": 210,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "row",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.1052617919774239,
+      "y0": 0.10313022139870771,
+      "x1": 0.15995499731236978,
+      "y1": 0.11315731067084758
+     },
+     {
+      "x0": 0.2010013035006383,
+      "y0": 0.10313022139870771,
+      "x1": 0.2305102650675267,
+      "y1": 0.11315731067084758
+     }
+    ],
+    "image": "/api/v1/sources/ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441/pages/5/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 3,
+   "mode": "text",
+   "find": [
+    "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 3,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.1731505744809514,
+      "y0": 0.7933078677309008,
+      "x1": 0.19897770610763957,
+      "y1": 0.8120855188141392
+     },
+     {
+      "x0": 0.20337835113888325,
+      "y0": 0.7933078677309008,
+      "x1": 0.2981637573069945,
+      "y1": 0.8120855188141392
+     },
+     {
+      "x0": 0.3079979842773634,
+      "y0": 0.7933078677309008,
+      "x1": 0.39834936504736945,
+      "y1": 0.8120855188141392
+     },
+     {
+      "x0": 0.4079833098165692,
+      "y0": 0.7933078677309008,
+      "x1": 0.5775555734730901,
+      "y1": 0.8120855188141392
+     },
+     {
+      "x0": 0.587595646039105,
+      "y0": 0.7933078677309008,
+      "x1": 0.6594394678492238,
+      "y1": 0.8120855188141392
+     },
+     {
+      "x0": 0.6694016528925619,
+      "y0": 0.7933078677309008,
+      "x1": 0.7412454747026809,
+      "y1": 0.8120855188141392
+     },
+     {
+      "x0": 0.7512076597460189,
+      "y0": 0.7933078677309008,
+      "x1": 0.8230514815561378,
+      "y1": 0.8120855188141392
+     },
+     {
+      "x0": 0.8332158032654706,
+      "y0": 0.7933078677309008,
+      "x1": 0.9050596250755896,
+      "y1": 0.8120855188141392
+     },
+     {
+      "x0": 0.20337835113888325,
+      "y0": 0.8084139110604333,
+      "x1": 0.2754168917556944,
+      "y1": 0.8271915621436716
+     },
+     {
+      "x0": 0.28054819592824026,
+      "y0": 0.8084139110604333,
+      "x1": 0.3523901632735335,
+      "y1": 0.8271915621436716
+     },
+     {
+      "x0": 0.35772360411207416,
+      "y0": 0.8084139110604333,
+      "x1": 0.43038524491030034,
+      "y1": 0.8271915621436716
+     },
+     {
+      "x0": 0.43549800443458975,
+      "y0": 0.8084139110604333,
+      "x1": 0.5641496472485386,
+      "y1": 0.8271915621436716
+     },
+     {
+      "x0": 0.5691529933481153,
+      "y0": 0.8084139110604333,
+      "x1": 0.6010312437008667,
+      "y1": 0.8271915621436716
+     },
+     {
+      "x0": 0.6061310219713767,
+      "y0": 0.8084139110604333,
+      "x1": 0.7932057246522878,
+      "y1": 0.8271915621436716
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/3/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 3,
+   "mode": "text",
+   "find": [
+    "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 3,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.7963126184237048,
+      "y0": 0.17027152223489167,
+      "x1": 0.9043598468050795,
+      "y1": 0.18641961231470924
+     },
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.18566248574686434,
+      "x1": 0.16702338238258416,
+      "y1": 0.20181057582668185
+     },
+     {
+      "x0": 0.2487117113485184,
+      "y0": 0.8481555017103763,
+      "x1": 0.29521078411610563,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.29929971779883086,
+      "y0": 0.8481555017103763,
+      "x1": 0.32734505140092723,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.3313436403950816,
+      "y0": 0.8481555017103763,
+      "x1": 0.35565639991937104,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.3597620640999798,
+      "y0": 0.8481555017103763,
+      "x1": 0.4007133037694013,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.40476041120741785,
+      "y0": 0.8481555017103763,
+      "x1": 0.43910143116307193,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.443059866962306,
+      "y0": 0.8481555017103763,
+      "x1": 0.4627382785728683,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.46684226970368875,
+      "y0": 0.8481555017103763,
+      "x1": 0.5787057246522878,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.5827227171941141,
+      "y0": 0.8481555017103763,
+      "x1": 0.6770743600080629,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.6810729490022173,
+      "y0": 0.8481555017103763,
+      "x1": 0.7091182826043135,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.713116871598468,
+      "y0": 0.8481555017103763,
+      "x1": 0.8100868373311831,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.8140854263253376,
+      "y0": 0.8481555017103763,
+      "x1": 0.9046074581737551,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.863546465222349,
+      "x1": 0.16068252368474098,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.16548417657730297,
+      "y0": 0.863546465222349,
+      "x1": 0.3426618222132634,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.347667587180004,
+      "y0": 0.863546465222349,
+      "x1": 0.37550713565813343,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.380512900624874,
+      "y0": 0.863546465222349,
+      "x1": 0.47183130417254576,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.4766329570651078,
+      "y0": 0.863546465222349,
+      "x1": 0.6000019754081838,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.6048036283007457,
+      "y0": 0.863546465222349,
+      "x1": 0.623580266075388,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.6283819189679499,
+      "y0": 0.863546465222349,
+      "x1": 0.788022656722435,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.7930284216891755,
+      "y0": 0.863546465222349,
+      "x1": 0.8107962104414432,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.8155978633340052,
+      "y0": 0.863546465222349,
+      "x1": 0.8436431969361015,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.8484448498286635,
+      "y0": 0.863546465222349,
+      "x1": 0.9043949808506349,
+      "y1": 0.8796945553021664
+     },
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.8789374287343216,
+      "x1": 0.26970514009272323,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.27471090505946383,
+      "y0": 0.8789374287343216,
+      "x1": 0.35314180608748236,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.3579434589800443,
+      "y0": 0.8789374287343216,
+      "x1": 0.423249284418464,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.4282701068332997,
+      "y0": 0.8789374287343216,
+      "x1": 0.49358095142108444,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.4986051199354969,
+      "y0": 0.8789374287343216,
+      "x1": 0.5639159645232815,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.5687360209635154,
+      "y0": 0.8789374287343216,
+      "x1": 0.6340401733521467,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.6390609957669824,
+      "y0": 0.8789374287343216,
+      "x1": 0.7043668212054022,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.7093876436202379,
+      "y0": 0.8789374287343216,
+      "x1": 0.7700758516428139,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.7748775045353758,
+      "y0": 0.8789374287343216,
+      "x1": 0.8029228381374722,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.8079302761540011,
+      "y0": 0.8789374287343216,
+      "x1": 0.8686201572263655,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.8734218101189275,
+      "y0": 0.8789374287343216,
+      "x1": 0.9044936907881475,
+      "y1": 0.8950855188141392
+     },
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.8946123147092361,
+      "x1": 0.16610320499899212,
+      "y1": 0.9107604047890537
+     },
+     {
+      "x0": 0.17072249546462406,
+      "y0": 0.8946123147092361,
+      "x1": 0.1931279782301955,
+      "y1": 0.9107604047890537
+     },
+     {
+      "x0": 0.19793130417254584,
+      "y0": 0.8946123147092361,
+      "x1": 0.23524366055230797,
+      "y1": 0.9107604047890537
+     },
+     {
+      "x0": 0.23986797016730496,
+      "y0": 0.8946123147092361,
+      "x1": 0.2660846603507357,
+      "y1": 0.9107604047890537
+     },
+     {
+      "x0": 0.2707039508163676,
+      "y0": 0.8946123147092361,
+      "x1": 0.3549737956057246,
+      "y1": 0.9107604047890537
+     },
+     {
+      "x0": 0.35957468252368474,
+      "y0": 0.8946123147092361,
+      "x1": 0.408983188873211,
+      "y1": 0.9107604047890537
+     },
+     {
+      "x0": 0.41378651481556133,
+      "y0": 0.8946123147092361,
+      "x1": 0.47065682322112473,
+      "y1": 0.9107604047890537
+     },
+     {
+      "x0": 0.47525771013908485,
+      "y0": 0.8946123147092361,
+      "x1": 0.560323926627696,
+      "y1": 0.9107604047890537
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/3/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 4,
+   "mode": "text",
+   "find": [
+    "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 4,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.07649372862029648,
+      "x1": 0.18567788752267686,
+      "y1": 0.09264181870011402
+     },
+     {
+      "x0": 0.19047954041523885,
+      "y0": 0.07649372862029648,
+      "x1": 0.2818046361620641,
+      "y1": 0.09264181870011402
+     },
+     {
+      "x0": 0.2866113082039911,
+      "y0": 0.07649372862029648,
+      "x1": 0.32957020761943157,
+      "y1": 0.09264181870011402
+     },
+     {
+      "x0": 0.33417109453739163,
+      "y0": 0.07649372862029648,
+      "x1": 0.3584855271114694,
+      "y1": 0.09264181870011402
+     },
+     {
+      "x0": 0.3631934892158839,
+      "y0": 0.07649372862029648,
+      "x1": 0.3771132634549486,
+      "y1": 0.09264181870011402
+     },
+     {
+      "x0": 0.38173255392058053,
+      "y0": 0.07649372862029648,
+      "x1": 0.4070106631727474,
+      "y1": 0.09264181870011402
+     },
+     {
+      "x0": 0.4115596855472687,
+      "y0": 0.07649372862029648,
+      "x1": 0.44907782705099775,
+      "y1": 0.09264181870011402
+     },
+     {
+      "x0": 0.4536787139689578,
+      "y0": 0.07649372862029648,
+      "x1": 0.46681048175771006,
+      "y1": 0.09264181870011402
+     },
+     {
+      "x0": 0.47141136867567024,
+      "y0": 0.07649372862029648,
+      "x1": 0.5115394678492239,
+      "y1": 0.09264181870011402
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/4/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs"
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.1731505744809514,
+      "y0": 0.07423717217787913,
+      "x1": 0.19897770610763957,
+      "y1": 0.09301482326111746
+     },
+     {
+      "x0": 0.20337835113888325,
+      "y0": 0.07423717217787913,
+      "x1": 0.27659633138480144,
+      "y1": 0.09301482326111746
+     },
+     {
+      "x0": 0.28038500302358393,
+      "y0": 0.07423717217787913,
+      "x1": 0.3471105019149365,
+      "y1": 0.09301482326111746
+     },
+     {
+      "x0": 0.36645998790566414,
+      "y0": 0.07423717217787913,
+      "x1": 0.5912341060270105,
+      "y1": 0.09301482326111746
+     },
+     {
+      "x0": 0.5952286232614391,
+      "y0": 0.07423717217787913,
+      "x1": 0.6227766982463212,
+      "y1": 0.09301482326111746
+     },
+     {
+      "x0": 0.6268806289054625,
+      "y0": 0.07423717217787913,
+      "x1": 0.7757552106430154,
+      "y1": 0.09301482326111746
+     },
+     {
+      "x0": 0.7794697036887723,
+      "y0": 0.07423717217787913,
+      "x1": 0.9049316670026204,
+      "y1": 0.09301482326111746
+     },
+     {
+      "x0": 0.20337835113888325,
+      "y0": 0.08919897377423033,
+      "x1": 0.3730136665994759,
+      "y1": 0.10797662485746864
+     },
+     {
+      "x0": 0.3801552106430155,
+      "y0": 0.08919897377423033,
+      "x1": 0.5251205805281193,
+      "y1": 0.10797662485746864
+     },
+     {
+      "x0": 0.5323400120943358,
+      "y0": 0.08919897377423033,
+      "x1": 0.6175229993952831,
+      "y1": 0.10797662485746864
+     },
+     {
+      "x0": 0.6248648256399919,
+      "y0": 0.08919897377423033,
+      "x1": 0.7305303769401329,
+      "y1": 0.10797662485746864
+     },
+     {
+      "x0": 0.7377498085063495,
+      "y0": 0.08919897377423033,
+      "x1": 0.8660491030034267,
+      "y1": 0.10797662485746864
+     },
+     {
+      "x0": 0.8731887925821408,
+      "y0": 0.08919897377423033,
+      "x1": 0.9051579117113484,
+      "y1": 0.10797662485746864
+     },
+     {
+      "x0": 0.20337835113888325,
+      "y0": 0.10416077537058153,
+      "x1": 0.5269268292682927,
+      "y1": 0.12293842645381986
+     },
+     {
+      "x0": 0.5319338842975206,
+      "y0": 0.10416077537058153,
+      "x1": 0.6745570651078411,
+      "y1": 0.12293842645381986
+     },
+     {
+      "x0": 0.6796865148155613,
+      "y0": 0.10416077537058153,
+      "x1": 0.7627572666801048,
+      "y1": 0.12293842645381986
+     },
+     {
+      "x0": 0.7677643217093327,
+      "y0": 0.10416077537058153,
+      "x1": 0.8394375327554927,
+      "y1": 0.12293842645381986
+     },
+     {
+      "x0": 0.844361136867567,
+      "y0": 0.10416077537058153,
+      "x1": 0.9049724652287844,
+      "y1": 0.12293842645381986
+     },
+     {
+      "x0": 0.20335980649062688,
+      "y0": 0.11926681870011403,
+      "x1": 0.33088022576093523,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.33921789961701265,
+      "y0": 0.11926681870011403,
+      "x1": 0.4108911106631727,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.4192473291675065,
+      "y0": 0.11926681870011403,
+      "x1": 0.543635557347309,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.5518693811731505,
+      "y0": 0.11926681870011403,
+      "x1": 0.5849641604515218,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.5931868574884096,
+      "y0": 0.11926681870011403,
+      "x1": 0.6034976819189679,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.6117315057448094,
+      "y0": 0.11926681870011403,
+      "x1": 0.6735296915944365,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.6818803467042934,
+      "y0": 0.11926681870011403,
+      "x1": 0.7558679298528522,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.7641091715379963,
+      "y0": 0.11926681870011403,
+      "x1": 0.8687714573674663,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.8771999999999999,
+      "y0": 0.11926681870011403,
+      "x1": 0.9049427937915743,
+      "y1": 0.13804446978335233
+     },
+     {
+      "x0": 0.20334126184237047,
+      "y0": 0.13422862029646523,
+      "x1": 0.3073804474904253,
+      "y1": 0.15300627137970355
+     },
+     {
+      "x0": 0.3123967748437815,
+      "y0": 0.13422862029646523,
+      "x1": 0.3463149365047369,
+      "y1": 0.15300627137970355
+     },
+     {
+      "x0": 0.35131828260431364,
+      "y0": 0.13422862029646523,
+      "x1": 0.4170683329973795,
+      "y1": 0.15300627137970355
+     },
+     {
+      "x0": 0.4222793791574279,
+      "y0": 0.13422862029646523,
+      "x1": 0.5692679701673049,
+      "y1": 0.15300627137970355
+     },
+     {
+      "x0": 0.5958035073573875,
+      "y0": 0.13422862029646523,
+      "x1": 0.696434186655916,
+      "y1": 0.15300627137970355
+     },
+     {
+      "x0": 0.7016452328159645,
+      "y0": 0.13422862029646523,
+      "x1": 0.7335234831687159,
+      "y1": 0.15300627137970355
+     },
+     {
+      "x0": 0.7385268292682926,
+      "y0": 0.13422862029646523,
+      "x1": 0.7889423100181414,
+      "y1": 0.15300627137970355
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.24282212086659066,
+      "x1": 0.17264315662164884,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.17798018544648253,
+      "y0": 0.24282212086659066,
+      "x1": 0.3701015117919774,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.37530469663374316,
+      "y0": 0.24282212086659066,
+      "x1": 0.41815484781294093,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.42346343479137266,
+      "y0": 0.24282212086659066,
+      "x1": 0.446668635355775,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.4518718201975408,
+      "y0": 0.24282212086659066,
+      "x1": 0.6330045555331586,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.6383616609554525,
+      "y0": 0.24282212086659066,
+      "x1": 0.6512926627696028,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.6564958476113686,
+      "y0": 0.24282212086659066,
+      "x1": 0.7030852650675267,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.7082884499092924,
+      "y0": 0.24282212086659066,
+      "x1": 0.7316827050997782,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.7369042934892158,
+      "y0": 0.24282212086659066,
+      "x1": 0.7603136061277967,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.7655167909695626,
+      "y0": 0.24282212086659066,
+      "x1": 0.7794365652086273,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.7846581535980648,
+      "y0": 0.24282212086659066,
+      "x1": 0.8619748034670429,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.8672850634952629,
+      "y0": 0.24282212086659066,
+      "x1": 0.9045990929248134,
+      "y1": 0.2589702109464082
+     },
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.25835504561003425,
+      "x1": 0.2183006853456964,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.22433370288248336,
+      "y0": 0.25835504561003425,
+      "x1": 0.25990776053215076,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.26605454545454543,
+      "y0": 0.25835504561003425,
+      "x1": 0.29016319290465625,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.29628320903043737,
+      "y0": 0.25835504561003425,
+      "x1": 0.3297559161459383,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.33578726063293685,
+      "y0": 0.25835504561003425,
+      "x1": 0.3598959080830477,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.36601592420882884,
+      "y0": 0.25835504561003425,
+      "x1": 0.42550288248337026,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.43151749647248533,
+      "y0": 0.25835504561003425,
+      "x1": 0.49220403144527314,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.49821697238459983,
+      "y0": 0.25835504561003425,
+      "x1": 0.7093508365248942,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.7153637774642209,
+      "y0": 0.25835504561003425,
+      "x1": 0.7629402942955049,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.7689716387825035,
+      "y0": 0.25835504561003425,
+      "x1": 0.8191664785325539,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.8251994960693408,
+      "y0": 0.25835504561003425,
+      "x1": 0.8439744607941946,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.8499874017335214,
+      "y0": 0.25835504561003425,
+      "x1": 0.8740960491836323,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.8802160653094133,
+      "y0": 0.25835504561003425,
+      "x1": 0.9043247127595242,
+      "y1": 0.2745031356898518
+     },
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.27374600912200686,
+      "x1": 0.17808056843378348,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.18221300141100583,
+      "y0": 0.27374600912200686,
+      "x1": 0.2316215077605321,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.23541933078008462,
+      "y0": 0.27374600912200686,
+      "x1": 0.2690928038701874,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.27290903043741177,
+      "y0": 0.27374600912200686,
+      "x1": 0.2923850030235839,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.29648899415440433,
+      "y0": 0.27374600912200686,
+      "x1": 0.31868869179600884,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.32269062688973993,
+      "y0": 0.27374600912200686,
+      "x1": 0.3825858093126386,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.3863836323321911,
+      "y0": 0.27374600912200686,
+      "x1": 0.42187069139286426,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.4256869179600887,
+      "y0": 0.27374600912200686,
+      "x1": 0.5387817375529127,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.5427786534972787,
+      "y0": 0.27374600912200686,
+      "x1": 0.5706182019754081,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.5746151179197743,
+      "y0": 0.27374600912200686,
+      "x1": 0.5968131425115903,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.6008167506551098,
+      "y0": 0.27374600912200686,
+      "x1": 0.7278865551300141,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.7316843781495665,
+      "y0": 0.27374600912200686,
+      "x1": 0.8334928038701873,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.8372906268897399,
+      "y0": 0.27374600912200686,
+      "x1": 0.8643973795605723,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.8683290465631928,
+      "y0": 0.27374600912200686,
+      "x1": 0.9045321709332795,
+      "y1": 0.2898940992018244
+     },
+     {
+      "x0": 0.14291473493247328,
+      "y0": 0.2891369726339795,
+      "x1": 0.31273598064906266,
+      "y1": 0.3052850627137971
+     },
+     {
+      "x0": 0.3166676476516831,
+      "y0": 0.2891369726339795,
+      "x1": 0.32959864946583345,
+      "y1": 0.3052850627137971
+     },
+     {
+      "x0": 0.33339647248538595,
+      "y0": 0.2891369726339795,
+      "x1": 0.3577109050594638,
+      "y1": 0.3052850627137971
+     },
+     {
+      "x0": 0.3616141302156823,
+      "y0": 0.2891369726339795,
+      "x1": 0.42399713767385605,
+      "y1": 0.3052850627137971
+     },
+     {
+      "x0": 0.42793047772626486,
+      "y0": 0.2891369726339795,
+      "x1": 0.4986787341261842,
+      "y1": 0.3052850627137971
+     },
+     {
+      "x0": 0.5024949606934086,
+      "y0": 0.2891369726339795,
+      "x1": 0.5287133239266277,
+      "y1": 0.3052850627137971
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14293146543035679,
+      "y0": 0.37350926453819844,
+      "x1": 0.17265988711953234,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.17719385204595844,
+      "y0": 0.37350926453819844,
+      "x1": 0.36931517839145334,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.37371529933481146,
+      "y0": 0.37350926453819844,
+      "x1": 0.41656545051400923,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.42107097359403345,
+      "y0": 0.37350926453819844,
+      "x1": 0.45758193912517636,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.4619820600685345,
+      "y0": 0.37350926453819844,
+      "x1": 0.4861961096553114,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.49059623059866964,
+      "y0": 0.37350926453819844,
+      "x1": 0.5446407579117113,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.5490408788550695,
+      "y0": 0.37350926453819844,
+      "x1": 0.562375085668212,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.5667752066115702,
+      "y0": 0.37350926453819844,
+      "x1": 0.616238923604112,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.620585506954243,
+      "y0": 0.37350926453819844,
+      "x1": 0.6429859705704494,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.6473860915138077,
+      "y0": 0.37350926453819844,
+      "x1": 0.7070721427131627,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.7114722636565208,
+      "y0": 0.37350926453819844,
+      "x1": 0.7721621447288852,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.7765622656722434,
+      "y0": 0.37350926453819844,
+      "x1": 0.7943300544245111,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.7987301753678693,
+      "y0": 0.37350926453819844,
+      "x1": 0.831406510784116,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.8358066317274743,
+      "y0": 0.37350926453819844,
+      "x1": 0.8572467647651683,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.8616067325136061,
+      "y0": 0.37350926453819844,
+      "x1": 0.9045673049788349,
+      "y1": 0.389657354618016
+     },
+     {
+      "x0": 0.14293146543035679,
+      "y0": 0.3889002280501711,
+      "x1": 0.1651311630719613,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.170540133037694,
+      "y0": 0.3889002280501711,
+      "x1": 0.230231203386414,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.2354343882281798,
+      "y0": 0.3889002280501711,
+      "x1": 0.29612426930054425,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.30153323926627695,
+      "y0": 0.3889002280501711,
+      "x1": 0.41442060068534564,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.41962378552711144,
+      "y0": 0.3889002280501711,
+      "x1": 0.4373932473291675,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.44280221729490016,
+      "y0": 0.3889002280501711,
+      "x1": 0.4754785527111469,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.48068173755291266,
+      "y0": 0.3889002280501711,
+      "x1": 0.5021218705906066,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.507284902237452,
+      "y0": 0.3889002280501711,
+      "x1": 0.5699958274541423,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.5751990122959081,
+      "y0": 0.3889002280501711,
+      "x1": 0.5995134448699859,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.6048220318484177,
+      "y0": 0.3889002280501711,
+      "x1": 0.6401702277766579,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.6453332594235033,
+      "y0": 0.3889002280501711,
+      "x1": 0.7342290868776457,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.7394506752670832,
+      "y0": 0.3889002280501711,
+      "x1": 0.769381535980649,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.7747185648054827,
+      "y0": 0.3889002280501711,
+      "x1": 0.8119288651481555,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.8172391251763756,
+      "y0": 0.3889002280501711,
+      "x1": 0.867654807498488,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.8728579923402539,
+      "y0": 0.3889002280501711,
+      "x1": 0.904630880870792,
+      "y1": 0.40504831812998865
+     },
+     {
+      "x0": 0.14293146543035679,
+      "y0": 0.40457511402508556,
+      "x1": 0.1941502116508768,
+      "y1": 0.4207232041049031
+     },
+     {
+      "x0": 0.1987510985688369,
+      "y0": 0.40457511402508556,
+      "x1": 0.2257892561983471,
+      "y1": 0.4207232041049031
+     },
+     {
+      "x0": 0.2305942551904858,
+      "y0": 0.40457511402508556,
+      "x1": 0.26500888933682726,
+      "y1": 0.4207232041049031
+     },
+     {
+      "x0": 0.26970179399314653,
+      "y0": 0.40457511402508556,
+      "x1": 0.29867567022777664,
+      "y1": 0.4207232041049031
+     },
+     {
+      "x0": 0.3033769401330377,
+      "y0": 0.40457511402508556,
+      "x1": 0.3275926627696029,
+      "y1": 0.4207232041049031
+     },
+     {
+      "x0": 0.3323959887119532,
+      "y0": 0.40457511402508556,
+      "x1": 0.3920837129610965,
+      "y1": 0.4207232041049031
+     },
+     {
+      "x0": 0.39668459987905663,
+      "y0": 0.40457511402508556,
+      "x1": 0.47429236041120737,
+      "y1": 0.4207232041049031
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.23442767587180002,
+      "y0": 0.4579076396807298,
+      "x1": 0.3519527313041725,
+      "y1": 0.4740557297605474
+     },
+     {
+      "x0": 0.35837389639185646,
+      "y0": 0.4579076396807298,
+      "x1": 0.3815623664583753,
+      "y1": 0.4740557297605474
+     },
+     {
+      "x0": 0.387996915944366,
+      "y0": 0.4579076396807298,
+      "x1": 0.41040239870993744,
+      "y1": 0.4740557297605474
+     },
+     {
+      "x0": 0.41682189074783305,
+      "y0": 0.4579076396807298,
+      "x1": 0.5278973392461197,
+      "y1": 0.4740557297605474
+     },
+     {
+      "x0": 0.5343185043338036,
+      "y0": 0.4579076396807298,
+      "x1": 0.6613247329167506,
+      "y1": 0.4740557297605474
+     },
+     {
+      "x0": 0.6677458980044345,
+      "y0": 0.4579076396807298,
+      "x1": 0.7479853658536584,
+      "y1": 0.4740557297605474
+     },
+     {
+      "x0": 0.7544065309413424,
+      "y0": 0.4579076396807298,
+      "x1": 0.781513283612175,
+      "y1": 0.4740557297605474
+     },
+     {
+      "x0": 0.7878641806087481,
+      "y0": 0.4579076396807298,
+      "x1": 0.9044774239064703,
+      "y1": 0.4740557297605474
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.4732986031927024,
+      "x1": 0.218321225559363,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.2223198145535174,
+      "y0": 0.4732986031927024,
+      "x1": 0.2651699657327152,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.26927395686353556,
+      "y0": 0.4732986031927024,
+      "x1": 0.29617659746018943,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.3003107034872001,
+      "y0": 0.4732986031927024,
+      "x1": 0.4816308203991131,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.4855775448498286,
+      "y0": 0.4732986031927024,
+      "x1": 0.498508546663979,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.5025071356581334,
+      "y0": 0.4732986031927024,
+      "x1": 0.5539182826043135,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.55813771417053,
+      "y0": 0.4732986031927024,
+      "x1": 0.5896044345898004,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.5936030235839548,
+      "y0": 0.4732986031927024,
+      "x1": 0.6663873815762951,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.6703859705704495,
+      "y0": 0.4732986031927024,
+      "x1": 0.6974943962910704,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.7016268292682926,
+      "y0": 0.4732986031927024,
+      "x1": 0.743449727877444,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.7475821608546663,
+      "y0": 0.4732986031927024,
+      "x1": 0.7716908083047772,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.7757947994355976,
+      "y0": 0.4732986031927024,
+      "x1": 0.835281757710139,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.8392803467042934,
+      "y0": 0.4732986031927024,
+      "x1": 0.9045844990929247,
+      "y1": 0.48944669327251994
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.48868956670467506,
+      "x1": 0.1614843781495666,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.1658844990929248,
+      "y0": 0.48868956670467506,
+      "x1": 0.18834184640193508,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.1926884297520661,
+      "y0": 0.48868956670467506,
+      "x1": 0.22989873009473896,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.2344042531747631,
+      "y0": 0.48868956670467506,
+      "x1": 0.3100077000604717,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.31461026002822007,
+      "y0": 0.48868956670467506,
+      "x1": 0.33871890747833094,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.3434268695827454,
+      "y0": 0.48868956670467506,
+      "x1": 0.43758109252166894,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.44198121346502717,
+      "y0": 0.48868956670467506,
+      "x1": 0.4653905261036081,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.4697906470469663,
+      "y0": 0.48868956670467506,
+      "x1": 0.48836149969764153,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.4927616206409997,
+      "y0": 0.48868956670467506,
+      "x1": 0.5144025196532956,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.5187641604515217,
+      "y0": 0.48868956670467506,
+      "x1": 0.5428728079016327,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.5475807700060472,
+      "y0": 0.48868956670467506,
+      "x1": 0.6276194718806692,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.6322220318484176,
+      "y0": 0.48868956670467506,
+      "x1": 0.6675049788349123,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.6722330175367869,
+      "y0": 0.48868956670467506,
+      "x1": 0.731095928240274,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.7355161257810925,
+      "y0": 0.48868956670467506,
+      "x1": 0.7903637169925417,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.7947638379358999,
+      "y0": 0.48868956670467506,
+      "x1": 0.840543499294497,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.8449436202378552,
+      "y0": 0.48868956670467506,
+      "x1": 0.8729872807901631,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.8773874017335215,
+      "y0": 0.48868956670467506,
+      "x1": 0.9046296714372102,
+      "y1": 0.5048376567844925
+     },
+     {
+      "x0": 0.14289679500100785,
+      "y0": 0.5042224914481186,
+      "x1": 0.18010876839346904,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.18582557952025802,
+      "y0": 0.5042224914481186,
+      "x1": 0.24934626083450917,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.2549576698246321,
+      "y0": 0.5042224914481186,
+      "x1": 0.35676274944567626,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.36237415843579923,
+      "y0": 0.5042224914481186,
+      "x1": 0.3892767990324531,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.395022052005644,
+      "y0": 0.5042224914481186,
+      "x1": 0.5959118322918766,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.6016554122152792,
+      "y0": 0.5042224914481186,
+      "x1": 0.6211313848014512,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.6270489619028421,
+      "y0": 0.5042224914481186,
+      "x1": 0.6492486595444467,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.6550641806087482,
+      "y0": 0.5042224914481186,
+      "x1": 0.7174438419673452,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.723389860915138,
+      "y0": 0.5042224914481186,
+      "x1": 0.7512294093932674,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.7570449304575689,
+      "y0": 0.5042224914481186,
+      "x1": 0.8558318282604314,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.861647349324733,
+      "y0": 0.5042224914481186,
+      "x1": 0.904499173553719,
+      "y1": 0.5203705815279362
+     },
+     {
+      "x0": 0.14289679500100785,
+      "y0": 0.5197554161915622,
+      "x1": 0.18847067123563796,
+      "y1": 0.5359035062713797
+     },
+     {
+      "x0": 0.19307155815359803,
+      "y0": 0.5197554161915622,
+      "x1": 0.24832570046361618,
+      "y1": 0.5359035062713797
+     },
+     {
+      "x0": 0.2529265873815763,
+      "y0": 0.5197554161915622,
+      "x1": 0.3069510380971578,
+      "y1": 0.5359035062713797
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.7643309578107185,
+      "x1": 0.21831620640999796,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.22251556137875425,
+      "y0": 0.7643309578107185,
+      "x1": 0.2457040314452731,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.24992178996170128,
+      "y0": 0.7643309578107185,
+      "x1": 0.2825997984277363,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.2865967143721024,
+      "y0": 0.7643309578107185,
+      "x1": 0.31070536182221326,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.31501011892763553,
+      "y0": 0.7643309578107185,
+      "x1": 0.32892989316670024,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.3329468857085265,
+      "y0": 0.7643309578107185,
+      "x1": 0.3582249949606934,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.36237248538601086,
+      "y0": 0.7643309578107185,
+      "x1": 0.39968651481556133,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.4038858697843177,
+      "y0": 0.7643309578107185,
+      "x1": 0.41681687159846803,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.4210162265672243,
+      "y0": 0.7643309578107185,
+      "x1": 0.4563025196532956,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.4605219512195122,
+      "y0": 0.7643309578107185,
+      "x1": 0.5407580729691595,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.5449574279379157,
+      "y0": 0.7643309578107185,
+      "x1": 0.6596700866760733,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.6636686756702277,
+      "y0": 0.7643309578107185,
+      "x1": 0.6973404757105421,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.7013574682523684,
+      "y0": 0.7643309578107185,
+      "x1": 0.7283939528320903,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.7325933078008465,
+      "y0": 0.7643309578107185,
+      "x1": 0.76527298931667,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.7692699052610361,
+      "y0": 0.7643309578107185,
+      "x1": 0.7907100382987301,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.7948692400725659,
+      "y0": 0.7643309578107185,
+      "x1": 0.8143452126587382,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.8184508768393469,
+      "y0": 0.7643309578107185,
+      "x1": 0.84085468655513,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.8450540415238862,
+      "y0": 0.7643309578107185,
+      "x1": 0.9047417657730296,
+      "y1": 0.7804790478905359
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.779721921322691,
+      "x1": 0.2034009675468655,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.20840840556339446,
+      "y0": 0.779721921322691,
+      "x1": 0.25136897802862324,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.25617063092118525,
+      "y0": 0.779721921322691,
+      "x1": 0.2888486393872203,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.29385775045353757,
+      "y0": 0.779721921322691,
+      "x1": 0.4039243499294497,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.40893178794597856,
+      "y0": 0.779721921322691,
+      "x1": 0.44240449506147955,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.44742531747631525,
+      "y0": 0.779721921322691,
+      "x1": 0.474461802056037,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.479469240072566,
+      "y0": 0.779721921322691,
+      "x1": 0.5121455754888127,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.5169472283813747,
+      "y0": 0.779721921322691,
+      "x1": 0.5385881273936707,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.5435537391654908,
+      "y0": 0.779721921322691,
+      "x1": 0.5630297117516629,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.5679367667808909,
+      "y0": 0.779721921322691,
+      "x1": 0.6332425922193106,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.6382667607337229,
+      "y0": 0.779721921322691,
+      "x1": 0.6689354364039507,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.6739428744204797,
+      "y0": 0.779721921322691,
+      "x1": 0.6963433380366861,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.7011449909292481,
+      "y0": 0.779721921322691,
+      "x1": 0.7656695021165087,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.7706752670832493,
+      "y0": 0.779721921322691,
+      "x1": 0.8480989921386817,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.8529006450312436,
+      "y0": 0.779721921322691,
+      "x1": 0.8725773835920176,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.8774861116710341,
+      "y0": 0.779721921322691,
+      "x1": 0.9045928643418666,
+      "y1": 0.7958700114025087
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.7951128848346636,
+      "x1": 0.3350331787945978,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.34105113888328964,
+      "y0": 0.7951128848346636,
+      "x1": 0.40343247329167503,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.40917605321507755,
+      "y0": 0.7951128848346636,
+      "x1": 0.5006902035879863,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.506320016125781,
+      "y0": 0.7951128848346636,
+      "x1": 0.5520980044345898,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.5577462205200564,
+      "y0": 0.7951128848346636,
+      "x1": 0.5818548679701673,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.5875716790969563,
+      "y0": 0.7951128848346636,
+      "x1": 0.6212468252368474,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.6268749647248538,
+      "y0": 0.7951128848346636,
+      "x1": 0.646350937311026,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.6522701874622051,
+      "y0": 0.7951128848346636,
+      "x1": 0.6746706510784115,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.6802820600685345,
+      "y0": 0.7951128848346636,
+      "x1": 0.7399697843176779,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.7457853053819794,
+      "y0": 0.7951128848346636,
+      "x1": 0.8062710743801652,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.8120865954444668,
+      "y0": 0.7951128848346636,
+      "x1": 0.8391230800241887,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.8447328159645232,
+      "y0": 0.7951128848346636,
+      "x1": 0.877414170530135,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.8830255795202578,
+      "y0": 0.7951128848346636,
+      "x1": 0.9046664785325539,
+      "y1": 0.8112609749144812
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.8106458095781072,
+      "x1": 0.1661019955654102,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.17274567627494455,
+      "y0": 0.8106458095781072,
+      "x1": 0.20542703084055633,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.21205230800241884,
+      "y0": 0.8106458095781072,
+      "x1": 0.23369320701471477,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.24028000403144523,
+      "y0": 0.8106458095781072,
+      "x1": 0.2878548478129409,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.29469427534771214,
+      "y0": 0.8106458095781072,
+      "x1": 0.3299805684337835,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.3368266881677081,
+      "y0": 0.8106458095781072,
+      "x1": 0.35560165289256196,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.3622269300544245,
+      "y0": 0.8106458095781072,
+      "x1": 0.38462906672041924,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.39125434388228175,
+      "y0": 0.8106458095781072,
+      "x1": 0.4856093327958072,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.49223460995766977,
+      "y0": 0.8106458095781072,
+      "x1": 0.5156455956460391,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.5222708728079016,
+      "y0": 0.8106458095781072,
+      "x1": 0.5315730296311227,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.5381983067929852,
+      "y0": 0.8106458095781072,
+      "x1": 0.5598392058052811,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.5664260028220116,
+      "y0": 0.8106458095781072,
+      "x1": 0.5934624874017335,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.6002835113888328,
+      "y0": 0.8106458095781072,
+      "x1": 0.6327590808304777,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.6395884700665189,
+      "y0": 0.8106458095781072,
+      "x1": 0.6610269300544245,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.6678078008466035,
+      "y0": 0.8106458095781072,
+      "x1": 0.6909962709131223,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.6978356984478935,
+      "y0": 0.8106458095781072,
+      "x1": 0.7303112678895384,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.7371423301753678,
+      "y0": 0.8106458095781072,
+      "x1": 0.7585807901632735,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.765167587180004,
+      "y0": 0.8106458095781072,
+      "x1": 0.8304817778673654,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.8371254585768998,
+      "y0": 0.8106458095781072,
+      "x1": 0.8726125176375731,
+      "y1": 0.8267938996579248
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 7,
+   "mode": "text",
+   "find": [
+    "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 7,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14291856480548276,
+      "y0": 0.15232411630558723,
+      "x1": 0.1698529933481153,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.17476172142713162,
+      "y0": 0.15232411630558723,
+      "x1": 0.20823442854263252,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.2132569240072566,
+      "y0": 0.15232411630558723,
+      "x1": 0.2375713565813344,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.24268252368474097,
+      "y0": 0.15232411630558723,
+      "x1": 0.3021694819592824,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.3071769199758113,
+      "y0": 0.15232411630558723,
+      "x1": 0.3678684740979641,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.3728742390647046,
+      "y0": 0.15232411630558723,
+      "x1": 0.41299397298931667,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.4178140294295504,
+      "y0": 0.15232411630558723,
+      "x1": 0.43928093126385803,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.44442221326345493,
+      "y0": 0.15232411630558723,
+      "x1": 0.46761068332997374,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.47263150574480944,
+      "y0": 0.15232411630558723,
+      "x1": 0.5033486998588994,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.5082992541826244,
+      "y0": 0.15232411630558723,
+      "x1": 0.545613283612175,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.5508248337028824,
+      "y0": 0.15232411630558723,
+      "x1": 0.5637541624672444,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.5687599274339851,
+      "y0": 0.15232411630558723,
+      "x1": 0.6471891554122152,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.6519908083047772,
+      "y0": 0.15232411630558723,
+      "x1": 0.6800344688570852,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.6850419068736141,
+      "y0": 0.15232411630558723,
+      "x1": 0.7250445273130417,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.7301858093126385,
+      "y0": 0.15232411630558723,
+      "x1": 0.7477494859907275,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.7529627091312234,
+      "y0": 0.15232411630558723,
+      "x1": 0.8162759322717194,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.8212833702882483,
+      "y0": 0.15232411630558723,
+      "x1": 0.8453920177383591,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.8503007458173755,
+      "y0": 0.15232411630558723,
+      "x1": 0.9044423100181415,
+      "y1": 0.1684722063854048
+     },
+     {
+      "x0": 0.14291856480548276,
+      "y0": 0.16785704104903082,
+      "x1": 0.18567837129610965,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.19048337028824833,
+      "y0": 0.16785704104903082,
+      "x1": 0.21459201773835918,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.2192983067929853,
+      "y0": 0.16785704104903082,
+      "x1": 0.3182876436202378,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.32288853053819794,
+      "y0": 0.16785704104903082,
+      "x1": 0.4069090909090909,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.4116170530135053,
+      "y0": 0.16785704104903082,
+      "x1": 0.48541193307800845,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.49021525902035873,
+      "y0": 0.16785704104903082,
+      "x1": 0.5134037290868776,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.5182254585768997,
+      "y0": 0.16785704104903082,
+      "x1": 0.5506993549687562,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.5555060270106833,
+      "y0": 0.16785704104903082,
+      "x1": 0.6020870792178996,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.6066879661358596,
+      "y0": 0.16785704104903082,
+      "x1": 0.6898117718201975,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.6945649062688973,
+      "y0": 0.16785704104903082,
+      "x1": 0.7224044547470267,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.7272094537391655,
+      "y0": 0.16785704104903082,
+      "x1": 0.8017839750050393,
+      "y1": 0.18400513112884834
+     },
+     {
+      "x0": 0.8066057044950614,
+      "y0": 0.16785704104903082,
+      "x1": 0.8662766982463213,
+      "y1": 0.18400513112884834
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/7/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 7,
+   "mode": "text",
+   "find": [
+    "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 7,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14291856480548276,
+      "y0": 0.19052351767388828,
+      "x1": 0.18567837129610965,
+      "y1": 0.20667160775370583
+     },
+     {
+      "x0": 0.19048337028824833,
+      "y0": 0.19052351767388828,
+      "x1": 0.2632694013303769,
+      "y1": 0.20667160775370583
+     },
+     {
+      "x0": 0.267870288248337,
+      "y0": 0.19052351767388828,
+      "x1": 0.2912678895383995,
+      "y1": 0.20667160775370583
+     },
+     {
+      "x0": 0.2958871800040314,
+      "y0": 0.19052351767388828,
+      "x1": 0.3199958274541423,
+      "y1": 0.20667160775370583
+     },
+     {
+      "x0": 0.32494638177786733,
+      "y0": 0.19052351767388828,
+      "x1": 0.33886615601693204,
+      "y1": 0.20667160775370583
+     },
+     {
+      "x0": 0.34368955855674255,
+      "y0": 0.19052351767388828,
+      "x1": 0.36876690183430755,
+      "y1": 0.20667160775370583
+     },
+     {
+      "x0": 0.3735183632332191,
+      "y0": 0.19052351767388828,
+      "x1": 0.41083239266276955,
+      "y1": 0.20667160775370583
+     },
+     {
+      "x0": 0.4154332795807297,
+      "y0": 0.19052351767388828,
+      "x1": 0.4285650473694819,
+      "y1": 0.20667160775370583
+     },
+     {
+      "x0": 0.433165934287442,
+      "y0": 0.19052351767388828,
+      "x1": 0.4732940334609958,
+      "y1": 0.20667160775370583
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/7/image"
+   }
+  },
+  {
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "page": 19,
+   "mode": "row",
+   "find": [
+    "1745.00",
+    "6.5"
+   ],
+   "occurrence": null,
+   "view": {
+    "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "page": 19,
+    "pages": 210,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "row",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.1052617919774239,
+      "y0": 0.10313022139870771,
+      "x1": 0.15995499731236978,
+      "y1": 0.11315731067084758
+     },
+     {
+      "x0": 0.20523432439696296,
+      "y0": 0.10313022139870771,
+      "x1": 0.22629298360545586,
+      "y1": 0.11315731067084758
+     }
+    ],
+    "image": "/api/v1/sources/ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441/pages/19/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 4,
+   "mode": "text",
+   "find": [
+    "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 4,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.3414021769804475,
+      "y0": 0.5474064994298746,
+      "x1": 0.3555411207417859,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.3595397097359403,
+      "y0": 0.5474064994298746,
+      "x1": 0.4135825639991937,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.4175811529933481,
+      "y0": 0.5474064994298746,
+      "x1": 0.5389341463414634,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.5430147147752469,
+      "y0": 0.5474064994298746,
+      "x1": 0.6111496674057649,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.6151666599475912,
+      "y0": 0.5474064994298746,
+      "x1": 0.639275307397702,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.6433792985285225,
+      "y0": 0.5474064994298746,
+      "x1": 0.6927861318282603,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.6967847208224148,
+      "y0": 0.5474064994298746,
+      "x1": 0.7371286434186656,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.7411272324128199,
+      "y0": 0.5474064994298746,
+      "x1": 0.8727376940133038,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.87675468655513,
+      "y0": 0.5474064994298746,
+      "x1": 0.9045942350332594,
+      "y1": 0.5635545895096922
+     },
+     {
+      "x0": 0.14288812739367063,
+      "y0": 0.5627974629418473,
+      "x1": 0.1763608345091715,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.1817882080225761,
+      "y0": 0.5627974629418473,
+      "x1": 0.20589685547268693,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.211412900624874,
+      "y0": 0.5627974629418473,
+      "x1": 0.3055637774642209,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.3109961701269905,
+      "y0": 0.5627974629418473,
+      "x1": 0.3287639588792582,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.3341729288449909,
+      "y0": 0.5627974629418473,
+      "x1": 0.4154229187663777,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.4208302156823221,
+      "y0": 0.5627974629418473,
+      "x1": 0.44866976416045146,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.4540787341261842,
+      "y0": 0.5627974629418473,
+      "x1": 0.5560895988711952,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.5612927837129611,
+      "y0": 0.5627974629418473,
+      "x1": 0.6566331989518241,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.6620605724652288,
+      "y0": 0.5627974629418473,
+      "x1": 0.6973619229993953,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.7027708929651278,
+      "y0": 0.5627974629418473,
+      "x1": 0.7512491836323321,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.7567886514815562,
+      "y0": 0.5627974629418473,
+      "x1": 0.7939972787744406,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.7995083047772625,
+      "y0": 0.5627974629418473,
+      "x1": 0.8751217899617011,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.8806361620640999,
+      "y0": 0.5627974629418473,
+      "x1": 0.9047448095142107,
+      "y1": 0.5789455530216648
+     },
+     {
+      "x0": 0.14288812739367063,
+      "y0": 0.5781884264538198,
+      "x1": 0.15680790163273534,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.16102566014916345,
+      "y0": 0.5781884264538198,
+      "x1": 0.18630376940133037,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.1904495867768595,
+      "y0": 0.5781884264538198,
+      "x1": 0.22776194315662163,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.23216541019955653,
+      "y0": 0.5781884264538198,
+      "x1": 0.25537061076395884,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.25977742390647046,
+      "y0": 0.5781884264538198,
+      "x1": 0.2941887119532352,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.29868085063495264,
+      "y0": 0.5781884264538198,
+      "x1": 0.3321769804474904,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.3365938318887321,
+      "y0": 0.5781884264538198,
+      "x1": 0.3600048175771014,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.36420417254585763,
+      "y0": 0.5781884264538198,
+      "x1": 0.4799039306591413,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.4843241281999596,
+      "y0": 0.5781884264538198,
+      "x1": 0.5196924007256601,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.5240272727272727,
+      "y0": 0.5781884264538198,
+      "x1": 0.5481359201773836,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.5526431163071961,
+      "y0": 0.5781884264538198,
+      "x1": 0.6131221931062285,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.6175407175972586,
+      "y0": 0.5781884264538198,
+      "x1": 0.6407291876637774,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.6451493852045959,
+      "y0": 0.5781884264538198,
+      "x1": 0.6861625277161861,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.6904957266680104,
+      "y0": 0.5781884264538198,
+      "x1": 0.7099716992541826,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.7142764563596048,
+      "y0": 0.5781884264538198,
+      "x1": 0.7769890546260834,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.7811884095948396,
+      "y0": 0.5781884264538198,
+      "x1": 0.8166737956057246,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.8208915541221526,
+      "y0": 0.5781884264538198,
+      "x1": 0.8386593428744205,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.843061136867567,
+      "y0": 0.5781884264538198,
+      "x1": 0.9045557548881273,
+      "y1": 0.5943365165336374
+     },
+     {
+      "x0": 0.14288812739367063,
+      "y0": 0.5937213511972634,
+      "x1": 0.27250598669623055,
+      "y1": 0.609869441277081
+     },
+     {
+      "x0": 0.2779367063092118,
+      "y0": 0.5937213511972634,
+      "x1": 0.30225113888328964,
+      "y1": 0.609869441277081
+     },
+     {
+      "x0": 0.30776551098568833,
+      "y0": 0.5937213511972634,
+      "x1": 0.40211882684942546,
+      "y1": 0.609869441277081
+     },
+     {
+      "x0": 0.4075478734126184,
+      "y0": 0.5937213511972634,
+      "x1": 0.44565325539205797,
+      "y1": 0.609869441277081
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/4/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 4,
+   "mode": "text",
+   "find": [
+    "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 4,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14288812739367063,
+      "y0": 0.6316368301026226,
+      "x1": 0.18201908889336826,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.18783126385809312,
+      "y0": 0.6316368301026226,
+      "x1": 0.2513452529731909,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.25715742793791574,
+      "y0": 0.6316368301026226,
+      "x1": 0.2814718605119935,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.28738943761338437,
+      "y0": 0.6316368301026226,
+      "x1": 0.3781155815359806,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.3839277565007055,
+      "y0": 0.6316368301026226,
+      "x1": 0.5723917960088691,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.5784064099979842,
+      "y0": 0.6316368301026226,
+      "x1": 0.6697398709937512,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.6756373714976819,
+      "y0": 0.6316368301026226,
+      "x1": 0.7737332997379559,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.7796341463414633,
+      "y0": 0.6316368301026226,
+      "x1": 0.8030284015319492,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.8088589800443458,
+      "y0": 0.6316368301026226,
+      "x1": 0.835969078814755,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.8419150977625478,
+      "y0": 0.6316368301026226,
+      "x1": 0.8697529731908888,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.8757675871800039,
+      "y0": 0.6316368301026226,
+      "x1": 0.9045122555936302,
+      "y1": 0.6477849201824402
+     },
+     {
+      "x0": 0.14285466639790365,
+      "y0": 0.6471697548460661,
+      "x1": 0.21461177182019753,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.2192461197339246,
+      "y0": 0.6471697548460661,
+      "x1": 0.24708566821205402,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.251887321104616,
+      "y0": 0.6471697548460661,
+      "x1": 0.32650534166498685,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.33110622858294697,
+      "y0": 0.6471697548460661,
+      "x1": 0.437525579520258,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.4421448699858899,
+      "y0": 0.6471697548460661,
+      "x1": 0.4645453336020963,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.4691462205200564,
+      "y0": 0.6471697548460661,
+      "x1": 0.554229167506551,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.5588300544245112,
+      "y0": 0.6471697548460661,
+      "x1": 0.6082335416246724,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.6129147349324733,
+      "y0": 0.6471697548460661,
+      "x1": 0.7724534166498689,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.7771613787542834,
+      "y0": 0.6471697548460661,
+      "x1": 0.7949308405563393,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.7995317274742995,
+      "y0": 0.6471697548460661,
+      "x1": 0.8720935698447894,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.8767714170530134,
+      "y0": 0.6471697548460661,
+      "x1": 0.9047130215682321,
+      "y1": 0.6633178449258837
+     },
+     {
+      "x0": 0.14283793590002014,
+      "y0": 0.6625607183580389,
+      "x1": 0.16874176577302963,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.17246764765168313,
+      "y0": 0.6625607183580389,
+      "x1": 0.2349744607941947,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.23858657528724045,
+      "y0": 0.6625607183580389,
+      "x1": 0.2656950010078613,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.26942590203587985,
+      "y0": 0.6625607183580389,
+      "x1": 0.3112488006450312,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.31497970167304973,
+      "y0": 0.6625607183580389,
+      "x1": 0.3390883491231606,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.3429915742793791,
+      "y0": 0.6625607183580389,
+      "x1": 0.43714412416851434,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.440741181213465,
+      "y0": 0.6625607183580389,
+      "x1": 0.4641521669018343,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.46774922394678486,
+      "y0": 0.6625607183580389,
+      "x1": 0.5021605119935496,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.5058479137270712,
+      "y0": 0.6625607183580389,
+      "x1": 0.5300653094134247,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.5336807700060471,
+      "y0": 0.6625607183580389,
+      "x1": 0.5636099576698246,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.5673425317476315,
+      "y0": 0.6625607183580389,
+      "x1": 0.5851103204998992,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.5887073775448497,
+      "y0": 0.6625607183580389,
+      "x1": 0.6921269502116508,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.6957240072566014,
+      "y0": 0.6625607183580389,
+      "x1": 0.7229662769602901,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.7265633340052409,
+      "y0": 0.6625607183580389,
+      "x1": 0.7602501914936505,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.763847248538601,
+      "y0": 0.6625607183580389,
+      "x1": 0.7982585365853657,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.8019476113686757,
+      "y0": 0.6625607183580389,
+      "x1": 0.8346239467849224,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.838221003829873,
+      "y0": 0.6625607183580389,
+      "x1": 0.904559100987704,
+      "y1": 0.6787088084378563
+     },
+     {
+      "x0": 0.14283793590002014,
+      "y0": 0.6779516818700114,
+      "x1": 0.18095001007861317,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.18759201773835918,
+      "y0": 0.6779516818700114,
+      "x1": 0.23075502922797822,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.23758107236444265,
+      "y0": 0.6779516818700114,
+      "x1": 0.28584855875831483,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.292826849425519,
+      "y0": 0.6779516818700114,
+      "x1": 0.3555411207417859,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.3621663979036484,
+      "y0": 0.6779516818700114,
+      "x1": 0.38647915742793787,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.3932098367264664,
+      "y0": 0.6779516818700114,
+      "x1": 0.43617040919169525,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.44300147147752467,
+      "y0": 0.6779516818700114,
+      "x1": 0.4671101189276355,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.4740432372505543,
+      "y0": 0.6779516818700114,
+      "x1": 0.4926140899012295,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.499445152187059,
+      "y0": 0.6779516818700114,
+      "x1": 0.6220127796815158,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.6286380568433784,
+      "y0": 0.6779516818700114,
+      "x1": 0.769530598669623,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.7763750453537592,
+      "y0": 0.6779516818700114,
+      "x1": 0.8061034670429349,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.8130633541624671,
+      "y0": 0.6779516818700114,
+      "x1": 0.8800740173352146,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.8868264462809916,
+      "y0": 0.6779516818700114,
+      "x1": 0.9045942350332594,
+      "y1": 0.694099771949829
+     },
+     {
+      "x0": 0.14285466639790365,
+      "y0": 0.693484606613455,
+      "x1": 0.24627423906470466,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.2515025196532957,
+      "y0": 0.693484606613455,
+      "x1": 0.27853900423301753,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.28375891957266675,
+      "y0": 0.693484606613455,
+      "x1": 0.31744577706107635,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.3226573271517839,
+      "y0": 0.693484606613455,
+      "x1": 0.35726938117315055,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.36236381777867366,
+      "y0": 0.693484606613455,
+      "x1": 0.3950418262447087,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.4002500302358395,
+      "y0": 0.693484606613455,
+      "x1": 0.4663823422697036,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.4715905462608344,
+      "y0": 0.693484606613455,
+      "x1": 0.5099385204595847,
+      "y1": 0.7096326966932727
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/4/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 4,
+   "mode": "text",
+   "find": [
+    "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 4,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.5151601088490223,
+      "y0": 0.693484606613455,
+      "x1": 0.5833134650272123,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.588516649868978,
+      "y0": 0.693484606613455,
+      "x1": 0.6126252973190889,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.6179389034468857,
+      "y0": 0.693484606613455,
+      "x1": 0.7112850433380365,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.7164882281798024,
+      "y0": 0.693484606613455,
+      "x1": 0.7405968756299133,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.7459556541019955,
+      "y0": 0.693484606613455,
+      "x1": 0.8401082039911307,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.8453147349324732,
+      "y0": 0.693484606613455,
+      "x1": 0.8759850836524894,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.8811916145938319,
+      "y0": 0.693484606613455,
+      "x1": 0.9044988711953235,
+      "y1": 0.7096326966932727
+     },
+     {
+      "x0": 0.14285466639790365,
+      "y0": 0.7088755701254276,
+      "x1": 0.1753285627897601,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.18034771215480747,
+      "y0": 0.7088755701254276,
+      "x1": 0.202547409796412,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.20755484781294092,
+      "y0": 0.7088755701254276,
+      "x1": 0.27933035678290663,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.28433612174964723,
+      "y0": 0.7088755701254276,
+      "x1": 0.40084396291070346,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.40566401935093727,
+      "y0": 0.7088755701254276,
+      "x1": 0.4299784519250151,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.4348871800040314,
+      "y0": 0.7088755701254276,
+      "x1": 0.5123109050594638,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.5173835920177383,
+      "y0": 0.7088755701254276,
+      "x1": 0.5778710340657125,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.5828734529328764,
+      "y0": 0.7088755701254276,
+      "x1": 0.6107130014110058,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.6157154202781697,
+      "y0": 0.7088755701254276,
+      "x1": 0.6764086474501109,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.6812136464422495,
+      "y0": 0.7088755701254276,
+      "x1": 0.7082501310219713,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.7132525498891352,
+      "y0": 0.7088755701254276,
+      "x1": 0.7318234025398105,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.7368258214069744,
+      "y0": 0.7088755701254276,
+      "x1": 0.7602184035476718,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.7650401330376939,
+      "y0": 0.7088755701254276,
+      "x1": 0.7836109856883693,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.7884143116307195,
+      "y0": 0.7088755701254276,
+      "x1": 0.8670443055835516,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.871953033662568,
+      "y0": 0.7088755701254276,
+      "x1": 0.904530659141302,
+      "y1": 0.7250236602052452
+     },
+     {
+      "x0": 0.14287139689578712,
+      "y0": 0.7244084948688712,
+      "x1": 0.16708711953235234,
+      "y1": 0.7405565849486888
+     },
+     {
+      "x0": 0.17168800645031243,
+      "y0": 0.7244084948688712,
+      "x1": 0.2005380770006047,
+      "y1": 0.7405565849486888
+     },
+     {
+      "x0": 0.20534140294295503,
+      "y0": 0.7244084948688712,
+      "x1": 0.2873777262648659,
+      "y1": 0.7405565849486888
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/4/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 5,
+   "mode": "text",
+   "find": [
+    "Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 5,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.6077046966337432,
+      "y0": 0.5395848061573546,
+      "x1": 0.6485438419673453,
+      "y1": 0.5557328962371721
+     },
+     {
+      "x0": 0.6542606530941343,
+      "y0": 0.5395848061573546,
+      "x1": 0.7820699455754888,
+      "y1": 0.5557328962371721
+     },
+     {
+      "x0": 0.7878821205402137,
+      "y0": 0.5395848061573546,
+      "x1": 0.8149888732110461,
+      "y1": 0.5557328962371721
+     },
+     {
+      "x0": 0.820734126184237,
+      "y0": 0.5395848061573546,
+      "x1": 0.8746431364644224,
+      "y1": 0.5557328962371721
+     },
+     {
+      "x0": 0.8803883894376132,
+      "y0": 0.5395848061573546,
+      "x1": 0.9044970368877242,
+      "y1": 0.5557328962371721
+     },
+     {
+      "x0": 0.2033452932876436,
+      "y0": 0.5549757696693273,
+      "x1": 0.32915361822213257,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.33518663575891955,
+      "y0": 0.5549757696693273,
+      "x1": 0.3632353154605926,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.3692532755492844,
+      "y0": 0.5549757696693273,
+      "x1": 0.43095869784317675,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.4369699657327151,
+      "y0": 0.5549757696693273,
+      "x1": 0.5051065914130216,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.5111362628502318,
+      "y0": 0.5549757696693273,
+      "x1": 0.6129413424712759,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.618955956460391,
+      "y0": 0.5549757696693273,
+      "x1": 0.6506284620036282,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.6566430759927433,
+      "y0": 0.5549757696693273,
+      "x1": 0.7191532352348317,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.7251661761741584,
+      "y0": 0.5549757696693273,
+      "x1": 0.7520688167708123,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.758215601693207,
+      "y0": 0.5549757696693273,
+      "x1": 0.8000401733521467,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.8063893972989316,
+      "y0": 0.5549757696693273,
+      "x1": 0.8304980447490425,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.8366180608748235,
+      "y0": 0.5549757696693273,
+      "x1": 0.9046643418665592,
+      "y1": 0.5711238597491448
+     },
+     {
+      "x0": 0.2033285627897601,
+      "y0": 0.5705086944127709,
+      "x1": 0.23500274138278573,
+      "y1": 0.5866567844925884
+     },
+     {
+      "x0": 0.23960362830074577,
+      "y0": 0.5705086944127709,
+      "x1": 0.2628088288651481,
+      "y1": 0.5866567844925884
+     },
+     {
+      "x0": 0.2676171739568635,
+      "y0": 0.5705086944127709,
+      "x1": 0.3020267889538399,
+      "y1": 0.5866567844925884
+     },
+     {
+      "x0": 0.3067196936101592,
+      "y0": 0.5705086944127709,
+      "x1": 0.3264148357186051,
+      "y1": 0.5866567844925884
+     },
+     {
+      "x0": 0.3311161056238661,
+      "y0": 0.5705086944127709,
+      "x1": 0.4272830074581737,
+      "y1": 0.5866567844925884
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/5/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025)."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14293146543035679,
+      "y0": 0.42695766818700115,
+      "x1": 0.16986589397298932,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.17780284216891754,
+      "y0": 0.42695766818700115,
+      "x1": 0.22721134851844385,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.23524700665188467,
+      "y0": 0.42695766818700115,
+      "x1": 0.2753884902237452,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.283424148357186,
+      "y0": 0.42695766818700115,
+      "x1": 0.3067297319088893,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.3148657730296311,
+      "y0": 0.42695766818700115,
+      "x1": 0.4416494859907277,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.4496834710743801,
+      "y0": 0.42695766818700115,
+      "x1": 0.46744958677685944,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.4752794597863334,
+      "y0": 0.42695766818700115,
+      "x1": 0.6182030840556338,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.6262370691392863,
+      "y0": 0.42695766818700115,
+      "x1": 0.6496313243297721,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.6576786938117315,
+      "y0": 0.42695766818700115,
+      "x1": 0.7407205200564402,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.7485687966135859,
+      "y0": 0.42695766818700115,
+      "x1": 0.7709742793791573,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.7790032453134448,
+      "y0": 0.42695766818700115,
+      "x1": 0.8731574682523683,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.8811931263858093,
+      "y0": 0.42695766818700115,
+      "x1": 0.9046041120741785,
+      "y1": 0.4431057582668187
+     },
+     {
+      "x0": 0.14293146543035679,
+      "y0": 0.4423486316989738,
+      "x1": 0.17734609957669822,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.18203063898407576,
+      "y0": 0.4423486316989738,
+      "x1": 0.2107903648457972,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.2152908687764563,
+      "y0": 0.4423486316989738,
+      "x1": 0.23305865752872404,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.23745877847208222,
+      "y0": 0.4423486316989738,
+      "x1": 0.3168935093731102,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.32129363031646846,
+      "y0": 0.4423486316989738,
+      "x1": 0.34954474904253174,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.3539448699858899,
+      "y0": 0.4423486316989738,
+      "x1": 0.37171433178794594,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.3761144527313041,
+      "y0": 0.4423486316989738,
+      "x1": 0.4105257407780689,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.4150178794597863,
+      "y0": 0.4423486316989738,
+      "x1": 0.4337945172344285,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.43819463817778675,
+      "y0": 0.4423486316989738,
+      "x1": 0.5045779076799032,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.5089947591211449,
+      "y0": 0.4423486316989738,
+      "x1": 0.5624319693610159,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.5668320903043741,
+      "y0": 0.4423486316989738,
+      "x1": 0.658155513001411,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.6625556339447691,
+      "y0": 0.4423486316989738,
+      "x1": 0.7951950211650877,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.7997992541826243,
+      "y0": 0.4423486316989738,
+      "x1": 0.8314700866760733,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.8358702076194315,
+      "y0": 0.4423486316989738,
+      "x1": 0.8592644628099173,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.8636829873009474,
+      "y0": 0.4423486316989738,
+      "x1": 0.904726244708728,
+      "y1": 0.45849672177879136
+     },
+     {
+      "x0": 0.14293146543035679,
+      "y0": 0.45788155644241735,
+      "x1": 0.16704011288046763,
+      "y1": 0.4740296465222349
+     },
+     {
+      "x0": 0.17336256803063896,
+      "y0": 0.45788155644241735,
+      "x1": 0.21067492441040112,
+      "y1": 0.4740296465222349
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.3702341463414634,
+      "y0": 0.5576708950969214,
+      "x1": 0.39445154202781696,
+      "y1": 0.5738189851767389
+     },
+     {
+      "x0": 0.39845013102197135,
+      "y0": 0.5576708950969214,
+      "x1": 0.46084986897802854,
+      "y1": 0.5738189851767389
+     },
+     {
+      "x0": 0.464953860108849,
+      "y0": 0.5576708950969214,
+      "x1": 0.5300789961701269,
+      "y1": 0.5738189851767389
+     },
+     {
+      "x0": 0.534080931263858,
+      "y0": 0.5576708950969214,
+      "x1": 0.5703894577706108,
+      "y1": 0.5738189851767389
+     },
+     {
+      "x0": 0.5743880467647651,
+      "y0": 0.5576708950969214,
+      "x1": 0.7667837532755492,
+      "y1": 0.5738189851767389
+     },
+     {
+      "x0": 0.7705799032453133,
+      "y0": 0.5576708950969214,
+      "x1": 0.8415523483168715,
+      "y1": 0.5738189851767389
+     },
+     {
+      "x0": 0.8455509373110259,
+      "y0": 0.5576708950969214,
+      "x1": 0.8696595847611367,
+      "y1": 0.5738189851767389
+     },
+     {
+      "x0": 0.8737652489417456,
+      "y0": 0.5576708950969214,
+      "x1": 0.9043285224753074,
+      "y1": 0.5738189851767389
+     },
+     {
+      "x0": 0.14289679500100785,
+      "y0": 0.573061858608894,
+      "x1": 0.21185488812739367,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.21665654101995563,
+      "y0": 0.573061858608894,
+      "x1": 0.2698796008869179,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.274902096351542,
+      "y0": 0.573061858608894,
+      "x1": 0.34585446482564,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.3508752872404757,
+      "y0": 0.573061858608894,
+      "x1": 0.4002787744406369,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.4052845394073775,
+      "y0": 0.573061858608894,
+      "x1": 0.44056748639387217,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.4455899818584962,
+      "y0": 0.573061858608894,
+      "x1": 0.555842289860915,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.5606623463011489,
+      "y0": 0.573061858608894,
+      "x1": 0.6625611167103406,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.6673627696029025,
+      "y0": 0.573061858608894,
+      "x1": 0.7262440838540616,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.7310457367466235,
+      "y0": 0.573061858608894,
+      "x1": 0.750724148357186,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.755836988510381,
+      "y0": 0.573061858608894,
+      "x1": 0.7875094940536181,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.7923111469461801,
+      "y0": 0.573061858608894,
+      "x1": 0.8642924410401128,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.8692982060068535,
+      "y0": 0.573061858608894,
+      "x1": 0.9044924813545655,
+      "y1": 0.5892099486887116
+     },
+     {
+      "x0": 0.14289679500100785,
+      "y0": 0.5884528221208666,
+      "x1": 0.17275906067325134,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.17735994759121143,
+      "y0": 0.5884528221208666,
+      "x1": 0.22776224551501711,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.23238153598064903,
+      "y0": 0.5884528221208666,
+      "x1": 0.28743323926627695,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.292034126184237,
+      "y0": 0.5884528221208666,
+      "x1": 0.32007945978633334,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.32468034670429347,
+      "y0": 0.5884528221208666,
+      "x1": 0.3714671840354767,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.376270509977827,
+      "y0": 0.5884528221208666,
+      "x1": 0.4218443862124571,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.4266493852045958,
+      "y0": 0.5884528221208666,
+      "x1": 0.4629545656117718,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.4675554525297318,
+      "y0": 0.5884528221208666,
+      "x1": 0.507695263051804,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.512501935093731,
+      "y0": 0.5884528221208666,
+      "x1": 0.5441610562386615,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.5490630921185244,
+      "y0": 0.5884528221208666,
+      "x1": 0.5769026405966539,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.5817076395887926,
+      "y0": 0.5884528221208666,
+      "x1": 0.6591765369885103,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.6637255593630316,
+      "y0": 0.5884528221208666,
+      "x1": 0.7131290465631929,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.7179340455553315,
+      "y0": 0.5884528221208666,
+      "x1": 0.8046197742390646,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.8092206611570247,
+      "y0": 0.5884528221208666,
+      "x1": 0.9045560572465228,
+      "y1": 0.6046009122006841
+     },
+     {
+      "x0": 0.14289679500100785,
+      "y0": 0.6039857468643102,
+      "x1": 0.17262521669018344,
+      "y1": 0.6201338369441277
+     },
+     {
+      "x0": 0.17655688369280387,
+      "y0": 0.6039857468643102,
+      "x1": 0.1943263454948599,
+      "y1": 0.6201338369441277
+     },
+     {
+      "x0": 0.19812416851441242,
+      "y0": 0.6039857468643102,
+      "x1": 0.28401352549889136,
+      "y1": 0.6201338369441277
+     },
+     {
+      "x0": 0.28781134851844387,
+      "y0": 0.6039857468643102,
+      "x1": 0.3261191695222737,
+      "y1": 0.6201338369441277
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments)."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.6953496294184721,
+      "x1": 0.18204448699858897,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.18684613989115095,
+      "y0": 0.6953496294184721,
+      "x1": 0.25963049788349124,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.2644321507760532,
+      "y0": 0.6953496294184721,
+      "x1": 0.29154057649667403,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.2964760733723039,
+      "y0": 0.6953496294184721,
+      "x1": 0.39553567829066716,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.4004711751662971,
+      "y0": 0.6953496294184721,
+      "x1": 0.49925974601894774,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.5042638379359,
+      "y0": 0.6953496294184721,
+      "x1": 0.5283724853860108,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.5332795404152388,
+      "y0": 0.6953496294184721,
+      "x1": 0.660277403749244,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.6652831687159846,
+      "y0": 0.6953496294184721,
+      "x1": 0.7568190687361419,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.7616207216287039,
+      "y0": 0.6953496294184721,
+      "x1": 0.7810966942148759,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.7860037492441039,
+      "y0": 0.6953496294184721,
+      "x1": 0.8597835718605119,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.8646036283007457,
+      "y0": 0.6953496294184721,
+      "x1": 0.9048019955654101,
+      "y1": 0.7114977194982898
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.7108825541619157,
+      "x1": 0.17075307397702075,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.17575549284418462,
+      "y0": 0.7108825541619157,
+      "x1": 0.2767541624672445,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.2817565813344084,
+      "y0": 0.7108825541619157,
+      "x1": 0.3798792783712961,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.38498709937512593,
+      "y0": 0.7108825541619157,
+      "x1": 0.40838135456561175,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.41340217698044746,
+      "y0": 0.7108825541619157,
+      "x1": 0.44051060270106834,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.44564686555130006,
+      "y0": 0.7108825541619157,
+      "x1": 0.4734797218302761,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.4787013102197137,
+      "y0": 0.7108825541619157,
+      "x1": 0.5740450715581535,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.5792716790969562,
+      "y0": 0.7108825541619157,
+      "x1": 0.6071112275750856,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.6121136464422495,
+      "y0": 0.7108825541619157,
+      "x1": 0.6457871195323523,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.6510120540213666,
+      "y0": 0.7108825541619157,
+      "x1": 0.6751207014714774,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.6804343075992743,
+      "y0": 0.7108825541619157,
+      "x1": 0.7747892965127998,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.7797917153799636,
+      "y0": 0.7108825541619157,
+      "x1": 0.802996915944366,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.8082034468857084,
+      "y0": 0.7108825541619157,
+      "x1": 0.8175056037089296,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.8225080225760935,
+      "y0": 0.7108825541619157,
+      "x1": 0.8441505946381778,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.8491128603104212,
+      "y0": 0.7108825541619157,
+      "x1": 0.8771581939125175,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.8823663979036483,
+      "y0": 0.7108825541619157,
+      "x1": 0.9045644224954646,
+      "y1": 0.7270306442417331
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.7262735176738883,
+      "x1": 0.18567333198951824,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.19088153598064905,
+      "y0": 0.7262735176738883,
+      "x1": 0.2149901834307599,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.22030044345898003,
+      "y0": 0.7262735176738883,
+      "x1": 0.2388712961096553,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.2440795001007861,
+      "y0": 0.7262735176738883,
+      "x1": 0.366446361620641,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.3716545656117718,
+      "y0": 0.7262735176738883,
+      "x1": 0.5079278169723845,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.5131360209635154,
+      "y0": 0.7262735176738883,
+      "x1": 0.5363412215279176,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.5415510985688369,
+      "y0": 0.7262735176738883,
+      "x1": 0.5649453537593226,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.56996450312437,
+      "y0": 0.7262735176738883,
+      "x1": 0.604650171336424,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.6096693207014714,
+      "y0": 0.7262735176738883,
+      "x1": 0.6433729086877645,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.6486530538197943,
+      "y0": 0.7262735176738883,
+      "x1": 0.666420842572062,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.6714232614392259,
+      "y0": 0.7262735176738883,
+      "x1": 0.750857992340254,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.7562719814553517,
+      "y0": 0.7262735176738883,
+      "x1": 0.8018492037895585,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.8070574077806894,
+      "y0": 0.7262735176738883,
+      "x1": 0.87600044345898,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.8812220318484176,
+      "y0": 0.7262735176738883,
+      "x1": 0.9046346905865753,
+      "y1": 0.7424216077537059
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.7418064424173318,
+      "x1": 0.1911793388429752,
+      "y1": 0.7579545324971494
+     },
+     {
+      "x0": 0.19591574279379156,
+      "y0": 0.7418064424173318,
+      "x1": 0.2912544849828663,
+      "y1": 0.7579545324971494
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 6,
+   "mode": "text",
+   "find": [
+    "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:"
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.8792578713968957,
+      "y0": 0.8106458095781072,
+      "x1": 0.9046848820802257,
+      "y1": 0.8267938996579248
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.8260367730900798,
+      "x1": 0.23423694819592825,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.24045232815964523,
+      "y0": 0.8260367730900798,
+      "x1": 0.2786681314251159,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.28478814755089693,
+      "y0": 0.8260367730900798,
+      "x1": 0.3061697238459988,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.3124035073573876,
+      "y0": 0.8260367730900798,
+      "x1": 0.3477734529328764,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.3539202378552711,
+      "y0": 0.8260367730900798,
+      "x1": 0.37611826244708724,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.38233698851038095,
+      "y0": 0.8260367730900798,
+      "x1": 0.4643967345293288,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.4706154605926224,
+      "y0": 0.8260367730900798,
+      "x1": 0.49392104414432564,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.5000410602701068,
+      "y0": 0.8260367730900798,
+      "x1": 0.575647853255392,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.5818632332191089,
+      "y0": 0.8260367730900798,
+      "x1": 0.6059718806692199,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.6122943358193912,
+      "y0": 0.8260367730900798,
+      "x1": 0.7064418665591614,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.7126572465228784,
+      "y0": 0.8260367730900798,
+      "x1": 0.7302209232009675,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.7364429953638378,
+      "y0": 0.8260367730900798,
+      "x1": 0.8289877444063697,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.8350006853456964,
+      "y0": 0.8260367730900798,
+      "x1": 0.871314231001814,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.8775329570651077,
+      "y0": 0.8260367730900798,
+      "x1": 0.9044355976617616,
+      "y1": 0.8421848631698974
+     },
+     {
+      "x0": 0.14291352549889133,
+      "y0": 0.8415696978335234,
+      "x1": 0.3433649667405765,
+      "y1": 0.857717787913341
+     },
+     {
+      "x0": 0.34830380971578306,
+      "y0": 0.8415696978335234,
+      "x1": 0.3835867567022777,
+      "y1": 0.857717787913341
+     },
+     {
+      "x0": 0.38820604716790963,
+      "y0": 0.8415696978335234,
+      "x1": 0.4583620439427534,
+      "y1": 0.857717787913341
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/6/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 7,
+   "mode": "text",
+   "find": [
+    "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 7,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.20338258415642005,
+      "y0": 0.07635119726339795,
+      "x1": 0.22646230598669623,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.23261076395887922,
+      "y0": 0.07635119726339795,
+      "x1": 0.29118089094940536,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.2973009070751864,
+      "y0": 0.07635119726339795,
+      "x1": 0.35970399113082036,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.36582400725660147,
+      "y0": 0.07635119726339795,
+      "x1": 0.3899326547067123,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.3960509977827051,
+      "y0": 0.07635119726339795,
+      "x1": 0.4557387220318484,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.4617516629711751,
+      "y0": 0.07635119726339795,
+      "x1": 0.47849721830276154,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.48432779681515814,
+      "y0": 0.07635119726339795,
+      "x1": 0.5301091312235435,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.5361220721628703,
+      "y0": 0.07635119726339795,
+      "x1": 0.6322655513001411,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.6382968957871397,
+      "y0": 0.07635119726339795,
+      "x1": 0.6736651683128402,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.679611187260633,
+      "y0": 0.07635119726339795,
+      "x1": 0.7065138278572868,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.7126622858294698,
+      "y0": 0.07635119726339795,
+      "x1": 0.811439145333602,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.8174587784720821,
+      "y0": 0.07635119726339795,
+      "x1": 0.8575985889941543,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.8634124370086677,
+      "y0": 0.07635119726339795,
+      "x1": 0.9044239064704697,
+      "y1": 0.09249928734321551
+     },
+     {
+      "x0": 0.20338258415642005,
+      "y0": 0.09188412200684151,
+      "x1": 0.2228585567425922,
+      "y1": 0.10803221208665907
+     },
+     {
+      "x0": 0.22756651884700663,
+      "y0": 0.09188412200684151,
+      "x1": 0.29007667808909493,
+      "y1": 0.10803221208665907
+     },
+     {
+      "x0": 0.294677565007055,
+      "y0": 0.09188412200684151,
+      "x1": 0.368457387623463,
+      "y1": 0.10803221208665907
+     },
+     {
+      "x0": 0.20338258415642005,
+      "y0": 0.11426667616875713,
+      "x1": 0.23311100584559563,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.23844803467042935,
+      "y0": 0.11426667616875713,
+      "x1": 0.31101322314049584,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.3164405966539004,
+      "y0": 0.11426667616875713,
+      "x1": 0.3405492441040112,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.34585783108244306,
+      "y0": 0.11426667616875713,
+      "x1": 0.456934952630518,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.46234392259625073,
+      "y0": 0.11426667616875713,
+      "x1": 0.48645257004636155,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.49176283007458177,
+      "y0": 0.11426667616875713,
+      "x1": 0.6114879459786333,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.6167095343680709,
+      "y0": 0.11426667616875713,
+      "x1": 0.6445407175972586,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.6497623059866962,
+      "y0": 0.11426667616875713,
+      "x1": 0.6852493650473694,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.6904709534368071,
+      "y0": 0.11426667616875713,
+      "x1": 0.7128563596049183,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.7180779479943559,
+      "y0": 0.11426667616875713,
+      "x1": 0.7368545857689981,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.742057770610764,
+      "y0": 0.11426667616875713,
+      "x1": 0.7689604112074178,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.7742991130820399,
+      "y0": 0.11426667616875713,
+      "x1": 0.8732851038097157,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.8784882886514814,
+      "y0": 0.11426667616875713,
+      "x1": 0.9045008667607336,
+      "y1": 0.1304147662485747
+     },
+     {
+      "x0": 0.20338258415642005,
+      "y0": 0.1299415621436716,
+      "x1": 0.24714956661963314,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.25175045353759323,
+      "y0": 0.1299415621436716,
+      "x1": 0.30317331183229185,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.3077741987502519,
+      "y0": 0.1299415621436716,
+      "x1": 0.3348826244708728,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.3396173553719008,
+      "y0": 0.1299415621436716,
+      "x1": 0.39285379963716993,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.39745468655512994,
+      "y0": 0.1299415621436716,
+      "x1": 0.41058645434388225,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.41518734126184237,
+      "y0": 0.1299415621436716,
+      "x1": 0.4392959887119532,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.4442063898407579,
+      "y0": 0.1299415621436716,
+      "x1": 0.5065893972989317,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.5113241281999596,
+      "y0": 0.1299415621436716,
+      "x1": 0.5327057044950614,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.5373249949606933,
+      "y0": 0.1299415621436716,
+      "x1": 0.5980935093731102,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.6028282402741382,
+      "y0": 0.1299415621436716,
+      "x1": 0.6250279379157427,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.6298329369078813,
+      "y0": 0.1299415621436716,
+      "x1": 0.6895223342068131,
+      "y1": 0.14608965222348919
+     },
+     {
+      "x0": 0.6941232211247732,
+      "y0": 0.1299415621436716,
+      "x1": 0.758634347913727,
+      "y1": 0.14608965222348919
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/7/image"
+   }
+  },
+  {
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "page": 5,
+   "mode": "text",
+   "find": [
+    "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+   ],
+   "occurrence": 0,
+   "view": {
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 5,
+    "pages": 8,
+    "width": 595.32,
+    "height": 841.92,
+    "mode": "text",
+    "found": true,
+    "boxes": [
+     {
+      "x0": 0.14285204595847611,
+      "y0": 0.7996874287343215,
+      "x1": 0.18561185244910297,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.19103587986293086,
+      "y0": 0.7996874287343215,
+      "x1": 0.2869852852247531,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.2924126587381576,
+      "y0": 0.7996874287343215,
+      "x1": 0.31487000604716786,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.32002132634549485,
+      "y0": 0.7996874287343215,
+      "x1": 0.36682824027413824,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.3720431364644225,
+      "y0": 0.7996874287343215,
+      "x1": 0.3896770812336222,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.3950141100584559,
+      "y0": 0.7996874287343215,
+      "x1": 0.4248763757306994,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.4300795605724652,
+      "y0": 0.7996874287343215,
+      "x1": 0.45348887321104614,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.4586920580528119,
+      "y0": 0.7996874287343215,
+      "x1": 0.47645817375529126,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.481661358597057,
+      "y0": 0.7996874287343215,
+      "x1": 0.5563262245515017,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.5616632533763354,
+      "y0": 0.7996874287343215,
+      "x1": 0.5794310421286031,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.5846342269703688,
+      "y0": 0.7996874287343215,
+      "x1": 0.657298125377948,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.6625013102197137,
+      "y0": 0.7996874287343215,
+      "x1": 0.7596720419270308,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.7648752267687966,
+      "y0": 0.7996874287343215,
+      "x1": 0.8657099375125983,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.8709131223543639,
+      "y0": 0.7996874287343215,
+      "x1": 0.9044962507558959,
+      "y1": 0.8158355188141392
+     },
+     {
+      "x0": 0.1428353154605926,
+      "y0": 0.8150783922462943,
+      "x1": 0.17449109050594636,
+      "y1": 0.8312264823261117
+     },
+     {
+      "x0": 0.17952529731908887,
+      "y0": 0.8150783922462943,
+      "x1": 0.22248586978431767,
+      "y1": 0.8312264823261117
+     },
+     {
+      "x0": 0.22748828865148152,
+      "y0": 0.8150783922462943,
+      "x1": 0.2515969361015924,
+      "y1": 0.8312264823261117
+     },
+     {
+      "x0": 0.2567064301552106,
+      "y0": 0.8150783922462943,
+      "x1": 0.2706262043942753,
+      "y1": 0.8312264823261117
+     },
+     {
+      "x0": 0.275647026809111,
+      "y0": 0.8150783922462943,
+      "x1": 0.300930155210643,
+      "y1": 0.8312264823261117
+     },
+     {
+      "x0": 0.3058790364845797,
+      "y0": 0.8150783922462943,
+      "x1": 0.3431930659141302,
+      "y1": 0.8312264823261117
+     },
+     {
+      "x0": 0.348401269905261,
+      "y0": 0.8150783922462943,
+      "x1": 0.3613322717194114,
+      "y1": 0.8312264823261117
+     },
+     {
+      "x0": 0.36633469058657525,
+      "y0": 0.8150783922462943,
+      "x1": 0.40646278976012895,
+      "y1": 0.8312264823261117
+     }
+    ],
+    "image": "/api/v1/sources/fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105/pages/5/image"
    }
   }
  ]

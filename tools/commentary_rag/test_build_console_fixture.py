@@ -211,17 +211,33 @@ def test_the_committed_demo_fixture_is_what_its_api_answered() -> None:
         _demo_api(fixture), lambda sha: True, records, bcf.API
     )
     assert bcf._same(made, fixture)
-    assert set(fixture["runs"]) == {"run_2", "live_4700.00_1368.00"}  # as the LIVE gate asked it
+    # as the LIVE gate asked them: pair A and pair B
+    assert set(fixture["runs"]) == {"run_2", "live_4700.00_1368.00", "live_1012.00_1745.00"}
     # the current brief of every position the runs ask about, also of those another fixture holds
     # in an earlier form (analyst-comparison.json: briefs of version 2)
     asked = {code for run in fixture["runs"].values() for code in run["positions"]}
-    assert set(fixture["positions"]) == asked == {"4700.00", "1368.00"}
+    assert set(fixture["positions"]) == asked == {"4700.00", "1368.00", "1012.00", "1745.00"}
     for run in fixture["runs"].values():
         released = [s["index"] for s in run["record"]["statements"] if s["where"] == "claims" and s["released"]]
-        assert released and released == [c["index"] for c in run["response"]["answer"]["claims"]]
+        assert released == [c["index"] for c in run["response"]["answer"]["claims"]]
         # every place a released statement opens has the API's own view, found and marked
         places = bcf._places(run["response"])
         assert len(places) == sum(len(c["anchors"]) + len(c["citations"]) for c in run["response"]["answer"]["claims"])
+    # pair B's LIVE run released none of its statements; pair A's released some
+    assert not fixture["runs"]["live_1012.00_1745.00"]["response"]["answer"]["claims"]
+    assert fixture["runs"]["live_4700.00_1368.00"]["response"]["answer"]["claims"]
+    # every place of a brief the console opens beside the answer (the amendment's row, the
+    # commentary's sentences, the in-force sentence at the occurrence its brief counted) has the
+    # API's own view of it
+    for code, brief in fixture["positions"].items():
+        shown = [a for a in brief["anchors"] if a["claim"] in bcf.BRIEF_CLAIMS]
+        assert {a["claim"] for a in shown} == set(bcf.BRIEF_CLAIMS), code
+        for a in shown:
+            assert any(
+                (e["sha256"], e["page"], e["mode"], e["find"], e["occurrence"])
+                == (a["document_sha256"], a["page"], a["mode"], a["find"], a.get("occurrence"))
+                for e in fixture["pages"]
+            ), (code, a["claim"], a["page"])
     assert all(e["view"]["found"] and e["view"]["boxes"] for e in fixture["pages"])
     generated = fixture["_generated"]
     assert generated["command"].endswith(
@@ -240,6 +256,17 @@ def test_a_citation_the_api_does_not_mark_refuses_the_demo_fixture() -> None:
         bcf.demo_fixture(_demo_api(fixture, unmarked=text), lambda sha: True, [], bcf.API)
     except bcf.FixtureError as exc:
         assert f"{cited}: page" in str(exc) and "does not mark it" in str(exc)
+    else:
+        raise AssertionError("not refused")
+
+
+def test_a_brief_place_the_api_does_not_mark_refuses_the_demo_fixture() -> None:
+    fixture = _demo()
+    records = _records(fixture)
+    try:
+        bcf.demo_fixture(_demo_api(fixture, unmarked=SENTENCE), lambda sha: True, records, bcf.API)
+    except bcf.FixtureError as exc:
+        assert "1012.00, in_force: page 4 does not mark it" in str(exc)
     else:
         raise AssertionError("not refused")
 
