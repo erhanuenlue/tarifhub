@@ -357,7 +357,7 @@ citing `p5/s2.4/2` / «Die Änderung tritt am 1. Juli 2026 in Kraft.» / «Die B
 `5f8424f` and [0, 2] on `5e25b29`; now [0]: the entry into force names no position and stands behind the middle, which
 `5f8424f` showed. With the middle citing `p6/s2.5/5`, which `answer-gate/5` withholds, it stays [0, 2].
 
-**Measurement (REPLAY).** The four exports of this revision are identical byte for byte to those of `5e25b29`, and the
+**Measurement (REPLAY).** The four exports of `af1956e` and of `3531b80` are identical byte for byte to those of `5e25b29`, and the
 comparison with `5f8424f` is identical to the committed one: 1351 / 675, 155 / 69, 3531 / 480, 1332 / 796 statements / released on
 both sides, nothing lost or gained, bucket (iv) empty, bucket (iii) 294 / 26 / 745 / 495 as before. No visible text or reason of
 a recorded, LIVE or set answer changed. Every derived report of the measurement, written again with the commands of
@@ -376,7 +376,29 @@ visible are the P1 sentences of the recheck, open as above. Script and result:
 [attribution_cases.py](2026-12-18-true-reason/review-5e25b29/attribution_cases.py),
 [attribution_cases.json](2026-12-18-true-reason/review-5e25b29/attribution_cases.json).
 
-REVIEW_PLACEHOLDER
+**The review of this round.** One read-only Codex run (codex-cli 0.177.1, model `gpt-6.3-astra`, reasoning effort `ultra`,
+sandbox read-only, as its header states) of `5e25b29..af1956e` in a fresh clone at `af1956e` (no `.env*` file, nothing under
+`tools/commentary_rag/local/`, `data/raw` copied in), against the two findings and the criteria of this round. It confirmed that
+both new tests fail on `5e25b29` and pass on `af1956e`, that the exports are identical and that the control stays, and reported
+1 P1 and 1 P2. Both were reproduced on the pinned passages and corrected test-first in `3531b80` (the new tests fail on
+`af1956e`):
+
+| Finding | `5f8424f` | `5e25b29` | `af1956e` | `3531b80` |
+| --- | --- | --- | --- | --- |
+| P1 the answer of P1 with «Betroffen ist die Taxe pro Auftrag.» (`p5/s2.4/2`) and «Sie wird um CHF 5 gekürzt, nicht um 1368.00 Schweizer Franken.» (`p5/s2.4/2`, `p6/s2.5/5`) behind it: the amount ended the look back | [0, 1, 2, 3] | [0, 2, 3] | [0, 3] | [0] |
+| P2 «Die Auftragstaxe beträgt pro Position 1368.00 Schweizer Franken.» (`p5/s2.4/2`) | «Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1368.00» | «Die Position 1368.00 ...» | «Die Position 1368.00 ...» | «Die Angabe 1368.00 ...» |
+
+**Recheck of the correction only.** One read-only Codex run (the same CLI, model and effort) of `af1956e..3531b80` in the same
+clone at `3531b80`. It confirmed that both examples now pass and reported 1 P1 and 1 P2, variants of the same two forms; both
+were reproduced. Erhan's word allowed one round and one recheck: they are open, for Erhan.
+
+| Finding | `5f8424f` | `5e25b29` | `3531b80` |
+| --- | --- | --- | --- |
+| P1 as above, the last statement «Sie wird nicht um 1368.00, sondern um 5 Franken gekürzt.»: the unit stands only behind the second number, so 1368.00 still counts as a named position and ends the look back | [0, 1, 2, 3] | [0, 2, 3] | [0, 3] |
+| P2 «Die Kürzung beträgt pro abgerechnete Position 1368.00 statt 5 Franken.» (`p5/s2.4/2`): a word between «pro» and «Position» | «Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1368.00» | «Die Position 1368.00 ...» | «Die Position 1368.00 ...» |
+
+Both are constructed, and neither changes a recorded, LIVE or set answer. The P2 sentence can also be read as naming the
+position 1368.00 per billed position. As in the earlier rounds, a rule over German words that closes one form leaves the next.
 
 ## LIVE
 
@@ -466,7 +488,7 @@ The amendment pages of (a): [page 5](2026-12-18-true-reason/live/1-claude-1012-1
   the committed earlier ones.
 - **LIVE samples are small**, and a target that a LIVE run does not produce is evidenced by the replay only.
 - **Context-dependent references and causal attribution remain residual sources of error**, and these results hold only
-  for the cases checked. A statement behind a withheld one goes only where it names no position; one that names a position
+  for the cases checked. The recheck of this round left two constructed variants open (above). A statement behind a withheld one goes only where it names no position; one that names a position
   but continues the withheld one's topic in other words is not seen.
 - **The clause reading has known gaps**: the sentences of the recheck's P1 rows above are shown, two of them again since the
   correction. They are constructed; over every recorded and LIVE answer the replay changes no release against `5f8424f`.
@@ -510,7 +532,7 @@ diff -r "$OUT/compared" docs/evidence/2026-12-18-true-reason/measurement/compare
 git worktree remove "$BASE"
 ```
 
-The tests of this ticket: `python -m pytest tools/commentary_rag/test_true_reason.py -q` with `$RUN` (156 tests).
+The tests of this ticket: `python -m pytest tools/commentary_rag/test_true_reason.py -q` with `$RUN` (160 tests).
 
 The 35 attribution cases on a checkout (here this one; for another revision, a worktree of it with `data/raw` copied in):
 
