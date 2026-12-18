@@ -20,9 +20,13 @@ writes what it decides:
 Each row carries its key, the decision (mark, released, confirmed_by, cause, reason), the kind the
 withholding check returned, the cause's reporting group, the basis of the public reason where the gate
 names one, and whether a recorded verdict was there for it (``judged``: of the source check,
-``second``: the second check's state). It imports nothing that came with #192 or #211 and reads what
-is new with ``get``, so the same file runs in a checkout of 5f8424f: that is how both sides of the
-comparison are made.
+``second``: the second check's state). Each row also carries what a reader sees of the statement
+(``shown``), read from the visible answer of its mode and not from the generated one: whether it is
+shown, a digest of its words, each citation shown beside it, each amendment row it opens, and each
+commentary page its citations open. An identity the replay does not know (no stored passage carries
+its document's hash) is written as ``UNKNOWN``. It imports nothing that came with #192 or #211 and
+reads what is new with ``get``, so the same file runs in an earlier checkout: that is how both sides
+of the comparison are made.
 
 ``compare`` sets two exports against each other, occurrence by occurrence, in four buckets that
 exclude each other, in this order: a changed decision whose new path needs a recorded verdict that is
@@ -30,7 +34,9 @@ not there (``unavailable``), a lost release (``lost``), a gained one (``gained``
 reason or basis without a change in release (``changed_cause``). A statement withheld for the same
 missing verdict on both sides is counted as replay coverage (``coverage``), not as a change, even
 where the wording of its reason is new. A wording that stands in
-two runs is two rows, whatever it says.
+two runs is two rows, whatever it says. What a reader sees is compared apart, wherever the release
+is the same on both sides: a known part that differs is a ``changed_display``; an unknown part, on
+either side, is ``display_unknown`` (coverage, counted by part), never equal.
 
 ``labelled`` lists every release a comparison lost in the recorded and the live runs with the label
 the repository holds for it and where that label comes from (``lost.json``), and for Erhan to
@@ -40,6 +46,7 @@ confirm, beside each blind label unchanged, the context it was shown in (``conte
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -74,6 +81,10 @@ ABOUT = ("kind", "group", "basis", "judged", "second")  # what the decision was 
 NO_VERDICT = frozenset(
     {"judge_no_verdict", "call_failed", "not_configured", "not_judged", "no_judge_answered"}
 )
+# what a reader sees (``shown``): an identity part the replay does not know is never equal to anything
+UNKNOWN = "unknown"
+ANCHOR = ("position", "document_sha256", "edition", "page", "mode", "find")  # an amendment row
+# the three LIVE runs of 18 December: a reference beside the four exports, in none of them
 
 
 # --- the live runs --------------------------------------------------------------------------------
@@ -195,9 +206,74 @@ def about(gated: answer_gate.Gated, r: Mapping) -> dict:
     }
 
 
-def rows(gated: answer_gate.Gated, positions: Sequence[str], **key) -> Iterator[dict]:
-    """One row per statement of an answer: its key, its decision, what it was read from, and what
-    it says."""
+def _sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _kept(value):
+    return list(value) if isinstance(value, list | tuple) else value
+
+
+def shown(
+    gated: answer_gate.Gated, r: Mapping, records: Mapping[str, Mapping] | None
+) -> dict | str:
+    """What a reader sees of one statement, read from the visible answer of the gate's mode: whether
+    it is shown, a digest of its words, each citation shown beside it (passage, edition, the
+    document's hash), each amendment row it opens (``ANCHOR``), and each commentary page its
+    citations open (the console opens the edition's document at the passage's page and finds the
+    passage's text: ``AgentPanel``). ``records`` are the passages the run was given; a part they do
+    not give is ``UNKNOWN``, and so is the whole record where there is no visible answer to read (a
+    run record read alone)."""
+    if not hasattr(gated, "answer"):
+        return UNKNOWN
+    visible = [
+        c
+        for c in (gated.answer or {}).get("claims") or []
+        if r["where"] == "claims" and c["index"] == r["index"]
+    ]
+    if not visible:
+        return {"released": False, "text_sha256": None, "citations": [], "anchors": [], "links": []}
+    (claim,) = visible
+    given = records or {}
+    cited = [(pid, given.get(pid)) for pid in claim.get("citations") or []]
+    return {
+        "released": True,
+        "text_sha256": _sha256(claim["text"]),
+        "citations": [
+            {
+                "passage_id": pid,
+                "edition": p["edition"] if p else UNKNOWN,
+                "document_sha256": (p or {}).get("document_sha256") or UNKNOWN,
+            }
+            for pid, p in cited
+        ],
+        "anchors": [
+            {
+                k: (a.get(k) or UNKNOWN) if k == "document_sha256" else _kept(a.get(k, UNKNOWN))
+                for k in ANCHOR
+            }
+            for a in claim.get("anchors") or []
+        ],
+        "links": [
+            {
+                "document_sha256": (p or {}).get("document_sha256") or UNKNOWN,
+                "edition": p["edition"] if p else UNKNOWN,
+                "page": p["page"] if p else UNKNOWN,
+                "find_sha256": _sha256(p["text"]) if p else UNKNOWN,
+            }
+            for _, p in cited
+        ],
+    }
+
+
+def rows(
+    gated: answer_gate.Gated,
+    positions: Sequence[str],
+    records: Mapping[str, Mapping] | None = None,
+    **key,
+) -> Iterator[dict]:
+    """One row per statement of an answer: its key, its decision, what it was read from, what it
+    says, and what a reader sees of it (``shown``; ``records``: the passages the run was given)."""
     claims = gated.protocol["answer"]["claims"]
     for r in gated.protocol["gate"]["statements"]:
         is_claim = r["where"] == "claims"
@@ -210,6 +286,7 @@ def rows(gated: answer_gate.Gated, positions: Sequence[str], **key) -> Iterator[
             "positions": list(positions),
             "citations": list(claims[r["index"]]["citations"]) if is_claim else [],
             "text": claims[r["index"]]["text"] if is_claim else None,
+            "shown": shown(gated, r, records),
             **({"attribution": r["attribution"]} if r.get("attribution") else {}),
             **({"diagnosis": r["diagnosis"]} if r.get("diagnosis") else {}),
         }
@@ -221,21 +298,26 @@ def decisions() -> list[dict]:
     found = [
         row
         for run in place_replay.recorded()
-        for row in rows(run.gated(), asked_about(run), family=run.family, run_id=run.run_id)
+        for row in rows(
+            run.gated(), asked_about(run), run.records, family=run.family, run_id=run.run_id
+        )
     ]
-    again = gate_replay.calibration(passage_replay.JUDGED, passage_replay.inputs()["after"])
-    for run, gated in again:
+    after = passage_replay.inputs()["after"]
+    for run, gated in gate_replay.calibration(passage_replay.JUDGED, after):
         key = {"family": "calibration, envelope", "run_id": run["run_id"]}
-        found += rows(gated, gate_replay.QUESTIONS[run["question"]], **key)
+        found += rows(gated, gate_replay.QUESTIONS[run["question"]], after, **key)
     return found
 
 
 def live_decisions() -> list[dict]:
     """Every statement of the live runs, decided under their own verdicts."""
+    after = passage_replay.inputs()["after"]
     return [
         row
         for run in live_runs()
-        for row in rows(replayed_live(run), run["positions"], family="live", run_id=run["run_id"])
+        for row in rows(
+            replayed_live(run), run["positions"], after, family="live", run_id=run["run_id"]
+        )
     ]
 
 
@@ -247,18 +329,24 @@ def enforced_decisions() -> list[dict]:
         for run, mode, number, gated in second_check_replay.over_every_run()
         if mode == "enforced"
         for row in rows(
-            gated, asked_about(run), family=run.family, run_id=run.run_id, **{"pass": number}
+            gated,
+            asked_about(run),
+            run.records,
+            family=run.family,
+            run_id=run.run_id,
+            **{"pass": number},
         )
     ]
 
 
 def set_decisions() -> list[dict]:
     """Every labelled statement of S1, S2 and S3 at each of its places, per pass: what today's gate
-    decides without a second check, and the product with it, each with the reason the gate gives."""
+    decides without a second check, and the product with it, each with the reason the gate gives
+    and what a reader sees in that mode."""
     out = []
     for name in second_check_replay.SETS:
         today, product = second_check_replay.measured(name), second_check_replay.as_product(name)
-        gated: dict[tuple, answer_gate.Gated] = {}  # the product's answer per answer and pass
+        gated: dict[tuple, dict[str, answer_gate.Gated]] = {}  # per answer and pass, by mode
         for number, unit, place, _, with_it in second_check_replay.decisions(name):
             key = {"family": name, "run_id": place.answer, "where": "claims", "index": place.index}
             without = today._at("V0", "on_top", number, unit, place)
@@ -266,10 +354,14 @@ def set_decisions() -> list[dict]:
             said = answer.answer["claims"][place.index]
             at = (place.answer, number)
             if at not in gated:
-                gated[at] = second_check_replay.enforced(product, number, place.answer)
+                judges = gate_replay.recorded(today.v0[at]["verdicts"])
+                gated[at] = {  # the answer as a reader gets it: today's gate alone (as _rows), and
+                    "baseline": today.answers[place.answer].gate(judges),  # the product
+                    "enforced": second_check_replay.enforced(product, number, place.answer),
+                }
             gate_rows = {
                 "baseline": today._rows[at],
-                "enforced": gated[at].protocol["gate"]["statements"],
+                "enforced": gated[at]["enforced"].protocol["gate"]["statements"],
             }
             verdicts = today.v0[at]["verdicts"].get(f"claims:{place.index}") or {}
             for mode, decided in (("baseline", without), ("enforced", with_it)):
@@ -279,7 +371,7 @@ def set_decisions() -> list[dict]:
                     if (r["where"], r["index"]) == ("claims", place.index)
                 ]
                 read = (
-                    about(gated[at], row)
+                    about(gated[at][mode], row)
                     if mode == "enforced"
                     else {
                         "kind": row.get("kind"),
@@ -312,6 +404,7 @@ def set_decisions() -> list[dict]:
                         "text": said["text"],
                         "citations": list(said["citations"]),
                         "positions": [p["bag_code"] for p in answer.positions],
+                        "shown": shown(gated[at][mode], row, answer.records),
                     }
                 )
     return out
@@ -488,10 +581,39 @@ SAME = ("text", "citations", "positions", "label", "route")  # what both sides m
 READ = ("judged", "second")  # whether each check was asked: the same on both sides
 
 
+def seen_alike(was, now) -> tuple[str, set[str]]:
+    """Two ``shown`` records part by part: «changed» where a part known on both sides differs or the
+    parts do not line up, else «unknown» where a part is ``UNKNOWN`` on either side, else «same»;
+    with the paths of the unknown parts. An unknown part is never equal to anything."""
+    unknown: set[str] = set()
+
+    def alike(a, b, at: str) -> bool:
+        if UNKNOWN in (a, b):
+            unknown.add(at or "shown")
+            return True  # no known difference here; that it is unknown is counted
+        if isinstance(a, Mapping) and isinstance(b, Mapping):
+            if a.keys() != b.keys():
+                return False
+            found = [alike(a[k], b[k], f"{at}.{k}".lstrip(".")) for k in a]  # every part is read
+            return all(found)
+        if isinstance(a, list) and isinstance(b, list):
+            if len(a) != len(b):
+                return False
+            found = [alike(x, y, at) for x, y in zip(a, b, strict=True)]
+            return all(found)
+        return a == b
+
+    if not alike(was, now, ""):
+        return "changed", unknown
+    return ("unknown" if unknown else "same"), unknown
+
+
 def compared(before: Sequence[Mapping], after: Sequence[Mapping]) -> dict:
     """Every statement two exports decide differently, in the four buckets of the module's text, and
     the replay coverage: statements no recorded verdict decides on either side. Both must hold the
-    same statements, with the same words, citations and positions."""
+    same statements, with the same words, citations and positions. Beside them, for every statement
+    released alike on both sides, what a reader sees: ``changed_display`` where it differs,
+    ``display_unknown`` (counted by part) where the replay cannot say."""
     old, new = keyed(before), keyed(after)
     if old.keys() != new.keys():
         raise ValueError("the two exports hold different statements")
@@ -503,6 +625,22 @@ def compared(before: Sequence[Mapping], after: Sequence[Mapping]) -> dict:
             raise ValueError(f"{key}: the statement was read otherwise")
         if was["released"] and row["released"] and was.get("confirmed_by") != row.get("confirmed_by"):
             raise ValueError(f"{key}: the statement was confirmed otherwise")
+        for side in (was, row):
+            seen = side.get("shown", UNKNOWN)
+            if seen != UNKNOWN and seen["released"] not in (UNKNOWN, side["released"]):
+                raise ValueError(f"{key}: the decision and what the reader sees disagree")
+    display: list[dict] = []
+    unknown, parts = 0, Counter()
+    for key, row in new.items():
+        was = old[key]
+        if was["released"] != row["released"]:
+            continue  # what is seen follows the release: a lost or a gained one
+        how, where = seen_alike(was.get("shown", UNKNOWN), row.get("shown", UNKNOWN))
+        if how == "changed":
+            display.append({**row, "before": {"shown": was.get("shown", UNKNOWN)}})
+        elif how == "unknown":
+            unknown += 1
+            parts.update(where)
     moved = {"unavailable": [], "lost": [], "gained": [], "changed_cause": []}
     coverage = Counter()
     for key, row in new.items():
@@ -529,6 +667,8 @@ def compared(before: Sequence[Mapping], after: Sequence[Mapping]) -> dict:
         "causes_after": dict(Counter(r["cause"] for r in new.values() if r["cause"]).most_common()),
         "coverage": dict(coverage.most_common()),
         **moved,
+        "changed_display": display,
+        "display_unknown": {"statements": unknown, "parts": dict(sorted(parts.items()))},
     }
 
 
@@ -571,6 +711,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = compared(*sides)
         files[args.write / name] = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
         counts = {k: len(v) for k, v in result.items() if isinstance(v, list)}
+        counts["display_unknown"] = result["display_unknown"]["statements"]
         print(f"{name}: {result['statements']} statements, {result['released']}, {counts}")
     gate_replay.write(files)
     return 0
