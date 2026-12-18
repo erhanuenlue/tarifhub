@@ -5,14 +5,15 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import gate_replay
 import judge_decision as jd
+import judge_eval as je
 
 
 @pytest.fixture(scope="module")
@@ -22,7 +23,7 @@ def made() -> dict:
 
 
 def test_the_committed_report_and_blocks_are_what_the_stored_files_say(made):
-    stored = jd.report_file(gate_replay.MEASURED)
+    stored = jd.report_file(jd.MEASURED)
 
     assert json.loads(stored.read_text(encoding="utf-8")) == json.loads(json.dumps(made))
     assert stored.with_suffix(".md").read_text(encoding="utf-8") == jd.text(made)
@@ -70,7 +71,7 @@ def test_only_one_variant_fails_no_rule_and_nothing_is_passed_on_the_local_route
 def test_the_denominators_beyond_the_rules_are_kept_apart(made):
     for variant, routes in made["false_releases_s3"].items():
         counted = {r: [of[k]["n"] for k in of] for r, of in routes.items()}
-        assert counted == {"claude": [5, 7, 5, 2], "local": [15, 21, 19, 3]}, variant
+        assert counted == {"claude": [5, 7, 5, 2, 2], "local": [15, 21, 19, 6, 3]}, variant
 
 
 def test_the_pair_starts_from_what_today_shows_and_each_statement_has_one_outcome(made):
@@ -102,3 +103,81 @@ def test_code_confirmed_and_uncited_rows_are_never_asked(made):
 
 def test_every_row_of_the_filled_sheets_has_a_note_or_an_empty_one():
     assert len(jd.reasons("s2")) == 45 and len(jd.reasons("s3")) == 60
+
+
+# --- the review of 352d7ce: F13 (the second judge's calls, two release columns) and F18 -------------------
+
+# The product asks the second judge about every statement the judges of today's check release, before
+# the attribution reads the answer (answer_gate.gate). sets.json of 18 December, enforced: V1b answered
+# 96, 42, 72 and 30 times; the report of that day counted 87, 33, 72 and 21.
+CALLS = {("s2", "claude"): 96, ("s2", "local"): 42, ("s3", "claude"): 72, ("s3", "local"): 30}
+USD = {  # V1b per answer, mean and dearest, over those calls
+    ("s2", "claude"): (0.4113, 0.4768),
+    ("s2", "local"): (0.2068, 0.2358),
+    ("s3", "claude"): (0.2312, 0.3277),
+    ("s3", "local"): (0.1434, 0.2332),
+}
+
+
+def test_the_second_judge_is_counted_for_every_call_the_product_makes(made):
+    of = {(n, r): cell for n, routes in made["added"]["V1b"].items() for r, cell in routes.items()}
+
+    assert {k: cell["calls"] for k, cell in of.items()} == CALLS
+    assert {k: (cell["answered"], cell["failed"], cell["not_recorded"]) for k, cell in of.items()} == {
+        k: (n, 0, 0) for k, n in CALLS.items()
+    }
+    assert {k: (c["per_answer"]["usd_mean"], c["per_answer"]["usd_max"]) for k, c in of.items()} == USD
+
+
+def test_the_calls_today_s_gate_does_not_show_are_withheld_by_the_attribution_or_by_the_judge(made):
+    split = {"baseline": Counter(), "enforced": Counter()}
+    for routes in made["added"]["V1b"].values():
+        for cell in routes.values():
+            for mode, causes in cell["not_shown_today"].items():
+                split[mode].update(causes)
+
+    assert split == {
+        "baseline": {"unclear_reason": 15, "foreign_reason": 9, "foreign_section": 3},
+        "enforced": {"judge_partly": 9, "unclear_reason": 6, "foreign_reason": 9, "foreign_section": 3},
+    }
+
+
+def test_a_call_that_failed_counts_and_a_call_the_log_does_not_hold_does_not(monkeypatch):
+    m = jd.measured("s2")
+    (first, second) = sorted(k for k in m.entries if k[:2] == ("V1b", 2))[:2]
+    entry, verdict = m.entries[first]
+    monkeypatch.setitem(m.entries, first, (entry | {"answer": None, "error": "timeout"}, verdict))
+    monkeypatch.delitem(m.entries, second)
+
+    cells = [jd.added("s2", "V1b", route) for route in ("claude", "local")]
+
+    assert sum(c["failed"] for c in cells) >= 1 and sum(c["not_recorded"] for c in cells) >= 1
+    assert sum(c["calls"] + c["not_recorded"] for c in cells) == 96 + 42
+    assert sum(c["answered"] + c["failed"] for c in cells) == sum(c["calls"] for c in cells)
+
+
+def test_the_historical_gate_and_today_s_replay_are_two_columns(made):
+    local = made["false_releases_s3"]["V0"]["local"]
+
+    # the gate of the runs (answer-gate/2) released six of them; today's gate, replayed, three
+    assert local["reachable_released_recorded"]["rows"] == ["r009", "r020", "r028", "r037", "r047", "r054"]
+    assert local["reachable_released_today"]["rows"] == ["r009", "r020", "r037"]
+    text = jd.beyond_text(made)
+    assert "the historical gate released (recorded)" in text
+    assert "today's gate releases (replayed, pass 1)" in text
+
+
+def test_the_decision_report_refuses_tables_that_leave_a_variant_out(tmp_path, monkeypatch):
+    monkeypatch.setattr(jd, "DERIVED", jd.DERIVED)  # main sets it to its folder
+    for name in ("s1", *jd.SHEETS):
+        made = je.tables_in(jd.DERIVED, name)
+        if name == "s2":
+            made["not_complete"] = ["V2a"]
+        target = je.tables_file(tmp_path, name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(made), encoding="utf-8")
+
+    with pytest.raises(SystemExit, match="V2a"):
+        jd.main(["--write", str(tmp_path)])
+
+    assert not jd.report_file(tmp_path).exists()

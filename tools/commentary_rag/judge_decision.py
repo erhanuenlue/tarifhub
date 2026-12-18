@@ -12,13 +12,17 @@ and before S2 and S3 were opened.
 
 * ``verdicts``: each rule per variant as passed, failed or not readable, with its counts;
 * ``examples``: the rows a variant gets wrong against the human reference;
-* ``false_releases``: what a variant's own decision lets through on S3, over three denominators;
+* ``false_releases``: what a variant's own decision lets through on S3, over the denominators kept
+  apart, with two release columns: what the gate of the runs released as recorded, and what today's
+  gate releases when pass 1 is replayed;
 * ``pair``: today's gate against today's gate with a variant on top, on the same statements, every
   withheld statement by what withheld it (``KINDS``);
 * ``per_answer``: the same pair as a reader of one answer sees it;
+* ``added``: what the pair adds per answer, counted where the product makes its calls (``asked``);
 * ``in_place``: whether a variant in the place of today's judges releases more errors than on top.
 
-A row of a sheet counts once per route, as in ``judge_eval``.
+A row of a sheet counts once per route, as in ``judge_eval``. The report refuses tables that leave a
+variant out (``judge_eval.final``).
 """
 
 from __future__ import annotations
@@ -38,9 +42,12 @@ import judge_eval as je
 import judge_runs as jr
 import judge_tables as jt
 import judge_v0 as v0
+import second_check_replay as scr
 
 PAGE = jr.ROOT / "docs/evidence/2026-12-17-judge-v2-evaluation.md"
-DERIVED = gate_replay.MEASURED  # the measurement whose tables are read: the command's target
+# the measurement whose report is committed: the calls and release columns of 18 December corrected
+MEASURED = gate_replay.EVIDENCE / "2026-12-18-visible-measure/measurement"
+DERIVED = MEASURED  # the measurement whose tables are read: the command's target
 FILLED = {  # the sheets as Erhan judged them: his reason stands in the last column
     "s2": jr.EVIDENCE / "erhan/facts-guard-mixed-erhan-final.md",
     "s3": jr.EVIDENCE / "erhan/blind-sheet-new-questions-erhan-v1.md",
@@ -229,19 +236,38 @@ def v0_cited(name: str, route: str) -> dict:
     }
 
 
+@cache
+def released_then(name: str) -> frozenset[tuple[str, int]]:
+    """The claims (run, index) the gate of the runs released as they ran, from their records."""
+    runs = {r["run_id"]: r for r in v0.new_runs()} if name == "s3" else {}
+    return frozenset(
+        (run_id, s["index"])
+        for run_id in measured(name).answers
+        for s in runs[run_id]["gate"]["statements"]
+        if s["where"] == "claims" and s["released"]
+    )
+
+
 def false_releases(variant: str, route: str) -> dict:
-    """What a variant's own decision releases on S3, over three denominators kept apart: the
-    «teilweise» statements, every insufficiently supported one with a citation, and those of them
-    the product can put to a judge (the code confirmed the others)."""
+    """What a variant's own decision releases on S3, over denominators kept apart: the «teilweise»
+    statements, every insufficiently supported one with a citation, those of them the product can
+    put to a judge (the code confirmed the others), and of these the ones a gate released: the gate
+    of the runs as recorded, and today's gate replayed under the verdicts of pass 1. The two differ
+    where a later gate decides otherwise."""
     m = measured("s3")
     bad = [u for u in je._in(route, m.units) if u.insufficient and u.id in cited("s3")]
     reach = [u for u in bad if not m.confirmed_by_code(u, route)]
-    live = [u for u in reach if m.decide("V0", "on_top", 1, u, route).released]
+    then = released_then("s3")
     groups = {
         "partly": [u for u in bad if u.label == "partly"],
         "with_citation": bad,
         "reachable": reach,
-        "reachable_released_live": live,
+        "reachable_released_recorded": [
+            u for u in reach if any((p.answer, p.index) in then for p in u.places if p.route == route)
+        ],
+        "reachable_released_today": [
+            u for u in reach if m.decide("V0", "on_top", 1, u, route).released
+        ],
     }
 
     def released(u: je.Unit, number: int) -> bool:
@@ -249,7 +275,11 @@ def false_releases(variant: str, route: str) -> dict:
         return decision is not None and decision.released
 
     return {
-        k: {"n": len(of), **_rows([[u.id for u in of if released(u, p)] for p in m.passes])}
+        k: {
+            "n": len(of),
+            "rows": sorted(u.id for u in of),
+            **_rows([[u.id for u in of if released(u, p)] for p in m.passes]),
+        }
         for k, of in groups.items()
     }
 
@@ -311,23 +341,55 @@ def per_answer(variant: str) -> dict:
     return out
 
 
+@cache
+def asked(name: str, answer: str, number: int) -> tuple[int, ...]:
+    """The claims of an answer the product puts to the second judge in one pass: every statement
+    the judges of today's check release, asked before the attribution reads the answer. Read from
+    the second check's protocol of the product's own gate under that pass's verdicts."""
+    kept = scr.enforced(measured(name), number, answer).protocol["second_check"]
+    return tuple(
+        s["index"]
+        for s in kept["statements"]
+        if s["where"] == "claims" and s["state"] != "not_asked"
+    )
+
+
 def added(name: str, variant: str, route: str) -> dict:
-    """What the pair adds per answer: the calls about the statements it asks (released today by the
-    judges, with a citation), side by side; the tables count the calls on every cited statement."""
-    m, per = measured(name), defaultdict(dict)
-    for u in je._in(route, m.units):
-        if u.id not in cited(name) or m.confirmed_by_code(u, route):
-            continue
+    """What the pair adds per answer, counted where the product makes its calls (``asked``), all
+    calls of one answer side by side. A call is one the log holds, answered or failed; a statement
+    the product asks whose call the log does not hold is replay coverage (``not_recorded``), never a
+    call. ``not_shown_today``: the calls about statements today's gate does not show, by the cause it
+    gives (``baseline``) and the one with the variant on top (``enforced``). Until 18 December only
+    the statements still shown after the attribution were counted (F13 of the review of 352d7ce)."""
+    m = measured(name)
+    held = {(p.answer, p.index): (u, p) for u in m.units for p in u.places if p.route == route}
+    answers = sorted({answer for answer, _ in held})
+    per: dict[tuple[str, int], list[dict]] = defaultdict(list)
+    count: Counter = Counter()
+    hidden: dict[str, Counter] = {"baseline": Counter(), "enforced": Counter()}
+    for answer in answers:
         for number in m.passes:
-            for place in u.places:
-                if place.route == route and m._at("V0", "on_top", number, u, place).released:
-                    entry = m.entries[variant, number, u.id][0]
-                    per[place.answer, number][place.index] = entry
-    answers = {p.answer for u in je._in(route, m.units) for p in u.places if p.route == route}
-    of = [list(calls.values()) for calls in per.values()]
+            for index in asked(name, answer, number):
+                unit, place = held[answer, index]
+                found = m.entries.get((variant, number, unit.id))
+                if found is None:
+                    count["not_recorded"] += 1
+                    continue
+                entry = found[0]
+                per[answer, number].append(entry)
+                count["answered" if entry["answer"] is not None else "failed"] += 1
+                today = m._at("V0", "on_top", number, unit, place)
+                if not today.released:
+                    hidden["baseline"][today.cause] += 1
+                    hidden["enforced"][m._at(variant, "on_top", number, unit, place).cause] += 1
+    of = list(per.values())
     return {
         "answers": len(answers) * len(m.passes),
-        "calls": sum(map(len, of)),
+        "calls": count["answered"] + count["failed"],
+        "answered": count["answered"],
+        "failed": count["failed"],
+        "not_recorded": count["not_recorded"],
+        "not_shown_today": {mode: dict(c.most_common()) for mode, c in hidden.items()},
         **je._cost(
             [],
             [
@@ -697,7 +759,13 @@ def _by(found: Sequence | None) -> str:
 def beyond_text(made: Mapping) -> str:
     """The decision input no rule asks for: (a) to (e)."""
     parts = []
-    keys = ("partly", "with_citation", "reachable", "reachable_released_live")
+    keys = (
+        "partly",
+        "with_citation",
+        "reachable",
+        "reachable_released_recorded",
+        "reachable_released_today",
+    )
     for route in je.ROUTES:
         n = {k: made["false_releases_s3"]["V0"][route][k]["n"] for k in keys}
         parts.append(
@@ -708,7 +776,14 @@ def beyond_text(made: Mapping) -> str:
                     f"Of the {n['partly']} «teilweise» (a quarter is {n['partly'] / 4:g})",
                     f"Of the {n['with_citation']} insufficiently supported with a citation",
                     f"Of the {n['reachable']} the product can reach",
-                    f"Of the {n['reachable_released_live']} of these today's gate released live",
+                    (
+                        f"Of the {n['reachable_released_recorded']} of these the historical gate "
+                        "released (recorded)"
+                    ),
+                    (
+                        f"Of the {n['reachable_released_today']} of these today's gate releases "
+                        "(replayed, pass 1)"
+                    ),
                 ),
                 [
                     (v, *(counted(of[route][k]) for k in keys))
@@ -764,10 +839,12 @@ def beyond_text(made: Mapping) -> str:
         )
     )  # fmt: skip
     parts.append(
-        "**(e) Added per answer by the calls the pair makes, side by side**\n\n"
+        "**(e) Added per answer by the calls the product makes (every statement the judges release, "
+        "asked before the attribution reads the answer), side by side**\n\n"
         + jt.table(
             ("Variant", "Set", "Route", "Answers and passes", "Of these asked", "Calls",
-             "USD mean", "USD max", "Seconds mean", "Seconds max"),
+             "Answered", "Failed", "Asked, no call in the log", "USD mean", "USD max",
+             "Seconds mean", "Seconds max"),
             [
                 (v, name.upper(), jt.ROUTE[route], of["answers"], *_added_row(of))
                 for v, sets in made["added"].items()
@@ -776,7 +853,26 @@ def beyond_text(made: Mapping) -> str:
             ],
         )
     )  # fmt: skip
+    parts.append(
+        "**(e) Of these calls, those about statements today's gate does not show, by cause**\n\n"
+        + jt.table(
+            ("Variant", "Set", "Route", "Calls", "Today's gate (baseline)",
+             "With the variant on top (enforced)"),
+            [
+                (v, name.upper(), jt.ROUTE[route], sum(of["not_shown_today"]["baseline"].values()),
+                 _causes(of["not_shown_today"]["baseline"]),
+                 _causes(of["not_shown_today"]["enforced"]))
+                for v, sets in made["added"].items()
+                for name, routes in sets.items()
+                for route, of in routes.items()
+            ],
+        )
+    )  # fmt: skip
     return "\n\n".join(parts) + "\n"
+
+
+def _causes(counted: Mapping[str, int]) -> str:
+    return ", ".join(f"{cause} {n}" for cause, n in counted.items()) or "none"
 
 
 def _pair_row(of: Mapping, said_as: str) -> tuple:
@@ -802,10 +898,11 @@ def _few(rows: Mapping) -> str:
 
 def _added_row(of: Mapping) -> tuple:
     cell = of["per_answer"]
+    counts = (of["calls"], of["answered"], of["failed"], of["not_recorded"])
     if not cell:
-        return (0, 0, "none", "none", "none", "none")
+        return (0, *counts, "none", "none", "none", "none")
     keys = ("usd_mean", "usd_max", "seconds_mean", "seconds_max")
-    return (cell["n"], of["calls"], *(cell[k] for k in keys))
+    return (cell["n"], *counts, *(cell[k] for k in keys))
 
 
 def place_text(made: Mapping) -> str:
@@ -874,8 +971,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     target = report_file(args.write)
     gate_replay.allow(target, target.with_suffix(".md"))
-    for name in ("s1", *SHEETS):
-        je.tables_in(args.write, name)  # all three, before anything is computed
+    for name in ("s1", *SHEETS):  # all three, before anything is computed
+        if left := je.tables_in(args.write, name)["not_complete"]:
+            raise SystemExit(
+                f"{name}: the tables leave out {', '.join(left)}; the decision report needs every "
+                "variant (judge_eval.final)"
+            )
     global DERIVED
     DERIVED = args.write
     made = report()
