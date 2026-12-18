@@ -311,6 +311,67 @@ def test_a_variant_that_is_not_complete_is_named_and_left_out(tmp_path, monkeypa
     assert text.count("V2a") == text.count("V2b") == 1
 
 
+# --- today's check is complete, or there is no report (F18 of the review of 352d7ce) --------------------
+
+
+def _today_s_check(monkeypatch, *, drop=lambda e: False, twice=lambda e: False) -> None:
+    """The stored V0 log of S1 with entries taken out or written a second time, in memory."""
+    every = jr.entries
+
+    def entries(name: str) -> list[dict]:
+        found = every(name)
+        if name != "v0-s1":
+            return found
+        return [e for e in found if not drop(e)] + [e for e in found if twice(e)]
+
+    monkeypatch.setattr(jr, "entries", entries)
+
+
+ONE = "ca-20261215T181714Z-5f1aa096"  # an answer of S1
+
+
+@pytest.mark.parametrize(
+    ("change", "says"),
+    [
+        ({"drop": lambda e: e["pass"] == 3}, "missing in pass 3: 75 of 75 answers"),
+        ({"drop": lambda e: (e["answer"], e["pass"]) == (ONE, 2)}, "missing in pass 2: 1 of 75"),
+        ({"twice": lambda e: (e["answer"], e["pass"]) == (ONE, 1)}, "twice: 1"),
+    ],
+    ids=["a whole pass", "one answer of a pass", "one entry twice"],
+)
+def test_a_report_refuses_today_s_check_without_one_entry_per_answer_and_pass(
+    change, says, monkeypatch
+):
+    _today_s_check(monkeypatch, **change)
+
+    with pytest.raises(je.Incomplete, match=says):
+        je.report("s1")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"drop": lambda e: e["pass"] == 3},
+        "a call of V1b",
+    ],
+    ids=["today's check without pass 3", "V1b without one answer"],
+)
+def test_the_tables_are_not_written_from_incomplete_raw_logs(change, tmp_path, monkeypatch):
+    if change == "a call of V1b":
+        every, (first, *_) = jr.entries, [e for e in jr.entries("s1") if e["variant"] == "V1b"]
+        monkeypatch.setattr(
+            jr, "entries", lambda name: [e for e in every(name) if e != first]
+        )
+        assert je.complete("s1") == ["V0", "V1a", "V2a", "V2b"]  # the interim view leaves it out
+    else:
+        _today_s_check(monkeypatch, **change)
+
+    with pytest.raises(SystemExit, match="not complete"):
+        je.main(["tables", "s1", "--write", str(tmp_path)])
+
+    assert not any(tmp_path.rglob("*"))
+
+
 def test_the_seconds_of_a_paused_call_are_no_latency(tmp_path, monkeypatch):
     monkeypatch.setattr(jr, "RAW", tmp_path)
     (tmp_path / "pauses.json").write_text(

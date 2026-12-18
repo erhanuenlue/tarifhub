@@ -18,6 +18,13 @@ it reads an answer as a whole, and what the variant withholds lends no position 
 
 The sets of the two sheets are sealed: until every row has its label a set has no table, and the
 command says so instead of summarising what a judge said.
+
+Completeness (a deliberate change of reporting behaviour, 18 December 2026, F18 of the review of
+352d7ce): today's check (V0) must hold exactly one final entry for every answer of a set in every
+pass of ``jr.PASSES``, or no report is made (``Incomplete``). Until then the passes were read from the
+entries that happened to exist, so a whole pass that was missing gave a report over fewer passes and
+no error. A variant without an answer to every call is still named and left out of a report, as an
+interim view; the tables written as evidence (``tables --write``) refuse it (``final``).
 """
 
 from __future__ import annotations
@@ -228,6 +235,33 @@ def numbers(values: Sequence[str]) -> list[int]:
 # --- the decisions ----------------------------------------------------------------------------------
 
 
+class Incomplete(ValueError):
+    """Today's check (V0) of a set has not exactly one final entry per answer and pass."""
+
+
+def today_s_check(name: str, answers: Iterable[str]) -> dict[tuple[str, int], dict]:
+    """The entries of today's check of a set by answer and pass: one for every answer of ``answers``
+    in every pass of ``jr.PASSES``, or ``Incomplete`` names what is missing, twice or unknown. A figure
+    over a part of the answers or passes is no figure of the set."""
+    answers, found = list(answers), v0.passes(name)
+    counted = Counter((e["answer"], e["pass"]) for e in found)
+    parts = [
+        f"missing in pass {p}: {n} of {len(answers)} answers"
+        for p in jr.PASSES
+        if (n := sum((a, p) not in counted for a in answers))
+    ]
+    if twice := sorted(k for k, n in counted.items() if n > 1):
+        parts.append(f"twice: {len(twice)} ({', '.join(f'{a} pass {p}' for a, p in twice[:3])})")
+    if unknown := sorted(k for k in counted if k[0] not in answers or k[1] not in jr.PASSES):
+        parts.append(f"not an answer and pass of the set: {len(unknown)}")
+    if parts:
+        raise Incomplete(
+            f"{name}: today's check (V0) needs one final entry per answer and pass "
+            f"({len(answers)} answers, passes {', '.join(map(str, jr.PASSES))}); " + "; ".join(parts)
+        )
+    return {(e["answer"], e["pass"]): e for e in found}
+
+
 def _before_attribution(row: Mapping) -> dict:
     """A row of the gate as it stood before the attribution read the answer."""
     held = row.get("attribution")
@@ -242,9 +276,9 @@ class Measured:
     def __init__(self, name: str, chosen: Sequence[Unit]) -> None:
         self.name, self.units = name, list(chosen)
         self.answers = {a.id: a for a in v0.SETS[name]()}
+        self.v0 = today_s_check(name, self.answers)  # complete, or Incomplete is raised
+        self.passes = list(jr.PASSES)
         self.entries = self._verdicts()
-        self.v0 = {(e["answer"], e["pass"]): e for e in v0.passes(name)}
-        self.passes = [p for p in jr.PASSES if any(p == key[1] for key in self.v0)]
 
     def _verdicts(self) -> dict[tuple[str, int, str], tuple[dict, jv.Verdict]]:
         """Each final answer read again by today's rule, which has to agree with the log."""
@@ -709,12 +743,24 @@ def _cost(calls: Sequence[tuple[float, float]], answers: Sequence[tuple[float, f
 
 def complete(name: str) -> list[str]:
     """V0 and the variants with a final answer to every call of the set. A figure over a part of
-    the statements is no figure of the set, so the tables leave the others out and name them."""
+    the statements is no figure of the set, so the tables leave the others out and name them. V0 is
+    listed because a report refuses it when it is not complete (``today_s_check``)."""
     return [v for v in NAMES if v == "V0" or not jr.missing(name, [v], jr.PASSES)]
 
 
+def final(name: str) -> None:
+    """Refuse the tables of a set as evidence unless every variant is complete: a report that names
+    and leaves out a variant is an interim view, never the final tables."""
+    if left := [v for v in NAMES if v not in complete(name)]:
+        raise SystemExit(
+            f"{name} is not complete: not every call has an answer yet ({', '.join(left)}); "
+            "the tables written as evidence need every variant"
+        )
+
+
 def report(name: str) -> dict:
-    """Every table of a set that has its labels, over the variants that are complete."""
+    """Every table of a set that has its labels, over the variants that are complete. Today's check
+    must be complete in every pass, or ``Incomplete`` is raised (``Measured``)."""
     m, names = Measured(name, units(name)), complete(name)
     made = [v for v in names if v != "V0"]
     pairs = [p for p in PAIRS if set(p) <= set(names)]
@@ -793,7 +839,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         target = args.write and tables_file(args.write, args.set)
         markdown = target and target.with_suffix(".md")
         gate_replay.allow(*filter(None, [target, markdown]))
-        made = report(args.set)
+        if target:
+            final(args.set)
+        try:
+            made = report(args.set)
+        except Incomplete as refused:
+            raise SystemExit(f"{refused} (not complete)") from None
         text = f"# Set {args.set.upper()}\n\n{judge_tables.markdown(made)}"
         if not target:
             print(text, end="")
