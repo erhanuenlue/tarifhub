@@ -51,7 +51,7 @@ from test_attribution import (
 RENAMED = {"contradicts_brief": answer_gate.BRIEF_UNCONFIRMED}  # the same rule, by its new name
 NEW_KEYS = {"kind", "basis", "diagnosis"}  # what a row of answer-gate/6 carries besides
 _ABSENT = re.compile(
-    r"(?:(?:Das Datum|Die Position|Die Zahl) .+ steht|Die Angaben .+ stehen) "
+    r"(?:(?:Das Datum|Die Position|Die Zahl|Die Angabe) .+ steht|Die Angaben .+ stehen) "
     r"(?:in keiner der zitierten Passagen|nicht in der genannten Passage)"
 )
 
@@ -532,14 +532,18 @@ def test_a_dafuer_behind_a_hidden_statement_reads_what_that_statement_explains()
     assert shown(gated) == [0]
 
 
-@pytest.mark.parametrize("middle", [RISE, CUT_REASON])
-def test_a_shown_statement_that_names_no_position_does_not_end_the_look_back(middle):
+@pytest.mark.parametrize(("middle", "kept"), [(RISE, [0, 2]), (CUT_REASON, [0])])
+def test_a_shown_statement_that_names_no_position_does_not_end_the_look_back(middle, kept):
     """The independent review of fec89b3: [0, 2, 3] there. A shown statement in between that names no
-    position lends nothing: the «dafür» still reaches back across the hidden one."""
+    position lends nothing: the «dafür» still reaches back across the hidden one. Citing p5/s2.4/2,
+    5f8424f showed the middle, and since the review of 5e25b29 the statement in between goes with it:
+    it names no position, and the reader would read it with the rise of 1368.00 (``unclear_subject``).
+    Citing p6/s2.5/5, answer-gate/5 withheld the middle too, and it stays as there."""
     neutral = ("Die Änderung tritt am 1. Juli 2026 in Kraft.", CUT_DATE)
     gated = ask((RAISED, RISE), (MIDDLE, middle), neutral, (LAST, RISE), selected=BOTH)
 
-    assert shown(gated) == [0, 2]
+    assert shown(gated) == kept
+    assert reasons(gated)[3][0] in ATTRIBUTION
 
 
 def test_a_chain_where_only_the_corrected_reading_withholds_the_middle():
@@ -711,6 +715,74 @@ def test_the_reason_exported_is_the_one_the_api_gives_in_every_answer_of_a_set(n
     for answer, number in product.v0:
         api, exported = _api_and_record(de.second_check_replay.enforced(product, number, answer))
         assert api == exported, (name, answer, number)
+
+
+# --- the independent review of 5e25b29: Erhan's one further round, two findings ---------------------
+
+CUT_WHY = (
+    "Die Kürzung, die die Auftragstaxe betrifft, wird mit Wirtschaftlichkeit und Billigkeit begründet."
+)
+BY_FIVE = "Sie wird um CHF 5 gekürzt."
+SECOND = [sc.BASELINE, "enforced"]
+
+
+@pytest.mark.parametrize("why", [CUT_REASON, CUT_DATE])
+@pytest.mark.parametrize("second", SECOND)
+def test_behind_an_explanation_5f8424f_showed_a_statement_without_its_own_position_goes(why, second):
+    """P1 of the review of 5e25b29, an offline constructed regression on the July 2026 passages with
+    accepting judges, in an answer on 4700.00. 5f8424f showed all three; the corrected reading withholds
+    the explanation (its relative clause names the Auftragstaxe), and «Sie wird um CHF 5 gekürzt.» then
+    stood right behind the rise of 1368.00, as if 1368.00 were cut. It goes with the explanation."""
+    check = yes_second_check() if second == "enforced" else sc.BASELINE
+    gated = ask((RAISED, RISE), (CUT_WHY, why), (BY_FIVE, CUT_REASON), second=check)
+
+    assert shown(gated) == [0]
+    assert reasons(gated) == {
+        1: ("unclear_reason", NEUTRAL),
+        2: (attribution.UNCLEAR_SUBJECT, attribution.NEUTRAL_SECTION),
+    }
+    assert (row(gated, 2)["basis"], row(gated, 2)["diagnosis"]["rule"]) == ("cause", "context")
+
+
+@pytest.mark.parametrize("second", SECOND)
+def test_precision_control_behind_it_a_statement_that_names_its_position_stays(second):
+    """Controls of the same answer, shown on 5f8424f and on 5e25b29: «Weil die Auftragstaxe ... sinkt,
+    steigt die Position 1368.00 ...» names both positions itself; and behind the code's confirmed cut
+    of 4700.00 «Sie» reads that one."""
+    check = yes_second_check() if second == "enforced" else sc.BASELINE
+    because = "Weil die Auftragstaxe um 5 TP sinkt, steigt die Position 1368.00 entsprechend."
+
+    assert shown(ask((RAISED, RISE), (CUT_WHY, CUT_REASON), (because, RISE), second=check)) == [0, 2]
+    assert shown(
+        ask((RAISED, RISE), (CUT_WHY, CUT_REASON), (CORE,), (BY_FIVE, CUT_REASON), second=check)
+    ) == [0, 2, 3]
+
+
+@pytest.mark.parametrize("second", SECOND)
+def test_precision_control_behind_a_veto_of_answer_gate_5_nothing_more_goes(second):
+    """5f8424f withheld the explanation itself and showed what followed: so does this gate."""
+    check = yes_second_check() if second == "enforced" else sc.BASELINE
+    reason = f"Die Begründung dafür ist, dass {NOT_HERE}"
+    gated = ask((CORE,), (reason, RISE), (BY_FIVE, CUT_REASON), second=check)
+
+    assert shown(gated) == [0, 2]
+    assert row(gated, 1)["diagnosis"]["rule"] == "answer-gate/5"
+
+
+def test_a_number_of_a_position_s_form_is_called_a_position_only_where_the_statement_says_so():
+    """P2 of the review of 5e25b29: «bei 1368.00 Schweizer Franken» is an amount; the guard reads a
+    position number by its form, and the reason called it «Die Position 1368.00». A position is named so
+    only where the statement calls it one."""
+    amount = ask(("Die Auftragstaxe bleibt unverändert bei 1368.00 Schweizer Franken.", CUT_REASON))
+    named = ask(("Die Positionen 4700.00 und 1368.00 bleiben unverändert.", CUT_REASON))
+
+    assert reasons(amount) == {
+        0: ("brief_unconfirmed", "Die Angabe 1368.00 steht in keiner der zitierten Passagen")
+    }
+    assert row(amount, 0)["basis"] == "absent"
+    assert reasons(named) == {
+        0: ("brief_unconfirmed", "Die Position 1368.00 steht in keiner der zitierten Passagen")
+    }
 
 
 # --- causal support: a known limit (Addendum 2c), not fixed here -------------------------------------

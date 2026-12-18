@@ -83,6 +83,7 @@ _NAMED = re.compile(rf"({ev.CODE.pattern})\s*«\s*([^»]+?)\s*»")
 
 FOREIGN_REASON, UNCLEAR_REASON = "foreign_reason", "unclear_reason"
 FOREIGN_SECTION = "foreign_section"
+UNCLEAR_SUBJECT = "unclear_subject"  # behind a veto 5f8424f did not give, with no position of its own
 
 Span = tuple[int, int]
 Named = tuple[int, int, str]  # where a text names a position, and which
@@ -109,7 +110,7 @@ class Held:
     cause: str
     subject: tuple[str, ...]
     sections: Mapping[str, list[str] | None] = field(default_factory=dict)
-    rule: str = "answer-gate/5"  # the reading that withheld it: that one, or «corrected» (#211)
+    rule: str = "answer-gate/5"  # the reading that withheld it: that one, «corrected» (#211) or «context»
     cycle: int = 1  # the round of withheld() it went in
 
 
@@ -209,7 +210,7 @@ def _reach(text: str, mark: re.Match, part: Span, end: int) -> tuple[Span | None
 
 NEUTRAL_REASON = "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
 NEUTRAL_SECTION = "Die Prüfung konnte die Aussage keiner Position sicher zuordnen"
-CAUSES = (FOREIGN_REASON, UNCLEAR_REASON, FOREIGN_SECTION)
+CAUSES = (FOREIGN_REASON, UNCLEAR_REASON, FOREIGN_SECTION, UNCLEAR_SUBJECT)
 
 # A clause that opens the sentence with one of these, or stands between commas, is not what the
 # sentence explains, and a position it names may be the one a «dies» or «dafür» means.
@@ -509,19 +510,24 @@ def withheld(
     withheld, here or before, lends no subject: a reader does not see it.
 
     It only withholds (#211). The reading of answer-gate/5 goes first, unchanged; then the corrected
-    reading over what it left; then both again over what is still shown, until a whole round withholds
-    nothing more: a statement withheld here can change what a later «dafür» refers to. At most one
-    round per released statement and one more, and no model is called."""
+    reading over what it left; then the statements that a veto answer-gate/5 did not give leaves
+    without their position (``_unanchored``); then all three again over what is still shown, until a
+    whole round withholds nothing more: a statement withheld here can change what a later «dafür»
+    refers to. At most one round per released statement and one more, and no model is called."""
     known = names(records)
     out: dict[int, Held] = {}
+    first: frozenset[int] | None = None  # what answer-gate/5 alone withholds, as 5f8424f did
     rounds = sum(r["where"] == "claims" and r["released"] for r in rows) + 1
     for cycle in range(1, rounds + 1):
         found = {
             k: replace(h, cycle=cycle)
             for k, h in _today(claims, _hidden(rows, out), positions, known, records).items()
         }
+        first = frozenset(found) if first is None else first
         later = _corrected(claims, _hidden(rows, out | found), rows, positions, known, records)
         found |= {k: replace(h, cycle=cycle) for k, h in later.items()}
+        behind = _unanchored(claims, rows, out | found, first, positions, known, records)
+        found |= {k: replace(h, cycle=cycle) for k, h in behind.items()}
         if not found:
             break
         out |= found
@@ -599,6 +605,44 @@ def _corrected(  # noqa: PLR0913 - the shown rows, all rows, and what they are r
             if held:
                 out[row["index"]] = held
                 continue
+        before = _lent(row, one, before)
+    return out
+
+
+def _unanchored(  # noqa: PLR0913 - the answer, what is withheld, and what answer-gate/5 withheld
+    claims: Sequence[Mapping],
+    rows: Sequence[Mapping],
+    held: Collection[int],
+    first: Collection[int],
+    positions: Sequence[Mapping],
+    known: Mapping[str, str],
+    records: Mapping[str, Mapping],
+) -> dict[int, Held]:
+    """The shown statements a reader now takes for the wrong position (the review of 5e25b29): behind
+    a statement withheld here that answer-gate/5 showed, each one that names no position of its own,
+    until a shown one names one. On 5f8424f the withheld statement gave them their position; now the
+    reader reads them with the one before it: «Sie wird um CHF 5 gekürzt.» behind the rise of 1368.00.
+    What the code confirmed against a position's record stays. Behind a veto of answer-gate/5 nothing
+    more goes: 5f8424f showed the same."""
+    selected = frozenset(p["bag_code"] for p in positions)
+    before: frozenset[str] = frozenset()
+    behind_new = False  # behind a veto 5f8424f did not give, with no position named since
+    out: dict[int, Held] = {}
+    for row in rows:
+        if row["where"] != "claims" or not row["released"]:
+            continue
+        index, claim = row["index"], claims[row["index"]]
+        if index in held:
+            behind_new |= index not in first
+            continue
+        one = read(claim["text"], positions, known)
+        if one.lends:  # it names its own position: what follows reads it
+            behind_new = False
+        elif behind_new and row["confirmed_by"] != "brief":
+            sections = {pid: passage_links.owners(pid, records) for pid in claim["citations"]}
+            shown = {pid: None if of is None else sorted(of) for pid, of in sections.items()}
+            out[index] = Held(UNCLEAR_SUBJECT, tuple(sorted(before or selected)), shown, rule="context")
+            continue
         before = _lent(row, one, before)
     return out
 
@@ -682,7 +726,7 @@ def holds(  # noqa: PLR0913 - one withheld statement and the answer it is read i
     the positions the veto read as explained: those product_evidence._foreign_reason read, or the
     subject the attribution kept. A reading that reads another subject, that cannot tell it, or
     whose sections are about it after all, leaves the reason unestablished."""
-    if cause == UNCLEAR_REASON:
+    if cause in (UNCLEAR_REASON, UNCLEAR_SUBJECT):
         return True  # its reason is the neutral one
     known, selected = names(records), frozenset(p["bag_code"] for p in positions)
     claim = claims[index]

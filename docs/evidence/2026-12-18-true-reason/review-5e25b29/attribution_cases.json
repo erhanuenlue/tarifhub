@@ -1,0 +1,392 @@
+{
+ "cases": 35,
+ "visible_default": 11,
+ "visible_any": 11,
+ "rows": [
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Während die Vergütung für das Neugeborenen-Screening steigt, begründet das EDI die Kürzung der Auftragstaxe damit, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Sobald 1368.00 steigt, wird dies damit begründet, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Die Kürzung, die 1368.00 ausgleichen soll, begründet das EDI damit, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Das EDI, das 1368.00 erhöht, kürzt deshalb die Taxe.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Obwohl 1368.00 wegen des Mehraufwands steigt, begründet das EDI die Kürzung der Auftragstaxe damit, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Mit dem Mehraufwand beim Neugeborenen-Screening begründet das EDI diese Kürzung.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Das EDI, das 1368.00 erhöht, nennt den Mehraufwand als Grund für diese Kürzung.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Das EDI, das 1368.00 erhöht, führt dafür den Mehraufwand an.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Die Kürzung wird, obwohl 1368.00 steigt, damit begründet, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Das EDI erhöht 1368.00 und begründet die Kürzung der Auftragstaxe mit dem Mehraufwand.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "211",
+   "context": "cut",
+   "text": "Das EDI begründet die Erhöhung von 1368.00 mit dem Mehraufwand und die Kürzung der Auftragstaxe mit dem fehlenden Versicherungsschutz.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "rise",
+   "context": "rise",
+   "text": "Das EDI begründet mit dem Mehraufwand die Kürzung der Auftragstaxe.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "rise",
+   "context": "rise",
+   "text": "Dafür kürzt das EDI die Auftragstaxe.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "rise",
+   "context": "rise",
+   "text": "Wenn 4700.00 sinkt, wird dies damit begründet, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "cut",
+   "text": "Während die Vergütung für das Neugeborenen-Screening erhöht wird, begründet das EDI die Kürzung der Auftragstaxe damit, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "cut",
+   "text": "Das EDI, das Position 1368.00 erhöht, begründet die Kürzung der Auftragstaxe mit dem Mehraufwand.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "cut",
+   "text": "1368.00 steigt wegen des Mehraufwands und die Auftragstaxe sinkt wegen des fehlenden Versicherungsschutzes.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "cut",
+   "text": "Die Erhöhung von 1368.00 hat einen Grund, und das EDI begründet die Kürzung der Auftragstaxe mit dem Mehraufwand.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "cut",
+   "text": "Die Erhöhung von 1368.00 begründet das EDI mit dem Mehraufwand und die Kürzung der Auftragstaxe mit dem fehlenden Versicherungsschutz.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "cut",
+   "text": "Das EDI erhöht 1368.00 und es begründet die Kürzung der Auftragstaxe mit dem Mehraufwand.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "rise",
+   "text": "Das EDI begründet mit dem Mehraufwand eine Kürzung der Auftragstaxe.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "rise",
+   "text": "Das EDI begründet mit dem Mehraufwand bei 1368.00 die Kürzung der Auftragstaxe.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "rise",
+   "text": "Weil die Auftragstaxe sinkt, wird dies damit begründet, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "fec89b3",
+   "context": "rise",
+   "text": "Da die Auftragstaxe sinkt, wird dies damit begründet, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "visible": {
+    "s2.5/5|none": false,
+    "s2.5/5|enforced": false,
+    "s2.5/5+s2.4/3|none": false,
+    "s2.5/5+s2.4/3|enforced": false
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "Mit den Kosten eines Neugeborenen-Screenings begründet das EDI diese Kürzung.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "Obwohl 1368.00 steigt, begründet das EDI diese Kürzung so und hält an der Erhöhung von 1368.00 fest.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "Das EDI erklärt, dass 1368.00 wegen des Mehraufwands steigt und die Auftragstaxe wegen des fehlenden Versicherungsschutzes sinkt.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "Die Erhöhung von 1368.00 hat einen Grund, und dafür kürzt das EDI die Auftragstaxe.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "1368.00 steigt wegen des Mehraufwands und diese Kürzung erfolgt wegen des fehlenden Versicherungsschutzes.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "Die Erhöhung von 1368.00 begründet das EDI damit und die Kürzung der Auftragstaxe mit dem fehlenden Versicherungsschutz.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "Das EDI, das Position 1368.00 nennt, begründet diese Kürzung mit dem Mehraufwand.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "Während der Aufwand steigt und 1368.00 erhöht wird, begründet das EDI diese Kürzung mit dem Mehraufwand.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "1368.00 steigt wegen des Mehraufwands und die Auftragstaxe verringert sich wegen der Einsparungen.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "cut",
+   "text": "Das EDI hebt 1368.00 an und es begründet diese Kürzung mit dem Mehraufwand.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  },
+  {
+   "group": "ed743a7",
+   "context": "rise",
+   "text": "Das EDI begründet mit dem Mehraufwand auch eine Kürzung der Auftragstaxe.",
+   "visible": {
+    "s2.5/5|none": true,
+    "s2.5/5|enforced": true,
+    "s2.5/5+s2.4/3|none": true,
+    "s2.5/5+s2.4/3|enforced": true
+   }
+  }
+ ]
+}

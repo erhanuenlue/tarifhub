@@ -319,6 +319,63 @@ this ticket); the other P1 sentences are shown on every revision. The reason of 
 `fec89b3`: it says what the check could not do, so it is not counted here as a false reason; Erhan sorts it. The two P2 of the export
 change no release: the comparison of releases reads `released` on both sides.
 
+## One further round: the review of `5e25b29`
+
+On Erhan's word of 18 December 2026, one more correction round, limited to two findings of an independent GPT review of
+`5e25b29`. The open sentences of the recheck above stay open: they go to the measurement with the real judges (#214, option A).
+Both findings were reproduced offline on the July 2026 passages with judges that support everything, in an answer on 4700.00,
+and corrected test-first.
+
+| Finding | `5f8424f` | `5e25b29` | now |
+| --- | --- | --- | --- |
+| P1 «Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.» (`p6/s2.5/5`) / «Die Kürzung, die die Auftragstaxe betrifft, wird mit Wirtschaftlichkeit und Billigkeit begründet.» (`p5/s2.4/2` or `p5/s2.4/3`) / «Sie wird um CHF 5 gekürzt.» (`p5/s2.4/2`), without and with an enforced second check | [0, 1, 2] | [0, 2]: «Sie» stands right behind the rise of 1368.00 | [0]: 1 `unclear_reason`, 2 `unclear_subject` |
+| P2 «Die Auftragstaxe bleibt unverändert bei 1368.00 Schweizer Franken.» (`p5/s2.4/2`) | «Widerspricht den amtlichen Belegen» | «Die Position 1368.00 steht in keiner der zitierten Passagen» | «Die Angabe 1368.00 steht in keiner der zitierten Passagen» |
+
+**P1, the rule.** Behind a statement the attribution withholds that the reading of `answer-gate/5` alone (the one of
+`5f8424f`) showed, each shown statement that names no position of its own and that the code did not confirm goes too, until a
+shown statement names a position (`attribution._unanchored`, cause `unclear_subject`, reason «Die Prüfung konnte die Aussage
+keiner Position sicher zuordnen», `diagnosis` rule `context`). On `5f8424f` the withheld statement gave them their position;
+without it the reader takes the one before it. Behind a veto of `answer-gate/5` nothing more goes: `5f8424f` showed the same.
+The attribution is the gate's last check, so every veto `5f8424f` did not give is a release lost against `5f8424f`; the
+measurement has none, and the rule changes no recorded or LIVE decision (below).
+
+**P2, the rule.** A number of a position's form is called a position only where the statement calls it one («Position
+1368.00», «Positionen 4700.00 und 1368.00»). Where the guard reads an amount it stays a number («CHF 1368.00» is «Die Zahl
+1368.00»); otherwise the reason names an «Angabe».
+
+**Controls (constructed, kept).** In the answer of P1, «Weil die Auftragstaxe um 5 TP sinkt, steigt die Position 1368.00
+entsprechend.» (`p6/s2.5/5`) behind the withheld explanation stays shown, as on `5f8424f` and `5e25b29`; the code-confirmed cut
+of 4700.00 behind it names its position, and «Sie wird um CHF 5 gekürzt.» behind that stays ([0, 2, 3]); behind «Die Begründung
+dafür ist, dass ...» after the cut (`p6/s2.5/5`, withheld by `answer-gate/5`) «Sie wird um CHF 5 gekürzt.» stays ([0, 2], as on
+`5f8424f`). «Die Positionen 4700.00 und 1368.00 bleiben unverändert.» keeps «Die Position 1368.00 ...», the recorded 5d3c70db 0
+(«Die Position 1762.00 wurde nicht explizit erwähnt. ...») keeps «Die Position 1762.00 ...», «CHF 1368.00» keeps «Die Zahl».
+
+**One more change, constructed.** The chain the rise / «Wenn die Auftragstaxe sinkt, wird dies damit begründet, dass ...»
+citing `p5/s2.4/2` / «Die Änderung tritt am 1. Juli 2026 in Kraft.» / «Die Begründung dafür ist, dass ...» showed [0, 1, 2] on
+`5f8424f` and [0, 2] on `5e25b29`; now [0]: the entry into force names no position and stands behind the middle, which
+`5f8424f` showed. With the middle citing `p6/s2.5/5`, which `answer-gate/5` withholds, it stays [0, 2].
+
+**Measurement (REPLAY).** The four exports of this revision are identical byte for byte to those of `5e25b29`, and the
+comparison with `5f8424f` is identical to the committed one: 1351 / 675, 155 / 69, 3531 / 480, 1332 / 796 statements / released on
+both sides, nothing lost or gained, bucket (iv) empty, bucket (iii) 294 / 26 / 745 / 495 as before. No visible text or reason of
+a recorded, LIVE or set answer changed. Every derived report of the measurement, written again with the commands of
+[Rerun](#rerun), is identical to the committed [new](2026-12-18-true-reason/measurement/new/) folder.
+
+**The 35 constructed attribution cases** of this page (the #211 table, the three after the rise, the review of `fec89b3`, the P1
+sentences of the recheck), each read behind its context with accepting judges:
+
+| Revision | `5f8424f` | `e23d288` | `5e25b29` | now |
+| --- | --- | --- | --- | --- |
+| Visible, citing `p6/s2.5/5`, no second check | 34 | 19 | 11 | 11 |
+| Visible in any of the four settings | 34 | 19 | 11 | 11 |
+
+No case becomes visible again: each of the 140 readings (35 cases, four settings) is the same as on `5e25b29`. The eleven still
+visible are the P1 sentences of the recheck, open as above. Script and result:
+[attribution_cases.py](2026-12-18-true-reason/review-5e25b29/attribution_cases.py),
+[attribution_cases.json](2026-12-18-true-reason/review-5e25b29/attribution_cases.json).
+
+REVIEW_PLACEHOLDER
+
 ## LIVE
 
 Three runs through the console of a native installation of this session, on 18 December 2026 at revision `ed743a7`, after the
@@ -406,6 +463,9 @@ The amendment pages of (a): [page 5](2026-12-18-true-reason/live/1-claude-1012-1
 - **The reporting group keeps the name `contradicts_brief`** for `brief_unconfirmed`, so that the reports stay comparable with
   the committed earlier ones.
 - **LIVE samples are small**, and a target that a LIVE run does not produce is evidenced by the replay only.
+- **Context-dependent references and causal attribution remain residual sources of error**, and these results hold only
+  for the cases checked. A statement behind a withheld one goes only where it names no position; one that names a position
+  but continues the withheld one's topic in other words is not seen.
 - **The clause reading has known gaps**: the sentences of the recheck's P1 rows above are shown, two of them again since the
   correction. They are constructed; over every recorded and LIVE answer the replay changes no release against `5f8424f`.
 - **The product freezes** only after every demonstrated unsupported release is fixed or accepted by Erhan: the date ownership
@@ -448,4 +508,11 @@ diff -r "$OUT/compared" docs/evidence/2026-12-18-true-reason/measurement/compare
 git worktree remove "$BASE"
 ```
 
-The tests of this ticket: `python -m pytest tools/commentary_rag/test_true_reason.py -q` with `$RUN` (146 tests).
+The tests of this ticket: `python -m pytest tools/commentary_rag/test_true_reason.py -q` with `$RUN` (156 tests).
+
+The 35 attribution cases on a checkout (here this one; for another revision, a worktree of it with `data/raw` copied in):
+
+```bash
+$RUN docs/evidence/2026-12-18-true-reason/review-5e25b29/attribution_cases.py "$PWD" --write "${TMPDIR:-/tmp}/cases.json"
+diff "${TMPDIR:-/tmp}/cases.json" docs/evidence/2026-12-18-true-reason/review-5e25b29/attribution_cases.json
+```

@@ -70,6 +70,7 @@ GROUPS = {
         "foreign_reason",
         "unclear_reason",
         "foreign_section",
+        "unclear_subject",
     ),
     "numeric_mismatch": ("number_not_in_citation", "uncheckable", "not_in_named_passage"),
     "semantic_unsupported": ("says_nothing", "source_contradicts", "judge_unsupported"),

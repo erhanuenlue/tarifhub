@@ -104,6 +104,7 @@ REASONS = {
     attribution.FOREIGN_SECTION: (
         "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
     ),
+    attribution.UNCLEAR_SUBJECT: attribution.NEUTRAL_SECTION,
     "missing_evidence": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
 }
 # Causes the gate no longer gives, with the reason they were shown with: earlier run records keep them.
@@ -533,8 +534,9 @@ def _absent_reason(
 ) -> str | None:
     """«Das Datum 01.02.2022 steht in keiner der zitierten Passagen» for the tokens that stand in none
     of the complete cited ``texts``; None when there is none. ``known``: the names of positions;
-    ``said``: the statement, which says whether a number of a position's form is one («CHF 1368.00»
-    is an amount)."""
+    ``said``: the statement, which says whether a number of a position's form is one. «CHF 1368.00»
+    is an amount (a number); «die Position 1368.00» a position; «bei 1368.00 Schweizer Franken»
+    neither, by its form alone: an «Angabe» (the review of 5e25b29)."""
     gone = [
         t
         for t in dict.fromkeys(tokens)
@@ -547,8 +549,20 @@ def _absent_reason(
     kind = _token(gone[0])
     if kind == "position" and said and gone[0] not in reading.numbers(said).codes:
         kind = "number"
-    noun = {"date": "Das Datum", "position": "Die Position", "number": "Die Zahl"}[kind]
-    return f"{noun} {gone[0]} steht in keiner der zitierten Passagen"
+    elif kind == "position" and not _called_position(gone[0], said):
+        kind = "entry"
+    noun = {"date": "Das Datum", "position": "Die Position", "number": "Die Zahl", "entry": "Die Angabe"}
+    return f"{noun[kind]} {gone[0]} steht in keiner der zitierten Passagen"
+
+
+def _called_position(token: str, said: str) -> bool:
+    """Whether the statement calls ``token`` a position: «Position 1368.00», «Analyseposition
+    1368.00», «Pos. 1368.00», «Positionen 4700.00 und 1368.00»."""
+    code = product_evidence.CODE.pattern
+    listed = rf"(?:{code}(?:\s*,\s*|\s+(?:und|sowie|oder|bis)\s+))*"
+    return re.search(
+        rf"(?:\b\w*[Pp]osition(?:en)?|\bPos\.)\s+{listed}{re.escape(token)}(?!\d)", said
+    ) is not None
 
 
 def _worded(  # noqa: PLR0913 - one row and everything its reason may be read from

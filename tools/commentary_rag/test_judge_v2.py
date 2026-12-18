@@ -233,6 +233,7 @@ def test_every_cause_has_exactly_one_group_or_its_own_name():
         "foreign_reason": "citation_mismatch",
         "unclear_reason": "citation_mismatch",
         "foreign_section": "citation_mismatch",
+        "unclear_subject": "citation_mismatch",
         "number_not_in_citation": "numeric_mismatch",
         "uncheckable": "numeric_mismatch",
         "not_in_named_passage": "numeric_mismatch",
