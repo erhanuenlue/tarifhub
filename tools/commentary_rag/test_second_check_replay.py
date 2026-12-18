@@ -36,7 +36,7 @@ OTHERS = "5e85831e44a81078d7c18f7f84f7ad6419f077366d8c59a7a3aa1695398ef073"
 # read otherwise; none is released or withheld otherwise. Each such row is listed, as it was on
 # 5f8424f and as it is, in the committed comparison MOVED: put back, the rows are those of TODAY.
 MOVED = gate_replay.NOW / "compared/decisions.json"
-MOVED_ROWS = 230  # of its 292: the other 62 are of «calibration, envelope», which these rows do not hold
+MOVED_ROWS = 232  # of its 294: the other 62 are of «calibration, envelope», which these rows do not hold
 SEVEN = {  # (run, claim): mark, released, who confirmed it, cause
     ("ca-20261213T213854Z-03deab95", 5): ("unconfirmed", False, None, "says_nothing"),
     ("ca-20261213T214309Z-c2101eb1", 4): ("unconfirmed", False, None, "judges_disagree"),

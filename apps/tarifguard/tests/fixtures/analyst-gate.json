@@ -2219,7 +2219,7 @@
      "name": "Aussage 12",
      "mark": "withheld",
      "cause": "foreign_reason",
-     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
     }
    ],
    "missing_evidence": {

@@ -400,7 +400,7 @@ def test_a_failed_call_of_one_judge_confirms_nothing():
         ([], None, "off", "not_configured", "keine Prüfmodelle eingerichtet"),
         (
             [Judge("luna", {f"claims:{n}": (None, None) for n in range(3)})],
-            None, "failed", "no_judge_answered", "kein Prüfmodell hat geantwortet",
+            None, "failed", "no_judge_answered", "lieferte kein verwertbares Urteil",
         ),
     ],
 )  # fmt: skip

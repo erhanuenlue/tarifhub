@@ -298,8 +298,10 @@ the one behind it; an evidence phrase («unter Verweis auf», «mit», «damit, 
 read on its own, and one that is unclear withholds the whole statement. This reading runs after the one of `answer-gate/5`,
 only over what that one left shown, and again over what remains until a round withholds nothing (at most n + 1 rounds); it
 never shows what an earlier round withheld. A statement it withholds lends no subject, and a later «dafür» or «dies» is
-unclear where a withheld statement before it names another position than the one it would borrow. The run record keeps which reading withheld it (`diagnosis`: `answer-gate/5` or
-`corrected`, and the round).
+unclear where a withheld statement before it may be read to mean another position than the one it would borrow; a shown
+statement that names no position does not end that look back. Read clause by clause, a reason phrase never reaches into a later
+predicate of its own, and every object of «begründet» counts, before and behind the verb. The run record keeps which reading
+withheld it (`diagnosis`: `answer-gate/5` or `corrected`, and the round).
 
 ### Causes and reasons (`answer-gate/6`)
 
@@ -312,10 +314,13 @@ decides a release.
 | Code, against the brief | `brief_unconfirmed` (every kind `product_evidence.verify` withholds without a proven contradiction) | «Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen», or, where every complete cited passage was read with its header, which of its numbers and dates stand in none of them («Das Datum 01.02.2022 steht in keiner der zitierten Passagen») |
 | Code, numbers | `number_not_in_citation`, `not_in_named_passage` | «Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: ...», or the literal absence where it is established («Die Zahl 52,5 steht in keiner der zitierten Passagen») |
 | Code, place | `uncited`, `citation_unrelated`, `place_not_cited`, `no_checked_place` | what the code could not confirm of the citation or the place |
-| Code, attribution | `foreign_reason`, `foreign_section`, `unclear_reason` | the section's owner where the corrected reading confirms it, else «Die Prüfung konnte die Begründung keiner Position sicher zuordnen» |
+| Code, attribution | `foreign_reason`, `foreign_section`, `unclear_reason` | the section's owner where the corrected reading reads the same subject and the section is not about it, else «Die Prüfung konnte die Begründung keiner Position sicher zuordnen» |
 | Judges | `says_nothing`, `judges_disagree`, `source_contradicts`, `code_judge_disagree` | a judgment: «Kein Prüfmodell hat ...», «Nicht alle Prüfmodelle haben ...», «Mindestens ein Prüfmodell bewertet ...» |
-| Second judge | `judge_partly`, `judge_unsupported`, `judge_quote_invalid`, `judge_no_verdict` | «Das zweite Prüfmodell bewertet ...», or that the second check gave no usable result |
-| Nobody | `not_judged`, `call_failed` | that no judge gave a usable verdict |
+| Second judge | `judge_partly`, `judge_unsupported`, `judge_quote_invalid`, `judge_no_verdict` | «Das zweite Prüfmodell bewertet ...», or that the second check gave no usable result; its notice says of a quote that did not hold only that the check of the quotes was not fully successful |
+| Nobody | `not_judged`, `call_failed`, `no_judge_answered` | that no judge gave a usable verdict («Die Quellenprüfung lieferte kein verwertbares Urteil» where every call failed or was refused) |
+
+A number of a position's form is called a position only where the number guard read it as one («CHF 1368.00» is a number).
+The console's headline over a non-empty answer says only that each shown statement is confirmed and that its mark names by whom.
 
 `contradicts_brief` («Widerspricht den amtlichen Belegen») is retired: no rule of the code proves a contradiction, so the gate
 no longer gives it; earlier run records keep it, and the reports read it as `brief_unconfirmed`. A kind the gate does not

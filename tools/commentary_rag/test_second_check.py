@@ -133,6 +133,8 @@ def test_a_statement_without_citation_support_is_named_with_its_own_cause():
 
 
 SECTION = RECORDS[S24_3]["section_title"]
+# what the notice says of a quote that does not hold: no more than was established (#207)
+QUOTES = "die Prüfung der zitierten Textstellen war nicht vollständig erfolgreich"
 # case: what the provider does (or None: no key in the environment), the cause, the plain reason,
 # the error in the run record, and how many requests were sent per statement
 BROKEN = {
@@ -164,19 +166,19 @@ BROKEN = {
         "judge_no_verdict", "anderes Modell hat geantwortet", "model_mismatch", 1,
     ),
     "«belegt» without a quote": (
-        {"belege": []}, "judge_quote_invalid", sc.UNUSABLE["judge_quote_invalid"], None, 1,
+        {"belege": []}, "judge_quote_invalid", QUOTES, None, 1,
     ),
     "a quote that is not in the passage": (
         {"belege": [(S24_3, "Die Kosten steigen um das Doppelte")]},
-        "judge_quote_invalid", sc.UNUSABLE["judge_quote_invalid"], None, 1,
+        "judge_quote_invalid", QUOTES, None, 1,
     ),
     "a quote that stands only in a header attribute": (
         {"belege": [(S24_3, SECTION)]},
-        "judge_quote_invalid", sc.UNUSABLE["judge_quote_invalid"], None, 1,
+        "judge_quote_invalid", QUOTES, None, 1,
     ),
     "a quote of a passage that is not cited": (
         {"belege": [(S25_5, " ".join(RECORDS[S25_5]["text"].split()[:4]))]},
-        "judge_quote_invalid", sc.UNUSABLE["judge_quote_invalid"], None, 1,
+        "judge_quote_invalid", QUOTES, None, 1,
     ),
 }  # fmt: skip
 

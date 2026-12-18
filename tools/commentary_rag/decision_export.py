@@ -51,6 +51,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import answer_gate
 import gate_replay
+import judge_eval as je
 import judge_v0
 import judge_v2 as jv
 import passage_replay
@@ -186,7 +187,7 @@ def about(gated: answer_gate.Gated, r: Mapping) -> dict:
     ]
     kind = kinds.get(key) or (r["cause"] if r["cause"] in answer_gate.GUARD_CAUSES else None)
     return {
-        "kind": r.get("kind", kind),
+        "kind": r.get("kind") or kind,  # a statement the code confirmed keeps its check's kind
         "group": jv.group(r["cause"]) if r["cause"] else None,
         "basis": r.get("basis"),
         "judged": judged[0] if judged else None,
@@ -239,13 +240,15 @@ def live_decisions() -> list[dict]:
 
 
 def enforced_decisions() -> list[dict]:
-    """Every statement of the five families in ``enforced``, per pass, with its reason but without
-    its wording: a statement no pass asked about has no verdict and is withheld."""
+    """Every statement of the five families in ``enforced``, per pass, with its reason, its words,
+    citations and positions: a statement no pass asked about has no verdict and is withheld."""
     return [
-        {k: v for k, v in row.items() if k not in ("text", "citations", "positions")}
+        row
         for run, mode, number, gated in second_check_replay.over_every_run()
         if mode == "enforced"
-        for row in rows(gated, (), family=run.family, run_id=run.run_id, **{"pass": number})
+        for row in rows(
+            gated, asked_about(run), family=run.family, run_id=run.run_id, **{"pass": number}
+        )
     ]
 
 
@@ -255,20 +258,37 @@ def set_decisions() -> list[dict]:
     out = []
     for name in second_check_replay.SETS:
         today, product = second_check_replay.measured(name), second_check_replay.as_product(name)
+        gated: dict[tuple, answer_gate.Gated] = {}  # the product's answer per answer and pass
         for number, unit, place, _, with_it in second_check_replay.decisions(name):
             key = {"family": name, "run_id": place.answer, "where": "claims", "index": place.index}
             without = today._at("V0", "on_top", number, unit, place)
-            said = product.answers[place.answer].answer["claims"][place.index]
+            answer = product.answers[place.answer]
+            said = answer.answer["claims"][place.index]
+            at = (place.answer, number)
+            if at not in gated:
+                gated[at] = second_check_replay.enforced(product, number, place.answer)
             gate_rows = {
-                "baseline": today._rows[(place.answer, number)],
-                "enforced": product.product[(place.answer, number)],
+                "baseline": today._rows[at],
+                "enforced": gated[at].protocol["gate"]["statements"],
             }
+            verdicts = today.v0[at]["verdicts"].get(f"claims:{place.index}") or {}
             for mode, decided in (("baseline", without), ("enforced", with_it)):
                 (row,) = [
                     r
                     for r in gate_rows[mode]
                     if (r["where"], r["index"]) == ("claims", place.index)
                 ]
+                read = (
+                    about(gated[at], row)
+                    if mode == "enforced"
+                    else {
+                        "kind": row.get("kind"),
+                        "judged": any(v.get("relation") for v in verdicts.values())
+                        if verdicts
+                        else None,
+                        "second": None,
+                    }
+                )
                 out.append(
                     {
                         **key,
@@ -280,12 +300,18 @@ def set_decisions() -> list[dict]:
                         # the gate's own row: in baseline it is the decision; in enforced the second
                         # check is read from the recorded verdict as the product reads it
                         "reason": row["reason"] if row["cause"] == decided.cause else None,
-                        "kind": row.get("kind"),
+                        "mark": row["mark"],
+                        "confirmed_by": row["confirmed_by"],
+                        "kind": read["kind"],
                         "group": jv.group(decided.cause) if decided.cause else None,
                         "basis": row.get("basis") if row["cause"] == decided.cause else None,
+                        "judged": read["judged"],
+                        "second": read["second"],
                         "label": unit.label,
                         "route": place.route,
                         "text": said["text"],
+                        "citations": list(said["citations"]),
+                        "positions": [p["bag_code"] for p in answer.positions],
                     }
                 )
     return out
@@ -368,6 +394,12 @@ class _Labels:
         return label, source or "none"
 
 
+@cache
+def _development_labels() -> dict:
+    """The labels of S1 by statement, each with its source."""
+    return json.loads(je.LABELS.read_text(encoding="utf-8"))
+
+
 def changed(compared: Path, known: _Labels | None = None) -> list[dict]:
     """Every occurrence of bucket (iii) of the four exports, each with its text, its label and the
     label's source: a statement of S1, S2 or S3 carries the label of its sheet; one of the enforced
@@ -377,8 +409,13 @@ def changed(compared: Path, known: _Labels | None = None) -> list[dict]:
     for name in EXPORTS:
         for r in json.loads((compared / name).read_text(encoding="utf-8"))["changed_cause"]:
             if name == "sets.json":
-                label, source = r["label"], f"{r['family'].upper()} sheet, statement {r['statement']}"
-                text = r["text"]
+                label, text = r["label"], r["text"]
+                source = f"{r['family'].upper()} sheet, statement {r['statement']}"
+                if r["family"] == "s1":  # the development set: each label has a source of its own
+                    own = _development_labels().get(r["statement"]) or {}
+                    source = own.get("label_source") or (
+                        "none (S1 counts a statement without a label of its own as supported)"
+                    )
             elif r["where"] != "claims":
                 label, source, text = None, "none (a hint on missing evidence)", None
             else:
@@ -448,6 +485,7 @@ def keyed(found: Sequence[Mapping]) -> dict[tuple, Mapping]:
 
 
 SAME = ("text", "citations", "positions", "label", "route")  # what both sides must hold alike
+READ = ("judged", "second")  # whether each check was asked: the same on both sides
 
 
 def compared(before: Sequence[Mapping], after: Sequence[Mapping]) -> dict:
@@ -458,8 +496,13 @@ def compared(before: Sequence[Mapping], after: Sequence[Mapping]) -> dict:
     if old.keys() != new.keys():
         raise ValueError("the two exports hold different statements")
     for key, row in new.items():
-        if any(old[key].get(k) != row.get(k) for k in SAME):
+        was = old[key]
+        if any(was.get(k) != row.get(k) for k in SAME):
             raise ValueError(f"{key}: the two exports hold another statement")
+        if any(was.get(k) != row.get(k) for k in READ):
+            raise ValueError(f"{key}: the statement was read otherwise")
+        if was["released"] and row["released"] and was.get("confirmed_by") != row.get("confirmed_by"):
+            raise ValueError(f"{key}: the statement was confirmed otherwise")
     moved = {"unavailable": [], "lost": [], "gained": [], "changed_cause": []}
     coverage = Counter()
     for key, row in new.items():

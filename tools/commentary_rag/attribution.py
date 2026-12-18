@@ -219,14 +219,30 @@ _NOT_CAUSAL = (
 )  # fmt: skip
 _CAUSAL = ("weil", "da")  # fronted, the clause is the reason itself
 _ALSO_PREPOSITION = ("während", "als")  # a clause only where its verb ends it
-_RELATIVE = re.compile(r"(?:der|die|das|dem|den|deren|dessen|denen|welche[rsmn]?)\s+(?=[a-zäöü\d«(])")
+_PRONOUN = r"(?:der|die|das|dem|den|deren|dessen|denen|welche[rsmn]?)\s+"
+_RELATIVE = re.compile(_PRONOUN + r"(?=[a-zäöü\d«(])")
+_RELATIVE_NOUN = re.compile(_PRONOUN + r"(?=[A-ZÄÖÜ])")  # «das Position 1368.00 erhöht»: by its verb
 _FINITE = re.compile(_VERB)
+# a finite verb that may stand at the end of a clause behind its participle: «erhöht wird»
+_AUXILIARY = re.compile(
+    r"(?:wird|werden|wurden?|ist|sind|war|waren|hat|haben|hatten?|kann|können|konnten?|soll|sollen"
+    r"|sollten?|muss|müssen|mussten?|darf|dürfen)"
+)
+# what makes a stretch a predicate of its own: a finite verb, or a verb of giving a reason
+_PREDICATE = re.compile(
+    r"\b" + _VERB + r"|\bbegründe(?:t|n|te|ten)?\b|\b(?:nennt|nennen|kürzt|kürzen|erklärt)\b"
+)
+# where a predicate of its own may be coordinated: «1368.00 steigt ... und die Auftragstaxe sinkt»
+_COORDINATOR = re.compile(r"\s+(?:und|oder|aber|sowie|sondern|doch)\s+")
 _COMMA = re.compile(r",\s+")
 _EVIDENCE_CLAUSE = ("dass", "weil", "da", "denn", "um")
 # what a reason is given with: a phrase of evidence, never the thing explained
 _WITH = re.compile(r"\b(?:mit|durch|anhand|mittels|unter\s+Verweis\s+auf)\b", re.IGNORECASE)
 _AND = re.compile(r"\s+(?:und|sowie|oder)\s+|,\s+")
-_OBJECT = re.compile(r"\b[A-ZÄÖÜ][\w-]*\s+(?=(?:die|den|das|diese[ns]?)\s)")  # «Mehraufwand die ...»
+# «Mehraufwand die ...», «Mehraufwand eine ...», «bei 1368.00 die ...»: an accusative object begins
+_OBJECT = re.compile(
+    r"(?:\b[A-ZÄÖÜ][\w-]*|\d+\.\d+)\s+(?=(?:die|den|das|diese[ns]?|eine[nmrs]?|ein)\s)"
+)
 _CORRELATE = re.compile(r"\b(?:damit|dadurch|so|wie)\b", re.IGNORECASE)
 _COORDINATED = re.compile(r"\b(?:und|sowie|oder)\s+$")
 _REASON_WHOSE = re.compile(
@@ -261,11 +277,40 @@ class Resolved:
 
 
 def _verb_final(text: str, span: Span) -> bool:
-    """A clause whose finite verb ends it («während ... steigt»), not a phrase or a main clause."""
+    """A clause whose finite verb ends it («während ... steigt», «während ... erhöht wird»), not a
+    phrase or a main clause."""
     words = re.findall(r"[^\W\d_]+", text[span[0] : span[1]])
     if len(words) < 2 or not words[-1][0].islower():
         return False
-    return not any(_FINITE.fullmatch(w) for w in words[1:-1])
+    inner = words[1:-1]
+    if _AUXILIARY.fullmatch(words[-1]) and inner and inner[-1][0].islower():
+        inner = inner[:-1]  # the participle or infinitive the finite verb follows
+    return not any(_FINITE.fullmatch(w) for w in inner)
+
+
+def _ends_in_verb(text: str, span: Span) -> bool:
+    """A stretch whose last word is a finite verb: «das Position 1368.00 erhöht»."""
+    words = re.findall(r"[^\W\d_]+", text[span[0] : span[1]])
+    return bool(words) and _FINITE.fullmatch(words[-1]) is not None
+
+
+def _units(text: str, part: Span, segments: Sequence[tuple[int, int, str]]) -> list[int]:
+    """Where a predicate of its own begins in a part, behind its first: a main clause behind a comma
+    that opens with «und», «oder», «aber» ..., and inside a clause a coordinated stretch with a verb
+    of its own behind a stretch with one («1368.00 steigt wegen A und die Auftragstaxe sinkt»). A
+    reason given in one never reaches into the next."""
+    starts = []
+    for i, (a, b, kind) in enumerate(segments):
+        if i and kind == "main" and _COORDINATOR.match(" " + text[a:b]):
+            starts.append(a)
+        if kind != "main":
+            continue
+        cuts = [m.start() for m in _COORDINATOR.finditer(text, a, b)]
+        for at, nxt in zip(cuts, [*cuts[1:], b], strict=False):
+            left_from = max([a, *[c for c in starts if c < at]])
+            if _PREDICATE.search(text, left_from, at) and _PREDICATE.search(text, at, nxt):
+                starts.append(at)
+    return sorted(set(starts))
 
 
 def _segments(text: str, part: Span) -> list[tuple[int, int, str]]:
@@ -282,7 +327,9 @@ def _segments(text: str, part: Span) -> list[tuple[int, int, str]]:
         elif word.lower() in _NOT_CAUSAL and (i > 0 or len(spans) > 1):
             if word.lower() not in _ALSO_PREPOSITION or _verb_final(text, (a, b)):
                 kind = "sub"
-        elif i > 0 and _RELATIVE.match(text, a):
+        elif i > 0 and (
+            _RELATIVE.match(text, a) or (_RELATIVE_NOUN.match(text, a) and _ends_in_verb(text, (a, b)))
+        ):
             kind = "rel"
         elif i > 0 and word.lower() in _EVIDENCE_CLAUSE:
             kind = "given"
@@ -307,13 +354,19 @@ def resolve(text: str, selected: Sequence[Mapping], known: Mapping[str, str]) ->
             if any(lo <= a < hi for lo, hi in spans) and not any(lo <= a < hi for lo, hi in gone)
         )
 
+    units = {part: _units(text, part, segments[part]) for part in parts}
     marks, given = [], []  # and the stretches that give a reason: no mark of their own
     for mark in _MARKS.finditer(text):
         if any(a <= mark.start() < b for a, b in given):
             continue
         part, end = _around(parts, mark.start()), _around(sentences, mark.start())[1]
         own = next(s for s in segments[part] if s[0] <= mark.start() < s[1])
-        evidence = _evidence(text, mark, part, own, segments[part], end)
+        stop = min([u for u in units[part] if u > mark.start()], default=None)
+        evidence = [
+            (a, min(b, stop)) if stop is not None and a < stop else (a, b)
+            for a, b in _evidence(text, mark, part, own, segments[part], end)
+            if stop is None or a < stop
+        ]
         given += [e for e in evidence if e[0] >= mark.start()]
         marks.append((mark, part, own, evidence))
 
@@ -331,14 +384,19 @@ def resolve(text: str, selected: Sequence[Mapping], known: Mapping[str, str]) ->
             for a, b, k in segments[part]
             if k != "main" and (a, b, k) != own and (a, b) not in scope
         ]
-        subject = _explained(text, mark, own, scope, mains, codes, [*removed, *evidence])
+        since = max([u for u in units[part] if u <= mark.start()], default=part[0])
+        subject = _explained(text, mark, own, scope, mains, codes, [*removed, *evidence], since)
         if not subject:  # an earlier part of the statement may say it, outside what gives a reason
             for earlier in reversed([p for p in parts if p[1] <= part[0]]):
                 subject = codes([(a, b) for a, b, k in segments[earlier] if k == "main"], given)
                 if subject:
                     break
-        aside = codes(
-            [(a, b) for a, b, k in segments[part] if k in ("sub", "rel") and (a, b, k) != own]
+        aside = codes(  # a fronted «weil» clause too: what it names is not what «dies» means
+            [
+                (a, b)
+                for a, b, k in segments[part]
+                if k in ("sub", "rel", "causal") and (a, b, k) != own
+            ]
         )
         noun = mark.group(0).lower().startswith("begründung")
         first = part[0] < sentences[0][1]
@@ -408,17 +466,20 @@ def _explained(  # noqa: PLR0913 - one mark, its clause and what positions are r
     mains: Sequence[Span],
     codes,
     gone: Sequence[Span],
+    since: int = 0,
 ) -> frozenset[str]:
-    """The positions ``mark`` names as the thing explained, or none."""
+    """The positions ``mark`` names as the thing explained, or none. ``since``: where the predicate
+    of ``mark`` begins; a predicate coordinated before it explains nothing of its."""
     kind, (sa, sb, where) = mark.lastgroup, own
 
     def before(spans: Sequence[Span]) -> list[Span]:
         return [(a, min(b, mark.start())) for a, b in spans if a < mark.start()]
 
-    if kind == "argues":  # the object before the verb, else the one behind it
+    if kind == "argues":  # every object it explains: the one before the verb and those behind it
         front = [] if _COORDINATED.search(text, sa, mark.start()) else before(scope)
+        front = [(max(a, since), b) for a, b in front if b > since]
         behind = [(max(a, mark.end()), b) for a, b in scope if b > mark.end()]
-        return codes(front, gone) or codes(behind, gone)
+        return codes(front, gone) | codes(behind, gone)
     if kind == "reason":
         whose = _REASON_WHOSE.match(text, mark.end(), sb)
         if whose and whose.end() > mark.end():
@@ -551,11 +612,17 @@ def _behind_hidden(  # noqa: PLR0913 - the answer, what is shown, and where to l
     known: Mapping[str, str],
 ) -> frozenset[str] | None:
     """What the nearest statement before ``index`` that names a position names, when a reader does
-    not see it: a «dafür» may mean it, and the reader is shown another. None when it is shown."""
+    not see it: a «dafür» may mean it, and the reader is shown another. None when the nearest one is
+    shown; a shown statement that names no position lends nothing and is passed."""
     for row in reversed([r for r in rows if r["where"] == "claims" and r["index"] < index]):
+        text = claims[row["index"]]["text"]
         if row["index"] in shown:
-            return None
-        lends = read(claims[row["index"]]["text"], positions, known).lends
+            if _lent(row, read(text, positions, known), frozenset()):
+                return None
+            continue
+        # what it may be read to refer to: as answer-gate/5 reads it, and what it explains by name
+        explained = [e.subject for e in resolve(text, positions, known).explanations if e.subject]
+        lends = read(text, positions, known).lends.union(*explained)
         if row["confirmed_by"] == "brief":
             lends = frozenset(row["brief"]["positions"]) or lends
         if lends:
@@ -612,7 +679,9 @@ def holds(  # noqa: PLR0913 - one withheld statement and the answer it is read i
 ) -> bool:
     """Whether the specific reason of an attribution's veto is true of the answer the reader is shown,
     read with the corrected reading: else the reason shown is the neutral one (#211). ``whose`` are
-    the positions product_evidence._foreign_reason read as explained, for its veto."""
+    the positions the veto read as explained: those product_evidence._foreign_reason read, or the
+    subject the attribution kept. A reading that reads another subject, that cannot tell it, or
+    whose sections are about it after all, leaves the reason unestablished."""
     if cause == UNCLEAR_REASON:
         return True  # its reason is the neutral one
     known, selected = names(records), frozenset(p["bag_code"] for p in positions)
@@ -626,16 +695,29 @@ def holds(  # noqa: PLR0913 - one withheld statement and the answer it is read i
     sections = {pid: passage_links.owners(pid, records) for pid in claim["citations"]}
     if cause == FOREIGN_SECTION:
         return (
-            not found.named
+            (whose is None or whose == lent)
+            and not found.named
             and bool(sections)
             and all(of and not of & lent for of in sections.values())
         )
     if cause == "citation_unrelated":
         nouns = [e for e in found.explanations if e.noun]
-        return bool(nouns) and nouns[0].subject == whose
+        return (
+            bool(nouns)
+            and nouns[0].subject == whose
+            and not any(_all_about(code, sections.values()) for code in whose or ())
+        )
     if None in sections.values() or not found.explanations:
         return False
-    if any(e.subject is None and (len(lent) > 1 or e.aside - lent) for e in found.explanations):
+    shown = {r["index"] for r in rows if r["where"] == "claims" and r["released"]}
+    hidden = _behind_hidden(claims, rows, shown, index, positions, known)
+    if any(
+        e.subject is None
+        and (len(lent) > 1 or e.aside - lent or (e.first and hidden and hidden - lent))
+        for e in found.explanations
+    ):
+        return False
+    if whose is not None and frozenset().union(*(e.subject or lent for e in found.explanations)) != whose:
         return False
     # the reason says what the sentence explains: an explanation inside a clause aside does not count
     return any(

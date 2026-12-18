@@ -11,10 +11,12 @@ Labels: a built answer is an offline constructed regression; a recorded run is R
 from __future__ import annotations
 
 import ast
+import json
 import re
 import sys
 from collections.abc import Mapping
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -22,11 +24,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import answer_gate
 import attribution
+import claim_verifier as cv
 import decision_export as de
+import judge_eval as je
 import judge_v2 as jv
 import product_evidence
 import second_check as sc
-from test_answer_gate import COSTS, S24_3, S25_5, SHARE, claim, judges
+from test_answer_gate import COSTS, S24_3, S25_5, SHARE, Judge, claim, judges
 from test_answer_gate import gate as judged_gate
 from test_attribution import (
     CORE,
@@ -311,6 +315,59 @@ def test_a_position_its_passage_names_by_name_is_not_said_to_be_absent():
     )
 
 
+def test_an_amount_the_guard_reads_as_an_amount_is_not_called_a_position():
+    """The independent review of fec89b3: «CHF 1368.00» is an amount to the guard; its format alone
+    made the reason call it «Die Position 1368.00»."""
+    gated = ask(("Die Einsparungen betragen CHF 1368.00.", CUT_REASON))
+
+    assert reasons(gated) == {
+        0: ("number_not_in_citation", "Die Zahl 1368.00 steht in keiner der zitierten Passagen")
+    }
+
+
+class Refusing(Judge):
+    """A judge whose every call came back as a refusal: an answer, but no verdict."""
+
+    def judge(self, items, texts):
+        """The stand-in's run, every reading a refusal."""
+        run = super().judge(items, texts)
+        readings = {
+            key: [cv.Reading(r.passages, None, "refusal") for r in found]
+            for key, found in run.readings.items()
+        }
+        return cv.JudgeRun(self.name, self.model, readings, 0.1, 0.001, calls=1, failed=1)
+
+
+def test_a_source_check_the_judges_answered_without_a_usable_verdict_is_not_said_not_to_have_run():
+    """The independent review of fec89b3: a refusal is an answer; «lief nicht (kein Prüfmodell hat
+    geantwortet)» was not true of it."""
+    gated = judged_gate([claim(SHARE, S24_3)], by=[Refusing("luna"), Refusing("astra")])
+
+    assert gated.verification["source_check"]["status"] == "failed"
+    said = [n["reason"] for n in gated.verification["not_released"]] + [gated.verification["notice"]]
+    assert said and all("lief nicht" not in s and "geantwortet" not in s for s in said)
+    assert all(answer_gate.REASONS["no_judge_answered"] in s for s in said)
+
+
+def test_the_notice_of_a_second_check_with_an_invalid_quote_says_only_what_was_established():
+    """The independent review of fec89b3: one valid and one invalid quote is «judge_quote_invalid»;
+    «kein Beleg, der so in der zitierten Passage steht» was false of the valid one."""
+    quoted = jv.Verdict(
+        {"urteil": "belegt"},
+        None,
+        ({"outcome": "verbatim"}, {"outcome": "not_found"}),
+        False,
+        "judge_quote_invalid",
+    )
+    second = sc.SecondCheck("enforced", lambda calls, _: {c.id: sc.Asked(quoted) for c in calls})
+    reason = "Die Erhöhung der Position 1368.00 begründet das EDI unter Verweis auf die Auftragstaxe."
+    gated = ask((RAISED, RISE), (reason, RISE), selected=BOTH, second=second)
+
+    notice = gated.verification["notice"]
+    assert "kein Beleg" not in notice
+    assert answer_gate.REASONS["judge_quote_invalid"].lower() in notice.lower()
+
+
 def test_the_summary_and_the_note_say_what_was_taken_over():
     """«belegt und übernommen» counted the code's confirmations too, and «nicht geprüft» was not true
     of every gap the model names."""
@@ -343,6 +400,16 @@ BYPASSES = [
     "Das EDI erhöht 1368.00 und begründet die Kürzung der Auftragstaxe mit dem Mehraufwand.",
     "Das EDI begründet die Erhöhung von 1368.00 mit dem Mehraufwand und die Kürzung der "
     "Auftragstaxe mit dem fehlenden Versicherungsschutz.",
+    # the independent review of fec89b3: each was shown there
+    ISSUE.replace("steigt,", "erhöht wird,"),  # a participle before the finite verb
+    "Das EDI, das Position 1368.00 erhöht, begründet die Kürzung der Auftragstaxe mit dem Mehraufwand.",
+    "1368.00 steigt wegen des Mehraufwands und die Auftragstaxe sinkt wegen des fehlenden "
+    "Versicherungsschutzes.",
+    "Die Erhöhung von 1368.00 hat einen Grund, und das EDI begründet die Kürzung der Auftragstaxe mit "
+    "dem Mehraufwand.",
+    "Die Erhöhung von 1368.00 begründet das EDI mit dem Mehraufwand und die Kürzung der Auftragstaxe "
+    "mit dem fehlenden Versicherungsschutz.",
+    "Das EDI erhöht 1368.00 und es begründet die Kürzung der Auftragstaxe mit dem Mehraufwand.",
 ]
 ATTRIBUTION = {"foreign_reason", "unclear_reason"}
 
@@ -371,13 +438,21 @@ def test_a_position_named_only_aside_of_the_explanation_is_not_what_it_explains(
         "Das EDI begründet mit dem Mehraufwand die Kürzung der Auftragstaxe.",
         "Dafür kürzt das EDI die Auftragstaxe.",
         f"Wenn 4700.00 sinkt, wird dies damit begründet, {NO_INSURANCE}",
+        # the independent review of fec89b3: each was shown there
+        "Das EDI begründet mit dem Mehraufwand eine Kürzung der Auftragstaxe.",
+        "Das EDI begründet mit dem Mehraufwand bei 1368.00 die Kürzung der Auftragstaxe.",
+        f"Weil die Auftragstaxe sinkt, wird dies damit begründet, {NO_INSURANCE}",
+        f"Da die Auftragstaxe sinkt, wird dies damit begründet, {NO_INSURANCE}",
     ],
 )
-def test_after_the_rise_of_1368_an_explanation_of_the_cut_from_its_section_goes(text):
-    gated = ask((RAISED, RISE), (text, RISE), selected=BOTH)
+@pytest.mark.parametrize("second", [sc.BASELINE, "enforced"])
+def test_after_the_rise_of_1368_an_explanation_of_the_cut_from_its_section_goes(text, second):
+    check = yes_second_check() if second == "enforced" else sc.BASELINE
+    for cited in [(RISE,), (RISE, CUT_DATE)]:
+        gated = ask((RAISED, RISE), (text, *cited), selected=BOTH, second=check)
 
-    assert shown(gated) == [0]
-    assert reasons(gated)[1][0] in ATTRIBUTION
+        assert shown(gated) == [0]
+        assert reasons(gated)[1][0] in ATTRIBUTION
 
 
 def test_the_code_s_foreign_reason_is_kept_and_its_reason_is_neutral_where_it_read_the_clause_aside():
@@ -413,6 +488,26 @@ def test_a_veto_whose_specific_reason_the_corrected_reading_cannot_establish_sho
         assert reasons(gated)[1][1] == NEUTRAL
 
 
+def test_the_code_s_foreign_reason_on_a_section_of_the_position_explained_shows_the_neutral_one():
+    """The independent review of fec89b3: the early veto reads only the first heading line of section
+    2.2, which is about 1745.00 too. The veto stays; its specific reason would be false."""
+    text = "Die Begründung für die Änderung von 1745.00 ist die Aktualisierung des Referenzdokumentes."
+    gated = ask((text, REFERENCE), selected=SEVEN_OF_2_2)
+
+    assert shown(gated) == []
+    assert reasons(gated) == {0: ("citation_unrelated", NEUTRAL)}
+
+
+def test_a_veto_whose_subject_the_corrected_reading_reads_otherwise_shows_the_neutral_one():
+    """The independent review of fec89b3: the reading of answer-gate/5 withheld it as explaining
+    1368.00, read from the fronted clause; the corrected reading says 4700.00."""
+    gated = ask((CORE,), (ISSUE, REFERENCE))
+
+    assert shown(gated) == [0]
+    assert reasons(gated)[1][1] == NEUTRAL
+    assert row(gated, 1)["basis"] == "neutral"
+
+
 MIDDLE = f"Wenn die Auftragstaxe sinkt, wird dies damit begründet, {NO_INSURANCE}"
 LAST = f"Die Begründung dafür ist, {NO_INSURANCE}"
 
@@ -426,6 +521,25 @@ def test_a_withheld_statement_in_between_changes_what_a_later_dafuer_may_mean(mi
 
     assert shown(gated) == [0]
     assert {i: c for i, (c, _) in reasons(gated).items()}.keys() == {1, 2}
+
+
+def test_a_dafuer_behind_a_hidden_statement_reads_what_that_statement_explains():
+    """The independent review of fec89b3: [0, 2] there. The statement in between is withheld because
+    it explains the cut of the Auftragstaxe; the reading of answer-gate/5 took 1368.00 from its fronted
+    clause, so the hidden statement seemed to agree with the one the reader sees."""
+    gated = ask((RAISED, RISE), (ISSUE, RISE), (LAST, RISE), selected=BOTH, second=yes_second_check())
+
+    assert shown(gated) == [0]
+
+
+@pytest.mark.parametrize("middle", [RISE, CUT_REASON])
+def test_a_shown_statement_that_names_no_position_does_not_end_the_look_back(middle):
+    """The independent review of fec89b3: [0, 2, 3] there. A shown statement in between that names no
+    position lends nothing: the «dafür» still reaches back across the hidden one."""
+    neutral = ("Die Änderung tritt am 1. Juli 2026 in Kraft.", CUT_DATE)
+    gated = ask((RAISED, RISE), (MIDDLE, middle), neutral, (LAST, RISE), selected=BOTH)
+
+    assert shown(gated) == [0, 2]
 
 
 def test_a_chain_where_only_the_corrected_reading_withholds_the_middle():
@@ -510,6 +624,93 @@ def test_precision_control_the_demo_statement_of_4700_is_confirmed_by_the_brief(
 def test_the_gate_names_its_new_version():
     assert answer_gate.VERSION == "answer-gate/6"
     assert ask((CORE,)).verification["source_check"]["versions"]["gate"] == "answer-gate/6"
+
+
+# --- the measurement's exports (Addendum 4, the independent review of fec89b3) --------------------
+
+EXPORTED = de.gate_replay.NOW / "decisions"
+DECIDED = ("mark", "released", "confirmed_by", "kind", "cause", "group", "reason", "basis")
+READ_FROM = ("citations", "positions", "judged", "second")
+
+
+@pytest.mark.parametrize("side", ["base", "new"])
+@pytest.mark.parametrize("name", list(de.EXPORTS))
+def test_every_export_carries_the_whole_decision_and_what_it_was_read_from(side, name):
+    rows = json.loads((EXPORTED / side / name).read_text(encoding="utf-8"))
+
+    assert rows
+    assert all(set(DECIDED) | set(READ_FROM) | {"text"} <= r.keys() for r in rows)
+
+
+def _two_exports(**change) -> tuple[list[dict], list[dict]]:
+    one = {
+        "family": "f", "run_id": "r", "where": "claims", "index": 0, "text": "t", "citations": ["p"],
+        "positions": ["4700.00"], "mark": "confirmed", "released": True, "confirmed_by": "judges",
+        "cause": None, "reason": None, "judged": True, "second": "answered",
+    }  # fmt: skip
+    return [one], [one | change]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"second": "not_asked"},
+        {"judged": None},
+        {"confirmed_by": "brief"},
+        {"citations": ["q"]},
+    ],
+)
+def test_the_comparison_refuses_statements_read_from_other_inputs_or_confirmed_otherwise(change):
+    with pytest.raises(ValueError, match="another statement|read otherwise|confirmed otherwise"):
+        de.compared(*_two_exports(**change))
+
+
+def test_a_statement_the_code_confirmed_keeps_the_kind_its_source_check_gave_it():
+    gated = de.replayed_live(de.live_run("7f5821b4"))
+    (first,) = [r for r in de.rows(gated, ()) if (r["where"], r["index"]) == ("claims", 0)]
+
+    assert (first["confirmed_by"], first["kind"]) == ("brief", "not_confirmed")
+
+
+def test_a_changed_statement_of_s1_names_the_source_of_its_own_label(tmp_path):
+    labels = json.loads(je.LABELS.read_text(encoding="utf-8"))
+    sid, own = next((k, v) for k, v in labels.items() if v.get("label_source"))
+    moved = {
+        "family": "s1", "run_id": "r", "where": "claims", "index": 0, "statement": sid, "pass": 1,
+        "mode": "baseline", "label": own["label"], "text": "t", "cause": "says_nothing",
+        "reason": "x", "basis": "cause", "before": {"cause": "says_nothing", "reason": "y"},
+    }  # fmt: skip
+    for name in de.EXPORTS:
+        rows = [moved] if name == "sets.json" else []
+        (tmp_path / name).write_text(json.dumps({"changed_cause": rows}), encoding="utf-8")
+
+    (found,) = de.changed(tmp_path, known=SimpleNamespace())
+
+    assert found["label_source"] == own["label_source"]
+
+
+def _api_and_record(gated) -> tuple[dict, dict]:
+    api = {(n["where"], n["index"]): n["reason"] for n in gated.verification["not_released"]}
+    exported = {
+        (r["where"], r["index"]): r["reason"]
+        for r in de.rows(gated, ())
+        if not r["released"] and r["where"] == "claims"
+    }
+    return api, exported
+
+
+def test_the_reason_exported_is_the_one_the_api_gives_in_every_recorded_and_live_answer():
+    for run_id, gated in every_recorded_answer():
+        api, exported = _api_and_record(gated)
+        assert api == exported, run_id
+
+
+@pytest.mark.parametrize("name", de.second_check_replay.SETS)
+def test_the_reason_exported_is_the_one_the_api_gives_in_every_answer_of_a_set(name):
+    product = de.second_check_replay.as_product(name)
+    for answer, number in product.v0:
+        api, exported = _api_and_record(de.second_check_replay.enforced(product, number, answer))
+        assert api == exported, (name, answer, number)
 
 
 # --- causal support: a known limit (Addendum 2c), not fixed here -------------------------------------

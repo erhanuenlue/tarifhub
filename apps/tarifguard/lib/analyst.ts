@@ -785,9 +785,10 @@ export const CODE_CHECKS_TEXT =
   "Der Code prüft bei jeder Aussage, " + CODE_CHECKS.join("; ") + ". Alles Weitere entscheiden die Prüfmodelle.";
 
 /** The headline of the checks: only when something was released, never a green sentence over an
- * empty answer. It says what holds of every shown statement, no more (#207). */
+ * empty answer. It says what holds of every shown statement, no more (#207): the code may confirm one
+ * the judges did not, so not every check passed on each, and each mark names who confirmed it. */
 export function verificationText(v: Pick<AgentVerification, "released">): string {
-  return v.released > 0 ? "Jede übernommene Aussage hat alle Prüfungen bestanden." : "";
+  return v.released > 0 ? "Jede übernommene Aussage ist bestätigt; bei jeder steht, von wem." : "";
 }
 
 /** Which checks ran on an answer, as one line. A replayed answer was not checked now; a mock run

@@ -4386,7 +4386,7 @@
      "released": false,
      "confirmed_by": null,
      "cause": "foreign_reason",
-     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
     }
    },
    {
@@ -4584,7 +4584,7 @@
      "released": false,
      "confirmed_by": null,
      "cause": "foreign_reason",
-     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
     }
    },
    {

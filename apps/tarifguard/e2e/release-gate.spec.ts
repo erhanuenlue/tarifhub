@@ -147,7 +147,7 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
       "Aussage 6: nicht bestätigt. Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt.",
       "Aussage 8: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.",
       "Aussage 11: zurückgehalten. Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen.",
-      "Aussage 12: zurückgehalten. Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht.",
+      "Aussage 12: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.",
     ]);
     await expect(run.getByTestId("agent-mark-meaning").first()).toContainText("Danach hat das zweite Prüfmodell sie als vollständig belegt bewertet");
     await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-second-check-1368.png") });

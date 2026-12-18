@@ -84,7 +84,8 @@ REASONS = {
     "no_key": f"{_OFF} (kein Schlüssel für die Prüfmodelle)",
     "switched_off": f"{_OFF} (ausgeschaltet)",
     "not_configured": f"{_OFF} (keine Prüfmodelle eingerichtet)",
-    "no_judge_answered": f"{_OFF} (kein Prüfmodell hat geantwortet)",
+    # every call failed or came back without a verdict (a refusal is an answer): it ran
+    "no_judge_answered": "Die Quellenprüfung lieferte kein verwertbares Urteil",
     "not_judged": "Kein Prüfmodell hat ein Urteil zu dieser Aussage geliefert",
     "no_checked_place": "Die Prüfung konnte für die Aussage keinen prüfbaren Quellenort feststellen",
     "judge_partly": (
@@ -528,10 +529,12 @@ def _absent(token: str, texts: Sequence[str], aliases: Sequence[str] = ()) -> bo
 
 
 def _absent_reason(
-    tokens: Sequence[str], texts: Sequence[str], known: Mapping[str, str]
+    tokens: Sequence[str], texts: Sequence[str], known: Mapping[str, str], said: str = ""
 ) -> str | None:
     """«Das Datum 01.02.2022 steht in keiner der zitierten Passagen» for the tokens that stand in none
-    of the complete cited ``texts``; None when there is none. ``known``: the names of positions."""
+    of the complete cited ``texts``; None when there is none. ``known``: the names of positions;
+    ``said``: the statement, which says whether a number of a position's form is one («CHF 1368.00»
+    is an amount)."""
     gone = [
         t
         for t in dict.fromkeys(tokens)
@@ -541,7 +544,10 @@ def _absent_reason(
         return None
     if len(gone) > 1:
         return f"Die Angaben {_listed(gone, ' · ')} stehen in keiner der zitierten Passagen"
-    noun = {"date": "Das Datum", "position": "Die Position", "number": "Die Zahl"}[_token(gone[0])]
+    kind = _token(gone[0])
+    if kind == "position" and said and gone[0] not in reading.numbers(said).codes:
+        kind = "number"
+    noun = {"date": "Das Datum", "position": "Die Position", "number": "Die Zahl"}[kind]
     return f"{noun} {gone[0]} steht in keiner der zitierten Passagen"
 
 
@@ -570,11 +576,11 @@ def _worded(  # noqa: PLR0913 - one row and everything its reason may be read fr
     if cause == "place_not_cited":
         return row["reason"], "address"
     if cause == "number_not_in_citation":
-        said = _absent_reason(missing, complete, known)
+        said = _absent_reason(missing, complete, known, claim.get("text", ""))
         return (said, "absent") if said else (_unconfirmed(cause, missing), "cause")
     if cause == "not_in_named_passage":
         _, named, _ = reading._named_passages(claim.get("text", ""), cited)
-        said = _absent_reason(misattributed, [_whole(p) for p in named], known)
+        said = _absent_reason(misattributed, [_whole(p) for p in named], known, claim.get("text", ""))
         if said:
             return said.replace("in keiner der zitierten", "nicht in der genannten").replace(
                 "Passagen", "Passage"
@@ -582,10 +588,15 @@ def _worded(  # noqa: PLR0913 - one row and everything its reason may be read fr
         return _unconfirmed(cause, misattributed), "cause"
     if cause == BRIEF_UNCONFIRMED:
         found = reading.check(claim.get("text", ""), cited, positions)
-        said = _absent_reason(found.missing, complete, known)
+        said = _absent_reason(found.missing, complete, known, claim.get("text", ""))
         return (said, "absent") if said else (REASONS[cause], "cause")
     if cause in attribution.CAUSES or (cause == "citation_unrelated" and _early_veto(row, checked)):
-        if not attribution.holds(row["index"], cause, _whose(row, checked), claims, rows, positions, records):
+        whose = (
+            _whose(row, checked)
+            if cause == "citation_unrelated"
+            else frozenset((row.get("attribution") or {}).get("subject") or ()) or None
+        )
+        if not attribution.holds(row["index"], cause, whose, claims, rows, positions, records):
             neutral = attribution.NEUTRAL_SECTION if cause == attribution.FOREIGN_SECTION else attribution.NEUTRAL_REASON
             return neutral, "neutral"
     return row["reason"], "cause"
@@ -620,6 +631,15 @@ def _whose(row: Mapping, checked: Mapping) -> frozenset[str] | None:
     return None
 
 
+# what the second check's reasons for no usable verdict say in the notice, where its own word is more
+# than was established: one quote of several may stand in its passage
+_SHOWN_UNUSABLE = {
+    second_check.UNUSABLE["judge_quote_invalid"]: (
+        "die Prüfung der zitierten Textstellen war nicht vollständig erfolgreich"
+    ),
+}
+
+
 def _notice(
     rows: Sequence[Mapping], released: int, off: str | None, again: second_check.Outcome
 ) -> str | None:
@@ -633,7 +653,7 @@ def _notice(
         return f"{REASONS[off]}. {only}"
     if not again.unusable:
         return None
-    why = " · ".join(dict.fromkeys(again.unusable.values()))
+    why = " · ".join(dict.fromkeys(_SHOWN_UNUSABLE.get(u, u) for u in again.unusable.values()))
     if again.public["status"] == "failed":
         return f"{REASONS['judge_no_verdict']} ({why}). {only}"
     return (

@@ -152,8 +152,10 @@ describe("the gated answer", () => {
     expect(texts("agent-refused")).toContain(
       "Aussage 8: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.",
     );
+    // the statement before it, which names 1368.00 as well, is withheld: a reader cannot tell which
+    // position «dies» means, so the specific reason would not be established (#207)
     expect(texts("agent-refused")).toContain(
-      "Aussage 12: zurückgehalten. Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht.",
+      "Aussage 12: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.",
     );
     const shown = screen.getAllByTestId("agent-claim").map((c) => c.getAttribute("value"));
     expect(shown).not.toContain("8");
@@ -204,7 +206,7 @@ describe("the gated answer", () => {
 
   it("states the headline and what the code checks when something is released", async () => {
     await answered(GATE.run_2);
-    expect(texts("agent-headline")).toEqual(["Jede übernommene Aussage hat alle Prüfungen bestanden."]);
+    expect(texts("agent-headline")).toEqual(["Jede übernommene Aussage ist bestätigt; bei jeder steht, von wem."]);
     // each part has a test that shows the check stop a violation: tools/commentary_rag/test_answer_gate.py
     expect(texts("agent-code-checks")).toEqual([CODE_CHECKS_TEXT]);
   });
@@ -275,5 +277,18 @@ describe("the source place of a shown statement (#194)", () => {
   it("says nothing of it when every statement has its place", async () => {
     await answered(GATE.run_2);
     expect(screen.queryByTestId("agent-without-place")).toBeNull();
+  });
+});
+
+describe("the reason a reader is shown (#207)", () => {
+  const runs = Object.keys(GATE).filter((key) => !key.startsWith("_"));
+
+  it.each(runs)("is, for every statement not taken over in %s, the service's own reason word for word", async (key) => {
+    const run = GATE[key];
+    await answered(run);
+    const shown = texts("agent-refused");
+    for (const s of run.verification.not_released as { name: string; reason: string }[]) {
+      expect(shown.filter((t) => t.startsWith(`${s.name}: `) && t.endsWith(`. ${s.reason}.`))).toHaveLength(1);
+    }
   });
 });

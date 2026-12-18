@@ -7120,6 +7120,60 @@
   },
   {
    "family": "facts_runs",
+   "run_id": "ca-20261215T233050Z-905ac164",
+   "where": "claims",
+   "index": 11,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen",
+   "kind": null,
+   "group": "citation_mismatch",
+   "basis": "neutral",
+   "judged": true,
+   "second": null,
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Begründet wird dies damit, dass die Argumente für die Senkung der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "diagnosis": {
+    "rule": "answer-gate/5",
+    "cycle": 1
+   },
+   "before": {
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "foreign_reason",
+    "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+    "kind": null,
+    "group": "citation_mismatch",
+    "basis": null,
+    "judged": true,
+    "second": null
+   }
+  },
+  {
+   "family": "facts_runs",
    "run_id": "ca-20261215T233120Z-4e4373c9",
    "where": "claims",
    "index": 2,
@@ -7392,6 +7446,60 @@
     "group": "contradicts_brief",
     "basis": null,
     "judged": null,
+    "second": null
+   }
+  },
+  {
+   "family": "facts_runs",
+   "run_id": "ca-20261215T233153Z-ee9e92a4",
+   "where": "claims",
+   "index": 10,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "foreign_reason",
+   "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen",
+   "kind": null,
+   "group": "citation_mismatch",
+   "basis": "neutral",
+   "judged": true,
+   "second": null,
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "text": "Begründet wird dies damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Laboratorium voraussichtlich keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "attribution": {
+    "released_before": "judges",
+    "subject": [
+     "4700.00"
+    ],
+    "sections": {
+     "2026-07-01/p6/s2.5/5": [
+      "1368.00"
+     ],
+     "2026-07-01/p7/s2.5/1": [
+      "1368.00"
+     ]
+    }
+   },
+   "diagnosis": {
+    "rule": "answer-gate/5",
+    "cycle": 1
+   },
+   "before": {
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "foreign_reason",
+    "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+    "kind": null,
+    "group": "citation_mismatch",
+    "basis": null,
+    "judged": true,
     "second": null
    }
   },
