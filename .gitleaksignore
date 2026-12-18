@@ -63,3 +63,5 @@ apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:20
 apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:407
 apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:10
 apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:17
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:1397
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:2049
