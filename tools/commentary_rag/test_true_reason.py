@@ -626,8 +626,9 @@ def test_precision_control_the_demo_statement_of_4700_is_confirmed_by_the_brief(
 
 
 def test_the_gate_names_its_new_version():
-    assert answer_gate.VERSION == "answer-gate/6"
-    assert ask((CORE,)).verification["source_check"]["versions"]["gate"] == "answer-gate/6"
+    """#207 raised it to 6; F07 of the review of 352d7ce to 7."""
+    assert answer_gate.VERSION == "answer-gate/7"
+    assert ask((CORE,)).verification["source_check"]["versions"]["gate"] == "answer-gate/7"
 
 
 # --- the measurement's exports (Addendum 4, the independent review of fec89b3) --------------------

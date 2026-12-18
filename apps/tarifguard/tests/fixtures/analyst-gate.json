@@ -21,7 +21,9 @@
      "index": 0,
      "name": "Aussage 1",
      "text": "Laut Kommentar der Ausgabe 2026-07-01 wird der Tarif der Auftragstaxe (Position 4700.00) um 5 TP gesenkt, von 21.6 TP auf 16.6 TP.",
-     "citations": [],
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
      "mark": "confirmed",
      "confirmed_by": "brief",
      "judged": true,
@@ -421,7 +423,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/6",
+     "gate": "answer-gate/7",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -483,7 +485,9 @@
      "index": 0,
      "name": "Aussage 1",
      "text": "Laut Kommentar der Ausgabe 2026-07-01 wird der Tarif der Auftragstaxe (Position 4700.00) um 5 TP gesenkt, von 21.6 TP auf 16.6 TP.",
-     "citations": [],
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
      "mark": "confirmed",
      "confirmed_by": "brief",
      "judged": false,
@@ -861,7 +865,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/6",
+     "gate": "answer-gate/7",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -878,7 +882,7 @@
     {
      "position": "4700.00",
      "official_change": "reported",
-     "commentary": "not_cited",
+     "commentary": "cited",
      "reason": "n/a",
      "unrelated_citations": []
     }
@@ -1245,7 +1249,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/6",
+     "gate": "answer-gate/7",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1775,7 +1779,7 @@
     "latency_s": 7.525,
     "cost_usd": 0.071896,
     "versions": {
-     "gate": "answer-gate/6",
+     "gate": "answer-gate/7",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1921,7 +1925,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/6",
+     "gate": "answer-gate/7",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -2233,7 +2237,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/6",
+     "gate": "answer-gate/7",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }

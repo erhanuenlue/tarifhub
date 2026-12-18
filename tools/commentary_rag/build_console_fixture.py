@@ -8,6 +8,11 @@ sentence (``change_evidence.validity_rules``, F09 of the review of 352d7ce): a d
 evaluation period is not said to tell from when the change applies. ``--check`` writes nothing and
 exits 1 when the fixture differs from what the code gives today.
 
+``dates``: ``apps/tarifguard/tests/fixtures/analyst-dates.json`` is what
+``test_answer_check.console_fixture`` builds: hand-written claims over synthetic passages, decided
+by the release gate with stand-in judges (no model call). It is written again when the gate's output
+changes, such as its version (answer-gate/7, F07 of the review of 352d7ce).
+
 The script that made the first capture was named ``build_console_fixture.py`` in the fixture's
 ``_provenance`` but never kept in the repository; this file is the generator from 18 December 2026
 on, and each run that changes a fixture records itself in the fixture's ``_generated``.
@@ -32,6 +37,7 @@ import change_evidence as ev  # noqa: E402 - after the bytecode switch
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPARISON = ROOT / "apps" / "tarifguard" / "tests" / "fixtures" / "analyst-comparison.json"
+DATES = ROOT / "apps" / "tarifguard" / "tests" / "fixtures" / "analyst-dates.json"
 # the code whose output the rules step writes into the fixture
 RULES_CODE = (Path(__file__).resolve().parent / "change_evidence.py",)
 
@@ -119,13 +125,32 @@ def rules(path: Path, *, check: bool) -> list[dict]:
     return changes
 
 
+def dates_step(path: Path, *, check: bool) -> bool:
+    """Write what ``test_answer_check.console_fixture`` builds to ``path`` unless it is there
+    already; returns whether the file differs."""
+    import test_answer_check  # noqa: PLC0415 - the synthetic answers are defined beside their test
+
+    made = dumped(test_answer_check.console_fixture())
+    differs = not path.exists() or path.read_text(encoding="utf-8") != made
+    if differs and not check:
+        path.write_text(made, encoding="utf-8")
+    return differs
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     todo = parser.add_subparsers(dest="todo", required=True)
     one = todo.add_parser("rules", help="derive the validity rules of the console fixture again")
     one.add_argument("--fixture", type=Path, default=COMPARISON)
     one.add_argument("--check", action="store_true", help="write nothing; exit 1 on a difference")
+    three = todo.add_parser("dates", help="write the synthetic answers of the dates fixture")
+    three.add_argument("--fixture", type=Path, default=DATES)
+    three.add_argument("--check", action="store_true", help="write nothing; exit 1 on a difference")
     args = parser.parse_args(argv)
+    if args.todo == "dates":
+        differs = dates_step(args.fixture, check=args.check)
+        print(f"{args.fixture.name}: {'differs' if differs else 'unchanged'}")
+        return 1 if differs and args.check else 0
     try:
         changes = rules(args.fixture, check=args.check)
     except FixtureError as exc:

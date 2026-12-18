@@ -138,7 +138,10 @@ def test_every_shown_statement_has_a_checked_place_and_no_other(run):
         for pid in c["citations"]:
             printed = set(GROUPS.findall(run.records[pid]["text"]))
             assert pid in run.supplied
-            assert set(GROUPS.findall(c["text"].replace(*EDITION))) <= printed
+            # F07: the edition a confirmed statement names («Ausgabe 2026-07-01») is printed by a
+            # passage of that edition, read from its record
+            text = c["text"].replace(f"Ausgabe {run.records[pid]['edition']}", "Ausgabe")
+            assert set(GROUPS.findall(text.replace(*EDITION))) <= printed
 
 
 def test_the_live_runs_of_15_december_are_read_as_they_ran():

@@ -175,6 +175,74 @@ def test_each_citation_beside_a_code_confirmed_statement_is_read_alone():
     assert [d["passage_id"] for d in row["dropped_citations"]] == [S24_3]
 
 
+# --- the edition a code-confirmed statement names (F07 of the review of 352d7ce) -------------------
+
+SOURCED = (
+    "Laut Kommentar der Ausgabe 2026-07-01 wird der Tarif der Auftragstaxe (Position 4700.00) "
+    "um 5 TP gesenkt, von 21.6 TP auf 16.6 TP."
+)
+NOTED = "Die Auftragstaxe (Position 4700.00) wird von 21.6 TP auf 16.6 TP reduziert (Ausgabe 2026-07-01)."
+
+
+@pytest.mark.parametrize("text", [SOURCED, NOTED], ids=["SOURCE", "EDITION"])
+def test_the_edition_a_confirmed_statement_names_is_printed_by_a_passage_of_that_edition(text):
+    """The passage does not print «2026-07-01»; its record is of that edition, and the code
+    confirmed the statement with that edition: its commentary citation is shown beside page 25."""
+    assert "2026-07-01" not in RECORDS[S25_5]["text"] and RECORDS[S25_5]["edition"] == JUL
+    gated = gate([claim(text, S25_5)])
+
+    (shown,) = gated.answer["claims"]
+    assert (shown["confirmed_by"], shown["citations"]) == ("brief", [S25_5])
+    assert [(a["claim"], a["page"]) for a in shown["anchors"]] == [("official_amendment", 25)]
+    (row,) = gated.protocol["gate"]["statements"]
+    assert row["dropped_citations"] == []
+
+
+def test_the_plain_statement_keeps_its_citation_too():
+    """The control: no edition named, the same citation beside the same amendment page."""
+    (shown,) = gate([claim(CORE, S25_5)]).answer["claims"]
+    assert (shown["citations"], [a["page"] for a in shown["anchors"]]) == ([S25_5], [25])
+
+
+def test_the_named_edition_is_printed_by_no_passage_of_another_edition(monkeypatch):
+    """Metadata counts only for the passage of the edition the statement names."""
+    other = "2026-01-01/p6/s2.5/5"
+    monkeypatch.setitem(RECORDS, other, {**RECORDS[S25_5], "passage_id": other, "edition": JAN})
+    monkeypatch.setattr(sys.modules[__name__], "SUPPLIED", (*SUPPLIED, other))
+
+    gated = gate([claim(SOURCED, other, S25_5)])
+
+    (shown,) = gated.answer["claims"]
+    assert shown["citations"] == [S25_5]
+    (row,) = gated.protocol["gate"]["statements"]
+    assert [d["passage_id"] for d in row["dropped_citations"]] == [other]
+
+
+def test_every_other_number_of_the_statement_must_still_be_printed():
+    """Only the edition's date counts as printed: the savings passage prints no step."""
+    gated = gate([claim(SOURCED, S24_3)], by=judges(luna=SILENT, astra=SILENT))
+
+    (shown,) = gated.answer["claims"]
+    assert (shown["confirmed_by"], shown["citations"]) == ("brief", [])
+    assert [a["page"] for a in shown["anchors"]] == [25]
+    (row,) = gated.protocol["gate"]["statements"]
+    ((dropped,),) = [row["dropped_citations"]]
+    assert dropped["passage_id"] == S24_3
+    assert "2026-07-01" not in dropped["numbers"] and "21.6" in dropped["numbers"]
+
+
+def test_another_edition_named_in_the_statement_is_still_refused_by_the_code():
+    """«Ausgabe 2026-01-01» does not change 4700.00: the code does not confirm it, and nothing is
+    shown beside an amendment row."""
+    text = SOURCED.replace("2026-07-01", "2026-01-01")
+    gated = gate([claim(text, S25_5)])
+
+    (row,) = gated.protocol["gate"]["statements"]
+    assert row["brief"]["confirmed"] is False
+    assert row["confirmed_by"] != "brief" and row["dropped_citations"] == []
+    assert all(not c["anchors"] for c in gated.answer["claims"])
+
+
 NOT_SUPPLIED, NO_RECORD = "2026-07-01/p5/s2.4/2", "2026-07-01/p9/s9.9/9"
 PLAIN = "Die Laboratorien tragen die Massnahme mit."  # no number: only the judges could hold it
 

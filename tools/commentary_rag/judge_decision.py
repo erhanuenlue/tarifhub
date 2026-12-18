@@ -45,8 +45,9 @@ import judge_v0 as v0
 import second_check_replay as scr
 
 PAGE = jr.ROOT / "docs/evidence/2026-12-17-judge-v2-evaluation.md"
-# the measurement whose report is committed: the calls and release columns of 18 December corrected
-MEASURED = gate_replay.EVIDENCE / "2026-12-18-visible-measure/measurement"
+# the measurement whose report is committed: that of F07 of the review of 352d7ce (gate version 7);
+# the calls and release columns of 18 December corrected (#217) stand in 2026-12-18-visible-measure
+MEASURED = gate_replay.MEASURED
 DERIVED = MEASURED  # the measurement whose tables are read: the command's target
 FILLED = {  # the sheets as Erhan judged them: his reason stands in the last column
     "s2": jr.EVIDENCE / "erhan/facts-guard-mixed-erhan-final.md",

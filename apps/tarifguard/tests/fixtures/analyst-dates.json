@@ -139,7 +139,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/6",
+     "gate": "answer-gate/7",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -260,7 +260,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/6",
+     "gate": "answer-gate/7",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }

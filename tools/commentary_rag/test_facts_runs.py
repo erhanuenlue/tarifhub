@@ -42,7 +42,7 @@ def test_a_live_run_reads_back_as_it_ran(run):
         "brief_confirmation": "brief-confirmation/3",
         "number_guard": "number-guard/5",
     }
-    raised = {"gate": "answer-gate/6", "brief_confirmation": "brief-confirmation/4"}
+    raised = {"gate": "answer-gate/7", "brief_confirmation": "brief-confirmation/4"}
     assert now["versions"] == {**ran["versions"], **raised}
     rows = list(zip(ran["statements"], now["statements"], strict=True))
     lost = {n: cause for (run_id, n), cause in LOST.items() if run_id == run["run_id"]}

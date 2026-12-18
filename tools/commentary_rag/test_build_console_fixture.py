@@ -53,6 +53,15 @@ def test_a_stale_rule_is_reported_by_check_and_derived_again_by_a_run(tmp_path) 
     assert bcf.main(["rules", "--check", "--fixture", str(path)]) == 0  # a second run: nothing
 
 
+def test_the_dates_fixture_is_what_its_generator_writes(tmp_path) -> None:
+    assert bcf.main(["dates", "--check"]) == 0  # the committed file: the gate's output today
+    stale = tmp_path / "analyst-dates.json"
+    stale.write_text(bcf.DATES.read_text(encoding="utf-8").replace("answer-gate/7", "answer-gate/6"))
+    assert bcf.main(["dates", "--check", "--fixture", str(stale)]) == 1
+    assert bcf.main(["dates", "--fixture", str(stale)]) == 0
+    assert stale.read_bytes() == bcf.DATES.read_bytes()
+
+
 def test_a_validity_sentence_no_pattern_matches_is_refused(tmp_path) -> None:
     fixture = json.loads(bcf.COMPARISON.read_text(encoding="utf-8"))
     (change,) = fixture["positions"]["4700.00"]["reason"]["changes"][:1]

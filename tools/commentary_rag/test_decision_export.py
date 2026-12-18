@@ -55,10 +55,15 @@ def test_what_a_reader_sees_is_read_from_the_visible_answer_not_from_the_generat
 
     (first,) = [r for r in _rows(run, gated) if (r["where"], r["index"]) == ("claims", 0)]
 
-    # the model cited two passages; the gate dropped both and shows the amendment's row on page 25
+    # the model cited two passages; beside the amendment's row on page 25 the gate shows the one
+    # that prints the step (the edition the statement names counts as printed, F07) and drops the
+    # other
     assert first["citations"] == ["2026-07-01/p6/s2.5/5", "2026-07-01/p6/s2.5/4"]
     assert first["shown"]["released"] is True
-    assert first["shown"]["citations"] == first["shown"]["links"] == []
+    assert first["shown"]["citations"] == [
+        {"passage_id": "2026-07-01/p6/s2.5/5", "edition": "2026-07-01", "document_sha256": de.UNKNOWN}
+    ]
+    assert [(link["edition"], link["page"]) for link in first["shown"]["links"]] == [("2026-07-01", 6)]
     assert first["shown"]["anchors"] == [
         {
             "position": "4700.00",
@@ -82,7 +87,7 @@ def test_a_moved_anchor_page_and_a_wrong_visible_passage_are_a_display_differenc
     assert (moved["where"], moved["index"]) == ("claims", 0)
     assert moved["before"]["shown"]["anchors"][0]["page"] == 25
     assert moved["shown"]["anchors"][0]["page"] == 11
-    assert [c["passage_id"] for c in moved["shown"]["citations"]] == [WRONG]
+    assert [c["passage_id"] for c in moved["shown"]["citations"]] == ["2026-07-01/p6/s2.5/5", WRONG]
     assert all(not result[k] for k in BUCKETS)
 
 
@@ -200,3 +205,32 @@ def test_the_live_runs_of_18_december_are_reproduced_claim_by_claim():
     assert [sum(r["run_id"] == run for r in shown) for run in dict.fromkeys(r["run_id"] for r in found)] == [1, 11, 4]
     assert all(r["equal"] for r in found)
     assert all(r["shown_replayed"] == r["shown_recorded"] for r in found)
+
+
+# --------------------------------------------------------------------------- #
+# F07 of the review of 352d7ce, as a test oracle over the recorded runs: the commentary citation of
+# a code-confirmed statement that names its edition is shown beside its amendment page
+# --------------------------------------------------------------------------- #
+
+S25_5 = "2026-07-01/p6/s2.5/5"
+
+
+def _beside_of(family: str, run: str) -> dict[int, tuple[list[str], list[tuple]]]:
+    (found,) = [r for r in place_replay.recorded() if r.family == family and r.run_id.endswith(run)]
+    return {
+        c["index"]: (c["citations"], [(a["claim"], a["page"]) for a in c["anchors"]])
+        for c in found.gated().answer["claims"]
+    }
+
+
+def test_the_statements_that_name_their_edition_show_their_commentary_citation():
+    named = _beside_of("gate_replay", "a8be2e43")
+    assert named[0] == ([S25_5], [("official_amendment", 25)])  # p6/s2.5/4 prints no step
+    noted = _beside_of("calibration", "ac02f7db")
+    assert noted[1] == ([S25_5], [("official_amendment", 25)])
+    assert noted[2] == ([S25_5], [("official_amendment", 11)])
+
+
+def test_a_statement_that_names_a_date_and_no_edition_is_unchanged():
+    """12b6936e:0 says «Zum 1. Juli 2026»: a date the passage would have to print, as before."""
+    assert _beside_of("calibration", "12b6936e")[0] == ([], [("official_amendment", 25)])
