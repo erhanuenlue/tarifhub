@@ -57,11 +57,11 @@ def test_what_a_reader_sees_is_read_from_the_visible_answer_not_from_the_generat
 
     # the model cited two passages; beside the amendment's row on page 25 the gate shows the one
     # that prints the step (the edition the statement names counts as printed, F07) and drops the
-    # other
+    # other; its document is the one the run's full API record names (F17)
     assert first["citations"] == ["2026-07-01/p6/s2.5/5", "2026-07-01/p6/s2.5/4"]
     assert first["shown"]["released"] is True
     assert first["shown"]["citations"] == [
-        {"passage_id": "2026-07-01/p6/s2.5/5", "edition": "2026-07-01", "document_sha256": de.UNKNOWN}
+        {"passage_id": "2026-07-01/p6/s2.5/5", "edition": "2026-07-01", "document_sha256": JULY_COMMENTARY}
     ]
     assert [(link["edition"], link["page"]) for link in first["shown"]["links"]] == [("2026-07-01", 6)]
     assert first["shown"]["anchors"] == [
@@ -234,3 +234,33 @@ def test_the_statements_that_name_their_edition_show_their_commentary_citation()
 def test_a_statement_that_names_a_date_and_no_edition_is_unchanged():
     """12b6936e:0 says «Zum 1. Juli 2026»: a date the passage would have to print, as before."""
     assert _beside_of("calibration", "12b6936e")[0] == ([], [("official_amendment", 25)])
+
+
+# --- the document of a citation, from the full API run record (F17 of the review of 352d7ce) ------
+
+JULY_COMMENTARY = "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+
+
+def test_a_citation_names_the_document_its_run_s_full_api_record_names():
+    """The recorded response of a8be2e43 keeps each passage's document: the export reads it there,
+    and a run whose record keeps no response stays unknown (never taken as equal)."""
+    rows = {(r["family"], r["run_id"][-8:], r["where"], r["index"]): r for r in de.decisions()}
+    shown = rows[("gate_replay", "a8be2e43", "claims", 0)]["shown"]
+    assert shown["citations"] == [
+        {"passage_id": S25_5, "edition": "2026-07-01", "document_sha256": JULY_COMMENTARY}
+    ]
+    assert [link["document_sha256"] for link in shown["links"]] == [JULY_COMMENTARY]
+    unrecorded = [
+        c["document_sha256"]
+        for r in de.decisions()
+        if r["family"] == "facts_runs" and r["released"]
+        for c in r["shown"]["citations"]
+    ]
+    assert unrecorded and set(unrecorded) == {de.UNKNOWN}
+
+
+def test_every_document_a_full_api_record_names_is_the_commentary_of_its_edition():
+    """What the recorded responses name: the July commentary the manifest pins, for every passage."""
+    named = de.api_documents()
+    assert {"ca-20261214T232220Z-a8be2e43", "ca-20261215T150631Z-39b2b1c7"} <= set(named)
+    assert {sha for run in named.values() for sha in run.values()} == {JULY_COMMENTARY}

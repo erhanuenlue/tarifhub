@@ -220,6 +220,40 @@ def _kept(value):
     return list(value) if isinstance(value, list | tuple) else value
 
 
+@cache
+def api_documents() -> dict[str, dict[str, str]]:
+    """Per run, the document of each passage as the run's full API record names it (F17 of the
+    review of 352d7ce): the recorded responses of 14 and 15 December keep it. A compact run record
+    keeps none; the citations of such a run stay ``UNKNOWN``."""
+    responses = [
+        (run_id, (run.get("response") or {}).get("passages") or [])
+        for run_id, run in gate_replay.inputs()["live_runs"].items()
+    ]
+    kept = json.loads((passage_replay.LIVE / "responses.json").read_text(encoding="utf-8"))
+    responses += [(r["run_id"], r["passages"]) for r in kept["runs"].values()]
+    named: dict[str, dict[str, str]] = {}
+    for run_id, passages in responses:
+        for p in passages:
+            if p.get("document_sha256"):
+                named.setdefault(run_id, {})[p["passage_id"]] = p["document_sha256"]
+    return named
+
+
+def documented(
+    records: Mapping[str, Mapping] | None, run_id: str | None
+) -> Mapping[str, Mapping] | None:
+    """``records`` with the document the run's full API record names for each of its passages."""
+    named = api_documents().get(run_id or "")
+    if not named or records is None:
+        return records
+    return {
+        pid: {**r, "document_sha256": named[pid]}
+        if pid in named and not r.get("document_sha256")
+        else r
+        for pid, r in records.items()
+    }
+
+
 def shown(
     gated: answer_gate.Gated, r: Mapping, records: Mapping[str, Mapping] | None
 ) -> dict | str:
@@ -292,7 +326,7 @@ def rows(
             "positions": list(positions),
             "citations": list(claims[r["index"]]["citations"]) if is_claim else [],
             "text": claims[r["index"]]["text"] if is_claim else None,
-            "shown": shown(gated, r, records),
+            "shown": shown(gated, r, documented(records, key.get("run_id"))),
             **({"attribution": r["attribution"]} if r.get("attribution") else {}),
             **({"diagnosis": r["diagnosis"]} if r.get("diagnosis") else {}),
         }
@@ -410,7 +444,9 @@ def set_decisions() -> list[dict]:
                         "text": said["text"],
                         "citations": list(said["citations"]),
                         "positions": [p["bag_code"] for p in answer.positions],
-                        "shown": shown(gated[at][mode], row, answer.records),
+                        "shown": shown(
+                            gated[at][mode], row, documented(answer.records, answer.run_id)
+                        ),
                     }
                 )
     return out

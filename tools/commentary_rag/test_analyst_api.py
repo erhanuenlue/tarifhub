@@ -1443,3 +1443,72 @@ def test_a_setting_that_cannot_be_read_refuses_the_run_before_any_call(
     assert refused.json()["title"] == "Provider falsch konfiguriert"
     assert name in refused.json()["detail"]
     assert ollama.requests == []
+
+
+# --- each citation names the document of its own passage (F17 of the review of 352d7ce) ----------
+
+STALE = "ab" * 32  # a document this installation does not serve
+
+
+def _served_commentaries(repository: dict) -> dict[str, str]:
+    manifest = json.loads(Path(repository["manifest"]).read_text(encoding="utf-8"))
+    return {
+        e["effective_date"]: d["sha256"]
+        for e in manifest["editions"]
+        for d in e["documents"]
+        if d["kind"] == "commentary_pdf"
+    }
+
+
+def test_a_passage_of_a_fresh_cut_links_its_own_document_and_its_page_opens(
+    api, env, monkeypatch  # noqa: F811 - the fixture imported above
+):
+    """The in-memory path: each passage of the response names the document it was cut from (its
+    record's own SHA-256, never looked up by its edition), and that page opens with the text."""
+    _local(monkeypatch, CitingOllama())
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    )
+    assert run.status_code == 200, run.text
+    body = run.json()
+    assert body["evidence"]["search"]["source"] == "in_memory_corpus"
+    served = _served_commentaries(env)
+    assert body["passages"] and all(
+        p["document_sha256"] == served[p["edition"]] for p in body["passages"]
+    )
+    for p in body["passages"]:  # each one the console can open, cited or not
+        page = api.get(
+            f"/api/v1/sources/{p['document_sha256']}/pages/{p['page']}",
+            params={"mode": "text", "find": [p["text"]]},
+        )
+        assert page.status_code == 200, page.text
+        assert page.json()["found"]
+
+
+def test_a_cut_of_a_document_the_installation_does_not_serve_is_refused_before_any_call(
+    api, monkeypatch
+):
+    """The in-memory path: passages whose document is not the one served (an earlier file of the
+    edition) are refused with 409, before the model is asked; no link could open them."""
+    ollama = CitingOllama()
+    _local(monkeypatch, ollama)
+    import product_index  # noqa: PLC0415
+    from dataclasses import replace  # noqa: PLC0415
+
+    real = product_index.in_memory
+
+    def earlier(built, root, e5):
+        made = real(built, root, e5)
+        moved = tuple(
+            replace(p, document_sha256=STALE) if p.edition == JUL else p for p in made.passages
+        )
+        return replace(made, passages=moved)
+
+    monkeypatch.setattr(analyst_api.product_index, "in_memory", earlier)
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    )
+    assert run.status_code == 409, run.text
+    assert run.json()["title"] == "Passagen veraltet"
+    assert STALE[:12] in run.json()["detail"]
+    assert ollama.requests == []  # refused before the model was asked

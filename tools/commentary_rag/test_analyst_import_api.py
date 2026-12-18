@@ -484,3 +484,86 @@ def test_both_agent_paths_start_with_the_continuation_and_the_date(open_end_api,
     text = {p["passage_id"]: p["text"] for p in run["passages"]}
     assert "treten per 1. Juli 2026 in Kraft" in text[dated["passage_id"]]
     assert run["evidence"]["displaced"] == []
+
+
+# --- each citation names the document of its own passage (F17 of the review of 352d7ce) ----------
+
+STALE = "ab" * 32  # a document this installation does not serve
+
+
+def _imported(api) -> str:
+    started = api.post("/api/v1/imports", json={"edition": JUL})
+    assert started.status_code == 202, started.text
+    assert wait_for_job(api)["status"] == "done"
+    (comparison,) = api.get("/api/v1/comparisons").json()
+    return comparison["comparison_key"]
+
+
+def _citing(monkeypatch) -> CitingOllama:
+    ollama = CitingOllama()
+    original = local_provider.client
+    monkeypatch.setattr(
+        analyst_api.local_provider,
+        "client",
+        lambda url, **options: original(url, upstream=httpx.MockTransport(ollama), **options),
+    )
+    return ollama
+
+
+def test_a_passage_of_the_index_links_its_own_document_and_its_page_opens(
+    api, env, monkeypatch  # noqa: F811 - the fixture imported above
+):
+    """The persisted path: each passage names the document its index record was cut from, and
+    that page opens with the passage's text."""
+    key = _imported(api)
+    _citing(monkeypatch)
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["1368.00"], "from": JAN, "to": JUL, "comparison": key},
+    )
+    assert run.status_code == 200, run.text
+    body = run.json()
+    assert body["evidence"]["search"]["source"] == "passage_index"
+    manifest = json.loads(Path(env["manifest"]).read_text(encoding="utf-8"))
+    served = {
+        e["effective_date"]: d["sha256"]
+        for e in manifest["editions"]
+        for d in e["documents"]
+        if d["kind"] == "commentary_pdf"
+    }
+    assert body["passages"] and all(
+        p["document_sha256"] == served[p["edition"]] for p in body["passages"]
+    )
+    for p in body["passages"]:  # each one the console can open, cited or not
+        page = api.get(
+            f"/api/v1/sources/{p['document_sha256']}/pages/{p['page']}",
+            params={"mode": "text", "find": [p["text"]]},
+        )
+        assert page.status_code == 200, page.text
+        assert page.json()["found"]
+
+
+def test_an_index_of_a_document_the_installation_does_not_serve_is_refused_before_any_call(
+    api, monkeypatch
+):
+    """The persisted path: an index revision whose passages name a document the installation no
+    longer serves answers 409, before the model is asked."""
+    key = _imported(api)
+    ollama = _citing(monkeypatch)
+    real = analyst_api.product_index.records
+
+    def earlier(index, revision, lock=None):
+        return {
+            pid: {**r, "document_sha256": STALE} if r["edition"] == JUL else r
+            for pid, r in real(index, revision, lock=lock).items()
+        }
+
+    monkeypatch.setattr(analyst_api.product_index, "records", earlier)
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["1368.00"], "from": JAN, "to": JUL, "comparison": key},
+    )
+    assert run.status_code == 409, run.text
+    assert run.json()["title"] == "Passagen veraltet"
+    assert STALE[:12] in run.json()["detail"]
+    assert ollama.requests == []

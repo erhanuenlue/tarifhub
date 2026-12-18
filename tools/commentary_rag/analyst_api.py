@@ -446,6 +446,34 @@ class _Documents:
 
 
 DOCUMENTS = _Documents()
+
+
+def _documented(records: dict[str, dict], passages) -> dict[str, dict]:
+    """The records of a fresh cut with the document each passage was cut from (F17 of the review
+    of 352d7ce): run_question._records leaves it out, the index's records keep it."""
+    of = {p.passage_id: p.document_sha256 for p in passages}
+    return {pid: {**r, "document_sha256": of[pid]} for pid, r in records.items()}
+
+
+def _not_served(records: dict[str, dict], by_sha: dict) -> str | None:
+    """Why the passages cannot be cited, if one of them names a document this installation does
+    not serve (an earlier file of its edition): a citation opens the page of its own document."""
+    served = {d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"}
+    unserved = sorted(
+        {
+            (r["edition"], r.get("document_sha256") or "")
+            for r in records.values()
+            if r.get("document_sha256") not in served
+        }
+    )
+    if not unserved:
+        return None
+    edition, sha = unserved[0]
+    return (
+        f"passages of the edition {edition} were cut from the document {sha[:12] or '(none)'}..., "
+        "which this installation does not serve; import the edition again "
+        f'(POST /api/v1/imports with {{"edition": "{edition}"}})'
+    )
 _BUILD_LOCK = (
     threading.Lock()
 )  # one brief at a time: the e5 model and pdftotext runs are heavy
@@ -1835,8 +1863,15 @@ def _agent_run(
                 retriever = _Serialized(
                     retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5))
                 )
-                records = run_question._records(loaded)
+                records = _documented(run_question._records(loaded), loaded.built.passages)
                 searched = {"source": "in_memory_corpus"}
+            # every passage names the document it was cut from; one this installation does not
+            # serve could open no page: refused before the model is asked (F17)
+            stale = _not_served(records, by_sha)
+            if stale is not None:
+                if index is not None:
+                    index.close()
+                raise _Refusal(409, "Passagen veraltet", stale)
         condition = evidence_agent.CONDITIONS["agent"]
         with trace.span(
             "retrieval.initial",
@@ -1969,9 +2004,6 @@ def _agent_run(
     if empty:
         outcome, detail = EMPTY_ANSWER
         result = replace(result, outcome=outcome, status=None, detail=detail, answer=None)
-    commentary = {
-        d.edition: d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"
-    }
     given = dict(initial)
     found = [p for p in result.record.get("supplied", []) if p not in given]
     # the release gate: the code checks, the judges against the verbatim passages, the number guard
@@ -2025,7 +2057,7 @@ def _agent_run(
             section_title=p["section_title"],
             text=p["text"],
             context=p.get("context"),
-            document_sha256=commentary.get(p["edition"]),
+            document_sha256=p["document_sha256"],  # the record's own document (F17)
             how=how,
             rank=rank,
         )
