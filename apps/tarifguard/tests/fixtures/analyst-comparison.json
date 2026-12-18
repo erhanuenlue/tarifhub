@@ -5589,7 +5589,7 @@
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
         "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
         "names_position": true,
-        "rule": "sagt, ab wann die Änderung gilt",
+        "rule": "nennt eine Frist oder Evaluation («bis 30. Juni 2028»)",
         "link": "named"
        },
        {
@@ -6640,5 +6640,27 @@
    "ledger": "analyst-local-ledger.jsonl",
    "limit_usd": 0
   }
+ },
+ "_generated": {
+  "by": "tools/commentary_rag/build_console_fixture.py",
+  "command": "uv run --project services/ingestion --no-sync python tools/commentary_rag/build_console_fixture.py rules",
+  "date": "2026-12-18",
+  "revision": "96cffe16252b8b2ffc5c87747d07beca18c9a1c2",
+  "code_sha256": {
+   "tools/commentary_rag/change_evidence.py": "a60b3515f9d79c15c6fd02c3be5df204b6fe3d86ce47811fc857840de9960400"
+  },
+  "capture": "the _provenance names build_console_fixture.py: a script of that name made the capture of 2 December 2026 and was not kept; this file derives parts of it again",
+  "re_derived": "the rule of each validity sentence (change_evidence.validity_rules)",
+  "kept_as_captured": "the readings' links, the briefs, the job and edition captures and the recorded run named in _provenance",
+  "changed": [
+   {
+    "position": "1368.00",
+    "gid": "G4",
+    "section": "2.5",
+    "sid": "S21",
+    "before": "sagt, ab wann die Änderung gilt",
+    "after": "nennt eine Frist oder Evaluation («bis 30. Juni 2028»)"
+   }
+  ]
  }
 }

@@ -1195,10 +1195,10 @@ def roles(
             continue
         named = mentions(group, section, sid, common) is not None
         cue = ev.rationale_cue(sentence.text)
-        validity = ev.is_validity(sentence.text)
+        validity = ev.validity_rules(sentence.text)  # from when, until when (F09)
         roles_of: list[tuple[str, str]] = []
         if validity:
-            roles_of.append(("validity", "sagt, ab wann die Änderung gilt"))
+            roles_of.append(("validity", "; ".join(validity)))
         if sid in link.change and named:
             roles_of.append(("statements", "beschreibt die Änderung"))
         if sid in link.reason and cue is not None and (named or not other):

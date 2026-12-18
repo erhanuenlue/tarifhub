@@ -233,3 +233,35 @@ describe("PositionCard quote over a page break (F08)", () => {
     expect(screen.getAllByTestId("evidence-continued")).toHaveLength(1); // a closed sentence has none
   });
 });
+
+describe("ReasonPanel validity rules (F09)", () => {
+  it("shows a deadline as a deadline and the date in force as from when, as the backend labels them", () => {
+    const p = position("1368.00");
+    render(<ReasonPanel position="1368.00" reason={p.reason!} onOpen={none} />);
+    const validity = screen.getByTestId("role-validity");
+    expect(within(validity).getByText("Gültigkeit")).toBeTruthy();
+    const rules = within(validity)
+      .getAllByTestId("reason-quote")
+      .map((q) => [q.querySelector("blockquote")!.textContent!.split(" ").slice(0, 7).join(" "), within(q).getByTestId("quote-rule").textContent]);
+    expect(rules).toEqual([
+      ["Der Tarif der Position 1368.00 bleibt bis", "Regel: nennt eine Frist oder Evaluation («bis 30. Juni 2028»)"],
+      ["Diese Änderung tritt per 1. Juli 2026", "Regel: sagt, ab wann die Änderung gilt"],
+    ]);
+  });
+
+  it("renders every rule as the backend wrote it, with no wording of its own", () => {
+    for (const code of Object.keys(IMPORT.positions)) {
+      const p = position(code);
+      if (!p.reason) continue;
+      const { unmount } = render(<ReasonPanel position={code} reason={p.reason} onOpen={none} />);
+      const shown = screen.queryAllByTestId("quote-rule").map((r) => r.textContent);
+      const written = p.reason.changes.flatMap((c) =>
+        (["statements", "reasons", "background", "validity"] as const).flatMap((role) =>
+          (c[role] ?? []).filter((q) => q.rule).map((q) => "Regel: " + q.rule),
+        ),
+      );
+      expect(shown.sort()).toEqual(written.sort());
+      unmount();
+    }
+  });
+});

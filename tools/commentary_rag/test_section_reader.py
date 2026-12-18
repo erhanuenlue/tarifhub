@@ -18,6 +18,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import change_evidence as ev
 import corpus
 import section_reader as sr
 
@@ -832,3 +833,40 @@ def test_in_the_position_s_own_section_too_a_rationale_needs_a_cue_and_a_time_li
     assert _sids(item.reasons) == ["S4"]  # "beantragt ..., da ... nicht kostendeckend"
     assert _sids(item.background) == ["S14"]  # birth numbers: background
     assert _sids(item.validity) == ["S21", "S22"]  # a time limit and the date in force
+
+
+def test_a_deadline_is_not_said_to_tell_from_when_the_change_applies():
+    """F09 of the review of 352d7ce: S21 names an evaluation period until 30 June 2028, S22 the
+    date in force; each keeps the rule of the pattern that matched it."""
+    link = sr.Link("G4", (), ("S4", "S14", "S21", "S22"))
+    (item,) = sr.reasons([SCREENING_GROUP], [S2_5_OWN], [_read(S2_5_OWN, link)])[
+        "1368.00"
+    ]
+    assert [(q.sid, q.rule) for q in item.validity] == [
+        ("S21", "nennt eine Frist oder Evaluation («bis 30. Juni 2028»)"),
+        ("S22", "sagt, ab wann die Änderung gilt"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        ("Diese Änderung tritt per 1. Juli 2026 in Kraft.", ["sagt, ab wann die Änderung gilt"]),
+        ("Die Aufnahme ist befristet.", ["nennt eine Frist oder Evaluation («befristet»)"]),
+        (
+            "Die Position bleibt in Evaluation.",
+            ["nennt eine Frist oder Evaluation («in Evaluation»)"],
+        ),
+        (
+            "Sie tritt per 1. Januar 2026 in Kraft und ist bis 31. Dezember 2027 befristet.",
+            [
+                "sagt, ab wann die Änderung gilt",
+                "nennt eine Frist oder Evaluation («bis 31. Dezember 2027»)",
+            ],
+        ),
+        ("Der Tarif wird von 59.4 TP auf 64.4 TP erhöht.", []),
+    ],
+)
+def test_each_pattern_of_validity_gives_its_own_rule(text, rules):
+    assert ev.validity_rules(text) == rules
+    assert ev.is_validity(text) == bool(rules)  # the role stays the same
