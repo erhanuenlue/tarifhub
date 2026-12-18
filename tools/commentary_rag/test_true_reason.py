@@ -785,6 +785,43 @@ def test_a_number_of_a_position_s_form_is_called_a_position_only_where_the_state
     }
 
 
+@pytest.mark.parametrize("second", SECOND)
+def test_an_amount_of_a_position_s_form_gives_a_statement_behind_the_veto_no_position(second):
+    """P1 of the review of af1956e: «1368.00 Schweizer Franken» is an amount, and it ended the look
+    back: «Sie wird um CHF 5 gekürzt, ...» stood right behind the rise of 1368.00 again ([0, 3]). Only
+    a position the statement names as one gives it its own."""
+    check = yes_second_check() if second == "enforced" else sc.BASELINE
+    gated = ask(
+        (RAISED, RISE),
+        (CUT_WHY, CUT_REASON),
+        ("Betroffen ist die Taxe pro Auftrag.", CUT_REASON),
+        ("Sie wird um CHF 5 gekürzt, nicht um 1368.00 Schweizer Franken.", CUT_REASON, RISE),
+        second=check,
+    )
+
+    assert shown(gated) == [0]
+    assert {i: cause for i, (cause, _) in reasons(gated).items()} == {
+        1: "unclear_reason",
+        2: attribution.UNCLEAR_SUBJECT,
+        3: attribution.UNCLEAR_SUBJECT,
+    }
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Die Auftragstaxe beträgt pro Position 1368.00 Schweizer Franken.",
+        "Die Auftragstaxe beträgt pro Position 1368.00.",
+    ],
+)
+def test_a_number_per_position_or_before_a_currency_is_not_called_a_position(text):
+    """P2 of the review of af1956e: «pro Position 1368.00 Schweizer Franken» names the amount per
+    position; the word «Position» before it does not make it one."""
+    assert reasons(ask((text, CUT_REASON)))[0][1] == (
+        "Die Angabe 1368.00 steht in keiner der zitierten Passagen"
+    )
+
+
 # --- causal support: a known limit (Addendum 2c), not fixed here -------------------------------------
 
 UNSUPPORTED_CAUSE = {

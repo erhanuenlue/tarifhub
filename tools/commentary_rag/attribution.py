@@ -208,6 +208,29 @@ def _reach(text: str, mark: re.Match, part: Span, end: int) -> tuple[Span | None
 
 # --- the corrected reading (#211): what each explanation explains, clause by clause ---------------
 
+# a number of a position's form that the words beside it make an amount: «CHF 1368.00», «1368.00
+# Schweizer Franken», «1368.00 TP» (the review of af1956e)
+_AMOUNT_BEFORE = re.compile(r"(?:CHF|Fr\.|Franken)\s*$")
+_AMOUNT_AFTER = re.compile(
+    r"\s*(?:[A-ZÄÖÜ][a-zäöü]+\s+)?(?:CHF|Fr\.|Franken|Rappen|TP|Taxpunkten?|%|Prozent)(?!\w)"
+)
+
+
+def amount(text: str, start: int, end: int) -> bool:
+    """Whether the number ``text[start:end]`` is an amount by the words beside it."""
+    return bool(_AMOUNT_BEFORE.search(text, 0, start) or _AMOUNT_AFTER.match(text, end))
+
+
+def _named(text: str, positions: Sequence[Mapping], known: Mapping[str, str]) -> frozenset[str]:
+    """The positions a statement names as positions: by the commentary's name for it, or by its
+    number where the words beside it do not make that an amount."""
+    return frozenset(
+        code
+        for a, b, code in _positions(text, positions, known)
+        if not (ev.CODE.fullmatch(text[a:b]) and amount(text, a, b))
+    )
+
+
 NEUTRAL_REASON = "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
 NEUTRAL_SECTION = "Die Prüfung konnte die Aussage keiner Position sicher zuordnen"
 CAUSES = (FOREIGN_REASON, UNCLEAR_REASON, FOREIGN_SECTION, UNCLEAR_SUBJECT)
@@ -622,8 +645,9 @@ def _unanchored(  # noqa: PLR0913 - the answer, what is withheld, and what answe
     a statement withheld here that answer-gate/5 showed, each one that names no position of its own,
     until a shown one names one. On 5f8424f the withheld statement gave them their position; now the
     reader reads them with the one before it: «Sie wird um CHF 5 gekürzt.» behind the rise of 1368.00.
-    What the code confirmed against a position's record stays. Behind a veto of answer-gate/5 nothing
-    more goes: 5f8424f showed the same."""
+    An amount of a position's form («1368.00 Schweizer Franken») names none. What the code confirmed
+    against a position's record stays. Behind a veto of answer-gate/5 nothing more goes: 5f8424f
+    showed the same."""
     selected = frozenset(p["bag_code"] for p in positions)
     before: frozenset[str] = frozenset()
     behind_new = False  # behind a veto 5f8424f did not give, with no position named since
@@ -636,7 +660,7 @@ def _unanchored(  # noqa: PLR0913 - the answer, what is withheld, and what answe
             behind_new |= index not in first
             continue
         one = read(claim["text"], positions, known)
-        if one.lends:  # it names its own position: what follows reads it
+        if one.lends & _named(claim["text"], positions, known):  # its own position: what follows reads it
             behind_new = False
         elif behind_new and row["confirmed_by"] != "brief":
             sections = {pid: passage_links.owners(pid, records) for pid in claim["citations"]}

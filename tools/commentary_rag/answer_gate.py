@@ -535,8 +535,9 @@ def _absent_reason(
     """«Das Datum 01.02.2022 steht in keiner der zitierten Passagen» for the tokens that stand in none
     of the complete cited ``texts``; None when there is none. ``known``: the names of positions;
     ``said``: the statement, which says whether a number of a position's form is one. «CHF 1368.00»
-    is an amount (a number); «die Position 1368.00» a position; «bei 1368.00 Schweizer Franken»
-    neither, by its form alone: an «Angabe» (the review of 5e25b29)."""
+    is an amount (a number); «die Position 1368.00» a position; «bei 1368.00 Schweizer Franken» and
+    «pro Position 1368.00» neither, by their words alone: an «Angabe» (the reviews of 5e25b29 and
+    af1956e)."""
     gone = [
         t
         for t in dict.fromkeys(tokens)
@@ -557,12 +558,16 @@ def _absent_reason(
 
 def _called_position(token: str, said: str) -> bool:
     """Whether the statement calls ``token`` a position: «Position 1368.00», «Analyseposition
-    1368.00», «Pos. 1368.00», «Positionen 4700.00 und 1368.00»."""
+    1368.00», «Pos. 1368.00», «Positionen 4700.00 und 1368.00»; not where it is a rate «pro
+    Position» or an amount by the words beside it («Position 1368.00 Schweizer Franken»)."""
     code = product_evidence.CODE.pattern
     listed = rf"(?:{code}(?:\s*,\s*|\s+(?:und|sowie|oder|bis)\s+))*"
-    return re.search(
-        rf"(?:\b\w*[Pp]osition(?:en)?|\bPos\.)\s+{listed}{re.escape(token)}(?!\d)", said
-    ) is not None
+    found = re.search(
+        rf"(?<!\bpro\s)(?<!\bje\s)(?<!\bper\s)(?:\b\w*[Pp]osition(?:en)?|\bPos\.)\s+{listed}"
+        rf"({re.escape(token)})(?!\d)",
+        said,
+    )
+    return found is not None and not attribution.amount(said, found.start(1), found.end(1))
 
 
 def _worded(  # noqa: PLR0913 - one row and everything its reason may be read from

@@ -334,13 +334,15 @@ and corrected test-first.
 **P1, the rule.** Behind a statement the attribution withholds that the reading of `answer-gate/5` alone (the one of
 `5f8424f`) showed, each shown statement that names no position of its own and that the code did not confirm goes too, until a
 shown statement names a position (`attribution._unanchored`, cause `unclear_subject`, reason «Die Prüfung konnte die Aussage
-keiner Position sicher zuordnen», `diagnosis` rule `context`). On `5f8424f` the withheld statement gave them their position;
+keiner Position sicher zuordnen», `diagnosis` rule `context`). An amount of a position's form («1368.00 Schweizer Franken»,
+«CHF 1368.00», «1368.00 TP») names no position. On `5f8424f` the withheld statement gave them their position;
 without it the reader takes the one before it. Behind a veto of `answer-gate/5` nothing more goes: `5f8424f` showed the same.
 The attribution is the gate's last check, so every veto `5f8424f` did not give is a release lost against `5f8424f`; the
 measurement has none, and the rule changes no recorded or LIVE decision (below).
 
 **P2, the rule.** A number of a position's form is called a position only where the statement calls it one («Position
-1368.00», «Positionen 4700.00 und 1368.00»). Where the guard reads an amount it stays a number («CHF 1368.00» is «Die Zahl
+1368.00», «Positionen 4700.00 und 1368.00»), not as a rate («pro Position») and not where the words beside it make it an
+amount («Position 1368.00 Schweizer Franken»). Where the guard reads an amount it stays a number («CHF 1368.00» is «Die Zahl
 1368.00»); otherwise the reason names an «Angabe».
 
 **Controls (constructed, kept).** In the answer of P1, «Weil die Auftragstaxe um 5 TP sinkt, steigt die Position 1368.00

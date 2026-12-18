@@ -303,8 +303,9 @@ statement that names no position does not end that look back. Read clause by cla
 predicate of its own, and every object of «begründet» counts, before and behind the verb. Behind a statement this reading
 withheld that `answer-gate/5` showed, each shown statement that names no position of its own goes too, until one names a
 position (`unclear_subject`, «Die Prüfung konnte die Aussage keiner Position sicher zuordnen»): its position came from the
-withheld one, and the reader would take the one before it («Sie wird um CHF 5 gekürzt.» behind the rise of 1368.00). A
-code-confirmed statement stays, and behind a veto of `answer-gate/5` nothing more goes. The run record keeps which reading
+withheld one, and the reader would take the one before it («Sie wird um CHF 5 gekürzt.» behind the rise of 1368.00). An
+amount of a position's form («1368.00 Schweizer Franken», «CHF 1368.00», «1368.00 TP») names no position. A code-confirmed
+statement stays, and behind a veto of `answer-gate/5` nothing more goes. The run record keeps which reading
 withheld it (`diagnosis`: `answer-gate/5`, `corrected` or `context`, and the round).
 
 ### Causes and reasons (`answer-gate/6`)
@@ -324,8 +325,9 @@ decides a release.
 | Nobody | `not_judged`, `call_failed`, `no_judge_answered` | that no judge gave a usable verdict («Die Quellenprüfung lieferte kein verwertbares Urteil» where every call failed or was refused) |
 
 A number of a position's form is called a position only where the statement calls it one («Position 1368.00», «Positionen
-4700.00 und 1368.00»); where the number guard reads an amount it is a number («CHF 1368.00»), else an «Angabe» («Die Angabe
-1368.00 steht in keiner der zitierten Passagen» for «bei 1368.00 Schweizer Franken»).
+4700.00 und 1368.00»), not as a rate («pro Position 1368.00») and not where the words beside it make it an amount («Position
+1368.00 Schweizer Franken»); where the number guard reads an amount it is a number («CHF 1368.00»), else an «Angabe» («Die
+Angabe 1368.00 steht in keiner der zitierten Passagen» for «bei 1368.00 Schweizer Franken»).
 The console's headline over a non-empty answer says only that each shown statement is confirmed and that its mark names by whom.
 
 `contradicts_brief` («Widerspricht den amtlichen Belegen») is retired: no rule of the code proves a contradiction, so the gate
