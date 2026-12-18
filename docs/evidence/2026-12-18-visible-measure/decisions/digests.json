@@ -1,0 +1,16 @@
+{
+ "_label": "SHA-256 of the four exports of the extended exporter, on a clean worktree of 352d7ce (base) and on this branch (new)",
+ "base": {
+  "decisions.json": "3c2c6cf1755afee88697e861b5bda5932a4325a9af81ec08073f3c2c6a6b8511",
+  "live.json": "be5aebbac09e418ca1f69c5a1f8771a46b0caaa0d8bd31c34704b829c05269f2",
+  "enforced.json": "3b57afd5a28bb881bcc15160677c1fb4509090c635bbc7bc3b6bdc9e47d68634",
+  "sets.json": "8d06e4f97c837ef3261ede1c4fdbee7ab3a1be35166e79d01a5a2439c4dfa4a3"
+ },
+ "new": {
+  "decisions.json": "3c2c6cf1755afee88697e861b5bda5932a4325a9af81ec08073f3c2c6a6b8511",
+  "live.json": "be5aebbac09e418ca1f69c5a1f8771a46b0caaa0d8bd31c34704b829c05269f2",
+  "enforced.json": "3b57afd5a28bb881bcc15160677c1fb4509090c635bbc7bc3b6bdc9e47d68634",
+  "sets.json": "8d06e4f97c837ef3261ede1c4fdbee7ab3a1be35166e79d01a5a2439c4dfa4a3"
+ },
+ "identical": true
+}

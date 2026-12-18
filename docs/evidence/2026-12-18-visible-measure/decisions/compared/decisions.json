@@ -1,0 +1,35 @@
+{
+ "statements": 1351,
+ "released": {
+  "before": 675,
+  "after": 675
+ },
+ "causes_after": {
+  "missing_evidence": 362,
+  "judges_disagree": 134,
+  "says_nothing": 74,
+  "unclear_reason": 27,
+  "number_not_in_citation": 19,
+  "citation_unrelated": 13,
+  "brief_unconfirmed": 13,
+  "foreign_reason": 12,
+  "source_contradicts": 12,
+  "place_not_cited": 3,
+  "foreign_section": 3,
+  "no_key": 2,
+  "uncited": 2
+ },
+ "coverage": {},
+ "unavailable": [],
+ "lost": [],
+ "gained": [],
+ "changed_cause": [],
+ "changed_display": [],
+ "display_unknown": {
+  "statements": 633,
+  "parts": {
+   "citations.document_sha256": 633,
+   "links.document_sha256": 633
+  }
+ }
+}
