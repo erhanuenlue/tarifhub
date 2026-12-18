@@ -243,13 +243,13 @@ test("6107.35: the official text change, the sentence that carries it by content
   // #182: the official state first, then nothing of this answer: its two denials contradict the
   // brief, its two other statements cite no passage
   await expect(page.getByTestId("official-line-6107.35")).toContainText("Taxpunkte unverändert; veröffentlichter Text geändert (Limitationen)");
-  await expect(page.getByTestId("agent-summary")).toHaveText("0 von 4 Aussagen des Modells belegt und übernommen");
+  await expect(page.getByTestId("agent-summary")).toHaveText("0 von 4 Aussagen des Modells geprüft und übernommen");
   await expect(page.getByTestId("agent-claim")).toHaveCount(0);
   await expect(page.getByTestId("agent-headline")).toHaveCount(0);
   await expectAiLabelled(page.getByTestId("agent-nothing"), 1);
   await expect(page.getByTestId("agent-refused")).toHaveText([
-    "Aussage 1: zurückgehalten. Widerspricht den amtlichen Belegen.",
-    "Aussage 2: zurückgehalten. Widerspricht den amtlichen Belegen.",
+    "Aussage 1: zurückgehalten. Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen.",
+    "Aussage 2: zurückgehalten. Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen.",
     "Aussage 3: zurückgehalten. Die Aussage zitiert keine Passage.",
     "Aussage 4: zurückgehalten. Die Aussage zitiert keine Passage.",
   ]);
@@ -268,10 +268,11 @@ test("4700.00: a claimed effective date is checked against the brief's edition (
   await comparison.getByTestId("row-4700.00").click();
   await page.getByTestId("agent-start").click();
   await expect(page.getByTestId("agent-run-id")).toHaveText("Lauf synthetisch-4700.00");
-  await expect(page.getByTestId("agent-summary")).toHaveText("1 von 3 Aussagen des Modells belegt und übernommen");
+  await expect(page.getByTestId("agent-summary")).toHaveText("1 von 3 Aussagen des Modells geprüft und übernommen");
   await expect(page.getByTestId("agent-refused")).toHaveText([
-    "Aussage 1: zurückgehalten. Widerspricht den amtlichen Belegen.",
-    "Aussage 3: zurückgehalten. Die zitierten Passagen gehören nicht zur genannten Position.",
+    // true of the one passage it cites (2.4/1 names the Auftragstaxe, no number); until #207 «Widerspricht den amtlichen Belegen»
+    "Aussage 1: zurückgehalten. Die Angaben 4700.00 · 21.6 · 16.6 und 1 weitere stehen in keiner der zitierten Passagen.",
+    "Aussage 3: zurückgehalten. Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen.",
   ]);
   await expect(page.getByTestId("agent-run")).not.toContainText("1. Januar 2026"); // the wrong date is nowhere
   // the supported date stays shown, on the labelled AI surface

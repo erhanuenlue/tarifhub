@@ -112,9 +112,10 @@ def test_enforced_shows_only_what_the_second_judge_found_fully_supported():
     assert refused(gated) == {"Aussage 3": ("unconfirmed", "judge_partly")}
     (row,) = gated.verification["not_released"]
     assert row["reason"] == (
-        "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt"
+        "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise "
+        "belegt"
     )
-    assert gated.verification["summary"] == "2 von 3 Aussagen des Modells belegt und übernommen"
+    assert gated.verification["summary"] == "2 von 3 Aussagen des Modells geprüft und übernommen"
     assert gated.verification["notice"] is None  # the check ran
 
 
@@ -205,7 +206,7 @@ def test_enforced_withholds_whatever_goes_wrong_and_says_the_check_did_not_run(c
         assert row["reason"].startswith(answer_gate.REASONS[cause])
         assert cause == "judge_quote_invalid" or row["reason"].endswith(f" ({why})")
     assert gated.verification["notice"] == (
-        f"Die zweite Prüfung lief nicht ({why}). Übernommen ist nur, was der Code am amtlichen "
+        f"Die zweite Prüfung lieferte kein verwertbares Ergebnis ({why}). Übernommen ist nur, was der Code am amtlichen "
         "Änderungsdokument bestätigt; 2 von 3 Aussagen sind nicht übernommen."
     )
     assert gated.verification["second_check"]["status"] == "failed"
@@ -220,7 +221,8 @@ def test_one_call_that_fails_is_named_beside_the_ones_that_ran():
 
     assert released(gated) == {"Aussage 1": "judges", "Aussage 2": "brief"}
     assert gated.verification["notice"] == (
-        "Die zweite Prüfung lief für 1 von 2 Aussagen nicht (Zeitlimit überschritten); sie sind "
+        "Die zweite Prüfung lieferte für 1 von 2 Aussagen kein verwertbares Ergebnis (Zeitlimit "
+        "überschritten); sie sind "
         "nicht übernommen."
     )
 

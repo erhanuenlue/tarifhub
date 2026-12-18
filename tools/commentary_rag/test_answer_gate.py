@@ -112,7 +112,7 @@ def test_the_code_releases_the_core_fact_with_the_amendment_s_page_25():
     assert (shown["mark"], shown["confirmed_by"]) == ("confirmed", "brief")
     assert [(a["page"], a["claim"]) for a in shown["anchors"]] == [(25, "official_amendment")]
     assert shown["anchors"][0]["document_sha256"].startswith("ea19b151")
-    assert gated.verification["summary"] == "1 von 1 Aussagen des Modells belegt und übernommen"
+    assert gated.verification["summary"] == "1 von 1 Aussagen des Modells geprüft und übernommen"
 
 
 def test_a_code_confirmed_claim_needs_no_citation_and_any_other_uncited_claim_is_withheld():
@@ -193,7 +193,7 @@ def test_what_every_judge_supports_is_withheld_without_a_checkable_place(cited, 
     assert released(gated) == {"Aussage 2": "judges"}
     (row,) = gated.verification["not_released"]
     assert (row["mark"], row["cause"]) == ("withheld", "no_checked_place")
-    assert row["reason"] == "Die Aussage hat keinen prüfbaren Quellenort"
+    assert row["reason"] == "Die Prüfung konnte für die Aussage keinen prüfbaren Quellenort feststellen"
 
 
 def test_no_place_at_all_is_the_reason_without_a_judge_too(monkeypatch):
@@ -258,6 +258,7 @@ def test_the_gate_itself_shows_no_code_confirmed_statement_without_a_whole_amend
 SAVES = "Es sollen jährlich rund CHF 85 Millionen eingespart werden, davon 42,5 Mio. im Halbjahr."
 COSTS = "Die Kosten eines Auftrags liegen bei CHF 8 bis 10."
 SHARE = "Rund 20 % der Aufträge lösen Kosten aus."
+UNCONFIRMED_NUMBER = "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen"
 COUNT = "Es gibt 86'000 Aufträge."
 
 
@@ -284,21 +285,23 @@ def test_a_claim_every_judge_supports_keeps_its_number_and_its_citations():
 
 
 @pytest.mark.parametrize(
-    ("true", "changed", "numbers"),
+    ("true", "changed", "reason"),
     [
-        (SAVES, SAVES.replace("42,5", "52,5"), "52,5"),
-        (COSTS, COSTS.replace("8 bis 10", "12 bis 15"), "12 · 15"),
-        (SHARE, SHARE.replace("20 %", "25 %"), "25"),
-        (COUNT, COUNT.replace("86'000", "96'000"), "96'000"),
+        (SAVES, SAVES.replace("42,5", "52,5"), "Die Zahl 52,5 steht in keiner der zitierten Passagen"),
+        (COSTS, COSTS.replace("8 bis 10", "12 bis 15"), f"{UNCONFIRMED_NUMBER}: 12 · 15"),
+        (SHARE, SHARE.replace("20 %", "25 %"), f"{UNCONFIRMED_NUMBER}: 25"),
+        (COUNT, COUNT.replace("86'000", "96'000"), "Die Zahl 96'000 steht in keiner der zitierten Passagen"),
     ],
 )
-def test_a_changed_number_is_not_released_though_every_judge_supports_it(true, changed, numbers):
+def test_a_changed_number_is_not_released_though_every_judge_supports_it(true, changed, reason):
+    """A number of the guard's is said to stand in no cited passage only where none of the complete
+    passages prints it; a whole number below 100 may stand in words, so it is not confirmed (#207)."""
     gated = gate([claim(true, S24_3), claim(changed, S24_3)])
 
     assert released(gated) == {"Aussage 1": "judges"}
     (row,) = gated.verification["not_released"]
     assert (row["mark"], row["cause"]) == ("unconfirmed", "number_not_in_citation")
-    assert row["reason"].endswith(f": {numbers}")
+    assert row["reason"] == reason
 
 
 @pytest.mark.parametrize(
@@ -326,7 +329,8 @@ def test_a_changed_number_is_not_released_though_every_judge_supports_it(true, c
             "Ziffer 2.4 der Analysenliste nennt CHF 8 bis 10.",
             [S24_3],
             "place_not_cited",
-            "Die Aussage nennt Abschnitt 2.4 eines anderen Dokuments, zitiert ist der Kommentar",
+            "Die Prüfung liest Abschnitt 2.4 der Aussage als Abschnitt eines anderen Dokuments, zitiert "
+            "ist der Kommentar",
         ),
         (
             "Seite 10 nennt CHF 8.",
@@ -351,7 +355,7 @@ def test_a_changed_number_is_not_released_though_every_judge_supports_it(true, c
             f"Die Passage {S25_5} nennt CHF 85 Millionen und 16.6 TP.",
             [S24_3, S25_5],
             "not_in_named_passage",
-            "Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht: 85",
+            "Die Zahlenprüfung konnte diese Angabe in der genannten Passage nicht bestätigen: 85",
         ),
     ],
 )
@@ -370,7 +374,7 @@ def test_missing_evidence_is_counted_and_never_released():
 
     assert gated.verification["missing_evidence"] == {
         "count": 2,
-        "note": "2 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen",
+        "note": "2 Hinweise des Modells auf fehlende Belege wurden nicht übernommen",
     }
     assert "missing_evidence" not in gated.answer
     assert gap[:20] not in json.dumps([gated.answer, gated.verification], ensure_ascii=False)
@@ -451,7 +455,7 @@ def test_the_response_part_holds_no_wording_no_judge_and_no_probability_of_a_ref
 
     assert released(gated) == {"Aussage 2": "brief", "Aussage 5": "judges"}
     assert refused(gated) == {
-        "Aussage 1": ("withheld", "contradicts_brief"),
+        "Aussage 1": ("withheld", "brief_unconfirmed"),
         "Aussage 3": ("unconfirmed", "judges_disagree"),
         "Aussage 4": ("unconfirmed", "number_not_in_citation"),
     }
@@ -518,11 +522,11 @@ VIOLATIONS = {  # each part of the console's sentence, with a claim every judge 
     ),
     "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht": (
         claim("Die Position 4700.00 sinkt von 59.4 TP auf 16.6 TP.", S25_5),
-        "contradicts_brief",
+        "brief_unconfirmed",
     ),
     "ob sie eine Änderung verneint, die der Brief belegt": (
         claim("Die Passagen belegen keine Änderung der Position 4700.00.", S25_5),
-        "contradicts_brief",
+        "brief_unconfirmed",
     ),
 }
 

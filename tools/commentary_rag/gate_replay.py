@@ -43,9 +43,11 @@ LABELS = EVIDENCE / "2026-12-13-local-model-comparison/results.json"
 VERDICTS = EVIDENCE / "2026-12-14-claim-verifier-calibration/results.json"
 MEASUREMENT = EVIDENCE / "2026-12-17-confirm-strict/measurement"  # of #204, the last one before
 PINS = MEASUREMENT / "pins.json"  # SHA-256 of each file of a measurement before #204, by path
-TODAY = EVIDENCE / "2026-12-17-foreign-reason/measurement"
+TODAY = EVIDENCE / "2026-12-17-foreign-reason/measurement"  # of #192, the last one before
 LAST_PINS = TODAY / "pins.json"  # the same of each file of MEASUREMENT
-MEASURED = TODAY / "new"  # today's figures: a folder with one subfolder per evidence page
+NOW = EVIDENCE / "2026-12-18-true-reason/measurement"  # of #207 and #211
+NOW_PINS = NOW / "pins.json"  # the same of each file of MEASUREMENT and TODAY, read from 5f8424f
+MEASURED = NOW / "new"  # today's figures: a folder with one subfolder per evidence page
 CONSOLE = ROOT / "apps/tarifguard/tests/fixtures/analyst-gate.json"
 JUDGES = {"luna": 0.9, "astra": 0.9}  # the product's default set and thresholds
 RUN_2 = "ca-20261214T232220Z-a8be2e43"
@@ -116,8 +118,9 @@ def allow(*targets: Path) -> None:
     """Refuse a report's target in an earlier measurement: its files (PINS, LAST_PINS) and the
     folders that hold them stay as they were measured, under any name that leads there."""
     pinned = json.loads(PINS.read_text(encoding="utf-8"))
-    closed = {LAST_PINS, MEASUREMENT}
+    closed = {LAST_PINS, MEASUREMENT, NOW_PINS, TODAY}
     closed |= {EVIDENCE / name for name in json.loads(LAST_PINS.read_text(encoding="utf-8"))}
+    closed |= {EVIDENCE / name for name in json.loads(NOW_PINS.read_text(encoding="utf-8"))}
     closed |= {EVIDENCE / name for group in pinned.values() for name in group}
     closed |= {EVIDENCE / Path(name).parts[0] for name in pinned["archive"]}
     for target in targets:

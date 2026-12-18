@@ -1,0 +1,939 @@
+{
+ "statements": 155,
+ "released": {
+  "before": 69,
+  "after": 69
+ },
+ "causes_after": {
+  "missing_evidence": 50,
+  "judges_disagree": 16,
+  "foreign_reason": 7,
+  "says_nothing": 3,
+  "judge_partly": 3,
+  "foreign_section": 3,
+  "brief_unconfirmed": 2,
+  "number_not_in_citation": 1,
+  "source_contradicts": 1
+ },
+ "coverage": {},
+ "unavailable": [],
+ "lost": [],
+ "gained": [],
+ "changed_cause": [
+  {
+   "family": "live",
+   "run_id": "ca-20261215T234212Z-bc9b014c",
+   "where": "claims",
+   "index": 0,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "kind": "number_guard",
+   "group": "numeric_mismatch",
+   "basis": "cause",
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "number_not_in_citation",
+    "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026",
+    "kind": "number_not_in_citation",
+    "group": "numeric_mismatch",
+    "basis": null,
+    "judged": true,
+    "second": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261215T234212Z-bc9b014c",
+   "where": "claims",
+   "index": 1,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "semantic_unsupported",
+   "basis": "cause",
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Die Änderung der Auftragstaxe für Position 4700.00 erfolgt im Rahmen einer allgemeinen Reduktion der Auftragstaxe um 5 TP, wie in der Passage mit der ID 2026-07-01/p6/s2.5/4 beschrieben. Diese Reduktion ist Teil einer Empfehlung des Runden Tisches zur Kostendämpfung im Gesundheitswesen.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Keine zitierte Passage trägt die Aussage",
+    "kind": "not_confirmed",
+    "group": "semantic_unsupported",
+    "basis": null,
+    "judged": true,
+    "second": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261215T234212Z-bc9b014c",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "source_contradicts",
+   "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen",
+   "kind": "source_contradicts",
+   "group": "semantic_unsupported",
+   "basis": "cause",
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Änderung der Auftragstaxe für Position 4700.00 ist eng mit der Position 1368.00 verknüpft, da die Auftragstaxe um 5 TP reduziert wird, um die Gesamtvorgutung für das Neugeborenen-Screening Schweiz beizubehalten. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 erklärt.",
+   "before": {
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "source_contradicts",
+    "reason": "Eine Passage widerspricht der Aussage",
+    "kind": "source_contradicts",
+    "group": "semantic_unsupported",
+    "basis": null,
+    "judged": true,
+    "second": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261215T234212Z-bc9b014c",
+   "where": "claims",
+   "index": 3,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Änderung tritt per 1. Juli 2026 in Kraft und ist Teil der Änderungen des Anhangs 3 KLV vom 9. Juni 2026, wie in der Passage mit der ID 2026-07-01/p6/s2.5/4 und 2026-07-01/p6/s2.5/5 angegeben.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261215T234212Z-bc9b014c",
+   "where": "claims",
+   "index": 4,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Änderung ist Teil eines umfassenden Tarifmodells, das auch die Position 1368.00 betrifft, wobei der Tarif für diese Position von 59.4 TP auf 64.4 TP erhöht wird, um die Reduktion der Auftragstaxe zu kompensieren. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 genannt.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261215T234327Z-65bc4b83",
+   "where": "claims",
+   "index": 0,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "brief_unconfirmed",
+   "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen",
+   "kind": "value",
+   "group": "contradicts_brief",
+   "basis": "cause",
+   "judged": null,
+   "second": null,
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Zum 1. Juli 2026 wurde der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies erfolgte, weil die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wurde, wodurch die Gesamtkosten des Neugeborenen-Screenings nicht mehr kostendeckend wären, wenn der Tarif der Position 1368.00 nicht erhöht würde.",
+   "before": {
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "contradicts_brief",
+    "reason": "Widerspricht den amtlichen Belegen",
+    "kind": "value",
+    "group": "contradicts_brief",
+    "basis": null,
+    "judged": null,
+    "second": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261215T234327Z-65bc4b83",
+   "where": "claims",
+   "index": 3,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "semantic_unsupported",
+   "basis": "cause",
+   "judged": true,
+   "second": null,
+   "positions": [
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung für die Erhöhung des Tarifs der Position 1368.00 ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen, da das Laboratorium keine «fees for service» entrichtet und das Angebot einzig im Neugeborenen-Screening Labor erfolgt.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Keine zitierte Passage trägt die Aussage",
+    "kind": "not_confirmed",
+    "group": "semantic_unsupported",
+    "basis": null,
+    "judged": true,
+    "second": null
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T024907Z-51512cc9",
+   "where": "claims",
+   "index": 1,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "1474.10"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Weil dieses Screening unter anderem den Blutspiegel des Placental Growth Factors (PlGF) umfasst, wird die neue Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen. Sie ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Zudem muss das Labor jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T024907Z-51512cc9",
+   "where": "claims",
+   "index": 2,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "1474.10"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Gemäss Kommentar ist die neue Position 1779.00 nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Das ist der dokumentierte Zusammenhang zur Erweiterung der Spalte Kumulierbarkeit bei 1474.10 um 1779.00.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T024907Z-51512cc9",
+   "where": "claims",
+   "index": 3,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "1474.10"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Der Kommentar hält fest, dass die Position 1474.10 nicht mehr für PlGF zulasten der OKP verrechnet werden kann. Damit begründet er die neue Limitation bei 1474.10.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T024907Z-51512cc9",
+   "where": "claims",
+   "index": 6,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "1474.10"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Gültigkeit: Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025037Z-7b281ee0",
+   "where": "claims",
+   "index": 1,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "6500.50"
+   ],
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "text": "Der Fehler wird im PDF-Format und im Excel-Format der Analysenliste behoben.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025037Z-7b281ee0",
+   "where": "claims",
+   "index": 3,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "6500.50"
+   ],
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025113Z-c9403eaf",
+   "where": "claims",
+   "index": 8,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+   "kind": null,
+   "group": "semantic_partial",
+   "basis": "cause",
+   "judged": true,
+   "second": "answered",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich hatte eine Erhöhung des Tarifs von 1368.00 beantragt. Seine Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judge_partly",
+    "reason": "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt",
+    "kind": null,
+    "group": "semantic_partial",
+    "basis": null,
+    "judged": true,
+    "second": "answered"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025230Z-e832c607",
+   "where": "claims",
+   "index": 0,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "1474.10"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» wird ab dem 1. Juli 2026 nicht mehr für die Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren verwendet, da die Risikoberechnung für die Präeklampsie im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt wird und nicht über eine Position der AL zu Lasten der OKP verrechnet werden kann.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025230Z-e832c607",
+   "where": "claims",
+   "index": 1,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "semantic_unsupported",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "1474.10"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1474.10 ist nicht kumulierbar mit der Position 1779.00 «Placental Growth Factor (PlGF)» und nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)».",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Keine zitierte Passage trägt die Aussage",
+    "kind": "not_confirmed",
+    "group": "semantic_unsupported",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025230Z-e832c607",
+   "where": "claims",
+   "index": 2,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "1474.10"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Änderungen in der Position 1474.10 treten per 1. Juli 2026 in Kraft.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025419Z-63f4456d",
+   "where": "claims",
+   "index": 0,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "6500.50"
+   ],
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "text": "Bei der Position 6500.50 wurde in der deutschen Fassung der AL das Wort «und» zweimal in der Spalte Limitationen doppelt angegeben, was ein Fehler war. Dieser Fehler wird im PDF- und im Excel-Format der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025419Z-63f4456d",
+   "where": "claims",
+   "index": 1,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "6500.50"
+   ],
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "text": "Im Zusammenhang mit dem Verzicht auf «fees for service» durch Laboratorien an Ärzte und Ärztinnen ab dem 1. Juli 2026 wird die Auftragstaxe aufgrund einer Empfehlung des Runden Tisches zur Kostendämpfung überprüft und ggf. angepasst, etwa mittels einer Reduktion um CHF 10.-, um sicherzustellen, dass der Verzicht nicht zu höheren Entschädigungen der Laboratorien führt. Damit sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T025419Z-63f4456d",
+   "where": "claims",
+   "index": 2,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+   "kind": null,
+   "group": "semantic_partial",
+   "basis": "cause",
+   "judged": true,
+   "second": "answered",
+   "positions": [
+    "6500.50"
+   ],
+   "citations": [
+    "2026-07-01/p7/s2.6/1"
+   ],
+   "text": "Das Handbuch zur Analysenliste wird ab dem 1. Juli 2026 in der Version 2.0 revidiert, um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judge_partly",
+    "reason": "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt",
+    "kind": null,
+    "group": "semantic_partial",
+    "basis": null,
+    "judged": true,
+    "second": "answered"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T175706Z-7f5821b4",
+   "where": "claims",
+   "index": 8,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Das Labor hatte zudem geltend gemacht, beim Neugeborenen-Screening sei der Aufwand bei der Auftragstaxe höher. Das scheint dem Kommentar plausibel, aber nicht quantifizierbar: Neugeborene werden für eine einmalige Analyse erfasst und haben häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T175859Z-ac1ebe75",
+   "where": "claims",
+   "index": 2,
+   "mark": "withheld",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "brief_unconfirmed",
+   "reason": "Das Datum 01.02.2022 steht in keiner der zitierten Passagen",
+   "kind": "validity_date",
+   "group": "contradicts_brief",
+   "basis": "absent",
+   "judged": null,
+   "second": "not_asked",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "text": "Damit hängt die Änderung in der Spalte Bemerkungen von 1012.00 und 1745.00 zusammen: Der Verweis zeigt neu auf die Version mit Gültigkeit ab 01.02.2026. Zuvor nannte er die Version mit Gültigkeit ab 01.02.2022. Laut Kommentar handelt es sich um die Aktualisierung des Referenzdokuments für diese immunhämatologischen Positionen.",
+   "before": {
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "contradicts_brief",
+    "reason": "Widerspricht den amtlichen Belegen",
+    "kind": "validity_date",
+    "group": "contradicts_brief",
+    "basis": null,
+    "judged": null,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T175859Z-ac1ebe75",
+   "where": "claims",
+   "index": 3,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "citations": [
+    "2026-07-01/p4/s2.2/1"
+   ],
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T175859Z-ac1ebe75",
+   "where": "claims",
+   "index": 4,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+   "kind": null,
+   "group": "semantic_partial",
+   "basis": "cause",
+   "judged": true,
+   "second": "answered",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "citations": [
+    "2026-07-01/p3/s2.2/1",
+    "2026-07-01/p4/s2.2/1"
+   ],
+   "text": "Das Datum 01.02.2026 gibt an, seit wann die neue Version des Referenzdokuments gültig ist. In der Analysenliste gilt die angepasste Referenzierung erst ab dem 1. Juli 2026.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judge_partly",
+    "reason": "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt",
+    "kind": null,
+    "group": "semantic_partial",
+    "basis": null,
+    "judged": true,
+    "second": "answered"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T225156Z-5575d4ba",
+   "where": "claims",
+   "index": 7,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "text": "Zuvor konnte das Neugeborenen-Screening Labor pro Auftrag je einmal die Position 1368.00 zu 59.4 TP und die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen. Das entsprach einer totalen Vergütung von CHF 81.- pro Analyse.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  },
+  {
+   "family": "live",
+   "run_id": "ca-20261217T225156Z-5575d4ba",
+   "where": "claims",
+   "index": 10,
+   "mark": "unconfirmed",
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "kind": "not_confirmed",
+   "group": "judges_disagree",
+   "basis": "cause",
+   "judged": true,
+   "second": "not_asked",
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "before": {
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt",
+    "kind": "not_confirmed",
+    "group": "judges_disagree",
+    "basis": null,
+    "judged": true,
+    "second": "not_asked"
+   }
+  }
+ ]
+}

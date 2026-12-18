@@ -36,7 +36,7 @@ test.describe("passages that match the original (MOCK API, gated live run)", () 
     const run = await ask(page);
     await expect(run.locator(":scope > *").first()).toHaveAttribute("data-testid", "agent-official");
     await expect(run.getByTestId("official-line-4700.00")).toContainText("Taxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026");
-    await expect(run.getByTestId("agent-summary")).toHaveText("11 von 13 Aussagen des Modells belegt und übernommen");
+    await expect(run.getByTestId("agent-summary")).toHaveText("11 von 13 Aussagen des Modells geprüft und übernommen");
     await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-passages-4700.png") });
 
     await run.getByTestId("agent-tools").locator("summary").click();

@@ -62,10 +62,10 @@ test.describe("MOCK: the Claude route in the agent panel", () => {
     await expect(run.getByTestId("agent-attempt")).toHaveText(["Versuch 1: Effort high · Antwort erhalten · USD 0.0921"]);
     await expect(run.getByTestId("agent-notice")).toHaveCount(0);
     await expect(run.getByTestId("agent-checks-ran")).toHaveText(MOCK_CHECKS);
-    await expect(run.getByTestId("agent-summary")).toHaveText("1 von 1 Aussagen des Modells belegt und übernommen");
+    await expect(run.getByTestId("agent-summary")).toHaveText("1 von 1 Aussagen des Modells geprüft und übernommen");
     await expect(run.getByTestId("agent-mark")).toHaveText(["bestätigt (Prüfmodelle)"]);
     await expect(run.getByTestId("agent-mark-meaning")).toHaveCount(1);
-    await expect(run.getByTestId("agent-missing-evidence")).toContainText("1 Hinweis des Modells auf fehlende Belege, nicht geprüft, nicht übernommen.");
+    await expect(run.getByTestId("agent-missing-evidence")).toContainText("1 Hinweis des Modells auf fehlende Belege wurde nicht übernommen.");
     await expect(run).not.toContainText("Übergangsfrist");
     await expect(run.getByTestId("agent-claim")).toHaveText([/Die Senkung der Position 4700\.00 tritt per 1\. Juli 2026 in Kraft\./]);
     await shot(page, "claude-mock-answered");
@@ -113,10 +113,10 @@ test.describe("MOCK: the Claude route in the agent panel", () => {
     await expect(run.getByTestId("agent-claim")).toHaveCount(1);
     await expect(run.getByTestId("agent-claim")).toHaveAttribute("value", "2");
     await expect(run.getByTestId("agent-refused")).toHaveText([
-      "Aussage 1: zurückgehalten. Widerspricht den amtlichen Belegen.",
-      "Aussage 3: zurückgehalten. Die zitierten Passagen gehören nicht zur genannten Position.",
-      "Aussage 4: zurückgehalten. Eine Passage widerspricht der Aussage.",
-      "Aussage 5: nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.",
+      "Aussage 1: zurückgehalten. Die Angaben 4700.00 · 21.6 · 16.6 und 1 weitere stehen in keiner der zitierten Passagen.",
+      "Aussage 3: zurückgehalten. Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen.",
+      "Aussage 4: zurückgehalten. Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen.",
+      "Aussage 5: nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.",
     ]);
     await expect(run.getByTestId("agent-mark-meaning")).toHaveCount(3);
     const outside = await textOutsideAiSurfaces(run);

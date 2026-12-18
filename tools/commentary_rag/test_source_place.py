@@ -28,6 +28,10 @@ import passage_replay
 import place_replay
 import product_evidence
 from test_attribution import LOST
+from test_true_reason import RENAMED, as_it_ran
+
+DECIDED = ("mark", "released", "confirmed_by", "cause")
+WORDED_ANEW = 210  # withheld before and after, with a reason of #207 (answer-gate/6)
 
 RUNS = {r["run_id"]: r for r in fr.runs()}
 ROW_3_2 = ("ca-20261215T233231Z-f1a3372b", 1, "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.", 4)
@@ -147,11 +151,17 @@ def test_the_live_runs_of_15_december_are_read_as_they_ran():
         again = run.gated().protocol
         assert again["verification"]["source_check"]["status"] == ran[run_id]["source_check"]["status"]
         now, then = (
-            [[s[k] for k in place_replay.DECISION] for s in of["gate"]["statements"]]
+            [{k: s[k] for k in place_replay.DECISION} | {"basis": s.get("basis")} for s in of["gate"]["statements"]]
             for of in (again, ran[run_id])
         )
-        moved = {(run_id, n) for n, (one, two) in enumerate(zip(now, then, strict=True)) if one != two}
+        pairs = list(enumerate(zip(now, then, strict=True)))
+        moved = {(run_id, n) for n, (one, two) in pairs if not as_it_ran(_decided(two), one)}
         assert moved == {of for of in LOST if of[0] == run_id}
+
+
+def _decided(row: dict) -> dict:
+    """A recorded row as it ran, without what only today's gate states."""
+    return {k: row[k] for k in place_replay.DECISION}
 
 
 def test_what_the_replay_counts():
@@ -270,5 +280,15 @@ def test_the_committed_report_is_what_the_replay_gives():
 
     assert stored["sets"] == place_replay.report()["sets"]
     moved = stored["against answer-gate/2"]["moved"]
-    assert {tuple(m["statement"][1::2]): m["after"]["cause"] for m in moved} == LOST
-    assert len(moved) == 35  # one run with two of them is in two families
+    # since #207 a withheld statement's reason is worded anew and one cause has a new name: what is
+    # decided anew against answer-gate/2 is still the attribution's (#192, #211 adds none)
+    anew = [
+        m
+        for m in moved
+        if any(RENAMED.get(m["before"][k], m["before"][k]) != m["after"][k] for k in DECIDED)
+    ]
+    assert {tuple(m["statement"][1::2]): m["after"]["cause"] for m in anew} == LOST
+    assert len(anew) == 35  # one run with two of them is in two families
+    worded_anew = [m for m in moved if m not in anew]
+    assert all(m["before"]["reason"] != m["after"]["reason"] for m in worded_anew)
+    assert len(worded_anew) == WORDED_ANEW

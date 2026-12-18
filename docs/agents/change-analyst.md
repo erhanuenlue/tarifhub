@@ -153,7 +153,7 @@ judges confirm cites at least one passage, and only passages the model was given
 the amendment, with the document's hash, its edition and its page; it needs no passage. A passage it cites beside that row is
 shown only when the passage's own text prints every number, date and position number of the statement; otherwise the run
 record keeps it under `dropped_citations` with the reason, and the statement stays. Anything without a place is withheld with
-"Die Aussage hat keinen prüfbaren Quellenort"; a statement that cites nothing at all keeps its own reason. The sheet a person judges released statements on names the same places
+"Die Prüfung konnte für die Aussage keinen prüfbaren Quellenort feststellen"; a statement that cites nothing at all keeps its own reason. The sheet a person judges released statements on names the same places
 (`facts_runs.py places`), and `place_replay.py` counts them over every recorded run.
 
 One number needs no print (#189): the commentary section in the one form "Abschnitt 2.4", in a sentence that names no
@@ -225,8 +225,9 @@ nothing. The judges, their thresholds and the default set are in
   each statement's verdict, the latency and the calculated cost (`source_check`).
 - In the console: the released statements stand on the AI surface with their original numbers and who confirmed them,
   "bestätigt (Prüfmodelle)" or "bestätigt (Code, Änderungsdokument S. N)". Below, "Nicht übernommen" lists the others with
-  a mark and a reason: "zurückgehalten" (a check holds it back: evidence contradicts it, or its citations do not carry
-  it), "nicht bestätigt" or "nicht geprüft" (no judge read it). The console says in plain words what each mark it used
+  a mark and a reason: "zurückgehalten" (a check of the code holds it back: it could not confirm it against the official
+  records, or its citations do not carry it), "nicht bestätigt" (no judge, or not every judge, confirmed it with the
+  required certainty, or the second judge rated it otherwise) or "nicht geprüft" (no judge read it). The console says in plain words what each mark it used
   means; it names no judge and shows no probability. On the Claude route the console also lists each attempt (effort, how it
   ended, cost); a run that ends without an answer shows the API's notice in place of the answer.
 
@@ -287,7 +288,38 @@ literally in its passage can still stand beside the wrong position («Die Begrü
   positions below its first line. Both lists are heuristics over German words and their places, not over meaning.
 
 The run record keeps, per statement it withheld, who had released it, the subject it read and the owners of each cited section
-(`gate.statements[].attribution`). Version `answer-gate/5`. Evidence: [2026-12-17](../evidence/2026-12-17-foreign-reason.md).
+(`gate.statements[].attribution`). Evidence: [2026-12-17](../evidence/2026-12-17-foreign-reason.md).
+
+Since `answer-gate/6` (#207, #211) the attribution reads a statement in clauses before it asks what an explanation is about.
+A position named only in a fronted subordinate clause (während, obwohl, sobald, nachdem, wenn, als, indem, sofern, wobei,
+wohingegen, a fronted weil or da), in a relative clause or in a preposed reason phrase («Mit dem Mehraufwand ...», «wegen
+...») is not the thing explained. For «begründet» and the reason nouns the explained object is the one before the verb, else
+the one behind it; an evidence phrase («unter Verweis auf», «mit», «damit, dass») never is. Each explanation of a statement is
+read on its own, and one that is unclear withholds the whole statement. This reading runs after the one of `answer-gate/5`,
+only over what that one left shown, and again over what remains until a round withholds nothing (at most n + 1 rounds); it
+never shows what an earlier round withheld. A statement it withholds lends no subject, and a later «dafür» or «dies» is
+unclear where a withheld statement before it names another position than the one it would borrow. The run record keeps which reading withheld it (`diagnosis`: `answer-gate/5` or
+`corrected`, and the round).
+
+### Causes and reasons (`answer-gate/6`)
+
+Each withheld statement keeps four things apart: the kind the check found (`kind`), the cause the gate decided (`cause`),
+its reporting group (`judge_v2.GROUPS`) and the reason a reader sees with what it rests on (`basis`). The reason never
+decides a release.
+
+| Who decided | Cause | Reason shown |
+| --- | --- | --- |
+| Code, against the brief | `brief_unconfirmed` (every kind `product_evidence.verify` withholds without a proven contradiction) | «Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen», or, where every complete cited passage was read with its header, which of its numbers and dates stand in none of them («Das Datum 01.02.2022 steht in keiner der zitierten Passagen») |
+| Code, numbers | `number_not_in_citation`, `not_in_named_passage` | «Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: ...», or the literal absence where it is established («Die Zahl 52,5 steht in keiner der zitierten Passagen») |
+| Code, place | `uncited`, `citation_unrelated`, `place_not_cited`, `no_checked_place` | what the code could not confirm of the citation or the place |
+| Code, attribution | `foreign_reason`, `foreign_section`, `unclear_reason` | the section's owner where the corrected reading confirms it, else «Die Prüfung konnte die Begründung keiner Position sicher zuordnen» |
+| Judges | `says_nothing`, `judges_disagree`, `source_contradicts`, `code_judge_disagree` | a judgment: «Kein Prüfmodell hat ...», «Nicht alle Prüfmodelle haben ...», «Mindestens ein Prüfmodell bewertet ...» |
+| Second judge | `judge_partly`, `judge_unsupported`, `judge_quote_invalid`, `judge_no_verdict` | «Das zweite Prüfmodell bewertet ...», or that the second check gave no usable result |
+| Nobody | `not_judged`, `call_failed` | that no judge gave a usable verdict |
+
+`contradicts_brief` («Widerspricht den amtlichen Belegen») is retired: no rule of the code proves a contradiction, so the gate
+no longer gives it; earlier run records keep it, and the reports read it as `brief_unconfirmed`. A kind the gate does not
+know raises in tests and is withheld as `brief_unconfirmed` otherwise. Evidence: [2026-12-18](../evidence/2026-12-18-true-reason.md).
 
 ### Route C: the console's mock (stored fixtures, no model)
 

@@ -20,6 +20,13 @@ Last, over what is left and in the order a reader sees it, the attribution (``at
 The gate fails closed: with the source check off, failed or not run, only what the code confirmed
 is released, and the result says so; the same holds for an enforced second check.
 
+Who decided and what the reader is told are kept apart (#207). Per statement the run record holds
+the kind the check returned (``kind``), the decision's ``cause`` and the public ``reason`` with its
+``basis``. The reason is chosen last (``_worded``), from what each check could establish: a judge's
+verdict is worded as a judgment, a code check as what the code could or could not confirm, and a more
+specific reason is shown only where it was established on its own (a number that stands in none of
+the complete cited passages). Choosing it never changes what is released.
+
 ``gate`` returns both sides: ``answer`` and ``verification`` for the response, and ``protocol``
 (the raw answer, each verdict with its judge and probability, what the second judge said, and the
 decision per statement) for the run record on disk.
@@ -27,6 +34,8 @@ decision per statement) for the run record on disk.
 
 from __future__ import annotations
 
+import os
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
@@ -34,69 +43,96 @@ import attribution
 import brief_confirmation
 import claim_verifier
 import number_guard
+import number_guard as reading  # the words of a reason: never swapped for another guard to measure
 import product_evidence
 import second_check
 
-VERSION = "answer-gate/5"
+VERSION = "answer-gate/6"
 
 NAMES = {"claims": "Aussage", "missing_evidence": "Fehlende Evidenz"}
 
-# Why a statement is not released: a closed vocabulary in plain German, shown as it stands here.
+# Why a statement is not released: a closed vocabulary in plain German, shown as it stands here. A
+# judge's verdict is worded as a judgment; a code check says what the code could or could not confirm.
 _OFF = "Die Quellenprüfung lief nicht"
+BRIEF_UNCONFIRMED = "brief_unconfirmed"
 REASONS = {
-    "contradicts_brief": "Widerspricht den amtlichen Belegen",
-    "uncheckable": "Die Zahlen oder Daten der Aussage lassen sich nicht eindeutig prüfen",
-    "citation_unrelated": "Die zitierten Passagen gehören nicht zur genannten Position",
+    BRIEF_UNCONFIRMED: "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen",
+    "uncheckable": "Die Prüfung konnte die Zahlen oder Daten der Aussage nicht eindeutig zuordnen",
+    "citation_unrelated": (
+        "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+    ),
     "uncited": "Die Aussage zitiert keine Passage",
-    "source_contradicts": "Eine Passage widerspricht der Aussage",
+    "source_contradicts": (
+        "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    ),
     "code_judge_disagree": (
-        "Der Abgleich mit dem Änderungsdokument und ein Prüfmodell widersprechen sich"
+        "Der Code bestätigt die Aussage am Änderungsdokument, mindestens ein Prüfmodell bewertet sie "
+        "aber als widersprüchlich zu den geprüften Belegen"
     ),
     "judges_disagree": (
-        "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+        "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     ),
-    "says_nothing": "Keine zitierte Passage trägt die Aussage",
-    "call_failed": "Ein Prüfmodell hat keine Antwort geliefert",
-    "number_not_in_citation": "Eine Zahl der Aussage steht nicht in den zitierten Passagen",
+    "says_nothing": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "call_failed": "Mindestens ein Prüfmodell lieferte kein verwertbares Urteil",
+    "number_not_in_citation": (
+        "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen"
+    ),
     "place_not_cited": "Die Aussage nennt eine Stelle, an der die zitierten Passagen nicht stehen",
     "not_in_named_passage": (
-        "Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht"
+        "Die Zahlenprüfung konnte diese Angabe in der genannten Passage nicht bestätigen"
     ),
     "no_key": f"{_OFF} (kein Schlüssel für die Prüfmodelle)",
     "switched_off": f"{_OFF} (ausgeschaltet)",
     "not_configured": f"{_OFF} (keine Prüfmodelle eingerichtet)",
     "no_judge_answered": f"{_OFF} (kein Prüfmodell hat geantwortet)",
-    "no_checked_place": "Die Aussage hat keinen prüfbaren Quellenort",
+    "not_judged": "Kein Prüfmodell hat ein Urteil zu dieser Aussage geliefert",
+    "no_checked_place": "Die Prüfung konnte für die Aussage keinen prüfbaren Quellenort feststellen",
     "judge_partly": (
-        "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt"
+        "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
     ),
     "judge_unsupported": (
-        "Die zweite Prüfung findet die Aussage in den zitierten Passagen nicht belegt"
+        "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nicht belegt"
     ),
-    "judge_quote_invalid": (
-        "Die zweite Prüfung nennt keinen Beleg, der so in den zitierten Passagen steht"
-    ),
-    "judge_no_verdict": "Die zweite Prüfung hat kein Urteil geliefert",
+    "judge_quote_invalid": "Die Prüfung der zitierten Textstellen war nicht vollständig erfolgreich",
+    "judge_no_verdict": "Die zweite Prüfung lieferte kein verwertbares Ergebnis",
     attribution.FOREIGN_REASON: (
         "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die "
         "Aussage steht"
     ),
-    attribution.UNCLEAR_REASON: (
-        "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
-    ),
+    attribution.UNCLEAR_REASON: attribution.NEUTRAL_REASON,
     attribution.FOREIGN_SECTION: (
         "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
     ),
     "missing_evidence": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
 }
-# The kinds of product_evidence.verify and claim_verifier.check, by cause. A kind that is not
-# listed here is a contradiction of the brief.
+# Causes the gate no longer gives, with the reason they were shown with: earlier run records keep them.
+# «Widerspricht» was the default of every kind KINDS did not list, also where no rule can show a
+# contradiction (#207).
+RETIRED = {"contradicts_brief": "Widerspricht den amtlichen Belegen"}
+# Every kind of product_evidence.verify and claim_verifier.check, by cause; there is no default.
 KINDS = {
+    # the code could not confirm the statement against the brief (no rule of these proves a
+    # contradiction: each has a true statement it fires on)
+    **dict.fromkeys(
+        (
+            "change",
+            "relationship",
+            "reason",
+            "validity",
+            "mention",
+            "value",
+            "single_value",
+            "position_status",
+            "validity_date",
+        ),
+        BRIEF_UNCONFIRMED,
+    ),
     "uncheckable": "uncheckable",
     "validity_open": "uncheckable",
     "reason_citation": "citation_unrelated",
     "validity_citation": "citation_unrelated",
     "uncited": "uncited",
+    # a judge's verdict
     "source_contradicts": "source_contradicts",
     "gap_stated_by_source": "source_contradicts",
 }
@@ -142,8 +178,8 @@ def _misplaced(place: number_guard.Place, citations: int) -> str:
     return {
         "passage": "Die Aussage nennt eine Passagen-ID, die sie so nicht zitiert",
         "other_document": (
-            f"Die Aussage nennt Abschnitt {named} eines anderen Dokuments, zitiert ist der "
-            "Kommentar"
+            f"Die Prüfung liest Abschnitt {named} der Aussage als Abschnitt eines anderen "
+            "Dokuments, zitiert ist der Kommentar"
         ),
         "section": f"Die Aussage nennt Abschnitt {named}, {passages} {stand} in Abschnitt {cited}",
         "page": f"Die Aussage nennt Seite {named}, {passages} {stand} auf Seite {cited}",
@@ -218,28 +254,39 @@ def _beside(
     return shown, dropped
 
 
+def cause_of(kind: str) -> str:
+    """The cause of a kind a check withheld a statement with. A kind KINDS does not list withholds
+    with the neutral reason of the code; under pytest it raises, so a new kind cannot go unmapped."""
+    if kind in KINDS:
+        return KINDS[kind]
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        raise KeyError(f"answer_gate.KINDS does not list the kind {kind!r}")
+    return BRIEF_UNCONFIRMED
+
+
 def _decide(
     key: tuple[str, int], checked: Mapping, confirmed: bool, off: str | None
-) -> tuple[str, str | None, str | None]:
-    """(mark, confirmed by, cause) of one statement before the number guard."""
+) -> tuple[str, str | None, str | None, str | None]:
+    """(mark, confirmed by, cause, kind) of one statement before the number guard; the kind is the
+    one the withholding check returned."""
     if key[0] != "claims":
-        return "unchecked", None, "missing_evidence"
+        return "unchecked", None, "missing_evidence", None
     held = {(w["where"], w["index"]): w["kind"] for w in checked["withheld"]}
     if key in held:
-        cause = KINDS.get(held[key], "contradicts_brief")
+        cause = cause_of(held[key])
         disagree = confirmed and cause == "source_contradicts"
-        return "withheld", None, "code_judge_disagree" if disagree else cause
+        return "withheld", None, "code_judge_disagree" if disagree else cause, held[key]
     if confirmed:
-        return "confirmed", "brief", None
+        return "confirmed", "brief", None, None
     if off:
-        return "unchecked", None, off
-    open_ = {(u["where"], u["index"]): u["cause"] for u in checked["unconfirmed"]}
+        return "unchecked", None, off, None
+    open_ = {(u["where"], u["index"]): u for u in checked["unconfirmed"]}
     if key in open_:
-        return "unconfirmed", None, open_[key]
+        return "unconfirmed", None, open_[key]["cause"], open_[key]["kind"]
     rows = checked["source_check"].get("statements") or []
     if any((r["where"], r["index"]) == key and r["outcome"] == "confirmed" for r in rows):
-        return "confirmed", "judges", None
-    return "unchecked", None, "not_configured"  # no verdict at all: never released
+        return "confirmed", "judges", None, None
+    return "unchecked", None, "not_judged", None  # no verdict at all: never released
 
 
 def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by keyword
@@ -300,9 +347,9 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
         for r in source.get("statements") or []
         if any(v["relation"] for v in r["verdicts"].values())
     }
-    shown, rows = [], []
+    shown, rows, guards = [], [], {}
     for n, c in enumerate(claims):
-        mark, by, cause = _decide(("claims", n), checked, bool(read[n]), off)
+        mark, by, cause, kind = _decide(("claims", n), checked, bool(read[n]), off)
         citations = list(c.get("citations") or [])
         guard = number_guard.check(
             c.get("text", ""),
@@ -311,13 +358,14 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
             confirmed=read[n].positions,
             names=read[n].names,
         )
+        guards[n] = guard
         # a citation, but none of a passage the model was given: no place, whatever else is held
         nowhere = bool(citations) and not read[n] and passages.keys().isdisjoint(citations)
         if nowhere or (by and not _placed(by, citations, read[n].anchors, passages)):
             mark, by, cause = "withheld", None, "no_checked_place"
         reason = cause and REASONS[cause]
         if by and (held := _held_back(guard, len(citations))):
-            mark, by, (cause, reason) = "unconfirmed", None, held
+            mark, by, (cause, reason), kind = "unconfirmed", None, held, "number_guard"
         row = {"where": "claims", "index": n, "name": f"{NAMES['claims']} {n + 1}", "mark": mark}
         dropped = []
         if by == "brief":
@@ -341,6 +389,7 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
                 "confirmed_by": by,
                 "cause": cause,
                 "reason": reason,
+                "kind": kind,
                 "numbers": list(guard.numbers),
                 "dropped_citations": dropped,
                 "brief": {
@@ -368,6 +417,10 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
     rows = [_after(row, again) for row in rows]
     foreign = attribution.withheld(claims, rows, positions, records)
     rows = [_attributed(row, foreign.get(row["index"])) for row in rows]
+    rows = [
+        row | dict(zip(("reason", "basis"), _worded(row, claims, rows, checked, positions, records, guards), strict=True))
+        for row in rows
+    ]
     shown = [c for c in shown if rows[c["index"]]["released"]]
     public = _public(checked, rows, len(gaps), off, again)
     public["checks"] = product_evidence.position_checks(shown, positions, records, supplied)
@@ -418,7 +471,153 @@ def _attributed(row: dict, held: attribution.Held | None) -> dict:
             "subject": list(held.subject),
             "sections": dict(held.sections),
         },
+        # for diagnosis only, outside "attribution" (judge_eval restores rows by that key)
+        "diagnosis": {"rule": held.rule, "cycle": held.cycle},
     }
+
+
+# --- the public reason (#207): chosen last, from what each check established; it releases nothing --
+
+# a number or a date as a reason may show it: bounded, and of a form the guard reads
+_DATE_TOKEN = re.compile(rf"(?:{reading.DATE.pattern})", re.IGNORECASE)
+_NUMBER_TOKEN = re.compile(r"[-−]?\d{1,3}(?:['’]\d{3})+(?:[.,]\d{1,3})?|[-−]?\d{1,7}(?:[.,]\d{1,3})?")
+_FOREIGN_REASON = re.compile(r"Die Begründung für (.+?) stützt sich nur auf Abschnitte")
+
+
+def _token(token: str) -> str | None:
+    """«date», «position» or «number» for a token a reason may name, else None."""
+    if len(token) > 24:
+        return None
+    if _DATE_TOKEN.fullmatch(token):
+        return "date"
+    if not _NUMBER_TOKEN.fullmatch(token):
+        return None
+    return "position" if product_evidence.CODE.fullmatch(token) else "number"
+
+
+def _absent(token: str, texts: Sequence[str], aliases: Sequence[str] = ()) -> bool:
+    """Whether ``token`` stands in none of ``texts``, in any form the guard reads: not as written,
+    not with the other decimal mark, and no number or date of a text has its value. A whole number
+    below 100 is never said to be absent: it may stand in words. A position is not absent where a
+    text calls it by its name (``aliases``): «Auftragstaxe» is 4700.00."""
+    kind = _token(token)
+    if kind == "position" and any(a.lower() in t.lower() for a in aliases for t in texts):
+        return False
+    whole = kind == "number" and not re.search(r"[.,]\d", token)
+    if kind is None or not texts or (whole and len(re.sub(r"\D", "", token)) < 3):
+        return False
+    bare = token.lstrip("-−")
+    forms = {bare, bare.replace(",", "."), bare.replace(".", ",")}
+    if any(f in text for f in forms for text in texts):
+        return False
+    read = reading.numbers(token)
+    for text in texts:
+        there = reading.numbers(text)
+        if kind == "date":
+            if any(
+                all(a is None or b is None or a == b for a, b in zip(day, other, strict=True))
+                for day in read.dates
+                for other in there.dates
+            ):
+                return False
+        elif {abs(v) for v in read.values} & {abs(v) for v in there.values} or set(read.codes) & set(
+            there.codes
+        ):
+            return False
+    return True
+
+
+def _absent_reason(
+    tokens: Sequence[str], texts: Sequence[str], known: Mapping[str, str]
+) -> str | None:
+    """«Das Datum 01.02.2022 steht in keiner der zitierten Passagen» for the tokens that stand in none
+    of the complete cited ``texts``; None when there is none. ``known``: the names of positions."""
+    gone = [
+        t
+        for t in dict.fromkeys(tokens)
+        if _absent(t, texts, [name for name, code in known.items() if code == t])
+    ]
+    if not gone:
+        return None
+    if len(gone) > 1:
+        return f"Die Angaben {_listed(gone, ' · ')} stehen in keiner der zitierten Passagen"
+    noun = {"date": "Das Datum", "position": "Die Position", "number": "Die Zahl"}[_token(gone[0])]
+    return f"{noun} {gone[0]} steht in keiner der zitierten Passagen"
+
+
+def _worded(  # noqa: PLR0913 - one row and everything its reason may be read from
+    row: Mapping,
+    claims: Sequence[Mapping],
+    rows: Sequence[Mapping],
+    checked: Mapping,
+    positions: Sequence[Mapping],
+    records: Mapping[str, Mapping],
+    guards: Mapping[int, number_guard.Check],  # the guard the gate ran: of guard_replay, another
+) -> tuple[str | None, str | None]:
+    """(public reason, its basis) of a statement. The basis says what the reason rests on: «cause»
+    (the cause's own reason), «absent» (numbers that stand in none of the complete cited passages),
+    «address» (a place the cited passages do not have), «neutral» (what an attribution could not
+    establish). Never anything that releases."""
+    if row["released"] or row["where"] != "claims":
+        return row["reason"], "cause" if row["reason"] else None
+    cause, claim = row["cause"], claims[row["index"]]
+    citations = list(claim.get("citations") or [])
+    cited = [records[pid] for pid in citations if pid in records]
+    complete = [_whole(r) for r in cited] if cited and len(cited) == len(citations) else []
+    guard, known = guards.get(row["index"]), attribution.names(records)
+    missing = tuple(guard.missing) if guard else ()
+    misattributed = tuple(getattr(guard, "misattributed", ())) if guard else ()
+    if cause == "place_not_cited":
+        return row["reason"], "address"
+    if cause == "number_not_in_citation":
+        said = _absent_reason(missing, complete, known)
+        return (said, "absent") if said else (_unconfirmed(cause, missing), "cause")
+    if cause == "not_in_named_passage":
+        _, named, _ = reading._named_passages(claim.get("text", ""), cited)
+        said = _absent_reason(misattributed, [_whole(p) for p in named], known)
+        if said:
+            return said.replace("in keiner der zitierten", "nicht in der genannten").replace(
+                "Passagen", "Passage"
+            ), "absent"
+        return _unconfirmed(cause, misattributed), "cause"
+    if cause == BRIEF_UNCONFIRMED:
+        found = reading.check(claim.get("text", ""), cited, positions)
+        said = _absent_reason(found.missing, complete, known)
+        return (said, "absent") if said else (REASONS[cause], "cause")
+    if cause in attribution.CAUSES or (cause == "citation_unrelated" and _early_veto(row, checked)):
+        if not attribution.holds(row["index"], cause, _whose(row, checked), claims, rows, positions, records):
+            neutral = attribution.NEUTRAL_SECTION if cause == attribution.FOREIGN_SECTION else attribution.NEUTRAL_REASON
+            return neutral, "neutral"
+    return row["reason"], "cause"
+
+
+HEADER = ("passage_id", "edition", "document_title", "page_label", "section", "section_title")
+
+
+def _whole(record: Mapping) -> str:
+    """A passage as a reader sees it: its header too. The guard reads no number of the header as
+    evidence, but a number that stands there is not absent from the passage (#207)."""
+    return " ".join([*(str(record.get(k) or "") for k in HEADER), record["text"]])
+
+
+def _unconfirmed(cause: str, tokens: Sequence[str]) -> str:
+    """The number check's own reason, with the numbers it could not confirm that a reason may show."""
+    shown = [t for t in dict.fromkeys(tokens) if _token(t)]
+    return f"{REASONS[cause]}: {_listed(shown, ' · ')}" if shown else REASONS[cause]
+
+
+def _early_veto(row: Mapping, checked: Mapping) -> bool:
+    """Whether the code's foreign reason (product_evidence._foreign_reason) withheld the statement."""
+    return _whose(row, checked) is not None
+
+
+def _whose(row: Mapping, checked: Mapping) -> frozenset[str] | None:
+    """The positions product_evidence._foreign_reason read as the ones explained, else None."""
+    for w in checked["withheld"]:
+        if (w["where"], w["index"]) == (row["where"], row["index"]) and w["kind"] == "reason_citation":
+            found = _FOREIGN_REASON.match(w["reason"])
+            return frozenset(product_evidence.CODE.findall(found[1])) if found else None
+    return None
 
 
 def _notice(
@@ -436,10 +635,10 @@ def _notice(
         return None
     why = " · ".join(dict.fromkeys(again.unusable.values()))
     if again.public["status"] == "failed":
-        return f"Die zweite Prüfung lief nicht ({why}). {only}"
+        return f"{REASONS['judge_no_verdict']} ({why}). {only}"
     return (
-        f"Die zweite Prüfung lief für {len(again.unusable)} von {again.public['asked']} Aussagen "
-        f"nicht ({why}); sie sind nicht übernommen."
+        f"Die zweite Prüfung lieferte für {len(again.unusable)} von {again.public['asked']} "
+        f"Aussagen kein verwertbares Ergebnis ({why}); sie sind nicht übernommen."
     )
 
 
@@ -458,7 +657,7 @@ def _public(
         "status": checked["status"],
         "released": released,
         "statements": len(rows),
-        "summary": f"{released} von {len(rows)} Aussagen des Modells belegt und übernommen",
+        "summary": f"{released} von {len(rows)} Aussagen des Modells geprüft und übernommen",
         "notice": _notice(rows, released, off, again),
         "not_released": [
             {k: r[k] for k in ("where", "index", "name", "mark", "cause", "reason")}
@@ -467,8 +666,8 @@ def _public(
         ],
         "missing_evidence": {
             "count": gaps,
-            "note": f"{gaps} {plural} des Modells auf fehlende Belege, nicht geprüft, nicht "
-            "übernommen"
+            "note": f"{gaps} {plural} des Modells auf fehlende Belege "
+            f"{'wurde' if gaps == 1 else 'wurden'} nicht übernommen"
             if gaps
             else None,
         },

@@ -6572,7 +6572,7 @@
    "status": "contradicted",
    "released": 0,
    "statements": 4,
-   "summary": "0 von 4 Aussagen des Modells belegt und übernommen",
+   "summary": "0 von 4 Aussagen des Modells geprüft und übernommen",
    "notice": "Die Quellenprüfung lief nicht (kein Schlüssel für die Prüfmodelle). Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt; 4 von 4 Aussagen sind nicht übernommen.",
    "not_released": [
     {
@@ -6580,16 +6580,16 @@
      "index": 0,
      "name": "Aussage 1",
      "mark": "withheld",
-     "cause": "contradicts_brief",
-     "reason": "Widerspricht den amtlichen Belegen"
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
     },
     {
      "where": "claims",
      "index": 1,
      "name": "Aussage 2",
      "mark": "withheld",
-     "cause": "contradicts_brief",
-     "reason": "Widerspricht den amtlichen Belegen"
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
     },
     {
      "where": "claims",
@@ -6610,7 +6610,7 @@
    ],
    "missing_evidence": {
     "count": 5,
-    "note": "5 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "5 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
    },
    "source_check": {
     "status": "off",

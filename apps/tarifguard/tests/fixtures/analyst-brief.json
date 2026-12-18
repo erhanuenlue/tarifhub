@@ -3140,7 +3140,7 @@
    "status": "consistent",
    "released": 0,
    "statements": 3,
-   "summary": "0 von 3 Aussagen des Modells belegt und übernommen",
+   "summary": "0 von 3 Aussagen des Modells geprüft und übernommen",
    "notice": "Die Quellenprüfung lief nicht (kein Schlüssel für die Prüfmodelle). Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt; 3 von 3 Aussagen sind nicht übernommen.",
    "not_released": [
     {
@@ -3170,7 +3170,7 @@
    ],
    "missing_evidence": {
     "count": 5,
-    "note": "5 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "5 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
    },
    "source_check": {
     "status": "off",

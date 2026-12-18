@@ -84,7 +84,7 @@ describe("the official line", () => {
 describe("the gated answer", () => {
   it("shows the released statements with their own numbers and who confirmed each", async () => {
     await answered(GATE.run_2);
-    expect(texts("agent-summary")).toEqual(["6 von 10 Aussagen des Modells belegt und übernommen"]);
+    expect(texts("agent-summary")).toEqual(["6 von 10 Aussagen des Modells geprüft und übernommen"]);
     const claims = screen.getAllByTestId("agent-claim");
     expect(claims.map((c) => c.getAttribute("value"))).toEqual(["1", "3", "4", "6", "7", "9"]);
     expect(claims.every((c) => c.closest(".ai-content"))).toBe(true);
@@ -109,15 +109,15 @@ describe("the gated answer", () => {
     const block = screen.getByTestId("agent-not-released");
     expect(block.closest(".ai-content")).toBeNull();
     expect(block.textContent).toContain("Nicht übernommen (4)");
-    const split = "nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.";
+    const split = "nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.";
     expect(texts("agent-refused")).toEqual([
-      "Aussage 2: nicht bestätigt. Keine zitierte Passage trägt die Aussage.",
+      "Aussage 2: nicht bestätigt. Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt.",
       "Aussage 5: " + split,
       "Aussage 8: " + split,
       "Aussage 10: " + split,
     ]);
     expect(texts("agent-missing-evidence")).toEqual([
-      "4 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen. Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».",
+      "4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen. Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».",
     ]);
   });
 
@@ -139,9 +139,9 @@ describe("the gated answer", () => {
 
   it("names a statement the second check withholds with its plain reason, and no wording of it (#184)", async () => {
     const { run } = await answered(GATE.second_check, { code: "1368.00" });
-    expect(texts("agent-summary")).toEqual(["7 von 13 Aussagen des Modells belegt und übernommen"]);
+    expect(texts("agent-summary")).toEqual(["7 von 13 Aussagen des Modells geprüft und übernommen"]);
     expect(texts("agent-refused")).toContain(
-      "Aussage 6: nicht bestätigt. Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt.",
+      "Aussage 6: nicht bestätigt. Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt.",
     );
     expect(screen.getAllByTestId("agent-claim").map((c) => c.getAttribute("value"))).not.toContain("6");
     expect(run.textContent).not.toMatch(/luna|astra|jev|V1b|gpt|judge_/);
@@ -150,7 +150,7 @@ describe("the gated answer", () => {
   it("names an explanation that stands beside the wrong position, or beside no clear one, with the gate's plain reason (#192)", async () => {
     await answered(GATE.second_check, { code: "1368.00" });
     expect(texts("agent-refused")).toContain(
-      "Aussage 8: zurückgehalten. Es ist nicht eindeutig, zu welcher Position diese Begründung gehört.",
+      "Aussage 8: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.",
     );
     expect(texts("agent-refused")).toContain(
       "Aussage 12: zurückgehalten. Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht.",
@@ -163,12 +163,12 @@ describe("the gated answer", () => {
   it("says in the legend that a confirmed statement passed both checks only where the second one decides", async () => {
     await answered(GATE.second_check, { code: "1368.00" });
     expect(texts("agent-mark-meaning")).toContain(
-      "bestätigt (Prüfmodelle): Alle Prüfmodelle finden die Aussage in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen. " +
-        "Danach hat die zweite Prüfung sie vollständig belegt gefunden und ihre Belege wörtlich aus diesen Passagen zitiert.",
+      "bestätigt (Prüfmodelle): Alle Prüfmodelle bewerten die Aussage als in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen. " +
+        "Danach hat das zweite Prüfmodell sie als vollständig belegt bewertet und ihre Belege wörtlich aus diesen Passagen zitiert.",
     );
     expect(texts("agent-mark-meaning")).toContain(
-      "nicht bestätigt: Nicht alle Prüfmodelle finden die Aussage belegt, oder eine ihrer Zahlen ist nicht belegt, " +
-        "oder die zweite Prüfung findet sie nicht vollständig belegt oder hat kein brauchbares Urteil geliefert. Sie ist nicht Teil der Antwort.",
+      "nicht bestätigt: Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt, oder die Zahlenprüfung konnte eine ihrer Angaben nicht bestätigen, " +
+        "oder das zweite Prüfmodell bewertet sie nicht als vollständig belegt, oder die zweite Prüfung lieferte kein verwertbares Ergebnis. Sie ist nicht Teil der Antwort.",
     );
     for (const mode of [undefined, "baseline", "shadow"] as const)
       for (const mark of ["judges", "brief", "withheld", "unconfirmed", "unchecked"] as const)
@@ -189,22 +189,22 @@ describe("the gated answer", () => {
   it("says in one sentence that nothing is released, without a green headline", async () => {
     await answered(GATE.nothing_released);
     const nothing = screen.getByTestId("agent-nothing");
-    expect(nothing.textContent).toBe("Keine Aussage des Modells ist belegt; es ist keine übernommen.");
+    expect(nothing.textContent).toBe("Keine Aussage wurde übernommen.");
     expect(nothing.closest(".ai-content")).not.toBeNull();
     expect(screen.queryByTestId("agent-headline")).toBeNull();
     expect(texts("agent-refused")).toEqual([
-      "Aussage 1: nicht bestätigt. Eine Zahl der Aussage steht nicht in den zitierten Passagen: 52,5.",
-      "Aussage 2: zurückgehalten. Widerspricht den amtlichen Belegen.",
+      "Aussage 1: nicht bestätigt. Die Zahl 52,5 steht in keiner der zitierten Passagen.",
+      "Aussage 2: zurückgehalten. Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen.",
       "Aussage 3: zurückgehalten. Die Aussage zitiert keine Passage.",
       "Aussage 4: nicht bestätigt. Die Aussage nennt Abschnitt 2.5, die zitierte Passage steht in Abschnitt 2.4.",
-      "Aussage 5: nicht bestätigt. Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht: 85.",
+      "Aussage 5: nicht bestätigt. Die Zahlenprüfung konnte diese Angabe in der genannten Passage nicht bestätigen: 85.",
     ]);
     expect(screen.getByTestId("official-line-4700.00").textContent).toContain("21.6 → 16.6");
   });
 
   it("states the headline and what the code checks when something is released", async () => {
     await answered(GATE.run_2);
-    expect(texts("agent-headline")).toEqual(["Keine übernommene Aussage widerspricht den amtlichen Belegen."]);
+    expect(texts("agent-headline")).toEqual(["Jede übernommene Aussage hat alle Prüfungen bestanden."]);
     // each part has a test that shows the check stop a violation: tools/commentary_rag/test_answer_gate.py
     expect(texts("agent-code-checks")).toEqual([CODE_CHECKS_TEXT]);
   });
@@ -255,8 +255,8 @@ describe("the source place of a shown statement (#194)", () => {
     expect(screen.queryByTestId("agent-mark")).toBeNull();
     expect(run.textContent).not.toContain(claim.text);
     expect(run.textContent).not.toContain("[2026-07-01/p9/s9.9/9]");
-    expect(texts("agent-refused")).toContain(claim.name + ": zurückgehalten. Die Aussage hat keinen prüfbaren Quellenort.");
-    expect(texts("agent-nothing")).toEqual(["Keine Aussage des Modells ist belegt; es ist keine übernommen."]);
+    expect(texts("agent-refused")).toContain(claim.name + ": zurückgehalten. Die Prüfung konnte für die Aussage keinen prüfbaren Quellenort feststellen.");
+    expect(texts("agent-nothing")).toEqual(["Keine Aussage wurde übernommen."]);
   });
 
   it("keeps the statements beside it and says that the count holds one that is not shown", async () => {

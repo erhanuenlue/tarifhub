@@ -411,7 +411,7 @@ function Answer({
             ))}
           </ol>
         ) : (
-          <p data-testid="agent-nothing">Keine Aussage des Modells ist belegt; es ist keine übernommen.</p>
+          <p data-testid="agent-nothing">Keine Aussage wurde übernommen.</p>
         )}
       </AiContent>
       <NotReleased verification={v} />

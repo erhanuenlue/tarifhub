@@ -16,6 +16,7 @@ import facts_runs as fr
 import passage_replay
 import product_evidence
 from test_attribution import LOST
+from test_true_reason import NEW_KEYS, as_it_ran, worded
 
 RUNS = fr.runs()
 ANSWERED = [r for r in RUNS if r["outcome"] == "answer"]
@@ -28,7 +29,9 @@ def test_a_live_run_reads_back_as_it_ran(run):
     today, per claim the citations no longer shown (``dropped_citations``, issue #194) and the mode of
     the second check, which is «baseline»: none of these runs had one (#184). The code's confirmation
     has another version too (#204): its rules of today decide all of these statements as it did. What
-    the attribution takes away since (#192) is ``LOST``; nothing else of those rows moved."""
+    the attribution takes away since (#192) is ``LOST``; nothing else of those rows moved. Since #207
+    and #211 each reason is worded anew and one cause has a new name (``as_it_ran``); each row says
+    besides the kind of its check, the basis of its reason and, of an attribution, its rule."""
     gated = fr.replayed(run)
     ran, now = run["gate"], gated.protocol["gate"]
 
@@ -39,18 +42,20 @@ def test_a_live_run_reads_back_as_it_ran(run):
         "brief_confirmation": "brief-confirmation/3",
         "number_guard": "number-guard/5",
     }
-    raised = {"gate": "answer-gate/5", "brief_confirmation": "brief-confirmation/4"}
+    raised = {"gate": "answer-gate/6", "brief_confirmation": "brief-confirmation/4"}
     assert now["versions"] == {**ran["versions"], **raised}
     rows = list(zip(ran["statements"], now["statements"], strict=True))
     lost = {n: cause for (run_id, n), cause in LOST.items() if run_id == run["run_id"]}
     assert {n: r["cause"] for n, (_, r) in enumerate(rows) if "attribution" in r} == lost
     was = {"mark": "confirmed", "released": True, "confirmed_by": "judges", "cause": None, "reason": None}
     before = [{**new, **was} if n in lost else new for n, (_, new) in enumerate(rows)]
-    assert [{k: b[k] for k in old} for b, (old, _) in zip(before, rows, strict=True)] == (
-        ran["statements"]
-    )
     assert all(
-        new.keys() - old.keys() - {"attribution"}
+        as_it_ran(old, b) if n not in lost else {k: b[k] for k in old} == old
+        for n, (b, (old, _)) in enumerate(zip(before, rows, strict=True))
+    )
+    assert all(worded(new) for _, new in rows)
+    assert all(
+        new.keys() - old.keys() - {"attribution", *NEW_KEYS}
         == ({"dropped_citations"} if old["where"] == "claims" else set())
         for old, new in rows
     )

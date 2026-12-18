@@ -106,7 +106,7 @@ def test_no_wording_of_a_refused_statement_is_anywhere_in_the_response(
     ]
     assert [a["page"] for a in run["answer"]["claims"][0]["anchors"]] == [4]
     assert [(n["name"], n["cause"]) for n in run["verification"]["not_released"]] == [
-        ("Aussage 1", "contradicts_brief"),
+        ("Aussage 1", "brief_unconfirmed"),
         ("Aussage 3", "judges_disagree"),
         ("Aussage 4", "number_not_in_citation"),
     ]
@@ -198,7 +198,7 @@ def test_without_a_key_for_the_second_judge_the_judges_path_shows_nothing(
 
     assert [c["confirmed_by"] for c in run["answer"]["claims"]] == ["brief"]
     assert run["verification"]["notice"].startswith(
-        "Die zweite Prüfung lief nicht (kein Schlüssel für das Prüfmodell)."
+        "Die zweite Prüfung lieferte kein verwertbares Ergebnis (kein Schlüssel für das Prüfmodell)."
     )
     assert run["verification"]["second_check"]["mode"] == "enforced"
 

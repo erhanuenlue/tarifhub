@@ -7,7 +7,7 @@ import { CODE_CHECKS_TEXT, verificationText } from "@/lib/analyst";
  */
 describe("the headline of the answer check", () => {
   it("stands only where a statement is released", () => {
-    expect(verificationText({ released: 1 })).toBe("Keine übernommene Aussage widerspricht den amtlichen Belegen.");
+    expect(verificationText({ released: 1 })).toBe("Jede übernommene Aussage hat alle Prüfungen bestanden.");
     expect(verificationText({ released: 0 })).toBe("");
   });
 

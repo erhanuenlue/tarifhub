@@ -80,9 +80,12 @@ GROUPS = {
         "no_key",
         "switched_off",
         "not_configured",
+        "not_judged",
         "judge_no_verdict",
     ),
-    "contradicts_brief": ("contradicts_brief",),
+    # the group keeps its name: since #207 the code says it could not confirm, «contradicts_brief»
+    # stands only in earlier run records
+    "contradicts_brief": ("contradicts_brief", "brief_unconfirmed"),
     "code_judge_disagree": ("code_judge_disagree",),
     "judges_disagree": ("judges_disagree",),
     "missing_evidence": ("missing_evidence",),

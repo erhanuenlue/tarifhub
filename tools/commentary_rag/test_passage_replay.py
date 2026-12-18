@@ -14,6 +14,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import answer_gate
 import claim_calibration
 import claim_verifier as cv
 import gate_replay
@@ -112,17 +113,28 @@ def test_the_footnote_question_sends_the_old_input_and_the_new_one():
 
 def test_the_console_s_mock_run_is_what_the_api_sent_live():
     """The gate, read back over the committed passages, releases and holds back what the live run
-    did, with the same reasons."""
+    did, for the same causes. Since #207 the judges' reason and the two counts say what was checked:
+    the run's «Die Prüfmodelle sind sich nicht einig» was said of a judge below its threshold too."""
     sent, mock = json.loads(pr.CONSOLE_RUN.read_text(encoding="utf-8")), pr.console_run()
     assert mock["answer"] == sent["answer"] and sent["answer"]["claims"]
     ran = sent["verification"]["source_check"]
-    assert ran["versions"]["gate"] == "answer-gate/2"  # as it ran; #194, #184 and #192 raised it
-    ran["versions"]["gate"] = "answer-gate/5"
+    assert ran["versions"]["gate"] == "answer-gate/2"  # as it ran; #194, #184, #192, #207 raised it
+    ran["versions"]["gate"] = "answer-gate/6"
     assert ran["versions"]["brief_confirmation"] == "brief-confirmation/3"  # #204 raised it
     ran["versions"]["brief_confirmation"] = "brief-confirmation/4"
     silent = dict.fromkeys(("status", "asked", "withheld", "latency_s", "cost_usd"))
     assert mock["verification"].pop("second_check") == {"mode": "baseline", **silent}
-    assert mock["verification"] == sent["verification"]
+    said = sent["verification"]
+    assert [r["reason"] for r in said["not_released"]] == [
+        "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    ] * 2
+    for row in said["not_released"]:
+        row["reason"] = answer_gate.REASONS["judges_disagree"]
+    said["summary"] = said["summary"].replace("belegt und", "geprüft und")
+    said["missing_evidence"]["note"] = (
+        "4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+    )
+    assert mock["verification"] == said
     after = pr.inputs()["after"]
     assert {p["passage_id"]: p["text"] for p in sent["passages"]} == {
         p["passage_id"]: after[p["passage_id"]]["text"] for p in sent["passages"]

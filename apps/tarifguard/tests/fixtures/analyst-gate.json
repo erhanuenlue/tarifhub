@@ -374,7 +374,7 @@
    "status": "consistent",
    "released": 6,
    "statements": 10,
-   "summary": "6 von 10 Aussagen des Modells belegt und übernommen",
+   "summary": "6 von 10 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -383,7 +383,7 @@
      "name": "Aussage 2",
      "mark": "unconfirmed",
      "cause": "says_nothing",
-     "reason": "Keine zitierte Passage trägt die Aussage"
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
     },
     {
      "where": "claims",
@@ -391,7 +391,7 @@
      "name": "Aussage 5",
      "mark": "unconfirmed",
      "cause": "judges_disagree",
-     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     },
     {
      "where": "claims",
@@ -399,7 +399,7 @@
      "name": "Aussage 8",
      "mark": "unconfirmed",
      "cause": "judges_disagree",
-     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     },
     {
      "where": "claims",
@@ -407,12 +407,12 @@
      "name": "Aussage 10",
      "mark": "unconfirmed",
      "cause": "judges_disagree",
-     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     }
    ],
    "missing_evidence": {
     "count": 4,
-    "note": "4 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
    },
    "source_check": {
     "status": "ran",
@@ -421,7 +421,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/5",
+     "gate": "answer-gate/6",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -774,7 +774,7 @@
    "status": "consistent",
    "released": 1,
    "statements": 10,
-   "summary": "1 von 10 Aussagen des Modells belegt und übernommen",
+   "summary": "1 von 10 Aussagen des Modells geprüft und übernommen",
    "notice": "Die Quellenprüfung lief nicht (kein Schlüssel für die Prüfmodelle). Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt; 9 von 10 Aussagen sind nicht übernommen.",
    "not_released": [
     {
@@ -852,7 +852,7 @@
    ],
    "missing_evidence": {
     "count": 4,
-    "note": "4 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
    },
    "source_check": {
     "status": "off",
@@ -861,7 +861,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/5",
+     "gate": "answer-gate/6",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1190,7 +1190,7 @@
    "status": "contradicted",
    "released": 0,
    "statements": 5,
-   "summary": "0 von 5 Aussagen des Modells belegt und übernommen",
+   "summary": "0 von 5 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -1199,15 +1199,15 @@
      "name": "Aussage 1",
      "mark": "unconfirmed",
      "cause": "number_not_in_citation",
-     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 52,5"
+     "reason": "Die Zahl 52,5 steht in keiner der zitierten Passagen"
     },
     {
      "where": "claims",
      "index": 1,
      "name": "Aussage 2",
      "mark": "withheld",
-     "cause": "contradicts_brief",
-     "reason": "Widerspricht den amtlichen Belegen"
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
     },
     {
      "where": "claims",
@@ -1231,12 +1231,12 @@
      "name": "Aussage 5",
      "mark": "unconfirmed",
      "cause": "not_in_named_passage",
-     "reason": "Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht: 85"
+     "reason": "Die Zahlenprüfung konnte diese Angabe in der genannten Passage nicht bestätigen: 85"
     }
    ],
    "missing_evidence": {
     "count": 1,
-    "note": "1 Hinweis des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "1 Hinweis des Modells auf fehlende Belege wurde nicht übernommen"
    },
    "source_check": {
     "status": "ran",
@@ -1245,7 +1245,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/5",
+     "gate": "answer-gate/6",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1744,7 +1744,7 @@
    "status": "contradicted",
    "released": 11,
    "statements": 13,
-   "summary": "11 von 13 Aussagen des Modells belegt und übernommen",
+   "summary": "11 von 13 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -1753,7 +1753,7 @@
      "name": "Aussage 8",
      "mark": "unconfirmed",
      "cause": "judges_disagree",
-     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     },
     {
      "where": "claims",
@@ -1761,12 +1761,12 @@
      "name": "Aussage 11",
      "mark": "unconfirmed",
      "cause": "judges_disagree",
-     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     }
    ],
    "missing_evidence": {
     "count": 4,
-    "note": "4 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
    },
    "source_check": {
     "status": "ran",
@@ -1775,7 +1775,7 @@
     "latency_s": 7.525,
     "cost_usd": 0.071896,
     "versions": {
-     "gate": "answer-gate/5",
+     "gate": "answer-gate/6",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -1907,7 +1907,7 @@
    "status": "consistent",
    "released": 1,
    "statements": 1,
-   "summary": "1 von 1 Aussagen des Modells belegt und übernommen",
+   "summary": "1 von 1 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [],
    "missing_evidence": {
@@ -1921,7 +1921,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/5",
+     "gate": "answer-gate/6",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -2170,7 +2170,7 @@
    "status": "contradicted",
    "released": 7,
    "statements": 13,
-   "summary": "7 von 13 Aussagen des Modells belegt und übernommen",
+   "summary": "7 von 13 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -2179,7 +2179,7 @@
      "name": "Aussage 3",
      "mark": "unconfirmed",
      "cause": "judges_disagree",
-     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     },
     {
      "where": "claims",
@@ -2187,7 +2187,7 @@
      "name": "Aussage 4",
      "mark": "unconfirmed",
      "cause": "judges_disagree",
-     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     },
     {
      "where": "claims",
@@ -2195,7 +2195,7 @@
      "name": "Aussage 6",
      "mark": "unconfirmed",
      "cause": "judge_partly",
-     "reason": "Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt"
+     "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
     },
     {
      "where": "claims",
@@ -2203,15 +2203,15 @@
      "name": "Aussage 8",
      "mark": "withheld",
      "cause": "unclear_reason",
-     "reason": "Es ist nicht eindeutig, zu welcher Position diese Begründung gehört"
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
     },
     {
      "where": "claims",
      "index": 10,
      "name": "Aussage 11",
      "mark": "withheld",
-     "cause": "contradicts_brief",
-     "reason": "Widerspricht den amtlichen Belegen"
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
     },
     {
      "where": "claims",
@@ -2224,7 +2224,7 @@
    ],
    "missing_evidence": {
     "count": 2,
-    "note": "2 Hinweise des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "2 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
    },
    "source_check": {
     "status": "ran",
@@ -2233,7 +2233,7 @@
     "latency_s": 0.0,
     "cost_usd": 0.0,
     "versions": {
-     "gate": "answer-gate/5",
+     "gate": "answer-gate/6",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }

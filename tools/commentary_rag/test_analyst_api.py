@@ -830,7 +830,12 @@ def test_the_agent_gets_the_brief_s_evidence_and_a_contradicting_negative_is_wit
     assert run["answer"]["claims"] == []
     (refused,) = verification["not_released"]
     assert (refused["name"], refused["mark"], refused["reason"]) == (
-        "Aussage 1", "withheld", "Widerspricht den amtlichen Belegen")
+        "Aussage 1",
+        "withheld",
+        # true of the one passage it cites, whose header names «1. Juli 2026»; no longer
+        # «Widerspricht den amtlichen Belegen» (#207)
+        "Die Angaben 1012.00 · 1013.00 · 1281.10 und 6 weitere stehen in keiner der zitierten Passagen",
+    )
     assert OLD_ANSWER["claims"][0]["text"] not in json.dumps(run, ensure_ascii=False)
     record = run_record(tmp_path, run)
     withheld = {
