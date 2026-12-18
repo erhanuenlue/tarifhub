@@ -92,12 +92,13 @@ refuse. This is a deliberate change of what the evaluation reports, written so i
 answer to every call is still named and left out of `report()`, as the interim view it was (the existing test
 `test_a_variant_that_is_not_complete_is_named_and_left_out` stays green unchanged). The tables written as evidence
 (`judge_eval.py tables --write`) refuse any variant that is not complete (`judge_eval.final`), and `judge_decision.py` refuses
-tables that leave one out. The committed raw logs are complete: S1 225 V0 entries, S2 15 and S3 30, none twice.
+tables that leave one out, and raw logs that leave a call out beside complete tables (V0 or a variant), since
+it reads both. The committed raw logs are complete: S1 225 V0 entries, S2 15 and S3 30, none twice.
 
 **Tests** (`test_judge_eval.py`, `test_judge_decision.py`): a whole pass, one answer of a pass and one entry twice each raise
 `Incomplete`; `tables --write` refuses and writes nothing both without pass 3 of today's check and with one call of V1b missing
-(the interim view then lists V1b as not complete); `judge_decision.py --write` refuses tables with `not_complete` and writes
-nothing.
+(the interim view then lists V1b as not complete); `judge_decision.py --write` refuses tables with `not_complete`, and complete tables beside raw
+logs without one call of V1b or without pass 3 of today's check, and writes nothing.
 
 ## F13: the second judge's calls and the two release columns (REPLAY)
 

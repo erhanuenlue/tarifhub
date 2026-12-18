@@ -971,12 +971,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     target = report_file(args.write)
     gate_replay.allow(target, target.with_suffix(".md"))
-    for name in ("s1", *SHEETS):  # all three, before anything is computed
+    for name in ("s1", *SHEETS):  # all three, tables and raw logs, before anything is computed
         if left := je.tables_in(args.write, name)["not_complete"]:
             raise SystemExit(
                 f"{name}: the tables leave out {', '.join(left)}; the decision report needs every "
                 "variant (judge_eval.final)"
             )
+        je.final(name)  # the report also reads the raw logs: every call of every variant
+        try:
+            je.today_s_check(name, [a.id for a in v0.SETS[name]()])
+        except je.Incomplete as refused:
+            raise SystemExit(f"{refused} (not complete)") from None
     global DERIVED
     DERIVED = args.write
     made = report()

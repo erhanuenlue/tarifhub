@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import judge_decision as jd
 import judge_eval as je
+import judge_runs as jr
 
 
 @pytest.fixture(scope="module")
@@ -178,6 +179,32 @@ def test_the_decision_report_refuses_tables_that_leave_a_variant_out(tmp_path, m
         target.write_text(json.dumps(made), encoding="utf-8")
 
     with pytest.raises(SystemExit, match="V2a"):
+        jd.main(["--write", str(tmp_path)])
+
+    assert not jd.report_file(tmp_path).exists()
+
+
+@pytest.mark.parametrize(
+    ("log", "left_out", "says"),
+    [
+        ("s2", lambda e: (e["variant"], e["pass"], e["statement"]) == ("V1b", 2, "r002"), "V1b"),
+        ("v0-s2", lambda e: e["pass"] == 3, "missing in pass 3"),
+    ],
+)
+def test_the_decision_report_refuses_raw_logs_that_leave_a_call_out_beside_complete_tables(
+    log, left_out, says, tmp_path, monkeypatch
+):
+    monkeypatch.setattr(jd, "DERIVED", jd.DERIVED)  # main sets it to its folder
+    for name in ("s1", *jd.SHEETS):
+        target = je.tables_file(tmp_path, name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(je.tables_in(jd.DERIVED, name)), encoding="utf-8")
+    every = jr.entries
+    monkeypatch.setattr(
+        jr, "entries", lambda name: [e for e in every(name) if name != log or not left_out(e)]
+    )
+
+    with pytest.raises(SystemExit, match=says):
         jd.main(["--write", str(tmp_path)])
 
     assert not jd.report_file(tmp_path).exists()
