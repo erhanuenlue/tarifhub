@@ -1,0 +1,15 @@
+{
+ "_label": "SHA-256 of the four product-side exports: product_side.py export with the code of a clean worktree of 7bbc23b (base) and of this branch at ce47dc7 (new), each over the passages and briefs that code rebuilds from the originals",
+ "base": {
+  "decisions.json": "61c4b71af2968bb424438e394442299bc66890e2fc9c6e381ab0d0fc4c87e769",
+  "live.json": "ba8468d0a479f24b51c6e9b8de6d8687783d89a47b5093267d9b56ee9d4eb3f0",
+  "enforced.json": "0f431ca1d35642d0e34effb81a590e9d8c2c0fed19e1c41a77c4eb955c5cef7d",
+  "sets.json": "fad91fc09a43861ec160072c7c9b4feb5b432cd030d9111d488e3502e3bae165"
+ },
+ "new": {
+  "decisions.json": "869bf12c92ecb165566e774d9d813ff32dd5e9f4bb134868d065691e07c17b56",
+  "live.json": "ba8468d0a479f24b51c6e9b8de6d8687783d89a47b5093267d9b56ee9d4eb3f0",
+  "enforced.json": "70952b894ac407b72bd149d7963158189c9a2257df06ff4ce2a27031202119dd",
+  "sets.json": "05e45d7c99afbfec57a74ca65b846e6e7dff5eff355eda6e8f7b2f355b7b47e9"
+ }
+}

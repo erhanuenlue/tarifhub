@@ -1,0 +1,525 @@
+{
+ "code": "/private/tmp/claude-501/s/679751611356/scratchpad/base-7bbc23b/tools/commentary_rag",
+ "passages": {
+  "rebuilt": 43,
+  "taken_from_the_rebuild": [
+   "2026-01-01/p3/s1/1",
+   "2026-01-01/p3/s2.1/1",
+   "2026-01-01/p3/s2.2/1",
+   "2026-01-01/p3/s2.3/1",
+   "2026-01-01/p4/s2.3/1",
+   "2026-01-01/p4/s2.3/2",
+   "2026-01-01/p4/s2.3/3",
+   "2026-01-01/p4/s3.1/1",
+   "2026-01-01/p4/s3.1/2",
+   "2026-01-01/p5/s3.2/1",
+   "2026-01-01/p5/s3.2/2",
+   "2026-01-01/p5/s3.2/fn1",
+   "2026-07-01/p3/s1/1",
+   "2026-07-01/p3/s2.1/1",
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.3/fn1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.4/fn2",
+   "2026-07-01/p5/s2.4/1",
+   "2026-07-01/p5/s2.4/2",
+   "2026-07-01/p5/s2.4/3",
+   "2026-07-01/p5/s2.4/fn3",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p6/s2.5/fn4",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p7/s2.6/1",
+   "2026-07-01/p7/s3.1/1",
+   "2026-07-01/p7/s3.1/2",
+   "2026-07-01/p7/s3.1/3",
+   "2026-07-01/p8/s3.1/1",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p8/s4.2/1"
+  ],
+  "kept_as_recorded": [
+   "2026-07-01/p4/s2.4/4",
+   "2026-07-01/p4/s2.4/5"
+  ]
+ },
+ "briefs": {
+  "rebuilt": [
+   "1006.00",
+   "1012.00",
+   "1245.00",
+   "1368.00",
+   "1374.00",
+   "1474.10",
+   "1653.00",
+   "1727.10",
+   "1745.00",
+   "1749.00",
+   "1762.00",
+   "1779.00",
+   "3396.00",
+   "4700.00",
+   "4707.10",
+   "4707.20",
+   "6107.35",
+   "6203.56",
+   "6500.50"
+  ],
+  "failed": {},
+  "taken_from_the_rebuild": [
+   "1006.00",
+   "1012.00",
+   "1368.00",
+   "1374.00",
+   "1474.10",
+   "1727.10",
+   "1745.00",
+   "1749.00",
+   "1762.00",
+   "1779.00",
+   "3396.00",
+   "4700.00",
+   "4707.10",
+   "4707.20",
+   "6107.35",
+   "6500.50"
+  ],
+  "kept_as_recorded": []
+ },
+ "second_check": {
+  "asked_otherwise_without_verdict": [
+   "s1/ca-20261213T213731Z-12b6936e/1/claims:2",
+   "s1/ca-20261213T213731Z-12b6936e/1/claims:4",
+   "s1/ca-20261213T213731Z-12b6936e/2/claims:2",
+   "s1/ca-20261213T213731Z-12b6936e/2/claims:4",
+   "s1/ca-20261213T213731Z-12b6936e/3/claims:2",
+   "s1/ca-20261213T213731Z-12b6936e/3/claims:4",
+   "s1/ca-20261213T214309Z-c2101eb1/1/claims:2",
+   "s1/ca-20261213T214309Z-c2101eb1/1/claims:3",
+   "s1/ca-20261213T214309Z-c2101eb1/2/claims:2",
+   "s1/ca-20261213T214309Z-c2101eb1/2/claims:3",
+   "s1/ca-20261213T214309Z-c2101eb1/3/claims:2",
+   "s1/ca-20261213T214309Z-c2101eb1/3/claims:3",
+   "s1/ca-20261213T214749Z-82d2d092/1/claims:1",
+   "s1/ca-20261213T214749Z-82d2d092/2/claims:1",
+   "s1/ca-20261213T214749Z-82d2d092/3/claims:1",
+   "s1/ca-20261213T220043Z-44a66f05/1/claims:3",
+   "s1/ca-20261213T220043Z-44a66f05/2/claims:3",
+   "s1/ca-20261213T220043Z-44a66f05/3/claims:3",
+   "s1/ca-20261214T000746Z-01834264/1/claims:4",
+   "s1/ca-20261214T000746Z-01834264/2/claims:4",
+   "s1/ca-20261214T000746Z-01834264/3/claims:4",
+   "s1/ca-20261214T232005Z-4275a8a6/1/claims:1",
+   "s1/ca-20261214T232005Z-4275a8a6/1/claims:9",
+   "s1/ca-20261214T232005Z-4275a8a6/2/claims:1",
+   "s1/ca-20261214T232005Z-4275a8a6/2/claims:9",
+   "s1/ca-20261214T232005Z-4275a8a6/3/claims:1",
+   "s1/ca-20261214T232005Z-4275a8a6/3/claims:9",
+   "s1/ca-20261214T232220Z-a8be2e43/1/claims:2",
+   "s1/ca-20261214T232220Z-a8be2e43/2/claims:2",
+   "s1/ca-20261214T232220Z-a8be2e43/3/claims:2",
+   "s1/ca-20261215T150429Z-bcf4ec39/1/claims:1",
+   "s1/ca-20261215T150429Z-bcf4ec39/2/claims:1",
+   "s1/ca-20261215T150429Z-bcf4ec39/3/claims:1",
+   "s1/ca-20261215T150513Z-f6169b4b/1/claims:1",
+   "s1/ca-20261215T150513Z-f6169b4b/2/claims:1",
+   "s1/ca-20261215T150513Z-f6169b4b/3/claims:1",
+   "s1/ca-20261215T150539Z-02f67c44/1/claims:1",
+   "s1/ca-20261215T150539Z-02f67c44/2/claims:1",
+   "s1/ca-20261215T150539Z-02f67c44/3/claims:1",
+   "s1/ca-20261215T150631Z-39b2b1c7/1/claims:1",
+   "s1/ca-20261215T150631Z-39b2b1c7/1/claims:2",
+   "s1/ca-20261215T150631Z-39b2b1c7/1/claims:4",
+   "s1/ca-20261215T150631Z-39b2b1c7/1/claims:8",
+   "s1/ca-20261215T150631Z-39b2b1c7/1/claims:9",
+   "s1/ca-20261215T150631Z-39b2b1c7/2/claims:1",
+   "s1/ca-20261215T150631Z-39b2b1c7/2/claims:2",
+   "s1/ca-20261215T150631Z-39b2b1c7/2/claims:4",
+   "s1/ca-20261215T150631Z-39b2b1c7/2/claims:8",
+   "s1/ca-20261215T150631Z-39b2b1c7/2/claims:9",
+   "s1/ca-20261215T150631Z-39b2b1c7/3/claims:1",
+   "s1/ca-20261215T150631Z-39b2b1c7/3/claims:2",
+   "s1/ca-20261215T150631Z-39b2b1c7/3/claims:4",
+   "s1/ca-20261215T150631Z-39b2b1c7/3/claims:8",
+   "s1/ca-20261215T150631Z-39b2b1c7/3/claims:9",
+   "s1/ca-20261215T150714Z-ce3384a0/1/claims:1",
+   "s1/ca-20261215T150714Z-ce3384a0/1/claims:2",
+   "s1/ca-20261215T150714Z-ce3384a0/1/claims:4",
+   "s1/ca-20261215T150714Z-ce3384a0/1/claims:5",
+   "s1/ca-20261215T150714Z-ce3384a0/1/claims:6",
+   "s1/ca-20261215T150714Z-ce3384a0/1/claims:7",
+   "s1/ca-20261215T150714Z-ce3384a0/2/claims:1",
+   "s1/ca-20261215T150714Z-ce3384a0/2/claims:2",
+   "s1/ca-20261215T150714Z-ce3384a0/2/claims:4",
+   "s1/ca-20261215T150714Z-ce3384a0/2/claims:5",
+   "s1/ca-20261215T150714Z-ce3384a0/2/claims:6",
+   "s1/ca-20261215T150714Z-ce3384a0/2/claims:7",
+   "s1/ca-20261215T150714Z-ce3384a0/3/claims:1",
+   "s1/ca-20261215T150714Z-ce3384a0/3/claims:2",
+   "s1/ca-20261215T150714Z-ce3384a0/3/claims:4",
+   "s1/ca-20261215T150714Z-ce3384a0/3/claims:5",
+   "s1/ca-20261215T150714Z-ce3384a0/3/claims:6",
+   "s1/ca-20261215T150714Z-ce3384a0/3/claims:7",
+   "s1/ca-20261215T150753Z-b108f529/1/claims:10",
+   "s1/ca-20261215T150753Z-b108f529/1/claims:2",
+   "s1/ca-20261215T150753Z-b108f529/1/claims:3",
+   "s1/ca-20261215T150753Z-b108f529/1/claims:5",
+   "s1/ca-20261215T150753Z-b108f529/1/claims:9",
+   "s1/ca-20261215T150753Z-b108f529/2/claims:10",
+   "s1/ca-20261215T150753Z-b108f529/2/claims:2",
+   "s1/ca-20261215T150753Z-b108f529/2/claims:3",
+   "s1/ca-20261215T150753Z-b108f529/2/claims:5",
+   "s1/ca-20261215T150753Z-b108f529/2/claims:9",
+   "s1/ca-20261215T150753Z-b108f529/3/claims:10",
+   "s1/ca-20261215T150753Z-b108f529/3/claims:2",
+   "s1/ca-20261215T150753Z-b108f529/3/claims:3",
+   "s1/ca-20261215T150753Z-b108f529/3/claims:5",
+   "s1/ca-20261215T150753Z-b108f529/3/claims:9",
+   "s1/cp1c/1/claims:5",
+   "s1/cp1c/2/claims:5",
+   "s1/cp1c/3/claims:5",
+   "s1/cp7c/1/claims:4",
+   "s1/cp7c/2/claims:4",
+   "s1/cp7c/3/claims:4",
+   "s1/d006/1/claims:7",
+   "s1/d006/2/claims:7",
+   "s1/d006/3/claims:7",
+   "s1/d012/1/claims:2",
+   "s1/d012/2/claims:2",
+   "s1/d012/3/claims:2",
+   "s1/d019/1/claims:1",
+   "s1/d019/2/claims:1",
+   "s1/d019/3/claims:1",
+   "s1/d027/1/claims:9",
+   "s1/d027/2/claims:9",
+   "s1/d027/3/claims:9",
+   "s1/d029/1/claims:9",
+   "s1/d029/2/claims:9",
+   "s1/d029/3/claims:9",
+   "s1/d033/1/claims:5",
+   "s1/d033/2/claims:5",
+   "s1/d033/3/claims:5",
+   "s1/d037/1/claims:2",
+   "s1/d037/2/claims:2",
+   "s1/d037/3/claims:2",
+   "s1/d039/1/claims:4",
+   "s1/d039/2/claims:4",
+   "s1/d039/3/claims:4",
+   "s1/d064/1/claims:2",
+   "s1/d064/2/claims:2",
+   "s1/d064/3/claims:2",
+   "s1/d066/1/claims:1",
+   "s1/d066/2/claims:1",
+   "s1/d066/3/claims:1",
+   "s1/d072/1/claims:7",
+   "s1/d072/2/claims:7",
+   "s1/d072/3/claims:7",
+   "s1/d076/1/claims:9",
+   "s1/d076/2/claims:9",
+   "s1/d076/3/claims:9",
+   "s1/d087/1/claims:5",
+   "s1/d087/2/claims:5",
+   "s1/d087/3/claims:5",
+   "s1/d095/1/claims:8",
+   "s1/d095/2/claims:8",
+   "s1/d095/3/claims:8",
+   "s1/d100/1/claims:6",
+   "s1/d100/2/claims:6",
+   "s1/d100/3/claims:6"
+  ]
+ },
+ "rebuilt": {
+  "fields": {
+   "2026-01-01/p3/s1/1": {
+    "page": 3,
+    "section": "1",
+    "section_title": "Einleitung"
+   },
+   "2026-01-01/p3/s2.1/1": {
+    "page": 3,
+    "section": "2.1",
+    "section_title": "Positionen 1583.00 und 1583.01 Okkultes Blut: Änderung der Limitationen nach"
+   },
+   "2026-01-01/p3/s2.2/1": {
+    "page": 3,
+    "section": "2.2",
+    "section_title": "Position 1619.00 «Procalcitonin»: Tarifrevision"
+   },
+   "2026-01-01/p3/s2.3/1": {
+    "page": 3,
+    "section": "2.3",
+    "section_title": "Position 3489.00 Dermatophyten"
+   },
+   "2026-01-01/p4/s2.3/1": {
+    "page": 4,
+    "section": "2.3",
+    "section_title": "Position 3489.00 Dermatophyten"
+   },
+   "2026-01-01/p4/s2.3/2": {
+    "page": 4,
+    "section": "2.3",
+    "section_title": "Position 3489.00 Dermatophyten"
+   },
+   "2026-01-01/p4/s2.3/3": {
+    "page": 4,
+    "section": "2.3",
+    "section_title": "Position 3489.00 Dermatophyten"
+   },
+   "2026-01-01/p4/s3.1/1": {
+    "page": 4,
+    "section": "3.1",
+    "section_title": "Anpassung der Referenzierung auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV) und redaktionelle Anpassungen"
+   },
+   "2026-01-01/p4/s3.1/2": {
+    "page": 4,
+    "section": "3.1",
+    "section_title": "Anpassung der Referenzierung auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV) und redaktionelle Anpassungen"
+   },
+   "2026-01-01/p5/s3.2/1": {
+    "page": 5,
+    "section": "3.2",
+    "section_title": "Änderung von Artikel 42 KLV aufgrund BAG-Kriterien"
+   },
+   "2026-01-01/p5/s3.2/2": {
+    "page": 5,
+    "section": "3.2",
+    "section_title": "Änderung von Artikel 42 KLV aufgrund BAG-Kriterien"
+   },
+   "2026-01-01/p5/s3.2/fn1": {
+    "page": 5,
+    "section": "3.2",
+    "section_title": "Änderung von Artikel 42 KLV aufgrund BAG-Kriterien"
+   },
+   "2026-07-01/p3/s1/1": {
+    "page": 3,
+    "section": "1",
+    "section_title": "Einleitung"
+   },
+   "2026-07-01/p3/s2.1/1": {
+    "page": 3,
+    "section": "2.1",
+    "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf"
+   },
+   "2026-07-01/p3/s2.1/2": {
+    "page": 3,
+    "section": "2.1",
+    "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf"
+   },
+   "2026-07-01/p3/s2.1/3": {
+    "page": 3,
+    "section": "2.1",
+    "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf"
+   },
+   "2026-07-01/p3/s2.2/1": {
+    "page": 3,
+    "section": "2.2",
+    "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,"
+   },
+   "2026-07-01/p4/s2.2/1": {
+    "page": 4,
+    "section": "2.2",
+    "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,"
+   },
+   "2026-07-01/p4/s2.3/1": {
+    "page": 4,
+    "section": "2.3",
+    "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung:"
+   },
+   "2026-07-01/p4/s2.3/2": {
+    "page": 4,
+    "section": "2.3",
+    "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung:"
+   },
+   "2026-07-01/p4/s2.3/fn1": {
+    "page": 4,
+    "section": "2.3",
+    "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung:"
+   },
+   "2026-07-01/p4/s2.4/1": {
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   },
+   "2026-07-01/p4/s2.4/2": {
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   },
+   "2026-07-01/p4/s2.4/3": {
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   },
+   "2026-07-01/p4/s2.4/fn2": {
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   },
+   "2026-07-01/p5/s2.4/1": {
+    "page": 5,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   },
+   "2026-07-01/p5/s2.4/2": {
+    "page": 5,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   },
+   "2026-07-01/p5/s2.4/3": {
+    "page": 5,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   },
+   "2026-07-01/p5/s2.4/fn3": {
+    "page": 5,
+    "section": "2.4",
+    "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+   },
+   "2026-07-01/p6/s2.5/1": {
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+   },
+   "2026-07-01/p6/s2.5/2": {
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+   },
+   "2026-07-01/p6/s2.5/3": {
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+   },
+   "2026-07-01/p6/s2.5/4": {
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+   },
+   "2026-07-01/p6/s2.5/5": {
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+   },
+   "2026-07-01/p6/s2.5/fn4": {
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+   },
+   "2026-07-01/p7/s2.5/1": {
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,"
+   },
+   "2026-07-01/p7/s2.6/1": {
+    "page": 7,
+    "section": "2.6",
+    "section_title": "Handbuch zur Analysenliste: Aktualisierung"
+   },
+   "2026-07-01/p7/s3.1/1": {
+    "page": 7,
+    "section": "3.1",
+    "section_title": "GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms"
+   },
+   "2026-07-01/p7/s3.1/2": {
+    "page": 7,
+    "section": "3.1",
+    "section_title": "GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms"
+   },
+   "2026-07-01/p7/s3.1/3": {
+    "page": 7,
+    "section": "3.1",
+    "section_title": "GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms"
+   },
+   "2026-07-01/p8/s3.1/1": {
+    "page": 8,
+    "section": "3.1",
+    "section_title": "GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms"
+   },
+   "2026-07-01/p8/s4.1/1": {
+    "page": 8,
+    "section": "4.1",
+    "section_title": "Diverse Änderungen"
+   },
+   "2026-07-01/p8/s4.2/1": {
+    "page": 8,
+    "section": "4.2",
+    "section_title": "Artikel 28 Absatz 3 KLV"
+   }
+  },
+  "passages": {
+   "2026-01-01/p3/s1/1": "f9296c2f19062a6e596ea92737d75f287a6e8efaf4b8a7c29063e5afefba4c08",
+   "2026-01-01/p3/s2.1/1": "4e94e0a06fc0153660d5d0f6c862987231d241cdd3a18c80389ba363f91bcb60",
+   "2026-01-01/p3/s2.2/1": "2078aa5f840ea771e24cff3fc3b56ac9cd4cf57d3ee579db6b7dfcad4d0fe3fb",
+   "2026-01-01/p3/s2.3/1": "2f2fe6701eb575388a62b54e9914886dffc66497e33b834272605b0cc16a9ef3",
+   "2026-01-01/p4/s2.3/1": "15901b367ba3f54397d59e4e8e394d9452b12a887c49e2e9ecb6fc580d8985bc",
+   "2026-01-01/p4/s2.3/2": "bfbc54cf5a901402222a9f61289c503ef332b36128f30322754b9dbcf73d2435",
+   "2026-01-01/p4/s2.3/3": "423f49e1ae4dcc7159995ab8f7f024d2f70d88c208e2696581ad5154001e0c7f",
+   "2026-01-01/p4/s3.1/1": "5a3449182cbe4653049ca85749ce1b0ec0d873bd44eda51aacf49594067e207b",
+   "2026-01-01/p4/s3.1/2": "650e1595e9cf9c9605f7217728c155be3d3e07392ac65cbc9f4a89b7daf82bcc",
+   "2026-01-01/p5/s3.2/1": "0e2ef3f1fba10a481bf16eb6ea6223c592f14f66717922752276cb17f7305bee",
+   "2026-01-01/p5/s3.2/2": "02ad2498f5b38d8eca755433661b1854a65595c8d6d8b60cc14f2d4f34109e3a",
+   "2026-01-01/p5/s3.2/fn1": "69b3136d0ec051ed4d8758cd046e2623da43dc4ffeeed389599eb69a916df53e",
+   "2026-07-01/p3/s1/1": "dcd22ed408ef9830ec37b25856f98dbe279f5a5c9b693b561e01e367ab25273d",
+   "2026-07-01/p3/s2.1/1": "6162dbad5419c028ae956b83b96f7455b4abac47ffbb63a3abbd24825eb2d053",
+   "2026-07-01/p3/s2.1/2": "d19ba752ce2dc3e59b7af30e1ae4a7534af512a1f6c817e843f68b5e3470b3fa",
+   "2026-07-01/p3/s2.1/3": "5d93be1104333fd22e5dd435e5405162c025c693f57a2a059f803bb27b89b529",
+   "2026-07-01/p3/s2.2/1": "9d15eae50e937dfecd31d5b19d48e8bb46e35cd14aba10572f7ee131170ec725",
+   "2026-07-01/p4/s2.2/1": "05db03c64bf84a183fbbfe5d69f04a539f7a1c6a39e88595e6f0e7efb603203c",
+   "2026-07-01/p4/s2.3/1": "b6f2d33ac885af98829dbb1ede1e8ddedb2400181f413fcbfd50e753cf9ac9f6",
+   "2026-07-01/p4/s2.3/2": "ae25d34812e5c059f99a4be55af57d0ba9d2333f268398a94a71d9560baf1f62",
+   "2026-07-01/p4/s2.3/fn1": "66b11b036280dcba8c0978875d558a6963fb84fc75aeb73be854c451720b89a0",
+   "2026-07-01/p4/s2.4/1": "6af8185ae9e7efeb99f286a9963139267282b256fa30b455e66b189998b8d764",
+   "2026-07-01/p4/s2.4/2": "ef43b4ed4db1b4b67ea77036914e64c9263e07de59ac6e39639eba4c83ec01de",
+   "2026-07-01/p4/s2.4/3": "3923ad92f050fa29f52e8fe068ca3ce09cb74a55342cb19df33389a00bb9b867",
+   "2026-07-01/p4/s2.4/fn2": "954f1e617406dd456becf015cb31fc4ca17d60e66c09c692cca71556e3dad49c",
+   "2026-07-01/p5/s2.4/1": "5079d6895c8054da2662aa6caed0aa3260b8d8216ed43cf5d6cf28634256bc8a",
+   "2026-07-01/p5/s2.4/2": "64c263cf07dcbe404089a588a6305bb0f8c3a13992f51ad18d8868a97105ec07",
+   "2026-07-01/p5/s2.4/3": "a49fa875f2401b68af0b709c3ab8e7d922d5f6b50411fd38fcc8d2bc6630401a",
+   "2026-07-01/p5/s2.4/fn3": "cdfd3e54253e03d24cee210503fd57aec3ae718f6d1bf59ea7859613ee710dcf",
+   "2026-07-01/p6/s2.5/1": "fa7ec0144440ecd69f99334be41f9027baf18aabee84dbd585b09cc570bb4dd2",
+   "2026-07-01/p6/s2.5/2": "b490146c1bcbca91463a1807e2020360e89feffa611a89f68dbe72ef0838ed4e",
+   "2026-07-01/p6/s2.5/3": "3fd3e4b57da2b6bf3f4210410247cc9e18fb8c7e92cbf5d23c91fee31fa44230",
+   "2026-07-01/p6/s2.5/4": "95811f503370c2096971f748c1804822f77707a9aebac114c46397150cf81af0",
+   "2026-07-01/p6/s2.5/5": "b3c878e01f7f7bf9945e3190f9f50b5ea0b43ab8e136e10ebbe5e4ed375e3eeb",
+   "2026-07-01/p6/s2.5/fn4": "1c264971cf080a074fa9035358e073679bc4a4309ddbc60cab6075a024ee8b0d",
+   "2026-07-01/p7/s2.5/1": "93e1a6d3b720a99835264276b6899b4d396854998f4a891dde60061d6c726110",
+   "2026-07-01/p7/s2.6/1": "d21f6800c2a296199bf0200682596501c16ae14fc50b2d799eee24e0a4006b52",
+   "2026-07-01/p7/s3.1/1": "a9e2ecfb998c812fbce74b99cf584618ec227527ae1cecac6aebe10448219a92",
+   "2026-07-01/p7/s3.1/2": "34de79609d3981b70ed6852b43ccc96bc1d23d7bca84b0b76d17ebaa448f206d",
+   "2026-07-01/p7/s3.1/3": "61e15e3d708a5d9f1287748d8162fe8233129029f30e8e8128ef7b26b1e17f5e",
+   "2026-07-01/p8/s3.1/1": "64e6f73ff7e4f25d135eee3e1976e1061d79fb3740029fac0564319b5693bac4",
+   "2026-07-01/p8/s4.1/1": "f19d88e199b2ba73c28a0aea3c563c2e78f11044e2617353a2c402986b712f5e",
+   "2026-07-01/p8/s4.2/1": "2094067a46e86f668a1de5225c350617085bd189035595ce9b82ca1362d751ca"
+  },
+  "briefs": {
+   "1006.00": "95b6f8baf403492c59b356efdfda13abaefeb39005f9689ba8bcca53d6ec9bc0",
+   "1012.00": "57d3948a076d5865809aa51c117e61e4b0d3791fcb69c9def816e1280cabb93c",
+   "1245.00": "0edc0c26c0b957916ff023d15c77ed1cde2a164f2746a4d14e1556be48e25801",
+   "1368.00": "b0819969456d5fbb90c5a149b8fd4130558678b2af8f19c5f5b859761b4b60a6",
+   "1374.00": "f5b586e1a9fd461c4b552c2bc601e054ab92ae5f7f9f631bd89d3f246c41a198",
+   "1474.10": "f3a2fdd672b06aca78420de1fab8266a0a7511a323300b19e968efa44ad47e26",
+   "1653.00": "c4088149d52ab9fd09699b10675fe30b09db2a58dccdd16ea04ed026b922ebb3",
+   "1727.10": "538b0d7ff36c3b1a812c8470cdadf1cb499beb355f4d6db3f368fd5ae5511321",
+   "1745.00": "17047867bb62a66a8a6f332a2df60c32ab8935fa5644700f97fd8a9eaffe77b7",
+   "1749.00": "54b7b4a3dcf5d1f906f0f32360110fc8e41f2b72ec23b9ad3a5bde926e9ed19b",
+   "1762.00": "fe32597a8b121cbde2ea774a384f189b6b9141d5870944a740305aebb8ac7b4d",
+   "1779.00": "a189c2db069ff96fc3f75bec5de853d5f166c737b9acafc61a454b8e67a9fea9",
+   "3396.00": "97f4ba0a14a7344c969b21ec95d3894e0b1aeae454d71cd61c98db57bc73ca9d",
+   "4700.00": "0a59ab9163e86f727521110349e3191e7fa15178332e2098dddd972848ee6bd6",
+   "4707.10": "4fec9f982057859ba73d306e445c1fa3713c6a6597ca742c67c2476e191d4c48",
+   "4707.20": "b291803b48be02d024cadb290602ac8033c02d857fd5a637dce1eb4c10aa010c",
+   "6107.35": "98414c46f7e759e97a3a49a40a56fbe3b4f21b1531b27bea675c1362710989f7",
+   "6203.56": "5126eb68c71d77429b7159dfa5bfa63f35e6c2b7d9fd299889bbe987d1f05f98",
+   "6500.50": "6b039097ded3757df730b8b19ca566ad7f4e992d85777836952ac18d2286ae4e"
+  }
+ }
+}

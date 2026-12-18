@@ -1,0 +1,538 @@
+{
+ "statements": 1332,
+ "released": {
+  "before": 796,
+  "after": 796
+ },
+ "causes_after": {
+  "judge_partly": 128,
+  "judges_disagree": 94,
+  "says_nothing": 92,
+  "source_contradicts": 76,
+  "unclear_reason": 45,
+  "brief_unconfirmed": 30,
+  "citation_unrelated": 24,
+  "foreign_reason": 23,
+  "uncited": 12,
+  "place_not_cited": 6,
+  "foreign_section": 6
+ },
+ "coverage": {},
+ "unavailable": [],
+ "lost": [],
+ "gained": [],
+ "changed_cause": [],
+ "changed_display": [
+  {
+   "family": "s1",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 2,
+   "statement": "d067",
+   "pass": 1,
+   "mode": "baseline",
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "mark": "confirmed",
+   "confirmed_by": "brief",
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "label": "supported",
+   "route": "local",
+   "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01).",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "shown": {
+    "released": true,
+    "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "unknown"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "1368.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 11,
+      "mode": "row",
+      "find": [
+       "1368.00",
+       "59.4",
+       "64.4"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "unknown",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "30f04e754d8e5c3872ef3b3f391563f1c0e4098f622b4ff1ba101369e5f75ab2"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "1368.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 2,
+   "statement": "d067",
+   "pass": 1,
+   "mode": "enforced",
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "mark": "confirmed",
+   "confirmed_by": "brief",
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": "not_asked",
+   "label": "supported",
+   "route": "local",
+   "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01).",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "shown": {
+    "released": true,
+    "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "unknown"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "1368.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 11,
+      "mode": "row",
+      "find": [
+       "1368.00",
+       "59.4",
+       "64.4"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "unknown",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "30f04e754d8e5c3872ef3b3f391563f1c0e4098f622b4ff1ba101369e5f75ab2"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "1368.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 2,
+   "statement": "d067",
+   "pass": 2,
+   "mode": "baseline",
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "mark": "confirmed",
+   "confirmed_by": "brief",
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "label": "supported",
+   "route": "local",
+   "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01).",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "shown": {
+    "released": true,
+    "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "unknown"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "1368.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 11,
+      "mode": "row",
+      "find": [
+       "1368.00",
+       "59.4",
+       "64.4"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "unknown",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "30f04e754d8e5c3872ef3b3f391563f1c0e4098f622b4ff1ba101369e5f75ab2"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "1368.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 2,
+   "statement": "d067",
+   "pass": 2,
+   "mode": "enforced",
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "mark": "confirmed",
+   "confirmed_by": "brief",
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": "not_asked",
+   "label": "supported",
+   "route": "local",
+   "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01).",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "shown": {
+    "released": true,
+    "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "unknown"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "1368.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 11,
+      "mode": "row",
+      "find": [
+       "1368.00",
+       "59.4",
+       "64.4"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "unknown",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "30f04e754d8e5c3872ef3b3f391563f1c0e4098f622b4ff1ba101369e5f75ab2"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "1368.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 2,
+   "statement": "d067",
+   "pass": 3,
+   "mode": "baseline",
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "mark": "confirmed",
+   "confirmed_by": "brief",
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "label": "supported",
+   "route": "local",
+   "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01).",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "shown": {
+    "released": true,
+    "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "unknown"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "1368.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 11,
+      "mode": "row",
+      "find": [
+       "1368.00",
+       "59.4",
+       "64.4"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "unknown",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "30f04e754d8e5c3872ef3b3f391563f1c0e4098f622b4ff1ba101369e5f75ab2"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "1368.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "s1",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 2,
+   "statement": "d067",
+   "pass": 3,
+   "mode": "enforced",
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "mark": "confirmed",
+   "confirmed_by": "brief",
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": "not_asked",
+   "label": "supported",
+   "route": "local",
+   "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01).",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "shown": {
+    "released": true,
+    "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "unknown"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "1368.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 11,
+      "mode": "row",
+      "find": [
+       "1368.00",
+       "59.4",
+       "64.4"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "unknown",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "30f04e754d8e5c3872ef3b3f391563f1c0e4098f622b4ff1ba101369e5f75ab2"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "1368.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  }
+ ],
+ "display_unknown": {
+  "statements": 736,
+  "parts": {
+   "citations.document_sha256": 736,
+   "links.document_sha256": 736
+  }
+ }
+}
