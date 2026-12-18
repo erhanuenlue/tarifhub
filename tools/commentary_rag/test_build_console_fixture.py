@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -197,21 +198,33 @@ def _demo_api(fixture: dict, unmarked: str | None = None):
     return get
 
 
+def _records(fixture: dict) -> list:
+    """The API run records the fixture was made from, as its command names them (committed)."""
+    return [bcf.ROOT / name for name in re.findall(r"--record (\S+)", fixture["_generated"]["command"])]
+
+
 def test_the_committed_demo_fixture_is_what_its_api_answered() -> None:
     fixture = _demo()
+    records = _records(fixture)
+    assert records and all(r.is_file() for r in records)  # the LIVE run of pair A, committed
     made = bcf.demo_fixture(
-        _demo_api(fixture), lambda sha: True, [], bcf.mock_positions(), bcf.API
+        _demo_api(fixture), lambda sha: True, records, bcf.mock_positions(), bcf.API
     )
     assert bcf._same(made, fixture)
-    run = fixture["runs"]["run_2"]
-    released = [s["index"] for s in run["record"]["statements"] if s["where"] == "claims" and s["released"]]
-    assert released == [c["index"] for c in run["response"]["answer"]["claims"]]
-    # every place a released statement opens has the API's own view, found and marked
-    places = bcf._places(run["response"])
-    assert len(places) == sum(len(c["anchors"]) + len(c["citations"]) for c in run["response"]["answer"]["claims"])
+    assert set(fixture["runs"]) == {"run_2", "live_4700.00_1368.00"}  # as the LIVE gate asked it
+    for run in fixture["runs"].values():
+        released = [s["index"] for s in run["record"]["statements"] if s["where"] == "claims" and s["released"]]
+        assert released and released == [c["index"] for c in run["response"]["answer"]["claims"]]
+        # every place a released statement opens has the API's own view, found and marked
+        places = bcf._places(run["response"])
+        assert len(places) == sum(len(c["anchors"]) + len(c["citations"]) for c in run["response"]["answer"]["claims"])
     assert all(e["view"]["found"] and e["view"]["boxes"] for e in fixture["pages"])
     generated = fixture["_generated"]
-    assert generated["command"].endswith("build_console_fixture.py demo --api " + bcf.API)
+    assert generated["command"].endswith(
+        "build_console_fixture.py demo --api " + bcf.API + "".join(
+            " --record " + str(r.relative_to(bcf.ROOT)) for r in records
+        )
+    )
 
 
 def test_a_citation_the_api_does_not_mark_refuses_the_demo_fixture() -> None:

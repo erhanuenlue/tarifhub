@@ -1,0 +1,2969 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261218T185954Z-03754955",
+ "brief_run_id": null,
+ "created_at": "2026-12-18T18:59:54+00:00",
+ "provider": {
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "base": "https://api.anthropic.com"
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "detail": null,
+ "answer": {
+  "status": "answered",
+  "claims": [
+   {
+    "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "text": "Die Tarifsenkungen bei der Auftragstaxe gelten im Verhältnis zur Tarifrevision transAL-2 als vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft. Das Projekt transAL-2 läuft gleichzeitig planmässig weiter. Die Kosteneinsparungen werden in Zukunft monitorisiert.",
+    "citations": [
+     "2026-07-01/p5/s2.4/3"
+    ]
+   },
+   {
+    "text": "Die Tarifänderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "text": "Ausgangspunkt für die Senkung der Auftragstaxe: Die Mitglieder des Runden Tisches zur Kostendämpfung haben sich mit dem Laborverband FAMH darauf geeinigt, dass Laboratorien ab dem 1. Juli 2026 im Zusammenhang mit Laboranalysen keine «fees for service» mehr an Ärztinnen und Ärzte bezahlen. Der Runde Tisch empfahl deshalb, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.-. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ]
+   },
+   {
+    "text": "Nach Anhörung der EAMGK-AL hat das EDI den Vorschlag aufgenommen, ihn aber verursachergerechter umgesetzt. Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was Einsparungen von rund CHF 42,5 Millionen bringt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+    "citations": [
+     "2026-07-01/p4/s2.4/2"
+    ]
+   },
+   {
+    "text": "Begründung für die Kürzung der Auftragstaxe: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung um CHF 5.- sachgerecht.",
+    "citations": [
+     "2026-07-01/p5/s2.4/2"
+    ]
+   },
+   {
+    "text": "Wegen der gekürzten Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag gesenkt.",
+    "citations": [
+     "2026-07-01/p4/s2.4/3"
+    ]
+   },
+   {
+    "text": "Zuvor konnte das Neugeborenen-Screening Labor pro Auftrag je einmal die Position 1368.00 zu 59.4 TP und die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen. Das entsprach einer totalen Vergütung von CHF 81.- pro Analyse.",
+    "citations": [
+     "2026-07-01/p6/s2.5/2"
+    ]
+   },
+   {
+    "text": "Mit Bezug auf die Medienmitteilung zum Runden Tisch beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich eine Erhöhung des Tarifs der Position 1368.00. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Neugeborenen-Screening für die Schweiz und Liechtenstein müsse eingestellt werden. Zusätzlich wurden weitere Tariferhöhungen beantragt, die aber nicht alle nachvollziehbar und plausibel sind.",
+    "citations": [
+     "2026-07-01/p6/s2.5/3"
+    ]
+   },
+   {
+    "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening im Zusammenhang mit der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+    "citations": [
+     "2026-07-01/p6/s2.5/3"
+    ]
+   },
+   {
+    "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen an die Eltern aus, weil die Neugeborenen noch keine Krankenversicherung haben. Mit sinkenden Geburtenzahlen (2019 rund 86'000, 2024 rund 78'000 Lebendgeburten) steigen für das Labor die Kosten pro Analyse.",
+    "citations": [
+     "2026-07-01/p6/s2.5/4"
+    ]
+   },
+   {
+    "text": "Der Zusammenhang der beiden Änderungen: Der Tarif der Position 1368.00 wird erhöht, weil die Auftragstaxe um 5 TP reduziert wird. So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Grundlage sind der per 1. Juli 2025 in Kraft getretene, plausibilisierte Tarif von 59.4 TP für 1368.00 und der ursprüngliche Tarif von 21.6 TP für 4700.00.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "text": "Begründet wird der Ausgleich damit, dass die Argumente für die Reduktion der Auftragstaxe im spezifischen Fall des Neugeborenen-Screenings nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Laboratorium davon ausgehend keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "text": "Offener Prüfpunkt: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.",
+    "citations": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Die Passagen nennen den Taxpunktwert nicht, der die Kürzung um CHF 5.- mit der Kürzung um 5 TP verbindet. Ebenso fehlt die totale Vergütung pro Analyse in CHF nach der Änderung.",
+   "Die Passagen nennen nicht, welche 10 umsatzstärksten Analysepositionen ebenfalls gekürzt werden, und auch nicht, um wie viele TP."
+  ]
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p6/s2.5/3",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/5",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p7/s2.5/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet. Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/2",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei. Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt. Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren. Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p5/s2.4/3",
+   "edition": "2026-07-01",
+   "page": 5,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden. Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft. Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 5
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p5/s2.4/2",
+   "edition": "2026-07-01",
+   "page": 5,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht. • Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. • Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/3",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/4",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  }
+ ],
+ "searches": [
+  {
+   "record": {
+    "round": 1,
+    "outcome": "passages",
+    "method": "hybrid",
+    "editions": [
+     "2026-07-01"
+    ],
+    "window": 10,
+    "returned": [
+     {
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "rank": 1,
+      "score": 0.032266458495966696,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88"
+     },
+     {
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "rank": 2,
+      "score": 0.031754032258064516,
+      "edition": "2026-07-01",
+      "page": 5,
+      "section": "2.4",
+      "text_sha256": "ec9832b92f50f36a0cb8be8457b3195f1a0f5ac18631643bb7786c1c395b5a13"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "rank": 4,
+      "score": 0.030679156908665108,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "rank": 7,
+      "score": 0.02946912242686891,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "rank": 8,
+      "score": 0.027650648360030512,
+      "edition": "2026-07-01",
+      "page": 6,
+      "section": "2.5",
+      "text_sha256": "671a583d3e67eeb5f8699c0469472dcba1fcb87e4e261a11722d44f686f62d17"
+     }
+    ],
+    "already_supplied": [
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p6/s2.5/3",
+     "2026-07-01/p7/s2.5/1",
+     "2026-07-01/p6/s2.5/2"
+    ],
+    "rounds_left": 1,
+    "passages_left": 0
+   },
+   "arguments": {
+    "query": "4700.00 Auftragstaxe Reduktion 5 TP Runder Tisch Begründung fees for service Zentralisierung",
+    "seeking": "Begründung der Senkung der Auftragstaxe 4700.00 in Abschnitt 2.4 und weitere Argumente sowie Abschnitt 2.5 zwischen Absätzen 3 und 5",
+    "editions": [
+     "2026-07-01"
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 6939,
+   "usage": {
+    "input_tokens": 6939,
+    "output_tokens": 412,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 195,
+    "us_inference": false
+   },
+   "cost_usd": 0.035996,
+   "stop_reason": "tool_use",
+   "effort": "high"
+  },
+  {
+   "call": 2,
+   "tool_choice": "none",
+   "counted_input_tokens": 10223,
+   "usage": {
+    "input_tokens": 10223,
+    "output_tokens": 4183,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 1496,
+    "us_inference": false
+   },
+   "cost_usd": 0.124552,
+   "stop_reason": "end_turn",
+   "effort": "high"
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6.\n- 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, …): Taxpunkte 59.4 → 64.4.\nSatz in fester Form: «Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.»\nSatz in fester Form: «Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.»\nNenne die amtliche Änderung einer Position genau mit ihrem Satz in fester Form, als eigene Aussage und ohne jeden Zusatz im Text: keine Quelle, keine Seite, kein Datum, keine Begründung. Zitiere dazu die Passage, die diesen Schritt nennt; nennt ihn keine, lass die Zitierung leer.\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten: Passage 2026-07-01/p5/s2.4/3 (Abschnitt 2.4) nennt «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nBelegtes Inkrafttreten der Position 1368.00: Passage 2026-07-01/p7/s2.5/1 (Abschnitt 2.5) nennt «Diese Änderung tritt per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/3 nennt 4700.00 und 1368.00 zusammen: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/5 nennt 4700.00 und 1368.00 zusammen: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/2 nennt 4700.00 und 1368.00 zusammen: «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.»\nEin so belegter Zusammenhang ist keine Lücke und kein offener Prüfpunkt: nenne ihn nicht in missing_evidence. missing_evidence darf leer sein, wenn nichts anderes fehlt.",
+  "facts_version": "facts/2 12605dce2e53",
+  "seeded": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p5/s2.4/2"
+  ],
+  "validity": [
+   {
+    "position": "4700.00",
+    "passage_id": "2026-07-01/p5/s2.4/3",
+    "way": "position_section"
+   },
+   {
+    "position": "1368.00",
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "way": "own_section"
+   }
+  ],
+  "dates_without_place": [],
+  "continued": {
+   "2026-07-01/p6/s2.5/5": "2026-07-01/p7/s2.5/1"
+  },
+  "displaced": [
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p5/s2.4/2"
+  ],
+  "follow_ups": [],
+  "agent_search_rounds": 2,
+  "searches": {
+   "budget": 2,
+   "service": 0,
+   "model": 1,
+   "left": 1
+  },
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index_v3",
+   "revision": 1,
+   "database": "sqlite"
+  },
+  "uncovered": []
+ },
+ "verification": {
+  "status": "consistent",
+  "withheld": [],
+  "checks": [
+   {
+    "position": "4700.00",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   },
+   {
+    "position": "1368.00",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   }
+  ],
+  "unconfirmed": [
+   {
+    "where": "claims",
+    "index": 0,
+    "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.86); astra bestätigt (1.00)."
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "text": "Die Tarifsenkungen bei der Auftragstaxe gelten im Verhältnis zur Tarifrevision transAL-2 als vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft. Das Projekt transAL-2 läuft gleichzeitig planmässig weiter. Die Kosteneinsparungen werden in Zukunft monitorisiert.",
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.56); astra bestätigt (0.98)."
+   },
+   {
+    "where": "claims",
+    "index": 8,
+    "text": "Zuvor konnte das Neugeborenen-Screening Labor pro Auftrag je einmal die Position 1368.00 zu 59.4 TP und die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen. Das entsprach einer totalen Vergütung von CHF 81.- pro Analyse.",
+    "positions": [
+     "4700.00",
+     "1368.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.83); astra bestätigt (1.00)."
+   },
+   {
+    "where": "claims",
+    "index": 10,
+    "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening im Zusammenhang mit der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.81); astra bestätigt (1.00)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "text": "Die Passagen nennen den Taxpunktwert nicht, der die Kürzung um CHF 5.- mit der Kürzung um 5 TP verbindet. Ebenso fehlt die totale Vergütung pro Analyse in CHF nach der Änderung.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna bestätigt (0.97); astra nicht belegt (Bestätigung 0.07)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "text": "Die Passagen nennen nicht, welche 10 umsatzstärksten Analysepositionen ebenfalls gekürzt werden, und auch nicht, um wie viele TP.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.73); astra bestätigt (0.99)."
+   }
+  ],
+  "source_check": {
+   "status": "ran",
+   "policy": "strict",
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 2.421,
+     "cost_usd": 0.00144,
+     "calls": 11,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 9.1,
+     "cost_usd": 0.07648,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+   "passage_format": "generation._passage/1",
+   "latency_s": 9.1,
+   "cost_usd": 0.07792,
+   "skipped": 0,
+   "statements": [
+    {
+     "where": "claims",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.86,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.56,
+       "passages": [
+        "2026-07-01/p5/s2.4/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p5/s2.4/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p7/s2.5/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p7/s2.5/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 4,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p4/s2.4/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p4/s2.4/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 6,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.93,
+       "passages": [
+        "2026-07-01/p5/s2.4/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p5/s2.4/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 7,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p4/s2.4/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p4/s2.4/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 8,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.83,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 9,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 10,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.81,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 11,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.95,
+       "passages": [
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 12,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.93,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 13,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/5",
+        "2026-07-01/p7/s2.5/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p7/s2.5/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 14,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p7/s2.5/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p7/s2.5/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.075,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 1,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.73,
+       "passages": [
+        "2026-07-01/p4/s2.4/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p6/s2.5/4"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "versions": {
+    "gate": "answer-gate/7",
+    "brief_confirmation": "brief-confirmation/4",
+    "number_guard": "number-guard/5"
+   }
+  }
+ },
+ "cost_usd": 0.160548,
+ "elapsed_ms": 69628,
+ "books": {
+  "ledger": "analyst-claude-ledger.jsonl",
+  "limit_usd": 10.0
+ },
+ "answer_problems": null,
+ "attempts": [
+  {
+   "effort": "high",
+   "case": "ca-20261218T185954Z-03754955",
+   "outcome": "answer",
+   "detail": null,
+   "cost_usd": 0.160548
+  }
+ ],
+ "notice": null,
+ "status": "answered",
+ "gate": {
+  "versions": {
+   "gate": "answer-gate/7",
+   "brief_confirmation": "brief-confirmation/4",
+   "number_guard": "number-guard/5"
+  },
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "name": "Aussage 1",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "brief",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": true,
+     "positions": [
+      "4700.00"
+     ],
+     "word": null,
+     "why": null
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "name": "Aussage 2",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "brief",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": true,
+     "positions": [
+      "1368.00"
+     ],
+     "word": null,
+     "why": null
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "name": "Aussage 3",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "-2",
+     "why": "not a fact of the brief"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "name": "Aussage 4",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Tarifänderung",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "name": "Aussage 5",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "10.-.",
+     "why": "not a fact of the brief"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "name": "Aussage 6",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judge_partly",
+    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "5.-",
+     "why": "not a fact of the brief"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 6,
+    "name": "Aussage 7",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "8",
+     "why": "not a fact of the brief"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 7,
+    "name": "Aussage 8",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "4707.10",
+     "why": "not a selected position"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 8,
+    "name": "Aussage 9",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "59.4",
+     "why": "not a fact of the brief"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 9,
+    "name": "Aussage 10",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Mit",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 10,
+    "name": "Aussage 11",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Ein",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 11,
+    "name": "Aussage 12",
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "unclear_reason",
+    "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen",
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "2019",
+     "why": "not a fact of the brief"
+    },
+    "attribution": {
+     "released_before": "judges",
+     "subject": [
+      "1368.00"
+     ],
+     "sections": {
+      "2026-07-01/p6/s2.5/4": [
+       "1368.00"
+      ]
+     }
+    },
+    "diagnosis": {
+     "rule": "corrected",
+     "cycle": 1
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 12,
+    "name": "Aussage 13",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "59.4",
+     "why": "not a fact of the brief"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 13,
+    "name": "Aussage 14",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judge_partly",
+    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Begründet",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 14,
+    "name": "Aussage 15",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "30.",
+     "why": "not a fact of the brief"
+    },
+    "basis": null
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "name": "Fehlende Evidenz 1",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "name": "Fehlende Evidenz 2",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   }
+  ]
+ },
+ "second_check": {
+  "mode": "enforced",
+  "variant": "V1b",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "timeout_s": 77.0,
+  "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+  "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+  "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+  "status": "ran",
+  "asked": 10,
+  "withheld": 2,
+  "latency_s": 15.121,
+  "cost_usd": 0.411368,
+  "unusable": 0,
+  "failed": 0,
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "not_asked",
+    "why": "confirmed_by_code"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "not_asked",
+    "why": "confirmed_by_code"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p7/s2.5/1",
+       "zitat": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Der Tarif der Position 1368.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "bis 30. Juni 2028",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "muss",
+       "art": "vorbehalt",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "im Rahmen der Tarifrevision der Analysenliste (transAL-2)",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "basierend auf dem neuen Tarifmodell",
+       "art": "bedingung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "Diese Änderung",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "per 1. Juli 2026",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "not_applicable",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage nennt ausdrücklich den 1. Juli 2026 als Inkrafttretensdatum der Änderung zur Tarifposition 1368.00. Die laufende Evaluation und die spätere Neuberechnung schränken dieses Inkrafttretensdatum nicht ein.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p7/s2.5/1",
+      "quote": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "compared": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 9.81,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU9S0Gi4STuh0chS27wgET7wgEV",
+      "tokens": {
+       "input": 1652,
+       "output": 500,
+       "reasoning": 45,
+       "cached": 1242
+      },
+      "cost_usd": 0.033216,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p4/s2.4/1",
+       "zitat": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird."
+      },
+      {
+       "id": "2026-07-01/p4/s2.4/1",
+       "zitat": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+      },
+      {
+       "id": "2026-07-01/p4/s2.4/1",
+       "zitat": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "auf Initiative von Bundesrätin Elisabeth Baume-Schneider",
+       "art": "zuordnung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH)",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "ab dem 1. Juli 2026",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "durch Laboratorien an Ärzte und Ärztinnen",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "im Zusammenhang mit Laboranalysen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "In diesem Zusammenhang",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "empfiehlt",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "der Runde Tisch Kostendämpfung",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "den Tarif der Auftragstaxe",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "etwa mittels einer Reduktion",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "per 1. Juli 2026",
+       "art": "geltungsbereich",
+       "status": "dropped"
+      },
+      {
+       "zitat": "um CHF 10.-",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "Mit dieser Massnahme",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "sollen",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "jährlich",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "rund",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "CHF 85 Millionen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "supported",
+      "p05_example_vs_recommendation": "supported",
+      "p06_intended_vs_achieved": "supported",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Vereinbarung, die beteiligten Akteure, der zeitliche Beginn des Verzichts und der Zusammenhang mit der Tarifempfehlung sind belegt. Die Reduktion um CHF 10.- bleibt ausdrücklich ein Beispiel, die jährliche Einsparung von rund CHF 85 Millionen ein angestrebtes Ergebnis. Das nicht wiederholte Datum der beispielhaften Tarifreduktion verändert den Aussagegehalt nicht wesentlich.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p4/s2.4/1",
+      "quote": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+      "compared": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+      "outcome": "verbatim",
+      "form": "text"
+     },
+     {
+      "id": "2026-07-01/p4/s2.4/1",
+      "quote": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+      "compared": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+      "outcome": "verbatim",
+      "form": "text"
+     },
+     {
+      "id": "2026-07-01/p4/s2.4/1",
+      "quote": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+      "compared": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "einschraenkungen"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 14.516,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU9LFpwyj4QPdjESSrZCr7uq62K",
+      "tokens": {
+       "input": 1788,
+       "output": 1018,
+       "reasoning": 59,
+       "cached": 0
+      },
+      "cost_usd": 0.055024,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "released_before": true,
+    "released": false,
+    "cause": "judge_partly",
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p4/s2.4/2",
+       "zitat": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL)",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "das EDI",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "hat das EDI entschieden",
+       "art": "vorbehalt",
+       "status": "dropped"
+      },
+      {
+       "zitat": "die Umsetzung jedoch verursachergerechter zu gestalten",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "Kürzung des Tarifs der Auftragstaxe um CHF 5.-",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "rund CHF 42,5 Millionen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "der 10 umsatzstärksten Analysepositionen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "ebenfalls zu Einsparungen von rund CHF 42,5 Millionen",
+       "art": "zuordnung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "supported",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "unsupported",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "unsupported"
+     },
+     "urteil": "teilweise",
+     "begruendung": "Die Anhörung, die beiden Tarifkürzungen und die jeweils zugeordneten Einsparungen sind belegt. Die Quelle belegt jedoch einen Entscheid des EDI zur verursachergerechteren Umsetzung, während die Aussage mit «umgesetzt» eine bereits vollzogene Umsetzung behauptet.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p4/s2.4/2",
+      "quote": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+      "compared": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "p06_intended_vs_achieved",
+     "p10_omission_and_strengthening",
+     "einschraenkungen"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 12.81,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXUA0pKz8TgKqv9KkO840BlTiaTf",
+      "tokens": {
+       "input": 1601,
+       "output": 654,
+       "reasoning": 111,
+       "cached": 1242
+      },
+      "cost_usd": 0.038968,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 6,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p5/s2.4/2",
+       "zitat": "Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Vorsichtig geschätzt wird",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "bei rund der Hälfte der abgerechneten Auftragstaxen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "eine «fee for service» von rund CHF 8 bis 10.-",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "rund CHF 8 bis 10.-",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "erscheint",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "diesbezüglich",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "eine Kürzung des Tarifs der Auftragstaxe um CHF 5.-",
+       "art": "zuordnung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "supported",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Aussage gibt die vorsichtige Schätzung, den Anteil der betroffenen Auftragstaxen, die Vergütungshöhe und den Kürzungsbetrag korrekt wieder. Auch der Begründungszusammenhang, die Berücksichtigung von Wirtschaftlichkeit und Billigkeit sowie die zurückhaltende Bewertung als sachgerecht bleiben erhalten.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p5/s2.4/2",
+      "quote": "Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+      "compared": "Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 9.639,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU9KXqblg4cEoIWpwj1L4nWLYcA",
+      "tokens": {
+       "input": 1687,
+       "output": 566,
+       "reasoning": 53,
+       "cached": 1242
+      },
+      "cost_usd": 0.036136,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 7,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p4/s2.4/3",
+       "zitat": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Aufgrund der Tarifkürzung der Auftragstaxe",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "von 18 auf 13 Taxpunkte (TP)",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "pro Tag",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt den ursächlichen Zusammenhang mit der Tarifkürzung der Auftragstaxe sowie die Anpassung der maximalen Kumulierbarkeit beider genannten Zuschläge von 18 auf 13 TP pro Tag. «Gesenkt» gibt die angegebene Zahlenänderung korrekt wieder.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p4/s2.4/3",
+      "quote": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+      "compared": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 7.264,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU9oQkj9wVDHUNhaAOHHYJhf3zq",
+      "tokens": {
+       "input": 1495,
+       "output": 409,
+       "reasoning": 23,
+       "cached": 1242
+      },
+      "cost_usd": 0.02832,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 8,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 9,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p6/s2.5/3",
+       "zitat": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "hat empfohlen",
+       "art": "vorbehalt",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "um CHF 10.-",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "CHF 85 Millionen jährlich",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "vom 27. Oktober 2025",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "Bezugnehmend auf die entsprechende Medienmitteilung",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "des Tarifs der Position 1368.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "bei einer Reduktion der Auftragstaxe um 10 TP",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "nicht gedeckt werden könne",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "für die Schweiz und Liechtenstein",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "abgesehen werden müsse",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "Zusätzlich wurden weitere Tariferhöhungen beantragt.",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "Nicht alle geforderten Tariferhöhungen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "supported",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt den Antrag des Zürcher Labors zur Position 1368.00, den Bezug zur Medienmitteilung und die angeführte Begründung einschliesslich der Reduktion um 10 TP und der möglichen Einstellung des Screenings für die Schweiz und Liechtenstein. Auch die weiteren Anträge und ihre eingeschränkte Nachvollziehbarkeit und Plausibilität sind ausdrücklich belegt.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p6/s2.5/3",
+      "quote": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+      "compared": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 14.565,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU953UhlLYZZJNk3B7ztE90yDDc",
+      "tokens": {
+       "input": 1849,
+       "output": 826,
+       "reasoning": 76,
+       "cached": 1242
+      },
+      "cost_usd": 0.047832,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 10,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 11,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p6/s2.5/4",
+       "zitat": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "die Antragstellenden",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "einen hohen Anteil an Papierrechnungen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "zum Versand an die Eltern",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "da die Neugeborenen noch über keine Krankenversicherung verfügen",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "gemäss Bundesamt für Statistik",
+       "art": "zuordnung",
+       "status": "dropped"
+      },
+      {
+       "zitat": "im Jahr 2019 bei rund 86'000 Lebendgeburten",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "rund 86'000",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "2024 bei rund 78'000 Lebendgeburten",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "rund 78'000",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "Mit sinkenden Geburtenzahlen",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "pro Analyse",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "für das Neugeborenen-Screening Labor",
+       "art": "zuordnung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt den hohen Papierrechnungsanteil und dessen Begründung, beide gerundeten Geburtenzahlen samt Jahreszuordnung sowie den Zusammenhang zwischen sinkenden Geburtenzahlen und steigenden Kosten pro Analyse. Die fehlende Nennung des Bundesamts für Statistik als Datenquelle und die verkürzte Laborbezeichnung ändern den Aussagegehalt nicht wesentlich.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p6/s2.5/4",
+      "quote": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+      "compared": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "einschraenkungen"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 11.842,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU9lIQPt42ruxqGvshdr6o1n5CJ",
+      "tokens": {
+       "input": 1764,
+       "output": 706,
+       "reasoning": 81,
+       "cached": 1242
+      },
+      "cost_usd": 0.042352,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 12,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p6/s2.5/5",
+       "zitat": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "per 1. Juli 2025 in Kraft getretenen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "plausibilisierten Tarif von 59.4 TP für die Position 1368.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "ursprünglichen Tarif von 21.6 TP für 4700.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "die gesamte Vergütung für das Neugeborenen-Screening Schweiz",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "der Tarif für die Position 1368.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "von 59.4 TP",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "auf 64.4 TP",
+       "art": "zuordnung",
+       "status": "dropped"
+      },
+      {
+       "zitat": "die Auftragstaxe um 5 TP",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "von 21.6 TP",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "auf 16.6 TP",
+       "art": "zuordnung",
+       "status": "dropped"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "supported",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt ausdrücklich den ursächlichen Zusammenhang zwischen der Reduktion der Auftragstaxe um 5 TP und der Erhöhung des Tarifs der Position 1368.00 sowie die Beibehaltung der gesamten Vergütung. Beide Ausgangstarife, ihre Zuordnung und das Inkrafttretensdatum sind korrekt wiedergegeben. Die Auslassung der neuen Tarifwerte verändert die Aussage nicht.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p6/s2.5/5",
+      "quote": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "compared": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "einschraenkungen"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 12.562,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU9bBalc1aJuCeDbgIgkJZ01dNC",
+      "tokens": {
+       "input": 1763,
+       "output": 721,
+       "reasoning": 96,
+       "cached": 1242
+      },
+      "cost_usd": 0.042944,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 13,
+    "released_before": true,
+    "released": false,
+    "cause": "judge_partly",
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p6/s2.5/5",
+       "zitat": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:"
+      },
+      {
+       "id": "2026-07-01/p7/s2.5/1",
+       "zitat": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "per 1. Juli 2025 in Kraft getretenen",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "plausibilisierten Tarif von 59.4 TP für die Position 1368.00",
+       "art": "zuordnung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "ursprünglichen Tarif von 21.6 TP für 4700.00",
+       "art": "zuordnung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "die gesamte Vergütung für das Neugeborenen-Screening Schweiz",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP",
+       "art": "zuordnung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP",
+       "art": "zuordnung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "im spezifischen Falle des Neugeborenen-Screenings",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "Als einziger Anbieter der Analyse",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "ist davon auszugehen",
+       "art": "vorbehalt",
+       "status": "dropped"
+      },
+      {
+       "zitat": "das Laboratorium keine «fees for service» entrichtet",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "seit vielen Jahren",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "das einzige in der Schweiz",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "welches die Analyse anbietet",
+       "art": "zuordnung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "not_applicable",
+      "p02_attribution_of_values": "not_applicable",
+      "p03_conditions_limitations_exceptions": "unsupported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "unsupported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "unsupported",
+      "p10_omission_and_strengthening": "unsupported"
+     },
+     "urteil": "teilweise",
+     "begruendung": "Die Begründung des Ausgleichs und das Argument gegen die Zentralisierung sind belegt. Die Quelle kennzeichnet das Nichtentrichten von «fees for service» jedoch ausdrücklich als Annahme («ist davon auszugehen»). In der Aussage bezieht sich «davon ausgehend» grammatisch auf das Laboratorium, während das Nichtentrichten selbst als Tatsache erscheint. Damit wird der Vorbehalt der Quelle nicht eindeutig gewahrt und die Zuordnung der Annahme verändert.",
+     "grenzfall": true
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p6/s2.5/5",
+      "quote": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:",
+      "compared": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:",
+      "outcome": "verbatim",
+      "form": "text"
+     },
+     {
+      "id": "2026-07-01/p7/s2.5/1",
+      "quote": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+      "compared": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "p03_conditions_limitations_exceptions",
+     "p07_causality_and_subject",
+     "p09_actor",
+     "p10_omission_and_strengthening",
+     "einschraenkungen"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 15.118,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU9hi0FclNVeKox88xutZgHa1bu",
+      "tokens": {
+       "input": 2123,
+       "output": 965,
+       "reasoning": 107,
+       "cached": 1242
+      },
+      "cost_usd": 0.055584,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 14,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p7/s2.5/1",
+       "zitat": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Der Tarif der Position 1368.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "bis 30. Juni 2028",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "muss",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "im Rahmen der Tarifrevision der Analysenliste (transAL-2)",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "basierend auf dem neuen Tarifmodell",
+       "art": "bedingung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "supported",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "supported",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt ausdrücklich die Evaluation des Tarifs der Position 1368.00 bis zum 30. Juni 2028 sowie die verpflichtende Neuberechnung im Rahmen von transAL-2 auf Grundlage des neuen Tarifmodells. Die Bezeichnung als offener Prüfpunkt entspricht dem fortbestehenden Evaluationsstatus.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p7/s2.5/1",
+      "quote": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
+      "compared": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 7.638,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwXU9L53eeIPN4GOCdP26fhxylAMy",
+      "tokens": {
+       "input": 1684,
+       "output": 438,
+       "reasoning": 35,
+       "cached": 1242
+      },
+      "cost_usd": 0.030992,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   }
+  ]
+ },
+ "shown": {
+  "answer": {
+   "claims": [
+    {
+     "index": 0,
+     "name": "Aussage 1",
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "brief",
+     "judged": true,
+     "anchors": [
+      {
+       "position": "4700.00",
+       "claim": "official_amendment",
+       "role": "official_amendment",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "kind": "amendment_pdf",
+       "page": 25,
+       "mode": "row",
+       "find": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ],
+       "status": "confirmed",
+       "stated": "21.6 -> 16.6",
+       "text": null,
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25",
+       "occurrence": null
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "name": "Aussage 2",
+     "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "brief",
+     "judged": true,
+     "anchors": [
+      {
+       "position": "1368.00",
+       "claim": "official_amendment",
+       "role": "official_amendment",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "kind": "amendment_pdf",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ],
+       "status": "confirmed",
+       "stated": "59.4 -> 64.4",
+       "text": null,
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11",
+       "occurrence": null
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "name": "Aussage 4",
+     "text": "Die Tarifänderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 4,
+     "name": "Aussage 5",
+     "text": "Ausgangspunkt für die Senkung der Auftragstaxe: Die Mitglieder des Runden Tisches zur Kostendämpfung haben sich mit dem Laborverband FAMH darauf geeinigt, dass Laboratorien ab dem 1. Juli 2026 im Zusammenhang mit Laboranalysen keine «fees for service» mehr an Ärztinnen und Ärzte bezahlen. Der Runde Tisch empfahl deshalb, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.-. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 6,
+     "name": "Aussage 7",
+     "text": "Begründung für die Kürzung der Auftragstaxe: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung um CHF 5.- sachgerecht.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 7,
+     "name": "Aussage 8",
+     "text": "Wegen der gekürzten Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag gesenkt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 9,
+     "name": "Aussage 10",
+     "text": "Mit Bezug auf die Medienmitteilung zum Runden Tisch beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich eine Erhöhung des Tarifs der Position 1368.00. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Neugeborenen-Screening für die Schweiz und Liechtenstein müsse eingestellt werden. Zusätzlich wurden weitere Tariferhöhungen beantragt, die aber nicht alle nachvollziehbar und plausibel sind.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 12,
+     "name": "Aussage 13",
+     "text": "Der Zusammenhang der beiden Änderungen: Der Tarif der Position 1368.00 wird erhöht, weil die Auftragstaxe um 5 TP reduziert wird. So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Grundlage sind der per 1. Juli 2025 in Kraft getretene, plausibilisierte Tarif von 59.4 TP für 1368.00 und der ursprüngliche Tarif von 21.6 TP für 4700.00.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 14,
+     "name": "Aussage 15",
+     "text": "Offener Prüfpunkt: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    }
+   ]
+  },
+  "verification": {
+   "status": "consistent",
+   "released": 9,
+   "statements": 15,
+   "summary": "9 von 15 Aussagen des Modells geprüft und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 2,
+     "name": "Aussage 3",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "name": "Aussage 6",
+     "mark": "unconfirmed",
+     "cause": "judge_partly",
+     "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+    },
+    {
+     "where": "claims",
+     "index": 8,
+     "name": "Aussage 9",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 10,
+     "name": "Aussage 11",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 11,
+     "name": "Aussage 12",
+     "mark": "withheld",
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    },
+    {
+     "where": "claims",
+     "index": 13,
+     "name": "Aussage 14",
+     "mark": "unconfirmed",
+     "cause": "judge_partly",
+     "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+    }
+   ],
+   "missing_evidence": {
+    "count": 2,
+    "note": "2 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 9.1,
+    "cost_usd": 0.07792,
+    "versions": {
+     "gate": "answer-gate/7",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "second_check": {
+    "mode": "enforced",
+    "status": "ran",
+    "asked": 10,
+    "withheld": 2,
+    "latency_s": 15.121,
+    "cost_usd": 0.411368
+   },
+   "checks": [
+    {
+     "position": "4700.00",
+     "official_change": "reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    },
+    {
+     "position": "1368.00",
+     "official_change": "reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  }
+ },
+ "record": {
+  "case": "ca-20261218T185954Z-03754955",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 2,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261218T185954Z-03754955-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "8823e871f08c4710d2f8fd2c4e0f477bb63a35071192458e7bf4717583b8b9f0",
+    "counted_input_tokens": 6939,
+    "reserved_usd": 0.771171,
+    "response_sha256": "ec49e568c7a35da132c2eda3937feb7abc1c2861806823b0f242b2c932928a71",
+    "usage": {
+     "input_tokens": 6939,
+     "output_tokens": 412,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "thinking_tokens": 195,
+     "us_inference": false
+    },
+    "cost_usd": 0.035996,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "claude-opus-5-5",
+    "stop_reason": "tool_use"
+   },
+   {
+    "call": 2,
+    "attempt": "ca-20261218T185954Z-03754955-agent-call2",
+    "tool_choice": "none",
+    "request_sha256": "a2813abd2a76e5f30b95b93a7a48a8ed9cb26df07855b3ef87533393efc0ddd7",
+    "counted_input_tokens": 10223,
+    "reserved_usd": 0.802965,
+    "response_sha256": "5ba1ef5e763396648e1b69c44c4035240ee5674dbab79685a9d75dd866c7fc5f",
+    "usage": {
+     "input_tokens": 10223,
+     "output_tokens": 4183,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "thinking_tokens": 1496,
+     "us_inference": false
+    },
+    "cost_usd": 0.124552,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "claude-opus-5-5",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [
+   {
+    "round": 1,
+    "outcome": "passages",
+    "method": "hybrid",
+    "editions": [
+     "2026-07-01"
+    ],
+    "window": 10,
+    "returned": [
+     {
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "rank": 1,
+      "score": 0.032266458495966696,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88"
+     },
+     {
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "rank": 2,
+      "score": 0.031754032258064516,
+      "edition": "2026-07-01",
+      "page": 5,
+      "section": "2.4",
+      "text_sha256": "ec9832b92f50f36a0cb8be8457b3195f1a0f5ac18631643bb7786c1c395b5a13"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "rank": 4,
+      "score": 0.030679156908665108,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "rank": 7,
+      "score": 0.02946912242686891,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.4",
+      "text_sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "rank": 8,
+      "score": 0.027650648360030512,
+      "edition": "2026-07-01",
+      "page": 6,
+      "section": "2.5",
+      "text_sha256": "671a583d3e67eeb5f8699c0469472dcba1fcb87e4e261a11722d44f686f62d17"
+     }
+    ],
+    "already_supplied": [
+     "2026-07-01/p6/s2.5/5",
+     "2026-07-01/p6/s2.5/3",
+     "2026-07-01/p7/s2.5/1",
+     "2026-07-01/p6/s2.5/2"
+    ],
+    "rounds_left": 1,
+    "passages_left": 0
+   }
+  ],
+  "spending": {
+   "books": "analyst-claude-ledger.jsonl",
+   "budget_usd": 10.0,
+   "committed_before_usd": 0.0,
+   "admission_usd": 4.4352,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p5/s2.4/2",
+   "2026-07-01/p5/s2.4/3",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 38.75907324999571,
+  "supplied": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p5/s2.4/3",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p5/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p6/s2.5/4"
+  ]
+ },
+ "earlier_records": []
+}

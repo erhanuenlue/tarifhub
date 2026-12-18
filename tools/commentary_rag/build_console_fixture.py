@@ -343,7 +343,8 @@ def api_record(path: Path) -> dict:
     response = analyst_api.AgentRunResponse(
         **{**fields, "searches": searches, **record["shown"]}
     ).model_dump(mode="json")
-    positions = sorted({c["position"] for c in response["verification"]["checks"]})
+    # in the order they were asked: the journey opens the first one's drawer and adds the second
+    positions = list(dict.fromkeys(c["position"] for c in response["verification"]["checks"]))
     return {
         "source": f"API run record {path.name}, as the LIVE gate's run wrote it",
         "positions": positions,
@@ -408,6 +409,14 @@ def api_serves(api: str) -> Callable[[str], bool]:
     return served
 
 
+def _named(path: Path) -> str:
+    """A record's path as the command names it: from the repository root where it is committed."""
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return path.name
+
+
 def demo_fixture(
     get: Get, served: Callable[[str], bool], records: Sequence[Path], known: set[str], api: str
 ) -> dict:
@@ -439,7 +448,7 @@ def demo_fixture(
     return {
         "_generated": {
             "by": "tools/commentary_rag/build_console_fixture.py",
-            "command": command + "".join(f" --record {p.name}" for p in records),
+            "command": command + "".join(f" --record {_named(p)}" for p in records),
             "date": datetime.now(UTC).date().isoformat(),
             "revision": _revision(),
             "code_sha256": _code(DEMO_CODE),
