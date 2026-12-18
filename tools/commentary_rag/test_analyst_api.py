@@ -1505,6 +1505,17 @@ def test_a_cut_of_a_document_the_installation_does_not_serve_is_refused_before_a
         return replace(made, passages=moved)
 
     monkeypatch.setattr(analyst_api.product_index, "in_memory", earlier)
+    import retrieval  # noqa: PLC0415
+
+    embedded: list[str] = []  # the passages of the stale cut a retriever embedded
+    own = retrieval.Retriever.__init__
+
+    def spied(self, passages, embedder=None):
+        if embedder is not None:
+            embedded.extend(p.passage_id for p in passages if p.document_sha256 == STALE)
+        own(self, passages, embedder)
+
+    monkeypatch.setattr(retrieval.Retriever, "__init__", spied)
     run = api.post(
         "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
     )
@@ -1512,3 +1523,4 @@ def test_a_cut_of_a_document_the_installation_does_not_serve_is_refused_before_a
     assert run.json()["title"] == "Passagen veraltet"
     assert STALE[:12] in run.json()["detail"]
     assert ollama.requests == []  # refused before the model was asked
+    assert embedded == []  # and before a passage of the stale cut was embedded

@@ -1809,6 +1809,8 @@ def _agent_run(
             raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
         except change_brief.BriefLocked as exc:
             raise _Refusal(409, _LOCKED_TITLE, str(exc)) from None
+        except change_brief.BriefStale as exc:  # as the agent's own cut is refused (F17)
+            raise _Refusal(409, "Passagen veraltet", str(exc)) from None
         except change_brief.BriefRefused as exc:
             raise _Refusal(409, "Brief verweigert", str(exc)) from None
         positions = asdict(built)["positions"]
@@ -1854,24 +1856,26 @@ def _agent_run(
                     "database": _database(),
                 }
             else:
-                # the same passages as the index's, cut from the corpus in memory; the retriever
-                # embeds every one when it is built: under the lock as well
+                # the same passages as the index's, cut from the corpus in memory
                 loaded = replace(
                     loaded,
                     built=product_index.in_memory(loaded.built, approved.root, loaded.e5),
                 )
-                retriever = _Serialized(
-                    retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5))
-                )
                 records = _documented(run_question._records(loaded), loaded.built.passages)
+                retriever = None
                 searched = {"source": "in_memory_corpus"}
             # every passage names the document it was cut from; one this installation does not
-            # serve could open no page: refused before the model is asked (F17)
+            # serve could open no page: refused before the model is asked and before the
+            # in-memory retriever embeds a passage (F17)
             stale = _not_served(records, by_sha)
             if stale is not None:
                 if index is not None:
                     index.close()
                 raise _Refusal(409, "Passagen veraltet", stale)
+            if retriever is None:  # it embeds every passage when it is built: under the lock
+                retriever = _Serialized(
+                    retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5))
+                )
         condition = evidence_agent.CONDITIONS["agent"]
         with trace.span(
             "retrieval.initial",

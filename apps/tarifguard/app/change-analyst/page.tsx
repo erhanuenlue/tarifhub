@@ -160,6 +160,12 @@ export default function ChangeAnalystPage() {
   }, [view, selected, withCode]);
   useEffect(() => setWithCode(""), [selected]);
   const pair = position && partner && partner.comparison_key === position.comparison_key ? partner : null;
+  // a second position of the comparison whose brief is on its way: the agent waits for it, so a
+  // click in between asks no run about the open position alone that the pair's answer then drops
+  const waiting =
+    position && !pair && !partnerProblem && withCode !== position.code && view?.positions.some((p) => p.code === withCode)
+      ? withCode
+      : null;
 
   return (
     <div className="space-y-6" lang="de">
@@ -246,6 +252,7 @@ export default function ChangeAnalystPage() {
             items={pair ? [position.item, pair.item] : [position.item]}
             anchors={pair ? [...position.anchors, ...pair.anchors] : position.anchors}
             onOpen={setOpen}
+            waiting={waiting}
           />
         </div>
       ) : null}

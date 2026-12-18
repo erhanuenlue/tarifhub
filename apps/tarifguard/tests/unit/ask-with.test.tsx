@@ -15,8 +15,11 @@ const IMPORT = JSON.parse(readFileSync(path.join(process.cwd(), "tests/fixtures/
 const KEY: string = IMPORT.view.comparison.comparison_key;
 const BASE = "/api/analyst/comparisons/" + KEY;
 
-function api() {
+/** The fake API; a route named in `held` answers only once `release()` is called. */
+function api(held?: string) {
   const posted: { positions: string[]; comparison?: string }[] = [];
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => (release = resolve));
   const routes: Record<string, { status: number; body: unknown }> = {
     "/api/analyst/editions": { status: 200, body: IMPORT.editions_after },
     "/api/analyst/comparisons": { status: 200, body: [{ ...IMPORT.view.comparison, created_at: "2026-12-02T10:00:00+00:00", job_id: "imp-1" }] },
@@ -33,11 +36,12 @@ function api() {
         const refused = { title: "Lauf verweigert", status: 409, detail: "the test asks for no answer" };
         return { ok: false, status: 409, json: async () => refused };
       }
+      if (url === held) await gate;
       const found = routes[url] ?? { status: 404, body: { title: "Nicht gefunden", status: 404, detail: url } };
       return { ok: found.status < 400, status: found.status, json: async () => found.body };
     }),
   );
-  return posted;
+  return Object.assign(posted, { release: () => release() });
 }
 
 afterEach(() => {
@@ -56,6 +60,23 @@ describe("asking about a pair in the stored comparison", () => {
     await open4700();
     fireEvent.change(screen.getByTestId("ask-with-input"), { target: { value: "1368.00" } });
     expect((await screen.findByTestId("ask-with-loaded")).textContent).toContain("1368.00");
+    fireEvent.click(screen.getByTestId("agent-start"));
+    await waitFor(() => expect(posted).toHaveLength(1));
+    expect(posted[0]).toMatchObject({ positions: ["4700.00", "1368.00"], comparison: KEY });
+  });
+
+  it("starts no run while the second position's brief is loading, and asks about both once it is there", async () => {
+    const posted = api(BASE + "/positions/1368.00");
+    await open4700();
+    fireEvent.change(screen.getByTestId("ask-with-input"), { target: { value: "1368.00" } });
+    const start = await screen.findByTestId("agent-start");
+    await waitFor(() => expect(start).toBeDisabled());
+    expect(screen.getByTestId("agent-waiting").textContent).toContain("1368.00");
+    fireEvent.click(start);
+    expect(posted).toHaveLength(0); // a run about 4700.00 alone would be asked and then dropped
+    posted.release();
+    expect((await screen.findByTestId("ask-with-loaded")).textContent).toContain("1368.00");
+    await waitFor(() => expect(screen.getByTestId("agent-start")).toBeEnabled());
     fireEvent.click(screen.getByTestId("agent-start"));
     await waitFor(() => expect(posted).toHaveLength(1));
     expect(posted[0]).toMatchObject({ positions: ["4700.00", "1368.00"], comparison: KEY });

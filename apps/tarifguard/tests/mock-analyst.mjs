@@ -36,9 +36,10 @@ const CLAUDE = JSON.parse(readFileSync(new URL("./fixtures/analyst-claude-cases.
 // live run ca-20261215T232404Z-7a054e88 over the product's own passages (issue #189).
 const GATE = JSON.parse(readFileSync(new URL("./fixtures/analyst-gate.json", import.meta.url), "utf8"));
 // The runs the offline demo gate replays (e2e/demo-gate.spec.ts), each as "demo_<name>", the API's
-// page view of every place their released statements open and the stored briefs of their positions
-// that no other fixture holds, all read from the real API (Z2 of the review of 352d7ce;
-// tools/commentary_rag/build_console_fixture.py demo).
+// page view of every place their released statements open and the current stored brief of every
+// position they ask about, all read from the real API (Z2 of the review of 352d7ce;
+// tools/commentary_rag/build_console_fixture.py demo). While a demo run is the case, the drawer
+// shows these briefs, also where IMPORT holds an earlier one (version 2) of the same position.
 const DEMO = JSON.parse(readFileSync(new URL("./fixtures/analyst-demo.json", import.meta.url), "utf8"));
 const DEMO_RUNS = Object.fromEntries(Object.entries(DEMO.runs).map(([name, run]) => ["demo_" + name, run.response]));
 const CASES = { ...CLAUDE, ...GATE, ...DEMO_RUNS };
@@ -54,7 +55,7 @@ const AMENDMENT = JSON.parse(readFileSync(new URL("./fixtures/analyst-amendment.
 // occurrence its brief counted; one more view asks for an occurrence the page does not hold (F05 of
 // the review of 352d7ce; tools/commentary_rag/build_console_fixture.py pages, from the real API).
 const OCCURRENCE = JSON.parse(readFileSync(new URL("./fixtures/analyst-occurrence.json", import.meta.url), "utf8"));
-const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position, ...OCCURRENCE.positions, ...DEMO.positions };
+const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position, ...OCCURRENCE.positions };
 const COUNTED = [...OCCURRENCE.pages, ...DEMO.pages];
 const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.page]: AMENDMENT.page };
 const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
@@ -210,7 +211,7 @@ createServer((req, res) => {
       if (isNew) return send(res, 200, { ...NEW_VIEW, comparison: NEW() });
       return send(res, 200, { ...IMPORT.view, comparison: rebuilt() ? { ...FIRST(), current: false } : FIRST() });
     }
-    const found = POSITIONS[parts[3]];
+    const found = (state.agentCase?.startsWith("demo_") ? DEMO.positions[parts[3]] : undefined) ?? POSITIONS[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {
       return problem(res, 404, "Position unbekannt", parts[3] + " is not in the comparison");
     }

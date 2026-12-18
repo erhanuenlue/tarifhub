@@ -6,11 +6,13 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import decision_export as de
 import product_side as ps
+import second_check_replay as scr
 
 RECORDED = {
     "2026-07-01/p6/s2.2/1": {"id": "2026-07-01/p6/s2.2/1", "edition": "2026-07-01", "page": 6,
@@ -91,3 +93,27 @@ def test_a_second_check_asked_otherwise_is_listed_apart_and_its_lost_verdict_is_
     (listed,) = json.loads((tmp_path / "compared" / "sets.json").read_text())["read_otherwise"]
     assert listed["second"] == ["answered", "failed"]
     assert de.READ == ("judged", "second")  # the historical comparison stays strict
+
+
+def _envelope(title: str) -> str:
+    return f'<passage id="2026-07-01/p6/s2.5/5" ausgabe="2026-07-01" dokument="" seite="6" seitenzahl="" abschnitt="2.5" abschnittstitel="{title}">\nDer Tarif …\n</passage>'
+
+
+def test_a_second_check_call_whose_section_title_the_rebuild_changed_is_asked_otherwise(
+    monkeypatch,
+) -> None:
+    ns = SimpleNamespace
+    pid = "2026-07-01/p6/s2.5/5"
+    monkeypatch.setattr(scr, "_envelopes", lambda name: {pid: _envelope("Position 1368.00 «Neugeborenen-Screening")})
+    m = ns(
+        name="s1",
+        units=[ns(id="u1", places=[ns(index=0, answer="ca-x")])],
+        entries={(scr.VARIANT, 1, "u1"): ({"passages": {pid: "digest"}}, None)},
+    )
+    call = ns(id="claims:0", citations=[pid])
+    alike = {pid: _envelope("Position 1368.00 «Neugeborenen-Screening")}
+    whole = {pid: _envelope("Position 1368.00 «Neugeborenen-Screening auf Phenylketonurie, …»: Anpassung des Tarifs")}
+    assert ps.asked_alike_in_section(m, 1, "ca-x", call, alike)
+    assert not ps.asked_alike_in_section(m, 1, "ca-x", call, whole)
+    assert ps.asked_alike_in_section(m, 2, "ca-x", call, whole)  # no recorded verdict for pass 2
+    assert ps._section(whole[pid]) == ["2.5", "Position 1368.00 «Neugeborenen-Screening auf Phenylketonurie, …»: Anpassung des Tarifs"]

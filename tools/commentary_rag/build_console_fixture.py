@@ -297,12 +297,16 @@ def dates_step(path: Path, *, check: bool) -> bool:
     return differs
 
 
-def checked_record(statements: Sequence[dict], passages: Sequence[dict]) -> dict:
-    """What the gate check reads of a run's record: which statements the gate released, and each
-    passage with the document and page it was cut from and its text."""
+def checked_record(
+    statements: Sequence[dict], passages: Sequence[dict], claims: Sequence[dict]
+) -> dict:
+    """What the gate check reads of a run's record: which statements the gate released, with the
+    words of each released one as the model's answer in the record holds them (``claims``), and
+    each passage with the document and page it was cut from and its text."""
     return {
         "statements": [
             {"where": r["where"], "index": r["index"], "released": r["released"]}
+            | ({"text": claims[r["index"]]["text"]} if r["where"] == "claims" and r["released"] else {})
             for r in statements
         ],
         "passages": [
@@ -324,7 +328,11 @@ def recorded_run_2() -> dict:
         "back through today's release gate (gate_replay.live)",
         "positions": ["4700.00"],
         "response": response,
-        "record": checked_record(gated.protocol["gate"]["statements"], response["passages"]),
+        "record": checked_record(
+            gated.protocol["gate"]["statements"],
+            response["passages"],
+            gate_replay.inputs()["live_runs"][gate_replay.RUN_2]["answer"]["claims"],
+        ),
     }
 
 
@@ -349,7 +357,9 @@ def api_record(path: Path) -> dict:
         "source": f"API run record {path.name}, as the LIVE gate's run wrote it",
         "positions": positions,
         "response": response,
-        "record": checked_record(record["gate"]["statements"], record["passages"]),
+        "record": checked_record(
+            record["gate"]["statements"], record["passages"], record["answer"]["claims"]
+        ),
     }
 
 
@@ -418,10 +428,12 @@ def _named(path: Path) -> str:
 
 
 def demo_fixture(
-    get: Get, served: Callable[[str], bool], records: Sequence[Path], known: set[str], api: str
+    get: Get, served: Callable[[str], bool], records: Sequence[Path], api: str
 ) -> dict:
-    """The runs the offline gate replays, their places' page views and the stored brief of every
-    position they ask about that the mock does not hold yet (``known``)."""
+    """The runs the offline gate replays, their places' page views and the current stored brief of
+    every position they ask about, also of one another fixture holds in an earlier form: the
+    drawer shows the brief the run's own comparison holds (the mock serves these while a demo run
+    is its case)."""
     runs = {"run_2": recorded_run_2()}
     for path in records:
         run = api_record(path)
@@ -436,7 +448,7 @@ def demo_fixture(
         raise FixtureError("the API holds no current comparison of July 2026: import it first")
     own = current[0]["comparison_key"]
     key = json.loads(COMPARISON.read_text(encoding="utf-8"))["view"]["comparison"]["comparison_key"]
-    wanted = sorted({code for run in runs.values() for code in run["positions"]} - known)
+    wanted = sorted({code for run in runs.values() for code in run["positions"]})
     positions = {
         code: {**get(f"comparisons/{own}/positions/{code}", None), "comparison_key": key}
         for code in wanted
@@ -467,19 +479,10 @@ def demo_fixture(
     }
 
 
-def mock_positions() -> set[str]:
-    """The positions whose stored brief the mock serves from its other fixtures."""
-    fixtures = COMPARISON.parent
-    held = set(json.loads(COMPARISON.read_text(encoding="utf-8"))["positions"])
-    held |= set(json.loads(OCCURRENCE.read_text(encoding="utf-8"))["positions"])
-    amendment = json.loads((fixtures / "analyst-amendment.json").read_text(encoding="utf-8"))
-    return held | {amendment["position"]["code"]}
-
-
 def demo_step(api: str, out: Path, records: Sequence[Path], *, check: bool) -> bool:
     """Read the demo fixture from the API at ``api``; write it to ``out`` unless it is the same.
     Returns whether it differs from the file."""
-    made = demo_fixture(api_reader(api), api_serves(api), records, mock_positions(), api)
+    made = demo_fixture(api_reader(api), api_serves(api), records, api)
     before = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
     differs = before is None or not _same(before, made)
     if differs and not check:

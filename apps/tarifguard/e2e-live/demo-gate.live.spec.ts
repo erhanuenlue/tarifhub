@@ -20,14 +20,16 @@ import { checkGate, checkOfficial, type GateRecord, openPair, type Verified } fr
  * positions opens the amendment at the position's page. A run that releases nothing fails.
  *
  * One retry, and only for a failure of the infrastructure before the gate decided: the request
- * failed or answered 5xx, or the model call ended in provider_error or timeout. The retry is
- * reported. Nothing else is retried, and the API's clients retry nothing on their own (the second
- * check's retries are its recorded attempts, counted below).
+ * failed or answered 5xx and the API wrote no new run record, or the model call ended in
+ * provider_error or timeout and its record holds no gate decision. Where that cannot be told, no
+ * retry. The retry is reported, with the accounting of the first try where it has a record. Nothing
+ * else is retried, and the API's clients retry nothing on their own (the second check's retries are
+ * its recorded attempts, counted below).
  *
  * The accounting of each run is read from the API's run record (TARIFHUB_ANALYST_RUNS of the API,
- * given here as ANALYST_E2E_RUNS_DIR): requests and attempts per provider, the cost over all of
- * them, and the flags the gate requires (the Claude route, the source judges on, the second check
- * V1b enforced).
+ * given here as ANALYST_E2E_RUNS_DIR): requests and attempts per provider (for the answering model
+ * each generation and each token count before it), the cost over all of them, and the flags the
+ * gate requires (the Claude route, the source judges on, the second check V1b enforced).
  *
  *   ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS_DIR=<the API's runs folder> \
  *   ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=<folder> \
@@ -46,20 +48,24 @@ const PAIRS: { name: string; codes: string[]; pages: Record<string, number> }[] 
 
 test.skip(ROUTE !== "claude", "a paid run on the Claude route: set ANALYST_E2E_ROUTE=claude");
 
-type Account = { provider: string; who: string; requests: number; attempts: number; failed: number; cost_usd: number };
+type Account = { provider: string; who: string; requests: number; attempts: number; failed: number; cost_usd: number; token_counts?: number };
 
 /** Requests, attempts and cost per provider, from the API's run record. */
 export function accounting(record: Record<string, any>): { accounts: Account[]; by_provider: Record<string, { requests: number; attempts: number; cost_usd: number }>; total_usd: number } {
   const accounts: Account[] = [];
-  const calls: { cost_usd?: number }[] = record.calls ?? [];
+  const calls: { cost_usd?: number; counted_input_tokens?: number | null }[] = record.calls ?? [];
   const attempts: { cost_usd?: number }[] = record.attempts ?? [];
+  // each generation is preceded by a token count of its request (evidence_agent._case): a request
+  // of its own to the provider, without a charge
+  const counted = calls.filter((c) => c.counted_input_tokens != null).length;
   accounts.push({
     provider: record.provider?.route === "claude" ? "anthropic" : String(record.provider?.route),
     who: "answering model " + record.provider?.model,
-    requests: calls.length,
+    requests: calls.length + counted,
     attempts: attempts.length,
     failed: 0,
     cost_usd: record.cost_usd ?? 0,
+    token_counts: counted,
   });
   for (const judge of record.verification?.source_check?.judges ?? []) {
     accounts.push({
@@ -94,7 +100,38 @@ export function accounting(record: Record<string, any>): { accounts: Account[]; 
   return { accounts, by_provider, total_usd };
 }
 
-type Tried = { status: number; outcome: string | null; detail: string | null; run_id: string | null; ms: number; infrastructure: boolean };
+type Tried = { status: number; outcome: string | null; detail: string | null; run_id: string | null; ms: number; infrastructure: boolean; decided?: boolean | null; new_records?: string[]; total_usd?: number | null };
+
+/** The agent records in the API's runs folder. */
+function agentRecords(): Set<string> {
+  if (!RUNS_DIR || !fs.existsSync(RUNS_DIR)) return new Set();
+  return new Set(fs.readdirSync(RUNS_DIR).filter((f) => f.endsWith(".json")));
+}
+
+function readRecord(runId: string): Record<string, any> | null {
+  const file = path.join(RUNS_DIR, runId + ".json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+}
+
+/**
+ * Whether a failed try may be asked again: only where it is known that the gate did not decide.
+ * With a run id, its record must hold no gate decision; without one, the API must have written no
+ * new agent record since the try began (a record whose run id is unknown leaves it unclear).
+ */
+function mayRetry(tried: Tried, before: Set<string>): boolean {
+  if (!tried.infrastructure) return false;
+  if (tried.run_id) {
+    const record = readRecord(tried.run_id);
+    tried.decided = record === null ? null : (record.gate?.statements ?? []).length > 0;
+    tried.total_usd = record === null ? null : accounting(record).total_usd;
+    return tried.decided === false;
+  }
+  const fresh = [...agentRecords()].filter((f) => !before.has(f));
+  const agents = fresh.filter((f) => JSON.parse(fs.readFileSync(path.join(RUNS_DIR, f), "utf8")).kind === "agent");
+  tried.new_records = agents;
+  tried.decided = agents.length === 0 ? false : null;
+  return agents.length === 0;
+}
 
 async function ask(page: Page, codes: string[]): Promise<{ tried: Tried; body: AgentRunResponse | null }> {
   await page.goto("/change-analyst");
@@ -131,9 +168,10 @@ for (const pair of PAIRS) {
     test.setTimeout(60 * 60_000);
     expect(RUNS_DIR, "ANALYST_E2E_RUNS_DIR names the API's runs folder").not.toBe("");
     const tries: Tried[] = [];
+    const before = agentRecords();
     let { tried, body } = await ask(page, pair.codes);
     tries.push(tried);
-    if (tried.infrastructure) ({ tried, body } = await ask(page, pair.codes)), tries.push(tried);
+    if (mayRetry(tried, before)) ({ tried, body } = await ask(page, pair.codes)), tries.push(tried);
     const report: Record<string, unknown> = { pair: pair.name, positions: pair.codes, tries, retried: tries.length > 1 };
     const save = (name: string, data: object) => {
       if (!SHOTS) return;
@@ -146,8 +184,16 @@ for (const pair of PAIRS) {
     expect([(body as { mock?: boolean }).mock, body.replay]).toEqual([undefined, undefined]);
     const file = path.join(RUNS_DIR, body.run_id + ".json");
     const record = JSON.parse(fs.readFileSync(file, "utf8"));
-    const gate: GateRecord = { statements: record.gate.statements, passages: record.passages };
+    const claims: { text: string }[] = record.answer?.claims ?? [];
+    const gate: GateRecord = {
+      statements: record.gate.statements.map((s: { where: string; index: number; released: boolean }) =>
+        s.where === "claims" && s.released ? { ...s, text: claims[s.index]?.text } : s,
+      ),
+      passages: record.passages,
+    };
     const account = accounting(record);
+    // what every try spent: the earlier one's record, where it has one, beside this run's
+    const spent = tries.slice(0, -1).reduce((sum, t) => sum + (t.total_usd ?? 0), 0) + account.total_usd;
     const flags = {
       claude_route: body.provider.route === "claude",
       source_judges: record.verification?.source_check?.status === "ran" && (record.verification.source_check.judges ?? []).length > 0,
@@ -160,6 +206,7 @@ for (const pair of PAIRS) {
       released: (body.answer?.claims ?? []).map((c) => ({ index: c.index, name: c.name, confirmed_by: c.confirmed_by, text: c.text, citations: c.citations, anchors: c.anchors.length })),
       withheld: body.verification.not_released.map((s) => ({ where: s.where, index: s.index, name: s.name, mark: s.mark, cause: s.cause, reason: s.reason })),
       accounting: account,
+      spent_usd: Math.round(spent * 1e6) / 1e6,
       flags,
     });
     save("", report);

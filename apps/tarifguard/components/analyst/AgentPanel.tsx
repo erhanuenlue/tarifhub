@@ -61,6 +61,7 @@ export function AgentPanel({
   items,
   anchors,
   onOpen,
+  waiting = null,
 }: {
   positions: string[];
   from: string;
@@ -73,6 +74,8 @@ export function AgentPanel({
   items: PositionBrief[];
   anchors: Anchor[];
   onOpen: (anchor: Anchor) => void;
+  /** A second position whose brief is still loading: no run starts until the question names it. */
+  waiting?: string | null;
 }) {
   const [run, setRun] = useState<AgentRunResponse | null>(null);
   const [error, setError] = useState<Problem | null>(null);
@@ -148,12 +151,17 @@ export function AgentPanel({
       <button
         type="button"
         onClick={start}
-        disabled={loading}
+        disabled={loading || waiting !== null}
         data-testid="agent-start"
         className="rounded-md bg-blue px-4 py-2 text-sm font-medium text-white transition hover:bg-navy disabled:opacity-50"
       >
         {loading ? "Antwort wird erzeugt…" : "Frische Antwort erzeugen"}
       </button>
+      {waiting !== null ? (
+        <p className="text-sm text-body" role="status" data-testid="agent-waiting">
+          Der Brief von {waiting} wird geladen; danach fragt der Agent nach beiden Positionen.
+        </p>
+      ) : null}
       {loading ? (
         <p className="text-sm text-body" role="status" data-testid="agent-loading">
           Der Agent arbeitet ({elapsed} s). Lokal mit einem kleinen Modell kann das eine Minute dauern.

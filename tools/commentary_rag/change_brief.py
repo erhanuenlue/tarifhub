@@ -112,6 +112,12 @@ class BriefRefused(RuntimeError):
     """A source the brief needs cannot be used as it is (exit 3)."""
 
 
+class BriefStale(BriefRefused):
+    """A passage of the brief's cut names a document the manifest does not list for its edition
+    (an earlier file): no citation could open its page (F17). Refused before the passages are
+    embedded or ranked (exit 3)."""
+
+
 class BriefLocked(BriefRefused):
     """The selection reaches an edition the frozen holdout locks (holdout.py): refused before any
     document is read (exit 3)."""
@@ -1185,6 +1191,28 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
     item.coverage, item.open_points = parts, open_points
 
 
+def _unlisted(built: corpus.Corpus, parsed) -> str | None:
+    """Why the cut cannot be cited, if a passage names a commentary the manifest does not list for
+    its edition (F17: the API serves only the manifest's documents)."""
+    listed = {
+        (e.effective_date.isoformat(), d.sha256)
+        for e in parsed.editions
+        for d in e.documents
+        if d.kind == "commentary_pdf"
+    }
+    unlisted = sorted(
+        {(p.edition, p.document_sha256 or "") for p in built.passages}
+        - listed
+    )
+    if not unlisted:
+        return None
+    edition, sha = unlisted[0]
+    return (
+        f"passages of the edition {edition} were cut from the document {sha[:12] or '(none)'}..., "
+        "which the manifest does not list for that edition"
+    )
+
+
 def _sources(
     parsed, start: date, end: date, built: corpus.Corpus, split_lock: holdout.Lock
 ) -> list[Source]:
@@ -1494,6 +1522,9 @@ def build(
         built = product_index.in_memory(loaded.built, root, loaded.e5)
     except corpus.CorpusError as exc:
         raise BriefRefused(str(exc)) from None
+    stale = _unlisted(built, parsed)
+    if stale is not None:  # before the brief's own search embeds a passage of it
+        raise BriefStale(stale)
     loaded = run_question._Loaded(e5=loaded.e5, built=built)
     sources = _sources(parsed, start, end, built, approved.lock)
     kinds = [(s.kind, s.edition) for s in sources]

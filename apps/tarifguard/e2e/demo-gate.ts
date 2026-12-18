@@ -9,19 +9,21 @@ import type { AgentRunResponse } from "@/lib/analyst";
  *
  * - the outcome is «answer» and the gate released at least one statement;
  * - the statements the console renders are exactly the ones the gate released in the run's record,
- *   and the API sent exactly these;
+ *   each with the words the record holds for it, and the API sent exactly these;
  * - every amendment anchor and every commentary citation of a rendered statement is verified on
  *   its own: the document is served under its SHA-256, its page opens in the viewer, the page view
  *   the viewer asked for marks the place at the occurrence the brief counted (or, for a passage,
- *   its text) with no not-found warning, and a cited passage is the record's own: the same
- *   document and page, and the text the viewer looks for stands in the record's passage.
+ *   its text) with no not-found warning, the words the viewer asked for are the place's own (an
+ *   anchor's words; a passage's text), and a cited passage is the record's own: the same document
+ *   and page, and the words the viewer asked for stand in the record's passage.
  *
  * The record is the API's own (the run record it wrote, or the fixture's copy of one); the page
- * views are read where the browser received them. Nothing here reads the rendered text to decide.
+ * views and the words they were asked for are read where the browser sent and received them.
  */
 
 export type GateRecord = {
-  statements: { where: string; index: number; released: boolean }[];
+  /** a released statement carries its words as the model's answer in the record holds them */
+  statements: { where: string; index: number; released: boolean; text?: string }[];
   passages: { passage_id: string; edition: string; page: number; document_sha256: string | null; text: string }[];
 };
 
@@ -63,7 +65,7 @@ async function opened(
   page: Page,
   button: Locator,
   place: { sha: string; page: number; mode: string; occurrence: number | null },
-): Promise<{ found: boolean; boxes: number }> {
+): Promise<{ found: boolean; boxes: number; find: string[] }> {
   const path = `/api/analyst/sources/${place.sha}/pages/${place.page}`;
   const viewed = page.waitForResponse((r) => new URL(r.url()).pathname === path);
   await button.click();
@@ -81,7 +83,7 @@ async function opened(
   await expect(viewer.getByTestId("viewer-not-found")).toHaveCount(0);
   await viewer.getByRole("button", { name: "Schliessen" }).click();
   await expect(viewer).toHaveCount(0);
-  return { found: view.found, boxes: view.boxes.length };
+  return { found: view.found, boxes: view.boxes.length, find: asked.getAll("find") };
 }
 
 /** The gate over the run the drawer shows (`run`), the API's answer (`body`) and its record. */
@@ -93,6 +95,15 @@ export async function checkGate(page: Page, run: Locator, body: AgentRunResponse
   const rendered = await run.getByTestId("agent-claim").evaluateAll((items) => items.map((li) => Number(li.getAttribute("value")) - 1));
   expect(rendered.sort((a, b) => a - b), "the console rendered another set").toEqual(released);
   await expect(run.getByTestId("agent-without-place")).toHaveCount(0);
+  // each released statement is shown with its own words: those the record holds for its index
+  const words = new Map(record.statements.filter((s) => s.where === "claims" && s.released).map((s) => [s.index, s.text]));
+  for (const claim of body.answer?.claims ?? []) {
+    const own = words.get(claim.index);
+    expect(own, `${claim.name}: the record holds no words for it`).toBeTruthy();
+    expect(plain(claim.text), `${claim.name}: the API sent another text`).toBe(plain(own ?? ""));
+    const shown = await run.locator(`[data-testid="agent-claim"][value="${claim.index + 1}"]`).getByTestId("agent-claim-text").innerText();
+    expect(plain(shown), `${claim.name}: the console shows another text`).toBe(plain(own ?? ""));
+  }
 
   const sent = new Map(body.passages.map((p) => [p.passage_id, p]));
   const recorded = new Map(record.passages.map((p) => [p.passage_id, p]));
@@ -108,7 +119,8 @@ export async function checkGate(page: Page, run: Locator, body: AgentRunResponse
       const place = { sha: anchor.document_sha256, page: anchor.page ?? 0, mode: anchor.mode, occurrence };
       const ok = await served(page, place.sha, documents);
       expect(ok, `${claim.name}: the amendment ${place.sha.slice(0, 12)} is not served`).toBe(true);
-      const view = await opened(page, amendments.nth(k), place);
+      const { find, ...view } = await opened(page, amendments.nth(k), place);
+      expect(find, `${claim.name}: the viewer asked for other words than the anchor's`).toEqual(anchor.find);
       verified.push({ statement: claim.name, kind: "amendment", passage_id: null, sha256: place.sha, page: place.page, mode: place.mode, occurrence, served: ok, ...view, in_passage: null });
     }
     const citations = item.getByTestId("agent-citation");
@@ -121,12 +133,14 @@ export async function checkGate(page: Page, run: Locator, body: AgentRunResponse
       expect(own, `${claim.name}: ${pid} is not in the run's record`).toBeTruthy();
       if (!shown || !own) continue;
       expect([shown.document_sha256, shown.page], `${claim.name}: ${pid}`).toEqual([own.document_sha256, own.page]);
-      const inPassage = plain(own.text).includes(plain(shown.text));
-      expect(inPassage, `${claim.name}: the text the viewer looks for is not the record's passage ${pid}`).toBe(true);
       const sha = own.document_sha256 ?? "";
       const ok = await served(page, sha, documents);
       expect(ok, `${claim.name}: ${pid} names ${sha.slice(0, 12)}, which is not served`).toBe(true);
-      const view = await opened(page, citations.nth(k), { sha, page: own.page, mode: "text", occurrence: null });
+      const { find, ...view } = await opened(page, citations.nth(k), { sha, page: own.page, mode: "text", occurrence: null });
+      // the words the viewer asked the page for: the cited passage's, and they stand in the record's
+      expect(find.map(plain), `${claim.name}: the viewer asked for other words than ${pid}'s`).toEqual([plain(shown.text)]);
+      const inPassage = find.length > 0 && find.every((words) => plain(own.text).includes(plain(words)));
+      expect(inPassage, `${claim.name}: the text the viewer looks for is not the record's passage ${pid}`).toBe(true);
       verified.push({ statement: claim.name, kind: "commentary", passage_id: pid, sha256: sha, page: own.page, mode: "text", occurrence: null, served: ok, ...view, in_passage: inPassage });
     }
   }
@@ -165,6 +179,8 @@ export async function checkOfficial(page: Page, run: Locator, code: string, page
   const response = await viewed;
   expect(response.status(), path).toBe(200);
   const mode = new URL(response.url()).searchParams.get("mode") ?? "none";
+  const find = new URL(response.url()).searchParams.getAll("find");
+  expect(find[0], `the official line of ${code} looks for another position`).toBe(code);
   const view = await response.json();
   expect(view, path).toMatchObject({ sha256: AMENDMENT_SHA256, page: pageNumber, found: true });
   expect(view.boxes.length, path + ": marked boxes").toBeGreaterThan(0);

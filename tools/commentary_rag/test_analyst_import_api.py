@@ -559,6 +559,15 @@ def test_an_index_of_a_document_the_installation_does_not_serve_is_refused_befor
         }
 
     monkeypatch.setattr(analyst_api.product_index, "records", earlier)
+    embedded: list[str] = []  # every e5 call after the import: a passage or the question
+    for name in ("embed", "embed_query"):
+        own = getattr(analyst_api.product_index.product_passages.WholeTextEmbedder, name)
+
+        def spied(self, text, own=own):
+            embedded.append(text)
+            return own(self, text)
+
+        monkeypatch.setattr(analyst_api.product_index.product_passages.WholeTextEmbedder, name, spied)
     run = api.post(
         "/api/v1/agent-runs",
         json={"positions": ["1368.00"], "from": JAN, "to": JUL, "comparison": key},
@@ -567,3 +576,4 @@ def test_an_index_of_a_document_the_installation_does_not_serve_is_refused_befor
     assert run.json()["title"] == "Passagen veraltet"
     assert STALE[:12] in run.json()["detail"]
     assert ollama.requests == []
+    assert embedded == []  # and before the question or a passage was embedded

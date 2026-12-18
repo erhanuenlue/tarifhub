@@ -33,6 +33,7 @@ import dataclasses
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 from collections.abc import Mapping, Sequence
@@ -188,11 +189,40 @@ class Substitution:
         return out
 
 
+_SECTION = re.compile(r'\babschnitt(?:stitel)?="([^"]*)"')
+
+
+def _section(envelope: str) -> list[str]:
+    """The section and its title in a passage's envelope header (``generation._passage``)."""
+    return _SECTION.findall(envelope.split(">", 1)[0])
+
+
+def asked_alike_in_section(m, number: int, answer: str, call, envelopes: Mapping[str, str]) -> bool:
+    """Whether every passage of a second-check ``call`` carries the section and section title its
+    recorded call was sent with. The replay of the recorded runs compares only a passage's text
+    (``text_only``: the two oldest sets hold no document title and no page label), but every
+    recorded envelope holds the section and its title, and the rebuild may change them (F08)."""
+    import second_check_replay as scr  # noqa: PLC0415
+
+    units = {pl.index: u.id for u in m.units for pl in u.places if pl.answer == answer}
+    found = m.entries.get((scr.VARIANT, number, units.get(int(call.id.partition(":")[2]))))
+    if found is None:
+        return True  # the log holds no verdict for it: nothing is taken over either way
+    entry, _ = found
+    logged = scr._envelopes(m.name)
+    for pid in call.citations:
+        keys = [k for k in entry["passages"] if k.partition("#")[0] == pid]
+        if any(_section(logged[k]) != _section(envelopes[pid]) for k in keys):
+            return False
+    return True
+
+
 def patched(substitution: Substitution) -> None:
     """Route this checkout's gate and display through ``substitution``. A recorded verdict of the
     second check answers only the question it was asked: where the rebuilt passages change what
-    a call sends, the replay refuses the verdict (``second_check_replay.recorded`` raises), and
-    the call here gets none, as a call the log holds nothing for. The source judges' recorded
+    a call sends, the replay refuses the verdict (``second_check_replay.recorded`` raises, or, where
+    it compares only the text, the call's section or section title differs from the recorded one),
+    and the call here gets none, as a call the log holds nothing for. The source judges' recorded
     verdicts are taken over as they are: their record keeps no digest of what they read."""
     import answer_gate  # noqa: PLC0415
     import decision_export  # noqa: PLC0415
@@ -207,9 +237,15 @@ def patched(substitution: Substitution) -> None:
         def per_call(calls, envelopes):
             out = {}
             for call in calls:
+                otherwise = kwargs.get("text_only") and not asked_alike_in_section(
+                    m, number, answer, call, envelopes
+                )
                 try:
-                    out.update(ask([call], envelopes))
+                    if not otherwise:
+                        out.update(ask([call], envelopes))
                 except ValueError:
+                    otherwise = True
+                if otherwise:
                     substitution.asked_otherwise.add(f"{m.name}/{answer}/{number}/{call.id}")
             return out
 

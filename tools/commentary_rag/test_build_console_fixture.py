@@ -208,10 +208,14 @@ def test_the_committed_demo_fixture_is_what_its_api_answered() -> None:
     records = _records(fixture)
     assert records and all(r.is_file() for r in records)  # the LIVE run of pair A, committed
     made = bcf.demo_fixture(
-        _demo_api(fixture), lambda sha: True, records, bcf.mock_positions(), bcf.API
+        _demo_api(fixture), lambda sha: True, records, bcf.API
     )
     assert bcf._same(made, fixture)
     assert set(fixture["runs"]) == {"run_2", "live_4700.00_1368.00"}  # as the LIVE gate asked it
+    # the current brief of every position the runs ask about, also of those another fixture holds
+    # in an earlier form (analyst-comparison.json: briefs of version 2)
+    asked = {code for run in fixture["runs"].values() for code in run["positions"]}
+    assert set(fixture["positions"]) == asked == {"4700.00", "1368.00"}
     for run in fixture["runs"].values():
         released = [s["index"] for s in run["record"]["statements"] if s["where"] == "claims" and s["released"]]
         assert released and released == [c["index"] for c in run["response"]["answer"]["claims"]]
@@ -233,7 +237,7 @@ def test_a_citation_the_api_does_not_mark_refuses_the_demo_fixture() -> None:
     cited = run["answer"]["claims"][-1]["citations"][0]
     text = next(p["text"] for p in run["passages"] if p["passage_id"] == cited)
     try:
-        bcf.demo_fixture(_demo_api(fixture, unmarked=text), lambda sha: True, [], bcf.mock_positions(), bcf.API)
+        bcf.demo_fixture(_demo_api(fixture, unmarked=text), lambda sha: True, [], bcf.API)
     except bcf.FixtureError as exc:
         assert f"{cited}: page" in str(exc) and "does not mark it" in str(exc)
     else:
@@ -243,7 +247,7 @@ def test_a_citation_the_api_does_not_mark_refuses_the_demo_fixture() -> None:
 def test_a_document_the_api_does_not_serve_refuses_the_demo_fixture() -> None:
     fixture = _demo()
     try:
-        bcf.demo_fixture(_demo_api(fixture), lambda sha: False, [], bcf.mock_positions(), bcf.API)
+        bcf.demo_fixture(_demo_api(fixture), lambda sha: False, [], bcf.API)
     except bcf.FixtureError as exc:
         assert "the API does not serve" in str(exc)
     else:
