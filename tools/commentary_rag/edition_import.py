@@ -80,7 +80,9 @@ STEPS = (
 # 3 (2026-12-04): each edition's own tax-point step from the frozen records (tax_point_steps).
 # 4 (2026-12-15): the product index's own passages (product_passages.py) in a new schema, whose
 # revisions count from 1 again: a comparison of the first index is not served from this one.
-BRIEF_VERSION = 4
+# 5 (2026-12-18, F08 of the review of 352d7ce): the brief reads the product's passages (footnotes
+# apart, headings whole) and carries a sentence over a page break (Evidence.continued); index v3.
+BRIEF_VERSION = 5
 
 
 # --------------------------------------------------------------------------- #

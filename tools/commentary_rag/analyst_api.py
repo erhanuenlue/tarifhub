@@ -812,19 +812,26 @@ def anchors(built: change_brief.Brief) -> list[Anchor]:
             ("in_force", item.in_force),
         ):
             for evidence in quoted:
-                add(
-                    item,
-                    claim,
-                    "commentary_pdf",
-                    evidence.edition,
-                    page=evidence.page,
-                    mode="text",
-                    find=[_plain(evidence.text)],
-                    status="verified_on_page"
-                    if evidence.page_verified
-                    else "not_on_page",
-                    text=evidence.text,
-                )
+                # a sentence over a page break opens each of its two pages at its own words (F08)
+                for page, text, verified in (
+                    (evidence.page, evidence.text, evidence.page_verified),
+                    *(
+                        [(more.page, more.text, more.page_verified)]
+                        if (more := evidence.continued)
+                        else []
+                    ),
+                ):
+                    add(
+                        item,
+                        claim,
+                        "commentary_pdf",
+                        evidence.edition,
+                        page=page,
+                        mode="text",
+                        find=[_plain(text)],
+                        status="verified_on_page" if verified else "not_on_page",
+                        text=text,
+                    )
         for edition in (
             built.from_edition["effective_date"],
             built.to_edition["effective_date"],
@@ -2253,14 +2260,28 @@ def _persisted(
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
         _refuse_locked(found, approved)
+        again = (
+            f"Bitte die Fassung {found['to_edition']} noch einmal importieren («Erneut "
+            "importieren», oder POST /api/v1/imports mit "
+            f'{{"edition": "{found["to_edition"]}"}}); gespeicherte Lesungen des Kommentars '
+            "werden wiederverwendet."
+        )
         if found["summary"]["index"].get("schema") != product_index.SCHEMA:
             # its revision number names other passages in today's index (#186)
             raise _Refusal(
                 409,
                 "Vergleich veraltet",
                 "Dieser Vergleich gehört zu einem früheren Suchindex mit anders geschnittenen "
-                f"Kommentarpassagen. Bitte die Fassung {found['to_edition']} noch einmal "
-                "importieren; gespeicherte Lesungen des Kommentars werden wiederverwendet.",
+                f"Kommentarpassagen. {again}",
+            )
+        derivation = (found["summary"].get("derivation") or {}).get("brief_version")
+        if derivation != edition_import.BRIEF_VERSION:
+            # its briefs read other passages than the agent would search (F08): never mixed
+            raise _Refusal(
+                409,
+                "Vergleich veraltet",
+                "Die Briefs dieses Vergleichs stammen aus einer früheren Auswertung (Version "
+                f"{derivation}, heute {edition_import.BRIEF_VERSION}). {again}",
             )
         if (found["from_edition"], found["to_edition"]) != (
             body.start.isoformat(),

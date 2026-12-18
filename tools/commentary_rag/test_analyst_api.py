@@ -139,6 +139,34 @@ def test_a_number_on_no_line_of_the_page_is_not_reported_as_found(api, env):  # 
     assert view["found"] is False
 
 
+def test_a_quote_over_a_page_break_opens_both_pages_at_their_own_words(
+    api, env, tmp_path, monkeypatch  # noqa: F811 - the fixture imported above
+):
+    """F08: "... nicht zutreffen:" ends page 3 and the list that continues it stands on page 4."""
+    import test_change_brief  # noqa: PLC0415 - the generated July of that test
+
+    manifest = test_change_brief.build_repo(tmp_path / "styled", july_pdf=test_change_brief.styled_july())
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'styled' / 'al.db'}")
+    monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(manifest))
+    body = get_brief(api, "4700.00").json()
+    opened = [
+        a
+        for a in body["anchors"]
+        if a["claim"] == "commentary"
+        and (a["text"].endswith("nicht zutreffen:") or a["text"].startswith("• Als einziger"))
+    ]
+    assert [(a["page"], a["status"]) for a in opened] == [
+        (3, "verified_on_page"),
+        (4, "verified_on_page"),
+    ]
+    for anchor in opened:
+        view = api.get(
+            f"/api/v1/sources/{anchor['document_sha256']}/pages/{anchor['page']}",
+            params={"mode": "text", "find": anchor["find"]},
+        ).json()
+        assert view["found"] is True and view["boxes"], anchor["page"]
+
+
 def test_a_commentary_quote_is_marked_on_its_page_across_its_lines(api):
     body = get_brief(api, "1368.00").json()
     quote = next(

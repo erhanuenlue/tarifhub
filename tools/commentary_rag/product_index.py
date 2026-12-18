@@ -41,8 +41,10 @@ HERE = Path(__file__).resolve().parent
 # The first product index (``analyst_index``, until #186) holds passages with the footnotes joined to
 # the body text. An index never mixes two cuts (PassageIndex.ingest refuses one built with other
 # settings), and stored runs still cite the old one, so a new cut gets a new schema and the old
-# one is left as it is: never read, written or dropped by this code.
-SCHEMA = "analyst_index_v2"
+# one is left as it is: never read, written or dropped by this code. v3 (F08 of the review of
+# 352d7ce): a heading printed over several lines is the section's whole title, so the cut's
+# settings changed and an index of v2 would be refused by PassageIndex.ingest.
+SCHEMA = "analyst_index_v3"
 _SMALL_NUMBER = re.compile(r"(?:(?<=[^\W\d_])|\s)\d{1,2}(?![\w.,])")
 TOKEN_BUDGET = (
     256  # run_question.TOKEN_BUDGET: the brief's corpus is cut with the same budget

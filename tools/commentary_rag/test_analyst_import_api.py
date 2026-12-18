@@ -359,6 +359,66 @@ def test_a_comparison_of_another_index_schema_is_refused_in_plain_german(
     assert "noch einmal importieren" in problem["detail"] and JUL in problem["detail"]
 
 
+def test_a_comparison_of_brief_version_4_and_index_v2_is_refused_and_rebuilt_apart(
+    api, monkeypatch
+):
+    """The upgrade of F08 (review of 352d7ce): a comparison imported before it (briefs of version
+    4 on the index schema v2) is refused with the command that rebuilds it, and the new import
+    builds a comparison of its own on schema v3, never mixed with the stored one."""
+    import edition_import  # noqa: PLC0415 - the module whose version is pinned here
+
+    assert (product_index.SCHEMA, edition_import.BRIEF_VERSION) == ("analyst_index_v3", 5)
+    with monkeypatch.context() as earlier:
+        earlier.setattr(product_index, "SCHEMA", "analyst_index_v2")
+        earlier.setattr(edition_import, "BRIEF_VERSION", 4)
+        assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+        assert wait_for_job(api)["status"] == "done"
+    (old,) = api.get("/api/v1/comparisons").json()
+    assert old["summary"]["index"]["schema"] == "analyst_index_v2" and old["current"] is False
+
+    def unread(*args, **kwargs):
+        raise AssertionError("the index was read for a comparison it does not belong to")
+
+    with monkeypatch.context() as guarded:
+        guarded.setattr(product_index, "records", unread)
+        refused = _agent_run(api, old["comparison_key"])
+    assert refused.status_code == 409
+    problem = refused.json()
+    assert problem["title"] == "Vergleich veraltet"
+    assert f'POST /api/v1/imports mit {{"edition": "{JUL}"}}' in problem["detail"]
+
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    assert wait_for_job(api)["status"] == "done"
+    both = {c["comparison_key"]: c for c in api.get("/api/v1/comparisons").json()}
+    (new,) = [c for key, c in both.items() if key != old["comparison_key"]]
+    assert new["summary"]["index"]["schema"] == "analyst_index_v3" and new["current"] is True
+    assert new["summary"]["derivation"]["brief_version"] == 5
+    assert both[old["comparison_key"]] == old  # the stored one stays as it was, unused
+    assert _agent_run(api, new["comparison_key"]).json().get("title") != "Vergleich veraltet"
+
+
+@pytest.mark.parametrize("version", [None, 4])
+def test_a_comparison_of_another_brief_version_is_refused_on_the_current_schema(
+    api, monkeypatch, version
+):
+    """Its briefs read other passages than the agent searches (F08): never mixed with them."""
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    assert wait_for_job(api)["status"] == "done"
+    (comparison,) = api.get("/api/v1/comparisons").json()
+    original = analyst_store.Store.comparison
+
+    def earlier(self, key):
+        found = original(self, key)
+        derivation = {**found["summary"]["derivation"], "brief_version": version}
+        return {**found, "summary": {**found["summary"], "derivation": derivation}}
+
+    monkeypatch.setattr(analyst_store.Store, "comparison", earlier)
+    refused = _agent_run(api, comparison["comparison_key"])
+    assert refused.status_code == 409
+    assert refused.json()["title"] == "Vergleich veraltet"
+    assert "noch einmal importieren" in refused.json()["detail"]
+
+
 def test_a_comparison_of_the_current_schema_is_not_refused_as_outdated(api):
     """The control: the run goes past the stored comparison (and ends at the missing model)."""
     assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202

@@ -52,10 +52,12 @@ export function PositionCard({
   const mine = anchors.filter((a) => a.position === item.bag_code);
   const official = mine.filter((a) => a.mode === "row");
   const workbook = mine.filter((a) => a.mode === "cells");
-  const quoteAnchor = (claim: string, evidence: Evidence) =>
+  const quoteAnchor = (claim: string, evidence: { edition: string; page: number; text: string }) =>
     mine.find(
       (a) => a.claim === claim && a.edition === evidence.edition && a.page === evidence.page && a.text === evidence.text,
     );
+  const continuedAnchor = (claim: string, evidence: Evidence) =>
+    evidence.continued ? quoteAnchor(claim, { ...evidence.continued, edition: evidence.edition }) : undefined;
   const reason = item.coverage.find((c) => c.part === "reason");
   const content = item.content ?? []; // absent in a brief stored before 2026-12-03
 
@@ -162,7 +164,13 @@ export function PositionCard({
         {item.commentary.length ? (
           <ul className="mt-2 space-y-2">
             {item.commentary.map((evidence, i) => (
-              <Quote key={evidence.passage_id + i} evidence={evidence} anchor={quoteAnchor("commentary", evidence)} onOpen={onOpen} />
+              <Quote
+                key={evidence.passage_id + i}
+                evidence={evidence}
+                anchor={quoteAnchor("commentary", evidence)}
+                continuedAnchor={continuedAnchor("commentary", evidence)}
+                onOpen={onOpen}
+              />
             ))}
           </ul>
         ) : (
@@ -180,6 +188,7 @@ export function PositionCard({
                 key={evidence.passage_id + i}
                 evidence={evidence}
                 anchor={quoteAnchor("commentary_content", evidence)}
+                continuedAnchor={continuedAnchor("commentary_content", evidence)}
                 onOpen={onOpen}
               />
             ))}
@@ -191,7 +200,13 @@ export function PositionCard({
         <Section title="Inkrafttreten laut Kommentar" tag="Originaltext">
           <ul className="space-y-2">
             {item.in_force.map((evidence, i) => (
-              <Quote key={evidence.passage_id + i} evidence={evidence} anchor={quoteAnchor("in_force", evidence)} onOpen={onOpen} />
+              <Quote
+                key={evidence.passage_id + i}
+                evidence={evidence}
+                anchor={quoteAnchor("in_force", evidence)}
+                continuedAnchor={continuedAnchor("in_force", evidence)}
+                onOpen={onOpen}
+              />
             ))}
           </ul>
         </Section>
@@ -245,12 +260,15 @@ function Section({ title, tag, children }: { title: string; tag: string; childre
 function Quote({
   evidence,
   anchor,
+  continuedAnchor,
   onOpen,
 }: {
   evidence: Evidence;
   anchor: Anchor | undefined;
+  continuedAnchor?: Anchor;
   onOpen: (anchor: Anchor) => void;
 }) {
+  const more = evidence.continued;
   return (
     <li className="space-y-1">
       <blockquote className="rounded-md border-l-4 border-line bg-bg px-3 py-2 text-sm text-body">
@@ -266,6 +284,16 @@ function Quote({
         {evidence.shortened ? <span>Auszug eines langen Satzes</span> : null}
         {anchor ? <OpenButton anchor={anchor} onOpen={onOpen} label="Stelle zeigen" /> : null}
       </p>
+      {more ? (
+        <div className="space-y-1 pl-4" data-testid="evidence-continued">
+          <blockquote className="rounded-md border-l-4 border-line bg-bg px-3 py-2 text-sm text-body">{more.text}</blockquote>
+          <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <span>Fortsetzung auf S. {more.page}</span>
+            <span>{more.page_verified ? "auf der Seite geprüft" : "auf der Seite nicht gefunden"}</span>
+            {continuedAnchor ? <OpenButton anchor={continuedAnchor} onOpen={onOpen} label="Stelle zeigen" /> : null}
+          </p>
+        </div>
+      ) : null}
     </li>
   );
 }

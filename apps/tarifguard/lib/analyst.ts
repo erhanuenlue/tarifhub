@@ -62,6 +62,19 @@ export interface Evidence {
   shortened: boolean;
   /** content: the words of the text change the sentence carries (absent before 2026-12-03). */
   matched?: string[];
+  /** The sentence ends its page open: what the next page continues it with (absent before brief
+   * version 5, F08 of the review of 352d7ce). */
+  continued?: EvidenceContinued | null;
+}
+
+/** What the next page prints of a quoted sentence that ends its page open, verbatim. */
+export interface EvidenceContinued {
+  passage_id: string;
+  page: number;
+  page_label: string | null;
+  text: string;
+  page_verified: boolean;
+  url: string | null;
 }
 
 export interface Coverage {

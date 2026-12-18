@@ -80,9 +80,11 @@ HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-ven
   reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
   index, briefs) took 35 s; the first import after a start waits about 30 s more while the API loads e5.
 
-### After an update from before 15 December 2026
+### After an update from before 15 or before 19 December 2026
 
-The commentary passages are cut anew (each footnote apart), into a new part of the store file. Import the edition once more:
+The commentary passages are cut anew into a new part of the store file: since 15 December each footnote apart, since 19 December
+(brief version 5, index `analyst_index_v3`) a heading printed over two lines as one title, and a sentence that ends its page open
+carried on with the next page's words. Import the edition once more:
 
 1. Stop the API, update the code and start it again (steps 3 and 4) with the same `TARIFHUB_DB_URL` and
    `TARIFHUB_ANALYST_STORE_URL` as before.
@@ -94,7 +96,8 @@ curl -sS http://127.0.0.1:8090/api/v1/imports/latest
 ```
 
 The import indexes January as well. It took 21 s and read no section again: the stored readings stay valid. Until then an answer
-to the old comparison is refused with "Vergleich veraltet". The old comparison and the old index stay in the file, unused.
+to the old comparison is refused with "Vergleich veraltet" and this command; a comparison of an earlier brief version is refused in
+the same way, never mixed with the current one. The old comparison and the old index stay in the file, unused.
 
 ### Route A: a local model through Ollama (the default: no key, no cost)
 

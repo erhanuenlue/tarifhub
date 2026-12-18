@@ -170,7 +170,8 @@ def test_marker_digits_are_gone_from_the_text_and_the_titles(records) -> None:
     assert "Reglement und Weiterbildungsprogramm zur Spezialistin" in january
     titles = {r["section_title"] for r in _section(records, JUL, "2.3")}
     assert titles == {
-        "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung:"
+        "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: "
+        "Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
     }
 
 
@@ -259,15 +260,16 @@ def test_the_open_page_ends_of_both_editions(records) -> None:
 
 class Named:
     """What the brief's commentary reader finds for a position, without a tariff comparison: the
-    January commentary has no earlier edition in the manifest, so no brief exists for it."""
+    January commentary has no earlier edition in the manifest, so no brief exists for it. The brief
+    reads the product's passages (change_brief.build, F08 of the review of 352d7ce)."""
 
-    def __init__(self, uncut, originals, edition: str) -> None:
+    def __init__(self, product, originals, edition: str) -> None:
         # the brief reads whole pages (change_brief._verified_pages): the same text, unsplit
         executable = shutil.which("pdftotext")
         pages, _ = corpus._extract_pages(executable, originals[edition])
-        built = SimpleNamespace(passages=tuple(uncut[edition]))
+        built = SimpleNamespace(passages=tuple(product[edition]))
         self.reader = change_brief._Commentaries(built, [edition], {edition: pages}, {edition: None})
-        self.named = sorted({c for p in uncut[edition] for c in CODE.findall(p.text)})
+        self.named = sorted({c for p in product[edition] for c in CODE.findall(p.text)})
 
     def position(self, bag: str, designation: str | None = None, changes=()) -> dict:
         """The position with the brief's number, designation and in-force anchors."""
@@ -285,8 +287,15 @@ class Named:
 
 
 @pytest.fixture(scope="module")
-def named(uncut, originals) -> dict[str, Named]:
-    return {edition: Named(uncut, originals, edition) for edition in (JAN, JUL)}
+def product(e5, uncut, originals) -> dict[str, list[corpus.Passage]]:
+    """The product's passages of each edition, as the brief and the agent read them."""
+    count = lambda text: e5.count(text, "passage")  # noqa: E731
+    return {e: list(product_passages.cut(uncut[e], originals[e], count).passages) for e in (JAN, JUL)}
+
+
+@pytest.fixture(scope="module")
+def named(product, originals) -> dict[str, Named]:
+    return {edition: Named(product, originals, edition) for edition in (JAN, JUL)}
 
 
 def _sentence(anchor: dict, notes) -> list[str]:
@@ -335,14 +344,80 @@ def test_every_anchor_resolves_to_a_passage_that_holds_its_sentence(
 
 
 def test_a_position_of_the_footnote_is_anchored_to_the_footnote(records, named) -> None:
+    """The brief reads the footnote's own passage (F08), so nothing is left to move."""
     position = named[JUL].position("6203.56")
-    assert {a["passage_id"] for a in position["commentary"]} == {"2026-07-01/p4/s2.4/3"}
+    assert {a["passage_id"] for a in position["commentary"]} == {"2026-07-01/p4/s2.3/fn1"}
     (moved,) = passage_links.resolved([position], records)
-    assert {a["passage_id"] for a in moved["commentary"]} == {"2026-07-01/p4/s2.3/fn1"}
+    assert moved["commentary"] == position["commentary"]
     footnote = records["2026-07-01/p4/s2.3/fn1"]
     for a in moved["commentary"]:  # nothing of section 2.4 or of the second footnote is left
-        assert (a["text"], a["section_title"]) == (footnote["text"], footnote["section_title"])
-    assert position["commentary"][0]["passage_id"] == "2026-07-01/p4/s2.4/3"  # the brief stays
+        assert a["text"] in footnote["text"] and a["section_title"] == footnote["section_title"]
+        assert a["shortened"]  # a window of the list of 132 positions around 6203.56
+
+
+# --------------------------------------------------------------------------- #
+# Headings over two lines and sentences over a page break (F08 of the review of 352d7ce)
+# --------------------------------------------------------------------------- #
+
+
+def test_every_section_title_is_its_whole_printed_heading(records) -> None:
+    titles = {(r["edition"], r["section"]): r["section_title"] for r in records.values()}
+    assert titles[(JUL, "2.2")] == (
+        "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, "
+        "1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+    )
+    assert titles[(JUL, "2.1")].endswith("für den Ersttrimestertest auf Präeklampsie")
+    assert titles[(JUL, "2.5")].endswith("und Spinale Muskelatrophien »: Anpassung des Tarifs")
+    assert titles[(JAN, "2.1")].endswith("Änderung der Limitationen nach Artikel 12e Buchstabe d KLV")
+    # the control: a heading the parser already read whole
+    assert titles[(JUL, "2.4")] == (
+        "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+    )
+
+
+@pytest.mark.parametrize("bag", ["1012.00", "1653.00", "1744.00", "1745.00"])
+def test_every_position_the_heading_of_2_2_names_owns_it_in_the_brief(named, bag) -> None:
+    reader = named[JUL].reader
+    assert reader.own_sections(bag) == {(JUL, "2.2")}
+    heading = [e for e in reader.naming(bag, None) if e.part == "heading"]
+    assert [(e.section, e.own_section, e.page, e.page_verified) for e in heading] == [
+        ("2.2", True, 3, True)
+    ]
+
+
+def test_the_quotes_of_4700_hold_no_footnote_and_go_on_after_the_page_break(named) -> None:
+    quotes = named[JUL].reader.naming("4700.00", "Auftragstaxe")
+    assert quotes
+    printed = [e.text for e in quotes if "6203.56" in e.text or "https://" in e.text]
+    assert printed == []
+    (kumulierbar,) = [e for e in quotes if "Kumulierbarkeit" in e.text]
+    assert kumulierbar.text.endswith("von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.")
+    (opened,) = [e for e in quotes if e.text.endswith("nicht zutreffen:")]
+    more = opened.continued
+    assert (opened.page, more.page, more.passage_id, more.page_verified) == (
+        6,
+        7,
+        "2026-07-01/p7/s2.5/1",
+        True,
+    )
+    assert more.text == (
+        "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine "
+        "«fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft "
+        "trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, "
+        "welches die Analyse anbietet."
+    )
+
+
+def test_both_open_page_ends_of_july_go_on_in_the_brief(named) -> None:
+    """The two page breaks of page 7 that cut a sentence: 6 to 7 after a colon, 7 to 8 inside one."""
+    continued = named[JUL].reader.continued
+    assert {(k[1], k[2]): (c.page, c.passage_id) for k, c in continued.items()} == {
+        (6, "2.5"): (7, "2026-07-01/p7/s2.5/1"),
+        (7, "3.1"): (8, "2026-07-01/p8/s3.1/1"),
+    }
+    gaad = continued[(JUL, 7, "3.1", "Darüber hinaus entspräche die Aufnahme")]
+    assert gaad.text.startswith("von GAAD in die AL") and gaad.page_verified
+    assert named[JAN].reader.continued == {}  # the control: January's page ends are closed
 
 
 @pytest.mark.parametrize(
@@ -363,8 +438,10 @@ def test_the_validity_sentence_of_the_positions_own_section(
     (position,) = passage_links.resolved([named[edition].position(bag)], records)
     found = passage_links.validity(position, records)
     assert found is not None and found.passage_id == pid
-    # only the footnote names 6203.56, so the brief anchors no date in section 2.3
-    assert (found.way == "section_sentence") == (bag == "6203.56")
+    # only the footnote names 6203.56: the brief reads it under section 2.3 (F08) and anchors
+    # that section's date, where the brief of 7bbc23b anchored none and the pattern found it
+    assert found.way in ("own_section", "position_section")
+    assert (found.way == "position_section") == (bag in ("6203.56", "1006.00"))
     assert re.search(r"tr(?:itt|eten)\b.*in Kraft", records[pid]["text"])
 
 
