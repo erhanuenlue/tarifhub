@@ -4,6 +4,7 @@ offline, no model is called.
     python tools/commentary_rag/decision_export.py export --write <folder>
     python tools/commentary_rag/decision_export.py compare <folder before> <folder after> --write <folder>
     python tools/commentary_rag/decision_export.py labelled <folder of the comparison> --write <folder>
+    python tools/commentary_rag/decision_export.py live --write <folder>
 
 ``export`` reads every recorded run the repository can replay back through ``answer_gate.gate`` and
 writes what it decides:
@@ -37,6 +38,10 @@ where the wording of its reason is new. A wording that stands in
 two runs is two rows, whatever it says. What a reader sees is compared apart, wherever the release
 is the same on both sides: a known part that differs is a ``changed_display``; an unknown part, on
 either side, is ``display_unknown`` (coverage, counted by part), never equal.
+
+``live`` replays the three LIVE runs of 18 December (``REFERENCE``), which are in none of the four
+exports, and sets what this exporter says a reader sees against what each run recorded it showed,
+claim by claim (``live-reference.json`` and its table).
 
 ``labelled`` lists every release a comparison lost in the recorded and the live runs with the label
 the repository holds for it and where that label comes from (``lost.json``), and for Erhan to
@@ -85,6 +90,7 @@ NO_VERDICT = frozenset(
 UNKNOWN = "unknown"
 ANCHOR = ("position", "document_sha256", "edition", "page", "mode", "find")  # an amendment row
 # the three LIVE runs of 18 December: a reference beside the four exports, in none of them
+REFERENCE = EVIDENCE / "2026-12-18-true-reason/live/runs.json"
 
 
 # --- the live runs --------------------------------------------------------------------------------
@@ -418,6 +424,98 @@ EXPORTS = {
 }
 
 
+# --- the LIVE reference ---------------------------------------------------------------------------
+
+
+def _as_recorded(claim: Mapping | None) -> dict:
+    """What a run record keeps of a shown claim, in the form ``reference`` compares: shown or not,
+    the digest of its words, who confirmed it, its citations and its amendment rows."""
+    if claim is None:
+        return {"released": False}
+    return {
+        "released": True,
+        "text_sha256": _sha256(claim["text"]),
+        "confirmed_by": claim["confirmed_by"],
+        "citations": list(claim["citations"]),
+        "anchors": [{k: _kept(a.get(k, UNKNOWN)) for k in ANCHOR} for a in claim["anchors"]],
+    }
+
+
+def reference(file: Path = REFERENCE) -> list[dict]:
+    """The LIVE runs of ``file`` replayed through this checkout's gate and exported as ``rows`` does,
+    claim by claim against the visible answer each run recorded (``shown``). The record keeps a shown
+    citation by its ID alone: its edition, its document's hash and the commentary page it opens are
+    not compared (``not_recorded``); ``unknown`` names what the replay cannot know either."""
+    after = passage_replay.inputs()["after"]
+    out = []
+    for run in json.loads(file.read_text(encoding="utf-8"))["runs"]:
+        if run["outcome"] != "answer":
+            continue
+        exported = {
+            r["index"]: r
+            for r in rows(replayed_live(run), run["positions"], after)
+            if r["where"] == "claims"
+        }
+        recorded = {c["index"]: c for c in run["shown"]}
+        if not recorded.keys() <= exported.keys():
+            raise ValueError(f"{run['run_id']}: a claim it showed is not in its answer")
+        for index, r in sorted(exported.items()):
+            seen, was = r["shown"], recorded.get(index)
+            replayed = (
+                {
+                    "released": True,
+                    "text_sha256": seen["text_sha256"],
+                    "confirmed_by": r["confirmed_by"],
+                    "citations": [c["passage_id"] for c in seen["citations"]],
+                    "anchors": seen["anchors"],
+                }
+                if seen["released"]
+                else {"released": False}
+            )
+            expected = _as_recorded(was)
+            _, unknown = seen_alike(seen, seen)
+            differs = expected.keys() | replayed.keys()
+            out.append(
+                {
+                    "run_id": run["run_id"],
+                    "route": run["route"],
+                    "positions": run["positions"],
+                    "index": index,
+                    "shown_recorded": was is not None,
+                    "shown_replayed": seen["released"],
+                    "equal": replayed == expected,
+                    "differs": sorted(k for k in differs if expected.get(k) != replayed.get(k)),
+                    "not_recorded": ["citations.edition", "citations.document_sha256", "links"]
+                    if seen["citations"]
+                    else [],
+                    "unknown": sorted(unknown),
+                }
+            )
+    return out
+
+
+def reference_table(found: Sequence[Mapping]) -> str:
+    """The reference as Markdown: one line per claim of each run's answer."""
+    lines = [
+        "| Run | Route | Positions | Claim | Shown, recorded | Shown, replayed | Equal "
+        "| Not in the record | Unknown to the replay |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for r in found:
+        yes = {True: "yes", False: "no"}
+        lines.append(
+            f"| {r['run_id'][-8:]} | {r['route']} | {' and '.join(r['positions'])} | {r['index'] + 1} "
+            f"| {yes[r['shown_recorded']]} | {yes[r['shown_replayed']]} | {yes[r['equal']]} "
+            f"| {', '.join(r['not_recorded']) or 'none'} | {', '.join(r['unknown']) or 'none'} |"
+        )
+    visible = [r for r in found if r["shown_recorded"]]
+    equal = sum(r["equal"] for r in visible)
+    return (
+        f"{equal} of {len(visible)} visible claims and {sum(r['equal'] for r in found)} of "
+        f"{len(found)} claims equal.\n\n" + "\n".join(lines) + "\n"
+    )
+
+
 def listed(found: Sequence[Mapping]) -> str:
     """A list as JSON, one entry per line."""
     return "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in found) + "\n]\n"
@@ -682,9 +780,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     two.add_argument("after", type=Path)
     three = todo.add_parser("labelled")
     three.add_argument("compared", type=Path)
-    for p in (one, two, three):
+    four = todo.add_parser("live")
+    for p in (one, two, three, four):
         p.add_argument("--write", type=Path, metavar="FOLDER", required=True)
     args = parser.parse_args(argv)
+    if args.todo == "live":
+        gate_replay.allow(args.write / "live-reference.json", args.write / "live-reference.md")
+        found = reference()
+        text = reference_table(found)
+        gate_replay.write(
+            {
+                args.write / "live-reference.json": listed(found),
+                args.write / "live-reference.md": f"# LIVE reference, 18 December 2026\n\n{text}",
+            }
+        )
+        print(text.split("\n", 1)[0])
+        return 0
     if args.todo == "labelled":
         known = _Labels()
         lost, context = labelled(args.compared, known)

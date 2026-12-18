@@ -189,3 +189,14 @@ def test_a_decision_and_the_visible_answer_of_its_mode_must_agree():
     with pytest.raises(ValueError, match="what the reader sees"):
         de.compared([_row(_shown("a"))], [_row(hidden)])
 
+
+# --- the LIVE reference: the three runs of 18 December ------------------------------------------------
+
+
+def test_the_live_runs_of_18_december_are_reproduced_claim_by_claim():
+    found = de.reference()
+
+    shown = [r for r in found if r["shown_recorded"]]
+    assert [sum(r["run_id"] == run for r in shown) for run in dict.fromkeys(r["run_id"] for r in found)] == [1, 11, 4]
+    assert all(r["equal"] for r in found)
+    assert all(r["shown_replayed"] == r["shown_recorded"] for r in found)
