@@ -3,6 +3,7 @@
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import { AgentPanel } from "@/components/analyst/AgentPanel";
+import { AskWith } from "@/components/analyst/AskWith";
 import { ComparisonOverview } from "@/components/analyst/ComparisonOverview";
 import { ImportPanel } from "@/components/analyst/ImportPanel";
 import { PositionCard } from "@/components/analyst/PositionCard";
@@ -54,6 +55,10 @@ export default function ChangeAnalystPage() {
   const [view, setView] = useState<ComparisonView | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [position, setPosition] = useState<PositionView | null>(null);
+  // a second position of the comparison the agent is asked about with the open one (a pair)
+  const [withCode, setWithCode] = useState("");
+  const [partner, setPartner] = useState<PositionView | null>(null);
+  const [partnerProblem, setPartnerProblem] = useState<string | null>(null);
   const [loadingPosition, setLoadingPosition] = useState(false);
   const [error, setError] = useState<Problem | null>(null);
   // a failed editions request (a missing store, for one): named in the import panel (issue #157)
@@ -131,6 +136,31 @@ export default function ChangeAnalystPage() {
     };
   }, [view, selected]);
 
+  // the pair: a code of the comparison other than the open position loads its brief
+  useEffect(() => {
+    setPartner(null);
+    setPartnerProblem(null);
+    const comparison = view?.comparison.comparison_key;
+    if (!withCode || !view || !comparison || !selected) return;
+    if (withCode === selected) {
+      setPartnerProblem("Das ist die offene Position.");
+      return;
+    }
+    if (!view.positions.some((p) => p.code === withCode)) {
+      if (/^\d{4}\.\d{2}$/.test(withCode)) setPartnerProblem("Diese Position steht nicht in diesem Vergleich.");
+      return;
+    }
+    let active = true;
+    getJson<PositionView>("/api/analyst/comparisons/" + comparison + "/positions/" + withCode)
+      .then((found) => active && setPartner(found))
+      .catch((err) => active && setPartnerProblem(asProblem(err).title));
+    return () => {
+      active = false;
+    };
+  }, [view, selected, withCode]);
+  useEffect(() => setWithCode(""), [selected]);
+  const pair = position && partner && partner.comparison_key === position.comparison_key ? partner : null;
+
   return (
     <div className="space-y-6" lang="de">
       <header className="space-y-1">
@@ -199,15 +229,22 @@ export default function ChangeAnalystPage() {
             stale={position.current === false}
           />
           <ReasonPanel position={position.code} reason={position.reason} onOpen={setOpen} />
+          <AskWith
+            codes={view ? view.positions.map((p) => p.code).filter((code) => code !== position.code) : []}
+            value={withCode}
+            onChange={setWithCode}
+            loaded={pair ? pair.code : null}
+            problem={partnerProblem}
+          />
           <AgentPanel
-            key={position.code}
-            positions={[position.code]}
+            key={position.code + (pair ? "+" + pair.code : "")}
+            positions={pair ? [position.code, pair.code] : [position.code]}
             from={position.from_edition}
             to={position.to_edition}
             comparison={position.comparison_key}
             recorded={0}
-            items={[position.item]}
-            anchors={position.anchors}
+            items={pair ? [position.item, pair.item] : [position.item]}
+            anchors={pair ? [...position.anchors, ...pair.anchors] : position.anchors}
             onOpen={setOpen}
           />
         </div>

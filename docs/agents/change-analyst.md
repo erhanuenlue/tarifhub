@@ -351,7 +351,8 @@ gives them (each file's `_provenance` or `note`, and the `run_id` and `provider`
 never a live model answer. While it runs, the console shows a banner that starts with "Mock-Modus:" and marks an agent
 answer it plays back with the chip "gespeicherte Antwort (Wiedergabe)"; its check
 results are the recorded ones. The hand-written Claude-route runs of `analyst-claude-cases.json` (attempts, notices, marks)
-and the gated runs of `analyst-gate.json`, which `gate_replay.py fixture` writes, are served only when a test picks one.
+the gated runs of `analyst-gate.json`, which `gate_replay.py fixture` writes, and the recorded runs of the demo gate in
+`analyst-demo.json`, which `build_console_fixture.py demo` reads from a running API, are served only when a test picks one.
 A hand-written run carries the chip "Mock-Antwort (Testdaten, nicht erzeugt)".
 
 ### The live browser test and the notebook
@@ -362,6 +363,14 @@ A hand-written run carries the chip "Mock-Antwort (Testdaten, nicht erzeugt)".
 # The demo question on 4700.00 with screenshots, paid (judges, and Claude on route B): ANALYST_E2E_ROUTE=local or claude
 (cd apps/tarifguard && ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS=1 ANALYST_E2E_URL=http://127.0.0.1:3000 \
   ANALYST_E2E_SHOTS=test-results/claude npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts)
+```
+
+- The demo gate, paid (Claude, the source judges and the second check): both demo pairs (4700.00 with 1368.00, 1012.00
+  with 1745.00) asked in the stored comparison, each answer held to `e2e/demo-gate.ts`, the accounting per provider read
+  from the API's run record. `ANALYST_E2E_RUNS_DIR` is the API's `TARIFHUB_ANALYST_RUNS`. Run it from `apps/tarifguard`:
+
+```bash
+ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS_DIR="$TARIFHUB_ANALYST_RUNS" ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/demo-gate npx playwright test -c playwright.analyst.config.ts e2e-live/demo-gate.live.spec.ts
 ```
 
 - The Z6 notebook runs in place: `cd notebooks/z6-change-analyst`, then

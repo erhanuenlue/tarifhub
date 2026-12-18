@@ -161,3 +161,77 @@ def test_an_occurrence_beyond_the_page_that_the_api_finds_is_refused() -> None:
         assert "page 4 holds occurrence 2" in str(exc)
     else:
         raise AssertionError("not refused")
+
+
+# --- demo: the offline gate's runs and pages (Z2 of the review of 352d7ce) -----------------------
+
+
+def _demo() -> dict:
+    return json.loads(bcf.DEMO.read_text(encoding="utf-8"))
+
+
+def _demo_api(fixture: dict, unmarked: str | None = None):
+    """An Analyst API that answers the demo fixture's own views; the view of the passage
+    ``unmarked`` finds nothing."""
+    own = fixture["_generated"]["api"]["comparison_key"]
+
+    def get(path: str, params: dict | None = None) -> dict:
+        if path == "health":
+            return {k: fixture["_generated"]["api"][k] for k in ("api_version", "manifest_sha256")}
+        if path == "comparisons":
+            return [{"comparison_key": own, "from_edition": "2026-01-01",
+                     "to_edition": "2026-07-01", "current": True}]  # fmt: skip
+        parts = path.split("/")
+        if parts[0] == "comparisons":
+            return {**fixture["positions"][parts[3]], "comparison_key": own}
+        sha, page = parts[1], int(parts[3])
+        for entry in fixture["pages"]:
+            if (entry["sha256"], entry["page"], entry["mode"], entry["find"]) == (
+                sha, page, params["mode"], params["find"],
+            ):  # fmt: skip
+                if unmarked is not None and entry["find"] == [unmarked]:
+                    return {**entry["view"], "found": False, "boxes": []}
+                return entry["view"]
+        raise AssertionError(f"not recorded: {path} {params}")
+
+    return get
+
+
+def test_the_committed_demo_fixture_is_what_its_api_answered() -> None:
+    fixture = _demo()
+    made = bcf.demo_fixture(
+        _demo_api(fixture), lambda sha: True, [], bcf.mock_positions(), bcf.API
+    )
+    assert bcf._same(made, fixture)
+    run = fixture["runs"]["run_2"]
+    released = [s["index"] for s in run["record"]["statements"] if s["where"] == "claims" and s["released"]]
+    assert released == [c["index"] for c in run["response"]["answer"]["claims"]]
+    # every place a released statement opens has the API's own view, found and marked
+    places = bcf._places(run["response"])
+    assert len(places) == sum(len(c["anchors"]) + len(c["citations"]) for c in run["response"]["answer"]["claims"])
+    assert all(e["view"]["found"] and e["view"]["boxes"] for e in fixture["pages"])
+    generated = fixture["_generated"]
+    assert generated["command"].endswith("build_console_fixture.py demo --api " + bcf.API)
+
+
+def test_a_citation_the_api_does_not_mark_refuses_the_demo_fixture() -> None:
+    fixture = _demo()
+    run = fixture["runs"]["run_2"]["response"]
+    cited = run["answer"]["claims"][-1]["citations"][0]
+    text = next(p["text"] for p in run["passages"] if p["passage_id"] == cited)
+    try:
+        bcf.demo_fixture(_demo_api(fixture, unmarked=text), lambda sha: True, [], bcf.mock_positions(), bcf.API)
+    except bcf.FixtureError as exc:
+        assert f"{cited}: page" in str(exc) and "does not mark it" in str(exc)
+    else:
+        raise AssertionError("not refused")
+
+
+def test_a_document_the_api_does_not_serve_refuses_the_demo_fixture() -> None:
+    fixture = _demo()
+    try:
+        bcf.demo_fixture(_demo_api(fixture), lambda sha: False, [], bcf.mock_positions(), bcf.API)
+    except bcf.FixtureError as exc:
+        assert "the API does not serve" in str(exc)
+    else:
+        raise AssertionError("not refused")

@@ -35,7 +35,13 @@ const CLAUDE = JSON.parse(readFileSync(new URL("./fixtures/analyst-claude-cases.
 // and a hand-written answer of which nothing holds (mock-...), sent with mock: true. "passages" is
 // live run ca-20261215T232404Z-7a054e88 over the product's own passages (issue #189).
 const GATE = JSON.parse(readFileSync(new URL("./fixtures/analyst-gate.json", import.meta.url), "utf8"));
-const CASES = { ...CLAUDE, ...GATE };
+// The runs the offline demo gate replays (e2e/demo-gate.spec.ts), each as "demo_<name>", the API's
+// page view of every place their released statements open and the stored briefs of their positions
+// that no other fixture holds, all read from the real API (Z2 of the review of 352d7ce;
+// tools/commentary_rag/build_console_fixture.py demo).
+const DEMO = JSON.parse(readFileSync(new URL("./fixtures/analyst-demo.json", import.meta.url), "utf8"));
+const DEMO_RUNS = Object.fromEntries(Object.entries(DEMO.runs).map(([name, run]) => ["demo_" + name, run.response]));
+const CASES = { ...CLAUDE, ...GATE, ...DEMO_RUNS };
 // The API's own page views of the passages of the run "passages" (GATE), one per passage text
 // (tools/commentary_rag/passage_replay.py console; issue #186).
 const PASSAGE_PAGES = JSON.parse(readFileSync(new URL("./fixtures/analyst-passages.json", import.meta.url), "utf8")).pages;
@@ -48,7 +54,8 @@ const AMENDMENT = JSON.parse(readFileSync(new URL("./fixtures/analyst-amendment.
 // occurrence its brief counted; one more view asks for an occurrence the page does not hold (F05 of
 // the review of 352d7ce; tools/commentary_rag/build_console_fixture.py pages, from the real API).
 const OCCURRENCE = JSON.parse(readFileSync(new URL("./fixtures/analyst-occurrence.json", import.meta.url), "utf8"));
-const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position, ...OCCURRENCE.positions };
+const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position, ...OCCURRENCE.positions, ...DEMO.positions };
+const COUNTED = [...OCCURRENCE.pages, ...DEMO.pages];
 const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.page]: AMENDMENT.page };
 const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
@@ -236,7 +243,7 @@ createServer((req, res) => {
     if (sub === "pages") {
       const own = PASSAGE_PAGES.find((p) => p.view.sha256 === sha && p.view.page === Number(page) && p.find === url.searchParams.get("find"));
       const asked = url.searchParams.get("occurrence");
-      const counted = OCCURRENCE.pages.find(
+      const counted = COUNTED.find(
         (p) =>
           p.sha256 === sha &&
           p.page === Number(page) &&
