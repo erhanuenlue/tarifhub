@@ -169,6 +169,23 @@ it. Without `shown` every row equals the export of 18 December. The 59 files pin
 Committed: [decisions/new](2026-12-18-visible-measure/decisions/new/) (the four exports of this branch),
 [compared](2026-12-18-visible-measure/decisions/compared/), the LIVE reference and the regenerated decision report.
 
+## Independent review
+
+One read-only Codex review (codex-cli 0.177.1, model `gpt-6.3-astra`, reasoning effort `ultra`, sandbox read-only) of
+`352d7ce..778b9ff` against the ticket's acceptance criteria, in a fresh clone at `778b9ff` with an empty uncommitted diff, no
+`.env*` file but the tracked public templates, nothing under `tools/commentary_rag/local/` and no read of any
+`.claude/agent-memory/` folder. It confirmed the four exports, the LIVE reference, the corrected V1b figures and the 59 pins, and
+reported no P1 and one P2:
+
+| Finding | Reproduced | Correction |
+| --- | --- | --- |
+| P2 (criterion 3, F18): `judge_decision.py --write` checked only the tables' `not_complete`, but the report also reads the raw logs; with complete tables and one V1b call of S2 (`r002`, pass 2) taken out of the raw log it wrote 95 calls instead of 96 and USD 0.4072 instead of 0.4113 | yes, and the same with pass 3 of today's check of S2 taken out (both wrote a report) | the report refuses unless every variant (`judge_eval.final`) and today's check (`today_s_check`) are complete in the raw logs too; a failing test first, then green; on the committed logs the report is byte-identical |
+
+**Recheck of the correction only.** One read-only Codex run (codex-cli 0.177.1, `gpt-6.3-astra`, `ultra`) of `778b9ff..a3e5bc2`
+in a fresh clone at `a3e5bc2` with an empty uncommitted diff, with criterion 3 and the correction. It reported no finding: every
+set is checked for incomplete tables and raw logs before anything is computed or written, and the path for complete data is
+unchanged.
+
 ## Limits
 
 - **The commentary's document hash is unknown to the replay.** No stored passage carries it (the API reads it from the manifest per
@@ -179,6 +196,8 @@ Committed: [decisions/new](2026-12-18-visible-measure/decisions/new/) (the four 
 - **What the console and the PDF viewer mark** (F05) is not measured here: that is the ticket «Demo-Belege».
 - **The folder of 18 December is not closed to the report commands.** `gate_replay.allow` refuses only the measurements before it;
   this ticket left `gate_replay.py` out of its scope and checked the folder by its diff.
+- **The page of 17 December is left as it stands.** Its note on (e), «counts only the calls the product would make», describes
+  what `added()` counted then; this page records the correction, and the earlier page is not edited.
 
 ## Rerun
 
