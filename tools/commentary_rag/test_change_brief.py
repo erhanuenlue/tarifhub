@@ -857,14 +857,29 @@ def july_with(*lines: str) -> list[list[str]]:
     return july
 
 
-def styled_july() -> bytes:
+def styled_july(*, twice: bool = False) -> bytes:
     """July set as the BAG prints it where the parser's reading of a page goes wrong (F08 of the
     review of 352d7ce): a footnote at the foot of a page whose marker stands in another section, a
     heading over two lines whose second names the position, and a sentence that ends its page with
-    a colon and goes on with a list on the next."""
-    from test_section_reader import BODY, HEAD, NOTE, styled_pdf  # noqa: PLC0415
+    a colon and goes on with a list on the next. ``twice``: sections 2.3 and 2.4 of page 2 each
+    end with the same in-force sentence, as sections 2.2 and 2.3 do on page 4 of July 2026 (F05)."""
+    from test_section_reader import BODY, styled_pdf  # noqa: PLC0415
 
-    return styled_pdf(
+    pages = july_pages()
+    if twice:
+        for after in ("In der AL wird die Referenzierung", "der Zuschläge pro Tag angepasst."):
+            at = next(n for n, line in enumerate(pages[1]) if line[0].startswith(after))
+            pages[1].insert(at + 1, (TWICE, BODY, 0))
+    return styled_pdf(pages)
+
+
+TWICE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+
+
+def july_pages() -> list[list[tuple[str, float, int]]]:
+    from test_section_reader import BODY, HEAD, NOTE  # noqa: PLC0415
+
+    return (
         [
             [(line, BODY, 0) for line in JULY_COMMENTARY[0]],
             [
@@ -899,6 +914,23 @@ def styled_july() -> bytes:
     )
 
 
+def test_a_sentence_printed_twice_on_a_page_is_quoted_at_its_own_occurrence(
+    tmp_path, env, capsys, monkeypatch
+):
+    """F05: the brief counts, in reading order, how often its quote stands on the page before it;
+    the anchor carries that occurrence to the viewer."""
+    env["manifest"] = build_repo(tmp_path / "twice", july_pdf=styled_july(twice=True))
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'twice' / 'al.db'}")
+
+    (auftragstaxe,) = brief(env, capsys, "4700.00")["positions"]
+
+    (second,) = [e for e in auftragstaxe["in_force"] if e["text"] == TWICE]
+    assert (second["section"], second["page"], second["occurrence"]) == ("2.4", 2, 1)
+    once = [e for e in auftragstaxe["in_force"] if e["text"] != TWICE]
+    assert once and {e["occurrence"] for e in once} == {0}  # the control: printed once
+    assert {e["occurrence"] for e in auftragstaxe["commentary"]} == {0}
+
+
 def test_the_brief_reads_the_page_as_printed(tmp_path, env, capsys, monkeypatch):
     """F08: the brief reads the passages the agent reads. No quote carries a footnote's text, a
     position named in a heading's second line owns its section, and a sentence that ends its page
@@ -920,6 +952,7 @@ def test_the_brief_reads_the_page_as_printed(tmp_path, env, capsys, monkeypatch)
         "• Das Argument der Zentralisierung trifft nicht zu.",
         "page_verified": True,
         "url": f"{BAG}{JUL}/Kommentar%20{JUL}.pdf#page=4",
+        "occurrence": 0,  # the list stands once on its page (F05)
     }
     assert all(e["continued"] is None for e in quotes if e is not opened)  # closed sentences
     own = [e for e in screening["commentary"] if e["section"] == "2.5"]

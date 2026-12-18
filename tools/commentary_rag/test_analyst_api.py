@@ -167,6 +167,68 @@ def test_a_quote_over_a_page_break_opens_both_pages_at_their_own_words(
         assert view["found"] is True and view["boxes"], anchor["page"]
 
 
+# --- one sentence printed twice on a page (F05 of the review of 352d7ce) ---------------------------
+
+SENTENCE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+
+
+def _line(text: str, y: float) -> list[tuple[str, float, float, float, float]]:
+    x, out = 50.0, []
+    for word in text.split():
+        out.append((word, x, y, x + 6 * len(word), y + 12))
+        x += 6 * len(word) + 4
+    return out
+
+
+TWICE_ON_A_PAGE = [
+    *_line("2.2 Immunhämatologie", 50),
+    *_line(SENTENCE, 64.4),
+    *_line("2.3 Genetische Positionen", 290),
+    *_line(SENTENCE, 307.5),
+]
+
+
+@pytest.mark.parametrize(("occurrence", "y"), [(None, 64.4), (0, 64.4), (1, 307.5)])
+def test_a_quote_is_marked_at_the_occurrence_the_brief_counted(occurrence, y):
+    found, boxes = analyst_api.mark_text(TWICE_ON_A_PAGE, SENTENCE, occurrence=occurrence)
+    assert found and len(boxes) == len(SENTENCE.split())
+    assert {b[1] for b in boxes} == {y}
+
+
+@pytest.mark.parametrize("occurrence", [2, 7])
+def test_an_occurrence_the_page_does_not_hold_is_not_found_and_marks_nothing(occurrence):
+    assert analyst_api.mark_text(TWICE_ON_A_PAGE, SENTENCE, occurrence=occurrence) == (False, [])
+
+
+def test_the_page_view_marks_the_occurrence_it_is_asked_for(
+    api, env, tmp_path, monkeypatch  # noqa: F811 - the fixture imported above
+):
+    import test_change_brief  # noqa: PLC0415 - the generated July of that test
+
+    manifest = test_change_brief.build_repo(
+        tmp_path / "twice", july_pdf=test_change_brief.styled_july(twice=True)
+    )
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'twice' / 'al.db'}")
+    monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(manifest))
+    body = get_brief(api, "4700.00").json()
+    (anchor,) = [
+        a for a in body["anchors"] if a["claim"] == "in_force" and a["text"] == test_change_brief.TWICE
+    ]
+    assert (anchor["page"], anchor["occurrence"]) == (2, 1)
+
+    def view(**extra):
+        params = {"mode": "text", "find": anchor["find"], **extra}
+        return api.get(
+            f"/api/v1/sources/{anchor['document_sha256']}/pages/2", params=params
+        ).json()
+
+    first, second, impossible = view(), view(occurrence=1), view(occurrence=2)
+    assert first["found"] and second["found"]
+    assert min(b["y0"] for b in second["boxes"]) > max(b["y1"] for b in first["boxes"])
+    assert view(occurrence=0)["boxes"] == first["boxes"]  # no occurrence: the first, as before
+    assert (impossible["found"], impossible["boxes"]) == (False, [])
+
+
 def test_a_commentary_quote_is_marked_on_its_page_across_its_lines(api):
     body = get_brief(api, "1368.00").json()
     quote = next(

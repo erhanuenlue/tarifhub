@@ -63,6 +63,7 @@ _NOTATION = re.compile(r"(\d{4})(?:\.(\d{1,2}))?")
 _MIN_DESIGNATION = 6  # shorter designations are too generic to match as words
 _LONG_SENTENCE = 600  # longer sentences are cut to a window around the match
 _FOOTNOTE = "footnote"  # product_passages.cut: a footnote's own passage
+_EXCERPT = re.compile(r"\[…\]|…")  # the marks of a window of a long sentence (_window)
 _CLOSED = (".", "?", "!", "»", ")", '"', "“", "”", "’", "'")  # a sentence that ends here
 _WINDOW = 240
 _MONTHS = (
@@ -219,6 +220,7 @@ class Continuation:
     text: str
     page_verified: bool
     url: str | None
+    occurrence: int = 0  # how often the text stands on its page before here (F05)
 
 
 @dataclass(frozen=True)
@@ -242,6 +244,9 @@ class Evidence:
     pairs: tuple[tuple[str, str], ...] = ()  # every "von X TP auf Y TP" of the whole sentence
     matched: tuple[str, ...] = ()  # content: the words of the text edit the sentence carries
     continued: Continuation | None = None  # the sentence ends its page open and goes on here
+    # how often the quote stands on its page before here, in reading order: the viewer marks that
+    # occurrence of an equal text (F05 of the review of 352d7ce; 0 for a text printed once)
+    occurrence: int = 0
 
 
 @dataclass(frozen=True)
@@ -520,6 +525,11 @@ def _units(group: list[corpus.Passage]) -> list[tuple[str, str, corpus.Passage]]
     return units
 
 
+def _spelled(text: str) -> str:
+    """A quote as the run of its words, without the excerpt marks of a window."""
+    return " ".join(_EXCERPT.sub(" ", corpus.normalize(text)).split())
+
+
 def _open(sentence: str) -> bool:
     """Whether a sentence that ends its page goes on: a colon, or no closing mark (as
     passage_links.continuations reads a passage's end)."""
@@ -565,8 +575,33 @@ class _Commentaries:
                 text=text,
                 page_verified=on_page(text, self.pages[at.edition][at.page - 1]),
                 url=f"{url}#page={at.page}" if url else None,
+                occurrence=self.occurrence(at, taken[0][1], text),
             )
         return out
+
+    @functools.cached_property
+    def read_order(self) -> dict[tuple[str, int], list[tuple[str, str]]]:
+        """Each page's headings and sentences as a reader meets them, (passage ID, text): the
+        text of each section in order, then the footnotes printed at the foot of the page."""
+        body, notes = {}, {}
+        for group in _groups(self.passages()):
+            into = notes if group[0].split == _FOOTNOTE else body
+            for _, text, passage in _units(group):
+                key = (passage.edition, passage.page)
+                into.setdefault(key, []).append((passage.passage_id, text.strip()))
+        return {k: body.get(k, []) + notes.get(k, []) for k in {*body, *notes}}
+
+    def occurrence(self, passage: corpus.Passage, whole: str, text: str) -> int:
+        """How often ``text`` (a quote of the sentence ``whole``) stands on its page before the
+        place of ``whole``, in reading order (F05 of the review of 352d7ce): page 4 of July 2026
+        prints «Diese Änderungen treten per 1. Juli 2026 in Kraft.» in 2.2 and again in 2.3."""
+        wanted = _spelled(text)
+        before = 0
+        for passage_id, unit in self.read_order.get((passage.edition, passage.page), []):
+            if (passage_id, unit) == (passage.passage_id, whole.strip()):
+                return before
+            before += _spelled(unit).count(wanted) if wanted else 0
+        return before
 
     def evidence(  # noqa: PLR0913 - one quote, its place and its section
         self,
@@ -597,6 +632,7 @@ class _Commentaries:
             continued=self.continued.get(
                 (passage.edition, passage.page, passage.section, whole.strip())
             ),
+            occurrence=self.occurrence(passage, whole, text),
         )
 
     def passages(self) -> list[corpus.Passage]:

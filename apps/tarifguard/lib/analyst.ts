@@ -65,6 +65,9 @@ export interface Evidence {
   /** The sentence ends its page open: what the next page continues it with (absent before brief
    * version 5, F08 of the review of 352d7ce). */
   continued?: EvidenceContinued | null;
+  /** How often the quote stands on its page before here, in reading order (F05 of the review of
+   * 352d7ce; absent in a brief stored before it: the first). */
+  occurrence?: number;
 }
 
 /** What the next page prints of a quoted sentence that ends its page open, verbatim. */
@@ -75,6 +78,7 @@ export interface EvidenceContinued {
   text: string;
   page_verified: boolean;
   url: string | null;
+  occurrence?: number;
 }
 
 export interface Coverage {
@@ -139,6 +143,9 @@ export interface Anchor {
   stated: string | null;
   text: string | null;
   bag_url: string | null;
+  /** mode text: which occurrence of an equal text on its page the brief quotes, counted from 0
+   * in reading order (F05 of the review of 352d7ce); absent: the first. */
+  occurrence?: number | null;
 }
 
 /** The frozen record behind an official value, read-only. */

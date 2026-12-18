@@ -43,7 +43,12 @@ const PASSAGE_PAGES = JSON.parse(readFileSync(new URL("./fixtures/analyst-passag
 // captured from the real API: the position of the case "amendment_only" (GATE, issue #194), whose one
 // statement has no other place than that row.
 const AMENDMENT = JSON.parse(readFileSync(new URL("./fixtures/analyst-amendment.json", import.meta.url), "utf8"));
-const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position };
+// The stored briefs of 1012.00 and 6203.56 and the API's own page views of their in-force quotes:
+// page 4 of July 2026 prints that sentence in 2.2 and again in 2.3, and each view marks the
+// occurrence its brief counted; one more view asks for an occurrence the page does not hold (F05 of
+// the review of 352d7ce; tools/commentary_rag/build_console_fixture.py pages, from the real API).
+const OCCURRENCE = JSON.parse(readFileSync(new URL("./fixtures/analyst-occurrence.json", import.meta.url), "utf8"));
+const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position, ...OCCURRENCE.positions };
 const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.page]: AMENDMENT.page };
 const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
@@ -230,7 +235,16 @@ createServer((req, res) => {
     if (sub === "pages" && last === "image") return send(res, 200, pageImage(page), "image/svg+xml");
     if (sub === "pages") {
       const own = PASSAGE_PAGES.find((p) => p.view.sha256 === sha && p.view.page === Number(page) && p.find === url.searchParams.get("find"));
-      const view = own?.view ?? PAGES[sha + "/" + page];
+      const asked = url.searchParams.get("occurrence");
+      const counted = OCCURRENCE.pages.find(
+        (p) =>
+          p.sha256 === sha &&
+          p.page === Number(page) &&
+          p.mode === url.searchParams.get("mode") &&
+          JSON.stringify(p.find) === JSON.stringify(url.searchParams.getAll("find")) &&
+          String(p.occurrence ?? "") === (asked ?? ""),
+      );
+      const view = counted?.view ?? own?.view ?? PAGES[sha + "/" + page];
       if (view) return send(res, 200, view);
       return send(res, 200, {
         sha256: sha, page: Number(page), pages: 999, width: 595, height: 842, mode: "none",

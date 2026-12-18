@@ -52,9 +52,18 @@ export function PositionCard({
   const mine = anchors.filter((a) => a.position === item.bag_code);
   const official = mine.filter((a) => a.mode === "row");
   const workbook = mine.filter((a) => a.mode === "cells");
-  const quoteAnchor = (claim: string, evidence: { edition: string; page: number; text: string }) =>
+  // a text printed twice on a page has one anchor per occurrence (F05): match it too
+  const quoteAnchor = (
+    claim: string,
+    evidence: { edition: string; page: number; text: string; occurrence?: number },
+  ) =>
     mine.find(
-      (a) => a.claim === claim && a.edition === evidence.edition && a.page === evidence.page && a.text === evidence.text,
+      (a) =>
+        a.claim === claim &&
+        a.edition === evidence.edition &&
+        a.page === evidence.page &&
+        a.text === evidence.text &&
+        (a.occurrence ?? 0) === (evidence.occurrence ?? 0),
     );
   const continuedAnchor = (claim: string, evidence: Evidence) =>
     evidence.continued ? quoteAnchor(claim, { ...evidence.continued, edition: evidence.edition }) : undefined;

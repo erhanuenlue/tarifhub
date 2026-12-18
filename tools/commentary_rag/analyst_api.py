@@ -113,6 +113,7 @@ _MAX_POSITIONS = (
 )
 _MAX_PAGE = 5000
 _MAX_FIND = 12  # words or phrases one highlight request may name
+_MAX_OCCURRENCE = 99  # the occurrence of a quoted text a page view may ask for (F05)
 _MAX_FIND_CHARS = 1200
 _RENDER_DPI = 110  # readable on screen, about 0.3 MB per A4 page
 _KIND_OF_CHECK = {  # a check's source -> the manifest document kind that states it
@@ -233,6 +234,9 @@ class Anchor(BaseModel):
     bag_url: str | None = (
         None  # the official BAG download, with #page=N where a page is known
     )
+    # mode text: which occurrence of an equal text on the page the brief quotes, counted from 0
+    # in reading order (F05 of the review of 352d7ce); None marks the first, as before
+    occurrence: int | None = None
 
 
 class FrozenRef(BaseModel):
@@ -662,8 +666,11 @@ def page_view(
     page: Annotated[int, PathParam(ge=1, le=_MAX_PAGE)],
     mode: Literal["row", "text", "none"] = "none",
     find: Annotated[list[str] | None, Query(max_length=_MAX_FIND)] = None,
+    occurrence: Annotated[int | None, Query(ge=0, le=_MAX_OCCURRENCE)] = None,
 ) -> PageView:
-    """The page's size and the marked boxes of the claim (row or quoted text)."""
+    """The page's size and the marked boxes of the claim (row or quoted text). ``occurrence``
+    (mode text): which of several equal texts on the page to mark, as the brief counted them;
+    one the page does not hold is not found and marks nothing (F05)."""
     data, document = DOCUMENTS.verified(sha256)
     if document.media_type != "application/pdf":
         raise _Refusal(422, "Keine PDF-Quelle", "pages exist only for PDF documents")
@@ -677,7 +684,7 @@ def page_view(
     if mode == "row" and terms:
         found, boxes = mark_row(words, terms)
     elif mode == "text" and terms:
-        found, boxes = mark_text(words, " ".join(terms))
+        found, boxes = mark_text(words, " ".join(terms), occurrence=occurrence)
     else:
         found, boxes = True, []
     return PageView(
@@ -813,10 +820,10 @@ def anchors(built: change_brief.Brief) -> list[Anchor]:
         ):
             for evidence in quoted:
                 # a sentence over a page break opens each of its two pages at its own words (F08)
-                for page, text, verified in (
-                    (evidence.page, evidence.text, evidence.page_verified),
+                for page, text, verified, occurrence in (
+                    (evidence.page, evidence.text, evidence.page_verified, evidence.occurrence),
                     *(
-                        [(more.page, more.text, more.page_verified)]
+                        [(more.page, more.text, more.page_verified, more.occurrence)]
                         if (more := evidence.continued)
                         else []
                     ),
@@ -831,6 +838,7 @@ def anchors(built: change_brief.Brief) -> list[Anchor]:
                         find=[_plain(text)],
                         status="verified_on_page" if verified else "not_on_page",
                         text=text,
+                        occurrence=occurrence,
                     )
         for edition in (
             built.from_edition["effective_date"],
@@ -977,7 +985,9 @@ def _tokens(text: str) -> list[str]:
     return [t.casefold() for t in _TOKEN.findall(text)]
 
 
-def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
+def mark_text(
+    words: list[Word], text: str, *, occurrence: int | None = None
+) -> tuple[bool, list[Rect]]:
     """Mark the page words that spell the quoted text, in order, in one or more regions.
 
     Line-break hyphens are joined ("Neugebo-" + "renen"), a few words may be skipped on either
@@ -988,6 +998,10 @@ def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
     inside a run with its neighbours: a slip may skip a word, never a number, and a number found
     alone elsewhere on the page does not count (review S7: the sentence on 1474.10 with 1777.00
     put in its place was found).
+
+    ``occurrence`` (F05 of the review of 352d7ce): of the equally long first runs, in the order of
+    the page, the one the brief counted; when the page holds fewer, nothing is found or marked.
+    None takes the first, as before.
     """
     wanted = _tokens(text)
     if not wanted:
@@ -1000,17 +1014,26 @@ def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
             flat.append((token, word, word[0].endswith("-")))
     marked: list[Word] = []
     numbers_marked: set[int] = set()
-    matched, j = 0, 0
+    matched, j, first = 0, 0, True
     while j < len(wanted):
         best: tuple[int, int, list[Word], list[int]] = (0, j, [], [])
-        for start, (token, _, _) in enumerate(flat):
-            if token == wanted[j]:
-                run = _run(flat, wanted, start, j)
-                if run[0] > best[0]:
-                    best = run
+        runs = [
+            _run(flat, wanted, start, j)
+            for start, (token, _, _) in enumerate(flat)
+            if token == wanted[j]
+        ]
+        for run in runs:
+            if run[0] > best[0]:
+                best = run
         if best[0] == 0:
             j += 1  # a word of the quote that is not on the page
             continue
+        if first and occurrence is not None:
+            equal = [run for run in runs if run[0] == best[0]]  # in the order of the page
+            if occurrence >= len(equal):
+                return False, []
+            best = equal[occurrence]
+        first = False
         matched, j = matched + best[0], best[1]
         marked += best[2]
         if best[0] >= 2 or len(wanted) <= 2:

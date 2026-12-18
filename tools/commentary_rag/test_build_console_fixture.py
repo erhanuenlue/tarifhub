@@ -69,3 +69,95 @@ def test_a_validity_sentence_no_pattern_matches_is_refused(tmp_path) -> None:
     path = tmp_path / "analyst-comparison.json"
     path.write_text(bcf.dumped(fixture), encoding="utf-8")
     assert bcf.main(["rules", "--fixture", str(path)]) == 2
+
+
+# --- pages: the occurrence fixture (F05 of the review of 352d7ce) ---------------------------------
+
+SENTENCE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+
+
+def _occurrence() -> dict:
+    return json.loads(bcf.OCCURRENCE.read_text(encoding="utf-8"))
+
+
+def _key() -> str:
+    return json.loads(bcf.COMPARISON.read_text(encoding="utf-8"))["view"]["comparison"][
+        "comparison_key"
+    ]
+
+
+def _api(fixture: dict, **changed):
+    """An Analyst API that answers what the fixture records it answered (its own key, its views),
+    with ``changed`` page views by occurrence."""
+    own = fixture["_generated"]["api"]["comparison_key"]
+    asked = []
+
+    def get(path: str, params: dict | None = None) -> dict:
+        asked.append((path, params))
+        if path == "health":
+            return {k: fixture["_generated"]["api"][k] for k in ("api_version", "manifest_sha256")}
+        if path == "comparisons":
+            return [{"comparison_key": own, "from_edition": "2026-01-01",
+                     "to_edition": "2026-07-01", "current": True}]  # fmt: skip
+        parts = path.split("/")
+        if parts[0] == "comparisons":
+            assert parts[1] == own
+            return {**fixture["positions"][parts[3]], "comparison_key": own}
+        sha, page = parts[1], int(parts[3])
+        occurrence = (params or {}).get("occurrence")
+        for entry in fixture["pages"]:
+            if (entry["sha256"], entry["page"], entry["find"], entry["occurrence"]) == (
+                sha, page, params["find"], occurrence,
+            ):  # fmt: skip
+                return changed.get(f"o{occurrence}", entry["view"])
+        raise AssertionError(f"not recorded: {path} {params}")
+
+    return get, asked
+
+
+def test_the_committed_occurrence_fixture_is_what_its_api_answered() -> None:
+    fixture = _occurrence()
+    get, asked = _api(fixture)
+    made = bcf.occurrence_pages(get, _key())
+    assert bcf._same(made, fixture)
+    marks = {
+        (code, a["page"], a["occurrence"])
+        for code, view in fixture["positions"].items()
+        for a in view["anchors"]
+        if a["claim"] == "in_force" and a["text"] == SENTENCE
+    }
+    assert marks == {("1012.00", 4, 0), ("6203.56", 4, 1)}
+    views = {e["occurrence"]: e["view"] for e in fixture["pages"]}
+    assert (views[0]["found"], views[1]["found"], views[2]["found"]) == (True, True, False)
+    assert views[2]["boxes"] == []
+    lines = {o: min(round(b["y0"] * v["height"], 1) for b in v["boxes"]) for o, v in views.items() if v["boxes"]}
+    assert lines == {0: 64.4, 1: 307.5}
+    # the console's own query: mode, the words, the occurrence the brief counted
+    assert ("sources", 1, "text", [SENTENCE]) in [
+        (p.split("/")[0], q["occurrence"], q["mode"], q["find"])
+        for p, q in asked
+        if q and "occurrence" in q
+    ]
+    assert {v["comparison_key"] for v in fixture["positions"].values()} == {_key()}
+
+
+def test_a_counted_occurrence_the_api_does_not_mark_is_refused() -> None:
+    fixture = _occurrence()
+    get, _ = _api(fixture, o1={**fixture["pages"][1]["view"], "found": False, "boxes": []})
+    try:
+        bcf.occurrence_pages(get, _key())
+    except bcf.FixtureError as exc:
+        assert "6203.56: page 4 does not mark its quote" in str(exc)
+    else:
+        raise AssertionError("not refused")
+
+
+def test_an_occurrence_beyond_the_page_that_the_api_finds_is_refused() -> None:
+    fixture = _occurrence()
+    get, _ = _api(fixture, o2=fixture["pages"][1]["view"])
+    try:
+        bcf.occurrence_pages(get, _key())
+    except bcf.FixtureError as exc:
+        assert "page 4 holds occurrence 2" in str(exc)
+    else:
+        raise AssertionError("not refused")

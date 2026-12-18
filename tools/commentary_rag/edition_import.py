@@ -83,6 +83,7 @@ STEPS = (
 # 5 (2026-12-18, F08 of the review of 352d7ce): the brief reads the product's passages (footnotes
 # apart, headings whole) and carries a sentence over a page break (Evidence.continued); index v3.
 # F09: a deadline or an evaluation period has a rule of its own in the stored reasons.
+# F05: each quote carries its occurrence on its page, and its anchor the same (Anchor.occurrence).
 BRIEF_VERSION = 5
 
 

@@ -234,6 +234,41 @@ describe("PositionCard quote over a page break (F08)", () => {
   });
 });
 
+describe("PositionCard sentence printed twice on its page (F05)", () => {
+  it("opens each quote at the occurrence the brief counted, not the first equal one", () => {
+    const p = position("4700.00");
+    const sentence = "Diese Änderungen treten per 1. Juli 2026 in Kraft.";
+    const base = p.item.in_force[0] ?? p.item.commentary[0];
+    const quote = (section: string, occurrence: number) => ({
+      ...base,
+      passage_id: `2026-07-01/p4/s${section}/1`,
+      page: 4,
+      section,
+      match: "section",
+      text: sentence,
+      continued: null,
+      occurrence,
+    });
+    const own = p.anchors.find((a) => a.kind === "commentary_pdf")!;
+    const anchor = (occurrence: number) => ({ ...own, claim: "in_force", page: 4, text: sentence, find: [sentence], occurrence });
+    const opened: (number | null | undefined)[] = [];
+    render(
+      <PositionCard
+        item={{ ...p.item, in_force: [quote("2.2", 0), quote("2.3", 1)] }}
+        anchors={[...p.anchors, anchor(0), anchor(1)]}
+        excerpts={p.excerpts}
+        records={p.records}
+        onOpen={(a) => opened.push(a.occurrence)}
+      />,
+    );
+    const section = screen.getByRole("heading", { name: /^Inkrafttreten laut Kommentar/ }).closest("section")!;
+    within(section)
+      .getAllByRole("button", { name: /Stelle zeigen/ })
+      .forEach((button) => button.click());
+    expect(opened).toEqual([0, 1]);
+  });
+});
+
 describe("ReasonPanel validity rules (F09)", () => {
   it("shows a deadline as a deadline and the date in force as from when, as the backend labels them", () => {
     const p = position("1368.00");

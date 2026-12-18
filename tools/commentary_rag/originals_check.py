@@ -615,3 +615,52 @@ def _page_boxes(pid: str) -> list[dict]:
     view = analyst_api.page_view(sha256, record["page"], "text", [record["text"]])
     assert view.found
     return view.model_dump()["boxes"]
+
+
+# --------------------------------------------------------------------------- #
+# One sentence printed twice on a page (F05 of the review of 352d7ce)
+# --------------------------------------------------------------------------- #
+
+IN_FORCE_TWICE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+
+
+@pytest.mark.parametrize(
+    ("bag", "where"), [("1012.00", ("2.2", 0, 64.4)), ("6203.56", ("2.3", 1, 307.5))]
+)
+def test_the_in_force_sentence_of_page_4_is_marked_in_the_section_of_its_position(
+    named, originals, bag, where
+) -> None:
+    """Page 4 of July prints the sentence in 2.2 (y 64.4) and again in 2.3 (y 307.5): the brief
+    counts which one it quotes, and the page view marks that one alone."""
+    import analyst_api  # noqa: PLC0415 - the API's own marking of a page
+
+    section, occurrence, y = where
+
+    (quote,) = [e for e in named[JUL].position(bag)["in_force"] if e["text"] == IN_FORCE_TWICE]
+    assert (quote["section"], quote["page"], quote["occurrence"]) == (section, 4, occurrence)
+    _, _, words = analyst_api.page_words(originals[JUL], 4)
+    found, boxes = analyst_api.mark_text(words, quote["text"], occurrence=quote["occurrence"])
+    lines = {round(b[1], 1) for b in boxes}  # 2.3 goes on to the next line (y 320.6)
+    assert found and min(lines) == y and not lines & {64.4, 307.5} - {y}
+    assert analyst_api.mark_text(words, quote["text"], occurrence=2) == (False, [])  # no third
+
+
+def test_the_console_s_occurrence_fixture_is_the_api_s_marking_of_the_original(originals) -> None:
+    """apps/tarifguard/tests/fixtures/analyst-occurrence.json (build_console_fixture.py pages):
+    each page view it holds is what the API's marking gives on the original today."""
+    import analyst_api  # noqa: PLC0415 - the API's own marking of a page
+    import build_console_fixture  # noqa: PLC0415
+
+    fixture = json.loads(build_console_fixture.OCCURRENCE.read_text(encoding="utf-8"))
+    by_sha = {hashlib.sha256(data).hexdigest(): data for data in originals.values()}
+    for entry in fixture["pages"]:
+        width, height, words = analyst_api.page_words(by_sha[entry["sha256"]], entry["page"])
+        found, boxes = analyst_api.mark_text(
+            words, " ".join(entry["find"]), occurrence=entry["occurrence"]
+        )
+        view = entry["view"]
+        assert (found, view["width"], view["height"]) == (view["found"], width, height)
+        assert [
+            {"x0": x0 / width, "y0": y0 / height, "x1": x1 / width, "y1": y1 / height}
+            for x0, y0, x1, y1 in boxes
+        ] == view["boxes"]

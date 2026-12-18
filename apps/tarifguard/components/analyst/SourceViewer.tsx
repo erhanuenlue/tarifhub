@@ -90,6 +90,8 @@ function Page({
     if (marked && anchor.find.length) {
       query.set("mode", anchor.mode);
       anchor.find.forEach((term) => query.append("find", term));
+      // the occurrence the brief counted of a text printed more than once on the page (F05)
+      if (anchor.mode === "text" && anchor.occurrence != null) query.set("occurrence", String(anchor.occurrence));
     }
     fetch("/api/analyst/sources/" + anchor.document_sha256 + "/pages/" + page + "?" + query)
       .then(async (res) => {
@@ -104,6 +106,8 @@ function Page({
     };
   }, [anchor, page, marked]);
 
+  // not found: the warning alone, no mark that could stand somewhere else on the page (F05)
+  const missing = view !== null && marked && view.mode !== "none" && !view.found;
   const local = "/api/analyst/sources/" + anchor.document_sha256 + "#page=" + page;
   const official = anchor.bag_url ? anchor.bag_url.replace(/#page=\d+$/, "") + "#page=" + page : null;
 
@@ -160,10 +164,10 @@ function Page({
           Auf der Seite: <span className="value-certified">{anchor.stated}</span>
         </p>
       ) : null}
-      {view && marked && view.mode !== "none" && !view.found ? (
+      {missing ? (
         <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-warning" data-testid="viewer-not-found">
-          Die Stelle wurde auf dieser Seite nicht vollständig gefunden; die Seite wird mit dem
-          Gefundenen markiert gezeigt.
+          Die Stelle wurde auf dieser Seite nicht vollständig gefunden; die Seite wird ohne Markierung
+          gezeigt.
         </p>
       ) : null}
       {view ? (
@@ -179,7 +183,7 @@ function Page({
               The corners are square: a browser smooths a rounded corner differently when it repaints
               the page than when it first paints it, and the marks have to be drawn the same every time
               (e2e-live/original-page.ts compares the row with reference screenshots, pixel for pixel). */}
-          {view.boxes.map((box, i) => (
+          {(missing ? [] : view.boxes).map((box, i) => (
             <span
               key={i}
               data-testid="viewer-mark"
