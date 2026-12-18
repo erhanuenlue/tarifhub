@@ -15,6 +15,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -22,6 +23,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyst_api
+import answer_gate
+import decision_export
 import second_check
 from test_analyst_api import CitingOllama, _local
 from test_analyst_api import api  # noqa: F401 - the shared API fixture
@@ -106,7 +109,7 @@ def test_no_wording_of_a_refused_statement_is_anywhere_in_the_response(
     ]
     assert [a["page"] for a in run["answer"]["claims"][0]["anchors"]] == [4]
     assert [(n["name"], n["cause"]) for n in run["verification"]["not_released"]] == [
-        ("Aussage 1", "contradicts_brief"),
+        ("Aussage 1", "brief_unconfirmed"),
         ("Aussage 3", "judges_disagree"),
         ("Aussage 4", "number_not_in_citation"),
     ]
@@ -127,6 +130,36 @@ def test_no_wording_of_a_refused_statement_is_anywhere_in_the_response(
         False, True, False, False, True, False, False,
     ]  # fmt: skip
     assert record["shown"] == {"answer": run["answer"], "verification": run["verification"]}
+
+
+def test_the_reason_a_reader_sees_is_the_one_the_record_and_the_export_keep(
+    api, monkeypatch, tmp_path  # noqa: F811
+):
+    """#207 (product against measurement): one reason per statement that is not taken over, alike
+    in the response the console renders, in the gate rows of the run record and in the row the
+    measurement exports from that record."""
+    unsure = {"claims:2": ("says_nothing", 0.76)}
+    run, _ = _ask(api, monkeypatch, [Judge("luna", unsure), Judge("astra")])
+    record = json.loads((tmp_path / "runs" / f"{run['run_id']}.json").read_text("utf-8"))
+
+    shown = {(n["where"], n["index"]): n["reason"] for n in run["verification"]["not_released"]}
+    kept = {
+        (r["where"], r["index"]): r["reason"]
+        for r in record["gate"]["statements"]
+        if not r["released"] and r["where"] == "claims"
+    }
+    exported = {
+        (r["where"], r["index"]): r["reason"]
+        for r in decision_export.rows(SimpleNamespace(protocol=record), BODY["positions"])
+        if not r["released"] and r["where"] == "claims"
+    }
+    assert shown == kept == exported
+    assert sorted(shown) == [("claims", 0), ("claims", 2), ("claims", 3)]
+    hints = [r["reason"] for r in record["gate"]["statements"] if r["where"] == "missing_evidence"]
+    assert hints == [answer_gate.REASONS["missing_evidence"]] * 2
+    assert run["verification"]["missing_evidence"]["note"] == (
+        "2 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+    )
 
 
 @pytest.mark.parametrize(
@@ -198,7 +231,7 @@ def test_without_a_key_for_the_second_judge_the_judges_path_shows_nothing(
 
     assert [c["confirmed_by"] for c in run["answer"]["claims"]] == ["brief"]
     assert run["verification"]["notice"].startswith(
-        "Die zweite Prüfung lief nicht (kein Schlüssel für das Prüfmodell)."
+        "Die zweite Prüfung lieferte kein verwertbares Ergebnis (kein Schlüssel für das Prüfmodell)."
     )
     assert run["verification"]["second_check"]["mode"] == "enforced"
 

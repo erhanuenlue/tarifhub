@@ -45,7 +45,7 @@ describe("the source check in the agent panel", () => {
 
   it("says that an enforced second check did not run, or had nothing to read", async () => {
     await answered(second({ status: "failed" }));
-    expect(texts("agent-checks-ran")).toEqual([TODAY + " Die zweite Prüfung lief nicht."]);
+    expect(texts("agent-checks-ran")).toEqual([TODAY + " Die zweite Prüfung lieferte kein verwertbares Ergebnis."]);
     document.body.innerHTML = "";
     await answered(second({ status: "not_asked", asked: 0 }));
     expect(texts("agent-checks-ran").slice(-1)).toEqual([TODAY + " Für die zweite Prüfung blieb keine Aussage."]);

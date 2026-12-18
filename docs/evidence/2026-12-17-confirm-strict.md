@@ -256,6 +256,9 @@ pass in the full suite (3822 passed, 0 skipped).
 - **The replays cover** 97 recorded runs and the 51 statements of the eight LIVE runs, on 19 development positions.
 - **Since #192 an explanation from another position's section is withheld** («Die Begründung dafür» of the local run above), and this
   measurement is closed to every report command; its commands ran on `1b3e31a`: [2026-12-17, attribution](2026-12-17-foreign-reason.md).
+- **Since #207 a statement the code cannot confirm against the brief is no longer said to contradict it** («Widerspricht den
+  amtlichen Belegen» is retired; the true reason and, where established, the absent date or number are shown):
+  [2026-12-18, true reasons](2026-12-18-true-reason.md).
 
 ## Rerun
 

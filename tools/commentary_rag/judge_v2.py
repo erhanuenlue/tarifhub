@@ -70,6 +70,7 @@ GROUPS = {
         "foreign_reason",
         "unclear_reason",
         "foreign_section",
+        "unclear_subject",
     ),
     "numeric_mismatch": ("number_not_in_citation", "uncheckable", "not_in_named_passage"),
     "semantic_unsupported": ("says_nothing", "source_contradicts", "judge_unsupported"),
@@ -80,9 +81,12 @@ GROUPS = {
         "no_key",
         "switched_off",
         "not_configured",
+        "not_judged",
         "judge_no_verdict",
     ),
-    "contradicts_brief": ("contradicts_brief",),
+    # the group keeps its name: since #207 the code says it could not confirm, «contradicts_brief»
+    # stands only in earlier run records
+    "contradicts_brief": ("contradicts_brief", "brief_unconfirmed"),
     "code_judge_disagree": ("code_judge_disagree",),
     "judges_disagree": ("judges_disagree",),
     "missing_evidence": ("missing_evidence",),

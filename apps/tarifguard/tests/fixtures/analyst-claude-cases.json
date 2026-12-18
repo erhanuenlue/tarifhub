@@ -108,12 +108,12 @@
    "status": "consistent",
    "released": 1,
    "statements": 1,
-   "summary": "1 von 1 Aussagen des Modells belegt und übernommen",
+   "summary": "1 von 1 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [],
    "missing_evidence": {
     "count": 1,
-    "note": "1 Hinweis des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "1 Hinweis des Modells auf fehlende Belege wurde nicht übernommen"
    },
    "source_check": {
     "status": "ran",
@@ -274,12 +274,12 @@
    "status": "consistent",
    "released": 1,
    "statements": 1,
-   "summary": "1 von 1 Aussagen des Modells belegt und übernommen",
+   "summary": "1 von 1 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [],
    "missing_evidence": {
     "count": 1,
-    "note": "1 Hinweis des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "1 Hinweis des Modells auf fehlende Belege wurde nicht übernommen"
    },
    "source_check": {
     "status": "ran",
@@ -432,7 +432,7 @@
    "status": "not_checked",
    "released": 0,
    "statements": 0,
-   "summary": "0 von 0 Aussagen des Modells belegt und übernommen",
+   "summary": "0 von 0 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [],
    "missing_evidence": {
@@ -590,7 +590,7 @@
    "status": "not_checked",
    "released": 0,
    "statements": 0,
-   "summary": "0 von 0 Aussagen des Modells belegt und übernommen",
+   "summary": "0 von 0 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [],
    "missing_evidence": {
@@ -751,7 +751,7 @@
    "status": "contradicted",
    "released": 1,
    "statements": 5,
-   "summary": "1 von 5 Aussagen des Modells belegt und übernommen",
+   "summary": "1 von 5 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -759,8 +759,8 @@
      "index": 0,
      "name": "Aussage 1",
      "mark": "withheld",
-     "cause": "contradicts_brief",
-     "reason": "Widerspricht den amtlichen Belegen"
+     "cause": "brief_unconfirmed",
+     "reason": "Die Angaben 4700.00 · 21.6 · 16.6 und 1 weitere stehen in keiner der zitierten Passagen"
     },
     {
      "where": "claims",
@@ -768,7 +768,7 @@
      "name": "Aussage 3",
      "mark": "withheld",
      "cause": "citation_unrelated",
-     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+     "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
     },
     {
      "where": "claims",
@@ -776,7 +776,7 @@
      "name": "Aussage 4",
      "mark": "withheld",
      "cause": "source_contradicts",
-     "reason": "Eine Passage widerspricht der Aussage"
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
     },
     {
      "where": "claims",
@@ -784,12 +784,12 @@
      "name": "Aussage 5",
      "mark": "unconfirmed",
      "cause": "judges_disagree",
-     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
     }
    ],
    "missing_evidence": {
     "count": 1,
-    "note": "1 Hinweis des Modells auf fehlende Belege, nicht geprüft, nicht übernommen"
+    "note": "1 Hinweis des Modells auf fehlende Belege wurde nicht übernommen"
    },
    "source_check": {
     "status": "ran",

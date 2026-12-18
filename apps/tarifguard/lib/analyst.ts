@@ -784,10 +784,11 @@ export const CODE_CHECKS = [
 export const CODE_CHECKS_TEXT =
   "Der Code prüft bei jeder Aussage, " + CODE_CHECKS.join("; ") + ". Alles Weitere entscheiden die Prüfmodelle.";
 
-/** The headline of the check against the brief: only when something was released, never a green
- * sentence over an empty answer. */
+/** The headline of the checks: only when something was released, never a green sentence over an
+ * empty answer. It says what holds of every shown statement, no more (#207): the code may confirm one
+ * the judges did not, so not every check passed on each, and each mark names who confirmed it. */
 export function verificationText(v: Pick<AgentVerification, "released">): string {
-  return v.released > 0 ? "Keine übernommene Aussage widerspricht den amtlichen Belegen." : "";
+  return v.released > 0 ? "Jede übernommene Aussage ist bestätigt; bei jeder steht, von wem." : "";
 }
 
 /** Which checks ran on an answer, as one line. A replayed answer was not checked now; a mock run
@@ -816,7 +817,7 @@ function spentText({ latency_s, cost_usd }: Pick<AgentSourceCheck, "latency_s" |
 function secondCheckText(second: AgentSecondCheck | undefined): string {
   if (second?.mode === "shadow") return " Eine zweite Prüfung läuft zur Beobachtung mit und entscheidet hier nichts.";
   if (second?.mode !== "enforced") return "";
-  if (second.status === "failed") return " Die zweite Prüfung lief nicht.";
+  if (second.status === "failed") return " Die zweite Prüfung lieferte kein verwertbares Ergebnis.";
   if (!second.asked) return " Für die zweite Prüfung blieb keine Aussage.";
   return ` Zweite Prüfung von ${second.asked} Aussage${second.asked === 1 ? "" : "n"}${spentText(second)}.`;
 }
@@ -900,7 +901,7 @@ export const withoutPlace = (claim: AgentClaim): AgentNotReleased => ({
   name: claim.name,
   mark: "withheld",
   cause: "no_checked_place",
-  reason: "Die Aussage hat keinen prüfbaren Quellenort",
+  reason: "Die Prüfung konnte für die Aussage keinen prüfbaren Quellenort feststellen",
 });
 
 /** Who confirmed a released statement. */
@@ -915,16 +916,17 @@ export const MARK_LABEL: Record<Exclude<StatementMark, "confirmed">, string> = {
 };
 
 /** What each mark means, in plain words: who confirmed a statement, and that one not taken over is
- * not part of the answer. */
+ * not part of the answer. A judge's verdict is said as a judgment, a code check as what the code
+ * could or could not confirm (#207). */
 export const MARK_MEANING: Record<"judges" | "brief" | Exclude<StatementMark, "confirmed">, string> = {
   judges:
-    "Alle Prüfmodelle finden die Aussage in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen.",
+    "Alle Prüfmodelle bewerten die Aussage als in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen.",
   brief:
     "Der Code hat jeden Bestandteil der Aussage mit dem Brief abgeglichen, dessen Werte das amtliche Änderungsdokument auf der genannten Seite bestätigt.",
   withheld:
-    "Eine Prüfung hält die Aussage zurück: Belege widersprechen ihr, sie zitiert keine passende Passage, oder sie ist nicht eindeutig prüfbar. Sie ist nicht Teil der Antwort.",
+    "Eine Prüfung hält die Aussage zurück: Der Code konnte sie anhand der amtlichen Belege nicht bestätigen, ein Prüfmodell bewertet sie als widersprüchlich, sie zitiert keine passende Passage, oder die Prüfung konnte sie nicht eindeutig zuordnen. Sie ist nicht Teil der Antwort.",
   unconfirmed:
-    "Nicht alle Prüfmodelle finden die Aussage belegt, oder eine ihrer Zahlen ist nicht belegt. Sie ist nicht Teil der Antwort.",
+    "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt, oder die Zahlenprüfung konnte eine ihrer Angaben nicht bestätigen. Sie ist nicht Teil der Antwort.",
   unchecked: "Kein Prüfmodell hat die Aussage gelesen, und der Code allein kann sie nicht bestätigen. Sie ist nicht Teil der Antwort.",
 };
 
@@ -934,11 +936,11 @@ export function markMeaning(mark: keyof typeof MARK_MEANING, mode?: AgentSecondC
   const meaning = MARK_MEANING[mark];
   if (mode !== "enforced") return meaning;
   if (mark === "judges")
-    return meaning + " Danach hat die zweite Prüfung sie vollständig belegt gefunden und ihre Belege wörtlich aus diesen Passagen zitiert.";
+    return meaning + " Danach hat das zweite Prüfmodell sie als vollständig belegt bewertet und ihre Belege wörtlich aus diesen Passagen zitiert.";
   if (mark === "unconfirmed")
     return meaning.replace(
       ". Sie ist",
-      ", oder die zweite Prüfung findet sie nicht vollständig belegt oder hat kein brauchbares Urteil geliefert. Sie ist",
+      ", oder das zweite Prüfmodell bewertet sie nicht als vollständig belegt, oder die zweite Prüfung lieferte kein verwertbares Ergebnis. Sie ist",
     );
   return meaning;
 }

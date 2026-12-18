@@ -19,7 +19,7 @@ describe("an effective date in the agent's answer", () => {
     const { run } = await answered(DATES.open);
     expect(screen.queryAllByTestId("agent-claim")).toHaveLength(0);
     expect(texts("agent-refused")[1]).toBe(
-      "Aussage 2: zurückgehalten. Die Zahlen oder Daten der Aussage lassen sich nicht eindeutig prüfen.",
+      "Aussage 2: zurückgehalten. Die Prüfung konnte die Zahlen oder Daten der Aussage nicht eindeutig zuordnen.",
     );
     expect(run.textContent).not.toContain("entfällt per");
   });
@@ -28,8 +28,8 @@ describe("an effective date in the agent's answer", () => {
     await answered(DATES.comparison);
     expect(texts("agent-claim-text")).toEqual(["Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft."]);
     expect(texts("agent-refused")).toEqual([
-      "Aussage 1: zurückgehalten. Widerspricht den amtlichen Belegen.",
-      "Aussage 3: zurückgehalten. Die zitierten Passagen gehören nicht zur genannten Position.",
+      "Aussage 1: zurückgehalten. Die Angaben 4700.00 · 21.6 · 16.6 und 1 weitere stehen in keiner der zitierten Passagen.",
+      "Aussage 3: zurückgehalten. Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen.",
     ]);
   });
 });

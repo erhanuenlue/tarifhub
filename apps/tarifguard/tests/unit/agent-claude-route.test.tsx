@@ -81,10 +81,10 @@ describe("one mark per statement", () => {
     expect(claims[0].getAttribute("value")).toBe("2"); // numbered as in the model's answer
     expect(texts("agent-mark")).toEqual(["bestätigt (Prüfmodelle)"]);
     expect(texts("agent-refused")).toEqual([
-      "Aussage 1: zurückgehalten. Widerspricht den amtlichen Belegen.",
-      "Aussage 3: zurückgehalten. Die zitierten Passagen gehören nicht zur genannten Position.",
-      "Aussage 4: zurückgehalten. Eine Passage widerspricht der Aussage.",
-      "Aussage 5: nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.",
+      "Aussage 1: zurückgehalten. Die Angaben 4700.00 · 21.6 · 16.6 und 1 weitere stehen in keiner der zitierten Passagen.",
+      "Aussage 3: zurückgehalten. Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen.",
+      "Aussage 4: zurückgehalten. Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen.",
+      "Aussage 5: nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.",
     ]);
     expect(screen.getByTestId("agent-not-released").closest(".ai-content")).toBeNull();
     expect(texts("agent-mark-meaning").map((m) => m.split(":")[0])).toEqual(["bestätigt (Prüfmodelle)", "zurückgehalten", "nicht bestätigt"]);
@@ -93,7 +93,7 @@ describe("one mark per statement", () => {
   });
 
   it("explains a statement held back as not checkable, never as contradicted alone (live run ca-20261214T232005Z-4275a8a6)", () => {
-    expect(MARK_MEANING.withheld).toContain("oder sie ist nicht eindeutig prüfbar");
+    expect(MARK_MEANING.withheld).toContain("oder die Prüfung konnte sie nicht eindeutig zuordnen");
   });
 });
 

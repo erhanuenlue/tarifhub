@@ -1123,7 +1123,7 @@ def test_the_console_shows_what_the_service_check_says_about_dates():
         if k != "_provenance"
     }
     assert held == {
-        "comparison": [("contradicts_brief", 0), ("citation_unrelated", 2)],
+        "comparison": [("brief_unconfirmed", 0), ("citation_unrelated", 2)],
         "open": [("number_not_in_citation", 0), ("uncheckable", 1)],
     }
     assert json.loads(CONSOLE.read_text(encoding="utf-8")) == fixture

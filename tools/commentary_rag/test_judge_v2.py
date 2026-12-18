@@ -223,7 +223,7 @@ def test_every_cause_has_exactly_one_group_or_its_own_name():
     grouped = [c for causes in jv.GROUPS.values() for c in causes]
 
     assert len(grouped) == len(set(grouped))
-    assert set(grouped) == set(answer_gate.REASONS) | set(jv.CAUSES)
+    assert set(grouped) == set(answer_gate.REASONS) | set(jv.CAUSES) | set(answer_gate.RETIRED)
     assert {cause: jv.group(cause) for cause in grouped} == {
         "uncited": "citation_mismatch",
         "citation_unrelated": "citation_mismatch",
@@ -233,6 +233,7 @@ def test_every_cause_has_exactly_one_group_or_its_own_name():
         "foreign_reason": "citation_mismatch",
         "unclear_reason": "citation_mismatch",
         "foreign_section": "citation_mismatch",
+        "unclear_subject": "citation_mismatch",
         "number_not_in_citation": "numeric_mismatch",
         "uncheckable": "numeric_mismatch",
         "not_in_named_passage": "numeric_mismatch",
@@ -245,8 +246,10 @@ def test_every_cause_has_exactly_one_group_or_its_own_name():
         "no_key": "technical_error",
         "switched_off": "technical_error",
         "not_configured": "technical_error",
+        "not_judged": "technical_error",
         "judge_no_verdict": "technical_error",
-        "contradicts_brief": "contradicts_brief",
+        "contradicts_brief": "contradicts_brief",  # in records before #207
+        "brief_unconfirmed": "contradicts_brief",
         "code_judge_disagree": "code_judge_disagree",
         "judges_disagree": "judges_disagree",
         "missing_evidence": "missing_evidence",

@@ -63,7 +63,7 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     await expect(official).toContainText("Taxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026");
     await expect(official.locator(".value-certified")).toHaveCSS("color", "rgb(12, 74, 110)");
 
-    await expect(run.getByTestId("agent-summary")).toHaveText("6 von 10 Aussagen des Modells belegt und übernommen");
+    await expect(run.getByTestId("agent-summary")).toHaveText("6 von 10 Aussagen des Modells geprüft und übernommen");
     const claims = run.getByTestId("agent-claim");
     await expect(claims).toHaveCount(6);
     expect(await claims.evaluateAll((els) => els.map((el) => [el.getAttribute("value"), Boolean(el.closest(".ai-content"))]))).toEqual(
@@ -72,9 +72,9 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     await expect(run.getByTestId("agent-mark").first()).toHaveText("bestätigt (Code, Änderungsdokument S. 25)");
     await expect(run.getByTestId("agent-mark").nth(1)).toHaveText("bestätigt (Prüfmodelle)");
     await expect(run.getByTestId("agent-not-released")).toContainText("Nicht übernommen (4)");
-    const split = "nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.";
+    const split = "nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.";
     await expect(run.getByTestId("agent-refused")).toHaveText([
-      "Aussage 2: nicht bestätigt. Keine zitierte Passage trägt die Aussage.",
+      "Aussage 2: nicht bestätigt. Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt.",
       "Aussage 5: " + split,
       "Aussage 8: " + split,
       "Aussage 10: " + split,
@@ -119,7 +119,7 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
   test("a statement whose only place is the amendment shows it, and it opens on page 4 with the row marked (#194)", async ({ page }) => {
     const run = await ask(page, "amendment_only", "1006.00");
     await expect(run.getByTestId("agent-origin")).toHaveText("Mock-Antwort (Testdaten, nicht erzeugt)");
-    await expect(run.getByTestId("agent-summary")).toHaveText("1 von 1 Aussagen des Modells belegt und übernommen");
+    await expect(run.getByTestId("agent-summary")).toHaveText("1 von 1 Aussagen des Modells geprüft und übernommen");
     const claim = run.getByTestId("agent-claim");
     await expect(claim).toHaveCount(1);
     await expect(claim.getByTestId("agent-claim-text")).toHaveText("Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.");
@@ -139,17 +139,17 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
   test("a statement the second check withholds is named with its plain reason, and its wording is nowhere (#184)", async ({ page }) => {
     const run = await ask(page, "second_check", "1368.00");
     await expect(run.getByTestId("agent-origin")).toHaveText("gespeicherte Antwort (Wiedergabe)");
-    await expect(run.getByTestId("agent-summary")).toHaveText("7 von 13 Aussagen des Modells belegt und übernommen");
+    await expect(run.getByTestId("agent-summary")).toHaveText("7 von 13 Aussagen des Modells geprüft und übernommen");
     await expect(run.getByTestId("agent-claim")).toHaveCount(7);
     await expect(run.getByTestId("agent-refused")).toHaveText([
-      "Aussage 3: nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.",
-      "Aussage 4: nicht bestätigt. Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt.",
-      "Aussage 6: nicht bestätigt. Die zweite Prüfung findet die Aussage in den zitierten Passagen nur teilweise belegt.",
-      "Aussage 8: zurückgehalten. Es ist nicht eindeutig, zu welcher Position diese Begründung gehört.",
-      "Aussage 11: zurückgehalten. Widerspricht den amtlichen Belegen.",
-      "Aussage 12: zurückgehalten. Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht.",
+      "Aussage 3: nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.",
+      "Aussage 4: nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.",
+      "Aussage 6: nicht bestätigt. Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt.",
+      "Aussage 8: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.",
+      "Aussage 11: zurückgehalten. Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen.",
+      "Aussage 12: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.",
     ]);
-    await expect(run.getByTestId("agent-mark-meaning").first()).toContainText("Danach hat die zweite Prüfung sie vollständig belegt gefunden");
+    await expect(run.getByTestId("agent-mark-meaning").first()).toContainText("Danach hat das zweite Prüfmodell sie als vollständig belegt bewertet");
     await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-second-check-1368.png") });
 
     await run.getByTestId("agent-tools").locator("summary").click();
@@ -177,10 +177,10 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     const run = await ask(page, "nothing_released");
     await expect(run.getByTestId("agent-origin")).toHaveText("Mock-Antwort (Testdaten, nicht erzeugt)");
     await expect(run.getByTestId("official-line-4700.00")).toContainText("21.6 → 16.6");
-    await expect(run.getByTestId("agent-nothing")).toHaveText("Keine Aussage des Modells ist belegt; es ist keine übernommen.");
+    await expect(run.getByTestId("agent-nothing")).toHaveText("Keine Aussage wurde übernommen.");
     await expect(run.getByTestId("agent-headline")).toHaveCount(0);
     await expect(run.getByTestId("agent-refused").first()).toHaveText(
-      "Aussage 1: nicht bestätigt. Eine Zahl der Aussage steht nicht in den zitierten Passagen: 52,5.",
+      "Aussage 1: nicht bestätigt. Die Zahl 52,5 steht in keiner der zitierten Passagen.",
     );
     await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath("mock-gate-nothing.png") });
   });
@@ -192,7 +192,7 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
       "Aussage 4: nicht bestätigt. Die Aussage nennt Abschnitt 2.5, die zitierte Passage steht in Abschnitt 2.4.",
     );
     await expect(run.getByTestId("agent-refused").nth(4)).toHaveText(
-      "Aussage 5: nicht bestätigt. Die Aussage schreibt einer Passage eine Zahl zu, die dort nicht steht: 85.",
+      "Aussage 5: nicht bestätigt. Die Zahlenprüfung konnte diese Angabe in der genannten Passage nicht bestätigen: 85.",
     );
     await run.getByTestId("agent-tools").locator("summary").click();
     await expect(run.getByTestId("agent-dates-without-place")).toHaveText(

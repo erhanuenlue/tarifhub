@@ -32,7 +32,11 @@ BEFORE = "db273c4e874bce07bba8e3973d30d18d60644a7a9ff226294c687c80607eb9e9"
 TODAY = "b8ace1f992a96a413b43051fe95423980adc93097471b360139c280a19373005"
 OTHERS = "5e85831e44a81078d7c18f7f84f7ad6419f077366d8c59a7a3aa1695398ef073"
 # Since #192 the statements of test_attribution.LOST are withheld: with them put back as they were,
-# the rows are still those of TODAY.
+# the rows are still those of TODAY. Since #207 and #211 a withheld statement's cause or reason may
+# read otherwise; none is released or withheld otherwise. Each such row is listed, as it was on
+# 5f8424f and as it is, in the committed comparison MOVED: put back, the rows are those of TODAY.
+MOVED = gate_replay.NOW / "compared/decisions.json"
+MOVED_ROWS = 232  # of its 294: the other 62 are of «calibration, envelope», which these rows do not hold
 SEVEN = {  # (run, claim): mark, released, who confirmed it, cause
     ("ca-20261213T213854Z-03deab95", 5): ("unconfirmed", False, None, "says_nothing"),
     ("ca-20261213T214309Z-c2101eb1", 4): ("unconfirmed", False, None, "judges_disagree"),
@@ -49,12 +53,31 @@ def digest(rows: list) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def as_on_5f8424f(rows: list) -> tuple[list, int]:
+    """The rows with each one MOVED lists put back as it was decided on 5f8424f, after checking that
+    it is today what MOVED says; and how many were put back."""
+    moved = json.loads(MOVED.read_text(encoding="utf-8"))
+    assert (moved["lost"], moved["gained"], moved["unavailable"]) == ([], [], [])
+    listed = {(m["family"], m["run_id"], m["where"], m["index"]): m for m in moved["changed_cause"]}
+    out, back = [], 0
+    for row in rows:
+        m = listed.get(tuple(row[:4]))
+        if m and any(m[k] != m["before"][k] for k in place_replay.DECISION):
+            assert row[4:] == [m[k] for k in place_replay.DECISION]
+            row, back = [*row[:4], *(m["before"][k] for k in place_replay.DECISION)], back + 1
+        out.append(row)
+    return out, back
+
+
 def test_without_a_second_check_only_the_lost_of_192_and_the_seven_of_204_are_decided_anew():
-    now = [
-        [run.family, run.run_id, r["where"], r["index"], *(r[k] for k in place_replay.DECISION)]
-        for run in place_replay.recorded()
-        for r in run.gated().protocol["gate"]["statements"]
-    ]
+    now, back = as_on_5f8424f(
+        [
+            [run.family, run.run_id, r["where"], r["index"], *(r[k] for k in place_replay.DECISION)]
+            for run in place_replay.recorded()
+            for r in run.gated().protocol["gate"]["statements"]
+        ]
+    )
+    assert back == MOVED_ROWS
     gone = [r for r in now if (r[1], r[3]) in LOST and r[2] == "claims"]
     assert {(r[1], r[3]): r[7] for r in gone} == LOST
     assert {tuple(r[4:7]) for r in gone} == {("withheld", False, None)}

@@ -108,7 +108,7 @@
    "status": "contradicted",
    "released": 1,
    "statements": 3,
-   "summary": "1 von 3 Aussagen des Modells belegt und übernommen",
+   "summary": "1 von 3 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -116,8 +116,8 @@
      "index": 0,
      "name": "Aussage 1",
      "mark": "withheld",
-     "cause": "contradicts_brief",
-     "reason": "Widerspricht den amtlichen Belegen"
+     "cause": "brief_unconfirmed",
+     "reason": "Die Angaben 4700.00 · 21.6 · 16.6 und 1 weitere stehen in keiner der zitierten Passagen"
     },
     {
      "where": "claims",
@@ -125,7 +125,7 @@
      "name": "Aussage 3",
      "mark": "withheld",
      "cause": "citation_unrelated",
-     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+     "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
     }
    ],
    "missing_evidence": {
@@ -139,7 +139,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/5",
+     "gate": "answer-gate/6",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }
@@ -229,7 +229,7 @@
    "status": "contradicted",
    "released": 0,
    "statements": 2,
-   "summary": "0 von 2 Aussagen des Modells belegt und übernommen",
+   "summary": "0 von 2 Aussagen des Modells geprüft und übernommen",
    "notice": null,
    "not_released": [
     {
@@ -238,7 +238,7 @@
      "name": "Aussage 1",
      "mark": "unconfirmed",
      "cause": "number_not_in_citation",
-     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 8888.00"
+     "reason": "Die Position 8888.00 steht in keiner der zitierten Passagen"
     },
     {
      "where": "claims",
@@ -246,7 +246,7 @@
      "name": "Aussage 2",
      "mark": "withheld",
      "cause": "uncheckable",
-     "reason": "Die Zahlen oder Daten der Aussage lassen sich nicht eindeutig prüfen"
+     "reason": "Die Prüfung konnte die Zahlen oder Daten der Aussage nicht eindeutig zuordnen"
     }
    ],
    "missing_evidence": {
@@ -260,7 +260,7 @@
     "latency_s": null,
     "cost_usd": null,
     "versions": {
-     "gate": "answer-gate/5",
+     "gate": "answer-gate/6",
      "brief_confirmation": "brief-confirmation/4",
      "number_guard": "number-guard/5"
     }

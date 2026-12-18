@@ -206,7 +206,7 @@ def test_the_three_statements_of_the_incident_are_withheld_with_a_plain_reason()
     }
     assert held(gated) == {2: FOREIGN_REASON, 3: FOREIGN_SECTION, 4: FOREIGN_REASON}
     assert gated.verification["released"] == 4
-    assert gated.verification["summary"] == "4 von 7 Aussagen des Modells belegt und übernommen"
+    assert gated.verification["summary"] == "4 von 7 Aussagen des Modells geprüft und übernommen"
 
 
 def test_the_run_record_keeps_who_released_it_and_what_the_filter_read():
@@ -374,7 +374,7 @@ def test_a_withheld_statement_lends_no_subject_whatever_withheld_it():
         selected=("4700.00", "1368.00"),
     )
 
-    assert held(gated) == {0: ("withheld", "contradicts_brief"), 1: UNCLEAR}
+    assert held(gated) == {0: ("withheld", "brief_unconfirmed"), 1: UNCLEAR}
 
 
 def test_a_statement_the_second_check_withholds_lends_no_subject():
@@ -615,8 +615,8 @@ def test_the_checks_of_a_position_count_only_what_is_still_shown():
 def test_the_gate_names_its_new_version():
     gated = ask((CORE,))
 
-    assert answer_gate.VERSION == "answer-gate/5"
-    assert gated.verification["source_check"]["versions"]["gate"] == "answer-gate/5"
+    assert answer_gate.VERSION == "answer-gate/6"
+    assert gated.verification["source_check"]["versions"]["gate"] == "answer-gate/6"
 
 
 # --- recorded answers that must not lose a statement -----------------------------------------------

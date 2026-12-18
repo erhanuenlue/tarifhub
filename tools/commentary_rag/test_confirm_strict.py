@@ -832,7 +832,7 @@ def test_the_gate_never_releases_an_entry_into_force_on_the_code_s_word(name):
         "statements"
     ]
 
-    cause = "contradicts_brief" if name == "another date" else "uncited"
+    cause = "brief_unconfirmed" if name == "another date" else "uncited"
     assert (row["released"], row["confirmed_by"], row["cause"]) == (False, None, cause)
 
 

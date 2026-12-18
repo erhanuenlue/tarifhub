@@ -309,6 +309,9 @@ The tool panels: [local](2026-12-17-foreign-reason/live/1-local-4700/live-local-
 - **A fronted clause before «begründet»** (the recheck's open P2): a position named in a clause before the one with the verb is read as
   the thing explained. No recorded statement has this form.
 - **Open:** the start set (#208) and Observation 1 of confirm-strict (#209).
+- **Since #211 the fronted clause before «begründet» is read** (the open P2 above), with ten more forms and a traversal to a
+  fixpoint, and the earlier veto's false `citation_unrelated` reason is neutral where it read a clause aside; this measurement is
+  closed to every report command: [2026-12-18, true reasons](2026-12-18-true-reason.md).
 
 ## Rerun
 

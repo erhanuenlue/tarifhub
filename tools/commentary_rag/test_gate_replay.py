@@ -82,7 +82,7 @@ def test_the_console_s_mock_answers_are_the_gate_s_own_output():
         assert not re.search(r"luna|astra|jev|probabilit", sent)
     assert [r["cause"] for r in runs["nothing_released"]["verification"]["not_released"]] == [
         "number_not_in_citation",
-        "contradicts_brief",
+        "brief_unconfirmed",
         "uncited",
         "place_not_cited",
         "not_in_named_passage",
@@ -200,7 +200,10 @@ def test_a_changed_sign_is_not_released_though_every_judge_supports_it():
     assert _released(asked(text.replace("−", ""))) == {1: "judges"}
     changed = asked(text)
     assert _released(changed) == {}
-    assert changed.verification["not_released"][0]["reason"].endswith("Passagen: −22,0")
+    # 22,0 stands in the passage: the number check could not confirm −22,0, it is not absent (#207)
+    assert changed.verification["not_released"][0]["reason"] == (
+        "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: −22,0"
+    )
 
 
 def _every_released_claim():
