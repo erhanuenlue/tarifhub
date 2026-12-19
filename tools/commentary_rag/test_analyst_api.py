@@ -260,6 +260,38 @@ def test_a_quote_broken_by_a_line_hyphen_is_still_marked():
     assert len(boxes) == 4
 
 
+# page 3 of the commentary of July 2026 as printed: the brief's sentence of section 2.2 starts with
+# «Empfehlungen», broken at the line's end ("Emp-" / "fehlungen"), which the introduction prints
+# whole at the end of a line, followed by "der" (the pair B ticket of 2026-12-18)
+FRAGMENT = (
+    "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische "
+    "Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» "
+    "zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 "
+    "und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+)
+PAGE_3 = [
+    *_line("neuen Gegebenheiten anzupassen. Das EDI berücksichtigt dabei die Beurteilungen und Empfehlungen", 143.4),
+    *_line("der zuständigen beratenden Kommissionen. Dabei handelt es sich um die Eidgenössische Kommission", 156.3),
+    *_line("Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Emp-", 701.0),
+    *_line("fehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen", 714.1),
+    *_line("zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immun-", 727.0),
+    *_line("hämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird", 740.0),
+    *_line("auf die neue seit 01.02.2026 gültige Version aktualisiert.", 753.2),
+]
+
+
+@pytest.mark.parametrize("occurrence", [None, 0])
+def test_a_quote_whose_first_word_is_broken_at_a_line_end_is_marked_where_it_stands(occurrence):
+    """The quote's first word may start a run where the page breaks it ("Emp-" + "fehlungen"): its
+    two words earlier on the page, whole, are not the quote (they marked 143.4 and 156.3)."""
+    found, boxes = analyst_api.mark_text(PAGE_3, FRAGMENT, occurrence=occurrence)
+
+    assert found is True
+    assert sorted({b[1] for b in boxes}) == [701.0, 714.1, 727.0, 740.0, 753.2]
+    broken = next(w for w in PAGE_3 if w[0] == "Emp-")
+    assert [w for w in PAGE_3 if w[2] == 701.0 and w[1:] in boxes] == [broken]
+
+
 def test_a_quote_continued_in_a_footnote_is_marked_in_both_regions():
     sentence = "Die Argumente treffen im Falle des Screenings nicht zu".split()
     footnote = "Medienmitteilung Runder Tisch einigt sich".split()

@@ -1045,10 +1045,13 @@ def mark_text(
     matched, j, first = 0, 0, True
     while j < len(wanted):
         best: tuple[int, int, list[Word], list[int]] = (0, j, [], [])
+        # a run starts where the page spells the word, whole or broken at a line's end ("Emp-"
+        # + "fehlungen"): the pair B ticket's sentence of section 2.2 starts so on page 3
         runs = [
             _run(flat, wanted, start, j)
-            for start, (token, _, _) in enumerate(flat)
+            for start, (token, _, hyphen) in enumerate(flat)
             if token == wanted[j]
+            or (hyphen and start + 1 < len(flat) and token + flat[start + 1][0] == wanted[j])
         ]
         for run in runs:
             if run[0] > best[0]:

@@ -2,12 +2,12 @@
  "_generated": {
   "by": "tools/commentary_rag/build_console_fixture.py",
   "command": "uv run --project services/ingestion --no-sync python tools/commentary_rag/build_console_fixture.py demo --api http://127.0.0.1:8091 --record docs/evidence/2026-12-18-demo-core/live-demo/runs/ca-20261218T185954Z-03754955.json --record docs/evidence/2026-12-18-demo-core/live-demo/runs/ca-20261218T190112Z-2a5f44e0.json",
-  "date": "2026-12-18",
-  "revision": "86a631a61608bbbb8a7c248bd5d56d0334ea09ff",
+  "date": "2026-12-19",
+  "revision": "da031873d2b70d6dc6a0c7e6f354e17d4e3fa3ef",
   "code_sha256": {
    "tools/commentary_rag/answer_gate.py": "df26e7048aaf919be9920ee7e17f28c087750a07f0637085d1e63df35eccf7af",
    "tools/commentary_rag/gate_replay.py": "4dd6bbb5ebd8226dee7bf2267140a010684410cf8a696e9d28cfcb9148aaa797",
-   "tools/commentary_rag/analyst_api.py": "a8220d2d5c7405aaf7e90b18be15c050ba697e4a5981f7d38376b52d6d9ee228",
+   "tools/commentary_rag/analyst_api.py": "f9cb427530712a7c0f177d1515b9809090684f623f46f9630a6631af46e3bf22",
    "tools/commentary_rag/change_brief.py": "df94af70f324fd92a2b2e6d61b450ace0d76b6b93a3a7980d9561796ec481fcc"
   },
   "api": {
@@ -11591,16 +11591,22 @@
     "found": true,
     "boxes": [
      {
-      "x0": 0.7963126184237048,
-      "y0": 0.17027152223489167,
-      "x1": 0.9043598468050795,
-      "y1": 0.18641961231470924
+      "x0": 0.8644057448095142,
+      "y0": 0.8326225769669329,
+      "x1": 0.9044368070953436,
+      "y1": 0.8487706670467503
      },
      {
       "x0": 0.14291473493247328,
-      "y0": 0.18566248574686434,
-      "x1": 0.16702338238258416,
-      "y1": 0.20181057582668185
+      "y0": 0.8481555017103763,
+      "x1": 0.21650048377343276,
+      "y1": 0.8643035917901939
+     },
+     {
+      "x0": 0.22049907276758715,
+      "y0": 0.8481555017103763,
+      "x1": 0.24460772021769803,
+      "y1": 0.8643035917901939
      },
      {
       "x0": 0.2487117113485184,

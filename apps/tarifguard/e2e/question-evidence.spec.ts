@@ -67,12 +67,14 @@ test("pair B shows each position's remark, the commentary and the in-force sente
     );
     const row = await opened(page, own.getByTestId("open-official_amendment-2026-07-01-p" + pageNumber), AMENDMENT_SHA256, pageNumber);
     expect([row.mode, row.find]).toEqual(["row", [code, points]]);
-    // the commentary's heading and sentence of 2.2, on page 3
+    // the commentary's heading and sentence of 2.2, on page 3, each marked on its own lines: the
+    // sentence from «Emp-» (y 701.0) on, never the introduction's «Empfehlungen» / «der» (143.4, 156.3)
     const said = own.getByTestId("open-commentary-2026-07-01-p3");
     await expect(said).toHaveCount(2);
+    const marked = [[667.9, 680.6], [701, 714.1, 727, 740, 753.2]];
     for (const k of [0, 1]) {
       const place = await opened(page, said.nth(k), COMMENTARY_SHA256, 3);
-      expect([place.mode, place.occurrence]).toEqual(["text", "0"]);
+      expect([place.mode, place.occurrence, place.lines]).toEqual(["text", "0", marked[k]]);
     }
     // the in-force sentence of 2.2 at the occurrence the brief counted: y 64.4, never 2.3's 307.5
     const line = own.getByTestId("in-force-line");
