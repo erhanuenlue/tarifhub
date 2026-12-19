@@ -71,7 +71,7 @@ from typing import Annotated, Literal
 from urllib.parse import quote
 
 import httpx
-from fastapi import FastAPI, Query, Request
+from fastapi import Body, FastAPI, Query, Request
 from fastapi import Path as PathParam
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
@@ -85,6 +85,7 @@ import change_brief
 import claim_verifier
 import edition_import
 import evidence_agent
+import evidence_answer
 import evidence_search
 import generation
 import holdout
@@ -2703,4 +2704,254 @@ def comparison_position(
         from_edition=payload["from"],
         to_edition=payload["to"],
         current=payload["reason"].get("brief_version") == edition_import.BRIEF_VERSION,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# The evidence answer (Belegantwort): built by code from stored, checked evidence. No provider,
+# no release gate, no judge and no language model is on this path; the second step's simple
+# search embeds its query with the e5 model of the passage index and decides nothing shown.
+# --------------------------------------------------------------------------- #
+
+_EVIDENCE_APPROVALS = (
+    Path(__file__).resolve().parents[2]
+    / "docs"
+    / "evidence"
+    / "2026-12-20-evidence-answer"
+    / "approvals.json"
+)
+_EVIDENCE_POSITION = re.compile(r"^\d{4}\.\d{2}$")
+_EVIDENCE_KEEP = 64  # the answers a search step may still name
+_EVIDENCE_ANSWERS: dict[str, tuple[str, list[str]]] = {}
+_EVIDENCE_RECORDS: dict[tuple[str, int], dict[str, dict]] = {}
+_EVIDENCE_ROWS: dict[tuple[str, str], dict[str, tuple[str, str | None]]] = {}
+_EVIDENCE_LOCK = threading.Lock()
+_INDEX_ERROR = product_index.pi.PassageIndexError  # a revision or document the index cannot serve
+
+
+def _evidence_question(body: object) -> tuple[str, list[str]]:
+    """The comparison and the one or two positions asked, or a fixed refusal (422) that echoes
+    nothing of the request."""
+    refused = _Refusal(
+        422,
+        "Auswahl nicht möglich",
+        "name a stored comparison (64 hex digits) and one or two positions in the BAG notation",
+    )
+    if not isinstance(body, dict) or set(body) != {"comparison", "positions"}:
+        raise refused
+    key, positions = body["comparison"], body["positions"]
+    if not (isinstance(key, str) and _SHA256.fullmatch(key)):
+        raise refused
+    if not (
+        isinstance(positions, list)
+        and 1 <= len(positions) <= 2
+        and all(isinstance(p, str) and _EVIDENCE_POSITION.fullmatch(p) for p in positions)
+        and len(set(positions)) == len(positions)
+    ):
+        raise refused
+    return key, sorted(positions)
+
+
+def _evidence_records(url: str, revision: int, split_lock: holdout.Lock) -> dict[str, dict]:
+    """The commentary passages of the index revision, read with ports that refuse any model
+    (evidence_answer.NoModel), once per revision: a revision's passages never change."""
+    if (url, revision) not in _EVIDENCE_RECORDS:
+        index = product_index.ProductIndex.open(
+            url,
+            embedder=evidence_answer.NoModel(),
+            count_passage_tokens=evidence_answer.NoModel(),
+            count_query_tokens=evidence_answer.NoModel(),
+            settings=None,
+        )
+        try:
+            _EVIDENCE_RECORDS[(url, revision)] = product_index.records(
+                index, revision, lock=split_lock
+            )
+        finally:
+            index.close()
+    return _EVIDENCE_RECORDS[(url, revision)]
+
+
+def _evidence_row(sha256: str, position: str) -> dict[str, tuple[str, str | None]] | None:
+    """One workbook row as the cell reader reads it from the hash-checked bytes (workbook_row),
+    by the document's SHA-256 and the position; None when the original cannot be read."""
+    if (sha256, position) not in _EVIDENCE_ROWS:
+        try:
+            data, document = DOCUMENTS.verified(sha256)
+            view = workbook_row(data, document, position)
+        except _Refusal:
+            return None
+        _EVIDENCE_ROWS[(sha256, position)] = {c.column: (c.cell, c.raw) for c in view.cells}
+    return _EVIDENCE_ROWS[(sha256, position)]
+
+
+def _evidence_approvals(key: str) -> dict:
+    """The approvals file (TARIFHUB_EVIDENCE_APPROVALS, else the evidence folder's), or none: a
+    file that cannot be read, or that is for another comparison, grants nothing."""
+    path = Path(os.environ.get("TARIFHUB_EVIDENCE_APPROVALS") or _EVIDENCE_APPROVALS)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"rows": []}
+    if (
+        not isinstance(data, dict)
+        or data.get("schema") != evidence_answer.APPROVALS_SCHEMA
+        or data.get("comparison_key") != key
+        or not isinstance(data.get("rows"), list)
+    ):
+        return {"rows": []}
+    return data
+
+
+def _evidence_inputs(key: str, positions: list[str]) -> dict:
+    """What the answer is built from, each read once: the comparison (the holdout refuses a
+    locked one first), the asked positions' briefs, the index revision's passages, currency."""
+    approved = DOCUMENTS.approve()
+    with _store() as store:
+        found = store.comparison(key)
+        _refuse_locked(found, approved)
+        briefs = {p: store.brief(key, p) for p in positions} if found else {}
+    summary = (found or {}).get("summary") or {}
+    index = summary.get("index") or {}
+    revision = index.get("revision")
+    records: dict[str, dict] = {}
+    if found and index.get("schema") == product_index.SCHEMA and isinstance(revision, int):
+        records = _evidence_records(
+            analyst_store.url_from_environment() or "", revision, approved.lock
+        )
+    status = evidence_answer.currency(
+        found,
+        briefs,
+        positions,
+        schema=product_index.SCHEMA,
+        brief_version=edition_import.BRIEF_VERSION,
+        revision_held=bool(records),
+    )
+    return {
+        "approved": approved,
+        "found": found,
+        "briefs": briefs,
+        "records": records,
+        "revision": revision,
+        "status": status,
+        "start": (found or {}).get("from_edition", ""),
+        "end": (found or {}).get("to_edition", ""),
+    }
+
+
+def _evidence(  # noqa: PLR0913 - the answer's identity, question, inputs and search
+    answer_id: str,
+    revision: int,
+    key: str,
+    positions: list[str],
+    inputs: dict,
+    search: evidence_answer.SearchInfo,
+) -> dict:
+    built = evidence_answer.build(
+        answer_id=answer_id,
+        revision=revision,
+        created_at=datetime.now(UTC).isoformat(timespec="seconds"),
+        mode="LIVE",
+        question=evidence_answer.Question(
+            positions=positions,
+            from_edition=inputs["start"],
+            to_edition=inputs["end"],
+            comparison_key=key,
+        ),
+        status=inputs["status"],
+        briefs=inputs["briefs"],
+        records=inputs["records"],
+        approvals=_evidence_approvals(key),
+        rows=_evidence_row,
+        search=search,
+    )
+    return built.model_dump(mode="json", by_alias=True)
+
+
+@app.post(
+    "/api/v1/evidence-answers",
+    summary="The evidence answer to one or two positions of a stored comparison, built by code",
+    responses={409: {"model": Problem}, 422: {"model": Problem}, 503: {"model": Problem}},
+)
+def evidence_answers(body: Annotated[object, Body()] = None) -> JSONResponse:
+    """Revision 1 of a new answer: values, texts and approved sentences from the stored
+    comparison, its index revision and the checked originals; the search is still to run."""
+    key, positions = _evidence_question(body)
+    answer_id = f"ea-{uuid.uuid4().hex[:16]}"
+    inputs = _evidence_inputs(key, positions)
+    with _EVIDENCE_LOCK:
+        _EVIDENCE_ANSWERS[answer_id] = (key, positions)
+        while len(_EVIDENCE_ANSWERS) > _EVIDENCE_KEEP:
+            _EVIDENCE_ANSWERS.pop(next(iter(_EVIDENCE_ANSWERS)))
+    pending = evidence_answer.SearchInfo(
+        state="ausstehend" if inputs["status"].comparison is None else "nicht ermittelt"
+    )
+    return JSONResponse(_evidence(answer_id, 1, key, positions, inputs, pending))
+
+
+@app.post(
+    "/api/v1/evidence-answers/{answer_id}/search",
+    summary="Revision 2 of an evidence answer: the simple search's ranks beside the same cards",
+    responses={404: {"model": Problem}, 409: {"model": Problem}, 503: {"model": Problem}},
+)
+def evidence_answer_search(
+    answer_id: Annotated[str, PathParam(pattern=r"^ea-[0-9a-f]{16}$")],
+) -> JSONResponse:
+    """One hybrid ranking per current position (evidence_answer.SEARCH_WAY: the single
+    position's question, top 10, no follow-up search) over the comparison's index revision; the
+    ranks are recorded as the retriever returned them. The search only reports whether it found
+    an approved sentence: what is shown is decided before it, and stays the same."""
+    with _EVIDENCE_LOCK:
+        asked = _EVIDENCE_ANSWERS.get(answer_id)
+    if asked is None:
+        raise _Refusal(404, "Antwort unbekannt", "no evidence answer with this ID")
+    key, positions = asked
+    inputs = _evidence_inputs(key, positions)
+    status = inputs["status"]
+    if status.comparison is not None:
+        search = evidence_answer.SearchInfo(state="nicht ermittelt")
+    else:
+        search = _evidence_ranks(positions, inputs)
+    return JSONResponse(_evidence(answer_id, 2, key, positions, inputs, search))
+
+
+def _evidence_ranks(positions: list[str], inputs: dict) -> evidence_answer.SearchInfo:
+    """The simple search, or ``nicht ermittelt`` when it cannot run (no e5 model in the local
+    cache, an index that cannot be opened): the answer's cards stand without it."""
+    status, approved = inputs["status"], inputs["approved"]
+    dates = _manifest_dates(approved)
+    editions = [d for d in dates if inputs["start"] < d <= inputs["end"]]
+    end = date.fromisoformat(inputs["end"])
+    try:
+        e5 = run_question._e5()
+        index = _open_index(e5)
+    except (run_question._Stop, _Refusal, _INDEX_ERROR):
+        return evidence_answer.SearchInfo(state="nicht ermittelt")
+    runs = []
+    try:
+        retriever = product_index.IndexRetriever(index, inputs["revision"], lock=approved.lock)
+        for position in positions:
+            if position in status.stale or position in status.missing:
+                continue
+            question = change_brief.brief_question([position], end)
+            with _E5_LOCK:
+                hits = retriever.rank(question, method="hybrid", editions=editions)
+            runs.append(
+                evidence_answer.SearchRun(
+                    position=position,
+                    ranks=[
+                        evidence_answer.Rank(rank=n, passage_id=h.passage_id)
+                        for n, h in enumerate(hits[: evidence_answer.SEARCH_K], start=1)
+                    ],
+                )
+            )
+    except (_INDEX_ERROR, RuntimeError):
+        return evidence_answer.SearchInfo(state="nicht ermittelt")
+    finally:
+        index.close()
+    return evidence_answer.SearchInfo(
+        state="ausgeführt",
+        index_schema=product_index.SCHEMA,
+        index_revision=inputs["revision"],
+        runs=runs,
     )

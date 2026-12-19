@@ -574,3 +574,12 @@ def test_a_sentence_next_to_another_passage_is_no_neighbour() -> None:
     ]
     (block,) = answer(["4700.00"], approvals=[far]).positions
     assert CUT not in json.dumps([e.model_dump() for e in block.elements], ensure_ascii=False)
+
+
+def test_a_connection_belongs_to_a_pair_and_a_reason_to_one_position() -> None:
+    single = copy.deepcopy(GRUND_4700) | {"role": "zusammenhang"}
+    built = answer(["4700.00"], approvals=[single])
+    assert CUT not in built.model_dump_json()
+    pair = copy.deepcopy(PAIR_A) | {"role": "grund"}
+    built = answer(["1368.00", "4700.00"], approvals=[pair])
+    assert LAB not in built.model_dump_json()

@@ -45,6 +45,8 @@ are in `change-analyst.md`.
   `TARIFHUB_ANALYST_TEMPERATURE`, `TARIFHUB_ANALYST_SEED`.
 - Console (`apps/tarifguard/lib/analyst.ts`, `apps/tarifguard/app/api/analyst/[...path]/route.ts`): `ANALYST_BASE_URL`,
   `CONSOLE_ALLOWED_HOSTS`.
+- The evidence answer (`_evidence_approvals()` in `analyst_api.py`, added 2026-12-20): `TARIFHUB_EVIDENCE_APPROVALS`, the
+  approvals file it reads; unset, `docs/evidence/2026-12-20-evidence-answer/approvals.json`.
 - The source check of the agent's answer (`tools/commentary_rag/claim_verifier.py`, added 2026-12-14, #176):
   `TARIFHUB_ANALYST_VERIFIER` (`auto` when unset: the calibrated default judges whose key is set; `off`; or a comma
   list of judge names from `claim_verifier.json`), and the judges' keys `OPENAI_API_KEY` (luna, astra) and

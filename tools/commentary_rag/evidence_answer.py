@@ -110,6 +110,18 @@ _NUMBER = re.compile(r"\d+(?:\.\d+)?")
 _SHA = re.compile(r"[0-9a-f]{64}")
 
 
+class NoModel:
+    """A model port that refuses: this path reads stored passages and never embeds, counts or
+    asks (the passage index is opened with it to read a revision's passages)."""
+
+    def __call__(self, *args, **kwargs):
+        """Refuse."""
+        raise RuntimeError("no model on the evidence path")
+
+    def __getattr__(self, name: str):
+        raise RuntimeError("no model on the evidence path")
+
+
 def long_date(iso: str) -> str:
     """1. Juli 2026 for 2026-07-01."""
     year, month, day = (int(x) for x in iso.split("-"))

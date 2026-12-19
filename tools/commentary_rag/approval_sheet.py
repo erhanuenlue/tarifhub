@@ -668,16 +668,6 @@ def _decide(row: dict, block: dict | None):
 # --------------------------------------------------------------------------- #
 
 
-class _NoModel:
-    """A model port that refuses: the sheet reads stored passages and never embeds or counts."""
-
-    def __call__(self, *args, **kwargs):
-        raise RuntimeError("no model on the evidence path")
-
-    def __getattr__(self, name: str):
-        raise RuntimeError("no model on the evidence path")
-
-
 def load() -> dict:  # pragma: no cover - the installation's data, run by hand
     """The inputs of ``state`` from the installation: the store, the index revision, the
     verified originals."""
@@ -699,9 +689,9 @@ def load() -> dict:  # pragma: no cover - the installation's data, run by hand
     revision = summary["index"]["revision"]
     index = product_index.ProductIndex.open(
         url,
-        embedder=_NoModel(),
-        count_passage_tokens=_NoModel(),
-        count_query_tokens=_NoModel(),
+        embedder=ea.NoModel(),
+        count_passage_tokens=ea.NoModel(),
+        count_query_tokens=ea.NoModel(),
         settings=None,
     )
     try:
