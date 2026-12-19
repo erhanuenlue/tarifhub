@@ -1,77 +1,24 @@
+# Known gitleaks false positives, one global fingerprint (file:rule:line) each, without a commit prefix so it
+# also holds for the squash-merge commit on main. A fingerprint holds only while its line stays where it is: a
+# file rebuilt so that the line moves needs a new entry. The "comparison_key" and "cache_key" lines of the
+# Change Analyst's fixtures and demo-run files are not listed here: .gitleaks.toml allowlists them by content.
+
 # False positive: the SHA-256 commitment of the blinding key file (a salted hash committed before the
-# key was opened, Phase 3 review lock), not a secret. Global fingerprint (file:rule:line), so it also
-# holds for the squash-merge commit.
+# key was opened, Phase 3 review lock), not a secret.
 tools/commentary_rag/results/2026-11-22-phase3-E-review-lock.json:generic-api-key:14
 
-# False positives: "comparison_key" holds the SHA-256 that identifies a persisted comparison of the Change
-# Analyst (ADR-035), not a secret; gitleaks' generic-api-key rule reads the word "key" beside a hex string.
-# Global fingerprints (file:rule:line) of the captured demo run and the console's test fixture.
-# 2026-12-03: the fixture rebuilt from the offline replay (comparison_key and a reading's cache_key,
-# both SHA-256 identifiers, not secrets) adds these lines; the ones above stay for the earlier commits.
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:403
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:437
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:900
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:3951
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:4873
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:5620
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:5962
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1042
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1115
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1136
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1155
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:1215
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:3408
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:400
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:4277
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:434
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:4972
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:667
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:683
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:747
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:779
-apps/tarifguard/tests/fixtures/analyst-comparison.json:generic-api-key:880
-# 2026-12-16: the captured brief of 1006.00 carries the same comparison_key as the fixture above (#194).
-apps/tarifguard/tests/fixtures/analyst-amendment.json:generic-api-key:4
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:236
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:252
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:3
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:316
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:348
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:449
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:611
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:684
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:705
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:724
-notebooks/z6-change-analyst/daten/demo-run/comparison.json:generic-api-key:784
-notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:140
-notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:313
-notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:483
-notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:661
-
 # False positive: the invented marker string the control tests send through judge-control to prove that no
-# judge request carries the answer key ("SECRET", a stand-in, not a credential). Global fingerprint
-# (file:rule:line), so it also holds for the squash-merge commit.
+# judge request carries the answer key ("SECRET", a stand-in, not a credential).
 tools/commentary_rag/z4/test_z4_control.py:generic-api-key:124
 
-# False positives: the console's generated fixtures of the demo core (review of 352d7ce, F05 and Z2). Each line holds a
-# SHA-256 identifier, not a secret: a persisted comparison's "comparison_key", or the digest of the generator's source
-# file "tools/commentary_rag/analyst_api.py" (the rule reads "api" and "key" beside a hex string). Global fingerprints
-# (file:rule:line), so they also hold for the squash-merge commit.
+# False positives: the console's generated fixtures of the demo core (review of 352d7ce, F05 and Z2) record
+# the SHA-256 digest of the generator's source file "tools/commentary_rag/analyst_api.py", not a secret; the
+# rule reads "api" in the file name beside a hex string.
 apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:9
-apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:14
-apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:20
-apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:407
 apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:10
-apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:17
-apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:1397
-apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:2049
 
-# False positives (PR #218, pair B ticket, 2026-12-19): "comparison_key" is the SHA-256 that identifies the stored
-# comparison of July 2026 (ADR-035), not a secret. The console fixture rebuilt from the API adds it on three lines;
-# two red test logs of the evidence folder print it in pytest's shortened repr. Global fingerprints (file:rule:line),
-# so they also hold for the squash-merge commit.
-apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:1914
-apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:2953
-apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:3340
+# False positives (PR #218, pair B ticket, 2026-12-19): two red test logs of the evidence folder print the
+# stored comparison's "comparison_key" (ADR-035) in pytest's shortened repr, in single quotes, which the
+# allowlist in .gitleaks.toml does not match.
 docs/evidence/2026-12-18-pair-b/red/red-u-pytest.txt:generic-api-key:14
 docs/evidence/2026-12-18-pair-b/red/red-s-pytest.txt:generic-api-key:14
