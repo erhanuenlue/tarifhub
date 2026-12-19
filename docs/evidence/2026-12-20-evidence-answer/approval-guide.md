@@ -99,6 +99,8 @@ Zuerst die Karten jedes Ziels (die amtlichen Werte und Texte, die neben den Sät
   - Analysenliste (PDF), Fassung vom 1. Juli 2026, S. 71: `data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026.pdf`
     `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Analysenliste%20per%201.%20Juli%202026.pdf#page=71"`
 - Text der Spalte Bemerkungen, Blatt Deutsch:
+  - Amtliche Änderung der Analysenliste (PDF), Fassung vom 1. Juli 2026, S. 5, auf der Seite mit Cmd+F «1012.00» suchen: `data/raw/bag/al/2026-07-01/Anhang 3 KLV AL Änderungen_01.07.2026.pdf`
+    `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"`
   - Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Januar 2026, Zelle J8: `data/raw/bag/al/2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx`
     `open -a "Microsoft Excel" "data/raw/bag/al/2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx"`
   - Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Zelle J8: `data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx`
@@ -112,6 +114,8 @@ Zuerst die Karten jedes Ziels (die amtlichen Werte und Texte, die neben den Sät
   - Analysenliste (PDF), Fassung vom 1. Juli 2026, S. 593: `data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026.pdf`
     `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Analysenliste%20per%201.%20Juli%202026.pdf#page=593"`
 - Text der Spalte Bemerkungen, Blatt Deutsch:
+  - Amtliche Änderung der Analysenliste (PDF), Fassung vom 1. Juli 2026, S. 19, auf der Seite mit Cmd+F «1745.00» suchen: `data/raw/bag/al/2026-07-01/Anhang 3 KLV AL Änderungen_01.07.2026.pdf`
+    `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19"`
   - Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Januar 2026, Zelle J526: `data/raw/bag/al/2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx`
     `open -a "Microsoft Excel" "data/raw/bag/al/2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx"`
   - Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Zelle J526: `data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx`
