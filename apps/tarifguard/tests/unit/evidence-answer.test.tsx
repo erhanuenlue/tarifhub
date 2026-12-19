@@ -26,7 +26,7 @@ const FIXTURES = evidenceFixtures();
 const ALL: [string, RecordedAnswer][] = Object.entries(FIXTURES).flatMap(([name, revisions]) =>
   revisions.map((r) => [`${name} r${r.revision}`, r] as [string, RecordedAnswer]),
 );
-const KEY = "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6";
+const COMPARISON = "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6";
 const clone = <T,>(value: T): T => structuredClone(value);
 
 function show(answer: unknown) {
@@ -228,7 +228,7 @@ function api() {
       const respond = (r: Reply) => ({ ok: r.ok, status: r.status, json: async () => r.body });
       if (url === "/api/analyst/comparisons") {
         return Promise.resolve(
-          respond({ ok: true, status: 200, body: [{ comparison_key: KEY, from_edition: "2026-01-01", to_edition: "2026-07-01", created_at: "2026-12-19", job_id: "imp-1", summary: {}, current: true }] }),
+          respond({ ok: true, status: 200, body: [{ comparison_key: COMPARISON, from_edition: "2026-01-01", to_edition: "2026-07-01", created_at: "2026-12-19", job_id: "imp-1", summary: {}, current: true }] }),
         );
       }
       return new Promise((resolve) => pending.push({ url, body: init?.body ? JSON.parse(String(init.body)) : undefined, resolve: (r) => resolve(respond(r)) }));
@@ -260,7 +260,7 @@ describe("the product page", () => {
     await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
     await askFor("pair-a");
     const answer = await next(pending, /evidence-answers$/);
-    expect(answer.body).toEqual({ comparison: KEY, positions: ["4700.00", "1368.00"] });
+    expect(answer.body).toEqual({ comparison: COMPARISON, positions: ["4700.00", "1368.00"] });
     await act(async () => answer.resolve({ ok: true, status: 200, body: asMock(first) }));
     await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1"));
     expect(mismatches(readCards(screen.getByTestId("evidence-answer")), expectedCards(first))).toEqual([]);

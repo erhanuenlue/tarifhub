@@ -274,6 +274,8 @@ function Sources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (source: S
           data-sha={source.document_sha256}
           data-page={source.page ?? undefined}
           data-cells={source.mode === "cells" ? source.cells.join(" ") : undefined}
+          data-find={JSON.stringify(source.find)}
+          data-occurrence={source.occurrence ?? undefined}
           className="rounded border border-line px-2 py-1 text-xs text-blue hover:border-sky hover:text-navy"
         >
           {source.label}, {longDate(source.edition)}, {sourcePlace(source)}
@@ -311,9 +313,9 @@ function Details({ answer }: { answer: EvidenceAnswer }) {
         </dd>
       </dl>
       {search.runs.map((run) => (
-        <div key={run.position} className="mt-3" data-testid="detail-run" data-position={run.position}>
+        <div key={run.positions.join(" ")} className="mt-3" data-testid="detail-run" data-position={run.positions.join(" ")}>
           <p className="font-medium text-navy">
-            Rangliste <span className="font-mono">{run.position}</span>
+            Rangliste <span className="font-mono">{run.positions.join(" und ")}</span>
           </p>
           <ol className="mt-1 space-y-0.5 font-mono">
             {run.ranks.map((rank) => (

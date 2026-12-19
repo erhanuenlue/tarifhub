@@ -30,7 +30,7 @@ export interface RecordedAnswer extends Json {
   notices: Json[];
   positions: { position: string; current: boolean; elements: Json[] }[];
   pair: { positions: string[]; elements: Json[] } | null;
-  search: { state: string; runs: { position: string; ranks: { rank: number; passage_id: string }[] }[] };
+  search: { state: string; runs: { positions: string[]; ranks: { rank: number; passage_id: string }[] }[] };
 }
 
 export interface ExpectedSource {
@@ -42,6 +42,10 @@ export interface ExpectedSource {
   cells: string | null;
   /** what the button says of its place: "S. 25", or the cell references */
   place: string;
+  /** the texts the original is searched for and which printing of them is marked: two sources on
+   *  the same page of the same document differ in these alone */
+  find: string[];
+  occurrence: number | null;
 }
 
 export interface ExpectedCard {
@@ -61,6 +65,8 @@ function source(s: Json): ExpectedSource {
     page: s.mode === "cells" ? null : String(s.page),
     cells: cells ? cells.join(" ") : null,
     place: cells ? cells.join(", ") : "S. " + String(s.page),
+    find: (s.find as string[]).map(String),
+    occurrence: s.occurrence === null || s.occurrence === undefined ? null : Number(s.occurrence),
   };
 }
 
@@ -179,6 +185,8 @@ export function readCards(root: ParentNode): ShownCard[] {
         cells,
         // the place the button names, as its text says it
         place: cells ? (text.match(/Zellen? (.+)$/)?.[1] ?? "") : (text.match(/(S\. \d+)$/)?.[1] ?? ""),
+        find: JSON.parse(b.getAttribute("data-find") ?? "null") as string[],
+        occurrence: b.getAttribute("data-occurrence") === null ? null : Number(b.getAttribute("data-occurrence")),
       };
     }),
   }));

@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-078ab929e6ce4273",
+  "answer_id": "ea-a1e139b1df8c47d9",
   "revision": 1,
-  "created_at": "2026-12-19T22:32:50+00:00",
+  "created_at": "2026-12-19T23:36:14+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -89,6 +89,22 @@
       "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
       "label": "Aus den beiden Listenfassungen übernommen",
       "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 5,
+        "find": [
+         "1012.00",
+         "15.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+       },
        {
         "kind": "full_list_xlsx",
         "label": "Analysenliste (Arbeitsmappe)",
@@ -269,9 +285,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-078ab929e6ce4273",
+  "answer_id": "ea-a1e139b1df8c47d9",
   "revision": 2,
-  "created_at": "2026-12-19T22:32:50+00:00",
+  "created_at": "2026-12-19T23:36:14+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -289,7 +305,9 @@
    "index_revision": 1,
    "runs": [
     {
-     "position": "1012.00",
+     "positions": [
+      "1012.00"
+     ],
      "ranks": [
       {
        "rank": 1,
@@ -403,6 +421,22 @@
       "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
       "label": "Aus den beiden Listenfassungen übernommen",
       "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 5,
+        "find": [
+         "1012.00",
+         "15.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+       },
        {
         "kind": "full_list_xlsx",
         "label": "Analysenliste (Arbeitsmappe)",

@@ -196,7 +196,17 @@ async function everySource(page: Page, answer: RecordedAnswer) {
   expect(sources.length).toBeGreaterThan(5);
   const viewer = page.getByTestId("viewer");
   for (const [i, source] of sources.entries()) {
+    // what the drawer asks the original for: the same page with the same texts and the same printing
+    // of them, so a source swapped with another of its page fails here (both open a valid mark)
+    const asked = source.cells
+      ? null
+      : page.waitForRequest((req) => req.url().includes("/api/analyst/sources/" + source.sha + "/pages/" + source.page + "?"));
     await buttons.nth(i).click();
+    if (asked) {
+      const query = new URL((await asked).url()).searchParams;
+      expect(query.getAll("find")).toEqual(source.find);
+      expect(query.get("occurrence")).toBe(source.mode === "text" && source.occurrence !== null ? String(source.occurrence) : null);
+    }
     await expect(viewer).toBeVisible();
     await expect(viewer.getByText("SHA-256 " + source.sha.slice(0, 16) + "…")).toBeVisible();
     if (source.cells) {

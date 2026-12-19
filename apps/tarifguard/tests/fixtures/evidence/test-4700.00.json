@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-3ff466a22c8f429e",
+  "answer_id": "ea-ffb0dc1cbb3c4d2b",
   "revision": 1,
-  "created_at": "2026-12-19T22:32:50+00:00",
+  "created_at": "2026-12-19T23:36:14+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -194,9 +194,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-3ff466a22c8f429e",
+  "answer_id": "ea-ffb0dc1cbb3c4d2b",
   "revision": 2,
-  "created_at": "2026-12-19T22:32:50+00:00",
+  "created_at": "2026-12-19T23:36:14+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -214,7 +214,9 @@
    "index_revision": 1,
    "runs": [
     {
-     "position": "4700.00",
+     "positions": [
+      "4700.00"
+     ],
      "ranks": [
       {
        "rank": 1,

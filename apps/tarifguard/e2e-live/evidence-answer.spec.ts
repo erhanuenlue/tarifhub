@@ -50,6 +50,10 @@ for (const selection of SELECTIONS) {
     await page.getByLabel("Frage").selectOption(selection.id);
 
     const firstResponse = page.waitForResponse(isAnswer);
+    // registered before the click: the page starts the search as soon as revision 1 arrives, and a
+    // fast search can answer before the base cards are checked; read only if the search was pending
+    const searched = page.waitForResponse(isSearch, { timeout: 280_000 });
+    searched.catch(() => undefined);
     const started = Date.now();
     await page.getByTestId("ask").click();
     const first = (await (await firstResponse).json()) as RecordedAnswer;
@@ -63,7 +67,7 @@ for (const selection of SELECTIONS) {
     let answer = first;
     let revisionMs: number | null = null;
     if (first.search.state === "ausstehend") {
-      const second = (await (await page.waitForResponse(isSearch, { timeout: 280_000 })).json()) as RecordedAnswer;
+      const second = (await (await searched).json()) as RecordedAnswer;
       await expect(view).toHaveAttribute("data-revision", String(second.revision), { timeout: 30_000 });
       revisionMs = Date.now() - started;
       answer = second;
@@ -90,7 +94,15 @@ for (const selection of SELECTIONS) {
     await expect(buttons).toHaveCount(sources.length);
     const viewer = page.getByTestId("viewer");
     for (const [i, source] of sources.entries()) {
+      const asked = source.cells
+        ? null
+        : page.waitForRequest((req) => req.url().includes("/api/analyst/sources/" + source.sha + "/pages/" + source.page + "?"));
       await buttons.nth(i).click();
+      if (asked) {
+        const query = new URL((await asked).url()).searchParams;
+        expect(query.getAll("find")).toEqual(source.find);
+        expect(query.get("occurrence")).toBe(source.mode === "text" && source.occurrence !== null ? String(source.occurrence) : null);
+      }
       await expect(viewer).toBeVisible();
       await expect(viewer.getByText("SHA-256 " + source.sha.slice(0, 16) + "…")).toBeVisible();
       await expect(viewer.getByTestId("viewer-error")).toHaveCount(0);

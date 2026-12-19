@@ -38,7 +38,7 @@ const timings: Record<string, number> = {};
 test("UC1: two editions, three positions, every claim opens its original", async ({ page }) => {
   await page.goto("/change-analyst/vergleichsarm");
   await page.getByTestId("adhoc").locator("summary").click();
-  await expect(page.getByRole("heading", { name: "Change Analyst" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vergleichsarm: alter Antwortweg");
   await expect(page.getByLabel("Von Fassung").locator("option")).toContainText(["1. Januar 2026", "1. Juli 2026"]);
   await page.getByLabel("Von Fassung").selectOption("2026-01-01");
   await page.getByLabel("Bis Fassung").selectOption("2026-07-01");

@@ -159,8 +159,9 @@ export interface Rank {
   passage_id: string;
 }
 
+/** One search: the positions of the question asked (both of a pair: one question, one ranking). */
 export interface SearchRun {
-  position: string;
+  positions: string[];
   ranks: Rank[];
 }
 
@@ -327,8 +328,8 @@ const SearchInfoSchema = z.strictObject({
   index_revision: count.nullable(),
   runs: z.array(
     z.strictObject({
-      position: code,
-      ranks: z.array(z.strictObject({ rank: z.number().int().positive(), passage_id: z.string() })),
+      positions: z.array(code).min(1).max(2),
+      ranks: z.array(z.strictObject({ rank: z.number().int().positive(), passage_id: z.string() })).max(10),
     }),
   ),
 });
