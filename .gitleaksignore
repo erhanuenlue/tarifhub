@@ -52,3 +52,26 @@ notebooks/z6-change-analyst/daten/demo-run/imports.json:generic-api-key:661
 # judge request carries the answer key ("SECRET", a stand-in, not a credential). Global fingerprint
 # (file:rule:line), so it also holds for the squash-merge commit.
 tools/commentary_rag/z4/test_z4_control.py:generic-api-key:124
+
+# False positives: the console's generated fixtures of the demo core (review of 352d7ce, F05 and Z2). Each line holds a
+# SHA-256 identifier, not a secret: a persisted comparison's "comparison_key", or the digest of the generator's source
+# file "tools/commentary_rag/analyst_api.py" (the rule reads "api" and "key" beside a hex string). Global fingerprints
+# (file:rule:line), so they also hold for the squash-merge commit.
+apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:9
+apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:14
+apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:20
+apps/tarifguard/tests/fixtures/analyst-occurrence.json:generic-api-key:407
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:10
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:17
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:1397
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:2049
+
+# False positives (PR #218, pair B ticket, 2026-12-19): "comparison_key" is the SHA-256 that identifies the stored
+# comparison of July 2026 (ADR-035), not a secret. The console fixture rebuilt from the API adds it on three lines;
+# two red test logs of the evidence folder print it in pytest's shortened repr. Global fingerprints (file:rule:line),
+# so they also hold for the squash-merge commit.
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:1914
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:2953
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:3340
+docs/evidence/2026-12-18-pair-b/red/red-u-pytest.txt:generic-api-key:14
+docs/evidence/2026-12-18-pair-b/red/red-s-pytest.txt:generic-api-key:14

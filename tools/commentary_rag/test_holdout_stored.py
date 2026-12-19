@@ -475,13 +475,16 @@ def test_the_persisted_agent_checks_a_commentary_no_longer_listed_by_the_title_i
     assert TITLED not in let_out
 
 
-def test_a_commentary_no_longer_listed_whose_indexed_title_agrees_is_still_searched(
+def test_a_commentary_no_longer_listed_whose_indexed_title_agrees_passes_the_title_check(
     fresh, monkeypatch
 ):
     key, sha = stored_before_the_title_check(fresh, monkeypatch, (JUL, OCT))
     reissued(fresh, monkeypatch, (sha, (JUL, OCT)))
     answered, let_out = agent_over(fresh, key)
-    assert answered[0] == 200, let_out
+    # past the title check, the passages name a document the installation no longer serves: the
+    # run is refused as stale before any model call (F17 of the review of 352d7ce)
+    assert answered == (409, "Passagen veraltet"), let_out
+    assert let_out.startswith("[]"), let_out
 
 
 def test_a_commentary_no_longer_listed_whose_title_the_index_never_kept_is_refused(

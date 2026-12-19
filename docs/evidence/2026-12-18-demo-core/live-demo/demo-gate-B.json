@@ -1,0 +1,110 @@
+{
+ "pair": "B",
+ "positions": [
+  "1012.00",
+  "1745.00"
+ ],
+ "tries": [
+  {
+   "status": 200,
+   "outcome": "answer",
+   "detail": null,
+   "run_id": "ca-20261218T190112Z-2a5f44e0",
+   "ms": 37154,
+   "infrastructure": false
+  }
+ ],
+ "retried": false,
+ "run_id": "ca-20261218T190112Z-2a5f44e0",
+ "outcome": "answer",
+ "elapsed_ms": 37112,
+ "released": [],
+ "withheld": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "withheld",
+   "cause": "brief_unconfirmed",
+   "reason": "Das Datum 01.02.2022 steht in keiner der zitierten Passagen"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "accounting": {
+  "accounts": [
+   {
+    "provider": "anthropic",
+    "who": "answering model claude-opus-5-5",
+    "requests": 2,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.098404
+   },
+   {
+    "provider": "openai",
+    "who": "source judge openai/gpt-6-luna",
+    "requests": 10,
+    "attempts": 10,
+    "failed": 0,
+    "cost_usd": 0.001876
+   },
+   {
+    "provider": "openai",
+    "who": "source judge openai/gpt-6.3-astra",
+    "requests": 1,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.055344
+   },
+   {
+    "provider": "openai",
+    "who": "second check V1b gpt-6.3-astra (enforced)",
+    "requests": 1,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.040608
+   }
+  ],
+  "by_provider": {
+   "anthropic": {
+    "requests": 2,
+    "attempts": 1,
+    "cost_usd": 0.098404
+   },
+   "openai": {
+    "requests": 12,
+    "attempts": 12,
+    "cost_usd": 0.097828
+   }
+  },
+  "total_usd": 0.196232
+ },
+ "flags": {
+  "claude_route": true,
+  "source_judges": true,
+  "v1b_enforced": true
+ }
+}

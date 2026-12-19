@@ -1722,8 +1722,13 @@ def test_a_comparison_of_permitted_documents_from_an_earlier_manifest_is_still_s
     (listed,) = answers["list"].json()
     named = {s["sha256"] for s in listed["summary"]["sources"]}
     assert (listed["comparison_key"], earlier in named, entry["sha256"] in named) == (key, True, False)
-    statuses = {name: answers[name].status_code for name in READERS}
-    assert statuses == dict.fromkeys(READERS, 200), answers["agent"].text
+    statuses = {name: outcome(answers[name]) for name in READERS}
+    # the agent's passages were cut from the earlier commentary, whose pages the installation no
+    # longer serves: the run is refused as stale before any model call, so no citation opens
+    # another document than its own (F17 of the review of 352d7ce)
+    stale = (409, "Passagen veraltet")
+    assert statuses == {"comparison": (200, None), "position": (200, None), "agent": stale}, statuses
+    assert fresh.model.requests == []
     assert SENTINEL not in " ".join(answer.text for answer in answers.values())
 
 

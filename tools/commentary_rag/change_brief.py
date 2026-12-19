@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import functools
 import hashlib
+import itertools
 import json
 import re
 import shutil
@@ -39,6 +40,7 @@ sys.dont_write_bytecode = True  # imports below leave no __pycache__ in the repo
 import change_evidence  # noqa: E402 - after the bytecode switch
 import corpus  # noqa: E402 - after the bytecode switch
 import holdout  # noqa: E402 - after the bytecode switch
+import product_index  # noqa: E402 - after the bytecode switch
 import run_question  # noqa: E402 - after the bytecode switch
 from tarifhub_ingest.cli import _missing_table_error  # noqa: E402 - after the bytecode switch
 from tarifhub_ingest.config import get_settings  # noqa: E402 - after the bytecode switch
@@ -60,6 +62,9 @@ EXIT_OK, EXIT_INPUT, EXIT_REFUSED = 0, 2, 3
 _NOTATION = re.compile(r"(\d{4})(?:\.(\d{1,2}))?")
 _MIN_DESIGNATION = 6  # shorter designations are too generic to match as words
 _LONG_SENTENCE = 600  # longer sentences are cut to a window around the match
+_FOOTNOTE = "footnote"  # product_passages.cut: a footnote's own passage
+_EXCERPT = re.compile(r"\[…\]|…")  # the marks of a window of a long sentence (_window)
+_CLOSED = (".", "?", "!", "»", ")", '"', "“", "”", "’", "'")  # a sentence that ends here
 _WINDOW = 240
 _MONTHS = (
     "Januar",
@@ -105,6 +110,12 @@ class BriefInputError(ValueError):
 
 class BriefRefused(RuntimeError):
     """A source the brief needs cannot be used as it is (exit 3)."""
+
+
+class BriefStale(BriefRefused):
+    """A passage of the brief's cut names a document the manifest does not list for its edition
+    (an earlier file): no citation could open its page (F17). Refused before the passages are
+    embedded or ranked (exit 3)."""
 
 
 class BriefLocked(BriefRefused):
@@ -204,6 +215,21 @@ class TextChangeView:
 
 
 @dataclass(frozen=True)
+class Continuation:
+    """What the next page prints of a sentence that ends its page open (F08 of the review of
+    352d7ce): the items of the list its colon opens ("... nicht zutreffen:" on page 6 of July 2026,
+    two items on page 7), or else the rest of the sentence. Verbatim, verified on its own page."""
+
+    passage_id: str  # the product passage that holds its start
+    page: int
+    page_label: str | None
+    text: str
+    page_verified: bool
+    url: str | None
+    occurrence: int = 0  # how often the text stands on its page before here (F05)
+
+
+@dataclass(frozen=True)
 class Evidence:
     """One verbatim commentary text (a heading, a sentence or a window of a long sentence) and
     where it stands."""
@@ -223,6 +249,10 @@ class Evidence:
     shortened: bool = False  # a window of a long sentence, not the whole sentence
     pairs: tuple[tuple[str, str], ...] = ()  # every "von X TP auf Y TP" of the whole sentence
     matched: tuple[str, ...] = ()  # content: the words of the text edit the sentence carries
+    continued: Continuation | None = None  # the sentence ends its page open and goes on here
+    # how often the quote stands on its page before here, in reading order: the viewer marks that
+    # occurrence of an equal text (F05 of the review of 352d7ce; 0 for a text printed once)
+    occurrence: int = 0
 
 
 @dataclass(frozen=True)
@@ -457,15 +487,17 @@ def _window(sentence: str, spans: list[tuple[int, int]]) -> tuple[str, bool]:
 
 def _groups(passages: list[corpus.Passage]) -> list[list[corpus.Passage]]:
     """The passages of each section on each page, in order. Joined with single spaces they give
-    that text back, so a sentence the corpus divided between passages is whole again."""
+    that text back, so a sentence the corpus divided between passages is whole again. A footnote
+    (product_passages.cut) is printed below the text and stays a group of its own."""
 
     groups: list[list[corpus.Passage]] = []
     for passage in passages:
         last = groups[-1][0] if groups else None
-        if last and (last.edition, last.page, last.section) == (
+        if last and (last.edition, last.page, last.section, last.split == _FOOTNOTE) == (
             passage.edition,
             passage.page,
             passage.section,
+            passage.split == _FOOTNOTE,
         ):
             groups[-1].append(passage)
         else:
@@ -499,12 +531,83 @@ def _units(group: list[corpus.Passage]) -> list[tuple[str, str, corpus.Passage]]
     return units
 
 
+def _spelled(text: str) -> str:
+    """A quote as the run of its words, without the excerpt marks of a window."""
+    return " ".join(_EXCERPT.sub(" ", corpus.normalize(text)).split())
+
+
+def _open(sentence: str) -> bool:
+    """Whether a sentence that ends its page goes on: a colon, or no closing mark (as
+    passage_links.continuations reads a passage's end)."""
+    return not sentence.rstrip().endswith(_CLOSED)
+
+
 @dataclass(frozen=True)
 class _Commentaries:
     built: corpus.Corpus
     editions: list[str]  # the commentaries of the editions after FROM up to TO
     pages: dict[str, list[str]]
     urls: dict[str, str | None]
+
+    @functools.cached_property
+    def continued(self) -> dict[tuple, Continuation]:
+        """Per sentence that ends its page open, keyed by (edition, page, section, text), what the
+        same section's text on the next page continues it with: after a colon the list items it
+        opens (each "• ..."), else the first sentence there."""
+
+        groups = [g for g in _groups(self.passages()) if g[0].split != _FOOTNOTE]
+        first = {}
+        for group in groups:
+            first.setdefault((group[0].edition, group[0].section, group[0].page), group)
+        out = {}
+        for group in groups:
+            last = _units(group)[-1]
+            head = group[0]
+            following = first.get((head.edition, head.section, head.page + 1))
+            if last[0] != "sentence" or not _open(last[1]) or following is None:
+                continue
+            units = [u for u in _units(following) if u[0] == "sentence"]
+            items = [u for u in itertools.takewhile(lambda u: u[1].startswith("•"), units)]
+            taken = items if last[1].rstrip().endswith(":") and items else units[:1]
+            if not taken:
+                continue
+            text = " ".join(u[1].strip() for u in taken)
+            at = taken[0][2]
+            url = self.urls[at.edition]
+            out[(head.edition, head.page, head.section, last[1].strip())] = Continuation(
+                passage_id=at.passage_id,
+                page=at.page,
+                page_label=at.page_label,
+                text=text,
+                page_verified=on_page(text, self.pages[at.edition][at.page - 1]),
+                url=f"{url}#page={at.page}" if url else None,
+                occurrence=self.occurrence(at, taken[0][1], text),
+            )
+        return out
+
+    @functools.cached_property
+    def read_order(self) -> dict[tuple[str, int], list[tuple[str, str]]]:
+        """Each page's headings and sentences as a reader meets them, (passage ID, text): the
+        text of each section in order, then the footnotes printed at the foot of the page."""
+        body, notes = {}, {}
+        for group in _groups(self.passages()):
+            into = notes if group[0].split == _FOOTNOTE else body
+            for _, text, passage in _units(group):
+                key = (passage.edition, passage.page)
+                into.setdefault(key, []).append((passage.passage_id, text.strip()))
+        return {k: body.get(k, []) + notes.get(k, []) for k in {*body, *notes}}
+
+    def occurrence(self, passage: corpus.Passage, whole: str, text: str) -> int:
+        """How often ``text`` (a quote of the sentence ``whole``) stands on its page before the
+        place of ``whole``, in reading order (F05 of the review of 352d7ce): page 4 of July 2026
+        prints «Diese Änderungen treten per 1. Juli 2026 in Kraft.» in 2.2 and again in 2.3."""
+        wanted = _spelled(text)
+        before = 0
+        for passage_id, unit in self.read_order.get((passage.edition, passage.page), []):
+            if (passage_id, unit) == (passage.passage_id, whole.strip()):
+                return before
+            before += _spelled(unit).count(wanted) if wanted else 0
+        return before
 
     def evidence(  # noqa: PLR0913 - one quote, its place and its section
         self,
@@ -532,6 +635,10 @@ class _Commentaries:
             own_section=own,
             shortened=shortened,
             pairs=tuple((match[1], match[2]) for match in _PAIR.finditer(whole)),
+            continued=self.continued.get(
+                (passage.edition, passage.page, passage.section, whole.strip())
+            ),
+            occurrence=self.occurrence(passage, whole, text),
         )
 
     def passages(self) -> list[corpus.Passage]:
@@ -1084,6 +1191,28 @@ def _cover(  # noqa: PLR0913 - keyword-only parts of one position
     item.coverage, item.open_points = parts, open_points
 
 
+def _unlisted(built: corpus.Corpus, parsed) -> str | None:
+    """Why the cut cannot be cited, if a passage names a commentary the manifest does not list for
+    its edition (F17: the API serves only the manifest's documents)."""
+    listed = {
+        (e.effective_date.isoformat(), d.sha256)
+        for e in parsed.editions
+        for d in e.documents
+        if d.kind == "commentary_pdf"
+    }
+    unlisted = sorted(
+        {(p.edition, p.document_sha256 or "") for p in built.passages}
+        - listed
+    )
+    if not unlisted:
+        return None
+    edition, sha = unlisted[0]
+    return (
+        f"passages of the edition {edition} were cut from the document {sha[:12] or '(none)'}..., "
+        "which the manifest does not list for that edition"
+    )
+
+
 def _sources(
     parsed, start: date, end: date, built: corpus.Corpus, split_lock: holdout.Lock
 ) -> list[Source]:
@@ -1297,7 +1426,9 @@ def _retrieval(
     ranked = [e for e in editions if any(p.edition == e for p in loaded.built.passages)]
     ranking = []
     if ranked:  # a verified commentary without numbered headings holds no passage
-        retriever = run_question.retrieval.Retriever(loaded.built.passages, loaded.e5.embedder)
+        retriever = run_question.retrieval.Retriever(
+            loaded.built.passages, product_index.embedder(loaded.e5)
+        )
         ranking = retriever.rank(question, method=run_question.METHOD, editions=ranked)
     passages = {p.passage_id: p for p in loaded.built.passages}
     top = ranking[: condition.passages]
@@ -1387,7 +1518,14 @@ def build(
     )
     codes = resolve(positions, known)
     loaded = _load(approved, [d.isoformat() for d in span if d > start])
-    built = loaded.built
+    try:  # the passages the agent reads: footnotes apart, headings whole (product_passages.cut)
+        built = product_index.in_memory(loaded.built, root, loaded.e5)
+    except corpus.CorpusError as exc:
+        raise BriefRefused(str(exc)) from None
+    stale = _unlisted(built, parsed)
+    if stale is not None:  # before the brief's own search embeds a passage of it
+        raise BriefStale(stale)
+    loaded = run_question._Loaded(e5=loaded.e5, built=built)
     sources = _sources(parsed, start, end, built, approved.lock)
     kinds = [(s.kind, s.edition) for s in sources]
     repeated = sorted({key for key in kinds if kinds.count(key) > 1})

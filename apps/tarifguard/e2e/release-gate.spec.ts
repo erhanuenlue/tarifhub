@@ -110,9 +110,16 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     await run.getByTestId("agent-amendment").click();
     await expect(viewer.getByTestId("viewer-page")).toHaveText("Seite 25 von 210");
     await viewer.getByRole("button", { name: "Schliessen" }).click();
-    // the statement names the edition; no cited passage prints that date, so none stands beside it (#194)
-    await expect(run.getByTestId("agent-claim").first().getByTestId("agent-citation")).toHaveCount(0);
-    await run.getByTestId("agent-citation").first().click();
+    // the brief confirms the statement and it names the edition of the cited passage: that
+    // commentary sentence stands beside the amendment (F07 of the review of 352d7ce)
+    const confirmed = run.getByTestId("agent-claim").first();
+    await expect(confirmed.getByTestId("agent-amendment")).toHaveCount(1);
+    await expect(confirmed.getByTestId("agent-citation")).toHaveCount(1);
+    await confirmed.getByTestId("agent-citation").click();
+    await expect(viewer.getByTestId("viewer-page")).toHaveText(/^Seite 6 von \d+$/);
+    await expect(viewer.getByTestId("viewer-not-found")).toHaveCount(0);
+    await viewer.getByRole("button", { name: "Schliessen" }).click();
+    await run.getByTestId("agent-claim").nth(1).getByTestId("agent-citation").first().click();
     await expect(viewer.getByTestId("viewer-page")).toHaveText(/^Seite 4 von \d+$/);
   });
 

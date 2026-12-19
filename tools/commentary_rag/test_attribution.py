@@ -615,8 +615,8 @@ def test_the_checks_of_a_position_count_only_what_is_still_shown():
 def test_the_gate_names_its_new_version():
     gated = ask((CORE,))
 
-    assert answer_gate.VERSION == "answer-gate/6"
-    assert gated.verification["source_check"]["versions"]["gate"] == "answer-gate/6"
+    assert answer_gate.VERSION == "answer-gate/7"  # F07 raised it once more
+    assert gated.verification["source_check"]["versions"]["gate"] == "answer-gate/7"
 
 
 # --- recorded answers that must not lose a statement -----------------------------------------------

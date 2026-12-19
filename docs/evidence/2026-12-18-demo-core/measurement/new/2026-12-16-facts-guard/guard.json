@@ -1,0 +1,806 @@
+{
+ "_label": "REPLAY: recorded answers and verdicts, no model called",
+ "versions": {
+  "before": "number-guard/4",
+  "after": "number-guard/5"
+ },
+ "released": {
+  "calibration, 14 December": {
+   "before": {
+    "T": {
+     "released": 65,
+     "of": 146
+    },
+    "D": {
+     "released": 0,
+     "of": 13
+    },
+    "F": {
+     "released": 0,
+     "of": 7
+    }
+   },
+   "after": {
+    "T": {
+     "released": 65,
+     "of": 146
+    },
+    "D": {
+     "released": 0,
+     "of": 13
+    },
+    "F": {
+     "released": 0,
+     "of": 7
+    }
+   }
+  },
+  "calibration, envelope": {
+   "before": {
+    "T": {
+     "released": 73,
+     "of": 146
+    },
+    "D": {
+     "released": 0,
+     "of": 13
+    },
+    "F": {
+     "released": 0,
+     "of": 7
+    }
+   },
+   "after": {
+    "T": {
+     "released": 73,
+     "of": 146
+    },
+    "D": {
+     "released": 0,
+     "of": 13
+    },
+    "F": {
+     "released": 0,
+     "of": 7
+    }
+   }
+  },
+  "live runs": {
+   "before": {
+    "released": 85,
+    "of": 174
+   },
+   "after": {
+    "released": 88,
+    "of": 174
+   }
+  }
+ },
+ "changed": [
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T181828Z-b47d621e Aussage 8",
+   "text": "Gültigkeit: Die Änderungen aus Abschnitt 2.4 treten per 1. Juli 2026 in Kraft. Der Kommentar bezeichnet sie als Massnahmen, die gegenüber transAL-2 vorgezogen werden. Das Projekt transAL-2 läuft parallel weiter und tarifiert alle Positionen neu, ausser den Schnellen Analysen. Die Kosteneinsparungen sollen überwacht werden.",
+   "cites": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "numbers": [],
+   "was": {
+    "released": false,
+    "cause": "number_not_in_citation",
+    "numbers": [
+     "2.4"
+    ]
+   }
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T182314Z-bce9b6ab Aussage 9",
+   "text": "Gültigkeit: Die Änderungen nach Abschnitt 2.4 treten per 1. Juli 2026 in Kraft. Sie sind gegenüber transAL-2 vorgezogene Massnahmen. Das Projekt transAL-2, das alle Positionen ausser den Schnellen Analysen neu tarifiert, läuft planmässig weiter. Die Einsparungen werden künftig überwacht.",
+   "cites": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "numbers": [],
+   "was": {
+    "released": false,
+    "cause": "number_not_in_citation",
+    "numbers": [
+     "2.4"
+    ]
+   }
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T182352Z-a3566dac Aussage 5",
+   "text": "Der Abschnitt 2.5 desselben Kommentars beschreibt die Kürzung der Auftragstaxe als 5 TP und die Kürzung der 10 umsatzstärksten Analysepositionen als 10 bzw. 20 %.",
+   "cites": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "released": true,
+   "cause": null,
+   "reason": null,
+   "numbers": [],
+   "was": {
+    "released": false,
+    "cause": "number_not_in_citation",
+    "numbers": [
+     "2.5"
+    ]
+   }
+  }
+ ],
+ "held_back_by_the_guard": [
+  {
+   "set": "calibration, 14 December",
+   "statement": "433b87",
+   "text": "Der Zusammenhang zwischen den Änderungen besteht darin, dass die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird, indem die Erhöhung der Position 1368.00 die Reduktion der Auftragstaxe kompensiert (Ausgabe 2026-07-01).",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01",
+   "numbers": [
+    "2026-07-01"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, 14 December",
+   "statement": "9bb9f7",
+   "text": "Die Reduktion der Auftragstaxe um 5 TP erfolgte nach einer Entscheidung des EDI, nachdem der Ausschuss Analysenliste der EAMGK-AL angehört wurde (Ausgabe 2026-07-01).",
+   "cites": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01",
+   "numbers": [
+    "2026-07-01"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, 14 December",
+   "statement": "39ac17",
+   "text": "Zum 1. Juli 2026 wurde der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 explizit genannt: 'der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird'.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, 14 December",
+   "statement": "d69738",
+   "text": "Die Reduktion der Auftragstaxe (4700.00) erfolgt im Rahmen von Massnahmen zur Kostendämpfung, für die der Runde Tisch eine Reduktion der Auftragstaxe um CHF 10.- empfohlen hat.",
+   "cites": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 4700.00",
+   "numbers": [
+    "4700.00"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, envelope",
+   "statement": "34f8f8",
+   "text": "Zum 1. Juli 2026 wird die Position 1368.00 von 59.4 Taxpunkten auf 64.4 Taxpunkte erhöht, da die Auftragstaxe um 5 Taxpunkte von 21.6 auf 16.6 reduziert wird. Die Begründung ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, envelope",
+   "statement": "b7651d",
+   "text": "Zum 1. Juli 2026 wurde der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt und belegt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, envelope",
+   "statement": "433b87",
+   "text": "Der Zusammenhang zwischen den Änderungen besteht darin, dass die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird, indem die Erhöhung der Position 1368.00 die Reduktion der Auftragstaxe kompensiert (Ausgabe 2026-07-01).",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01",
+   "numbers": [
+    "2026-07-01"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, envelope",
+   "statement": "9bb9f7",
+   "text": "Die Reduktion der Auftragstaxe um 5 TP erfolgte nach einer Entscheidung des EDI, nachdem der Ausschuss Analysenliste der EAMGK-AL angehört wurde (Ausgabe 2026-07-01).",
+   "cites": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01",
+   "numbers": [
+    "2026-07-01"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, envelope",
+   "statement": "39ac17",
+   "text": "Zum 1. Juli 2026 wurde der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 explizit genannt: 'der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird'.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "calibration, envelope",
+   "statement": "3c7987",
+   "text": "Bei der Position 4700.00 (Auftragstaxe) wurden die Taxpunkte von 21.6 auf 16.6 reduziert; diese Änderung tritt mit dem Dokument AS 2026 336 vom 24. Juni 2026 in Kraft.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026 · 336 · 24. Juni 2026",
+   "numbers": [
+    "2026",
+    "336",
+    "24. Juni 2026"
+   ],
+   "label": "T",
+   "shown_by_174": true
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261214T232005Z-4275a8a6 Aussage 1",
+   "text": "Laut der Kommentar-Ausgabe 2026-07-01 senkte das EDI den Tarif der Auftragstaxe (Position 4700.00) um 5 TP von 21.6 TP auf 16.6 TP. Das stimmt mit dem verifizierten Brief überein (Änderungsdokument S. 25).",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "released": false,
+   "cause": "place_not_cited",
+   "reason": "Die Aussage nennt Seite 25, die zitierten Passagen stehen auf Seite 6",
+   "numbers": [
+    "2026-07-01",
+    "25"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T181754Z-f4dc4ed4 Aussage 1",
+   "text": "Laut Kommentar der Ausgabe 2026-07-01 senkt das EDI den Tarif der Auftragstaxe (Position 4700.00) um 5 TP, nämlich von 21.6 TP auf 16.6 TP. Das stimmt mit der verifizierten Angabe des Briefs überein.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01",
+   "numbers": [
+    "2026-07-01"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T181453Z-086501cd Aussage 1",
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T181539Z-4efa3076 Aussage 1",
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T181619Z-82717d9e Aussage 1",
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T182352Z-a3566dac Aussage 1",
+   "text": "Laut der Ausgabe 2026-07-01 des BAG-Kommentars zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 sinkt der Tarif der Auftragstaxe (Position 4700.00) um 5 TP, von 21.6 TP auf 16.6 TP. Das passt zu den verifizierten Angaben des Briefs.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01 · 3 · 9. Juni 2026",
+   "numbers": [
+    "2026-07-01",
+    "3",
+    "9. Juni 2026"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T182108Z-8950a96a Aussage 1",
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T182152Z-025f8b05 Aussage 1",
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T182231Z-a765e476 Aussage 1",
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T205112Z-b6a6df9b Aussage 1",
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026",
+   "numbers": [
+    "1. Juli 2026"
+   ]
+  },
+  {
+   "set": "live runs",
+   "statement": "ca-20261215T205212Z-bbbc924d Aussage 10",
+   "text": "Gültigkeit: Die Änderungen nach Abschnitt 2.4 treten per 1. Juli 2026 in Kraft, ebenso die Änderung von 1368.00. Der Kommentar bezeichnet sie als Massnahmen, die gegenüber transAL-2 vorgezogen werden. Das Projekt transAL-2 mit der Neutarifierung aller Positionen (ausser den Schnellen Analysen) läuft planmässig weiter.",
+   "cites": [
+    "2026-07-01/p5/s2.4/3",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "released": false,
+   "cause": "place_not_cited",
+   "reason": "Die Aussage nennt Abschnitt 2.4, die zitierten Passagen stehen in Abschnitt 2.4 und 2.5",
+   "numbers": [
+    "2.4"
+   ]
+  }
+ ],
+ "negative": {
+  "N1": {
+   "text": "Die Auftragstaxe wird um 2.4 TP gesenkt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "before": [],
+   "after": [
+    "2.4"
+   ],
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2.4"
+  },
+  "N2": {
+   "text": "Abschnitt 2.5 senkt die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag.",
+   "cites": [
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "before": [
+    "2.5"
+   ],
+   "after": [
+    "2.5"
+   ],
+   "reason": "Die Aussage nennt Abschnitt 2.5, die zitierten Passagen stehen in Abschnitt 2.4 und 2.5"
+  },
+  "N3": {
+   "text": "Der Tarif der Position 1368.00 von 59.4 TP gilt ab der neuen Ausgabe 2026-07-01.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "before": [
+    "2026-07-01"
+   ],
+   "after": [
+    "2026-07-01"
+   ],
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01"
+  },
+  "N4": {
+   "text": "Der Tarif der Position 1368.00 beträgt 59.4 TP, in Kraft laut Ausgabe 2026-07-01.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "before": [
+    "2026-07-01"
+   ],
+   "after": [
+    "2026-07-01"
+   ],
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01"
+  },
+  "N5": {
+   "text": "Gültig ab: Ausgabe 2026-07-01. Tarif der Position 1368.00: 59.4 TP.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "before": [
+    "2026-07-01"
+   ],
+   "after": [
+    "2026-07-01"
+   ],
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01"
+  },
+  "N6": {
+   "text": "Die neue Version des Referenzdokuments für die Positionen 1012.00 und 1013.00 gilt laut Ausgabe 01.07.2026.",
+   "cites": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "before": [
+    "01.07.2026"
+   ],
+   "after": [
+    "01.07.2026"
+   ],
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 01.07.2026"
+  },
+  "N7": {
+   "text": "Laut Ausgabe 2026-01-01 wurde Artikel 48 KVG aufgehoben.",
+   "cites": [
+    "2026-07-01/p8/s4.2/1"
+   ],
+   "before": [],
+   "after": [
+    "2026-01-01"
+   ],
+   "reason": "Die Aussage nennt die Ausgabe 2026-01-01, die zitierte Passage stammt aus der Ausgabe 2026-07-01"
+  },
+  "N8": {
+   "text": "Gemäss Ziffer 2.4 der Analysenliste wird die Auftragstaxe um 5 TP gekürzt.",
+   "cites": [
+    "2026-07-01/p5/s2.4/3",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "before": [],
+   "after": [
+    "2.4"
+   ],
+   "reason": "Die Prüfung liest Abschnitt 2.4 der Aussage als Abschnitt eines anderen Dokuments, zitiert ist der Kommentar"
+  },
+  "N9": {
+   "text": "Kapitel 2.4 der AL setzt den Tarif der Position 1368.00 auf 64.4 TP.",
+   "cites": [
+    "2026-07-01/p5/s2.4/3",
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "before": [
+    "2.4"
+   ],
+   "after": [
+    "2.4"
+   ],
+   "reason": "Die Prüfung liest Abschnitt 2.4 der Aussage als Abschnitt eines anderen Dokuments, zitiert ist der Kommentar"
+  },
+  "N10": {
+   "text": "Der Kommentar nennt auf S. 5 die Erhöhung der Position 1368.00 von 59.4 TP auf 64.4 TP.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "before": [],
+   "after": [
+    "5"
+   ],
+   "reason": "Die Aussage nennt Seite 5, die zitierten Passagen stehen auf Seite 5 und 6"
+  },
+  "N11": {
+   "text": "Abschnitt 2.5 begründet die Kürzung der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 %.",
+   "cites": [
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "before": [
+    "2.5"
+   ],
+   "after": [
+    "2.5"
+   ],
+   "reason": "Die Aussage nennt Abschnitt 2.5, die zitierten Passagen stehen in Abschnitt 2.4 und 2.5"
+  },
+  "N11 with the one passage": {
+   "text": "Abschnitt 2.5 begründet die Kürzung der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 %.",
+   "cites": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "before": [
+    "2.5"
+   ],
+   "after": [
+    "2.5"
+   ],
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2.5"
+  },
+  "N12": {
+   "text": "Abschnitt 2.4 begründet die Erhöhung der Position 1368.00 von 59.4 TP auf 64.4 TP.",
+   "cites": [
+    "2026-07-01/p5/s2.4/3",
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "before": [
+    "2.4"
+   ],
+   "after": [
+    "2.4"
+   ],
+   "reason": "Die Aussage nennt Abschnitt 2.4, die zitierten Passagen stehen in Abschnitt 2.4 und 2.5"
+  },
+  "N13 full ID": {
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "before": [],
+   "after": [
+    "1. Juli 2026"
+   ],
+   "reason": "Die Zahlenprüfung konnte diese Angabe in der genannten Passage nicht bestätigen: 1. Juli 2026"
+  },
+  "N13 ID without edition": {
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID p6/s2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "before": [
+    "6",
+    "2.5"
+   ],
+   "after": [
+    "p6/s2.5/5",
+    "1. Juli 2026"
+   ],
+   "reason": "Die Aussage nennt eine Passagen-ID, die sie so nicht zitiert"
+  },
+  "N13 ID in capitals": {
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/P6/S2.5/5 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "before": [
+    "6",
+    "2.5"
+   ],
+   "after": [
+    "2026-07-01/P6/S2.5/5",
+    "1. Juli 2026"
+   ],
+   "reason": "Die Aussage nennt eine Passagen-ID, die sie so nicht zitiert"
+  },
+  "N13 section and page": {
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird im Abschnitt 2.5 auf Seite 6 direkt genannt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "before": [
+    "6",
+    "2.5"
+   ],
+   "after": [
+    "6",
+    "2.5"
+   ],
+   "reason": "Die Aussage nennt Abschnitt 2.5, die zitierten Passagen stehen in Abschnitt 2.4 und 2.5"
+  },
+  "J1 the heading's number as a value": {
+   "text": "Der Tarif der Position 1619.00 sinkt um 2.2 TP.",
+   "cites": [
+    "2026-01-01/p3/s2.2/1"
+   ],
+   "before": [],
+   "after": [
+    "2.2"
+   ],
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2.2"
+  },
+  "J2 another section": {
+   "text": "Abschnitt 2.3 senkt den Tarif der Position 1619.00 auf 63.3 TP.",
+   "cites": [
+    "2026-01-01/p3/s2.2/1"
+   ],
+   "before": [
+    "2.3"
+   ],
+   "after": [
+    "2.3"
+   ],
+   "reason": "Die Aussage nennt Abschnitt 2.3, die zitierte Passage steht in Abschnitt 2.2"
+  },
+  "J3 a section of the list": {
+   "text": "Gemäss Ziffer 2.2 der Analysenliste beträgt der Tarif der Position 1619.00 neu 63.3 TP.",
+   "cites": [
+    "2026-01-01/p3/s2.2/1"
+   ],
+   "before": [],
+   "after": [
+    "2.2"
+   ],
+   "reason": "Die Prüfung liest Abschnitt 2.2 der Aussage als Abschnitt eines anderen Dokuments, zitiert ist der Kommentar"
+  },
+  "J4 another edition": {
+   "text": "Laut Ausgabe 2025-07-01 wird das Höchstalter für die Darmkrebsvorsorge von 69 auf 74 Jahre angehoben.",
+   "cites": [
+    "2026-01-01/p3/s2.1/1"
+   ],
+   "before": [],
+   "after": [
+    "2025-07-01"
+   ],
+   "reason": "Die Aussage nennt die Ausgabe 2025-07-01, die zitierte Passage stammt aus der Ausgabe 2026-01-01"
+  },
+  "J5 another page": {
+   "text": "Auf Seite 5 nennt der Kommentar Test-Kits, die 5 oder mehr Dermatophytenspezies nachweisen.",
+   "cites": [
+    "2026-01-01/p4/s2.3/1"
+   ],
+   "before": [],
+   "after": [
+    "5"
+   ],
+   "reason": "Die Aussage nennt Seite 5, die zitierte Passage steht auf Seite 4"
+  },
+  "J6 a date of another passage": {
+   "text": "Der Tarif der Position 1619.00 beträgt 63.3 TP und gilt seit 1. Juli 2025, wie die Passage 2026-01-01/p3/s2.2/1 festhält.",
+   "cites": [
+    "2026-01-01/p3/s2.2/1",
+    "2026-01-01/p3/s2.1/1"
+   ],
+   "before": [],
+   "after": [
+    "1. Juli 2025"
+   ],
+   "reason": "Das Datum 1. Juli 2025 steht nicht in der genannten Passage"
+  },
+  "J7 a section of the ordinance": {
+   "text": "Kapitel 3.2 der KLV verlangt seit 1. Juli 2024 einen konsekutiven Master-Abschluss.",
+   "cites": [
+    "2026-01-01/p5/s3.2/1"
+   ],
+   "before": [],
+   "after": [
+    "3.2"
+   ],
+   "reason": "Die Prüfung liest Abschnitt 3.2 der Aussage als Abschnitt eines anderen Dokuments, zitiert ist der Kommentar"
+  },
+  "J8 one of two sections": {
+   "text": "Abschnitt 2.2 setzt den Tarif der Position 3418.00 auf 90 TP.",
+   "cites": [
+    "2026-01-01/p3/s2.2/1",
+    "2026-01-01/p4/s2.3/1"
+   ],
+   "before": [],
+   "after": [
+    "2.2"
+   ],
+   "reason": "Die Aussage nennt Abschnitt 2.2, die zitierten Passagen stehen in Abschnitt 2.2 und 2.3"
+  }
+ },
+ "known_gaps": {
+  "edition of one of two passages": {
+   "text": "Laut Ausgabe 2026-01-01 wird die Auftragstaxe um 5 TP auf 16.6 TP gesenkt.",
+   "cites": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p8/s4.2/1",
+    "2026-01-01/p3/s2.2/1"
+   ],
+   "before": [],
+   "after": [],
+   "reason": null
+  },
+  "the date of another change": {
+   "text": "Die KVG-Änderung zu den Kosten- und Qualitätszielen (AS 2025 769) gilt gemäss Kommentar der Ausgabe 1.7.2026.",
+   "cites": [
+    "2026-07-01/p8/s4.2/1"
+   ],
+   "before": [],
+   "after": [],
+   "reason": null
+  }
+ }
+}

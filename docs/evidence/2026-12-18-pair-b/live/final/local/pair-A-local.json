@@ -1,0 +1,552 @@
+{
+ "pair": "A",
+ "route": "local",
+ "positions": [
+  "4700.00",
+  "1368.00"
+ ],
+ "tries": [
+  {
+   "status": 200,
+   "outcome": "answer",
+   "detail": null,
+   "run_id": "ca-20261219T002505Z-0927f707",
+   "ms": 54712,
+   "infrastructure": false,
+   "technical": [],
+   "total_usd": 0.165327
+  }
+ ],
+ "run_id": "ca-20261219T002505Z-0927f707",
+ "outcome": "answer",
+ "facts_version": "facts/2 12605dce2e53",
+ "flags": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "source_judges": [
+   "luna",
+   "astra"
+  ],
+  "second_check": "V1b enforced"
+ },
+ "accounting": {
+  "accounts": [
+   {
+    "provider": "local",
+    "who": "answering model qwen3:4b-instruct-2507-q4_K_M",
+    "requests": 2,
+    "attempts": 0,
+    "failed": 0,
+    "cost_usd": 0,
+    "token_counts": 1
+   },
+   {
+    "provider": "openai",
+    "who": "source judge openai/gpt-6-luna",
+    "requests": 5,
+    "attempts": 5,
+    "failed": 0,
+    "cost_usd": 0.000391
+   },
+   {
+    "provider": "openai",
+    "who": "source judge openai/gpt-6.3-astra",
+    "requests": 1,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.03628
+   },
+   {
+    "provider": "openai",
+    "who": "second check V1b gpt-6.3-astra (enforced)",
+    "requests": 4,
+    "attempts": 4,
+    "failed": 0,
+    "cost_usd": 0.128656
+   }
+  ],
+  "by_provider": {
+   "local": {
+    "requests": 2,
+    "attempts": 0,
+    "cost_usd": 0
+   },
+   "openai": {
+    "requests": 10,
+    "attempts": 10,
+    "cost_usd": 0.165327
+   }
+  },
+  "total_usd": 0.165327
+ },
+ "spent_usd": 0.165327,
+ "statements": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0
+    },
+    "astra": {
+     "relation": "says_nothing",
+     "probability": 0.005
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": null,
+    "why": "confirmed_by_code",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.97
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": null,
+    "why": "confirmed_by_code",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.96
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Aussage stimmt wortwörtlich mit der Passage überein. Sowohl die Einordnung als gegenüber transAL-2 vorgezogene Massnahmen als auch das Inkrafttreten per 1. Juli 2026 sind ausdrücklich belegt."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.97
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Aussage stimmt wortwörtlich mit dem letzten Satz der Passage überein. Das Datum des Inkrafttretens ist ausdrücklich belegt."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.99
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Aussage stimmt wortwörtlich mit dem zitierten Satz überein. Antragsteller, Tarifposition, Reduktion um 10 TP, bedingte Folgen und geografischer Geltungsbereich sind vollständig und korrekt wiedergegeben. Der Antragscharakter und die indirekte Rede bleiben erhalten."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 5,
+   "name": "Aussage 6",
+   "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "unclear_reason",
+   "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen",
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.95
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Aussage stimmt wortwörtlich mit dem ersten Satz der Passage überein. Sämtliche Tarifwerte, Positionsnummern, Datumsangaben und kausalen Zusammenhänge sind vollständig und korrekt wiedergegeben. Es fehlen keine bedeutungsrelevanten Einschränkungen."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 6,
+   "name": "Aussage 7",
+   "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.89
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "judges_disagree",
+    "why": "withheld_before",
+    "urteil": null,
+    "begruendung": null
+   }
+  }
+ ],
+ "official": [
+  {
+   "statement": "official line 4700.00",
+   "kind": "amendment",
+   "passage_id": null,
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "page": 25,
+   "mode": "row",
+   "occurrence": null,
+   "served": true,
+   "found": true,
+   "boxes": 3,
+   "in_passage": null
+  },
+  {
+   "statement": "official line 1368.00",
+   "kind": "amendment",
+   "passage_id": null,
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "page": 11,
+   "mode": "row",
+   "occurrence": null,
+   "served": true,
+   "found": true,
+   "boxes": 3,
+   "in_passage": null
+  }
+ ],
+ "demo_gate": {
+  "passed": true,
+  "value": [
+   {
+    "statement": "Aussage 1",
+    "kind": "amendment",
+    "passage_id": null,
+    "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "page": 25,
+    "mode": "row",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 3,
+    "in_passage": null
+   },
+   {
+    "statement": "Aussage 2",
+    "kind": "amendment",
+    "passage_id": null,
+    "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "page": 11,
+    "mode": "row",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 3,
+    "in_passage": null
+   },
+   {
+    "statement": "Aussage 2",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 84,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 3",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p5/s2.4/3",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 5,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 118,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 4",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 7,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 80,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 5",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p6/s2.5/3",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 132,
+    "in_passage": true
+   }
+  ]
+ },
+ "strict": {
+  "statements": {
+   "passed": true,
+   "value": [
+    {
+     "what": "Aussage 1: amendment",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 25,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      86.8
+     ]
+    },
+    {
+     "what": "Aussage 2: 2026-07-01/p6/s2.5/5",
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 6,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      643.5,
+      656.5,
+      669.4,
+      682.5,
+      695.5,
+      708.5
+     ]
+    },
+    {
+     "what": "Aussage 2: amendment",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 11,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      85.3
+     ]
+    },
+    {
+     "what": "Aussage 3: 2026-07-01/p5/s2.4/3",
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 5,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      589.3,
+      602.2,
+      615.2,
+      628.3,
+      641.2,
+      654.3,
+      673.3,
+      686.2,
+      699.3
+     ]
+    },
+    {
+     "what": "Aussage 4: 2026-07-01/p7/s2.5/1",
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 7,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      64.3,
+      77.4,
+      96.2,
+      109.4,
+      128.2,
+      141.3,
+      160.4
+     ]
+    },
+    {
+     "what": "Aussage 5: 2026-07-01/p6/s2.5/3",
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 6,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      359.5,
+      372.4,
+      385.5,
+      398.5,
+      411.4,
+      424.5,
+      437.6,
+      456.4,
+      469.5,
+      482.5,
+      495.4,
+      508.5
+     ]
+    }
+   ]
+  },
+  "places": {
+   "passed": true,
+   "value": [
+    {
+     "what": "4700.00: official line",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 25,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      86.8
+     ]
+    },
+    {
+     "what": "1368.00: official line",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 11,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      85.3
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,5493 @@
+{
+ "_label": "REPLAY: recorded answers and verdicts, no model called",
+ "gate": "answer-gate/7",
+ "sets": {
+  "gate_replay": {
+   "runs": 2,
+   "statements": 21,
+   "released": 11,
+   "released without a place": 0,
+   "by the judges": 10,
+   "by the code": 1,
+   "by the code, with a cited passage": {
+    "as cited": 1,
+    "as shown": 1
+   },
+   "citations dropped": {
+    "ca-20261214T232220Z-a8be2e43": 1
+   }
+  },
+  "calibration": {
+   "runs": 23,
+   "statements": 135,
+   "released": 65,
+   "released without a place": 0,
+   "by the judges": 39,
+   "by the code": 26,
+   "by the code, with a cited passage": {
+    "as cited": 26,
+    "as shown": 16
+   },
+   "citations dropped": {
+    "ca-20261213T213731Z-12b6936e": 3,
+    "ca-20261213T213854Z-03deab95": 4,
+    "ca-20261213T214053Z-fd2ff86e": 2,
+    "ca-20261213T214309Z-c2101eb1": 1,
+    "ca-20261213T214749Z-82d2d092": 1,
+    "ca-20261213T215859Z-e9482d3f": 1,
+    "ca-20261213T220043Z-44a66f05": 2,
+    "ca-20261214T001801Z-7fef42b8": 6,
+    "ca-20261214T002929Z-75d4d358": 2,
+    "ca-20261214T003129Z-6c46af22": 2
+   }
+  },
+  "passage_replay": {
+   "runs": 23,
+   "statements": 174,
+   "released": 88,
+   "released without a place": 0,
+   "by the judges": 87,
+   "by the code": 1,
+   "by the code, with a cited passage": {
+    "as cited": 1,
+    "as shown": 1
+   },
+   "citations dropped": {
+    "ca-20261214T232220Z-a8be2e43": 1
+   }
+  },
+  "facts_runs": {
+   "runs": 39,
+   "statements": 461,
+   "released": 403,
+   "released without a place": 0,
+   "by the judges": 360,
+   "by the code": 43,
+   "by the code, with a cited passage": {
+    "as cited": 32,
+    "as shown": 31
+   },
+   "citations dropped": {
+    "ca-20261215T231142Z-1687d9df": 1
+   }
+  },
+  "new_questions": {
+   "runs": 10,
+   "statements": 63,
+   "released": 35,
+   "released without a place": 0,
+   "by the judges": 31,
+   "by the code": 4,
+   "by the code, with a cited passage": {
+    "as cited": 4,
+    "as shown": 0
+   },
+   "citations dropped": {
+    "ca-20261216T103604Z-e19167ce": 2,
+    "ca-20261216T103939Z-140b31a2": 2
+   }
+  }
+ },
+ "against answer-gate/2": {
+  "statements": 1177,
+  "compared": [
+   "mark",
+   "released",
+   "confirmed_by",
+   "cause",
+   "reason"
+  ],
+  "moved": [
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232220Z-a8be2e43",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232220Z-a8be2e43",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232220Z-a8be2e43",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "gate_replay",
+     "ca-20261214T232220Z-a8be2e43",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213509Z-314e50bb",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213509Z-314e50bb",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213538Z-b0ef78b1",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213538Z-b0ef78b1",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213538Z-b0ef78b1",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213538Z-b0ef78b1",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213610Z-c73660cb",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213610Z-c73660cb",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213610Z-c73660cb",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213610Z-c73660cb",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213610Z-c73660cb",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213610Z-c73660cb",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213731Z-12b6936e",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213731Z-12b6936e",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213854Z-03deab95",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213854Z-03deab95",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T213854Z-03deab95",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214053Z-fd2ff86e",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214053Z-fd2ff86e",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214053Z-fd2ff86e",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214309Z-c2101eb1",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214309Z-c2101eb1",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214309Z-c2101eb1",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214749Z-82d2d092",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214749Z-82d2d092",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214749Z-82d2d092",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T214749Z-82d2d092",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T215301Z-4d298086",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T215301Z-4d298086",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T215301Z-4d298086",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T220043Z-44a66f05",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T220241Z-ac0c4486",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T220241Z-ac0c4486",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T220241Z-ac0c4486",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T220241Z-ac0c4486",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T231921Z-ac02f7db",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T231921Z-ac02f7db",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 2026-07-01"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261213T231921Z-ac02f7db",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 2026-07-01"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T000447Z-2b9a1930",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001037Z-76ce10ef",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001037Z-76ce10ef",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001037Z-76ce10ef",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001037Z-76ce10ef",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001657Z-6f41e2a5",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Eine Passage widerspricht der Aussage"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001657Z-6f41e2a5",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001657Z-6f41e2a5",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001657Z-6f41e2a5",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T000546Z-2b3f1bb8",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T000546Z-2b3f1bb8",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T000546Z-2b3f1bb8",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001137Z-5de9a4b0",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001137Z-5de9a4b0",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001137Z-5de9a4b0",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001137Z-5de9a4b0",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001137Z-5de9a4b0",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001801Z-7fef42b8",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001801Z-7fef42b8",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T000746Z-01834264",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T000746Z-01834264",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T000746Z-01834264",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001415Z-27dadbe8",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001415Z-27dadbe8",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 4700.00"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 4700.00"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001415Z-27dadbe8",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T001415Z-27dadbe8",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T002929Z-75d4d358",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T002929Z-75d4d358",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T002929Z-75d4d358",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T003129Z-6c46af22",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T003129Z-6c46af22",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "calibration",
+     "ca-20261214T003129Z-6c46af22",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232005Z-4275a8a6",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232220Z-a8be2e43",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232220Z-a8be2e43",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232220Z-a8be2e43",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261214T232220Z-a8be2e43",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150631Z-39b2b1c7",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150631Z-39b2b1c7",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150631Z-39b2b1c7",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150631Z-39b2b1c7",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150631Z-39b2b1c7",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150714Z-ce3384a0",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150714Z-ce3384a0",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150714Z-ce3384a0",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150753Z-b108f529",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150429Z-bcf4ec39",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150429Z-bcf4ec39",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150513Z-f6169b4b",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150513Z-f6169b4b",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150539Z-02f67c44",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150539Z-02f67c44",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T150903Z-15b72af2",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181714Z-5f1aa096",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181714Z-5f1aa096",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181714Z-5f1aa096",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181754Z-f4dc4ed4",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 2026-07-01"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181754Z-f4dc4ed4",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181754Z-f4dc4ed4",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181754Z-f4dc4ed4",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181828Z-b47d621e",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181828Z-b47d621e",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181453Z-086501cd",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181453Z-086501cd",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181453Z-086501cd",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Eine Passage widerspricht der Aussage"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181453Z-086501cd",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181453Z-086501cd",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181539Z-4efa3076",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181539Z-4efa3076",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181539Z-4efa3076",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Eine Passage widerspricht der Aussage"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181539Z-4efa3076",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181539Z-4efa3076",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181619Z-82717d9e",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181619Z-82717d9e",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181619Z-82717d9e",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Eine Passage widerspricht der Aussage"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181619Z-82717d9e",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T181619Z-82717d9e",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182314Z-bce9b6ab",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182352Z-a3566dac",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 2026-07-01 · 3 · 9. Juni 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 2026-07-01 · 3 · 9. Juni 2026"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182427Z-bf135d88",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182427Z-bf135d88",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182427Z-bf135d88",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182108Z-8950a96a",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182108Z-8950a96a",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182108Z-8950a96a",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Eine Passage widerspricht der Aussage"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182108Z-8950a96a",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182108Z-8950a96a",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182152Z-025f8b05",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182152Z-025f8b05",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182152Z-025f8b05",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Eine Passage widerspricht der Aussage"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182152Z-025f8b05",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182152Z-025f8b05",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182231Z-a765e476",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182231Z-a765e476",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182231Z-a765e476",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Eine Passage widerspricht der Aussage"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182231Z-a765e476",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T182231Z-a765e476",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T205112Z-b6a6df9b",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Eine Zahl der Aussage steht nicht in den zitierten Passagen: 1. Juli 2026"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "number_not_in_citation",
+     "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T205112Z-b6a6df9b",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T205112Z-b6a6df9b",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Eine Passage widerspricht der Aussage"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "source_contradicts",
+     "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T205112Z-b6a6df9b",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T205112Z-b6a6df9b",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T205212Z-bbbc924d",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "passage_replay",
+     "ca-20261215T205212Z-bbbc924d",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T230955Z-66238444",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T230955Z-66238444",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231052Z-ea1700c1",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231052Z-ea1700c1",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231142Z-1687d9df",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231142Z-1687d9df",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231236Z-ef66dcc9",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231236Z-ef66dcc9",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231333Z-fbefbb55",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231421Z-71f4338f",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231421Z-71f4338f",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231503Z-0cb9faeb",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231624Z-512d3f94",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231700Z-6eae7811",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231737Z-6f4e5564",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231737Z-6f4e5564",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231737Z-6f4e5564",
+     "claims",
+     11
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231900Z-e078d109",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T231941Z-8cbe158d",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232022Z-cbed29ef",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232022Z-cbed29ef",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232022Z-cbed29ef",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232057Z-95b1013e",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232404Z-7a054e88",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232404Z-7a054e88",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232636Z-e489cd9b",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232715Z-ecccfd90",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232832Z-d3c719da",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T232908Z-aa41b556",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233050Z-905ac164",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233050Z-905ac164",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233050Z-905ac164",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233050Z-905ac164",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233050Z-905ac164",
+     "claims",
+     11
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233120Z-4e4373c9",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233120Z-4e4373c9",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233120Z-4e4373c9",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233120Z-4e4373c9",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233120Z-4e4373c9",
+     "claims",
+     13
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233153Z-ee9e92a4",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233153Z-ee9e92a4",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233153Z-ee9e92a4",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233153Z-ee9e92a4",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233231Z-f1a3372b",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233333Z-84aa545e",
+     "claims",
+     10
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233441Z-00b34343",
+     "claims",
+     7
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233600Z-2b59aad6",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233703Z-783a302f",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233703Z-783a302f",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_section",
+     "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233703Z-783a302f",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233741Z-4889339f",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233741Z-4889339f",
+     "claims",
+     9
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233918Z-5fe20c23",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233918Z-5fe20c23",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_section",
+     "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233918Z-5fe20c23",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233946Z-53e22f6e",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233946Z-53e22f6e",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_section",
+     "reason": "Die Aussage nennt keine Position, und die zitierten Passagen gehören zu einer anderen"
+    }
+   },
+   {
+    "statement": [
+     "facts_runs",
+     "ca-20261215T233946Z-53e22f6e",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103455Z-7a774d92",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103455Z-7a774d92",
+     "claims",
+     8
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103530Z-a205180f",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103530Z-a205180f",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103604Z-e19167ce",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103643Z-10753ece",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103643Z-10753ece",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103707Z-dec8f980",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103803Z-db8b15d6",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103803Z-db8b15d6",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103852Z-f69c8cdd",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103852Z-f69c8cdd",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103852Z-f69c8cdd",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103852Z-f69c8cdd",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103852Z-f69c8cdd",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103852Z-f69c8cdd",
+     "claims",
+     6
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103939Z-140b31a2",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T103939Z-140b31a2",
+     "claims",
+     5
+    ],
+    "before": {
+     "mark": "confirmed",
+     "released": true,
+     "confirmed_by": "judges",
+     "cause": null,
+     "reason": null
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T104020Z-2198ed1c",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T104020Z-2198ed1c",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Die Prüfmodelle sind sich nicht einig, ob die zitierte Passage die Aussage trägt"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T104020Z-2198ed1c",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T104057Z-5d3c70db",
+     "claims",
+     0
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "contradicts_brief",
+     "reason": "Widerspricht den amtlichen Belegen"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "brief_unconfirmed",
+     "reason": "Die Position 1762.00 steht in keiner der zitierten Passagen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T104057Z-5d3c70db",
+     "claims",
+     1
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T104057Z-5d3c70db",
+     "claims",
+     2
+    ],
+    "before": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die zitierten Passagen gehören nicht zur genannten Position"
+    },
+    "after": {
+     "mark": "withheld",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T104057Z-5d3c70db",
+     "claims",
+     3
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   },
+   {
+    "statement": [
+     "new_questions",
+     "ca-20261216T104057Z-5d3c70db",
+     "claims",
+     4
+    ],
+    "before": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Keine zitierte Passage trägt die Aussage"
+    },
+    "after": {
+     "mark": "unconfirmed",
+     "released": false,
+     "confirmed_by": null,
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   }
+  ]
+ }
+}

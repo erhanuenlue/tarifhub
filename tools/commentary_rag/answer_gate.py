@@ -47,7 +47,7 @@ import number_guard as reading  # the words of a reason: never swapped for anoth
 import product_evidence
 import second_check
 
-VERSION = "answer-gate/6"
+VERSION = "answer-gate/7"  # 7: the edition a confirmed statement names (F07)
 
 NAMES = {"claims": "Aussage", "missing_evidence": "Fehlende Evidenz"}
 
@@ -230,6 +230,20 @@ def _readable(answer: Mapping | None, passages: Mapping[str, Mapping]) -> Mappin
     return {**answer, "claims": claims}
 
 
+def _edition_named(text: str, edition: str) -> str:
+    """``text`` with the date blanked where a SOURCE or EDITION token of the brief's forms names
+    ``edition`` («Laut Kommentar der Ausgabe 2026-07-01», «(Ausgabe 2026-07-01)»): beside a
+    passage whose record is of that edition, that date counts as printed (F07 of the review of
+    352d7ce). Only the date of these two tokens; every other number of the statement stays."""
+    for rule in (brief_confirmation.ATTRIBUTION, brief_confirmation.EDITION):
+        for m in rule.finditer(text):
+            at = m.start()
+            if m[1] == edition and (at == 0 or not text[at - 1].isalnum()):  # a token's start
+                start, end = m.span(1)
+                text = text[:start] + " " * (end - start) + text[end:]
+    return text
+
+
 def _beside(
     text: str,
     citations: Sequence[str],
@@ -238,12 +252,16 @@ def _beside(
 ) -> tuple[list[str], list[dict]]:
     """The citations shown beside the amendment of a code-confirmed statement, and the dropped ones
     with their reason: the code never read them, so each passage must print every number of the
-    statement itself. The guard reads it alone and without the official line."""
+    statement itself. The guard reads it alone and without the official line. The one exception:
+    the edition the confirmed statement names counts as printed by a passage of that edition (the
+    brief refused the statement if it named another edition than the one that changes it)."""
     shown, dropped = [], []
     for pid in citations:
         if pid not in passages:
             found, reason = number_guard.Check(), "Die Passage lag dem Modell nicht vor"
-        elif found := number_guard.check(text, [passages[pid]], positions):
+        elif found := number_guard.check(
+            _edition_named(text, passages[pid].get("edition") or ""), [passages[pid]], positions
+        ):
             reason = (
                 _misplaced(found.misplaced[0], 1)
                 if found.misplaced

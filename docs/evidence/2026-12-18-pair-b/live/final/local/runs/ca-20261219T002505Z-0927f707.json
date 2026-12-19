@@ -1,0 +1,1278 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261219T002505Z-0927f707",
+ "brief_run_id": null,
+ "created_at": "2026-12-19T00:25:05+00:00",
+ "provider": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base": "http://127.0.0.1:11434",
+  "num_ctx": 16384,
+  "schema_hint": "schema",
+  "think": null,
+  "max_output": 2048,
+  "temperature": 0,
+  "seed": 0
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "detail": null,
+ "answer": {
+  "claims": [
+   {
+    "citations": [
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP."
+   },
+   {
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP."
+   },
+   {
+    "citations": [
+     "2026-07-01/p5/s2.4/3"
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+   },
+   {
+    "citations": [
+     "2026-07-01/p7/s2.5/1"
+    ],
+    "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+   },
+   {
+    "citations": [
+     "2026-07-01/p6/s2.5/3"
+    ],
+    "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse."
+   },
+   {
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+   },
+   {
+    "citations": [
+     "2026-07-01/p6/s2.5/2"
+    ],
+    "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+   }
+  ],
+  "missing_evidence": [],
+  "status": "answered"
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p6/s2.5/3",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/5",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p7/s2.5/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet. Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/2",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei. Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt. Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren. Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p5/s2.4/3",
+   "edition": "2026-07-01",
+   "page": 5,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden. Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft. Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 5
+  }
+ ],
+ "searches": [],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 4644,
+   "usage": {
+    "input_tokens": 4644,
+    "output_tokens": 696,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "us_inference": false
+   },
+   "cost_usd": 0.0,
+   "stop_reason": "end_turn",
+   "effort": null
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6.\n- 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, …): Taxpunkte 59.4 → 64.4.\nSatz in fester Form: «Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.»\nSatz in fester Form: «Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.»\nNenne die amtliche Änderung einer Position genau mit ihrem Satz in fester Form, als eigene Aussage und ohne jeden Zusatz im Text: keine Quelle, keine Seite, kein Datum, keine Begründung. Zitiere dazu die Passage, die diesen Schritt nennt; nennt ihn keine, lass die Zitierung leer.\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten: Passage 2026-07-01/p5/s2.4/3 (Abschnitt 2.4) nennt «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nBelegtes Inkrafttreten der Position 1368.00: Passage 2026-07-01/p7/s2.5/1 (Abschnitt 2.5) nennt «Diese Änderung tritt per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/3 nennt 4700.00 und 1368.00 zusammen: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/5 nennt 4700.00 und 1368.00 zusammen: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/2 nennt 4700.00 und 1368.00 zusammen: «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.»\nEin so belegter Zusammenhang ist keine Lücke und kein offener Prüfpunkt: nenne ihn nicht in missing_evidence. missing_evidence darf leer sein, wenn nichts anderes fehlt.",
+  "facts_version": "facts/2 12605dce2e53",
+  "seeded": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p5/s2.4/2"
+  ],
+  "validity": [
+   {
+    "position": "4700.00",
+    "passage_id": "2026-07-01/p5/s2.4/3",
+    "way": "position_section"
+   },
+   {
+    "position": "1368.00",
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "way": "own_section"
+   }
+  ],
+  "dates_without_place": [],
+  "continued": {
+   "2026-07-01/p6/s2.5/5": "2026-07-01/p7/s2.5/1"
+  },
+  "displaced": [
+   "2026-07-01/p6/s2.5/4",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p5/s2.4/2"
+  ],
+  "follow_ups": [],
+  "agent_search_rounds": 2,
+  "searches": {
+   "budget": 2,
+   "service": 0,
+   "model": 0,
+   "left": 2
+  },
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index_v3",
+   "revision": 1,
+   "database": "sqlite"
+  },
+  "uncovered": []
+ },
+ "verification": {
+  "status": "consistent",
+  "withheld": [],
+  "checks": [
+   {
+    "position": "4700.00",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   },
+   {
+    "position": "1368.00",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   }
+  ],
+  "unconfirmed": [
+   {
+    "where": "claims",
+    "index": 0,
+    "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.00); astra nicht belegt (Bestätigung 0.01)."
+   },
+   {
+    "where": "claims",
+    "index": 6,
+    "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+    "positions": [
+     "4700.00",
+     "1368.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.89); astra bestätigt (1.00)."
+   }
+  ],
+  "source_check": {
+   "status": "ran",
+   "policy": "strict",
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 0.261,
+     "cost_usd": 0.000391,
+     "calls": 5,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 4.353,
+     "cost_usd": 0.03628,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+   "passage_format": "generation._passage/1",
+   "latency_s": 4.353,
+   "cost_usd": 0.036671,
+   "skipped": 0,
+   "statements": [
+    {
+     "where": "claims",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.005,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.96,
+       "passages": [
+        "2026-07-01/p5/s2.4/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p5/s2.4/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p7/s2.5/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p7/s2.5/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 4,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.95,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/5"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 6,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.89,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "versions": {
+    "gate": "answer-gate/7",
+    "brief_confirmation": "brief-confirmation/4",
+    "number_guard": "number-guard/5"
+   }
+  }
+ },
+ "cost_usd": 0.0,
+ "elapsed_ms": 54665,
+ "books": {
+  "ledger": "analyst-local-ledger.jsonl",
+  "limit_usd": 0.0
+ },
+ "answer_problems": null,
+ "attempts": [],
+ "notice": null,
+ "status": "answered",
+ "gate": {
+  "versions": {
+   "gate": "answer-gate/7",
+   "brief_confirmation": "brief-confirmation/4",
+   "number_guard": "number-guard/5"
+  },
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "name": "Aussage 1",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "brief",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/3",
+      "numbers": [
+       "4700.00",
+       "21.6",
+       "16.6"
+      ],
+      "reason": "Die Passage nennt nicht jede Zahl der Aussage: 4700.00 · 21.6 · 16.6"
+     }
+    ],
+    "brief": {
+     "confirmed": true,
+     "positions": [
+      "4700.00"
+     ],
+     "word": null,
+     "why": null
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "name": "Aussage 2",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "brief",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": true,
+     "positions": [
+      "1368.00"
+     ],
+     "word": null,
+     "why": null
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "name": "Aussage 3",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "-2",
+     "why": "not a fact of the brief"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "name": "Aussage 4",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Diese",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "name": "Aussage 5",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Bezugnehmend",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "name": "Aussage 6",
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "unclear_reason",
+    "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen",
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "59.4",
+     "why": "not a fact of the brief"
+    },
+    "attribution": {
+     "released_before": "judges",
+     "subject": [
+      "1368.00",
+      "4700.00"
+     ],
+     "sections": {
+      "2026-07-01/p6/s2.5/5": [
+       "1368.00"
+      ]
+     }
+    },
+    "diagnosis": {
+     "rule": "answer-gate/5",
+     "cycle": 1
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 6,
+    "name": "Aussage 7",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "59.4",
+     "why": "not a fact of the brief"
+    },
+    "basis": "cause"
+   }
+  ]
+ },
+ "second_check": {
+  "mode": "enforced",
+  "variant": "V1b",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "timeout_s": 77.0,
+  "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+  "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+  "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+  "status": "ran",
+  "asked": 4,
+  "withheld": 0,
+  "latency_s": 7.803,
+  "cost_usd": 0.128656,
+  "unusable": 0,
+  "failed": 0,
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "not_asked",
+    "why": "confirmed_by_code"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "not_asked",
+    "why": "confirmed_by_code"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p5/s2.4/3",
+       "zitat": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Diese Änderungen",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "im Verhältnis zu transAL-2 vorgezogene Massnahmen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "per 1. Juli 2026",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Aussage stimmt wortwörtlich mit der Passage überein. Sowohl die Einordnung als gegenüber transAL-2 vorgezogene Massnahmen als auch das Inkrafttreten per 1. Juli 2026 sind ausdrücklich belegt.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p5/s2.4/3",
+      "quote": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "compared": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 5.413,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcYiqgCKp8uzyf8HKb1dHHtgF8sL",
+      "tokens": {
+       "input": 1631,
+       "output": 388,
+       "reasoning": 60,
+       "cached": 1628
+      },
+      "cost_usd": 0.028568,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p7/s2.5/1",
+       "zitat": "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Diese Änderung",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "per 1. Juli 2026",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "not_applicable",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Aussage stimmt wortwörtlich mit dem letzten Satz der Passage überein. Das Datum des Inkrafttretens ist ausdrücklich belegt.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p7/s2.5/1",
+      "quote": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "compared": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 4.349,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcYilXx9JhJQW4hU01QohJbI2Bgn",
+      "tokens": {
+       "input": 1643,
+       "output": 286,
+       "reasoning": 23,
+       "cached": 1242
+      },
+      "cost_usd": 0.024584,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p6/s2.5/3",
+       "zitat": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Bezugnehmend auf die entsprechende Medienmitteilung",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "beantragte",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "eine Erhöhung des Tarifs der Position 1368.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "bei einer Reduktion der Auftragstaxe um 10 TP",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "um 10 TP",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "nicht gedeckt werden könne",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "von einer weiteren Durchführung des Neugeborenen-Screenings",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "für die Schweiz und Liechtenstein",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "abgesehen werden müsse",
+       "art": "vorbehalt",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "supported",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Aussage stimmt wortwörtlich mit dem zitierten Satz überein. Antragsteller, Tarifposition, Reduktion um 10 TP, bedingte Folgen und geografischer Geltungsbereich sind vollständig und korrekt wiedergegeben. Der Antragscharakter und die indirekte Rede bleiben erhalten.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p6/s2.5/3",
+      "quote": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+      "compared": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 7.026,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcYiW8iKIdIoiX9imgBuvulHgj8Q",
+      "tokens": {
+       "input": 1827,
+       "output": 580,
+       "reasoning": 18,
+       "cached": 1242
+      },
+      "cost_usd": 0.037816,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p6/s2.5/5",
+       "zitat": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "per 1. Juli 2025 in Kraft getretenen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "plausibilisierten Tarif von 59.4 TP für die Position 1368.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "ursprünglichen Tarif von 21.6 TP für 4700.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "die gesamte Vergütung für das Neugeborenen-Screening Schweiz",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird",
+       "art": "zuordnung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Aussage stimmt wortwörtlich mit dem ersten Satz der Passage überein. Sämtliche Tarifwerte, Positionsnummern, Datumsangaben und kausalen Zusammenhänge sind vollständig und korrekt wiedergegeben. Es fehlen keine bedeutungsrelevanten Einschränkungen.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p6/s2.5/5",
+      "quote": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "compared": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 7.8,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcYj0RTRlwrfx3XjLKml7tZeFbzj",
+      "tokens": {
+       "input": 1786,
+       "output": 585,
+       "reasoning": 34,
+       "cached": 1242
+      },
+      "cost_usd": 0.037688,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 6,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   }
+  ]
+ },
+ "shown": {
+  "answer": {
+   "claims": [
+    {
+     "index": 0,
+     "name": "Aussage 1",
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "mark": "confirmed",
+     "confirmed_by": "brief",
+     "judged": true,
+     "anchors": [
+      {
+       "position": "4700.00",
+       "claim": "official_amendment",
+       "role": "official_amendment",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "kind": "amendment_pdf",
+       "page": 25,
+       "mode": "row",
+       "find": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ],
+       "status": "confirmed",
+       "stated": "21.6 -> 16.6",
+       "text": null,
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25",
+       "occurrence": null
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "name": "Aussage 2",
+     "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "brief",
+     "judged": true,
+     "anchors": [
+      {
+       "position": "1368.00",
+       "claim": "official_amendment",
+       "role": "official_amendment",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "kind": "amendment_pdf",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ],
+       "status": "confirmed",
+       "stated": "59.4 -> 64.4",
+       "text": null,
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11",
+       "occurrence": null
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "name": "Aussage 3",
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 3,
+     "name": "Aussage 4",
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 4,
+     "name": "Aussage 5",
+     "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    }
+   ]
+  },
+  "verification": {
+   "status": "consistent",
+   "released": 5,
+   "statements": 7,
+   "summary": "5 von 7 Aussagen des Modells geprüft und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 5,
+     "name": "Aussage 6",
+     "mark": "withheld",
+     "cause": "unclear_reason",
+     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    },
+    {
+     "where": "claims",
+     "index": 6,
+     "name": "Aussage 7",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   ],
+   "missing_evidence": {
+    "count": 0,
+    "note": null
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 4.353,
+    "cost_usd": 0.036671,
+    "versions": {
+     "gate": "answer-gate/7",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "second_check": {
+    "mode": "enforced",
+    "status": "ran",
+    "asked": 4,
+    "withheld": 0,
+    "latency_s": 7.803,
+    "cost_usd": 0.128656
+   },
+   "checks": [
+    {
+     "position": "4700.00",
+     "official_change": "reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    },
+    {
+     "position": "1368.00",
+     "official_change": "reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  }
+ },
+ "record": {
+  "case": "ca-20261219T002505Z-0927f707",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 1,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261219T002505Z-0927f707-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "64558741fd0dff228e95b3ab77fef1a5450b8250181849b05af321bcb3af1117",
+    "counted_input_tokens": 4644,
+    "reserved_usd": 0.0,
+    "response_sha256": "e01a726ee6bfff4981a80764a82ee72391a7a0cb53169583f045ff6dfc65eb5f",
+    "usage": {
+     "input_tokens": 4644,
+     "output_tokens": 696,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "us_inference": false
+    },
+    "cost_usd": 0.0,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [],
+  "spending": {
+   "books": "analyst-local-ledger.jsonl",
+   "budget_usd": 0.0,
+   "committed_before_usd": 0.0,
+   "admission_usd": 0.0,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p5/s2.4/3",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 37.853004707954824,
+  "supplied": [
+   "2026-07-01/p6/s2.5/3",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/2",
+   "2026-07-01/p5/s2.4/3"
+  ]
+ },
+ "earlier_records": []
+}

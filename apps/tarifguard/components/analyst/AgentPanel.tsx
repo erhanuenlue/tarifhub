@@ -30,6 +30,7 @@ import {
   unrelatedCitationsText,
   verificationText,
   withoutPlace,
+  WORDING_IN_QUESTION,
 } from "@/lib/analyst";
 
 /**
@@ -61,6 +62,8 @@ export function AgentPanel({
   items,
   anchors,
   onOpen,
+  waiting = null,
+  wordingInQuestion = false,
 }: {
   positions: string[];
   from: string;
@@ -73,6 +76,11 @@ export function AgentPanel({
   items: PositionBrief[];
   anchors: Anchor[];
   onOpen: (anchor: Anchor) => void;
+  /** A second position whose brief is still loading: no run starts until the question names it. */
+  waiting?: string | null;
+  /** A pair in the drawer: the wording of a text change stands in the question's evidence above
+   * (QuestionEvidence.tsx), not in a card of its own. */
+  wordingInQuestion?: boolean;
 }) {
   const [run, setRun] = useState<AgentRunResponse | null>(null);
   const [error, setError] = useState<Problem | null>(null);
@@ -148,12 +156,17 @@ export function AgentPanel({
       <button
         type="button"
         onClick={start}
-        disabled={loading}
+        disabled={loading || waiting !== null}
         data-testid="agent-start"
         className="rounded-md bg-blue px-4 py-2 text-sm font-medium text-white transition hover:bg-navy disabled:opacity-50"
       >
         {loading ? "Antwort wird erzeugt…" : "Frische Antwort erzeugen"}
       </button>
+      {waiting !== null ? (
+        <p className="text-sm text-body" role="status" data-testid="agent-waiting">
+          Der Brief von {waiting} wird geladen; danach fragt der Agent nach beiden Positionen.
+        </p>
+      ) : null}
       {loading ? (
         <p className="text-sm text-body" role="status" data-testid="agent-loading">
           Der Agent arbeitet ({elapsed} s). Lokal mit einem kleinen Modell kann das eine Minute dauern.
@@ -167,7 +180,7 @@ export function AgentPanel({
       ) : null}
       {run ? (
         <div className="space-y-3" data-testid="agent-run">
-          <OfficialLines items={items} anchors={anchors} onOpen={onOpen} />
+          <OfficialLines items={items} anchors={anchors} onOpen={onOpen} wording={wordingInQuestion ? WORDING_IN_QUESTION : undefined} />
           <p className="flex flex-wrap items-center gap-2 text-xs">
             <span className="chip-version" data-testid="agent-run-id">Lauf {run.run_id}</span>
             <span className="chip-version" data-testid="agent-origin">
@@ -312,12 +325,22 @@ const DATABASE: Record<string, string> = { sqlite: " (SQLite-Datei)", postgres: 
 
 /** The official change of each position of the question, from the brief and never from the model:
  * the first lines of every answer view, outside the AI surface. */
-function OfficialLines({ items, anchors, onOpen }: { items: PositionBrief[]; anchors: Anchor[]; onOpen: (a: Anchor) => void }) {
+function OfficialLines({
+  items,
+  anchors,
+  onOpen,
+  wording,
+}: {
+  items: PositionBrief[];
+  anchors: Anchor[];
+  onOpen: (a: Anchor) => void;
+  wording?: string;
+}) {
   return (
     <div className="space-y-1 rounded-md border border-line px-3 py-2 text-sm text-body" data-testid="agent-official">
       <p className="text-xs font-medium text-navy">Amtliche Änderung (aus dem Brief, nicht vom Modell)</p>
       {items.map((item) => {
-        const line = officialLine(item, anchors);
+        const line = officialLine(item, anchors, wording);
         return (
           <p key={item.bag_code} className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1" data-testid={"official-line-" + item.bag_code}>
             <span>Position <span className="font-mono">{line.position}</span>{line.step ? "," : ":"}</span>

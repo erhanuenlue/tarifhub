@@ -1,0 +1,46 @@
+
+Running 3 tests using 1 worker
+
+[1/3] [chromium] › e2e/question-evidence.spec.ts:55:5 › pair B shows each position's remark, the commentary and the in-force sentence, each opening its own place
+  1) [chromium] › e2e/question-evidence.spec.ts:55:5 › pair B shows each position's remark, the commentary and the in-force sentence, each opening its own place 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 2
+
+    @@ -1,10 +1,11 @@
+      Array [
+        "text",
+        "0",
+        Array [
+    -     701,
+    +     143.4,
+    +     156.3,
+          714.1,
+          727,
+          740,
+          753.2,
+        ],
+
+      75 |     for (const k of [0, 1]) {
+      76 |       const place = await opened(page, said.nth(k), COMMENTARY_SHA256, 3);
+    > 77 |       expect([place.mode, place.occurrence, place.lines]).toEqual(["text", "0", marked[k]]);
+         |                                                           ^
+      78 |     }
+      79 |     // the in-force sentence of 2.2 at the occurrence the brief counted: y 64.4, never 2.3's 307.5
+      80 |     const line = own.getByTestId("in-force-line");
+        at <base worktree>/apps/tarifguard/e2e/question-evidence.spec.ts:77:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/question-evidence-pair-B-s-b8769--each-opening-its-own-place-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/question-evidence-pair-B-s-b8769--each-opening-its-own-place-chromium/error-context.md
+
+
+[2/3] [chromium] › e2e/question-evidence.spec.ts:98:5 › the drawer of a single position shows no question evidence
+[3/3] [chromium] › e2e/question-evidence.spec.ts:104:5 › pair A shows no question evidence and its official lines as before
+  1 failed
+    [chromium] › e2e/question-evidence.spec.ts:55:5 › pair B shows each position's remark, the commentary and the in-force sentence, each opening its own place 
+  2 passed (15.6s)

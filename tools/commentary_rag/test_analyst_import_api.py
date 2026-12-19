@@ -359,6 +359,66 @@ def test_a_comparison_of_another_index_schema_is_refused_in_plain_german(
     assert "noch einmal importieren" in problem["detail"] and JUL in problem["detail"]
 
 
+def test_a_comparison_of_brief_version_4_and_index_v2_is_refused_and_rebuilt_apart(
+    api, monkeypatch
+):
+    """The upgrade of F08 (review of 352d7ce): a comparison imported before it (briefs of version
+    4 on the index schema v2) is refused with the command that rebuilds it, and the new import
+    builds a comparison of its own on schema v3, never mixed with the stored one."""
+    import edition_import  # noqa: PLC0415 - the module whose version is pinned here
+
+    assert (product_index.SCHEMA, edition_import.BRIEF_VERSION) == ("analyst_index_v3", 5)
+    with monkeypatch.context() as earlier:
+        earlier.setattr(product_index, "SCHEMA", "analyst_index_v2")
+        earlier.setattr(edition_import, "BRIEF_VERSION", 4)
+        assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+        assert wait_for_job(api)["status"] == "done"
+    (old,) = api.get("/api/v1/comparisons").json()
+    assert old["summary"]["index"]["schema"] == "analyst_index_v2" and old["current"] is False
+
+    def unread(*args, **kwargs):
+        raise AssertionError("the index was read for a comparison it does not belong to")
+
+    with monkeypatch.context() as guarded:
+        guarded.setattr(product_index, "records", unread)
+        refused = _agent_run(api, old["comparison_key"])
+    assert refused.status_code == 409
+    problem = refused.json()
+    assert problem["title"] == "Vergleich veraltet"
+    assert f'POST /api/v1/imports mit {{"edition": "{JUL}"}}' in problem["detail"]
+
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    assert wait_for_job(api)["status"] == "done"
+    both = {c["comparison_key"]: c for c in api.get("/api/v1/comparisons").json()}
+    (new,) = [c for key, c in both.items() if key != old["comparison_key"]]
+    assert new["summary"]["index"]["schema"] == "analyst_index_v3" and new["current"] is True
+    assert new["summary"]["derivation"]["brief_version"] == 5
+    assert both[old["comparison_key"]] == old  # the stored one stays as it was, unused
+    assert _agent_run(api, new["comparison_key"]).json().get("title") != "Vergleich veraltet"
+
+
+@pytest.mark.parametrize("version", [None, 4])
+def test_a_comparison_of_another_brief_version_is_refused_on_the_current_schema(
+    api, monkeypatch, version
+):
+    """Its briefs read other passages than the agent searches (F08): never mixed with them."""
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    assert wait_for_job(api)["status"] == "done"
+    (comparison,) = api.get("/api/v1/comparisons").json()
+    original = analyst_store.Store.comparison
+
+    def earlier(self, key):
+        found = original(self, key)
+        derivation = {**found["summary"]["derivation"], "brief_version": version}
+        return {**found, "summary": {**found["summary"], "derivation": derivation}}
+
+    monkeypatch.setattr(analyst_store.Store, "comparison", earlier)
+    refused = _agent_run(api, comparison["comparison_key"])
+    assert refused.status_code == 409
+    assert refused.json()["title"] == "Vergleich veraltet"
+    assert "noch einmal importieren" in refused.json()["detail"]
+
+
 def test_a_comparison_of_the_current_schema_is_not_refused_as_outdated(api):
     """The control: the run goes past the stored comparison (and ends at the missing model)."""
     assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
@@ -424,3 +484,96 @@ def test_both_agent_paths_start_with_the_continuation_and_the_date(open_end_api,
     text = {p["passage_id"]: p["text"] for p in run["passages"]}
     assert "treten per 1. Juli 2026 in Kraft" in text[dated["passage_id"]]
     assert run["evidence"]["displaced"] == []
+
+
+# --- each citation names the document of its own passage (F17 of the review of 352d7ce) ----------
+
+STALE = "ab" * 32  # a document this installation does not serve
+
+
+def _imported(api) -> str:
+    started = api.post("/api/v1/imports", json={"edition": JUL})
+    assert started.status_code == 202, started.text
+    assert wait_for_job(api)["status"] == "done"
+    (comparison,) = api.get("/api/v1/comparisons").json()
+    return comparison["comparison_key"]
+
+
+def _citing(monkeypatch) -> CitingOllama:
+    ollama = CitingOllama()
+    original = local_provider.client
+    monkeypatch.setattr(
+        analyst_api.local_provider,
+        "client",
+        lambda url, **options: original(url, upstream=httpx.MockTransport(ollama), **options),
+    )
+    return ollama
+
+
+def test_a_passage_of_the_index_links_its_own_document_and_its_page_opens(
+    api, env, monkeypatch  # noqa: F811 - the fixture imported above
+):
+    """The persisted path: each passage names the document its index record was cut from, and
+    that page opens with the passage's text."""
+    key = _imported(api)
+    _citing(monkeypatch)
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["1368.00"], "from": JAN, "to": JUL, "comparison": key},
+    )
+    assert run.status_code == 200, run.text
+    body = run.json()
+    assert body["evidence"]["search"]["source"] == "passage_index"
+    manifest = json.loads(Path(env["manifest"]).read_text(encoding="utf-8"))
+    served = {
+        e["effective_date"]: d["sha256"]
+        for e in manifest["editions"]
+        for d in e["documents"]
+        if d["kind"] == "commentary_pdf"
+    }
+    assert body["passages"] and all(
+        p["document_sha256"] == served[p["edition"]] for p in body["passages"]
+    )
+    for p in body["passages"]:  # each one the console can open, cited or not
+        page = api.get(
+            f"/api/v1/sources/{p['document_sha256']}/pages/{p['page']}",
+            params={"mode": "text", "find": [p["text"]]},
+        )
+        assert page.status_code == 200, page.text
+        assert page.json()["found"]
+
+
+def test_an_index_of_a_document_the_installation_does_not_serve_is_refused_before_any_call(
+    api, monkeypatch
+):
+    """The persisted path: an index revision whose passages name a document the installation no
+    longer serves answers 409, before the model is asked."""
+    key = _imported(api)
+    ollama = _citing(monkeypatch)
+    real = analyst_api.product_index.records
+
+    def earlier(index, revision, lock=None):
+        return {
+            pid: {**r, "document_sha256": STALE} if r["edition"] == JUL else r
+            for pid, r in real(index, revision, lock=lock).items()
+        }
+
+    monkeypatch.setattr(analyst_api.product_index, "records", earlier)
+    embedded: list[str] = []  # every e5 call after the import: a passage or the question
+    for name in ("embed", "embed_query"):
+        own = getattr(analyst_api.product_index.product_passages.WholeTextEmbedder, name)
+
+        def spied(self, text, own=own):
+            embedded.append(text)
+            return own(self, text)
+
+        monkeypatch.setattr(analyst_api.product_index.product_passages.WholeTextEmbedder, name, spied)
+    run = api.post(
+        "/api/v1/agent-runs",
+        json={"positions": ["1368.00"], "from": JAN, "to": JUL, "comparison": key},
+    )
+    assert run.status_code == 409, run.text
+    assert run.json()["title"] == "Passagen veraltet"
+    assert STALE[:12] in run.json()["detail"]
+    assert ollama.requests == []
+    assert embedded == []  # and before the question or a passage was embedded

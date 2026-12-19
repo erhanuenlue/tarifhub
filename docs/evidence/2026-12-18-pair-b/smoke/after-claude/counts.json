@@ -1,0 +1,827 @@
+[
+ {
+  "question": [
+   "1012.00",
+   "1745.00"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000509Z-1306b044",
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "facts_version": "facts/2 c72242038590",
+  "outcome": "answer",
+  "generated": 5,
+  "released": 2,
+  "withheld": {
+   "brief_unconfirmed": 2,
+   "judges_disagree": 1
+  },
+  "uncited_generated": 2,
+  "uncited_released": 0,
+  "chars": 1480,
+  "empty": false,
+  "empty_released": false,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [
+   "in force 1012.00: 2026-07-01/p4/s2.2/1",
+   "in force 1745.00: 2026-07-01/p4/s2.2/1"
+  ],
+  "supplied": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p7/s2.6/1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p5/s2.4/1",
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p3/s2.1/1",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p3/s2.1/3"
+  ],
+  "cost": {
+   "answering_usd": 0.100856,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 10,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.001989
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.054904
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 2,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.077376
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "1012.00 (ABO/RH1 (D)-Antigen, Kontrolle): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».",
+    "citations": [],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [
+     "1012.00",
+     "01.02.2022",
+     "01.02.2026"
+    ],
+    "chars": 387
+   },
+   {
+    "index": 1,
+    "text": "1745.00 (Verträglichkeitsprobe nach Type and Screen, ABO/ RH1 …): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».",
+    "citations": [],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [
+     "1745.00",
+     "01.02.2022",
+     "01.02.2026"
+    ],
+    "chars": 411
+   },
+   {
+    "index": 2,
+    "text": "Zum dokumentierten Zusammenhang: Laut Kommentar wird das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 auf die neue Version aktualisiert.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 458
+   },
+   {
+    "index": 3,
+    "text": "Gültigkeit des Referenzdokuments: Die neue Version des Referenzdokuments, auf die aktualisiert wird, ist seit 01.02.2026 gültig.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 128
+   },
+   {
+    "index": 4,
+    "text": "Inkrafttreten der Änderung der Analysenliste: Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p4/s2.2/1"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 96
+   }
+  ]
+ },
+ {
+  "question": [
+   "6203.56"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000548Z-34ab0df0",
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "facts_version": "facts/2 c72242038590",
+  "outcome": "answer",
+  "generated": 10,
+  "released": 4,
+  "withheld": {
+   "judges_disagree": 5,
+   "uncited": 1
+  },
+  "uncited_generated": 1,
+  "uncited_released": 0,
+  "chars": 2276,
+  "empty": false,
+  "empty_released": false,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [
+   "in force 6203.56: 2026-07-01/p4/s2.3/2",
+   "seeded commentary 2026-07-01/p4/s2.3/fn1"
+  ],
+  "supplied": [
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p4/s2.3/fn1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p7/s2.6/1",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p8/s4.2/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p4/s2.2/1"
+  ],
+  "cost": {
+   "answering_usd": 0.121336,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 11,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.002201
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.070064
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 4,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.125152
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "6203.56 (Hämoglobinopathien): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.» → «…chführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.»",
+    "citations": [],
+    "released": false,
+    "cause": "uncited",
+    "uncited": [
+     "6203.56"
+    ],
+    "chars": 647
+   },
+   {
+    "index": 1,
+    "text": "Die Position 6203.56 gehört zu den Positionen, die der Kommentar bei den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung aufführt, deren Referenzdokument «Bonnes Pratiques» aktualisiert wurde.",
+    "citations": [
+     "2026-07-01/p4/s2.3/fn1",
+     "2026-07-01/p4/s2.3/1"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 221
+   },
+   {
+    "index": 2,
+    "text": "Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt.",
+    "citations": [
+     "2026-07-01/p4/s2.3/1"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 176
+   },
+   {
+    "index": 3,
+    "text": "Eine Aktualisierung der «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und den gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+    "citations": [
+     "2026-07-01/p4/s2.3/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 157
+   },
+   {
+    "index": 4,
+    "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Laut Kommentar gewährleistet dies eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+    "citations": [
+     "2026-07-01/p4/s2.3/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 366
+   },
+   {
+    "index": 5,
+    "text": "Neu sind in den «Bonnes Pratiques» unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation und Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+    "citations": [
+     "2026-07-01/p4/s2.3/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 244
+   },
+   {
+    "index": 6,
+    "text": "Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, die sie gemäss Einverständniserklärung erfahren möchten.",
+    "citations": [
+     "2026-07-01/p4/s2.3/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 128
+   },
+   {
+    "index": 7,
+    "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung sowie die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an die geltenden Datenschutzgesetze angepasst.",
+    "citations": [
+     "2026-07-01/p4/s2.3/2"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 199
+   },
+   {
+    "index": 8,
+    "text": "In der Analysenliste wird die Referenzierung in den entsprechenden Positionen angepasst.",
+    "citations": [
+     "2026-07-01/p4/s2.3/2"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 88
+   },
+   {
+    "index": 9,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p4/s2.3/2"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 50
+   }
+  ]
+ },
+ {
+  "question": [
+   "1653.00",
+   "1744.00"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000627Z-52d76edd",
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "facts_version": "facts/2 c72242038590",
+  "outcome": "answer",
+  "generated": 6,
+  "released": 2,
+  "withheld": {
+   "brief_unconfirmed": 2,
+   "judges_disagree": 2
+  },
+  "uncited_generated": 3,
+  "uncited_released": 0,
+  "chars": 2022,
+  "empty": false,
+  "empty_released": false,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [
+   "in force 1653.00: 2026-07-01/p4/s2.2/1",
+   "in force 1744.00: 2026-07-01/p4/s2.2/1"
+  ],
+  "supplied": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p5/s2.4/1",
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/1",
+   "2026-07-01/p3/s1/1"
+  ],
+  "cost": {
+   "answering_usd": 0.116656,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 10,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.001924
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.058272
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 2,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.077816
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "1653.00 (RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 …): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».",
+    "citations": [],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [
+     "1653.00",
+     "01.02.2022",
+     "01.02.2026"
+    ],
+    "chars": 417
+   },
+   {
+    "index": 1,
+    "text": "1744.00 (Verträglichkeitsprobe mittels Kreuzprobe): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».",
+    "citations": [],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [
+     "1744.00",
+     "01.02.2022",
+     "01.02.2026"
+    ],
+    "chars": 397
+   },
+   {
+    "index": 2,
+    "text": "Hintergrund ist eine Aktualisierung des Referenzdokuments: Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» gehört zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00. Es wird auf die neue Version aktualisiert. 1653.00 und 1744.00 sind also Teil einer gemeinsamen Aktualisierung von sieben immunhämatologischen Positionen.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 592
+   },
+   {
+    "index": 3,
+    "text": "Gültigkeit des Referenzdokuments: Die neue Version des Referenzdokuments ist laut Kommentar seit 01.02.2026 gültig.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 115
+   },
+   {
+    "index": 4,
+    "text": "Inkrafttreten in der Analysenliste: Die Änderungen an den immunhämatologischen Positionen, darunter 1653.00 und 1744.00, treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p4/s2.2/1"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [
+     "1653.00",
+     "1744.00"
+    ],
+    "chars": 154
+   },
+   {
+    "index": 5,
+    "text": "Zusätzlich gibt es bei Position 1653.00 eine redaktionelle Anpassung: In der deutschen und der italienischen Fassung der Analysenliste wich die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnung wurde vereinheitlicht. Diese redaktionellen Änderungen treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p8/s4.1/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 347
+   }
+  ]
+ },
+ {
+  "question": [
+   "1474.10"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000705Z-728c6828",
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "facts_version": "facts/2 c72242038590",
+  "outcome": "answer",
+  "generated": 8,
+  "released": 4,
+  "withheld": {
+   "foreign_reason": 1,
+   "judges_disagree": 2,
+   "uncited": 1
+  },
+  "uncited_generated": 1,
+  "uncited_released": 0,
+  "chars": 1531,
+  "empty": false,
+  "empty_released": false,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [],
+  "supplied": [
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p3/s2.1/1",
+   "2026-07-01/p8/s4.2/1",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p3/s1/1",
+   "2026-07-01/p4/s2.4/3"
+  ],
+  "cost": {
+   "answering_usd": 0.11206,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 10,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.001978
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.062248
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 5,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.166416
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "1474.10 (Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren): Taxpunkte unverändert; Text der Spalte Limitationen geändert: «» → «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.»; Text der Spalte Kumulierbarkeit geändert: «Nicht kumulierbar mit 1525.00 und 1526.00» → «Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00».",
+    "citations": [],
+    "released": false,
+    "cause": "uncited",
+    "uncited": [
+     "1474.10",
+     "1525.00",
+     "1526.00",
+     "1525.00",
+     "1526.00",
+     "1779.00"
+    ],
+    "chars": 416
+   },
+   {
+    "index": 1,
+    "text": "Zum Hintergrund: Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+    "citations": [
+     "2026-07-01/p3/s2.1/1"
+    ],
+    "released": false,
+    "cause": "foreign_reason",
+    "uncited": [],
+    "chars": 235
+   },
+   {
+    "index": 2,
+    "text": "Das Screening umfasst unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF). Deshalb wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen.",
+    "citations": [
+     "2026-07-01/p3/s2.1/2"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 218
+   },
+   {
+    "index": 3,
+    "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+    "citations": [
+     "2026-07-01/p3/s2.1/2"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 206
+   },
+   {
+    "index": 4,
+    "text": "Die Position 1779.00 ist nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+    "citations": [
+     "2026-07-01/p3/s2.1/2"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 122
+   },
+   {
+    "index": 5,
+    "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 82
+   },
+   {
+    "index": 6,
+    "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 202
+   },
+   {
+    "index": 7,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 50
+   }
+  ]
+ },
+ {
+  "question": [
+   "4707.10",
+   "4707.20"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000743Z-ebe11c75",
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "facts_version": "facts/2 c72242038590",
+  "outcome": "answer",
+  "generated": 10,
+  "released": 7,
+  "withheld": {
+   "brief_unconfirmed": 1,
+   "uncited": 2
+  },
+  "uncited_generated": 2,
+  "uncited_released": 0,
+  "chars": 2619,
+  "empty": false,
+  "empty_released": false,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [
+   "seeded commentary 2026-07-01/p4/s2.4/3"
+  ],
+  "supplied": [
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p5/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p5/s2.4/3",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/2",
+   "2026-07-01/p5/s2.4/1",
+   "2026-07-01/p6/s2.5/5",
+   "2026-07-01/p7/s2.5/1",
+   "2026-07-01/p6/s2.5/3"
+  ],
+  "cost": {
+   "answering_usd": 0.132636,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 10,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.001399
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.058
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 7,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.259472
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "4707.10 (Zuschlag für jede Analyse, die das Suffix C aufweist): Taxpunkte unverändert; Text der Spalte Kumulierbarkeit geändert: «Kumulierbar mit 4707.20 bis maximal 18 Taxpunkte pro Tag» → «Kumulierbar mit 4707.20 bis maximal 13 Taxpunkte pro Tag».",
+    "citations": [],
+    "released": false,
+    "cause": "uncited",
+    "uncited": [
+     "4707.10",
+     "4707.20",
+     "4707.20"
+    ],
+    "chars": 249
+   },
+   {
+    "index": 1,
+    "text": "4707.20 (Zuschlag für jede Analyse, die kein Suffix C aufweist): Taxpunkte unverändert; Text der Spalte Kumulierbarkeit geändert: «Kumulierbar mit 4707.10 bis maximal 18 Taxpunkte pro Tag» → «Kumulierbar mit 4707.10 bis maximal 13 Taxpunkte pro Tag».",
+    "citations": [],
+    "released": false,
+    "cause": "uncited",
+    "uncited": [
+     "4707.20",
+     "4707.10",
+     "4707.10"
+    ],
+    "chars": 250
+   },
+   {
+    "index": 2,
+    "text": "Der Kommentar begründet beide Änderungen gemeinsam: Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+    "citations": [
+     "2026-07-01/p4/s2.4/3"
+    ],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [],
+    "chars": 216
+   },
+   {
+    "index": 3,
+    "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung und der Verband FAMH haben sich darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize beseitigt werden.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 328
+   },
+   {
+    "index": 4,
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-. So soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 322
+   },
+   {
+    "index": 5,
+    "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen.",
+    "citations": [
+     "2026-07-01/p4/s2.4/2"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 320
+   },
+   {
+    "index": 6,
+    "text": "Zur Begründung der Kürzung der Auftragstaxe wird vorsichtig geschätzt, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+    "citations": [
+     "2026-07-01/p5/s2.4/2"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 337
+   },
+   {
+    "index": 7,
+    "text": "Im Zusammenhang mit dem Neugeborenen-Screening nennt der Kommentar für 4700.00 einen ursprünglichen Tarif von 21.6 TP und hält fest, dass die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "citations": [
+     "2026-07-01/p6/s2.5/5"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 202
+   },
+   {
+    "index": 8,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p5/s2.4/3"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 131
+   },
+   {
+    "index": 9,
+    "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert.",
+    "citations": [
+     "2026-07-01/p5/s2.4/3"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 264
+   }
+  ]
+ }
+]

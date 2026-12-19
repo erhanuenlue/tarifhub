@@ -1,0 +1,35 @@
+.......F.F.                                                              [100%]
+=================================== FAILURES ===================================
+___________ test_the_committed_demo_fixture_is_what_its_api_answered ___________
+
+    def test_the_committed_demo_fixture_is_what_its_api_answered() -> None:
+        fixture = _demo()
+        records = _records(fixture)
+        assert records and all(r.is_file() for r in records)  # the LIVE run of pair A, committed
+        made = bcf.demo_fixture(
+            _demo_api(fixture), lambda sha: True, records, bcf.API
+        )
+>       assert bcf._same(made, fixture)
+E       assert False
+E        +  where False = <function _same at 0x1074c4d60>({'_generated': {'api': {'api_version': '1', 'comparison_key': 'c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd... December 2026 (Claude route) with its recorded verdicts, read back through today's release gate (gate_replay.live)"}}}, {'_generated': {'api': {'api_version': '1', 'comparison_key': 'c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd... December 2026 (Claude route) with its recorded verdicts, read back through today's release gate (gate_replay.live)"}}})
+E        +    where <function _same at 0x1074c4d60> = bcf._same
+
+tools/commentary_rag/test_build_console_fixture.py:213: AssertionError
+______ test_a_brief_place_the_api_does_not_mark_refuses_the_demo_fixture _______
+
+    def test_a_brief_place_the_api_does_not_mark_refuses_the_demo_fixture() -> None:
+        fixture = _demo()
+        records = _records(fixture)
+        try:
+            bcf.demo_fixture(_demo_api(fixture, unmarked=SENTENCE), lambda sha: True, records, bcf.API)
+        except bcf.FixtureError as exc:
+            assert "1012.00, in_force: page 4 does not mark it" in str(exc)
+        else:
+>           raise AssertionError("not refused")
+E           AssertionError: not refused
+
+tools/commentary_rag/test_build_console_fixture.py:271: AssertionError
+=========================== short test summary info ============================
+FAILED tools/commentary_rag/test_build_console_fixture.py::test_the_committed_demo_fixture_is_what_its_api_answered
+FAILED tools/commentary_rag/test_build_console_fixture.py::test_a_brief_place_the_api_does_not_mark_refuses_the_demo_fixture
+2 failed, 9 passed in 2.16s

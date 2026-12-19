@@ -1,0 +1,152 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [chromium] › e2e/strict-check.spec.ts:133:5 › the strict check passes pair A's recorded LIVE run: every released statement and both official lines
+[2/14] [chromium] › e2e/strict-check.spec.ts:141:5 › the strict check passes pair B's recorded LIVE run: nothing released, its three deterministic layers each verified
+[3/14] [chromium] › e2e/strict-check.spec.ts:152:5 › pair B as if statement 3 were released: the demo gate and the strict check both pass it, marked at y 64.4
+[4/14] [chromium] › e2e/strict-check.spec.ts:168:7 › manipulated, a mark at y 307.5 for p4/s2.2/1: today's demo gate passes it, the strict check fails it
+[5/14] [chromium] › e2e/strict-check.spec.ts:168:7 › manipulated, passage p4/s2.3/2 swapped in with its text shortened: today's demo gate passes it, the strict check fails it
+[6/14] [chromium] › e2e/strict-check.spec.ts:168:7 › manipulated, edition 2026-01-01 for p4/s2.2/1: today's demo gate passes it, the strict check fails it
+[7/14] [chromium] › e2e/strict-check.spec.ts:168:7 › manipulated, the three together: today's demo gate passes it, the strict check fails it
+[8/14] [chromium] › e2e/strict-check.spec.ts:178:5 › manipulated, the in-force line of the question's evidence marked at y 307.5: the strict check fails it
+[9/14] [chromium] › e2e/strict-check.spec.ts:203:5 › manipulated, the block of 1745.00 left out: the strict check fails it (the briefs expect it)
+  1) [chromium] › e2e/strict-check.spec.ts:203:5 › manipulated, the block of 1745.00 left out: the strict check fails it (the briefs expect it) 
+
+    Error: expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 5, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1012.00: official line"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 5, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1012.00: amendment row"}, {"edition": "2026-07-01", "lines": [667.9, 680.6], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (heading)"}, {"edition": "2026-07-01", "lines": [701, 714.1, 727, 740, 753.2], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (sentence)"}, {"edition": "2026-07-01", "lines": [64.4], "mode": "text", "occurrence": 0, "page": 4, "passage_id": "2026-07-01/p4/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: in force 2026-07-01/p4/s2.2/1"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 19, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1745.00: official line"}]
+
+      204 |   const { body, run } = await answered(page, B.name, B.codes);
+      205 |   await page.getByTestId("question-evidence-1745.00").evaluate((el) => el.remove());
+    > 206 |   await expect(checkStrict(page, run, body, B.record, B.codes, REFERENCE)).rejects.toThrow(/1745\.00: the question's evidence lacks this position/);
+          |                                                                                    ^
+      207 | });
+      208 |
+      209 | test("manipulated, the run record's commentary passage at edition 2026-01-01: the strict check fails it", async ({ page }) => {
+        at <repo>/apps/tarifguard/e2e/strict-check.spec.ts:206:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/strict-check-manipulated-t-6dff4-ls-it-the-briefs-expect-it--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/strict-check-manipulated-t-6dff4-ls-it-the-briefs-expect-it--chromium/error-context.md
+
+
+[10/14] [chromium] › e2e/strict-check.spec.ts:209:5 › manipulated, the run record's commentary passage at edition 2026-01-01: the strict check fails it
+  2) [chromium] › e2e/strict-check.spec.ts:209:5 › manipulated, the run record's commentary passage at edition 2026-01-01: the strict check fails it 
+
+    Error: expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 5, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1012.00: official line"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 5, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1012.00: amendment row"}, {"edition": "2026-07-01", "lines": [667.9, 680.6], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (heading)"}, {"edition": "2026-07-01", "lines": [701, 714.1, 727, 740, 753.2], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (sentence)"}, {"edition": "2026-07-01", "lines": [64.4], "mode": "text", "occurrence": 0, "page": 4, "passage_id": "2026-07-01/p4/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: in force 2026-07-01/p4/s2.2/1"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 19, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1745.00: official line"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 19, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1745.00: amendment row"}, {"edition": "2026-07-01", "lines": [667.9, 680.6], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: commentary 2026-07-01/p3/s2.2/1 (heading)"}, {"edition": "2026-07-01", "lines": [701, 714.1, 727, 740, 753.2], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: commentary 2026-07-01/p3/s2.2/1 (sentence)"}, {"edition": "2026-07-01", "lines": [64.4], "mode": "text", "occurrence": 0, "page": 4, "passage_id": "2026-07-01/p4/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: in force 2026-07-01/p4/s2.2/1"}]
+
+      213 |     passages: B.record.passages.map((p) => (p.passage_id === "2026-07-01/p3/s2.2/1" ? { ...p, edition: "2026-01-01" } : p)),
+      214 |   };
+    > 215 |   await expect(checkStrict(page, run, body, record, B.codes, REFERENCE)).rejects.toThrow(
+          |                                                                                  ^
+      216 |     /1012\.00: commentary 2026-07-01\/p3\/s2\.2\/1 \(heading\): the brief's commentary is not the record's passage/,
+      217 |   );
+      218 | });
+        at <repo>/apps/tarifguard/e2e/strict-check.spec.ts:215:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/strict-check-manipulated-t-5c446-1-the-strict-check-fails-it-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/strict-check-manipulated-t-5c446-1-the-strict-check-fails-it-chromium/error-context.md
+
+
+[11/14] [chromium] › e2e/strict-check.spec.ts:220:5 › manipulated, the commentary's place says «Abschnitt 2.3»: the strict check fails it
+  3) [chromium] › e2e/strict-check.spec.ts:220:5 › manipulated, the commentary's place says «Abschnitt 2.3»: the strict check fails it 
+
+    Error: expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 5, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1012.00: official line"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 5, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1012.00: amendment row"}, {"edition": "2026-07-01", "lines": [667.9, 680.6], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (heading)"}, {"edition": "2026-07-01", "lines": [701, 714.1, 727, 740, 753.2], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (sentence)"}, {"edition": "2026-07-01", "lines": [64.4], "mode": "text", "occurrence": 0, "page": 4, "passage_id": "2026-07-01/p4/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: in force 2026-07-01/p4/s2.2/1"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 19, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1745.00: official line"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 19, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1745.00: amendment row"}, {"edition": "2026-07-01", "lines": [667.9, 680.6], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: commentary 2026-07-01/p3/s2.2/1 (heading)"}, {"edition": "2026-07-01", "lines": [701, 714.1, 727, 740, 753.2], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: commentary 2026-07-01/p3/s2.2/1 (sentence)"}, {"edition": "2026-07-01", "lines": [64.4], "mode": "text", "occurrence": 0, "page": 4, "passage_id": "2026-07-01/p4/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: in force 2026-07-01/p4/s2.2/1"}]
+
+      221 |   const { body, run } = await answered(page, B.name, B.codes);
+      222 |   await rewritten(page, "1012.00", "commentary-place", 0, "Abschnitt 2.2", "Abschnitt 2.3");
+    > 223 |   await expect(checkStrict(page, run, body, B.record, B.codes, REFERENCE)).rejects.toThrow(
+          |                                                                                    ^
+      224 |     /1012\.00: commentary 2026-07-01\/p3\/s2\.2\/1 \(heading\): the console names another edition, page, section or passage/,
+      225 |   );
+      226 | });
+        at <repo>/apps/tarifguard/e2e/strict-check.spec.ts:223:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/strict-check-manipulated-t-4979a-»-the-strict-check-fails-it-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/strict-check-manipulated-t-4979a-»-the-strict-check-fails-it-chromium/error-context.md
+
+
+[12/14] [chromium] › e2e/strict-check.spec.ts:228:5 › manipulated, the remark before under the edition of July 2026: the strict check fails it
+  4) [chromium] › e2e/strict-check.spec.ts:228:5 › manipulated, the remark before under the edition of July 2026: the strict check fails it 
+
+    Error: expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 5, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1012.00: official line"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 5, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1012.00: amendment row"}, {"edition": "2026-07-01", "lines": [667.9, 680.6], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (heading)"}, {"edition": "2026-07-01", "lines": [701, 714.1, 727, 740, 753.2], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (sentence)"}, {"edition": "2026-07-01", "lines": [64.4], "mode": "text", "occurrence": 0, "page": 4, "passage_id": "2026-07-01/p4/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1012.00: in force 2026-07-01/p4/s2.2/1"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 19, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1745.00: official line"}, {"edition": "2026-07-01", "lines": [86.8], "mode": "row", "occurrence": null, "page": 19, "passage_id": null, "section": null, "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441", "what": "1745.00: amendment row"}, {"edition": "2026-07-01", "lines": [667.9, 680.6], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: commentary 2026-07-01/p3/s2.2/1 (heading)"}, {"edition": "2026-07-01", "lines": [701, 714.1, 727, 740, 753.2], "mode": "text", "occurrence": 0, "page": 3, "passage_id": "2026-07-01/p3/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: commentary 2026-07-01/p3/s2.2/1 (sentence)"}, {"edition": "2026-07-01", "lines": [64.4], "mode": "text", "occurrence": 0, "page": 4, "passage_id": "2026-07-01/p4/s2.2/1", "section": "2.2", "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105", "what": "1745.00: in force 2026-07-01/p4/s2.2/1"}]
+
+      229 |   const { body, run } = await answered(page, B.name, B.codes);
+      230 |   await rewritten(page, "1012.00", "remark-before", 0, "Fassung 1. Januar 2026", "Fassung 1. Juli 2026");
+    > 231 |   await expect(checkStrict(page, run, body, B.record, B.codes, REFERENCE)).rejects.toThrow(/1012\.00: another remark before/);
+          |                                                                                    ^
+      232 | });
+      233 |
+      234 | const LIVE = path.join(process.cwd(), "../../docs/evidence/2026-12-18-pair-b/live");
+        at <repo>/apps/tarifguard/e2e/strict-check.spec.ts:231:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/strict-check-manipulated-t-bbe36-6-the-strict-check-fails-it-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/strict-check-manipulated-t-bbe36-6-the-strict-check-fails-it-chromium/error-context.md
+
+
+[13/14] [chromium] › e2e/strict-check.spec.ts:237:5 › pair B shown honestly: the recorded run's places and the final LIVE runs' places hold the printed lines
+  5) [chromium] › e2e/strict-check.spec.ts:237:5 › pair B shown honestly: the recorded run's places and the final LIVE runs' places hold the printed lines 
+
+    TypeError: (0 , _strictCheck.shownHonestly) is not a function
+
+      240 |   const honest = { remark: true, commentary: true, in_force: true };
+      241 |   for (const places_ of [places, livePlaces("final/claude/pair-B-claude.json"), livePlaces("final/local/pair-B-local.json")])
+    > 242 |     for (const code of B.codes) expect(shownHonestly(places_, code), code).toEqual(honest);
+          |                                                     ^
+      243 | });
+      244 |
+      245 | test("pair B before M: the strict check passed, but the commentary sentence is not marked where it is printed", async () => {
+        at <repo>/apps/tarifguard/e2e/strict-check.spec.ts:242:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/strict-check-pair-B-shown--3339d-aces-hold-the-printed-lines-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/strict-check-pair-B-shown--3339d-aces-hold-the-printed-lines-chromium/error-context.md
+
+
+[14/14] [chromium] › e2e/strict-check.spec.ts:245:5 › pair B before M: the strict check passed, but the commentary sentence is not marked where it is printed
+  6) [chromium] › e2e/strict-check.spec.ts:245:5 › pair B before M: the strict check passed, but the commentary sentence is not marked where it is printed 
+
+    TypeError: (0 , _strictCheck.shownHonestly) is not a function
+
+      245 | test("pair B before M: the strict check passed, but the commentary sentence is not marked where it is printed", async () => {
+      246 |   const before = livePlaces("before-mark/claude/pair-B-claude.json");
+    > 247 |   for (const code of B.codes) expect(shownHonestly(before, code), code).toEqual({ remark: true, commentary: false, in_force: true });
+          |                                                   ^
+      248 | });
+      249 |
+        at <repo>/apps/tarifguard/e2e/strict-check.spec.ts:247:51
+
+    Error Context: test-results/strict-check-pair-B-before-9d7be--marked-where-it-is-printed-chromium/error-context.md
+
+
+  6 failed
+    [chromium] › e2e/strict-check.spec.ts:203:5 › manipulated, the block of 1745.00 left out: the strict check fails it (the briefs expect it) 
+    [chromium] › e2e/strict-check.spec.ts:209:5 › manipulated, the run record's commentary passage at edition 2026-01-01: the strict check fails it 
+    [chromium] › e2e/strict-check.spec.ts:220:5 › manipulated, the commentary's place says «Abschnitt 2.3»: the strict check fails it 
+    [chromium] › e2e/strict-check.spec.ts:228:5 › manipulated, the remark before under the edition of July 2026: the strict check fails it 
+    [chromium] › e2e/strict-check.spec.ts:237:5 › pair B shown honestly: the recorded run's places and the final LIVE runs' places hold the printed lines 
+    [chromium] › e2e/strict-check.spec.ts:245:5 › pair B before M: the strict check passed, but the commentary sentence is not marked where it is printed 
+  8 passed (38.7s)

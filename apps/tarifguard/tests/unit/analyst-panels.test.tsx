@@ -194,3 +194,109 @@ describe("PositionCard quote links", () => {
   });
 });
 
+
+describe("PositionCard quote over a page break (F08)", () => {
+  it("shows what the next page continues the sentence with, and opens each page at its own words", () => {
+    const p = position("4700.00");
+    const [first, ...rest] = p.item.commentary;
+    const more = {
+      passage_id: "2026-07-01/p7/s2.5/1",
+      page: 7,
+      page_label: "Seite 7 von 8",
+      text: "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+      page_verified: true,
+      url: null,
+    };
+    const opened = { ...first, text: "Die Begründung dafür ist, dass die Argumente nicht zutreffen:", page: 6, continued: more };
+    const own = p.anchors.find((a) => a.claim === "commentary" && a.text === first.text)!;
+    const anchors = [
+      ...p.anchors,
+      { ...own, page: 6, text: opened.text, find: [opened.text] },
+      { ...own, page: 7, text: more.text, find: [more.text] },
+    ];
+    const pages: number[] = [];
+    render(
+      <PositionCard
+        item={{ ...p.item, commentary: [opened, ...rest] }}
+        anchors={anchors}
+        excerpts={p.excerpts}
+        records={p.records}
+        onOpen={(a) => pages.push(a.page ?? 0)}
+      />,
+    );
+    const shown = screen.getByTestId("evidence-continued");
+    expect(shown.textContent).toContain("Fortsetzung auf S. 7");
+    expect(shown.textContent).toContain(more.text);
+    expect(shown.textContent).toContain("auf der Seite geprüft");
+    within(shown).getByRole("button", { name: /Stelle zeigen/ }).click();
+    expect(pages).toEqual([7]);
+    expect(screen.getAllByTestId("evidence-continued")).toHaveLength(1); // a closed sentence has none
+  });
+});
+
+describe("PositionCard sentence printed twice on its page (F05)", () => {
+  it("opens each quote at the occurrence the brief counted, not the first equal one", () => {
+    const p = position("4700.00");
+    const sentence = "Diese Änderungen treten per 1. Juli 2026 in Kraft.";
+    const base = p.item.in_force[0] ?? p.item.commentary[0];
+    const quote = (section: string, occurrence: number) => ({
+      ...base,
+      passage_id: `2026-07-01/p4/s${section}/1`,
+      page: 4,
+      section,
+      match: "section",
+      text: sentence,
+      continued: null,
+      occurrence,
+    });
+    const own = p.anchors.find((a) => a.kind === "commentary_pdf")!;
+    const anchor = (occurrence: number) => ({ ...own, claim: "in_force", page: 4, text: sentence, find: [sentence], occurrence });
+    const opened: (number | null | undefined)[] = [];
+    render(
+      <PositionCard
+        item={{ ...p.item, in_force: [quote("2.2", 0), quote("2.3", 1)] }}
+        anchors={[...p.anchors, anchor(0), anchor(1)]}
+        excerpts={p.excerpts}
+        records={p.records}
+        onOpen={(a) => opened.push(a.occurrence)}
+      />,
+    );
+    const section = screen.getByRole("heading", { name: /^Inkrafttreten laut Kommentar/ }).closest("section")!;
+    within(section)
+      .getAllByRole("button", { name: /Stelle zeigen/ })
+      .forEach((button) => button.click());
+    expect(opened).toEqual([0, 1]);
+  });
+});
+
+describe("ReasonPanel validity rules (F09)", () => {
+  it("shows a deadline as a deadline and the date in force as from when, as the backend labels them", () => {
+    const p = position("1368.00");
+    render(<ReasonPanel position="1368.00" reason={p.reason!} onOpen={none} />);
+    const validity = screen.getByTestId("role-validity");
+    expect(within(validity).getByText("Gültigkeit")).toBeTruthy();
+    const rules = within(validity)
+      .getAllByTestId("reason-quote")
+      .map((q) => [q.querySelector("blockquote")!.textContent!.split(" ").slice(0, 7).join(" "), within(q).getByTestId("quote-rule").textContent]);
+    expect(rules).toEqual([
+      ["Der Tarif der Position 1368.00 bleibt bis", "Regel: nennt eine Frist oder Evaluation («bis 30. Juni 2028»)"],
+      ["Diese Änderung tritt per 1. Juli 2026", "Regel: sagt, ab wann die Änderung gilt"],
+    ]);
+  });
+
+  it("renders every rule as the backend wrote it, with no wording of its own", () => {
+    for (const code of Object.keys(IMPORT.positions)) {
+      const p = position(code);
+      if (!p.reason) continue;
+      const { unmount } = render(<ReasonPanel position={code} reason={p.reason} onOpen={none} />);
+      const shown = screen.queryAllByTestId("quote-rule").map((r) => r.textContent);
+      const written = p.reason.changes.flatMap((c) =>
+        (["statements", "reasons", "background", "validity"] as const).flatMap((role) =>
+          (c[role] ?? []).filter((q) => q.rule).map((q) => "Regel: " + q.rule),
+        ),
+      );
+      expect(shown.sort()).toEqual(written.sort());
+      unmount();
+    }
+  });
+});

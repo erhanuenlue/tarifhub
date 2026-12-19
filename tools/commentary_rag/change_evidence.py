@@ -218,6 +218,20 @@ def is_validity(text: str) -> bool:
     return VALIDITY.search(text) is not None or TIME_LIMIT.search(text) is not None
 
 
+IN_FORCE_RULE = "sagt, ab wann die Änderung gilt"
+
+
+def validity_rules(text: str) -> list[str]:
+    """What the sentence says about when a change applies, one shown rule per pattern that matched
+    (F09 of the review of 352d7ce): the date in force, then a deadline or an evaluation period
+    with the words that name it. A deadline never says from when the change applies."""
+    rules = [IN_FORCE_RULE] if VALIDITY.search(text) else []
+    limit = TIME_LIMIT.search(text)
+    if limit:
+        rules.append(f"nennt eine Frist oder Evaluation («{limit[0]}»)")
+    return rules
+
+
 QUOTED = re.compile(r"«[^»]*»|„[^“]*“|^[^«]*»")
 
 

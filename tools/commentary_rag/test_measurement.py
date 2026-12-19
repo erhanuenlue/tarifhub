@@ -1,4 +1,4 @@
-"""Offline tests of the measurements' places (#204, #192, #207): the earlier ones stay as they were committed,
+"""Offline tests of the measurements' places (#204, #192, #207, F07): the earlier ones stay as they were committed,
 no report command writes there, and the derived tables are read from where they were written. What
 moved with #204 is held leaf by leaf, over its three committed states (``differences.json``).
 """
@@ -31,6 +31,7 @@ EVIDENCE = gate_replay.EVIDENCE
 PINS = json.loads(gate_replay.PINS.read_text(encoding="utf-8"))
 LAST = json.loads(gate_replay.LAST_PINS.read_text(encoding="utf-8"))
 NOW = json.loads(gate_replay.NOW_PINS.read_text(encoding="utf-8"))  # read from 5f8424f
+CORE = json.loads(gate_replay.CORE_PINS.read_text(encoding="utf-8"))  # read from 7bbc23b
 NOTE_ENDS = "<!-- end of the note of #204 -->\n\n"
 
 
@@ -102,8 +103,21 @@ def test_every_file_of_the_measurements_of_204_and_192_is_pinned():
     assert {str(gate_replay.PINS.relative_to(EVIDENCE)), str(gate_replay.LAST_PINS.relative_to(EVIDENCE))} <= set(NOW)
 
 
-def test_today_s_figures_are_written_into_the_measurement_of_207():
-    assert gate_replay.MEASURED == gate_replay.NOW / "new"
+@pytest.mark.parametrize("name", CORE)
+def test_the_measurement_of_207_and_the_exports_of_217_are_as_they_were_on_7bbc23b(name):
+    assert sha256((EVIDENCE / name).read_bytes()) == CORE[name]
+
+
+def test_every_file_of_the_measurement_of_207_and_of_the_exports_of_217_is_pinned():
+    files = {p for folder in (gate_replay.NOW, gate_replay.VISIBLE) for p in folder.rglob("*") if p.is_file()}
+
+    assert {str(p.relative_to(EVIDENCE)) for p in files} == set(CORE)
+    assert len(CORE) == 49  # 30 of #207, the pins of #204 and #192 among them, 19 of #217
+    assert str(gate_replay.NOW_PINS.relative_to(EVIDENCE)) in CORE  # and so the 59 pins of #207
+
+
+def test_today_s_figures_are_written_into_the_measurement_of_f07():
+    assert gate_replay.MEASURED == gate_replay.CORE / "new"
     assert gate_replay.MEASURED.is_dir()
 
 
@@ -156,6 +170,20 @@ PLACES = {
         "passages": gate_replay.TODAY / "new/2026-12-15-passages/results.json",
         "guard": gate_replay.TODAY / "new/2026-12-16-facts-guard/guard.json",
     },
+    "with #207": {
+        "folder": gate_replay.NOW / "new",
+        "places": gate_replay.NOW / "new/2026-12-16-source-place/places.json",
+        "results": gate_replay.NOW / "new/2026-12-15-verify-display/results.json",
+        "passages": gate_replay.NOW / "new/2026-12-15-passages/results.json",
+        "guard": gate_replay.NOW / "new/2026-12-16-facts-guard/guard.json",
+    },
+    "with #217": {
+        "folder": gate_replay.VISIBLE / "measurement",
+        "places": gate_replay.VISIBLE / "measurement/2026-12-16-source-place/places.json",
+        "results": gate_replay.VISIBLE / "measurement/2026-12-15-verify-display/results.json",
+        "passages": gate_replay.VISIBLE / "measurement/2026-12-15-passages/results.json",
+        "guard": gate_replay.VISIBLE / "measurement/2026-12-16-facts-guard/guard.json",
+    },
 }
 
 
@@ -181,7 +209,7 @@ def test_no_report_command_writes_into_an_earlier_measurement(command, capsys):
     assert state() == before
 
 
-@pytest.mark.parametrize("name", [*(n for group in PINS.values() for n in group), *LAST, *NOW])
+@pytest.mark.parametrize("name", [*(n for group in PINS.values() for n in group), *LAST, *NOW, *CORE])
 def test_not_even_the_same_bytes_are_written_again(name):
     file = EVIDENCE / name
     before = file.stat().st_mtime_ns
@@ -207,6 +235,7 @@ def test_another_way_to_the_same_file_is_refused_as_well(tmp_path, monkeypatch):
         gate_replay.PINS,
         gate_replay.LAST_PINS,
         gate_replay.NOW_PINS,
+        gate_replay.CORE_PINS,
     ]
     try:
         os.link(archived, hard)

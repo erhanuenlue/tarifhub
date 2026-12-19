@@ -113,6 +113,7 @@ _MAX_POSITIONS = (
 )
 _MAX_PAGE = 5000
 _MAX_FIND = 12  # words or phrases one highlight request may name
+_MAX_OCCURRENCE = 99  # the occurrence of a quoted text a page view may ask for (F05)
 _MAX_FIND_CHARS = 1200
 _RENDER_DPI = 110  # readable on screen, about 0.3 MB per A4 page
 _KIND_OF_CHECK = {  # a check's source -> the manifest document kind that states it
@@ -233,6 +234,9 @@ class Anchor(BaseModel):
     bag_url: str | None = (
         None  # the official BAG download, with #page=N where a page is known
     )
+    # mode text: which occurrence of an equal text on the page the brief quotes, counted from 0
+    # in reading order (F05 of the review of 352d7ce); None marks the first, as before
+    occurrence: int | None = None
 
 
 class FrozenRef(BaseModel):
@@ -442,6 +446,34 @@ class _Documents:
 
 
 DOCUMENTS = _Documents()
+
+
+def _documented(records: dict[str, dict], passages) -> dict[str, dict]:
+    """The records of a fresh cut with the document each passage was cut from (F17 of the review
+    of 352d7ce): run_question._records leaves it out, the index's records keep it."""
+    of = {p.passage_id: p.document_sha256 for p in passages}
+    return {pid: {**r, "document_sha256": of[pid]} for pid, r in records.items()}
+
+
+def _not_served(records: dict[str, dict], by_sha: dict) -> str | None:
+    """Why the passages cannot be cited, if one of them names a document this installation does
+    not serve (an earlier file of its edition): a citation opens the page of its own document."""
+    served = {d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"}
+    unserved = sorted(
+        {
+            (r["edition"], r.get("document_sha256") or "")
+            for r in records.values()
+            if r.get("document_sha256") not in served
+        }
+    )
+    if not unserved:
+        return None
+    edition, sha = unserved[0]
+    return (
+        f"passages of the edition {edition} were cut from the document {sha[:12] or '(none)'}..., "
+        "which this installation does not serve; import the edition again "
+        f'(POST /api/v1/imports with {{"edition": "{edition}"}})'
+    )
 _BUILD_LOCK = (
     threading.Lock()
 )  # one brief at a time: the e5 model and pdftotext runs are heavy
@@ -662,8 +694,11 @@ def page_view(
     page: Annotated[int, PathParam(ge=1, le=_MAX_PAGE)],
     mode: Literal["row", "text", "none"] = "none",
     find: Annotated[list[str] | None, Query(max_length=_MAX_FIND)] = None,
+    occurrence: Annotated[int | None, Query(ge=0, le=_MAX_OCCURRENCE)] = None,
 ) -> PageView:
-    """The page's size and the marked boxes of the claim (row or quoted text)."""
+    """The page's size and the marked boxes of the claim (row or quoted text). ``occurrence``
+    (mode text): which of several equal texts on the page to mark, as the brief counted them;
+    one the page does not hold is not found and marks nothing (F05)."""
     data, document = DOCUMENTS.verified(sha256)
     if document.media_type != "application/pdf":
         raise _Refusal(422, "Keine PDF-Quelle", "pages exist only for PDF documents")
@@ -677,7 +712,7 @@ def page_view(
     if mode == "row" and terms:
         found, boxes = mark_row(words, terms)
     elif mode == "text" and terms:
-        found, boxes = mark_text(words, " ".join(terms))
+        found, boxes = mark_text(words, " ".join(terms), occurrence=occurrence)
     else:
         found, boxes = True, []
     return PageView(
@@ -812,19 +847,27 @@ def anchors(built: change_brief.Brief) -> list[Anchor]:
             ("in_force", item.in_force),
         ):
             for evidence in quoted:
-                add(
-                    item,
-                    claim,
-                    "commentary_pdf",
-                    evidence.edition,
-                    page=evidence.page,
-                    mode="text",
-                    find=[_plain(evidence.text)],
-                    status="verified_on_page"
-                    if evidence.page_verified
-                    else "not_on_page",
-                    text=evidence.text,
-                )
+                # a sentence over a page break opens each of its two pages at its own words (F08)
+                for page, text, verified, occurrence in (
+                    (evidence.page, evidence.text, evidence.page_verified, evidence.occurrence),
+                    *(
+                        [(more.page, more.text, more.page_verified, more.occurrence)]
+                        if (more := evidence.continued)
+                        else []
+                    ),
+                ):
+                    add(
+                        item,
+                        claim,
+                        "commentary_pdf",
+                        evidence.edition,
+                        page=page,
+                        mode="text",
+                        find=[_plain(text)],
+                        status="verified_on_page" if verified else "not_on_page",
+                        text=text,
+                        occurrence=occurrence,
+                    )
         for edition in (
             built.from_edition["effective_date"],
             built.to_edition["effective_date"],
@@ -970,7 +1013,9 @@ def _tokens(text: str) -> list[str]:
     return [t.casefold() for t in _TOKEN.findall(text)]
 
 
-def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
+def mark_text(
+    words: list[Word], text: str, *, occurrence: int | None = None
+) -> tuple[bool, list[Rect]]:
     """Mark the page words that spell the quoted text, in order, in one or more regions.
 
     Line-break hyphens are joined ("Neugebo-" + "renen"), a few words may be skipped on either
@@ -981,6 +1026,10 @@ def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
     inside a run with its neighbours: a slip may skip a word, never a number, and a number found
     alone elsewhere on the page does not count (review S7: the sentence on 1474.10 with 1777.00
     put in its place was found).
+
+    ``occurrence`` (F05 of the review of 352d7ce): of the equally long first runs, in the order of
+    the page, the one the brief counted; when the page holds fewer, nothing is found or marked.
+    None takes the first, as before.
     """
     wanted = _tokens(text)
     if not wanted:
@@ -993,17 +1042,29 @@ def mark_text(words: list[Word], text: str) -> tuple[bool, list[Rect]]:
             flat.append((token, word, word[0].endswith("-")))
     marked: list[Word] = []
     numbers_marked: set[int] = set()
-    matched, j = 0, 0
+    matched, j, first = 0, 0, True
     while j < len(wanted):
         best: tuple[int, int, list[Word], list[int]] = (0, j, [], [])
-        for start, (token, _, _) in enumerate(flat):
-            if token == wanted[j]:
-                run = _run(flat, wanted, start, j)
-                if run[0] > best[0]:
-                    best = run
+        # a run starts where the page spells the word, whole or broken at a line's end ("Emp-"
+        # + "fehlungen"): the pair B ticket's sentence of section 2.2 starts so on page 3
+        runs = [
+            _run(flat, wanted, start, j)
+            for start, (token, _, hyphen) in enumerate(flat)
+            if token == wanted[j]
+            or (hyphen and start + 1 < len(flat) and token + flat[start + 1][0] == wanted[j])
+        ]
+        for run in runs:
+            if run[0] > best[0]:
+                best = run
         if best[0] == 0:
             j += 1  # a word of the quote that is not on the page
             continue
+        if first and occurrence is not None:
+            equal = [run for run in runs if run[0] == best[0]]  # in the order of the page
+            if occurrence >= len(equal):
+                return False, []
+            best = equal[occurrence]
+        first = False
         matched, j = matched + best[0], best[1]
         marked += best[2]
         if best[0] >= 2 or len(wanted) <= 2:
@@ -1751,6 +1812,8 @@ def _agent_run(
             raise _Refusal(422, "Auswahl nicht möglich", str(exc)) from None
         except change_brief.BriefLocked as exc:
             raise _Refusal(409, _LOCKED_TITLE, str(exc)) from None
+        except change_brief.BriefStale as exc:  # as the agent's own cut is refused (F17)
+            raise _Refusal(409, "Passagen veraltet", str(exc)) from None
         except change_brief.BriefRefused as exc:
             raise _Refusal(409, "Brief verweigert", str(exc)) from None
         positions = asdict(built)["positions"]
@@ -1796,17 +1859,26 @@ def _agent_run(
                     "database": _database(),
                 }
             else:
-                # the same passages as the index's, cut from the corpus in memory; the retriever
-                # embeds every one when it is built: under the lock as well
+                # the same passages as the index's, cut from the corpus in memory
                 loaded = replace(
                     loaded,
                     built=product_index.in_memory(loaded.built, approved.root, loaded.e5),
                 )
+                records = _documented(run_question._records(loaded), loaded.built.passages)
+                retriever = None
+                searched = {"source": "in_memory_corpus"}
+            # every passage names the document it was cut from; one this installation does not
+            # serve could open no page: refused before the model is asked and before the
+            # in-memory retriever embeds a passage (F17)
+            stale = _not_served(records, by_sha)
+            if stale is not None:
+                if index is not None:
+                    index.close()
+                raise _Refusal(409, "Passagen veraltet", stale)
+            if retriever is None:  # it embeds every passage when it is built: under the lock
                 retriever = _Serialized(
                     retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5))
                 )
-                records = run_question._records(loaded)
-                searched = {"source": "in_memory_corpus"}
         condition = evidence_agent.CONDITIONS["agent"]
         with trace.span(
             "retrieval.initial",
@@ -1939,9 +2011,6 @@ def _agent_run(
     if empty:
         outcome, detail = EMPTY_ANSWER
         result = replace(result, outcome=outcome, status=None, detail=detail, answer=None)
-    commentary = {
-        d.edition: d.sha256 for _, d in by_sha.values() if d.kind == "commentary_pdf"
-    }
     given = dict(initial)
     found = [p for p in result.record.get("supplied", []) if p not in given]
     # the release gate: the code checks, the judges against the verbatim passages, the number guard
@@ -1995,7 +2064,7 @@ def _agent_run(
             section_title=p["section_title"],
             text=p["text"],
             context=p.get("context"),
-            document_sha256=commentary.get(p["edition"]),
+            document_sha256=p["document_sha256"],  # the record's own document (F17)
             how=how,
             rank=rank,
         )
@@ -2253,14 +2322,28 @@ def _persisted(
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
         _refuse_locked(found, approved)
+        again = (
+            f"Bitte die Fassung {found['to_edition']} noch einmal importieren («Erneut "
+            "importieren», oder POST /api/v1/imports mit "
+            f'{{"edition": "{found["to_edition"]}"}}); gespeicherte Lesungen des Kommentars '
+            "werden wiederverwendet."
+        )
         if found["summary"]["index"].get("schema") != product_index.SCHEMA:
             # its revision number names other passages in today's index (#186)
             raise _Refusal(
                 409,
                 "Vergleich veraltet",
                 "Dieser Vergleich gehört zu einem früheren Suchindex mit anders geschnittenen "
-                f"Kommentarpassagen. Bitte die Fassung {found['to_edition']} noch einmal "
-                "importieren; gespeicherte Lesungen des Kommentars werden wiederverwendet.",
+                f"Kommentarpassagen. {again}",
+            )
+        derivation = (found["summary"].get("derivation") or {}).get("brief_version")
+        if derivation != edition_import.BRIEF_VERSION:
+            # its briefs read other passages than the agent would search (F08): never mixed
+            raise _Refusal(
+                409,
+                "Vergleich veraltet",
+                "Die Briefs dieses Vergleichs stammen aus einer früheren Auswertung (Version "
+                f"{derivation}, heute {edition_import.BRIEF_VERSION}). {again}",
             )
         if (found["from_edition"], found["to_edition"]) != (
             body.start.isoformat(),

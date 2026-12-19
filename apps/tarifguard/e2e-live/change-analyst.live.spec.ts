@@ -169,48 +169,9 @@ test("UC1: two editions, three positions, every claim opens its original", async
   }
 });
 
-test("Z2: a fresh run of the bounded agent ends in an answer or a named outcome, and every citation an answer shows opens", async ({ page }) => {
-  test.setTimeout(900_000); // a cold local model on a CPU-only host can take several minutes
-  await page.goto("/change-analyst");
-  await page.getByTestId("adhoc").locator("summary").click();
-  await page.getByLabel("Von Fassung").selectOption("2026-01-01");
-  await page.getByLabel("Bis Fassung").selectOption("2026-07-01");
-  await page.getByLabel("Positionen").fill("4700.00, 1368.00");
-  await page.getByRole("button", { name: "Brief erstellen" }).click();
-  await expect(page.getByTestId("adhoc-brief")).toBeVisible({ timeout: 240_000 });
-  const started = Date.now();
-  await page.getByTestId("agent-start").click();
-  await expect(page.getByTestId("agent-loading")).toBeVisible();
-  await expect(page.getByTestId("agent-run")).toBeVisible({ timeout: 900_000 });
-  timings.agent_seen_ms = Date.now() - started;
-  const runId = (await page.getByTestId("agent-run-id").innerText()).replace("Lauf ", "");
-  expect(runId).toMatch(/^ca-\d{8}T\d{6}Z-[0-9a-f]{8}$/);
-  const provider = await page.getByTestId("agent-provider").innerText();
-  const cost = await page.getByTestId("agent-cost").innerText();
-  // Either an accepted answer on the labelled AI surface or a named outcome: never a silent gap.
-  const accepted = await page.getByTestId("agent-summary").count();
-  if (accepted) {
-    const ai = page.getByTestId("agent-run").locator(".ai-content").first();
-    expect(await ai.evaluate((el) => getComputedStyle(el, "::before").content)).toContain("AI-generated");
-    const citations = page.getByTestId("agent-citation");
-    const count = await citations.count();
-    for (let i = 0; i < count; i++) {
-      await citations.nth(i).click();
-      const viewer = page.getByTestId("viewer");
-      await expect(viewer.getByTestId("viewer-page")).toHaveText(/^Seite \d+ von \d+$/);
-      await expect(viewer.getByTestId("viewer-not-found")).toHaveCount(0);
-      await viewer.getByRole("button", { name: "Schliessen" }).click();
-    }
-    timings.agent_citations_opened = count;
-  } else {
-    await expect(page.getByTestId("agent-outcome")).toBeVisible();
-  }
-  await page.getByTestId("agent-tools").locator("summary").click();
-  await shot(page, "09-agent.png");
-  if (process.env.ANALYST_E2E_REPORT_AGENT) {
-    fs.writeFileSync(process.env.ANALYST_E2E_REPORT_AGENT, JSON.stringify({ run_id: runId, provider, cost, accepted, agent_seen_ms: timings.agent_seen_ms, agent_citations_opened: timings.agent_citations_opened }, null, 1));
-  }
-});
+// The Z2 run of the agent is the demo gate since 18 December 2026 (Z2 of the review of 352d7ce):
+// e2e-live/demo-gate.live.spec.ts asks both demo pairs in the stored comparison and verifies every
+// place an answer shows; it no longer accepts a named outcome in place of an answer.
 
 test("D1: a fresh answer names both official changes, cites the July relationship and denies no change of 6107.35", async ({ page }) => {
   // Erhan's assertions of 2026-12-02, hand-read literals: 4700.00 21.6 -> 16.6 TP, 1368.00 59.4 -> 64.4 TP,

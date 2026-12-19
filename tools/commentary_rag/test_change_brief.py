@@ -232,9 +232,11 @@ def build_repo(
     july_commentary: list[list[str]] = JULY_COMMENTARY,
     workbooks: dict[str, str] = WORKBOOKS,
     without: tuple[tuple[str, str], ...] = (),
+    july_pdf: bytes | None = None,
 ) -> Path:
     """The repository with its manifest and a database the real import filled; the manifest.
-    ``without`` names (edition, kind) documents left out of the manifest."""
+    ``without`` names (edition, kind) documents left out of the manifest; ``july_pdf`` is a July
+    commentary given as bytes (one with type sizes, test_section_reader.styled_pdf)."""
     editions = []
     for edition in (JAN, JUL):
         documents = [
@@ -257,7 +259,9 @@ def build_repo(
                 edition,
                 "commentary_pdf",
                 f"Kommentar {edition}.pdf",
-                make_pdf(JANUARY_COMMENTARY if edition == JAN else july_commentary),
+                make_pdf(JANUARY_COMMENTARY)
+                if edition == JAN
+                else july_pdf or make_pdf(july_commentary),
             ),
         ]
         if edition == JUL:
@@ -851,6 +855,111 @@ def july_with(*lines: str) -> list[list[str]]:
     at = july[1].index("2.5 Position 1368.00 Neugeborenen-Screening")
     july[1][at:at] = list(lines)
     return july
+
+
+def styled_july(*, twice: bool = False) -> bytes:
+    """July set as the BAG prints it where the parser's reading of a page goes wrong (F08 of the
+    review of 352d7ce): a footnote at the foot of a page whose marker stands in another section, a
+    heading over two lines whose second names the position, and a sentence that ends its page with
+    a colon and goes on with a list on the next. ``twice``: sections 2.3 and 2.4 of page 2 each
+    end with the same in-force sentence, as sections 2.2 and 2.3 do on page 4 of July 2026 (F05)."""
+    from test_section_reader import BODY, styled_pdf  # noqa: PLC0415
+
+    pages = july_pages()
+    if twice:
+        for after in ("In der AL wird die Referenzierung", "der Zuschläge pro Tag angepasst."):
+            at = next(n for n, line in enumerate(pages[1]) if line[0].startswith(after))
+            pages[1].insert(at + 1, (TWICE, BODY, 0))
+    return styled_pdf(pages)
+
+
+TWICE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+
+
+def july_pages() -> list[list[tuple[str, float, int]]]:
+    from test_section_reader import BODY, HEAD, NOTE  # noqa: PLC0415
+
+    return (
+        [
+            [(line, BODY, 0) for line in JULY_COMMENTARY[0]],
+            [
+                ("2.3 Genetische Positionen", HEAD, 0),
+                ("In der AL wird die Referenzierung in den Positionen |^1| angepasst.", BODY, 0),
+                ("2.4 Tarifanpassung Auftragstaxe", HEAD, 0),
+                ("Der Runde Tisch empfiehlt, den Tarif der Auftragstaxe zu senken.", BODY, 0),
+                ("Aufgrund der Tarifkürzung der Auftragstaxe wird die Kumulierbarkeit", BODY, 0),
+                ("der Zuschläge pro Tag angepasst.", BODY, 0),
+                ("|^1| 6203.56, 6203.60, 6204.56", NOTE, 0),
+                ("Seite 2 von 4", BODY, 0),
+            ],
+            [
+                ("2.5 Anpassung des Tarifs der Position", HEAD, 0),
+                ("1368.00 Neugeborenen-Screening", HEAD, 0),
+                ("Der Tarif für die Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht, da die", BODY, 0),
+                ("Auftragstaxe 4700.00 um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.", BODY, 0),
+                ("Der Runde Tisch hat dies empfohlen (Medienmitteilung |^2|).", BODY, 0),
+                ("Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe", BODY, 0),
+                ("im Falle des Neugeborenen-Screenings nicht zutreffen:", BODY, 0),
+                ("|^2| Medienmitteilung > https://www.bag.admin.ch/de/newnsb/x", NOTE, 0),
+                ("Seite 3 von 4", BODY, 0),
+            ],
+            [
+                ("• Als einziger Anbieter entrichtet das Labor keine fees for service.", BODY, 0),
+                ("• Das Argument der Zentralisierung trifft nicht zu.", BODY, 0),
+                ("Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation.", BODY, 0),
+                ("Diese Änderung tritt per 1. Juli 2026 in Kraft.", BODY, 0),
+                ("Seite 4 von 4", BODY, 0),
+            ],
+        ]
+    )
+
+
+def test_a_sentence_printed_twice_on_a_page_is_quoted_at_its_own_occurrence(
+    tmp_path, env, capsys, monkeypatch
+):
+    """F05: the brief counts, in reading order, how often its quote stands on the page before it;
+    the anchor carries that occurrence to the viewer."""
+    env["manifest"] = build_repo(tmp_path / "twice", july_pdf=styled_july(twice=True))
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'twice' / 'al.db'}")
+
+    (auftragstaxe,) = brief(env, capsys, "4700.00")["positions"]
+
+    (second,) = [e for e in auftragstaxe["in_force"] if e["text"] == TWICE]
+    assert (second["section"], second["page"], second["occurrence"]) == ("2.4", 2, 1)
+    once = [e for e in auftragstaxe["in_force"] if e["text"] != TWICE]
+    assert once and {e["occurrence"] for e in once} == {0}  # the control: printed once
+    assert {e["occurrence"] for e in auftragstaxe["commentary"]} == {0}
+
+
+def test_the_brief_reads_the_page_as_printed(tmp_path, env, capsys, monkeypatch):
+    """F08: the brief reads the passages the agent reads. No quote carries a footnote's text, a
+    position named in a heading's second line owns its section, and a sentence that ends its page
+    with a colon brings the list the next page continues it with."""
+    env["manifest"] = build_repo(tmp_path / "styled", july_pdf=styled_july())
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'styled' / 'al.db'}")
+
+    auftragstaxe, screening = brief(env, capsys, "4700.00", "1368.00")["positions"]
+
+    quotes = [e for e in auftragstaxe["commentary"]]
+    assert quotes and [e["text"] for e in quotes if "6203.56" in e["text"] or "https://" in e["text"]] == []
+    assert any(e["text"].endswith("der Zuschläge pro Tag angepasst.") for e in quotes)
+    (opened,) = [e for e in quotes if e["text"].endswith("nicht zutreffen:")]
+    assert opened["continued"] == {
+        "passage_id": f"{JUL}/p4/s2.5/1",
+        "page": 4,
+        "page_label": "Seite 4 von 4",
+        "text": "• Als einziger Anbieter entrichtet das Labor keine fees for service. "
+        "• Das Argument der Zentralisierung trifft nicht zu.",
+        "page_verified": True,
+        "url": f"{BAG}{JUL}/Kommentar%20{JUL}.pdf#page=4",
+        "occurrence": 0,  # the list stands once on its page (F05)
+    }
+    assert all(e["continued"] is None for e in quotes if e is not opened)  # closed sentences
+    own = [e for e in screening["commentary"] if e["section"] == "2.5"]
+    assert own and all(e["own_section"] for e in own)
+    assert own[0]["part"] == "heading"
+    assert own[0]["text"] == "2.5 Anpassung des Tarifs der Position 1368.00 Neugeborenen-Screening"
+    assert not any("kein Abschnitt ist der Position gewidmet" in c["detail"] for c in screening["coverage"])
 
 
 def test_a_text_not_found_on_its_page_confirms_and_supports_nothing(env, capsys, monkeypatch):

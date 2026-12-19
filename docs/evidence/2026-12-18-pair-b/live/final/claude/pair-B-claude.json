@@ -1,0 +1,527 @@
+{
+ "pair": "B",
+ "route": "claude",
+ "positions": [
+  "1012.00",
+  "1745.00"
+ ],
+ "tries": [
+  {
+   "status": 200,
+   "outcome": "answer",
+   "detail": null,
+   "run_id": "ca-20261219T002336Z-c00dd3ca",
+   "ms": 29938,
+   "infrastructure": false,
+   "technical": [],
+   "total_usd": 0.18748
+  }
+ ],
+ "run_id": "ca-20261219T002336Z-c00dd3ca",
+ "outcome": "answer",
+ "facts_version": "facts/2 12605dce2e53",
+ "flags": {
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "source_judges": [
+   "luna",
+   "astra"
+  ],
+  "second_check": "V1b enforced"
+ },
+ "accounting": {
+  "accounts": [
+   {
+    "provider": "anthropic",
+    "who": "answering model claude-opus-5-5",
+    "requests": 4,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.091172,
+    "token_counts": 2
+   },
+   {
+    "provider": "openai",
+    "who": "source judge openai/gpt-6-luna",
+    "requests": 11,
+    "attempts": 11,
+    "failed": 0,
+    "cost_usd": 0.001652
+   },
+   {
+    "provider": "openai",
+    "who": "source judge openai/gpt-6.3-astra",
+    "requests": 1,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.049712
+   },
+   {
+    "provider": "openai",
+    "who": "second check V1b gpt-6.3-astra (enforced)",
+    "requests": 1,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.044944
+   }
+  ],
+  "by_provider": {
+   "anthropic": {
+    "requests": 4,
+    "attempts": 1,
+    "cost_usd": 0.091172
+   },
+   "openai": {
+    "requests": 13,
+    "attempts": 13,
+    "cost_usd": 0.096308
+   }
+  },
+  "total_usd": 0.18748
+ },
+ "spent_usd": 0.18748,
+ "statements": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "text": "Der Kommentar fasst die Positionen 1012.00 und 1745.00 mit den weiteren immunhämatologischen Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00 zusammen. Die Änderung für diese Gruppe ist die Aktualisierung des Referenzdokuments.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.99
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 1
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Der Kommentar führt alle sieben genannten immunhämatologischen Positionen gemeinsam auf und nennt ausdrücklich die Aktualisierung des Referenzdokuments als Änderung. Die abweichende Reihenfolge der Positionen und die Auslassung des Gültigkeitsdatums der neuen Version verändern die Aussage nicht."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "text": "Für diese Positionen wird das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist. Dieser Zusammenhang ist dokumentiert. Dazu passt, dass das in der Spalte Bemerkungen von 1012.00 und 1745.00 angegebene Gültigkeitsdatum des Referenzdokuments von 01.02.2022 auf 01.02.2026 geändert wurde. Die Taxpunkte bleiben unverändert.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "brief_unconfirmed",
+   "reason": "Das Datum 01.02.2022 steht in keiner der zitierten Passagen",
+   "judges": null,
+   "second_check": {
+    "state": "not_asked",
+    "cause": "brief_unconfirmed",
+    "why": "withheld_before",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft. Die neue Version des Referenzdokuments gilt seit 01.02.2026. In der Analysenliste wird die Referenzierung jedoch erst zum 1. Juli 2026 angepasst.",
+   "citations": [
+    "2026-07-01/p4/s2.2/1",
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.85
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "judges_disagree",
+    "why": "withheld_before",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "missing_evidence",
+   "index": 0,
+   "name": "Fehlende Evidenz 1",
+   "text": "Die Passagen sagen nicht, was sich inhaltlich in der neuen Version des Referenzdokuments geändert hat. Damit bleibt offen, ob sich praktische Anforderungen an die Analysen 1012.00 und 1745.00 ändern.",
+   "citations": [],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "missing_evidence",
+   "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.32999999999999996
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "missing_evidence",
+    "why": "missing_evidence",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "missing_evidence",
+   "index": 1,
+   "name": "Fehlende Evidenz 2",
+   "text": "Die Passagen nennen keinen Grund für die Aktualisierung des immunhämatologischen Referenzdokuments.",
+   "citations": [],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "missing_evidence",
+   "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.56
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.99
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "missing_evidence",
+    "why": "missing_evidence",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "missing_evidence",
+   "index": 2,
+   "name": "Fehlende Evidenz 3",
+   "text": "Die Passagen sagen nicht, wie mit Analysen umzugehen ist, die zwischen dem 01.02.2026 (Gültigkeit der neuen Version) und dem 1. Juli 2026 (Inkrafttreten in der AL) durchgeführt wurden. Eine Übergangsregelung ist nicht belegt.",
+   "citations": [],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "missing_evidence",
+   "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.85
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "missing_evidence",
+    "why": "missing_evidence",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "missing_evidence",
+   "index": 3,
+   "name": "Fehlende Evidenz 4",
+   "text": "Der Kommentar äussert sich in den Passagen nicht ausdrücklich zu den Taxpunkten von 1012.00 und 1745.00. Dass sie unverändert bleiben, stammt allein aus den verifizierten Angaben des Briefs.",
+   "citations": [],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "missing_evidence",
+   "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+   "judges": {
+    "luna": {
+     "relation": "contradicts",
+     "probability": 0.98
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.99
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "missing_evidence",
+    "why": "missing_evidence",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "missing_evidence",
+   "index": 4,
+   "name": "Fehlende Evidenz 5",
+   "text": "Die Passagen nennen keine anderen Änderungen an den Bezeichnungen, Limitationen oder dem übrigen Bemerkungstext der Positionen 1012.00 und 1745.00. Daraus folgt nur, dass diese Passagen keine weiteren Änderungen belegen.",
+   "citations": [],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "missing_evidence",
+   "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+   "judges": null,
+   "second_check": {
+    "state": "not_asked",
+    "cause": "missing_evidence",
+    "why": "missing_evidence",
+    "urteil": null,
+    "begruendung": null
+   }
+  }
+ ],
+ "official": [
+  {
+   "statement": "official line 1012.00",
+   "kind": "amendment",
+   "passage_id": null,
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "page": 5,
+   "mode": "row",
+   "occurrence": null,
+   "served": true,
+   "found": true,
+   "boxes": 2,
+   "in_passage": null
+  },
+  {
+   "statement": "official line 1745.00",
+   "kind": "amendment",
+   "passage_id": null,
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "page": 19,
+   "mode": "row",
+   "occurrence": null,
+   "served": true,
+   "found": true,
+   "boxes": 2,
+   "in_passage": null
+  }
+ ],
+ "demo_gate": {
+  "passed": true,
+  "value": [
+   {
+    "statement": "Aussage 1",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p3/s2.2/1",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 3,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 63,
+    "in_passage": true
+   }
+  ]
+ },
+ "strict": {
+  "statements": {
+   "passed": true,
+   "value": [
+    {
+     "what": "Aussage 1: 2026-07-01/p3/s2.2/1",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 3,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      667.9,
+      680.6,
+      701,
+      714.1,
+      727,
+      740,
+      753.2
+     ]
+    }
+   ]
+  },
+  "places": {
+   "passed": true,
+   "value": [
+    {
+     "what": "1012.00: official line",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 5,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      86.8
+     ]
+    },
+    {
+     "what": "1012.00: amendment row",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 5,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      86.8
+     ]
+    },
+    {
+     "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (heading)",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 3,
+     "mode": "text",
+     "occurrence": 0,
+     "lines": [
+      667.9,
+      680.6
+     ]
+    },
+    {
+     "what": "1012.00: commentary 2026-07-01/p3/s2.2/1 (sentence)",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 3,
+     "mode": "text",
+     "occurrence": 0,
+     "lines": [
+      701,
+      714.1,
+      727,
+      740,
+      753.2
+     ]
+    },
+    {
+     "what": "1012.00: in force 2026-07-01/p4/s2.2/1",
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 4,
+     "mode": "text",
+     "occurrence": 0,
+     "lines": [
+      64.4
+     ]
+    },
+    {
+     "what": "1745.00: official line",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 19,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      86.8
+     ]
+    },
+    {
+     "what": "1745.00: amendment row",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 19,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      86.8
+     ]
+    },
+    {
+     "what": "1745.00: commentary 2026-07-01/p3/s2.2/1 (heading)",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 3,
+     "mode": "text",
+     "occurrence": 0,
+     "lines": [
+      667.9,
+      680.6
+     ]
+    },
+    {
+     "what": "1745.00: commentary 2026-07-01/p3/s2.2/1 (sentence)",
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 3,
+     "mode": "text",
+     "occurrence": 0,
+     "lines": [
+      701,
+      714.1,
+      727,
+      740,
+      753.2
+     ]
+    },
+    {
+     "what": "1745.00: in force 2026-07-01/p4/s2.2/1",
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 4,
+     "mode": "text",
+     "occurrence": 0,
+     "lines": [
+      64.4
+     ]
+    }
+   ]
+  }
+ },
+ "shown_honestly": {
+  "1012.00": {
+   "remark": true,
+   "commentary": true,
+   "in_force": true
+  },
+  "1745.00": {
+   "remark": true,
+   "commentary": true,
+   "in_force": true
+  }
+ }
+}

@@ -1,0 +1,1035 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261219T000116Z-dd1c6730",
+ "brief_run_id": null,
+ "created_at": "2026-12-19T00:01:16+00:00",
+ "provider": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base": "http://127.0.0.1:11434",
+  "num_ctx": 16384,
+  "schema_hint": "schema",
+  "think": null,
+  "max_output": 2048,
+  "temperature": 0,
+  "seed": 0
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1653.00 und 1744.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "detail": null,
+ "answer": {
+  "status": "partial",
+  "claims": [
+   {
+    "text": "Bei den Positionen 1653.00 und 1744.00 wurde der Text der Spalte Bemerkungen geändert, der sich auf das Referenzdokument bezieht, das ab dem 1. Februar 2026 gültig ist.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ]
+   },
+   {
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 betreffen die Aktualisierung des Referenzdokumentes und treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p4/s2.2/1"
+    ]
+   },
+   {
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind im Zusammenhang mit der Aktualisierung des Referenzdokumentes über die immunhämatologischen Untersuchungen an Patientenblutproben, das ab dem 1. Februar 2026 gültig ist.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ]
+   },
+   {
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Änderung der Taxpunkte verbunden.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ]
+   },
+   {
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Änderung der Bezeichnung der Position selbst verbunden.",
+    "citations": [
+     "2026-07-01/p8/s4.1/1"
+    ]
+   },
+   {
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Reduktion der Auftragstaxe verbunden.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Der genaue Inhalt der Änderung in der Spalte Bemerkungen für Positionen 1653.00 und 1744.00 ist nicht in den Passagen enthalten.",
+   "Es fehlt eine direkte Aussage über den dokumentierten Zusammenhang zwischen der Änderung des Referenzdokumentes und den Positionen 1653.00 und 1744.00.",
+   "Es fehlt eine Bestätigung, ob die Änderung des Referenzdokumentes auch für die Positionen 1653.00 und 1744.00 explizit bezeichnet ist.",
+   "Es fehlt eine Angabe über die Gültigkeit der Änderungen in Bezug auf die Anwendung in der Praxis oder in der Laborpraxis.",
+   "Es fehlt eine Aussage über mögliche offene Prüfpunkte oder kritische Fragen bezüglich der Änderungen in den Positionen 1653.00 und 1744.00."
+  ]
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p3/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+   "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p8/s4.1/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.1",
+   "section_title": "Diverse Änderungen",
+   "text": "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  }
+ ],
+ "searches": [],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 3477,
+   "usage": {
+    "input_tokens": 3477,
+    "output_tokens": 816,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "us_inference": false
+   },
+   "cost_usd": 0.0,
+   "stop_reason": "end_turn",
+   "effort": null
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1653.00 und 1744.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 1653.00 (RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 …): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\n- 1744.00 (Verträglichkeitsprobe mittels Kreuzprobe): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten der Positionen 1653.00 und 1744.00: Passage 2026-07-01/p4/s2.2/1 (Abschnitt 2.2) nennt «Diese Änderungen treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.",
+  "facts_version": "facts/2 12605dce2e53",
+  "seeded": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p8/s4.1/1"
+  ],
+  "validity": [
+   {
+    "position": "1653.00",
+    "passage_id": "2026-07-01/p4/s2.2/1",
+    "way": "own_section"
+   },
+   {
+    "position": "1744.00",
+    "passage_id": "2026-07-01/p4/s2.2/1",
+    "way": "own_section"
+   }
+  ],
+  "dates_without_place": [],
+  "continued": {},
+  "displaced": [],
+  "follow_ups": [],
+  "agent_search_rounds": 2,
+  "searches": {
+   "budget": 2,
+   "service": 0,
+   "model": 0,
+   "left": 2
+  },
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index_v3",
+   "revision": 1,
+   "database": "sqlite"
+  },
+  "uncovered": []
+ },
+ "verification": {
+  "status": "contradicted",
+  "withheld": [
+   {
+    "where": "claims",
+    "index": 0,
+    "text": "Bei den Positionen 1653.00 und 1744.00 wurde der Text der Spalte Bemerkungen geändert, der sich auf das Referenzdokument bezieht, das ab dem 1. Februar 2026 gültig ist.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "validity_date",
+    "reason": "Laut Brief gilt die Änderung von 1653.00 ab 1. Juli 2026 (Stichtag der amtlichen Fassung); die Aussage nennt 1. Februar 2026."
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind im Zusammenhang mit der Aktualisierung des Referenzdokumentes über die immunhämatologischen Untersuchungen an Patientenblutproben, das ab dem 1. Februar 2026 gültig ist.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "validity_date",
+    "reason": "Laut Brief gilt die Änderung von 1653.00 ab 1. Juli 2026 (Stichtag der amtlichen Fassung); die Aussage nennt 1. Februar 2026."
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Änderung der Bezeichnung der Position selbst verbunden.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "change",
+    "reason": "Der Brief belegt: 1653.00: Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.»; Änderungsdokument S. 15; 1744.00: Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.»; Änderungsdokument S. 18."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "text": "Es fehlt eine direkte Aussage über den dokumentierten Zusammenhang zwischen der Änderung des Referenzdokumentes und den Positionen 1653.00 und 1744.00.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "gap_stated_by_source",
+    "reason": "Quellenprüfung: Passage 2026-07-01/p3/s2.2/1 nennt, was die Aussage als fehlend bezeichnet (astra 1.00).",
+    "passage_id": "2026-07-01/p3/s2.2/1",
+    "passage_ids": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "probability": 1.0,
+    "judge": "astra"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "text": "Es fehlt eine Bestätigung, ob die Änderung des Referenzdokumentes auch für die Positionen 1653.00 und 1744.00 explizit bezeichnet ist.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "gap_stated_by_source",
+    "reason": "Quellenprüfung: Passage 2026-07-01/p3/s2.2/1 nennt, was die Aussage als fehlend bezeichnet (astra 1.00).",
+    "passage_id": "2026-07-01/p3/s2.2/1",
+    "passage_ids": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "probability": 1.0,
+    "judge": "astra"
+   }
+  ],
+  "checks": [
+   {
+    "position": "1653.00",
+    "official_change": "not_reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   },
+   {
+    "position": "1744.00",
+    "official_change": "not_reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   }
+  ],
+  "unconfirmed": [
+   {
+    "where": "claims",
+    "index": 1,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 betreffen die Aktualisierung des Referenzdokumentes und treten per 1. Juli 2026 in Kraft.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.30); astra bestätigt (0.98)."
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Änderung der Taxpunkte verbunden.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.04); astra nicht belegt (Bestätigung 0.01)."
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Reduktion der Auftragstaxe verbunden.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.07); astra nicht belegt (Bestätigung 0.01)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "text": "Der genaue Inhalt der Änderung in der Spalte Bemerkungen für Positionen 1653.00 und 1744.00 ist nicht in den Passagen enthalten.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.76); astra bestätigt (0.96)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "text": "Es fehlt eine Angabe über die Gültigkeit der Änderungen in Bezug auf die Anwendung in der Praxis oder in der Laborpraxis.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.81); astra nicht belegt (Bestätigung 0.86)."
+   }
+  ],
+  "source_check": {
+   "status": "ran",
+   "policy": "strict",
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 0.368,
+     "cost_usd": 0.000942,
+     "calls": 5,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 4.902,
+     "cost_usd": 0.036416,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+   "passage_format": "generation._passage/1",
+   "latency_s": 4.903,
+   "cost_usd": 0.037358,
+   "skipped": 3,
+   "statements": [
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.3,
+       "passages": [
+        "2026-07-01/p4/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p4/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.04,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.005,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.07,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.005,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.76,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.96,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 1,
+     "outcome": "withheld",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p4/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "contradicts",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 2,
+     "outcome": "withheld",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.56,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "contradicts",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 3,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.81,
+       "passages": [
+        "2026-07-01/p4/s2.4/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.86,
+       "passages": [
+        "2026-07-01/p4/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 4,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.96,
+       "passages": [
+        "2026-07-01/p8/s4.1/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "versions": {
+    "gate": "answer-gate/7",
+    "brief_confirmation": "brief-confirmation/4",
+    "number_guard": "number-guard/5"
+   }
+  }
+ },
+ "cost_usd": 0.0,
+ "elapsed_ms": 37975,
+ "books": {
+  "ledger": "analyst-local-ledger.jsonl",
+  "limit_usd": 0.0
+ },
+ "answer_problems": null,
+ "attempts": [],
+ "notice": null,
+ "status": "partial",
+ "gate": {
+  "versions": {
+   "gate": "answer-gate/7",
+   "brief_confirmation": "brief-confirmation/4",
+   "number_guard": "number-guard/5"
+  },
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "name": "Aussage 1",
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "brief_unconfirmed",
+    "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen",
+    "kind": "validity_date",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "den",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "name": "Aussage 2",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [
+     "1653.00",
+     "1744.00"
+    ],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "den",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "name": "Aussage 3",
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "brief_unconfirmed",
+    "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen",
+    "kind": "validity_date",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "den",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "name": "Aussage 4",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "den",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "name": "Aussage 5",
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "brief_unconfirmed",
+    "reason": "Die Position 1744.00 steht in keiner der zitierten Passagen",
+    "kind": "change",
+    "numbers": [
+     "1744.00"
+    ],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "den",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "absent"
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "name": "Aussage 6",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [
+     "1653.00",
+     "1744.00"
+    ],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "den",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "name": "Fehlende Evidenz 1",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "name": "Fehlende Evidenz 2",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "name": "Fehlende Evidenz 3",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "name": "Fehlende Evidenz 4",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 4,
+    "name": "Fehlende Evidenz 5",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   }
+  ]
+ },
+ "second_check": {
+  "mode": "enforced",
+  "variant": "V1b",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "timeout_s": 77.0,
+  "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+  "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+  "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+  "status": "not_asked",
+  "asked": 0,
+  "withheld": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0,
+  "unusable": 0,
+  "failed": 0,
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "released_before": false,
+    "released": false,
+    "cause": "says_nothing",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "released_before": false,
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "released_before": false,
+    "released": false,
+    "cause": "says_nothing",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 4,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   }
+  ]
+ },
+ "shown": {
+  "answer": {
+   "claims": []
+  },
+  "verification": {
+   "status": "contradicted",
+   "released": 0,
+   "statements": 6,
+   "summary": "0 von 6 Aussagen des Modells geprüft und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 0,
+     "name": "Aussage 1",
+     "mark": "withheld",
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "name": "Aussage 2",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "name": "Aussage 3",
+     "mark": "withheld",
+     "cause": "brief_unconfirmed",
+     "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "name": "Aussage 4",
+     "mark": "unconfirmed",
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 4,
+     "name": "Aussage 5",
+     "mark": "withheld",
+     "cause": "brief_unconfirmed",
+     "reason": "Die Position 1744.00 steht in keiner der zitierten Passagen"
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "name": "Aussage 6",
+     "mark": "unconfirmed",
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   ],
+   "missing_evidence": {
+    "count": 5,
+    "note": "5 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 4.903,
+    "cost_usd": 0.037358,
+    "versions": {
+     "gate": "answer-gate/7",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "second_check": {
+    "mode": "enforced",
+    "status": "not_asked",
+    "asked": 0,
+    "withheld": 0,
+    "latency_s": 0.0,
+    "cost_usd": 0.0
+   },
+   "checks": [
+    {
+     "position": "1653.00",
+     "official_change": "not_reported",
+     "commentary": "not_cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    },
+    {
+     "position": "1744.00",
+     "official_change": "not_reported",
+     "commentary": "not_cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  }
+ },
+ "record": {
+  "case": "ca-20261219T000116Z-dd1c6730",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 1,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261219T000116Z-dd1c6730-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "3dc3a243e6d03cf0b7aba90135e15497708771defd2b038598ba60b8f5677027",
+    "counted_input_tokens": 3477,
+    "reserved_usd": 0.0,
+    "response_sha256": "eaa1c16f31e631ee74a65ab89f5aba58859de31870b506869a8255f71f0138a0",
+    "usage": {
+     "input_tokens": 3477,
+     "output_tokens": 816,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "us_inference": false
+    },
+    "cost_usd": 0.0,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [],
+  "spending": {
+   "books": "analyst-local-ledger.jsonl",
+   "budget_usd": 0.0,
+   "committed_before_usd": 0.0,
+   "admission_usd": 0.0,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p8/s4.1/1"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 32.83395095798187,
+  "supplied": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1"
+  ]
+ },
+ "earlier_records": []
+}

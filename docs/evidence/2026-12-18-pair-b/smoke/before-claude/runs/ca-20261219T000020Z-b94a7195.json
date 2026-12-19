@@ -1,0 +1,1426 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261219T000020Z-b94a7195",
+ "brief_run_id": null,
+ "created_at": "2026-12-19T00:00:20+00:00",
+ "provider": {
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "base": "https://api.anthropic.com"
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1653.00 und 1744.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "detail": null,
+ "answer": {
+  "status": "answered",
+  "claims": [
+   {
+    "text": "Die Positionen 1653.00 und 1744.00 gehören zu einer Gruppe immunhämatologischer Positionen, die gemeinsam angepasst werden. Zur Gruppe gehören auch 1012.00, 1013.00, 1281.10, 1288.00 und 1745.00. Für alle diese Positionen wird dasselbe Referenzdokument aktualisiert.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ]
+   },
+   {
+    "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ]
+   },
+   {
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p4/s2.2/1"
+    ]
+   },
+   {
+    "text": "Bei der Position 1653.00 gibt es zusätzlich eine redaktionelle Anpassung. In der deutschen und der italienischen Fassung der AL wich die Bezeichnung im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnungen wurden vereinheitlicht. Auch diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p8/s4.1/1"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Die Passagen sagen nicht, was sich inhaltlich in der neuen Version des Referenzdokuments geändert hat. Sie nennen auch keinen Grund für die Aktualisierung. Für ein anderes Referenzdokument (HDS) gibt es eine solche Begründung, für das immunhämatologische Dokument nicht.",
+   "Die Passagen sagen nicht, ob die neue Version Folgen für Indikation, Durchführung oder Abrechnung der Positionen 1653.00 und 1744.00 hat.",
+   "Zu Taxpunkten oder Tarifen dieser beiden Positionen enthalten die Passagen nichts. Die Taxpunkte sind nur laut den verifizierten Angaben des Briefs unverändert.",
+   "Die Passagen nennen den Wortlaut der vereinheitlichten Bezeichnung von 1653.00 nicht. Sie sagen auch nicht, welche der beiden Bezeichnungen massgebend wurde.",
+   "Die Passagen sagen nicht, wo das Dokument abrufbar ist. Diese Angabe stammt nur aus der Spalte Bemerkungen laut Brief."
+  ]
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p3/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+   "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p8/s4.1/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.1",
+   "section_title": "Diverse Änderungen",
+   "text": "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  },
+  {
+   "passage_id": "2026-07-01/p5/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 5,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt. Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden. Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung. Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz. Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p3/s2.1/1",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+   "text": "2. Inhaltliche Änderungen des Anhangs 3 der KLV 2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft. Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden. Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken. Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p3/s2.1/2",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+   "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen. Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p3/s1/1",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "1",
+   "section_title": "Einleitung",
+   "text": "1. Einleitung In der Krankenpflege-Leistungsverordnung (KLV, SR 832.112.31) und deren Anhänge werden die von der obligatorischen Krankenpflegeversicherung (OKP) vergüteten Leistungen bezeichnet. Das Eidgenössische Departement des Innern (EDI) hat die Kompetenz, die KLV und deren Anhänge jeweils den neuen Gegebenheiten anzupassen. Das EDI berücksichtigt dabei die Beurteilungen und Empfehlungen der zuständigen beratenden Kommissionen. Dabei handelt es sich um die Eidgenössische Kommission für allgemeine Leistungen und Grundsatzfragen (ELGK), die Eidgenössische Kommission für Analysen, Mittel und Gegenstände (EAMGK) bzw. deren Ausschüsse für Mittel und Gegenstände (EAMGK-MiGeL) sowie Analysen (EAMGK-AL) sowie die Eidgenössische Arzneimittelkommission (EAK). Dieses Dokument enthält Erläuterungen zu den im Titel genannten Änderungen.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  }
+ ],
+ "searches": [
+  {
+   "record": {
+    "round": 1,
+    "outcome": "passages",
+    "method": "hybrid",
+    "editions": [
+     "2026-07-01"
+    ],
+    "window": 10,
+    "returned": [
+     {
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "rank": 2,
+      "score": 0.030798389007344232,
+      "edition": "2026-07-01",
+      "page": 5,
+      "section": "2.4",
+      "text_sha256": "d0c0f2c141585e2d1495be97f96b77c8af59d8944ffef4966f1ff85befc9bb2b"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.3/1",
+      "rank": 5,
+      "score": 0.029116045245077504,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.3",
+      "text_sha256": "e93b4707c5f37776ed4375527d6cde2e55e9a404a7a2e8879f0ed971ab32eeeb"
+     },
+     {
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "rank": 7,
+      "score": 0.028850145288501453,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.1",
+      "text_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163"
+     },
+     {
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "rank": 8,
+      "score": 0.028083267871170464,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.1",
+      "text_sha256": "d117ae8d98df017f732d7bc4bf5da7c161a50d2f667126aeec5f1ec9cd42c643"
+     },
+     {
+      "passage_id": "2026-07-01/p3/s1/1",
+      "rank": 9,
+      "score": 0.02797339593114241,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "1",
+      "text_sha256": "d0843066acef521c9b9638e32fb8deb558f9186553c342f8a01d19ea29a2c42f"
+     }
+    ],
+    "already_supplied": [
+     "2026-07-01/p3/s2.2/1",
+     "2026-07-01/p8/s4.1/1",
+     "2026-07-01/p4/s2.3/2",
+     "2026-07-01/p4/s2.2/1"
+    ],
+    "rounds_left": 1,
+    "passages_left": 0
+   },
+   "arguments": {
+    "query": "Transfusionsmedizinische Laboruntersuchungen an Patientenproben SVMT B-CH SRK neue Version Inhalt Änderungen 1653.00 1744.00",
+    "seeking": "Welche inhaltlichen Änderungen die neue Version des Referenzdokuments enthält und warum es aktualisiert wurde; Auswirkungen auf 1653.00 und 1744.00"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 5071,
+   "usage": {
+    "input_tokens": 5071,
+    "output_tokens": 495,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 296,
+    "us_inference": false
+   },
+   "cost_usd": 0.030184,
+   "stop_reason": "tool_use",
+   "effort": "high"
+  },
+  {
+   "call": 2,
+   "tool_choice": "none",
+   "counted_input_tokens": 8935,
+   "usage": {
+    "input_tokens": 8935,
+    "output_tokens": 1650,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 649,
+    "us_inference": false
+   },
+   "cost_usd": 0.06874,
+   "stop_reason": "end_turn",
+   "effort": "high"
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1653.00 und 1744.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 1653.00 (RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 …): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\n- 1744.00 (Verträglichkeitsprobe mittels Kreuzprobe): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten der Positionen 1653.00 und 1744.00: Passage 2026-07-01/p4/s2.2/1 (Abschnitt 2.2) nennt «Diese Änderungen treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.",
+  "facts_version": "facts/2 12605dce2e53",
+  "seeded": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p8/s4.1/1"
+  ],
+  "validity": [
+   {
+    "position": "1653.00",
+    "passage_id": "2026-07-01/p4/s2.2/1",
+    "way": "own_section"
+   },
+   {
+    "position": "1744.00",
+    "passage_id": "2026-07-01/p4/s2.2/1",
+    "way": "own_section"
+   }
+  ],
+  "dates_without_place": [],
+  "continued": {},
+  "displaced": [],
+  "follow_ups": [],
+  "agent_search_rounds": 2,
+  "searches": {
+   "budget": 2,
+   "service": 0,
+   "model": 1,
+   "left": 1
+  },
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index_v3",
+   "revision": 1,
+   "database": "sqlite"
+  },
+  "uncovered": []
+ },
+ "verification": {
+  "status": "consistent",
+  "withheld": [],
+  "checks": [
+   {
+    "position": "1653.00",
+    "official_change": "not_reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   },
+   {
+    "position": "1744.00",
+    "official_change": "not_reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   }
+  ],
+  "unconfirmed": [
+   {
+    "where": "claims",
+    "index": 2,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.79); astra bestätigt (1.00)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "text": "Die Passagen sagen nicht, was sich inhaltlich in der neuen Version des Referenzdokuments geändert hat. Sie nennen auch keinen Grund für die Aktualisierung. Für ein anderes Referenzdokument (HDS) gibt es eine solche Begründung, für das immunhämatologische Dokument nicht.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.12); astra bestätigt (0.99)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "text": "Die Passagen sagen nicht, ob die neue Version Folgen für Indikation, Durchführung oder Abrechnung der Positionen 1653.00 und 1744.00 hat.",
+    "positions": [
+     "1653.00",
+     "1744.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.47); astra bestätigt (0.99)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "text": "Zu Taxpunkten oder Tarifen dieser beiden Positionen enthalten die Passagen nichts. Die Taxpunkte sind nur laut den verifizierten Angaben des Briefs unverändert.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.25); astra bestätigt (0.99)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "text": "Die Passagen nennen den Wortlaut der vereinheitlichten Bezeichnung von 1653.00 nicht. Sie sagen auch nicht, welche der beiden Bezeichnungen massgebend wurde.",
+    "positions": [
+     "1653.00"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.45); astra bestätigt (0.99)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 4,
+    "text": "Die Passagen sagen nicht, wo das Dokument abrufbar ist. Diese Angabe stammt nur aus der Spalte Bemerkungen laut Brief.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.89); astra bestätigt (0.99)."
+   }
+  ],
+  "source_check": {
+   "status": "ran",
+   "policy": "strict",
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 0.595,
+     "cost_usd": 0.001917,
+     "calls": 10,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 4.959,
+     "cost_usd": 0.057768,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+   "passage_format": "generation._passage/1",
+   "latency_s": 4.959,
+   "cost_usd": 0.059685,
+   "skipped": 0,
+   "statements": [
+    {
+     "where": "claims",
+     "index": 0,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.79,
+       "passages": [
+        "2026-07-01/p4/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p4/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p8/s4.1/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p8/s4.1/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.12,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 1,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.47,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 2,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.25,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p5/s2.4/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 3,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.44999999999999996,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p8/s4.1/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 4,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.89,
+       "passages": [
+        "2026-07-01/p3/s2.1/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.2/1"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "versions": {
+    "gate": "answer-gate/7",
+    "brief_confirmation": "brief-confirmation/4",
+    "number_guard": "number-guard/5"
+   }
+  }
+ },
+ "cost_usd": 0.098924,
+ "elapsed_ms": 33366,
+ "books": {
+  "ledger": "analyst-claude-ledger.jsonl",
+  "limit_usd": 40.0
+ },
+ "answer_problems": null,
+ "attempts": [
+  {
+   "effort": "high",
+   "case": "ca-20261219T000020Z-b94a7195",
+   "outcome": "answer",
+   "detail": null,
+   "cost_usd": 0.098924
+  }
+ ],
+ "notice": null,
+ "status": "answered",
+ "gate": {
+  "versions": {
+   "gate": "answer-gate/7",
+   "brief_confirmation": "brief-confirmation/4",
+   "number_guard": "number-guard/5"
+  },
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "name": "Aussage 1",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "1012.00",
+     "why": "not a selected position"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "name": "Aussage 2",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Referenzdokument",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "name": "Aussage 3",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Diese",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "name": "Aussage 4",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "gibt",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": null
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "name": "Fehlende Evidenz 1",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "name": "Fehlende Evidenz 2",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "name": "Fehlende Evidenz 3",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "name": "Fehlende Evidenz 4",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 4,
+    "name": "Fehlende Evidenz 5",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   }
+  ]
+ },
+ "second_check": {
+  "mode": "enforced",
+  "variant": "V1b",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "timeout_s": 77.0,
+  "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+  "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+  "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+  "status": "ran",
+  "asked": 3,
+  "withheld": 0,
+  "latency_s": 7.641,
+  "cost_usd": 0.110616,
+  "unusable": 0,
+  "failed": 0,
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p3/s2.2/1",
+       "zitat": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "«Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben»",
+       "art": "zuordnung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "auf die neue seit 01.02.2026 gültige Version",
+       "art": "geltungsbereich",
+       "status": "dropped"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Quelle nennt sämtliche sieben Positionen ausdrücklich als immunhämatologische Positionen und ordnet ihnen ein gemeinsames Referenzdokument zu, das aktualisiert wird. Die gemeinsame Anpassung wird durch den letzten Satz der Aussage entsprechend konkretisiert. Die Auslassung des Dokumenttitels und des Gültigkeitsdatums der neuen Version verändert die Aussage nicht materiell.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p3/s2.2/1",
+      "quote": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "compared": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "einschraenkungen"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 7.64,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcAQ97N2haKqVOQUrBrkasbzFbcP",
+      "tokens": {
+       "input": 1719,
+       "output": 618,
+       "reasoning": 69,
+       "cached": 1242
+      },
+      "cost_usd": 0.038472,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p3/s2.2/1",
+       "zitat": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "an Patientenproben",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "der SVMT und der B-CH SRK",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "für Fachpersonen, Laboratorien und medizinische Institutionen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00",
+       "art": "geltungsbereich",
+       "status": "dropped"
+      },
+      {
+       "zitat": "seit 01.02.2026",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Der vollständige Dokumenttitel, die Aktualisierung auf die neue Version und deren Gültigkeit seit dem 01.02.2026 sind ausdrücklich belegt. Die ausgelassene Aufzählung der betroffenen Tarifpositionen verändert den Aussagegehalt zu Titel und Aktualisierung nicht.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p3/s2.2/1",
+      "quote": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "compared": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "einschraenkungen"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 7.29,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcAQ9QS4HNm1LgG9YFlwbLhxnsIK",
+      "tokens": {
+       "input": 1726,
+       "output": 593,
+       "reasoning": 37,
+       "cached": 1242
+      },
+      "cost_usd": 0.037528,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p8/s4.1/1",
+       "zitat": "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+      },
+      {
+       "id": "2026-07-01/p8/s4.1/1",
+       "zitat": "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht."
+      },
+      {
+       "id": "2026-07-01/p8/s4.1/1",
+       "zitat": "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "In der AL",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "verschiedene redaktionelle Änderungen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "In der deutschen und italienischen Fassung der AL",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "der Position 1653.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "im Inhaltsverzeichnis",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "von der Bezeichnung der Position selbst",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "per 1. Juli 2026",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "supported",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt die redaktionelle Anpassung der Position 1653.00, die abweichenden Bezeichnungen im Inhaltsverzeichnis und bei der Position selbst in beiden genannten Sprachfassungen sowie deren Vereinheitlichung. Das Inkrafttreten per 1. Juli 2026 ist ausdrücklich belegt.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p8/s4.1/1",
+      "quote": "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:",
+      "compared": "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:",
+      "outcome": "verbatim",
+      "form": "text"
+     },
+     {
+      "id": "2026-07-01/p8/s4.1/1",
+      "quote": "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht.",
+      "compared": "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht.",
+      "outcome": "verbatim",
+      "form": "text"
+     },
+     {
+      "id": "2026-07-01/p8/s4.1/1",
+      "quote": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "compared": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 7.165,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcAQc8AEv1FO5VbtSbbYWazayFre",
+      "tokens": {
+       "input": 1667,
+       "output": 532,
+       "reasoning": 36,
+       "cached": 1242
+      },
+      "cost_usd": 0.034616,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 4,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   }
+  ]
+ },
+ "shown": {
+  "answer": {
+   "claims": [
+    {
+     "index": 0,
+     "name": "Aussage 1",
+     "text": "Die Positionen 1653.00 und 1744.00 gehören zu einer Gruppe immunhämatologischer Positionen, die gemeinsam angepasst werden. Zur Gruppe gehören auch 1012.00, 1013.00, 1281.10, 1288.00 und 1745.00. Für alle diese Positionen wird dasselbe Referenzdokument aktualisiert.",
+     "citations": [
+      "2026-07-01/p3/s2.2/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 1,
+     "name": "Aussage 2",
+     "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+     "citations": [
+      "2026-07-01/p3/s2.2/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 3,
+     "name": "Aussage 4",
+     "text": "Bei der Position 1653.00 gibt es zusätzlich eine redaktionelle Anpassung. In der deutschen und der italienischen Fassung der AL wich die Bezeichnung im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnungen wurden vereinheitlicht. Auch diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p8/s4.1/1"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    }
+   ]
+  },
+  "verification": {
+   "status": "consistent",
+   "released": 3,
+   "statements": 4,
+   "summary": "3 von 4 Aussagen des Modells geprüft und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 2,
+     "name": "Aussage 3",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   ],
+   "missing_evidence": {
+    "count": 5,
+    "note": "5 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 4.959,
+    "cost_usd": 0.059685,
+    "versions": {
+     "gate": "answer-gate/7",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "second_check": {
+    "mode": "enforced",
+    "status": "ran",
+    "asked": 3,
+    "withheld": 0,
+    "latency_s": 7.641,
+    "cost_usd": 0.110616
+   },
+   "checks": [
+    {
+     "position": "1653.00",
+     "official_change": "not_reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    },
+    {
+     "position": "1744.00",
+     "official_change": "not_reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  }
+ },
+ "record": {
+  "case": "ca-20261219T000020Z-b94a7195",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 2,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261219T000020Z-b94a7195-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "216a051b973bd0d1e590574d0a344d3d4022e7b40b9ecb0bac042694732766e7",
+    "counted_input_tokens": 5071,
+    "reserved_usd": 0.753096,
+    "response_sha256": "bac7ae37ea6b01dbf4a9a723c8221ee3bc4a5e87490d991d390eb52163de7c15",
+    "usage": {
+     "input_tokens": 5071,
+     "output_tokens": 495,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "thinking_tokens": 296,
+     "us_inference": false
+    },
+    "cost_usd": 0.030184,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "claude-opus-5-5",
+    "stop_reason": "tool_use"
+   },
+   {
+    "call": 2,
+    "attempt": "ca-20261219T000020Z-b94a7195-agent-call2",
+    "tool_choice": "none",
+    "request_sha256": "1e36eb9eb63f6166fb8e23bff05c7aa3b58a31a0bb4bc83164955d8c5f32f80a",
+    "counted_input_tokens": 8935,
+    "reserved_usd": 0.790496,
+    "response_sha256": "44a3e5e77467b7b4702291417ff352d039b3ca7f2923de96fa692dfffdfeeff9",
+    "usage": {
+     "input_tokens": 8935,
+     "output_tokens": 1650,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "thinking_tokens": 649,
+     "us_inference": false
+    },
+    "cost_usd": 0.06874,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "claude-opus-5-5",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [
+   {
+    "round": 1,
+    "outcome": "passages",
+    "method": "hybrid",
+    "editions": [
+     "2026-07-01"
+    ],
+    "window": 10,
+    "returned": [
+     {
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "rank": 2,
+      "score": 0.030798389007344232,
+      "edition": "2026-07-01",
+      "page": 5,
+      "section": "2.4",
+      "text_sha256": "d0c0f2c141585e2d1495be97f96b77c8af59d8944ffef4966f1ff85befc9bb2b"
+     },
+     {
+      "passage_id": "2026-07-01/p4/s2.3/1",
+      "rank": 5,
+      "score": 0.029116045245077504,
+      "edition": "2026-07-01",
+      "page": 4,
+      "section": "2.3",
+      "text_sha256": "e93b4707c5f37776ed4375527d6cde2e55e9a404a7a2e8879f0ed971ab32eeeb"
+     },
+     {
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "rank": 7,
+      "score": 0.028850145288501453,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.1",
+      "text_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163"
+     },
+     {
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "rank": 8,
+      "score": 0.028083267871170464,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.1",
+      "text_sha256": "d117ae8d98df017f732d7bc4bf5da7c161a50d2f667126aeec5f1ec9cd42c643"
+     },
+     {
+      "passage_id": "2026-07-01/p3/s1/1",
+      "rank": 9,
+      "score": 0.02797339593114241,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "1",
+      "text_sha256": "d0843066acef521c9b9638e32fb8deb558f9186553c342f8a01d19ea29a2c42f"
+     }
+    ],
+    "already_supplied": [
+     "2026-07-01/p3/s2.2/1",
+     "2026-07-01/p8/s4.1/1",
+     "2026-07-01/p4/s2.3/2",
+     "2026-07-01/p4/s2.2/1"
+    ],
+    "rounds_left": 1,
+    "passages_left": 0
+   }
+  ],
+  "spending": {
+   "books": "analyst-claude-ledger.jsonl",
+   "budget_usd": 40.0,
+   "committed_before_usd": 0.186104,
+   "admission_usd": 4.4352,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p8/s4.1/1"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 20.53172629099572,
+  "supplied": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p5/s2.4/1",
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p3/s2.1/1",
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s1/1"
+  ]
+ },
+ "earlier_records": []
+}

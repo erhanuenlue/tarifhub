@@ -1,0 +1,663 @@
+[
+ {
+  "question": [
+   "1012.00",
+   "1745.00"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261218T235929Z-4bf93376",
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "facts_version": "facts/2 12605dce2e53",
+  "outcome": "answer",
+  "generated": 5,
+  "released": 1,
+  "withheld": {
+   "brief_unconfirmed": 1,
+   "judges_disagree": 2,
+   "says_nothing": 1
+  },
+  "uncited_generated": 1,
+  "uncited_released": 0,
+  "chars": 807,
+  "empty": false,
+  "empty_released": false,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [
+   "in force 1012.00: 2026-07-01/p4/s2.2/1",
+   "in force 1745.00: 2026-07-01/p4/s2.2/1"
+  ],
+  "supplied": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p7/s2.6/1",
+   "2026-07-01/p4/s2.4/1"
+  ],
+  "cost": {
+   "answering_usd": 0.0,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.000996
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.038344
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 1,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.042856
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "Bei den Positionen 1012.00 und 1745.00 wurde das Referenzdokument aktualisiert, das ab dem 1. Februar 2026 gültig ist, und diese Änderung wird in der Analysenliste für die Positionen 1012.00 und 1745.00 berücksichtigt.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [],
+    "chars": 218
+   },
+   {
+    "index": 1,
+    "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p4/s2.2/1"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [
+     "1012.00",
+     "1745.00"
+    ],
+    "chars": 86
+   },
+   {
+    "index": 2,
+    "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 betreffen die Aktualisierung des Referenzdokumentes und sind im Zusammenhang mit der Verwendung von immunhämatologischen und molekularen Untersuchungen an Patientenblutproben verankert.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 238
+   },
+   {
+    "index": 3,
+    "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 sind im Rahmen einer allgemeinen Aktualisierung der Positionen im Bereich der Immunhämatologie enthalten.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [],
+    "chars": 158
+   },
+   {
+    "index": 4,
+    "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 sind nicht mit einer Änderung der Taxpunkte verbunden.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": false,
+    "cause": "says_nothing",
+    "uncited": [],
+    "chars": 107
+   }
+  ]
+ },
+ {
+  "question": [
+   "6203.56"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000027Z-40d8e5a2",
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "facts_version": "facts/2 12605dce2e53",
+  "outcome": "answer",
+  "generated": 5,
+  "released": 0,
+  "withheld": {
+   "citation_unrelated": 1,
+   "judge_partly": 1,
+   "says_nothing": 3
+  },
+  "uncited_generated": 3,
+  "uncited_released": 0,
+  "chars": 1682,
+  "empty": false,
+  "empty_released": true,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [
+   "in force 6203.56: 2026-07-01/p4/s2.3/2",
+   "seeded commentary 2026-07-01/p4/s2.3/1",
+   "seeded commentary 2026-07-01/p4/s2.3/fn1"
+  ],
+  "supplied": [
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p4/s2.3/fn1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p7/s2.6/1"
+  ],
+  "cost": {
+   "answering_usd": 0.0,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.000503
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.03476
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 1,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.03984
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "Die Änderung der Bemerkungen für die Position 6203.56 bezieht sich auf die Anwendung der Hochdurchsatzsequenzierung und verlangt, dass die Analysen gemäss den Kapiteln 4 bis 8 der «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Die aktualisierten Vorgaben legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest, um die Genauigkeit und Zuverlässigkeit der genetischen Diagnostik zu gewährleisten.",
+    "citations": [
+     "2026-07-01/p4/s2.3/1"
+    ],
+    "released": false,
+    "cause": "says_nothing",
+    "uncited": [
+     "6203.56"
+    ],
+    "chars": 566
+   },
+   {
+    "index": 1,
+    "text": "Die Änderungen in der Position 6203.56, einschliesslich der Anpassung der Bemerkungen, treten per 1. Juli 2026 in Kraft und betreffen auch die Umgang mit Varianten von unklarer klinischer Bedeutung sowie die Anforderungen an Datenspeicherung, -löschung und -schutz, die an geltende Datenschutzgesetze angepasst wurden.",
+    "citations": [
+     "2026-07-01/p4/s2.3/2"
+    ],
+    "released": false,
+    "cause": "says_nothing",
+    "uncited": [
+     "6203.56"
+    ],
+    "chars": 318
+   },
+   {
+    "index": 2,
+    "text": "Die Position 6203.56 ist in der Liste der Positionen aufgeführt, die durch die Aktualisierung der «Bonnes Pratiques» betroffen sind, und wird entsprechend der neuen Vorgaben in der Analysenliste referenziert.",
+    "citations": [
+     "2026-07-01/p4/s2.3/fn1"
+    ],
+    "released": false,
+    "cause": "says_nothing",
+    "uncited": [],
+    "chars": 208
+   },
+   {
+    "index": 3,
+    "text": "Im Zusammenhang mit der Änderung der Position 6203.56 wird nicht eine Tarifanpassung direkt genannt, sondern wird eine allgemeine Änderung im Bereich der Bezahlung von «fees for service» beschrieben, die ab dem 1. Juli 2026 erfolgt und nicht direkt auf die Position 6203.56 bezogen ist.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "released": false,
+    "cause": "citation_unrelated",
+    "uncited": [
+     "6203.56",
+     "6203.56"
+    ],
+    "chars": 286
+   },
+   {
+    "index": 4,
+    "text": "Die Aktualisierung des Handbuchs zur Analysenliste, das die Informationen und Erläuterungen für die Verrechnung der Positionen der AL enthält, erfolgt per 1. Juli 2026 und muss regelmässig aktualisiert werden, um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen.",
+    "citations": [
+     "2026-07-01/p7/s2.6/1"
+    ],
+    "released": false,
+    "cause": "judge_partly",
+    "uncited": [],
+    "chars": 304
+   }
+  ]
+ },
+ {
+  "question": [
+   "1653.00",
+   "1744.00"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000116Z-dd1c6730",
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "facts_version": "facts/2 12605dce2e53",
+  "outcome": "answer",
+  "generated": 6,
+  "released": 0,
+  "withheld": {
+   "brief_unconfirmed": 3,
+   "judges_disagree": 1,
+   "says_nothing": 2
+  },
+  "uncited_generated": 3,
+  "uncited_released": 0,
+  "chars": 884,
+  "empty": false,
+  "empty_released": true,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [
+   "in force 1653.00: 2026-07-01/p4/s2.2/1",
+   "in force 1744.00: 2026-07-01/p4/s2.2/1",
+   "seeded commentary 2026-07-01/p3/s2.2/1",
+   "seeded commentary 2026-07-01/p8/s4.1/1"
+  ],
+  "supplied": [
+   "2026-07-01/p3/s2.2/1",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p4/s2.2/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1"
+  ],
+  "cost": {
+   "answering_usd": 0.0,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.000942
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.036416
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.0
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "Bei den Positionen 1653.00 und 1744.00 wurde der Text der Spalte Bemerkungen geändert, der sich auf das Referenzdokument bezieht, das ab dem 1. Februar 2026 gültig ist.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [],
+    "chars": 168
+   },
+   {
+    "index": 1,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 betreffen die Aktualisierung des Referenzdokumentes und treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p4/s2.2/1"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [
+     "1653.00",
+     "1744.00"
+    ],
+    "chars": 142
+   },
+   {
+    "index": 2,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind im Zusammenhang mit der Aktualisierung des Referenzdokumentes über die immunhämatologischen Untersuchungen an Patientenblutproben, das ab dem 1. Februar 2026 gültig ist.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [],
+    "chars": 227
+   },
+   {
+    "index": 3,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Änderung der Taxpunkte verbunden.",
+    "citations": [
+     "2026-07-01/p3/s2.2/1"
+    ],
+    "released": false,
+    "cause": "says_nothing",
+    "uncited": [],
+    "chars": 107
+   },
+   {
+    "index": 4,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Änderung der Bezeichnung der Position selbst verbunden.",
+    "citations": [
+     "2026-07-01/p8/s4.1/1"
+    ],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [
+     "1744.00"
+    ],
+    "chars": 129
+   },
+   {
+    "index": 5,
+    "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Reduktion der Auftragstaxe verbunden.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "released": false,
+    "cause": "says_nothing",
+    "uncited": [
+     "1653.00",
+     "1744.00"
+    ],
+    "chars": 111
+   }
+  ]
+ },
+ {
+  "question": [
+   "1474.10"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000154Z-79a748ba",
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "facts_version": "facts/2 12605dce2e53",
+  "outcome": "answer",
+  "generated": 4,
+  "released": 2,
+  "withheld": {
+   "judge_partly": 1,
+   "says_nothing": 1
+  },
+  "uncited_generated": 0,
+  "uncited_released": 0,
+  "chars": 944,
+  "empty": false,
+  "empty_released": false,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [],
+  "core_missing_released": [],
+  "supplied": [
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p8/s4.1/1"
+  ],
+  "cost": {
+   "answering_usd": 0.0,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.000435
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.029216
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 3,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.104352
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "Die Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» wird ab dem 1. Juli 2026 nicht mehr für PlGF zu Lasten der OKP verrechnet. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ],
+    "released": false,
+    "cause": "judge_partly",
+    "uncited": [],
+    "chars": 361
+   },
+   {
+    "index": 1,
+    "text": "Die Position 1474.10 ist nicht kumulierbar mit der Position 1779.00 «Placental Growth Factor (PlGF)» und ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)».",
+    "citations": [
+     "2026-07-01/p3/s2.1/2"
+    ],
+    "released": false,
+    "cause": "says_nothing",
+    "uncited": [],
+    "chars": 243
+   },
+   {
+    "index": 2,
+    "text": "Die Änderung, dass die Position 1474.10 nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann, treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 135
+   },
+   {
+    "index": 3,
+    "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+    "citations": [
+     "2026-07-01/p3/s2.1/2"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 205
+   }
+  ]
+ },
+ {
+  "question": [
+   "4707.10",
+   "4707.20"
+  ],
+  "attempt": 1,
+  "technical": [],
+  "status": 200,
+  "run_id": "ca-20261219T000230Z-e0760aed",
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "facts_version": "facts/2 12605dce2e53",
+  "outcome": "answer",
+  "generated": 5,
+  "released": 1,
+  "withheld": {
+   "brief_unconfirmed": 2,
+   "judges_disagree": 1,
+   "says_nothing": 1
+  },
+  "uncited_generated": 3,
+  "uncited_released": 0,
+  "chars": 998,
+  "empty": false,
+  "empty_released": false,
+  "forms": [],
+  "forms_lost": [],
+  "core_missing_generated": [
+   "seeded commentary 2026-07-01/p5/s2.4/2"
+  ],
+  "core_missing_released": [
+   "seeded commentary 2026-07-01/p4/s2.4/1",
+   "seeded commentary 2026-07-01/p5/s2.4/2",
+   "seeded commentary 2026-07-01/p4/s2.4/3"
+  ],
+  "supplied": [
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p5/s2.4/2",
+   "2026-07-01/p4/s2.4/3",
+   "2026-07-01/p5/s2.4/3",
+   "2026-07-01/p4/s2.3/2"
+  ],
+  "cost": {
+   "answering_usd": 0.0,
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 2,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.000147
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "error": null,
+     "cost_usd": 0.016056
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 1,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.030048
+   }
+  },
+  "statements": [
+   {
+    "index": 0,
+    "text": "Zum 1. Juli 2026 wurden die maximalen Kumulierbarkeiten der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag reduziert. Dies erfolgt aufgrund der Tarifkürzung der Auftragstaxe.",
+    "citations": [
+     "2026-07-01/p4/s2.4/3"
+    ],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [
+     "1. Juli 2026"
+    ],
+    "chars": 189
+   },
+   {
+    "index": 1,
+    "text": "Die Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p5/s2.4/3"
+    ],
+    "released": true,
+    "cause": null,
+    "uncited": [],
+    "chars": 129
+   },
+   {
+    "index": 2,
+    "text": "Der Zusammenhang zwischen der Tarifkürzung der Auftragstaxe und der Anpassung der maximalen Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 wird dokumentiert: Aufgrund der Tarifkürzung der Auftragstaxe wird die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+    "citations": [
+     "2026-07-01/p4/s2.4/3"
+    ],
+    "released": false,
+    "cause": "brief_unconfirmed",
+    "uncited": [],
+    "chars": 319
+   },
+   {
+    "index": 3,
+    "text": "Die Änderungen betreffen die Positionen 4707.10 und 4707.20 und sind Teil einer umfassenden Tarifanpassung der Analysenliste aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung.",
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "released": false,
+    "cause": "says_nothing",
+    "uncited": [
+     "4707.10",
+     "4707.20"
+    ],
+    "chars": 187
+   },
+   {
+    "index": 4,
+    "text": "Die Änderungen sind in der neuen Ausgabe des Kommentars zum Anhang 3 KLV vom 9. Juni 2026, veröffentlicht am 24. Juni 2026, dokumentiert und treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p5/s2.4/3"
+    ],
+    "released": false,
+    "cause": "judges_disagree",
+    "uncited": [
+     "9. Juni 2026",
+     "24. Juni 2026"
+    ],
+    "chars": 174
+   }
+  ]
+ }
+]

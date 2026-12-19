@@ -80,9 +80,11 @@ HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-ven
   reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
   index, briefs) took 35 s; the first import after a start waits about 30 s more while the API loads e5.
 
-### After an update from before 15 December 2026
+### After an update from before 15 or before 19 December 2026
 
-The commentary passages are cut anew (each footnote apart), into a new part of the store file. Import the edition once more:
+The commentary passages are cut anew into a new part of the store file: since 15 December each footnote apart, since 19 December
+(brief version 5, index `analyst_index_v3`) a heading printed over two lines as one title, and a sentence that ends its page open
+carried on with the next page's words. Import the edition once more:
 
 1. Stop the API, update the code and start it again (steps 3 and 4) with the same `TARIFHUB_DB_URL` and
    `TARIFHUB_ANALYST_STORE_URL` as before.
@@ -94,7 +96,8 @@ curl -sS http://127.0.0.1:8090/api/v1/imports/latest
 ```
 
 The import indexes January as well. It took 21 s and read no section again: the stored readings stay valid. Until then an answer
-to the old comparison is refused with "Vergleich veraltet". The old comparison and the old index stay in the file, unused.
+to the old comparison is refused with "Vergleich veraltet" and this command; a comparison of an earlier brief version is refused in
+the same way, never mixed with the current one. The old comparison and the old index stay in the file, unused.
 
 ### Route A: a local model through Ollama (the default: no key, no cost)
 
@@ -348,7 +351,8 @@ gives them (each file's `_provenance` or `note`, and the `run_id` and `provider`
 never a live model answer. While it runs, the console shows a banner that starts with "Mock-Modus:" and marks an agent
 answer it plays back with the chip "gespeicherte Antwort (Wiedergabe)"; its check
 results are the recorded ones. The hand-written Claude-route runs of `analyst-claude-cases.json` (attempts, notices, marks)
-and the gated runs of `analyst-gate.json`, which `gate_replay.py fixture` writes, are served only when a test picks one.
+the gated runs of `analyst-gate.json`, which `gate_replay.py fixture` writes, and the recorded runs of the demo gate in
+`analyst-demo.json`, which `build_console_fixture.py demo` reads from a running API, are served only when a test picks one.
 A hand-written run carries the chip "Mock-Antwort (Testdaten, nicht erzeugt)".
 
 ### The live browser test and the notebook
@@ -359,6 +363,14 @@ A hand-written run carries the chip "Mock-Antwort (Testdaten, nicht erzeugt)".
 # The demo question on 4700.00 with screenshots, paid (judges, and Claude on route B): ANALYST_E2E_ROUTE=local or claude
 (cd apps/tarifguard && ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS=1 ANALYST_E2E_URL=http://127.0.0.1:3000 \
   ANALYST_E2E_SHOTS=test-results/claude npx playwright test -c playwright.analyst.config.ts e2e-live/claude-route.live.spec.ts)
+```
+
+- The demo gate, paid (Claude, the source judges and the second check): both demo pairs (4700.00 with 1368.00, 1012.00
+  with 1745.00) asked in the stored comparison, each answer held to `e2e/demo-gate.ts`, the accounting per provider read
+  from the API's run record. `ANALYST_E2E_RUNS_DIR` is the API's `TARIFHUB_ANALYST_RUNS`. Run it from `apps/tarifguard`:
+
+```bash
+ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS_DIR="$TARIFHUB_ANALYST_RUNS" ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/demo-gate npx playwright test -c playwright.analyst.config.ts e2e-live/demo-gate.live.spec.ts
 ```
 
 - The Z6 notebook runs in place: `cd notebooks/z6-change-analyst`, then

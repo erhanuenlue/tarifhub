@@ -217,12 +217,24 @@ class Marker:
 
 
 @dataclass(frozen=True)
+class Heading:
+    """A numbered heading as printed: every line set in its size, the markers' digits left out. A
+    heading that runs over two lines ("2.2 Positionen ... 1288.00," / "1653.00, ... 1745.00: ...")
+    names positions in each (F08 of the review of 352d7ce)."""
+
+    page: int
+    number: str
+    text: str  # the lines joined as pdftotext joins them, from the number on
+
+
+@dataclass(frozen=True)
 class _Layout:
     """What the word boxes of a commentary PDF show beside its text."""
 
     headings: list[tuple[int, float, str]]  # (page, top, section number)
     markers: list[tuple[int, float, Marker]]  # (page, top, marker), in reading order
     notes: list[tuple[int, int, str]]  # (number, page, text)
+    titles: list[Heading] = field(default_factory=list)  # every line of each numbered heading
 
 
 def _layout(data: bytes, pdftotext: str) -> _Layout:
@@ -259,11 +271,27 @@ def _layout(data: bytes, pdftotext: str) -> _Layout:
             ):
                 starts.append(n)
         foot = lines[starts[0]][0][2] - 4 if starts else float("inf")
-        for line in lines:
+
+        def printed(line: list[Word]) -> list[Word]:  # without the markers' small digits
+            return [w for w in line if not (w[0].isdigit() and w[4] - w[2] < 0.8 * body)]
+
+        for n, line in enumerate(lines):
             first = line[0]
             match = _HEADING.match(first[0])
             if match and first[2] < foot and first[4] - first[2] >= 1.05 * body:
                 out.headings.append((index, first[2] - 4, match[1]))
+                own = [printed(line)]
+                for more in lines[n + 1 :]:  # the lines below set in the heading's size
+                    words = printed(more)
+                    if (
+                        not words
+                        or more[0][2] >= foot
+                        or _HEADING.match(words[0][0])
+                        or any(w[4] - w[2] < 1.05 * body for w in words)
+                    ):
+                        break
+                    own.append(words)
+                out.titles.append(Heading(index, match[1], _joined(own)))
             for k, w in enumerate(line[1:], start=1):
                 if (
                     w[0].isdigit()
@@ -301,6 +329,11 @@ def footnotes(data: bytes, *, pdftotext: str = "pdftotext") -> list[Footnote]:
             section = before[-1][2] if before else None
         out.append(Footnote(number, page, text, section))
     return out
+
+
+def headings(data: bytes, *, pdftotext: str = "pdftotext") -> list[Heading]:
+    """Every numbered heading of a commentary PDF with all of its lines, in reading order."""
+    return _layout(data, pdftotext).titles
 
 
 def markers(data: bytes, *, pdftotext: str = "pdftotext") -> list[Marker]:
@@ -1162,10 +1195,10 @@ def roles(
             continue
         named = mentions(group, section, sid, common) is not None
         cue = ev.rationale_cue(sentence.text)
-        validity = ev.is_validity(sentence.text)
+        validity = ev.validity_rules(sentence.text)  # from when, until when (F09)
         roles_of: list[tuple[str, str]] = []
         if validity:
-            roles_of.append(("validity", "sagt, ab wann die Änderung gilt"))
+            roles_of.append(("validity", "; ".join(validity)))
         if sid in link.change and named:
             roles_of.append(("statements", "beschreibt die Änderung"))
         if sid in link.reason and cue is not None and (named or not other):

@@ -139,6 +139,96 @@ def test_a_number_on_no_line_of_the_page_is_not_reported_as_found(api, env):  # 
     assert view["found"] is False
 
 
+def test_a_quote_over_a_page_break_opens_both_pages_at_their_own_words(
+    api, env, tmp_path, monkeypatch  # noqa: F811 - the fixture imported above
+):
+    """F08: "... nicht zutreffen:" ends page 3 and the list that continues it stands on page 4."""
+    import test_change_brief  # noqa: PLC0415 - the generated July of that test
+
+    manifest = test_change_brief.build_repo(tmp_path / "styled", july_pdf=test_change_brief.styled_july())
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'styled' / 'al.db'}")
+    monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(manifest))
+    body = get_brief(api, "4700.00").json()
+    opened = [
+        a
+        for a in body["anchors"]
+        if a["claim"] == "commentary"
+        and (a["text"].endswith("nicht zutreffen:") or a["text"].startswith("• Als einziger"))
+    ]
+    assert [(a["page"], a["status"]) for a in opened] == [
+        (3, "verified_on_page"),
+        (4, "verified_on_page"),
+    ]
+    for anchor in opened:
+        view = api.get(
+            f"/api/v1/sources/{anchor['document_sha256']}/pages/{anchor['page']}",
+            params={"mode": "text", "find": anchor["find"]},
+        ).json()
+        assert view["found"] is True and view["boxes"], anchor["page"]
+
+
+# --- one sentence printed twice on a page (F05 of the review of 352d7ce) ---------------------------
+
+SENTENCE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+
+
+def _line(text: str, y: float) -> list[tuple[str, float, float, float, float]]:
+    x, out = 50.0, []
+    for word in text.split():
+        out.append((word, x, y, x + 6 * len(word), y + 12))
+        x += 6 * len(word) + 4
+    return out
+
+
+TWICE_ON_A_PAGE = [
+    *_line("2.2 Immunhämatologie", 50),
+    *_line(SENTENCE, 64.4),
+    *_line("2.3 Genetische Positionen", 290),
+    *_line(SENTENCE, 307.5),
+]
+
+
+@pytest.mark.parametrize(("occurrence", "y"), [(None, 64.4), (0, 64.4), (1, 307.5)])
+def test_a_quote_is_marked_at_the_occurrence_the_brief_counted(occurrence, y):
+    found, boxes = analyst_api.mark_text(TWICE_ON_A_PAGE, SENTENCE, occurrence=occurrence)
+    assert found and len(boxes) == len(SENTENCE.split())
+    assert {b[1] for b in boxes} == {y}
+
+
+@pytest.mark.parametrize("occurrence", [2, 7])
+def test_an_occurrence_the_page_does_not_hold_is_not_found_and_marks_nothing(occurrence):
+    assert analyst_api.mark_text(TWICE_ON_A_PAGE, SENTENCE, occurrence=occurrence) == (False, [])
+
+
+def test_the_page_view_marks_the_occurrence_it_is_asked_for(
+    api, env, tmp_path, monkeypatch  # noqa: F811 - the fixture imported above
+):
+    import test_change_brief  # noqa: PLC0415 - the generated July of that test
+
+    manifest = test_change_brief.build_repo(
+        tmp_path / "twice", july_pdf=test_change_brief.styled_july(twice=True)
+    )
+    monkeypatch.setenv("TARIFHUB_DB_URL", f"sqlite:///{tmp_path / 'twice' / 'al.db'}")
+    monkeypatch.setenv("TARIFHUB_ANALYST_MANIFEST", str(manifest))
+    body = get_brief(api, "4700.00").json()
+    (anchor,) = [
+        a for a in body["anchors"] if a["claim"] == "in_force" and a["text"] == test_change_brief.TWICE
+    ]
+    assert (anchor["page"], anchor["occurrence"]) == (2, 1)
+
+    def view(**extra):
+        params = {"mode": "text", "find": anchor["find"], **extra}
+        return api.get(
+            f"/api/v1/sources/{anchor['document_sha256']}/pages/2", params=params
+        ).json()
+
+    first, second, impossible = view(), view(occurrence=1), view(occurrence=2)
+    assert first["found"] and second["found"]
+    assert min(b["y0"] for b in second["boxes"]) > max(b["y1"] for b in first["boxes"])
+    assert view(occurrence=0)["boxes"] == first["boxes"]  # no occurrence: the first, as before
+    assert (impossible["found"], impossible["boxes"]) == (False, [])
+
+
 def test_a_commentary_quote_is_marked_on_its_page_across_its_lines(api):
     body = get_brief(api, "1368.00").json()
     quote = next(
@@ -168,6 +258,38 @@ def test_a_quote_broken_by_a_line_hyphen_is_still_marked():
     found, boxes = analyst_api.mark_text(words, "Neugeborenen-Screening bleibt")
     assert found is True
     assert len(boxes) == 4
+
+
+# page 3 of the commentary of July 2026 as printed: the brief's sentence of section 2.2 starts with
+# «Empfehlungen», broken at the line's end ("Emp-" / "fehlungen"), which the introduction prints
+# whole at the end of a line, followed by "der" (the pair B ticket of 2026-12-18)
+FRAGMENT = (
+    "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische "
+    "Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» "
+    "zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 "
+    "und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+)
+PAGE_3 = [
+    *_line("neuen Gegebenheiten anzupassen. Das EDI berücksichtigt dabei die Beurteilungen und Empfehlungen", 143.4),
+    *_line("der zuständigen beratenden Kommissionen. Dabei handelt es sich um die Eidgenössische Kommission", 156.3),
+    *_line("Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Emp-", 701.0),
+    *_line("fehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen", 714.1),
+    *_line("zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immun-", 727.0),
+    *_line("hämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird", 740.0),
+    *_line("auf die neue seit 01.02.2026 gültige Version aktualisiert.", 753.2),
+]
+
+
+@pytest.mark.parametrize("occurrence", [None, 0])
+def test_a_quote_whose_first_word_is_broken_at_a_line_end_is_marked_where_it_stands(occurrence):
+    """The quote's first word may start a run where the page breaks it ("Emp-" + "fehlungen"): its
+    two words earlier on the page, whole, are not the quote (they marked 143.4 and 156.3)."""
+    found, boxes = analyst_api.mark_text(PAGE_3, FRAGMENT, occurrence=occurrence)
+
+    assert found is True
+    assert sorted({b[1] for b in boxes}) == [701.0, 714.1, 727.0, 740.0, 753.2]
+    broken = next(w for w in PAGE_3 if w[0] == "Emp-")
+    assert [w for w in PAGE_3 if w[2] == 701.0 and w[1:] in boxes] == [broken]
 
 
 def test_a_quote_continued_in_a_footnote_is_marked_in_both_regions():
@@ -1353,3 +1475,84 @@ def test_a_setting_that_cannot_be_read_refuses_the_run_before_any_call(
     assert refused.json()["title"] == "Provider falsch konfiguriert"
     assert name in refused.json()["detail"]
     assert ollama.requests == []
+
+
+# --- each citation names the document of its own passage (F17 of the review of 352d7ce) ----------
+
+STALE = "ab" * 32  # a document this installation does not serve
+
+
+def _served_commentaries(repository: dict) -> dict[str, str]:
+    manifest = json.loads(Path(repository["manifest"]).read_text(encoding="utf-8"))
+    return {
+        e["effective_date"]: d["sha256"]
+        for e in manifest["editions"]
+        for d in e["documents"]
+        if d["kind"] == "commentary_pdf"
+    }
+
+
+def test_a_passage_of_a_fresh_cut_links_its_own_document_and_its_page_opens(
+    api, env, monkeypatch  # noqa: F811 - the fixture imported above
+):
+    """The in-memory path: each passage of the response names the document it was cut from (its
+    record's own SHA-256, never looked up by its edition), and that page opens with the text."""
+    _local(monkeypatch, CitingOllama())
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    )
+    assert run.status_code == 200, run.text
+    body = run.json()
+    assert body["evidence"]["search"]["source"] == "in_memory_corpus"
+    served = _served_commentaries(env)
+    assert body["passages"] and all(
+        p["document_sha256"] == served[p["edition"]] for p in body["passages"]
+    )
+    for p in body["passages"]:  # each one the console can open, cited or not
+        page = api.get(
+            f"/api/v1/sources/{p['document_sha256']}/pages/{p['page']}",
+            params={"mode": "text", "find": [p["text"]]},
+        )
+        assert page.status_code == 200, page.text
+        assert page.json()["found"]
+
+
+def test_a_cut_of_a_document_the_installation_does_not_serve_is_refused_before_any_call(
+    api, monkeypatch
+):
+    """The in-memory path: passages whose document is not the one served (an earlier file of the
+    edition) are refused with 409, before the model is asked; no link could open them."""
+    ollama = CitingOllama()
+    _local(monkeypatch, ollama)
+    import product_index  # noqa: PLC0415
+    from dataclasses import replace  # noqa: PLC0415
+
+    real = product_index.in_memory
+
+    def earlier(built, root, e5):
+        made = real(built, root, e5)
+        moved = tuple(
+            replace(p, document_sha256=STALE) if p.edition == JUL else p for p in made.passages
+        )
+        return replace(made, passages=moved)
+
+    monkeypatch.setattr(analyst_api.product_index, "in_memory", earlier)
+    import retrieval  # noqa: PLC0415
+
+    embedded: list[str] = []  # the passages of the stale cut a retriever embedded
+    own = retrieval.Retriever.__init__
+
+    def spied(self, passages, embedder=None):
+        if embedder is not None:
+            embedded.extend(p.passage_id for p in passages if p.document_sha256 == STALE)
+        own(self, passages, embedder)
+
+    monkeypatch.setattr(retrieval.Retriever, "__init__", spied)
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    )
+    assert run.status_code == 409, run.text
+    assert run.json()["title"] == "Passagen veraltet"
+    assert STALE[:12] in run.json()["detail"]
+    assert ollama.requests == []  # refused before the model was asked
+    assert embedded == []  # and before a passage of the stale cut was embedded

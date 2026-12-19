@@ -16,6 +16,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import change_brief
 import corpus
 import evidence_search
 import passage_index
@@ -24,7 +25,7 @@ import product_index
 import product_passages
 from retrieval import Hit
 from test_change_brief import StandInE5
-from test_section_reader import BODY, NOTE, PAGES, styled_pdf
+from test_section_reader import BODY, HEAD, NOTE, PAGES, styled_pdf
 
 JUL = "2026-07-01"
 
@@ -317,7 +318,11 @@ def _tables(path: Path, names) -> dict[str, list]:
         return {n: db.execute(f'SELECT * FROM "{n}" ORDER BY 1').fetchall() for n in names}
 
 
-def test_the_first_product_index_in_the_same_file_is_neither_read_nor_written(tmp_path) -> None:
+@pytest.mark.parametrize("earlier", ["analyst_index", "analyst_index_v2"])
+def test_an_earlier_product_index_in_the_same_file_is_neither_read_nor_written(
+    tmp_path, earlier
+) -> None:
+    """The first index (#186) and the second, cut with headings of one line (F08)."""
     path = tmp_path / "store.db"
     url, e5 = f"sqlite:///{path}", StandInE5()
     old = passage_index.PassageIndex.open(
@@ -326,7 +331,7 @@ def test_the_first_product_index_in_the_same_file_is_neither_read_nor_written(tm
         count_passage_tokens=words,
         count_query_tokens=words,
         settings=product_index.settings(e5),
-        schema="analyst_index",
+        schema=earlier,
     )
     old._db.execute(
         "INSERT INTO {p}revision (revision_id, kind, created_at, settings, settings_sha256) "
@@ -348,7 +353,7 @@ def test_the_first_product_index_in_the_same_file_is_neither_read_nor_written(tm
         index.close()
     assert _tables(path, names) == before
     with sqlite3.connect(path) as db:
-        assert db.execute("SELECT revision_id FROM analyst_index_v2_revision").fetchall() == [(1,)]
+        assert db.execute("SELECT revision_id FROM analyst_index_v3_revision").fetchall() == [(1,)]
 
 
 def test_the_settings_of_a_revision_name_the_cut_that_built_it() -> None:
@@ -399,3 +404,106 @@ def test_an_anchor_moved_to_a_footnote_carries_the_footnote_s_text_and_title() -
     assert (moved["section"], moved["section_title"]) == ("2.3", "Genetische Positionen")
     assert moved["text"] == "6203.56, 6203.60" and not moved["pairs"] and not moved["shortened"]
     assert joined["text"].startswith("Die Kumulierbarkeit")  # the brief's own anchor stays
+
+
+# --------------------------------------------------------------------------- #
+# Headings over two lines and sentences over a page break (F08 of the review of 352d7ce)
+# --------------------------------------------------------------------------- #
+
+FIRST_LINE = "Positionen betreffend Immunhämatologie 1012.00, 1013.00,"
+TWO_LINES = [
+    [
+        (f"2.2 {FIRST_LINE}", HEAD, 0),
+        ("1653.00, 1745.00: Aktualisierung des Referenzdokumentes", HEAD, 0),
+        ("Das Referenzdokument zu den Positionen wird auf die neue Version aktualisiert.", BODY, 0),
+        ("Diese Änderungen treten per 1. Juli 2026 in Kraft.", BODY, 0),
+        ("Seite 1 von 1", BODY, 0),
+    ]
+]
+WHOLE_TITLE = f"{FIRST_LINE} 1653.00, 1745.00: Aktualisierung des Referenzdokumentes"
+
+
+def reader(pages) -> change_brief._Commentaries:
+    """The brief's commentary reader over the product's passages of a generated PDF."""
+    by_id, _ = made(pages)
+    texts, _ = corpus._extract_pages(shutil.which("pdftotext"), styled_pdf(pages))
+    built = SimpleNamespace(passages=tuple(by_id.values()))
+    return change_brief._Commentaries(built, [JUL], {JUL: texts}, {JUL: None})
+
+
+def test_a_numbered_heading_over_two_lines_is_the_sections_whole_title() -> None:
+    before, _ = parsed(TWO_LINES)
+    assert {p.section_title for p in before} == {FIRST_LINE}  # what is repaired
+    by_id, cut = made(TWO_LINES)
+    assert {p.section_title for p in by_id.values()} == {WHOLE_TITLE}
+    assert by_id[f"{JUL}/p1/s2.2/1"].text == before[0].text  # the words stay where they stand
+    assert cut.problems == ()
+
+
+def test_every_position_a_two_line_heading_names_owns_its_section() -> None:
+    brief = reader(TWO_LINES)
+    for bag in ("1012.00", "1013.00", "1653.00", "1745.00"):
+        assert brief.own_sections(bag) == {(JUL, "2.2")}, bag
+        (heading,) = [e for e in brief.naming(bag, None) if e.part == "heading"]
+        assert (heading.text, heading.own_section) == (f"2.2 {WHOLE_TITLE}", True), bag
+    assert brief.own_sections("1288.00") == set()  # the control: a position it does not name
+
+
+def test_a_heading_on_one_line_keeps_its_title() -> None:
+    """The control: the parser's title is already whole."""
+    by_id, cut = made(PAGES)
+    assert by_id[f"{JUL}/p1/s2.4/1"].section_title == "Tarifanpassung Auftragstaxe"
+    assert cut.problems == ()
+
+
+OPEN_ENDS = [
+    [
+        ("2.5 Position 1368.00 Neugeborenen-Screening", HEAD, 0),
+        ("Die Auftragstaxe sinkt von 21.6 TP auf 16.6 TP (Medienmitteilung |^4|).", BODY, 0),
+        ("Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe", BODY, 0),
+        ("im Falle des Neugeborenen-Screenings nicht zutreffen:", BODY, 0),
+        ("|^4| Medienmitteilung > https://www.bag.admin.ch/de/newnsb/x", NOTE, 0),
+        ("Seite 1 von 3", BODY, 0),
+    ],
+    [
+        ("• Als einziger Anbieter entrichtet das Laboratorium keine fees for service.", BODY, 0),
+        ("• Das Argument der Zentralisierung trifft nicht zu.", BODY, 0),
+        ("Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation.", BODY, 0),
+        ("3.1 GAAD zur Früherkennung", HEAD, 0),
+        ("Darüber hinaus entspräche die Aufnahme der Analyse 1034.00", BODY, 0),
+        ("Seite 2 von 3", BODY, 0),
+    ],
+    [
+        ("nicht dem Gebot der Wirtschaftlichkeit. Ein weiterer Satz folgt hier.", BODY, 0),
+        ("Seite 3 von 3", BODY, 0),
+    ],
+]
+LIST = (
+    "• Als einziger Anbieter entrichtet das Laboratorium keine fees for service. "
+    "• Das Argument der Zentralisierung trifft nicht zu."
+)
+
+
+def test_a_sentence_that_ends_its_page_with_a_colon_goes_on_with_the_list_of_the_next() -> None:
+    quotes = reader(OPEN_ENDS).naming("4700.00", "Auftragstaxe")
+    assert [e for e in quotes if "https://" in e.text or "Medienmitteilung >" in e.text] == []
+    (opened,) = [e for e in quotes if e.text.endswith("nicht zutreffen:")]
+    more = opened.continued
+    assert (more.page, more.passage_id, more.text, more.page_verified) == (
+        2,
+        f"{JUL}/p2/s2.5/1",
+        LIST,  # both items of the list, and not the sentence after it
+        True,
+    )
+    closed = [e for e in quotes if e is not opened]
+    assert closed and all(e.continued is None for e in closed)  # the control: a closed sentence
+
+
+def test_a_sentence_that_ends_its_page_open_goes_on_with_the_first_sentence_of_the_next() -> None:
+    (gaad,) = reader(OPEN_ENDS).naming("1034.00", None)
+    assert gaad.text == "Darüber hinaus entspräche die Aufnahme der Analyse 1034.00"
+    assert (gaad.continued.page, gaad.continued.passage_id, gaad.continued.text) == (
+        3,
+        f"{JUL}/p3/s3.1/1",
+        "nicht dem Gebot der Wirtschaftlichkeit.",
+    )

@@ -35,7 +35,14 @@ const CLAUDE = JSON.parse(readFileSync(new URL("./fixtures/analyst-claude-cases.
 // and a hand-written answer of which nothing holds (mock-...), sent with mock: true. "passages" is
 // live run ca-20261215T232404Z-7a054e88 over the product's own passages (issue #189).
 const GATE = JSON.parse(readFileSync(new URL("./fixtures/analyst-gate.json", import.meta.url), "utf8"));
-const CASES = { ...CLAUDE, ...GATE };
+// The runs the offline demo gate replays (e2e/demo-gate.spec.ts), each as "demo_<name>", the API's
+// page view of every place their released statements open and the current stored brief of every
+// position they ask about, all read from the real API (Z2 of the review of 352d7ce;
+// tools/commentary_rag/build_console_fixture.py demo). While a demo run is the case, the drawer
+// shows these briefs, also where IMPORT holds an earlier one (version 2) of the same position.
+const DEMO = JSON.parse(readFileSync(new URL("./fixtures/analyst-demo.json", import.meta.url), "utf8"));
+const DEMO_RUNS = Object.fromEntries(Object.entries(DEMO.runs).map(([name, run]) => ["demo_" + name, run.response]));
+const CASES = { ...CLAUDE, ...GATE, ...DEMO_RUNS };
 // The API's own page views of the passages of the run "passages" (GATE), one per passage text
 // (tools/commentary_rag/passage_replay.py console; issue #186).
 const PASSAGE_PAGES = JSON.parse(readFileSync(new URL("./fixtures/analyst-passages.json", import.meta.url), "utf8")).pages;
@@ -43,7 +50,13 @@ const PASSAGE_PAGES = JSON.parse(readFileSync(new URL("./fixtures/analyst-passag
 // captured from the real API: the position of the case "amendment_only" (GATE, issue #194), whose one
 // statement has no other place than that row.
 const AMENDMENT = JSON.parse(readFileSync(new URL("./fixtures/analyst-amendment.json", import.meta.url), "utf8"));
-const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position };
+// The stored briefs of 1012.00 and 6203.56 and the API's own page views of their in-force quotes:
+// page 4 of July 2026 prints that sentence in 2.2 and again in 2.3, and each view marks the
+// occurrence its brief counted; one more view asks for an occurrence the page does not hold (F05 of
+// the review of 352d7ce; tools/commentary_rag/build_console_fixture.py pages, from the real API).
+const OCCURRENCE = JSON.parse(readFileSync(new URL("./fixtures/analyst-occurrence.json", import.meta.url), "utf8"));
+const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position, ...OCCURRENCE.positions };
+const COUNTED = [...OCCURRENCE.pages, ...DEMO.pages];
 const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.page]: AMENDMENT.page };
 const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
@@ -198,7 +211,7 @@ createServer((req, res) => {
       if (isNew) return send(res, 200, { ...NEW_VIEW, comparison: NEW() });
       return send(res, 200, { ...IMPORT.view, comparison: rebuilt() ? { ...FIRST(), current: false } : FIRST() });
     }
-    const found = POSITIONS[parts[3]];
+    const found = (state.agentCase?.startsWith("demo_") ? DEMO.positions[parts[3]] : undefined) ?? POSITIONS[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {
       return problem(res, 404, "Position unbekannt", parts[3] + " is not in the comparison");
     }
@@ -230,7 +243,16 @@ createServer((req, res) => {
     if (sub === "pages" && last === "image") return send(res, 200, pageImage(page), "image/svg+xml");
     if (sub === "pages") {
       const own = PASSAGE_PAGES.find((p) => p.view.sha256 === sha && p.view.page === Number(page) && p.find === url.searchParams.get("find"));
-      const view = own?.view ?? PAGES[sha + "/" + page];
+      const asked = url.searchParams.get("occurrence");
+      const counted = COUNTED.find(
+        (p) =>
+          p.sha256 === sha &&
+          p.page === Number(page) &&
+          p.mode === url.searchParams.get("mode") &&
+          JSON.stringify(p.find) === JSON.stringify(url.searchParams.getAll("find")) &&
+          String(p.occurrence ?? "") === (asked ?? ""),
+      );
+      const view = counted?.view ?? own?.view ?? PAGES[sha + "/" + page];
       if (view) return send(res, 200, view);
       return send(res, 200, {
         sha256: sha, page: Number(page), pages: 999, width: 595, height: 842, mode: "none",

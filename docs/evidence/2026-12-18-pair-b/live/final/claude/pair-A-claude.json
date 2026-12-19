@@ -1,0 +1,1271 @@
+{
+ "pair": "A",
+ "route": "claude",
+ "positions": [
+  "4700.00",
+  "1368.00"
+ ],
+ "tries": [
+  {
+   "status": 200,
+   "outcome": "answer",
+   "detail": null,
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "ms": 70763,
+   "infrastructure": false,
+   "technical": [],
+   "total_usd": 0.762663
+  }
+ ],
+ "run_id": "ca-20261219T002213Z-db51bd81",
+ "outcome": "answer",
+ "facts_version": "facts/2 12605dce2e53",
+ "flags": {
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "source_judges": [
+   "luna",
+   "astra"
+  ],
+  "second_check": "V1b enforced"
+ },
+ "accounting": {
+  "accounts": [
+   {
+    "provider": "anthropic",
+    "who": "answering model claude-opus-5-5",
+    "requests": 4,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.177048,
+    "token_counts": 2
+   },
+   {
+    "provider": "openai",
+    "who": "source judge openai/gpt-6-luna",
+    "requests": 12,
+    "attempts": 12,
+    "failed": 0,
+    "cost_usd": 0.001959
+   },
+   {
+    "provider": "openai",
+    "who": "source judge openai/gpt-6.3-astra",
+    "requests": 1,
+    "attempts": 1,
+    "failed": 0,
+    "cost_usd": 0.091792
+   },
+   {
+    "provider": "openai",
+    "who": "second check V1b gpt-6.3-astra (enforced)",
+    "requests": 12,
+    "attempts": 12,
+    "failed": 0,
+    "cost_usd": 0.4918639999999999
+   }
+  ],
+  "by_provider": {
+   "anthropic": {
+    "requests": 4,
+    "attempts": 1,
+    "cost_usd": 0.177048
+   },
+   "openai": {
+    "requests": 25,
+    "attempts": 25,
+    "cost_usd": 0.585615
+   }
+  },
+  "total_usd": 0.762663
+ },
+ "spent_usd": 0.762663,
+ "statements": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.86
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": null,
+    "why": "confirmed_by_code",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.97
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": null,
+    "why": "confirmed_by_code",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben sich geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.97
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Passage bestätigt die Einigung der genannten Akteure, den Zeitpunkt, die Zahlungsrichtung und den Bezug zu Laboranalysen. Auch die beabsichtigte Beseitigung potenzieller Fehlanreize und die Unsicherheit über deren bisheriges Bestehen sind korrekt wiedergegeben. Die ausgelassenen Hintergrundangaben zur Gesetzeseinhaltung und zur Initiative für den Runden Tisch verändern die Aussage nicht materiell."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "text": "In diesem Zusammenhang empfahl der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So sollte sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollten jährlich rund CHF 85 Millionen eingespart werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.98
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die erste Passage belegt die Empfehlung, die beispielhafte Reduktion um CHF 10.- per 1. Juli 2026, deren Zweck und das angestrebte jährliche Einsparvolumen von rund CHF 85 Millionen. Die zweite Passage bestätigt die Empfehlung und die Beträge. Der Beispielcharakter und die Zielsetzung bleiben erhalten. Das Weglassen von «entsprechend» verändert die Aussage nicht wesentlich."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, ihn aber verursachergerechter umzusetzen: Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einsparen soll.",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.98
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Passage bestätigt die Anhörung der EAMGK-AL, den Entscheid des EDI zur verursachergerechteren Umsetzung sowie beide Tarifkürzungen und die jeweils zugeordneten Einsparungen von rund CHF 42,5 Millionen. Die Formulierung «einsparen soll» ist gegenüber der Quelle vorsichtiger und enthält keine unbelegte Verstärkung."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 5,
+   "name": "Aussage 6",
+   "text": "Zur Kürzung der Auftragstaxe hält der Kommentar fest: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung um CHF 5.- sachgerecht.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.99
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Aussage gibt die vorsichtige Schätzung, den Anteil der betroffenen Auftragstaxen, beide Geldbeträge und deren Zuordnung korrekt wieder. Auch der Begründungszusammenhang sowie die unter Berücksichtigung von Wirtschaftlichkeit und Billigkeit vorgenommene Einschätzung der Kürzung als sachgerecht bleiben erhalten."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 6,
+   "name": "Aussage 7",
+   "text": "Zu den weiteren Gründen für die Tarifsenkungen gehört: Die Laboranalysen von Privat- und Spitallaboratorien nahmen von 2019 bis 2023 um 22,0 % beziehungsweise 28,5 % zu. Die Skaleneffekte aus dieser Mengenausweitung werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. Diese Analysen profitieren zudem am stärksten von der fortgeschrittenen Automatisierung und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.99
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Zeitraum, Wachstumsraten und deren Zuordnung zu Privat- und Spitallaboratorien stimmen überein. Die ursächliche Beziehung zwischen Mengenausweitung und Skaleneffekten, deren möglichst verursachergerechte Abbildung sowie die besonderen Vorteile der genannten Analysen durch Automatisierung und Zentralisierung sind ausdrücklich belegt. Die Formulierung «zu den weiteren Gründen» beansprucht keine vollständige Aufzählung."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 7,
+   "name": "Aussage 8",
+   "text": "Wegen der Kürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag angepasst.",
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.99
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Passage bestätigt die Anpassung der maximalen Kumulierbarkeit beider genannten Zuschläge von 18 auf 13 Taxpunkte pro Tag sowie den ursächlichen Zusammenhang mit der Kürzung der Auftragstaxe. Die sprachlichen Abweichungen verändern die Bedeutung nicht."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 8,
+   "name": "Aussage 9",
+   "text": "Zuvor galt für das Neugeborenen-Screening: Der Tarif von 59.4 TP für die Position 1368.00 trat am 1. Juli 2025 in Kraft. Er wurde anhand der transparent ausgewiesenen Gesamtkosten des Labors kalkuliert, nachdem das Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich am 6. Dezember 2024 eine Erhöhung beantragt hatte. Das Labor ist in der Schweiz der einzige Anbieter des Neugeborenen-Screenings und führt nur diese Analyse durch.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.81
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "judges_disagree",
+    "why": "withheld_before",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 9,
+   "name": "Aussage 10",
+   "text": "Zuvor konnte das Neugeborenen-Screening Labor pro Auftrag je einmal die Position 1368.00 zu 59.4 TP und die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen. Das entsprach einer totalen Vergütung von CHF 81.- pro Analyse.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.83
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "judges_disagree",
+    "why": "withheld_before",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 10,
+   "name": "Aussage 11",
+   "text": "Mit Bezug auf die Medienmitteilung des Runden Tisches beantragte das Neugeborenen-Screening Labor, den Tarif der Position 1368.00 zu erhöhen. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und man müsse von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Erhöhungen sind nachvollziehbar und plausibel.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.99
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.998
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Passage bestätigt den Antrag, dessen Begründung mit der bedingten Reduktion um 10 TP und den möglichen Folgen für die Schweiz und Liechtenstein sowie die weiteren Anträge und deren eingeschränkte Plausibilität. Die ausgelassene institutionelle Zugehörigkeit des Labors und das Datum der Medienmitteilung ändern den Aussagegehalt nicht."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 11,
+   "name": "Aussage 12",
+   "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.88
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "judges_disagree",
+    "why": "withheld_before",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 12,
+   "name": "Aussage 13",
+   "text": "Zusammenhang der beiden Änderungen: Ausgehend vom plausibilisierten Tarif von 59.4 TP für 1368.00 und dem ursprünglichen Tarif von 21.6 TP für 4700.00 bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Dazu wird der Tarif der Position 1368.00 um so viel erhöht, wie die Auftragstaxe gesenkt wird, nämlich um 5 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.97
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Passage bestätigt beide Ausgangstarife, deren Zuordnung und die Beibehaltung der Gesamtvergütung durch die gegenläufigen Tarifänderungen um jeweils 5 TP. Das ausgelassene Inkrafttretensdatum des plausibilisierten Tarifs verändert den behaupteten Zusammenhang nicht."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 13,
+   "name": "Aussage 14",
+   "text": "Begründet wird der Ausgleich damit, dass die Argumente für die Reduktion der Auftragstaxe im besonderen Fall des Neugeborenen-Screenings nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Labor davon auszugehen keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Labor seit vielen Jahren als einziges in der Schweiz diese Analyse anbietet.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 1
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.998
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": "judge_partly",
+    "why": null,
+    "urteil": "teilweise",
+    "begruendung": "Die Begründung des Ausgleichs und das Argument gegen die Zentralisierung sind belegt. Die Quelle bezeichnet das Ausbleiben von «fees for service» jedoch ausdrücklich als Annahme. In der Aussage ist der Vorbehalt durch die grammatisch fehlerhafte Formulierung «entrichtet das Labor davon auszugehen keine» nicht eindeutig als solcher erhalten."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 14,
+   "name": "Aussage 15",
+   "text": "Die Änderungen aus der Empfehlung des Runden Tisches, darunter die Kürzung der Auftragstaxe, sind gegenüber transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.55
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.97
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "judges_disagree",
+    "why": "withheld_before",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "claims",
+   "index": 15,
+   "name": "Aussage 16",
+   "text": "Auch die Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.92
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Passage ordnet der Änderung der Position 1368.00 ausdrücklich das Inkrafttreten per 1. Juli 2026 zu. Die Angaben zur Evaluation und Neuberechnung betreffen nicht den Zeitpunkt des Inkrafttretens."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 16,
+   "name": "Aussage 17",
+   "text": "Offener Prüfpunkt: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "released": true,
+   "confirmed_by": "judges",
+   "cause": null,
+   "reason": null,
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.99
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": null,
+    "why": null,
+    "urteil": "belegt",
+    "begruendung": "Die Passage bestätigt ausdrücklich die Position 1368.00, die Evaluation bis zum 30. Juni 2028 sowie die verpflichtende Neuberechnung im Rahmen von transAL-2 auf Grundlage des neuen Tarifmodells. Die Bezeichnung als offener Prüfpunkt entspricht dem fortbestehenden Evaluationsstatus."
+   }
+  },
+  {
+   "where": "claims",
+   "index": 17,
+   "name": "Aussage 18",
+   "text": "Offener Prüfpunkt: Das Projekt transAL-2, in dem alle Positionen der Analysenliste ausser den Schnellen Analysen neu tarifiert werden, läuft planmässig weiter. Die Kosteneinsparungen der beschlossenen Änderungen werden künftig ebenfalls überwacht.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+   "judges": {
+    "luna": {
+     "relation": "supports",
+     "probability": 0.99
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "answered",
+    "cause": "judge_partly",
+    "why": null,
+    "urteil": "teilweise",
+    "begruendung": "Die planmässige Fortsetzung von transAL-2, der Umfang der Neutarifierung einschliesslich der Ausnahme sowie die künftige Überwachung der Kosteneinsparungen sind belegt. Die Einordnung als «Offener Prüfpunkt» ist jedoch nicht ausdrücklich belegt. Sie könnte auch lediglich eine redaktionelle Überschrift sein."
+   }
+  },
+  {
+   "where": "missing_evidence",
+   "index": 0,
+   "name": "Fehlende Evidenz 1",
+   "text": "Die Passagen nennen nicht, welche weiteren Tariferhöhungen das Neugeborenen-Screening Labor beantragt hat und weshalb einzelne davon nicht als nachvollziehbar galten.",
+   "citations": [],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "missing_evidence",
+   "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.79
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.99
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "missing_evidence",
+    "why": "missing_evidence",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "missing_evidence",
+   "index": 1,
+   "name": "Fehlende Evidenz 2",
+   "text": "Die Passagen nennen nicht, welche die 10 umsatzstärksten Analysepositionen mit gekürzten Tarifen sind.",
+   "citations": [],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "missing_evidence",
+   "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.48
+    },
+    "astra": {
+     "relation": "supports",
+     "probability": 0.999
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "missing_evidence",
+    "why": "missing_evidence",
+    "urteil": null,
+    "begruendung": null
+   }
+  },
+  {
+   "where": "missing_evidence",
+   "index": 2,
+   "name": "Fehlende Evidenz 3",
+   "text": "Ob die Aufzählung der Argumente, warum die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutrifft, vollständig wiedergegeben ist, lässt sich aus den Passagen nicht sicher prüfen. Nach der einleitenden Passage könnten weitere Aufzählungspunkte fehlen.",
+   "citations": [],
+   "released": false,
+   "confirmed_by": null,
+   "cause": "missing_evidence",
+   "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+   "judges": {
+    "luna": {
+     "relation": "says_nothing",
+     "probability": 0.6
+    },
+    "astra": {
+     "relation": "says_nothing",
+     "probability": 0.075
+    }
+   },
+   "second_check": {
+    "state": "not_asked",
+    "cause": "missing_evidence",
+    "why": "missing_evidence",
+    "urteil": null,
+    "begruendung": null
+   }
+  }
+ ],
+ "official": [
+  {
+   "statement": "official line 4700.00",
+   "kind": "amendment",
+   "passage_id": null,
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "page": 25,
+   "mode": "row",
+   "occurrence": null,
+   "served": true,
+   "found": true,
+   "boxes": 3,
+   "in_passage": null
+  },
+  {
+   "statement": "official line 1368.00",
+   "kind": "amendment",
+   "passage_id": null,
+   "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+   "page": 11,
+   "mode": "row",
+   "occurrence": null,
+   "served": true,
+   "found": true,
+   "boxes": 3,
+   "in_passage": null
+  }
+ ],
+ "demo_gate": {
+  "passed": true,
+  "value": [
+   {
+    "statement": "Aussage 1",
+    "kind": "amendment",
+    "passage_id": null,
+    "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "page": 25,
+    "mode": "row",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 3,
+    "in_passage": null
+   },
+   {
+    "statement": "Aussage 1",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 84,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 2",
+    "kind": "amendment",
+    "passage_id": null,
+    "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+    "page": 11,
+    "mode": "row",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 3,
+    "in_passage": null
+   },
+   {
+    "statement": "Aussage 2",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 84,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 3",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 4,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 145,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 4",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 4,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 145,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 4",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p6/s2.5/3",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 132,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 5",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p4/s2.4/2",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 4,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 59,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 6",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p5/s2.4/2",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 5,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 109,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 7",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p5/s2.4/2",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 5,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 109,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 8",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p4/s2.4/3",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 4,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 25,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 11",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p6/s2.5/3",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 132,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 13",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 6,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 84,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 16",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 7,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 80,
+    "in_passage": true
+   },
+   {
+    "statement": "Aussage 17",
+    "kind": "commentary",
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "page": 7,
+    "mode": "text",
+    "occurrence": null,
+    "served": true,
+    "found": true,
+    "boxes": 80,
+    "in_passage": true
+   }
+  ]
+ },
+ "strict": {
+  "statements": {
+   "passed": true,
+   "value": [
+    {
+     "what": "Aussage 1: 2026-07-01/p6/s2.5/5",
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 6,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      643.5,
+      656.5,
+      669.4,
+      682.5,
+      695.5,
+      708.5
+     ]
+    },
+    {
+     "what": "Aussage 1: amendment",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 25,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      86.8
+     ]
+    },
+    {
+     "what": "Aussage 2: 2026-07-01/p6/s2.5/5",
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 6,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      643.5,
+      656.5,
+      669.4,
+      682.5,
+      695.5,
+      708.5
+     ]
+    },
+    {
+     "what": "Aussage 2: amendment",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 11,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      85.3
+     ]
+    },
+    {
+     "what": "Aussage 3: 2026-07-01/p4/s2.4/1",
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 4,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      349.8,
+      362.4,
+      382.9,
+      395.8,
+      408.8,
+      421.9,
+      434.8,
+      447.8,
+      460.9,
+      473.8,
+      486.8,
+      499.9,
+      512.9
+     ]
+    },
+    {
+     "what": "Aussage 4: 2026-07-01/p4/s2.4/1",
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 4,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      349.8,
+      362.4,
+      382.9,
+      395.8,
+      408.8,
+      421.9,
+      434.8,
+      447.8,
+      460.9,
+      473.8,
+      486.8,
+      499.9,
+      512.9
+     ]
+    },
+    {
+     "what": "Aussage 4: 2026-07-01/p6/s2.5/3",
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 6,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      359.5,
+      372.4,
+      385.5,
+      398.5,
+      411.4,
+      424.5,
+      437.6,
+      456.4,
+      469.5,
+      482.5,
+      495.4,
+      508.5
+     ]
+    },
+    {
+     "what": "Aussage 5: 2026-07-01/p4/s2.4/2",
+     "passage_id": "2026-07-01/p4/s2.4/2",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 4,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      531.8,
+      544.9,
+      557.8,
+      570.8,
+      583.9
+     ]
+    },
+    {
+     "what": "Aussage 6: 2026-07-01/p5/s2.4/2",
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 5,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      422.4,
+      441.2,
+      454.3,
+      467.2,
+      480.3,
+      499.3,
+      512.2,
+      525.2,
+      538.4,
+      557.2,
+      570.3
+     ]
+    },
+    {
+     "what": "Aussage 7: 2026-07-01/p5/s2.4/2",
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 5,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      422.4,
+      441.2,
+      454.3,
+      467.2,
+      480.3,
+      499.3,
+      512.2,
+      525.2,
+      538.4,
+      557.2,
+      570.3
+     ]
+    },
+    {
+     "what": "Aussage 8: 2026-07-01/p4/s2.4/3",
+     "passage_id": "2026-07-01/p4/s2.4/3",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 4,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      583.9,
+      596.8,
+      609.9
+     ]
+    },
+    {
+     "what": "Aussage 11: 2026-07-01/p6/s2.5/3",
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 6,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      359.5,
+      372.4,
+      385.5,
+      398.5,
+      411.4,
+      424.5,
+      437.6,
+      456.4,
+      469.5,
+      482.5,
+      495.4,
+      508.5
+     ]
+    },
+    {
+     "what": "Aussage 13: 2026-07-01/p6/s2.5/5",
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 6,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      643.5,
+      656.5,
+      669.4,
+      682.5,
+      695.5,
+      708.5
+     ]
+    },
+    {
+     "what": "Aussage 16: 2026-07-01/p7/s2.5/1",
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 7,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      64.3,
+      77.4,
+      96.2,
+      109.4,
+      128.2,
+      141.3,
+      160.4
+     ]
+    },
+    {
+     "what": "Aussage 17: 2026-07-01/p7/s2.5/1",
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "page": 7,
+     "mode": "text",
+     "occurrence": null,
+     "lines": [
+      64.3,
+      77.4,
+      96.2,
+      109.4,
+      128.2,
+      141.3,
+      160.4
+     ]
+    }
+   ]
+  },
+  "places": {
+   "passed": true,
+   "value": [
+    {
+     "what": "4700.00: official line",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 25,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      86.8
+     ]
+    },
+    {
+     "what": "1368.00: official line",
+     "passage_id": null,
+     "edition": "2026-07-01",
+     "section": null,
+     "sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+     "page": 11,
+     "mode": "row",
+     "occurrence": null,
+     "lines": [
+      85.3
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,47 @@
+
+Running 11 tests using 1 worker
+
+[1/11] [chromium] › e2e/demo-gate.spec.ts:51:7 › the demo gate passes the recorded run run_2 (4700.00) in the stored comparison
+[2/11] [chromium] › e2e/demo-gate.spec.ts:51:7 › the demo gate passes the recorded run live_4700.00_1368.00 (4700.00 + 1368.00) in the stored comparison
+[3/11] [chromium] › e2e/demo-gate.spec.ts:63:5 › the demo gate fails pair B's recorded LIVE run, which released none of its statements
+[4/11] [chromium] › e2e/demo-gate.spec.ts:70:5 › the demo gate fails a run whose rendered statements are not the record's released set
+[5/11] [chromium] › e2e/demo-gate.spec.ts:79:5 › the demo gate fails a citation whose passage is not the record's
+[6/11] [chromium] › e2e/demo-gate.spec.ts:88:5 › the demo gate fails a run that releases nothing
+[7/11] [chromium] › e2e/demo-gate.spec.ts:95:5 › the demo gate fails a released statement shown with words the record does not hold for it
+[8/11] [chromium] › e2e/demo-gate.spec.ts:105:5 › the demo gate fails a citation the viewer looks up with the words of another passage on its page
+[9/11] [chromium] › e2e/question-evidence.spec.ts:55:5 › pair B shows each position's remark, the commentary and the in-force sentence, each opening its own place
+  1) [chromium] › e2e/question-evidence.spec.ts:55:5 › pair B shows each position's remark, the commentary and the in-force sentence, each opening its own place 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('question-evidence')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('question-evidence')
+
+
+      56 |   await drawer(page, ["1012.00", "1745.00"], "demo_live_1012.00_1745.00");
+      57 |   const block = page.getByTestId("question-evidence");
+    > 58 |   await expect(block).toBeVisible();
+         |                       ^
+      59 |   await expect(block.locator(".ai-content")).toHaveCount(0);
+      60 |   for (const [code, pageNumber, points] of [["1012.00", 5, "15.4"], ["1745.00", 19, "6.5"]] as const) {
+      61 |     const own = block.getByTestId("question-evidence-" + code);
+        at <base worktree>/apps/tarifguard/e2e/question-evidence.spec.ts:58:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/question-evidence-pair-B-s-b8769--each-opening-its-own-place-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/question-evidence-pair-B-s-b8769--each-opening-its-own-place-chromium/error-context.md
+
+
+[10/11] [chromium] › e2e/question-evidence.spec.ts:96:5 › the drawer of a single position shows no question evidence
+[11/11] [chromium] › e2e/question-evidence.spec.ts:102:5 › pair A shows no question evidence and its official lines as before
+  1 failed
+    [chromium] › e2e/question-evidence.spec.ts:55:5 › pair B shows each position's remark, the commentary and the in-force sentence, each opening its own place 
+  10 passed (33.0s)

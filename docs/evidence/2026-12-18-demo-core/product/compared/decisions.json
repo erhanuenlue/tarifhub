@@ -1,0 +1,544 @@
+{
+ "statements": 1351,
+ "released": {
+  "before": 675,
+  "after": 675
+ },
+ "causes_after": {
+  "missing_evidence": 362,
+  "judges_disagree": 134,
+  "says_nothing": 74,
+  "unclear_reason": 27,
+  "number_not_in_citation": 19,
+  "citation_unrelated": 13,
+  "brief_unconfirmed": 13,
+  "foreign_reason": 12,
+  "source_contradicts": 12,
+  "place_not_cited": 3,
+  "foreign_section": 3,
+  "no_key": 2,
+  "uncited": 2
+ },
+ "coverage": {},
+ "unavailable": [],
+ "lost": [],
+ "gained": [],
+ "changed_cause": [],
+ "changed_display": [
+  {
+   "family": "gate_replay",
+   "run_id": "ca-20261214T232220Z-a8be2e43",
+   "where": "claims",
+   "index": 0,
+   "mark": "confirmed",
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "kind": "not_confirmed",
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Laut Kommentar der Ausgabe 2026-07-01 wird der Tarif der Auftragstaxe (Position 4700.00) um 5 TP gesenkt, von 21.6 TP auf 16.6 TP.",
+   "shown": {
+    "released": true,
+    "text_sha256": "a179e6992fe816982930105598a1c37bf3f71dadae9742b86d16a33c3eb2f45e",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "4700.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 25,
+      "mode": "row",
+      "find": [
+       "4700.00",
+       "21.6",
+       "16.6"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "e9b02f4b49df7127b312c90adf977753bad72fc0c2acc2f8123827dd5af74dfe"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "a179e6992fe816982930105598a1c37bf3f71dadae9742b86d16a33c3eb2f45e",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "4700.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 25,
+       "mode": "row",
+       "find": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "calibration",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 1,
+   "mark": "confirmed",
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Auftragstaxe (Position 4700.00) wird von 21.6 TP auf 16.6 TP reduziert (Ausgabe 2026-07-01).",
+   "shown": {
+    "released": true,
+    "text_sha256": "6bf847515c19c0f949cf3ed2039a3c4fc4e2d2f3867e7c50b25a5dd283fd6cfd",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "4700.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 25,
+      "mode": "row",
+      "find": [
+       "4700.00",
+       "21.6",
+       "16.6"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "e9b02f4b49df7127b312c90adf977753bad72fc0c2acc2f8123827dd5af74dfe"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "6bf847515c19c0f949cf3ed2039a3c4fc4e2d2f3867e7c50b25a5dd283fd6cfd",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "4700.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 25,
+       "mode": "row",
+       "find": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "calibration",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 2,
+   "mark": "confirmed",
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01).",
+   "shown": {
+    "released": true,
+    "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "1368.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 11,
+      "mode": "row",
+      "find": [
+       "1368.00",
+       "59.4",
+       "64.4"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "e9b02f4b49df7127b312c90adf977753bad72fc0c2acc2f8123827dd5af74dfe"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "1368.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "passage_replay",
+   "run_id": "ca-20261214T232220Z-a8be2e43",
+   "where": "claims",
+   "index": 0,
+   "mark": "confirmed",
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "kind": "not_confirmed",
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "text": "Laut Kommentar der Ausgabe 2026-07-01 wird der Tarif der Auftragstaxe (Position 4700.00) um 5 TP gesenkt, von 21.6 TP auf 16.6 TP.",
+   "shown": {
+    "released": true,
+    "text_sha256": "a179e6992fe816982930105598a1c37bf3f71dadae9742b86d16a33c3eb2f45e",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "4700.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 25,
+      "mode": "row",
+      "find": [
+       "4700.00",
+       "21.6",
+       "16.6"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "e9b02f4b49df7127b312c90adf977753bad72fc0c2acc2f8123827dd5af74dfe"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "a179e6992fe816982930105598a1c37bf3f71dadae9742b86d16a33c3eb2f45e",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "4700.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 25,
+       "mode": "row",
+       "find": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 1,
+   "mark": "confirmed",
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Auftragstaxe (Position 4700.00) wird von 21.6 TP auf 16.6 TP reduziert (Ausgabe 2026-07-01).",
+   "shown": {
+    "released": true,
+    "text_sha256": "6bf847515c19c0f949cf3ed2039a3c4fc4e2d2f3867e7c50b25a5dd283fd6cfd",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "4700.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 25,
+      "mode": "row",
+      "find": [
+       "4700.00",
+       "21.6",
+       "16.6"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "e9b02f4b49df7127b312c90adf977753bad72fc0c2acc2f8123827dd5af74dfe"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "6bf847515c19c0f949cf3ed2039a3c4fc4e2d2f3867e7c50b25a5dd283fd6cfd",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "4700.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 25,
+       "mode": "row",
+       "find": [
+        "4700.00",
+        "21.6",
+        "16.6"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  },
+  {
+   "family": "calibration, envelope",
+   "run_id": "ca-20261213T231921Z-ac02f7db",
+   "where": "claims",
+   "index": 2,
+   "mark": "confirmed",
+   "released": true,
+   "confirmed_by": "brief",
+   "cause": null,
+   "reason": null,
+   "kind": null,
+   "group": null,
+   "basis": null,
+   "judged": true,
+   "second": null,
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Der Tarif der Position 1368.00 wird von 59.4 TP auf 64.4 TP erhöht (Ausgabe 2026-07-01).",
+   "shown": {
+    "released": true,
+    "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+    "citations": [
+     {
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "edition": "2026-07-01",
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+     }
+    ],
+    "anchors": [
+     {
+      "position": "1368.00",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "edition": "2026-07-01",
+      "page": 11,
+      "mode": "row",
+      "find": [
+       "1368.00",
+       "59.4",
+       "64.4"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+      "edition": "2026-07-01",
+      "page": 6,
+      "find_sha256": "e9b02f4b49df7127b312c90adf977753bad72fc0c2acc2f8123827dd5af74dfe"
+     }
+    ]
+   },
+   "before": {
+    "shown": {
+     "released": true,
+     "text_sha256": "272d36517a7bd9c45ab82d13ee54e46ab4c5cf43f7437c7a44b289d3da84aee9",
+     "citations": [],
+     "anchors": [
+      {
+       "position": "1368.00",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "edition": "2026-07-01",
+       "page": 11,
+       "mode": "row",
+       "find": [
+        "1368.00",
+        "59.4",
+        "64.4"
+       ]
+      }
+     ],
+     "links": []
+    }
+   }
+  }
+ ],
+ "display_unknown": {
+  "statements": 0,
+  "parts": {}
+ },
+ "read_otherwise": [
+  {
+   "key": [
+    "new_questions",
+    "ca-20261216T103643Z-10753ece",
+    "missing_evidence",
+    1,
+    null,
+    null,
+    null
+   ],
+   "judged": [
+    true,
+    null
+   ],
+   "second": [
+    null,
+    null
+   ],
+   "mark": [
+    "unchecked",
+    "unchecked"
+   ],
+   "released": [
+    false,
+    false
+   ],
+   "cause": [
+    "missing_evidence",
+    "missing_evidence"
+   ],
+   "reason": [
+    "Hinweise des Modells auf fehlende Belege werden nicht übernommen",
+    "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   ]
+  }
+ ]
+}
