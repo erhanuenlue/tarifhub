@@ -182,18 +182,18 @@ Satz T01: beginnt «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämp
 
 Brücke (genau eine pro Position):
 
-- [ ] Z01.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
+- [x] Z01.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
 
 Rolle (genau eine):
 
 - [ ] Z01.rolle.grund: Grund der Änderung
 - [ ] Z01.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z01.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z01.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z01.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z01.satz: Anfang und Ende des Satzes stimmen
+- [x] Z01.satz: Anfang und Ende des Satzes stimmen
 
 #### Z02 · Satz T02 · S. 4
 
@@ -203,18 +203,18 @@ Satz T02: beginnt «Nach Anhören der zuständigen ausserparlamentarischen Kommi
 
 Brücke (genau eine pro Position):
 
-- [ ] Z02.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
+- [x] Z02.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
 
 Rolle (genau eine):
 
-- [ ] Z02.rolle.grund: Grund der Änderung
+- [x] Z02.rolle.grund: Grund der Änderung
 - [ ] Z02.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z02.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z02.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z02.satz: Anfang und Ende des Satzes stimmen
+- [x] Z02.satz: Anfang und Ende des Satzes stimmen
 
 #### Z03 · Satz T03 · S. 4
 
@@ -231,7 +231,7 @@ Rolle (genau eine):
 - [ ] Z03.rolle.grund: Grund der Änderung
 - [ ] Z03.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z03.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z03.rolle.nicht-zeigen: nicht zeigen
+- [x] Z03.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -284,7 +284,7 @@ Rolle (genau eine):
 - [ ] Z08.rolle.grund: Grund der Änderung
 - [ ] Z08.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z08.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z08.rolle.nicht-zeigen: nicht zeigen
+- [x] Z08.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -299,19 +299,19 @@ Satz T09: beginnt «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal 
 
 Brücke (genau eine pro Position):
 
-- [ ] Z09.bruecke.a-4700.00: Die Nummer 4700.00 steht im Satz
+- [x] Z09.bruecke.a-4700.00: Die Nummer 4700.00 steht im Satz
 - [ ] Z09.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
 
 Rolle (genau eine):
 
 - [ ] Z09.rolle.grund: Grund der Änderung
 - [ ] Z09.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z09.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z09.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z09.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z09.satz: Anfang und Ende des Satzes stimmen
+- [x] Z09.satz: Anfang und Ende des Satzes stimmen
 
 #### Z10 · Satz T10 · S. 6 · GESPERRT
 
@@ -336,7 +336,7 @@ Rolle (genau eine):
 - [ ] Z11.rolle.grund: Grund der Änderung
 - [ ] Z11.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z11.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z11.rolle.nicht-zeigen: nicht zeigen
+- [x] Z11.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -357,7 +357,7 @@ Rolle (genau eine):
 - [ ] Z12.rolle.grund: Grund der Änderung
 - [ ] Z12.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z12.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z12.rolle.nicht-zeigen: nicht zeigen
+- [x] Z12.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -378,7 +378,7 @@ Rolle (genau eine):
 - [ ] Z13.rolle.grund: Grund der Änderung
 - [ ] Z13.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z13.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z13.rolle.nicht-zeigen: nicht zeigen
+- [x] Z13.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -401,7 +401,7 @@ Rolle (genau eine):
 - [ ] Z14.rolle.grund: Grund der Änderung
 - [ ] Z14.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z14.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z14.rolle.nicht-zeigen: nicht zeigen
+- [x] Z14.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -424,7 +424,7 @@ Rolle (genau eine):
 - [ ] Z15.rolle.grund: Grund der Änderung
 - [ ] Z15.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z15.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z15.rolle.nicht-zeigen: nicht zeigen
+- [x] Z15.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -451,19 +451,19 @@ Satz T06: beginnt «Das Neugeborenen-Screening Labor am Universitäts-Kinderspit
 
 Brücke (genau eine pro Position):
 
-- [ ] Z17.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
+- [x] Z17.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
 - [ ] Z17.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z17.rolle.grund: Grund der Änderung
 - [ ] Z17.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z17.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z17.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z17.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z17.satz: Anfang und Ende des Satzes stimmen
+- [x] Z17.satz: Anfang und Ende des Satzes stimmen
 
 #### Z18 · Satz T07 · S. 6
 
@@ -481,7 +481,7 @@ Rolle (genau eine):
 - [ ] Z18.rolle.grund: Grund der Änderung
 - [ ] Z18.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z18.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z18.rolle.nicht-zeigen: nicht zeigen
+- [x] Z18.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -496,19 +496,19 @@ Satz T08: beginnt «Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 
 
 Brücke (genau eine pro Position):
 
-- [ ] Z19.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z19.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 - [ ] Z19.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.»
 
 Rolle (genau eine):
 
 - [ ] Z19.rolle.grund: Grund der Änderung
 - [ ] Z19.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z19.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z19.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z19.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z19.satz: Anfang und Ende des Satzes stimmen
+- [x] Z19.satz: Anfang und Ende des Satzes stimmen
 - [ ] Z19.brueckensatz: Brückensatz stimmt
 
 #### Z20 · Satz T09 · S. 6
@@ -519,19 +519,19 @@ Satz T09: beginnt «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal 
 
 Brücke (genau eine pro Position):
 
-- [ ] Z20.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
+- [x] Z20.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
 - [ ] Z20.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z20.rolle.grund: Grund der Änderung
 - [ ] Z20.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z20.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z20.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z20.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z20.satz: Anfang und Ende des Satzes stimmen
+- [x] Z20.satz: Anfang und Ende des Satzes stimmen
 
 #### Z21 · Satz T11 · S. 6
 
@@ -541,19 +541,19 @@ Satz T11: beginnt «Bezugnehmend auf die entsprechende Medienmitteilung beantrag
 
 Brücke (genau eine pro Position):
 
-- [ ] Z21.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
+- [x] Z21.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
 - [ ] Z21.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z21.rolle.grund: Grund der Änderung
 - [ ] Z21.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z21.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z21.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z21.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z21.satz: Anfang und Ende des Satzes stimmen
+- [x] Z21.satz: Anfang und Ende des Satzes stimmen
 
 #### Z22 · Satz T14 · S. 6
 
@@ -563,19 +563,19 @@ Satz T14: beginnt «Basierend auf dem per 1. Juli 2025 in Kraft getretenen …»
 
 Brücke (genau eine pro Position):
 
-- [ ] Z22.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
+- [x] Z22.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
 - [ ] Z22.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
-- [ ] Z22.rolle.grund: Grund der Änderung
+- [x] Z22.rolle.grund: Grund der Änderung
 - [ ] Z22.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z22.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z22.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z22.satz: Anfang und Ende des Satzes stimmen
+- [x] Z22.satz: Anfang und Ende des Satzes stimmen
 
 #### Z23 · Satz T15 · S. 6, 7
 
@@ -586,20 +586,20 @@ Satz T15: beginnt «Die Begründung dafür ist, dass die Argumente zur Reduktion
 Brücke (genau eine pro Position):
 
 - [ ] Z23.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
-- [ ] Z23.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»
+- [x] Z23.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»
 - [ ] Z23.bruecke.d-1368.00-2: Der Satz daneben nennt 1368.00 mit der Nummer: «Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.»
 
 Rolle (genau eine):
 
-- [ ] Z23.rolle.grund: Grund der Änderung
+- [x] Z23.rolle.grund: Grund der Änderung
 - [ ] Z23.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z23.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z23.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z23.satz: Anfang und Ende des Satzes stimmen
-- [ ] Z23.brueckensatz: Brückensatz stimmt
+- [x] Z23.satz: Anfang und Ende des Satzes stimmen
+- [x] Z23.brueckensatz: Brückensatz stimmt
 
 #### Z24 · Satz T17 · S. 7
 
@@ -617,7 +617,7 @@ Rolle (genau eine):
 - [ ] Z24.rolle.grund: Grund der Änderung
 - [ ] Z24.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z24.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z24.rolle.nicht-zeigen: nicht zeigen
+- [x] Z24.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -631,19 +631,19 @@ Satz T16: beginnt «Diese Änderung tritt per 1. Juli 2026 in Kraft.»
 
 Brücke (genau eine pro Position):
 
-- [ ] Z25.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z25.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 - [ ] Z25.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.»
 
 Rolle (genau eine):
 
 - [ ] Z25.rolle.grund: Grund der Änderung
-- [ ] Z25.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [x] Z25.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z25.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z25.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z25.satz: Anfang und Ende des Satzes stimmen
+- [x] Z25.satz: Anfang und Ende des Satzes stimmen
 - [ ] Z25.brueckensatz: Brückensatz stimmt
 
 ### Position 1012.00
@@ -659,19 +659,19 @@ Satz T18: beginnt «Das Referenzdokument «Transfusionsmedizinische Laboruntersu
 
 Brücke (genau eine pro Position):
 
-- [ ] Z26.bruecke.a-1012.00: Die Nummer 1012.00 steht im Satz
+- [x] Z26.bruecke.a-1012.00: Die Nummer 1012.00 steht im Satz
 - [ ] Z26.bruecke.b-1012.00: Der Titel von Abschnitt 2.2 nennt 1012.00: «2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes»
 
 Rolle (genau eine):
 
-- [ ] Z26.rolle.grund: Grund der Änderung
+- [x] Z26.rolle.grund: Grund der Änderung
 - [ ] Z26.rolle.inkrafttreten-text-bemerkungen: Inkrafttreten (nur für: Text der Spalte Bemerkungen 1012.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z26.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z26.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z26.satz: Anfang und Ende des Satzes stimmen
+- [x] Z26.satz: Anfang und Ende des Satzes stimmen
 
 #### Z27 · Satz T19 · S. 4
 
@@ -681,18 +681,18 @@ Satz T19: beginnt «Diese Änderungen treten per 1. Juli 2026 in Kraft.»
 
 Brücke (genau eine pro Position):
 
-- [ ] Z27.bruecke.b-1012.00: Der Titel von Abschnitt 2.2 nennt 1012.00: «2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes»
+- [x] Z27.bruecke.b-1012.00: Der Titel von Abschnitt 2.2 nennt 1012.00: «2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes»
 
 Rolle (genau eine):
 
 - [ ] Z27.rolle.grund: Grund der Änderung
-- [ ] Z27.rolle.inkrafttreten-text-bemerkungen: Inkrafttreten (nur für: Text der Spalte Bemerkungen 1012.00, 1. Januar 2026 → 1. Juli 2026)
+- [x] Z27.rolle.inkrafttreten-text-bemerkungen: Inkrafttreten (nur für: Text der Spalte Bemerkungen 1012.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z27.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z27.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z27.satz: Anfang und Ende des Satzes stimmen
+- [x] Z27.satz: Anfang und Ende des Satzes stimmen
 
 ### Position 1745.00
 
@@ -709,19 +709,19 @@ Satz T18: beginnt «Das Referenzdokument «Transfusionsmedizinische Laboruntersu
 
 Brücke (genau eine pro Position):
 
-- [ ] Z28.bruecke.a-1745.00: Die Nummer 1745.00 steht im Satz
+- [x] Z28.bruecke.a-1745.00: Die Nummer 1745.00 steht im Satz
 - [ ] Z28.bruecke.b-1745.00: Der Titel von Abschnitt 2.2 nennt 1745.00: «2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes»
 
 Rolle (genau eine):
 
-- [ ] Z28.rolle.grund: Grund der Änderung
+- [x] Z28.rolle.grund: Grund der Änderung
 - [ ] Z28.rolle.inkrafttreten-text-bemerkungen: Inkrafttreten (nur für: Text der Spalte Bemerkungen 1745.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z28.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z28.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z28.satz: Anfang und Ende des Satzes stimmen
+- [x] Z28.satz: Anfang und Ende des Satzes stimmen
 
 #### Z29 · Satz T19 · S. 4
 
@@ -731,18 +731,18 @@ Satz T19: beginnt «Diese Änderungen treten per 1. Juli 2026 in Kraft.»
 
 Brücke (genau eine pro Position):
 
-- [ ] Z29.bruecke.b-1745.00: Der Titel von Abschnitt 2.2 nennt 1745.00: «2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes»
+- [x] Z29.bruecke.b-1745.00: Der Titel von Abschnitt 2.2 nennt 1745.00: «2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes»
 
 Rolle (genau eine):
 
 - [ ] Z29.rolle.grund: Grund der Änderung
-- [ ] Z29.rolle.inkrafttreten-text-bemerkungen: Inkrafttreten (nur für: Text der Spalte Bemerkungen 1745.00, 1. Januar 2026 → 1. Juli 2026)
+- [x] Z29.rolle.inkrafttreten-text-bemerkungen: Inkrafttreten (nur für: Text der Spalte Bemerkungen 1745.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z29.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z29.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z29.satz: Anfang und Ende des Satzes stimmen
+- [x] Z29.satz: Anfang und Ende des Satzes stimmen
 
 ### Paar 1368.00 und 4700.00
 
@@ -781,7 +781,7 @@ Rolle (genau eine):
 
 - [ ] Z32.rolle.zusammenhang: Zusammenhang der beiden Positionen
 - [ ] Z32.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z32.rolle.nicht-zeigen: nicht zeigen
+- [x] Z32.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -796,20 +796,20 @@ Satz T09: beginnt «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal 
 
 Brücke (genau eine pro Position):
 
-- [ ] Z33.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
+- [x] Z33.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
 - [ ] Z33.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
-- [ ] Z33.bruecke.a-4700.00: Die Nummer 4700.00 steht im Satz
+- [x] Z33.bruecke.a-4700.00: Die Nummer 4700.00 steht im Satz
 - [ ] Z33.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
 
 Rolle (genau eine):
 
 - [ ] Z33.rolle.zusammenhang: Zusammenhang der beiden Positionen
-- [ ] Z33.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z33.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z33.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z33.satz: Anfang und Ende des Satzes stimmen
+- [x] Z33.satz: Anfang und Ende des Satzes stimmen
 
 #### Z34 · Satz T14 · S. 6
 
@@ -819,21 +819,21 @@ Satz T14: beginnt «Basierend auf dem per 1. Juli 2025 in Kraft getretenen …»
 
 Brücke (genau eine pro Position):
 
-- [ ] Z34.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
+- [x] Z34.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
 - [ ] Z34.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
-- [ ] Z34.bruecke.a-4700.00: Die Nummer 4700.00 steht im Satz
+- [x] Z34.bruecke.a-4700.00: Die Nummer 4700.00 steht im Satz
 - [ ] Z34.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
 - [ ] Z34.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: • Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.»
 
 Rolle (genau eine):
 
-- [ ] Z34.rolle.zusammenhang: Zusammenhang der beiden Positionen
+- [x] Z34.rolle.zusammenhang: Zusammenhang der beiden Positionen
 - [ ] Z34.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z34.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z34.satz: Anfang und Ende des Satzes stimmen
+- [x] Z34.satz: Anfang und Ende des Satzes stimmen
 - [ ] Z34.brueckensatz: Brückensatz stimmt
 
 #### Z35 · Satz T15 · S. 6, 7
@@ -845,21 +845,21 @@ Satz T15: beginnt «Die Begründung dafür ist, dass die Argumente zur Reduktion
 Brücke (genau eine pro Position):
 
 - [ ] Z35.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
-- [ ] Z35.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»
+- [x] Z35.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»
 - [ ] Z35.bruecke.d-1368.00-2: Der Satz daneben nennt 1368.00 mit der Nummer: «Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.»
-- [ ] Z35.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
+- [x] Z35.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
 - [ ] Z35.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Nummer: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»
 
 Rolle (genau eine):
 
-- [ ] Z35.rolle.zusammenhang: Zusammenhang der beiden Positionen
+- [x] Z35.rolle.zusammenhang: Zusammenhang der beiden Positionen
 - [ ] Z35.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z35.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z35.satz: Anfang und Ende des Satzes stimmen
-- [ ] Z35.brueckensatz: Brückensatz stimmt
+- [x] Z35.satz: Anfang und Ende des Satzes stimmen
+- [x] Z35.brueckensatz: Brückensatz stimmt
 
 ### Paar 1012.00 und 1745.00
 
@@ -878,18 +878,18 @@ Satz T18: beginnt «Das Referenzdokument «Transfusionsmedizinische Laboruntersu
 
 Brücke (genau eine pro Position):
 
-- [ ] Z36.bruecke.a-1012.00: Die Nummer 1012.00 steht im Satz
+- [x] Z36.bruecke.a-1012.00: Die Nummer 1012.00 steht im Satz
 - [ ] Z36.bruecke.b-1012.00: Der Titel von Abschnitt 2.2 nennt 1012.00: «2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes»
-- [ ] Z36.bruecke.a-1745.00: Die Nummer 1745.00 steht im Satz
+- [x] Z36.bruecke.a-1745.00: Die Nummer 1745.00 steht im Satz
 - [ ] Z36.bruecke.b-1745.00: Der Titel von Abschnitt 2.2 nennt 1745.00: «2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes»
 
 Rolle (genau eine):
 
-- [ ] Z36.rolle.zusammenhang: Zusammenhang der beiden Positionen
+- [x] Z36.rolle.zusammenhang: Zusammenhang der beiden Positionen
 - [ ] Z36.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z36.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z36.satz: Anfang und Ende des Satzes stimmen
+- [x] Z36.satz: Anfang und Ende des Satzes stimmen
 
