@@ -69,7 +69,7 @@ test("control: a fresh page opens a newer comparison, and the journey opens the 
   expect(reported).not.toBe(NEWER);
 
   await withNewerComparison(page, reported);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   const comparison = page.getByTestId("comparison");
   await expect(comparison.locator(`[title="${NEWER}"]`), "the fresh page does not open the newest comparison").toBeVisible();
 
@@ -107,7 +107,7 @@ test("control: an import under way is waited for before the page opens: the page
   // with a newer comparison stored, such a page opens that one, not the import's
   const reported = String(step.job.report?.comparison_key);
   await withNewerComparison(page, reported);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   const comparison = page.getByTestId("comparison");
   await expect(comparison.locator(`[title="${NEWER}"]`)).toBeVisible();
   // a journey that waited for the page to show the import's comparison unasked would wait in vain

@@ -93,7 +93,7 @@ async function openAtRest(page: Page, timeout: number): Promise<ImportJob | null
     if (new URL(request.url()).pathname === LATEST) asked.push(request);
   };
   page.on("request", note);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   await expect(page.getByTestId("editions").getByRole("listitem").first()).toBeVisible();
   await expect.poll(() => asked.length, { message: "the page did not ask for the installation's latest import as it opened" }).toBeGreaterThan(0);
   // a panel that mounts twice asks twice: every request made by now, and any made meanwhile

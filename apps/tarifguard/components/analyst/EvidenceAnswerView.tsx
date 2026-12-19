@@ -1,0 +1,329 @@
+import { longDate } from "@/lib/analyst";
+import {
+  type Bridge,
+  type CommentaryCard,
+  type Element,
+  type EvidenceAnswer,
+  FOUND_LABEL,
+  type Notice,
+  type SourceRef,
+  type TextCard,
+  type ValueCard,
+} from "@/lib/evidence";
+
+/**
+ * The evidence answer (Belegantwort) as the reader sees it, rendered only from an object that
+ * lib/evidence.ts parsed: no text of this view comes from anywhere else, and no model wrote any of
+ * it. The order is the server's: per position block its elements as given, the pair block last.
+ * Official values stand in navy mono (the visual law of frozen values); the commentary sentences
+ * are approved verbatim quotes of the BAG commentary, each under its role and with the bridge that
+ * links it to the asked position. Every source opens its original at the marked place (onOpen).
+ * The details hold only identifiers and numbers: never counts of candidates, open or blocked rows.
+ */
+export function EvidenceAnswerView({ answer, onOpen }: { answer: EvidenceAnswer; onOpen: (source: SourceRef) => void }) {
+  const { question, search } = answer;
+  return (
+    <section
+      className="space-y-5"
+      lang="de"
+      data-testid="evidence-answer"
+      data-answer-id={answer.answer_id}
+      data-revision={answer.revision}
+    >
+      <header className="space-y-2 rounded-lg border border-line bg-card p-5" data-testid="answer-header">
+        <h2 className="text-base font-semibold text-navy">Belegantwort</h2>
+        <p className="text-sm text-body">
+          <span data-testid="answer-positions">
+            {question.positions.length > 1 ? "Positionen " : "Position "}
+            <span className="font-mono text-navy">{question.positions.join(" und ")}</span>
+          </span>
+          {", "}
+          <span data-testid="answer-editions">
+            Fassung {longDate(question.from_edition)} → Fassung {longDate(question.to_edition)}
+          </span>
+        </p>
+        <p className="flex flex-wrap gap-2 text-xs">
+          <span className="chip-version" data-testid="answer-search-way">
+            {search.way}
+          </span>
+          <span className="chip-version" data-testid="answer-mode">
+            {answer.mode}
+          </span>
+          <span className="chip-version" data-testid="answer-model">
+            {answer.model}
+          </span>
+        </p>
+      </header>
+
+      {answer.notices.length ? (
+        <div className="space-y-2" data-testid="answer-notices">
+          {answer.notices.map((notice, i) => (
+            <NoticeCard key={i} notice={notice} />
+          ))}
+        </div>
+      ) : null}
+
+      {answer.positions.map((block) => (
+        <section
+          key={block.position}
+          className="space-y-3 rounded-lg border border-line bg-card p-5"
+          data-testid="block"
+          data-block={block.position}
+        >
+          <h3 className="text-sm font-semibold text-navy">
+            Position <span className="font-mono">{block.position}</span>
+          </h3>
+          <Elements elements={block.elements} onOpen={onOpen} />
+        </section>
+      ))}
+
+      {answer.pair ? (
+        <section className="space-y-3 rounded-lg border border-line bg-card p-5" data-testid="block" data-block="pair">
+          <h3 className="text-sm font-semibold text-navy">
+            Beide Positionen: <span className="font-mono">{answer.pair.positions.join(" und ")}</span>
+          </h3>
+          <Elements elements={answer.pair.elements} onOpen={onOpen} />
+        </section>
+      ) : null}
+
+      <Details answer={answer} />
+    </section>
+  );
+}
+
+function Elements({ elements, onOpen }: { elements: Element[]; onOpen: (source: SourceRef) => void }) {
+  return (
+    <div className="space-y-3">
+      {elements.map((element, i) => {
+        switch (element.kind) {
+          case "value":
+            return <ValueView key={i} card={element} onOpen={onOpen} />;
+          case "text":
+            return <TextView key={i} card={element} onOpen={onOpen} />;
+          case "commentary":
+            return <CommentaryView key={i} card={element} onOpen={onOpen} />;
+          case "notice":
+            return <NoticeCard key={i} notice={element} />;
+        }
+      })}
+    </div>
+  );
+}
+
+function ValueView({ card, onOpen }: { card: ValueCard; onOpen: (source: SourceRef) => void }) {
+  return (
+    <article
+      className="space-y-2 rounded-md border border-line px-4 py-3"
+      data-testid="card"
+      data-kind="value"
+      data-position={card.position}
+    >
+      <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
+        Taxpunkte <span className="chip-version" data-testid="value-state">{card.state}</span>
+      </p>
+      <p className="text-base" data-testid="value-values">
+        <span className="value-certified">{card.from_value} {card.unit}</span>
+        {" → "}
+        <span className="value-certified">{card.to_value} {card.unit}</span>
+      </p>
+      <p className="text-xs text-body" data-testid="value-editions">
+        Fassung {longDate(card.from_edition)} → Fassung {longDate(card.to_edition)}
+      </p>
+      {card.difference !== null ? (
+        <p className="text-sm text-body" data-testid="value-difference">
+          Differenz <span className="font-mono text-navy">{card.difference} {card.unit}</span>
+          {card.difference_label ? <span className="chip-version ml-2">{card.difference_label}</span> : null}
+        </p>
+      ) : null}
+      <Sources sources={card.sources} onOpen={onOpen} />
+    </article>
+  );
+}
+
+function TextView({ card, onOpen }: { card: TextCard; onOpen: (source: SourceRef) => void }) {
+  return (
+    <article
+      className="space-y-2 rounded-md border border-line px-4 py-3"
+      data-testid="card"
+      data-kind="text"
+      data-position={card.position}
+      data-column={card.column}
+    >
+      <p className="text-xs font-medium text-muted">
+        Spalte <span className="text-navy" data-testid="text-column">{card.column}</span>
+      </p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1">
+          <p className="text-xs text-muted" data-testid="text-from-cell">
+            Fassung {longDate(card.change.from_edition)}, Zelle <span className="font-mono text-navy">{card.from_cell}</span>
+          </p>
+          <p className="whitespace-pre-wrap break-words text-sm text-navy" data-testid="text-from">
+            {card.from_text}
+          </p>
+        </div>
+        <div className="space-y-1">
+          <p className="text-xs text-muted" data-testid="text-to-cell">
+            Fassung {longDate(card.change.to_edition)}, Zelle <span className="font-mono text-navy">{card.to_cell}</span>
+          </p>
+          <p className="whitespace-pre-wrap break-words text-sm text-navy" data-testid="text-to">
+            {card.to_text}
+          </p>
+        </div>
+      </div>
+      <p className="text-xs text-muted" data-testid="text-label">
+        {card.label}
+      </p>
+      <Sources sources={card.sources} onOpen={onOpen} />
+    </article>
+  );
+}
+
+function CommentaryView({ card, onOpen }: { card: CommentaryCard; onOpen: (source: SourceRef) => void }) {
+  return (
+    <article
+      className="space-y-2 rounded-md border border-line px-4 py-3"
+      data-testid="card"
+      data-kind="commentary"
+      data-role={card.role}
+      data-position={card.positions.join(" ")}
+    >
+      <h4 className="text-sm font-semibold text-navy" data-testid="commentary-heading">
+        {card.role_heading}
+      </h4>
+      <blockquote className="rounded-md border-l-4 border-sky bg-bg px-3 py-2 text-sm text-body" data-testid="commentary-text">
+        {card.text}
+      </blockquote>
+      {card.bridges.map((bridge, i) => (
+        <BridgeView key={i} bridge={bridge} onOpen={onOpen} />
+      ))}
+      <Sources sources={card.sources} onOpen={onOpen} />
+      <p className="text-xs text-muted" data-testid="commentary-found">
+        {FOUND_LABEL}: {card.found}
+      </p>
+    </article>
+  );
+}
+
+function BridgeView({ bridge, onOpen }: { bridge: Bridge; onOpen: (source: SourceRef) => void }) {
+  return (
+    <div
+      className="space-y-1 rounded-md bg-bg px-3 py-2 text-sm"
+      data-testid="bridge"
+      data-bridge-kind={bridge.kind}
+      data-position={bridge.position}
+    >
+      <p className="font-medium text-navy" data-testid="bridge-label">
+        {bridge.label}
+      </p>
+      {bridge.text !== null ? (
+        <p className="text-body" data-testid="bridge-text">
+          {bridge.text}
+        </p>
+      ) : null}
+      {bridge.sources.length ? <Sources sources={bridge.sources} onOpen={onOpen} /> : null}
+    </div>
+  );
+}
+
+function NoticeCard({ notice }: { notice: Notice }) {
+  return (
+    <article
+      className="space-y-1 rounded-md bg-warning/10 px-4 py-3 text-sm"
+      data-testid="card"
+      data-kind="notice"
+      data-code={notice.code}
+      data-position={notice.position ?? undefined}
+    >
+      <p className="font-medium text-body" data-testid="notice-text">
+        {notice.text}
+      </p>
+      {notice.position !== null || notice.column !== null || notice.reference !== null ? (
+        <p className="flex flex-wrap gap-3 text-xs text-muted">
+          {notice.position !== null ? (
+            <span data-testid="notice-position">
+              Position <span className="font-mono">{notice.position}</span>
+            </span>
+          ) : null}
+          {notice.column !== null ? <span data-testid="notice-column">Spalte {notice.column}</span> : null}
+          {notice.reference !== null ? <span data-testid="notice-reference">{notice.reference}</span> : null}
+        </p>
+      ) : null}
+    </article>
+  );
+}
+
+/** Where a source opens: its page, or its workbook cells. */
+export function sourcePlace(source: SourceRef): string {
+  if (source.mode === "cells") return (source.cells.length > 1 ? "Zellen " : "Zelle ") + source.cells.join(", ");
+  return "S. " + source.page;
+}
+
+function Sources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (source: SourceRef) => void }) {
+  if (!sources.length) return null;
+  return (
+    <p className="flex flex-wrap gap-2" data-testid="sources">
+      {sources.map((source, i) => (
+        <button
+          key={i}
+          type="button"
+          onClick={() => onOpen(source)}
+          data-testid="source"
+          data-kind={source.kind}
+          data-edition={source.edition}
+          data-mode={source.mode}
+          data-sha={source.document_sha256}
+          data-page={source.page ?? undefined}
+          data-cells={source.mode === "cells" ? source.cells.join(" ") : undefined}
+          className="rounded border border-line px-2 py-1 text-xs text-blue hover:border-sky hover:text-navy"
+        >
+          {source.label}, {longDate(source.edition)}, {sourcePlace(source)}
+        </button>
+      ))}
+    </p>
+  );
+}
+
+function Details({ answer }: { answer: EvidenceAnswer }) {
+  const approvals = [answer.positions.flatMap((b) => b.elements), answer.pair?.elements ?? []]
+    .flat()
+    .flatMap((e) => (e.kind === "commentary" ? [e.approval] : []));
+  const { search } = answer;
+  return (
+    <details className="rounded-lg border border-line bg-card p-4 text-xs text-body" data-testid="answer-details">
+      <summary className="cursor-pointer text-sm font-semibold text-navy">Kennungen und Suchlauf</summary>
+      <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+        <dt className="text-muted">Antwort</dt>
+        <dd className="font-mono" data-testid="detail-answer-id">{answer.answer_id}</dd>
+        <dt className="text-muted">Revision</dt>
+        <dd className="font-mono" data-testid="detail-revision">{answer.revision}</dd>
+        <dt className="text-muted">Vergleich</dt>
+        <dd className="break-all font-mono">{answer.question.comparison_key}</dd>
+        <dt className="text-muted">Freigaben</dt>
+        <dd className="font-mono" data-testid="detail-approvals">
+          {approvals.length ? approvals.map((id, i) => <span key={i} className="block">{id}</span>) : "keine"}
+        </dd>
+        <dt className="text-muted">Suche</dt>
+        <dd data-testid="detail-search-state">{search.state}</dd>
+        <dt className="text-muted">Index</dt>
+        <dd className="font-mono" data-testid="detail-index">
+          {search.index_schema ?? "nicht ermittelt"}
+          {search.index_revision !== null ? ", Revision " + search.index_revision : ""}
+        </dd>
+      </dl>
+      {search.runs.map((run) => (
+        <div key={run.position} className="mt-3" data-testid="detail-run" data-position={run.position}>
+          <p className="font-medium text-navy">
+            Rangliste <span className="font-mono">{run.position}</span>
+          </p>
+          <ol className="mt-1 space-y-0.5 font-mono">
+            {run.ranks.map((rank) => (
+              <li key={rank.rank} data-testid="detail-rank">
+                {rank.rank}. {rank.passage_id}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </details>
+  );
+}

@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/vergleichsarm/page";
 import { type AgentRunResponse } from "@/lib/analyst";
 
 /**

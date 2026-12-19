@@ -20,7 +20,7 @@ async function mockCase(page: Page, name: string | null) {
 /** The real journey up to the agent's MOCK answer for 4700.00. */
 async function mockRunFor4700(page: Page, name: string): Promise<Locator> {
   await mockCase(page, name);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   await expect(page.getByTestId("mock-notice")).toBeVisible();
   if (await page.getByTestId("import-start").isVisible()) await page.getByTestId("import-start").click();
   await expect(page.getByTestId("import-status")).toHaveText("erledigt", { timeout: 15_000 });

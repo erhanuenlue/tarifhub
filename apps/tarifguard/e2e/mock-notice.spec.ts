@@ -11,7 +11,7 @@ test("mock mode: a visible mock notice, and a stored agent answer labelled as a 
   await expect(page.getByTestId("mock-notice")).toBeVisible();
   await expect(page.getByTestId("mock-notice")).toContainText("Mock-Daten");
 
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   await expect(page.getByTestId("mock-notice")).toBeVisible();
   await expect(page.getByTestId("edition-2026-07-01")).toBeVisible();
   if (await page.getByTestId("import-start").isVisible()) await page.getByTestId("import-start").click();

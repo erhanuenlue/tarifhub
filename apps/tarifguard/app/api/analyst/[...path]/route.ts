@@ -15,8 +15,14 @@ import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
  *   health · editions · brief · imports · imports/latest
  *   comparisons · comparisons/{key} · comparisons/{key}/positions/{code}
  *   sources/{sha256} · sources/{sha256}/cells · sources/{sha256}/pages/{n}[/image]
- * Allowed POSTs: agent-runs (a fresh answer of the bounded agent) and imports (start the import
- * of an approved edition; the API runs it in the background).
+ * Allowed POSTs: agent-runs (a fresh answer of the bounded agent), imports (start the import
+ * of an approved edition; the API runs it in the background), and the two of the evidence answer
+ * (Belegantwort, built by code, no model): evidence-answers (revision 1 of a new answer to one or
+ * two positions of a stored comparison) and evidence-answers/{answer_id}/search (revision 2, the
+ * simple search's ranks beside the same cards). These two are added deliberately: their bodies are
+ * checked strictly (exactly comparison and positions; an empty object for the search), the answer
+ * ID by its pattern, and the API's JSON is relayed byte for byte. They need no provider and check
+ * no configuration of one: nothing on them reaches a model.
  * The brief's query is validated before it leaves the console (positions in the BAG notation,
  * ISO dates), so a malformed request is answered here with a 400 problem.
  */
@@ -125,6 +131,27 @@ const AgentRunBody = z.object({
   comparison: z.string().regex(KEY).optional(),
 });
 const ImportBody = z.object({ edition: z.string().regex(ISO_DATE) });
+/** The evidence answer's question: exactly the comparison's key and one or two distinct positions. */
+const EvidenceBody = z
+  .strictObject({
+    comparison: z.string().regex(KEY),
+    positions: z.array(z.string().regex(BAG_CODE)).min(1).max(2),
+  })
+  .refine((body) => new Set(body.positions).size === body.positions.length, {
+    message: "the positions must be distinct",
+    path: ["positions"],
+  });
+const SearchBody = z.strictObject({});
+const ANSWER_ID = /^ea-[0-9a-f]{16}$/;
+const EVIDENCE_TIMEOUT_MS = 300_000; // the first search of a cold process loads the e5 model
+
+/** The evidence answer's two POSTs: evidence-answers, evidence-answers/{answer_id}/search. */
+function evidencePath(path: string[]): "answer" | "search" | null {
+  if (path[0] !== "evidence-answers") return null;
+  if (path.length === 1) return "answer";
+  if (path.length === 3 && ANSWER_ID.test(path[1]) && path[2] === "search") return "search";
+  return null;
+}
 const AGENT_TIMEOUT_MS = 900_000; // a local model on a CPU-only host can take minutes
 
 /**
@@ -200,6 +227,8 @@ function fromThisConsole(req: NextRequest): boolean {
 export async function POST(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const instance = req.nextUrl.pathname;
   const { path } = await context.params;
+  const evidence = evidencePath(path);
+  if (evidence) return evidencePost(req, path, evidence, instance);
   if (path.length !== 1 || !["agent-runs", "imports"].includes(path[0])) {
     return problem({ status: 404, detail: "no such Change Analyst path", instance });
   }
@@ -234,4 +263,47 @@ export async function POST(req: NextRequest, context: { params: Promise<{ path: 
     return upstreamProblem({ status: upstream.status, body, instance, fallbackDetail: "the Analyst API answered " + upstream.status });
   }
   return NextResponse.json(body, { status: upstream.status, headers: { "cache-control": "no-store" } });
+}
+
+/**
+ * The evidence answer's POSTs: the same origin check as every state-changing request, a strictly
+ * checked body, and the API's answer relayed verbatim (its JSON text unchanged, a problem as the
+ * API wrote it). No provider is chosen or checked here.
+ */
+async function evidencePost(req: NextRequest, path: string[], which: "answer" | "search", instance: string) {
+  if (!fromThisConsole(req)) {
+    return problem({ status: 403, title: "Anfrage abgelehnt", detail: "only this console's own page may ask for an evidence answer", instance });
+  }
+  let raw: unknown;
+  try {
+    raw = await req.json();
+  } catch {
+    return problem({ status: 400, detail: "invalid JSON body", instance });
+  }
+  const parsed = (which === "answer" ? EvidenceBody : SearchBody).safeParse(raw);
+  if (!parsed.success) return problemFromZod(parsed.error, instance);
+  const base = baseUrl();
+  if (!base) {
+    return problem({ status: 502, title: "Analyst-Dienst nicht konfiguriert", detail: "ANALYST_BASE_URL is not set on the console server", instance });
+  }
+  const target = base + "/api/v1/" + path.map(encodeURIComponent).join("/");
+  let upstream: { status: number; text: string };
+  try {
+    upstream = await postJson(target, which === "answer" ? JSON.stringify(parsed.data) : "{}", EVIDENCE_TIMEOUT_MS);
+  } catch (err) {
+    return problem({ status: 502, title: "Analyst-Dienst nicht erreichbar", detail: "the Analyst API did not answer: " + (err as Error).name, instance });
+  }
+  if (upstream.status < 200 || upstream.status >= 300) {
+    let body: unknown = null;
+    try {
+      body = JSON.parse(upstream.text);
+    } catch {
+      body = null;
+    }
+    return upstreamProblem({ status: upstream.status, body, instance, fallbackDetail: "the Analyst API answered " + upstream.status });
+  }
+  return new NextResponse(upstream.text, {
+    status: upstream.status,
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  });
 }

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/vergleichsarm/page";
 
 /**
  * Issue #157: a native API started without TARIFHUB_ANALYST_STORE_URL answers 503 "Speicher nicht

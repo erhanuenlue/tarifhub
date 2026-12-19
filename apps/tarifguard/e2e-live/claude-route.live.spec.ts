@@ -30,7 +30,7 @@ const REFUSED = /^Aussage \d+: (zurückgehalten|nicht bestätigt|nicht geprüft)
 test.skip(!["local", "claude"].includes(ROUTE), "a paid run: set ANALYST_E2E_ROUTE=local or claude");
 
 async function open4700(page: Page) {
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   await expect(page.getByTestId("edition-2026-07-01")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId("mock-notice")).toHaveCount(0);
   if (await page.getByTestId("import-start").isVisible()) await page.getByTestId("import-start").click();

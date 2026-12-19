@@ -102,7 +102,7 @@ export function mayRetry(tried: Tried, before: Set<string>): boolean {
 }
 
 export async function ask(page: Page, codes: string[]): Promise<{ tried: Tried; body: AgentRunResponse | null }> {
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   await expect(page.getByTestId("edition-2026-07-01")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId("mock-notice")).toHaveCount(0);
   await expect(page.getByTestId("comparison")).toBeVisible({ timeout: 60_000 });
