@@ -65,3 +65,13 @@ apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:10
 apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:17
 apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:1397
 apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:2049
+
+# False positives (PR #218, pair B ticket, 2026-12-19): "comparison_key" is the SHA-256 that identifies the stored
+# comparison of July 2026 (ADR-035), not a secret. The console fixture rebuilt from the API adds it on three lines;
+# two red test logs of the evidence folder print it in pytest's shortened repr. Global fingerprints (file:rule:line),
+# so they also hold for the squash-merge commit.
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:1914
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:2953
+apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:3340
+docs/evidence/2026-12-18-pair-b/red/red-u-pytest.txt:generic-api-key:14
+docs/evidence/2026-12-18-pair-b/red/red-s-pytest.txt:generic-api-key:14
