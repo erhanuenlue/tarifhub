@@ -1,0 +1,741 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+ RUN  v2.1.9 <base worktree>/apps/tarifguard
+
+ ❯ tests/unit/question-evidence.test.tsx (0 test)
+ ❯ tests/unit/question-evidence-page.test.tsx (3 tests | 1 failed) 2292ms
+   × the question's evidence on the page > shows both positions of pair B once the second brief is loaded, and the answer's official lines point to it 1463ms
+     → Unable to find an element by: [data-testid="question-evidence"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-6"
+      lang="de"
+    >
+      <header
+        class="space-y-1"
+      >
+        <h1
+          class="text-xl font-semibold text-navy"
+        >
+          Change Analyst
+        </h1>
+        <p
+          class="max-w-3xl text-sm leading-relaxed text-body"
+        >
+          Was hat sich zwischen zwei Fassungen der Analysenliste geändert, warum, und wo steht es? Eine neue, freigegebene Fassung wird hier importiert; danach läuft alles von selbst: Import der Datensätze, deterministischer Fassungsvergleich, Suchindex, ein Brief pro betroffener Position und das abschnittsweise Lesen des BAG-Kommentars durch ein lokales Sprachmodell. Werte stammen immer aus dem Vergleich der eingefrorenen Datensätze; jede Aussage führt zu ihrem Original.
+        </p>
+      </header>
+      <section
+        class="space-y-3 rounded-lg border border-line bg-card p-5"
+        data-testid="import-panel"
+      >
+        <h2
+          class="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy"
+        >
+          Fassungen und Import
+          <span
+            class="text-xs font-normal text-muted"
+          >
+            amtliche BAG-Dateien, per SHA-256 im Manifest festgelegt
+          </span>
+        </h2>
+        <ul
+          class="space-y-1 text-sm"
+          data-testid="editions"
+        >
+          <li
+            class="flex flex-wrap items-center gap-2"
+            data-testid="edition-2026-01-01"
+          >
+            <span
+              class="w-40 font-medium text-navy"
+            >
+              1. Januar 2026
+            </span>
+            <span
+              class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+            >
+              importiert · 
+              1279
+               Positionen
+            </span>
+            <span
+              class="text-xs text-muted"
+            >
+              3
+               Dokumente
+            </span>
+          </li>
+          <li
+            class="flex flex-wrap items-center gap-2"
+            data-testid="edition-2026-07-01"
+          >
+            <span
+              class="w-40 font-medium text-navy"
+            >
+              1. Juli 2026
+            </span>
+            <span
+              class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+            >
+              importiert · 
+              1280
+               Positionen
+            </span>
+            <span
+              class="text-xs text-muted"
+            >
+              4
+               Dokumente
+            </span>
+          </li>
+        </ul>
+        <div
+          class="flex flex-wrap gap-2"
+        >
+          <button
+            class="rounded-md border border-line px-4 py-2 text-sm text-blue transition hover:border-blue hover:text-navy disabled:opacity-50"
+            data-testid="import-again"
+            type="button"
+          >
+            Fassung 
+            1. Juli 2026
+             erneut importieren (Prüfung: nichts doppelt)
+          </button>
+        </div>
+      </section>
+      <section
+        class="space-y-4 rounded-lg border border-line bg-card p-5"
+        data-testid="comparison"
+      >
+        <h2
+          class="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy"
+        >
+          Vergleich 
+          1. Januar 2026
+           → 
+          1. Juli 2026
+          <span
+            class="font-mono text-xs font-normal text-muted"
+            title="2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b"
+          >
+            2189a66b2718
+            …
+          </span>
+          <span
+            class="text-xs font-normal text-muted"
+          >
+            aus Import 
+            imp-20261203T194928Z-e6c76ca1
+          </span>
+        </h2>
+        <div
+          class="grid gap-3 sm:grid-cols-3"
+          data-testid="coverage-summary"
+        >
+          <div
+            class="rounded-md border border-line bg-bg px-3 py-2"
+          >
+            <p
+              class="text-xs text-muted"
+            >
+              Betroffene Positionen
+            </p>
+            <p
+              class="text-lg font-semibold text-navy"
+            >
+              174
+            </p>
+            <p
+              class="text-xs text-body"
+            >
+              12
+               Wert geändert · 
+              1
+               neu · 
+              0
+               gestrichen · 
+              161
+               nur Text (Textvergleich 
+              vollständig
+              )
+            </p>
+          </div>
+          <div
+            data-testid="reason-totals"
+          >
+            <div
+              class="ai-content h-full space-y-2 text-xs"
+            >
+              <p>
+                Begründungen · KI-Zuordnung (lokales Modell), je Status
+              </p>
+              <ul
+                class="space-y-1"
+              >
+                <li
+                  class="flex flex-col items-start g...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-6"
+      lang="de"
+    >
+      <header
+        class="space-y-1"
+      >
+        <h1
+          class="text-xl font-semibold text-navy"
+        >
+          Change Analyst
+        </h1>
+        <p
+          class="max-w-3xl text-sm leading-relaxed text-body"
+        >
+          Was hat sich zwischen zwei Fassungen der Analysenliste geändert, warum, und wo steht es? Eine neue, freigegebene Fassung wird hier importiert; danach läuft alles von selbst: Import der Datensätze, deterministischer Fassungsvergleich, Suchindex, ein Brief pro betroffener Position und das abschnittsweise Lesen des BAG-Kommentars durch ein lokales Sprachmodell. Werte stammen immer aus dem Vergleich der eingefrorenen Datensätze; jede Aussage führt zu ihrem Original.
+        </p>
+      </header>
+      <section
+        class="space-y-3 rounded-lg border border-line bg-card p-5"
+        data-testid="import-panel"
+      >
+        <h2
+          class="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy"
+        >
+          Fassungen und Import
+          <span
+            class="text-xs font-normal text-muted"
+          >
+            amtliche BAG-Dateien, per SHA-256 im Manifest festgelegt
+          </span>
+        </h2>
+        <ul
+          class="space-y-1 text-sm"
+          data-testid="editions"
+        >
+          <li
+            class="flex flex-wrap items-center gap-2"
+            data-testid="edition-2026-01-01"
+          >
+            <span
+              class="w-40 font-medium text-navy"
+            >
+              1. Januar 2026
+            </span>
+            <span
+              class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+            >
+              importiert · 
+              1279
+               Positionen
+            </span>
+            <span
+              class="text-xs text-muted"
+            >
+              3
+               Dokumente
+            </span>
+          </li>
+          <li
+            class="flex flex-wrap items-center gap-2"
+            data-testid="edition-2026-07-01"
+          >
+            <span
+              class="w-40 font-medium text-navy"
+            >
+              1. Juli 2026
+            </span>
+            <span
+              class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+            >
+              importiert · 
+              1280
+               Positionen
+            </span>
+            <span
+              class="text-xs text-muted"
+            >
+              4
+               Dokumente
+            </span>
+          </li>
+        </ul>
+        <div
+          class="flex flex-wrap gap-2"
+        >
+          <button
+            class="rounded-md border border-line px-4 py-2 text-sm text-blue transition hover:border-blue hover:text-navy disabled:opacity-50"
+            data-testid="import-again"
+            type="button"
+          >
+            Fassung 
+            1. Juli 2026
+             erneut importieren (Prüfung: nichts doppelt)
+          </button>
+        </div>
+      </section>
+      <section
+        class="space-y-4 rounded-lg border border-line bg-card p-5"
+        data-testid="comparison"
+      >
+        <h2
+          class="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy"
+        >
+          Vergleich 
+          1. Januar 2026
+           → 
+          1. Juli 2026
+          <span
+            class="font-mono text-xs font-normal text-muted"
+            title="2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b"
+          >
+            2189a66b2718
+            …
+          </span>
+          <span
+            class="text-xs font-normal text-muted"
+          >
+            aus Import 
+            imp-20261203T194928Z-e6c76ca1
+          </span>
+        </h2>
+        <div
+          class="grid gap-3 sm:grid-cols-3"
+          data-testid="coverage-summary"
+        >
+          <div
+            class="rounded-md border border-line bg-bg px-3 py-2"
+          >
+            <p
+              class="text-xs text-muted"
+            >
+              Betroffene Positionen
+            </p>
+            <p
+              class="text-lg font-semibold text-navy"
+            >
+              174
+            </p>
+            <p
+              class="text-xs text-body"
+            >
+              12
+               Wert geändert · 
+              1
+               neu · 
+              0
+               gestrichen · 
+              161
+               nur Text (Textvergleich 
+              vollständig
+              )
+            </p>
+          </div>
+          <div
+            data-testid="reason-totals"
+          >
+            <div
+              class="ai-content h-full space-y-2 text-xs"
+            >
+              <p>
+                Begründungen · KI-Zuordnung (lokales Modell), je Status
+              </p>
+              <ul
+                class="space-y-1"
+              >
+                <li
+                  class="flex flex-col items-start g...
+   ✓ the question's evidence on the page > is absent for pair A, whose official lines stay as they were 548ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/question-evidence.test.tsx [ tests/unit/question-evidence.test.tsx ]
+Error: Failed to resolve import "@/components/analyst/QuestionEvidence" from "tests/unit/question-evidence.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: <base worktree>/apps/tarifguard/tests/unit/question-evidence.test.tsx:6:33
+  3  |  import path from "node:path";
+  4  |  import { fireEvent, render, screen, within } from "@testing-library/react";
+  5  |  import { QuestionEvidence } from "@/components/analyst/QuestionEvidence";
+     |                                    ^
+  6  |  const DEMO = JSON.parse(readFileSync(path.join(process.cwd(), "tests/fixtures/analyst-demo.json"), "utf8"));
+  7  |  const brief = (code) => DEMO.positions[code];
+ ❯ TransformPluginContext._formatError ../../../../../../../../..<repo>/apps/tarifguard/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41
+ ❯ TransformPluginContext.error ../../../../../../../../..<repo>/apps/tarifguard/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16
+ ❯ normalizeUrl ../../../../../../../../..<repo>/apps/tarifguard/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23
+ ❯ ../../../../../../../../..<repo>/apps/tarifguard/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+ ❯ TransformPluginContext.transform ../../../../../../../../..<repo>/apps/tarifguard/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7
+ ❯ PluginContainer.transform ../../../../../../../../..<repo>/apps/tarifguard/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18
+ ❯ loadAndTransform ../../../../../../../../..<repo>/apps/tarifguard/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/question-evidence-page.test.tsx > the question's evidence on the page > shows both positions of pair B once the second brief is loaded, and the answer's official lines point to it
+TestingLibraryElementError: Unable to find an element by: [data-testid="question-evidence"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-6"
+      lang="de"
+    >
+      <header
+        class="space-y-1"
+      >
+        <h1
+          class="text-xl font-semibold text-navy"
+        >
+          Change Analyst
+        </h1>
+        <p
+          class="max-w-3xl text-sm leading-relaxed text-body"
+        >
+          Was hat sich zwischen zwei Fassungen der Analysenliste geändert, warum, und wo steht es? Eine neue, freigegebene Fassung wird hier importiert; danach läuft alles von selbst: Import der Datensätze, deterministischer Fassungsvergleich, Suchindex, ein Brief pro betroffener Position und das abschnittsweise Lesen des BAG-Kommentars durch ein lokales Sprachmodell. Werte stammen immer aus dem Vergleich der eingefrorenen Datensätze; jede Aussage führt zu ihrem Original.
+        </p>
+      </header>
+      <section
+        class="space-y-3 rounded-lg border border-line bg-card p-5"
+        data-testid="import-panel"
+      >
+        <h2
+          class="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy"
+        >
+          Fassungen und Import
+          <span
+            class="text-xs font-normal text-muted"
+          >
+            amtliche BAG-Dateien, per SHA-256 im Manifest festgelegt
+          </span>
+        </h2>
+        <ul
+          class="space-y-1 text-sm"
+          data-testid="editions"
+        >
+          <li
+            class="flex flex-wrap items-center gap-2"
+            data-testid="edition-2026-01-01"
+          >
+            <span
+              class="w-40 font-medium text-navy"
+            >
+              1. Januar 2026
+            </span>
+            <span
+              class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+            >
+              importiert · 
+              1279
+               Positionen
+            </span>
+            <span
+              class="text-xs text-muted"
+            >
+              3
+               Dokumente
+            </span>
+          </li>
+          <li
+            class="flex flex-wrap items-center gap-2"
+            data-testid="edition-2026-07-01"
+          >
+            <span
+              class="w-40 font-medium text-navy"
+            >
+              1. Juli 2026
+            </span>
+            <span
+              class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+            >
+              importiert · 
+              1280
+               Positionen
+            </span>
+            <span
+              class="text-xs text-muted"
+            >
+              4
+               Dokumente
+            </span>
+          </li>
+        </ul>
+        <div
+          class="flex flex-wrap gap-2"
+        >
+          <button
+            class="rounded-md border border-line px-4 py-2 text-sm text-blue transition hover:border-blue hover:text-navy disabled:opacity-50"
+            data-testid="import-again"
+            type="button"
+          >
+            Fassung 
+            1. Juli 2026
+             erneut importieren (Prüfung: nichts doppelt)
+          </button>
+        </div>
+      </section>
+      <section
+        class="space-y-4 rounded-lg border border-line bg-card p-5"
+        data-testid="comparison"
+      >
+        <h2
+          class="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy"
+        >
+          Vergleich 
+          1. Januar 2026
+           → 
+          1. Juli 2026
+          <span
+            class="font-mono text-xs font-normal text-muted"
+            title="2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b"
+          >
+            2189a66b2718
+            …
+          </span>
+          <span
+            class="text-xs font-normal text-muted"
+          >
+            aus Import 
+            imp-20261203T194928Z-e6c76ca1
+          </span>
+        </h2>
+        <div
+          class="grid gap-3 sm:grid-cols-3"
+          data-testid="coverage-summary"
+        >
+          <div
+            class="rounded-md border border-line bg-bg px-3 py-2"
+          >
+            <p
+              class="text-xs text-muted"
+            >
+              Betroffene Positionen
+            </p>
+            <p
+              class="text-lg font-semibold text-navy"
+            >
+              174
+            </p>
+            <p
+              class="text-xs text-body"
+            >
+              12
+               Wert geändert · 
+              1
+               neu · 
+              0
+               gestrichen · 
+              161
+               nur Text (Textvergleich 
+              vollständig
+              )
+            </p>
+          </div>
+          <div
+            data-testid="reason-totals"
+          >
+            <div
+              class="ai-content h-full space-y-2 text-xs"
+            >
+              <p>
+                Begründungen · KI-Zuordnung (lokales Modell), je Status
+              </p>
+              <ul
+                class="space-y-1"
+              >
+                <li
+                  class="flex flex-col items-start g...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="space-y-6"
+      lang="de"
+    >
+      <header
+        class="space-y-1"
+      >
+        <h1
+          class="text-xl font-semibold text-navy"
+        >
+          Change Analyst
+        </h1>
+        <p
+          class="max-w-3xl text-sm leading-relaxed text-body"
+        >
+          Was hat sich zwischen zwei Fassungen der Analysenliste geändert, warum, und wo steht es? Eine neue, freigegebene Fassung wird hier importiert; danach läuft alles von selbst: Import der Datensätze, deterministischer Fassungsvergleich, Suchindex, ein Brief pro betroffener Position und das abschnittsweise Lesen des BAG-Kommentars durch ein lokales Sprachmodell. Werte stammen immer aus dem Vergleich der eingefrorenen Datensätze; jede Aussage führt zu ihrem Original.
+        </p>
+      </header>
+      <section
+        class="space-y-3 rounded-lg border border-line bg-card p-5"
+        data-testid="import-panel"
+      >
+        <h2
+          class="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy"
+        >
+          Fassungen und Import
+          <span
+            class="text-xs font-normal text-muted"
+          >
+            amtliche BAG-Dateien, per SHA-256 im Manifest festgelegt
+          </span>
+        </h2>
+        <ul
+          class="space-y-1 text-sm"
+          data-testid="editions"
+        >
+          <li
+            class="flex flex-wrap items-center gap-2"
+            data-testid="edition-2026-01-01"
+          >
+            <span
+              class="w-40 font-medium text-navy"
+            >
+              1. Januar 2026
+            </span>
+            <span
+              class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+            >
+              importiert · 
+              1279
+               Positionen
+            </span>
+            <span
+              class="text-xs text-muted"
+            >
+              3
+               Dokumente
+            </span>
+          </li>
+          <li
+            class="flex flex-wrap items-center gap-2"
+            data-testid="edition-2026-07-01"
+          >
+            <span
+              class="w-40 font-medium text-navy"
+            >
+              1. Juli 2026
+            </span>
+            <span
+              class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+            >
+              importiert · 
+              1280
+               Positionen
+            </span>
+            <span
+              class="text-xs text-muted"
+            >
+              4
+               Dokumente
+            </span>
+          </li>
+        </ul>
+        <div
+          class="flex flex-wrap gap-2"
+        >
+          <button
+            class="rounded-md border border-line px-4 py-2 text-sm text-blue transition hover:border-blue hover:text-navy disabled:opacity-50"
+            data-testid="import-again"
+            type="button"
+          >
+            Fassung 
+            1. Juli 2026
+             erneut importieren (Prüfung: nichts doppelt)
+          </button>
+        </div>
+      </section>
+      <section
+        class="space-y-4 rounded-lg border border-line bg-card p-5"
+        data-testid="comparison"
+      >
+        <h2
+          class="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy"
+        >
+          Vergleich 
+          1. Januar 2026
+           → 
+          1. Juli 2026
+          <span
+            class="font-mono text-xs font-normal text-muted"
+            title="2189a66b2718d7611d4f670a5c695c39447b782a87f318b54122be7b2adcb13b"
+          >
+            2189a66b2718
+            …
+          </span>
+          <span
+            class="text-xs font-normal text-muted"
+          >
+            aus Import 
+            imp-20261203T194928Z-e6c76ca1
+          </span>
+        </h2>
+        <div
+          class="grid gap-3 sm:grid-cols-3"
+          data-testid="coverage-summary"
+        >
+          <div
+            class="rounded-md border border-line bg-bg px-3 py-2"
+          >
+            <p
+              class="text-xs text-muted"
+            >
+              Betroffene Positionen
+            </p>
+            <p
+              class="text-lg font-semibold text-navy"
+            >
+              174
+            </p>
+            <p
+              class="text-xs text-body"
+            >
+              12
+               Wert geändert · 
+              1
+               neu · 
+              0
+               gestrichen · 
+              161
+               nur Text (Textvergleich 
+              vollständig
+              )
+            </p>
+          </div>
+          <div
+            data-testid="reason-totals"
+          >
+            <div
+              class="ai-content h-full space-y-2 text-xs"
+            >
+              <p>
+                Begründungen · KI-Zuordnung (lokales Modell), je Status
+              </p>
+              <ul
+                class="space-y-1"
+              >
+                <li
+                  class="flex flex-col items-start g...
+ ❯ waitForWrapper ../../../../../../../../..<repo>/apps/tarifguard/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../../../../../../..<repo>/apps/tarifguard/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/unit/question-evidence-page.test.tsx:65:32
+     63|     api();
+     64|     await open("1012.00", "1745.00");
+     65|     const block = await screen.findByTestId("question-evidence");
+       |                                ^
+     66|     expect(within(block).getByTestId("question-evidence-1012.00")).toB…
+     67|     expect(within(block).getByTestId("question-evidence-1745.00")).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  2 failed (2)
+      Tests  1 failed | 2 passed (3)
+   Start at  01:30:57
+   Duration  3.24s (transform 134ms, setup 224ms, collect 146ms, tests 2.29s, environment 855ms, prepare 93ms)
+

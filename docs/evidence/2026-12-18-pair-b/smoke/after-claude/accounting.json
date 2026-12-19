@@ -1,0 +1,272 @@
+{
+ "runs": [
+  {
+   "run_id": "ca-20261219T000509Z-1306b044",
+   "accounts": [
+    {
+     "provider": "anthropic",
+     "who": "answering model claude-opus-5-5",
+     "requests": 4,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.100856,
+     "token_counts": 2
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 10,
+     "attempts": 10,
+     "failed": 0,
+     "cost_usd": 0.001989
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.054904
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 2,
+     "attempts": 2,
+     "failed": 0,
+     "cost_usd": 0.077376
+    }
+   ],
+   "by_provider": {
+    "anthropic": {
+     "requests": 4,
+     "attempts": 1,
+     "cost_usd": 0.100856
+    },
+    "openai": {
+     "requests": 13,
+     "attempts": 13,
+     "cost_usd": 0.134269
+    }
+   },
+   "total_usd": 0.235125
+  },
+  {
+   "run_id": "ca-20261219T000548Z-34ab0df0",
+   "accounts": [
+    {
+     "provider": "anthropic",
+     "who": "answering model claude-opus-5-5",
+     "requests": 4,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.121336,
+     "token_counts": 2
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 11,
+     "attempts": 11,
+     "failed": 0,
+     "cost_usd": 0.002201
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.070064
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 4,
+     "attempts": 4,
+     "failed": 0,
+     "cost_usd": 0.125152
+    }
+   ],
+   "by_provider": {
+    "anthropic": {
+     "requests": 4,
+     "attempts": 1,
+     "cost_usd": 0.121336
+    },
+    "openai": {
+     "requests": 16,
+     "attempts": 16,
+     "cost_usd": 0.197417
+    }
+   },
+   "total_usd": 0.318753
+  },
+  {
+   "run_id": "ca-20261219T000627Z-52d76edd",
+   "accounts": [
+    {
+     "provider": "anthropic",
+     "who": "answering model claude-opus-5-5",
+     "requests": 4,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.116656,
+     "token_counts": 2
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 10,
+     "attempts": 10,
+     "failed": 0,
+     "cost_usd": 0.001924
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.058272
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 2,
+     "attempts": 2,
+     "failed": 0,
+     "cost_usd": 0.077816
+    }
+   ],
+   "by_provider": {
+    "anthropic": {
+     "requests": 4,
+     "attempts": 1,
+     "cost_usd": 0.116656
+    },
+    "openai": {
+     "requests": 13,
+     "attempts": 13,
+     "cost_usd": 0.138012
+    }
+   },
+   "total_usd": 0.254668
+  },
+  {
+   "run_id": "ca-20261219T000705Z-728c6828",
+   "accounts": [
+    {
+     "provider": "anthropic",
+     "who": "answering model claude-opus-5-5",
+     "requests": 4,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.11206,
+     "token_counts": 2
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 10,
+     "attempts": 10,
+     "failed": 0,
+     "cost_usd": 0.001978
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.062248
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 5,
+     "attempts": 5,
+     "failed": 0,
+     "cost_usd": 0.166416
+    }
+   ],
+   "by_provider": {
+    "anthropic": {
+     "requests": 4,
+     "attempts": 1,
+     "cost_usd": 0.11206
+    },
+    "openai": {
+     "requests": 16,
+     "attempts": 16,
+     "cost_usd": 0.230642
+    }
+   },
+   "total_usd": 0.342702
+  },
+  {
+   "run_id": "ca-20261219T000743Z-ebe11c75",
+   "accounts": [
+    {
+     "provider": "anthropic",
+     "who": "answering model claude-opus-5-5",
+     "requests": 4,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.132636,
+     "token_counts": 2
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 10,
+     "attempts": 10,
+     "failed": 0,
+     "cost_usd": 0.001399
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.058
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 7,
+     "attempts": 7,
+     "failed": 0,
+     "cost_usd": 0.259472
+    }
+   ],
+   "by_provider": {
+    "anthropic": {
+     "requests": 4,
+     "attempts": 1,
+     "cost_usd": 0.132636
+    },
+    "openai": {
+     "requests": 18,
+     "attempts": 18,
+     "cost_usd": 0.318871
+    }
+   },
+   "total_usd": 0.451507
+  }
+ ],
+ "total_by_provider": {
+  "anthropic": {
+   "requests": 20,
+   "attempts": 5,
+   "cost_usd": 0.583544
+  },
+  "openai": {
+   "requests": 76,
+   "attempts": 76,
+   "cost_usd": 1.019211
+  }
+ },
+ "total_usd": 1.602755
+}

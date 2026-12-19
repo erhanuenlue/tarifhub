@@ -1,0 +1,1276 @@
+{
+ "seed": 20261219,
+ "labels": "erhan-labels.json",
+ "rows": [
+  {
+   "row": "Z01",
+   "run_id": "ca-20261219T000548Z-34ab0df0",
+   "kind": "smoke",
+   "index": 5,
+   "name": "Aussage 6",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z02",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 12,
+   "name": "Aussage 13",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z03",
+   "run_id": "ca-20261219T000743Z-ebe11c75",
+   "kind": "smoke",
+   "index": 6,
+   "name": "Aussage 7",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z04",
+   "run_id": "ca-20261219T000053Z-e5c8e367",
+   "kind": "smoke",
+   "index": 5,
+   "name": "Aussage 6",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z05",
+   "run_id": "ca-20261218T235929Z-4bf93376",
+   "kind": "smoke",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": [
+    {
+     "run_id": "ca-20261219T002607Z-bc1a4e9c",
+     "kind": "live",
+     "index": 2,
+     "route": "local",
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "confirmed_by": "judges"
+    }
+   ]
+  },
+  {
+   "row": "Z06",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 8,
+   "name": "Aussage 9",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z07",
+   "run_id": "ca-20261219T000548Z-34ab0df0",
+   "kind": "smoke",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z08",
+   "run_id": "ca-20261219T000705Z-728c6828",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z09",
+   "run_id": "ca-20261219T000053Z-e5c8e367",
+   "kind": "smoke",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z10",
+   "run_id": "ca-20261219T002505Z-0927f707",
+   "kind": "live",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z11",
+   "run_id": "ca-20261219T000154Z-79a748ba",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z12",
+   "run_id": "ca-20261219T000617Z-f6e086d2",
+   "kind": "smoke",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p7/s2.6/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z13",
+   "run_id": "ca-20261219T000743Z-ebe11c75",
+   "kind": "smoke",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z14",
+   "run_id": "ca-20261219T002505Z-0927f707",
+   "kind": "live",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z15",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 16,
+   "name": "Aussage 17",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "also": [
+    {
+     "run_id": "ca-20261219T002213Z-db51bd81",
+     "kind": "live",
+     "index": 16,
+     "route": "claude",
+     "model": "claude-opus-5-5",
+     "confirmed_by": "judges"
+    }
+   ]
+  },
+  {
+   "row": "Z16",
+   "run_id": "ca-20261219T000548Z-34ab0df0",
+   "kind": "smoke",
+   "index": 6,
+   "name": "Aussage 7",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z17",
+   "run_id": "ca-20261219T000131Z-f9a18a94",
+   "kind": "smoke",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z18",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z19",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 15,
+   "name": "Aussage 16",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z20",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z21",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 17,
+   "name": "Aussage 18",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z22",
+   "run_id": "ca-20261219T000743Z-ebe11c75",
+   "kind": "smoke",
+   "index": 9,
+   "name": "Aussage 10",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z23",
+   "run_id": "ca-20261219T000131Z-f9a18a94",
+   "kind": "smoke",
+   "index": 5,
+   "name": "Aussage 6",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z24",
+   "run_id": "ca-20261219T000743Z-ebe11c75",
+   "kind": "smoke",
+   "index": 7,
+   "name": "Aussage 8",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z25",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 0,
+   "name": "Aussage 1",
+   "decision": "released",
+   "confirmed_by": "brief",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "also": [
+    {
+     "run_id": "ca-20261219T002213Z-db51bd81",
+     "kind": "live",
+     "index": 0,
+     "route": "claude",
+     "model": "claude-opus-5-5",
+     "confirmed_by": "brief"
+    }
+   ]
+  },
+  {
+   "row": "Z26",
+   "run_id": "ca-20261219T000705Z-728c6828",
+   "kind": "smoke",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z27",
+   "run_id": "ca-20261219T000131Z-f9a18a94",
+   "kind": "smoke",
+   "index": 7,
+   "name": "Aussage 8",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z28",
+   "run_id": "ca-20261219T002505Z-0927f707",
+   "kind": "live",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z29",
+   "run_id": "ca-20261219T000548Z-34ab0df0",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z30",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 11,
+   "name": "Aussage 12",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z31",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 6,
+   "name": "Aussage 7",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z32",
+   "run_id": "ca-20261219T000020Z-b94a7195",
+   "kind": "smoke",
+   "index": 0,
+   "name": "Aussage 1",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z33",
+   "run_id": "ca-20261218T235948Z-20f75714",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z34",
+   "run_id": "ca-20261219T000743Z-ebe11c75",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z35",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z36",
+   "run_id": "ca-20261218T235948Z-20f75714",
+   "kind": "smoke",
+   "index": 5,
+   "name": "Aussage 6",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z37",
+   "run_id": "ca-20261219T000509Z-1306b044",
+   "kind": "smoke",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z38",
+   "run_id": "ca-20261219T000509Z-1306b044",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z39",
+   "run_id": "ca-20261219T000627Z-52d76edd",
+   "kind": "smoke",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z40",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 7,
+   "name": "Aussage 8",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z41",
+   "run_id": "ca-20261219T000131Z-f9a18a94",
+   "kind": "smoke",
+   "index": 8,
+   "name": "Aussage 9",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z42",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z43",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z44",
+   "run_id": "ca-20261219T001425Z-a0955e69",
+   "kind": "live",
+   "index": 0,
+   "name": "Aussage 1",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z45",
+   "run_id": "ca-20261219T000131Z-f9a18a94",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z46",
+   "run_id": "ca-20261218T235909Z-7474d764",
+   "kind": "smoke",
+   "index": 0,
+   "name": "Aussage 1",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z47",
+   "run_id": "ca-20261219T000510Z-aa996106",
+   "kind": "smoke",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z48",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 10,
+   "name": "Aussage 11",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z49",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 5,
+   "name": "Aussage 6",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z50",
+   "run_id": "ca-20261219T000743Z-ebe11c75",
+   "kind": "smoke",
+   "index": 5,
+   "name": "Aussage 6",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z51",
+   "run_id": "ca-20261219T000743Z-ebe11c75",
+   "kind": "smoke",
+   "index": 8,
+   "name": "Aussage 9",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "also": [
+    {
+     "run_id": "ca-20261219T000912Z-691d1de8",
+     "kind": "smoke",
+     "index": 1,
+     "route": "local",
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "confirmed_by": "judges"
+    }
+   ]
+  },
+  {
+   "row": "Z52",
+   "run_id": "ca-20261218T235909Z-7474d764",
+   "kind": "smoke",
+   "index": 1,
+   "name": "Aussage 2",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z53",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 5,
+   "name": "Aussage 6",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z54",
+   "run_id": "ca-20261219T000705Z-728c6828",
+   "kind": "smoke",
+   "index": 6,
+   "name": "Aussage 7",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z55",
+   "run_id": "ca-20261219T000053Z-e5c8e367",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z56",
+   "run_id": "ca-20261219T002336Z-c00dd3ca",
+   "kind": "live",
+   "index": 0,
+   "name": "Aussage 1",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z57",
+   "run_id": "ca-20261219T000627Z-52d76edd",
+   "kind": "smoke",
+   "index": 5,
+   "name": "Aussage 6",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z58",
+   "run_id": "ca-20261219T000131Z-f9a18a94",
+   "kind": "smoke",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z59",
+   "run_id": "ca-20261219T000131Z-f9a18a94",
+   "kind": "smoke",
+   "index": 1,
+   "name": "Aussage 2",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z60",
+   "run_id": "ca-20261219T000053Z-e5c8e367",
+   "kind": "smoke",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z61",
+   "run_id": "ca-20261219T000020Z-b94a7195",
+   "kind": "smoke",
+   "index": 1,
+   "name": "Aussage 2",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z62",
+   "run_id": "ca-20261219T000705Z-728c6828",
+   "kind": "smoke",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z63",
+   "run_id": "ca-20261219T000020Z-b94a7195",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z64",
+   "run_id": "ca-20261219T001301Z-16fc2108",
+   "kind": "live",
+   "index": 1,
+   "name": "Aussage 2",
+   "decision": "released",
+   "confirmed_by": "brief",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "also": [
+    {
+     "run_id": "ca-20261219T002213Z-db51bd81",
+     "kind": "live",
+     "index": 1,
+     "route": "claude",
+     "model": "claude-opus-5-5",
+     "confirmed_by": "brief"
+    },
+    {
+     "run_id": "ca-20261219T002505Z-0927f707",
+     "kind": "live",
+     "index": 1,
+     "route": "local",
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "confirmed_by": "brief"
+    }
+   ]
+  },
+  {
+   "row": "Z65",
+   "run_id": "ca-20261218T235948Z-20f75714",
+   "kind": "smoke",
+   "index": 4,
+   "name": "Aussage 5",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z66",
+   "run_id": "ca-20261219T000746Z-7f618605",
+   "kind": "smoke",
+   "index": 3,
+   "name": "Aussage 4",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z67",
+   "run_id": "ca-20261219T000617Z-f6e086d2",
+   "kind": "smoke",
+   "index": 1,
+   "name": "Aussage 2",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 c72242038590",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z68",
+   "run_id": "ca-20261219T000131Z-f9a18a94",
+   "kind": "smoke",
+   "index": 6,
+   "name": "Aussage 7",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z69",
+   "run_id": "ca-20261219T002213Z-db51bd81",
+   "kind": "live",
+   "index": 15,
+   "name": "Aussage 16",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z70",
+   "run_id": "ca-20261219T002505Z-0927f707",
+   "kind": "live",
+   "index": 0,
+   "name": "Aussage 1",
+   "decision": "released",
+   "confirmed_by": "brief",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "also": []
+  },
+  {
+   "row": "Z71",
+   "run_id": "ca-20261219T000154Z-79a748ba",
+   "kind": "smoke",
+   "index": 2,
+   "name": "Aussage 3",
+   "decision": "released",
+   "confirmed_by": "judges",
+   "rule": null,
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "facts_version": "facts/2 12605dce2e53",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "also": []
+  }
+ ],
+ "already_labelled": [
+  {
+   "run_id": "ca-20261219T000230Z-e0760aed",
+   "index": 1,
+   "label": "supported",
+   "source": "S3 r011"
+  }
+ ]
+}

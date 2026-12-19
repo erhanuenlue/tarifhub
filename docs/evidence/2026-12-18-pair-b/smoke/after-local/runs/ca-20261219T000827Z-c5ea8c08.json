@@ -1,0 +1,1007 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261219T000827Z-c5ea8c08",
+ "brief_run_id": null,
+ "created_at": "2026-12-19T00:08:27+00:00",
+ "provider": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base": "http://127.0.0.1:11434",
+  "num_ctx": 16384,
+  "schema_hint": "schema",
+  "think": null,
+  "max_output": 2048,
+  "temperature": 0,
+  "seed": 0
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei der Position 1474.10 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "detail": null,
+ "answer": {
+  "status": "partial",
+  "claims": [
+   {
+    "text": "Die Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» hat sich in der Spalte Limitationen geändert: sie ist nicht mehr zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren erlaubt.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ]
+   },
+   {
+    "text": "Die Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» hat sich in der Spalte Kumulierbarkeit geändert: sie ist nicht kumulierbar mit der Position 1779.00 «Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie».",
+    "citations": [
+     "2026-07-01/p3/s2.1/2"
+    ]
+   },
+   {
+    "text": "Die Änderungen in der Position 1474.10 treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ]
+   },
+   {
+    "text": "Die Änderungen in der Position 1474.10 sind in der neuen Ausgabe dokumentiert und beinhalten die Einschränkung, dass die Position 1474.10 nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Der dokumentierte Zusammenhang zwischen der Änderung der Position 1474.10 und der Position 1779.00 wird nicht explizit in Bezug auf die Bestimmung von PlGF im Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren dargestellt.",
+   "Es fehlt eine direkte Aussage über die Gültigkeit der Änderung in Bezug auf die Kumulierbarkeit mit den Positionen 1525.00 und 1526.00 und 1779.00 in der Form, wie sie im Verifizierten Brief angegeben ist.",
+   "Es fehlt eine Bestätigung der Änderung der Kumulierbarkeit mit 1525.00, 1526.00 und 1779.00 in der Quelle.",
+   "Es fehlt eine Aussage über die Begründung für die Änderung der Limitationen in Bezug auf PlGF im Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+   "Es fehlt eine Bestätigung der Änderung der Taxpunkte für die Position 1474.10 in der Quelle, obwohl der Verifizierte Brief diese als unverändert angibt."
+  ]
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p3/s2.1/2",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+   "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen. Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p3/s2.1/3",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p8/s4.1/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.1",
+   "section_title": "Diverse Änderungen",
+   "text": "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  }
+ ],
+ "searches": [],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 3514,
+   "usage": {
+    "input_tokens": 3514,
+    "output_tokens": 759,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "us_inference": false
+   },
+   "cost_usd": 0.0,
+   "stop_reason": "end_turn",
+   "effort": null
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 1474.10 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 1474.10 (Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren): Taxpunkte unverändert; Text der Spalte Limitationen geändert: «» → «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.»; Text der Spalte Kumulierbarkeit geändert: «Nicht kumulierbar mit 1525.00 und 1526.00» → «Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00».\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nGib jede amtliche Änderung, für die ein Satz in fester Form vorgegeben ist, genau in dieser Form wieder. Für alle weiteren Aussagen verwende ausschliesslich Informationen, die ihre jeweils zitierte Kommentarstelle vollständig belegt. Übernimm frühere Werte, unveränderte Taxpunkte und Angaben aus den Bemerkungen nur dann in eine solche Aussage, wenn die zitierte Kommentarstelle sie selbst nennt. Trenne die Gültigkeit eines Referenzdokuments vom Inkrafttreten einer Änderung der Analysenliste: formuliere sie als getrennte Aussagen und bewahre alle Einschränkungen und Zuordnungen der Quelle.\nBelegtes Inkrafttreten: Passage 2026-07-01/p3/s2.1/3 (Abschnitt 2.1) nennt «Diese Änderungen treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.",
+  "facts_version": "facts/2 c72242038590",
+  "seeded": [
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3"
+  ],
+  "validity": [
+   {
+    "position": "1474.10",
+    "passage_id": "2026-07-01/p3/s2.1/3",
+    "way": "section_of_others"
+   }
+  ],
+  "dates_without_place": [],
+  "continued": {},
+  "displaced": [],
+  "follow_ups": [],
+  "agent_search_rounds": 2,
+  "searches": {
+   "budget": 2,
+   "service": 0,
+   "model": 0,
+   "left": 2
+  },
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index_v3",
+   "revision": 1,
+   "database": "sqlite"
+  },
+  "uncovered": []
+ },
+ "verification": {
+  "status": "contradicted",
+  "withheld": [
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "text": "Der dokumentierte Zusammenhang zwischen der Änderung der Position 1474.10 und der Position 1779.00 wird nicht explizit in Bezug auf die Bestimmung von PlGF im Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren dargestellt.",
+    "positions": [
+     "1474.10"
+    ],
+    "kind": "gap_stated_by_source",
+    "reason": "Quellenprüfung: Passage 2026-07-01/p3/s2.1/2 nennt, was die Aussage als fehlend bezeichnet (astra 0.98).",
+    "passage_id": "2026-07-01/p3/s2.1/2",
+    "passage_ids": [
+     "2026-07-01/p3/s2.1/2"
+    ],
+    "probability": 0.98,
+    "judge": "astra"
+   }
+  ],
+  "checks": [
+   {
+    "position": "1474.10",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   }
+  ],
+  "unconfirmed": [
+   {
+    "where": "claims",
+    "index": 0,
+    "text": "Die Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» hat sich in der Spalte Limitationen geändert: sie ist nicht mehr zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren erlaubt.",
+    "positions": [
+     "1474.10"
+    ],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.89); astra nicht belegt (Bestätigung 0.06)."
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "text": "Die Änderungen in der Position 1474.10 treten per 1. Juli 2026 in Kraft.",
+    "positions": [
+     "1474.10"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.61); astra bestätigt (0.99)."
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "text": "Die Änderungen in der Position 1474.10 sind in der neuen Ausgabe dokumentiert und beinhalten die Einschränkung, dass die Position 1474.10 nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann.",
+    "positions": [
+     "1474.10"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.76); astra bestätigt (0.99)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "text": "Es fehlt eine Aussage über die Begründung für die Änderung der Limitationen in Bezug auf PlGF im Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.83); astra nicht belegt (Bestätigung 0.07)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 4,
+    "text": "Es fehlt eine Bestätigung der Änderung der Taxpunkte für die Position 1474.10 in der Quelle, obwohl der Verifizierte Brief diese als unverändert angibt.",
+    "positions": [
+     "1474.10"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.84); astra bestätigt (0.99)."
+   }
+  ],
+  "source_check": {
+   "status": "ran",
+   "policy": "strict",
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 0.29,
+     "cost_usd": 0.001007,
+     "calls": 5,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 5.088,
+     "cost_usd": 0.040192,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+   "passage_format": "generation._passage/1",
+   "latency_s": 5.089,
+   "cost_usd": 0.041199,
+   "skipped": 0,
+   "statements": [
+    {
+     "where": "claims",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.89,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.06,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.94,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.61,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.76,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "outcome": "withheld",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.56,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "contradicts",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 1,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.92,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.96,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 2,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.97,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.95,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 3,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.83,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.075,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 4,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.84,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "versions": {
+    "gate": "answer-gate/7",
+    "brief_confirmation": "brief-confirmation/4",
+    "number_guard": "number-guard/5"
+   }
+  }
+ },
+ "cost_usd": 0.0,
+ "elapsed_ms": 45603,
+ "books": {
+  "ledger": "analyst-local-ledger.jsonl",
+  "limit_usd": 0.0
+ },
+ "answer_problems": null,
+ "attempts": [],
+ "notice": null,
+ "status": "partial",
+ "gate": {
+  "versions": {
+   "gate": "answer-gate/7",
+   "brief_confirmation": "brief-confirmation/4",
+   "number_guard": "number-guard/5"
+  },
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "name": "Aussage 1",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "hat",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "name": "Aussage 2",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judge_partly",
+    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "1779.00",
+     "why": "not a selected position"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "name": "Aussage 3",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Die",
+     "why": "not a sentence of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "name": "Aussage 4",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "sind",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "name": "Fehlende Evidenz 1",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "name": "Fehlende Evidenz 2",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "name": "Fehlende Evidenz 3",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "name": "Fehlende Evidenz 4",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 4,
+    "name": "Fehlende Evidenz 5",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   }
+  ]
+ },
+ "second_check": {
+  "mode": "enforced",
+  "variant": "V1b",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "timeout_s": 77.0,
+  "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+  "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+  "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+  "status": "ran",
+  "asked": 1,
+  "withheld": 1,
+  "latency_s": 9.647,
+  "cost_usd": 0.045688,
+  "unusable": 0,
+  "failed": 0,
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "says_nothing",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "released_before": true,
+    "released": false,
+    "cause": "judge_partly",
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p3/s2.1/2",
+       "zitat": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+      },
+      {
+       "id": "2026-07-01/p3/s2.1/2",
+       "zitat": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Die Position 1779.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "auf das Screening auf Präeklampsie im ersten Trimester",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "bei asymptomatischen Schwangeren",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "Die Position 1779.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)»",
+       "art": "zuordnung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "bei klinischem Verdacht auf Präeklampsie",
+       "art": "bedingung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "zur Verlaufskontrolle bei manifester Präeklampsie",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "ab der 20. Schwangerschaftswoche",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "Sie",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren»",
+       "art": "zuordnung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "unsupported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "unsupported"
+     },
+     "urteil": "teilweise",
+     "begruendung": "Die Nichtkumulierbarkeit der Positionen 1779.00 und 1474.10 ist ausdrücklich belegt. Die Passage beschreibt jedoch die Position 1779.00 und bestätigt nicht, dass bei der Position 1474.10 die Spalte Kumulierbarkeit geändert wurde.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p3/s2.1/2",
+      "quote": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt.",
+      "compared": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt.",
+      "outcome": "verbatim",
+      "form": "text"
+     },
+     {
+      "id": "2026-07-01/p3/s2.1/2",
+      "quote": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+      "compared": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "p07_causality_and_subject",
+     "p10_omission_and_strengthening"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 9.645,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcIRdefkTdYNCrEoEpDsLqwyVGCC",
+      "tokens": {
+       "input": 1746,
+       "output": 793,
+       "reasoning": 90,
+       "cached": 1242
+      },
+      "cost_usd": 0.045688,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 4,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   }
+  ]
+ },
+ "shown": {
+  "answer": {
+   "claims": []
+  },
+  "verification": {
+   "status": "contradicted",
+   "released": 0,
+   "statements": 4,
+   "summary": "0 von 4 Aussagen des Modells geprüft und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 0,
+     "name": "Aussage 1",
+     "mark": "unconfirmed",
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "name": "Aussage 2",
+     "mark": "unconfirmed",
+     "cause": "judge_partly",
+     "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "name": "Aussage 3",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "name": "Aussage 4",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   ],
+   "missing_evidence": {
+    "count": 5,
+    "note": "5 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 5.089,
+    "cost_usd": 0.041199,
+    "versions": {
+     "gate": "answer-gate/7",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "second_check": {
+    "mode": "enforced",
+    "status": "ran",
+    "asked": 1,
+    "withheld": 1,
+    "latency_s": 9.647,
+    "cost_usd": 0.045688
+   },
+   "checks": [
+    {
+     "position": "1474.10",
+     "official_change": "not_reported",
+     "commentary": "not_cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  }
+ },
+ "record": {
+  "case": "ca-20261219T000827Z-c5ea8c08",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 1,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261219T000827Z-c5ea8c08-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "f787aefb6acfd2f29412a37b0fffd537eedae80a5be5f264f9bf90329af4d027",
+    "counted_input_tokens": 3514,
+    "reserved_usd": 0.0,
+    "response_sha256": "ec989805bb83fdef3e4c795e3aa886b6eff5029e72b32f88d123de73b54b2887",
+    "usage": {
+     "input_tokens": 3514,
+     "output_tokens": 759,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "us_inference": false
+    },
+    "cost_usd": 0.0,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [],
+  "spending": {
+   "books": "analyst-local-ledger.jsonl",
+   "budget_usd": 0.0,
+   "committed_before_usd": 0.0,
+   "admission_usd": 0.0,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 30.641998832987156,
+  "supplied": [
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p8/s4.1/1"
+  ]
+ },
+ "earlier_records": []
+}

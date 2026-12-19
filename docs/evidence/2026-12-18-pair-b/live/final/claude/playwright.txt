@@ -1,0 +1,4 @@
+  ✓  1 [chromium] › e2e-live/pair-b.live.spec.ts:110:7 › LIVE claude, pair A (4700.00 + 1368.00): the release gate, the demo gate and the strict check (1.4m)
+  ✓  2 [chromium] › e2e-live/pair-b.live.spec.ts:110:7 › LIVE claude, pair B (1012.00 + 1745.00): the release gate, the demo gate and the strict check (36.0s)
+  2 passed (2.0m)
+exit 0

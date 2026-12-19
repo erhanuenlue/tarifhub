@@ -1,0 +1,1777 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261219T000053Z-e5c8e367",
+ "brief_run_id": null,
+ "created_at": "2026-12-19T00:00:53+00:00",
+ "provider": {
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "base": "https://api.anthropic.com"
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei der Position 1474.10 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "detail": null,
+ "answer": {
+  "status": "answered",
+  "claims": [
+   {
+    "text": "Zusammenhang: Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+    "citations": [
+     "2026-07-01/p3/s2.1/1"
+    ]
+   },
+   {
+    "text": "Medizinischer Hintergrund: Präeklampsie ist eine häufige Schwangerschaftskomplikation. Sie betrifft in der Schweiz zwischen 2 und 4 Prozent der Schwangeren. Insbesondere die Frühform ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden. Wenn Schwangere mit Präeklampsie-Risiko früh erkannt werden, kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische Massnahmen wie niedrig dosiertes Aspirin können die Krankheits- und Sterblichkeitslast senken.",
+    "citations": [
+     "2026-07-01/p3/s2.1/1"
+    ]
+   },
+   {
+    "text": "Das Screening umfasst unter anderem den Blutspiegel des Placental Growth Factor (PlGF). Deshalb wird die neue Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen. Sie ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+    "citations": [
+     "2026-07-01/p3/s2.1/2"
+    ]
+   },
+   {
+    "text": "Die Position 1779.00 ist nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Ebenso wenig ist sie mit der Position 1777.00 (sFlt-1/PlGF-Ratio) kumulierbar. Die Position 1777.00 ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen.",
+    "citations": [
+     "2026-07-01/p3/s2.1/2"
+    ]
+   },
+   {
+    "text": "Für 1474.10 hält der Kommentar fest, dass diese Position nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ]
+   },
+   {
+    "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ]
+   },
+   {
+    "text": "Gültigkeit: Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "citations": [
+     "2026-07-01/p3/s2.1/3"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Die Passagen begründen nicht ausdrücklich den genauen Wortlaut der neuen Limitation von 1474.10 («Nicht zur Bestimmung des PlGF zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren»). Der Kommentar sagt allgemeiner, dass 1474.10 nicht mehr für PlGF verrechnet werden kann. Zu prüfen bleibt, ob das auch PlGF-Bestimmungen ausserhalb des Ersttrimester-Screenings betrifft. Die Limitation selbst nennt nur das Screening.",
+   "Die Passagen erwähnen die Nicht-Kumulierbarkeit nur aus der Sicht der Position 1779.00. Den neuen Eintrag in der Spalte Kumulierbarkeit von 1474.10 erläutern sie nicht eigens. Die bestehende Nicht-Kumulierbarkeit von 1474.10 mit 1525.00 und 1526.00 kommentieren sie ebenfalls nicht.",
+   "Zu den Taxpunkten von 1474.10 und zum Tarif der neuen Position 1779.00 enthalten die Passagen keine Angaben.",
+   "Die Passagen enthalten keine Übergangsregelung für Analysen, die vor dem 1. Juli 2026 verordnet oder durchgeführt wurden."
+  ]
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p3/s2.1/2",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+   "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen. Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p3/s2.1/3",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p8/s4.1/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.1",
+   "section_title": "Diverse Änderungen",
+   "text": "4. Redaktionelle Anpassungen 4.1 Diverse Änderungen In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: • In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11). • In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht. • In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal. Der Fehler wird im PDF- und im ExcelFormat der AL behoben. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  },
+  {
+   "passage_id": "2026-07-01/p3/s2.1/1",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.1",
+   "section_title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+   "text": "2. Inhaltliche Änderungen des Anhangs 3 der KLV 2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft. Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden. Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken. Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p8/s4.2/1",
+   "edition": "2026-07-01",
+   "page": 8,
+   "section": "4.2",
+   "section_title": "Artikel 28 Absatz 3 KLV",
+   "text": "4.2 Artikel 28 Absatz 3 KLV Die Änderung des KVG betreffend Massnahmen zur Kostendämpfung – Vorgabe von Kosten- und Qualitätszielen (AS 2025 769) ist seit 1. Januar 2026 in Kraft. In diesem Rahmen wurde Artikel 48 KVG aufgehoben. Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/1",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten. Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden. Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p3/s1/1",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "1",
+   "section_title": "Einleitung",
+   "text": "1. Einleitung In der Krankenpflege-Leistungsverordnung (KLV, SR 832.112.31) und deren Anhänge werden die von der obligatorischen Krankenpflegeversicherung (OKP) vergüteten Leistungen bezeichnet. Das Eidgenössische Departement des Innern (EDI) hat die Kompetenz, die KLV und deren Anhänge jeweils den neuen Gegebenheiten anzupassen. Das EDI berücksichtigt dabei die Beurteilungen und Empfehlungen der zuständigen beratenden Kommissionen. Dabei handelt es sich um die Eidgenössische Kommission für allgemeine Leistungen und Grundsatzfragen (ELGK), die Eidgenössische Kommission für Analysen, Mittel und Gegenstände (EAMGK) bzw. deren Ausschüsse für Mittel und Gegenstände (EAMGK-MiGeL) sowie Analysen (EAMGK-AL) sowie die Eidgenössische Arzneimittelkommission (EAK). Dieses Dokument enthält Erläuterungen zu den im Titel genannten Änderungen.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  },
+  {
+   "passage_id": "2026-07-01/p6/s2.5/2",
+   "edition": "2026-07-01",
+   "page": 6,
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei. Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt. Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren. Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "search",
+   "rank": null
+  }
+ ],
+ "searches": [
+  {
+   "record": {
+    "round": 1,
+    "outcome": "passages",
+    "method": "hybrid",
+    "editions": [
+     "2026-07-01"
+    ],
+    "window": 10,
+    "returned": [
+     {
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "rank": 1,
+      "score": 0.03252247488101534,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.1",
+      "text_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163"
+     },
+     {
+      "passage_id": "2026-07-01/p8/s4.2/1",
+      "rank": 3,
+      "score": 0.03057889822595705,
+      "edition": "2026-07-01",
+      "page": 8,
+      "section": "4.2",
+      "text_sha256": "fc8070ca8d3bd671ebccf5488b3a1973a1a4de0d4d704854ed99b31afe0a2563"
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/1",
+      "rank": 5,
+      "score": 0.03036576949620428,
+      "edition": "2026-07-01",
+      "page": 6,
+      "section": "2.5",
+      "text_sha256": "aedb5abcde6ef3c9370ee51a2b67f72bac54cb978364ba17d9f134b4c4a41097"
+     },
+     {
+      "passage_id": "2026-07-01/p3/s1/1",
+      "rank": 6,
+      "score": 0.029850746268656716,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "1",
+      "text_sha256": "d0843066acef521c9b9638e32fb8deb558f9186553c342f8a01d19ea29a2c42f"
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/2",
+      "rank": 7,
+      "score": 0.029273504273504274,
+      "edition": "2026-07-01",
+      "page": 6,
+      "section": "2.5",
+      "text_sha256": "ee85fabfdd5b00e34bc60bdf1b8d06ade2ada350177543c2e5265664ee8db20d"
+     }
+    ],
+    "already_supplied": [
+     "2026-07-01/p3/s2.1/2",
+     "2026-07-01/p3/s2.1/3"
+    ],
+    "rounds_left": 1,
+    "passages_left": 0
+   },
+   "arguments": {
+    "query": "Screening Präeklampsie erstes Trimester Artikel 13 KLV Ersttrimestertest Aufnahme",
+    "seeking": "Beginn von Abschnitt 2.1: warum das Präeklampsie-Screening eingeführt wird und Hintergrund zur Änderung bei 1474.10",
+    "editions": [
+     "2026-07-01"
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 5096,
+   "usage": {
+    "input_tokens": 5096,
+    "output_tokens": 381,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 183,
+    "us_inference": false
+   },
+   "cost_usd": 0.028004,
+   "stop_reason": "tool_use",
+   "effort": "high"
+  },
+  {
+   "call": 2,
+   "tool_choice": "none",
+   "counted_input_tokens": 8726,
+   "usage": {
+    "input_tokens": 8726,
+    "output_tokens": 2357,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 683,
+    "us_inference": false
+   },
+   "cost_usd": 0.082044,
+   "stop_reason": "end_turn",
+   "effort": "high"
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 1474.10 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 1474.10 (Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren): Taxpunkte unverändert; Text der Spalte Limitationen geändert: «» → «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.»; Text der Spalte Kumulierbarkeit geändert: «Nicht kumulierbar mit 1525.00 und 1526.00» → «Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00».\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten: Passage 2026-07-01/p3/s2.1/3 (Abschnitt 2.1) nennt «Diese Änderungen treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.",
+  "facts_version": "facts/2 12605dce2e53",
+  "seeded": [
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3"
+  ],
+  "validity": [
+   {
+    "position": "1474.10",
+    "passage_id": "2026-07-01/p3/s2.1/3",
+    "way": "section_of_others"
+   }
+  ],
+  "dates_without_place": [],
+  "continued": {},
+  "displaced": [],
+  "follow_ups": [],
+  "agent_search_rounds": 2,
+  "searches": {
+   "budget": 2,
+   "service": 0,
+   "model": 1,
+   "left": 1
+  },
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index_v3",
+   "revision": 1,
+   "database": "sqlite"
+  },
+  "uncovered": []
+ },
+ "verification": {
+  "status": "contradicted",
+  "withheld": [
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "text": "Die Passagen erwähnen die Nicht-Kumulierbarkeit nur aus der Sicht der Position 1779.00. Den neuen Eintrag in der Spalte Kumulierbarkeit von 1474.10 erläutern sie nicht eigens. Die bestehende Nicht-Kumulierbarkeit von 1474.10 mit 1525.00 und 1526.00 kommentieren sie ebenfalls nicht.",
+    "positions": [
+     "1474.10"
+    ],
+    "kind": "gap_stated_by_source",
+    "reason": "Quellenprüfung: Passage 2026-07-01/p6/s2.5/2 nennt, was die Aussage als fehlend bezeichnet (luna 1.00).",
+    "passage_id": "2026-07-01/p6/s2.5/2",
+    "passage_ids": [
+     "2026-07-01/p6/s2.5/2"
+    ],
+    "probability": 1.0,
+    "judge": "luna"
+   }
+  ],
+  "checks": [
+   {
+    "position": "1474.10",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   }
+  ],
+  "unconfirmed": [
+   {
+    "where": "claims",
+    "index": 1,
+    "text": "Medizinischer Hintergrund: Präeklampsie ist eine häufige Schwangerschaftskomplikation. Sie betrifft in der Schweiz zwischen 2 und 4 Prozent der Schwangeren. Insbesondere die Frühform ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden. Wenn Schwangere mit Präeklampsie-Risiko früh erkannt werden, kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische Massnahmen wie niedrig dosiertes Aspirin können die Krankheits- und Sterblichkeitslast senken.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.70); astra bestätigt (1.00)."
+   },
+   {
+    "where": "claims",
+    "index": 6,
+    "text": "Gültigkeit: Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "positions": [],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.51); astra bestätigt (1.00)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "text": "Die Passagen begründen nicht ausdrücklich den genauen Wortlaut der neuen Limitation von 1474.10 («Nicht zur Bestimmung des PlGF zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren»). Der Kommentar sagt allgemeiner, dass 1474.10 nicht mehr für PlGF verrechnet werden kann. Zu prüfen bleibt, ob das auch PlGF-Bestimmungen ausserhalb des Ersttrimester-Screenings betrifft. Die Limitation selbst nennt nur das Screening.",
+    "positions": [
+     "1474.10"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.12); astra bestätigt (0.96)."
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "text": "Zu den Taxpunkten von 1474.10 und zum Tarif der neuen Position 1779.00 enthalten die Passagen keine Angaben.",
+    "positions": [
+     "1474.10"
+    ],
+    "kind": "not_confirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.37); astra bestätigt (1.00)."
+   }
+  ],
+  "source_check": {
+   "status": "ran",
+   "policy": "strict",
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 0.37,
+     "cost_usd": 0.001801,
+     "calls": 10,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 5.473,
+     "cost_usd": 0.062544,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+   "passage_format": "generation._passage/1",
+   "latency_s": 5.474,
+   "cost_usd": 0.064345,
+   "skipped": 0,
+   "statements": [
+    {
+     "where": "claims",
+     "index": 0,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p3/s2.1/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.7,
+       "passages": [
+        "2026-07-01/p3/s2.1/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 4,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.98,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 5,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.95,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 6,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.51,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.12,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.96,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 1,
+     "outcome": "withheld",
+     "verdicts": {
+      "luna": {
+       "relation": "contradicts",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p6/s2.5/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 2,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.37,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 3,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.95,
+       "passages": [
+        "2026-07-01/p8/s4.1/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 1,
+       "passages": [
+        "2026-07-01/p3/s2.1/3"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "versions": {
+    "gate": "answer-gate/7",
+    "brief_confirmation": "brief-confirmation/4",
+    "number_guard": "number-guard/5"
+   }
+  }
+ },
+ "cost_usd": 0.110048,
+ "elapsed_ms": 38090,
+ "books": {
+  "ledger": "analyst-claude-ledger.jsonl",
+  "limit_usd": 40.0
+ },
+ "answer_problems": null,
+ "attempts": [
+  {
+   "effort": "high",
+   "case": "ca-20261219T000053Z-e5c8e367",
+   "outcome": "answer",
+   "detail": null,
+   "cost_usd": 0.110048
+  }
+ ],
+ "notice": null,
+ "status": "answered",
+ "gate": {
+  "versions": {
+   "gate": "answer-gate/7",
+   "brief_confirmation": "brief-confirmation/4",
+   "number_guard": "number-guard/5"
+  },
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "name": "Aussage 1",
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "foreign_reason",
+    "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht",
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "13",
+     "why": "not a fact of the brief"
+    },
+    "attribution": {
+     "released_before": "judges",
+     "subject": [
+      "1474.10"
+     ],
+     "sections": {
+      "2026-07-01/p3/s2.1/1": [
+       "1779.00"
+      ]
+     }
+    },
+    "diagnosis": {
+     "rule": "answer-gate/5",
+     "cycle": 1
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "name": "Aussage 2",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "2",
+     "why": "not a fact of the brief"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "name": "Aussage 3",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "1779.00",
+     "why": "not a selected position"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "name": "Aussage 4",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "1779.00",
+     "why": "not a selected position"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "name": "Aussage 5",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "hält",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "name": "Aussage 6",
+    "mark": "confirmed",
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null,
+    "reason": null,
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Risikoberechnung",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": null
+   },
+   {
+    "where": "claims",
+    "index": 6,
+    "name": "Aussage 7",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Gültigkeit",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "name": "Fehlende Evidenz 1",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "name": "Fehlende Evidenz 2",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "name": "Fehlende Evidenz 3",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "name": "Fehlende Evidenz 4",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   }
+  ]
+ },
+ "second_check": {
+  "mode": "enforced",
+  "variant": "V1b",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "timeout_s": 77.0,
+  "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+  "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+  "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+  "status": "ran",
+  "asked": 5,
+  "withheld": 0,
+  "latency_s": 9.361,
+  "cost_usd": 0.17136,
+  "unusable": 0,
+  "failed": 0,
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p3/s2.1/1",
+       "zitat": "Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Das EDI hat entschieden",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "die Kosten für den Ersttrimestertest auf Präeklampsie",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "von der obligatorischen Krankenpflegeversicherung (OKP)",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "nun",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "in Artikel 13 Buchstabe bquater KLV",
+       "art": "zuordnung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "not_applicable",
+      "p04_recommendation_vs_decision": "supported",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt ausdrücklich den Entscheid des EDI zur Kostenübernahme durch die OKP sowie die daraus folgende Aufnahme des Tests in Artikel 13 Buchstabe bquater KLV. Der Kausalzusammenhang und sämtliche Zuordnungen sind korrekt wiedergegeben.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p3/s2.1/1",
+      "quote": "Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist.",
+      "compared": "Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 6.109,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcB0Deqi0JMyHVI2IJl53yVmUgWH",
+      "tokens": {
+       "input": 1706,
+       "output": 444,
+       "reasoning": 43,
+       "cached": 1242
+      },
+      "cost_usd": 0.031408,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p3/s2.1/2",
+       "zitat": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "unter anderem",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF)",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "die Position 1779.00 «Placental Growth Factor (PlGF)»",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "in die Analysenliste (AL)",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "Die Position 1779.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "auf das Screening auf Präeklampsie",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "im ersten Trimester",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "bei asymptomatischen Schwangeren",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "beschränkt",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "muss",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "nach Artikel 13 Buchstabe bquater KLV",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "Das Labor",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "muss",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "jährlich mehrmals",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "an externen Qualitätskontrollen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "supported",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt die Aufnahme der Position 1779.00 in die Analysenliste samt Begründung, die Beschränkung auf das genannte Screening, die rechtlichen Vorgaben für Verordnung und Durchführung sowie die Pflicht des Labors zur mehrmaligen jährlichen externen Qualitätskontrolle. Die nicht erwähnten Kumulationsverbote ändern die ausdrücklich getroffenen Aussagen nicht; eine abschliessende Aufzählung aller Einschränkungen wird nicht beansprucht.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p3/s2.1/2",
+      "quote": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+      "compared": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 9.359,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcB1CqGPQVq3RiVcnYPIzhihalIi",
+      "tokens": {
+       "input": 1770,
+       "output": 730,
+       "reasoning": 13,
+       "cached": 1242
+      },
+      "cost_usd": 0.04336,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p3/s2.1/2",
+       "zitat": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Die Position 1779.00",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "nicht kumulierbar mit der Position 1777.00",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)»",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "bei klinischem Verdacht auf Präeklampsie",
+       "art": "bedingung",
+       "status": "kept"
+      },
+      {
+       "zitat": "zur Verlaufskontrolle bei manifester Präeklampsie",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "ab der 20. Schwangerschaftswoche",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "vorgesehen ist",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "Sie",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar",
+       "art": "bedingung",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "supported",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Beide Kumulationsverbote für die Position 1779.00 sind ausdrücklich belegt. Die Indikationen der Position 1777.00 und die zeitliche Einschränkung ab der 20. Schwangerschaftswoche sind vollständig und korrekt wiedergegeben. Die verkürzte Bezeichnung der Ratio und die geänderte Reihenfolge verändern die Bedeutung nicht.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p3/s2.1/2",
+      "quote": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+      "compared": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 8.246,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcB1MlSIjm7xx8WREvEhhl0WWYNR",
+      "tokens": {
+       "input": 1782,
+       "output": 648,
+       "reasoning": 11,
+       "cached": 1242
+      },
+      "cost_usd": 0.040176,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p3/s2.1/3",
+       "zitat": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "Die Position 1474.10",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "kann nicht mehr",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "für PlGF",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "zu Lasten der OKP",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Der Kommentar bestätigt ausdrücklich, dass die Position 1474.10 nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann. Die Aussage übernimmt sämtliche relevanten Einschränkungen korrekt.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p3/s2.1/3",
+      "quote": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+      "compared": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 5.388,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcB1sycRV21AqzghRysr4tXlknLA",
+      "tokens": {
+       "input": 1534,
+       "output": 355,
+       "reasoning": 37,
+       "cached": 1242
+      },
+      "cost_usd": 0.026472,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 5,
+    "released_before": true,
+    "released": true,
+    "cause": null,
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p3/s2.1/3",
+       "zitat": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "für die Präeklampsie",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "im Rahmen der medizinischen Leistung",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "der Gynäkologin oder des Gynäkologen",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "kann nicht",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "über eine Position der AL",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "zu Lasten der OKP",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "not_applicable",
+      "p02_attribution_of_values": "not_applicable",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "not_applicable",
+      "p07_causality_and_subject": "supported",
+      "p08_scope_and_enumeration": "supported",
+      "p09_actor": "supported",
+      "p10_omission_and_strengthening": "supported"
+     },
+     "urteil": "belegt",
+     "begruendung": "Die Passage bestätigt sowohl die Durchführung der Risikoberechnung im Rahmen der gynäkologischen medizinischen Leistung als auch den Ausschluss der Verrechnung über eine Position der Analysenliste zu Lasten der OKP. Sämtliche wesentlichen Einschränkungen bleiben erhalten.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p3/s2.1/3",
+      "quote": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+      "compared": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 5.942,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcB0V5AaVPOndYntTDM8C7Y7KsVx",
+      "tokens": {
+       "input": 1558,
+       "output": 437,
+       "reasoning": 23,
+       "cached": 1242
+      },
+      "cost_usd": 0.029944,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "claims",
+    "index": 6,
+    "released_before": false,
+    "released": false,
+    "cause": "judges_disagree",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 1,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 3,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   }
+  ]
+ },
+ "shown": {
+  "answer": {
+   "claims": [
+    {
+     "index": 2,
+     "name": "Aussage 3",
+     "text": "Das Screening umfasst unter anderem den Blutspiegel des Placental Growth Factor (PlGF). Deshalb wird die neue Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen. Sie ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+     "citations": [
+      "2026-07-01/p3/s2.1/2"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 3,
+     "name": "Aussage 4",
+     "text": "Die Position 1779.00 ist nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Ebenso wenig ist sie mit der Position 1777.00 (sFlt-1/PlGF-Ratio) kumulierbar. Die Position 1777.00 ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen.",
+     "citations": [
+      "2026-07-01/p3/s2.1/2"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 4,
+     "name": "Aussage 5",
+     "text": "Für 1474.10 hält der Kommentar fest, dass diese Position nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann.",
+     "citations": [
+      "2026-07-01/p3/s2.1/3"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    },
+    {
+     "index": 5,
+     "name": "Aussage 6",
+     "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "citations": [
+      "2026-07-01/p3/s2.1/3"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    }
+   ]
+  },
+  "verification": {
+   "status": "contradicted",
+   "released": 4,
+   "statements": 7,
+   "summary": "4 von 7 Aussagen des Modells geprüft und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 0,
+     "name": "Aussage 1",
+     "mark": "withheld",
+     "cause": "foreign_reason",
+     "reason": "Die Begründung stammt aus einem Abschnitt zu einer anderen Position als der, zu der die Aussage steht"
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "name": "Aussage 2",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 6,
+     "name": "Aussage 7",
+     "mark": "unconfirmed",
+     "cause": "judges_disagree",
+     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    }
+   ],
+   "missing_evidence": {
+    "count": 4,
+    "note": "4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 5.474,
+    "cost_usd": 0.064345,
+    "versions": {
+     "gate": "answer-gate/7",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "second_check": {
+    "mode": "enforced",
+    "status": "ran",
+    "asked": 5,
+    "withheld": 0,
+    "latency_s": 9.361,
+    "cost_usd": 0.17136
+   },
+   "checks": [
+    {
+     "position": "1474.10",
+     "official_change": "reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  }
+ },
+ "record": {
+  "case": "ca-20261219T000053Z-e5c8e367",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 2,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261219T000053Z-e5c8e367-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "5fc088f1c5d13f83be60e6dad26c2e9cd5860d347f8c74f8cdd7df56292e28c4",
+    "counted_input_tokens": 5096,
+    "reserved_usd": 0.753333,
+    "response_sha256": "25f704b29e9aa15f5b9989318a717e6c342e36a4f5e28b85e45686d82edc2b41",
+    "usage": {
+     "input_tokens": 5096,
+     "output_tokens": 381,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "thinking_tokens": 183,
+     "us_inference": false
+    },
+    "cost_usd": 0.028004,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "claude-opus-5-5",
+    "stop_reason": "tool_use"
+   },
+   {
+    "call": 2,
+    "attempt": "ca-20261219T000053Z-e5c8e367-agent-call2",
+    "tool_choice": "none",
+    "request_sha256": "2f019b44babb5534150558c73f59cf40f7e9dd65b83c7076e3131eff45aa86ea",
+    "counted_input_tokens": 8726,
+    "reserved_usd": 0.788472,
+    "response_sha256": "792b69fce37787295d87542182a659919a89329f2a09a9460c5fbdf7b7bde0eb",
+    "usage": {
+     "input_tokens": 8726,
+     "output_tokens": 2357,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "thinking_tokens": 683,
+     "us_inference": false
+    },
+    "cost_usd": 0.082044,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "claude-opus-5-5",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [
+   {
+    "round": 1,
+    "outcome": "passages",
+    "method": "hybrid",
+    "editions": [
+     "2026-07-01"
+    ],
+    "window": 10,
+    "returned": [
+     {
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "rank": 1,
+      "score": 0.03252247488101534,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "2.1",
+      "text_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163"
+     },
+     {
+      "passage_id": "2026-07-01/p8/s4.2/1",
+      "rank": 3,
+      "score": 0.03057889822595705,
+      "edition": "2026-07-01",
+      "page": 8,
+      "section": "4.2",
+      "text_sha256": "fc8070ca8d3bd671ebccf5488b3a1973a1a4de0d4d704854ed99b31afe0a2563"
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/1",
+      "rank": 5,
+      "score": 0.03036576949620428,
+      "edition": "2026-07-01",
+      "page": 6,
+      "section": "2.5",
+      "text_sha256": "aedb5abcde6ef3c9370ee51a2b67f72bac54cb978364ba17d9f134b4c4a41097"
+     },
+     {
+      "passage_id": "2026-07-01/p3/s1/1",
+      "rank": 6,
+      "score": 0.029850746268656716,
+      "edition": "2026-07-01",
+      "page": 3,
+      "section": "1",
+      "text_sha256": "d0843066acef521c9b9638e32fb8deb558f9186553c342f8a01d19ea29a2c42f"
+     },
+     {
+      "passage_id": "2026-07-01/p6/s2.5/2",
+      "rank": 7,
+      "score": 0.029273504273504274,
+      "edition": "2026-07-01",
+      "page": 6,
+      "section": "2.5",
+      "text_sha256": "ee85fabfdd5b00e34bc60bdf1b8d06ade2ada350177543c2e5265664ee8db20d"
+     }
+    ],
+    "already_supplied": [
+     "2026-07-01/p3/s2.1/2",
+     "2026-07-01/p3/s2.1/3"
+    ],
+    "rounds_left": 1,
+    "passages_left": 0
+   }
+  ],
+  "spending": {
+   "books": "analyst-claude-ledger.jsonl",
+   "budget_usd": 40.0,
+   "committed_before_usd": 0.285028,
+   "admission_usd": 4.4352,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p3/s2.1/1",
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 22.868904917035252,
+  "supplied": [
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p8/s4.1/1",
+   "2026-07-01/p3/s2.1/1",
+   "2026-07-01/p8/s4.2/1",
+   "2026-07-01/p6/s2.5/1",
+   "2026-07-01/p3/s1/1",
+   "2026-07-01/p6/s2.5/2"
+  ]
+ },
+ "earlier_records": []
+}

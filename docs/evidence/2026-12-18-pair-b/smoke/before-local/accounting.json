@@ -1,0 +1,272 @@
+{
+ "runs": [
+  {
+   "run_id": "ca-20261218T235929Z-4bf93376",
+   "accounts": [
+    {
+     "provider": "local",
+     "who": "answering model qwen3:4b-instruct-2507-q4_K_M",
+     "requests": 2,
+     "attempts": 0,
+     "failed": 0,
+     "cost_usd": 0,
+     "token_counts": 1
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 5,
+     "attempts": 5,
+     "failed": 0,
+     "cost_usd": 0.000996
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.038344
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.042856
+    }
+   ],
+   "by_provider": {
+    "local": {
+     "requests": 2,
+     "attempts": 0,
+     "cost_usd": 0.0
+    },
+    "openai": {
+     "requests": 7,
+     "attempts": 7,
+     "cost_usd": 0.082196
+    }
+   },
+   "total_usd": 0.082196
+  },
+  {
+   "run_id": "ca-20261219T000027Z-40d8e5a2",
+   "accounts": [
+    {
+     "provider": "local",
+     "who": "answering model qwen3:4b-instruct-2507-q4_K_M",
+     "requests": 2,
+     "attempts": 0,
+     "failed": 0,
+     "cost_usd": 0,
+     "token_counts": 1
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 5,
+     "attempts": 5,
+     "failed": 0,
+     "cost_usd": 0.000503
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.03476
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.03984
+    }
+   ],
+   "by_provider": {
+    "local": {
+     "requests": 2,
+     "attempts": 0,
+     "cost_usd": 0.0
+    },
+    "openai": {
+     "requests": 7,
+     "attempts": 7,
+     "cost_usd": 0.075103
+    }
+   },
+   "total_usd": 0.075103
+  },
+  {
+   "run_id": "ca-20261219T000116Z-dd1c6730",
+   "accounts": [
+    {
+     "provider": "local",
+     "who": "answering model qwen3:4b-instruct-2507-q4_K_M",
+     "requests": 2,
+     "attempts": 0,
+     "failed": 0,
+     "cost_usd": 0,
+     "token_counts": 1
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 5,
+     "attempts": 5,
+     "failed": 0,
+     "cost_usd": 0.000942
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.036416
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 0,
+     "attempts": 0,
+     "failed": 0,
+     "cost_usd": 0
+    }
+   ],
+   "by_provider": {
+    "local": {
+     "requests": 2,
+     "attempts": 0,
+     "cost_usd": 0.0
+    },
+    "openai": {
+     "requests": 6,
+     "attempts": 6,
+     "cost_usd": 0.037358
+    }
+   },
+   "total_usd": 0.037358
+  },
+  {
+   "run_id": "ca-20261219T000154Z-79a748ba",
+   "accounts": [
+    {
+     "provider": "local",
+     "who": "answering model qwen3:4b-instruct-2507-q4_K_M",
+     "requests": 2,
+     "attempts": 0,
+     "failed": 0,
+     "cost_usd": 0,
+     "token_counts": 1
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 5,
+     "attempts": 5,
+     "failed": 0,
+     "cost_usd": 0.000435
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.029216
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 3,
+     "attempts": 3,
+     "failed": 0,
+     "cost_usd": 0.104352
+    }
+   ],
+   "by_provider": {
+    "local": {
+     "requests": 2,
+     "attempts": 0,
+     "cost_usd": 0.0
+    },
+    "openai": {
+     "requests": 9,
+     "attempts": 9,
+     "cost_usd": 0.134003
+    }
+   },
+   "total_usd": 0.134003
+  },
+  {
+   "run_id": "ca-20261219T000230Z-e0760aed",
+   "accounts": [
+    {
+     "provider": "local",
+     "who": "answering model qwen3:4b-instruct-2507-q4_K_M",
+     "requests": 2,
+     "attempts": 0,
+     "failed": 0,
+     "cost_usd": 0,
+     "token_counts": 1
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6-luna",
+     "requests": 2,
+     "attempts": 2,
+     "failed": 0,
+     "cost_usd": 0.000147
+    },
+    {
+     "provider": "openai",
+     "who": "source judge openai/gpt-6.3-astra",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.016056
+    },
+    {
+     "provider": "openai",
+     "who": "second check V1b gpt-6.3-astra (enforced)",
+     "requests": 1,
+     "attempts": 1,
+     "failed": 0,
+     "cost_usd": 0.030048
+    }
+   ],
+   "by_provider": {
+    "local": {
+     "requests": 2,
+     "attempts": 0,
+     "cost_usd": 0.0
+    },
+    "openai": {
+     "requests": 4,
+     "attempts": 4,
+     "cost_usd": 0.046251
+    }
+   },
+   "total_usd": 0.046251
+  }
+ ],
+ "total_by_provider": {
+  "local": {
+   "requests": 10,
+   "attempts": 0,
+   "cost_usd": 0.0
+  },
+  "openai": {
+   "requests": 33,
+   "attempts": 33,
+   "cost_usd": 0.374911
+  }
+ },
+ "total_usd": 0.374911
+}

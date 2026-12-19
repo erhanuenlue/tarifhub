@@ -1,0 +1,861 @@
+{
+ "kind": "agent",
+ "run_id": "ca-20261219T000027Z-40d8e5a2",
+ "brief_run_id": null,
+ "created_at": "2026-12-19T00:00:27+00:00",
+ "provider": {
+  "route": "local",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "base": "http://127.0.0.1:11434",
+  "num_ctx": 16384,
+  "schema_hint": "schema",
+  "think": null,
+  "max_output": 2048,
+  "temperature": 0,
+  "seed": 0
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei der Position 6203.56 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "detail": null,
+ "answer": {
+  "claims": [
+   {
+    "citations": [
+     "2026-07-01/p4/s2.3/1"
+    ],
+    "text": "Die Änderung der Bemerkungen für die Position 6203.56 bezieht sich auf die Anwendung der Hochdurchsatzsequenzierung und verlangt, dass die Analysen gemäss den Kapiteln 4 bis 8 der «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Die aktualisierten Vorgaben legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest, um die Genauigkeit und Zuverlässigkeit der genetischen Diagnostik zu gewährleisten."
+   },
+   {
+    "citations": [
+     "2026-07-01/p4/s2.3/2"
+    ],
+    "text": "Die Änderungen in der Position 6203.56, einschliesslich der Anpassung der Bemerkungen, treten per 1. Juli 2026 in Kraft und betreffen auch die Umgang mit Varianten von unklarer klinischer Bedeutung sowie die Anforderungen an Datenspeicherung, -löschung und -schutz, die an geltende Datenschutzgesetze angepasst wurden."
+   },
+   {
+    "citations": [
+     "2026-07-01/p4/s2.3/fn1"
+    ],
+    "text": "Die Position 6203.56 ist in der Liste der Positionen aufgeführt, die durch die Aktualisierung der «Bonnes Pratiques» betroffen sind, und wird entsprechend der neuen Vorgaben in der Analysenliste referenziert."
+   },
+   {
+    "citations": [
+     "2026-07-01/p4/s2.4/1"
+    ],
+    "text": "Im Zusammenhang mit der Änderung der Position 6203.56 wird nicht eine Tarifanpassung direkt genannt, sondern wird eine allgemeine Änderung im Bereich der Bezahlung von «fees for service» beschrieben, die ab dem 1. Juli 2026 erfolgt und nicht direkt auf die Position 6203.56 bezogen ist."
+   },
+   {
+    "citations": [
+     "2026-07-01/p7/s2.6/1"
+    ],
+    "text": "Die Aktualisierung des Handbuchs zur Analysenliste, das die Informationen und Erläuterungen für die Verrechnung der Positionen der AL enthält, erfolgt per 1. Juli 2026 und muss regelmässig aktualisiert werden, um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen."
+   }
+  ],
+  "missing_evidence": [
+   "Die genaue Auswirkung der Änderung auf die Position 6203.56 hinsichtlich der Bezahlung oder des Tarifpunkts ist nicht direkt angegeben. Es wird nicht bestätigt, ob der Tarifpunkt geändert wurde oder ob die Änderung nur in der Bemerkung erfolgt. Die Bemerkung wird nur als Textänderung beschrieben, ohne Angabe zu den konkreten Auswirkungen auf die Kosten oder die Bezahlung."
+  ],
+  "status": "partial"
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p4/s2.3/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt. Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden. Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung. Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz. Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/fn1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60, 6222.56, 6223.56, 6223.60, 6224.61, 6225.60, 6226.56, 6227.61, 6228.60, 6229.56, 6230.56, 6230.60. 6231.60, 6232.56, 6233.56, 6233.60, 6234.56, 6234.60, 6235.56, 6235.61, 6236.56, 6236.60, 6237.56, 6237.60, 6238.61, 6238.62, 6241.56, 6241.60, 6242.56, 6242.60, 6243.56, 6243.60, 6244.56, 6244.60, 6245.56, 6245.60, 6246.56, 6246.60, 6247.56, 6247.60, 6248.61, 6248.62, 6252.56, 6252.60, 6253.56, 6253.61, 6255.56, 6255.60, 6256.56, 6256.60, 6258.56, 6258.60, 6259.56, 6259.60, 6260.56, 6260.61, 6261.62, 6262.56, 6262.60, 6263.56, 6263.60, 6264.56, 6264.60, 6265.61, 6265.62, 6268.56, 6268.60, 6269.56, 6269.60, 6270.56, 6270.60, 6271.56, 6271.60, 6272.56, 6272.60, 6273.61, 6273.62, 6277.56, 6277.60, 6278.56, 6278.60, 6279.56, 6279.60, 6280.61, 6280.62, 6283.56, 6283.61, 6283.62, 6284.56, 6284.60, 6285.56, 6285.60, 6286.56, 6286.60, 6287.56, 6287.60, 6288.61, 6288.62, 6299.56, 6299.60, 6299.61, 6299.62, 6500.56, 6501.56, 6501.60",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p7/s2.6/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.6",
+   "section_title": "Handbuch zur Analysenliste: Aktualisierung",
+   "text": "2.6 Handbuch zur Analysenliste: Aktualisierung Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  }
+ ],
+ "searches": [],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 4367,
+   "usage": {
+    "input_tokens": 4367,
+    "output_tokens": 772,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "us_inference": false
+   },
+   "cost_usd": 0.0,
+   "stop_reason": "end_turn",
+   "effort": null
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 6203.56 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 6203.56 (Hämoglobinopathien): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.» → «…chführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.».\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten: Passage 2026-07-01/p4/s2.3/2 (Abschnitt 2.3) nennt «Diese Änderungen treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.",
+  "facts_version": "facts/2 12605dce2e53",
+  "seeded": [
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p4/s2.3/fn1"
+  ],
+  "validity": [
+   {
+    "position": "6203.56",
+    "passage_id": "2026-07-01/p4/s2.3/2",
+    "way": "position_section"
+   }
+  ],
+  "dates_without_place": [],
+  "continued": {},
+  "displaced": [],
+  "follow_ups": [],
+  "agent_search_rounds": 2,
+  "searches": {
+   "budget": 2,
+   "service": 0,
+   "model": 0,
+   "left": 2
+  },
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index_v3",
+   "revision": 1,
+   "database": "sqlite"
+  },
+  "uncovered": []
+ },
+ "verification": {
+  "status": "contradicted",
+  "withheld": [
+   {
+    "where": "claims",
+    "index": 3,
+    "text": "Im Zusammenhang mit der Änderung der Position 6203.56 wird nicht eine Tarifanpassung direkt genannt, sondern wird eine allgemeine Änderung im Bereich der Bezahlung von «fees for service» beschrieben, die ab dem 1. Juli 2026 erfolgt und nicht direkt auf die Position 6203.56 bezogen ist.",
+    "positions": [
+     "6203.56"
+    ],
+    "kind": "validity_citation",
+    "reason": "Die zitierten Passagen gehören zu anderen Änderungen; keine belegt, ab wann die Änderung von 6203.56 gilt."
+   }
+  ],
+  "checks": [
+   {
+    "position": "6203.56",
+    "official_change": "reported",
+    "commentary": "cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   }
+  ],
+  "unconfirmed": [
+   {
+    "where": "claims",
+    "index": 0,
+    "text": "Die Änderung der Bemerkungen für die Position 6203.56 bezieht sich auf die Anwendung der Hochdurchsatzsequenzierung und verlangt, dass die Analysen gemäss den Kapiteln 4 bis 8 der «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Die aktualisierten Vorgaben legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest, um die Genauigkeit und Zuverlässigkeit der genetischen Diagnostik zu gewährleisten.",
+    "positions": [
+     "6203.56"
+    ],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.63); astra nicht belegt (Bestätigung 0.01)."
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "text": "Die Änderungen in der Position 6203.56, einschliesslich der Anpassung der Bemerkungen, treten per 1. Juli 2026 in Kraft und betreffen auch die Umgang mit Varianten von unklarer klinischer Bedeutung sowie die Anforderungen an Datenspeicherung, -löschung und -schutz, die an geltende Datenschutzgesetze angepasst wurden.",
+    "positions": [
+     "6203.56"
+    ],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.47); astra nicht belegt (Bestätigung 0.04)."
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "text": "Die Position 6203.56 ist in der Liste der Positionen aufgeführt, die durch die Aktualisierung der «Bonnes Pratiques» betroffen sind, und wird entsprechend der neuen Vorgaben in der Analysenliste referenziert.",
+    "positions": [
+     "6203.56"
+    ],
+    "kind": "not_confirmed",
+    "cause": "says_nothing",
+    "reason": "Nicht durch die Quelle bestätigt: luna nicht belegt (Bestätigung 0.77); astra nicht belegt (Bestätigung 0.07)."
+   }
+  ],
+  "source_check": {
+   "status": "ran",
+   "policy": "strict",
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "threshold": 0.9,
+     "latency_s": 0.274,
+     "cost_usd": 0.000503,
+     "calls": 5,
+     "failed": 0,
+     "error": null
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "threshold": 0.9,
+     "latency_s": 3.489,
+     "cost_usd": 0.03476,
+     "calls": 1,
+     "failed": 0,
+     "error": null
+    }
+   ],
+   "wording_sha256": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+   "passage_format": "generation._passage/1",
+   "latency_s": 3.489,
+   "cost_usd": 0.035263,
+   "skipped": 1,
+   "statements": [
+    {
+     "where": "claims",
+     "index": 0,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.63,
+       "passages": [
+        "2026-07-01/p4/s2.3/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.005,
+       "passages": [
+        "2026-07-01/p4/s2.3/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.47,
+       "passages": [
+        "2026-07-01/p4/s2.3/2"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.035,
+       "passages": [
+        "2026-07-01/p4/s2.3/2"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "outcome": "unconfirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "says_nothing",
+       "probability": 0.77,
+       "passages": [
+        "2026-07-01/p4/s2.3/fn1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "says_nothing",
+       "probability": 0.07,
+       "passages": [
+        "2026-07-01/p4/s2.3/fn1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "claims",
+     "index": 4,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 0.92,
+       "passages": [
+        "2026-07-01/p7/s2.6/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p7/s2.6/1"
+       ],
+       "reason": null
+      }
+     }
+    },
+    {
+     "where": "missing_evidence",
+     "index": 0,
+     "outcome": "confirmed",
+     "verdicts": {
+      "luna": {
+       "relation": "supports",
+       "probability": 1.0,
+       "passages": [
+        "2026-07-01/p4/s2.3/1"
+       ],
+       "reason": null
+      },
+      "astra": {
+       "relation": "supports",
+       "probability": 0.99,
+       "passages": [
+        "2026-07-01/p4/s2.3/2"
+       ],
+       "reason": null
+      }
+     }
+    }
+   ],
+   "versions": {
+    "gate": "answer-gate/7",
+    "brief_confirmation": "brief-confirmation/4",
+    "number_guard": "number-guard/5"
+   }
+  }
+ },
+ "cost_usd": 0.0,
+ "elapsed_ms": 48777,
+ "books": {
+  "ledger": "analyst-local-ledger.jsonl",
+  "limit_usd": 0.0
+ },
+ "answer_problems": null,
+ "attempts": [],
+ "notice": null,
+ "status": "partial",
+ "gate": {
+  "versions": {
+   "gate": "answer-gate/7",
+   "brief_confirmation": "brief-confirmation/4",
+   "number_guard": "number-guard/5"
+  },
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "name": "Aussage 1",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [
+     "6203.56",
+     "2",
+     "4",
+     "8",
+     "Januar 2026"
+    ],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "4",
+     "why": "not a fact of the brief"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "name": "Aussage 2",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [
+     "6203.56"
+    ],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "-löschung",
+     "why": "not a fact of the brief"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "name": "Aussage 3",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "says_nothing",
+    "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt",
+    "kind": "not_confirmed",
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "ist",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "name": "Aussage 4",
+    "mark": "withheld",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "citation_unrelated",
+    "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen",
+    "kind": "validity_citation",
+    "numbers": [
+     "6203.56"
+    ],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Im",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "name": "Aussage 5",
+    "mark": "unconfirmed",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "judge_partly",
+    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt",
+    "kind": null,
+    "numbers": [],
+    "dropped_citations": [],
+    "brief": {
+     "confirmed": false,
+     "positions": [],
+     "word": "Aktualisierung",
+     "why": "not a word of the fixed forms"
+    },
+    "basis": "cause"
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "name": "Fehlende Evidenz 1",
+    "mark": "unchecked",
+    "released": false,
+    "confirmed_by": null,
+    "cause": "missing_evidence",
+    "reason": "Hinweise des Modells auf fehlende Belege werden nicht übernommen"
+   }
+  ]
+ },
+ "second_check": {
+  "mode": "enforced",
+  "variant": "V1b",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "timeout_s": 77.0,
+  "system_sha256": "2f9877c4be944a070b53ae3b41d7ff94fa889c8e664aa028d938ef3d39bc355a",
+  "schema_sha256": "2d925e99c89da79c7a5eeae761da2ba8554761784f92efa79c41ba163ee0d927",
+  "user_message": "{\"aussage\": <text>, \"passagen\": {<citation ID>: <envelope>}}",
+  "status": "ran",
+  "asked": 1,
+  "withheld": 1,
+  "latency_s": 8.673,
+  "cost_usd": 0.03984,
+  "unusable": 0,
+  "failed": 0,
+  "statements": [
+   {
+    "where": "claims",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "says_nothing",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "released_before": false,
+    "released": false,
+    "cause": "says_nothing",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "released_before": false,
+    "released": false,
+    "cause": "says_nothing",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 3,
+    "released_before": false,
+    "released": false,
+    "cause": "citation_unrelated",
+    "state": "not_asked",
+    "why": "withheld_before"
+   },
+   {
+    "where": "claims",
+    "index": 4,
+    "released_before": true,
+    "released": false,
+    "cause": "judge_partly",
+    "state": "answered",
+    "error": null,
+    "answer": {
+     "belege": [
+      {
+       "id": "2026-07-01/p7/s2.6/1",
+       "zitat": "Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft."
+      }
+     ],
+     "einschraenkungen": [
+      {
+       "zitat": "für die Verrechnung der Positionen der AL",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "und deren Kontrolle",
+       "art": "geltungsbereich",
+       "status": "dropped"
+      },
+      {
+       "zitat": "seit 1. Januar 2021",
+       "art": "geltungsbereich",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "Es",
+       "art": "zuordnung",
+       "status": "dropped"
+      },
+      {
+       "zitat": "muss",
+       "art": "vorbehalt",
+       "status": "kept"
+      },
+      {
+       "zitat": "regelmässig",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "Das EDI hat beschlossen",
+       "art": "zuordnung",
+       "status": "not_restated"
+      },
+      {
+       "zitat": "(Version 2.0)",
+       "art": "geltungsbereich",
+       "status": "dropped"
+      },
+      {
+       "zitat": "um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen",
+       "art": "geltungsbereich",
+       "status": "kept"
+      },
+      {
+       "zitat": "Die Änderungen",
+       "art": "zuordnung",
+       "status": "kept"
+      },
+      {
+       "zitat": "per 1. Juli 2026",
+       "art": "geltungsbereich",
+       "status": "kept"
+      }
+     ],
+     "pruefpunkte": {
+      "p01_numbers_units_dates_amounts": "supported",
+      "p02_attribution_of_values": "supported",
+      "p03_conditions_limitations_exceptions": "supported",
+      "p04_recommendation_vs_decision": "not_applicable",
+      "p05_example_vs_recommendation": "not_applicable",
+      "p06_intended_vs_achieved": "supported",
+      "p07_causality_and_subject": "unsupported",
+      "p08_scope_and_enumeration": "unsupported",
+      "p09_actor": "not_applicable",
+      "p10_omission_and_strengthening": "unsupported"
+     },
+     "urteil": "teilweise",
+     "begruendung": "Das Datum und die regelmässige Aktualisierungspflicht sind belegt. Grammatisch bezieht die Aussage diese Pflicht jedoch auf die Aktualisierung statt auf das Handbuch. Zudem ordnet die Quelle den genannten Zweck der konkret beschlossenen Revision (Version 2.0) zu, nicht ausdrücklich der allgemeinen Aktualisierungspflicht. Die Relevanz der Informationen für die Kontrolle der AL-Positionen bleibt unerwähnt.",
+     "grenzfall": false
+    },
+    "quotes": [
+     {
+      "id": "2026-07-01/p7/s2.6/1",
+      "quote": "Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "compared": "Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "outcome": "verbatim",
+      "form": "text"
+     }
+    ],
+    "objections": [
+     "p07_causality_and_subject",
+     "p08_scope_and_enumeration",
+     "p10_omission_and_strengthening",
+     "einschraenkungen"
+    ],
+    "attempts": [
+     {
+      "number": 1,
+      "error": null,
+      "status": 200,
+      "final": true,
+      "halts": false,
+      "latency_s": 8.673,
+      "model": "gpt-6.3-astra",
+      "reply_id": "chatcmpl-EwcAle5r8T7sYyl9EsNMhImkLUW8q",
+      "tokens": {
+       "input": 1580,
+       "output": 680,
+       "reasoning": 86,
+       "cached": 1242
+      },
+      "cost_usd": 0.03984,
+      "detail": null
+     }
+    ]
+   },
+   {
+    "where": "missing_evidence",
+    "index": 0,
+    "released_before": false,
+    "released": false,
+    "cause": "missing_evidence",
+    "state": "not_asked",
+    "why": "missing_evidence"
+   }
+  ]
+ },
+ "shown": {
+  "answer": {
+   "claims": []
+  },
+  "verification": {
+   "status": "contradicted",
+   "released": 0,
+   "statements": 5,
+   "summary": "0 von 5 Aussagen des Modells geprüft und übernommen",
+   "notice": null,
+   "not_released": [
+    {
+     "where": "claims",
+     "index": 0,
+     "name": "Aussage 1",
+     "mark": "unconfirmed",
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 1,
+     "name": "Aussage 2",
+     "mark": "unconfirmed",
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 2,
+     "name": "Aussage 3",
+     "mark": "unconfirmed",
+     "cause": "says_nothing",
+     "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+    },
+    {
+     "where": "claims",
+     "index": 3,
+     "name": "Aussage 4",
+     "mark": "withheld",
+     "cause": "citation_unrelated",
+     "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+    },
+    {
+     "where": "claims",
+     "index": 4,
+     "name": "Aussage 5",
+     "mark": "unconfirmed",
+     "cause": "judge_partly",
+     "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+    }
+   ],
+   "missing_evidence": {
+    "count": 1,
+    "note": "1 Hinweis des Modells auf fehlende Belege wurde nicht übernommen"
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 3.489,
+    "cost_usd": 0.035263,
+    "versions": {
+     "gate": "answer-gate/7",
+     "brief_confirmation": "brief-confirmation/4",
+     "number_guard": "number-guard/5"
+    }
+   },
+   "second_check": {
+    "mode": "enforced",
+    "status": "ran",
+    "asked": 1,
+    "withheld": 1,
+    "latency_s": 8.673,
+    "cost_usd": 0.03984
+   },
+   "checks": [
+    {
+     "position": "6203.56",
+     "official_change": "not_reported",
+     "commentary": "not_cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  }
+ },
+ "record": {
+  "case": "ca-20261219T000027Z-40d8e5a2",
+  "condition": "agent",
+  "budget_s": 600.0,
+  "generation_calls": 1,
+  "calls": [
+   {
+    "call": 1,
+    "attempt": "ca-20261219T000027Z-40d8e5a2-agent-call1",
+    "tool_choice": "auto",
+    "request_sha256": "85c8b61663376a72f6f77e06742d18d8d368157fa9c8f8495b7c9ed182b87603",
+    "counted_input_tokens": 4367,
+    "reserved_usd": 0.0,
+    "response_sha256": "3bcd11a27df819e2e5e40641255f82df2a2de1f96ec89d197c40016c10e29b90",
+    "usage": {
+     "input_tokens": 4367,
+     "output_tokens": 772,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_1h_input_tokens": 0,
+     "us_inference": false
+    },
+    "cost_usd": 0.0,
+    "cost_basis": "usage",
+    "above_reservation": false,
+    "returned_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stop_reason": "end_turn"
+   }
+  ],
+  "searches": [],
+  "spending": {
+   "books": "analyst-local-ledger.jsonl",
+   "budget_usd": 0.0,
+   "committed_before_usd": 0.0,
+   "admission_usd": 0.0,
+   "rest_usd": 0.0
+  },
+  "schema_problems": 0,
+  "citations_outside_supplied": 0,
+  "cited": [
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.3/fn1",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p7/s2.6/1"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "elapsed_s": 36.30498074996285,
+  "supplied": [
+   "2026-07-01/p4/s2.3/1",
+   "2026-07-01/p4/s2.3/fn1",
+   "2026-07-01/p4/s2.3/2",
+   "2026-07-01/p4/s2.4/1",
+   "2026-07-01/p7/s2.6/1"
+  ]
+ },
+ "earlier_records": []
+}
