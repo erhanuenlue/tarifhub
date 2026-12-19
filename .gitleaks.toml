@@ -1,0 +1,25 @@
+# gitleaks configuration of the `security` job (ci.yml); gitleaks-action reads it from the repository root.
+#
+# The Change Analyst names a stored comparison and a cached section reading by a SHA-256 hex digest,
+# "comparison_key" and "cache_key" (ADR-035). They are identifiers, not secrets, but the default rule
+# generic-api-key reads the word "key" beside a long hex string. Line fingerprints in .gitleaksignore
+# (file:rule:line) break whenever a fixture or demo-run file is rebuilt or a squash merge adds the file
+# anew, because these lines move; this allowlist matches the line itself instead.
+#
+# Kept narrow on purpose: only the rule generic-api-key, only these two key names, only exactly 64
+# lowercase hex characters, and the pair must be the whole line. A secret under any other key name, of
+# another length or case, or on the same line as such a pair is still reported.
+#
+# The allowlist sits on the rule, not in a global [allowlist]: in gitleaks 8.24.3 a global regexTarget
+# also applies to the default global regexes, and one of them, (?i)^true|false|null$, then drops every
+# finding on a line that contains "false" or ends in "null".
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "SHA-256 identifiers of the Change Analyst (comparison_key, cache_key), not secrets"
+  regexTarget = "line"
+  regexes = ['''^\s*"(comparison_key|cache_key)": "[0-9a-f]{64}",?\s*$''']
