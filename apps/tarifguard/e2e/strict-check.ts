@@ -123,7 +123,7 @@ const anchorPlace = (a: Anchor): Place => ({
 });
 
 /** The visible statements of `run` (the API answered `body`) against the API's run `record`. */
-async function statements(page: Page, run: Locator, body: AgentRunResponse, record: RunRecord, reference: Reference): Promise<Strict[]> {
+export async function strictStatements(page: Page, run: Locator, body: AgentRunResponse, record: RunRecord, reference: Reference): Promise<Strict[]> {
   const released = record.gate.statements.filter((s) => s.where === "claims" && s.released).map((s) => s.index).sort((a, b) => a - b);
   const shown = new Map(record.shown.answer.claims.map((c) => [c.index, c]));
   expect([...shown.keys()].sort((a, b) => a - b), "the record shows another set than its gate released").toEqual(released);
@@ -188,7 +188,7 @@ function quoteAnchor(brief: PositionView, claim: string, e: Evidence): Anchor | 
 }
 
 /** The deterministic places of `codes` beside the answer `run`, against the API's briefs and the run `record`. */
-async function deterministic(page: Page, run: Locator, codes: string[], record: RunRecord, reference: Reference): Promise<Strict[]> {
+export async function strictPlaces(page: Page, run: Locator, codes: string[], record: RunRecord, reference: Reference): Promise<Strict[]> {
   const out: Strict[] = [];
   const cut = new Map(record.passages.map((p) => [p.passage_id, p]));
   for (const code of codes) {
@@ -269,5 +269,5 @@ export async function checkStrict(
   reference: Reference,
 ): Promise<Strict[]> {
   expect(body.run_id, "the browser was given another run than the record's").toBe(record.run_id);
-  return [...(await statements(page, run, body, record, reference)), ...(await deterministic(page, run, codes, record, reference))];
+  return [...(await strictStatements(page, run, body, record, reference)), ...(await strictPlaces(page, run, codes, record, reference))];
 }
