@@ -15,12 +15,15 @@ import type { AgentRunResponse, Anchor, Evidence, PositionView } from "@/lib/ana
  *   and text; opened, the viewer asks for the record's document, page and whole text at the
  *   occurrence the console should ask for (none: the first), and draws exactly the boxes the API's
  *   own view of that place holds; each amendment anchor likewise against the record's anchor;
- * - every deterministic place of the pair: the official line's amendment row, and where the
- *   question's evidence shows a position (QuestionEvidence.tsx), its amendment row, its commentary
- *   sentences and its in-force line, against the stored brief as the API serves it and, for the
- *   in-force line, against the passage the run record names for the position's validity: passage,
- *   edition, section with its heading, page, SHA-256, text, the occurrence the brief counted and
- *   the boxes the API marks there.
+ * - every deterministic place of the pair: the official line's amendment row, and for each position
+ *   whose brief says the question's evidence shows it (QuestionEvidence.tsx: a pair, a published
+ *   text, no tax-point step), its remarks with their editions, its amendment row, its commentary
+ *   sentences and its in-force line, against the stored brief as the API serves it and against the
+ *   run record's own passage of each commentary sentence and of the position's validity: passage,
+ *   edition, section with its heading, page, SHA-256, text, the occurrence the brief counted, the
+ *   edition, page and section each line names, and the boxes the API marks there.
+ *
+ * `shownHonestly` then holds pair B's places against the lines its documents print (PRINTED_B).
  *
  * The record is the API's run record as written (analyst_api.runs_dir); the reference briefs and
  * page views come from `Reference`: offline the fixture's captures of the real API, LIVE the API
@@ -74,10 +77,17 @@ export type Strict = {
 const plain = (text: string | null | undefined) => (text ?? "").replace(/\s+/g, " ").trim();
 const lines = (boxes: Box[], height: number) =>
   [...new Set(boxes.map((b) => Math.round(b.y0 * height * 10) / 10))].sort((a, b) => a - b);
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Boxes as the viewer draws them (left, top, width, height of the page); equal within 1e-6. */
 const drawnAs = (boxes: Box[]) => boxes.map((b) => [b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0]);
 const same = (a: number[][], b: number[][]) => a.length === b.length && a.every((x, i) => x.every((v, j) => Math.abs(v - b[i][j]) < 1e-6));
+const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+/** An edition as the console names it («1. Juli 2026»), written here apart from the console's own code. */
+const german = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d}. ${MONTHS[m - 1]} ${y}`;
+};
+/** The visible text of a place line without its button: what the line says the place is. */
+const label = async (line: Locator) => plain(await line.locator(":scope > span").first().innerText());
 
 /** Opens one place through its button: the viewer must ask for `expected` and draw the API's boxes of it. */
 async function opened(page: Page, button: Locator, what: string, expected: Place, reference: Reference): Promise<number[]> {
@@ -199,13 +209,29 @@ export async function strictPlaces(page: Page, run: Locator, codes: string[], re
       const marked = await opened(page, line.getByRole("button"), `${code}: official line`, anchorPlace(amendment), reference);
       out.push({ what: `${code}: official line`, passage_id: null, edition: amendment.edition, section: null, sha256: amendment.document_sha256, page: amendment.page ?? 0, mode: "row", occurrence: null, lines: marked });
     }
+    // the question's evidence shows a position of a pair whose change is a published text and no
+    // tax-point step, as its brief holds it: expected from the brief, not from what the page shows
     const own = page.getByTestId("question-evidence-" + code);
-    if (!(await own.count())) continue;
+    const expected = codes.length > 1 && brief.item.text_changes.length > 0 && !brief.item.changes.some((c) => c.field === "tax_points");
+    await expect(own, `${code}: the question's evidence ${expected ? "lacks" : "shows"} this position`).toHaveCount(expected ? 1 : 0);
+    if (!expected) continue;
     expect(amendment, `${code}: the question's evidence shows a position whose brief confirms no amendment row`).toBeTruthy();
     if (!amendment) continue;
     for (const [i, change] of brief.item.text_changes.entries()) {
-      expect(plain(await own.getByTestId("remark-before").nth(i).innerText()), `${code}: another remark before`).toMatch(new RegExp(": " + escape(plain(change.from_text)) + "$"));
-      expect(plain(await own.getByTestId("remark-after").nth(i).innerText()), `${code}: another remark after`).toMatch(new RegExp(": " + escape(plain(change.to_text)) + "$"));
+      expect(plain(await own.getByTestId("remark-before").nth(i).innerText()), `${code}: another remark before`).toBe(
+        plain(`vorher (Fassung ${german(brief.from_edition)}): ${change.from_text ?? "–"}`),
+      );
+      expect(plain(await own.getByTestId("remark-after").nth(i).innerText()), `${code}: another remark after`).toBe(
+        plain(`nachher (Fassung ${german(brief.to_edition)}): ${change.to_text ?? "–"}`),
+      );
+      const version = /^Gemäss Referenzdokument\s+"[^"]+",\s+gültig ab (\d{2}\.\d{2}\.\d{4}),/.exec(change.to_text ?? "");
+      if (version)
+        expect(plain(await own.getByTestId("remark-date").nth(i).innerText()), `${code}: the remark's date is not named as the document's version`).toBe(
+          `«gültig ab ${version[1]}» in der Bemerkung: Version des Referenzdokuments, nicht der Beginn der Gültigkeit der Position`,
+        );
+      expect(await label(own.getByTestId("remark-place").nth(i)), `${code}: the amendment row names another edition or page`).toBe(
+        `Zeile der Position im Änderungsdokument zur Fassung ${german(amendment.edition)}, S. ${amendment.page}, im Code geprüft`,
+      );
     }
     const row = await opened(page, own.getByTestId("open-official_amendment-" + amendment.edition + "-p" + amendment.page), `${code}: amendment row`, anchorPlace(amendment), reference);
     out.push({ what: `${code}: amendment row`, passage_id: null, edition: amendment.edition, section: null, sha256: amendment.document_sha256, page: amendment.page ?? 0, mode: "row", occurrence: null, lines: row });
@@ -215,8 +241,22 @@ export async function strictPlaces(page: Page, run: Locator, codes: string[], re
       const anchor = quoteAnchor(brief, "commentary", e);
       expect(anchor, `${code}: commentary ${e.passage_id} has no place in its brief`).toBeTruthy();
       if (!anchor) continue;
-      await expect(own.getByTestId("commentary-place").nth(i), `${code}: commentary ${i + 1} names another passage`).toContainText("Passage " + e.passage_id);
       const what = `${code}: commentary ${e.passage_id} (${e.part})`;
+      expect(await label(own.getByTestId("commentary-place").nth(i)), `${what}: the console names another edition, page, section or passage`).toBe(
+        `Kommentar zur Fassung ${german(e.edition)}, S. ${e.page}, Abschnitt ${e.section}, Passage ${e.passage_id}`,
+      );
+      // the run record's own passage of it: the answer was given this passage, so both must be one place
+      const was = cut.get(e.passage_id);
+      expect(
+        was && {
+          edition: was.edition,
+          section: was.section,
+          page: was.page,
+          document_sha256: was.document_sha256,
+          holds: plain(was.text).includes(plain(e.text)),
+        },
+        `${what}: the brief's commentary is not the record's passage (edition, section, page, document or text)`,
+      ).toEqual({ edition: e.edition, section: e.section, page: e.page, document_sha256: anchor.document_sha256, holds: true });
       const marked = await opened(page, own.getByTestId("commentary-place").nth(i).getByRole("button"), what, anchorPlace(anchor), reference);
       out.push({ what, passage_id: e.passage_id, edition: e.edition, section: e.section, sha256: anchor.document_sha256, page: e.page, mode: "text", occurrence: anchor.occurrence ?? null, lines: marked });
     }
@@ -242,7 +282,9 @@ export async function strictPlaces(page: Page, run: Locator, codes: string[], re
       const shownLine = shownLines.nth(i);
       expect(plain(await shownLine.getByTestId("in-force-section").innerText()), `${code}: another section heading`).toBe(plain(`Abschnitt ${was.section} «${was.section_title}»`));
       expect(plain(await shownLine.getByTestId("in-force-text").innerText()), `${code}: another in-force sentence`).toBe(plain(was.text));
-      await expect(shownLine.getByTestId("in-force-place"), `${code}: the in-force line names another passage`).toContainText("Passage " + v.passage_id);
+      expect(await label(shownLine.getByTestId("in-force-place")), `${code}: the in-force line names another edition, page or passage`).toBe(
+        `Kommentar zur Fassung ${german(was.edition)}, S. ${was.page}, Passage ${v.passage_id}`,
+      );
       const anchor = quoteAnchor(brief, "in_force", e);
       expect(anchor?.document_sha256, `${code}: the in-force place opens another document than the record's`).toBe(was.document_sha256);
       if (!anchor) continue;
@@ -270,4 +312,45 @@ export async function checkStrict(
 ): Promise<Strict[]> {
   expect(body.run_id, "the browser was given another run than the record's").toBe(record.run_id);
   return [...(await strictStatements(page, run, body, record, reference)), ...(await strictPlaces(page, run, codes, record, reference))];
+}
+
+/**
+ * Pair B as the BAG's documents print it, read off the printed pages, never from the API: each
+ * position's row in the amendment of July 2026 (1012.00 on page 5, 1745.00 on page 19), the heading
+ * and the sentence of commentary 2.2 on page 3, and its in-force sentence on page 4 (2.2, the first
+ * of the two equal sentences on that page). The tops of the marked lines in points of the page.
+ */
+export const PRINTED_B = {
+  rows: { "1012.00": 5, "1745.00": 19 } as Record<string, number>,
+  row: [86.8],
+  heading: [667.9, 680.6],
+  sentence: [701, 714.1, 727, 740, 753.2],
+  in_force: [64.4],
+};
+
+/**
+ * Whether the strict check's verified `places` show `code` of pair B honestly: its three layers each
+ * marked where the page prints them. The strict check proves that the viewer marks what the API
+ * marks; this proves that the API marks the printed place (before M it marked two lines of the
+ * introduction and missed the sentence's first line, and the strict check passed).
+ */
+export function shownHonestly(places: Strict[], code: string): { remark: boolean; commentary: boolean; in_force: boolean } {
+  const one = (what: string, want: Partial<Strict>, lines: number[]) => {
+    const found = places.filter((p) => p.what === what);
+    return (
+      found.length === 1 &&
+      Object.entries(want).every(([k, v]) => found[0][k as keyof Strict] === v) &&
+      found[0].lines.length === lines.length &&
+      found[0].lines.every((y, i) => Math.abs(y - lines[i]) < 0.05)
+    );
+  };
+  const p3 = "2026-07-01/p3/s2.2/1";
+  const p4 = "2026-07-01/p4/s2.2/1";
+  return {
+    remark: one(`${code}: amendment row`, { edition: "2026-07-01", page: PRINTED_B.rows[code], mode: "row" }, PRINTED_B.row),
+    commentary:
+      one(`${code}: commentary ${p3} (heading)`, { edition: "2026-07-01", section: "2.2", page: 3 }, PRINTED_B.heading) &&
+      one(`${code}: commentary ${p3} (sentence)`, { edition: "2026-07-01", section: "2.2", page: 3 }, PRINTED_B.sentence),
+    in_force: one(`${code}: in force ${p4}`, { edition: "2026-07-01", section: "2.2", page: 4, occurrence: 0 }, PRINTED_B.in_force),
+  };
 }

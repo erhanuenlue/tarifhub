@@ -6,7 +6,7 @@ import { type APIRequestContext, expect, type Page, test } from "@playwright/tes
 import type { PositionView } from "@/lib/analyst";
 
 import { checkGate, checkOfficial, type GateRecord, type Verified } from "../e2e/demo-gate";
-import { type PageView, type Place, type Reference, type RunRecord, type Strict, strictPlaces, strictStatements } from "../e2e/strict-check";
+import { type PageView, type Place, type Reference, type RunRecord, shownHonestly, type Strict, strictPlaces, strictStatements } from "../e2e/strict-check";
 
 import { accounting, ask, readRecord, RUNS_DIR, technical, type Tried } from "./live-run";
 
@@ -22,9 +22,11 @@ import { accounting, ask, readRecord, RUNS_DIR, technical, type Tried } from "./
  * - the strict check (e2e/strict-check.ts): every visible statement and every deterministic place
  *   against the run record and the API's own briefs and page views (read apart from the browser).
  *
- * Pair B is «shown honestly» when its three deterministic layers verify: both remarks with their
- * amendment rows (pages 5 and 19), the commentary on page 3, the in-force sentence of 2.2 on page 4
- * at y 64.4. Whether its answer has a released statement is reported apart.
+ * Pair B is «shown honestly» when its three deterministic layers verify and each is marked where its
+ * document prints it (strict-check.ts `shownHonestly`, PRINTED_B): both remarks with their amendment
+ * rows (pages 5 and 19), the commentary's heading and sentence on page 3, the in-force sentence of
+ * 2.2 on page 4 at y 64.4. The test requires it. Whether its answer has a released statement is
+ * reported apart.
  *
  * A technical failure (live-run.ts `technical`) is no product result: such a run is asked once
  * more as a new run where a model gave no answer, and both are kept; a run that stays technical
@@ -175,17 +177,16 @@ for (const pair of PAIRS) {
     report.strict = strict;
     if (pair.name === "B" && strict.places.passed) {
       const places = strict.places.value as Strict[];
-      const layer = (code: string) => ({
-        remark: places.some((p) => p.what === `${code}: amendment row` && p.page === pair.pages[code]),
-        commentary: places.some((p) => p.what.startsWith(`${code}: commentary 2026-07-01/p3/s2.2/1`) && p.section === "2.2" && p.page === 3),
-        in_force: places.some((p) => p.what === `${code}: in force 2026-07-01/p4/s2.2/1` && p.section === "2.2" && p.page === 4 && p.occurrence === 0 && p.lines.join() === "64.4"),
-      });
-      report.shown_honestly = Object.fromEntries(pair.codes.map((code) => [code, layer(code)]));
+      report.shown_honestly = Object.fromEntries(pair.codes.map((code) => [code, shownHonestly(places, code)]));
     }
     save();
     expect(last.technical ?? [], "the final run is a technical failure").toEqual([]);
     expect([flags.route, flags.source_judges, flags.second_check]).toEqual([ROUTE, ["luna", "astra"], "V1b enforced"]);
     expect(strict.statements.passed, strict.statements.passed ? "" : strict.statements.message).toBe(true);
     expect(strict.places.passed, strict.places.passed ? "" : strict.places.message).toBe(true);
+    if (pair.name === "B") {
+      const honest = { remark: true, commentary: true, in_force: true };
+      expect(report.shown_honestly, "pair B is not shown where its documents print it").toEqual(Object.fromEntries(pair.codes.map((code) => [code, honest])));
+    }
   });
 }

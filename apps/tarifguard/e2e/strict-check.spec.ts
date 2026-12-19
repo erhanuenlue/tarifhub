@@ -6,7 +6,7 @@ import { expect, type Page, test } from "@playwright/test";
 import type { AgentRunResponse, PositionView } from "@/lib/analyst";
 
 import { checkGate, type GateRecord, openPair } from "./demo-gate";
-import { checkStrict, type PageView, type Place, type Reference, type RunRecord } from "./strict-check";
+import { checkStrict, type PageView, type Place, type Reference, type RunRecord, shownHonestly, type Strict } from "./strict-check";
 
 /**
  * OFFLINE, for CI: the strict evidence check (e2e/strict-check.ts) over the recorded LIVE runs of
@@ -179,4 +179,70 @@ test("manipulated, the in-force line of the question's evidence marked at y 307.
   await markedIn23(page, "0");
   const { body, run } = await answered(page, B.name, B.codes);
   await expect(checkStrict(page, run, body, B.record, B.codes, REFERENCE)).rejects.toThrow(/1012\.00: in force 2026-07-01\/p4\/s2\.2\/1: the viewer marks other boxes/);
+});
+
+// The correction round of the review of 3c38128..0960bab: what the strict check missed.
+
+/** Replaces `from` by `to` in the visible text of the `nth` `testId` element in the question's evidence of `code`. */
+async function rewritten(page: Page, code: string, testId: string, nth: number, from: string, to: string) {
+  const node = page.getByTestId("question-evidence-" + code).getByTestId(testId).nth(nth);
+  await expect(node).toContainText(from);
+  await node.evaluate(
+    (el, [a, b]) => {
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const texts: Text[] = [];
+      while (walk.nextNode()) texts.push(walk.currentNode as Text);
+      const whole = texts.map((t) => t.data).join("");
+      if (!whole.includes(a)) throw new Error("not found");
+      texts.forEach((t, i) => (t.data = i === 0 ? whole.replace(a, b) : ""));
+    },
+    [from, to],
+  );
+}
+
+test("manipulated, the block of 1745.00 left out: the strict check fails it (the briefs expect it)", async ({ page }) => {
+  const { body, run } = await answered(page, B.name, B.codes);
+  await page.getByTestId("question-evidence-1745.00").evaluate((el) => el.remove());
+  await expect(checkStrict(page, run, body, B.record, B.codes, REFERENCE)).rejects.toThrow(/1745\.00: the question's evidence lacks this position/);
+});
+
+test("manipulated, the run record's commentary passage at edition 2026-01-01: the strict check fails it", async ({ page }) => {
+  const { body, run } = await answered(page, B.name, B.codes);
+  const record: RunRecord = {
+    ...B.record,
+    passages: B.record.passages.map((p) => (p.passage_id === "2026-07-01/p3/s2.2/1" ? { ...p, edition: "2026-01-01" } : p)),
+  };
+  await expect(checkStrict(page, run, body, record, B.codes, REFERENCE)).rejects.toThrow(
+    /1012\.00: commentary 2026-07-01\/p3\/s2\.2\/1 \(heading\): the brief's commentary is not the record's passage/,
+  );
+});
+
+test("manipulated, the commentary's place says «Abschnitt 2.3»: the strict check fails it", async ({ page }) => {
+  const { body, run } = await answered(page, B.name, B.codes);
+  await rewritten(page, "1012.00", "commentary-place", 0, "Abschnitt 2.2", "Abschnitt 2.3");
+  await expect(checkStrict(page, run, body, B.record, B.codes, REFERENCE)).rejects.toThrow(
+    /1012\.00: commentary 2026-07-01\/p3\/s2\.2\/1 \(heading\): the console names another edition, page, section or passage/,
+  );
+});
+
+test("manipulated, the remark before under the edition of July 2026: the strict check fails it", async ({ page }) => {
+  const { body, run } = await answered(page, B.name, B.codes);
+  await rewritten(page, "1012.00", "remark-before", 0, "Fassung 1. Januar 2026", "Fassung 1. Juli 2026");
+  await expect(checkStrict(page, run, body, B.record, B.codes, REFERENCE)).rejects.toThrow(/1012\.00: another remark before/);
+});
+
+const LIVE = path.join(process.cwd(), "../../docs/evidence/2026-12-18-pair-b/live");
+const livePlaces = (file: string) => (JSON.parse(readFileSync(path.join(LIVE, file), "utf8")).strict.places.value as Strict[]);
+
+test("pair B shown honestly: the recorded run's places and the final LIVE runs' places hold the printed lines", async ({ page }) => {
+  const { body, run } = await answered(page, B.name, B.codes);
+  const places = await checkStrict(page, run, body, B.record, B.codes, REFERENCE);
+  const honest = { remark: true, commentary: true, in_force: true };
+  for (const places_ of [places, livePlaces("final/claude/pair-B-claude.json"), livePlaces("final/local/pair-B-local.json")])
+    for (const code of B.codes) expect(shownHonestly(places_, code), code).toEqual(honest);
+});
+
+test("pair B before M: the strict check passed, but the commentary sentence is not marked where it is printed", async () => {
+  const before = livePlaces("before-mark/claude/pair-B-claude.json");
+  for (const code of B.codes) expect(shownHonestly(before, code), code).toEqual({ remark: true, commentary: false, in_force: true });
 });
