@@ -2723,7 +2723,6 @@ _EVIDENCE_APPROVALS = (
 _EVIDENCE_POSITION = re.compile(r"^\d{4}\.\d{2}$")
 _EVIDENCE_KEEP = 64  # the answers a search step may still name
 _EVIDENCE_ANSWERS: dict[str, tuple[str, list[str]]] = {}
-_EVIDENCE_RECORDS: dict[tuple[str, int], dict[str, dict]] = {}
 _EVIDENCE_ROWS: dict[tuple[str, str], dict[str, tuple[str, str | None]]] = {}
 _EVIDENCE_LOCK = threading.Lock()
 _INDEX_ERROR = product_index.pi.PassageIndexError  # a revision or document the index cannot serve
@@ -2753,36 +2752,45 @@ def _evidence_question(body: object) -> tuple[str, list[str]]:
 
 
 def _evidence_records(url: str, revision: int, split_lock: holdout.Lock) -> dict[str, dict]:
-    """The commentary passages of the index revision, read with ports that refuse any model
-    (evidence_answer.NoModel), once per revision: a revision's passages never change."""
-    if (url, revision) not in _EVIDENCE_RECORDS:
-        index = product_index.ProductIndex.open(
-            url,
-            embedder=evidence_answer.NoModel(),
-            count_passage_tokens=evidence_answer.NoModel(),
-            count_query_tokens=evidence_answer.NoModel(),
-            settings=None,
-        )
-        try:
-            _EVIDENCE_RECORDS[(url, revision)] = product_index.records(
-                index, revision, lock=split_lock
-            )
-        finally:
-            index.close()
-    return _EVIDENCE_RECORDS[(url, revision)]
+    """The commentary passages of the index revision that the request's lock admits, read with
+    ports that refuse any model (evidence_answer.NoModel). Read on every request, never cached:
+    a lock that changes between requests is always the one applied."""
+    index = product_index.ProductIndex.open(
+        url,
+        embedder=evidence_answer.NoModel(),
+        count_passage_tokens=evidence_answer.NoModel(),
+        count_query_tokens=evidence_answer.NoModel(),
+        settings=None,
+    )
+    try:
+        return product_index.records(index, revision, lock=split_lock)
+    finally:
+        index.close()
 
 
-def _evidence_row(sha256: str, position: str) -> dict[str, tuple[str, str | None]] | None:
-    """One workbook row as the cell reader reads it from the hash-checked bytes (workbook_row),
-    by the document's SHA-256 and the position; None when the original cannot be read."""
-    if (sha256, position) not in _EVIDENCE_ROWS:
-        try:
-            data, document = DOCUMENTS.verified(sha256)
-            view = workbook_row(data, document, position)
-        except _Refusal:
+def _evidence_rows(approved: holdout.Approved) -> evidence_answer.RowReader:
+    """The reader of one workbook row for one request: the document must be one the request's
+    manifest serves and its lock lets out, checked on every read; the row itself, read by the
+    cell reader from the hash-checked bytes (workbook_row), is kept by the document's SHA-256 and
+    the position, since those bytes cannot change under their hash. None: not readable."""
+    _, _, by_sha = DOCUMENTS.load(approved)
+
+    def row(sha256: str, position: str) -> dict[str, tuple[str, str | None]] | None:
+        served = by_sha.get(sha256)
+        if served is None:
             return None
-        _EVIDENCE_ROWS[(sha256, position)] = {c.column: (c.cell, c.raw) for c in view.cells}
-    return _EVIDENCE_ROWS[(sha256, position)]
+        if approved.lock.why(served[1].edition) or approved.lock.why_document(sha256):
+            return None
+        if (sha256, position) not in _EVIDENCE_ROWS:
+            try:
+                data, document = DOCUMENTS.verified(sha256, approved)
+                view = workbook_row(data, document, position)
+            except _Refusal:
+                return None
+            _EVIDENCE_ROWS[(sha256, position)] = {c.column: (c.cell, c.raw) for c in view.cells}
+        return _EVIDENCE_ROWS[(sha256, position)]
+
+    return row
 
 
 def _evidence_approvals(key: str) -> dict:
@@ -2862,7 +2870,7 @@ def _evidence(  # noqa: PLR0913 - the answer's identity, question, inputs and se
         briefs=inputs["briefs"],
         records=inputs["records"],
         approvals=_evidence_approvals(key),
-        rows=_evidence_row,
+        rows=_evidence_rows(inputs["approved"]),
         search=search,
     )
     return built.model_dump(mode="json", by_alias=True)

@@ -228,3 +228,13 @@ def test_a_false_sentence_in_the_stored_briefs_free_text_is_shown_nowhere(stored
     second = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()
     for answer in (first, second):
         assert "99.9" not in json.dumps(answer, ensure_ascii=False)
+
+
+def test_a_comparison_the_holdout_does_not_let_out_is_refused_before_a_brief_is_read(stored, api, monkeypatch):  # noqa: F811
+    import holdout  # noqa: PLC0415 - the lock this test closes
+
+    monkeypatch.setattr(holdout.Lock, "provenance", lambda self, sources: "locked")
+    monkeypatch.setattr(analyst_store.Store, "brief", _fail("analyst_store.Store.brief"))
+    refused = api.post("/api/v1/evidence-answers", json={"comparison": stored, "positions": ["1368.00"]})
+    assert refused.status_code == 409
+    assert refused.json()["title"] == analyst_api._LOCKED_TITLE
