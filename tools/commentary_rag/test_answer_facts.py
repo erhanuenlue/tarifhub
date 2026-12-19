@@ -218,40 +218,6 @@ def test_the_facts_line_names_no_page_of_the_amendment():
     assert pe._summary(BRIEFS["4700.00"], {}) == "Taxpunkte 21.6 → 16.6; Änderungsdokument S. 25"
 
 
-# part G of the pair B ticket (2026-12-19), the ticket's words: an experiment of its own
-CITED_ONLY = (
-    "Gib jede amtliche Änderung, für die ein Satz in fester Form vorgegeben ist, genau in dieser "
-    "Form wieder. Für alle weiteren Aussagen verwende ausschliesslich Informationen, die ihre "
-    "jeweils zitierte Kommentarstelle vollständig belegt. Übernimm frühere Werte, unveränderte "
-    "Taxpunkte und Angaben aus den Bemerkungen nur dann in eine solche Aussage, wenn die zitierte "
-    "Kommentarstelle sie selbst nennt. Trenne die Gültigkeit eines Referenzdokuments vom "
-    "Inkrafttreten einer Änderung der Analysenliste: formuliere sie als getrennte Aussagen und "
-    "bewahre alle Einschränkungen und Zuordnungen der Quelle."
-)
-
-
-@pytest.mark.parametrize("codes", [["4700.00"], ["1012.00"], ["4700.00", "1368.00"]])
-def test_the_verified_facts_say_once_what_a_statement_beside_a_fixed_form_may_carry(codes):
-    """In the block of the verified facts, after «Widersprich diesen Angaben nicht.», and the
-    fixed-form instructions as they were (their wording pins the version: test_source_place)."""
-    lines = stated(codes, [S25_5, S24_3]).splitlines()
-    start = lines.index(next(line for line in lines if line.startswith("Verifizierte Angaben des Briefs")))
-    before = next(n for n, line in enumerate(lines) if line.startswith("Widersprich diesen Angaben nicht."))
-
-    assert pe.CITED_ONLY == CITED_ONLY
-    assert lines.count(CITED_ONLY) == 1
-    assert lines.index(CITED_ONLY) == before + 1 > start
-    assert lines.count(pe.FIXED_FORM) == (1 if FORM.search("\n".join(lines)) else 0)
-
-
-def test_unverified_facts_alone_do_not_carry_the_sentence_of_part_g():
-    brief = {**BRIEFS["4700.00"], "coverage": [{"part": "official_amendment", "status": "open", "detail": "Offen."}]}
-    text = pe.facts([brief], {}, [])
-
-    assert "Nicht amtlich bestätigte Angaben" in text and "Verifizierte Angaben" not in text
-    assert CITED_ONLY not in text
-
-
 def test_the_version_of_the_facts_follows_their_wording(monkeypatch):
     version = pe.facts_version()
 

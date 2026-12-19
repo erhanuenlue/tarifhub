@@ -61,12 +61,9 @@ def test_a_live_run_reads_back_as_it_ran(run):
     )
 
 
-def test_the_wording_these_runs_measured_is_recorded_with_the_rules_in_use():
-    """The runs measured facts/2 12605dce2e53; the facts in use carry one sentence more since part G
-    of the pair B ticket (test_answer_facts.py), their rules are still these."""
-    assert fr.MEASURED == "facts/2 12605dce2e53"
-    assert fr.MEASURED in WORDINGS
-    assert WORDINGS[fr.MEASURED]["RULES"] == list(product_evidence.RULES)
+def test_the_wording_in_use_is_one_that_was_measured():
+    assert product_evidence.facts_version() in WORDINGS
+    assert WORDINGS[product_evidence.facts_version()]["RULES"] == list(product_evidence.RULES)
     assert {r["facts_version"] for r in RUNS} == WORDINGS.keys() - {"_label"}
 
 
@@ -77,7 +74,7 @@ def test_no_released_statement_names_a_passage_for_a_number_it_does_not_print():
 def test_the_wording_in_use_meets_every_rule_the_ticket_fixed_but_l3():
     """R1 to R4 on twelve runs of the demo question, L1 and L2 on the local route. L3 is missed:
     on two positions the local model cites a passage that does not exist, as it does on main."""
-    counted, version = fr.rules(RUNS), fr.MEASURED
+    counted, version = fr.rules(RUNS), product_evidence.facts_version()
     claude, local = counted["claude, demo question"][version], counted["local"][version]
 
     assert (claude["runs"], local["runs"]) == (12, 4)
@@ -161,7 +158,7 @@ def test_the_blind_sheet_holds_released_statements_and_their_places_only():
     assert not re.search(r"luna|astra|jev|bestätigt|Prüfmodell|\b0\.\d\d|judge", sheet, re.IGNORECASE)
     records = passage_replay.inputs()["after"]
     first = {}
-    for run in [r for r in RUNS if r["facts_version"] == fr.MEASURED]:
+    for run in [r for r in RUNS if r["facts_version"] == product_evidence.facts_version()]:
         first.setdefault((run["route"], tuple(run["positions"])), run)
     assert len(first) == 6
     for run in first.values():

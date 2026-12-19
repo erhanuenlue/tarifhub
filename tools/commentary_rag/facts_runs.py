@@ -31,9 +31,6 @@ import second_check
 
 EVIDENCE = gate_replay.EVIDENCE / "2026-12-16-facts-guard"
 RUNS = EVIDENCE / "live/runs.json"
-# the wording these runs measured (live/wordings.json); the facts in use moved on since (part G of
-# the pair B ticket), and the evaluation of these runs stays that of this wording
-MEASURED = "facts/2 12605dce2e53"
 DEMO = ("4700.00",)
 ASIDE = {  # live runs of the session that the rules are not counted on
     "ca-20261215T233600Z-2b59aad6": "asked in the browser for the pictures",
@@ -219,10 +216,10 @@ def per_run(done: Sequence[Mapping]) -> Iterator[dict]:
 
 
 def _first(done: Sequence[Mapping]) -> dict[tuple, Mapping]:
-    """The first run of each question on each route under the wording these runs measured."""
+    """The first run of each question on each route under the wording in use."""
     first: dict[tuple, Mapping] = {}
     for run in done:
-        if run["facts_version"] == MEASURED:
+        if run["facts_version"] == product_evidence.facts_version():
             first.setdefault((run["route"], tuple(run["positions"])), run)
     return first
 
