@@ -14,15 +14,29 @@ TOKEN = re.compile(
     r"|\b\d+[.,]\d+\b"  # 21.6, 0,5
 )
 FORM = re.compile(r"Satz in fester Form: «(.+?)»")
+MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 
 
 def tokens(text: str) -> list[str]:
     return TOKEN.findall(text)
 
 
+def spellings(token: str) -> set[str]:
+    """The token and its equal spellings: a date as «01.02.2026», «1.2.2026» or «1. Februar 2026»
+    (a passage that prints one prints the date; the review of 3c38128..0960bab), a decimal comma."""
+    numeric = re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", token)
+    long = re.fullmatch(r"(\d{1,2})\. (\S+) (\d{4})", token)
+    if numeric:
+        d, m, y = map(int, numeric.groups())
+    elif long and long.group(2) in MONTHS:
+        d, m, y = int(long.group(1)), MONTHS.index(long.group(2)) + 1, int(long.group(3))
+    else:
+        return {token, token.replace(",", ".")}
+    return {f"{d:02d}.{m:02d}.{y}", f"{d}.{m}.{y}", f"{d}. {MONTHS[m - 1]} {y}", f"{d:02d}. {MONTHS[m - 1]} {y}"}
+
+
 def printed(token: str, texts: list[str]) -> bool:
-    alt = token.replace(",", ".") if "," in token else token
-    return any(token in t or alt in t for t in texts)
+    return any(re.search(r"(?<![\d.])" + re.escape(s) + r"(?!\d)", t) for s in spellings(token) for t in texts)
 
 
 def count(record: dict) -> dict:
@@ -68,6 +82,8 @@ def count(record: dict) -> dict:
         "uncited_released": sum(1 for r in rows if r["uncited"] and r["released"]),
         "chars": sum(r["chars"] for r in rows),
         "empty": record["outcome"] != "answer" or not rows,
+        # the answer as the console shows it: no statement released is an empty answer to its reader
+        "empty_released": record["outcome"] != "answer" or not any(r["released"] for r in rows),
         "forms": forms,
         "forms_lost": [f for f in forms if f not in texts],
         "core_missing_generated": [c["item"] for c in core if not c["generated"]],

@@ -1,5 +1,5 @@
 {
- "rule": "G stays only if, on each route: (a) released claims do not go down; (b) no fixed-form statement is lost or changed; (c) no answer is empty; (d) fewer claims carry an uncited fact; (e) generated claims and their total characters do not go down (fewer or shorter answers are a failure).",
+ "rule": "G stays only if, on each route: (a) released claims do not go down; (b) no fixed-form statement is lost or changed; (c) no answer is empty, as generated or as shown; (d) fewer claims carry an uncited fact; (e) on each question, generated claims and their characters do not go down (fewer or shorter answers are a failure). (c) as shown and (e) per question since the review of 3c38128..0960bab.",
  "routes": {
   "claude": {
    "before": {
@@ -19,6 +19,7 @@
     "uncited_released": 0,
     "chars": 8505,
     "empty": 0,
+    "empty_released": 0,
     "forms": 0,
     "forms_lost": 0,
     "core_missing_generated": 0,
@@ -41,6 +42,7 @@
       "uncited_released": 0,
       "chars": 1194,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -64,6 +66,7 @@
       "uncited_released": 0,
       "chars": 1925,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -86,6 +89,7 @@
       "uncited_released": 0,
       "chars": 977,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -108,6 +112,7 @@
       "uncited_released": 0,
       "chars": 1973,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": []
@@ -127,6 +132,7 @@
       "uncited_released": 0,
       "chars": 2436,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": []
@@ -151,6 +157,7 @@
     "uncited_released": 0,
     "chars": 9928,
     "empty": 0,
+    "empty_released": 0,
     "forms": 0,
     "forms_lost": 0,
     "core_missing_generated": 0,
@@ -172,6 +179,7 @@
       "uncited_released": 0,
       "chars": 1480,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -194,6 +202,7 @@
       "uncited_released": 0,
       "chars": 2276,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -217,6 +226,7 @@
       "uncited_released": 0,
       "chars": 2022,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -240,6 +250,7 @@
       "uncited_released": 0,
       "chars": 1531,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": []
@@ -260,6 +271,7 @@
       "uncited_released": 0,
       "chars": 2619,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -269,12 +281,27 @@
     ],
     "technical_tries": []
    },
+   "fewer_or_shorter": [
+    {
+     "question": [
+      "1474.10"
+     ],
+     "generated": [
+      7,
+      8
+     ],
+     "chars": [
+      1973,
+      1531
+     ]
+    }
+   ],
    "checks": {
     "a_released_not_down": false,
     "b_no_fixed_form_lost": true,
     "c_no_empty_answer": true,
     "d_fewer_uncited": false,
-    "e_not_fewer_or_shorter": true
+    "e_not_fewer_or_shorter": false
    },
    "meets_rule": false
   },
@@ -292,10 +319,11 @@
     ],
     "generated": 25,
     "released": 4,
-    "uncited_generated": 13,
+    "uncited_generated": 10,
     "uncited_released": 0,
     "chars": 5315,
     "empty": 0,
+    "empty_released": 2,
     "forms": 0,
     "forms_lost": 0,
     "core_missing_generated": 1,
@@ -314,10 +342,11 @@
        "judges_disagree": 2,
        "says_nothing": 1
       },
-      "uncited_generated": 2,
+      "uncited_generated": 1,
       "uncited_released": 0,
       "chars": 807,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -341,6 +370,7 @@
       "uncited_released": 0,
       "chars": 1682,
       "empty": false,
+      "empty_released": true,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -362,10 +392,11 @@
        "judges_disagree": 1,
        "says_nothing": 2
       },
-      "uncited_generated": 5,
+      "uncited_generated": 3,
       "uncited_released": 0,
       "chars": 884,
       "empty": false,
+      "empty_released": true,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -390,6 +421,7 @@
       "uncited_released": 0,
       "chars": 944,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": []
@@ -411,6 +443,7 @@
       "uncited_released": 0,
       "chars": 998,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [
        "seeded commentary 2026-07-01/p5/s2.4/2"
@@ -437,10 +470,11 @@
     ],
     "generated": 25,
     "released": 5,
-    "uncited_generated": 8,
+    "uncited_generated": 4,
     "uncited_released": 0,
     "chars": 5884,
     "empty": 0,
+    "empty_released": 1,
     "forms": 0,
     "forms_lost": 0,
     "core_missing_generated": 3,
@@ -459,10 +493,11 @@
        "judges_disagree": 2,
        "says_nothing": 2
       },
-      "uncited_generated": 4,
+      "uncited_generated": 2,
       "uncited_released": 0,
       "chars": 1440,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -485,6 +520,7 @@
       "uncited_released": 0,
       "chars": 2532,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -504,10 +540,11 @@
        "brief_unconfirmed": 2,
        "judges_disagree": 1
       },
-      "uncited_generated": 3,
+      "uncited_generated": 1,
       "uncited_released": 0,
       "chars": 812,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [
        "seeded commentary 2026-07-01/p8/s4.1/1"
@@ -534,6 +571,7 @@
       "uncited_released": 0,
       "chars": 805,
       "empty": false,
+      "empty_released": true,
       "forms_lost": [],
       "core_missing_generated": [],
       "core_missing_released": [
@@ -557,6 +595,7 @@
       "uncited_released": 0,
       "chars": 295,
       "empty": false,
+      "empty_released": false,
       "forms_lost": [],
       "core_missing_generated": [
        "seeded commentary 2026-07-01/p4/s2.4/1",
@@ -571,14 +610,57 @@
     ],
     "technical_tries": []
    },
+   "fewer_or_shorter": [
+    {
+     "question": [
+      "1653.00",
+      "1744.00"
+     ],
+     "generated": [
+      6,
+      4
+     ],
+     "chars": [
+      884,
+      812
+     ]
+    },
+    {
+     "question": [
+      "1474.10"
+     ],
+     "generated": [
+      4,
+      4
+     ],
+     "chars": [
+      944,
+      805
+     ]
+    },
+    {
+     "question": [
+      "4707.10",
+      "4707.20"
+     ],
+     "generated": [
+      5,
+      2
+     ],
+     "chars": [
+      998,
+      295
+     ]
+    }
+   ],
    "checks": {
     "a_released_not_down": true,
     "b_no_fixed_form_lost": true,
-    "c_no_empty_answer": true,
+    "c_no_empty_answer": false,
     "d_fewer_uncited": true,
-    "e_not_fewer_or_shorter": true
+    "e_not_fewer_or_shorter": false
    },
-   "meets_rule": true
+   "meets_rule": false
   }
  },
  "decision": "revert G"

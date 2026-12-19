@@ -63,12 +63,12 @@ def main() -> None:
         for s in record["gate"]["statements"]:
             if s["where"] != "claims" or not s["released"]:
                 continue
-            claim = {**claims[s["index"]], **{k: v for k, v in s.items() if k == "anchors"}}
-            # anchors of a code-confirmed statement stand in the shown answer of the record
+            # the statement as the console shows it: the record's shown answer, whose citations are those
+            # the gate kept (it may take a citation away), with the anchors of a code-confirmed statement
             shown_claims = ((record.get("shown") or {}).get("answer") or {}).get("claims") or []
-            shown = next((c for c in shown_claims if c.get("index") == s["index"]), None)
-            if shown and shown.get("anchors"):
-                claim["anchors"] = shown["anchors"]
+            shown = next(c for c in shown_claims if c.get("index") == s["index"])
+            assert shown["text"] == claims[s["index"]]["text"], (record["run_id"], s["index"])
+            claim = {"text": shown["text"], "citations": shown["citations"], "anchors": shown.get("anchors") or []}
             look = (claim["text"], tuple(claim["citations"]), tuple(sorted(positions)))
             if look in known:
                 labelled.append({"run_id": record["run_id"], "index": s["index"], "label": known[look]["label"], "source": known[look]["source"]})
@@ -87,7 +87,7 @@ def main() -> None:
                 "evidence": evidence(record, claim, s),
                 "key": {
                     "run_id": record["run_id"], "kind": kind, "index": s["index"], "name": s.get("name"),
-                    "decision": "released", "confirmed_by": s.get("confirmed_by"), "rule": record["gate"].get("version"),
+                    "decision": "released", "confirmed_by": s.get("confirmed_by"), "rule": record["gate"]["versions"]["gate"],
                     "route": record["provider"]["route"], "model": record["provider"]["model"],
                     "facts_version": record["evidence"].get("facts_version"), "citations": claim["citations"],
                 },

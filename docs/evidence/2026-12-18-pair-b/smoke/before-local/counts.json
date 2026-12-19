@@ -19,10 +19,11 @@
    "judges_disagree": 2,
    "says_nothing": 1
   },
-  "uncited_generated": 2,
+  "uncited_generated": 1,
   "uncited_released": 0,
   "chars": 807,
   "empty": false,
+  "empty_released": false,
   "forms": [],
   "forms_lost": [],
   "core_missing_generated": [],
@@ -76,9 +77,7 @@
     ],
     "released": false,
     "cause": "brief_unconfirmed",
-    "uncited": [
-     "1. Februar 2026"
-    ],
+    "uncited": [],
     "chars": 218
    },
    {
@@ -153,6 +152,7 @@
   "uncited_released": 0,
   "chars": 1682,
   "empty": false,
+  "empty_released": true,
   "forms": [],
   "forms_lost": [],
   "core_missing_generated": [],
@@ -283,10 +283,11 @@
    "judges_disagree": 1,
    "says_nothing": 2
   },
-  "uncited_generated": 5,
+  "uncited_generated": 3,
   "uncited_released": 0,
   "chars": 884,
   "empty": false,
+  "empty_released": true,
   "forms": [],
   "forms_lost": [],
   "core_missing_generated": [],
@@ -342,9 +343,7 @@
     ],
     "released": false,
     "cause": "brief_unconfirmed",
-    "uncited": [
-     "1. Februar 2026"
-    ],
+    "uncited": [],
     "chars": 168
    },
    {
@@ -369,9 +368,7 @@
     ],
     "released": false,
     "cause": "brief_unconfirmed",
-    "uncited": [
-     "1. Februar 2026"
-    ],
+    "uncited": [],
     "chars": 227
    },
    {
@@ -436,6 +433,7 @@
   "uncited_released": 0,
   "chars": 944,
   "empty": false,
+  "empty_released": false,
   "forms": [],
   "forms_lost": [],
   "core_missing_generated": [],
@@ -548,6 +546,7 @@
   "uncited_released": 0,
   "chars": 998,
   "empty": false,
+  "empty_released": false,
   "forms": [],
   "forms_lost": [],
   "core_missing_generated": [
