@@ -41,7 +41,7 @@ SHEET, STATE, APPROVALS = (
     OUT / "sheet-state.json",
     OUT / "approvals.json",
 )
-COMPARISON_KEY = "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+COMPARISON = "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
 FROM, TO = "2026-01-01", "2026-07-01"
 SINGLES = ("4700.00", "1368.00", "1012.00", "1745.00")
 PAIRS = (("1368.00", "4700.00"), ("1012.00", "1745.00"))
@@ -343,7 +343,7 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
     cards = {p: _cards(briefs[p], rows) for p in SINGLES}
     body = {
         "schema": STATE_SCHEMA,
-        "comparison_key": COMPARISON_KEY,
+        "comparison_key": COMPARISON,
         "from": FROM,
         "to": TO,
         "provenance": dict(provenance),
@@ -538,6 +538,7 @@ def render(body: dict) -> str:
 
 _BLOCK = re.compile(r"^#### (Z\d+)\b")
 _CHECKSUM = re.compile(r"^Prüfsumme: `([0-9a-f]+)`")
+_VERSION = re.compile(r"Fassung `(block1-[0-9a-f]+)`")
 _TICK = re.compile(r"^- \[([ xX])\] (Z\d+)\.([a-z0-9._\-]+):")
 
 
@@ -577,10 +578,29 @@ def ticks(sheet: str) -> tuple[dict[str, dict], list[dict]]:
     return blocks, rejected
 
 
+def _altered(body: dict, sheet: str) -> str | None:
+    """Why the state cannot be read against this sheet, or None: the state as generated (its
+    version is the hash of the rest of it), the sheet of that version, no row ID twice."""
+    if body.get("sheet") != f"block1-{_sha({k: v for k, v in body.items() if k != 'sheet'})[:12]}":
+        return "abgelehnt: Zustand verändert"
+    named = _VERSION.search(sheet)
+    if named is None or named.group(1) != body["sheet"]:
+        return "abgelehnt: Bogen einer anderen Fassung"
+    ids = [r.get("row_id") for r in body["rows"]]
+    if len(set(ids)) != len(ids):
+        return "abgelehnt: Zeile doppelt im Zustand"
+    return None
+
+
 def read(sheet: str, body: dict) -> dict:
     """The approvals file from the ticks: every row of the state with its status; ``approved``
-    rows carry what the answer binds (comparison, target, role, changes, segments, bridges)."""
+    rows carry what the answer binds (comparison, target, role, changes, segments, bridges).
+    Every field but the ticks comes from the generated state, and only from a state as generated:
+    its version and every row's checksum are computed again before a tick is taken (_altered)."""
     blocks, rejected = ticks(sheet)
+    altered = _altered(body, sheet)
+    if altered is not None:
+        rejected.append({"row_id": "*", "reason": altered})
     known = {r["row_id"]: r for r in body["rows"]}
     for row_id in blocks:
         if row_id not in known:
@@ -588,6 +608,10 @@ def read(sheet: str, body: dict) -> dict:
     rows = []
     for row in body["rows"]:
         block = blocks.get(row["row_id"])
+        # a row whose fields are not the ones its checksum was made from takes no tick
+        changed = None if _sha({k: v for k, v in row.items() if k != "checksum"})[:16] == row.get("checksum") else (
+            "abgelehnt: Zeile im Zustand verändert"
+        )
         base = {
             "row_id": row["row_id"],
             "sheet": body["sheet"],
@@ -595,7 +619,8 @@ def read(sheet: str, body: dict) -> dict:
             "target": row["target"],
             "text_sha256": hashlib.sha256(row["text"].encode("utf-8")).hexdigest(),
         }
-        status, reason, chosen = _decide(row, block)
+        refused = altered or changed
+        status, reason, chosen = ("undecided", refused, None) if refused else _decide(row, block)
         if status == "approved":
             role, picked = chosen
             rows.append(
@@ -612,7 +637,7 @@ def read(sheet: str, body: dict) -> dict:
             )
         else:
             rows.append({**base, "status": status, "reason": reason})
-        if status == "undecided" and reason and block is not None and reason.startswith("abgelehnt"):
+        if altered is None and status == "undecided" and (reason or "").startswith("abgelehnt") and (block is not None or changed):
             rejected.append({"row_id": row["row_id"], "reason": reason})
     return {
         "schema": ea.APPROVALS_SCHEMA,
@@ -674,17 +699,23 @@ def load() -> dict:  # pragma: no cover - the installation's data, run by hand
     import analyst_api  # noqa: PLC0415 - the shell only
     import analyst_store  # noqa: PLC0415
     import edition_import  # noqa: PLC0415
-    import holdout  # noqa: PLC0415
     import product_index  # noqa: PLC0415
 
     url = analyst_store.url_from_environment()
     if url is None:
         raise SystemExit("TARIFHUB_ANALYST_STORE_URL is not set")
+    # one approval of the served manifest, as the API takes per request: the lock bound to it is
+    # applied to the comparison before a brief is read, and to the index and the originals after
+    approved = analyst_api.DOCUMENTS.approve()
     with analyst_store.Store(url) as store:
-        comparison = store.comparison(COMPARISON_KEY)
+        comparison = store.comparison(COMPARISON)
         if comparison is None:
             raise SystemExit("the prepared comparison is not in the store")
-        briefs = {p: store.brief(COMPARISON_KEY, p) for p in SINGLES}
+        try:
+            analyst_api._refuse_locked(comparison, approved)
+        except analyst_api._Refusal as refusal:
+            raise SystemExit(f"refused: {refusal.title}") from None
+        briefs = {p: store.brief(COMPARISON, p) for p in SINGLES}
     summary = comparison["summary"]
     revision = summary["index"]["revision"]
     index = product_index.ProductIndex.open(
@@ -695,12 +726,12 @@ def load() -> dict:  # pragma: no cover - the installation's data, run by hand
         settings=None,
     )
     try:
-        records = product_index.records(index, revision, lock=holdout.lock())
+        records = product_index.records(index, revision, lock=approved.lock)
     finally:
         index.close()
     records = {k: r for k, r in records.items() if r["edition"] in (FROM, TO)}
     documents = {
-        sha: analyst_api.DOCUMENTS.verified(sha)[0]
+        sha: analyst_api.DOCUMENTS.verified(sha, approved)[0]
         for sha in {r["document_sha256"] for r in records.values()}
     }
     layout = ec.PdfLayout(documents)
@@ -714,7 +745,7 @@ def load() -> dict:  # pragma: no cover - the installation's data, run by hand
 
     def row(sha: str, position: str):
         if (sha, position) not in cache:
-            data, document = analyst_api.DOCUMENTS.verified(sha)
+            data, document = analyst_api.DOCUMENTS.verified(sha, approved)
             cache[(sha, position)] = analyst_api.workbook_row(data, document, position)
         return cache[(sha, position)]
 
@@ -767,7 +798,7 @@ def main(argv: Iterable[str]) -> int:  # pragma: no cover - run by hand
         if not APPROVALS.exists():
             empty = {
                 "schema": ea.APPROVALS_SCHEMA,
-                "comparison_key": COMPARISON_KEY,
+                "comparison_key": COMPARISON,
                 "sheet": None,
                 "rows": [],
             }

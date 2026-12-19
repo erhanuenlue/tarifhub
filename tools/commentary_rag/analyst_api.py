@@ -86,6 +86,8 @@ import claim_verifier
 import edition_import
 import evidence_agent
 import evidence_answer
+import evidence_cut
+import evidence_queries
 import evidence_search
 import generation
 import holdout
@@ -2724,6 +2726,7 @@ _EVIDENCE_POSITION = re.compile(r"^\d{4}\.\d{2}$")
 _EVIDENCE_KEEP = 64  # the answers a search step may still name
 _EVIDENCE_ANSWERS: dict[str, tuple[str, list[str]]] = {}
 _EVIDENCE_ROWS: dict[tuple[str, str], dict[str, tuple[str, str | None]]] = {}
+_EVIDENCE_LINES: dict[tuple[str, int], list[tuple[str, ...]]] = {}
 _EVIDENCE_LOCK = threading.Lock()
 _INDEX_ERROR = product_index.pi.PassageIndexError  # a revision or document the index cannot serve
 
@@ -2791,6 +2794,32 @@ def _evidence_rows(approved: holdout.Approved) -> evidence_answer.RowReader:
         return _EVIDENCE_ROWS[(sha256, position)]
 
     return row
+
+
+def _evidence_lines(approved: holdout.Approved) -> evidence_answer.PageLines:
+    """The reader of one commentary page's lines of words for one request (pdftotext on the
+    hash-checked bytes, evidence_cut.PdfLayout), so that an approved sentence is shown as printed:
+    the document must be one the request's manifest serves and its lock lets out, checked on every
+    read; the lines are kept by SHA-256 and page, since those bytes cannot change under their
+    hash. None: not readable, and the stored text is shown."""
+    _, _, by_sha = DOCUMENTS.load(approved)
+
+    def lines(sha256: str, page: int) -> list[tuple[str, ...]] | None:
+        served = by_sha.get(sha256)
+        if served is None:
+            return None
+        if approved.lock.why(served[1].edition) or approved.lock.why_document(sha256):
+            return None
+        if (sha256, page) not in _EVIDENCE_LINES:
+            try:
+                data, _ = DOCUMENTS.verified(sha256, approved)
+                read = evidence_cut.PdfLayout({sha256: data}).lines(sha256, page)
+            except (_Refusal, RuntimeError, OSError, ET.ParseError, subprocess.SubprocessError):
+                return None
+            _EVIDENCE_LINES[(sha256, page)] = [line.words for line in read]
+        return _EVIDENCE_LINES[(sha256, page)]
+
+    return lines
 
 
 def _evidence_approvals(key: str) -> dict:
@@ -2872,6 +2901,7 @@ def _evidence(  # noqa: PLR0913 - the answer's identity, question, inputs and se
         approvals=_evidence_approvals(key),
         rows=_evidence_rows(inputs["approved"]),
         search=search,
+        lines=_evidence_lines(inputs["approved"]),
     )
     return built.model_dump(mode="json", by_alias=True)
 
@@ -2905,10 +2935,11 @@ def evidence_answers(body: Annotated[object, Body()] = None) -> JSONResponse:
 def evidence_answer_search(
     answer_id: Annotated[str, PathParam(pattern=r"^ea-[0-9a-f]{16}$")],
 ) -> JSONResponse:
-    """One hybrid ranking per current position (evidence_answer.SEARCH_WAY: the single
-    position's question, top 10, no follow-up search) over the comparison's index revision; the
-    ranks are recorded as the retriever returned them. The search only reports whether it found
-    an approved sentence: what is shown is decided before it, and stays the same."""
+    """One hybrid ranking of the asked question (evidence_answer.SEARCH_WAY: top 10, no
+    follow-up search, the question's recorded vector, no model) over the comparison's index
+    revision; the ranks are recorded as the retriever returned them. The search only reports
+    whether it found an approved sentence: what is shown is decided before it, and stays the
+    same."""
     with _EVIDENCE_LOCK:
         asked = _EVIDENCE_ANSWERS.get(answer_id)
     if asked is None:
@@ -2924,36 +2955,36 @@ def evidence_answer_search(
 
 
 def _evidence_ranks(positions: list[str], inputs: dict) -> evidence_answer.SearchInfo:
-    """The simple search, or ``nicht ermittelt`` when it cannot run (no e5 model in the local
-    cache, an index that cannot be opened): the answer's cards stand without it."""
+    """The simple search: one hybrid ranking of the question the current positions make (a pair's
+    own question; a single position's where the other is withheld), its top 10, over the
+    comparison's index revision. The question's vector is the recorded one (evidence_queries): no
+    model is loaded or run. ``nicht ermittelt`` where it cannot run: no recorded file, a question it
+    does not hold, an index revision or settings other than the recorded ones, an index that cannot
+    be opened. The answer's cards stand without it."""
     status, approved = inputs["status"], inputs["approved"]
+    current = sorted(p for p in positions if p not in status.stale and p not in status.missing)
+    recorded = evidence_queries.load()
+    if (
+        not current
+        or recorded is None
+        or (recorded.index_schema, recorded.index_revision)
+        != (product_index.SCHEMA, inputs["revision"])
+    ):
+        return evidence_answer.SearchInfo(state="nicht ermittelt")
     dates = _manifest_dates(approved)
     editions = [d for d in dates if inputs["start"] < d <= inputs["end"]]
-    end = date.fromisoformat(inputs["end"])
+    question = change_brief.brief_question(current, date.fromisoformat(inputs["end"]))
     try:
-        e5 = run_question._e5()
-        index = _open_index(e5)
-    except (run_question._Stop, _Refusal, _INDEX_ERROR):
+        index = _open_index(recorded)
+    except (_Refusal, _INDEX_ERROR, evidence_queries.NotRecorded):
         return evidence_answer.SearchInfo(state="nicht ermittelt")
-    runs = []
     try:
+        held = {r.revision: r.settings_sha256 for r in index.revisions()}
+        if held.get(inputs["revision"]) != recorded.settings_sha256:
+            return evidence_answer.SearchInfo(state="nicht ermittelt")
         retriever = product_index.IndexRetriever(index, inputs["revision"], lock=approved.lock)
-        for position in positions:
-            if position in status.stale or position in status.missing:
-                continue
-            question = change_brief.brief_question([position], end)
-            with _E5_LOCK:
-                hits = retriever.rank(question, method="hybrid", editions=editions)
-            runs.append(
-                evidence_answer.SearchRun(
-                    position=position,
-                    ranks=[
-                        evidence_answer.Rank(rank=n, passage_id=h.passage_id)
-                        for n, h in enumerate(hits[: evidence_answer.SEARCH_K], start=1)
-                    ],
-                )
-            )
-    except (_INDEX_ERROR, RuntimeError):
+        hits = retriever.rank(question, method="hybrid", editions=editions)
+    except (_INDEX_ERROR, RuntimeError, evidence_queries.NotRecorded):
         return evidence_answer.SearchInfo(state="nicht ermittelt")
     finally:
         index.close()
@@ -2961,5 +2992,13 @@ def _evidence_ranks(positions: list[str], inputs: dict) -> evidence_answer.Searc
         state="ausgeführt",
         index_schema=product_index.SCHEMA,
         index_revision=inputs["revision"],
-        runs=runs,
+        runs=[
+            evidence_answer.SearchRun(
+                positions=current,
+                ranks=[
+                    evidence_answer.Rank(rank=n, passage_id=h.passage_id)
+                    for n, h in enumerate(hits[: evidence_answer.SEARCH_K], start=1)
+                ],
+            )
+        ],
     )

@@ -1,0 +1,215 @@
+"""Regression tests of the approved block 1 on the real development comparison (January to July 2026).
+
+The answers are built offline from the recorded inputs (evidence_block1.json: the stored briefs,
+the July commentary's stored passages and printed page lines, the workbook rows, all public BAG
+material of the development comparison; evidence_fixtures.py block1) and from the shipped sheet
+as Erhan filled it in, read by the sheet's own reader. The expected outlines are his decisions as
+his notes give them (approval-sheet-pruefnotizen.md), not a computation of this code.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import approval_sheet
+import evidence_answer as ea
+import evidence_fixtures
+
+INPUTS = json.loads(evidence_fixtures.BLOCK1.read_text(encoding="utf-8"))
+STATE = json.loads(approval_sheet.STATE.read_text(encoding="utf-8"))
+APPROVALS = approval_sheet.read(approval_sheet.SHEET.read_text(encoding="utf-8"), STATE)
+STORED = {r["row_id"]: r["text"] for r in STATE["rows"]}
+TEXT_OF = {r["row_id"]: r["text_id"] for r in STATE["rows"]}
+IN_FORCE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+
+# Erhan's decisions per answer, in the answer's fixed order (row IDs of the sheet)
+OUTLINE = {
+    ("1368.00", "4700.00"): {
+        "1368.00": ["value", "grund Z22", "grund Z23", "inkrafttreten Z25", "vorgeschichte Z17",
+                    "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z21"],
+        "4700.00": ["value", "grund Z02", "notice no_in_force", "vorgeschichte Z01", "vorgeschichte Z09"],
+        "pair": ["zusammenhang Z34", "zusammenhang Z35", "vorgeschichte Z33"],
+    },
+    ("1012.00", "1745.00"): {
+        "1012.00": ["value", "text", "grund Z26", "inkrafttreten Z27", "notice no_history"],
+        "1745.00": ["value", "text", "grund Z28", "inkrafttreten Z29", "notice no_history"],
+        "pair": ["zusammenhang Z36", "notice no_history"],
+    },
+}
+OUTLINE[("4700.00",)] = {"4700.00": OUTLINE[("1368.00", "4700.00")]["4700.00"]}
+OUTLINE[("1368.00",)] = {"1368.00": OUTLINE[("1368.00", "4700.00")]["1368.00"]}
+OUTLINE[("1012.00",)] = {"1012.00": OUTLINE[("1012.00", "1745.00")]["1012.00"]}
+OUTLINE[("1745.00",)] = {"1745.00": OUTLINE[("1012.00", "1745.00")]["1745.00"]}
+
+
+def rows(sha: str, position: str):
+    held = INPUTS["rows"].get(f"{sha}/{position}")
+    return {column: tuple(cell) for column, cell in held.items()} if held else None
+
+
+def lines(sha: str, page: int):
+    return INPUTS["lines"].get(f"{sha}/{page}")
+
+
+def answer(positions, approvals=None) -> ea.EvidenceAnswer:
+    asked = sorted(positions)
+    return ea.build(
+        answer_id="ea-block1",
+        revision=1,
+        created_at="2026-12-20T00:00:00+00:00",
+        mode="Mock",
+        question=ea.Question(
+            positions=asked,
+            from_edition=INPUTS["from_edition"],
+            to_edition=INPUTS["to_edition"],
+            comparison_key=INPUTS["comparison_key"],
+        ),
+        status=ea.Currency(),
+        briefs={p: INPUTS["briefs"][p] for p in asked},
+        records=INPUTS["records"],
+        approvals=approvals or APPROVALS,
+        rows=rows,
+        search=ea.SearchInfo(state="ausstehend"),
+        lines=lines,
+    )
+
+
+def outline(elements) -> list[str]:
+    out = []
+    for e in elements:
+        if e.kind == "commentary":
+            out.append(f"{e.role} {e.approval.split(':')[1]}")
+        elif e.kind == "notice":
+            out.append(f"notice {e.code}")
+        else:
+            out.append(e.kind)
+    return out
+
+
+def cards(built: ea.EvidenceAnswer) -> list[ea.CommentaryCard]:
+    blocks = [*built.positions, *([built.pair] if built.pair else [])]
+    return [e for b in blocks for e in b.elements if e.kind == "commentary"]
+
+
+def row_of(card: ea.CommentaryCard) -> str:
+    return card.approval.split(":")[1]
+
+
+ANSWERS = {asked: answer(list(asked)) for asked in OUTLINE}
+
+
+def test_the_filled_sheet_is_read_without_a_rejected_block() -> None:
+    counts = {}
+    for r in APPROVALS["rows"]:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    assert (APPROVALS["rejected"], counts) == ([], {"approved": 18, "nicht zeigen": 10, "blocked": 8})
+
+
+@pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
+def test_each_answer_shows_the_approved_sentences_under_their_roles_and_nothing_void(asked) -> None:
+    built = ANSWERS[asked]
+    shown = {b.position: outline(b.elements) for b in built.positions}
+    if built.pair:
+        shown["pair"] = outline(built.pair.elements)
+    assert shown == OUTLINE[asked]
+    assert "approval_void" not in built.model_dump_json()
+
+
+def test_a_repeated_in_force_sentence_is_bound_to_its_own_section() -> None:
+    # the same sentence stands on p. 4 at the end of 2.2 and again in 2.3 (and on p. 3 in 2.1)
+    copies = sorted((r["page"], r["section"]) for r in INPUTS["records"].values() if IN_FORCE in r["text"])
+    assert copies == [(3, "2.1"), (4, "2.2"), (4, "2.3")]
+    for position, row_id in (("1012.00", "Z27"), ("1745.00", "Z29")):
+        (card,) = [c for c in cards(ANSWERS[(position,)]) if c.role == "inkrafttreten"]
+        assert (row_of(card), card.text) == (row_id, IN_FORCE)
+        assert [(s.page, s.section, s.occurrence) for s in card.segments] == [(4, "2.2", 0)]
+        assert [(s.page, s.find, s.occurrence) for s in card.sources] == [(4, [IN_FORCE], 0)]
+        (bridge,) = card.bridges
+        assert bridge.kind == "b" and bridge.text.startswith("2.2 ") and position in bridge.text
+    # the approval moved to the 2.3 copy (its own span, hash and occurrence) no longer holds
+    moved = copy.deepcopy(APPROVALS)
+    row = next(r for r in moved["rows"] if r["row_id"] == "Z27")
+    pid = "2026-07-01/p4/s2.3/2"
+    start = INPUTS["records"][pid]["text"].index(IN_FORCE)
+    row["segments"] = [{**row["segments"][0], "passage_id": pid, "section": "2.3", "start": start,
+                        "end": start + len(IN_FORCE), "occurrence": 1}]
+    (block,) = answer(["1012.00"], moved).positions
+    assert [e.code for e in block.elements if e.kind == "notice"] == ["no_in_force", "no_history", "approval_void"]
+
+
+def test_the_reference_document_s_version_date_is_no_in_force_date() -> None:
+    # T18 names the reference document's version (valid since 01.02.2026); T19 the entry into
+    # force of the list change (1 July 2026)
+    for position in ("1012.00", "1745.00"):
+        by_role = {c.role: c.text for c in cards(ANSWERS[(position,)])}
+        assert "01.02.2026" in by_role["grund"] and "Juli" not in by_role["grund"]
+        assert by_role["inkrafttreten"] == IN_FORCE
+    for built in ANSWERS.values():
+        for card in cards(built):
+            if card.role == "inkrafttreten":
+                assert "01.02.2026" not in card.text and "Februar" not in card.text
+            if TEXT_OF[row_of(card)] == "T18":
+                assert card.role in ("grund", "zusammenhang")
+
+
+def test_a_recommendation_or_an_application_is_history_and_the_decision_the_reason() -> None:
+    built = ANSWERS[("1368.00", "4700.00")]
+    roles: dict[str, set[str]] = {}
+    for card in cards(built):
+        roles.setdefault(TEXT_OF[row_of(card)], set()).add(card.role)
+    assert roles["T01"] == {"vorgeschichte"}  # the round table's recommendation
+    assert roles["T02"] == {"grund"}  # the EDI's decision
+    assert roles["T06"] == roles["T11"] == {"vorgeschichte"}  # the laboratory's applications
+    assert roles["T14"] == {"grund", "zusammenhang"}  # the decided compensation
+    by_position = {b.position: b for b in built.positions}
+    grund_4700 = [e for e in by_position["4700.00"].elements if e.kind == "commentary" and e.role == "grund"]
+    assert [row_of(c) for c in grund_4700] == ["Z02"]
+    grund_1368 = [e for e in by_position["1368.00"].elements if e.kind == "commentary" and e.role == "grund"]
+    assert [TEXT_OF[row_of(c)] for c in grund_1368] == ["T14", "T15"]
+
+
+def test_official_spellings_stay_as_each_source_prints_them() -> None:
+    built = ANSWERS[("1012.00",)]
+    (grund,) = [c for c in cards(built) if c.role == "grund"]
+    assert "SVMT" in grund.text and "SVTM" not in grund.text  # the commentary's spelling
+    (text,) = [e for e in built.positions[0].elements if e.kind == "text"]
+    assert "SVTM" in text.to_text and "SVMT" not in text.to_text  # the workbook's
+    assert "SVTM" in text.from_text and "SVMT" not in text.from_text
+
+
+def test_t11_shows_its_printed_hyphen_and_no_other_sentence_changes() -> None:
+    seen = {}
+    for built in ANSWERS.values():
+        for card in cards(built):
+            seen[row_of(card)] = card.text
+    assert "NeugeborenenScreening" in STORED["Z21"]  # the stored passage lost the hyphen
+    assert seen["Z21"] == STORED["Z21"].replace("NeugeborenenScreening", "Neugeborenen-Screening")
+    assert {row_id: text for row_id, text in seen.items() if text != STORED[row_id]} == {"Z21": seen["Z21"]}
+    assert len(seen) == 18
+
+
+@pytest.mark.parametrize(("position", "page", "tax_points"), [("1012.00", 5, "15.4"), ("1745.00", 19, "6.5")])
+def test_the_text_cards_name_the_amendment_page_of_their_position(position, page, tax_points) -> None:
+    (text,) = [e for e in ANSWERS[(position,)].positions[0].elements if e.kind == "text"]
+    amendment, *workbooks = text.sources
+    assert (amendment.kind, amendment.page, amendment.mode, amendment.find) == (
+        "amendment_pdf", page, "row", [position, tax_points],
+    )
+    assert [s.kind for s in workbooks] == ["full_list_xlsx", "full_list_xlsx"]
+
+
+def test_the_recorded_inputs_are_the_sheet_s_own() -> None:
+    # every approved segment and bridge segment still holds on the recorded passages
+    for row in APPROVALS["rows"]:
+        if row["status"] != "approved":
+            continue
+        text = " ".join(INPUTS["records"][s["passage_id"]]["text"][s["start"] : s["end"]] for s in row["segments"])
+        assert hashlib.sha256(text.encode("utf-8")).hexdigest() == row["text_sha256"], row["row_id"]

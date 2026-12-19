@@ -31,6 +31,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+import evidence_cut
+
 SCHEMA = "evidence-answer/1"
 APPROVALS_SCHEMA = "approvals/1"
 SEARCH_WAY = "Einfache Suche, 10 Passagen, keine Nachsuche"
@@ -94,6 +96,7 @@ NoticeCode = Literal[
     "pair_withheld",
     "search_unavailable",
 ]
+_PAIR_ROLES = ("zusammenhang", "vorgeschichte")
 _ROLE_NOTICE = {
     "grund": "no_reason",
     "inkrafttreten": "no_in_force",
@@ -287,7 +290,7 @@ class Rank(_Strict):
 
 
 class SearchRun(_Strict):
-    position: str
+    positions: list[str]  # the asked positions the one question names (sorted)
     ranks: list[Rank]  # the retriever's own list, before anything is attached
 
 
@@ -443,6 +446,9 @@ def value_card(payload: dict, start: str, end: str) -> ValueCard | Notice:
 
 # a reader of one workbook row: (document SHA-256, position) -> {column: (cell, text)} or None
 RowReader = Callable[[str, str], Mapping[str, tuple[str, str | None]] | None]
+# a reader of one PDF page's lines of words (pdftotext on the checked bytes): (document SHA-256,
+# page) -> the lines in reading order, or None when the page cannot be read
+PageLines = Callable[[str, int], Sequence[Sequence[str]] | None]
 
 
 def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[TextCard | Notice]:
@@ -451,6 +457,7 @@ def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[Tex
     offer is reported as open; a change the rows do not confirm gives the fixed notice."""
     item = payload["item"]
     position = item["bag_code"]
+    printed = _amendment_row(payload, end)
     out: list[TextCard | Notice] = []
     for change in item.get("text_changes", []):
         column = change.get("column") or ""
@@ -481,21 +488,36 @@ def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[Tex
                 from_text=sides[0][2],
                 to_text=sides[1][2],
                 sources=[
-                    SourceRef(
-                        kind="full_list_xlsx",
-                        label=SOURCE_LABELS["full_list_xlsx"],
-                        edition=a["edition"],
-                        document_sha256=a["document_sha256"],
-                        mode="cells",
-                        position=position,
-                        cells=[c],
-                        bag_url=a.get("bag_url"),
-                    )
-                    for a, c, _ in sides
+                    *printed,
+                    *(
+                        SourceRef(
+                            kind="full_list_xlsx",
+                            label=SOURCE_LABELS["full_list_xlsx"],
+                            edition=a["edition"],
+                            document_sha256=a["document_sha256"],
+                            mode="cells",
+                            position=position,
+                            cells=[c],
+                            bag_url=a.get("bag_url"),
+                        )
+                        for a, c, _ in sides
+                    ),
                 ],
             )
         )
     return out
+
+
+def _amendment_row(payload: dict, end: str) -> list[SourceRef]:
+    """The amendment's row of the position (the page the official change prints it on), where the
+    brief's check confirms it there: the text change's official place beside the workbook cells.
+    The changed wording itself is not searched on that page (a struck digit and its replacement
+    read as one number), the row is marked by its position and the tax points it states."""
+    check = _check(payload, "official_amendment", end)
+    anchor = _anchor(payload, "official_amendment", end)
+    if check is None or anchor is None or check.get("status") != "confirmed" or not anchor.get("page"):
+        return []
+    return [_row_source(anchor, payload["item"]["bag_code"])]
 
 
 def _norm(text: str) -> str:
@@ -645,8 +667,10 @@ def valid(  # noqa: PLR0913 - the row and what it is bound to
     row: dict, *, key: str, records: Mapping[str, dict], rows: RowReader, asked: list[str],
           current_changes: Mapping[str, ChangeId]) -> bool:
     """Whether an approved row may stand in this answer: its comparison, its target (the asked
-    single position or exactly the asked pair), every bound change still a change of the brief,
-    every segment's span and hash, and every bridge (``Zusammenhang`` with one per position)."""
+    single position or exactly the asked pair), its role (``Zusammenhang`` only for a pair, a pair
+    only ``Zusammenhang`` or ``Vorgeschichte``), every bound change still a change of the brief,
+    every segment's span and hash, the hash of the whole sentence they make, and one holding
+    bridge per position."""
     if row.get("status") != "approved" or row.get("comparison_key") != key:
         return False
     target = sorted(row.get("target") or [])
@@ -656,8 +680,10 @@ def valid(  # noqa: PLR0913 - the row and what it is bound to
         return False
     if row.get("role") not in ROLES:
         return False
-    if (row["role"] == "zusammenhang") != (len(target) == 2):
-        return False
+    if row["role"] == "zusammenhang" and len(target) != 2:
+        return False  # a connection is the pair's
+    if len(target) == 2 and row["role"] not in _PAIR_ROLES:
+        return False  # a pair is offered its connection and its history, nothing else
     for change in row.get("changes") or []:
         known = current_changes.get(ChangeId(**change).key)
         if known is None:
@@ -665,6 +691,8 @@ def valid(  # noqa: PLR0913 - the row and what it is bound to
     segments = row.get("segments") or []
     if not segments or not all(_segment_holds(s, records) for s in segments):
         return False
+    if hashlib.sha256(_text(segments, records).encode("utf-8")).hexdigest() != row.get("text_sha256"):
+        return False  # the approved sentence whole: no part of it left out, none swapped in
     bridges = row.get("bridges") or []
     if sorted(b.get("position") for b in bridges) != target:
         return False  # one bridge per position of the target
@@ -799,23 +827,36 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
     )
 
 
-def _found(row: dict, search: SearchInfo, positions: Sequence[str]) -> str:
+def _found(row: dict, search: SearchInfo) -> str:
+    """Whether the one search of the question ranked the sentence's passages in its top 10."""
     if search.state != "ausgeführt":
         return "nicht ermittelt"
-    ranked = {r.passage_id for run in search.runs if run.position in positions for r in run.ranks}
+    ranked = {r.passage_id for run in search.runs for r in run.ranks}
     parts = {s["passage_id"] for s in row["segments"]}
     hit = parts & ranked
     return "alle Teile" if hit == parts else ("einzelne Teile" if hit else "kein Teil")
 
 
-def _card(row: dict, records: Mapping[str, dict], search: SearchInfo) -> CommentaryCard:
+def _printed(segs: Sequence[dict], records: Mapping[str, dict], lines: PageLines | None) -> str:
+    """The approved sentence as its pages print it (evidence_cut.printed: a hyphen the stored
+    passages lost at a line break before a capital stands again); the stored text where a page
+    cannot be read. The approval stays bound to the stored text and its hash."""
+    parts = []
+    for s in segs:
+        stored = records[s["passage_id"]]["text"][s["start"] : s["end"]]
+        page = lines(s["document_sha256"], s["page"]) if lines else None
+        parts.append(evidence_cut.printed(page, stored, s.get("occurrence") or 0) if page else stored)
+    return " ".join(parts)
+
+
+def _card(row: dict, records: Mapping[str, dict], search: SearchInfo, lines: PageLines | None) -> CommentaryCard:
     segs = row["segments"]
     return CommentaryCard(
         role=row["role"],
         role_heading=ROLE_HEADINGS[row["role"]],
         positions=sorted(row["target"]),
         changes=[ChangeId(**c) for c in row.get("changes") or []],
-        text=_text(segs, records),
+        text=_printed(segs, records, lines),
         segments=[SegmentRef(**{k: s[k] for k in SegmentRef.model_fields}) for s in segs],
         bridges=[_bridge(b, records) for b in sorted(row["bridges"], key=lambda b: b["position"])],
         sources=[
@@ -823,7 +864,7 @@ def _card(row: dict, records: Mapping[str, dict], search: SearchInfo) -> Comment
             for s in segs
         ],
         approval=f"{row.get('sheet')}:{row['row_id']}",
-        found=_found(row, search, row["target"]),
+        found=_found(row, search),
     )
 
 
@@ -840,8 +881,10 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     approvals: Mapping,
     rows: RowReader,
     search: SearchInfo,
+    lines: PageLines | None = None,
 ) -> EvidenceAnswer:
-    """The answer to ``question``: every eligible element in the fixed order, nothing else."""
+    """The answer to ``question``: every eligible element in the fixed order, nothing else.
+    ``lines`` reads the commentary pages, so that a sentence is shown as printed (_printed)."""
     asked = sorted(question.positions)
     start, end = question.from_edition, question.to_edition
     if status.comparison is not None:
@@ -877,7 +920,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
 
     # the search's details of a withheld position are withheld with it
     search = search.model_copy(
-        update={"runs": [r for r in search.runs if r.position not in withheld]}
+        update={"runs": [r for r in search.runs if not set(r.positions) & withheld]}
     )
     blocks = []
     for position in asked:
@@ -901,7 +944,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
                         r for r in good if change.key in {ChangeId(**c).key for c in r.get("changes") or []}
                     ]
                     if beside:
-                        elements += [_card(r, records, search) for r in beside]
+                        elements += [_card(r, records, search, lines) for r in beside]
                     else:
                         elements.append(
                             notice(
@@ -912,7 +955,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
                         )
                 continue
             if good:
-                elements += [_card(r, records, search) for r in good]
+                elements += [_card(r, records, search, lines) for r in good]
             else:
                 elements.append(notice(_ROLE_NOTICE[role], position=position))
         if void:
@@ -930,7 +973,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
                 rows_of_role = [r for r in mine if r.get("role") == role]
                 good = [r for r in rows_of_role if held(r)]
                 void = void or len(good) < len(rows_of_role)
-                elements += [_card(r, records, search) for r in good] or [notice(_ROLE_NOTICE[role])]
+                elements += [_card(r, records, search, lines) for r in good] or [notice(_ROLE_NOTICE[role])]
             if void:
                 elements.append(notice("approval_void"))
             pair = PairBlock(positions=asked, elements=elements)

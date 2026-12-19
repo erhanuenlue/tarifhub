@@ -216,3 +216,34 @@ def test_a_segment_the_page_does_not_spell_is_a_problem_of_its_unit() -> None:
     assert all(u.problems for u in checked)
     unread = ec.checked(cut, {})
     assert all(u.problems for u in unread)  # a page that could not be read checks nothing
+
+
+# --- the sentence as its page prints it ------------------------------------------------------
+
+
+def test_a_hyphen_lost_before_a_capital_at_a_line_break_stands_again_and_nothing_else_changes() -> None:
+    lines = [["beantragte", "das", "Neugeborenen-"], ["Screening", "Labor", "des", "Universitäts-Kinderspital", "die", "Emp-"], ["fehlung."]]
+    stored = "beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital die Empfehlung."
+    assert ec.printed(lines, stored) == (
+        "beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspital die Empfehlung."
+    )
+
+
+def test_a_text_the_page_already_prints_with_its_hyphens_and_spellings_stays_as_it_is() -> None:
+    lines = [["Empfehlungen", "der", "SVMT", "und", "der", "B-CH", "SRK"], ["für", "Fachpersonen."]]
+    stored = "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen."
+    assert ec.printed(lines, stored) == stored  # «SVMT» stays «SVMT»: no spelling is normalised
+    assert ec.printed([["Empfehlungen", "der", "SVTM"]], stored) == stored  # not spelled: stored text
+
+
+def test_a_hyphen_in_the_middle_of_a_line_is_no_line_break() -> None:
+    lines = [["Haupt-", "Neben", "Text"]]
+    assert ec.printed(lines, "HauptNeben Text") == "HauptNeben Text"
+
+
+def test_the_occurrence_picks_the_place_of_a_repeated_text() -> None:
+    # the same stored text twice on the page: only the second place breaks the line at the hyphen
+    lines = [["die", "Neugeborenen-", "Screening", "Labor", "und"], ["die", "Neugeborenen-"], ["Screening", "Labor"]]
+    stored = "die NeugeborenenScreening Labor"
+    assert ec.printed(lines, stored, 0) == stored
+    assert ec.printed(lines, stored, 1) == "die Neugeborenen-Screening Labor"

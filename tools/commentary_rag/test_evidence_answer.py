@@ -177,18 +177,27 @@ def change(position: str, field: str) -> dict:
     return {"position": position, "field": field, "from_edition": JAN, "to_edition": JUL}
 
 
+def sealed(row: dict) -> dict:
+    """The row with the hash of the whole sentence its segments make (approval_sheet.read's
+    ``text_sha256``)."""
+    text = " ".join(RECORDS[s["passage_id"]]["text"][s["start"] : s["end"]] for s in row["segments"])
+    return {**row, "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+
+
 def approval(row_id, target, role, segments, bridges, changes) -> dict:  # noqa: PLR0913
-    return {
-        "row_id": row_id,
-        "sheet": "test",
-        "status": "approved",
-        "comparison_key": KEY,
-        "target": target,
-        "role": role,
-        "changes": changes,
-        "segments": segments,
-        "bridges": bridges,
-    }
+    return sealed(
+        {
+            "row_id": row_id,
+            "sheet": "test",
+            "status": "approved",
+            "comparison_key": KEY,
+            "target": target,
+            "role": role,
+            "changes": changes,
+            "segments": segments,
+            "bridges": bridges,
+        }
+    )
 
 
 WB_CELL = {"document_sha256": WB_JUL, "edition": JUL, "sheet": "Deutsch", "cell": "D1384", "position_cell": "B1384", "text": "Auftragstaxe"}
@@ -296,7 +305,18 @@ def test_a_text_change_shows_the_workbooks_wording_with_both_cells() -> None:
     assert (text.kind, text.column, text.from_cell, text.to_cell) == ("text", "Bemerkungen", "J8", "J8")
     assert (text.from_text, text.to_text) == (OLD_REF, NEW_REF)
     assert "SVTM" in text.to_text  # as the list prints it
-    assert [(s.document_sha256, s.cells) for s in text.sources] == [(WB_JAN, ["J8"]), (WB_JUL, ["J8"])]
+    assert [(s.kind, s.document_sha256, s.mode, s.page, s.find, s.cells) for s in text.sources] == [
+        ("amendment_pdf", AMEND, "row", 5, ["1012.00", "15.4"], []),  # the official change's row
+        ("full_list_xlsx", WB_JAN, "cells", None, [], ["J8"]),
+        ("full_list_xlsx", WB_JUL, "cells", None, [], ["J8"]),
+    ]
+
+
+def test_a_text_card_names_the_amendment_only_where_the_brief_confirms_its_row() -> None:
+    unconfirmed = briefs()
+    unconfirmed["1012.00"]["item"]["checks"][0]["status"] = "to_check"
+    (block,) = answer(["1012.00"], brief=unconfirmed).positions
+    assert [s.kind for s in block.elements[1].sources] == ["full_list_xlsx", "full_list_xlsx"]
 
 
 def test_the_brief_s_copy_of_a_text_is_never_shown() -> None:
@@ -461,9 +481,9 @@ def test_a_stale_position_is_withheld_with_its_search_and_the_pair_the_other_sta
     assert status.stale == ["1368.00"]
     search = ea.SearchInfo(
         state="ausgeführt",
-        runs=[
-            ea.SearchRun(position="1368.00", ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p7/s2.5/1")]),
-            ea.SearchRun(position="4700.00", ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p6/s2.5/4")]),
+        runs=[  # a run whose question names the stale position goes with it
+            ea.SearchRun(positions=["1368.00", "4700.00"], ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p7/s2.5/1")]),
+            ea.SearchRun(positions=["4700.00"], ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p6/s2.5/4")]),
         ],
     )
     built = answer(["1368.00", "4700.00"], brief=data, status=status, approvals=[PAIR_A, IN_FORCE_1368, GRUND_4700], search=search)
@@ -471,7 +491,7 @@ def test_a_stale_position_is_withheld_with_its_search_and_the_pair_the_other_sta
     assert (stale.current, shape(stale)) == (False, [("notice", "position_stale")])
     assert kept.current and ("commentary", "grund", CUT) in shape(kept)
     assert [e.code for e in built.pair.elements] == ["pair_withheld"]
-    assert [r.position for r in built.search.runs] == ["4700.00"]
+    assert [r.positions for r in built.search.runs] == [["4700.00"]]
     assert "p7/s2.5/1" not in built.model_dump_json()
 
 
@@ -484,7 +504,7 @@ def test_a_stale_position_is_withheld_with_its_search_and_the_pair_the_other_sta
 )
 def test_the_search_records_whether_it_found_an_approved_sentence_and_decides_nothing(ranked, found) -> None:
     search = (
-        ea.SearchInfo(state="ausgeführt", runs=[ea.SearchRun(position="4700.00", ranks=[ea.Rank(rank=n, passage_id=p) for n, p in enumerate(ranked, 1)])])
+        ea.SearchInfo(state="ausgeführt", runs=[ea.SearchRun(positions=["4700.00"], ranks=[ea.Rank(rank=n, passage_id=p) for n, p in enumerate(ranked, 1)])])
         if ranked is not None
         else ea.SearchInfo(state="nicht ermittelt")
     )
@@ -496,7 +516,8 @@ def test_the_search_records_whether_it_found_an_approved_sentence_and_decides_no
 def test_some_parts_found_is_said_so() -> None:
     two = copy.deepcopy(GRUND_4700)
     two["segments"] = [seg("2026-07-01/p6/s2.5/4", CUT), seg("2026-07-01/p7/s2.5/1", IN_FORCE)]
-    search = ea.SearchInfo(state="ausgeführt", runs=[ea.SearchRun(position="4700.00", ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p7/s2.5/1")])])
+    two = sealed(two)
+    search = ea.SearchInfo(state="ausgeführt", runs=[ea.SearchRun(positions=["4700.00"], ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p7/s2.5/1")])])
     (block,) = answer(["4700.00"], approvals=[two], search=search).positions
     assert block.elements[1].found == "einzelne Teile"
 
@@ -583,3 +604,60 @@ def test_a_connection_belongs_to_a_pair_and_a_reason_to_one_position() -> None:
     pair = copy.deepcopy(PAIR_A) | {"role": "grund"}
     built = answer(["1368.00", "4700.00"], approvals=[pair])
     assert LAB not in built.model_dump_json()
+
+
+# --- review corrections: the whole sentence, a pair's roles ----------------------------------
+
+
+def test_an_approval_with_a_part_of_its_sentence_left_out_or_swapped_is_void() -> None:
+    two = sealed(copy.deepcopy(GRUND_4700) | {"segments": [seg("2026-07-01/p6/s2.5/4", CUT), seg("2026-07-01/p7/s2.5/1", IN_FORCE)]})
+    (block,) = answer(["4700.00"], approvals=[two]).positions
+    assert ("commentary", "grund", f"{CUT} {IN_FORCE}") in shape(block)
+    cut_short = copy.deepcopy(two)
+    cut_short["segments"] = cut_short["segments"][:1]  # every remaining segment still holds
+    (block,) = answer(["4700.00"], approvals=[cut_short]).positions
+    assert [e.code for e in block.elements if e.kind == "notice"][-1] == "approval_void"
+    assert CUT not in json.dumps([e.model_dump() for e in block.elements], ensure_ascii=False)
+    swapped = copy.deepcopy(GRUND_4700)
+    swapped["segments"] = [seg("2026-07-01/p7/s2.5/1", IN_FORCE)]  # another sentence, its own hashes
+    (block,) = answer(["4700.00"], approvals=[swapped]).positions
+    assert IN_FORCE not in json.dumps([e.model_dump() for e in block.elements], ensure_ascii=False)
+
+
+def test_a_pair_shows_its_approved_history_and_a_single_position_no_connection() -> None:
+    history = sealed(copy.deepcopy(PAIR_A) | {"role": "vorgeschichte"})
+    built = answer(["1368.00", "4700.00"], approvals=[history])
+    assert [(e.kind, getattr(e, "role", None) or e.code) for e in built.pair.elements] == [
+        ("notice", "no_connection"),
+        ("commentary", "vorgeschichte"),
+    ]
+    assert built.pair.elements[1].text == LAB
+    assert "approval_void" not in built.model_dump_json()
+    grund = sealed(copy.deepcopy(PAIR_A) | {"role": "grund"})
+    assert LAB not in answer(["1368.00", "4700.00"], approvals=[grund]).model_dump_json()
+
+
+def test_a_sentence_is_shown_as_its_page_prints_it_and_stays_bound_to_the_stored_text() -> None:
+    stored = "Das NeugeborenenScreening Labor (4700.00) beantragte die Erhöhung."  # the hyphen lost
+    pid = "2026-07-01/p6/s2.5/9"
+    records = dict(RECORDS) | {pid: rec(pid, stored, "2.5")}
+    digest = hashlib.sha256(stored.encode("utf-8")).hexdigest()
+    part = {"document_sha256": COMMENT, "edition": JUL, "section": "2.5", "page": 6, "occurrence": 0,
+            "passage_id": pid, "start": 0, "end": len(stored), "sha256": digest}
+    row = copy.deepcopy(GRUND_4700) | {"segments": [part], "bridges": [{"kind": "a", "position": "4700.00"}], "text_sha256": digest}
+    printed = [["Das", "Neugeborenen-"], ["Screening", "Labor", "(4700.00)", "beantragte", "die", "Erhö-"], ["hung."]]
+
+    def lines(sha: str, page: int):
+        return printed if (sha, page) == (COMMENT, 6) else None
+
+    built = ea.build(
+        answer_id="ea-test", revision=1, created_at="2026-12-20T00:00:00+00:00", mode="Mock",
+        question=ea.Question(positions=["4700.00"], from_edition=JAN, to_edition=JUL, comparison_key=KEY),
+        status=ea.Currency(), briefs={"4700.00": briefs()["4700.00"]}, records=records,
+        approvals={"rows": [row]}, rows=rows, search=ea.SearchInfo(state="ausstehend"), lines=lines,
+    )
+    (card,) = [e for e in built.positions[0].elements if e.kind == "commentary"]
+    # the compound's hyphen stands again; the syllable break "Erhö-hung" stays joined
+    assert card.text == "Das Neugeborenen-Screening Labor (4700.00) beantragte die Erhöhung."
+    assert card.sources[0].find == [stored]  # the place is found by the stored text
+    assert card.segments[0].sha256 == digest  # and the approval stays bound to it

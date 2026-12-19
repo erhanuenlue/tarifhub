@@ -2,8 +2,10 @@
 
 The API runs in-process against the temporary repository of test_change_brief, both fixture
 editions imported by the real import (test_analyst_import_api's fixture, the section reader a
-stand-in). Once the comparison is stored, every model, provider, gate and judge entry point the
-API imports is replaced by one that fails the test: the answer must be built without them.
+stand-in). Once the comparison is stored, its questions' vectors are recorded with the stand-in
+e5 (evidence_queries, as the build step records the real ones), and then every model, provider,
+gate and judge entry point the API imports, the e5 loader included, is replaced by one that fails
+the test: both revisions of the answer, the search included, must be built without them.
 Expected values are the fixture figures (1368.00 from 59.4 to 64.4 TP; 4700.00 from 21.6 to
 16.6 TP) and the commentary sentence the fixture prints.
 """
@@ -14,6 +16,7 @@ import hashlib
 import inspect
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -26,6 +29,7 @@ import answer_gate
 import claim_verifier
 import evidence_agent
 import evidence_answer
+import evidence_queries
 import generation
 import local_provider
 import product_evidence
@@ -51,12 +55,36 @@ def _fail(name: str):
     return refuse
 
 
+def recorded(path: Path, selections: list[list[str]]) -> Path:
+    """The selections' question vectors, recorded with the repository's stand-in e5 against the
+    index's current revision (what ``evidence_queries.py record`` does with the real model)."""
+    e5 = run_question._e5()
+    index = product_index.open_index(analyst_store.url_from_environment(), e5)
+    try:
+        revision = index.revisions()[-1]
+    finally:
+        index.close()
+    body = evidence_queries.record(
+        e5,
+        index_schema=product_index.SCHEMA,
+        index_revision=revision.revision,
+        settings_sha256=revision.settings_sha256,
+        asked=evidence_queries.questions(selections, date.fromisoformat(JUL)),
+    )
+    path.write_text(evidence_queries.dump(body), encoding="utf-8")
+    return path
+
+
 @pytest.fixture()
 def stored(api, monkeypatch, tmp_path):  # noqa: F811 - the fixture imported above
-    """The imported comparison's key, then every model, gate and judge entry point refused."""
+    """The imported comparison's key, its questions' vectors recorded, then every model, gate and
+    judge entry point refused (the e5 loader included)."""
     assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
     assert wait_for_job(api)["status"] == "done"
     (comparison,) = api.get("/api/v1/comparisons").json()
+    queries = recorded(tmp_path / "queries.json", [["1368.00"], ["4700.00"], ["1368.00", "4700.00"]])
+    monkeypatch.setattr(evidence_queries, "PATH", queries)
+    monkeypatch.setattr(run_question, "_e5", _fail("run_question._e5"))
     empty = tmp_path / "approvals.json"
     empty.write_text(json.dumps({"schema": "approvals/1", "comparison_key": comparison["comparison_key"], "rows": []}))
     monkeypatch.setenv("TARIFHUB_EVIDENCE_APPROVALS", str(empty))
@@ -85,8 +113,7 @@ def shape(block: dict) -> list[tuple]:
     ]
 
 
-def test_the_answer_is_built_by_code_with_no_model_gate_or_judge(stored, api, monkeypatch):  # noqa: F811
-    monkeypatch.setattr(run_question, "_e5", _fail("run_question._e5"))  # no embedding either
+def test_the_answer_is_built_by_code_with_no_model_gate_or_judge(stored, api):  # noqa: F811
     answer = ask(api, stored, ["4700.00", "1368.00"])
     assert (answer["schema"], answer["model"], answer["mode"], answer["revision"]) == ("evidence-answer/1", "ohne Modell", "LIVE", 1)
     assert answer["question"]["positions"] == ["1368.00", "4700.00"]  # a swapped order is the same question
@@ -95,29 +122,36 @@ def test_the_answer_is_built_by_code_with_no_model_gate_or_judge(stored, api, mo
     assert blocks["1368.00"][0] == ("value", "geändert", "59.4", "64.4")
     assert blocks["4700.00"][0] == ("value", "geändert", "21.6", "16.6")
     assert [e["code"] for e in answer["pair"]["elements"]] == ["no_connection", "no_history"]
+    second = api.post(f"/api/v1/evidence-answers/{answer['answer_id']}/search").json()  # e5 refused
+    assert (second["revision"], second["search"]["state"], second["model"]) == (2, "ausgeführt", "ohne Modell")
 
 
-def test_the_search_runs_once_per_position_and_changes_nothing_shown(stored, api):  # noqa: F811
-    first = ask(api, stored, ["1368.00"])
+@pytest.mark.parametrize("asked", [["1368.00"], ["4700.00", "1368.00"]])
+def test_the_search_runs_once_per_question_and_changes_nothing_shown(stored, api, asked):  # noqa: F811
+    first = ask(api, stored, asked)
     second = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()
     assert (second["answer_id"], second["revision"], second["search"]["state"]) == (first["answer_id"], 2, "ausgeführt")
     assert second["search"]["index_schema"] == product_index.SCHEMA
-    (run,) = second["search"]["runs"]
-    assert run["position"] == "1368.00" and 1 <= len(run["ranks"]) <= evidence_answer.SEARCH_K
+    (run,) = second["search"]["runs"]  # a pair asks one question, not one per position
+    assert run["positions"] == sorted(asked) and 1 <= len(run["ranks"]) <= evidence_answer.SEARCH_K
     assert [r["rank"] for r in run["ranks"]] == list(range(1, len(run["ranks"]) + 1))
-    assert second["positions"] == first["positions"]
+    assert second["positions"] == first["positions"] and second["pair"] == first["pair"]
 
 
-def test_without_the_search_model_the_cards_stand_and_the_search_says_so(stored, api, monkeypatch):  # noqa: F811
-    def missing():
-        raise run_question._Stop(2, "no e5 model in the local cache")
-
-    monkeypatch.setattr(run_question, "_e5", missing)
+def test_without_a_recorded_vector_the_cards_stand_and_the_search_says_so(stored, api, monkeypatch, tmp_path):  # noqa: F811
+    monkeypatch.setattr(evidence_queries, "PATH", tmp_path / "none.json")  # no file
     first = ask(api, stored, ["1368.00"])
     second = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()
     assert second["search"]["state"] == "nicht ermittelt"
     assert [n["code"] for n in second["notices"]] == ["search_unavailable"]
     assert second["positions"] == first["positions"]
+    base = json.loads((tmp_path / "queries.json").read_text(encoding="utf-8"))  # the fixture's file
+    lacking = {**base, "queries": [q for q in base["queries"] if q["positions"] == ["4700.00"]]}
+    for changed in ({**base, "settings_sha256": "0" * 64}, lacking):  # other settings; a question it lacks
+        (tmp_path / "q.json").write_text(json.dumps(changed))
+        monkeypatch.setattr(evidence_queries, "PATH", tmp_path / "q.json")
+        again = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()
+        assert again["search"]["state"] == "nicht ermittelt"
 
 
 def test_an_approved_sentence_stands_under_its_role_and_a_foreign_approval_does_not(stored, api, monkeypatch, tmp_path):  # noqa: F811
@@ -141,6 +175,7 @@ def test_an_approved_sentence_stands_under_its_role_and_a_foreign_approval_does_
         "row_id": "Z01", "sheet": "test", "status": "approved", "comparison_key": stored, "target": ["1368.00"],
         "role": "grund", "changes": [{"position": "1368.00", "field": "tax_points", "from_edition": JAN, "to_edition": JUL}],
         "segments": [segment], "bridges": [{"kind": "a", "position": "1368.00"}],
+        "text_sha256": hashlib.sha256(SENTENCE.encode()).hexdigest(),
     }
     granted = tmp_path / "granted.json"
     granted.write_text(json.dumps({"schema": "approvals/1", "comparison_key": stored, "rows": [row]}))
@@ -185,7 +220,7 @@ def test_a_stale_position_is_withheld_and_the_other_stays(stored, api, monkeypat
     assert shape(blocks["4700.00"])[0] == ("value", "geändert", "21.6", "16.6")
     assert [e["code"] for e in first["pair"]["elements"]] == ["pair_withheld"]
     second = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()
-    assert [r["position"] for r in second["search"]["runs"]] == ["4700.00"]
+    assert [r["positions"] for r in second["search"]["runs"]] == [["4700.00"]]  # its own question
 
 
 @pytest.mark.parametrize(

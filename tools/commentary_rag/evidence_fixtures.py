@@ -1,18 +1,24 @@
-"""The console's evidence-answer fixtures, recorded from the stored comparison (run by hand).
+"""The evidence answer's recorded fixtures, from the stored comparison (run by hand).
 
-The mocked console journey (apps/tarifguard/e2e) shows answers the real API built from the
-prepared comparison of January to July 2026: once with TEST approvals (ticks this script sets on
-the generated sheet, never Erhan's: ``TEST_TICKS``), once with none, and the two stale cases. The
-answers are recorded through the route itself (TestClient), with every model port refused.
+``console``: the mocked console journey (apps/tarifguard/e2e) shows answers the real API built
+from the prepared comparison of January to July 2026: once with TEST approvals (ticks this script
+sets on the blank sheet, never Erhan's: ``TEST_TICKS``), once with none, and the two stale cases.
+The answers are recorded through the route itself (TestClient), with every model port refused.
+
+``block1``: the inputs the answer is built from, for the offline regression tests of the approved
+block 1 (test_evidence_block1.py): the four positions' stored briefs, the July commentary's stored
+passages and the lines of its pages that the sheet's rows name, and the four positions' workbook
+rows. All of it is the public BAG material of the development comparison.
 
     TARIFHUB_ANALYST_STORE_URL=sqlite:///... TARIFHUB_DB_URL=sqlite:///... \\
-        python tools/commentary_rag/evidence_fixtures.py
+        python tools/commentary_rag/evidence_fixtures.py console|block1
 """
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -24,6 +30,8 @@ import approval_sheet  # noqa: E402
 import evidence_answer  # noqa: E402
 
 OUT = HERE.parent.parent / "apps" / "tarifguard" / "tests" / "fixtures" / "evidence"
+BLOCK1 = HERE / "evidence_block1.json"
+_TICKED = re.compile(r"^- \[[xX]\] ", re.MULTILINE)
 SELECTIONS = {
     "pair-a": ["1368.00", "4700.00"],
     "pair-b": ["1012.00", "1745.00"],
@@ -48,7 +56,7 @@ TEST_TICKS = {
 def test_approvals() -> dict:
     """The approvals the TEST ticks give, read back through the sheet's own reader."""
     state = json.loads(approval_sheet.STATE.read_text(encoding="utf-8"))
-    sheet = approval_sheet.SHEET.read_text(encoding="utf-8")
+    sheet = _TICKED.sub("- [ ] ", approval_sheet.SHEET.read_text(encoding="utf-8"))  # blank first
     for row_id, (bridges, role) in TEST_TICKS.items():
         for box in [
             *(f"bruecke.{b}" for b in ((bridges,) if isinstance(bridges, str) else bridges)),
@@ -78,15 +86,79 @@ def _record(client, positions: list[str], key: str) -> list[dict]:
     return answers
 
 
-def main() -> int:
-    """Record every fixture into ``OUT``."""
+def block1() -> int:
+    """Record the block-1 regression inputs into ``BLOCK1``."""
+    import analyst_api  # noqa: PLC0415 - the recording only
+    import analyst_store  # noqa: PLC0415
+    import evidence_cut  # noqa: PLC0415
+    import product_index  # noqa: PLC0415
+
+    key = approval_sheet.COMPARISON
+    state = json.loads(approval_sheet.STATE.read_text(encoding="utf-8"))
+    approved = analyst_api.DOCUMENTS.approve()
+    url = analyst_store.url_from_environment()
+    with analyst_store.Store(url) as store:
+        comparison = store.comparison(key)
+        analyst_api._refuse_locked(comparison, approved)
+        briefs = {p: store.brief(key, p) for p in approval_sheet.SINGLES}
+    revision = comparison["summary"]["index"]["revision"]
+    index = product_index.ProductIndex.open(
+        url,
+        embedder=evidence_answer.NoModel(),
+        count_passage_tokens=evidence_answer.NoModel(),
+        count_query_tokens=evidence_answer.NoModel(),
+        settings=None,
+    )
+    try:
+        records = product_index.records(index, revision, lock=approved.lock)
+    finally:
+        index.close()
+    named = {
+        (s["document_sha256"], s["page"])
+        for row in state["rows"]
+        for s in [
+            *row["segments"],
+            *(seg for options in row["bridges"].values() for b in options for seg in b.get("segments") or []),
+        ]
+    }
+    documents = {sha for sha, _ in named}
+    records = {k: r for k, r in records.items() if r["document_sha256"] in documents}
+    lines = {}
+    for sha, page in sorted(named):
+        data, _ = analyst_api.DOCUMENTS.verified(sha, approved)
+        lines[f"{sha}/{page}"] = [list(line.words) for line in evidence_cut.PdfLayout({sha: data}).lines(sha, page)]
+    rows = {}
+    for position, brief in briefs.items():
+        for anchor in brief["anchors"]:
+            if anchor.get("claim") != "workbook":
+                continue
+            data, document = analyst_api.DOCUMENTS.verified(anchor["document_sha256"], approved)
+            view = analyst_api.workbook_row(data, document, position)
+            rows[f"{anchor['document_sha256']}/{position}"] = {c.column: [c.cell, c.raw] for c in view.cells}
+    body = {
+        "comparison_key": key,
+        "from_edition": comparison["from_edition"],
+        "to_edition": comparison["to_edition"],
+        "index": comparison["summary"]["index"],
+        "briefs": briefs,
+        "records": dict(sorted(records.items())),
+        "lines": lines,
+        "rows": rows,
+    }
+    BLOCK1.write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({"briefs": len(briefs), "records": len(records), "pages": len(lines), "rows": len(rows)}))
+    return 0
+
+
+def console() -> int:
+    """Record every console fixture into ``OUT``."""
     from fastapi.testclient import TestClient  # noqa: PLC0415 - the recording only
 
     import analyst_api  # noqa: PLC0415
     import analyst_store  # noqa: PLC0415
 
     OUT.mkdir(parents=True, exist_ok=True)
-    key = approval_sheet.COMPARISON_KEY
+    key = approval_sheet.COMPARISON
     client = TestClient(analyst_api.app)
     with tempfile.TemporaryDirectory() as tmp:
         granted = Path(tmp) / "test-approvals.json"
@@ -130,4 +202,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    COMMANDS = {"console": console, "block1": block1}
+    if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
+        print(__doc__)
+        raise SystemExit(2)
+    raise SystemExit(COMMANDS[sys.argv[1]]())

@@ -181,7 +181,7 @@ def test_one_role_one_bridge_and_the_confirmation_approve_a_row_the_answer_then_
     assert approvals["rejected"] == []
     built = ea.build(
         answer_id="a", revision=1, created_at="t", mode="Mock",
-        question=ea.Question(positions=["4700.00"], from_edition="2026-01-01", to_edition=JUL, comparison_key=sheet.COMPARISON_KEY),
+        question=ea.Question(positions=["4700.00"], from_edition="2026-01-01", to_edition=JUL, comparison_key=sheet.COMPARISON),
         status=ea.Currency(), briefs={"4700.00": BRIEFS["4700.00"]}, records=RECORDS, approvals=approvals,
         rows=lambda sha, position: {"Bezeichnung": ("D1007", "Auftragstaxe ")} if position == "4700.00" else None,
         search=ea.SearchInfo(state="ausstehend"),
@@ -236,6 +236,43 @@ def test_a_changed_unknown_or_duplicate_block_is_rejected() -> None:
     assert statuses[z] == "undecided"
 
 
+def test_a_state_changed_after_it_was_generated_grants_nothing() -> None:
+    b = body()
+    z = row_id(b, ["1368.00", "4700.00"], LAB)
+    boxes = (f"{z}.bruecke.a-1368.00", f"{z}.bruecke.a-4700.00", f"{z}.rolle.vorgeschichte", f"{z}.satz")
+    text = ticked(sheet.render(b), *boxes)
+    assert [r["role"] for r in sheet.read(text, b)["rows"] if r["status"] == "approved"] == ["vorgeschichte"]
+    forged = copy.deepcopy(b)  # the history's box made to grant a connection, the checksum kept
+    row = next(r for r in forged["rows"] if r["row_id"] == z)
+    history = next(r for r in row["roles"] if r["option"] == "vorgeschichte")
+    history["role"], history["heading"] = "zusammenhang", ea.ROLE_HEADINGS["zusammenhang"]
+    read = sheet.read(text, forged)
+    assert {r["status"] for r in read["rows"]} <= {"undecided", "blocked"}
+    assert {"row_id": "*", "reason": "abgelehnt: Zustand verändert"} in read["rejected"]
+    # the state's version made again over the forged row: its own checksum still refuses it
+    forged["sheet"] = "block1-" + sheet._sha({k: v for k, v in forged.items() if k != "sheet"})[:12]
+    read = sheet.read(text.replace(b["sheet"], forged["sheet"]), forged)
+    assert [(r["row_id"], r["status"], r["reason"]) for r in read["rows"] if r["row_id"] == z] == [
+        (z, "undecided", "abgelehnt: Zeile im Zustand verändert")
+    ]
+    assert not [r for r in read["rows"] if r["status"] == "approved"]
+
+
+def test_a_sheet_of_another_version_or_a_state_with_a_row_twice_grants_nothing() -> None:
+    b = body()
+    z = row_id(b, ["4700.00"], CUT)
+    text = ticked(sheet.render(b), f"{z}.bruecke.c-4700.00", f"{z}.rolle.grund", f"{z}.satz")
+    other = sheet.read(text.replace(b["sheet"], "block1-000000000000"), b)
+    assert not [r for r in other["rows"] if r["status"] == "approved"]
+    assert {"row_id": "*", "reason": "abgelehnt: Bogen einer anderen Fassung"} in other["rejected"]
+    twice = copy.deepcopy(b)
+    twice["rows"].append(copy.deepcopy(next(r for r in b["rows"] if r["row_id"] == z)))
+    twice["sheet"] = "block1-" + sheet._sha({k: v for k, v in twice.items() if k != "sheet"})[:12]
+    read = sheet.read(text.replace(b["sheet"], twice["sheet"]), twice)
+    assert not [r for r in read["rows"] if r["status"] == "approved"]
+    assert {"row_id": "*", "reason": "abgelehnt: Zeile doppelt im Zustand"} in read["rejected"]
+
+
 def test_an_edited_sentence_or_role_text_is_never_taken_from_the_sheet() -> None:
     b = body()
     z = row_id(b, ["4700.00"], CUT)
@@ -259,7 +296,7 @@ def test_a_blocked_row_stays_blocked_whatever_is_ticked() -> None:
 
 def test_the_shipped_approvals_come_from_the_shipped_sheet_or_are_empty() -> None:
     shipped = json.loads(sheet.APPROVALS.read_text(encoding="utf-8"))
-    assert (shipped["schema"], shipped["comparison_key"]) == (ea.APPROVALS_SCHEMA, sheet.COMPARISON_KEY)
+    assert (shipped["schema"], shipped["comparison_key"]) == (ea.APPROVALS_SCHEMA, sheet.COMPARISON)
     if not shipped["rows"]:
         return
     state = json.loads(sheet.STATE.read_text(encoding="utf-8"))

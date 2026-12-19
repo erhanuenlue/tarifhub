@@ -28,9 +28,10 @@ two words fails), and counts the occurrence of equal words on the page in readin
 from __future__ import annotations
 
 import hashlib
+import re
 import subprocess
 import xml.etree.ElementTree as ET  # poppler's output on hash-checked bytes, as analyst_api reads it
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Literal, Protocol
 
@@ -377,6 +378,59 @@ def _match(page: list[str], i: int, wanted: list[str], j: int) -> bool:
             return False
         i, j = i + 1, j + 1
     return True
+
+
+def printed(lines: Sequence[Sequence[str]], text: str, occurrence: int = 0) -> str:
+    """The text as the page prints it, where the stored text lost a hyphen at a line break.
+
+    The passages joined a word that ends a line with a hyphen to the next line's first word and
+    dropped the hyphen ("Neugeborenen-" + "Screening" stored as "NeugeborenenScreening"). Where
+    the page spells the text (``spelled``, its ``occurrence``-th place, else its first) and such a
+    join continues with a capital letter, the hyphen is the page's own: a syllable break never
+    continues a word with a capital, so it stands again ("Neugeborenen-Screening"). A join that
+    continues in lower case was a syllable break and stays joined ("Empfehlungen"). Nothing else of
+    the text changes: no letter, no space, no other word. Where the page does not spell the text,
+    the stored text is returned as it is."""
+    words = [w for line in lines for w in line]
+    ends = set()
+    at = -1
+    for line in lines:
+        at += len(line)
+        if line:
+            ends.add(at)
+    wanted = text.split()
+    starts = [i for i in range(len(words)) if _match(words, i, wanted, 0)] if wanted else []
+    if not starts:
+        return text
+    path = _path(words, starts[occurrence] if 0 <= occurrence < len(starts) else starts[0], wanted, 0, ends)
+    if path is None:
+        return text
+    tokens = iter(path)
+    return re.sub(r"\S+", lambda m: next(tokens), text)
+
+
+def _path(page: list[str], i: int, wanted: list[str], j: int, ends: set[int]) -> list[str] | None:
+    """The wanted words as the page prints them (``_match``'s walk, keeping what it matched)."""
+    out: list[str] = []
+    while j < len(wanted):
+        if i >= len(page):
+            return None
+        word = page[i]
+        if word.endswith("-") and i + 1 < len(page) and len(word) > 1:
+            following = page[i + 1]
+            for joined, shown in (
+                (word[:-1] + following, word + following if i in ends and following[:1].isupper() else wanted[j]),
+                (word + following, word + following),
+            ):
+                if joined == wanted[j]:
+                    rest = _path(page, i + 2, wanted, j + 1, ends)
+                    if rest is not None:
+                        return [*out, shown, *rest]
+        if word != wanted[j]:
+            return None
+        out.append(wanted[j])
+        i, j = i + 1, j + 1
+    return out
 
 
 def checked(cut: Iterable[Unit], pages: Mapping[tuple[str, int], list[str]]) -> list[Unit]:
