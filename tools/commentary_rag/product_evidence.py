@@ -843,6 +843,17 @@ FIXED_FORM = (
     "Zitierung leer."
 )
 CITE_THE_DATE = "Zitiere für das Inkrafttreten diese Passage."
+# What a statement beside a fixed form may carry (part G of the pair B ticket, 2026-12-19, an
+# experiment of its own): the model mixed the brief's facts into its commentary statements (D3).
+CITED_ONLY = (
+    "Gib jede amtliche Änderung, für die ein Satz in fester Form vorgegeben ist, genau in dieser "
+    "Form wieder. Für alle weiteren Aussagen verwende ausschliesslich Informationen, die ihre "
+    "jeweils zitierte Kommentarstelle vollständig belegt. Übernimm frühere Werte, unveränderte "
+    "Taxpunkte und Angaben aus den Bemerkungen nur dann in eine solche Aussage, wenn die zitierte "
+    "Kommentarstelle sie selbst nennt. Trenne die Gültigkeit eines Referenzdokuments vom "
+    "Inkrafttreten einer Änderung der Analysenliste: formuliere sie als getrennte Aussagen und "
+    "bewahre alle Einschränkungen und Zuordnungen der Quelle."
+)
 RULES = (
     "Schreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, "
     "keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt "
@@ -859,7 +870,7 @@ RULES = (
 def facts_version() -> str:
     """The version of the facts' constant texts, recorded with every run: the number of their
     layout and a hash of their wording."""
-    said = "\n".join([ONLY_PASSAGES, NOT_A_GAP, FIXED_FORM, CITE_THE_DATE, *RULES])
+    said = "\n".join([ONLY_PASSAGES, NOT_A_GAP, FIXED_FORM, CITE_THE_DATE, *RULES, CITED_ONLY])
     return f"facts/2 {hashlib.sha256(said.encode()).hexdigest()[:12]}"
 
 
@@ -936,6 +947,7 @@ def facts(
         lines += [_fact(p, excerpts) for p in verified]
         lines += _forms(verified)
         lines.append(f"Widersprich diesen Angaben nicht. {ONLY_PASSAGES}")
+        lines.append(CITED_ONLY)
     if len(verified) < len(positions):
         lines.append(
             "Nicht amtlich bestätigte Angaben des Briefs (aus den eingefrorenen Fassungen; sie sind "

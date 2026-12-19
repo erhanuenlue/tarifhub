@@ -275,7 +275,13 @@ def test_the_judged_sheet_and_the_recorded_runs_stay_as_they_are(name, sha256):
 
 
 def test_the_facts_sent_to_the_model_are_those_of_before():
-    assert product_evidence.facts_version() == "facts/2 12605dce2e53"
+    """This issue sent the facts of before (facts/2 12605dce2e53): their texts are still those, and
+    the facts in use add only the one sentence of part G of the pair B ticket."""
+    pe = product_evidence
+    before = "\n".join([pe.ONLY_PASSAGES, pe.NOT_A_GAP, pe.FIXED_FORM, pe.CITE_THE_DATE, *pe.RULES])
+    version = lambda said: "facts/2 " + hashlib.sha256(said.encode()).hexdigest()[:12]  # noqa: E731
+    assert version(before) == "facts/2 12605dce2e53"
+    assert pe.facts_version() == version(before + "\n" + pe.CITED_ONLY)
 
 
 def test_the_committed_report_is_what_the_replay_gives():
