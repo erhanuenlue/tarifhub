@@ -61,13 +61,13 @@ Compared in 17 of 17: the ids are those of the manifests; each link is the manif
 
 ## How a date from the page is checked
 
-- **Loader** (`load_index_dates`, `passage_index.py:575`): a page-sourced date is admitted only when the record it names is pinned by SHA-256 in `page_records` and its bytes have that hash, the record is of the same capture (page URL, capture URL, timestamp), it holds an entry for the document's link, and that entry prints the same date and size. The printed date must be one German date and exactly the publication date. The record is strict (`PageRecord`, `PageEntry`, lines 384 to 463): unknown keys, two entries for one link, a link without its document id, a size not of the form `235.86 kB` refuse. The page is admitted for publication dates only: an effective date still needs its title-page quote.
-- **Sources** (`with_dates` and `supporting_sources`, lines 635 and 670): a page entry listed at another link than the document's manifest URL refuses.
-- **Ingest** (`passage_index.py:1809`): the printed size must fit the length of the verified bytes, else the ingest refuses before anything is written. A title-page quote is still checked on page 1.
-- **A changed date** (`_check_stored_dates`, line 1749): an index that holds another publication date for the same bytes refuses the ingest (see Step 0).
-- **Selection** (`select_documents`, line 2514): the documents a search with given filters ranks, from their metadata alone, with the same notices; a document without passages counts.
+- **Loader** (`load_index_dates`, `passage_index.py:610`): a page-sourced date is admitted only when the record it names is pinned by SHA-256 in `page_records` and its bytes have that hash, the record is of the same capture (page URL, capture URL, timestamp), it holds an entry for the document's link, and that entry prints the same date and size. The printed date must be one German date and exactly the publication date. The record is strict (`PageEntry`, `PageRecord`, lines 416 to 495): unknown keys, two entries for one link, a link without its document id, a size not of the form `235.86 kB` refuse. The page is admitted for publication dates only: an effective date still needs its title-page quote. Only the loader's result dates a source: a dates file parsed past it dates none.
+- **Sources** (`with_dates` and `supporting_sources`, lines 699 and 738): a page entry listed at another link than the document's manifest URL refuses; each source takes the page record its date relies on (path and pinned SHA-256).
+- **Ingest** (`_page_date_problems`, `passage_index.py:361`): the ingest reads the pinned page record again, checks its SHA-256 and the entry, and the printed size must fit the length of the verified bytes; a source without its record refuses. Any of these refuses before anything is written. A title-page quote is still checked on page 1.
+- **A changed date** (`_check_stored_dates`, line 1823): an index that holds another publication date for the same bytes refuses the ingest (see Step 0), checked before the document is read and again inside the publishing transaction, under the write lock (line 1730), so an ingest that records the same bytes meanwhile cannot make the date a duplicate.
+- **Selection** (`select_documents`, line 2585): the documents a search with given filters ranks, from their metadata alone, with the same notices; a document without passages counts.
 
-Tests (`tools/commentary_rag/test_passage_index.py`, lines 1497 to 1710): a date without its pinned record, a record of another capture, an entry with another date or size, an unknown key, a link elsewhere, a size off by 10 bytes either way at ingest, a changed date, the size rule on the real sizes, and the selection. Ten rules were reverted in turn (the pin, the hash, the capture, the date, the size in the record and at ingest, the link in both loaders, the printed date, the changed date); each made a test fail.
+Tests (`tools/commentary_rag/test_passage_index.py`, lines 1497 to 1730): a date without its pinned record, a record of another capture, an entry with another date or size, an unknown key, a link elsewhere, a size off by 10 bytes either way at ingest, a dates file parsed past the loader, a source without its record, a record changed after loading, a changed date, an undated ingest of the same bytes in between, the size rule on the real sizes, and the selection. Fourteen rules were reverted in turn (the pin, the hash, the capture, the date, the size in the record and at ingest, the link in both loaders, the printed date, the changed date, the loader's mark, the record at ingest, its hash there, the check under the lock); each made a test fail.
 
 ## Step 0: what a date stated later did to an indexed document
 
@@ -75,7 +75,7 @@ A document row, with its publication date, is written once per SHA-256 (ADR-031)
 
 ## Measurement a: the default searches rank as before
 
-The new revision (`index-dates.db`) was built from the same development-eligible sources (16 commentaries and the handbook) with the same exclusion list (frozen, content `6aa7c8d26d24...`) and the same settings (`33ac9f5055d4...`) as `handbook-r2.db`. Every dev ranking, with default arguments for the date filters, was compared with the record of `handbook-r2.db` (`handbook-record-r2.json`) of the same role set, case, mode and method, by passage and order (`run_index_eval.py --same-as`):
+The new revision (`index-dates-r2.db`, built by the code after the review correction) was built from the same development-eligible sources (16 commentaries and the handbook) with the same exclusion list (frozen, content `6aa7c8d26d24...`) and the same settings (`33ac9f5055d4...`) as `handbook-r2.db`. Every dev ranking, with default arguments for the date filters, was compared with the record of `handbook-r2.db` (`handbook-record-r2.json`) of the same role set, case, mode and method, by passage and order (`run_index_eval.py --same-as`):
 
 - `roles=["kommentar"]`: **116 of 116 rankings equal**, the component scores too in 116.
 - `roles=["kommentar", "handbuch"]`: **116 of 116 rankings equal**, the scores too in 116.
@@ -97,7 +97,17 @@ In `handbook-r2.db` 16 of 17 documents carry no date (read-only query); by the f
 ## The existing indexes and the new one
 
 - **Unchanged** (SHA-256 and row counts before and after this work): `baseline.db` (`700957cca061...`; 16 documents, 130 embeddings, 140 passages, 2 revisions) and `handbook-r2.db` (`55668d3aaa0f...`; 17 documents, 210 embeddings, 221 passages, 2 revisions), in `evidence-raw/2026-12-20-index-handbook/` beside the checkout.
-- **New:** `evidence-raw/2026-12-20-index-dates/index-dates.db` (`ec6acd3e49c7...`), outside the repository. Revision 1 holds January 2026, revision 2 all 17 documents (221 passages, 210 embeddings); a repeated ingest of all 17 published nothing and embedded nothing. All 17 documents of revision 2 carry the page's date (read-only query). Record: `index-dates-record.json` (`815e7ba99ec1...`, recorded 2026-12-20T15:30:53Z at commit `a3799ec`), console `index-dates-console.txt`, in the same folder. They stay outside the repository because they list the locked parts of the split.
+- **New:** `evidence-raw/2026-12-20-index-dates/index-dates-r2.db` (`22e148a27917...`), outside the repository. Revision 1 holds January 2026, revision 2 all 17 documents (221 passages, 210 embeddings); a repeated ingest of all 17 published nothing and embedded nothing. All 17 documents of revision 2 carry the page's date (read-only query). Record: `index-dates-record-r2.json` (`cba3cb20f58c...`, recorded 2026-12-20T16:01:06Z at branch commit `4512bd4` of this change), console `index-dates-console-r2.txt`, in the same folder. `index-dates.db` (`ec6acd3e49c7...`) and `index-dates-record.json` (`815e7ba99ec1...`, 15:30:53Z, branch commit `a3799ec`) are the first run, before the review correction: the same 232 rankings with the same scores, the same counts and the same 17 dates. They stay outside the repository because they list the locked parts of the split.
+
+## Review
+
+One read-only Codex review (model `gpt-6.3-astra`, reasoning effort `ultra`, codex-cli 0.179.0) of `ed85e83..f90c94f` against the ticket's acceptance criteria (the 17 dates traceable to the committed record, the strict loader, no ranking change with default arguments and no locked or sealed document let in, the separation by publication date, no page text beyond the 17 entries, the product unchanged, the documentation backed), with the diff and its neighbouring code and manifests; no original, no exclusion list, no record, no web page. It found the 17 assignments, the pin and the counts 4, 11, 16 and 17 consistent, and reported three findings, none with a reproduction on the pinned data:
+
+- **A dates file parsed past the loader** (P2): `IndexDates.model_validate_json` accepted the dates file without its page record, `with_dates` took its dates, and ingest checked only the size. **Correction** (`4512bd4`): only a dates file read with `load_index_dates` dates a source, each source carries the pinned record, and ingest reads that record again. Test `test_ingest_admits_a_page_date_only_with_its_pinned_record_checked`: red before (no refusal), green after.
+- **Two ingests at once** (P2): an undated ingest of the same bytes publishing between the dated ingest's check and its transaction turned the new date into a duplicate. **Correction** (`4512bd4`): the comparison runs again under the write lock. Test `test_a_date_stated_while_another_ingest_records_the_bytes_undated_is_refused`: red before (no refusal), green after.
+- **The measurements and the product index** (P3): the limits said every published measurement read through the product index, which `run_index_eval.py` does not. **Correction:** the limit and row Z-04 now say that the product searches through the product index and that only `run_index_eval.py` with `--dates` reads the dates file.
+
+**Recheck of the corrections only:** pending.
 
 ## Limits
 
@@ -105,7 +115,7 @@ In `handbook-r2.db` 16 of 17 documents carry no date (read-only query); by the f
 - **The BAG's date for this file, not proof of first publication.** Two commentaries carry a date after their amendment took effect: the date of the file in place, not of the first file.
 - **SQLite only** for this record; no PostgreSQL run.
 - **The handbook's validity is still assumed:** valid from its issue date, with no end, no source states when it takes effect.
-- **The product is not switched.** `product_index.py` does not read the dates file; the demo and every published measurement read commentary passages through the product index. Switching it is Erhan's decision.
+- **The product is not switched.** `product_index.py`, through which the product searches commentary passages, does not read the dates file, so the product's searches are unchanged; of the index measurements only `run_index_eval.py` with `--dates` reads it, as the handbook record and this record do. Switching the product is Erhan's decision.
 - **Dev cases only** for measurement a; no result on answers with the handbook or on whether a date filter helps an answer.
 
 ## Reproduce
