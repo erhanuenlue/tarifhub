@@ -2,7 +2,8 @@
 
 ``console``: the mocked console journey (apps/tarifguard/e2e) shows answers the real API built
 from the prepared comparison of January to July 2026: once with TEST approvals (ticks this script
-sets on the blank sheet, never Erhan's: ``TEST_TICKS``), once with none, and the two stale cases.
+sets on the blank sheet, never Erhan's: ``TEST_TICKS``), once with none, the two stale cases and
+the pair whose 1368.00 has no brief.
 The answers are recorded through the route itself (TestClient), with every model port refused.
 
 ``block1``: the inputs the answer is built from, for the offline regression tests of the approved
@@ -192,6 +193,12 @@ def console() -> int:
         analyst_store.Store.comparison = original_comparison
         analyst_store.Store.brief = earlier_brief
         recorded["stale-position"] = _record(client, SELECTIONS["pair-a"], key)
+
+        def no_brief(self, wanted, code):
+            return None if code == "1368.00" else original_brief(self, wanted, code)
+
+        analyst_store.Store.brief = no_brief
+        recorded["missing-position"] = _record(client, SELECTIONS["pair-a"], key)
         analyst_store.Store.brief = original_brief
     for name, answers in recorded.items():
         (OUT / f"{name}.json").write_text(

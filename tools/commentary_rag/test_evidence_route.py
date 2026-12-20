@@ -223,6 +223,20 @@ def test_a_stale_position_is_withheld_and_the_other_stays(stored, api, monkeypat
     assert [r["positions"] for r in second["search"]["runs"]] == [["4700.00"]]  # its own question
 
 
+
+def test_a_missing_brief_is_named_missing_in_its_block_and_in_the_pair(stored, api, monkeypatch):  # noqa: F811
+    original = analyst_store.Store.brief
+    monkeypatch.setattr(
+        analyst_store.Store, "brief", lambda self, key, code: None if code == "1368.00" else original(self, key, code)
+    )
+    first = ask(api, stored, ["1368.00", "4700.00"])
+    blocks = {b["position"]: b for b in first["positions"]}
+    assert (blocks["1368.00"]["current"], shape(blocks["1368.00"])) == (False, [("notice", "position_missing", None, None)])
+    assert shape(blocks["4700.00"])[0] == ("value", "geändert", "21.6", "16.6")
+    assert [(e["code"], e["text"]) for e in first["pair"]["elements"]] == [
+        ("pair_missing", "Zusammenhang zurückgehalten: eine Position fehlt im Vergleich")
+    ]
+
 @pytest.mark.parametrize(
     "body",
     [

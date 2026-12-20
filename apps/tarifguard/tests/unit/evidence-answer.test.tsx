@@ -140,6 +140,33 @@ describe("the view of the evidence answer", () => {
     expect(details.textContent).not.toMatch(/Kandidat|offen|gesperrt|blockiert/i);
   });
 
+  it("shows each official value in navy mono with the version and hash chips of its frozen records", () => {
+    for (const name of ["test-4700.00", "test-1012.00"]) {
+      const answer = FIXTURES[name][1];
+      const value = answer.positions[0].elements.find((e) => e.kind === "value") as { frozen: { edition: string; version: number; record_hash: string }[] };
+      expect(value.frozen.map((f) => f.edition)).toEqual(["2026-01-01", "2026-07-01"]);
+      const card = show(answer).querySelector('[data-kind="value"]') as HTMLElement;
+      expect(card.querySelectorAll('[data-testid="value-values"] .value-certified')).toHaveLength(2);
+      const chips = Array.from(card.querySelectorAll<HTMLElement>('[data-testid="frozen-record"]'));
+      expect(chips.map((c) => [c.dataset.edition, c.dataset.version, c.dataset.hash])).toEqual(
+        value.frozen.map((f) => [f.edition, String(f.version), f.record_hash]),
+      );
+      for (const [i, chip] of chips.entries()) {
+        expect(chip.querySelector(".chip-version")?.textContent).toBe("v" + value.frozen[i].version);
+        expect(chip.textContent).toContain(value.frozen[i].record_hash.slice(0, 12) + "…");
+      }
+    }
+  });
+
+  it("shows a missing brief's pair notice with its own fixed text", () => {
+    const answer = FIXTURES["missing-position"][1];
+    const cards = readCards(show(answer));
+    expect(cards.filter((c) => c.block === "pair").map((c) => c.text)).toEqual([NOTICES.pair_missing]);
+    const wrong = structuredClone(answer) as unknown as EvidenceAnswer;
+    (wrong.pair!.elements[0] as { text: string }).text = NOTICES.pair_withheld;
+    expect(parseEvidenceAnswer(wrong)).toBeNull();
+  });
+
   it("shows a stale comparison as its one notice and nothing else", () => {
     const answer = FIXTURES["stale-comparison"][0];
     const container = show(answer);

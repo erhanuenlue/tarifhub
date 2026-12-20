@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-e0a0c19ceed64cf8",
+  "answer_id": "ea-9038ea2723734c00",
   "revision": 1,
-  "created_at": "2026-12-19T23:36:12+00:00",
+  "created_at": "2026-12-20T00:53:36+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -44,6 +44,18 @@
       "to_edition": "2026-07-01",
       "difference": "+5.0",
       "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "2a6476e500a96120b47f8318fa9b37f0ee7bbe51276d857252abf9f180b6ceef"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c"
+       }
+      ],
       "sources": [
        {
         "kind": "amendment_pdf",
@@ -259,6 +271,18 @@
       "to_edition": "2026-07-01",
       "difference": "-5.0",
       "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "21a2e84466c242ce65905f09a0f02ef0b772f96c4860cd053c385f8717e334db"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "45897b85bed583653605c058a25708f18c993f1c8aa68dfea5bdc85de00a2e75"
+       }
+      ],
       "sources": [
        {
         "kind": "amendment_pdf",
@@ -497,9 +521,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-e0a0c19ceed64cf8",
+  "answer_id": "ea-9038ea2723734c00",
   "revision": 2,
-  "created_at": "2026-12-19T23:36:13+00:00",
+  "created_at": "2026-12-20T00:53:36+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -589,6 +613,18 @@
       "to_edition": "2026-07-01",
       "difference": "+5.0",
       "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "2a6476e500a96120b47f8318fa9b37f0ee7bbe51276d857252abf9f180b6ceef"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c"
+       }
+      ],
       "sources": [
        {
         "kind": "amendment_pdf",
@@ -804,6 +840,18 @@
       "to_edition": "2026-07-01",
       "difference": "-5.0",
       "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "21a2e84466c242ce65905f09a0f02ef0b772f96c4860cd053c385f8717e334db"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "45897b85bed583653605c058a25708f18c993f1c8aa68dfea5bdc85de00a2e75"
+       }
+      ],
       "sources": [
        {
         "kind": "amendment_pdf",

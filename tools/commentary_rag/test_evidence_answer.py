@@ -8,6 +8,9 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
+import typing
+from pathlib import Path
 
 import evidence_answer as ea
 import pytest
@@ -296,6 +299,34 @@ def test_a_step_the_amendment_does_not_state_gives_no_card() -> None:
     assert shape(block)[0] == ("notice", "value_unconfirmed")
 
 
+
+HASH_JAN, HASH_JUL = "21a2e844" + "0" * 56, "45897b85" + "f" * 56
+
+
+def frozen(data: dict, position: str, jul_hash: str | None = HASH_JUL) -> dict:
+    before, after = (r["tax_points"] for r in data[position]["records"])
+    data[position]["records"] = [
+        {"edition": JAN, "version": 1, "record_hash": HASH_JAN, "tax_points": before},
+        {"edition": JUL, "version": 2, "record_hash": jul_hash, "tax_points": after},
+    ]
+    return data
+
+
+def test_a_value_card_names_the_frozen_record_its_value_comes_from_in_each_edition() -> None:
+    for position in ("4700.00", "1012.00"):  # changed and unchanged
+        (block,) = answer([position], brief=frozen(briefs(), position)).positions
+        value = block.elements[0]
+        assert value.kind == "value"
+        assert [(f.edition, f.version, f.record_hash) for f in value.frozen] == [(JAN, 1, HASH_JAN), (JUL, 2, HASH_JUL)]
+
+
+def test_a_record_without_a_full_hash_keeps_its_value_but_shows_no_chip_for_it() -> None:
+    for spoilt in (None, "45897b85", HASH_JUL.upper()):
+        (block,) = answer(["4700.00"], brief=frozen(briefs(), "4700.00", spoilt)).positions
+        value = block.elements[0]
+        assert (value.from_value, value.to_value) == ("21.6", "16.6")
+        assert [(f.edition, f.version) for f in value.frozen] == [(JAN, 1)]
+
 # --- TEXT ---------------------------------------------------------------------------------
 
 
@@ -495,6 +526,33 @@ def test_a_stale_position_is_withheld_with_its_search_and_the_pair_the_other_sta
     assert "p7/s2.5/1" not in built.model_dump_json()
 
 
+
+def test_a_missing_brief_gives_the_pair_its_own_reason_not_a_stale_one() -> None:
+    data = briefs()
+    del data["1368.00"]
+    current = {"summary": {"index": {"schema": "analyst_index_v3"}, "derivation": {"brief_version": 5}}}
+    status = ea.currency(current, data, ["1368.00", "4700.00"], schema="analyst_index_v3", brief_version=5, revision_held=True)
+    assert (status.missing, status.stale) == (["1368.00"], [])
+    built = answer(["1368.00", "4700.00"], brief=data, status=status, approvals=[PAIR_A, GRUND_4700])
+    missing, kept = built.positions
+    assert (missing.current, shape(missing)) == (False, [("notice", "position_missing")])
+    assert kept.current
+    # the pair block names the same true reason as the position block: missing, not stale
+    assert [(e.code, e.text) for e in built.pair.elements] == [
+        ("pair_missing", "Zusammenhang zurückgehalten: eine Position fehlt im Vergleich")
+    ]
+
+
+def test_a_pair_with_one_missing_and_one_stale_brief_names_both_reasons() -> None:
+    data = briefs()
+    del data["1368.00"]
+    data["4700.00"]["reason"]["brief_version"] = 4
+    current = {"summary": {"index": {"schema": "analyst_index_v3"}, "derivation": {"brief_version": 5}}}
+    status = ea.currency(current, data, ["1368.00", "4700.00"], schema="analyst_index_v3", brief_version=5, revision_held=True)
+    built = answer(["1368.00", "4700.00"], brief=data, status=status, approvals=[PAIR_A])
+    assert [shape(b) for b in built.positions] == [[("notice", "position_missing")], [("notice", "position_stale")]]
+    assert [e.code for e in built.pair.elements] == ["pair_missing", "pair_withheld"]
+
 # --- the search only reports ----------------------------------------------------------------
 
 
@@ -661,3 +719,14 @@ def test_a_sentence_is_shown_as_its_page_prints_it_and_stays_bound_to_the_stored
     assert card.text == "Das Neugeborenen-Screening Labor (4700.00) beantragte die Erhöhung."
     assert card.sources[0].find == [stored]  # the place is found by the stored text
     assert card.segments[0].sha256 == digest  # and the approval stays bound to it
+
+
+# --- the console's copy of the closed lists -------------------------------------------------
+
+
+def test_the_console_knows_the_same_notice_codes_with_the_same_fixed_texts() -> None:
+    console = Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts"
+    block = re.search(r"export const NOTICES = \{(.*?)\} as const;", console.read_text(encoding="utf-8"), re.S)
+    assert block is not None
+    assert dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M)) == ea.NOTICES
+    assert set(typing.get_args(ea.NoticeCode)) == set(ea.NOTICES)

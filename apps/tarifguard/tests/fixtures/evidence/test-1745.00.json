@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-bc538e2dfdb44c44",
+  "answer_id": "ea-dba4e93494964f2a",
   "revision": 1,
-  "created_at": "2026-12-19T23:36:14+00:00",
+  "created_at": "2026-12-20T00:53:37+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -38,6 +38,18 @@
       "to_edition": "2026-07-01",
       "difference": null,
       "difference_label": null,
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "b68ca66c0d0f47f7d13320f4d9ae521f7e395f25f72c86d42c8d8b194fb08899"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "8ac0f90eede86a7840b9a67336b60d189761783cb27ee5d8cb6f9dc2033214b0"
+       }
+      ],
       "sources": [
        {
         "kind": "full_list_pdf",
@@ -235,9 +247,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-bc538e2dfdb44c44",
+  "answer_id": "ea-dba4e93494964f2a",
   "revision": 2,
-  "created_at": "2026-12-19T23:36:14+00:00",
+  "created_at": "2026-12-20T00:53:37+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -320,6 +332,18 @@
       "to_edition": "2026-07-01",
       "difference": null,
       "difference_label": null,
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "b68ca66c0d0f47f7d13320f4d9ae521f7e395f25f72c86d42c8d8b194fb08899"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "8ac0f90eede86a7840b9a67336b60d189761783cb27ee5d8cb6f9dc2033214b0"
+       }
+      ],
       "sources": [
        {
         "kind": "full_list_pdf",

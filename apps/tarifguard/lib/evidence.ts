@@ -29,6 +29,7 @@ export const NOTICES = {
   no_history: "Keine freigegebene Vorgeschichte vorhanden",
   approval_void: "Eine Freigabe passt nicht mehr zu den Quellen und wird nicht gezeigt",
   pair_withheld: "Zusammenhang zurückgehalten: eine Position ist veraltet",
+  pair_missing: "Zusammenhang zurückgehalten: eine Position fehlt im Vergleich",
   search_unavailable: "Suche nicht ausgeführt",
 } as const;
 export type NoticeCode = keyof typeof NOTICES;
@@ -74,6 +75,13 @@ export interface SourceRef {
   bag_url: string | null;
 }
 
+/** The frozen record a shown value comes from: edition, version and full record hash. */
+export interface FrozenRecord {
+  edition: string;
+  version: number;
+  record_hash: string;
+}
+
 export interface ValueCard {
   kind: "value";
   position: string;
@@ -86,6 +94,7 @@ export interface ValueCard {
   to_edition: string;
   difference: string | null;
   difference_label: "berechnet" | null;
+  frozen: FrozenRecord[];
   sources: SourceRef[];
 }
 
@@ -251,6 +260,7 @@ const ValueCardSchema = z.strictObject({
   to_edition: edition,
   difference: z.string().nullable(),
   difference_label: z.literal("berechnet").nullable(),
+  frozen: z.array(z.strictObject({ edition, version: z.number().int().positive(), record_hash: sha })).max(2),
   sources: z.array(SourceRefSchema),
 });
 

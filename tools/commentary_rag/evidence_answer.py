@@ -78,6 +78,7 @@ NOTICES = {
     "no_history": "Keine freigegebene Vorgeschichte vorhanden",
     "approval_void": "Eine Freigabe passt nicht mehr zu den Quellen und wird nicht gezeigt",
     "pair_withheld": "Zusammenhang zurückgehalten: eine Position ist veraltet",
+    "pair_missing": "Zusammenhang zurückgehalten: eine Position fehlt im Vergleich",
     "search_unavailable": "Suche nicht ausgeführt",
 }
 NoticeCode = Literal[
@@ -94,6 +95,7 @@ NoticeCode = Literal[
     "no_history",
     "approval_void",
     "pair_withheld",
+    "pair_missing",
     "search_unavailable",
 ]
 _PAIR_ROLES = ("zusammenhang", "vorgeschichte")
@@ -177,6 +179,15 @@ class SourceRef(_Strict):
         return self
 
 
+class FrozenRecord(_Strict):
+    """The frozen record a shown value comes from: its edition, version and record hash, as the
+    console shows beside a frozen value (read from the stored brief, never changed here)."""
+
+    edition: str
+    version: int = Field(ge=1)
+    record_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
 class ValueCard(_Strict):
     kind: Literal["value"] = "value"
     position: str
@@ -189,6 +200,7 @@ class ValueCard(_Strict):
     to_edition: str
     difference: str | None = None
     difference_label: Literal["berechnet"] | None = None
+    frozen: list[FrozenRecord]
     sources: list[SourceRef]
 
 
@@ -378,6 +390,22 @@ def _check(payload: dict, source: str, edition: str) -> dict | None:
     )
 
 
+def _frozen(payload: dict, start: str, end: str) -> list[FrozenRecord]:
+    """The frozen records of ``start`` and ``end`` whose tax points the card shows, each with its
+    version and full record hash; a record without them gets no chip (its value still stands)."""
+    out = []
+    for edition in (start, end):
+        for record in payload.get("records", []):
+            if record.get("edition") != edition:
+                continue
+            try:
+                out.append(FrozenRecord(edition=edition, version=record.get("version"), record_hash=record.get("record_hash")))
+            except ValueError:
+                pass
+            break
+    return out
+
+
 def value_card(payload: dict, start: str, end: str) -> ValueCard | Notice:
     """The tax points of one position, or the fixed notice when the sources do not confirm them.
 
@@ -388,6 +416,7 @@ def value_card(payload: dict, start: str, end: str) -> ValueCard | Notice:
     item = payload["item"]
     position = item["bag_code"]
     records = {r["edition"]: r.get("tax_points") for r in payload.get("records", [])}
+    frozen = _frozen(payload, start, end)
     before, after = _dec(records.get(start)), _dec(records.get(end))
     if before is None or after is None:
         return notice("value_unconfirmed", position=position)
@@ -416,6 +445,7 @@ def value_card(payload: dict, start: str, end: str) -> ValueCard | Notice:
             to_value=records[end],
             from_edition=start,
             to_edition=end,
+            frozen=frozen,
             sources=lists,
         )
     amendment = _check(payload, "official_amendment", end)
@@ -440,6 +470,7 @@ def value_card(payload: dict, start: str, end: str) -> ValueCard | Notice:
         to_edition=end,
         difference=f"{after - before:+}",
         difference_label="berechnet",
+        frozen=frozen,
         sources=[_row_source(anchor, position), *lists],
     )
 
@@ -964,7 +995,13 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     pair = None
     if len(asked) == 2:
         if withheld & set(asked):
-            pair = PairBlock(positions=asked, elements=[notice("pair_withheld")])
+            # the pair names the true reason of each withheld position, as its block does
+            reasons = [
+                code
+                for code, held_back in (("pair_missing", status.missing), ("pair_withheld", status.stale))
+                if set(held_back) & set(asked)
+            ]
+            pair = PairBlock(positions=asked, elements=[notice(code) for code in reasons])
         else:
             mine = [r for r in approved if sorted(r.get("target") or []) == asked]
             elements = []

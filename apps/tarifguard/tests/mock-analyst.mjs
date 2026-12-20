@@ -62,7 +62,8 @@ const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.
 // evidence_fixtures.py): each file is [revision 1, revision 2] of one question (stale-comparison
 // only [revision 1]). "test-*" were recorded with TEST approvals, "empty-*" with none,
 // "stale-comparison" is an answer whose comparison is stale (one notice), "stale-position" the pair
-// 1368.00 + 4700.00 with 1368.00 stale. The mock serves them under a fresh answer ID per question,
+// 1368.00 + 4700.00 with 1368.00 stale, "missing-position" the same pair with no brief of 1368.00.
+// The mock serves them under a fresh answer ID per question,
 // as the API mints one, with mode "Mock" (the console shows the server's mode, never its own) and
 // the comparison asked for; nothing else of a recorded answer is changed.
 const EVIDENCE_DIR = new URL("./fixtures/evidence/", import.meta.url);
@@ -71,13 +72,14 @@ const EVIDENCE = Object.fromEntries(
     .filter((name) => name.endsWith(".json"))
     .map((name) => [name.slice(0, -5), JSON.parse(readFileSync(new URL(name, EVIDENCE_DIR), "utf8"))]),
 );
-const EVIDENCE_VARIANTS = ["test", "empty", "stale-comparison", "stale-position"];
+const EVIDENCE_VARIANTS = ["test", "empty", "stale-comparison", "stale-position", "missing-position"];
+const PAIR_A_ONLY = ["stale-comparison", "stale-position", "missing-position"];
 const PAIRS = { "1368.00+4700.00": "pair-a", "1012.00+1745.00": "pair-b" };
 /** The recorded answer of a question in a variant ("test" when the tests set none). */
 function evidenceFixture(variant, positions) {
   const asked = [...positions].sort().join("+");
   const selection = PAIRS[asked] ?? asked;
-  if (variant === "stale-comparison" || variant === "stale-position") return selection === "pair-a" ? EVIDENCE[variant] : undefined;
+  if (PAIR_A_ONLY.includes(variant)) return selection === "pair-a" ? EVIDENCE[variant] : undefined;
   return EVIDENCE[variant + "-" + selection];
 }
 /** Every source of a recorded answer, in its blocks, cards and bridges. */
@@ -259,7 +261,7 @@ createServer((req, res) => {
     });
   }
   // Not a call of the real API, and one the console does not forward: the evidence case of the
-  // next questions. {"variant": "test" | "empty" | "stale-comparison" | "stale-position" | null,
+  // next questions. {"variant": "test" | "empty" | "stale-comparison" | "stale-position" | "missing-position" | null,
   // "search_delay_ms": n, "fail": {"on": "answer" | "search", "status", "title", "detail"},
   // "agent_runs": status}. null goes back to the default ("test", no failure).
   if (req.method === "PUT" && url.pathname === "/api/v1/mock/evidence-case") {

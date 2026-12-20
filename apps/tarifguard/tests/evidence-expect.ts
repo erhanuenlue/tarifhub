@@ -83,6 +83,8 @@ function card(block: string, e: Json): ExpectedCard {
           String(e.state),
           ...(e.difference !== null ? [`${e.difference} ${e.unit}`] : []),
           ...(e.difference_label !== null ? [String(e.difference_label)] : []),
+          // each frozen record the value comes from: its version chip and its truncated hash chip
+          ...(e.frozen as Json[]).flatMap((f) => ["v" + String(f.version), String(f.record_hash).slice(0, 12) + "…"]),
         ],
         sources,
       };

@@ -274,6 +274,26 @@ test("a stale position: the other position stays, the pair is withheld", async (
   noAgent(urls);
 });
 
+test("a missing position: the other position stays, the pair names the missing brief", async ({ page }) => {
+  await evidenceCase({ variant: "missing-position" });
+  const urls = recorded(page);
+  await openPage(page);
+  const fixture = FIXTURES["missing-position"];
+  await ask(page, "pair-a", fixture);
+  await shownMatches(page, fixture[1]);
+  const missing = page.locator('[data-testid="block"][data-block="1368.00"]').getByTestId("card");
+  await expect(missing).toHaveCount(1);
+  await expect(missing.first()).toHaveAttribute("data-code", "position_missing");
+  await expect(page.locator('[data-testid="block"][data-block="4700.00"] [data-kind="value"]')).toHaveCount(1);
+  const pair = page.locator('[data-testid="block"][data-block="pair"]').getByTestId("card");
+  await expect(pair).toHaveCount(1);
+  // the same true reason as the position block: missing, never "veraltet"
+  await expect(pair.first()).toHaveAttribute("data-code", "pair_missing");
+  await expect(pair.first()).toContainText("eine Position fehlt im Vergleich");
+  await expect(page.getByTestId("evidence-answer")).not.toContainText("veraltet");
+  noAgent(urls);
+});
+
 test("the agent route answering 503 changes nothing", async ({ page }) => {
   await evidenceCase({ variant: "test", agent_runs: 503 });
   const urls = recorded(page);

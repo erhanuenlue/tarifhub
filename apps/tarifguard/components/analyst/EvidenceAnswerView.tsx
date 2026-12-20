@@ -1,3 +1,4 @@
+import { HashChip, VersionChip } from "@/components/brand";
 import { longDate } from "@/lib/analyst";
 import {
   type Bridge,
@@ -15,7 +16,8 @@ import {
  * The evidence answer (Belegantwort) as the reader sees it, rendered only from an object that
  * lib/evidence.ts parsed: no text of this view comes from anywhere else, and no model wrote any of
  * it. The order is the server's: per position block its elements as given, the pair block last.
- * Official values stand in navy mono (the visual law of frozen values); the commentary sentences
+ * Official values stand in navy mono with the version and record hash chips of the frozen records
+ * they come from (the visual law of frozen values); the commentary sentences
  * are approved verbatim quotes of the BAG commentary, each under its role and with the bridge that
  * links it to the asked position. Every source opens its original at the marked place (onOpen).
  * The details hold only identifiers and numbers: never counts of candidates, open or blocked rows.
@@ -129,6 +131,23 @@ function ValueView({ card, onOpen }: { card: ValueCard; onOpen: (source: SourceR
       <p className="text-xs text-body" data-testid="value-editions">
         Fassung {longDate(card.from_edition)} → Fassung {longDate(card.to_edition)}
       </p>
+      {card.frozen.length ? (
+        <p className="flex flex-wrap items-center gap-2 text-xs text-muted" data-testid="frozen-records">
+          {card.frozen.map((record) => (
+            <span
+              key={record.edition}
+              className="flex items-center gap-1"
+              data-testid="frozen-record"
+              data-edition={record.edition}
+              data-version={record.version}
+              data-hash={record.record_hash}
+            >
+              eingefroren {longDate(record.edition)}: <VersionChip version={record.version} />
+              <HashChip hash={record.record_hash} />
+            </span>
+          ))}
+        </p>
+      ) : null}
       {card.difference !== null ? (
         <p className="text-sm text-body" data-testid="value-difference">
           Differenz <span className="font-mono text-navy">{card.difference} {card.unit}</span>

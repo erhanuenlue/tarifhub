@@ -206,6 +206,22 @@ def test_the_text_cards_name_the_amendment_page_of_their_position(position, page
     assert [s.kind for s in workbooks] == ["full_list_xlsx", "full_list_xlsx"]
 
 
+
+@pytest.mark.parametrize(
+    ("position", "chips"),
+    [
+        ("4700.00", [("2026-01-01", 1, "21a2e84466c2", "21.6"), ("2026-07-01", 2, "45897b85bed5", "16.6")]),
+        ("1368.00", [("2026-01-01", 1, "2a6476e500a9", "59.4"), ("2026-07-01", 2, "3a30f1eb687f", "64.4")]),
+        ("1012.00", [("2026-01-01", 1, "2777db5c6091", "15.4"), ("2026-07-01", 2, "89fb3a6027af", "15.4")]),
+        ("1745.00", [("2026-01-01", 1, "b68ca66c0d0f", "6.5"), ("2026-07-01", 2, "8ac0f90eede8", "6.5")]),
+    ],
+)
+def test_each_value_card_names_the_frozen_records_whose_tax_points_it_shows(position, chips) -> None:
+    (value,) = [e for e in ANSWERS[(position,)].positions[0].elements if e.kind == "value"]
+    shown = [(f.edition, f.version, f.record_hash[:12]) for f in value.frozen]
+    assert shown == [chip[:3] for chip in chips]
+    assert (value.from_value, value.to_value) == (chips[0][3], chips[1][3])
+
 def test_the_recorded_inputs_are_the_sheet_s_own() -> None:
     # every approved segment and bridge segment still holds on the recorded passages
     for row in APPROVALS["rows"]:
