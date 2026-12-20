@@ -429,6 +429,7 @@ $RUN docs/evidence/2026-12-20-agent-live/proof/six_hashes.py . > "$OUT/six.txt"
 diff "$OUT/six.txt" docs/evidence/2026-12-20-agent-live/proof/six-after.txt
 $RUN tools/commentary_rag/decision_export.py export --write "$OUT/exports"
 shasum -a 256 "$OUT"/exports/*.json
+git fetch origin pull/224/head
 OLD="${TMPDIR:-/tmp}/agent-live-a913cad0"
 git worktree add --detach "$OLD" a913cad0
 cp tools/commentary_rag/test_model_step_limit.py "$OLD/tools/commentary_rag/"
@@ -439,6 +440,15 @@ git worktree remove --force "$OLD"
 `six_hashes.py` gibt je Auswahl den Status und den Inhalts-SHA-256 vor und nach der Umordnung aus; `diff` bleibt leer. Die
 vier Digests gleichen der Seite «new» von `docs/evidence/2026-12-18-demo-core/decisions/digests.json`. Der rote Lauf endet mit
 5 failed, 1 passed.
+
+PR #224 landete als ein Squash-Commit (`0f6c15a2`), darum erreicht `main` die Commits seines Branches nicht, die diese Seite
+und `proof/gates.md` nennen (`34a088cc`, `5b580331`, `a913cad0`, `f3018137`, `5d8a0ca6`, `7f391dbc`, `482968ef`,
+`39821915`); GitHub hält sie unter `refs/pull/224/head`, das ein Klon nicht von selbst holt. Die Zeile
+`git fetch origin pull/224/head` holt sie, und auch die Bereiche von `git diff` in den Abschnitten «Prüfung» und «Nachprüfung
+dieser Korrektur» brauchen sie. Eine Kopie des Repositorys auf einem anderen Host hat diese Referenz nicht und kann diesen
+einen Schritt des Blocks nicht wiederholen: Für den roten Lauf hat sie `proof/red-python.txt` (die fünf Tests der
+Korrekturrunde auf `a913cad0`, 3 failed, 2 passed); für 5 failed, 1 passed mit der committeten Testdatei liegt kein Protokoll
+vor, nur die Ergebniszeile C1 in `proof/gates.md`.
 
 ## Was wo steht
 
