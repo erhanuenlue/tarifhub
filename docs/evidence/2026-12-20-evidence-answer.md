@@ -9,7 +9,7 @@ Einbettungsmodell auf. Fehlt ein Beleg oder eine Freigabe, steht ein fester Hinw
 Vergleichsarm unter `/change-analyst/vergleichsarm`, unverändert.
 
 Kennzeichnung: Alles auf dieser Seite lief **ohne Modell**. Die Probe lief **LIVE** gegen die echte API, aber ohne
-Anbieter-Schlüssel und ohne Einbettungsmodell. Kosten: keine. Es gab keinen bezahlten Modellaufruf; die zwei Codex-Prüfungen
+Anbieter-Schlüssel und ohne Einbettungsmodell. Kosten: keine. Es gab keinen bezahlten Modellaufruf; die drei Codex-Prüfungen
 liefen über das ChatGPT-Abonnement.
 
 ## Wie die Antwort entsteht
@@ -18,7 +18,12 @@ liefen über das ChatGPT-Abonnement.
   oder ist eine Position veraltet oder fehlt sie, steht nur ihr Hinweis da. Danach kommen pro Position die Wertkarte, die
   Textkarte der geänderten Spalte (mit der Zeile des Änderungs-PDFs, wenn der Brief sie bestätigt hat) und die freigegebenen
   Sätze in fester Rollenfolge: Grund, Inkrafttreten, Vorgeschichte. Beim Paar folgen der Zusammenhang und die Vorgeschichte
-  beider Positionen.
+  beider Positionen. Ist eine Position des Paars zurückgehalten, nennt der Paarblock ihren Grund mit einem eigenen festen
+  Hinweis: «eine Position fehlt im Vergleich» für einen fehlenden Brief, «veraltet» für einen veralteten.
+- **Wertkarte.** Die Taxpunkte stehen in Navy und Mono, wie jeder eingefrorene Wert der Konsole. Darunter steht für jede
+  der beiden Ausgaben der eingefrorene Datensatz, aus dem der Wert kommt: Version und gekürzter `record_hash`, zum
+  Beispiel «eingefroren 1. Januar 2026: v1 2777db5c6091…». Die Chips kommen aus den Datensätzen des gespeicherten Briefs;
+  ein Datensatz ohne vollständigen Hash bekommt keinen Chip, der Wert bleibt stehen.
 - **Revision 2** (`POST …/search`) ergänzt die einfache Suche: eine hybride Rangliste von 10 Passagen für die gestellte
   Frage, ein Paar ist eine Frage, keine Nachsuche. Der Fragevektor ist einmal offline mit dem e5-Modell des Index
   aufgezeichnet (`tools/commentary_rag/evidence_queries.json`). Pro Satz steht danach «alle Teile», «einzelne Teile», «kein
@@ -55,23 +60,25 @@ T11 gegenüber T14).
 
 | Schritt | Ergebnis |
 | --- | --- |
-| 3.1 Servertests pro Regel | `test_evidence_answer.py` 37, `test_evidence_cut.py` 17, `test_approval_sheet.py` 14, `test_evidence_route.py` 17, `test_evidence_block1.py` 15: alle bestanden |
+| 3.1 Servertests pro Regel | `test_evidence_answer.py` 42, `test_evidence_cut.py` 17, `test_approval_sheet.py` 14, `test_evidence_route.py` 18, `test_evidence_block1.py` 19: alle bestanden. Neu: die Chips jeder Wertkarte mit den gespeicherten Versionen und Hashes der vier Positionen, der Hinweis `pair_missing` (zuerst rot: der Paarblock nannte einen fehlenden Brief «veraltet») und dieselben Hinweiscodes mit demselben festen Text in API und Konsole |
 | 3.2 kein Modell, falscher Satz | Jeder Modell-, Richter- und Gate-Einstieg sowie der e5-Lader schlagen im Test fehl, die Antwort entsteht trotzdem (Revision 1 und 2). Ein falscher Satz in jedem Freitext der gespeicherten Briefs erscheint nirgends. |
-| 3.2b Karte weg, Stelle vertauscht | Eine fehlende oder vertauschte Satzstelle macht die Freigabe ungültig (Servertest). Im Browser vergleicht der Test jede Karte und jede Quelle samt Suchtexten und Vorkommen. Mutation: Der Viewer kehrt die Suchtexte um, 2 Browsertests werden rot. |
-| 3.3 Browser (Mock) | 22 Tests zur Belegantwort: sechs Auswahlen mit Test-Freigaben und einmal leer, jede Quelle geöffnet, veralteter Vergleich, veraltete Position, Agentenweg mit 503, Problemantworten mit falschem Satz, neue Frage verwirft die alte |
+| 3.2b Karte weg, Stelle vertauscht | Eine fehlende oder vertauschte Satzstelle macht die Freigabe ungültig (Servertest). Im Browser vergleicht der Test jede Karte und jede Quelle samt Suchtexten und Vorkommen. Mutation: Der Viewer kehrt die Suchtexte um, 2 Browsertests werden rot; die Wertkarte zeigt keine Chips, 30 Unit-Tests werden rot. |
+| 3.3 Browser (Mock) | 23 Tests zur Belegantwort: sechs Auswahlen mit Test-Freigaben und einmal leer, jede Quelle geöffnet, veralteter Vergleich, veraltete Position, fehlende Position, Agentenweg mit 503, Problemantworten mit falschem Satz, neue Frage verwirft die alte |
 | 3.4 alter Weg | Die Tests des Vergleichsarms laufen gegen `/change-analyst/vergleichsarm`, keiner übersprungen |
-| Konsole gesamt | lint 0, build 0, Vitest 278 bestanden, Playwright 131 bestanden und 1 übersprungen (die Bildschirmaufnahme für arc42, wie auf `main`) |
-| Python gesamt | `tools/commentary_rag`: 4576 bestanden, 0 übersprungen; ruff ohne Befund |
-| 3.5 Exporte | `decision_export.py export` vorher und nachher gleich `2026-12-18-demo-core/decisions/digests.json` «new»: `decisions.json` `77857c6c555d…`, `live.json` `be5aebbac09e…`, `enforced.json` `bd8b19be9e44…`, `sets.json` `2023a774f20b…`. Frühere Evidenzpfade unverändert. |
+| Konsole gesamt | lint 0, build 0, Vitest 284 bestanden, Playwright 132 bestanden und 1 übersprungen (die Bildschirmaufnahme für arc42, wie auf `main`) |
+| Python gesamt | `tools/commentary_rag`: 4586 bestanden, 0 übersprungen; ruff ohne Befund |
+| 3.5 Exporte | `decision_export.py export` vorher und nachher gleich `2026-12-18-demo-core/decisions/digests.json` «new»: `decisions.json` `77857c6c555d…`, `live.json` `be5aebbac09e…`, `enforced.json` `bd8b19be9e44…`, `sets.json` `2023a774f20b…`, zuletzt auf `23cf93bd`. Frühere Evidenzpfade unverändert. |
 | 3.6 Gates | mkdocs `--strict` 0, `cas_check.py --ci` 0, Freeze-Linie unberührt, CI alle 8 Checks grün |
 
 ## Probe mit den Freigaben des Autors
 
-Sechs Auswahlen liefen durch die echte Konsole und API, 6 von 6 bestanden. Vom Klick bis zur letzten Basiskarte vergingen 69
-bis 959 ms, bis Revision 2 96 bis 984 ms. Alle Antworten, Zeiten, Revisionen und Bilder stehen in
+Die sechs Auswahlen liefen zweimal durch die echte Konsole und API, beide Male 6 von 6 bestanden. Der erste Lauf (`381f6591`)
+ist der, den der Autor beurteilt hat: vom Klick bis zur letzten Basiskarte 69 bis 959 ms, bis Revision 2 96 bis 984 ms. Der
+zweite Lauf (`056507da`) zeigt zusätzlich die Chips der eingefrorenen Datensätze: 78 bis 880 ms, bis Revision 2 104 bis
+903 ms. Sonst sind die sechs Antworten der beiden Stände gleich. Alle Antworten, Zeiten, Revisionen und Bilder stehen in
 [rehearsal/probe.md](2026-12-20-evidence-answer/rehearsal/probe.md).
 
-Urteil des Autors zu beiden Paaransichten, 20. Dezember 2026, unverändert übernommen:
+Urteil des Autors zu beiden Paaransichten des ersten Laufs, 20. Dezember 2026, unverändert übernommen:
 
 > My verdict on both pair views: both are domain-correct and complete for the approved scope of block 1. Values, evidence, roles, relevance to the question and completeness are all correct; evidence links 28/28 (pair A) and 17/17 (pair B), all 45 opened and checked against the originals.
 
@@ -79,11 +86,16 @@ Urteil des Autors zu beiden Paaransichten, 20. Dezember 2026, unverändert über
 
 - **Prüfung 1** (gpt-6.3-astra, ultra, read-only) der Änderung `5e1f13b..363259d`: 4 P1, 5 P2, 1 P3. Behoben wurden alle P1
   und P2: Suche mit aufgezeichneten Vektoren statt e5 zur Laufzeit, Prüfsumme des Zustands, Satz-Hash der Freigabe,
-  Vorgeschichte beim Paar, Sperre vor dem ersten Brief, eine Rangliste pro Frage und drei Testkorrekturen. Der P3 (Wortlaut
-  von `pair_withheld`, wenn ein Brief fehlt) ist nicht geändert; die gespeicherten Daten erzeugen den Fall nicht.
+  Vorgeschichte beim Paar, Sperre vor dem ersten Brief, eine Rangliste pro Frage und drei Testkorrekturen. Den P3 (Wortlaut
+  von `pair_withheld`, wenn ein Brief fehlt) hat der Autor zur Behebung entschieden: Ein fehlender Brief hat jetzt den
+  eigenen Hinweis `pair_missing`, zuerst mit einem roten Test nachgewiesen.
 - **Nachprüfung** der Korrekturen: Alle 14 (9 Befunde, 5 Befunde des Autors) halten. Neu gemeldet wurde ein P2: Der
-  Offline-Rekorder `evidence_queries.py record` prüfte die Holdout-Sperre nicht. Behoben in `874f38d2` mit einem Test, ohne
-  weitere Prüfrunde.
+  Offline-Rekorder `evidence_queries.py record` prüfte die Holdout-Sperre nicht. Behoben in `874f38d2` mit einem Test.
+- **Gezielte Nachprüfung** nur von `874f38d2`, auf Wunsch des Autors, weil der Commit die Holdout-Sperre berührt:
+  gpt-6.3-astra, Aufwand ultra, read-only, codex-cli 0.177.1, Sitzung `01a290fa-d37c-7323-b60f-b8c7e2b5c7ab`. Alle vier
+  Fragen erfüllt, kein Befund: Die Sperre greift vor jedem Feld des Vergleichs und vor e5, es ist dieselbe Freigabe des
+  ausgelieferten Manifests wie in der API und in `approval_sheet.load`, der Test ist ohne die Korrektur rot und mit ihr
+  grün (von Codex statisch geprüft, hier ausgeführt), keine Invariante ist verletzt.
 
 ## Wiederholen
 
@@ -101,7 +113,6 @@ playwright.analyst.config.ts e2e-live/evidence-answer.spec.ts`.
 
 - Der Titel von Abschnitt 2.5 lautet in der Brücke «Medium-Chain-AcylCoADehydrogenase». So druckt ihn das Original auf
   Seite 6, und so steht die Bezeichnung in beiden Arbeitsmappen; die Brücke gibt ihn wörtlich wieder.
-- Die Antwort zeigt amtliche BAG-Werte mit SHA-256 des Originals und keine `record_hash`-Chips eingefrorener Datensätze.
 - Bei einem neuen Index oder neuen Fragen muss `evidence_queries.py record` einmal offline mit e5 laufen; bis dahin steht die
   Suche auf «nicht ermittelt».
 - Block 2 des Bogens, die Ordnung durch ein Modell und der Agent als wählbarer Suchweg sind nicht Teil dieser Änderung.
