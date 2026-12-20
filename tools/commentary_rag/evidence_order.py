@@ -199,7 +199,7 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
     count: Callable[[dict, float], int | None],
     settings: agent_search.Settings,
     pricing: generation.Pricing,
-    books: agent_search.Books,
+    books: agent_search.Books | agent_search.RouteBooks,
     clock: Callable[[], float],
 ) -> tuple[evidence_answer.EvidenceAnswer, Facts]:
     """Ask the model once for the order of the answer's groups; the ordered answer and the facts,

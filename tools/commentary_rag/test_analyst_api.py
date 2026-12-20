@@ -686,8 +686,10 @@ def test_the_local_and_the_claude_route_keep_separate_books(api, tmp_path, monke
     assert sorted(p.name for p in books.iterdir()) == [
         "analyst-claude-comparison-hold-ledger.jsonl",  # the run's worst case, held and given back
         "analyst-claude-ledger.jsonl",
+        "analyst-claude-limit.json",  # the route's one recorded limit
         "analyst-claude-model-steps.lock",
         "analyst-local-ledger.jsonl",
+        "analyst-local-model-steps.lock",  # the free route reads its steps' books under its lock
     ]
     claude_pin = json.loads(
         (books / "analyst-claude-ledger.jsonl").read_text("utf-8").splitlines()[0]

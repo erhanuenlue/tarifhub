@@ -29,6 +29,7 @@ import fcntl
 import html
 import json
 import math
+import os
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -195,69 +196,98 @@ class Settings:
     window: int = WINDOW
 
 
+@contextlib.contextmanager
+def _locked(lock: Path) -> Iterator[None]:
+    """An exclusive file lock, across threads and processes."""
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a") as handle:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+def _limit(line: dict) -> float:
+    """The limit a books line carries, in USD; ``ValueError`` when it carries none."""
+    value = line.get("limit_usd")
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError("ledger_damaged: a limit that is not an amount")
+    return float(value)
+
+
+def _ledger(path: Path, *, pinned: bool) -> tuple[float | None, list[dict]]:
+    """A ledger's limit line and its reservations and settlements, read strictly. Missing books
+    are new ones (no limit, no events); emptied books, a line that is not an event the books
+    keep and (``pinned``) books that do not open with their limit raise ``ValueError``. A limit
+    line is read only as the first line."""
+    if not path.exists():
+        return None, []
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not lines:
+        raise ValueError("ledger_damaged: emptied books lose what they committed")
+    events = [json.loads(line) for line in lines]
+    if not all(isinstance(e, dict) for e in events):
+        raise ValueError("ledger_damaged: an event the books do not keep")
+    limit = None
+    if events[0].get("event") == "books":
+        limit, events = _limit(events[0]), events[1:]
+    elif pinned:
+        raise ValueError("ledger_damaged: the books do not open with their limit")
+    if any(e.get("event") not in {"reserve", "settle"} for e in events):
+        raise ValueError("ledger_damaged: an event the books do not keep")
+    return limit, events
+
+
+def _committed(events: list[dict]) -> float:
+    """Every settlement, and every reservation not settled, in USD."""
+    reserved: dict[tuple, float] = {}
+    settled: dict[tuple, float] = {}
+    for event in events:
+        key = (event["run"], event["step"])
+        if event["event"] == "reserve":
+            reserved[key] = float(event["reserved_usd"])
+        else:
+            settled[key] = float(event["cost_usd"])
+    return round(sum(settled.get(k, v) for k, v in reserved.items()), 6)
+
+
+def _append(path: Path, event: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    event = {**event, "at": datetime.now(UTC).isoformat(timespec="seconds")}
+    with path.open("a", encoding="utf-8") as out:
+        out.write(json.dumps(event, sort_keys=True) + "\n")
+
+
 @dataclass
 class Books:
-    """A model step's own ledger (the agent search's, or the ordering's): one JSON line per
-    reservation and per settlement. ``elsewhere`` gives what the route's other ledgers commit (its
-    product ledger and the other model step's), so a reservation fits one limit beside all of
-    them; books that cannot be read admit no call. The check and the write hold one file lock
-    (``lock``, one per route), across threads and processes."""
+    """Books of their own: one ledger that pins its limit in its first line, one JSON line per
+    reservation and per settlement. ``elsewhere`` gives what other books commit beside them, so a
+    reservation fits one limit beside them; books that cannot be read admit no call. The check
+    and the write hold one file lock (``lock``). The analyst API keeps a route's model steps in
+    a ``Route`` instead, under the route's one recorded limit."""
 
     path: Path
     limit_usd: float
     elsewhere: Callable[[], float] = lambda: 0.0
     lock: Path | None = None
 
-    @contextlib.contextmanager
-    def _locked(self) -> Iterator[None]:
-        lock = self.lock or self.path.with_name(self.path.name + ".lock")
-        lock.parent.mkdir(parents=True, exist_ok=True)
-        with lock.open("a") as handle:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
-            try:
-                yield
-            finally:
-                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
-
-    def _events(self) -> list[dict]:
-        """The ledger's events after its pin, read strictly: missing books are new ones; books
-        that are emptied, or do not open with their pinned limit, raise ``ValueError``."""
-        if not self.path.exists():
-            return []
-        lines = [line for line in self.path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        if not lines:
-            raise ValueError("ledger_damaged: emptied books lose what they committed")
-        events = [json.loads(line) for line in lines]
-        pin = events[0]
-        if pin.get("event") != "books" or isinstance(pin.get("limit_usd"), bool) or not isinstance(
-                pin.get("limit_usd"), (int, float)):
-            raise ValueError("ledger_damaged: the books do not open with their limit")
-        if any(e.get("event") not in {"reserve", "settle"} for e in events[1:]):
-            raise ValueError("ledger_damaged: an event the books do not keep")
-        return events
+    def _lock(self) -> Path:
+        return self.lock or self.path.with_name(self.path.name + ".lock")
 
     def pinned(self) -> float | None:
         """The limit the books were opened with, None for books not yet opened."""
-        events = self._events()
-        return float(events[0]["limit_usd"]) if events else None
+        return _ledger(self.path, pinned=True)[0]
 
     def committed(self) -> float:
         """Every settlement, and every reservation not settled, in USD."""
-        reserved: dict[tuple, float] = {}
-        settled: dict[tuple, float] = {}
-        for event in self._events()[1:]:
-            key = (event["run"], event["step"])
-            if event["event"] == "reserve":
-                reserved[key] = float(event["reserved_usd"])
-            else:
-                settled[key] = float(event["cost_usd"])
-        return round(sum(settled.get(k, v) for k, v in reserved.items()), 6)
+        return _committed(_ledger(self.path, pinned=True)[1])
 
     def reserve(self, run: str, step: int, ceiling: float) -> bool:
         """Reserve one call's ceiling; False (nothing written) when it does not fit the limit beside
-        everything the route's ledgers commit, when they cannot be read, or when these books were
-        opened with another limit. New books are opened with their limit first."""
-        with self._locked():
+        what ``elsewhere`` commits, when the books cannot be read, or when they were opened with
+        another limit. New books are opened with their limit first."""
+        with _locked(self._lock()):
             try:
                 pinned = self.pinned()
                 committed = self.committed() + self.elsewhere()
@@ -268,45 +298,146 @@ class Books:
             if committed + ceiling > self.limit_usd + 1e-9:
                 return False
             if pinned is None:
-                self._append({"event": "books", "limit_usd": self.limit_usd})
-            self._append({"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
+                _append(self.path, {"event": "books", "limit_usd": self.limit_usd})
+            _append(self.path, {"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
             return True
-
-    def hold(self, run: str, step: int, amount: float) -> float:
-        """Book ``amount`` whatever the limit: a comparison run's worst case, held back while it
-        runs and given back by ``settle``. Returns what ``elsewhere`` commits as it is booked, in
-        the same lock; raises ``ValueError`` for books that cannot be read or were opened with
-        another limit."""
-        with self._locked():
-            pinned = self.pinned()
-            if pinned is not None and pinned != self.limit_usd:
-                raise ValueError("budget_changed: the books were opened with another limit")
-            beside = self.elsewhere()
-            if pinned is None:
-                self._append({"event": "books", "limit_usd": self.limit_usd})
-            self._append({"event": "reserve", "run": run, "step": step, "reserved_usd": amount})
-            return beside
 
     def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> None:
         """Record what one reserved call cost (its usage priced, or the reservation kept)."""
-        with self._locked():
-            self._append({"event": "settle", "run": run, "step": step, "cost_usd": cost, "basis": basis,
-                          "usage": usage})
-
-    def _append(self, event: dict) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        event = {**event, "at": datetime.now(UTC).isoformat(timespec="seconds")}
-        with self.path.open("a", encoding="utf-8") as out:
-            out.write(json.dumps(event, sort_keys=True) + "\n")
+        with _locked(self._lock()):
+            _append(self.path, {"event": "settle", "run": run, "step": step, "cost_usd": cost, "basis": basis,
+                                "usage": usage})
 
 
-def product_committed(books: evidence_agent.ProductBooks) -> float:
-    """What the route's product ledger (the comparison page's runs) commits, in USD, read as the
-    comparison page reads it: missing books commit nothing; damaged books, or books pinned at
-    another limit than the route's, raise."""
-    spending = evidence_agent.Spending(ledger=books.ledger, baseline=None, baseline_sha256=None,
-                                       artifacts=books.ledger.parent)
-    return evidence_agent._committed(evidence_agent._product_books(spending, books.pricing, books)) / 1_000_000
+@dataclass(frozen=True)
+class Route:
+    """The books of one route under one limit and one lock: the product ledger the comparison
+    page books (ADR-030), a ledger per model step of the product page, and the comparison page's
+    hold. The route records its limit once (``record``). Every reservation, hold and reading
+    takes ``lock`` and reads, before it writes anything, the recorded limit, every limit the
+    route's books carry (the product ledger's pin; the first line of a step ledger opened before
+    the record existed) and what each book commits. A configured limit other than the one the
+    books carry is refused (``budget_changed``) and writes nothing; books that carry two limits,
+    or cannot be read, are refused as damaged. The first booking of a route records its limit."""
+
+    record: Path
+    lock: Path
+    limit_usd: float  # the limit this process is configured with
+    ledgers: Mapping[str, Path]  # the model steps' ledgers and the hold, by name
+    product: Callable[[], tuple[float | None, float]] = lambda: (None, 0.0)  # pinned limit, committed USD
+
+    def books(self, name: str) -> RouteBooks:
+        """The books of one of the route's ledgers, as a model step reserves and settles them."""
+        return RouteBooks(route=self, name=name)
+
+    def reserve(self, name: str, run: str, step: int, ceiling: float) -> bool:
+        """Reserve one call's ceiling in ``name``'s ledger; False (nothing written) when it does not
+        fit the route's limit beside everything its books commit, or when they are refused."""
+        with _locked(self.lock):
+            try:
+                recorded, committed = self._check()
+            except Exception:  # noqa: BLE001 - books that cannot be read, or another limit, admit no call
+                return False
+            if sum(committed.values()) + ceiling > self.limit_usd + 1e-9:
+                return False
+            self._open(recorded)
+            _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
+            return True
+
+    def hold(self, name: str, run: str, step: int, amount: float, beside: Sequence[str]) -> float:
+        """Book ``amount`` in ``name``'s ledger whatever the limit: a comparison run's worst case,
+        held back while it runs and given back by ``settle``. Returns what the ``beside`` ledgers
+        commit as it is booked; raises ``ValueError`` for refused books, writing nothing."""
+        with _locked(self.lock):
+            recorded, committed = self._check()
+            self._open(recorded)
+            _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": amount})
+            return round(sum(committed[n] for n in beside), 6)
+
+    def committed(self, names: Sequence[str]) -> float:
+        """What the named ledgers commit, in USD, read under the lock with the route's limit
+        checked; raises ``ValueError`` for refused books."""
+        with _locked(self.lock):
+            committed = self._check()[1]
+        return round(sum(committed[n] for n in names), 6)
+
+    def settle(self, name: str, run: str, step: int, cost: float, basis: str,  # noqa: PLR0913 - one settlement's fields
+               usage: dict | None) -> None:
+        """Record what one reserved call cost (its usage priced, or the reservation kept)."""
+        with _locked(self.lock):
+            _append(self.ledgers[name], {"event": "settle", "run": run, "step": step, "cost_usd": cost,
+                                         "basis": basis, "usage": usage})
+
+    def _check(self) -> tuple[bool, dict[str, float]]:
+        """Under the lock: whether the route's limit is recorded, and what each book commits;
+        ``ValueError`` when the books are damaged or carry a limit other than the configured one."""
+        recorded = self._recorded()
+        pin, product = self.product()
+        limits = {limit for limit in (recorded, pin) if limit is not None}
+        committed = {"product": product}
+        for name, path in self.ledgers.items():
+            carried, events = _ledger(path, pinned=False)
+            if carried is None and events and recorded is None:
+                raise ValueError("ledger_damaged: a ledger kept under a limit the route no longer records")
+            if carried is not None:
+                limits.add(carried)
+            committed[name] = _committed(events)
+        if len(limits) > 1:
+            raise ValueError("ledger_damaged: the route's books carry two limits")
+        if limits and limits != {self.limit_usd}:
+            raise ValueError("budget_changed: the route's books are kept under another limit")
+        return recorded is not None, committed
+
+    def _recorded(self) -> float | None:
+        if not self.record.exists():
+            return None
+        try:
+            line = json.loads(self.record.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise ValueError("ledger_damaged: the route's record cannot be read") from exc
+        if not isinstance(line, dict) or line.get("event") != "route":
+            raise ValueError("ledger_damaged: the route's record cannot be read")
+        return _limit(line)
+
+    def _open(self, recorded: bool) -> None:
+        """Record the route's limit before its first booking, whole: written aside, then moved."""
+        if recorded:
+            return
+        self.record.parent.mkdir(parents=True, exist_ok=True)
+        aside = self.record.with_name(self.record.name + ".new")
+        aside.write_text(json.dumps({"event": "route", "limit_usd": self.limit_usd,
+                                     "at": datetime.now(UTC).isoformat(timespec="seconds")}, sort_keys=True) + "\n",
+                         encoding="utf-8")
+        os.replace(aside, self.record)
+
+
+@dataclass(frozen=True)
+class RouteBooks:
+    """One model step's ledger in its route: reserved and settled under the route's one limit
+    and lock."""
+
+    route: Route
+    name: str
+
+    def reserve(self, run: str, step: int, ceiling: float) -> bool:
+        """Reserve one call's ceiling, as ``Route.reserve`` admits it."""
+        return self.route.reserve(self.name, run, step, ceiling)
+
+    def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> None:
+        """Record what one reserved call cost."""
+        self.route.settle(self.name, run, step, cost, basis, usage)
+
+
+def product_books(books: evidence_agent.ProductBooks) -> tuple[float | None, float]:
+    """The route's product ledger (the comparison page's runs), read as the comparison page
+    reads it: the limit its first line pins (None for books not yet opened) and what it commits,
+    in USD; damaged books raise ``ValueError``."""
+    try:
+        events = evidence_agent._ledger(books.ledger, books.pricing, product=True)
+    except evidence_agent._Refused as exc:
+        raise ValueError(f"{exc}: the product ledger") from None
+    pin = float(events[0]["budget_usd"]) if events else None
+    return pin, evidence_agent._committed(events) / 1_000_000
 
 
 def counter(client: anthropic.Anthropic) -> Callable[[dict, float], int | None]:
@@ -340,7 +471,7 @@ def reservation(pricing: generation.Pricing, settings: Settings, counted: int) -
 
 def admitted(  # noqa: PLR0913 - one call's count, cap and reservation
     *, body: dict, count: Callable[[dict, float], int | None], pricing: generation.Pricing,
-    settings: Settings, books: Books, run_id: str, step: int, left: float,
+    settings: Settings, books: Books | RouteBooks, run_id: str, step: int, left: float,
 ) -> tuple[str | None, float]:
     """Admit one call: on a paid route the provider counts its input first and the call is
     reserved at that count; a request it cannot count, one over the input cap and one that does
@@ -479,7 +610,7 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
     count: Callable[[dict, float], int | None],
     settings: Settings,
     pricing: generation.Pricing,
-    books: Books,
+    books: Books | RouteBooks,
     clock: Callable[[], float],
     shown: Sequence[tuple[str, frozenset[str]]],
 ) -> Facts:

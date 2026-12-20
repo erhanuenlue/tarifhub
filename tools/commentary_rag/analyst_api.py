@@ -3126,19 +3126,22 @@ def _route_lock(books: evidence_agent.ProductBooks, route: str) -> Path:
     return books.ledger.parent / f"analyst-{route}-model-steps.lock"
 
 
-def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> agent_search.Books:
-    """One model step's ledger beside the route's product ledger, under the route's one limit:
-    a reservation fits beside what the product ledger, the other step's ledger and a running
-    comparison's hold commit, and every step of the route takes one lock."""
-    ledgers = _route_ledgers(books, route)
+def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route:
+    """The route's books under its one recorded limit (``analyst-<route>-limit.json``) and its
+    one lock: the product ledger, each model step's ledger and the comparison page's hold."""
+    return agent_search.Route(
+        record=books.ledger.parent / f"analyst-{route}-limit.json",
+        lock=_route_lock(books, route),
+        limit_usd=books.limit_usd,
+        ledgers=_route_ledgers(books, route),
+        product=lambda: agent_search.product_books(books),
+    )
 
-    def elsewhere() -> float:
-        others = sum(agent_search.Books(path=path, limit_usd=books.limit_usd).committed()
-                     for name, path in ledgers.items() if name != step)
-        return agent_search.product_committed(books) + others
 
-    return agent_search.Books(path=ledgers[step], limit_usd=books.limit_usd, elsewhere=elsewhere,
-                              lock=_route_lock(books, route))
+def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> agent_search.RouteBooks:
+    """One model step's ledger in its route: a reservation fits the route's one limit beside what
+    the product ledger, the other step's ledger and a running comparison's hold commit."""
+    return _route(books, route).books(step)
 
 
 @contextlib.contextmanager
@@ -3147,26 +3150,20 @@ def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
     """Hold one comparison attempt's worst case (every call its loop allows, each at the input
     cap) where the model steps see it, for as long as it runs; yields what the model steps commit
     as it is held, which the loop's admission holds back beside its own worst case. The hold is
-    given back when the attempt ends; a free route holds nothing. Steps' books that cannot be
-    read raise ``ValueError``, which refuses the run."""
-    ledgers = _route_ledgers(books, route)
+    given back when the attempt ends; a free route holds nothing and reads the steps' ledgers
+    under the route's lock. Books the route refuses (damaged, or kept under another limit than
+    the configured one) raise ``ValueError`` before anything is written, which refuses the run."""
+    kept = _route(books, route)
     worst = evidence_agent.CONDITIONS["agent"].calls * evidence_agent._ceiling(
         books.pricing, evidence_agent.MAX_INPUT_TOKENS, config) / 1_000_000
-
-    def steps() -> float:
-        return sum(agent_search.Books(path=ledgers[name], limit_usd=books.limit_usd).committed()
-                   for name in _MODEL_STEPS)
-
     if worst == 0.0:
-        yield steps()
+        yield kept.committed(_MODEL_STEPS)
         return
-    hold = agent_search.Books(path=ledgers[_HOLD], limit_usd=books.limit_usd, elsewhere=steps,
-                              lock=_route_lock(books, route))
-    beside = hold.hold(case, 0, worst)
+    beside = kept.hold(_HOLD, case, 0, worst, _MODEL_STEPS)
     try:
         yield beside
     finally:
-        hold.settle(case, 0, 0.0, "freigegeben", None)
+        kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None)
 
 
 def _shown(answer: evidence_answer.EvidenceAnswer) -> list[tuple[str, frozenset[str]]]:

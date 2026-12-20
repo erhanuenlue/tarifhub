@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import json
 import sys
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -20,6 +22,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyst_api
+import evidence_agent
+import generation
 from test_analyst_api import api  # noqa: F401 - the shared fixture
 from test_change_brief import JAN, JUL
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
@@ -81,5 +85,102 @@ def test_without_model_steps_the_comparison_run_is_admitted_as_before(api, claud
     hold = claude / "analyst-claude-comparison-hold-ledger.jsonl"
     events = [json.loads(line) for line in hold.read_text(encoding="utf-8").splitlines()]
     # the hold is booked and given back: it commits nothing once the run has ended
-    assert [e["event"] for e in events] == ["books", "reserve", "settle"]
-    assert (events[1]["reserved_usd"], events[2]["cost_usd"]) == (4.4352, 0.0)
+    assert [e["event"] for e in events] == ["reserve", "settle"]
+    assert (events[0]["reserved_usd"], events[1]["cost_usd"]) == (4.4352, 0.0)
+    # the route's limit is recorded once, beside its books
+    record = json.loads((claude / "analyst-claude-limit.json").read_text(encoding="utf-8"))
+    assert (record["event"], record["limit_usd"]) == ("route", 10.0)
+
+
+ASKED = {"positions": ["4700.00"], "from": JAN, "to": JUL}
+
+
+def books_of(folder: Path) -> dict[str, bytes]:
+    """The route's books as they stand, lock files left out (they hold no amount)."""
+    return {p.name: p.read_bytes() for p in sorted(folder.iterdir()) if not p.name.endswith(".lock")}
+
+
+def test_after_a_restart_with_a_raised_limit_no_step_reserves_beside_books_kept_under_the_old_one(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+    """Recheck point 1: the route's books were opened under USD 10 (the agent search's ledger
+    says so); a restart under USD 11 must not let the ordering, whose ledger is new, reserve
+    beside them."""
+    before = books_of(claude)
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "11")
+    raised = analyst_api._provider()[3]
+    assert not analyst_api._step_books(raised, "claude", "evidence-order").reserve("eo-raised", 1, 1.0)
+    assert books_of(claude) == before  # refused, and nothing written
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "10")
+    kept = analyst_api._provider()[3]
+    assert analyst_api._step_books(kept, "claude", "evidence-order").reserve("eo-kept", 1, 1.0)
+
+
+def test_a_comparison_refused_under_a_wrong_limit_leaves_the_route_open_under_the_right_one(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+    """Recheck point 2: the route's product ledger is pinned at USD 10. A comparison started
+    under a wrong limit (USD 50) is refused before its loop and writes nothing; started again
+    under USD 10 it runs, holding the agent search's 0.25 back."""
+    ledger = claude / "analyst-claude-ledger.jsonl"
+    ledger.write_text(json.dumps({"event": "books", "ledger": ledger.name, "budget_usd": 10.0,
+                                  "time_budget_s": 600}) + "\n", encoding="utf-8")
+    seen: list[tuple[float, float]] = []
+
+    def loop(task, **kwargs):
+        seen.append((kwargs["product"].limit_usd, kwargs["matrix_rest_usd"]))
+        raise ValueError("the stand-in sends nothing")
+
+    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", loop)
+    before = books_of(claude)
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "50")
+    wrong = api.post("/api/v1/agent-runs", json=ASKED)
+    after_wrong = books_of(claude)
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "10")
+    right = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (right.status_code, right.json()["detail"]) == (409, "the stand-in sends nothing")
+    assert seen == [(10.0, STEP)]  # only the run under the right limit reached its loop
+    assert wrong.status_code == 409 and "budget_changed" in wrong.json()["detail"]
+    assert after_wrong == before
+
+
+def test_on_the_free_route_the_comparison_reads_the_step_ledgers_only_once_a_step_has_written(tmp_path, monkeypatch):
+    """Recheck point 3: on the local route a step opens its new ledger and has not yet written
+    its line when a comparison starts; the comparison must wait for the step, not read the
+    empty ledger and refuse."""
+    free = generation.Pricing(input=0, output=0, cache_write_5m=0, cache_write_1h=0, cache_read=0,
+                              source="local inference, no charge", retrieved="2026-12-20")
+    books = evidence_agent.ProductBooks(ledger=tmp_path / "analyst-local-ledger.jsonl", limit_usd=0.0, pricing=free)
+    config = generation.Config(model="qwen3:4b-instruct-2507-q4_K_M")
+    ledger = tmp_path / "analyst-local-agent-search-ledger.jsonl"
+    opened = threading.Event()
+    real_open = Path.open
+
+    def slow_open(self, mode="r", *args, **kwargs):  # the ledger exists before its line is written
+        handle = real_open(self, mode, *args, **kwargs)
+        if self == ledger and "a" in mode:
+            opened.set()
+            time.sleep(0.3)
+        return handle
+
+    monkeypatch.setattr(Path, "open", slow_open)
+    step = threading.Thread(target=lambda: analyst_api._step_books(books, "local", "agent-search").reserve("as-1", 1, 0.0))
+    step.start()
+    assert opened.wait(5)
+    seen: dict = {}
+    try:
+        with analyst_api._comparison_hold(books, "local", "c1", config) as steps:
+            seen["steps"] = steps
+    except ValueError as exc:
+        seen["refused"] = str(exc)
+    step.join(5)
+    assert seen == {"steps": 0.0}
+
+
+def test_books_that_carry_two_limits_admit_nothing_under_either(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+    """The route's record says USD 10, the ordering's ledger (opened before the record) says 11:
+    neither limit admits a reservation, and the books stay as they are."""
+    (claude / "analyst-claude-limit.json").write_text(json.dumps({"event": "route", "limit_usd": 10.0}) + "\n")
+    (claude / "analyst-claude-evidence-order-ledger.jsonl").write_text(json.dumps({"event": "books", "limit_usd": 11.0}) + "\n")
+    before = books_of(claude)
+    for limit in ("10", "11"):
+        monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", limit)
+        product = analyst_api._provider()[3]
+        assert not analyst_api._step_books(product, "claude", "agent-search").reserve(f"as-{limit}", 1, 0.1)
+    assert books_of(claude) == before

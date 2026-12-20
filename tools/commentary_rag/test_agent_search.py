@@ -409,13 +409,12 @@ def test_the_product_ledger_counts_as_its_own_reader_counts_it(tmp_path):
     def books(path: Path, limit: float = 20.0) -> evidence_agent.ProductBooks:
         return evidence_agent.ProductBooks(ledger=path, limit_usd=limit, pricing=PRICING)
 
-    assert agent_search.product_committed(books(ledger)) == 0.75
-    assert agent_search.product_committed(books(tmp_path / "none.jsonl")) == 0.0
+    # its pinned limit and what it commits; the route checks the limit against its other books
+    assert agent_search.product_books(books(ledger)) == (20.0, 0.75)
+    assert agent_search.product_books(books(tmp_path / "none.jsonl")) == (None, 0.0)
     (tmp_path / "empty.jsonl").write_text("")
-    with pytest.raises(evidence_agent._Refused, match="ledger_damaged"):  # damaged books are refused
-        agent_search.product_committed(books(tmp_path / "empty.jsonl"))
-    with pytest.raises(evidence_agent._Refused, match="budget_changed"):  # as the comparison page refuses them
-        agent_search.product_committed(books(ledger, 21.0))
+    with pytest.raises(ValueError, match="ledger_damaged"):  # damaged books are refused, as the comparison page refuses them
+        agent_search.product_books(books(tmp_path / "empty.jsonl"))
 
 
 def test_two_books_on_one_ledger_never_reserve_past_the_limit_together(tmp_path):
