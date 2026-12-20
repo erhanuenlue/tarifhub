@@ -24,6 +24,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import anthropic
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
@@ -106,9 +108,6 @@ def no_model(monkeypatch):
     monkeypatch.setattr(run_question, "_e5", _fail("run_question._e5"))
     for name in ("_configured", "_provider", "_reader", "_agent_run", "_agent_search", "_evidence_order", "_store"):
         monkeypatch.setattr(analyst_api, name, _fail(f"analyst_api.{name}"))
-    import anthropic
-    import httpx
-
     monkeypatch.setattr(anthropic, "Anthropic", _fail("anthropic.Anthropic"))
     for name in ("Client", "AsyncClient", "post", "get", "request"):
         monkeypatch.setattr(httpx, name, _fail(f"httpx.{name}"))
@@ -328,11 +327,17 @@ def test_with_the_approvals_of_the_day_nothing_has_changed(api, monkeypatch):
     assert {(r["state"], r["approvals_changed"]) for r in rows} == {("shown", False)}
 
 
+WITHDRAWN = "Z22"  # a row of pair A's commentary sentences
+
+
 @pytest.mark.parametrize(
-    ("withdraw", "field", "value"),
-    [("Z22", "status", "nicht zeigen"), ("Z22", "text_sha256", "0" * 64), ("Z22", "target", ["1368.00", "4700.00"])],
+    "withdrawal",
+    [("status", "nicht zeigen"), ("text_sha256", "0" * 64), ("target", ["1368.00", "4700.00"])],
 )
-def test_an_answer_with_a_withdrawn_row_is_withheld(api, tmp_path, monkeypatch, withdraw, field, value):
+def test_an_answer_with_a_withdrawn_row_is_withheld(api, tmp_path, monkeypatch, withdrawal):
+    field, value = withdrawal
+    withdraw = WITHDRAWN
+
     def change(data):
         (row,) = [r for r in data["rows"] if r["row_id"] == withdraw]
         row[field] = value

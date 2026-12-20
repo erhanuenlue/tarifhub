@@ -112,7 +112,12 @@ export default function StoredRunsPage() {
 
 function Row({ row }: { row: StoredRow }) {
   const f = row.figures;
-  const way = row.path ? `${PATH_LABELS[row.path]}, ${WAY_LABELS[row.search_way ?? ""] ?? row.search_way}` : "–";
+  // the comparison page has one way, which its label names already
+  const way = !row.path
+    ? "–"
+    : row.path === "vergleich"
+      ? PATH_LABELS.vergleich
+      : `${PATH_LABELS.produkt}, ${WAY_LABELS[row.search_way ?? ""] ?? row.search_way}`;
   return (
     <tr className="border-t border-line align-top" data-testid="stored-row" data-cell={row.cell} data-state={row.state}>
       <td className="px-3 py-2 font-mono text-navy" data-testid="stored-row-cell">{row.cell}</td>
@@ -125,14 +130,14 @@ function Row({ row }: { row: StoredRow }) {
       <td className="px-3 py-2 font-mono" data-testid="stored-row-searches">
         {f && f.model_searches !== null ? `${f.model_searches} / ${f.model_requests}` : "–"}
       </td>
-      <td className="px-3 py-2 font-mono" data-testid="stored-row-tokens">
+      <td className="whitespace-nowrap px-3 py-2 font-mono" data-testid="stored-row-tokens">
         {f ? `${f.input_tokens} / ${f.output_tokens}` : "–"}
       </td>
       <td className="px-3 py-2 font-mono" data-testid="stored-row-cost">
         {f ? usd(f.model_usd) + (f.cost_complete ? "" : " (unvollständig)") : "–"}
         {f && f.judges_usd > 0 ? <span className="block">Prüfmodelle {usd(f.judges_usd)}</span> : null}
       </td>
-      <td className="px-3 py-2 font-mono" data-testid="stored-row-duration">
+      <td className="whitespace-nowrap px-3 py-2 font-mono" data-testid="stored-row-duration">
         {f ? `${(f.elapsed_ms / 1000).toFixed(1)} s` : "–"}
       </td>
       <td className="px-3 py-2" data-testid="stored-row-open">
