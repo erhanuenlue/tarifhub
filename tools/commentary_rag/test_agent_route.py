@@ -55,14 +55,19 @@ def searching(query: str, call: str) -> dict:
 
 
 class Provider:
-    """The scripted model behind a real Anthropic client; every request body is kept."""
+    """The scripted model behind a real Anthropic client; every request body is kept, the
+    counted ones apart (the provider counts each 1,500 input tokens)."""
 
     def __init__(self, *replies: dict):
         self.replies = list(replies)
         self.bodies: list[dict] = []
+        self.counted: list[dict] = []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
-        """The next scripted reply; the request body is kept."""
+        """A count, or the next scripted reply; the request body is kept."""
+        if request.url.path.endswith("/count_tokens"):
+            self.counted.append(json.loads(request.content))
+            return httpx.Response(200, json={"input_tokens": 1500})
         self.bodies.append(json.loads(request.content))
         return httpx.Response(200, json=self.replies.pop(0))
 
@@ -266,3 +271,23 @@ def test_a_false_ordering_result_reaches_no_part_of_the_product_answer_and_the_o
     assert test_evidence_order.sequence(shown) == test_evidence_order.sequence(doubled)
     ledger = (tmp_path / "books" / "analyst-claude-evidence-order-ledger.jsonl").read_text(encoding="utf-8")
     _clean(response.text, ledger, json.dumps(traced, ensure_ascii=False, default=str))
+
+
+def test_a_model_step_fits_the_routes_one_limit_beside_its_product_ledger(api, asked, monkeypatch, tmp_path):  # noqa: F811
+    provider = Provider(searching(FALSE, "toolu_1"))
+    monkeypatch.setattr(analyst_api, "_provider", provider.configured(tmp_path))
+    product = tmp_path / "books" / "analyst-claude-ledger.jsonl"  # the comparison page's runs: USD 9.5 of 10
+    product.parent.mkdir(parents=True)
+    product.write_text("".join(json.dumps(e) + "\n" for e in (
+        {"event": "books", "ledger": product.name, "budget_usd": 10.0, "time_budget_s": 600},
+        {"event": "reserve", "attempt": "c1-agent-call1", "case": "c1", "condition": "agent", "call": 1,
+         "question_sha256": "a" * 64, "editions": ["2026-07-01"], "reserved_usd": 9.5},
+    )), encoding="utf-8")
+    first = asked(["4700.00", "1368.00"])
+    api.post(f"/api/v1/evidence-answers/{first['answer_id']}/search")
+    agent = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/agent").json()
+    ordered = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/order").json()
+    assert (agent["outcome"], agent["steps"]) == ("budget", [])
+    assert ordered["status"] in {"budget", "nothing_to_order"} and ordered["steps"] == []
+    assert provider.bodies == []  # counted at most, never sent
+    assert len(provider.counted) == 1 and "max_tokens" not in provider.counted[0]

@@ -3097,14 +3097,31 @@ def _evidence_order(
         answer=answer,
         question=change_brief.brief_question(current, date.fromisoformat(inputs["end"])),
         send=agent_search.sender(client),
+        count=agent_search.counter(client),
         settings=settings,
         pricing=books.pricing,
-        books=agent_search.Books(
-            path=books.ledger.parent / f"analyst-{route}-evidence-order-ledger.jsonl",
-            limit_usd=books.limit_usd,
-        ),
+        books=_step_books(books, route, "evidence-order"),
         clock=time.monotonic,
     )
+
+
+_MODEL_STEPS = ("agent-search", "evidence-order")  # the product page's model steps, one ledger each
+
+
+def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> agent_search.Books:
+    """One model step's ledger beside the route's product ledger, under the route's one limit:
+    a reservation fits beside what the product ledger and the other step's ledger commit, and
+    every step of the route takes one lock."""
+    folder = books.ledger.parent
+    ledgers = {name: folder / f"analyst-{route}-{name}-ledger.jsonl" for name in _MODEL_STEPS}
+
+    def elsewhere() -> float:
+        others = sum(agent_search.Books(path=path, limit_usd=0.0).committed()
+                     for name, path in ledgers.items() if name != step)
+        return agent_search.product_committed(books.ledger, books.pricing) + others
+
+    return agent_search.Books(path=ledgers[step], limit_usd=books.limit_usd, elsewhere=elsewhere,
+                              lock=folder / f"analyst-{route}-model-steps.lock")
 
 
 def _shown(answer: evidence_answer.EvidenceAnswer) -> list[tuple[str, frozenset[str]]]:
@@ -3185,7 +3202,6 @@ def _agent_search(
         timeout_s=config.timeout_s,
         budget_s=AGENT_BUDGET_S,
     )
-    ledger = books.ledger.parent / f"analyst-{route}-agent-search-ledger.jsonl"
     try:
         return agent_search.run(
             run_id=run_id,
@@ -3195,9 +3211,10 @@ def _agent_search(
             records=inputs["records"],
             rank=rank,
             send=agent_search.sender(client),
+            count=agent_search.counter(client),
             settings=settings,
             pricing=books.pricing,
-            books=agent_search.Books(path=ledger, limit_usd=books.limit_usd),
+            books=_step_books(books, route, "agent-search"),
             clock=time.monotonic,
             shown=shown,
         )

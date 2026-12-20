@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import json
 import sys
+import threading
+import time
 from pathlib import Path
 
 import anthropic
@@ -19,6 +21,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_search
+import evidence_agent
 import generation
 
 PRICING = generation.Pricing(
@@ -85,16 +88,30 @@ def ticking():
     return clock
 
 
+def counted(tokens: int | None = 1000):
+    """The count port: the provider counts ``tokens`` input tokens (None: it cannot count)."""
+    asked: list[dict] = []
+
+    def count(body: dict, timeout: float) -> int | None:
+        asked.append(json.loads(json.dumps(body)))
+        return tokens
+
+    count.asked = asked
+    return count
+
+
 def run(send, tmp_path, *,  # noqa: PLR0913 - the run's settings a test varies
-         rank=None, shown=(), route="claude", pricing=PRICING, limit=100.0, budget_s=600.0, clock=None):
+        rank=None, shown=(), route="claude", pricing=PRICING, limit=100.0, budget_s=600.0, clock=None,
+        count=None, books=None):
     settings = agent_search.Settings(
         route=route, model="claude-opus-5-5", effort="high" if route == "claude" else None,
         max_tokens=32_000, timeout_s=600.0, budget_s=budget_s,
     )
     return agent_search.run(
         run_id="as-0000000000000001", question=QUESTION, editions=(EDITION,), initial=INITIAL,
-        records=RECORDS, rank=rank or (lambda query, editions: []), send=send, settings=settings,
-        pricing=pricing, books=agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=limit),
+        records=RECORDS, rank=rank or (lambda query, editions: []), send=send, count=count or counted(),
+        settings=settings, pricing=pricing,
+        books=books or agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=limit),
         clock=clock or ticking(), shown=list(shown),
     )
 
@@ -220,7 +237,9 @@ def test_a_sent_call_that_cannot_be_priced_keeps_its_reservation_and_one_never_a
     other = message([{"type": "text", "text": "FERTIG"}], "end_turn", model="claude-opus-5")
     facts = run(Script(other), tmp_path / "sent")
     assert (facts.steps[0].cost_usd, facts.steps[0].cost_basis, facts.cost_usd) == (None, "nicht messbar", 0.0)
-    assert agent_search.Books(path=tmp_path / "sent" / "ledger.jsonl", limit_usd=100.0).committed() == 1.408
+    # reserved at its count: 1,000 counted input tokens plus the 10 % margin (1,100) at USD 8 per
+    # million and 32,000 output tokens at USD 20 per million, times 1.1: USD 0.71368
+    assert agent_search.Books(path=tmp_path / "sent" / "ledger.jsonl", limit_usd=100.0).committed() == 0.71368
     run(Script(agent_search.Reply(status=None, text=None, failure="timeout")), tmp_path / "lost")
     assert agent_search.Books(path=tmp_path / "lost" / "ledger.jsonl", limit_usd=100.0).committed() == 0.0
 
@@ -273,3 +292,105 @@ def test_the_send_port_speaks_the_messages_api_through_the_sdk():
     assert seen[0]["body"]["tools"][0]["strict"] is True and seen[0]["body"]["output_config"] == {"effort": "high"}
     failed = send(body, 5.0)
     assert (failed.status, failed.text, failed.failure) == (529, None, "http")  # no provider text kept
+
+
+# --------------------------------------------------------------------------- #
+# The spending limit: each paid call is counted first, reserved at its count, and fits one limit
+# beside every ledger of its route, under one lock.
+# --------------------------------------------------------------------------- #
+
+
+def test_each_paid_call_is_counted_first_and_reserved_at_its_count(tmp_path):
+    count = counted(1000)
+    send = Script(message(tool_use("Auftragstaxe"), "tool_use"), message([{"type": "text", "text": "FERTIG"}], "end_turn"))
+    run(send, tmp_path, count=count, rank=lambda query, editions: ["p4"])
+    assert len(count.asked) == len(send.bodies) == 2
+    assert [b["messages"] for b in count.asked] == [b["messages"] for b in send.bodies]
+    events = [json.loads(line) for line in (tmp_path / "ledger.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [e["reserved_usd"] for e in events if e["event"] == "reserve"] == [0.71368, 0.71368]
+
+
+@pytest.mark.parametrize(("tokens", "outcome", "technical"), [(80_001, "budget", False), (None, "provider_error", True)])
+def test_a_request_over_the_input_cap_or_not_countable_is_never_sent(tmp_path, tokens, outcome, technical):
+    send = Script()
+    facts = run(send, tmp_path, count=counted(tokens))
+    assert (facts.outcome, facts.technical, facts.steps, send.bodies) == (outcome, technical, [], [])
+    assert not (tmp_path / "ledger.jsonl").exists()
+
+
+def test_the_local_route_counts_nothing(tmp_path):
+    count = counted(1000)
+    run(Script(message([{"type": "text", "text": "FERTIG"}], "end_turn")), tmp_path, route="local", pricing=FREE,
+        limit=0.0, count=count)
+    assert count.asked == []
+
+
+def test_a_reservation_fits_one_limit_beside_what_the_routes_other_ledgers_commit(tmp_path):
+    send = Script()
+    near = agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0, elsewhere=lambda: 99.5)
+    assert (run(send, tmp_path, books=near).outcome, send.bodies) == ("budget", [])
+
+    def unreadable() -> float:
+        raise ValueError("damaged")
+
+    damaged = agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0, elsewhere=unreadable)
+    assert (run(send, tmp_path, books=damaged).outcome, send.bodies) == ("budget", [])
+
+
+def test_the_product_ledger_counts_as_its_own_reader_counts_it(tmp_path):
+    ledger = tmp_path / "analyst-claude-ledger.jsonl"
+    asked = {"question_sha256": "a" * 64, "editions": ["2026-07-01"]}
+    ledger.write_text("".join(json.dumps(e) + "\n" for e in (
+        {"event": "books", "ledger": ledger.name, "budget_usd": 20.0, "time_budget_s": 600},
+        {"event": "reserve", "attempt": "c1-agent-call1", "case": "c1", "condition": "agent", "call": 1, **asked,
+         "reserved_usd": 0.5},
+        {"event": "settle", "attempt": "c1-agent-call1", "case": "c1", "condition": "agent", "sent": True,
+         "cost_usd": 0.5, "cost_basis": "reservation_retained", "usage": None},
+        {"event": "reserve", "attempt": "c2-agent-call1", "case": "c2", "condition": "agent", "call": 1, **asked,
+         "reserved_usd": 0.25},
+    )), encoding="utf-8")
+    assert agent_search.product_committed(ledger, PRICING) == 0.75
+    assert agent_search.product_committed(tmp_path / "none.jsonl", PRICING) == 0.0
+    (tmp_path / "empty.jsonl").write_text("")
+    with pytest.raises(evidence_agent._Refused, match="ledger_damaged"):  # damaged books are refused
+        agent_search.product_committed(tmp_path / "empty.jsonl", PRICING)
+
+
+def test_two_books_on_one_ledger_never_reserve_past_the_limit_together(tmp_path):
+    def slow() -> float:  # widens the window between reading the books and writing to them
+        time.sleep(0.05)
+        return 0.0
+
+    results: list[bool] = []
+
+    def reserve(n: int) -> None:
+        books = agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=1.0, elsewhere=slow)
+        results.append(books.reserve(f"as-{n}", 1, 0.6))
+
+    threads = [threading.Thread(target=reserve, args=(n,)) for n in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert sorted(results) == [False, False, False, True]
+    assert agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=1.0).committed() == 0.6
+
+
+def test_the_count_port_asks_the_provider_to_count_without_max_tokens_and_keeps_no_error_text():
+    seen: list[dict] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        seen.append({"path": request.url.path, "body": json.loads(request.content)})
+        if len(seen) == 1:
+            return httpx.Response(200, json={"input_tokens": 1234})
+        return httpx.Response(529, json={"type": "error", "error": {"type": "overloaded_error", "message": FALSE}})
+
+    client = anthropic.Anthropic(api_key="test-key", base_url="http://provider.test", max_retries=0,
+                                 http_client=httpx.Client(transport=httpx.MockTransport(answer)))
+    count = agent_search.counter(client)
+    body = {"model": "claude-opus-5-5", "max_tokens": 10, "messages": [{"role": "user", "content": "x"}],
+            "thinking": {"type": "adaptive"}, "output_config": {"effort": "high"}}
+    assert count(body, 5.0) == 1234
+    assert seen[0]["path"] == "/v1/messages/count_tokens" and "max_tokens" not in seen[0]["body"]
+    assert seen[0]["body"]["messages"] == body["messages"]
+    assert count(body, 5.0) is None

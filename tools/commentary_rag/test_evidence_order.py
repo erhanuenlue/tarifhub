@@ -81,12 +81,12 @@ def clock(step: float = 0.25):
     return tick
 
 
-def order(answer, model, tmp_path, *, budget_s=600.0, limit=100.0, tick=None):  # noqa: PLR0913 - what a test varies
+def order(answer, model, tmp_path, *, budget_s=600.0, limit=100.0, tick=None, count=None):  # noqa: PLR0913 - what a test varies
     settings = agent_search.Settings(route="claude", model="claude-opus-5-5", effort="high", max_tokens=32_000,
                                      timeout_s=600.0, budget_s=budget_s)
     return evidence_order.run(
         run_id="eo-0000000000000001", answer=answer, question="Was hat sich geändert?", send=model,
-        settings=settings, pricing=PRICING, books=agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=limit),
+        count=count or (lambda body, timeout: 900), settings=settings, pricing=PRICING, books=agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=limit),
         clock=tick or clock(),
     )
 
@@ -142,7 +142,9 @@ def test_anything_but_a_complete_permutation_keeps_the_fixed_order_with_a_fixed_
 
 def test_a_late_result_keeps_the_fixed_order(tmp_path):
     fixed = doubled("1368.00")
-    ordered, facts = order(fixed, Model(reverse), tmp_path, budget_s=1.0, tick=clock(0.6))
+    # each clock reading advances 0.6 s: the deadline (start + 2.0) holds at the count and at the
+    # send, and has passed when the result is back
+    ordered, facts = order(fixed, Model(reverse), tmp_path, budget_s=2.0, tick=clock(0.6))
     assert (facts.status, facts.origin) == ("late", "fixed") and sequence(ordered) == sequence(fixed)
     assert facts.steps[0].input_tokens == 900  # the call is accounted all the same
 
@@ -170,3 +172,22 @@ def test_the_request_offers_only_ids_and_the_approved_texts_under_a_strict_schem
     texts = {i["text"] for g in offered for i in g["items"]}
     shown = {e.text for b in [*answer.positions, answer.pair] for e in b.elements if e.kind == "commentary"}
     assert texts <= shown
+
+
+@pytest.mark.parametrize(("tokens", "status"), [(80_001, "budget"), (None, "provider_error")])
+def test_an_ordering_over_the_input_cap_or_not_countable_is_never_sent(tmp_path, tokens, status):
+    model = Model(reverse)
+    ordered, facts = order(doubled("pair-a"), model, tmp_path, count=lambda body, timeout: tokens)
+    assert (facts.status, facts.origin, facts.steps, model.bodies) == (status, "fixed", [], [])
+    assert not (tmp_path / "ledger.jsonl").exists()
+
+
+def test_the_ordering_is_counted_first_and_reserved_at_its_count(tmp_path):
+    asked: list[dict] = []
+    model = Model(reverse)
+    order(doubled("pair-a"), model, tmp_path, count=lambda body, timeout: asked.append(body) or 1000)
+    assert [b["messages"] for b in asked] == [b["messages"] for b in model.bodies]
+    events = [json.loads(line) for line in (tmp_path / "ledger.jsonl").read_text(encoding="utf-8").splitlines()]
+    # 1,100 input tokens (the count and its 10 % margin) at USD 8 per million and 32,000 output
+    # tokens at USD 20 per million, times 1.1: USD 0.71368
+    assert [e["reserved_usd"] for e in events if e["event"] == "reserve"] == [0.71368]

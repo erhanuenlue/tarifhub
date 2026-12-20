@@ -24,12 +24,13 @@ while every reservation and settlement so far, plus its ceiling, stays within th
 
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import html
 import json
 import math
-import threading
-from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -194,11 +195,27 @@ class Settings:
 
 @dataclass
 class Books:
-    """The agent search's own ledger: one JSON line per reservation and per settlement."""
+    """A model step's own ledger (the agent search's, or the ordering's): one JSON line per
+    reservation and per settlement. ``elsewhere`` gives what the route's other ledgers commit (its
+    product ledger and the other model step's), so a reservation fits one limit beside all of
+    them; books that cannot be read admit no call. The check and the write hold one file lock
+    (``lock``, one per route), across threads and processes."""
 
     path: Path
     limit_usd: float
-    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+    elsewhere: Callable[[], float] = lambda: 0.0
+    lock: Path | None = None
+
+    @contextlib.contextmanager
+    def _locked(self) -> Iterator[None]:
+        lock = self.lock or self.path.with_name(self.path.name + ".lock")
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        with lock.open("a") as handle:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
     def committed(self) -> float:
         """Every settlement, and every reservation not settled, in USD."""
@@ -218,16 +235,21 @@ class Books:
         return round(sum(settled.get(k, v) for k, v in reserved.items()), 6)
 
     def reserve(self, run: str, step: int, ceiling: float) -> bool:
-        """Reserve one call's ceiling; False (nothing written) when it does not fit the limit."""
-        with self._lock:
-            if self.committed() + ceiling > self.limit_usd + 1e-9:
+        """Reserve one call's ceiling; False (nothing written) when it does not fit the limit beside
+        everything the route's ledgers commit, or when they cannot be read."""
+        with self._locked():
+            try:
+                committed = self.committed() + self.elsewhere()
+            except Exception:  # noqa: BLE001 - books that cannot be read admit no call
+                return False
+            if committed + ceiling > self.limit_usd + 1e-9:
                 return False
             self._append({"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
             return True
 
     def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> None:
         """Record what one reserved call cost (its usage priced, or the reservation kept)."""
-        with self._lock:
+        with self._locked():
             self._append({"event": "settle", "run": run, "step": step, "cost_usd": cost, "basis": basis,
                           "usage": usage})
 
@@ -236,6 +258,63 @@ class Books:
         event = {**event, "at": datetime.now(UTC).isoformat(timespec="seconds")}
         with self.path.open("a", encoding="utf-8") as out:
             out.write(json.dumps(event, sort_keys=True) + "\n")
+
+
+def product_committed(ledger: Path, pricing: generation.Pricing) -> float:
+    """What the route's product ledger (the comparison page's runs) commits, in USD, read by that
+    ledger's own strict reader: missing books commit nothing, damaged books raise."""
+    return evidence_agent._committed(evidence_agent._ledger(ledger, pricing, product=True)) / 1_000_000
+
+
+def counter(client: anthropic.Anthropic) -> Callable[[dict, float], int | None]:
+    """The count port over an Anthropic client: the input tokens the provider counts for a
+    request (its ``max_tokens`` left out, as the count takes none), or None when it cannot count.
+    No error text is kept."""
+
+    def count(body: dict, timeout: float) -> int | None:
+        try:
+            raw = client.messages.with_raw_response.count_tokens(
+                **{k: v for k, v in body.items() if k != "max_tokens"}, timeout=timeout)
+        except (anthropic.APIStatusError, anthropic.APIConnectionError):  # a timeout is a connection error
+            return None
+        try:
+            data = json.loads(raw.http_response.text)
+        except ValueError:
+            return None
+        tokens = data.get("input_tokens") if isinstance(data, dict) else None
+        return tokens if isinstance(tokens, int) and not isinstance(tokens, bool) and tokens > 0 else None
+
+    return count
+
+
+def reservation(pricing: generation.Pricing, settings: Settings, counted: int) -> float:
+    """What one call counted at ``counted`` input tokens is reserved at, in USD: the product
+    loop's ceiling (the count's margin at the dearest input rate, the whole output allowance,
+    the US multiplier), rounded up to a micro-dollar."""
+    config = generation.Config(model=settings.model, max_tokens=settings.max_tokens)
+    return evidence_agent._ceiling(pricing, counted, config) / 1_000_000
+
+
+def admitted(  # noqa: PLR0913 - one call's count, cap and reservation
+    *, body: dict, count: Callable[[dict, float], int | None], pricing: generation.Pricing,
+    settings: Settings, books: Books, run_id: str, step: int, left: float,
+) -> tuple[str | None, float]:
+    """Admit one call: on a paid route the provider counts its input first and the call is
+    reserved at that count; a request it cannot count, one over the input cap and one that does
+    not fit the limit are never sent. Returns the outcome that stops the run (None: admitted)
+    and the amount reserved."""
+    if ceiling(pricing, settings) == 0.0:  # a free route: nothing to count or to reserve beyond zero
+        reserved = 0.0
+    else:
+        tokens = count(body, left)
+        if tokens is None:
+            return "provider_error", 0.0
+        if tokens > MAX_INPUT_TOKENS:
+            return "budget", 0.0
+        reserved = reservation(pricing, settings, tokens)
+    if not books.reserve(run_id, step, reserved):
+        return "budget", 0.0
+    return None, reserved
 
 
 def sender(client: anthropic.Anthropic) -> Callable[[dict, float], Reply]:
@@ -354,6 +433,7 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
     records: Mapping[str, Mapping],
     rank: Callable[[str, list[str]], list[str]],
     send: Callable[[dict, float], Reply],
+    count: Callable[[dict, float], int | None],
     settings: Settings,
     pricing: generation.Pricing,
     books: Books,
@@ -428,9 +508,14 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
         left = deadline - clock()
         if left <= 0:
             return finish("timeout")
-        reserved = ceiling(pricing, settings)
-        if not books.reserve(run_id, number, reserved):
-            return finish("budget")
+        stop, reserved = admitted(body=body, count=count, pricing=pricing, settings=settings, books=books,
+                                  run_id=run_id, step=number, left=min(settings.timeout_s, left))
+        if stop is not None:
+            return finish(stop)
+        left = deadline - clock()  # after the count, just before sending
+        if left <= 0:
+            books.settle(run_id, number, 0.0, "nicht gesendet", None)
+            return finish("timeout")
         sent = clock()
         reply = send(body, min(settings.timeout_s, left))
         latency = max(0, round((clock() - sent) * 1000))

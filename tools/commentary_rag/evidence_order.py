@@ -195,6 +195,7 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
     answer: evidence_answer.EvidenceAnswer,
     question: str,
     send: Callable[[dict, float], agent_search.Reply],
+    count: Callable[[dict, float], int | None],
     settings: agent_search.Settings,
     pricing: generation.Pricing,
     books: agent_search.Books,
@@ -234,9 +235,14 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
     left = deadline - clock()
     if left <= 0:
         return done("timeout")
-    reserved = agent_search.ceiling(pricing, settings)
-    if not books.reserve(run_id, 1, reserved):
-        return done("budget")
+    stop, reserved = agent_search.admitted(body=body, count=count, pricing=pricing, settings=settings, books=books,
+                                           run_id=run_id, step=1, left=min(settings.timeout_s, left))
+    if stop is not None:
+        return done(stop)
+    left = deadline - clock()  # after the count, just before sending
+    if left <= 0:
+        books.settle(run_id, 1, 0.0, "nicht gesendet", None)
+        return done("timeout")
     sent = clock()
     reply = send(body, min(settings.timeout_s, left))
     latency = max(0, round((clock() - sent) * 1000))
