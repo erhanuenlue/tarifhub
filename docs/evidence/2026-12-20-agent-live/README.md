@@ -381,6 +381,8 @@ drei P2, vier P3. Einmal korrigiert, ohne weitere Runde:
 - die Reihenfolge, in der die Tests liefen (Rot vor Grün): Die Protokolle tragen keine Revision; Code und Zeit stehen in
   `proof/gates.md` so, wie der Arbeitsablauf sie festhielt;
 - die Prüfläufe von Codex selbst: Hier stehen nur ihre Ergebnisse;
+- `77efa6b9`: die Merge-Referenz, die GitHub für den CI-Lauf 50632780426 baute, kein Commit des Branches; sie lässt sich nicht
+  mehr holen, das Ergebnis des Laufs bleibt auf GitHub sichtbar;
 - die Bücher, Laufdateien und Bildschirmfotos der Live-Läufe: Sie liegen in der lokalen Arbeitskopie, nicht im Repository.
 
 ## Grenzen
