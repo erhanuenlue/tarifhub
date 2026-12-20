@@ -1,0 +1,208 @@
+{
+ "format": "tarifhub-z4-usage/1",
+ "run_id": "z4-20261209T235626Z-4abf08",
+ "set": {
+  "set_id": "z4-primary-v1",
+  "tier": "primary",
+  "questions_sha256": "d6b0f98ee64a149c73c09ade055328d581e83c26133ff73f080e683a322e6e5b"
+ },
+ "generator": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_output_tokens": 32000
+ },
+ "extractor": "z3-regex",
+ "variants": {
+  "A": {
+   "cells": 20,
+   "outcomes": {
+    "answer": 20
+   },
+   "calls": 20,
+   "calls_at_reservation": 0,
+   "input_tokens": 127422,
+   "output_tokens": 14262,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_micro_usd": 794928,
+   "latency_per_call_s": {
+    "median": 5.977,
+    "max": 13.245
+   },
+   "latency_per_cell_s": {
+    "median": 6.1585,
+    "max": 13.417
+   },
+   "searches": {
+    "sum": 0,
+    "cells_with_search": 0
+   },
+   "passages_supplied_per_cell_median": 10.0,
+   "extractor": null
+  },
+  "B": {
+   "cells": 20,
+   "outcomes": {
+    "answer": 20
+   },
+   "calls": 31,
+   "calls_at_reservation": 0,
+   "input_tokens": 167296,
+   "output_tokens": 15688,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_micro_usd": 982944,
+   "latency_per_call_s": {
+    "median": 5.328,
+    "max": 9.031
+   },
+   "latency_per_cell_s": {
+    "median": 8.0135,
+    "max": 15.195
+   },
+   "searches": {
+    "sum": 11,
+    "cells_with_search": 11
+   },
+   "passages_supplied_per_cell_median": 10.0,
+   "extractor": null
+  },
+  "C": {
+   "cells": 20,
+   "outcomes": {
+    "answer": 20
+   },
+   "calls": 31,
+   "calls_at_reservation": 0,
+   "input_tokens": 241188,
+   "output_tokens": 18111,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_micro_usd": 1326972,
+   "latency_per_call_s": {
+    "median": 5.345,
+    "max": 9.644
+   },
+   "latency_per_cell_s": {
+    "median": 9.338,
+    "max": 13.532
+   },
+   "searches": {
+    "sum": 11,
+    "cells_with_search": 11
+   },
+   "passages_supplied_per_cell_median": 10.0,
+   "extractor": {
+    "passages": 155,
+    "valid": 155,
+    "records": 645,
+    "errors": 0
+   }
+  },
+  "total": {
+   "cells": 60,
+   "outcomes": {
+    "answer": 60
+   },
+   "calls": 82,
+   "calls_at_reservation": 0,
+   "input_tokens": 535906,
+   "output_tokens": 48061,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_micro_usd": 3104844,
+   "latency_per_call_s": {
+    "median": 5.4835,
+    "max": 13.245
+   },
+   "latency_per_cell_s": {
+    "median": 7.7475,
+    "max": 15.195
+   },
+   "searches": {
+    "sum": 22,
+    "cells_with_search": 22
+   },
+   "passages_supplied_per_cell_median": 10.0,
+   "extractor": {
+    "passages": 155,
+    "valid": 155,
+    "records": 645,
+    "errors": 0
+   }
+  }
+ },
+ "judges": {
+  "astra": {
+   "kind": "reasoning",
+   "model": "openai/gpt-6.2-astra",
+   "calls": 60,
+   "calls_without_usage": 0,
+   "input_tokens": 83063,
+   "output_tokens": 25729,
+   "cost_micro_usd": 1855550,
+   "seconds_reserved_to_settled": {
+    "median": 9.0,
+    "max": 28.0
+   }
+  },
+  "carbon": {
+   "kind": "reasoning",
+   "model": "gemini/gemini-4-carbon",
+   "calls": 60,
+   "calls_without_usage": 0,
+   "input_tokens": 107529,
+   "output_tokens": 639264,
+   "cost_micro_usd": 13215396,
+   "seconds_reserved_to_settled": {
+    "median": 49.0,
+    "max": 324.0
+   }
+  },
+  "jev": {
+   "kind": "typed",
+   "model": "typesafe/jev-1.14.0",
+   "calls": 638,
+   "calls_without_usage": 0,
+   "input_tokens": 531709,
+   "output_tokens": 60240,
+   "cost_micro_usd": 22651,
+   "seconds_reserved_to_settled": {
+    "median": 0.0,
+    "max": 1.0
+   }
+  },
+  "luna": {
+   "kind": "typed",
+   "model": "openai/gpt-6-luna",
+   "calls": 638,
+   "calls_without_usage": 0,
+   "input_tokens": 361365,
+   "output_tokens": 0,
+   "cost_micro_usd": 36438,
+   "seconds_reserved_to_settled": {
+    "median": 0.0,
+    "max": 3.0
+   }
+  }
+ },
+ "judges_total": {
+  "calls": 1396,
+  "input_tokens": 1083666,
+  "output_tokens": 725233,
+  "cost_micro_usd": 15130035
+ },
+ "inputs": {
+  "books/z4-ledger.jsonl": "aeef198932536770cdd3b842e9955dbbb08cb777212b7c6ec23b58f46554923b",
+  "books/z5-judge-ledger-gemini.jsonl": "980d249d681c416eba9a67d5baa3f98d3ec65c137a05b85db2098ecbf063d397",
+  "books/z5-judge-ledger-openai.jsonl": "78c88aa67472a798e12d96c2e794bbe5fda1bd6b88dee9cf40875664f1b1b423",
+  "books/z5-judge-ledger-typesafe.jsonl": "8f002dfaffd75c3faa56bb72498ee90d461976e295fa32ad6b589f3dc01bde92",
+  "matrix/catalogue.json": "5e810d78f201fef35d714b4f4b0af3d440dd434fbaf8e31b4848603cb895aad3",
+  "matrix/records.jsonl": "e5a31fdce4e68895148ed5c033e0f75ab39ce4810d5275ef28dc15ffd7dd201d",
+  "matrix/run.json": "c32aee727a64e8cdf6025e18136150fb53eb7311846b7a26ff156aeb6b11177b",
+  "summary.json": "9e008f3ae710774e51691d87f6cdf162562ccffc39ca15ea85564c542aa3f15d"
+ },
+ "code_commit": "5f784ccbd4843c9e40ad734cb8e635db47e44a5e",
+ "code_sha256": "70afaf703b0f82090e44fd9cd0b0442f59a1a033a1f7949f5e9b07ff5a461db5",
+ "run_code_commit": null
+}
