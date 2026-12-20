@@ -3,9 +3,11 @@ and the automatic checks against its originals, written to daten/demo-run/.
 
 Run it against a running installation (console port and Phoenix port), after the July 2026
 import and its repetition; it changes nothing there except, with --agent, one fresh answer of the
-bounded agent for the named position (local model, no cost):
+bounded agent for the named position (local model, no cost). The console of the native start
+(root README) listens on port 3000; the files in daten/demo-run/ were captured on 2 Dec 2026 from the
+standalone installation, before it was removed on 13 Dec 2026:
 
-    python demo_export.py --console http://127.0.0.1:3300 --phoenix http://127.0.0.1:6006 \
+    python demo_export.py --console http://localhost:3000 --phoenix http://127.0.0.1:6006 \
         --agent 4700.00
 
 Standard library only. Every request goes through the console's own proxy (/api/analyst/...),
@@ -96,7 +98,7 @@ def write(name: str, value) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--console", default="http://127.0.0.1:3300")
+    parser.add_argument("--console", default="http://localhost:3000")
     parser.add_argument("--phoenix", default="http://127.0.0.1:6006")
     parser.add_argument(
         "--agent", default=None, help="one position for a fresh agent answer"
