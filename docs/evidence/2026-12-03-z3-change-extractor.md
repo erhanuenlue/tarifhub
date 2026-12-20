@@ -225,7 +225,7 @@ What this leaves open: the assessment is the author's and was not checked by a l
 | Labelling criteria | Section "Labelling criteria" | a stand-alone annotation guideline |
 | Settings | Section "Rendering, decoding and training", `tools/commentary_rag/extractor_h2_freeze.json`, `tools/commentary_rag/templates/qwen3-4b-instruct-2507-4bit-50d42775.jinja` | the names of the adapted modules, read from the library source and not from a weights file (section "What this page does not yet record") |
 | Measurement logs | `tools/commentary_rag/results/2026-12-12-z3-repeat/` (repeat run of 12 December 2026, section "Repeat run of 12 December 2026") | the run folder of 2 December 2026, not kept (section "Measurement logs"); the adapter weights and dev answers of either run, hashed in `SHA256SUMS` but not committed |
-| Evaluation | Sections "Results on the dev families" and "Export", `extractor_metrics.py`, `extractor_dev_report.py` | the test gold, not built; the one-time test evaluation (`extractor_test_eval.py`), frozen and not run; the hand check of the silver labels, not done as of 2026-12-19 (section "Hand check") |
+| Evaluation | Sections "Results on the dev families" and "Export", `extractor_metrics.py`, `extractor_dev_report.py`; the hand check of the silver labels, done on 2026-12-20, 15 `richtig`, 13 `korrigieren`, 0 `verwerfen` of 28 (section "Hand check") | the test gold, not built; the one-time test evaluation (`extractor_test_eval.py`), frozen and not run; a dataset version with the 13 corrected evidence spans and the 1 corrected reason span, a later ticket |
 | Interpretation | Sections "Plausible causes (not tested)" and "Limits" | a test of any cause: each is a hypothesis |
 
 ## Reproduce
