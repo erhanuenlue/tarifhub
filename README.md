@@ -1,8 +1,6 @@
-# TarifHub
-
 ## Declaration of AI use and third-party material (Hilfsmittelverzeichnis)
 
-This declaration is also the list of aids (Hilfsmittelverzeichnis) that the FFHS requires: it names every AI tool used for this work with its exact model ID and purpose, every third-party file copied into the repository, and the sources. The models that TarifHub itself calls are listed with their IDs under [Models used](#models-used).
+This declaration for TarifHub is also the list of aids (Hilfsmittelverzeichnis) that the FFHS requires: it names every AI tool used for this work with its exact model ID and purpose, every third-party file copied into the repository, and the sources. The models that TarifHub itself calls are listed with their IDs under [Models used](#models-used).
 
 | Tool | Model ID | Purpose | Where it shows |
 |---|---|---|---|
@@ -44,7 +42,7 @@ tarifhub/
 ├─ tools/
 │  ├─ commentary_rag/         NEW: the Change Analyst (evidence answer, agent, brief, API, evaluation)
 │  ├─ search_eval/, bench/    evaluation and latency of the semantic search
-│  └─ cas_check.py, submission_check.py  repository checks
+│  └─ cas_check.py, submission_check.py, ffhs_copy.py  repository checks and the FFHS copy
 ├─ notebooks/z6-change-analyst/  NEW: the executed notebook: cost, tokens, latency, traces, Z4 and Z5
 ├─ data/manifests/            NEW: URL and SHA-256 of every public BAG document of the Analysenliste
 ├─ db/                        schema.sql and forward-only migrations

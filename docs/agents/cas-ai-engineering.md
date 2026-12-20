@@ -168,8 +168,8 @@ Delivery state, checked on 2026-12-20:
   a service or network; since #228 and #230 it covers Z4 and Z5 and labels every output with its origin and exact
   model.
 - FFHS-Git: an interim snapshot of the project was pushed to the FFHS-Git repository on 2026-12-11 (after #129); it
-  is rebuilt from `main` for the final submission. The lecturer's Reporter access and the Moodle link are not
-  verifiable from this repository.
+  is rebuilt from `main` for the final submission with `tools/ffhs_copy.py` (#231). The lecturer's Reporter access
+  and the Moodle link are not verifiable from this repository.
 - Presentation PDF for PVA 5 and a demo runbook: not in this repository. An offline path exists
   (`notebooks/z6-change-analyst/daten/demo-run/` holds a recorded demo run). The evidence answer and the local route
   run live at no cost; the Claude route and the check models are paid and need a budget decision.
