@@ -119,7 +119,10 @@ const RUN_ID = /^as-[0-9a-f]{16}$/;
 
 const count = z.number().int().nonnegative();
 const tokens = count.nullable();
-const money = z.number().nonnegative().finite();
+/** USD in whole micro-dollars, as the API measures and books them: no amount finer than that. */
+export const money = z.number().nonnegative().finite().refine((v) => micro(v) !== null, {
+  message: "an amount in whole micro-dollars",
+});
 const found = z.enum(["alle Teile", "einzelne Teile", "kein Teil", "nicht ermittelt"]);
 const added = z.strictObject({ approval: z.string().regex(APPROVAL_ID), found });
 
@@ -189,11 +192,27 @@ export const AgentFactsSchema: z.ZodType<AgentFacts> = z
   .refine((f) => f.cost_complete === f.steps.every((s) => s.cost_usd !== null), {
     message: "the cost is complete only when every step was measured",
   })
-  .refine((f) => Math.abs(f.cost_usd - measured(f.steps)) <= 1e-6, { message: "the total is the measured steps' sum" });
+  .refine((f) => micro(f.cost_usd) === measured(f.steps), { message: "the total is the measured steps' sum" });
 
-/** The measured steps' cost in USD (a step not measured adds nothing). */
-export function measured(steps: AgentStep[]): number {
-  return steps.reduce((sum, s) => sum + (s.cost_usd ?? 0), 0);
+/**
+ * An amount in whole micro-dollars, or null when it is not one. The integer is exact: dividing it
+ * back gives the same number only for an amount with at most six decimals.
+ */
+export function micro(usd: number): number | null {
+  const whole = Math.round(usd * 1_000_000);
+  return whole / 1_000_000 === usd ? whole : null;
+}
+
+/** The measured steps' cost in whole micro-dollars (a step not measured adds nothing), summed exactly. */
+export function measured(steps: AgentStep[]): number | null {
+  let sum = 0;
+  for (const s of steps) {
+    if (s.cost_usd === null) continue;
+    const amount = micro(s.cost_usd);
+    if (amount === null) return null;
+    sum += amount;
+  }
+  return sum;
 }
 
 /** The total cost as shown: incomplete when a step sent could not be measured. */

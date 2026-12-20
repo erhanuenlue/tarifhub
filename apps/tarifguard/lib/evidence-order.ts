@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { type AgentStep, measured, MODEL_ID, StepSchema } from "@/lib/agent-search";
+import { type AgentStep, measured, micro, MODEL_ID, money, StepSchema } from "@/lib/agent-search";
 import { ANSWER_ID, type EvidenceAnswer, EvidenceAnswerSchema } from "@/lib/evidence";
 
 /**
@@ -71,7 +71,7 @@ export const OrderFactsSchema: z.ZodType<OrderFacts> = z
     groups: count,
     moved: count,
     steps: z.array(StepSchema).max(1),
-    cost_usd: z.number().nonnegative().finite(),
+    cost_usd: money,
     cost_complete: z.boolean(),
     elapsed_ms: count,
     content_sha256: z.string().regex(/^[0-9a-f]{64}$/),
@@ -86,7 +86,7 @@ export const OrderFactsSchema: z.ZodType<OrderFacts> = z
   .refine((f) => f.cost_complete === f.steps.every((s) => s.cost_usd !== null), {
     message: "the cost is complete only when the step was measured",
   })
-  .refine((f) => Math.abs(f.cost_usd - measured(f.steps)) <= 1e-6, { message: "the total is the measured step's" });
+  .refine((f) => micro(f.cost_usd) === measured(f.steps), { message: "the total is the measured step's" });
 
 export function parseOrderFacts(raw: unknown): OrderFacts | null {
   const parsed = OrderFactsSchema.safeParse(raw);

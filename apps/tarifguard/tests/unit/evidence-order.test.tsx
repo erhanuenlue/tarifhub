@@ -71,6 +71,15 @@ describe("the order's facts and content", () => {
     expect(parseOrderFacts({ ...facts(swapped(second)), cost_usd: 0.0096 })).toBeNull();
   });
 
+  // review recheck point 4: the total is the step's cost to the micro-dollar, in whole micro-dollars
+  it("refuses a total off by a micro-dollar or less, and a cost finer than a micro-dollar", () => {
+    expect(parseOrderFacts({ ...facts(swapped(second)), cost_usd: 0.004801 })).toBeNull();
+    expect(parseOrderFacts({ ...facts(swapped(second)), cost_usd: 0.0048005 })).toBeNull();
+    const finer = facts(swapped(second));
+    finer.steps[0] = { ...finer.steps[0], cost_usd: 0.0048005 };
+    expect(parseOrderFacts({ ...finer, cost_usd: 0.0048005 })).toBeNull();
+  });
+
   it("tells a reordering from a change of a sentence", () => {
     expect(sameContent(second, swapped(second))).toBe(true);
     const changed = swapped(second);

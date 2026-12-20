@@ -82,6 +82,10 @@ describe("the strict schema of the agent's facts", () => {
     ["searched again without a search that ran", (f: AgentFacts) => ((f.model_searches = 0), (f.searches[1].status = "refused_repeat"), (f.searches[1].status_text = "abgelehnt: Suche wiederholt"))],
     ["a complete cost beside a step not measured", (f: AgentFacts) => ((f.steps[1].cost_usd = null), (f.steps[1].cost_basis = "nicht messbar"), (f.cost_usd = 0.01228))],
     ["a total that is not the steps' sum", (f: AgentFacts) => (f.cost_usd = 0.0137)],
+    // review recheck point 4: the total is the steps' sum to the micro-dollar, in whole micro-dollars
+    ["a total one micro-dollar above the steps' sum", (f: AgentFacts) => (f.cost_usd = 0.027401)],
+    ["a total half a micro-dollar above the steps' sum", (f: AgentFacts) => (f.cost_usd = 0.0274005)],
+    ["a step cost finer than a micro-dollar", (f: AgentFacts) => ((f.steps[0].cost_usd = 0.0122805), (f.cost_usd = 0.0274005))],
     ["the answer of another ID", (f: AgentFacts) => (f.answer.answer_id = "ea-ffffffffffffffff")],
     ["an answer that claims a model", (f: AgentFacts) => ((f.answer as unknown as Record<string, unknown>).model = "claude-opus-5-5")],
   ])("refuses %s", (_, tamper) => {
