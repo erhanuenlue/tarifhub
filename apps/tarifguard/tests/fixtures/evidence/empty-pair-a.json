@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-6f77879953d049b1",
+  "answer_id": "ea-928ccf103a7e4a96",
   "revision": 1,
-  "created_at": "2026-12-20T00:53:37+00:00",
+  "created_at": "2026-12-20T20:17:22+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -114,7 +114,9 @@
       "text": "Kein freigegebener Grund vorhanden",
       "position": "1368.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      },
      {
       "kind": "notice",
@@ -122,7 +124,9 @@
       "text": "Kein Inkrafttreten für diese Änderung freigegeben",
       "position": "1368.00",
       "column": null,
-      "reference": "Fassung vom 1. Juli 2026"
+      "reference": "Fassung vom 1. Juli 2026",
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      },
      {
       "kind": "notice",
@@ -130,9 +134,16 @@
       "text": "Keine freigegebene Vorgeschichte vorhanden",
       "position": "1368.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      }
-    ]
+    ],
+    "check": {
+     "state": "not_checked",
+     "text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+     "counts": null
+    }
    },
    {
     "position": "4700.00",
@@ -225,7 +236,9 @@
       "text": "Kein freigegebener Grund vorhanden",
       "position": "4700.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      },
      {
       "kind": "notice",
@@ -233,7 +246,9 @@
       "text": "Kein Inkrafttreten für diese Änderung freigegeben",
       "position": "4700.00",
       "column": null,
-      "reference": "Fassung vom 1. Juli 2026"
+      "reference": "Fassung vom 1. Juli 2026",
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      },
      {
       "kind": "notice",
@@ -241,9 +256,16 @@
       "text": "Keine freigegebene Vorgeschichte vorhanden",
       "position": "4700.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      }
-    ]
+    ],
+    "check": {
+     "state": "not_checked",
+     "text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+     "counts": null
+    }
    }
   ],
   "pair": {
@@ -258,7 +280,9 @@
      "text": "Kein freigegebener Zusammenhang vorhanden",
      "position": null,
      "column": null,
-     "reference": null
+     "reference": null,
+     "check": "not_checked",
+     "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
     },
     {
      "kind": "notice",
@@ -266,17 +290,24 @@
      "text": "Keine freigegebene Vorgeschichte vorhanden",
      "position": null,
      "column": null,
-     "reference": null
+     "reference": null,
+     "check": "not_checked",
+     "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
     }
-   ]
+   ],
+   "check": {
+    "state": "not_checked",
+    "text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+    "counts": null
+   }
   },
   "notices": []
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-6f77879953d049b1",
+  "answer_id": "ea-928ccf103a7e4a96",
   "revision": 2,
-  "created_at": "2026-12-20T00:53:37+00:00",
+  "created_at": "2026-12-20T20:17:22+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -436,7 +467,9 @@
       "text": "Kein freigegebener Grund vorhanden",
       "position": "1368.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      },
      {
       "kind": "notice",
@@ -444,7 +477,9 @@
       "text": "Kein Inkrafttreten für diese Änderung freigegeben",
       "position": "1368.00",
       "column": null,
-      "reference": "Fassung vom 1. Juli 2026"
+      "reference": "Fassung vom 1. Juli 2026",
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      },
      {
       "kind": "notice",
@@ -452,9 +487,16 @@
       "text": "Keine freigegebene Vorgeschichte vorhanden",
       "position": "1368.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      }
-    ]
+    ],
+    "check": {
+     "state": "not_checked",
+     "text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+     "counts": null
+    }
    },
    {
     "position": "4700.00",
@@ -547,7 +589,9 @@
       "text": "Kein freigegebener Grund vorhanden",
       "position": "4700.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      },
      {
       "kind": "notice",
@@ -555,7 +599,9 @@
       "text": "Kein Inkrafttreten für diese Änderung freigegeben",
       "position": "4700.00",
       "column": null,
-      "reference": "Fassung vom 1. Juli 2026"
+      "reference": "Fassung vom 1. Juli 2026",
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      },
      {
       "kind": "notice",
@@ -563,9 +609,16 @@
       "text": "Keine freigegebene Vorgeschichte vorhanden",
       "position": "4700.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "not_checked",
+      "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
      }
-    ]
+    ],
+    "check": {
+     "state": "not_checked",
+     "text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+     "counts": null
+    }
    }
   ],
   "pair": {
@@ -580,7 +633,9 @@
      "text": "Kein freigegebener Zusammenhang vorhanden",
      "position": null,
      "column": null,
-     "reference": null
+     "reference": null,
+     "check": "not_checked",
+     "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
     },
     {
      "kind": "notice",
@@ -588,9 +643,16 @@
      "text": "Keine freigegebene Vorgeschichte vorhanden",
      "position": null,
      "column": null,
-     "reference": null
+     "reference": null,
+     "check": "not_checked",
+     "check_text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen"
     }
-   ]
+   ],
+   "check": {
+    "state": "not_checked",
+    "text": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+    "counts": null
+   }
   },
   "notices": []
  }

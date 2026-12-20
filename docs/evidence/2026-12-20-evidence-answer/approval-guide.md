@@ -1,6 +1,6 @@
 # Anleitung zum Freigabebogen Block 1
 
-Diese Anleitung gehört zum Bogen `approval-sheet.md` in diesem Ordner, Fassung `block1-edc1f020a919`. Sie ändert keine Entscheidung und kein Kästchen; angekreuzt wird nur im Bogen. Gelesen werden dort nur die Zeilen `- [ ]`, die Sie zu `- [x]` machen. Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
+Diese Anleitung gehört zum Bogen `approval-sheet.md` in diesem Ordner, Fassung `block1-be20388a7a58` (seit dem 20. Dezember 2026 mit Brücke e; die Kreuze der Fassung `block1-edc1f020a919` stehen in jedem Block, dessen Prüfsumme gleich blieb). Sie ändert keine Entscheidung und kein Kästchen; angekreuzt wird nur im Bogen. Gelesen werden dort nur die Zeilen `- [ ]`, die Sie zu `- [x]` machen. Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
 
 Die Befehle unten laufen im Terminal aus dem Hauptordner des Repositorys (dort, wo `data/` liegt): zuerst `cd` in diesen Ordner. Die Originale liegen unter `data/raw/bag/` (Git ignoriert sie). Die PDF-Befehle öffnen Chrome auf der genannten Seite (`#page=`), die Excel-Befehle öffnen die Arbeitsmappe; die Zelle springen Sie dort mit «Gehe zu» (Ctrl+G) an. Öffnet Chrome nur Seite 1, tippen Sie die Seitenzahl in Chromes PDF-Leiste ein.
 
@@ -11,7 +11,7 @@ Jeder Block (`#### Z..`) ist ein Satz für ein Ziel: eine Position oder ein Paar
 1. **Satz im Original prüfen.** Öffnen Sie die genannte Seite und vergleichen Sie den Satz (Teil 3 unten zeigt ihn ganz). Beginnt und endet er genau so wie im PDF, ohne fehlendes oder fremdes Wort, kreuzen Sie «Anfang und Ende des Satzes stimmen» an. Bei einer Aufzählung gehören der einleitende Satz und alle Punkte dazu.
 2. **Brücke wählen.** Genau eine Brücke pro Position: bei einer Position eine, bei einem Paar zwei (eine für jede Nummer). Angeboten wird nur, was die Daten zeigen.
 3. **Rolle wählen.** Genau eine Rolle, oder «nicht zeigen». Die Rolle sagt, wofür der Satz in der Antwort steht.
-4. **Nur bei Brücke d:** Lesen Sie den Satz daneben im Original und kreuzen Sie «Brückensatz stimmt» an, wenn er wirklich dieselbe Sache meint.
+4. **Nur bei Brücke d oder e:** Lesen Sie den anderen Satz (daneben oder im Abschnitt) im Original und kreuzen Sie «Brückensatz stimmt» an, wenn er wirklich dieselbe Sache meint.
 
 Ein Satz wird nur gezeigt, wenn alles davon angekreuzt ist. Fehlt ein Kreuz, oder sind zwei Rollen angekreuzt, wird er nicht gezeigt. Ein Block ohne Kreuz gibt nichts frei. Ändern Sie keinen anderen Text: ein Block, dessen Prüfsumme nicht mehr stimmt, wird abgelehnt.
 
@@ -56,6 +56,7 @@ Brücken (sie machen sichtbar, warum der Satz zu dieser Position gehört):
 - **b, Abschnittstitel:** Der nummerierte Titel des Abschnitts, in dem der Satz steht, nennt die Position.
 - **c, amtliche Bezeichnung:** Die Bezeichnung der Position aus der Arbeitsmappe der Analysenliste (Zelle angegeben) steht im Satz; sie zeigt, welche Position gemeint ist, nicht welche Änderung.
 - **d, Satz daneben:** Der unmittelbar vorangehende oder folgende Satz derselben Passage trägt Brücke a oder c; Sie bestätigen zusätzlich, dass er dieselbe Sache meint.
+- **e, Abschnittsbrücke:** Nur wenn a bis d nichts zeigen, und nur in einem Abschnitt, dessen Titel keine Positionsnummer nennt (ein Abschnitt, der mehrere Änderungen zusammen behandelt). Ein anderer Satz desselben Abschnitts, sicher geschnitten, nennt die Position mit der Nummer oder mit der Bezeichnung der Arbeitsmappe (wie bei c). Jeder solche Satz ist eine eigene Brücke und steht ganz im Bogen, mit seiner Seite; Sie bestätigen ihn mit «Brückensatz stimmt». **Grenze:** Die Brücke zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht. Ein Abschnitt, dessen Titel eine Position nennt, gehört dieser Position (Brücke b); seine Sätze bekommen keine Brücke e zu einer anderen.
 
 Rollen (Überschrift, unter der der Satz in der Antwort steht):
 
@@ -169,11 +170,25 @@ Nichts anzukreuzen: Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht 
 
 Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, S. 5: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"`
 
-### Z05 · Position 4700.00 · Satz T05 · S. 5, Abschnitt 2.4 · GESPERRT
+### Z05 · Position 4700.00 · Satz T05 · S. 5, Abschnitt 2.4
 
-Nichts anzukreuzen: Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz.
+Neu offen seit der Fassung `block1-be20388a7a58`: bis dahin gesperrt mit «Keine Brücke zu 4700.00». Angeboten wird nur die Abschnittsbrücke e (Grenze siehe Teil 2): der Titel von 2.4 nennt keine Position, drei Sätze von 2.4 auf S. 4 nennen die Auftragstaxe. Es sind die Sätze von Z01, Z02 und Z03.
 
-Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, S. 5: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"`
+Satz, wie er gezeigt würde:
+
+> Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.
+
+Gespeicherte Passage `2026-07-01/p5/s2.4/3` (S. 5):
+
+> In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden. Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft. Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»
+  - S. 5: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"`
+- Titel von Abschnitt 2.4 auf S. 4, Passage `2026-07-01/p4/s2.4/1`, Zeichen 0 bis 80: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"`
+- Brücke e-4700.00-1: der Satz von Z01 auf S. 4, Passage `2026-07-01/p4/s2.4/1`
+- Brücke e-4700.00-2: der Satz von Z02 auf S. 4, Passage `2026-07-01/p4/s2.4/2`
+- Brücke e-4700.00-3: der Satz von Z03 auf S. 4, Passage `2026-07-01/p4/s2.4/3`
+- Bezeichnung, wie bei c: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
 
 ### Z06 · Position 4700.00 · Satz T06 · S. 6, Abschnitt 2.5 · GESPERRT
 

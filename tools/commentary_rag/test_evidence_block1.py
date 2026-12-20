@@ -35,7 +35,7 @@ OUTLINE = {
     ("1368.00", "4700.00"): {
         "1368.00": ["value", "grund Z22", "grund Z23", "inkrafttreten Z25", "vorgeschichte Z17",
                     "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z21"],
-        "4700.00": ["value", "grund Z02", "notice no_in_force", "vorgeschichte Z01", "vorgeschichte Z09"],
+        "4700.00": ["value", "grund Z02", "inkrafttreten Z05", "vorgeschichte Z01", "vorgeschichte Z09"],
         "pair": ["zusammenhang Z34", "zusammenhang Z35", "vorgeschichte Z33"],
     },
     ("1012.00", "1745.00"): {
@@ -110,7 +110,7 @@ def test_the_filled_sheet_is_read_without_a_rejected_block() -> None:
     counts = {}
     for r in APPROVALS["rows"]:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    assert (APPROVALS["rejected"], counts) == ([], {"approved": 18, "nicht zeigen": 10, "blocked": 8})
+    assert (APPROVALS["rejected"], counts) == ([], {"approved": 19, "nicht zeigen": 10, "blocked": 7})
 
 
 @pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
@@ -193,7 +193,105 @@ def test_t11_shows_its_printed_hyphen_and_no_other_sentence_changes() -> None:
     assert "NeugeborenenScreening" in STORED["Z21"]  # the stored passage lost the hyphen
     assert seen["Z21"] == STORED["Z21"].replace("NeugeborenenScreening", "Neugeborenen-Screening")
     assert {row_id: text for row_id, text in seen.items() if text != STORED[row_id]} == {"Z21": seen["Z21"]}
-    assert len(seen) == 18
+    assert len(seen) == 19
+
+
+def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_section_bridge() -> None:
+    # Z05, page 5: the sentence says «Diese Änderungen»; section 2.4's title names no position, and
+    # the bridge Erhan confirmed is T02 of the same section (page 4), naming the Auftragstaxe
+    for asked in (("4700.00",), ("1368.00", "4700.00")):
+        block = next(b for b in ANSWERS[asked].positions if b.position == "4700.00")
+        (card,) = [e for e in block.elements if e.kind == "commentary" and e.role == "inkrafttreten"]
+        assert (row_of(card), card.text) == ("Z05", STORED["Z05"])
+        assert card.text.endswith("treten per 1. Juli 2026 in Kraft.")
+        assert [(s.page, s.section) for s in card.segments] == [(5, "2.4")]
+        assert [c.field for c in card.changes] == ["tax_points"]
+        (bridge,) = card.bridges
+        assert (bridge.kind, bridge.text) == ("e", STORED["Z02"])
+        assert "«Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»" in bridge.label
+        assert "nicht, dass der Satz allein von dieser Position spricht" in bridge.label
+        # the bridge sentence and the section's title on page 4, then the workbook row of 4700.00
+        assert [(s.kind, s.page, s.cells) for s in bridge.sources] == [
+            ("commentary_pdf", 4, []), ("commentary_pdf", 4, []), ("full_list_xlsx", None, ["B1007", "D1007"]),
+        ]
+        assert bridge.sources[1].find == ["2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"]
+    # the 2.5 sentences of the same kind stay blocked: their section's title names 1368.00
+    blocked = {r["row_id"]: r["status"] for r in APPROVALS["rows"]}
+    assert [blocked[z] for z in ("Z06", "Z07", "Z16", "Z30", "Z31", "Z04", "Z10")] == ["blocked"] * 7
+
+
+# the state of the check per block, counted by hand from Erhan's decisions (approvals.json):
+# found, shown, read and not shown, blocked by class; every other count is 0
+CHECKS = {
+    "4700.00": ("incomplete", {"found": 16, "shown": 4, "not_shown": 7, "no_link": 3, "page_check": 2}),
+    "1368.00": ("complete", {"found": 9, "shown": 7, "not_shown": 2}),
+    "1012.00": ("complete", {"found": 2, "shown": 2}),
+    "1745.00": ("complete", {"found": 2, "shown": 2}),
+    "pair-a": ("incomplete", {"found": 6, "shown": 3, "not_shown": 1, "no_link": 2}),
+    "pair-b": ("complete", {"found": 1, "shown": 1}),
+}
+
+
+def check_of(block) -> tuple[str, dict]:
+    return block.check.state, {k: v for k, v in block.check.counts.model_dump().items() if v}
+
+
+def test_each_block_states_the_check_of_its_target_from_the_approvals_file() -> None:
+    for asked, built in ANSWERS.items():
+        for block in built.positions:
+            assert check_of(block) == CHECKS[block.position], (asked, block.position)
+        if built.pair:
+            assert check_of(built.pair) == CHECKS["pair-a" if "4700.00" in asked else "pair-b"]
+    # 1012.00: both sentences found were decided, none is history: the notice says complete
+    (block,) = ANSWERS[("1012.00",)].positions
+    (history,) = [e for e in block.elements if e.kind == "notice" and e.code == "no_history"]
+    assert (history.check, history.check_text) == ("complete", ea.CHECK_STATES["complete"])
+
+
+def test_before_z05_was_decided_the_entry_into_force_of_4700_00_read_as_incomplete() -> None:
+    # the approvals of main (block1-edc1f020a919): Z05 blocked without a link to 4700.00, and no
+    # list of targets yet (that file predates it): a target with rows was searched
+    before = copy.deepcopy(APPROVALS)
+    before.pop("targets")
+    z05 = next(r for r in before["rows"] if r["row_id"] == "Z05")
+    for key in ("role", "changes", "segments", "bridges"):
+        z05.pop(key)
+    z05.update(status="blocked", reason="Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz")
+    (block,) = answer(["4700.00"], before).positions
+    assert check_of(block) == ("incomplete", {"found": 16, "shown": 3, "not_shown": 7, "no_link": 4, "page_check": 2})
+    (in_force,) = [e for e in block.elements if e.kind == "notice" and e.code == "no_in_force"]
+    assert in_force.check == "incomplete"
+
+
+def test_the_sheet_s_own_problem_texts_fall_into_their_classes() -> None:
+    classes = {r["row_id"]: ea._blocked_class(r["reason"]) for r in APPROVALS["rows"] if r["status"] == "blocked"}
+    assert classes == {"Z04": "page_check", "Z10": "page_check", "Z06": "no_link", "Z07": "no_link",
+                       "Z16": "no_link", "Z30": "no_link", "Z31": "no_link"}
+
+
+def test_the_check_names_no_sentence_page_or_row_that_is_not_approved() -> None:
+    for built in ANSWERS.values():
+        for block in [*built.positions, *([built.pair] if built.pair else [])]:
+            dumped = block.check.model_dump()
+            assert set(dumped) == {"state", "text", "counts"} and dumped["text"] == ea.CHECK_STATES[dumped["state"]]
+            assert all(isinstance(v, int) for v in dumped["counts"].values())
+
+
+@pytest.mark.parametrize(("position", "cell"), [("1012.00", "J8"), ("1745.00", "J526")])
+def test_the_text_card_names_the_one_date_that_changed_in_the_long_remark(position, cell) -> None:
+    (text,) = [e for e in ANSWERS[(position,)].positions[0].elements if e.kind == "text"]
+    assert (text.from_cell, text.to_cell) == (cell, cell)
+    assert (text.difference.state, text.difference.label) == ("runs", "berechnet")
+    assert [(r.before, r.after) for r in text.difference.runs] == [("01.02.2022", "01.02.2026")]
+    # both wordings stay printed whole, as the hash-checked cells hold them
+    held = {sha: rows(sha, position)["Bemerkungen"][1] for sha in {s.document_sha256 for s in text.sources if s.cells}}
+    assert sorted(held.values()) == sorted([text.from_text, text.to_text])
+
+
+@pytest.mark.parametrize("position", approval_sheet.SINGLES)
+def test_the_sheet_s_cards_are_the_ones_its_state_holds_without_the_computed_difference(position) -> None:
+    # the filled sheet keeps its version: the answer's text difference is no input of a decision
+    assert approval_sheet._cards(INPUTS["briefs"][position], rows) == STATE["cards"][position]
 
 
 @pytest.mark.parametrize(("position", "page", "tax_points"), [("1012.00", 5, "15.4"), ("1745.00", 19, "6.5")])

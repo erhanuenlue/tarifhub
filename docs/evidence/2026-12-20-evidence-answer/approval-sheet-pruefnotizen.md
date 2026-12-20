@@ -16,6 +16,7 @@ Die Seiten beziehen sich auf den [BAG-Kommentar zur Änderung von Anhang 3 KLV p
 | 4 · T01 | Z01 · Vorgeschichte | Der Runde Tisch empfahl eine Kürzung um CHF 10. Das EDI entschied anschliessend über einen anderen Betrag. |
 | 4 · T02 | Z02 · Grund | Das EDI begründet die Aufteilung der Einsparung mit dem Ziel, die Kosten verursachergerechter zu verteilen. Auf die Auftragstaxe entfallen CHF 5 pro Auftrag. |
 | 4 · T03 | Z03 · nicht zeigen | Die Senkung der Auftragstaxe erklärt die neue Obergrenze für zwei Zuschläge. Die Ursache der Senkung selbst bleibt offen. |
+| 5 · T05 | Z05 · Inkrafttreten | Der Satz auf S. 5 stimmt wörtlich mit dem Original überein und setzt die Änderungen von Abschnitt 2.4 per 1. Juli 2026 in Kraft; Brücke e-4700.00-2 nennt die beschlossene Kürzung der Auftragstaxe um CHF 5.- und belegt damit die Einbeziehung von 4700.00, nicht einen ausschliesslichen Bezug des Satzes auf diese Position. |
 | 6 · T06 | Z17 · Vorgeschichte | Das Labor beantragte die Erhöhung im Dezember 2024. Der Satz gibt die damalige Begründung der Antragstellenden wieder. |
 | 6 · T07 | Z18 · nicht zeigen | Der Satz beschreibt das Angebot des Labors. Den Bezug zur aktuellen Anpassung stellt erst die spätere Begründung her. |
 | 6 · T08 | Z19 · Vorgeschichte | Die Kalkulation betrifft den 2025 eingeführten Tarif von 1368.00. |

@@ -1,0 +1,16 @@
+2026-12-20 21:24:58 CET
+[evidence-answer LIVE] Paar 4700.00 + 1368.00: click to last base card 86 ms, to revision 2 113 ms
+  ✓  1 [chromium] › e2e-live/evidence-answer.spec.ts:44:7 › LIVE evidence answer: Paar 4700.00 + 1368.00 (9.8s)
+[evidence-answer LIVE] Paar 1012.00 + 1745.00: click to last base card 77 ms, to revision 2 102 ms
+  ✓  2 [chromium] › e2e-live/evidence-answer.spec.ts:44:7 › LIVE evidence answer: Paar 1012.00 + 1745.00 (5.9s)
+[evidence-answer LIVE] 4700.00: click to last base card 84 ms, to revision 2 108 ms
+  ✓  3 [chromium] › e2e-live/evidence-answer.spec.ts:44:7 › LIVE evidence answer: 4700.00 (4.2s)
+[evidence-answer LIVE] 1368.00: click to last base card 82 ms, to revision 2 108 ms
+  ✓  4 [chromium] › e2e-live/evidence-answer.spec.ts:44:7 › LIVE evidence answer: 1368.00 (3.9s)
+[evidence-answer LIVE] 1012.00: click to last base card 77 ms, to revision 2 108 ms
+  ✓  5 [chromium] › e2e-live/evidence-answer.spec.ts:44:7 › LIVE evidence answer: 1012.00 (2.9s)
+[evidence-answer LIVE] 1745.00: click to last base card 77 ms, to revision 2 103 ms
+  ✓  6 [chromium] › e2e-live/evidence-answer.spec.ts:44:7 › LIVE evidence answer: 1745.00 (3.0s)
+
+  6 passed (30.4s)
+2026-12-20 21:25:29 CET

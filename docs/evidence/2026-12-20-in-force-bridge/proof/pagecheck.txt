@@ -1,0 +1,6 @@
+Z04 S. 5 page spells 54 of 110 stored words
+   stored next: ['Von', '2019', 'bis', '2023', 'nahmen']
+   page next:   ['Von', '2019', '3', 'bis', '2023', 'nahmen']
+Z10 S. 6 page spells 27 of 28 stored words
+   stored next: ['27.', 'Oktober', '2025).']
+   page next:   ['Okto-', 'ber', '2025', '4', ').', 'Bezugnehmend']

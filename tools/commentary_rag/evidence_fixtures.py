@@ -43,6 +43,7 @@ SELECTIONS = {
 }
 # TEST approvals for the mocked journey only: chosen to show every role once, not judged by anyone
 TEST_TICKS = {
+    "Z05": ("e-4700.00-1", "inkrafttreten-taxpunkte"),  # the section bridge e, confirmed below
     "Z13": ("c-4700.00", "grund"),
     "Z17": ("a-1368.00", "vorgeschichte"),
     "Z25": ("b-1368.00", "inkrafttreten-taxpunkte"),
@@ -59,10 +60,12 @@ def test_approvals() -> dict:
     state = json.loads(approval_sheet.STATE.read_text(encoding="utf-8"))
     sheet = _TICKED.sub("- [ ] ", approval_sheet.SHEET.read_text(encoding="utf-8"))  # blank first
     for row_id, (bridges, role) in TEST_TICKS.items():
+        picked = (bridges,) if isinstance(bridges, str) else bridges
         for box in [
-            *(f"bruecke.{b}" for b in ((bridges,) if isinstance(bridges, str) else bridges)),
+            *(f"bruecke.{b}" for b in picked),
             f"rolle.{role}",
             "satz",
+            *(["brueckensatz"] if any(b.startswith(("d-", "e-")) for b in picked) else []),
         ]:
             line = f"- [ ] {row_id}.{box}:"
             if line not in sheet:
@@ -119,7 +122,12 @@ def block1() -> int:
         for row in state["rows"]
         for s in [
             *row["segments"],
-            *(seg for options in row["bridges"].values() for b in options for seg in b.get("segments") or []),
+            *(
+                seg
+                for options in row["bridges"].values()
+                for b in options
+                for seg in [*(b.get("segments") or []), *(b.get("heading") or [])]
+            ),
         ]
     }
     documents = {sha for sha, _ in named}

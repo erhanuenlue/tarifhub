@@ -6,9 +6,11 @@ show, decided by Erhan, one tick at a time.
 the list workbook's rows. No model is called and no wording rule decides anything: a sentence is a
 candidate because its brief found it (``commentary``, ``content``, ``in_force``) or because its
 passage names both numbers of a demo pair; it is cut by ``evidence_cut``; it is offered only with a
-bridge the data shows (a number in it, its section's title, the workbook's designation, or the
-sentence right beside it carrying one of those). A sentence whose cut or page check is not certain
-is printed as blocked, with its reason and without boxes.
+bridge the data shows (a number in it, its section's title, the workbook's designation, the
+sentence right beside it carrying one of those, or, only where none of these exists, another
+sentence of its section carrying one of those while the section's title names no position). A
+sentence whose cut or page check is not certain is printed as blocked, with its reason and without
+boxes.
 
 ``read`` takes only the ticks from the sheet. Every other field comes from the generated state,
 matched by each block's checksum; an unknown, changed or duplicate block is rejected. The result is
@@ -16,8 +18,9 @@ the one approvals file the answer reads (``approvals.json``); every target row i
 its status, and an approved row only with exactly one role, one bridge per position and every
 confirmation.
 
-    python tools/commentary_rag/approval_sheet.py build   # writes the sheet and its state
-    python tools/commentary_rag/approval_sheet.py read    # the ticks into approvals.json
+    python tools/commentary_rag/approval_sheet.py build    # writes the sheet and its state
+    python tools/commentary_rag/approval_sheet.py rebuild  # the same, the ticks of unchanged blocks kept
+    python tools/commentary_rag/approval_sheet.py read     # the ticks into approvals.json
 """
 
 from __future__ import annotations
@@ -166,6 +169,55 @@ def _neighbours(unit: ec.Unit, cut: Sequence[ec.Unit], records: Mapping[str, dic
                     yield other
 
 
+def _same_section(unit: ec.Unit, other: ec.Unit) -> bool:
+    return (
+        other.section == unit.section
+        and other.segments[0].document_sha256 == unit.segments[0].document_sha256
+    )
+
+
+def _section_bridges(  # noqa: PLR0913 - the unit, its section and the position's designation
+    unit: ec.Unit,
+    position: str,
+    cut: Sequence[ec.Unit],
+    heading: ec.Unit | None,
+    designation: dict | None,
+    named: str | None,
+) -> list[dict]:
+    """Bridge e (Abschnittsbrücke): in a section whose title names no position at all, each other
+    sentence of the section, without problems, that carries the position by its number or by the
+    workbook row's designation. It shows that the section's subject includes the position, not
+    that the sentence speaks about this position alone."""
+    if heading is None or heading.problems or ea.POSITION_NUMBER.search(heading.text):
+        return []
+    title = heading.text[len(unit.section) + 1 :]
+    out = []
+    for other in cut:
+        if other is unit or other.kind == "heading" or other.problems or not _same_section(unit, other):
+            continue
+        carries = "a" if position in other.text else ("c" if named and named in _norm(other.text) else None)
+        if carries is None:
+            continue
+        pages = ", ".join(f"S. {n}" for n in sorted({s.page for s in other.segments}))
+        bridge = {
+            "kind": "e",
+            "position": position,
+            "carries": carries,
+            "segments": [_seg(s) for s in other.segments],
+            "heading": [_seg(s) for s in heading.segments],
+            "shown": (
+                f"Abschnittsbrücke: Der Titel von Abschnitt {unit.section} «{title}» nennt keine "
+                f"Position. Ein anderer Satz dieses Abschnitts nennt {position}"
+                + (" mit der Nummer" if carries == "a" else f" mit der Bezeichnung «{designation['text']}»")
+                + f" ({pages}): «{other.text}». {ea.SECTION_BRIDGE_LIMIT}"
+            ),
+        }
+        if carries == "c":
+            bridge["cell"] = designation
+        out.append(bridge)
+    return out
+
+
 def bridges(
     unit: ec.Unit,
     position: str,
@@ -174,20 +226,12 @@ def bridges(
     designation: dict | None,
 ) -> list[dict]:
     """The bridges the data shows between the unit and the position, each as the answer checks it
-    (evidence_answer._bridge_holds) and with what the sheet prints."""
+    (evidence_answer._bridge_holds) and with what the sheet prints. The section bridge (e) is
+    offered only where a to d offer nothing."""
     out = []
     if position in unit.text:
         out.append({"kind": "a", "position": position, "shown": f"Die Nummer {position} steht im Satz"})
-    heading = next(
-        (
-            u
-            for u in cut
-            if u.kind == "heading"
-            and u.section == unit.section
-            and u.segments[0].document_sha256 == unit.segments[0].document_sha256
-        ),
-        None,
-    )
+    heading = next((u for u in cut if u.kind == "heading" and _same_section(unit, u)), None)
     if heading is not None and position in heading.text and not heading.problems:
         out.append(
             {
@@ -232,16 +276,23 @@ def bridges(
         if carries == "c":
             bridge["cell"] = designation
         out.append(bridge)
+    if not out:
+        out = _section_bridges(unit, position, cut, heading, designation, named)
     return out
 
 
+_BY_SENTENCE = ("d", "e")  # the bridges through another sentence: "Brückensatz stimmt" is needed
+
+
 def _options(position: str, options: list[dict]) -> list[dict]:
-    """The bridges as boxes: ``a-<position>``, ``b-…``, ``c-…`` and ``d-<position>-<n>``."""
-    out, n = [], 0
+    """The bridges as boxes: ``a-<position>``, ``b-…``, ``c-…``, ``d-<position>-<n>`` and
+    ``e-<position>-<n>``."""
+    out, n = [], {k: 0 for k in _BY_SENTENCE}
     for b in options:
-        if b["kind"] == "d":
-            n += 1
-        out.append({**b, "option": f"{b['kind']}-{position}" + (f"-{n}" if b["kind"] == "d" else "")})
+        if b["kind"] in n:
+            n[b["kind"]] += 1
+        number = f"-{n[b['kind']]}" if b["kind"] in n else ""
+        out.append({**b, "option": f"{b['kind']}-{position}{number}"})
     return out
 
 
@@ -288,6 +339,11 @@ def roles(target: tuple[str, ...], changes: Mapping[str, list[ea.ChangeId]]) -> 
 # --------------------------------------------------------------------------- #
 
 
+def targets() -> list[tuple[str, ...]]:
+    """The targets the sheet searches, in its order: each position, then each pair (sorted)."""
+    return [(p,) for p in SINGLES] + [tuple(sorted(p)) for p in PAIRS]
+
+
 def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
     *,
     briefs: Mapping[str, dict],
@@ -307,8 +363,7 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
         names[p] = designation(workbook["document_sha256"], p) if workbook else None
     texts: dict[str, dict] = {}
     rows_out = []
-    targets = [(p,) for p in SINGLES] + [tuple(sorted(p)) for p in PAIRS]
-    for target in targets:
+    for target in targets():
         for unit in found.get(target, []):
             text_id = texts.setdefault(
                 unit.unit_id, {"text_id": f"T{len(texts) + 1:02d}", **_text_entry(unit, cut, records)}
@@ -386,8 +441,14 @@ def _context(unit: ec.Unit) -> str:
 
 
 def _cards(brief: dict, rows: ea.RowReader) -> list[dict]:
+    """The cards the sheet prints beside the decisions: a text card with both wordings whole, not
+    its computed difference (the answer's, no input of a decision: a filled sheet keeps its
+    version)."""
     value = ea.value_card(brief, FROM, TO)
-    return [e.model_dump() for e in (value, *ea.text_cards(brief, FROM, TO, rows))]
+    return [
+        e.model_dump(exclude={"difference"}) if e.kind == "text" else e.model_dump()
+        for e in (value, *ea.text_cards(brief, FROM, TO, rows))
+    ]
 
 
 # --------------------------------------------------------------------------- #
@@ -406,10 +467,15 @@ def _card_line(card: dict) -> str:
         return f"Taxpunkte unverändert {card['to_value']} TP. Quellen: {pages}."
     if card["kind"] == "text":
         cells = " und ".join(
-            f"{ea.long_date(s['edition'])} Zelle {s['cells'][0]}" for s in card["sources"]
+            f"{ea.long_date(s['edition'])} Zelle {s['cells'][0]}"
+            for s in card["sources"]
+            if s["mode"] == "cells"
+        )
+        rows = "".join(
+            f"; {s['label']} S. {s['page']}" for s in card["sources"] if s["mode"] == "row"
         )
         return (
-            f"Spalte {card['column']} ({cells}): vorher «{card['from_text']}», neu "
+            f"Spalte {card['column']} ({cells}{rows}): vorher «{card['from_text']}», neu "
             f"«{card['to_text']}». Aus den beiden Listenfassungen übernommen."
         )
     return f"Hinweis: {card['text']}" + (f" (Spalte {card['column']})" if card.get("column") else "")
@@ -448,7 +514,7 @@ def render(body: dict) -> str:
         "anderer Text, den Sie hier ändern, wird nicht übernommen.",
         "- Ein Satz wird nur gezeigt, wenn in seinem Block genau eine Rolle, pro Position genau "
         "eine Brücke und «Anfang und Ende des Satzes stimmen» angekreuzt sind (bei einer Brücke "
-        "über den Satz daneben zusätzlich «Brückensatz stimmt»).",
+        "über einen anderen Satz, daneben oder im Abschnitt, zusätzlich «Brückensatz stimmt»).",
         "- «nicht zeigen» und Blöcke ohne Kreuz geben nichts frei.",
         "- Ein Block, dessen Prüfsumme nicht mehr stimmt, wird abgelehnt: bitte nur die Kästchen "
         "ändern.",
@@ -524,7 +590,7 @@ def render(body: dict) -> str:
                 out.append(f"- [ ] {r['row_id']}.rolle.{role['option']}: {label}")
             out.append(f"- [ ] {r['row_id']}.rolle.nicht-zeigen: nicht zeigen")
             out += ["", "Bestätigung:", "", f"- [ ] {r['row_id']}.satz: Anfang und Ende des Satzes stimmen"]
-            if any(b["kind"] == "d" for options in r["bridges"].values() for b in options):
+            if any(b["kind"] in _BY_SENTENCE for options in r["bridges"].values() for b in options):
                 out.append(f"- [ ] {r['row_id']}.brueckensatz: Brückensatz stimmt")
             out.append("")
     if body["lost"]:
@@ -643,9 +709,43 @@ def read(sheet: str, body: dict) -> dict:
         "schema": ea.APPROVALS_SCHEMA,
         "comparison_key": body["comparison_key"],
         "sheet": body["sheet"],
+        # every target the sheet searched, one without rows included: the answer states "nothing
+        # found" only for these, any other target is "not checked"
+        "targets": [list(t) for t in targets()],
         "rows": rows,
         "rejected": rejected,
     }
+
+
+def carry(old_sheet: str, old_body: dict, new_body: dict) -> tuple[str, list[str], list[str]]:
+    """The new sheet with the ticks of the filled one, mechanically: a block's boxes are ticked
+    again only where the new state holds the same row ID with the same checksum (then its texts,
+    bridges and roles are those that were ticked). Returns the sheet, the blocks carried and the
+    ticked blocks that arrive blank because their row changed. A filled sheet that cannot be read
+    against its own state carries nothing (ValueError)."""
+    altered = _altered(old_body, old_sheet)
+    if altered is not None:
+        raise ValueError(altered)
+    blocks, rejected = ticks(old_sheet)
+    if rejected:
+        raise ValueError(f"abgelehnt: {rejected}")
+    old = {r["row_id"]: r["checksum"] for r in old_body["rows"]}
+    new = {r["row_id"]: r["checksum"] for r in new_body["rows"]}
+    text = render(new_body)
+    carried, dropped = [], []
+    for row_id, block in blocks.items():
+        if not block["ticked"]:
+            continue
+        if block["checksum"] != old.get(row_id) or new.get(row_id) != old.get(row_id):
+            dropped.append(row_id)
+            continue
+        for box in block["ticked"]:
+            line = f"- [ ] {row_id}.{box}:"
+            if text.count(line) != 1:
+                raise ValueError(f"{row_id}.{box}: box not once in the new sheet")
+            text = text.replace(line, f"- [x] {row_id}.{box}:")
+        carried.append(row_id)
+    return text, carried, dropped
 
 
 def _decide(row: dict, block: dict | None):
@@ -662,7 +762,7 @@ def _decide(row: dict, block: dict | None):
     options = {f"bruecke.{b['option']}": b for bs in row["bridges"].values() for b in bs}
     role_options = {f"rolle.{r['option']}": r for r in row["roles"]}
     boxes = {*options, *role_options, "rolle.nicht-zeigen", "satz"}
-    if any(b["kind"] == "d" for b in options.values()):
+    if any(b["kind"] in _BY_SENTENCE for b in options.values()):
         boxes.add("brueckensatz")
     ticked = block["ticked"]
     if any(t not in boxes for t in ticked):
@@ -683,7 +783,7 @@ def _decide(row: dict, block: dict | None):
         return "undecided", "nicht genau eine Brücke pro Position angekreuzt", None
     if "satz" not in ticked:
         return "undecided", "Anfang und Ende des Satzes nicht bestätigt", None
-    if any(b["kind"] == "d" for b in picked) and "brueckensatz" not in ticked:
+    if any(b["kind"] in _BY_SENTENCE for b in picked) and "brueckensatz" not in ticked:
         return "undecided", "Brückensatz nicht bestätigt", None
     return "approved", None, (picked_roles[0], picked)
 
@@ -805,6 +905,20 @@ def main(argv: Iterable[str]) -> int:  # pragma: no cover - run by hand
             _write(APPROVALS, json.dumps(empty, ensure_ascii=False, indent=1) + "\n")
         counts = {s: sum(1 for r in body["rows"] if r["status"] == s) for s in ("open", "blocked")}
         print(json.dumps({"sheet": body["sheet"], "rows": len(body["rows"]), "texts": len(body["texts"]), **counts}))
+        return 0
+    if command == "rebuild":  # build, carrying the filled sheet's ticks to every unchanged block
+        old_body = json.loads(STATE.read_text(encoding="utf-8"))
+        old_sheet = SHEET.read_text(encoding="utf-8")
+        body = state(**load())
+        text, carried, dropped = carry(old_sheet, old_body, body)
+        _write(STATE, json.dumps(body, ensure_ascii=False, indent=1) + "\n")
+        _write(SHEET, text + "\n")
+        changed = [
+            r["row_id"]
+            for r in body["rows"]
+            if {o["row_id"]: o["checksum"] for o in old_body["rows"]}.get(r["row_id"]) != r["checksum"]
+        ]
+        print(json.dumps({"sheet": body["sheet"], "carried": len(carried), "dropped": dropped, "changed": changed}))
         return 0
     if command == "read":
         body = json.loads(STATE.read_text(encoding="utf-8"))

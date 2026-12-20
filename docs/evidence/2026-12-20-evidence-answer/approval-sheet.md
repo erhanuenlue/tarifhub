@@ -1,15 +1,15 @@
 # Freigabebogen Block 1: Belegantwort Januar → Juli 2026
 
-Fassung `block1-edc1f020a919`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
+Fassung `block1-be20388a7a58`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
 
 ## So kreuzen Sie an
 
 - Ersetzen Sie in einer Zeile `[ ]` durch `[x]`. Gelesen werden nur diese Kästchen; anderer Text, den Sie hier ändern, wird nicht übernommen.
-- Ein Satz wird nur gezeigt, wenn in seinem Block genau eine Rolle, pro Position genau eine Brücke und «Anfang und Ende des Satzes stimmen» angekreuzt sind (bei einer Brücke über den Satz daneben zusätzlich «Brückensatz stimmt»).
+- Ein Satz wird nur gezeigt, wenn in seinem Block genau eine Rolle, pro Position genau eine Brücke und «Anfang und Ende des Satzes stimmen» angekreuzt sind (bei einer Brücke über einen anderen Satz, daneben oder im Abschnitt, zusätzlich «Brückensatz stimmt»).
 - «nicht zeigen» und Blöcke ohne Kreuz geben nichts frei.
 - Ein Block, dessen Prüfsumme nicht mehr stimmt, wird abgelehnt: bitte nur die Kästchen ändern.
 - Die Rolle sagt, wofür der Satz in der Antwort steht. Inkrafttreten gilt nur für die genannte Änderung; Zusammenhang nur für genau dieses Paar.
-- Umfang: 28 Entscheidungen zu 19 verschiedenen Sätzen, 8 gesperrte Zeilen ohne Kästchen. Lesezeit ehrlich geschätzt: etwa 30 Minuten.
+- Umfang: 29 Entscheidungen zu 19 verschiedenen Sätzen, 7 gesperrte Zeilen ohne Kästchen. Lesezeit ehrlich geschätzt: etwa 30 Minuten.
 - Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
 
 ## Teil 1: Die Sätze, jeder einmal
@@ -245,13 +245,29 @@ Satz T04: beginnt «Die Gründe für die Tarifsenkungen sind folgende: • Vorsi
 
 Gesperrt, nicht freigebbar: Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort).
 
-#### Z05 · Satz T05 · S. 5 · GESPERRT
+#### Z05 · Satz T05 · S. 5
 
-Prüfsumme: `6c7a6376389d1f8f`
+Prüfsumme: `df31f1b7b5ff1307`
 
 Satz T05: beginnt «Diese Änderungen, bei denen es sich um im Verhältnis zu …»
 
-Gesperrt, nicht freigebbar: Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz.
+Brücke (genau eine pro Position):
+
+- [ ] Z05.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [x] Z05.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z05.bruecke.e-4700.00-3: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+
+Rolle (genau eine):
+
+- [ ] Z05.rolle.grund: Grund der Änderung
+- [x] Z05.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z05.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z05.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [x] Z05.satz: Anfang und Ende des Satzes stimmen
+- [x] Z05.brueckensatz: Brückensatz stimmt
 
 #### Z06 · Satz T06 · S. 6 · GESPERRT
 
@@ -649,7 +665,7 @@ Bestätigung:
 ### Position 1012.00
 
 - Karte: Taxpunkte unverändert 15.4 TP. Quellen: Analysenliste (PDF) vom 1. Januar 2026 S. 71, Analysenliste (PDF) vom 1. Juli 2026 S. 71.
-- Karte: Spalte Bemerkungen (1. Januar 2026 Zelle J8 und 1. Juli 2026 Zelle J8): vorher «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.», neu «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.». Aus den beiden Listenfassungen übernommen.
+- Karte: Spalte Bemerkungen (1. Januar 2026 Zelle J8 und 1. Juli 2026 Zelle J8; Amtliche Änderung (PDF) S. 5): vorher «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.», neu «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.». Aus den beiden Listenfassungen übernommen.
 
 #### Z26 · Satz T18 · S. 3
 
@@ -697,7 +713,7 @@ Bestätigung:
 ### Position 1745.00
 
 - Karte: Taxpunkte unverändert 6.5 TP. Quellen: Analysenliste (PDF) vom 1. Januar 2026 S. 593, Analysenliste (PDF) vom 1. Juli 2026 S. 593.
-- Karte: Spalte Bemerkungen (1. Januar 2026 Zelle J526 und 1. Juli 2026 Zelle J526): vorher «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an
+- Karte: Spalte Bemerkungen (1. Januar 2026 Zelle J526 und 1. Juli 2026 Zelle J526; Amtliche Änderung (PDF) S. 19): vorher «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an
 Patientenblutproben", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.», neu «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an
 Patientenblutproben", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.». Aus den beiden Listenfassungen übernommen.
 
@@ -864,9 +880,9 @@ Bestätigung:
 ### Paar 1012.00 und 1745.00
 
 - Karte 1012.00: Taxpunkte unverändert 15.4 TP. Quellen: Analysenliste (PDF) vom 1. Januar 2026 S. 71, Analysenliste (PDF) vom 1. Juli 2026 S. 71.
-- Karte 1012.00: Spalte Bemerkungen (1. Januar 2026 Zelle J8 und 1. Juli 2026 Zelle J8): vorher «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.», neu «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.». Aus den beiden Listenfassungen übernommen.
+- Karte 1012.00: Spalte Bemerkungen (1. Januar 2026 Zelle J8 und 1. Juli 2026 Zelle J8; Amtliche Änderung (PDF) S. 5): vorher «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.», neu «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.». Aus den beiden Listenfassungen übernommen.
 - Karte 1745.00: Taxpunkte unverändert 6.5 TP. Quellen: Analysenliste (PDF) vom 1. Januar 2026 S. 593, Analysenliste (PDF) vom 1. Juli 2026 S. 593.
-- Karte 1745.00: Spalte Bemerkungen (1. Januar 2026 Zelle J526 und 1. Juli 2026 Zelle J526): vorher «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an
+- Karte 1745.00: Spalte Bemerkungen (1. Januar 2026 Zelle J526 und 1. Juli 2026 Zelle J526; Amtliche Änderung (PDF) S. 19): vorher «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an
 Patientenblutproben", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.», neu «Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an
 Patientenblutproben", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.». Aus den beiden Listenfassungen übernommen.
 

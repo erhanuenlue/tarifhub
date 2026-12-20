@@ -343,6 +343,51 @@ def test_a_text_change_shows_the_workbooks_wording_with_both_cells() -> None:
     ]
 
 
+def test_a_text_card_names_the_changed_words_as_calculated_and_keeps_both_wordings_whole() -> None:
+    (block,) = answer(["1012.00"]).positions
+    text = block.elements[1]
+    assert (text.from_text, text.to_text) == (OLD_REF, NEW_REF)
+    assert text.difference.label == "berechnet"
+    assert (text.difference.state, [(r.before, r.after) for r in text.difference.runs]) == (
+        "runs", [("01.02.2022", "01.02.2026")],
+    )
+
+
+def runs(a: str, b: str) -> tuple[str, list[tuple[str, str]]]:
+    d = ea.word_difference(a, b)
+    return d.state, [(r.before, r.after) for r in d.runs]
+
+
+def test_the_difference_is_by_words_and_a_line_break_or_spacing_is_none() -> None:
+    assert runs(OLD_REF, OLD_REF) == ("same_words", [])
+    assert runs(OLD_REF, OLD_REF.replace(" an ", " an\n").replace(", ", ",  ")) == ("same_words", [])
+    # a word put in, a word taken out, a word replaced: each run as the cell spells it
+    assert runs("gültig ab 01.02.2022.", "gültig erst ab 01.02.2022.") == ("runs", [("", "erst")])
+    assert runs("der SVTM und der B-CH SRK", "der SVTM und SRK") == ("runs", [("der B-CH", "")])
+    assert runs("um CHF 10.- zu senken", "um CHF 5.- zu senken") == ("runs", [("10", "5")])  # «.» and «-» are equal
+
+
+def test_many_or_long_changes_give_the_fixed_statement_not_runs() -> None:
+    # the bound: at most 3 runs, each at most 6 words on either side
+    three = "a b c d e f g h i"
+    assert runs(three, "a X c d Y f g Z i")[0] == "runs"
+    assert runs(three, "X b X d X f X h i") == ("several", [])  # four runs
+    assert runs("a b c d e f g h", "a 1 2 3 4 5 6 h")[0] == "runs"  # one run of six words
+    assert runs("a b c d e f g h i", "a 1 2 3 4 5 6 7 i") == ("several", [])  # seven
+    whole = ea.word_difference(OLD_REF, "Die Bestimmung entfällt ersatzlos, siehe neue Fassung des Handbuchs zur Analysenliste.")
+    assert (whole.state, whole.runs, whole.text) == ("several", [], ea.DIFFERENCE_TEXTS["several"])
+
+
+def test_a_run_shows_only_words_its_own_cell_holds() -> None:
+    for a, b in ((OLD_REF, NEW_REF), ("Die Taxe 4700.00 sinkt", "Die Taxe 4700.00 steigt deutlich")):
+        for run in ea.word_difference(a, b).runs:
+            assert run.before in " ".join(a.split()) and run.after in " ".join(b.split())
+    with pytest.raises(ValueError):  # a statement of its own, or runs beside the fixed statement
+        ea.TextDifference(state="several", text="Anders formuliert")
+    with pytest.raises(ValueError):
+        ea.TextDifference(state="several", text=ea.DIFFERENCE_TEXTS["several"], runs=[ea.WordRun(before="a", after="b")])
+
+
 def test_a_text_card_names_the_amendment_only_where_the_brief_confirms_its_row() -> None:
     unconfirmed = briefs()
     unconfirmed["1012.00"]["item"]["checks"][0]["status"] = "to_check"
@@ -722,6 +767,141 @@ def test_a_sentence_is_shown_as_its_page_prints_it_and_stays_bound_to_the_stored
 
 
 # --- the console's copy of the closed lists -------------------------------------------------
+
+
+# --- the state of the check: counts and reason classes from the approvals file's rows ----------
+
+TARGETS = [["4700.00"], ["1368.00"], ["1012.00"], ["1745.00"], ["1368.00", "4700.00"], ["1012.00", "1745.00"]]
+
+
+def kept(row_id: str, target: list[str], status: str, reason: str | None = None) -> dict:
+    """A row the approvals file keeps without an approval (approval_sheet.read)."""
+    return {"row_id": row_id, "sheet": "test", "comparison_key": KEY, "target": target,
+            "text_sha256": "0" * 64, "status": status, "reason": reason}
+
+
+NO_LINK = "Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz"
+PAGE = "Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort)"
+CUT_UNSURE = "Ende nach «bzw.» nicht sicher (Abkürzung)"
+
+
+def checked(positions, rows, targets=TARGETS):
+    asked = sorted(positions)
+    return ea.build(
+        answer_id="ea-test", revision=1, created_at="2026-12-20T00:00:00+00:00", mode="Mock",
+        question=ea.Question(positions=asked, from_edition=JAN, to_edition=JUL, comparison_key=KEY),
+        status=ea.Currency(), briefs={p: briefs().get(p) for p in asked}, records=RECORDS,
+        approvals={"rows": rows} if targets is None else {"targets": targets, "rows": rows}, rows=rows_reader,
+        search=ea.SearchInfo(state="ausstehend"),
+    )
+
+
+def rows_reader(sha: str, position: str):
+    return rows(sha, position)
+
+
+def counts(check) -> dict:
+    return {k: v for k, v in check.counts.model_dump().items() if v}
+
+
+def role_cases(block) -> dict:
+    return {e.code: e.check for e in block.elements if e.kind == "notice" and e.code in ea._ROLE_NOTICE.values()}
+
+
+def test_each_block_states_its_check_and_each_role_notice_its_case() -> None:
+    rows_ = [
+        GRUND_4700,
+        kept("Z05", ["4700.00"], "nicht zeigen"),
+        kept("Z06", ["4700.00"], "blocked", NO_LINK),
+        kept("Z07", ["4700.00"], "blocked", PAGE),
+        kept("Z08", ["4700.00"], "blocked", f"abgelehnt: gesperrte Zeile angekreuzt; {CUT_UNSURE}; {NO_LINK}"),
+        kept("Z09", ["4700.00"], "undecided"),
+        IN_FORCE_1368,
+        kept("Z11", ["1368.00"], "nicht zeigen"),
+    ]
+    built = checked(["1368.00", "4700.00"], rows_)
+    by = {b.position: b for b in built.positions}
+    # 4700.00: a blocked row and an undecided one leave the check incomplete
+    assert by["4700.00"].check.state == "incomplete"
+    assert counts(by["4700.00"].check) == {"found": 6, "shown": 1, "not_shown": 1, "no_link": 1, "page_check": 1, "cut": 1, "undecided": 1}
+    assert role_cases(by["4700.00"]) == {"no_in_force": "incomplete", "no_history": "incomplete"}
+    # 1368.00: every found sentence decided, none under the reason or the history
+    assert by["1368.00"].check.state == "complete"
+    assert counts(by["1368.00"].check) == {"found": 2, "shown": 1, "not_shown": 1}
+    assert role_cases(by["1368.00"]) == {"no_reason": "complete", "no_history": "complete"}
+    # the pair: the sheet searched it and found nothing
+    assert (built.pair.check.state, counts(built.pair.check)) == ("nothing_found", {})
+    assert role_cases(built.pair) == {"no_connection": "nothing_found", "no_history": "nothing_found"}
+    for check in (by["4700.00"].check, by["1368.00"].check, built.pair.check):
+        assert check.text == ea.CHECK_STATES[check.state]
+    for e in [*by["4700.00"].elements, *by["1368.00"].elements, *built.pair.elements]:
+        if e.kind == "notice" and e.check:
+            assert e.check_text == ea.CHECK_STATES[e.check]
+
+
+def test_a_target_the_sheet_did_not_search_is_not_checked_never_nothing_found() -> None:
+    for targets in ([], [["4700.00"]]):
+        (block,) = checked(["1368.00"], [], targets).positions
+        assert (block.check.state, block.check.counts) == ("not_checked", None)
+        assert set(role_cases(block).values()) == {"not_checked"}
+    (block,) = answer(["1368.00"]).positions  # an approvals file without targets
+    assert block.check.state == "not_checked"
+
+
+def test_without_a_list_of_targets_a_target_with_rows_was_searched_one_without_is_not_checked() -> None:
+    rows_ = [GRUND_4700, kept("Z05", ["4700.00"], "blocked", NO_LINK)]
+    built = checked(["1368.00", "4700.00"], rows_, targets=None)
+    by = {b.position: b for b in built.positions}
+    assert (by["4700.00"].check.state, counts(by["4700.00"].check)) == ("incomplete", {"found": 2, "shown": 1, "no_link": 1})
+    assert by["1368.00"].check.state == "not_checked"
+    assert built.pair.check.state == "not_checked"
+
+
+def test_a_withheld_block_states_no_check_its_content_is_held_back() -> None:
+    # counts beside a block that shows nothing would name sentences as shown or void that the
+    # reader cannot see: a stale or missing position, and its pair, carry no check
+    rows_ = [GRUND_4700, IN_FORCE_1368]
+    for status in (ea.Currency(stale=["1368.00"]), ea.Currency(missing=["1368.00"])):
+        built = ea.build(
+            answer_id="ea-test", revision=1, created_at="2026-12-20T00:00:00+00:00", mode="Mock",
+            question=ea.Question(positions=["1368.00", "4700.00"], from_edition=JAN, to_edition=JUL, comparison_key=KEY),
+            status=status, briefs=briefs(), records=RECORDS, approvals={"targets": TARGETS, "rows": rows_},
+            rows=rows_reader, search=ea.SearchInfo(state="ausstehend"),
+        )
+        by = {b.position: b for b in built.positions}
+        assert (by["1368.00"].check, built.pair.check) == (None, None)
+        assert by["4700.00"].check.state == "complete"
+
+
+def test_an_approval_that_no_longer_holds_counts_as_void_and_leaves_the_check_incomplete() -> None:
+    spoiled = {**GRUND_4700, "text_sha256": "0" * 64}
+    (block,) = checked(["4700.00"], [spoiled]).positions
+    assert (block.check.state, counts(block.check)) == ("incomplete", {"found": 1, "void": 1})
+    assert "approval_void" in [e.code for e in block.elements if e.kind == "notice"]
+
+
+def test_the_counts_and_cases_are_structured_and_the_texts_fixed() -> None:
+    check = ea.Check(state="complete", text=ea.CHECK_STATES["complete"], counts=ea.CheckCounts(found=1, shown=1))
+    with pytest.raises(ValueError):
+        ea.Check(state="complete", text="Alles geprüft.", counts=check.counts)
+    with pytest.raises(ValueError):  # the counts do not add up
+        ea.CheckCounts(found=2, shown=1)
+    with pytest.raises(ValueError):  # a state the counts contradict
+        ea.Check(state="nothing_found", text=ea.CHECK_STATES["nothing_found"], counts=check.counts)
+    with pytest.raises(ValueError):
+        ea.Notice(code="no_reason", text=ea.NOTICES["no_reason"], check="complete", check_text="frei")
+    with pytest.raises(ValueError):  # only a role notice carries a case
+        ea.Notice(code="value_unconfirmed", text=ea.NOTICES["value_unconfirmed"], check="complete",
+                  check_text=ea.CHECK_STATES["complete"])
+
+
+def test_the_console_knows_the_same_check_states_and_count_labels() -> None:
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    for name, expected in (("CHECK_STATES", ea.CHECK_STATES), ("CHECK_COUNTS", ea.CHECK_COUNTS)):
+        block = re.search(rf"export const {name} = \{{(.*?)\}} as const;", console, re.S)
+        assert block is not None, name
+        assert dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M)) == expected, name
+    assert set(typing.get_args(ea.CheckState)) == set(ea.CHECK_STATES)
 
 
 def test_the_console_knows_the_same_notice_codes_with_the_same_fixed_texts() -> None:

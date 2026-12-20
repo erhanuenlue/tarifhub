@@ -36,6 +36,8 @@ liefen über das ChatGPT-Abonnement.
 
 ## Freigabebogen Block 1
 
+Nachtrag: Seit der Fassung `block1-be20388a7a58` ist Z05 über die Abschnittsbrücke freigegeben, mit dem Stand der Prüfung je Block und dem Unterschied im Wortlaut: [2026-12-20-in-force-bridge.md](2026-12-20-in-force-bridge.md). Die Zahlen dieses Abschnitts beschreiben PR #220.
+
 Der Bogen der Fassung `block1-edc1f020a919` hat 36 Blöcke: 28 zur Entscheidung und 8 gesperrte ohne Kästchen (6 ohne
 Brücke zu 4700.00, 2 deren Seitenwörter den Text nicht genau ergeben). Der Autor hat entschieden: 18 freigegeben, 10 «nicht zeigen». Der Leser hat den Bogen gegen den Zustand geprüft
 (Zustands-Hash, Fassungszeile, Prüfsumme jeder Zeile, keine doppelte Zeile): 0 Blöcke abgelehnt. Die Begründungen des Autors

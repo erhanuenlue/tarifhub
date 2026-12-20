@@ -32,6 +32,18 @@
     "to_edition": "2026-07-01",
     "difference": "-5.0",
     "difference_label": "berechnet",
+    "frozen": [
+     {
+      "edition": "2026-01-01",
+      "version": 1,
+      "record_hash": "21a2e84466c242ce65905f09a0f02ef0b772f96c4860cd053c385f8717e334db"
+     },
+     {
+      "edition": "2026-07-01",
+      "version": 2,
+      "record_hash": "45897b85bed583653605c058a25708f18c993f1c8aa68dfea5bdc85de00a2e75"
+     }
+    ],
     "sources": [
      {
       "kind": "amendment_pdf",
@@ -103,6 +115,18 @@
     "to_edition": "2026-07-01",
     "difference": "+5.0",
     "difference_label": "berechnet",
+    "frozen": [
+     {
+      "edition": "2026-01-01",
+      "version": 1,
+      "record_hash": "2a6476e500a96120b47f8318fa9b37f0ee7bbe51276d857252abf9f180b6ceef"
+     },
+     {
+      "edition": "2026-07-01",
+      "version": 2,
+      "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c"
+     }
+    ],
     "sources": [
      {
       "kind": "amendment_pdf",
@@ -169,6 +193,18 @@
     "to_edition": "2026-07-01",
     "difference": null,
     "difference_label": null,
+    "frozen": [
+     {
+      "edition": "2026-01-01",
+      "version": 1,
+      "record_hash": "2777db5c6091298a0933d10d5f1fd71564af9ca103151a72bd6be4a712c6c9ee"
+     },
+     {
+      "edition": "2026-07-01",
+      "version": 2,
+      "record_hash": "89fb3a6027af9c5817875ec48932735c4713d913de8b5b44328f86cde375ae60"
+     }
+    ],
     "sources": [
      {
       "kind": "full_list_pdf",
@@ -221,6 +257,22 @@
     "label": "Aus den beiden Listenfassungen übernommen",
     "sources": [
      {
+      "kind": "amendment_pdf",
+      "label": "Amtliche Änderung (PDF)",
+      "edition": "2026-07-01",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "mode": "row",
+      "page": 5,
+      "find": [
+       "1012.00",
+       "15.4"
+      ],
+      "occurrence": null,
+      "position": null,
+      "cells": [],
+      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+     },
+     {
       "kind": "full_list_xlsx",
       "label": "Analysenliste (Arbeitsmappe)",
       "edition": "2026-01-01",
@@ -266,6 +318,18 @@
     "to_edition": "2026-07-01",
     "difference": null,
     "difference_label": null,
+    "frozen": [
+     {
+      "edition": "2026-01-01",
+      "version": 1,
+      "record_hash": "b68ca66c0d0f47f7d13320f4d9ae521f7e395f25f72c86d42c8d8b194fb08899"
+     },
+     {
+      "edition": "2026-07-01",
+      "version": 2,
+      "record_hash": "8ac0f90eede86a7840b9a67336b60d189761783cb27ee5d8cb6f9dc2033214b0"
+     }
+    ],
     "sources": [
      {
       "kind": "full_list_pdf",
@@ -317,6 +381,22 @@
     "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
     "label": "Aus den beiden Listenfassungen übernommen",
     "sources": [
+     {
+      "kind": "amendment_pdf",
+      "label": "Amtliche Änderung (PDF)",
+      "edition": "2026-07-01",
+      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+      "mode": "row",
+      "page": 19,
+      "find": [
+       "1745.00",
+       "6.5"
+      ],
+      "occurrence": null,
+      "position": null,
+      "cells": [],
+      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19"
+     },
      {
       "kind": "full_list_xlsx",
       "label": "Analysenliste (Arbeitsmappe)",
@@ -987,13 +1067,178 @@
      "sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02"
     }
    ],
-   "status": "blocked",
-   "problems": [
-    "Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz"
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 686,
+        "end": 997,
+        "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-1"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/2",
+        "start": 0,
+        "end": 433,
+        "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-2"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/3",
+        "start": 0,
+        "end": 164,
+        "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-3"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
    ],
-   "bridges": {},
-   "roles": [],
-   "checksum": "6c7a6376389d1f8f"
+   "checksum": "df31f1b7b5ff1307"
   },
   {
    "row_id": "Z06",
@@ -3881,5 +4126,5 @@
   }
  ],
  "lost": [],
- "sheet": "block1-edc1f020a919"
+ "sheet": "block1-be20388a7a58"
 }

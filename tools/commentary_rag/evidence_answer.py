@@ -13,16 +13,24 @@ the object holds only
 * commentary sentences Erhan approved (COMMENTARY): each one under its role, with the bridge that
   makes its link to the asked change visible, read from the passages of the comparison's index
   revision and shown only while every bound hash and span still matches;
-* fixed notices (NOTICE) from a closed list, where evidence or an approval is missing.
+* fixed notices (NOTICE) from a closed list, where evidence or an approval is missing;
+* the state of the check (``Check``) of each block's target, from the rows the approvals file keeps
+  for it: whether the approval sheet searched the target, how many sentences it found, how each was
+  decided (shown, read and not shown, an approval that no longer holds, undecided) and why one
+  could not be put before the author, by class (no visible link to the position, the page check
+  failed, the cut or the place is not certain). A role notice carries that state as its case.
 
 The order is fixed: per position VALUE, TEXT, then the roles in the order of ``ROLES``; the pair's
-elements last. Which sentences exist, are open or are blocked is never shown. The simple search
+elements last; each block's check after its elements. Which sentences were found, decided or
+blocked is shown only as these counts and classes: no text, page or row ID of a sentence that is
+not approved stands anywhere in the answer. The simple search
 (``SEARCH_WAY``) only records whether it found the parts of an approved sentence; it never decides
 what is shown.
 """
 
 from __future__ import annotations
 
+import difflib
 import hashlib
 import re
 from collections.abc import Callable, Mapping, Sequence
@@ -98,6 +106,28 @@ NoticeCode = Literal[
     "pair_missing",
     "search_unavailable",
 ]
+# the state of the check of one target's commentary sentences (``Check``), a closed list: the
+# block states it once, each role notice of that block carries it as its case
+CHECK_STATES = {
+    "not_checked": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+    "nothing_found": "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
+    "complete": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+    "incomplete": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+}
+CheckState = Literal["not_checked", "nothing_found", "complete", "incomplete"]
+# the counts of a check, in the order the console shows them, with their fixed labels: the
+# sentences found, how each was decided, and why a sentence could not be put before the author
+CHECK_COUNTS = {
+    "found": "gefunden",
+    "shown": "gezeigt",
+    "not_shown": "gelesen und nicht gezeigt",
+    "void": "freigegeben, passt nicht mehr zu den Quellen",
+    "undecided": "noch nicht entschieden",
+    "no_link": "nicht vorlegbar: keine sichtbare Verbindung zur Position",
+    "page_check": "nicht vorlegbar: Seitenprüfung fehlgeschlagen",
+    "cut": "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher",
+}
+CHECK_HEADING = "Stand der Prüfung"
 _PAIR_ROLES = ("zusammenhang", "vorgeschichte")
 _ROLE_NOTICE = {
     "grund": "no_reason",
@@ -112,6 +142,13 @@ SOURCE_LABELS = {
     "commentary_pdf": "Kommentar des BAG (PDF)",
 }
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
+# a position number of the list (``4700.00``): a section title that names one belongs to it
+POSITION_NUMBER = re.compile(r"\b\d{4}\.\d{2}\b")
+# what a section bridge (e) shows, and what it does not
+SECTION_BRIDGE_LIMIT = (
+    "Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der "
+    "Satz allein von dieser Position spricht."
+)
 _SHA = re.compile(r"[0-9a-f]{64}")
 
 
@@ -204,6 +241,75 @@ class ValueCard(_Strict):
     sources: list[SourceRef]
 
 
+# a word of a text cell: letters and digits, joined by a stop, hyphen, slash or comma inside
+# (01.02.2026, B-CH, 42,5, www.bag.admin.ch/ref), or one sign of punctuation
+_WORD = re.compile(r"[^\W_]+(?:[.\-/,][^\W_]+)*|[^\w\s]|_")
+# the bound of a named difference: at most this many changed runs, each at most this many words
+# on either side; beyond it the card states that the wording differs in several places
+MAX_RUNS, MAX_RUN_WORDS = 3, 6
+DIFFERENCE_TEXTS = {
+    "several": "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+    "same_words": "Gleicher Wortlaut: Abstände und Zeilenumbrüche zählen nicht als Unterschied",
+}
+
+
+class WordRun(_Strict):
+    """One changed run of words: as the earlier cell spells it, and as the later one does (empty
+    where words were only put in or only taken out)."""
+
+    before: str
+    after: str
+
+    @model_validator(mode="after")
+    def _short(self) -> WordRun:
+        if self.before == self.after:
+            raise ValueError("a run changes something")
+        if max(len(_WORD.findall(self.before)), len(_WORD.findall(self.after))) > MAX_RUN_WORDS:
+            raise ValueError("a run is short")
+        return self
+
+
+class TextDifference(_Strict):
+    """What changed between a text card's two wordings, computed word by word from the two cells
+    (``word_difference``): the changed runs where they are few and short, else a fixed statement."""
+
+    state: Literal["runs", "several", "same_words"]
+    runs: list[WordRun] = []
+    text: str | None = None
+    label: Literal["berechnet"] = "berechnet"
+
+    @model_validator(mode="after")
+    def _fixed(self) -> TextDifference:
+        if self.state == "runs":
+            if not 1 <= len(self.runs) <= MAX_RUNS or self.text is not None:
+                raise ValueError("a named difference has its runs, at most MAX_RUNS, and no statement")
+        elif self.runs or self.text != DIFFERENCE_TEXTS[self.state]:
+            raise ValueError("a difference not named by runs is the fixed statement of its state")
+        return self
+
+
+def word_difference(before: str, after: str) -> TextDifference:
+    """The difference of two wordings by words: a line break or other spacing is none. A run is
+    shown as its own cell spells it, its words from the first to the last changed one, spacing
+    made single."""
+    a, b = list(_WORD.finditer(before)), list(_WORD.finditer(after))
+    matcher = difflib.SequenceMatcher(None, [m.group() for m in a], [m.group() for m in b], autojunk=False)
+
+    def spelled(words: list, text: str) -> str:
+        return " ".join(text[words[0].start() : words[-1].end()].split()) if words else ""
+
+    runs = [
+        (spelled(a[i1:i2], before), spelled(b[j1:j2], after), max(i2 - i1, j2 - j1))
+        for tag, i1, i2, j1, j2 in matcher.get_opcodes()
+        if tag != "equal"
+    ]
+    if not runs:
+        return TextDifference(state="same_words", text=DIFFERENCE_TEXTS["same_words"])
+    if len(runs) > MAX_RUNS or any(n > MAX_RUN_WORDS for *_, n in runs):
+        return TextDifference(state="several", text=DIFFERENCE_TEXTS["several"])
+    return TextDifference(state="runs", runs=[WordRun(before=x, after=y) for x, y, _ in runs])
+
+
 class TextCard(_Strict):
     kind: Literal["text"] = "text"
     position: str
@@ -216,7 +322,14 @@ class TextCard(_Strict):
     label: Literal["Aus den beiden Listenfassungen übernommen"] = (
         "Aus den beiden Listenfassungen übernommen"
     )
+    difference: TextDifference  # computed from from_text and to_text, marked "berechnet"
     sources: list[SourceRef]
+
+    @model_validator(mode="after")
+    def _computed(self) -> TextCard:
+        if self.difference != word_difference(self.from_text, self.to_text):
+            raise ValueError("a text card's difference is the one its two wordings give")
+        return self
 
 
 class SegmentRef(_Strict):
@@ -236,7 +349,7 @@ class SegmentRef(_Strict):
 class Bridge(_Strict):
     """What makes the sentence's link to a position visible to the reader."""
 
-    kind: Literal["a", "b", "c", "d"]
+    kind: Literal["a", "b", "c", "d", "e"]
     position: str
     label: str
     text: str | None = None
@@ -270,11 +383,17 @@ class Notice(_Strict):
     position: str | None = None
     column: str | None = None
     reference: str | None = None  # "Fassung vom 1. Juli 2026": a reference date as what it is
+    check: CheckState | None = None  # a role notice's case: the state of its block's check
+    check_text: str | None = None
 
     @model_validator(mode="after")
     def _fixed(self) -> Notice:
         if self.text != NOTICES[self.code]:
             raise ValueError("a notice's text is the fixed one of its code")
+        if self.check is not None and self.code not in _ROLE_NOTICE.values():
+            raise ValueError("only a role notice carries the case of its check")
+        if self.check_text != (CHECK_STATES[self.check] if self.check is not None else None):
+            raise ValueError("a case's text is the fixed one of its state")
         if self.reference is not None and not re.fullmatch(
             r"Fassung vom \d{1,2}\. [A-Za-zä]+ \d{4}", self.reference
         ):
@@ -282,8 +401,57 @@ class Notice(_Strict):
         return self
 
 
-def notice(code: str, **where: str | None) -> Notice:
-    return Notice(code=code, text=NOTICES[code], **where)
+def notice(code: str, check: str | None = None, **where: str | None) -> Notice:
+    return Notice(
+        code=code, text=NOTICES[code], check=check, check_text=CHECK_STATES[check] if check else None, **where
+    )
+
+
+class CheckCounts(_Strict):
+    """The rows the approvals file keeps for one target, counted: every one found is in exactly one
+    of the other counts. A blocked row counts once, in the first of its classes: the page check,
+    then an uncertain cut or place, then a missing link to the position."""
+
+    found: int = Field(0, ge=0)
+    shown: int = Field(0, ge=0)  # approved, and the approval holds in this answer
+    not_shown: int = Field(0, ge=0)  # read by the author, "nicht zeigen"
+    void: int = Field(0, ge=0)  # approved, the approval no longer holds
+    undecided: int = Field(0, ge=0)
+    no_link: int = Field(0, ge=0)
+    page_check: int = Field(0, ge=0)
+    cut: int = Field(0, ge=0)
+
+    @model_validator(mode="after")
+    def _adds_up(self) -> CheckCounts:
+        if self.found != sum(getattr(self, k) for k in CHECK_COUNTS if k != "found"):
+            raise ValueError("every row found is counted once")
+        return self
+
+
+class Check(_Strict):
+    """The state of the check of one target's commentary sentences, from the approvals file's rows
+    for it: counts and reason classes only, never a sentence, page or row ID that is not approved."""
+
+    state: CheckState
+    text: str
+    counts: CheckCounts | None  # None only where the sheet did not search the target
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Check:
+        if self.text != CHECK_STATES[self.state]:
+            raise ValueError("a check's text is the fixed one of its state")
+        if (self.counts is None) != (self.state == "not_checked"):
+            raise ValueError("a target the sheet searched has its counts, and only that one")
+        if self.counts is not None and self.state != _check_state(self.counts):
+            raise ValueError("a check's state is the one its counts give")
+        return self
+
+
+def _check_state(counts: CheckCounts) -> str:
+    if counts.found == 0:
+        return "nothing_found"
+    open_ = counts.void + counts.undecided + counts.no_link + counts.page_check + counts.cut
+    return "incomplete" if open_ else "complete"
 
 
 Element = Annotated[ValueCard | TextCard | CommentaryCard | Notice, Field(discriminator="kind")]
@@ -318,11 +486,15 @@ class PositionBlock(_Strict):
     position: str
     current: bool
     elements: list[Element]
+    # None where the position is withheld: counts beside a block that shows nothing would name
+    # sentences as shown or void that the reader cannot see
+    check: Check | None = None
 
 
 class PairBlock(_Strict):
     positions: list[str]
     elements: list[Element]
+    check: Check | None = None  # None where a position of the pair is withheld
 
 
 class EvidenceAnswer(_Strict):
@@ -518,6 +690,7 @@ def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[Tex
                 to_cell=sides[1][1],
                 from_text=sides[0][2],
                 to_text=sides[1][2],
+                difference=word_difference(sides[0][2], sides[1][2]),
                 sources=[
                     *printed,
                     *(
@@ -642,13 +815,64 @@ def _text(segments: Sequence[dict], records: Mapping[str, dict]) -> str:
     return " ".join(records[s["passage_id"]]["text"][s["start"] : s["end"]] for s in segments)
 
 
+def _carries(bridge: dict, text: str, rows: RowReader) -> bool:
+    """The other sentence of a bridge d or e still carries the position: its number (a), or the
+    designation the workbook row holds now in the bound cell (c)."""
+    position = bridge.get("position")
+    if bridge.get("carries") == "a":
+        return position in text
+    if bridge.get("carries") == "c":
+        cell = bridge.get("cell") or {}
+        held = rows(cell.get("document_sha256") or "", position)
+        designation = (held or {}).get("Bezeichnung")
+        return (
+            designation is not None
+            and designation[1] == cell.get("text")
+            and bool(designation[1])
+            and _norm(designation[1]) in _norm(text)
+        )
+    return False
+
+
+def _section_bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: RowReader) -> bool:
+    """Bridge e still holds: the bridge sentence and the section's title hold (span and hash), both
+    lie in the approved sentence's own document and section, the title is that section's title as
+    its passages record it and still names no position, the bridge sentence is another sentence
+    than the approved one, and it still carries the number or the designation the workbook row
+    holds now."""
+    segs, title = bridge.get("segments") or [], bridge.get("heading") or []
+    if not segs or not title or not all(_segment_holds(s, records) for s in (*segs, *title)):
+        return False
+    own = {(s.get("document_sha256"), s.get("section")) for s in row["segments"]}
+    if len(own) != 1 or {(s["document_sha256"], s["section"]) for s in (*segs, *title)} != own:
+        return False
+    if any(
+        s["passage_id"] == r.get("passage_id") and s["start"] < r.get("end", -1) and r.get("start", -1) < s["end"]
+        for s in segs
+        for r in row["segments"]
+    ):
+        return False  # the approved sentence is no bridge to itself
+    (section,) = {s for _, s in own}
+    heading = _text(title, records)
+    named = {
+        _norm(f"{section} {records[s['passage_id']].get('section_title') or ''}")
+        for s in (*title, *segs, *row["segments"])
+    }
+    if title[0]["start"] != 0 or named != {_norm(heading)} or POSITION_NUMBER.search(heading):
+        return False
+    return _carries(bridge, _text(segs, records), rows)
+
+
 def _bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: RowReader) -> bool:
     """A bridge still shows its link: the number in the sentence (a), a heading that names the
-    position (b), the workbook row's designation in the sentence (c), or the adjacent sentence that
-    carries a or c (d)."""
+    position (b), the workbook row's designation in the sentence (c), the adjacent sentence that
+    carries a or c (d), or another sentence of a section whose title names no position that
+    carries a or c (e)."""
     position = bridge.get("position")
     sentence = _text(row["segments"], records)
     kind = bridge.get("kind")
+    if kind == "e":
+        return _section_bridge_holds(bridge, row, records, rows)
     if kind == "a":
         return position in sentence
     if kind == "b":  # the title of the sentence's own section
@@ -677,20 +901,7 @@ def _bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: Ro
             return False
         if not _adjacent(row["segments"], segs, records):
             return False
-        carried = bridge.get("carries")
-        adjacent = _text(segs, records)
-        if carried == "a":
-            return position in adjacent
-        if carried == "c":
-            cell = bridge.get("cell") or {}
-            held = rows(cell.get("document_sha256") or "", position)
-            designation = (held or {}).get("Bezeichnung")
-            return (
-                designation is not None
-                and designation[1] == cell.get("text")
-                and bool(designation[1])
-                and _norm(designation[1]) in _norm(adjacent)
-            )
+        return _carries(bridge, _text(segs, records), rows)
     return False
 
 
@@ -842,19 +1053,37 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
             sources=workbook,
         )
     segs = bridge["segments"]
+    sentence_sources = [
+        _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
+        for s in segs
+    ]
+    how = " mit der Nummer" if bridge.get("carries") == "a" else " mit der Bezeichnung"
+    if kind == "e":
+        title = bridge["heading"]
+        heading = _text(title, records)
+        section = title[0]["section"]
+        return Bridge(
+            kind="e",
+            position=position,
+            label=(
+                f"Abschnittsbrücke: Der Titel von Abschnitt {section} «{heading[len(section) + 1 :]}» "
+                f"nennt keine Position. Ein anderer Satz dieses Abschnitts nennt {position}{how}. "
+                f"{SECTION_BRIDGE_LIMIT}"
+            ),
+            text=_text(segs, records),
+            sources=sentence_sources
+            + [
+                _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
+                for s in title
+            ]
+            + workbook,
+        )
     return Bridge(
         kind="d",
         position=position,
-        label=(
-            f"Der Satz daneben nennt {position}"
-            + (" mit der Nummer" if bridge.get("carries") == "a" else " mit der Bezeichnung")
-        ),
+        label=f"Der Satz daneben nennt {position}{how}",
         text=_text(segs, records),
-        sources=[
-            _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
-            for s in segs
-        ]
-        + workbook,
+        sources=sentence_sources + workbook,
     )
 
 
@@ -897,6 +1126,53 @@ def _card(row: dict, records: Mapping[str, dict], search: SearchInfo, lines: Pag
         approval=f"{row.get('sheet')}:{row['row_id']}",
         found=_found(row, search),
     )
+
+
+# the fixed beginnings of the problems the sheet writes for a blocked row (approval_sheet.state,
+# evidence_cut.checked), and of the reader's own refusal, which names no class
+_PAGE_CHECK, _NO_LINK, _REFUSED = "Seitenprüfung:", "Keine Brücke zu ", "abgelehnt:"
+
+
+def _blocked_class(reason: str | None) -> str:
+    """The one class of a blocked row, from the problems its reason joins: the page check failed,
+    then an uncertain cut or place (any other problem), then no link to the position."""
+    parts = [p for p in (reason or "").split("; ") if p and not p.startswith(_REFUSED)]
+    if any(p.startswith(_PAGE_CHECK) for p in parts):
+        return "page_check"
+    if not parts or any(not p.startswith(_NO_LINK) for p in parts):
+        return "cut"
+    return "no_link"
+
+
+def _target_check(target: Sequence[str], approvals: Mapping, held: Callable[[dict], bool]) -> Check:
+    """The state of the check of one target, from the rows the approvals file keeps for it. The
+    sheet searched a target that its file names (``targets``) or that has a row there (a file
+    written before ``targets`` names none); any other target is not checked, never "nothing
+    found"."""
+    wanted = sorted(target)
+    mine = [r for r in approvals.get("rows") or [] if sorted(r.get("target") or []) == wanted]
+    covered = [
+        sorted(t)
+        for t in approvals.get("targets") or []
+        if isinstance(t, list) and all(isinstance(p, str) for p in t)
+    ]
+    if not mine and wanted not in covered:
+        return Check(state="not_checked", text=CHECK_STATES["not_checked"], counts=None)
+    n = dict.fromkeys(CHECK_COUNTS, 0)
+    for row in mine:
+        n["found"] += 1
+        status = row.get("status")
+        if status == "approved":
+            n["shown" if held(row) else "void"] += 1
+        elif status == "nicht zeigen":
+            n["not_shown"] += 1
+        elif status == "blocked":
+            n[_blocked_class(row.get("reason"))] += 1
+        else:
+            n["undecided"] += 1
+    counts = CheckCounts(**n)
+    state = _check_state(counts)
+    return Check(state=state, text=CHECK_STATES[state], counts=counts)
 
 
 def build(  # noqa: PLR0913 - the answer's inputs, each from one place
@@ -964,11 +1240,10 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         payload = briefs[position]
         elements: list = [value_card(payload, start, end), *text_cards(payload, start, end, rows)]
         own = [r for r in approved if sorted(r.get("target") or []) == [position]]
-        void = False
+        check = _target_check([position], approvals, held)
+        void = any(not held(r) for r in own)
         for role in ("grund", "inkrafttreten", "vorgeschichte"):
-            rows_of_role = [r for r in own if r.get("role") == role]
-            good = [r for r in rows_of_role if held(r)]
-            void = void or len(good) < len(rows_of_role)
+            good = [r for r in own if r.get("role") == role and held(r)]
             if role == "inkrafttreten":
                 for change in changes(payload, start, end):
                     beside = [
@@ -980,6 +1255,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
                         elements.append(
                             notice(
                                 "no_in_force",
+                                check.state,
                                 position=position,
                                 reference=f"Fassung vom {long_date(end)}",
                             )
@@ -988,10 +1264,10 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             if good:
                 elements += [_card(r, records, search, lines) for r in good]
             else:
-                elements.append(notice(_ROLE_NOTICE[role], position=position))
+                elements.append(notice(_ROLE_NOTICE[role], check.state, position=position))
         if void:
             elements.append(notice("approval_void", position=position))
-        blocks.append(PositionBlock(position=position, current=True, elements=elements))
+        blocks.append(PositionBlock(position=position, current=True, elements=elements, check=check))
     pair = None
     if len(asked) == 2:
         if withheld & set(asked):
@@ -1004,16 +1280,17 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             pair = PairBlock(positions=asked, elements=[notice(code) for code in reasons])
         else:
             mine = [r for r in approved if sorted(r.get("target") or []) == asked]
+            check = _target_check(asked, approvals, held)
             elements = []
-            void = False
+            void = any(not held(r) for r in mine)
             for role in ("zusammenhang", "vorgeschichte"):
-                rows_of_role = [r for r in mine if r.get("role") == role]
-                good = [r for r in rows_of_role if held(r)]
-                void = void or len(good) < len(rows_of_role)
-                elements += [_card(r, records, search, lines) for r in good] or [notice(_ROLE_NOTICE[role])]
+                good = [r for r in mine if r.get("role") == role and held(r)]
+                elements += [_card(r, records, search, lines) for r in good] or [
+                    notice(_ROLE_NOTICE[role], check.state)
+                ]
             if void:
                 elements.append(notice("approval_void"))
-            pair = PairBlock(positions=asked, elements=elements)
+            pair = PairBlock(positions=asked, elements=elements, check=check)
     notices = [] if search.state != "nicht ermittelt" else [notice("search_unavailable")]
     return EvidenceAnswer(
         answer_id=answer_id,

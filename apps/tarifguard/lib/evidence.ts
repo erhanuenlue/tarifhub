@@ -13,6 +13,14 @@ export const EVIDENCE_SCHEMA = "evidence-answer/1";
 export const SEARCH_WAY = "Einfache Suche, 10 Passagen, keine Nachsuche";
 export const NO_MODEL = "ohne Modell";
 export const TEXT_LABEL = "Aus den beiden Listenfassungen übernommen";
+export const DIFFERENCE_HEADING = "Unterschied im Wortlaut";
+/** The fixed statements of a difference not named by runs (evidence_answer.DIFFERENCE_TEXTS). */
+export const DIFFERENCE_TEXTS = {
+  several: "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+  same_words: "Gleicher Wortlaut: Abstände und Zeilenumbrüche zählen nicht als Unterschied",
+} as const;
+/** The bound of a named difference (evidence_answer.MAX_RUNS): beyond it, the fixed statement. */
+export const MAX_RUNS = 3;
 
 /** The closed list of notices: a notice carries its code, and its text is the code's fixed one. */
 export const NOTICES = {
@@ -33,6 +41,32 @@ export const NOTICES = {
   search_unavailable: "Suche nicht ausgeführt",
 } as const;
 export type NoticeCode = keyof typeof NOTICES;
+
+/** The state of the check of one target's commentary sentences, a closed list: each block states it
+ * once, each role notice of the block carries it as its case (evidence_answer.CHECK_STATES). */
+export const CHECK_STATES = {
+  not_checked: "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+  nothing_found: "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
+  complete: "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+  incomplete: "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+} as const;
+export type CheckState = keyof typeof CHECK_STATES;
+
+/** The counts of a check, in the order shown, with their fixed labels (evidence_answer.CHECK_COUNTS). */
+export const CHECK_COUNTS = {
+  found: "gefunden",
+  shown: "gezeigt",
+  not_shown: "gelesen und nicht gezeigt",
+  void: "freigegeben, passt nicht mehr zu den Quellen",
+  undecided: "noch nicht entschieden",
+  no_link: "nicht vorlegbar: keine sichtbare Verbindung zur Position",
+  page_check: "nicht vorlegbar: Seitenprüfung fehlgeschlagen",
+  cut: "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher",
+} as const;
+export type CheckCountKey = keyof typeof CHECK_COUNTS;
+export const CHECK_HEADING = "Stand der Prüfung";
+/** The notices that stand where a role has no approved sentence: only they carry a case. */
+export const ROLE_NOTICES: NoticeCode[] = ["no_reason", "no_in_force", "no_connection", "no_history"];
 
 export const SOURCE_LABELS = {
   amendment_pdf: "Amtliche Änderung (PDF)",
@@ -98,6 +132,22 @@ export interface ValueCard {
   sources: SourceRef[];
 }
 
+/** One changed run of words: as the earlier cell spells it, and as the later one ("" where words
+ * were only put in or only taken out). */
+export interface WordRun {
+  before: string;
+  after: string;
+}
+
+/** What changed between the two wordings, computed word by word by the server from the two cells:
+ * the runs where they are few and short, else a fixed statement; always marked "berechnet". */
+export interface TextDifference {
+  state: "runs" | "several" | "same_words";
+  runs: WordRun[];
+  text: string | null;
+  label: "berechnet";
+}
+
 export interface TextCard {
   kind: "text";
   position: string;
@@ -108,6 +158,7 @@ export interface TextCard {
   from_text: string;
   to_text: string;
   label: typeof TEXT_LABEL;
+  difference: TextDifference;
   sources: SourceRef[];
 }
 
@@ -123,8 +174,11 @@ export interface SegmentRef {
   sha256: string;
 }
 
+/** a: the number in the sentence; b: the section's title names it; c: the workbook's designation in
+ * the sentence; d: the sentence beside it carries a or c; e: another sentence of a section whose title
+ * names no position carries a or c (the section treats the position among others, its label says so). */
 export interface Bridge {
-  kind: "a" | "b" | "c" | "d";
+  kind: "a" | "b" | "c" | "d" | "e";
   position: string;
   label: string;
   text: string | null;
@@ -152,6 +206,17 @@ export interface Notice {
   position: string | null;
   column: string | null;
   reference: string | null;
+  check: CheckState | null;
+  check_text: string | null;
+}
+
+/** Counts only, never a sentence, page or row: every row found is in exactly one other count. */
+export type CheckCounts = Record<CheckCountKey, number>;
+
+export interface Check {
+  state: CheckState;
+  text: string;
+  counts: CheckCounts | null;
 }
 
 export type Element = ValueCard | TextCard | CommentaryCard | Notice;
@@ -186,11 +251,13 @@ export interface PositionBlock {
   position: string;
   current: boolean;
   elements: Element[];
+  check: Check | null;
 }
 
 export interface PairBlock {
   positions: string[];
   elements: Element[];
+  check: Check | null;
 }
 
 export interface EvidenceAnswer {
@@ -264,18 +331,51 @@ const ValueCardSchema = z.strictObject({
   sources: z.array(SourceRefSchema),
 });
 
-const TextCardSchema = z.strictObject({
-  kind: z.literal("text"),
-  position: code,
-  change: ChangeIdSchema,
-  column: z.string(),
-  from_cell: z.string(),
-  to_cell: z.string(),
-  from_text: z.string(),
-  to_text: z.string(),
-  label: z.literal(TEXT_LABEL),
-  sources: z.array(SourceRefSchema),
-});
+const TextDifferenceSchema = z
+  .strictObject({
+    state: z.enum(["runs", "several", "same_words"]),
+    runs: z.array(z.strictObject({ before: z.string(), after: z.string() })).max(MAX_RUNS),
+    text: z.string().nullable(),
+    label: z.literal("berechnet"),
+  })
+  .refine(
+    (d) =>
+      d.state === "runs"
+        ? d.runs.length > 0 && d.text === null && d.runs.every((r) => r.before !== r.after)
+        : d.runs.length === 0 && d.text === DIFFERENCE_TEXTS[d.state],
+    { message: "a difference is its runs, or the fixed statement of its state" },
+  );
+
+/** The words of a cell as the server reads them (evidence_answer._WORD): letters and digits joined
+ * by a stop, hyphen, slash or comma inside, or one sign of punctuation. */
+const WORD = /[\p{L}\p{N}]+(?:[.\-/,][\p{L}\p{N}]+)*|[^\p{L}\p{N}_\s]|_/gu;
+const words = (s: string) => s.match(WORD) ?? [];
+
+/** The run's words stand together, whole, among the cell's words ("" stands everywhere). */
+function holds(cell: string, run: string): boolean {
+  const all = words(cell);
+  const wanted = words(run); // every sign but a space is in a word, so nothing of the run is lost
+  return wanted.length === 0 || all.some((_, i) => wanted.every((w, j) => all[i + j] === w));
+}
+
+const TextCardSchema = z
+  .strictObject({
+    kind: z.literal("text"),
+    position: code,
+    change: ChangeIdSchema,
+    column: z.string(),
+    from_cell: z.string(),
+    to_cell: z.string(),
+    from_text: z.string(),
+    to_text: z.string(),
+    label: z.literal(TEXT_LABEL),
+    difference: TextDifferenceSchema,
+    sources: z.array(SourceRefSchema),
+  })
+  .refine(
+    (c) => c.difference.runs.every((r) => holds(c.from_text, r.before) && holds(c.to_text, r.after)),
+    { message: "a run shows only whole words its own cell holds, in their order" },
+  );
 
 const SegmentRefSchema = z.strictObject({
   document_sha256: sha,
@@ -290,7 +390,7 @@ const SegmentRefSchema = z.strictObject({
 });
 
 const BridgeSchema = z.strictObject({
-  kind: z.enum(["a", "b", "c", "d"]),
+  kind: z.enum(["a", "b", "c", "d", "e"]),
   position: code,
   label: z.string(),
   text: z.string().nullable(),
@@ -313,6 +413,8 @@ const CommentaryCardSchema = z
   })
   .refine((c) => c.role_heading === ROLE_HEADINGS[c.role], { message: "a role's heading is fixed" });
 
+const checkState = z.enum(Object.keys(CHECK_STATES) as [CheckState, ...CheckState[]]);
+
 const NoticeSchema = z
   .strictObject({
     kind: z.literal("notice"),
@@ -321,8 +423,42 @@ const NoticeSchema = z
     position: code.nullable(),
     column: z.string().nullable(),
     reference: z.string().regex(REFERENCE).nullable(),
+    check: checkState.nullable(),
+    check_text: z.string().nullable(),
   })
-  .refine((n) => n.text === NOTICES[n.code], { message: "a notice's text is the fixed one of its code" });
+  .refine((n) => n.text === NOTICES[n.code], { message: "a notice's text is the fixed one of its code" })
+  .refine((n) => n.check === null || ROLE_NOTICES.includes(n.code), { message: "only a role notice carries a case" })
+  .refine((n) => n.check_text === (n.check === null ? null : CHECK_STATES[n.check]), {
+    message: "a case's text is the fixed one of its state",
+  });
+
+const CheckCountsSchema = z
+  .strictObject({
+    found: count,
+    shown: count,
+    not_shown: count,
+    void: count,
+    undecided: count,
+    no_link: count,
+    page_check: count,
+    cut: count,
+  })
+  .refine(
+    (c) => c.found === c.shown + c.not_shown + c.void + c.undecided + c.no_link + c.page_check + c.cut,
+    { message: "every row found is counted once" },
+  );
+
+/** The state the counts give (evidence_answer._check_state). */
+export function checkStateOf(counts: CheckCounts): CheckState {
+  if (counts.found === 0) return "nothing_found";
+  return counts.void + counts.undecided + counts.no_link + counts.page_check + counts.cut ? "incomplete" : "complete";
+}
+
+const CheckSchema = z
+  .strictObject({ state: checkState, text: z.string(), counts: CheckCountsSchema.nullable() })
+  .refine((c) => c.text === CHECK_STATES[c.state], { message: "a check's text is the fixed one of its state" })
+  .refine((c) => (c.counts === null) === (c.state === "not_checked"), { message: "a searched target has its counts" })
+  .refine((c) => c.counts === null || checkStateOf(c.counts) === c.state, { message: "the state its counts give" });
 
 const ElementSchema = z.discriminatedUnion("kind", [
   ValueCardSchema,
@@ -358,8 +494,17 @@ export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = z.strictObject({
     comparison_key: sha,
   }),
   search: SearchInfoSchema,
-  positions: z.array(z.strictObject({ position: code, current: z.boolean(), elements: z.array(ElementSchema) })),
-  pair: z.strictObject({ positions: z.array(code), elements: z.array(ElementSchema) }).nullable(),
+  positions: z.array(
+    z.strictObject({
+      position: code,
+      current: z.boolean(),
+      elements: z.array(ElementSchema),
+      check: CheckSchema.nullable(),
+    }),
+  ),
+  pair: z
+    .strictObject({ positions: z.array(code), elements: z.array(ElementSchema), check: CheckSchema.nullable() })
+    .nullable(),
   notices: z.array(NoticeSchema),
 });
 
