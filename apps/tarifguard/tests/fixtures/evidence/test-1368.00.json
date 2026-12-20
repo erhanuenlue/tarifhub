@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-af14ddb8b2994f93",
+  "answer_id": "ea-ef1b17f6d8a04a0b",
   "revision": 1,
-  "created_at": "2026-12-20T00:53:37+00:00",
+  "created_at": "2026-12-20T20:17:22+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -113,7 +113,9 @@
       "text": "Kein freigegebener Grund vorhanden",
       "position": "1368.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "incomplete",
+      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
      },
      {
       "kind": "commentary",
@@ -186,7 +188,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z25",
+      "approval": "TEST-block1-be20388a7a58:Z25",
       "found": "nicht ermittelt"
      },
      {
@@ -244,10 +246,24 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z17",
+      "approval": "TEST-block1-be20388a7a58:Z17",
       "found": "nicht ermittelt"
      }
-    ]
+    ],
+    "check": {
+     "state": "incomplete",
+     "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+     "counts": {
+      "found": 9,
+      "shown": 2,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 7,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
    }
   ],
   "pair": null,
@@ -255,9 +271,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-af14ddb8b2994f93",
+  "answer_id": "ea-ef1b17f6d8a04a0b",
   "revision": 2,
-  "created_at": "2026-12-20T00:53:37+00:00",
+  "created_at": "2026-12-20T20:17:22+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -415,7 +431,9 @@
       "text": "Kein freigegebener Grund vorhanden",
       "position": "1368.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "incomplete",
+      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
      },
      {
       "kind": "commentary",
@@ -488,7 +506,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z25",
+      "approval": "TEST-block1-be20388a7a58:Z25",
       "found": "alle Teile"
      },
      {
@@ -546,10 +564,24 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z17",
+      "approval": "TEST-block1-be20388a7a58:Z17",
       "found": "alle Teile"
      }
-    ]
+    ],
+    "check": {
+     "state": "incomplete",
+     "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+     "counts": {
+      "found": 9,
+      "shown": 2,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 7,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
    }
   ],
   "pair": null,

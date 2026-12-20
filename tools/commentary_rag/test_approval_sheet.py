@@ -8,6 +8,8 @@ import copy
 import hashlib
 import json
 
+import pytest
+
 import approval_sheet as sheet
 import evidence_answer as ea
 import evidence_cut as ec
@@ -141,6 +143,214 @@ def test_a_sentence_with_no_bridge_to_its_position_is_blocked_without_boxes() ->
     assert f"- [ ] {row['row_id']}." not in sheet.render(b)
 
 
+# --- bridge e: a section that treats several changes together --------------------------------
+
+E_TITLE = "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+E_RECOMMEND = "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen."
+E_SAVE = "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+E_DECIDED = "Das EDI hat entschieden, die Auftragstaxe zu kürzen."
+E_TABLE = "Die folgenden Analysepositionen sind von der Kürzung betroffen: Vitamin D und Ferritin."
+E_IN_FORCE = "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+
+
+def rec24(pid: str, text: str, title: str = E_TITLE) -> dict:
+    return {**rec(pid, text), "section": "2.4", "section_title": title}
+
+
+def records24(title: str = E_TITLE) -> dict:
+    out = dict(RECORDS)
+    for r in (
+        rec24(f"{JUL}/p4/s2.4/1", f"2.4 {title} {E_RECOMMEND} {E_SAVE}", title),
+        rec24(f"{JUL}/p4/s2.4/2", E_DECIDED, title),
+        rec24(f"{JUL}/p5/s2.4/1", E_TABLE, title),
+        rec24(f"{JUL}/p5/s2.4/2", E_IN_FORCE, title),
+    ):
+        out[r["passage_id"]] = r
+    return out
+
+
+def cut24(records: dict, *, unspelled: str = "") -> list[ec.Unit]:
+    words: dict[tuple, list[str]] = {}
+    for r in records.values():
+        words.setdefault((DOC, r["page"]), []).extend(r["text"].replace(unspelled, "").split() if unspelled else r["text"].split())
+    return ec.checked(ec.units(records, NoLists()), words)
+
+
+def body24(*, title: str = E_TITLE, unspelled: str = "") -> dict:
+    records = records24(title)
+    hits = copy.deepcopy(BRIEFS)
+    hits["4700.00"]["item"]["commentary"] += [
+        entry(f"{JUL}/p4/s2.4/1", E_SAVE),
+        entry(f"{JUL}/p5/s2.4/2", E_IN_FORCE),
+    ]
+    return sheet.state(
+        briefs=hits, records=records, cut=cut24(records, unspelled=unspelled), designation=designation,
+        rows=lambda s, p: None, provenance={},
+    )
+
+
+def offered(b: dict, text: str) -> dict:
+    (row,) = [r for r in b["rows"] if r["target"] == ["4700.00"] and r["text"] == text]
+    return row
+
+
+def test_a_sentence_of_a_section_whose_title_names_no_position_is_bridged_by_each_sentence_of_it_naming_the_position() -> None:
+    b = body24()
+    row = offered(b, E_IN_FORCE)
+    assert (row["status"], row["problems"]) == ("open", [])
+    (options,) = row["bridges"].values()
+    assert [(o["option"], o["kind"], o["carries"]) for o in options] == [
+        ("e-4700.00-1", "e", "c"),  # the designation, as kind c reads it
+        ("e-4700.00-2", "e", "c"),
+    ]
+    assert [" ".join(s["passage_id"] for s in o["segments"]) for o in options] == [f"{JUL}/p4/s2.4/1", f"{JUL}/p4/s2.4/2"]
+    assert [o["heading"][0]["start"] for o in options] == [0, 0]
+    # each bridge sentence in full, with its page, and what the bridge does and does not show
+    assert E_RECOMMEND in options[0]["shown"] and "S. 4" in options[0]["shown"]
+    assert E_DECIDED in options[1]["shown"]
+    for o in options:
+        assert f"«{E_TITLE}»" in o["shown"]
+        assert "nicht, dass der Satz allein von dieser Position spricht" in o["shown"]
+    text = sheet.render(b)
+    assert f"- [ ] {row['row_id']}.brueckensatz: Brückensatz stimmt" in text
+
+
+def test_bridge_e_is_offered_only_where_a_to_d_offer_nothing() -> None:
+    b = body24()
+    # the sentence beside the recommendation carries it (d): no section bridge besides
+    assert [o["option"] for o in offered(b, E_SAVE)["bridges"]["4700.00"]] == ["d-4700.00-1"]
+    # every row of 2.5 keeps what it offered without section 2.4 (its ID moves: 2.4 reads first)
+    def content(rows) -> dict:
+        return {
+            (tuple(r["target"]), r["unit_id"]): {k: v for k, v in r.items() if k not in ("row_id", "text_id", "checksum")}
+            for r in rows
+        }
+
+    before = content(body()["rows"])
+    after = content(b["rows"])
+    assert {k: after[k] for k in before} == before
+
+
+def test_no_section_bridge_where_the_title_names_a_position_or_the_bridge_sentence_is_uncertain() -> None:
+    # 2.5 names 1368.00 in its title: its sentence without a bridge to 4700.00 stays blocked
+    hits = copy.deepcopy(BRIEFS)
+    hits["4700.00"]["item"]["commentary"].append(entry(f"{JUL}/p6/s2.5/5", OTHER))
+    records = records24()
+    b = sheet.state(briefs=hits, records=records, cut=cut24(records), designation=designation, rows=lambda s, p: None, provenance={})
+    (row,) = [r for r in b["rows"] if r["text"] == OTHER]
+    assert row["status"] == "blocked"
+    # a 2.4 title that names a position bridges nothing to another one
+    b = body24(title=f"{E_TITLE} und Position 1006.00")
+    assert offered(b, E_IN_FORCE)["status"] == "blocked"
+    # a bridge sentence the page does not spell is no option
+    b = body24(unspelled="die Auftragstaxe zu kürzen.")
+    assert [o["segments"][0]["passage_id"] for o in offered(b, E_IN_FORCE)["bridges"]["4700.00"]] == [f"{JUL}/p4/s2.4/1"]
+
+
+def test_a_section_bridge_needs_the_bridge_sentence_confirmed_and_is_shown_with_both_sentences() -> None:
+    b = body24()
+    z = offered(b, E_IN_FORCE)["row_id"]
+    boxes = (f"{z}.bruecke.e-4700.00-2", f"{z}.rolle.inkrafttreten-taxpunkte", f"{z}.satz")
+    text = ticked(sheet.render(b), *boxes)
+    (row,) = [r for r in sheet.read(text, b)["rows"] if r["row_id"] == z]
+    assert (row["status"], row["reason"]) == ("undecided", "Brückensatz nicht bestätigt")
+    approvals = sheet.read(ticked(text, f"{z}.brueckensatz"), b)
+    (row,) = [r for r in approvals["rows"] if r["status"] == "approved"]
+    assert (row["row_id"], row["role"], [x["kind"] for x in row["bridges"]]) == (z, "inkrafttreten", ["e"])
+    built = answer24(approvals)
+    (card,) = [e for e in built.positions[0].elements if e.kind == "commentary"]
+    assert (card.role, card.text) == ("inkrafttreten", E_IN_FORCE)
+    (bridge,) = card.bridges
+    assert (bridge.kind, bridge.text) == ("e", E_DECIDED)
+    assert f"«{E_TITLE}»" in bridge.label and "nicht, dass der Satz allein von dieser Position spricht" in bridge.label
+    # the bridge sentence, the section's title and the workbook row open as sources
+    assert [(s.kind, s.page, s.find) for s in bridge.sources] == [
+        ("commentary_pdf", 4, [E_DECIDED]),
+        ("commentary_pdf", 4, [f"2.4 {E_TITLE}"]),
+        ("full_list_xlsx", None, []),
+    ]
+
+
+def answer24(approvals: dict, records: dict | None = None, rows=None) -> ea.EvidenceAnswer:
+    return ea.build(
+        answer_id="a", revision=1, created_at="t", mode="Mock",
+        question=ea.Question(positions=["4700.00"], from_edition="2026-01-01", to_edition=JUL, comparison_key=sheet.COMPARISON),
+        status=ea.Currency(), briefs={"4700.00": BRIEFS["4700.00"]}, records=records or records24(), approvals=approvals,
+        rows=rows or (lambda sha, position: {"Bezeichnung": ("D1007", "Auftragstaxe ")} if position == "4700.00" else None),
+        search=ea.SearchInfo(state="ausstehend"),
+    )
+
+
+def test_a_section_bridge_that_no_longer_holds_voids_the_approval() -> None:
+    b = body24()
+    z = offered(b, E_IN_FORCE)["row_id"]
+    boxes = (f"{z}.bruecke.e-4700.00-1", f"{z}.rolle.inkrafttreten-taxpunkte", f"{z}.satz", f"{z}.brueckensatz")
+    approvals = sheet.read(ticked(sheet.render(b), *boxes), b)
+
+    def shown(built) -> list[str]:
+        return [e.kind if e.kind != "notice" else e.code for e in built.positions[0].elements]
+
+    assert shown(answer24(approvals)) == ["value_unconfirmed", "no_reason", "commentary", "no_history"]
+    head = records24()[f"{JUL}/p4/s2.4/1"]
+    retitled = {**records24(), head["passage_id"]: {**head, "text": head["text"].replace("Runder Tisch", "Runden Tisch")}}
+    reworded = {**records24(), head["passage_id"]: {**head, "text": head["text"].replace("Auftragstaxe", "Taxe")}}
+    elsewhere = copy.deepcopy(approvals)  # the bridge sentence moved to another section
+    (row,) = [r for r in elsewhere["rows"] if r["status"] == "approved"]
+    row["bridges"][0]["segments"] = [
+        {**row["bridges"][0]["segments"][0], "section": "2.5", "passage_id": f"{JUL}/p6/s2.5/3", "page": 6,
+         "start": 0, "end": len(CUT), "sha256": hashlib.sha256(CUT.encode()).hexdigest()}
+    ]
+    renamed = lambda sha, position: {"Bezeichnung": ("D1007", "Laborpauschale")}  # noqa: E731
+    for case, built in {
+        "section title changed": answer24(approvals, retitled),
+        "bridge sentence reworded": answer24(approvals, reworded),
+        "bridge sentence of another section": answer24(elsewhere),
+        "designation changed": answer24(approvals, rows=renamed),
+    }.items():
+        assert shown(built) == ["value_unconfirmed", "no_reason", "no_in_force", "no_history", "approval_void"], case
+
+
+def test_a_section_bridge_bound_in_a_section_whose_title_names_a_position_never_holds() -> None:
+    # every part holds on the passages, and 2.5's title names 1368.00: the sentence is 1368.00's
+    units = cut24(records24())
+    (title,) = [u for u in units if u.kind == "heading" and u.section == "2.5"]
+    (other,) = [u for u in units if u.text == OTHER]
+    (lab,) = [u for u in units if u.text == LAB]
+    forged = {
+        "row_id": "Z99", "sheet": "block1-x", "comparison_key": sheet.COMPARISON, "target": ["4700.00"],
+        "text_sha256": hashlib.sha256(OTHER.encode()).hexdigest(), "status": "approved", "role": "inkrafttreten",
+        "changes": [{"position": "4700.00", "field": "tax_points", "from_edition": "2026-01-01", "to_edition": JUL}],
+        "segments": [sheet._seg(s) for s in other.segments],
+        "bridges": [{"kind": "e", "position": "4700.00", "carries": "a",
+                     "segments": [sheet._seg(s) for s in lab.segments],
+                     "heading": [sheet._seg(s) for s in title.segments]}],
+    }
+    (block,) = answer24({"rows": [forged]}).positions
+    assert [e.code for e in block.elements if e.kind == "notice"] == [
+        "value_unconfirmed", "no_reason", "no_in_force", "no_history", "approval_void",
+    ]
+
+
+def test_a_text_card_with_its_amendment_page_is_printed_with_its_cells() -> None:
+    b = body()
+    wb = {"kind": "full_list_xlsx", "label": ea.SOURCE_LABELS["full_list_xlsx"], "document_sha256": WB, "mode": "cells",
+          "page": None, "find": [], "occurrence": None, "position": "4700.00", "bag_url": None}
+    b["cards"]["4700.00"] = [{
+        "kind": "text", "position": "4700.00", "column": "Bemerkungen", "from_cell": "J8", "to_cell": "J8",
+        "from_text": "gültig ab 01.02.2022", "to_text": "gültig ab 01.02.2026",
+        "sources": [
+            {"kind": "amendment_pdf", "label": ea.SOURCE_LABELS["amendment_pdf"], "edition": JUL, "document_sha256": DOC,
+             "mode": "row", "page": 5, "find": ["4700.00"], "occurrence": None, "position": None, "cells": [], "bag_url": None},
+            {**wb, "edition": "2026-01-01", "cells": ["J8"]},
+            {**wb, "edition": JUL, "cells": ["J8"]},
+        ],
+    }]
+    assert (
+        "- Karte: Spalte Bemerkungen (1. Januar 2026 Zelle J8 und 1. Juli 2026 Zelle J8; Amtliche Änderung "
+        "(PDF) S. 5): vorher «gültig ab 01.02.2022», neu «gültig ab 01.02.2026»."
+    ) in sheet.render(b)
+
+
 def test_a_sentence_the_page_does_not_spell_is_blocked() -> None:
     units = ec.checked(ec.units(RECORDS, NoLists()), {(DOC, 6): "Das EDI hat 4 entschieden".split()})
     b = sheet.state(briefs=BRIEFS, records=RECORDS, cut=units, designation=designation, rows=lambda s, p: None, provenance={})
@@ -188,6 +398,13 @@ def test_one_role_one_bridge_and_the_confirmation_approve_a_row_the_answer_then_
     )
     cards = [e for e in built.positions[0].elements if e.kind == "commentary"]
     assert [(c.role, c.text) for c in cards] == [("grund", CUT)]
+
+
+def test_the_approvals_file_names_every_target_the_sheet_searched_even_one_without_rows() -> None:
+    b = body()
+    approvals = sheet.read(sheet.render(b), b)
+    assert approvals["targets"] == [["4700.00"], ["1368.00"], ["1012.00"], ["1745.00"], ["1368.00", "4700.00"], ["1012.00", "1745.00"]]
+    assert not [r for r in approvals["rows"] if r["target"] == ["1012.00"]]  # searched, nothing found
 
 
 def test_untouched_or_incomplete_rows_grant_nothing() -> None:
@@ -292,6 +509,29 @@ def test_a_blocked_row_stays_blocked_whatever_is_ticked() -> None:
     forged = sheet.render(b).replace(f"Satz {next(r['text_id'] for r in b['rows'] if r['row_id'] == z)}: ", f"- [x] {z}.satz: ")
     (row,) = [r for r in sheet.read(forged, b)["rows"] if r["row_id"] == z]
     assert row["status"] == "blocked"
+
+
+def test_a_rebuilt_sheet_carries_the_ticks_of_every_block_whose_checksum_is_unchanged_and_no_other() -> None:
+    no_name = sheet.state(briefs=BRIEFS, records=RECORDS, cut=cut(), designation=lambda s, p: None,
+                          rows=lambda s, p: None, provenance={})
+    asked = row_id(no_name, ["1368.00"], ASKED)
+    lab = row_id(no_name, ["4700.00"], LAB)
+    filled = ticked(sheet.render(no_name), f"{asked}.bruecke.b-1368.00", f"{asked}.rolle.vorgeschichte", f"{asked}.satz",
+                    f"{lab}.bruecke.a-4700.00", f"{lab}.rolle.grund", f"{lab}.satz")
+    before = sheet.read(filled, no_name)
+    new = body()  # the designation now bridges LAB as well: its block changed, ASKED's did not
+    text, carried, dropped = sheet.carry(filled, no_name, new)
+    assert (carried, dropped) == ([asked], [lab])
+    after = sheet.read(text, new)
+    assert after["rejected"] == []
+    old_rows = {r["row_id"]: r for r in before["rows"]}
+    new_rows = {r["row_id"]: r for r in after["rows"]}
+    assert {**new_rows[asked], "sheet": None} == {**old_rows[asked], "sheet": None}
+    assert (new_rows[lab]["status"], new_rows[lab]["reason"]) == ("undecided", None)
+    # a filled sheet of another version than its state carries nothing
+    other = filled.replace(no_name["sheet"], "block1-000000000000")
+    with pytest.raises(ValueError, match="Bogen einer anderen Fassung"):
+        sheet.carry(other, no_name, new)
 
 
 def test_the_shipped_approvals_come_from_the_shipped_sheet_or_are_empty() -> None:

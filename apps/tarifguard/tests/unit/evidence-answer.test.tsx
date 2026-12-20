@@ -75,6 +75,58 @@ describe("the strict schema of the evidence answer", () => {
     expect(parseEvidenceAnswer(heading)).toBeNull();
   });
 
+  it("knows the section bridge e, shows its label and sources, and still refuses an unknown kind", () => {
+    const answer = clone(FIXTURES["test-4700.00"][1]);
+    const card = answer.positions[0].elements.find((e) => e.kind === "commentary") as { bridges: { kind: string; label: string }[] };
+    card.bridges[0].kind = "e";
+    card.bridges[0].label =
+      "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung» nennt keine Position. Ein anderer Satz " +
+      "dieses Abschnitts nennt 4700.00 mit der Bezeichnung. Das zeigt, dass der Gegenstand des Abschnitts diese " +
+      "Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.";
+    const view = within(show(answer));
+    const bridge = view.getAllByTestId("bridge").find((b) => b.getAttribute("data-bridge-kind") === "e");
+    expect(bridge?.textContent).toContain("nicht, dass der Satz allein von dieser Position spricht");
+    card.bridges[0].kind = "f";
+    expect(parseEvidenceAnswer(answer)).toBeNull();
+  });
+
+  it("shows the text card's computed difference and refuses words its cells do not hold", () => {
+    const answer = clone(FIXTURES["test-1012.00"][1]);
+    const view = within(show(answer));
+    expect(view.getByTestId("text-run").textContent).toBe("«01.02.2022» → «01.02.2026»");
+    expect(view.getByTestId("text-difference").textContent).toContain("berechnet");
+    const text = answer.positions[0].elements.find((e) => e.kind === "text") as {
+      difference: { state: string; runs: { before: string; after: string }[]; text: string | null };
+    };
+    const foreign = clone(answer);
+    (foreign.positions[0].elements.find((e) => e.kind === "text") as typeof text).difference.runs[0].after = "01.07.2026";
+    expect(parseEvidenceAnswer(foreign)).toBeNull();
+    // a part of a word is no word of the cell: «Labor» stands only inside «Laboruntersuchungen»
+    const partial = clone(answer);
+    (partial.positions[0].elements.find((e) => e.kind === "text") as typeof text).difference.runs = [
+      { before: "Labor", after: "Patient" },
+    ];
+    expect(parseEvidenceAnswer(partial)).toBeNull();
+    const free = clone(answer);
+    Object.assign((free.positions[0].elements.find((e) => e.kind === "text") as typeof text).difference, {
+      state: "several", runs: [], text: "Ganz anders",
+    });
+    expect(parseEvidenceAnswer(free)).toBeNull();
+  });
+
+  it("states the check of each block and the case of each role notice, with counts only", () => {
+    const view = within(show(FIXTURES["test-4700.00"][1]));
+    const check = view.getAllByTestId("card").find((c) => c.getAttribute("data-kind") === "check");
+    expect(check?.getAttribute("data-check")).toBe("incomplete");
+    const counts = within(check as HTMLElement).getAllByTestId("check-count").map((c) => c.textContent);
+    expect(counts[0]).toBe("16 gefunden");
+    for (const notice of view.getAllByTestId("notice-check")) expect(notice.getAttribute("data-check")).toBe("incomplete");
+    const empty = within(show(FIXTURES["empty-4700.00"][1]));
+    const unchecked = empty.getAllByTestId("card").find((c) => c.getAttribute("data-kind") === "check");
+    expect(unchecked?.getAttribute("data-check")).toBe("not_checked");
+    expect(within(unchecked as HTMLElement).queryAllByTestId("check-count")).toHaveLength(0);
+  });
+
   it("refuses an answer that claims a model, another schema or a mode of its own", () => {
     const answer = FIXTURES["test-4700.00"][0];
     expect(parseEvidenceAnswer({ ...answer, model: "claude" })).toBeNull();

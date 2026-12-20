@@ -28,8 +28,8 @@ export interface RecordedAnswer extends Json {
   answer_id: string;
   revision: number;
   notices: Json[];
-  positions: { position: string; current: boolean; elements: Json[] }[];
-  pair: { positions: string[]; elements: Json[] } | null;
+  positions: { position: string; current: boolean; elements: Json[]; check: Json | null }[];
+  pair: { positions: string[]; elements: Json[]; check: Json | null } | null;
   search: { state: string; runs: { positions: string[]; ranks: { rank: number; passage_id: string }[] }[] };
 }
 
@@ -88,13 +88,21 @@ function card(block: string, e: Json): ExpectedCard {
         ],
         sources,
       };
-    case "text":
+    case "text": {
+      // the computed difference: each changed run as «before» → «after», or its fixed statement
+      const d = e.difference as { runs: { before: string; after: string }[]; text: string | null; label: string };
       return {
         block,
         kind: "text",
-        texts: [e.column, e.from_cell, e.to_cell, e.from_text, e.to_text, e.label].map(String),
+        texts: [
+          ...[e.column, e.from_cell, e.to_cell, e.from_text, e.to_text, e.label].map(String),
+          ...d.runs.map((r) => `«${r.before}» → «${r.after}»`),
+          ...(d.text !== null ? [d.text] : []),
+          d.label,
+        ],
         sources,
       };
+    }
     case "commentary": {
       const bridges = e.bridges as Json[];
       return {
@@ -114,7 +122,9 @@ function card(block: string, e: Json): ExpectedCard {
       return {
         block,
         kind: "notice",
-        texts: [e.text, e.position, e.column, e.reference].filter((t) => t !== null && t !== undefined).map(String),
+        texts: [e.text, e.position, e.column, e.reference, e.check_text]
+          .filter((t) => t !== null && t !== undefined)
+          .map(String),
         sources: [],
       };
     default:
@@ -122,12 +132,51 @@ function card(block: string, e: Json): ExpectedCard {
   }
 }
 
+/* The labels of the check's counts, copied here and not imported: the test must not take them from
+ * the module under test (tools/commentary_rag/test_evidence_answer.py compares both lists). */
+const COUNT_LABELS: [string, string][] = [
+  ["found", "gefunden"],
+  ["shown", "gezeigt"],
+  ["not_shown", "gelesen und nicht gezeigt"],
+  ["void", "freigegeben, passt nicht mehr zu den Quellen"],
+  ["undecided", "noch nicht entschieden"],
+  ["no_link", "nicht vorlegbar: keine sichtbare Verbindung zur Position"],
+  ["page_check", "nicht vorlegbar: Seitenprüfung fehlgeschlagen"],
+  ["cut", "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher"],
+];
+
+/** The state of a block's check, last in its block: its heading, its fixed text, the number of
+ * sentences found and every other count that is not zero, each with its label. */
+function checkCard(block: string, check: Json): ExpectedCard {
+  const counts = check.counts as Record<string, number> | null;
+  return {
+    block,
+    kind: "check",
+    texts: [
+      "Stand der Prüfung",
+      String(check.text),
+      ...(counts
+        ? COUNT_LABELS.filter(([k]) => k === "found" || counts[k] > 0).map(([k, label]) => `${counts[k]} ${label}`)
+        : []),
+    ],
+    sources: [],
+  };
+}
+
 /** Every card of an answer, in the order the reader sees them. */
 export function expectedCards(answer: RecordedAnswer): ExpectedCard[] {
   return [
     ...answer.notices.map((n) => card("answer", n)),
-    ...answer.positions.flatMap((b) => b.elements.map((e) => card(b.position, e))),
-    ...(answer.pair ? answer.pair.elements.map((e) => card("pair", e)) : []),
+    ...answer.positions.flatMap((b) => [
+      ...b.elements.map((e) => card(b.position, e)),
+      ...(b.check ? [checkCard(b.position, b.check)] : []),
+    ]),
+    ...(answer.pair
+      ? [
+          ...answer.pair.elements.map((e) => card("pair", e)),
+          ...(answer.pair.check ? [checkCard("pair", answer.pair.check)] : []),
+        ]
+      : []),
   ];
 }
 
