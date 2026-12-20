@@ -1,12 +1,15 @@
 """Capture a real Change Analyst demo run for the notebook (ADR-035): what the installation stored
-and the automatic checks against its originals, written to daten/demo-run/.
+and the automatic checks against its originals, written to daten/demo-run/ or to the folder --out.
 
 Run it against a running installation (console port and Phoenix port), after the July 2026
 import and its repetition; it changes nothing there except, with --agent, one fresh answer of the
-bounded agent for the named position (local model, no cost):
+bounded agent for the named position (local model, no cost). The console of the native start
+(root README) listens on port 3000; the files in daten/demo-run/ were captured on 2 Dec 2026 from the
+standalone installation, before it was removed on 13 Dec 2026. The script has not run since, and
+never against the native start. Without --out it replaces those files; to try it, write elsewhere:
 
-    python demo_export.py --console http://127.0.0.1:3300 --phoenix http://127.0.0.1:6006 \
-        --agent 4700.00
+    python3 demo_export.py --out "${TMPDIR:-/tmp}/tarifhub-demo-run" \
+        --console http://localhost:3000 --phoenix http://127.0.0.1:6006 --agent 6107.35
 
 Standard library only. Every request goes through the console's own proxy (/api/analyst/...),
 as the browser's do. The checks recorded here are recomputed by the notebook from these files:
@@ -87,36 +90,46 @@ def get_json(base: str, path: str, **options):
     return json.loads(raw)
 
 
-def write(name: str, value) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(
+def write(out: Path, name: str, value) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / name).write_text(
         json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--console", default="http://127.0.0.1:3300")
+    parser.add_argument("--console", default="http://localhost:3000")
     parser.add_argument("--phoenix", default="http://127.0.0.1:6006")
     parser.add_argument(
         "--agent", default=None, help="one position for a fresh agent answer"
     )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=OUT,
+        help="folder for the captured files (default: daten/demo-run/ beside this script,"
+        " which replaces the run recorded on 2 Dec 2026)",
+    )
     args = parser.parse_args()
+    out = args.out
     api = args.console.rstrip("/") + "/api/analyst"
 
     editions = get_json(api, "/editions")
-    write("editions.json", editions)
+    write(out, "editions.json", editions)
     jobs = get_json(api, "/imports")
-    write("imports.json", jobs)
+    write(out, "imports.json", jobs)
     comparisons = get_json(api, "/comparisons")
     key = comparisons[0]["comparison_key"]
     view = get_json(api, f"/comparisons/{key}")
-    write("comparison.json", view)
+    write(out, "comparison.json", view)
     positions = {
         row["code"]: get_json(api, f"/comparisons/{key}/positions/{row['code']}")
         for row in view["positions"]
     }
-    write("positions.json", {code: slim(view_) for code, view_ in positions.items()})
+    write(
+        out, "positions.json", {code: slim(view_) for code, view_ in positions.items()}
+    )
 
     # Official values against the workbook cells of both editions (the stored text and the value
     # after the decimal contract, as the API reads them from the hash-checked workbooks).
@@ -139,7 +152,7 @@ def main() -> int:
             day: json.loads(raw) if status == 200 else {"status": status}
             for day, (status, _, raw) in cells[code].items()
         }
-    write("cells.json", cells)
+    write(out, "cells.json", cells)
 
     # Every document a brief or a reason points at, as the API serves it.
     shas = sorted(
@@ -162,7 +175,7 @@ def main() -> int:
                 "bytes": len(raw),
             }
         )
-    write("sources.json", sources)
+    write(out, "sources.json", sources)
 
     # Every reason quote looked up on the page it is said to stand on.
     quotes = {}
@@ -189,7 +202,7 @@ def main() -> int:
                 "found": found,
             }
         )
-    write("quote-checks.json", checks)
+    write(out, "quote-checks.json", checks)
 
     if args.agent:
         item = positions[args.agent]
@@ -204,7 +217,7 @@ def main() -> int:
                 "comparison": key,
             },
         )
-        write("agent-run.json", run)
+        write(out, "agent-run.json", run)
     try:
         spans, cursor = [], None
         while True:
@@ -218,7 +231,7 @@ def main() -> int:
             cursor = data.get("next_cursor")
             if not cursor:
                 break
-        write("phoenix-spans.json", spans)
+        write(out, "phoenix-spans.json", spans)
     except (
         SystemExit,
         OSError,
