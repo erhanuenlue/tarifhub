@@ -21,17 +21,23 @@ import retrieval
 import run_index_eval as rie
 from test_passage_index import (
     HB,
+    HB_FROM,
     JAN,
     JANUARY,
     JUL,
     JULY,
+    NO_HEADINGS,
     NONE,
     NOW,
+    OLD,
     SETTINGS,
     Embedder,
     ReverseReranker,
+    dated_from_page,
+    sources,
     with_handbook,
     words,
+    write_handbook,
     write_manifest,
 )
 
@@ -361,6 +367,58 @@ def test_rankings_are_compared_by_passage_and_order_and_displacement_is_counted_
     assert moved["total"]["displaced10_passages"] == 1
 
 
+def test_the_publication_filter_counts_the_documents_each_bound_keeps(tmp_path):
+    found = sources(tmp_path, "a.json", (OLD, NO_HEADINGS), (JAN, JANUARY), (JUL, JULY))
+    manifest, handbook = write_handbook(tmp_path)  # published HB_FROM by its title page
+    dates = dated_from_page(tmp_path, found, handbook)
+    index = pi.PassageIndex.open(
+        f"sqlite:///{tmp_path / 'i.db'}",
+        embedder=Embedder(),
+        count_passage_tokens=words,
+        count_query_tokens=words,
+        settings=SETTINGS,
+    )
+    index.ingest(
+        [*pi.with_dates(found, dates), *pi.supporting_sources(manifest, dates)],
+        exclusions=NONE,
+    )
+
+    counted = rie.publication_filter(
+        index, ["kommentar", "handbuch"], ["2021-12-31", "2026-05-01", "2026-06-30"]
+    )
+    index.close()
+    assert (counted["roles"], counted["documents"]) == (["kommentar", "handbuch"], 4)
+    assert [
+        (b["published_by"], b["publication_known"], b["selected"], b["left_out"])
+        for b in counted["bounds"]
+    ] == [
+        ("2021-12-31", False, 1, [[JAN, "2025-12-19"], [HB, HB_FROM], [JUL, "2026-06-24"]]),
+        ("2026-05-01", False, 3, [[JUL, "2026-06-24"]]),
+        ("2026-06-30", False, 4, []),
+        (None, True, 4, []),
+    ]
+
+
+def test_every_measurement_is_compared_with_the_same_role_set_of_an_earlier_record():
+    base = [{"case": "C1", "mode": "as_of", "method": "hybrid", "hits": hits("kommentar/a")}]
+    wide = [dict(base[0], hits=hits("handbuch/x", "kommentar/a"))]
+    earlier = {
+        "measurements": [
+            {"roles": ["kommentar"], "runs": base},
+            {"roles": ["kommentar", "handbuch"], "runs": wide},
+        ]
+    }
+
+    now = [{"roles": ["kommentar"], "runs": base}, {"roles": ["kommentar", "handbuch"], "runs": base}]
+    compared = rie.same_as(now, earlier)
+    assert [(c["roles"], c["rankings"], c["equal"]) for c in compared] == [
+        (["kommentar"], 1, 1),
+        (["kommentar", "handbuch"], 1, 0),
+    ]
+    with pytest.raises(SystemExit, match="no measurement among the roles handbuch"):
+        rie.same_as([{"roles": ["handbuch"], "runs": base}], earlier)
+
+
 def test_the_role_options_are_checked_before_anything_runs(tmp_path):
     assert rie._roles("kommentar, handbuch") == ["kommentar", "handbuch"]
     for bad in ("", "memo", "kommentar,memo"):
@@ -371,5 +429,10 @@ def test_the_role_options_are_checked_before_anything_runs(tmp_path):
             ["--exclusions", str(tmp_path / "x.json"), "--out", str(tmp_path / "o.json"), "--handbook"]
         )
     assert not (tmp_path / "o.json").exists()
+    required = ["--exclusions", str(tmp_path / "x.json"), "--out", str(tmp_path / "o.json")]
+    for extra in (["--same-as", str(tmp_path / "r.json")], ["--published-by", "Juni 2026"]):
+        with pytest.raises(SystemExit):
+            rie.main([*required, *extra])
+        assert not (tmp_path / "o.json").exists()
     with pytest.raises(SystemExit, match="needs a measurement with --roles kommentar"):
         rie._compared([{"roles": ["handbuch"], "runs": []}], {"runs": []})

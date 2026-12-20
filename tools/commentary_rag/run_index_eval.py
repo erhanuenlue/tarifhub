@@ -20,13 +20,16 @@ handbook_passages.py. ``--roles`` (repeatable, comma-separated) measures once pe
 the same index; ``--baseline`` compares the commentary-only measurement ranking by ranking with
 an earlier record, and with a commentary-only and a wider role set the record counts, per
 ranking and per case, the passages of the other roles in the top 5 and 10 and the commentary
-passages that left them.
+passages that left them. ``--same-as`` compares every measurement ranking by ranking with the
+earlier record's measurement of the same role set; ``--published-by`` (repeatable) counts, per
+bound and with known publication dates only, the documents a selection keeps of all of them.
 
     HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT=<venv> uv run --project services/ingestion --frozen \\
         --extra ai --extra dev python tools/commentary_rag/run_index_eval.py \\
         --exclusions <list.json> --out <record.json> [--reranker BAAI/bge-reranker-v2-m3] \\
         [--dates data/manifests/index-dates/bag-al-index-dates.json --handbook \\
-         --roles kommentar --roles kommentar,handbuch --baseline <record.json>]
+         --roles kommentar --roles kommentar,handbuch --baseline <record.json> \\
+         --same-as <record.json> --published-by 2022-06-30]
 
 The database URL is read from the environment variable and never printed or recorded.
 """
@@ -453,6 +456,57 @@ def displacement(narrow: Sequence[dict], wide: Sequence[dict]) -> dict:
     }
 
 
+def same_as(measurements: Sequence[dict], earlier: dict) -> list[dict]:
+    """Each measurement beside the earlier record's measurement of the same role set, ranking by
+    ranking (:func:`same_rankings`); a role set the earlier record lacks refuses."""
+
+    before = {tuple(m["roles"]): m for m in earlier.get("measurements", [])}
+    out = []
+    for m in measurements:
+        theirs = before.get(tuple(m["roles"]))
+        if theirs is None:
+            raise SystemExit(
+                f"refused: the earlier record has no measurement among the roles "
+                f"{','.join(m['roles'])}"
+            )
+        out.append({"roles": m["roles"], **same_rankings(theirs["runs"], m["runs"])})
+    return out
+
+
+def publication_filter(
+    index: pi.PassageIndex, roles: Sequence[str], bounds: Sequence[str]
+) -> dict:
+    """How many of the revision's documents of ``roles`` a search keeps (as
+    :meth:`passage_index.PassageIndex.select_documents` selects them, a document without passages
+    included) for each ``published_by`` bound, and with ``publication_known=True``; with the
+    documents each one leaves out (edition or label, publication date)."""
+
+    every = index.select_documents(roles=list(roles)).documents
+
+    def row(bound: str | None, known: bool) -> dict:
+        kept = {
+            d.document_sha256
+            for d in index.select_documents(
+                roles=list(roles), published_by=bound, publication_known=known
+            ).documents
+        }
+        return {
+            "published_by": bound,
+            "publication_known": known,
+            "selected": len(kept),
+            "of": len(every),
+            "left_out": [
+                [d.edition, d.publication_date] for d in every if d.document_sha256 not in kept
+            ],
+        }
+
+    return {
+        "roles": list(roles),
+        "documents": len(every),
+        "bounds": [row(b, False) for b in bounds] + [row(None, True)],
+    }
+
+
 class CrossEncoderReranker:
     """bge-reranker-v2-m3 (or another cross-encoder) from the Hugging Face cache."""
 
@@ -561,6 +615,7 @@ def _run(args: argparse.Namespace) -> dict:
     baseline = (
         json.loads(args.baseline.read_text(encoding="utf-8")) if args.baseline else None
     )
+    earlier = json.loads(args.same_as.read_text(encoding="utf-8")) if args.same_as else None
     reranker = (
         CrossEncoderReranker(args.reranker, _cache_revision(args.reranker))
         if args.reranker
@@ -664,8 +719,19 @@ def _run(args: argparse.Namespace) -> dict:
                 ]
             }
             measured |= _compared(measured["measurements"], baseline)
+            if earlier is not None:
+                measured["comparison_to_same_as"] = same_as(measured["measurements"], earlier)
         if baseline is not None and args.roles is None:
             measured["comparison_to_baseline"] = same_rankings(baseline["runs"], measured["runs"])
+        publication = (
+            publication_filter(
+                index,
+                [r for r in pi.ROLES if any(s.role == r for s in sources)],
+                args.published_by,
+            )
+            if args.published_by
+            else None
+        )
         revisions = [r.model_dump() for r in index.revisions()]
         index.close()
     finally:
@@ -695,6 +761,16 @@ def _run(args: argparse.Namespace) -> dict:
                 "settings_sha256": baseline["settings_sha256"],
             }
         ),
+        "same_as": (
+            None
+            if args.same_as is None
+            else {
+                "path": str(args.same_as),
+                "sha256": _sha256(args.same_as),
+                "label": earlier["label"],
+                "settings_sha256": earlier["settings_sha256"],
+            }
+        ),
         "exclusions": {
             "path": str(args.exclusions),
             "file_sha256": _sha256(args.exclusions),
@@ -722,6 +798,7 @@ def _run(args: argparse.Namespace) -> dict:
         "revisions": revisions,
         "coverage": coverage.model_dump(),
         "corpus_matches_baseline_builder": same_corpus,
+        "publication_filter": publication,
         "cases_file": {
             "path": str(args.cases.relative_to(REPO)),
             "sha256": _sha256(args.cases),
@@ -802,6 +879,13 @@ def _roles(value: str) -> list[str]:
     return roles
 
 
+def _iso_date(value: str) -> str:
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{value!r} is not an ISO date") from None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
@@ -850,6 +934,17 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="an earlier record: compare the --roles kommentar measurement ranking by ranking",
     )
+    parser.add_argument(
+        "--same-as",
+        type=Path,
+        help="an earlier record measured by role set: compare every measurement with its own",
+    )
+    parser.add_argument(
+        "--published-by",
+        type=_iso_date,
+        action="append",
+        help="count the documents a selection keeps up to this publication date (repeatable)",
+    )
     parser.add_argument("--label", default="Z1 passage index on the dev cases")
     parser.add_argument(
         "--source", default=None, help="what source tree ran, for the record"
@@ -857,6 +952,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.handbook and args.dates is None:
         parser.error("--handbook needs --dates: the handbook is filed by its dates entry")
+    if args.same_as and not args.roles:
+        parser.error("--same-as needs --roles: it compares measurements by role set")
     if args.out.exists():  # recorded runs are evidence, never replaced
         raise SystemExit(
             f"refused: {args.out} already exists; write a new record instead"
@@ -877,6 +974,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(compared | {"differing": len(compared["differing"])}))
     for moved in record.get("displacement", []):
         print(json.dumps({"roles": moved["roles"], **moved["total"]}))
+    for compared in record.get("comparison_to_same_as", []):
+        print(json.dumps({"same_as": True} | compared | {"differing": len(compared["differing"])}))
+    if record["publication_filter"] is not None:
+        for row in record["publication_filter"]["bounds"]:
+            print(json.dumps({"publication_filter": True} | row, ensure_ascii=False))
     return 0
 
 
