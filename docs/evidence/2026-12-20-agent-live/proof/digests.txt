@@ -29,4 +29,6 @@ sets.json
   Basis    2023a774f20b07f2842353f8bb1f5da739ad40a8fa2bd408e799a5499fcd1c4c
 
 Ergebnis: in allen vier Dateien vorher = nachher = jetzt = Basis.
+Danach, mit demselben Befehl: auf dem Commit 482968ef (16:04 MEZ) und auf dem Merge von main 39821915 (16:05 MEZ) wieder
+alle vier gleich der Basis.
 Die Exporte selbst (zusammen 5.5 MB) sind nicht committet; ihre Digests genügen zum Vergleich.

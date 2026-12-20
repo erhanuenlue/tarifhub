@@ -4,7 +4,8 @@
 den Suchweg «Einfache Suche» (Vorgabe) oder «Agent» und die Reihenfolge «Feste Reihenfolge» (Vorgabe) oder «Modell ordnet».
 Die Belegantwort baut weiterhin Code aus gespeicherten, geprüften Belegen. Mit «Agent» entscheidet ein Modell, ob nachgesucht
 wird, mit welchen Suchwörtern und, auf Wunsch, in welchen Ausgaben (das Werkzeug `search_commentary`,
-`tools/commentary_rag/agent_search.py:518` bis `:545`). Mit «Modell ordnet» ordnet es die Sätze innerhalb gleicher Position und
+`tools/commentary_rag/agent_search.py:518` bis `:545`; im vorbereiteten Vergleich steht nur die Ausgabe vom 1. Juli 2026 zur
+Wahl, `tools/commentary_rag/analyst_api.py:3231`). Mit «Modell ordnet» ordnet es die Sätze innerhalb gleicher Position und
 Rolle. Was gezeigt und freigegeben wird, entscheidet allein Code; das Modell schreibt kein Wort der Seite. Die Seite zeigt den
 Suchentscheid als Fakten, die Code zählt: Nachsuchen, Ranglisten aus Passagen-IDs, Beitrag zu jedem gezeigten Satz, feste
 Statustexte, je Modellschritt Modell-ID, Tokens, Dauer und gemessene Kosten. Der bisherige Weg, auf dem das Modell die Antwort
@@ -56,7 +57,7 @@ gegen ihre API, gefahren mit Playwright wie eine Person. Gespeichert ist je Antw
 
 | Grenze | Wo sie steht | Was sie begrenzte | Stand nach den Läufen |
 |---|---|---|---|
-| USD 40 | `manifest.json`, `routes.claude.limit_usd`; der Claude-API als `TARIFHUB_ANALYST_LIMIT_USD` übergeben (`scripts/live/start-api.sh:25`) | alle Bücher der Claude-Route: das Produktbuch der Antworten des Vergleichswegs, das Haltebuch seines schlimmsten Falls und die Schrittbücher von Suche und Reihenfolge der Produktseite | USD 0.379640 gebucht |
+| USD 40 | `manifest.json`, `routes.claude.limit_usd`; der Claude-API als `TARIFHUB_ANALYST_LIMIT_USD` übergeben (`scripts/live/start-api.sh:25`) | die Ausgaben der Claude-Route: jede Reservierung eines Modellschritts von Suche und Reihenfolge der Produktseite (`tools/commentary_rag/agent_search.py:341`) und die Zulassung jedes Vergleichslaufs (`tools/commentary_rag/evidence_agent.py:1210`). Den schlimmsten Fall eines Vergleichslaufs bucht das Haltebuch ohne Prüfung gegen die Grenze (`agent_search.py:347` bis `:349`); die Zulassung des Laufs rechnet ihn danach mit | USD 0.379640 gebucht |
 | USD 0 | `manifest.json`, `routes.local.limit_usd` | die Bücher der lokalen Route; das lokale Antwortmodell kostet nichts | USD 0 gebucht |
 | USD 100 | `manifest.json`, `rules.stop_usd` | die Stoppregel für alle zwölf Läufe zusammen, Claude und Prüfmodelle; kein Code setzt sie durch | USD 1.299791 gemessen |
 
@@ -85,8 +86,8 @@ Auf der Produktseite lief mit jeder Antwort «Modell ordnet»; die Modellschritt
 
 **Die Zeiten der beiden Wege messen Verschiedenes und sind nicht vergleichbar.** Auf der Produktseite beginnt die Zeit vor dem
 Laden der Seite: Seite laden, warten, bis «Fragen» bereit ist, Frage, Suchweg und Reihenfolge wählen, klicken, warten, bis die
-Ansicht fertig ist (`scripts/live/product-page.cjs:27` bis `:40`). Auf dem Vergleichsweg beginnt sie beim Klick und endet mit
-der Antwort der API (`scripts/live/comparison-page.cjs:56` bis `:68`).
+Ansicht fertig ist (`scripts/live/product-page.cjs:27` bis `:40`). Auf dem Vergleichsweg beginnt sie unmittelbar vor dem Klick
+und endet mit der Antwort der API (`scripts/live/comparison-page.cjs:56` bis `:68`).
 
 ### Suchentscheid: gemessen, nicht evaluiert
 
@@ -117,11 +118,12 @@ advantage»): Die feste Top-10-Suche bleibt die Vorgabe, der Agent wird nicht al
   Position und Rolle: «Nichts zu ordnen: feste Reihenfolge», ohne Modellaufruf. Darum kostete P07 nichts.
 - **Quellen.** Die Treiber protokollierten 208 Öffnungen, jede als geöffnet: 180 auf der Produktseite (Paar A 28, Paar B 17
   je Zelle) und 28 auf dem Vergleichsweg (V01 6, V02 17, V03 3, V04 2). Gemessen ist je Öffnung: Der Betrachter wurde
-  sichtbar, und in ihm lag ein Bild-Element oder eine Tabelle vor. Das Warten darauf endete nach höchstens 381 ms, weit unter
-  seiner Grenze von 60 s; ein Warten bis zur Grenze hätte mindestens 60 s gedauert (Feld `ms` in `answers/<Zelle>.json`;
-  `scripts/live/product-page.cjs:68` bis `:82`, `scripts/live/comparison-page.cjs:84` bis `:103`). Nicht gemessen: dass das
-  Bild dekodiert und gezeichnet war, die Markierung, die Identität des Dokuments. Die Treiber schrieben `ok: true`, ohne das
-  Ergebnis des Wartens zu lesen. Auf dem Vergleichsweg klickten sie nur die Knöpfe `open-*` und `agent-citation`; 24 weitere
+  sichtbar. Danach warteten die Treiber auf ein Bild-Element oder eine Tabelle im Betrachter, schrieben `ok: true` aber, ohne
+  das Ergebnis dieses Wartens zu lesen; ob das Element vorlag, ist darum nicht belegt. Jede Öffnung dauerte höchstens 381 ms;
+  das schliesst nur aus, dass das Warten seine Grenze von 60 s erreichte (Feld `ms` in `answers/<Zelle>.json`;
+  `scripts/live/product-page.cjs:68` bis `:82`, `scripts/live/comparison-page.cjs:84` bis `:103`). Nicht gemessen sind
+  ausserdem: dass das Bild dekodiert und gezeichnet war, die Markierung, die Identität des Dokuments. Auf dem Vergleichsweg
+  klickten die Treiber nur die Knöpfe `open-*` und `agent-citation`; 24 weitere
   Quellenknöpfe blieben ungeklickt: die Belege einzelner Aussagen (`agent-amendment`, je 2 in V01 und V02) und die fünf
   Passagen der Ausgangsauswahl je Lauf (gezählt im Feld `text` von `answers/V01.json` bis `V04.json`: die Kennzeichen «vom
   Brief geprüft» und die Einträge der Liste «Ausgangsauswahl»). Die gespeicherten Bildschirmfotos der 208 Öffnungen belegen
@@ -184,7 +186,7 @@ python3 docs/evidence/2026-12-20-agent-live/scripts/count_sheet.py
 
 | Zeile | Was diese Seite belegt | Offen |
 |---|---|---|
-| AR-A | KI zur Laufzeit sichtbar, Live-Frage über den Agenten, zwölf gemessene Antworten, Kosten je Modell (Abschnitte «Die zwölf Antworten» und «Kosten») | Traces nur offline geprüft (Abschnitt «Grenzen») |
+| AR-A | KI zur Laufzeit sichtbar, Live-Frage über den Agenten, zwölf gemessene Antworten; Kosten von Claude und lokalem Modell je Antwort (Abschnitte «Die zwölf Antworten» und «Kosten»), die Prüfmodelle dort zusammengefasst und einzeln in `answers/V01.json` bis `V04.json`, Feld `accounting.accounts` | Traces nur offline geprüft (Abschnitt «Grenzen») |
 | R-09, Z-35, X-03 | die Messung der vier Agent-Zellen und worauf die Vorgabe «Einfache Suche» beruht (Abschnitt «Suchentscheid: gemessen, nicht evaluiert») | der Agent ist nicht evaluiert |
 | R-12, Z-38, X-04 | die Demo zeigt, wann der Agent nachsucht und was es kostet; das Etikett LIVE je Lauf | die Hälfte «gespeicherte Vergleichsläufe»: Ticket «stored runs» |
 | R-18, R-20 | Claude-Route und lokale Route, beide Paare live (`manifest.json`, Tabelle oben); Mock-Lauf (`apps/tarifguard/e2e/agent-search.spec.ts:83`) | |
@@ -237,9 +239,9 @@ Bücher der Route USD 0.379640); das ist aus dem Repository nicht nachrechenbar.
 ### Lokale Läufe und CI
 
 Die Testergebnisse dieser Seite stammen aus Läufen auf einem Rechner (lokal); `proof/gates.md` hält je Lauf Befehl, Revision,
-Datum und Ergebniszeilen fest. Der unabhängige Beleg ist der CI-Lauf derselben Revision:
-[Lauf 50632780426](https://github.com/erhanuenlue/tarifhub/actions/runs/50632780426) für den Kopf `7f391dbc`, alle acht
-Prüfungen bestanden. GitHub prüft bei einem Pull Request den Merge mit dem `main` dieses Moments (hier `77efa6b9`, darin #225);
+Datum und Ergebniszeilen fest. Der unabhängige Beleg ist der CI-Lauf zum Kopf `7f391dbc`, dessen Code dem der letzten vollen
+lokalen Läufe (`5d8a0ca6`) gleicht: [Lauf 50632780426](https://github.com/erhanuenlue/tarifhub/actions/runs/50632780426),
+alle acht Prüfungen bestanden. GitHub prüft bei einem Pull Request den Merge mit dem `main` dieses Moments (hier `77efa6b9`, darin #225);
 darum liefen in CI 4712 Python-Tests statt der 4672 lokalen: 40 Tests mehr aus #225 (`test_handbook_passages` 13,
 `test_passage_index` 24, `test_run_index_eval` 3). Playwright lief in
 CI mit 115 bestandenen und 28 übersprungenen Tests (Kontrollen der Originalseite und die Bildschirmfotos für arc42), lokal mit
@@ -259,9 +261,29 @@ Shell, dann Kontingent erschöpft). Erhan ordnete die Befunde am 20. Dezember ei
 | B4 (P2) | Werte der Hashes und Digests fehlten | hier behoben | `proof/six-*.txt`, `proof/digests.txt`, «Nachrechnen» |
 | B5 (P2) | «Agent nachvollziehbar evaluiert» | hier korrigiert: gemessen, nicht evaluiert | «Suchentscheid: gemessen, nicht evaluiert» |
 | B6 (P3) | das Modell entscheidet auch über Suchwörter und Ausgaben | hier behoben, mit dem Satz im Produkt (`apps/tarifguard/components/analyst/AgentSearchView.tsx:21`) | «Ergebnis» |
-| B7 (P3) | drei Grenzen, genannt war eine | hier behoben | «Drei Grenzen» |
+| B7 (P3) | drei Grenzen; Schlussbericht und PR-Text nannten «USD 40 je Route statt 100» | hier behoben | «Drei Grenzen» |
 | B8 (P3) | Zeiten der Produktseite beginnen vor dem Laden | hier behoben | unter der Tabelle der zwölf Antworten |
 | B9 (P3) | Rot zuerst, Prüfläufe und PR-Stand nicht nachprüfbar | hier behoben, soweit Dateien bestehen | `proof/`, «Was nicht nachrechenbar ist» |
+
+### Nachprüfung dieser Korrektur
+
+Eine nur lesende Nachprüfung der Korrektur allein, nach AGENTS.md (Review): Codex CLI 0.179.0, `gpt-6.3-astra`, Aufwand
+`ultra`, `codex exec -s read-only -c approval_policy=never`, in einem Klon ohne Remote auf `39821915`. Umfang:
+`git diff 7f391dbc..HEAD -- docs/evidence/2026-12-20-agent-live apps/tarifguard`. Frage: Ist jede hinzugefügte oder geänderte
+Aussage der Seite und der Satz im Produkt durch committete Dateien gestützt, überzogen oder nicht prüfbar? Ergebnis: kein P1,
+drei P2, vier P3. Einmal korrigiert, ohne weitere Runde:
+
+- P2: Dass bei jeder Öffnung ein Bild-Element oder eine Tabelle vorlag, war nicht belegt, weil die Treiber das Ergebnis des
+  Wartens nicht lesen; jetzt so gesagt (Punkt Quellen).
+- P2: Die Grenze von USD 40 begrenzt Reservierungen und Zulassungen, nicht das Haltebuch; jetzt so gesagt («Drei Grenzen»).
+- P2: Die Kosten der Prüfmodelle stehen nur zusammengefasst in Tabelle und Kosten; die Zeile AR-A nennt jetzt die einzelnen
+  Konten in `answers/V01.json` bis `V04.json`.
+- P3: Im vorbereiteten Vergleich steht nur eine Ausgabe zur Wahl; jetzt gesagt («Ergebnis»). Der Satz im Produkt gilt für
+  jeden Vergleich und bleibt.
+- P3: Die Zeit des Vergleichswegs beginnt unmittelbar vor dem Klick; jetzt so gesagt.
+- P3: Der CI-Lauf gehört zum Kopf `7f391dbc`, die letzten vollen lokalen Läufe zum gleichen Code von `5d8a0ca6`; jetzt so
+  gesagt.
+- P3: `green-python-1.txt` enthält einen gescheiterten Test; der Eintrag in «Was wo steht» sagt es jetzt.
 
 ### Was nicht nachrechenbar ist
 
@@ -281,7 +303,8 @@ Shell, dann Kontingent erschöpft). Erhan ordnete die Befunde am 20. Dezember ei
   (`test_agent_route.py`), live nicht.
 - Ob die Nachsuche des Agenten bessere Belege findet und ob die Reihenfolge des Modells besser lesbar ist, ist nicht
   evaluiert; die Konsole sagt das bei jedem Suchentscheid und jeder Reihenfolge.
-- Dass jede Quelle gezeichnet und markiert war, ist nicht gemessen (Punkt Quellen).
+- Dass bei jeder Öffnung ein Bild-Element oder eine Tabelle vorlag und dass jede Quelle gezeichnet und markiert war, ist
+  nicht gemessen (Punkt Quellen).
 - Gespeicherte Vergleichsläufe kann die echte Konsole noch nicht öffnen (Punkt «Gespeicherte Läufe»).
 
 ## Nachrechnen
@@ -331,7 +354,7 @@ vier Digests gleichen der Seite «new» von `docs/evidence/2026-12-18-demo-core/
 | `scripts/` | Tabelle, Bogen, Zählung, Treiber der Läufe |
 | `proof/gates.md` | je lokalem Lauf Befehl, Revision, Datum und Ergebniszeilen, dazu der CI-Lauf derselben Revision |
 | `proof/red-python.txt`, `proof/red-console.txt` | die roten Läufe der Korrekturrunde |
-| `proof/green-python-1.txt`, `proof/green-python-2.txt`, `proof/green-console.txt` | die grünen Läufe der Korrekturrunde |
+| `proof/green-python-1.txt`, `proof/green-python-2.txt`, `proof/green-console.txt` | die Läufe nach der Korrektur (im ersten scheiterte ein Test an seiner alten Erwartung, siehe «Prüfung») |
 | `proof/six-before.txt`, `proof/six-after.txt`, `proof/six_hashes.py` | die sechs Inhalts-Hashes vor und nach den Korrekturen und das Skript, das sie ausgibt |
 | `proof/digests.txt` | die vier Export-Digests vorher, nachher, auf dem Stand dieser Seite und in der Basis |
 

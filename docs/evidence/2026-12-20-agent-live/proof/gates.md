@@ -67,6 +67,15 @@ mehr, `test_run_index_eval` 3 mehr); sonst gleiche Zahlen je Datei. Playwright �
 | C7 | gitleaks 8.30.1: `gitleaks dir <Pfad> --config .gitleaks.toml --gitleaks-ignore-path .gitleaksignore` für `proof/`, die Seite und `AgentSearchView.tsx` | Arbeitsbaum dieses Commits | 15:58 | dreimal `no leaks found` |
 | C8 | `cd apps/tarifguard && npm ci && npm run lint && npm run build && npm test` | Arbeitsbaum dieses Commits | 15:57 bis 16:03 | `npm ci exit 0`, `lint exit 0`, `build exit 0`, `test exit 0`; `Test Files  28 passed (28)`, `Tests  320 passed (320)`, `1 skipped`, `142 passed (4.9m)` |
 
+Nach dem Commit `482968ef` und dem Merge von `main` (`39821915`, #225), lokal:
+
+| Lauf | Befehl | Code | Zeit | Ergebniszeilen |
+|---|---|---|---|---|
+| C9 | wie C2 und C3 | `482968ef` | 16:04 | sechs Hashes gleich `six-before.txt`; vier Digests gleich der Basis «new» |
+| C10 | wie C2 und C3 | `39821915` | 16:05 | sechs Hashes gleich `six-before.txt`; vier Digests gleich der Basis «new» |
+| C12 | wie C4, C5 und C7, nach der Korrektur der Nachprüfung | Arbeitsbaum auf `39821915` | 16:25 | `mkdocs exit 0`, `cas_check exit 0`, gitleaks `no leaks found` |
+| C11 | `RUN -m pytest tools/commentary_rag/test_model_step_limit.py tools/commentary_rag/test_agent_search.py tools/commentary_rag/test_evidence_order.py tools/commentary_rag/test_agent_route.py tools/commentary_rag/test_analyst_api.py tools/commentary_rag/test_handbook_passages.py tools/commentary_rag/test_passage_index.py -q -p no:cacheprovider` | `39821915` | 16:05 | `220 passed, 1 warning in 37.80s` |
+
 Nicht gelaufen in dieser Runde: die volle Python-Suite. Kein Python-Modul unter `tools/` oder `services/` hat sich geändert;
 `proof/six_hashes.py` liegt unter `docs/` und gehört zu keiner Suite. Den CI-Lauf dieses Commits nennen der PR-Text und der
 Schlussbericht.
