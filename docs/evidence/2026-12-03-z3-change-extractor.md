@@ -111,7 +111,26 @@ No arm invented a position or a number. The regex arm's recall is 1 by construct
 
 `extractor_dataset.py check-sheet` writes one row per used label (train sentences with at most 3 codes and every dev sentence: 132 rows, 111 changes and 21 named-unchanged positions, with both spans as offsets and as text) and marks a deterministic 20 percent sample per label kind, rounded up, by SHA-256 of seed, sentence and position: 28 rows, 23 of the 111 changes and 5 of the 21 named-unchanged positions. This page said 27 rows until 2026-12-19; the script marks 28. The 28 rows, each with its sentence, its label and both spans, and the points to check stand in the [hand-check sheet](2026-12-20-z3-label-hand-check.md); all are train (20) or dev (8) material of the frozen split.
 
-**The hand check is not done as of 2026-12-19.** No row is checked, so every label and span on this page is a silver label. Every test gold span is to be checked by hand before the test run (ZB1); no test gold has been built.
+**The hand check is done: Erhan checked the 28 rows on 2026-12-20.** 15 `richtig`, 13 `korrigieren`, 0 `verwerfen`.
+
+| Field | Rows corrected, of 28 |
+|---|---|
+| Label (change or named-unchanged) | 0 |
+| `art` | 0 |
+| TP values | 0 |
+| Evidence span (rule E) | 13, all of them changes (13 of the 23 sampled changes; none of the 5 named-unchanged positions) |
+| Reason span (rule R) | 1 (sheet row 35, also among the 13) |
+
+In 12 of the 13 corrections the checker's evidence span holds rule E's clause and extends it, to the whole sentence, the heading or the start of an enumeration; in one it is a different, overlapping range. Each correction stands with its offsets and its reason in the [hand-check sheet](2026-12-20-z3-label-hand-check.md).
+
+What follows for this page:
+
+- **Dataset v1 and its results stay valid as pinned.** The probe records (`f7055d01…94df`), `train.jsonl` (`74d949b3…89d1`) and `dev.jsonl` (`ec19f0fd…456c`) are unchanged, no adapter was trained again, and every figure on this page is a result on that dataset as pinned. A corrected dataset is a new version under a new hash, with its own run; that is a later ticket.
+- In the sample the label, `art` and the TP values agree with the checker in all 28 rows, so the figures on those fields (positions found, field accuracy, macro-F1) rest on labels the check found no fault in.
+- Evidence-span F1 measures agreement with rule E, which differed from the checker in 13 of the 23 sampled changes; it is no measure of agreement with a person. The reason spans differed in 1 of 28.
+- The check is one person's, on a sample of 28: it says how often rule E and rule R differ from his reading in that sample, not how often they are wrong in all 132 rows.
+
+Every test gold span is to be checked by hand before the test run (ZB1); no test gold has been built.
 
 ## Limits
 
