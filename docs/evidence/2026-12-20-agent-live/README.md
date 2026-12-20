@@ -115,6 +115,35 @@ Der ausgefüllte Bogen kommt als `sheet-erhan.md` hierher; gezählt werden nur s
 python3 docs/evidence/2026-12-20-agent-live/scripts/count_sheet.py
 ```
 
+## Prüfung
+
+Eine nur lesende Codex-Prüfung nach AGENTS.md (Review), jede Runde aus einem sauberen, abgetrennten Worktree des geprüften
+Stands, mit `codex review` (Codex CLI 0.179.0, `sandbox_mode=read-only`, `features.memories=false`).
+
+| Runde | Modell | Aufwand | Revision | Umfang | Ergebnis |
+|---|---|---|---|---|---|
+| Prüfung | `gpt-6.3-astra` | `ultra` | `34a088cc` | `git diff c87d8550..34a088cc` gegen die Kriterien des Tickets | 2 P1, 3 P2, korrigiert in `5b580331` |
+| Nachprüfung | `gpt-6.3-astra` | `ultra` | `5b580331` | `git diff 34a088cc..5b580331`, nur die Korrekturen | 0 P1, 2 P2, 2 P3 |
+| Zusätzliche Runde, auf Erhans Wort | `gpt-6.3-astra` | `ultra` | `5d8a0ca6` | `git diff a913cad0..5d8a0ca6`, nur die Korrekturen der vier Punkte | kein Befund |
+
+Die vier Punkte der Nachprüfung liess Erhan in diesem PR korrigieren, je mit einem Test, der den Fehler zuerst rot zeigte
+(`tools/commentary_rag/test_model_step_limit.py`, `apps/tarifguard/tests/unit/agent-search.test.tsx` und
+`evidence-order.test.tsx`):
+
+- **Bücher je Route (Punkte 1 bis 3, `f3018137`).** Die Route hält ihre Grenze einmal fest (`analyst-<route>-limit.json`).
+  Jede Reservierung, jeder Halt des Vergleichswegs und jedes Lesen nimmt die eine Sperre der Route und prüft die
+  festgehaltene Grenze, den Pin des Produktbuchs und die erste Zeile älterer Schrittbücher, bevor etwas geschrieben wird.
+  Ein Vergleich unter einer falschen Grenze wird vor seiner Schleife abgelehnt und schreibt nichts; unter der richtigen
+  Grenze läuft er wieder. Die lokale Route liest die Schrittbücher unter der Sperre.
+- **Konsole (Punkt 4, `5d8a0ca6`).** Kosten gelten nur in ganzen Mikro-Dollar, und die Summe muss der Summe der Schritte in
+  ganzen Mikro-Dollar genau gleichen.
+
+Die zusätzliche Runde meldete keinen Befund. Sie führte eigene Prüfungen im Speicher aus, nicht die volle Testsuite und
+keinen Live-Aufruf. Die Live-Läufe liefen vorher auf `5b580331`; die Korrekturen ändern weder eine gezeigte Einheit noch den
+Vergleichsweg. Die sechs Inhalts-Hashes der Reihenfolge und die vier Export-Digests von `decision_export.py` sind vor und
+nach den Korrekturen gleich. Die Bücher der Live-Läufe öffnen mit dem neuen Code (an Kopien geprüft: Claude-Schritte
+USD 0.172156, alle Bücher der Route USD 0.379640).
+
 ## Grenzen
 
 - Ein Bewerter, der das System kennt.
