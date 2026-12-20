@@ -1,0 +1,166 @@
+{
+ "schema": "agent-live-manifest/1",
+ "written": "2026-12-20",
+ "code_revision": "5b58033181bf5b64f4836b176e3e565d2bead062",
+ "comparison": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "editions": [
+  "2026-01-01",
+  "2026-07-01"
+ ],
+ "pairs": {
+  "A": [
+   "4700.00",
+   "1368.00"
+  ],
+  "B": [
+   "1012.00",
+   "1745.00"
+  ]
+ },
+ "routes": {
+  "claude": {
+   "provider": "Anthropic Claude API",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "max_tokens": 32000,
+   "limit_usd": 40,
+   "api_port": 8092,
+   "console_port": 3092
+  },
+  "local": {
+   "provider": "Ollama (lokal)",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "effort": null,
+   "limit_usd": 0,
+   "api_port": 8093,
+   "console_port": 3093
+  }
+ },
+ "cells": [
+  {
+   "id": "P01",
+   "path": "produkt",
+   "pair": "A",
+   "route": "local",
+   "search_way": "einfach",
+   "order_way": "modell",
+   "page": "/change-analyst"
+  },
+  {
+   "id": "P02",
+   "path": "produkt",
+   "pair": "A",
+   "route": "local",
+   "search_way": "agent",
+   "order_way": "modell",
+   "page": "/change-analyst"
+  },
+  {
+   "id": "P03",
+   "path": "produkt",
+   "pair": "A",
+   "route": "claude",
+   "search_way": "einfach",
+   "order_way": "modell",
+   "page": "/change-analyst"
+  },
+  {
+   "id": "P04",
+   "path": "produkt",
+   "pair": "A",
+   "route": "claude",
+   "search_way": "agent",
+   "order_way": "modell",
+   "page": "/change-analyst"
+  },
+  {
+   "id": "P05",
+   "path": "produkt",
+   "pair": "B",
+   "route": "local",
+   "search_way": "einfach",
+   "order_way": "modell",
+   "page": "/change-analyst"
+  },
+  {
+   "id": "P06",
+   "path": "produkt",
+   "pair": "B",
+   "route": "local",
+   "search_way": "agent",
+   "order_way": "modell",
+   "page": "/change-analyst"
+  },
+  {
+   "id": "P07",
+   "path": "produkt",
+   "pair": "B",
+   "route": "claude",
+   "search_way": "einfach",
+   "order_way": "modell",
+   "page": "/change-analyst"
+  },
+  {
+   "id": "P08",
+   "path": "produkt",
+   "pair": "B",
+   "route": "claude",
+   "search_way": "agent",
+   "order_way": "modell",
+   "page": "/change-analyst"
+  },
+  {
+   "id": "V01",
+   "path": "vergleich",
+   "pair": "A",
+   "route": "local",
+   "search_way": "Modell schreibt",
+   "order_way": null,
+   "page": "/change-analyst/vergleichsarm"
+  },
+  {
+   "id": "V02",
+   "path": "vergleich",
+   "pair": "A",
+   "route": "claude",
+   "search_way": "Modell schreibt",
+   "order_way": null,
+   "page": "/change-analyst/vergleichsarm"
+  },
+  {
+   "id": "V03",
+   "path": "vergleich",
+   "pair": "B",
+   "route": "local",
+   "search_way": "Modell schreibt",
+   "order_way": null,
+   "page": "/change-analyst/vergleichsarm"
+  },
+  {
+   "id": "V04",
+   "path": "vergleich",
+   "pair": "B",
+   "route": "claude",
+   "search_way": "Modell schreibt",
+   "order_way": null,
+   "page": "/change-analyst/vergleichsarm"
+  }
+ ],
+ "rules": {
+  "retries": "keine internen Wiederholungen; pro technischem Fehler höchstens ein neuer Versuch mit eigener ID (Zellen-ID mit Endung -r2)",
+  "technical_failure": "Überlast, Zeitlimit oder fehlendes Modell ist nie ein Ergebnis",
+  "stop_usd": 100,
+  "order": "erst die lokalen Zellen, dann die Claude-Zellen, eine nach der anderen",
+  "saved_per_answer": [
+   "Endansicht",
+   "geöffnete Quellen",
+   "Suchfakten",
+   "Modell-ID",
+   "Tokens",
+   "Latenz",
+   "gemessene Kosten",
+   "Antwort-ID",
+   "Revision"
+  ]
+ }
+}

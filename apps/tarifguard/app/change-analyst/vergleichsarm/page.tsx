@@ -10,6 +10,7 @@ import { PositionCard } from "@/components/analyst/PositionCard";
 import { QuestionEvidence } from "@/components/analyst/QuestionEvidence";
 import { ReasonPanel } from "@/components/analyst/ReasonPanel";
 import { SourceViewer } from "@/components/analyst/SourceViewer";
+import { WhyPanel } from "@/components/analyst/WhyPanel";
 import {
   type Anchor,
   type BriefResponse,
@@ -25,11 +26,14 @@ import {
 } from "@/lib/analyst";
 
 /**
- * Vergleichsarm: the old answer path of the Change Analyst, kept as the comparison arm of the
- * evidence answer (the product page /change-analyst answers with the Belegantwort, which no model
- * writes). This page is the Change Analyst as it stood before (ADR-030; ADR-035, accepted; UC1 of
- * Zwischenbericht 1, goal Z7): what changed between two editions of the BAG Analysenliste, why,
- * and where it stands. The product page does not link here.
+ * "Modell schreibt (Vergleichsweg)": the old answer path of the Change Analyst, kept as the
+ * comparison arm of the evidence answer (the product page /change-analyst answers with the
+ * Belegantwort, which no model writes, and links here). This page is the Change Analyst as it stood
+ * before (ADR-030; ADR-035, accepted; UC1 of Zwischenbericht 1, goal Z7): what changed between two
+ * editions of the BAG Analysenliste, why, and where it stands. Its behaviour is unchanged; each run
+ * of the agent carries its label (LIVE or GESPEICHERT, route, model, date, run ID) on the AI
+ * surface, and the fixed panel "Warum die Belegantwort" (components/analyst/WhyPanel.tsx) gives the
+ * measured counts from committed evidence beside it.
  *
  * The journey: the installation holds the first edition; one click imports the next approved one,
  * and the Analyst API processes it by itself (records, comparison, passage index, a brief per
@@ -174,7 +178,14 @@ export default function ComparisonArmPage() {
   return (
     <div className="space-y-6" lang="de">
       <header className="space-y-1">
-        <h1 className="text-xl font-semibold text-navy">Vergleichsarm: alter Antwortweg</h1>
+        <h1 className="text-xl font-semibold text-navy">Modell schreibt (Vergleichsweg)</h1>
+        <p className="max-w-3xl text-sm font-medium leading-relaxed text-body" data-testid="comparison-notice">
+          Vergleichsweg: hier schreibt ein Sprachmodell die Antwort (KI-Text, gekennzeichnet). Die Produktseite{" "}
+          <a href="/change-analyst" className="text-blue underline underline-offset-2 hover:text-navy">
+            Change Analyst
+          </a>{" "}
+          zeigt die Belegantwort ohne Modelltext.
+        </p>
         <p className="max-w-3xl text-sm leading-relaxed text-body">
           Was hat sich zwischen zwei Fassungen der Analysenliste geändert, warum, und wo steht es? Eine neue,
           freigegebene Fassung wird hier importiert; danach läuft alles von selbst: Import der Datensätze,
@@ -183,6 +194,8 @@ export default function ComparisonArmPage() {
           eingefrorenen Datensätze; jede Aussage führt zu ihrem Original.
         </p>
       </header>
+
+      <WhyPanel />
 
       <ImportPanel editions={editions} unavailable={editionsError} onImported={imported} />
 
