@@ -112,6 +112,13 @@ SOURCE_LABELS = {
     "commentary_pdf": "Kommentar des BAG (PDF)",
 }
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
+# a position number of the list (``4700.00``): a section title that names one belongs to it
+POSITION_NUMBER = re.compile(r"\b\d{4}\.\d{2}\b")
+# what a section bridge (e) shows, and what it does not
+SECTION_BRIDGE_LIMIT = (
+    "Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der "
+    "Satz allein von dieser Position spricht."
+)
 _SHA = re.compile(r"[0-9a-f]{64}")
 
 
@@ -236,7 +243,7 @@ class SegmentRef(_Strict):
 class Bridge(_Strict):
     """What makes the sentence's link to a position visible to the reader."""
 
-    kind: Literal["a", "b", "c", "d"]
+    kind: Literal["a", "b", "c", "d", "e"]
     position: str
     label: str
     text: str | None = None
@@ -642,13 +649,64 @@ def _text(segments: Sequence[dict], records: Mapping[str, dict]) -> str:
     return " ".join(records[s["passage_id"]]["text"][s["start"] : s["end"]] for s in segments)
 
 
+def _carries(bridge: dict, text: str, rows: RowReader) -> bool:
+    """The other sentence of a bridge d or e still carries the position: its number (a), or the
+    designation the workbook row holds now in the bound cell (c)."""
+    position = bridge.get("position")
+    if bridge.get("carries") == "a":
+        return position in text
+    if bridge.get("carries") == "c":
+        cell = bridge.get("cell") or {}
+        held = rows(cell.get("document_sha256") or "", position)
+        designation = (held or {}).get("Bezeichnung")
+        return (
+            designation is not None
+            and designation[1] == cell.get("text")
+            and bool(designation[1])
+            and _norm(designation[1]) in _norm(text)
+        )
+    return False
+
+
+def _section_bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: RowReader) -> bool:
+    """Bridge e still holds: the bridge sentence and the section's title hold (span and hash), both
+    lie in the approved sentence's own document and section, the title is that section's title as
+    its passages record it and still names no position, the bridge sentence is another sentence
+    than the approved one, and it still carries the number or the designation the workbook row
+    holds now."""
+    segs, title = bridge.get("segments") or [], bridge.get("heading") or []
+    if not segs or not title or not all(_segment_holds(s, records) for s in (*segs, *title)):
+        return False
+    own = {(s.get("document_sha256"), s.get("section")) for s in row["segments"]}
+    if len(own) != 1 or {(s["document_sha256"], s["section"]) for s in (*segs, *title)} != own:
+        return False
+    if any(
+        s["passage_id"] == r.get("passage_id") and s["start"] < r.get("end", -1) and r.get("start", -1) < s["end"]
+        for s in segs
+        for r in row["segments"]
+    ):
+        return False  # the approved sentence is no bridge to itself
+    (section,) = {s for _, s in own}
+    heading = _text(title, records)
+    named = {
+        _norm(f"{section} {records[s['passage_id']].get('section_title') or ''}")
+        for s in (*title, *segs, *row["segments"])
+    }
+    if title[0]["start"] != 0 or named != {_norm(heading)} or POSITION_NUMBER.search(heading):
+        return False
+    return _carries(bridge, _text(segs, records), rows)
+
+
 def _bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: RowReader) -> bool:
     """A bridge still shows its link: the number in the sentence (a), a heading that names the
-    position (b), the workbook row's designation in the sentence (c), or the adjacent sentence that
-    carries a or c (d)."""
+    position (b), the workbook row's designation in the sentence (c), the adjacent sentence that
+    carries a or c (d), or another sentence of a section whose title names no position that
+    carries a or c (e)."""
     position = bridge.get("position")
     sentence = _text(row["segments"], records)
     kind = bridge.get("kind")
+    if kind == "e":
+        return _section_bridge_holds(bridge, row, records, rows)
     if kind == "a":
         return position in sentence
     if kind == "b":  # the title of the sentence's own section
@@ -677,20 +735,7 @@ def _bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: Ro
             return False
         if not _adjacent(row["segments"], segs, records):
             return False
-        carried = bridge.get("carries")
-        adjacent = _text(segs, records)
-        if carried == "a":
-            return position in adjacent
-        if carried == "c":
-            cell = bridge.get("cell") or {}
-            held = rows(cell.get("document_sha256") or "", position)
-            designation = (held or {}).get("Bezeichnung")
-            return (
-                designation is not None
-                and designation[1] == cell.get("text")
-                and bool(designation[1])
-                and _norm(designation[1]) in _norm(adjacent)
-            )
+        return _carries(bridge, _text(segs, records), rows)
     return False
 
 
@@ -842,19 +887,37 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
             sources=workbook,
         )
     segs = bridge["segments"]
+    sentence_sources = [
+        _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
+        for s in segs
+    ]
+    how = " mit der Nummer" if bridge.get("carries") == "a" else " mit der Bezeichnung"
+    if kind == "e":
+        title = bridge["heading"]
+        heading = _text(title, records)
+        section = title[0]["section"]
+        return Bridge(
+            kind="e",
+            position=position,
+            label=(
+                f"Abschnittsbrücke: Der Titel von Abschnitt {section} «{heading[len(section) + 1 :]}» "
+                f"nennt keine Position. Ein anderer Satz dieses Abschnitts nennt {position}{how}. "
+                f"{SECTION_BRIDGE_LIMIT}"
+            ),
+            text=_text(segs, records),
+            sources=sentence_sources
+            + [
+                _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
+                for s in title
+            ]
+            + workbook,
+        )
     return Bridge(
         kind="d",
         position=position,
-        label=(
-            f"Der Satz daneben nennt {position}"
-            + (" mit der Nummer" if bridge.get("carries") == "a" else " mit der Bezeichnung")
-        ),
+        label=f"Der Satz daneben nennt {position}{how}",
         text=_text(segs, records),
-        sources=[
-            _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
-            for s in segs
-        ]
-        + workbook,
+        sources=sentence_sources + workbook,
     )
 
 

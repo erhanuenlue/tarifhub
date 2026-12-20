@@ -75,6 +75,21 @@ describe("the strict schema of the evidence answer", () => {
     expect(parseEvidenceAnswer(heading)).toBeNull();
   });
 
+  it("knows the section bridge e, shows its label and sources, and still refuses an unknown kind", () => {
+    const answer = clone(FIXTURES["test-4700.00"][1]);
+    const card = answer.positions[0].elements.find((e) => e.kind === "commentary") as { bridges: { kind: string; label: string }[] };
+    card.bridges[0].kind = "e";
+    card.bridges[0].label =
+      "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung» nennt keine Position. Ein anderer Satz " +
+      "dieses Abschnitts nennt 4700.00 mit der Bezeichnung. Das zeigt, dass der Gegenstand des Abschnitts diese " +
+      "Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.";
+    const view = within(show(answer));
+    const bridge = view.getAllByTestId("bridge").find((b) => b.getAttribute("data-bridge-kind") === "e");
+    expect(bridge?.textContent).toContain("nicht, dass der Satz allein von dieser Position spricht");
+    card.bridges[0].kind = "f";
+    expect(parseEvidenceAnswer(answer)).toBeNull();
+  });
+
   it("refuses an answer that claims a model, another schema or a mode of its own", () => {
     const answer = FIXTURES["test-4700.00"][0];
     expect(parseEvidenceAnswer({ ...answer, model: "claude" })).toBeNull();

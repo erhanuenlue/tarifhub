@@ -35,7 +35,7 @@ OUTLINE = {
     ("1368.00", "4700.00"): {
         "1368.00": ["value", "grund Z22", "grund Z23", "inkrafttreten Z25", "vorgeschichte Z17",
                     "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z21"],
-        "4700.00": ["value", "grund Z02", "notice no_in_force", "vorgeschichte Z01", "vorgeschichte Z09"],
+        "4700.00": ["value", "grund Z02", "inkrafttreten Z05", "vorgeschichte Z01", "vorgeschichte Z09"],
         "pair": ["zusammenhang Z34", "zusammenhang Z35", "vorgeschichte Z33"],
     },
     ("1012.00", "1745.00"): {
@@ -110,7 +110,7 @@ def test_the_filled_sheet_is_read_without_a_rejected_block() -> None:
     counts = {}
     for r in APPROVALS["rows"]:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    assert (APPROVALS["rejected"], counts) == ([], {"approved": 18, "nicht zeigen": 10, "blocked": 8})
+    assert (APPROVALS["rejected"], counts) == ([], {"approved": 19, "nicht zeigen": 10, "blocked": 7})
 
 
 @pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
@@ -193,7 +193,31 @@ def test_t11_shows_its_printed_hyphen_and_no_other_sentence_changes() -> None:
     assert "NeugeborenenScreening" in STORED["Z21"]  # the stored passage lost the hyphen
     assert seen["Z21"] == STORED["Z21"].replace("NeugeborenenScreening", "Neugeborenen-Screening")
     assert {row_id: text for row_id, text in seen.items() if text != STORED[row_id]} == {"Z21": seen["Z21"]}
-    assert len(seen) == 18
+    assert len(seen) == 19
+
+
+def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_section_bridge() -> None:
+    # Z05, page 5: the sentence says «Diese Änderungen»; section 2.4's title names no position, and
+    # the bridge Erhan confirmed is T02 of the same section (page 4), naming the Auftragstaxe
+    for asked in (("4700.00",), ("1368.00", "4700.00")):
+        block = next(b for b in ANSWERS[asked].positions if b.position == "4700.00")
+        (card,) = [e for e in block.elements if e.kind == "commentary" and e.role == "inkrafttreten"]
+        assert (row_of(card), card.text) == ("Z05", STORED["Z05"])
+        assert card.text.endswith("treten per 1. Juli 2026 in Kraft.")
+        assert [(s.page, s.section) for s in card.segments] == [(5, "2.4")]
+        assert [c.field for c in card.changes] == ["tax_points"]
+        (bridge,) = card.bridges
+        assert (bridge.kind, bridge.text) == ("e", STORED["Z02"])
+        assert "«Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»" in bridge.label
+        assert "nicht, dass der Satz allein von dieser Position spricht" in bridge.label
+        # the bridge sentence and the section's title on page 4, then the workbook row of 4700.00
+        assert [(s.kind, s.page, s.cells) for s in bridge.sources] == [
+            ("commentary_pdf", 4, []), ("commentary_pdf", 4, []), ("full_list_xlsx", None, ["B1007", "D1007"]),
+        ]
+        assert bridge.sources[1].find == ["2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"]
+    # the 2.5 sentences of the same kind stay blocked: their section's title names 1368.00
+    blocked = {r["row_id"]: r["status"] for r in APPROVALS["rows"]}
+    assert [blocked[z] for z in ("Z06", "Z07", "Z16", "Z30", "Z31", "Z04", "Z10")] == ["blocked"] * 7
 
 
 @pytest.mark.parametrize(("position", "page", "tax_points"), [("1012.00", 5, "15.4"), ("1745.00", 19, "6.5")])

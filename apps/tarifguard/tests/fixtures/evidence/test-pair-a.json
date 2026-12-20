@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-9038ea2723734c00",
+  "answer_id": "ea-d7c1d1fa0c7e41aa",
   "revision": 1,
-  "created_at": "2026-12-20T00:53:36+00:00",
+  "created_at": "2026-12-20T20:01:30+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -187,7 +187,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z25",
+      "approval": "TEST-block1-be20388a7a58:Z25",
       "found": "nicht ermittelt"
      },
      {
@@ -245,7 +245,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z17",
+      "approval": "TEST-block1-be20388a7a58:Z17",
       "found": "nicht ermittelt"
      }
     ]
@@ -407,16 +407,113 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z13",
+      "approval": "TEST-block1-be20388a7a58:Z13",
       "found": "nicht ermittelt"
      },
      {
-      "kind": "notice",
-      "code": "no_in_force",
-      "text": "Kein Inkrafttreten für diese Änderung freigegeben",
-      "position": "4700.00",
-      "column": null,
-      "reference": "Fassung vom 1. Juli 2026"
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/3",
+        "start": 548,
+        "end": 679,
+        "sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "4700.00",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "TEST-block1-be20388a7a58:Z05",
+      "found": "nicht ermittelt"
      },
      {
       "kind": "notice",
@@ -504,7 +601,7 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
       }
      ],
-     "approval": "TEST-block1-edc1f020a919:Z33",
+     "approval": "TEST-block1-be20388a7a58:Z33",
      "found": "nicht ermittelt"
     },
     {
@@ -521,9 +618,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-9038ea2723734c00",
+  "answer_id": "ea-d7c1d1fa0c7e41aa",
   "revision": 2,
-  "created_at": "2026-12-20T00:53:36+00:00",
+  "created_at": "2026-12-20T20:01:30+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -756,7 +853,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z25",
+      "approval": "TEST-block1-be20388a7a58:Z25",
       "found": "alle Teile"
      },
      {
@@ -814,7 +911,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z17",
+      "approval": "TEST-block1-be20388a7a58:Z17",
       "found": "alle Teile"
      }
     ]
@@ -976,16 +1073,113 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-edc1f020a919:Z13",
+      "approval": "TEST-block1-be20388a7a58:Z13",
       "found": "kein Teil"
      },
      {
-      "kind": "notice",
-      "code": "no_in_force",
-      "text": "Kein Inkrafttreten für diese Änderung freigegeben",
-      "position": "4700.00",
-      "column": null,
-      "reference": "Fassung vom 1. Juli 2026"
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/3",
+        "start": 548,
+        "end": 679,
+        "sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "4700.00",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "TEST-block1-be20388a7a58:Z05",
+      "found": "alle Teile"
      },
      {
       "kind": "notice",
@@ -1073,7 +1267,7 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
       }
      ],
-     "approval": "TEST-block1-edc1f020a919:Z33",
+     "approval": "TEST-block1-be20388a7a58:Z33",
      "found": "alle Teile"
     },
     {

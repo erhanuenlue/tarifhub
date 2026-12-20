@@ -123,8 +123,11 @@ export interface SegmentRef {
   sha256: string;
 }
 
+/** a: the number in the sentence; b: the section's title names it; c: the workbook's designation in
+ * the sentence; d: the sentence beside it carries a or c; e: another sentence of a section whose title
+ * names no position carries a or c (the section treats the position among others, its label says so). */
 export interface Bridge {
-  kind: "a" | "b" | "c" | "d";
+  kind: "a" | "b" | "c" | "d" | "e";
   position: string;
   label: string;
   text: string | null;
@@ -290,7 +293,7 @@ const SegmentRefSchema = z.strictObject({
 });
 
 const BridgeSchema = z.strictObject({
-  kind: z.enum(["a", "b", "c", "d"]),
+  kind: z.enum(["a", "b", "c", "d", "e"]),
   position: code,
   label: z.string(),
   text: z.string().nullable(),
