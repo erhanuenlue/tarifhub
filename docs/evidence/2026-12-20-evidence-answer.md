@@ -61,7 +61,7 @@ T11 gegenüber T14).
 | 3.3 Browser (Mock) | 22 Tests zur Belegantwort: sechs Auswahlen mit Test-Freigaben und einmal leer, jede Quelle geöffnet, veralteter Vergleich, veraltete Position, Agentenweg mit 503, Problemantworten mit falschem Satz, neue Frage verwirft die alte |
 | 3.4 alter Weg | Die Tests des Vergleichsarms laufen gegen `/change-analyst/vergleichsarm`, keiner übersprungen |
 | Konsole gesamt | lint 0, build 0, Vitest 278 bestanden, Playwright 131 bestanden und 1 übersprungen (die Bildschirmaufnahme für arc42, wie auf `main`) |
-| Python gesamt | `tools/commentary_rag`: 4575 bestanden, 0 übersprungen; ruff ohne Befund |
+| Python gesamt | `tools/commentary_rag`: 4576 bestanden, 0 übersprungen; ruff ohne Befund |
 | 3.5 Exporte | `decision_export.py export` vorher und nachher gleich `2026-12-18-demo-core/decisions/digests.json` «new»: `decisions.json` `77857c6c555d…`, `live.json` `be5aebbac09e…`, `enforced.json` `bd8b19be9e44…`, `sets.json` `2023a774f20b…`. Frühere Evidenzpfade unverändert. |
 | 3.6 Gates | mkdocs `--strict` 0, `cas_check.py --ci` 0, Freeze-Linie unberührt, CI alle 8 Checks grün |
 
