@@ -2,6 +2,8 @@
 
 Measurement record for checklist row Z-04 ([ADR-031](../adr/031-passage-index.md), addendum 2026-12-20). Interim report 1 promised that the passage index filters by source role and by publication, import and validity date, and that it imports the «Handbuch zur Analysenliste» (AL handbook, version 2.0). Until now only the commentary role was indexed and the publication date was null for every document. This record shows the handbook in a new index revision beside the 16 commentaries, the publication dates and where they come from, the new search filters, and two measurements on the public dev cases. Captured on 2026-12-20 on the macOS host (Apple M1 Pro, Python 3.13.12), on SQLite, with the models from the local Hugging Face cache. No LLM call, no paid call (USD 0), no change to `db/` or `services/`. **The product is not switched:** it still indexes and searches the commentaries only.
 
+*Later the same day: the publication dates of this page are superseded by the dates the BAG page prints for each of the 17 documents, and the handbook's 2026-07-01 is its issue date, not its publication date: [2026-12-20, dates from the BAG page](2026-12-20-index-dates.md).*
+
 ## What was and was not done
 
 | Done and measured here | Not done |
