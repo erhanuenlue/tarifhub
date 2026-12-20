@@ -6,11 +6,12 @@ specified in the feasibility specification of 2026-12-02 (`SPEZIFIKATIONEN.md`, 
 decided in [ADR-036](../../../docs/adr/036-evaluation-data-and-judges.md). One command
 (`z4_run.py`) answers frozen questions under the variants A, B and C with Claude Opus 5.5, lets
 the judges score every answer and shows cost and traces. Everything here is tested offline with
-synthetic data and stand-ins for every model. **One live run has taken place: the smoke run of
-2026-12-08 on the synthetic development set (USD 0.49, below).** No question on real commentary
-material has been answered or judged, and the protected set has not been run: its command
-(`run --protected`) is built and tested on invented data only, and no evaluation index of the
-real commentaries exists.
+synthetic data and stand-ins for every model. **Three live runs have taken place: the smoke run of
+2026-12-08 on the synthetic development set (USD 0.49, below), the protected run
+`run --protected` of 9 and 10 December 2026 over the frozen primary set `z4-primary-v1` on the
+evaluation index of the real commentaries (USD 18.23), and the control of planted errors of
+11 December 2026 (USD 4.51).** The results of the last two, with the human reference E1, are in
+[`docs/evidence/2026-12-11-z4-primary-run.md`](../../../docs/evidence/2026-12-11-z4-primary-run.md).
 
 ## Files
 
@@ -35,7 +36,7 @@ real commentaries exists.
 | `z5_reasoning.py` | The reasoning judges through LiteLLM (`openai/gpt-6.2-sol`, `gemini/gemini-4-neon`): one rubric verdict with a written rationale per answer. |
 | `z5_typed.py` | The typed judges through LiteLLM (`openai/gpt-6-luna` over the Decisions API, `typesafe/jev-1.14.0`): small yes/no and choice questions with raw probabilities, all wording in one place. |
 | `judges.json` | The four judges as recorded: model IDs, effort, output allowance and the prices read on 2026-12-08 with their sources. |
-| `judges-protected.json` | The judges of a protected run unless `--judges` names another file: the two typed judges as recorded and two frontier reasoning judges (`openai/gpt-6.2-astra` at effort `xhigh`, `gemini/gemini-4-carbon` at effort `high`, both with 32,000 output tokens, as Erhan decided on 2026-12-10), prices read on 2026-12-08 with their sources. No call has been made to the two. |
+| `judges-protected.json` | The judges of a protected run unless `--judges` names another file: the two typed judges as recorded and two frontier reasoning judges (`openai/gpt-6.2-astra` at effort `xhigh`, `gemini/gemini-4-carbon` at effort `high`, both with 32,000 output tokens, as Erhan decided on 2026-12-10), prices read on 2026-12-08 with their sources. Both judged the protected run of 9 and 10 December 2026 and the control of 11 December 2026. |
 | `CALIBRATION.md` | The judge protocol. |
 | `BEWERTUNGSANLEITUNG.md`, `beispiel/` | The instruction sheet for the reference person (German) with a filled example on invented data. |
 | `test_z4_*.py`, `test_z5_*.py` | The offline tests (pilot suite, network blocked). |
@@ -685,6 +686,10 @@ cost, limits) are in
 
 ## Open decisions (Erhan)
 
+Dated note (2026-12-20): this list was written before the protected run. The run of 9 and 10
+December 2026 and the control of 11 December 2026 used the values its evidence page records
+([`docs/evidence/2026-12-11-z4-primary-run.md`](../../../docs/evidence/2026-12-11-z4-primary-run.md)), and the items below that it settled say so.
+
 - **k of variant A**: 10 (ADR-026's recommended single-call baseline, equal to B's passage
   budget) or 5 (Phase 3's fixed top 5).
 - **"teilweise" as acceptance** in false acceptance: counted as accepted, as in probe P15.
@@ -705,11 +710,15 @@ cost, limits) are in
     judge call (`--judge-input-tokens`, default 80,000).
   - Unconfirmed without a paid call: that `openai/gpt-6.2-astra` accepts effort `xhigh`
     (LiteLLM 1.112.2's model table says it does), that LiteLLM routes and prices both frontier
-    models, and that 32,000 output tokens hold the thinking at these efforts.
+    models, and that 32,000 output tokens hold the thinking at these efforts. Settled by the
+    protected run: astra ran at `xhigh`, and LiteLLM routed and priced every judge call; the
+    allowance did not always hold, since carbon's call ended at its 32,000 output tokens on 6 of
+    60 answers in the main run and on 3 of 20 in the control (no judgement there).
   - Variant C's extractor: the arm (`regex`, `prompted`, `lora`), the base model, the adapter
     folder and the allowance of new tokens per sentence (Z3 sized its cap from the longest
     target of its dataset). A model arm also needs an environment that holds mlx-lm together
-    with the run's other packages, which is not checked.
+    with the run's other packages, which is not checked. The protected run used the default arm,
+    `regex` (its evidence page, read from the run folder by Erhan on 2026-12-20).
   - `--stability`: how many answers of the reference sample are judged twice (default 0).
   - The books: `<out>/books` per run folder, or one shared `--books` folder, so that a second
     attempt counts against the same caps.
