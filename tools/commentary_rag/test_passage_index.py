@@ -1548,18 +1548,23 @@ def test_a_date_from_the_publishers_page_needs_its_entry_in_the_pinned_record(tm
 
 
 def dated_from_page(
-    root: Path, found: list[pi.Source], *more: dict, url: dict | None = None
+    root: Path,
+    found: list[pi.Source],
+    *more: dict,
+    url: dict | None = None,
+    size: dict | None = None,
 ) -> pi.IndexDates:
     """A dates file dating each source of ``found`` as the page prints its edition's date
     (PRINTED), with ``more`` entries beside them, and the page record of their entries; ``url``
-    lists an edition's document under another link."""
+    lists an edition's document under another link, ``size`` prints another size for it."""
 
-    url = url or {}
+    url, size = url or {}, size or {}
     entries = {
         s.sha256: listed(
             url.get(s.edition, s.source_url),
             (root / s.document.path).read_bytes(),
             PRINTED[s.edition][0],
+            **({"size": size[s.edition]} if s.edition in size else {}),
         )
         for s in found
     }
@@ -1612,21 +1617,15 @@ def test_ingest_ties_a_page_entry_to_the_verified_bytes_by_its_printed_size(
     open_index, tmp_path
 ):
     found = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
-    january, july = pi.with_dates(found, dated_from_page(tmp_path, found))
-    length = len((tmp_path / july.document.path).read_bytes())
+    length = len((tmp_path / found[1].document.path).read_bytes())
     index = open_index()
 
-    for size in (length + 10, length - 10):  # 0.01 kB off, either way
-        off = replace(
-            july,
-            publication_source=july.publication_source.model_copy(
-                update={"size": f"{size / 1000:.2f} kB"}
-            ),
-        )
+    for size in (length + 10, length - 10):  # 0.01 kB off, either way, in record and dates file
+        off = dated_from_page(tmp_path, found, size={JUL: f"{size / 1000:.2f} kB"})
         with pytest.raises(pi.PassageIndexError, match="prints a size that is not of these bytes"):
-            index.ingest([january, off], exclusions=NONE)
+            index.ingest(pi.with_dates(found, off), exclusions=NONE)
     assert index.revisions() == []
-    index.ingest([january, july], exclusions=NONE)
+    index.ingest(pi.with_dates(found, dated_from_page(tmp_path, found)), exclusions=NONE)
 
     def dated(**bounds) -> list[tuple[str, str | None]]:
         hits = index.search("Tarif Auftragstaxe", k=20, **bounds).hits
@@ -1653,6 +1652,82 @@ def test_ingest_ties_a_page_entry_to_the_verified_bytes_by_its_printed_size(
 )
 def test_a_printed_size_fits_the_byte_length_rounded_to_ten_bytes(size, length, fits):
     assert pi.printed_size_fits(size, length) is fits
+
+
+def test_ingest_admits_a_page_date_only_with_its_pinned_record_checked(open_index, tmp_path):
+    found = sources(tmp_path, "a.json", (JUL, JULY))
+    [july] = pi.with_dates(found, dated_from_page(tmp_path, found))
+    # a dates file parsed past the loader: its page record was never checked
+    unread = pi.IndexDates.model_validate_json((tmp_path / "dates.json").read_bytes())
+    with pytest.raises(pi.PassageIndexError, match="read with load_index_dates"):
+        pi.with_dates(found, unread)
+    manifest, entry = write_handbook(tmp_path)
+    linked = f"{BAG}hb-id/Handbuch.pdf"  # a link with a document id, as the page lists one
+    manifest.write_text(manifest.read_text(encoding="utf-8").replace(f"{BAG}Handbuch.pdf", linked))
+    shown = listed(linked, (tmp_path / entry["path"]).read_bytes())
+    digest = write_page_record(tmp_path / "hb-page.json", [shown])
+    hb_dates = write_dates(
+        tmp_path / "hb.json",
+        [
+            entry
+            | {
+                "publication_date_source": page_source(shown, record="hb-page.json"),
+                "publication_date": PRINTED[JUL][1],
+            }
+        ],
+        page_records=[{"file": "hb-page.json", "sha256": digest}],
+    )
+    with pytest.raises(pi.PassageIndexError, match="read with load_index_dates"):
+        pi.supporting_sources(manifest, pi.IndexDates.model_validate_json(hb_dates.read_bytes()))
+    index = open_index()
+
+    with pytest.raises(pi.PassageIndexError, match="needs its pinned page record"):
+        index.ingest([replace(july, page_record=None)], exclusions=NONE)
+    record = tmp_path / "page.json"
+    record.write_text(record.read_text(encoding="utf-8").replace("24. Juni", "25. Juni"))
+    with pytest.raises(pi.PassageIndexError, match="the dates file pins"):
+        index.ingest([july], exclusions=NONE)
+    assert index.revisions() == []
+
+
+def test_a_date_stated_while_another_ingest_records_the_bytes_undated_is_refused(
+    database, tmp_path
+):
+    """The comparison with the stored date runs again under the write lock: an undated ingest
+    that publishes the same bytes after the dated one's first check cannot make it a duplicate."""
+
+    found = sources(tmp_path, "a.json", (JUL, JULY))
+    dated = pi.with_dates(found, dated_from_page(tmp_path, found))
+
+    def opened(embedder: Embedder) -> pi.PassageIndex:
+        return pi.PassageIndex.open(
+            database,
+            embedder=embedder,
+            count_passage_tokens=words,
+            count_query_tokens=words,
+            settings=SETTINGS,
+            clock=lambda: NOW,
+        )
+
+    undated = opened(Embedder())
+
+    class Meanwhile(Embedder):
+        """Lets the undated ingest publish before the first vector of the dated one."""
+
+        def embed(self, text: str) -> list[float]:
+            if self.passages == 0:
+                undated.ingest(found, exclusions=NONE)
+            return super().embed(text)
+
+    index = opened(Meanwhile())
+    try:
+        with pytest.raises(pi.PassageIndexError, match="holds publication date None"):
+            index.ingest(dated, exclusions=NONE)
+        assert [r.revision for r in index.revisions()] == [1]
+        assert {h.publication_date for h in index.search("Tarif", k=10).hits} == {None}
+    finally:
+        index.close()
+        undated.close()
 
 
 def test_an_index_holding_another_publication_date_for_the_same_bytes_refuses(

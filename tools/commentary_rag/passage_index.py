@@ -62,6 +62,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    PrivateAttr,
     StringConstraints,
     ValidationError,
     field_validator,
@@ -162,7 +163,8 @@ class Source:
     manifest or the dates file declares (checked against page 1); ``publication_date`` stays None
     unless a primary source states it (:func:`with_dates`). ``publication_source`` and
     ``validity_source`` say where a stated date is printed; ingest checks a title page's quote on
-    page 1, and a publisher's page entry by the size it prints against the verified bytes.
+    page 1, and a publisher's page entry against ``page_record`` (the record the dates file pins,
+    with ``page_record_sha256``, read again) and by the size it prints against the verified bytes.
     """
 
     root: Path
@@ -174,6 +176,8 @@ class Source:
     publication_date: str | None = None
     publication_source: DateSource | PageSource | None = None
     validity_source: DateSource | None = None
+    page_record: Path | None = None
+    page_record_sha256: str | None = None
 
     @property
     def sha256(self) -> str:
@@ -352,6 +356,34 @@ def printed_size_fits(size: str, length: int) -> bool:
         return False
     tens = int(found.group(1)) * 100 + int(found.group(2))
     return abs(tens * 10 - length) <= 5
+
+
+def _page_date_problems(source: Source, length: int) -> list[str]:
+    """Why ingest refuses a source's date from the publisher's page: its pinned page record,
+    read again, must hold its entry, and the size the page prints must fit the verified bytes."""
+
+    stated, label = source.publication_source, source.document.path
+    if source.page_record is None or source.page_record_sha256 is None:
+        return [
+            f"{label}: a date from the publisher's page needs its pinned page record "
+            "(a source from with_dates or supporting_sources)"
+        ]
+    where = f"{label}: page record {source.page_record.name}"
+    try:
+        record, digest = _load_json_model(source.page_record, PageRecord, where)
+    except PassageIndexError as exc:
+        return list(exc.problems)
+    if digest != source.page_record_sha256:
+        return [f"{where}: its SHA-256 is {digest}, the dates file pins {source.page_record_sha256}"]
+    problem = _page_entry_problem(record, stated, where)
+    if problem:
+        return [problem]
+    if not printed_size_fits(stated.size, length):
+        return [
+            f"{label}: the publisher's page prints a size that is not of these bytes "
+            f"({stated.size} for {length} bytes)"
+        ]
+    return []
 
 
 def _one_printed_date(value: str) -> str | None:
@@ -539,6 +571,9 @@ class IndexDates(BaseModel):
     note: str | None = None
     page_records: tuple[PagePin, ...] = ()
     documents: tuple[DocumentDates, ...]
+    # the folder load_index_dates read the file from, after checking every page record it pins;
+    # None for a file parsed past the loader, whose page-sourced dates no source takes
+    _directory: Path | None = PrivateAttr(default=None)
 
     @field_validator("version", mode="before")
     @classmethod
@@ -600,24 +635,53 @@ def load_index_dates(path: Path) -> IndexDates:
         stated = d.publication_date_source
         if not isinstance(stated, PageSource) or stated.record not in records:
             continue  # a pin that failed is reported above
-        record = records[stated.record]
-        listed = record.entry(stated.document_url)
-        where = f"{d.path}: page record {stated.record}"
-        if (record.page_url, record.capture_url, record.captured_at) != (
-            stated.page_url,
-            stated.capture_url,
-            stated.captured_at,
-        ):
-            problems.append(f"{where} is of another capture than the dates file names")
-        elif listed is None:
-            problems.append(f"{where} holds no entry for {stated.document_url}")
-        elif listed.date != stated.printed:
-            problems.append(f"{where} prints another date for it: {listed.date}")
-        elif listed.size != stated.size:
-            problems.append(f"{where} prints another size for it: {listed.size}")
+        problem = _page_entry_problem(
+            records[stated.record], stated, f"{d.path}: page record {stated.record}"
+        )
+        if problem:
+            problems.append(problem)
     if problems:
         raise PassageIndexError(problems)
+    dates._directory = path.parent
     return dates
+
+
+def _page_entry_problem(record: PageRecord, stated: PageSource, where: str) -> str | None:
+    """Why a page record does not hold a page-sourced date's entry, or None: the same capture,
+    an entry for the document's link, and the same date and size as printed."""
+
+    listed = record.entry(stated.document_url)
+    if (record.page_url, record.capture_url, record.captured_at) != (
+        stated.page_url,
+        stated.capture_url,
+        stated.captured_at,
+    ):
+        return f"{where} is of another capture than the dates file names"
+    if listed is None:
+        return f"{where} holds no entry for {stated.document_url}"
+    if listed.date != stated.printed:
+        return f"{where} prints another date for it: {listed.date}"
+    if listed.size != stated.size:
+        return f"{where} prints another size for it: {listed.size}"
+    return None
+
+
+def _page_record_of(
+    dates: IndexDates, entry: DocumentDates
+) -> tuple[Path | None, str | None, str | None]:
+    """The page record a page-sourced date relies on (its path and pinned SHA-256), or why no
+    source may take the date: the dates file was not read with :func:`load_index_dates`."""
+
+    stated = entry.publication_date_source
+    if not isinstance(stated, PageSource):
+        return None, None, None
+    if dates._directory is None:
+        return None, None, (
+            f"{entry.path}: a date from the publisher's page is admitted only from a dates file "
+            "read with load_index_dates, which checks its page record"
+        )
+    pin = next(p for p in dates.page_records if p.file == stated.record)
+    return dates._directory / pin.file, pin.sha256, None
 
 
 def _elsewhere_on_the_page(entry: DocumentDates, source_url: str | None) -> str | None:
@@ -654,12 +718,16 @@ def with_dates(sources: Sequence[Source], dates: IndexDates) -> list[Source]:
                 f"{s.document.path}: the dates file files a document of an edition under "
                 f"{entry.edition}"
             )
+        elif (pinned := _page_record_of(dates, entry))[2]:
+            problems.append(pinned[2])
         else:
             out.append(
                 replace(
                     s,
                     publication_date=entry.publication_date,
                     publication_source=entry.publication_date_source,
+                    page_record=pinned[0],
+                    page_record_sha256=pinned[1],
                 )
             )
     if problems:
@@ -693,6 +761,8 @@ def supporting_sources(
             problems.append(f"{d.path}: the dates file names it at {entry.path}")
         elif elsewhere := _elsewhere_on_the_page(entry, d.source_url):
             problems.append(elsewhere)
+        elif (pinned := _page_record_of(dates, entry))[2]:
+            problems.append(pinned[2])
         else:
             found.append(
                 Source(
@@ -705,6 +775,8 @@ def supporting_sources(
                     entry.publication_date,
                     entry.publication_date_source,
                     entry.effective_dates_source,
+                    page_record=pinned[0],
+                    page_record_sha256=pinned[1],
                 )
             )
     if problems:
@@ -1655,7 +1727,8 @@ class PassageIndex:
             [p for item in parsed.values() for p in item.kept]
         )
         with self._db.transaction():
-            return self._publish_development(
+            self._check_stored_dates(unlocked)  # again under the lock: another ingest may have
+            return self._publish_development(  # recorded these bytes since the first check
                 sources, locks, parsed, exclusions, note, embedded
             )
 
@@ -1705,6 +1778,7 @@ class PassageIndex:
             [p for item in parsed.values() for p in item.kept]
         )
         with self._db.transaction():
+            self._check_stored_dates(sources)  # again under the lock, as in ingest
             return self._publish_evaluation(
                 sources, reasons, parsed, exclusions, frozen_sha, note, embedded
             )
@@ -1804,11 +1878,8 @@ class PassageIndex:
                             f"{source.document.path}: the quote stating its {what} is not on "
                             "page 1"
                         )
-                elif not printed_size_fits(stated.size, len(data)):
-                    problems.append(
-                        f"{source.document.path}: the publisher's page prints a size that is not "
-                        f"of these bytes ({stated.size} for {len(data)} bytes)"
-                    )
+                else:
+                    problems += _page_date_problems(source, len(data))
             result = (handbook_passages.cut if handbook else corpus._parse)(
                 source.edition,
                 source.document,
