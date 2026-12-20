@@ -1,5 +1,7 @@
 # Z3 hand check of the silver labels: the 28 sampled rows
 
+**Status: done on 2026-12-20 by Erhan, 15 `richtig`, 13 `korrigieren`, 0 `verwerfen` of 28 (see [Result](#result)).**
+
 Interim report 1 (section 4.1) promised that at least 20 percent of the silver labels of the change extractor are checked by hand, and that wrong records are corrected or discarded. It holds only training and development material: no sentence of a test family and nothing dated after 2026.
 
 ## How this sheet was made
