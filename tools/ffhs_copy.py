@@ -718,7 +718,7 @@ _DOCKER_VERBS = ("compose|run|build|buildx|up|down|pull|push|exec|ps|logs|start|
 DOCKER = re.compile(
     rf"\b(?:docker|podman)\s+(?:{_DOCKER_VERBS})\b|\b(?:docker|podman)\s+--?[a-z]"  # a command, typed in lower case
     r"|\bdocker-compose\b"  # the old command or a Compose file
-    r"|(?i:\b(?:docker-)?compose(?:[.-][\w-]+)*\.ya?ml\b|\bdockerfiles?\b|\.dockerignore\b|\bdocker\s+desktop\b)"
+    r"|(?i:\b(?:docker-)?compose(?:[.-][\w-]+)*\.ya?ml\b|\bdockerfiles?\b|\.dockerignore\b)"
     r"|(?i:\binstall\w*\s+(?:docker|podman)\b)"
 )
 DOCKER_FILE = re.compile(r"(?i)^(?:dockerfile(?:\..*)?|.*\.dockerfile|\.dockerignore|(?:docker-)?compose(?:[.-].*)?\.ya?ml)$")

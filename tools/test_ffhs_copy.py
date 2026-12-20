@@ -483,6 +483,21 @@ class Build(Case):
         self.assertIn("docs/arc42/02-more.md:1: [course-name]", report.read_text())
         self.assertNotIn(LONG, report.read_text())
 
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_check_finds_what_was_added_to_a_delivered_folder(self):
+        code, out, _ = self.build(CLEAN)
+        self.assertEqual(code, 0)
+        repo = self.tmp / "repo"
+        head, base = run_git(repo, "rev-parse", "HEAD"), run_git(repo, "rev-list", "--max-parents=0", "HEAD")
+        report = self.tmp / "check.txt"
+        args = ["--repo", str(repo), "check", "--dir", str(out), "--commit", head, "--report", str(report)]
+        with mock.patch.object(fc, "BASE", base), mock.patch.object(fc.Programs, "find", return_value=self.programs), \
+                mock.patch("sys.stdout", io.StringIO()):
+            self.assertEqual(fc.main(args), 0)
+            write(out, {".env": "VALUE=1\n"})
+            self.assertEqual(fc.main(args), 1)
+        self.assertIn(".env: [protected] environment file in the copy (not read)", report.read_text())
+
     def test_a_target_inside_the_repository_is_refused(self):
         with mock.patch("sys.stderr", io.StringIO()):
             self.assertEqual(fc.main(["build", "--commit", "HEAD", "--out", str(fc.REPO / "tmp-copy")]), 2)
